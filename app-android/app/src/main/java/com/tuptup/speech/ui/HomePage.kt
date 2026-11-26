@@ -239,8 +239,8 @@ fun HomePage(mod: Modifier, onTab: (Int) -> Unit) {
                             .background(VCard2).border(1.dp, VLine, RoundedCornerShape(14.dp))
                             .clickable {
                                 when (name) {
-                                    "音色复刻" -> onTab(3)
-                                    "算力明细", "数据备份" -> onTab(2)
+                                    "音色复刻" -> onTab(4)
+                                    "算力明细", "数据备份" -> onTab(3)
                                     else -> toast = "$name · 按账户配置下发"
                                 }
                             },

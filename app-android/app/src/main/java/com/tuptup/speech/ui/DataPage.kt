@@ -118,8 +118,8 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
                         "平台接入" -> onTab(0)
                         "店铺信息" -> toast = "请在首页工具中进入"
                         "商品库" -> toast = "请在首页工具中进入"
-                        "音色设置" -> onTab(3)
-                        "系统设置" -> onTab(3)
+                        "音色设置" -> onTab(4)
+                        "系统设置" -> onTab(4)
                     }
                 }.padding(vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(icon, contentDescription = label, tint = DGreen, modifier = Modifier.size(19.dp))
