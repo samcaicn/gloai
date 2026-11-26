@@ -123,8 +123,9 @@ class LiveCommentClient private constructor(private val ctx: Context) {
      * @param userSelector 用户名节点选择器（相对评论节点），为空则取 "匿名"
      * @param intervalMs 采集间隔，默认 1500ms
      */
+    /** 在 WebView 创建时就注入 JS 桥接对象（必须在 loadUrl 之前调用） */
     @SuppressLint("SetJavaScriptEnabled")
-    fun attachWebView(wv: WebView, selector: String, userSelector: String = "", intervalMs: Long = 1500) {
+    fun setupBridge(wv: WebView) {
         webView = wv
         wv.settings.javaScriptEnabled = true
         wv.settings.domStorageEnabled = true
@@ -134,10 +135,16 @@ class LiveCommentClient private constructor(private val ctx: Context) {
                 if (text.isNotBlank()) handler.post { this@LiveCommentClient.onComment(user, text) }
             }
         }, "TuptupCollector")
+    }
 
+    /** 页面加载完成后注入采集脚本 */
+    fun attachWebView(wv: WebView, selector: String, userSelector: String = "", intervalMs: Long = 1500) {
+        webView = wv
         _status.value = "WebView采集已挂载"
         val js = buildCollectScript(selector, userSelector, intervalMs)
-        wv.evaluateJavascript(js, null)
+        wv.evaluateJavascript(js) { result ->
+            if (result == null || result == "null") _status.value = "采集脚本注入失败"
+        }
     }
 
     /** 注入到直播间页面的采集脚本：定时扫描评论 DOM，去重后回调 */
