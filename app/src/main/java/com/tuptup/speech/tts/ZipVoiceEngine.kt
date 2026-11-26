@@ -56,7 +56,17 @@ class ZipVoiceEngine(private val ctx: Context) {
         }
     }
 
-    private val dir get() = File(ctx.filesDir, MODEL_DIR).apply { if (!exists()) mkdirs() }
+    /**
+     * 模型目录：优先用外部私有目录（可 adb push 预置模型，也方便用户自行放文件），
+     * 回退内部 filesDir。外部目录 Android/data/<pkg>/files 无需 root 即可读写。
+     */
+    private val dir: File
+        get() {
+            val ext = try { ctx.getExternalFilesDir(null) } catch (_: Exception) { null }
+            val target = if (ext != null) File(ext, MODEL_DIR) else File(ctx.filesDir, MODEL_DIR)
+            if (!target.exists()) target.mkdirs()
+            return target
+        }
     private var tts: OfflineTts? = null
 
     val modelDir: File get() = dir
