@@ -29,8 +29,10 @@ class ZipVoiceEngine(private val ctx: Context) {
         // hf-mirror 国内可达；vocoder/lexicon 走同一镜像的镜像仓库（可在真机 push 覆盖）
         // 下载源铁律（用户定）：① HF 加速镜像 → ② GitHub 源(azure) → ③ R2 兜底
         const val HF_BASE = "https://hf-mirror.com/k2-fsa/ZipVoice/resolve/main/zipvoice_distill"
-        const val GH_BASE = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models"
-        // R2 兜底桶：留空表示未配置；配置后拼文件名。格式：https://<bucket>.r2.dev/zipvoice/
+        // vocoder 官方源（GitHub release 国内可能不通，手机端建议预置或用 R2 镜像）
+        const val GH_BASE_VOCODER = "https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models"
+        // R2 兜底桶：配置后拼文件名。格式：https://<bucket>.r2.dev/zipvoice/
+        // 用户可把自己服务器上的模型镜像填这里，作为三级兜底最后一环。
         const val R2_BASE = ""
 
         /** 生成某文件的三级候选 URL（HF → GitHub/azure → R2） */
@@ -39,18 +41,16 @@ class ZipVoiceEngine(private val ctx: Context) {
                 "encoder.int8.onnx" -> "$HF_BASE/text_encoder_int8.onnx"
                 "decoder.int8.onnx" -> "$HF_BASE/fm_decoder_int8.onnx"
                 "tokens.txt" -> "$HF_BASE/tokens.txt"
-                "vocos_24khz.onnx" -> "https://hf-mirror.com/wetdog/vocos-mel-24khz-onnx/resolve/main/mel_spec_24khz.onnx"
+                "lexicon.txt" -> "$HF_BASE/lexicon.txt"
+                // 注意：不能用 wetdog/vocos-mel-24khz-onnx 的 mel_spec_24khz.onnx——
+                // 格式与 sherpa-onnx 的 ComputeMelSpectrogram 不兼容，合成时 native 空指针 SIGSEGV。
+                // 必须用官方 vocos_24khz.onnx（GitHub release vocoder-models）。
+                "vocos_24khz.onnx" -> "$GH_BASE_VOCODER/vocos_24khz.onnx"
                 else -> "$HF_BASE/$name"
             }
-            val gh = when (name) {
-                "encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt" ->
-                    "$GH_BASE/sherpa-onnx-zipvoice-distill-int8-zh-en-emilia.tar.bz2" // 整包，仅兜底提示
-                "vocos_24khz.onnx" ->
-                    "https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos_24khz.onnx"
-                else -> ""
-            }
             val list = mutableListOf(hf)
-            if (gh.isNotBlank() && name != "encoder.int8.onnx" && name != "decoder.int8.onnx" && name != "tokens.txt") list += gh
+            // vocoder 官方源国内通常不通；用户可把官方 vocos_24khz.onnx 镜像到自己的
+            // R2/服务器，填 R2_BASE 作为国内兜底，或直接 ADB push 到模型目录（推荐）。
             if (R2_BASE.isNotBlank()) list += R2_BASE + name
             return list
         }
@@ -81,7 +81,10 @@ class ZipVoiceEngine(private val ctx: Context) {
 
     /** 下载全部模型文件；onProgress(已完成项, 总数, 当前文件名) */
     suspend fun downloadAll(onProgress: (Int, Int, String) -> Unit): Boolean = withContext(Dispatchers.IO) {
-        val files = listOf("encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt", "vocos_24khz.onnx")
+        val files = listOf(
+            "encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt",
+            "vocos_24khz.onnx", "lexicon.txt"
+        )
         try {
             files.forEachIndexed { i, name ->
                 onProgress(i, files.size, name)
