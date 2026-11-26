@@ -410,7 +410,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             VoiceTag(gender, if (gender == "女声") Accent else Muted)
                             if (v.quality >= android.speech.tts.Voice.QUALITY_HIGH) VoiceTag("高清", Success)
-                            if (v.networkRequired) VoiceTag("在线", AccentDeep) else VoiceTag("离线可用", Muted)
+                            if (v.features.any { it.contains("network", true) }) VoiceTag("在线", AccentDeep) else VoiceTag("本机可用", Muted)
                         }
                     }
                     if (active) Text("使用中", color = Accent, fontSize = 11.sp)
