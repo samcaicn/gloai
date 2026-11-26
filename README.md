@@ -95,3 +95,30 @@ v1 版本依赖 PC 上的 Flask 后端（8020）+ TTS 服务（8091）。v2 已�
 - 文本 API 需要你自己的 Key；不填则用本地模板话术（上下文仍真实注入）。
 - 录制的"专属音色"是端侧音高/响度特征复现，不是神经网络声音克隆。若要真克隆，可后续接入 ZONOS3-Mini（浏览器 WebGPU，10 秒录音零样本克隆）。
 - 热点依赖公开接口，可能被目标站拦截，届时自动降级。
+
+## 八、Android 原生 APK 与直播间评论采集
+
+`app-android/` 是 Compose 原生工程，CI（GitHub `samcaicn/gloai` speech-apk 分支）构建签名 APK，
+本地反编译产物与源码推在工蜂 `git@git.code.tencent.com:AImarketing/aizhibo.git`。
+GitHub 只做 CI/升级，工蜂是源码主仓。
+
+底部导航：**首页 / 直播 / 评论 / 数据 / 设置**。
+
+### 评论采集能力（复刻自反编译分析）
+
+反编译 `com.vboke.app` 与 `huituixia.zblm` 得到的真实链路是
+**WebView DOM 注入采集**（非平台官方 API）：服务端下发关键词规则 → WebView 加载用户已登录的
+直播间页面 → `evalJS("pinglun()")` 抓评论 DOM → 关键词命中后 `reply_keywords_text()` 自动回复，
+实时通道走 `wss://<server>/wss`（khinit 握手 + 25s 心跳）。详见 `reverse/reports/ANALYSIS.md`。
+
+本地实现（`app-android/.../live/LiveCommentClient.kt` + `ui/CommentPage.kt`）提供通用能力，
+不内置任何平台私有协议或凭据：
+
+- 在「评论」tab 填入**你自己已登录**的直播间 URL 和评论节点 CSS 选择器（如
+  `[class*=comment], [class*=danmu]`），点「加载并采集」；
+- 脚本定时扫描评论 DOM，去重后回流到评论流；
+- 在「自动回复规则」添加 `关键词 → 回复`，命中后自动填入直播间输入框并发送（2 秒节流）；
+- 也可通过 `connectWebSocket(server, aid, mid, platform)` 接自己的实时评论推送服务。
+
+> 注意：采集依赖页面 DOM 结构，平台改版后需调整 CSS 选择器；请遵守目标平台服务条款，
+> 仅用于你自己账号/自有直播间的自动化，不要用于未授权抓取。

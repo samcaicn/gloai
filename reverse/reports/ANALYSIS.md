@@ -29,13 +29,43 @@
   - 热更接口 `/api/hot/manifest`、`/api/hot/index.html`
 - 当前两个热更源均返回 `no_artifact` / `502`，即截图那页的云端最新 HTML 暂时取不到
 
-**关键结论**：所谓「接通各直播间评论获取能力」在这版里是**纯前端模拟**，不是真实平台 API：
+**V播客 v1.3.0（com.vboke.app）的评论是假数据**：
 - `index.html` 里弹幕来自硬编码 `dmPool`（5 条：`用户_8821`/`采购老王`/`小刚`/`用户_3390`/`阿美`）
-- `toggleLive()` 启动 `setInterval(..., 1000)` 循环调用 `pushDM()` 生成假弹幕 + 假 AI 回复
-- 平台接入页无真实登录态注入、无抖音/快手开放平台接口调用
-- 页面底部小字自述：「开播能力与素材均按账户配置下发，平台差异以控制台内提示为准」
+- `toggleLive()` 启动 `setInterval(pushDM,1000)` 生成假弹幕 + 假 AI 回复
+- 平台接入页无真实登录态注入
 
-因此本地复刻版**不伪造**评论抓取能力：平台接入改为本机 SharedPreferences 持久化，数据中心展示真实运行状态。
+**真正的评论采集能力在老版 uni-app 包（huituixia.zblm / com.hiyuyi.yyirobot）里**，
+反编译 `app-service.js` + `pages/browser/browser.vue` 得到完整链路：
+
+```
+1) POST http://ss.iba5.com/?s=/ApiLiveData/getlive
+   参数: id, windowWidth, windowHeight, devicePixelRatio, baseurl, aid, platform, session_id
+   返回: keywords(关键词规则), alldatalist, data(话术脚本)
+2) WebView 加载用户已登录的直播间页面
+3) evalJS("pinglun();")       ← 注入脚本抓 DOM 评论（评论获取检测）
+   evalJS("start();")          ← 启动话术脚本
+   evalJS("reply_keywords_text(text)")  ← 关键词命中后自动回复（2s 节流）
+   evalJS("getgoods();")       ← 抓商品信息
+4) 实时通道: wss://<pre_url>/wss
+   握手: {type:"khinit", data:{aid, mid, platform}}
+   心跳: {type:"connect"} 每 25s
+   客服消息: {type:"tokefu"/"tokehu", data:{mid, msgtype, content}}
+5) 服务端 API: ApiLiveAdmin/replys (规则列表), replyssave (保存),
+   getliveaddress (推流地址), ctrl (控制台配置)
+```
+
+**结论**：原 App 的评论获取 = **WebView DOM 注入采集**，不是平台官方 API。
+它依赖用户自己在 WebView 里登录直播间，注入 JS 读取评论 DOM，再按关键词规则回复。
+
+**本地复刻**（`app-android/.../live/LiveCommentClient.kt` + `ui/CommentPage.kt`）：
+- 不内置任何平台私有协议/凭据，提供通用能力：
+  - `attachWebView(wv, selector, userSelector, interval)` 注入 DOM 采集脚本，
+    `JavascriptInterface` 回传 Kotlin，`comments` StateFlow 抛出评论流
+  - `ReplyRule(keyword, reply, exact)` 关键词规则 + 2s 节流（对齐原 App）
+  - `injectReplyScript(inputSelector, buttonSelector)` + `sendReplyToPage(text)` 自动回复
+  - `connectWebSocket(server, aid, mid, platform)` 复刻 khinit/25s 心跳协议
+- 「评论采集」页（底部 tab 第 3 项）可配置直播间 URL + CSS 选择器、添加规则、看实时评论流
+- 首页平台接入改为本机 SharedPreferences 持久化，数据中心展示真实运行状态（不伪造）
 
 ## 3. 复刻实现（已合入 app-android）
 
