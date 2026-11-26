@@ -270,6 +270,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var recording by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var filter by remember { mutableStateOf("all") }
+    var mode by remember { mutableStateOf(s.voiceMode) }
     val main = Handler(Looper.getMainLooper())
     fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
 
@@ -281,11 +282,11 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             Text("播讲音色", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(selected = s.voiceMode == "default", onClick = {
-                    s.voiceMode = "default"; toast("已切换默认音色")
+                FilterChip(selected = mode == "default", onClick = {
+                    mode = "default"; s.voiceMode = "default"; toast("已切换默认音色")
                 }, label = { Text("默认", fontSize = 12.sp) })
-                FilterChip(selected = s.voiceMode == "mine", onClick = {
-                    s.voiceMode = "mine"; toast("已切换我的声音")
+                FilterChip(selected = mode == "mine", onClick = {
+                    mode = "mine"; s.voiceMode = "mine"; toast("已切换我的声音")
                 }, label = { Text("我的声音", fontSize = 12.sp) })
             }
         }
@@ -382,24 +383,24 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             Spacer(Modifier.height(4.dp))
             if (refReady) {
                 Row(Modifier.fillMaxWidth().clickable {
-                    s.voiceMode = "mine"; toast("已切换：我的声音")
+                    mode = "mine"; s.voiceMode = "mine"; toast("已切换：我的声音")
                 }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (s.voiceMode == "mine") Accent else Muted)
+                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (mode == "mine") Accent else Muted)
                     Spacer(Modifier.width(10.dp))
-                    Text("我的声音", fontSize = 14.sp, color = if (s.voiceMode == "mine") Accent else TextMain)
+                    Text("我的声音", fontSize = 14.sp, color = if (mode == "mine") Accent else TextMain)
                     Spacer(Modifier.width(8.dp))
                     VoiceTag("克隆", Accent)
                     Spacer(Modifier.weight(1f))
-                    if (s.voiceMode == "mine") Text("使用中", color = Accent, fontSize = 11.sp)
+                    if (mode == "mine") Text("使用中", color = Accent, fontSize = 11.sp)
                 }
                 HorizontalDivider(color = Line)
             }
             val shown = voices.filter { filter == "all" || voiceGender(it) == filter }
             shown.forEach { v ->
                 val gender = voiceGender(v)
-                val active = s.voiceMode != "mine" && selected == v.name
+                val active = mode != "mine" && selected == v.name
                 Row(Modifier.fillMaxWidth().clickable {
-                    selected = v.name; s.selectedVoiceId = v.name; s.voiceMode = "default"
+                    selected = v.name; s.selectedVoiceId = v.name; mode = "default"; s.voiceMode = "default"
                     toast("已切换：${v.name}")
                 }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
@@ -418,7 +419,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }
             if (shown.isEmpty()) Hint(if (filter == "all") "暂无可选音色" else "该分类下暂无音色")
             OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (s.voiceMode == "mine" && refReady) "试听我的声音" else "试听")
+                Text(if (mode == "mine" && refReady) "试听我的声音" else "试听")
             }
         }
         Spacer(Modifier.height(30.dp))
