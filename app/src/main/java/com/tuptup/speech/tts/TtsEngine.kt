@@ -7,6 +7,7 @@ import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import com.tuptup.speech.data.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,6 +27,18 @@ import java.util.concurrent.TimeUnit
  * 两条路都必须回调 onDone，否则 UI 的“播放中”会卡住。
  */
 class TtsEngine(private val ctx: Context) {
+    private val settings = Settings(ctx.applicationContext)
+    val clone = VoiceCloneEngine(ctx.applicationContext)
+
+    private val _cloneState = MutableStateFlow(
+        if (Settings(ctx.applicationContext).cloneReady) "专属音色已就绪" else "未配置声音复刻"
+    )
+    val cloneState: StateFlow<String> = _cloneState.asStateFlow()
+
+    val isCloneReady: Boolean get() = settings.cloneReady
+
+    fun setCloneState(v: String) { _cloneState.value = v }
+
     companion object {
         private const val TAG = "TuptupTTS"
         private const val SYSTEM_ENGINE = "com.yuemeng.speechsuite" // 本机预装讯飞语萌
@@ -114,7 +127,40 @@ class TtsEngine(private val ctx: Context) {
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
+    /** 统一入口：配置好声音复刻就走克隆音色，否则系统 TTS / 在线兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
+        if (settings.cloneReady) {
+            speakCloned(text, voice, stylePitch, onDone)
+        } else {
+            speakLocal(text, voice, stylePitch, onDone)
+        }
+    }
+
+    /** Fish Audio 声音复刻播讲；失败自动降级到本机/在线，不让播讲卡死 */
+    private fun speakCloned(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?
+    ) {
+        releasePlayer()
+        _cloneState.value = "复刻合成中…"
+        _engine.value = "声音复刻合成中…"
+        clone.synthesize(
+            settings.fishApiKey, settings.fishModel, settings.fishVoiceId,
+            text, speed * stylePitch,
+            onOk = { f ->
+                _cloneState.value = "复刻音色播讲中"
+                _engine.value = "声音复刻（Fish Audio）· ${settings.fishModel}"
+                playFile(f, "声音复刻 · 播讲完成", onDone)
+            },
+            onErr = { msg ->
+                _cloneState.value = "复刻失败：$msg → 已降级系统音色"
+                Log.w(TAG, "clone tts failed: $msg")
+                speakLocal(text, voice, stylePitch, onDone)
+            }
+        )
+    }
+
+    private fun speakLocal(text: String, voice: android.speech.tts.Voice?, stylePitch: Float, onDone: (() -> Unit)?) {
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         val vol = am?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: -1
         val max = am?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: -1
@@ -164,7 +210,7 @@ class TtsEngine(private val ctx: Context) {
                         val f = File(ctx.cacheDir, "tts_online.mp3")
                         f.writeBytes(bytes)
                         Log.d(TAG, "online tts fetched bytes=${bytes.size}")
-                        withContext(Dispatchers.Main) { playFile(f, onDone) }
+                        withContext(Dispatchers.Main) { playFile(f, "在线合成（百度）", onDone) }
                         true
                     }
                 } catch (e: Exception) {
@@ -179,7 +225,7 @@ class TtsEngine(private val ctx: Context) {
         }
     }
 
-    private fun playFile(f: File, onDone: (() -> Unit)?) {
+    private fun playFile(f: File, label: String, onDone: (() -> Unit)?) {
         try {
             val mp = MediaPlayer()
             mp.setAudioAttributes(
@@ -191,7 +237,7 @@ class TtsEngine(private val ctx: Context) {
             mp.setDataSource(f.absolutePath)
             try { mp.playbackParams = mp.playbackParams.setSpeed(speed) } catch (_: Exception) {}
             mp.setOnCompletionListener { p ->
-                _engine.value = "在线合成（百度）· 播讲完成"
+                _engine.value = "$label · 播讲完成"
                 onDone?.invoke()
                 p.release()
                 if (mediaPlayer === p) mediaPlayer = null

@@ -61,4 +61,46 @@ class Settings(ctx: Context) {
     var jevEnabled: Boolean
         get() = sp.getBoolean("jevEnabled", true)
         set(v) = sp.edit().putBoolean("jevEnabled", v).apply()
+
+    // ---- 声音复刻（Fish Audio）----
+    var fishApiKey: String
+        get() = sp.getString("fishApiKey", "") ?: ""
+        set(v) = sp.edit().putString("fishApiKey", v).apply()
+
+    var fishVoiceId: String
+        get() = sp.getString("fishVoiceId", "") ?: ""
+        set(v) = sp.edit().putString("fishVoiceId", v).apply()
+
+    var fishModel: String
+        get() = sp.getString("fishModel", "s2.1-pro-free") ?: "s2.1-pro-free"
+        set(v) = sp.edit().putString("fishModel", v).apply()
+
+    var cloneTranscript: String
+        get() = sp.getString("cloneTranscript", "大家好，我是主播，欢迎来到直播间，今天给大家介绍我们的产品。")
+            ?: "大家好，我是主播，欢迎来到直播间，今天给大家介绍我们的产品。"
+        set(v) = sp.edit().putString("cloneTranscript", v).apply()
+
+    var cloneSamplePath: String
+        get() = sp.getString("cloneSamplePath", "") ?: ""
+        set(v) = sp.edit().putString("cloneSamplePath", v).apply()
+
+    val cloneReady: Boolean
+        get() = fishApiKey.isNotBlank() && fishVoiceId.isNotBlank()
+
+    // ---- 评论联动 ----
+    var commentSpeakEnabled: Boolean
+        get() = sp.getBoolean("commentSpeakEnabled", false)
+        set(v) = sp.edit().putBoolean("commentSpeakEnabled", v).apply()
+
+    var commentAutoReplyEnabled: Boolean
+        get() = sp.getBoolean("commentAutoReplyEnabled", true)
+        set(v) = sp.edit().putBoolean("commentAutoReplyEnabled", v).apply()
+
+    var commentSelector: String
+        get() = sp.getString("commentSelector", "[class*=comment], [class*=danmu], .chat-item") ?: "[class*=comment], [class*=danmu], .chat-item"
+        set(v) = sp.edit().putString("commentSelector", v).apply()
+
+    var liveUrl: String
+        get() = sp.getString("liveUrl", "") ?: ""
+        set(v) = sp.edit().putString("liveUrl", v).apply()
 }
