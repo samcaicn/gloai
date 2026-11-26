@@ -45,7 +45,7 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
         Text("数据中心", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 20.dp))
         Text("本机实时运行状态，数据仅保存在此设备。", color = Muted, fontSize = 11.sp,
-            modifier = Modifier.padding(horizontal = 20.dp, top = 4.dp))
+            modifier = Modifier.padding(horizontal = 20.dp).padding(top = 4.dp))
         Spacer(Modifier.height(16.dp))
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

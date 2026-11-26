@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -79,9 +80,7 @@ fun MainScreen(vm: MainViewModel) {
     }
 }
 
-private fun Modifier.borderTop(color: Color) = this.then(
-    androidx.compose.foundation.border(1.dp, color)
-)
+private fun Modifier.borderTop(color: Color) = this.border(1.dp, color)
 
 @Composable
 fun CardBox(content: @Composable ColumnScope.() -> Unit) {
@@ -385,7 +384,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 }
             }
             if (voices.isEmpty()) Hint("系统暂无中文音色，将使用在线合成兜底")
-            OutlinedButton(onClick = { vm.speak("大家好，这是当前播讲音色的试听。") }, modifier = Modifier.fillMaxWidth()) {
+            OutlinedButton(onClick = { vm.speakText("大家好，这是当前播讲音色的试听。") }, modifier = Modifier.fillMaxWidth()) {
                 Text("试听当前播讲")
             }
         }

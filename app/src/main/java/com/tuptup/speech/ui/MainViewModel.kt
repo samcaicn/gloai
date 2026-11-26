@@ -100,11 +100,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun stopSpeak() { tts.stop(); _ui.value = _ui.value.copy(playingIndex = -1) }
 
-    /** 直播间新评论播讲：走声音复刻优先，失败自动降级 */
-    fun speakComment(text: String) {
+    /** 任意文本播讲：走声音复刻优先，失败自动降级 */
+    fun speakText(text: String) {
         tts.speed = settings.ttsSpeed
         tts.speak(text, null, 1.0f)
     }
+
+    /** 直播间新评论播讲 */
+    fun speakComment(text: String) = speakText(text)
 
     fun settings(): Settings = settings
 

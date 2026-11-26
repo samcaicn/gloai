@@ -39,7 +39,7 @@ private val PRESETS = listOf(
 @Composable
 fun CommentPage(vm: MainViewModel, mod: Modifier) {
     val ctx = LocalContext.current
-    val settings = remember { Settings(ctx) }
+    val cfg = remember { Settings(ctx) }
     val client = remember { LiveCommentClient.get(ctx) }
     val comments by client.comments.collectAsState()
     val status by client.status.collectAsState()
@@ -48,13 +48,13 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
     val clone by vm.tts.cloneState.collectAsState()
     val engine by vm.tts.engineState.collectAsState()
 
-    var url by remember { mutableStateOf(settings.liveUrl) }
-    var selector by remember { mutableStateOf(settings.commentSelector) }
+    var url by remember { mutableStateOf(cfg.liveUrl) }
+    var selector by remember { mutableStateOf(cfg.commentSelector) }
     var keyword by remember { mutableStateOf("") }
     var reply by remember { mutableStateOf("") }
     var showWebView by remember { mutableStateOf(false) }
-    var autoReply by remember { mutableStateOf(settings.commentAutoReplyEnabled) }
-    var speakComments by remember { mutableStateOf(settings.commentSpeakEnabled) }
+    var autoReply by remember { mutableStateOf(cfg.commentAutoReplyEnabled) }
+    var speakComments by remember { mutableStateOf(cfg.commentSpeakEnabled) }
     var toast by remember { mutableStateOf<String?>(null) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var lastSpokenTs by remember { mutableLongStateOf(0L) }
@@ -63,7 +63,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
 
     LaunchedEffect(replyEvent) {
         replyEvent?.let {
-            if (settings.commentAutoReplyEnabled) {
+            if (cfg.commentAutoReplyEnabled) {
                 client.sendReplyToPage(it.text)
                 toast = "自动回复：${it.text.take(16)}"
             }
@@ -73,7 +73,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
     // 新评论 → 声音复刻播讲（失败自动降级系统 TTS）
     LaunchedEffect(comments) {
         val latest = comments.lastOrNull() ?: return@LaunchedEffect
-        if (settings.commentSpeakEnabled && latest.ts > lastSpokenTs) {
+        if (cfg.commentSpeakEnabled && latest.ts > lastSpokenTs) {
             lastSpokenTs = latest.ts
             vm.speakComment(latest.text)
         }
@@ -125,29 +125,29 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
 
         Spacer(Modifier.height(18.dp))
-        SectionTitle("接入配置", "CONFIG")
+        CommentSectionTitle("接入配置", "CONFIG")
         Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
-                OutlinedTextField(url, { url = it; settings.liveUrl = it },
+                OutlinedTextField(url, { url = it; cfg.liveUrl = it },
                     label = { Text("直播间 URL（自己已登录的页面）") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Spacer(Modifier.height(10.dp))
                 Text("评论节点选择器", color = Muted, fontSize = 11.sp)
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PRESETS.forEach { (name, value) ->
-                        FilterChip(selected = selector == value, onClick = { selector = value; settings.commentSelector = value },
+                        FilterChip(selected = selector == value, onClick = { selector = value; cfg.commentSelector = value },
                             label = { Text(name, fontSize = 11.sp) })
                     }
                 }
                 Spacer(Modifier.height(8.dp))
-                OutlinedTextField(selector, { selector = it; settings.commentSelector = it },
+                OutlinedTextField(selector, { selector = it; cfg.commentSelector = it },
                     modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = {
                         if (url.isBlank()) { toast = "请先填直播间 URL"; return@Button }
-                        settings.liveUrl = url; settings.commentSelector = selector
+                        cfg.liveUrl = url; cfg.commentSelector = selector
                         showWebView = true
                         toast = "已加载，正在注入采集脚本"
                     }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
@@ -171,9 +171,9 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
             key(url, selector) {
                 AndroidView(factory = { c ->
                     WebView(c).apply {
-                        settings.javaScriptEnabled = true
-                        settings.domStorageEnabled = true
-                        settings.userAgentString = settings.userAgentString + " TuptupComment/1.0"
+                        this.settings.javaScriptEnabled = true
+                        this.settings.domStorageEnabled = true
+                        this.settings.userAgentString = this.settings.userAgentString + " TuptupComment/1.0"
                         webViewRef = this
                         // 必须在 loadUrl 之前注册 JS 桥
                         client.setupBridge(this)
@@ -193,7 +193,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
 
         Spacer(Modifier.height(18.dp))
-        SectionTitle("评论联动", "VOICE + REPLY")
+        CommentSectionTitle("评论联动", "VOICE + REPLY")
         Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
@@ -202,7 +202,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                         Text("新评论用复刻音色播讲", color = TextMain, fontSize = 13.sp)
                         Text("失败自动降级系统音色", color = Muted, fontSize = 10.sp)
                     }
-                    Switch(speakComments, { speakComments = it; settings.commentSpeakEnabled = it })
+                    Switch(speakComments, { speakComments = it; cfg.commentSpeakEnabled = it })
                 }
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -210,7 +210,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                         Text("关键词自动回复", color = TextMain, fontSize = 13.sp)
                         Text("命中后写入直播间输入框并发送", color = Muted, fontSize = 10.sp)
                     }
-                    Switch(autoReply, { autoReply = it; settings.commentAutoReplyEnabled = it })
+                    Switch(autoReply, { autoReply = it; cfg.commentAutoReplyEnabled = it })
                 }
                 Spacer(Modifier.height(10.dp))
                 HorizontalDivider(color = Line)
@@ -221,7 +221,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
 
         Spacer(Modifier.height(18.dp))
-        SectionTitle("自动回复规则", "${rules.size} RULES")
+        CommentSectionTitle("自动回复规则", "${rules.size} RULES")
         Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
@@ -253,7 +253,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
 
         Spacer(Modifier.height(18.dp))
-        SectionTitle("实时评论", "${comments.size} 条")
+        CommentSectionTitle("实时评论", "${comments.size} 条")
         if (comments.isEmpty()) {
             Text("暂无评论，加载直播间或点击回流自检", color = Muted, fontSize = 11.sp,
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 10.dp))
@@ -280,5 +280,14 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                 Text(toast!!, color = Color.White, fontSize = 13.sp, modifier = Modifier.padding(10.dp, 18.dp))
             }
         }
+    }
+}
+
+@Composable
+private fun CommentSectionTitle(title: String, en: String) {
+    Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.width(8.dp))
+        Text(en, color = Muted, fontSize = 9.sp)
     }
 }

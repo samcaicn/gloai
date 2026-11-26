@@ -77,7 +77,7 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
         ) { onTab(4) }
 
         Spacer(Modifier.height(22.dp))
-        SectionTitle("工作流", "WORKFLOW")
+        HomeSectionTitle("工作流", "WORKFLOW")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StepCard("1", "打开直播间", "填入你已登录的页面", Modifier.weight(1f))
             StepCard("2", "采集评论", "DOM 注入 + 关键词回复", Modifier.weight(1f))
@@ -85,8 +85,8 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
         }
 
         Spacer(Modifier.height(22.dp))
-        SectionTitle("本机状态", "STATUS")
-        CardBox {
+        HomeSectionTitle("本机状态", "STATUS")
+        HomeCardBox {
             StatusLine("评论采集", liveStatus, liveStatus.contains("已"))
             StatusLine("评论条数", "${comments.size} 条", comments.isNotEmpty())
             StatusLine("播讲引擎", engine.take(28), engine != "未初始化")
@@ -94,7 +94,7 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
         }
 
         Spacer(Modifier.height(18.dp))
-        SectionTitle("快捷入口", "SHORTCUTS")
+        HomeSectionTitle("快捷入口", "SHORTCUTS")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Shortcut("话术生成", Icons.Default.AutoAwesome, Modifier.weight(1f)) { onTab(1) }
             Shortcut("数据中心", Icons.Default.InsertChart, Modifier.weight(1f)) { onTab(3) }
@@ -163,7 +163,7 @@ private fun Shortcut(label: String, icon: ImageVector, mod: Modifier, onClick: (
 }
 
 @Composable
-private fun SectionTitle(title: String, en: String) {
+private fun HomeSectionTitle(title: String, en: String) {
     Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.width(8.dp))
@@ -172,7 +172,7 @@ private fun SectionTitle(title: String, en: String) {
 }
 
 @Composable
-private fun CardBox(content: @Composable ColumnScope.() -> Unit) {
+private fun HomeCardBox(content: @Composable ColumnScope.() -> Unit) {
     Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
         tonalElevation = 1.dp) {
         Column(Modifier.padding(16.dp), content = content)
