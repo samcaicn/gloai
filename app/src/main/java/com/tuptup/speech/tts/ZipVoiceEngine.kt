@@ -242,7 +242,7 @@ class ZipVoiceEngine(private val ctx: Context) {
                 referenceAudio = samples,
                 referenceSampleRate = cachedRefRate,
                 referenceText = referenceText,
-                numSteps = 4,
+                numSteps = 3,
                 extra = mapOf("min_char_in_sentence" to "10")
             )
             val t0 = System.currentTimeMillis()
