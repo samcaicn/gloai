@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
+import com.tuptup.speech.tts.ZipVoiceEngine
 import com.tuptup.speech.ui.theme.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -268,6 +269,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var progress by remember { mutableIntStateOf(0) }
     var recording by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
+    var filter by remember { mutableStateOf("all") }
     val main = Handler(Looper.getMainLooper())
     fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
 
@@ -366,24 +368,78 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }
         }
 
-        // 系统音色
+        // 音色列表（含克隆，按性别/标签筛选）
         CardBox {
-            Text("系统音色", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain)
-            voices.take(10).forEach { v ->
-                Row(Modifier.fillMaxWidth().clickable {
-                    selected = v.name; s.selectedVoiceId = v.name; toast("已选择：${v.name}")
-                }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (selected == v.name) Accent else Muted)
-                    Spacer(Modifier.width(10.dp))
-                    Text(v.name, fontSize = 14.sp, color = if (selected == v.name) Accent else TextMain)
+            Text("音色列表", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain)
+            Hint("点击即切换播讲音色")
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("全部" to "all", "女声" to "女声", "男声" to "男声", "其他" to "其他").forEach { (label, key) ->
+                    FilterChip(selected = filter == key, onClick = { filter = key },
+                        label = { Text(label, fontSize = 11.sp) })
                 }
             }
-            if (voices.isEmpty()) Hint("暂无可选音色")
+            Spacer(Modifier.height(4.dp))
+            if (refReady) {
+                Row(Modifier.fillMaxWidth().clickable {
+                    s.voiceMode = "mine"; toast("已切换：我的声音")
+                }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (s.voiceMode == "mine") Accent else Muted)
+                    Spacer(Modifier.width(10.dp))
+                    Text("我的声音", fontSize = 14.sp, color = if (s.voiceMode == "mine") Accent else TextMain)
+                    Spacer(Modifier.width(8.dp))
+                    VoiceTag("克隆", Accent)
+                    Spacer(Modifier.weight(1f))
+                    if (s.voiceMode == "mine") Text("使用中", color = Accent, fontSize = 11.sp)
+                }
+                HorizontalDivider(color = Line)
+            }
+            val shown = voices.filter { filter == "all" || voiceGender(it) == filter }
+            shown.forEach { v ->
+                val gender = voiceGender(v)
+                val active = s.voiceMode != "mine" && selected == v.name
+                Row(Modifier.fillMaxWidth().clickable {
+                    selected = v.name; s.selectedVoiceId = v.name; s.voiceMode = "default"
+                    toast("已切换：${v.name}")
+                }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(v.name, fontSize = 14.sp, color = if (active) Accent else TextMain)
+                        Spacer(Modifier.height(2.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            VoiceTag(gender, if (gender == "女声") Accent else Muted)
+                            if (v.quality >= android.speech.tts.Voice.QUALITY_HIGH) VoiceTag("高清", Success)
+                            if (v.networkRequired) VoiceTag("在线", AccentDeep) else VoiceTag("离线可用", Muted)
+                        }
+                    }
+                    if (active) Text("使用中", color = Accent, fontSize = 11.sp)
+                }
+            }
+            if (shown.isEmpty()) Hint(if (filter == "all") "暂无可选音色" else "该分类下暂无音色")
             OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
-                Text("试听")
+                Text(if (s.voiceMode == "mine" && refReady) "试听我的声音" else "试听")
             }
         }
         Spacer(Modifier.height(30.dp))
+    }
+}
+
+/** 按音色名与特征推断性别标签 */
+private fun voiceGender(v: android.speech.tts.Voice): String {
+    val feats = try { v.features.joinToString(" ") } catch (_: Exception) { "" }
+    val s = (v.name + " " + feats).lowercase()
+    return when {
+        "female" in s || "女" in s -> "女声"
+        Regex("\\bmale\\b").containsMatchIn(s) || "男" in s -> "男声"
+        else -> "其他"
+    }
+}
+
+@Composable
+private fun VoiceTag(text: String, color: androidx.compose.ui.graphics.Color) {
+    Surface(color = color.copy(alpha = 0.1f), shape = RoundedCornerShape(4.dp)) {
+        Text(text, color = color, fontSize = 9.sp, modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp))
     }
 }
 

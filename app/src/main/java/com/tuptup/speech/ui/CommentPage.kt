@@ -231,19 +231,6 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                     }
                     Switch(autoReply, { autoReply = it; cfg.commentAutoReplyEnabled = it })
                 }
-                Spacer(Modifier.height(10.dp))
-                HorizontalDivider(color = Line)
-                Spacer(Modifier.height(10.dp))
-                Text("播讲音色", color = Muted, fontSize = 11.sp)
-                Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = cfg.voiceMode != "mine", onClick = {
-                        cfg.voiceMode = "default"; toast = "已切换默认音色"
-                    }, label = { Text("默认", fontSize = 11.sp) })
-                    FilterChip(selected = cfg.voiceMode == "mine", onClick = {
-                        cfg.voiceMode = "mine"; toast = "已切换我的声音"
-                    }, label = { Text("我的声音", fontSize = 11.sp) })
-                }
             }
         }
 
