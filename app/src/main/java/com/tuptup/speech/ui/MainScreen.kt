@@ -48,7 +48,8 @@ fun MainScreen(vm: MainViewModel) {
         bottomBar = {
             NavigationBar(containerColor = Color(0xFF14151F), tonalElevation = 0.dp) {
                 val items = listOf("首页" to Icons.Default.Home, "直播" to Icons.Default.PlayArrow,
-                    "数据" to Icons.Default.BarChart, "设置" to Icons.Default.Settings)
+                    "评论" to Icons.Default.Comment, "数据" to Icons.Default.BarChart,
+                    "设置" to Icons.Default.Settings)
                 items.forEachIndexed { i, (label, icon) ->
                     NavigationBarItem(
                         selected = tab == i, onClick = { tab = i },
@@ -66,8 +67,9 @@ fun MainScreen(vm: MainViewModel) {
         when (tab) {
             0 -> HomePage(Modifier.padding(pad)) { i -> tab = i }
             1 -> ScriptPage(vm, ui, Modifier.padding(pad))
-            2 -> DataPage(Modifier.padding(pad), ui, settings, products) { i -> tab = i }
-            3 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad))
+            2 -> CommentPage(Modifier.padding(pad))
+            3 -> DataPage(Modifier.padding(pad), ui, settings, products) { i -> tab = i }
+            4 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad))
         }
     }
 }
