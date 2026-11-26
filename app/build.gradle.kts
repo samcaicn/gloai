@@ -66,6 +66,8 @@ android {
     buildFeatures { compose = true }
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        // sherpa-onnx AAR 与 onnxruntime-android 都带 libonnxruntime.so；保留一份即可
+        jniLibs { pickFirsts += listOf("**/libonnxruntime.so") }
     }
 }
 

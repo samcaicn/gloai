@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -26,9 +27,33 @@ class ZipVoiceEngine(private val ctx: Context) {
         private const val TAG = "ZipVoice"
         const val MODEL_DIR = "zipvoice"
         // hf-mirror 国内可达；vocoder/lexicon 走同一镜像的镜像仓库（可在真机 push 覆盖）
+        // 下载源铁律（用户定）：① HF 加速镜像 → ② GitHub 源(azure) → ③ R2 兜底
         const val HF_BASE = "https://hf-mirror.com/k2-fsa/ZipVoice/resolve/main/zipvoice_distill"
-        // vocoder：wetdog 转的 sherpa 兼容 ONNX（官方 vocos_24khz.onnx 国内无镜像，可 ADB push 覆盖）
-        const val VOCODER_URL = "https://hf-mirror.com/wetdog/vocos-mel-24khz-onnx/resolve/main/mel_spec_24khz.onnx"
+        const val GH_BASE = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models"
+        // R2 兜底桶：留空表示未配置；配置后拼文件名。格式：https://<bucket>.r2.dev/zipvoice/
+        const val R2_BASE = ""
+
+        /** 生成某文件的三级候选 URL（HF → GitHub/azure → R2） */
+        fun sources(name: String): List<String> {
+            val hf = when (name) {
+                "encoder.int8.onnx" -> "$HF_BASE/text_encoder_int8.onnx"
+                "decoder.int8.onnx" -> "$HF_BASE/fm_decoder_int8.onnx"
+                "tokens.txt" -> "$HF_BASE/tokens.txt"
+                "vocos_24khz.onnx" -> "https://hf-mirror.com/wetdog/vocos-mel-24khz-onnx/resolve/main/mel_spec_24khz.onnx"
+                else -> "$HF_BASE/$name"
+            }
+            val gh = when (name) {
+                "encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt" ->
+                    "$GH_BASE/sherpa-onnx-zipvoice-distill-int8-zh-en-emilia.tar.bz2" // 整包，仅兜底提示
+                "vocos_24khz.onnx" ->
+                    "https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos_24khz.onnx"
+                else -> ""
+            }
+            val list = mutableListOf(hf)
+            if (gh.isNotBlank() && name != "encoder.int8.onnx" && name != "decoder.int8.onnx" && name != "tokens.txt") list += gh
+            if (R2_BASE.isNotBlank()) list += R2_BASE + name
+            return list
+        }
     }
 
     private val dir get() = File(ctx.filesDir, MODEL_DIR).apply { if (!exists()) mkdirs() }
@@ -46,17 +71,27 @@ class ZipVoiceEngine(private val ctx: Context) {
 
     /** 下载全部模型文件；onProgress(已完成项, 总数, 当前文件名) */
     suspend fun downloadAll(onProgress: (Int, Int, String) -> Unit): Boolean = withContext(Dispatchers.IO) {
-        val files = listOf(
-            "encoder.int8.onnx" to "$HF_BASE/text_encoder_int8.onnx",
-            "decoder.int8.onnx" to "$HF_BASE/fm_decoder_int8.onnx",
-            "tokens.txt" to "$HF_BASE/tokens.txt",
-            "vocos_24khz.onnx" to VOCODER_URL
-        )
+        val files = listOf("encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt", "vocos_24khz.onnx")
         try {
-            files.forEachIndexed { i, (name, url) ->
+            files.forEachIndexed { i, name ->
                 onProgress(i, files.size, name)
                 val out = File(dir, name)
-                if (!out.exists() || out.length() < 1000) download(url, out)
+                if (out.exists() && out.length() > 1000) return@forEachIndexed
+                // 三级源逐个 try，全部失败才抛错
+                var lastErr: Exception? = null
+                var ok = false
+                for (url in sources(name)) {
+                    try {
+                        download(url, out)
+                        ok = true
+                        Log.d(TAG, "downloaded $name via $url")
+                        break
+                    } catch (e: Exception) {
+                        lastErr = e
+                        Log.w(TAG, "source failed $url: ${e.message}")
+                    }
+                }
+                if (!ok) throw lastErr ?: IOException("no source for $name")
             }
             onProgress(files.size, files.size, "完成")
             true
