@@ -221,11 +221,10 @@ class AnchorVoiceEngine(private val ctx: Context) {
                             voices = "$d/voices.bin",
                             tokens = "$d/tokens.txt",
                             lexicon = "$d/lexicon-zh.txt,$d/lexicon-us-en.txt,$d/lexicon-gb-en.txt"
-                        )
+                        ),
+                        numThreads = 2
                     ),
-                    ruleFsts = "$d/date-zh.fst,$d/number-zh.fst,$d/phone-zh.fst",
-                    numThreads = 2,
-                    debug = false
+                    ruleFsts = "$d/date-zh.fst,$d/number-zh.fst,$d/phone-zh.fst"
                 )
                 tts = OfflineTts(config = config)
                 Log.d(TAG, "anchor init OK")
@@ -291,7 +290,7 @@ private object WaveWriter {
         java.io.FileOutputStream(out).use { fos ->
             fos.write(header.array())
             val bb = java.nio.ByteBuffer.allocate(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
-            for (s in samples) bb.putShort((s * 32767f).toInt().coerceIn(-32768, 32767))
+            for (s in samples) bb.putShort((s * 32767f).toInt().coerceIn(-32768, 32767).toShort())
             fos.write(bb.array())
         }
     }
