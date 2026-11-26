@@ -1,0 +1,12 @@
+{
+  "appId": "top.tuptup.speech",
+  "appName": "话术助手",
+  "webDir": "web",
+  "server": {
+    "androidScheme": "http",
+    "allowNavigation": ["*"]
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
+}

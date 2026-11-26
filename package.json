@@ -1,0 +1,23 @@
+{
+  "name": "tuptup-mobile",
+  "version": "2.0.0",
+  "private": true,
+  "description": "tuptup 端侧话术助手：Jev 决策(手机GPU) + 文本API + 端侧TTS，纯前端无PC后端",
+  "scripts": {
+    "serve": "npx serve web -l 8020",
+    "sync": "npx cap sync",
+    "add:android": "npx cap add android",
+    "add:ios": "npx cap add ios",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/http": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>AI直播助手 · V播客</title>
+<style>
+  :root{
+    --bg:#08080f; --bg2:#0f1018; --card:#14151f; --card2:#1b1d29;
+    --line:#252836; --tx:#e9ecf2; --sub:#8c8a9a; --green:#07c160;
+    --lime:#c7ff3d; --red:#e65232; --blue:#5b8cff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+  html,body{height:100%;background:#000;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  #phone{width:100%;max-width:430px;height:100dvh;max-height:932px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .hidden{display:none !important}
+  .status{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;font-weight:600;color:#fff;position:relative;z-index:5}
+  .status .dot{display:inline-flex;align-items:center;gap:6px}
+  .status .dot i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 8px var(--green)}
+  .screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:78px;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+  .page{display:none;padding:0 16px}
+  .page.on{display:block}
+  .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 16px}
+  .hd .brand{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .hd .brand b{color:var(--green)}
+  .hd .tag{font-size:11px;color:var(--lime);border:1px solid #3d4a1f;background:#1b2010;padding:3px 8px;border-radius:20px}
+  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2b3040,#454b64);display:grid;place-items:center;font-size:14px;font-weight:700;color:#cfd6ff}
+  .hero{background:linear-gradient(135deg,#111520,#0c1d16);border:1px solid #1d3327;border-radius:18px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(7,193,96,.22),transparent 70%)}
+  .hero .ttl{font-size:12px;color:var(--sub);margin-bottom:6px}
+  .hero .big{font-size:30px;font-weight:800;line-height:1.1}
+  .hero .big small{font-size:12px;color:var(--sub);font-weight:500;margin-left:6px}
+  .hero .row{display:flex;gap:0;margin-top:18px;position:relative;z-index:2}
+  .hero .row div{flex:1;text-align:center;border-right:1px solid #223}
+  .hero .row div:last-child{border:0}
+  .hero .row b{display:block;font-size:17px;font-weight:700}
+  .hero .row span{font-size:10px;color:var(--sub)}
+  .sec-h{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}
+  .sec-h h3{font-size:15px;font-weight:700}
+  .sec-h span{font-size:11px;color:var(--sub)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 4px 10px;text-align:center;transition:.15s}
+  .q:active{transform:scale(.95)}
+  .q .ic{width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;font-weight:700}
+  .q p{font-size:11px;color:#c9ccd6}
+  .ic.g{background:rgba(7,193,96,.15);color:var(--green)}
+  .ic.l{background:rgba(199,255,61,.12);color:var(--lime)}
+  .ic.b{background:rgba(91,140,255,.15);color:var(--blue)}
+  .ic.r{background:rgba(230,82,50,.15);color:var(--red)}
+  .scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+  .scene .thumb{width:52px;height:52px;border-radius:10px;flex:0 0 52px;background:linear-gradient(135deg,#203048,#101826);display:grid;place-items:center;font-size:20px}
+  .scene .meta{flex:1;min-width:0}
+  .scene .meta b{font-size:13px;display:block;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scene .meta span{font-size:10px;color:var(--sub)}
+  .pill{font-size:10px;padding:2px 7px;border-radius:10px;margin-left:6px}
+  .pill.live{background:rgba(230,82,50,.18);color:#ff8a6b}
+  .pill.off{background:#222431;color:var(--sub)}
+  .btn{border:0;border-radius:9px;padding:8px 13px;font-size:11px;font-weight:700;cursor:pointer;color:#04140b;background:var(--green)}
+  .btn.ghost{background:#222431;color:#c9ccd6}
+  .live-top{background:linear-gradient(160deg,#101318,#0a0b10);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+  .stage{height:200px;position:relative;background:radial-gradient(ellipse at 50% 30%,#2a2140,#0c0d14 70%);display:grid;place-items:center;overflow:hidden}
+  .stage .avatar-dh{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#5b6cff,#c74dff);box-shadow:0 0 40px rgba(140,90,255,.5);display:grid;place-items:center;font-size:34px;animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .stage .lbl{position:absolute;bottom:12px;left:14px;font-size:11px;color:#cfd2e0;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:8px}
+  .stage .rec{position:absolute;top:12px;left:12px;font-size:10px;color:#fff;background:rgba(230,82,50,.9);padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:5px}
+  .stage .rec i{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .stage .goods-tag{position:absolute;right:12px;bottom:40px;width:64px;height:64px;border-radius:10px;background:#fff2;border:1px solid #fff4;display:grid;place-items:center;font-size:10px;color:#fff;text-align:center;padding:4px;backdrop-filter:blur(4px)}
+  .live-ctrl{display:flex;align-items:center;gap:8px;padding:12px}
+  .live-ctrl .state{flex:1;font-size:12px}
+  .live-ctrl .state b{font-size:14px;color:var(--green)}
+  .live-ctrl .state.off b{color:var(--sub)}
+  .btn.sm{padding:9px 12px;font-size:11px}
+  .btn.red{background:var(--red);color:#fff}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .panel h4{font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+  .panel h4 i{width:4px;height:13px;background:var(--green);border-radius:2px;display:inline-block}
+  .rowline{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:8px 0;border-top:1px solid #1e202b}
+  .rowline:first-of-type{border:0}
+  .rowline .k{color:var(--sub)}
+  .switch{width:38px;height:22px;border-radius:12px;background:#333646;position:relative;cursor:pointer;transition:.2s}
+  .switch:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+  .switch.on{background:var(--green)}
+  .switch.on:after{left:19px}
+  textarea{width:100%;min-height:64px;background:#0d0e15;border:1px solid var(--line);border-radius:10px;color:var(--tx);font-size:12px;padding:10px;resize:none;outline:none;font-family:inherit}
+  .dm{height:150px;overflow:hidden;background:#0a0b11;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+  .dm-item{font-size:11px;line-height:1.5;animation:slide .35s ease}
+  @keyframes slide{from{opacity:0;transform:translateX(-10px)}}
+  .dm-item .u{color:var(--blue)}
+  .dm-item .ai{color:var(--lime);background:rgba(199,255,61,.08);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:2px}
+  .me-hd{background:linear-gradient(135deg,#121826,#0c1d16);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .me-hd .avatar{width:54px;height:54px;font-size:18px}
+  .me-hd b{font-size:16px;display:block}
+  .me-hd span{font-size:11px;color:var(--sub)}
+  .quota{display:flex;gap:10px;margin-bottom:16px}
+  .quota div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .quota b{font-size:19px;display:block;color:var(--lime)}
+  .quota span{font-size:10px;color:var(--sub)}
+  .mlist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .mi{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid #1e202b;font-size:13px}
+  .mi:last-child{border:0}
+  .mi .ic{width:30px;height:30px;border-radius:9px;font-size:14px}
+  .mi .arrow{margin-left:auto;color:var(--sub);font-size:16px}
+  .tabbar{position:absolute;bottom:0;left:0;right:0;height:66px;background:rgba(13,12,24,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom);z-index:10;backdrop-filter:blur(10px)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--sub);font-size:10px;cursor:pointer}
+  .tab .ti{font-size:20px;line-height:1}
+  .tab.on{color:var(--green)}
+  .toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#2b2e3d;color:#fff;font-size:12px;padding:9px 16px;border-radius:20px;z-index:30;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+  .foot{text-align:center;color:#4d5060;font-size:10px;padding:16px 0 4px}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div class="status"><span>9:41</span><span class="dot"><i></i> AI直播助手</span><span>●●● ▰</span></div>
+  <div class="screen">
+    <div class="page on" id="p-home">
+      <div class="hd"><div><div class="brand">AI<b>直播</b>助手</div><div style="font-size:11px;color:var(--sub);margin-top:2px">无人直播 · 数字人中控</div></div>
+        <div style="display:flex;align-items:center;gap:8px"><span class="tag">V播客 v1.3.0</span><div class="avatar">播</div></div></div>
+      <div class="hero">
+        <div class="ttl">今日直播概览</div>
+        <div class="big" id="statDuration">06<small>小时 32 分</small></div>
+        <div class="row">
+          <div><b>3</b><span>直播场次</span></div><div><b>1,284</b><span>互动弹幕</span></div><div><b>¥ 8,640</b><span>成交金额</span></div>
+        </div>
+      </div>
+      <div class="sec-h"><h3>快捷入口</h3><span>常用功能</span></div>
+      <div class="grid">
+        <div class="q" onclick="go('live');toast('进入导播控制台')"><div class="ic g">▶</div><p>一键开播</p></div>
+        <div class="q" onclick="toast('数字人形象库')"><div class="ic b">人</div><p>数字人</p></div>
+        <div class="q" onclick="toast('智能体工作台')"><div class="ic l">AI</div><p>智能体</p></div>
+        <div class="q" onclick="toast('爆款复刻')"><div class="ic r">复</div><p>爆款复刻</p></div>
+        <div class="q" onclick="toast('漫剧工场')"><div class="ic b">剧</div><p>漫剧工场</p></div>
+        <div class="q" onclick="toast('商品库')"><div class="ic g">品</div><p>商品库</p></div>
+        <div class="q" onclick="toast('话术库')"><div class="ic l">话</div><p>话术库</p></div>
+        <div class="q" onclick="toast('更多功能')"><div class="ic r">···</div><p>更多</p></div>
+      </div>
+      <div class="sec-h"><h3>直播场景</h3><span id="sceneCount">3 个场景</span></div>
+      <div id="scenes"></div>
+    </div>
+    <div class="page" id="p-live">
+      <div class="hd"><div><div class="brand" style="font-size:18px">导播控制台</div><div style="font-size:11px;color:var(--sub);margin-top:2px">场景：家电好物专场</div></div><span class="tag" id="livePlat">抖音平台</span></div>
+      <div class="live-top">
+        <div class="stage">
+          <div class="rec" id="rec"><i></i> <span id="recTxt">待开播</span></div>
+          <div class="avatar-dh">主</div>
+          <div class="goods-tag">1号商品<br>讲解中</div>
+          <div class="lbl">数字人 · 主播「小播」</div>
+        </div>
+        <div class="live-ctrl">
+          <div class="state off" id="liveState"><b id="liveStateTxt">未开播</b><br><span id="liveTime" style="font-size:10px;color:var(--sub)">准备就绪</span></div>
+          <button class="btn ghost sm" onclick="toast('场景设置')">设置</button>
+          <button class="btn sm" id="startBtn" onclick="toggleLive()">一键开播</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h4><i></i>话术下发</h4>
+        <textarea id="script" placeholder="输入主播话术，数字人将按剧本口播…">欢迎来到直播间，今天这款破壁机限时特惠，原价599，现在只要299！</textarea>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" onclick="pushScript()">下发话术</button><button class="btn ghost sm" onclick="toast('已选择话术模板')">话术模板</button><button class="btn ghost sm" onclick="toast('语音合成播报')">🔊 播报</button></div>
+      </div>
+      <div class="panel">
+        <h4><i></i>场控与弹幕回复</h4>
+        <div class="rowline"><span class="k">AI 智能回复</span><div class="switch on" onclick="this.classList.toggle('on');toast('AI 智能回复开关')"></div></div>
+        <div class="rowline"><span class="k">自动点「讲解」</span><div class="switch on" onclick="this.classList.toggle('on');toast('自动讲解开关')"></div></div>
+        <div class="rowline"><span class="k">回复音色</span><span style="color:var(--lime)">助播 · 甜美女声</span></div>
+        <div class="dm" id="dm"><div style="font-size:10px;color:#5a5d6b;text-align:center">— 弹幕流（模拟）—</div></div>
+      </div>
+      <div class="panel">
+        <h4><i></i>单品讲解</h4>
+        <div class="rowline"><span class="k">当前讲解</span><span>第 1 件 · 破壁机</span></div>
+        <div class="rowline"><span class="k">讲解间隔</span><span>每 5 分钟切换</span></div>
+        <div class="rowline"><span class="k">随机语速</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+    </div>
+    <div class="page" id="p-me">
+      <div class="me-hd"><div class="avatar">播</div><div><b>V播客用户</b><span>ID: VB-88231 · 普通会员</span></div><span class="tag" style="margin-left:auto">v1.3.0</span></div>
+      <div class="quota"><div><b>2,400</b><span>剩余算力(分钟)</span></div><div><b>3</b><span>音色克隆</span></div><div><b>12</b><span>直播场次</span></div></div>
+      <div class="mlist">
+        <div class="mi"><div class="ic g">额</div>我的额度<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic b">音</div>音色复刻<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic l">卡</div>卡密充值<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic r">算</div>算力明细<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic b">号</div>平台账号<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic g">乐</div>音乐库<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic l">控</div>场控管理<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic r">图</div>贴图库<span class="arrow">›</span></div>
+        <div class="mi"><div class="ic b">备</div>数据备份<span class="arrow">›</span></div>
+      </div>
+      <div class="foot">AI直播助手 · V播客 · 反编译还原原型</div>
+    </div>
+  </div>
+  <div class="tabbar">
+    <div class="tab on" data-p="home" onclick="go('home')"><span class="ti">⌂</span>首页</div>
+    <div class="tab" data-p="live" onclick="go('live')"><span class="ti">▶</span>直播</div>
+    <div class="tab" data-p="me" onclick="go('me')"><span class="ti">◉</span>我的</div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+const scenes=[
+  {icon:'🛋',name:'家电好物专场',time:'今日 09:30 · 已结束',live:false},
+  {icon:'🍲',name:'食品生鲜日播',time:'每日 14:00 · 定时',live:false},
+  {icon:'👗',name:'服饰上新直播间',time:'直播中 · 01:12:36',live:true},
+];
+const sc=document.getElementById('scenes');
+sc.innerHTML=scenes.map(s=>`<div class="scene"><div class="thumb">${s.icon}</div><div class="meta"><b>${s.name}<span class="pill ${s.live?'live':'off'}">${s.live?'直播中':'待开播'}</span></b><span>${s.time}</span></div><button class="btn ${s.live?'ghost':''}" onclick="go('live');toast('${s.name}')">${s.live?'进入':'开播'}</button></div>`).join('');
+function go(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));
+  document.querySelector('.screen').scrollTop=0;
+}
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1600)}
+let living=false,sec=0,timer=null;
+function toggleLive(){
+  living=!living;const b=document.getElementById('startBtn'),s=document.getElementById('liveState'),r=document.getElementById('rec');
+  if(living){b.textContent='结束直播';b.classList.add('red');s.classList.remove('off');document.getElementById('liveStateTxt').textContent='直播中';r.style.display='flex';document.getElementById('recTxt').textContent='直播中';
+    timer=setInterval(()=>{sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s2=String(sec%60).padStart(2,'0');document.getElementById('liveTime').textContent='已持续 '+h+':'+m+':'+s2;pushDM()},1000);
+    toast('已开播 · 数字人开始口播');
+  }else{clearInterval(timer);b.textContent='一键开播';b.classList.remove('red');s.classList.add('off');document.getElementById('liveStateTxt').textContent='未开播';document.getElementById('liveTime').textContent='已结束';document.getElementById('recTxt').textContent='待开播';toast('直播已结束')}
+}
+const dmPool=[['用户_8821','这个多少钱呀？','主播：299 包邮哦～'],['采购老王','有质保吗','一年质保，放心购买'],['小刚','能开发票吗','支持电子发票'],['用户_3390','链接在哪','点击左下角小黄车'],['阿美','声音好听','感谢关注，点个灯牌']];let di=0;
+function pushDM(){const d=document.getElementById('dm'),p=dmPool[di++%dmPool.length],el=document.createElement('div');el.className='dm-item';el.innerHTML=`<span class="u">${p[0]}：</span>${p[1]}<br><span class="ai">AI：${p[2]}</span>`;d.appendChild(el);while(d.children.length>6)d.removeChild(d.firstChild);d.scrollTop=d.scrollHeight}
+function pushScript(){const v=document.getElementById('script').value.trim();toast(v?'话术已下发 · 数字人开始口播':'请先输入话术')}
+</script>
+</body>
+</html>
