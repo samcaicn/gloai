@@ -273,6 +273,25 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     Column(mod.fillMaxWidth().verticalScroll(rememberScrollState()).background(Bg)) {
         Spacer(Modifier.height(16.dp))
         CardBox {
+            Text("播讲音色切换", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
+            Hint(if (s.voiceMode == "clone") "当前：复刻音色（你的专属声音）" else "当前：默认音色（系统/在线）")
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FilterChip(selected = s.voiceMode != "clone", onClick = {
+                    s.voiceMode = "default"
+                    vm.tts.setCloneState(if (s.cloneReady) "专属音色已就绪（未选用）" else "未配置声音复刻")
+                    toast("已切换默认音色")
+                }, label = { Text("默认音色", fontSize = 12.sp) })
+                FilterChip(selected = s.voiceMode == "clone", enabled = s.cloneReady, onClick = {
+                    s.voiceMode = "clone"
+                    vm.tts.setCloneState("复刻音色播讲中（已选用）")
+                    toast("已切换复刻音色")
+                }, label = { Text("复刻音色", fontSize = 12.sp) })
+            }
+            if (!s.cloneReady) Hint("复刻音色需先填 Key 并生成专属音色")
+        }
+
+        CardBox {
             Text("声音复刻（Fish Audio）", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
             Hint("录 10~15 秒干净人声 → 生成专属音色 → 话术和评论都用你的声音播讲")
             Spacer(Modifier.height(10.dp))

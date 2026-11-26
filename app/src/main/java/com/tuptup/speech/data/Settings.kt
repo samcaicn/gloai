@@ -87,6 +87,14 @@ class Settings(ctx: Context) {
     val cloneReady: Boolean
         get() = fishApiKey.isNotBlank() && fishVoiceId.isNotBlank()
 
+    /** 音色模式：default=系统/在线默认音色，clone=复刻音色（需 cloneReady） */
+    var voiceMode: String
+        get() = sp.getString("voiceMode", "default") ?: "default"
+        set(v) = sp.edit().putString("voiceMode", v).apply()
+
+    val useCloneVoice: Boolean
+        get() = voiceMode == "clone" && cloneReady
+
     // ---- 评论联动 ----
     var commentSpeakEnabled: Boolean
         get() = sp.getBoolean("commentSpeakEnabled", false)

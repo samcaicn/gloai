@@ -127,9 +127,9 @@ class TtsEngine(private val ctx: Context) {
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
-    /** 统一入口：配置好声音复刻就走克隆音色，否则系统 TTS / 在线兜底 */
+    /** 统一入口：音色模式=复刻 且音色就绪时走克隆音色，否则默认音色（系统 TTS / 在线兜底） */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
-        if (settings.cloneReady) {
+        if (settings.useCloneVoice) {
             speakCloned(text, voice, stylePitch, onDone)
         } else {
             speakLocal(text, voice, stylePitch, onDone)

@@ -5,6 +5,7 @@ import android.webkit.WebView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,6 +31,16 @@ private val PRESETS = listOf(
     "通用" to "[class*=comment], [class*=danmu], .chat-item",
     "抖音" to "[class*=comment], [class*=chat], [class*=danmu]",
     "快手" to "[class*=comment], [class*=barrage], .comment-item"
+)
+
+/** 直播渠道：点选即打开 WebView，用户在页面内登录并进入直播间后自动采集 */
+private data class Channel(val name: String, val url: String, val selector: String)
+private val CHANNELS = listOf(
+    Channel("抖音直播", "https://live.douyin.com/", "[class*=chatroom] [class*=item], [class*=comment], [class*=danmu]"),
+    Channel("快手直播", "https://live.kuaishou.com/", "[class*=comment-item], [class*=comment], [class*=danmu]"),
+    Channel("B站直播", "https://live.bilibili.com/", ".chat-item, [class*=danmaku], [class*=comment]"),
+    Channel("视频号", "https://channels.weixin.qq.com/", "[class*=comment], [class*=danmu], .chat-item"),
+    Channel("淘宝直播", "https://taobaolive.taobao.com/", "[class*=comment], [class*=danmu], .chat-item")
 )
 
 /**
@@ -129,6 +140,19 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
+                Text("直播渠道（点选打开页面，登录后自动采集）", color = Muted, fontSize = 11.sp)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                    CHANNELS.forEach { ch ->
+                        FilterChip(selected = url.startsWith(ch.url), onClick = {
+                            url = ch.url; selector = ch.selector
+                            cfg.liveUrl = url; cfg.commentSelector = selector
+                            showWebView = true
+                            toast = "已打开${ch.name}，请在页面内登录并进入直播间"
+                        }, label = { Text(ch.name, fontSize = 11.sp) })
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
                 OutlinedTextField(url, { url = it; cfg.liveUrl = it },
                     label = { Text("直播间 URL（自己已登录的页面）") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Spacer(Modifier.height(10.dp))
@@ -215,6 +239,21 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                 Spacer(Modifier.height(10.dp))
                 HorizontalDivider(color = Line)
                 Spacer(Modifier.height(10.dp))
+                Text("播讲音色", color = Muted, fontSize = 11.sp)
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = cfg.voiceMode != "clone", onClick = {
+                        cfg.voiceMode = "default"
+                        vm.tts.setCloneState(if (cfg.cloneReady) "专属音色已就绪（未选用）" else "未配置声音复刻")
+                        toast = "已切换默认音色"
+                    }, label = { Text("默认音色", fontSize = 11.sp) })
+                    FilterChip(selected = cfg.voiceMode == "clone", enabled = cfg.cloneReady, onClick = {
+                        cfg.voiceMode = "clone"
+                        vm.tts.setCloneState("复刻音色播讲中（已选用）")
+                        toast = "已切换复刻音色"
+                    }, label = { Text("复刻音色", fontSize = 11.sp) })
+                }
+                Spacer(Modifier.height(8.dp))
                 Text("播讲引擎：$engine", color = Muted, fontSize = 11.sp)
                 Text("声音复刻：$clone", color = Muted, fontSize = 11.sp)
             }
