@@ -94,7 +94,7 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
         Spacer(Modifier.height(18.dp))
         HomeSectionTitle("快捷入口", "SHORTCUTS")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Shortcut("话术生成", Icons.Default.AutoAwesome, Modifier.weight(1f)) { onTab(1) }
+            Shortcut("直播讲解", Icons.Default.AutoAwesome, Modifier.weight(1f)) { onTab(1) }
             Shortcut("数据中心", Icons.Default.InsertChart, Modifier.weight(1f)) { onTab(3) }
             Shortcut("设置", Icons.Default.Settings, Modifier.weight(1f)) { onTab(4) }
         }

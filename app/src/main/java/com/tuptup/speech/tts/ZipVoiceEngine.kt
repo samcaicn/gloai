@@ -168,6 +168,14 @@ class ZipVoiceEngine(private val ctx: Context) {
         }
     }
 
+    /** 释放底层模型（切到主播音色包时腾内存） */
+    fun releaseTts() {
+        synchronized(initLock) {
+            tts?.let { try { it.release() } catch (_: Exception) {} }
+            tts = null
+        }
+    }
+
     /** 后台预热模型：App 空闲时调用，首次合成不再等模型加载 */
     fun warmUp() {
         if (tts != null || !isDownloaded) return
@@ -198,7 +206,8 @@ class ZipVoiceEngine(private val ctx: Context) {
                     isZipvoice = true,
                     zipvoiceEncoder = "encoder.int8.onnx",
                     zipvoiceDecoder = "decoder.int8.onnx",
-                    zipvoiceVocoder = File(dir, "vocos_24khz.onnx").absolutePath
+                    zipvoiceVocoder = File(dir, "vocos_24khz.onnx").absolutePath,
+                    numThreads = 4
                 )
                 tts = OfflineTts(config = config)
                 Log.d(TAG, "ZipVoice init OK")
@@ -236,11 +245,12 @@ class ZipVoiceEngine(private val ctx: Context) {
                 numSteps = 4,
                 extra = mapOf("min_char_in_sentence" to "10")
             )
+            val t0 = System.currentTimeMillis()
             val audio = tts!!.generateWithConfig(text = text, config = cfg)
             if (audio.samples.isEmpty()) return@withContext "合成结果为空"
             // FloatArray -> 16bit PCM WAV
             writeWav(audio.samples, audio.sampleRate, outFile)
-            Log.d(TAG, "synthesized ${text.length} chars -> ${outFile.length()} bytes")
+            Log.d(TAG, "synthesized ${text.length} chars ${audio.samples.size / audio.sampleRate}s in ${System.currentTimeMillis() - t0}ms")
             null
         } catch (e: Exception) {
             Log.w(TAG, "synthesize failed: ${e.message}")

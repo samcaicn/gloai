@@ -9,6 +9,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -26,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
+import com.tuptup.speech.tts.AnchorVoiceEngine
 import com.tuptup.speech.tts.ZipVoiceEngine
 import com.tuptup.speech.ui.theme.*
 import kotlinx.coroutines.Dispatchers
@@ -97,31 +100,39 @@ fun Hint(text: String) { Text(text, color = Muted, fontSize = 12.sp) }
 
 @Composable
 fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
-    var scene by remember { mutableStateOf("日常迎客") }
-    var count by remember { mutableIntStateOf(4) }
+    val s = vm.settings()
+    var style by remember { mutableStateOf(s.speakStyle) }
+    var autoSpeak by remember { mutableStateOf(s.commentSpeakEnabled) }
     Column(mod.fillMaxWidth().verticalScroll(rememberScrollState()).background(Bg)) {
         Spacer(Modifier.height(18.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("话术生成", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text("根据场景和实时信息生成话术", color = Muted, fontSize = 11.sp)
+                Text("直播讲解", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text("有评论先回复，没评论自动讲解", color = Muted, fontSize = 11.sp)
             }
             StatusDot(ui)
         }
         Spacer(Modifier.height(14.dp))
         CardBox {
-            Text("生成今日话术", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
-            Hint("填好场景，一键生成今天要播的话术")
+            Text("播讲设置", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
             Spacer(Modifier.height(10.dp))
-            OutlinedTextField(scene, { scene = it }, label = { Text("场景") },
-                modifier = Modifier.fillMaxWidth(), singleLine = true)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("热情", "专业", "亲切", "幽默").forEach { st ->
+                    FilterChip(selected = style == st, onClick = {
+                        style = st; s.speakStyle = st
+                    }, label = { Text(st, fontSize = 12.sp) })
+                }
+            }
             Spacer(Modifier.height(8.dp))
-            Text("话术条数：$count", color = Muted, fontSize = 13.sp)
-            Slider(count.toFloat(), { count = it.toInt() }, valueRange = 3f..6f, steps = 2)
-            Button(onClick = { vm.generate(scene, count) }, enabled = !ui.generating,
-                modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                if (ui.generating) CircularProgressIndicator(Modifier.size(18.dp), color = Color.White)
-                else Text("生成话术", color = Color.White, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("自动播讲", color = TextMain, fontSize = 13.sp)
+                    Text("评论回复 + 自动讲解，讲完一条再切下一条", color = Muted, fontSize = 10.sp)
+                }
+                Switch(autoSpeak, {
+                    autoSpeak = it; s.commentSpeakEnabled = it
+                    if (it) vm.resumePlayback() else vm.stopSpeak()
+                })
             }
         }
         ui.context?.let { c ->
@@ -140,7 +151,7 @@ fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
         }
         if (ui.lines.isNotEmpty()) {
             CardBox {
-                Text("话术列表", fontWeight = FontWeight.Bold, color = TextMain)
+                Text("最近讲解", fontWeight = FontWeight.Bold, color = TextMain)
                 ui.lines.forEachIndexed { i, line ->
                     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text("${i + 1}", color = Accent, fontWeight = FontWeight.Bold, modifier = Modifier.width(24.dp))
@@ -151,11 +162,7 @@ fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
                         }
                     }
                 }
-                Button(onClick = { ui.lines.indices.forEach { vm.speak(it) } },
-                    modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                    Text("连续播讲", color = Color.White)
-                }
-                TextButton(onClick = { vm.stopSpeak() }, modifier = Modifier.fillMaxWidth()) { Text("停止") }
+                TextButton(onClick = { vm.stopSpeak() }, modifier = Modifier.fillMaxWidth()) { Text("停止播讲") }
             }
         }
         if (ui.note.isNotBlank()) CardBox { Hint(ui.note) }
@@ -259,9 +266,8 @@ fun ProductPage(vm: MainViewModel, list: List<Product>, mod: Modifier) {
 fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     val ctx = LocalContext.current
     val local = vm.tts.local
+    val anchor = vm.tts.anchor
     val scope = rememberCoroutineScope()
-    val voices by vm.tts.voicesState.collectAsState()
-    var selected by remember { mutableStateOf(s.selectedVoiceId) }
     var refText by remember { mutableStateOf(s.localRefText) }
     var modelReady by remember { mutableStateOf(local.isDownloaded) }
     var refReady by remember { mutableStateOf(local.hasReference()) }
@@ -271,6 +277,10 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var busy by remember { mutableStateOf(false) }
     var filter by remember { mutableStateOf("all") }
     var mode by remember { mutableStateOf(s.voiceMode) }
+    var packReady by remember { mutableStateOf(anchor.isDownloaded) }
+    var packBusy by remember { mutableStateOf(false) }
+    var packProgress by remember { mutableIntStateOf(0) }
+    var anchorSid by remember { mutableIntStateOf(s.anchorVoiceSid) }
     val main = Handler(Looper.getMainLooper())
     fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
 
@@ -369,13 +379,13 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }
         }
 
-        // 音色列表（含克隆，按性别/标签筛选）
+        // 主播音色（含克隆，按性别筛选；点击即切换）
         CardBox {
             Text("音色列表", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain)
             Hint("点击即切换播讲音色")
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("全部" to "all", "女声" to "女声", "男声" to "男声", "其他" to "其他").forEach { (label, key) ->
+                listOf("全部" to "all", "女声" to "女声", "男声" to "男声").forEach { (label, key) ->
                     FilterChip(selected = filter == key, onClick = { filter = key },
                         label = { Text(label, fontSize = 11.sp) })
                 }
@@ -395,45 +405,61 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 }
                 HorizontalDivider(color = Line)
             }
-            val shown = voices.filter { filter == "all" || voiceGender(it) == filter }
-            shown.forEach { v ->
-                val gender = voiceGender(v)
-                val active = mode != "mine" && selected == v.name
-                Row(Modifier.fillMaxWidth().clickable {
-                    selected = v.name; s.selectedVoiceId = v.name; mode = "default"; s.voiceMode = "default"
-                    toast("已切换：${v.name}")
-                }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
-                    Spacer(Modifier.width(10.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(v.name, fontSize = 14.sp, color = if (active) Accent else TextMain)
-                        Spacer(Modifier.height(2.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            VoiceTag(gender, if (gender == "女声") Accent else Muted)
-                            if (v.quality >= android.speech.tts.Voice.QUALITY_HIGH) VoiceTag("高清", Success)
-                            if (v.features.any { it.contains("network", true) }) VoiceTag("在线", AccentDeep) else VoiceTag("本机可用", Muted)
+            if (!packReady) {
+                // 主播音色包一键下载（约180MB，一次下载离线可用）
+                Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("专业主播音色包", fontSize = 14.sp, color = TextMain)
+                            Hint("男女多款可选，下载后离线可用")
+                        }
+                        Button(onClick = {
+                            if (packBusy) return@Button
+                            packBusy = true; packProgress = 0
+                            scope.launch {
+                                val ok = anchor.downloadAll { done, total, _ -> packProgress = done * 100 / total }
+                                withContext(Dispatchers.Main) {
+                                    packBusy = false; packReady = ok
+                                    toast(if (ok) "音色包准备好了" else "下载失败，请检查网络后重试")
+                                    if (ok) vm.resumePlayback()
+                                }
+                            }
+                        }, enabled = !packBusy, colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                            Text(if (packBusy) "$packProgress%" else "下载", color = Color.White, fontSize = 12.sp)
                         }
                     }
-                    if (active) Text("使用中", color = Accent, fontSize = 11.sp)
+                    if (packBusy) LinearProgressIndicator(packProgress / 100f, Modifier.fillMaxWidth())
                 }
-            }
-            if (shown.isEmpty()) Hint(if (filter == "all") "暂无可选音色" else "该分类下暂无音色")
-            OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (mode == "mine" && refReady) "试听我的声音" else "试听")
+            } else {
+                val shown = AnchorVoiceEngine.VOICES.filter { filter == "all" || it.gender == filter }
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
+                    items(shown) { v ->
+                        val active = mode != "mine" && anchorSid == v.sid
+                        Row(Modifier.fillMaxWidth().clickable {
+                            anchorSid = v.sid; s.anchorVoiceSid = v.sid
+                            mode = "default"; s.voiceMode = "default"
+                            toast("已切换：${v.name}")
+                        }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(v.name, fontSize = 14.sp, color = if (active) Accent else TextMain)
+                                Spacer(Modifier.height(2.dp))
+                                VoiceTag(v.gender, if (v.gender == "女声") Accent else Muted)
+                            }
+                            if (active) Text("使用中", color = Accent, fontSize = 11.sp)
+                        }
+                    }
+                }
+                if (mode == "mine" && refReady) {
+                    Hint("当前使用我的声音，点上面列表切回主播音色")
+                }
+                OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (mode == "mine" && refReady) "试听我的声音" else "试听")
+                }
             }
         }
         Spacer(Modifier.height(30.dp))
-    }
-}
-
-/** 按音色名与特征推断性别标签 */
-private fun voiceGender(v: android.speech.tts.Voice): String {
-    val feats = try { v.features.joinToString(" ") } catch (_: Exception) { "" }
-    val s = (v.name + " " + feats).lowercase()
-    return when {
-        "female" in s || "女" in s -> "女声"
-        Regex("\\bmale\\b").containsMatchIn(s) || "男" in s -> "男声"
-        else -> "其他"
     }
 }
 

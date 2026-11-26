@@ -75,9 +75,19 @@ class Settings(ctx: Context) {
     val useLocalVoice: Boolean
         get() = voiceMode == "mine"
 
+    /** 主播音色包当前选中的音色 ID */
+    var anchorVoiceSid: Int
+        get() = sp.getInt("anchorVoiceSid", 3)
+        set(v) = sp.edit().putInt("anchorVoiceSid", v).apply()
+
+    /** 播讲风格：热情/专业/亲切/幽默 */
+    var speakStyle: String
+        get() = sp.getString("speakStyle", "热情") ?: "热情"
+        set(v) = sp.edit().putString("speakStyle", v).apply()
+
     // ---- 评论联动 ----
     var commentSpeakEnabled: Boolean
-        get() = sp.getBoolean("commentSpeakEnabled", false)
+        get() = sp.getBoolean("commentSpeakEnabled", true)
         set(v) = sp.edit().putBoolean("commentSpeakEnabled", v).apply()
 
     var commentAutoReplyEnabled: Boolean

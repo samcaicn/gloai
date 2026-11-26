@@ -45,6 +45,8 @@ class LiveCommentClient private constructor(private val ctx: Context) {
     private val handler = Handler(Looper.getMainLooper())
     private var webView: WebView? = null
     private var connected = false
+    /** 是否已接入直播间（决定是否自动讲解） */
+    val isLive: Boolean get() = connected || webView != null
     private var lastReplyAt = 0L
     private var replyIntervalMs = 2000L
 
@@ -219,6 +221,11 @@ class LiveCommentClient private constructor(private val ctx: Context) {
     }
 
     fun clearComments() { _comments.value = emptyList() }
+
+    /** 关键词规则匹配：命中返回回复文案，未命中返回 null */
+    fun matchReply(text: String): String? = _rules.value.firstOrNull {
+        if (it.exact) text == it.keyword else text.contains(it.keyword, ignoreCase = true)
+    }?.reply
 
     fun disconnect() {
         ws?.close(1000, "bye")

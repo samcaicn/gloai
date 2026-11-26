@@ -29,6 +29,7 @@ import java.util.concurrent.TimeUnit
 class TtsEngine(private val ctx: Context) {
     private val settings = Settings(ctx.applicationContext)
     val local = ZipVoiceEngine(ctx.applicationContext)
+    val anchor = AnchorVoiceEngine(ctx.applicationContext)
 
     companion object {
         private const val TAG = "TuptupTTS"
@@ -117,9 +118,10 @@ class TtsEngine(private val ctx: Context) {
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
-    /** 统一入口：选了「我的声音」就走本机复刻，否则默认音色 */
+    /** 统一入口：我的声音 → 主播音色包 → 系统离线/在线兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
         if (settings.useLocalVoice) speakZipVoice(text, voice, stylePitch, onDone)
+        else if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
         else speakLocal(text, voice, stylePitch, onDone)
     }
 
@@ -133,12 +135,37 @@ class TtsEngine(private val ctx: Context) {
         scope.launch {
             val err = local.synthesize(text, settings.localRefText, File(ctx.cacheDir, "tts_local.wav"))
             if (err == null) {
+                anchor.releaseTts() // 克隆与主播包互斥加载，省内存
                 _engine.value = "我的声音 · 播讲中"
                 withContext(Dispatchers.Main) {
                     playFile(File(ctx.cacheDir, "tts_local.wav"), "我的声音", onDone)
                 }
             } else {
                 Log.w(TAG, "local voice failed: $err -> fallback")
+                _engine.value = "播讲中"
+                withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
+            }
+        }
+    }
+
+    /** 主播音色包播讲；失败自动降级系统音色 */
+    private fun speakAnchor(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?
+    ) {
+        releasePlayer()
+        _engine.value = "正在准备…"
+        scope.launch {
+            val err = anchor.synthesize(text, settings.anchorVoiceSid, File(ctx.cacheDir, "tts_anchor.wav"),
+                speed = speed * stylePitch)
+            if (err == null) {
+                local.releaseTts() // 互斥加载
+                _engine.value = "播讲中"
+                withContext(Dispatchers.Main) {
+                    playFile(File(ctx.cacheDir, "tts_anchor.wav"), "播讲完成", onDone, adjustSpeed = false)
+                }
+            } else {
+                Log.w(TAG, "anchor voice failed: $err -> fallback")
                 _engine.value = "播讲中"
                 withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
             }
@@ -210,7 +237,7 @@ class TtsEngine(private val ctx: Context) {
         }
     }
 
-    private fun playFile(f: File, label: String, onDone: (() -> Unit)?) {
+    private fun playFile(f: File, label: String, onDone: (() -> Unit)?, adjustSpeed: Boolean = true) {
         try {
             val mp = MediaPlayer()
             mp.setAudioAttributes(
@@ -220,7 +247,7 @@ class TtsEngine(private val ctx: Context) {
                     .build()
             )
             mp.setDataSource(f.absolutePath)
-            try { mp.playbackParams = mp.playbackParams.setSpeed(speed) } catch (_: Exception) {}
+            if (adjustSpeed) try { mp.playbackParams = mp.playbackParams.setSpeed(speed) } catch (_: Exception) {}
             mp.setOnCompletionListener { p ->
                 _engine.value = "$label · 播讲完成"
                 onDone?.invoke()

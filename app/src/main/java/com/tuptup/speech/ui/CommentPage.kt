@@ -66,7 +66,6 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
     var speakComments by remember { mutableStateOf(cfg.commentSpeakEnabled) }
     var toast by remember { mutableStateOf<String?>(null) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
-    var lastSpokenTs by remember { mutableLongStateOf(0L) }
 
     if (toast != null) LaunchedEffect(toast) { kotlinx.coroutines.delay(1800); toast = null }
 
@@ -79,13 +78,10 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
     }
 
-    // 新评论 → 声音复刻播讲（失败自动降级系统 TTS）
+    // 新评论 → 播讲编排（讲完再切、超20s跳过、无评论自动讲解）
     LaunchedEffect(comments) {
         val latest = comments.lastOrNull() ?: return@LaunchedEffect
-        if (cfg.commentSpeakEnabled && latest.ts > lastSpokenTs) {
-            lastSpokenTs = latest.ts
-            vm.speakComment(latest.text)
-        }
+        vm.onNewComment(latest.user, latest.text, latest.ts)
     }
 
     fun selfTest() {
