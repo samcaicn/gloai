@@ -178,7 +178,7 @@ fun HomePage(mod: Modifier, onTab: (Int) -> Unit) {
         }
 
         // SIGNAL LOCK
-        Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically,
+        Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(5.dp).clip(CircleShape).background(VGreen))
