@@ -40,7 +40,6 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
     val comments by client.comments.collectAsState()
     val liveStatus by client.status.collectAsState()
     val engine by vm.tts.engineState.collectAsState()
-    val clone by vm.tts.cloneState.collectAsState()
     val ui by vm.ui.collectAsState()
 
     val hour = SimpleDateFormat("HH", Locale.getDefault()).format(java.util.Date()).toIntOrNull() ?: 12
@@ -55,7 +54,7 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
             }
             Surface(color = if (ui.jevReady) AccentSoft else Card2, shape = RoundedCornerShape(20.dp)) {
                 Text(
-                    if (ui.jevReady) "引擎就绪" else "规则模式",
+                    if (ui.jevReady) "已就绪" else "准备中",
                     color = if (ui.jevReady) AccentDeep else Muted,
                     fontSize = 11.sp, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
@@ -71,26 +70,25 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit) {
         ) { onTab(2) }
         Spacer(Modifier.height(12.dp))
         HeroCard(
-            icon = Icons.Default.RecordVoiceOver, title = "声音复刻播讲",
-            sub = if (vm.tts.isCloneReady) "专属音色已启用 · $clone" else "录 10 秒样本，生成你的专属播讲音色",
-            action = "配置音色", tint = Success, mod = Modifier.padding(horizontal = 16.dp)
+            icon = Icons.Default.RecordVoiceOver, title = "我的声音",
+            sub = "录 3 秒，用你的声音播讲评论",
+            action = "去设置", tint = Success, mod = Modifier.padding(horizontal = 16.dp)
         ) { onTab(4) }
 
         Spacer(Modifier.height(22.dp))
-        HomeSectionTitle("工作流", "WORKFLOW")
+        HomeSectionTitle("使用步骤", "STEPS")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StepCard("1", "打开直播间", "填入你已登录的页面", Modifier.weight(1f))
-            StepCard("2", "采集评论", "DOM 注入 + 关键词回复", Modifier.weight(1f))
-            StepCard("3", "复刻播讲", "评论用你的声音读出", Modifier.weight(1f))
+            StepCard("1", "打开直播间", "登录后进入直播间", Modifier.weight(1f))
+            StepCard("2", "采集评论", "自动接收新评论", Modifier.weight(1f))
+            StepCard("3", "声音播讲", "评论用你的声音读出", Modifier.weight(1f))
         }
 
         Spacer(Modifier.height(22.dp))
-        HomeSectionTitle("本机状态", "STATUS")
+        HomeSectionTitle("运行状态", "STATUS")
         HomeCardBox {
             StatusLine("评论采集", liveStatus, liveStatus.contains("已"))
             StatusLine("评论条数", "${comments.size} 条", comments.isNotEmpty())
-            StatusLine("播讲引擎", engine.take(28), engine != "未初始化")
-            StatusLine("声音复刻", clone.take(28), vm.tts.isCloneReady)
+            StatusLine("当前音色", engine.take(28), engine != "未初始化")
         }
 
         Spacer(Modifier.height(18.dp))

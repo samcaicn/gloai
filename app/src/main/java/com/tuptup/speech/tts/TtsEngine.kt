@@ -28,17 +28,7 @@ import java.util.concurrent.TimeUnit
  */
 class TtsEngine(private val ctx: Context) {
     private val settings = Settings(ctx.applicationContext)
-    val clone = VoiceCloneEngine(ctx.applicationContext)
     val local = ZipVoiceEngine(ctx.applicationContext)
-
-    private val _cloneState = MutableStateFlow(
-        if (Settings(ctx.applicationContext).cloneReady) "专属音色已就绪" else "未配置声音复刻"
-    )
-    val cloneState: StateFlow<String> = _cloneState.asStateFlow()
-
-    val isCloneReady: Boolean get() = settings.cloneReady
-
-    fun setCloneState(v: String) { _cloneState.value = v }
 
     companion object {
         private const val TAG = "TuptupTTS"
@@ -112,8 +102,7 @@ class TtsEngine(private val ctx: Context) {
                 _voices.value = inst?.voices?.filter {
                     it.locale.language.startsWith("zh", true)
                 }?.toList() ?: emptyList()
-                _engine.value = if (ok) "系统离线 TTS（${engine ?: "默认"}）· ${_voices.value.size} 中文音色"
-                                else "系统 TTS 不可用 → 在线合成兜底"
+                _engine.value = if (ok) "默认音色 · ${_voices.value.size} 种可选" else "默认音色"
                 Log.d(TAG, "bind engine=$engine status=$status lang=$langResult ready=$ok voices=${_voices.value.size}")
                 onBound(ok)
             }
@@ -121,66 +110,39 @@ class TtsEngine(private val ctx: Context) {
         } catch (e: Exception) {
             Log.w(TAG, "bind($engine) threw: ${e.message}")
             ready = false
-            _engine.value = "系统 TTS 初始化异常 → 在线合成兜底"
+            _engine.value = "默认音色"
             onBound(false)
         }
     }
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
-    /** 统一入口：音色模式=复刻 且音色就绪时走克隆音色，否则默认音色（系统 TTS / 在线兜底） */
+    /** 统一入口：选了「我的声音」就走本机复刻，否则默认音色 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
-        when {
-            settings.useLocalVoice -> speakZipVoice(text, voice, stylePitch, onDone)
-            settings.useCloneVoice -> speakCloned(text, voice, stylePitch, onDone)
-            else -> speakLocal(text, voice, stylePitch, onDone)
-        }
+        if (settings.useLocalVoice) speakZipVoice(text, voice, stylePitch, onDone)
+        else speakLocal(text, voice, stylePitch, onDone)
     }
 
-    /** 端侧 ZipVoice 克隆播讲；失败降级默认音色 */
+    /** 我的声音播讲；合成失败自动降级默认音色，不让播讲卡死 */
     private fun speakZipVoice(
         text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
         onDone: (() -> Unit)?
     ) {
         releasePlayer()
-        _engine.value = "端侧克隆合成中…"
+        _engine.value = "正在准备…"
         scope.launch {
             val err = local.synthesize(text, settings.localRefText, File(ctx.cacheDir, "tts_local.wav"))
             if (err == null) {
-                _engine.value = "端侧克隆（ZipVoice）· 播讲中"
+                _engine.value = "我的声音 · 播讲中"
                 withContext(Dispatchers.Main) {
-                    playFile(File(ctx.cacheDir, "tts_local.wav"), "端侧克隆", onDone)
+                    playFile(File(ctx.cacheDir, "tts_local.wav"), "我的声音", onDone)
                 }
             } else {
-                Log.w(TAG, "ZipVoice failed: $err -> fallback")
-                _engine.value = "端侧克隆失败：$err → 降级默认音色"
+                Log.w(TAG, "local voice failed: $err -> fallback")
+                _engine.value = "播讲中"
                 withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
             }
         }
-    }
-
-    /** Fish Audio 声音复刻播讲；失败自动降级到本机/在线，不让播讲卡死 */
-    private fun speakCloned(
-        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
-        onDone: (() -> Unit)?
-    ) {
-        releasePlayer()
-        _cloneState.value = "复刻合成中…"
-        _engine.value = "声音复刻合成中…"
-        clone.synthesize(
-            settings.fishApiKey, settings.fishModel, settings.fishVoiceId,
-            text, speed * stylePitch,
-            onOk = { f ->
-                _cloneState.value = "复刻音色播讲中"
-                _engine.value = "声音复刻（Fish Audio）· ${settings.fishModel}"
-                playFile(f, "声音复刻 · 播讲完成", onDone)
-            },
-            onErr = { msg ->
-                _cloneState.value = "复刻失败：$msg → 已降级系统音色"
-                Log.w(TAG, "clone tts failed: $msg")
-                speakLocal(text, voice, stylePitch, onDone)
-            }
-        )
     }
 
     private fun speakLocal(text: String, voice: android.speech.tts.Voice?, stylePitch: Float, onDone: (() -> Unit)?) {
@@ -219,7 +181,7 @@ class TtsEngine(private val ctx: Context) {
     /** 在线兜底：百度翻译 TTS 返回 MP3，用 MediaPlayer 播 STREAM_MUSIC */
     private fun speakOnline(text: String, onDone: (() -> Unit)?) {
         releasePlayer()
-        _engine.value = "在线合成中…"
+        _engine.value = "播讲中…"
         scope.launch {
             val ok = withContext(Dispatchers.IO) {
                 try {
@@ -233,7 +195,7 @@ class TtsEngine(private val ctx: Context) {
                         val f = File(ctx.cacheDir, "tts_online.mp3")
                         f.writeBytes(bytes)
                         Log.d(TAG, "online tts fetched bytes=${bytes.size}")
-                        withContext(Dispatchers.Main) { playFile(f, "在线合成（百度）", onDone) }
+                        withContext(Dispatchers.Main) { playFile(f, "播讲中", onDone) }
                         true
                     }
                 } catch (e: Exception) {
@@ -242,7 +204,7 @@ class TtsEngine(private val ctx: Context) {
                 }
             }
             if (!ok) {
-                _engine.value = "TTS 不可用：无系统引擎且网络合成失败"
+                _engine.value = "暂时无法播讲"
                 onDone?.invoke()
             }
         }

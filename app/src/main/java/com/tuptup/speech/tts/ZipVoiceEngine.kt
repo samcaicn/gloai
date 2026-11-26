@@ -13,6 +13,8 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 
 /**
  * 端侧零样本声音克隆（sherpa-onnx + ZipVoice-distill int8）。
@@ -54,6 +56,24 @@ class ZipVoiceEngine(private val ctx: Context) {
             if (R2_BASE.isNotBlank()) list += R2_BASE + name
             return list
         }
+
+        /** 录音采样写标准 16bit WAV（录制参考音用） */
+        fun writeWav(pcm: ShortArray, sampleRate: Int, out: File) {
+            val bytes = pcm.size * 2
+            val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+            header.put("RIFF".toByteArray(Charsets.US_ASCII)); header.putInt(36 + bytes)
+            header.put("WAVE".toByteArray(Charsets.US_ASCII))
+            header.put("fmt ".toByteArray(Charsets.US_ASCII)); header.putInt(16)
+            header.putShort(1); header.putShort(1); header.putInt(sampleRate)
+            header.putInt(sampleRate * 2); header.putShort(2); header.putShort(16)
+            header.put("data".toByteArray(Charsets.US_ASCII)); header.putInt(bytes)
+            FileOutputStream(out).use { fos ->
+                fos.write(header.array())
+                val bb = ByteBuffer.allocate(bytes).order(ByteOrder.LITTLE_ENDIAN)
+                for (s in pcm) bb.putShort(s)
+                fos.write(bb.array())
+            }
+        }
     }
 
     /**
@@ -68,6 +88,13 @@ class ZipVoiceEngine(private val ctx: Context) {
             return target
         }
     private var tts: OfflineTts? = null
+    // 参考音频缓存：录一次读一次，避免每条评论都解析 WAV
+    @Volatile private var cachedRef: FloatArray? = null
+    @Volatile private var cachedRefPath: String? = null
+    @Volatile private var cachedRefLen: Long = -1L
+    @Volatile private var cachedRefRate: Int = 16000
+    // init 并发保护：预热与首次合成可能同时进来
+    private val initLock = Any()
 
     val modelDir: File get() = dir
     val isDownloaded: Boolean
@@ -78,6 +105,8 @@ class ZipVoiceEngine(private val ctx: Context) {
 
     fun referenceFile(): File = File(dir, "reference.wav")
     fun hasReference(): Boolean = referenceFile().let { it.exists() && it.length() > 3000 }
+    /** 录音完成后调用，让参考音频缓存失效 */
+    fun invalidateRef() { cachedRef = null; cachedRefPath = null; cachedRefLen = -1L }
 
     /** 下载全部模型文件；onProgress(已完成项, 总数, 当前文件名) */
     suspend fun downloadAll(onProgress: (Int, Int, String) -> Unit): Boolean = withContext(Dispatchers.IO) {
@@ -139,30 +168,45 @@ class ZipVoiceEngine(private val ctx: Context) {
         }
     }
 
-    /** 初始化 OfflineTts（CPU，4 线程）；模型不全返回 false */
-    suspend fun init(): Boolean = withContext(Dispatchers.Default) {
-        if (tts != null) return@withContext true
-        if (!isDownloaded) {
-            Log.w(TAG, "model not complete in ${dir.absolutePath}")
-            return@withContext false
-        }
-        try {
-            val lexicon = File(dir, "lexicon.txt")
-            // lexicon 缺失时也能跑（GenerationConfig 用音素），但中文建议放 lexicon-zh-g2pw.txt
-            val config = getOfflineTtsConfig(
-                modelDir = dir.absolutePath,
-                lexicon = if (lexicon.exists()) "lexicon.txt" else "",
-                isZipvoice = true,
-                zipvoiceEncoder = "encoder.int8.onnx",
-                zipvoiceDecoder = "decoder.int8.onnx",
-                zipvoiceVocoder = File(dir, "vocos_24khz.onnx").absolutePath
-            )
-            tts = OfflineTts(config = config)
-            Log.d(TAG, "ZipVoice init OK")
-            true
-        } catch (e: Exception) {
-            Log.w(TAG, "ZipVoice init failed: ${e.message}")
-            false
+    /** 后台预热模型：App 空闲时调用，首次合成不再等模型加载 */
+    fun warmUp() {
+        if (tts != null || !isDownloaded) return
+        Thread {
+            try {
+                val t0 = System.currentTimeMillis()
+                if (initBlocking()) Log.d(TAG, "warmUp OK in ${System.currentTimeMillis() - t0}ms")
+            } catch (_: Exception) {}
+        }.apply { isDaemon = true; name = "zipvoice-warmup" }.start()
+    }
+
+    /** 初始化 OfflineTts；模型不全返回 false */
+    suspend fun init(): Boolean = withContext(Dispatchers.Default) { initBlocking() }
+
+    private fun initBlocking(): Boolean {
+        if (tts != null) return true
+        synchronized(initLock) {
+            if (tts != null) return true
+            if (!isDownloaded) {
+                Log.w(TAG, "model not complete in ${dir.absolutePath}")
+                return false
+            }
+            return try {
+                val lexicon = File(dir, "lexicon.txt")
+                val config = getOfflineTtsConfig(
+                    modelDir = dir.absolutePath,
+                    lexicon = if (lexicon.exists()) "lexicon.txt" else "",
+                    isZipvoice = true,
+                    zipvoiceEncoder = "encoder.int8.onnx",
+                    zipvoiceDecoder = "decoder.int8.onnx",
+                    zipvoiceVocoder = File(dir, "vocos_24khz.onnx").absolutePath
+                )
+                tts = OfflineTts(config = config)
+                Log.d(TAG, "ZipVoice init OK")
+                true
+            } catch (e: Exception) {
+                Log.w(TAG, "ZipVoice init failed: ${e.message}")
+                false
+            }
         }
     }
 
@@ -173,12 +217,21 @@ class ZipVoiceEngine(private val ctx: Context) {
     suspend fun synthesize(text: String, referenceText: String, outFile: File): String? = withContext(Dispatchers.Default) {
         if (!init()) return@withContext "模型未就绪"
         val ref = referenceFile()
-        if (!ref.exists()) return@withContext "未录制参考音色"
+        if (!ref.exists()) { cachedRef = null; return@withContext "未录制参考音色" }
         try {
-            val wave = WaveReader.readWave(ref.absolutePath)
+            // 参考音频缓存：文件没变就复用采样，省掉每次 WAV 解析
+            val samples = if (cachedRef != null && cachedRefPath == ref.absolutePath &&
+                cachedRefLen == ref.length()) cachedRef!! else {
+                val wave = WaveReader.readWave(ref.absolutePath)
+                cachedRef = wave.samples
+                cachedRefPath = ref.absolutePath
+                cachedRefLen = ref.length()
+                cachedRefRate = wave.sampleRate
+                wave.samples
+            }
             val cfg = GenerationConfig(
-                referenceAudio = wave.samples,
-                referenceSampleRate = wave.sampleRate,
+                referenceAudio = samples,
+                referenceSampleRate = cachedRefRate,
                 referenceText = referenceText,
                 numSteps = 4,
                 extra = mapOf("min_char_in_sentence" to "10")

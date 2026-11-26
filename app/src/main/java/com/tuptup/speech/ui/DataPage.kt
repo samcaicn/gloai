@@ -64,11 +64,8 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
                 StatusRow("评论采集", liveStatus, liveStatus.contains("已"))
-                StatusRow("系统状态", ui.status, ui.generating)
-                StatusRow("实时上下文", if (ui.context != null) "已获取 · ${ui.context!!.time}" else "未获取", ui.context != null)
-                StatusRow("文本 API", if (settings.apiConfigured) settings.apiModel else "未配置（本地模板）", settings.apiConfigured)
-                StatusRow("端侧决策", if (ui.jevReady) "ON · ${ui.jevProvider}" else "规则降级", ui.jevReady)
-                StatusRow("声音复刻", if (settings.cloneReady) "已启用" else "未配置", settings.cloneReady)
+                StatusRow("运行状态", ui.status, ui.generating)
+                StatusRow("实时信息", if (ui.context != null) "已获取 · ${ui.context!!.time}" else "未获取", ui.context != null)
             }
         }
 
@@ -79,11 +76,10 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
         }
         ui.decision?.let { d ->
             Spacer(Modifier.height(16.dp))
-            SectionTitle("最近决策", "JEV DECISION")
+            SectionTitle("最近话术", "LATEST")
             InfoCard(listOf(
-                "策略 ID" to d.selectedId,
-                "置信度" to "${(d.confidence * 100).toInt()}%",
-                "推理模式" to d.mode,
+                "内容" to d.selectedId,
+                "匹配度" to "${(d.confidence * 100).toInt()}%",
                 "耗时" to "${d.latencyMs} ms"
             ))
         }

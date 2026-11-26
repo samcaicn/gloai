@@ -56,8 +56,6 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
     val status by client.status.collectAsState()
     val rules by client.rules.collectAsState()
     val replyEvent by client.replyEvents.collectAsState()
-    val clone by vm.tts.cloneState.collectAsState()
-    val engine by vm.tts.engineState.collectAsState()
 
     var url by remember { mutableStateOf(cfg.liveUrl) }
     var selector by remember { mutableStateOf(cfg.commentSelector) }
@@ -113,8 +111,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("评论采集", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text("WebView 登录态 · DOM 注入 · 关键词回复 · 复刻播讲",
-                    color = Muted, fontSize = 11.sp)
+                Text("打开直播间，自动接收并播讲新评论", color = Muted, fontSize = 11.sp)
             }
             Surface(color = if (status.contains("已")) AccentSoft else Card2, shape = RoundedCornerShape(20.dp)) {
                 Text(if (status.contains("已")) "采集中" else "未连接",
@@ -136,7 +133,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
 
         Spacer(Modifier.height(18.dp))
-        CommentSectionTitle("接入配置", "CONFIG")
+        CommentSectionTitle("直播渠道", "CHANNELS")
         Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
@@ -156,7 +153,7 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                 OutlinedTextField(url, { url = it; cfg.liveUrl = it },
                     label = { Text("直播间 URL（自己已登录的页面）") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
                 Spacer(Modifier.height(10.dp))
-                Text("评论节点选择器", color = Muted, fontSize = 11.sp)
+                Text("识别方式（一般不用改）", color = Muted, fontSize = 11.sp)
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     PRESETS.forEach { (name, value) ->
@@ -217,14 +214,13 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
         }
 
         Spacer(Modifier.height(18.dp))
-        CommentSectionTitle("评论联动", "VOICE + REPLY")
+        CommentSectionTitle("评论播讲", "VOICE")
         Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
             tonalElevation = 1.dp) {
             Column(Modifier.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("新评论用复刻音色播讲", color = TextMain, fontSize = 13.sp)
-                        Text("失败自动降级系统音色", color = Muted, fontSize = 10.sp)
+                        Text("读出新评论", color = TextMain, fontSize = 13.sp)
                     }
                     Switch(speakComments, { speakComments = it; cfg.commentSpeakEnabled = it })
                 }
@@ -232,7 +228,6 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("关键词自动回复", color = TextMain, fontSize = 13.sp)
-                        Text("命中后写入直播间输入框并发送", color = Muted, fontSize = 10.sp)
                     }
                     Switch(autoReply, { autoReply = it; cfg.commentAutoReplyEnabled = it })
                 }
@@ -242,20 +237,13 @@ fun CommentPage(vm: MainViewModel, mod: Modifier) {
                 Text("播讲音色", color = Muted, fontSize = 11.sp)
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = cfg.voiceMode != "clone", onClick = {
-                        cfg.voiceMode = "default"
-                        vm.tts.setCloneState(if (cfg.cloneReady) "专属音色已就绪（未选用）" else "未配置声音复刻")
-                        toast = "已切换默认音色"
-                    }, label = { Text("默认音色", fontSize = 11.sp) })
-                    FilterChip(selected = cfg.voiceMode == "clone", enabled = cfg.cloneReady, onClick = {
-                        cfg.voiceMode = "clone"
-                        vm.tts.setCloneState("复刻音色播讲中（已选用）")
-                        toast = "已切换复刻音色"
-                    }, label = { Text("复刻音色", fontSize = 11.sp) })
+                    FilterChip(selected = cfg.voiceMode != "mine", onClick = {
+                        cfg.voiceMode = "default"; toast = "已切换默认音色"
+                    }, label = { Text("默认", fontSize = 11.sp) })
+                    FilterChip(selected = cfg.voiceMode == "mine", onClick = {
+                        cfg.voiceMode = "mine"; toast = "已切换我的声音"
+                    }, label = { Text("我的声音", fontSize = 11.sp) })
                 }
-                Spacer(Modifier.height(8.dp))
-                Text("播讲引擎：$engine", color = Muted, fontSize = 11.sp)
-                Text("声音复刻：$clone", color = Muted, fontSize = 11.sp)
             }
         }
 

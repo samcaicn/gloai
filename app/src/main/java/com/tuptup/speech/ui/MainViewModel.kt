@@ -41,13 +41,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         refreshProducts()
+        // 选了「我的声音」就后台预热模型，首次播讲不等待加载
+        if (settings.useLocalVoice) tts.local.warmUp()
         viewModelScope.launch {
-            _ui.value = _ui.value.copy(status = "加载端侧 Jev 决策模型…")
+            _ui.value = _ui.value.copy(status = "正在准备…")
             val ok = jev.init()
             _ui.value = _ui.value.copy(
                 jevReady = ok, jevProvider = jev.provider,
-                status = if (ok) "Jev就绪(${jev.provider}) · ${if (settings.apiConfigured) settings.apiModel else "本地模板"}"
-                         else "Jev规则降级 · 可生成"
+                status = if (ok) "已就绪" else "准备完成 · 可生成"
             )
         }
     }
@@ -56,7 +57,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.value = _ui.value.copy(generating = true, status = "获取实时上下文…")
         try {
             val ctx = contextApi.build()
-            _ui.value = _ui.value.copy(context = ctx, status = "Jev 决策中…")
+            _ui.value = _ui.value.copy(context = ctx, status = "正在生成…")
 
             // 1) 端侧 Jev 决策（GPU/NNAPI）
             val stateText = ctx.asText() + "\n店铺：${settings.shopName} ${settings.shopFeatures}"
@@ -126,7 +127,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val ready = ok && jev.init()
         _ui.value = _ui.value.copy(
             jevReady = ready, jevProvider = jev.provider,
-            status = if (ready) "Jev就绪(${jev.provider})" else "下载失败，可重试 · 当前规则降级"
+            status = if (ready) "已就绪" else "准备中 · 稍后可重试"
         )
     }
 
