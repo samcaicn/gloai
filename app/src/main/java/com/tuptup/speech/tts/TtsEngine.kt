@@ -29,6 +29,7 @@ import java.util.concurrent.TimeUnit
 class TtsEngine(private val ctx: Context) {
     private val settings = Settings(ctx.applicationContext)
     val clone = VoiceCloneEngine(ctx.applicationContext)
+    val local = ZipVoiceEngine(ctx.applicationContext)
 
     private val _cloneState = MutableStateFlow(
         if (Settings(ctx.applicationContext).cloneReady) "专属音色已就绪" else "未配置声音复刻"
@@ -129,10 +130,32 @@ class TtsEngine(private val ctx: Context) {
 
     /** 统一入口：音色模式=复刻 且音色就绪时走克隆音色，否则默认音色（系统 TTS / 在线兜底） */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
-        if (settings.useCloneVoice) {
-            speakCloned(text, voice, stylePitch, onDone)
-        } else {
-            speakLocal(text, voice, stylePitch, onDone)
+        when {
+            settings.useLocalVoice -> speakZipVoice(text, voice, stylePitch, onDone)
+            settings.useCloneVoice -> speakCloned(text, voice, stylePitch, onDone)
+            else -> speakLocal(text, voice, stylePitch, onDone)
+        }
+    }
+
+    /** 端侧 ZipVoice 克隆播讲；失败降级默认音色 */
+    private fun speakZipVoice(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?
+    ) {
+        releasePlayer()
+        _engine.value = "端侧克隆合成中…"
+        scope.launch {
+            val err = local.synthesize(text, settings.localRefText, File(ctx.cacheDir, "tts_local.wav"))
+            if (err == null) {
+                _engine.value = "端侧克隆（ZipVoice）· 播讲中"
+                withContext(Dispatchers.Main) {
+                    playFile(File(ctx.cacheDir, "tts_local.wav"), "端侧克隆", onDone)
+                }
+            } else {
+                Log.w(TAG, "ZipVoice failed: $err -> fallback")
+                _engine.value = "端侧克隆失败：$err → 降级默认音色"
+                withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
+            }
         }
     }
 

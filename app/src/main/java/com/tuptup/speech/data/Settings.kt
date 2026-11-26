@@ -87,10 +87,18 @@ class Settings(ctx: Context) {
     val cloneReady: Boolean
         get() = fishApiKey.isNotBlank() && fishVoiceId.isNotBlank()
 
-    /** 音色模式：default=系统/在线默认音色，clone=复刻音色（需 cloneReady） */
+    /** 音色模式：default=系统/在线默认音色，clone=云端 Fish 复刻，local=端侧 ZipVoice 克隆 */
     var voiceMode: String
         get() = sp.getString("voiceMode", "default") ?: "default"
         set(v) = sp.edit().putString("voiceMode", v).apply()
+
+    /** 端侧克隆：参考音频对应的原文，ZipVoice 用它对齐音色 */
+    var localRefText: String
+        get() = sp.getString("localRefText", "") ?: ""
+        set(v) = sp.edit().putString("localRefText", v).apply()
+
+    val useLocalVoice: Boolean
+        get() = voiceMode == "local"
 
     val useCloneVoice: Boolean
         get() = voiceMode == "clone" && cloneReady

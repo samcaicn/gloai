@@ -1,0 +1,172 @@
+package com.tuptup.speech.tts
+
+import android.content.Context
+import android.util.Log
+import com.k2fsa.sherpa.onnx.GenerationConfig
+import com.k2fsa.sherpa.onnx.OfflineTts
+import com.k2fsa.sherpa.onnx.WaveReader
+import com.k2fsa.sherpa.onnx.getOfflineTtsConfig
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.FileOutputStream
+import java.net.HttpURLConnection
+import java.net.URL
+
+/**
+ * 端侧零样本声音克隆（sherpa-onnx + ZipVoice-distill int8）。
+ * 完全离线：模型放 filesDir/zipvoice/，参考音频 3 秒即可克隆。
+ *
+ * 模型文件（首次用 downloadAll 下载，或 ADB push 到同目录）：
+ *   encoder.int8.onnx / decoder.int8.onnx / tokens.txt /
+ *   lexicon.txt / vocos_24khz.onnx / espeak-ng-data/
+ */
+class ZipVoiceEngine(private val ctx: Context) {
+    companion object {
+        private const val TAG = "ZipVoice"
+        const val MODEL_DIR = "zipvoice"
+        // hf-mirror 国内可达；vocoder/lexicon 走同一镜像的镜像仓库（可在真机 push 覆盖）
+        const val HF_BASE = "https://hf-mirror.com/k2-fsa/ZipVoice/resolve/main/zipvoice_distill"
+        // vocoder：wetdog 转的 sherpa 兼容 ONNX（官方 vocos_24khz.onnx 国内无镜像，可 ADB push 覆盖）
+        const val VOCODER_URL = "https://hf-mirror.com/wetdog/vocos-mel-24khz-onnx/resolve/main/mel_spec_24khz.onnx"
+    }
+
+    private val dir get() = File(ctx.filesDir, MODEL_DIR).apply { if (!exists()) mkdirs() }
+    private var tts: OfflineTts? = null
+
+    val modelDir: File get() = dir
+    val isDownloaded: Boolean
+        get() = File(dir, "encoder.int8.onnx").length() > 1_000_000 &&
+                File(dir, "decoder.int8.onnx").length() > 10_000_000 &&
+                File(dir, "vocos_24khz.onnx").length() > 1_000_000
+    val isReady: Boolean get() = tts != null
+
+    fun referenceFile(): File = File(dir, "reference.wav")
+    fun hasReference(): Boolean = referenceFile().let { it.exists() && it.length() > 3000 }
+
+    /** 下载全部模型文件；onProgress(已完成项, 总数, 当前文件名) */
+    suspend fun downloadAll(onProgress: (Int, Int, String) -> Unit): Boolean = withContext(Dispatchers.IO) {
+        val files = listOf(
+            "encoder.int8.onnx" to "$HF_BASE/text_encoder_int8.onnx",
+            "decoder.int8.onnx" to "$HF_BASE/fm_decoder_int8.onnx",
+            "tokens.txt" to "$HF_BASE/tokens.txt",
+            "vocos_24khz.onnx" to VOCODER_URL
+        )
+        try {
+            files.forEachIndexed { i, (name, url) ->
+                onProgress(i, files.size, name)
+                val out = File(dir, name)
+                if (!out.exists() || out.length() < 1000) download(url, out)
+            }
+            onProgress(files.size, files.size, "完成")
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "downloadAll failed: ${e.message}")
+            false
+        }
+    }
+
+    private fun download(url: String, out: File) {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.connectTimeout = 20000
+        conn.readTimeout = 30000
+        conn.instanceFollowRedirects = true
+        try {
+            val tmp = File(dir, out.name + ".part")
+            conn.inputStream.use { input ->
+                FileOutputStream(tmp).use { o ->
+                    val buf = ByteArray(1 shl 16)
+                    while (true) {
+                        val n = input.read(buf)
+                        if (n < 0) break
+                        o.write(buf, 0, n)
+                    }
+                }
+            }
+            if (tmp.length() < 1000) error("downloaded too small: ${tmp.length()}")
+            tmp.renameTo(out)
+            Log.d(TAG, "downloaded ${out.name} ${out.length()} bytes")
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    /** 初始化 OfflineTts（CPU，4 线程）；模型不全返回 false */
+    suspend fun init(): Boolean = withContext(Dispatchers.Default) {
+        if (tts != null) return@withContext true
+        if (!isDownloaded) {
+            Log.w(TAG, "model not complete in ${dir.absolutePath}")
+            return@withContext false
+        }
+        try {
+            val lexicon = File(dir, "lexicon.txt")
+            // lexicon 缺失时也能跑（GenerationConfig 用音素），但中文建议放 lexicon-zh-g2pw.txt
+            val config = getOfflineTtsConfig(
+                modelDir = dir.absolutePath,
+                lexicon = if (lexicon.exists()) "lexicon.txt" else "",
+                isZipvoice = true,
+                zipvoiceEncoder = "encoder.int8.onnx",
+                zipvoiceDecoder = "decoder.int8.onnx",
+                zipvoiceVocoder = File(dir, "vocos_24khz.onnx").absolutePath
+            )
+            tts = OfflineTts(config = config)
+            Log.d(TAG, "ZipVoice init OK")
+            true
+        } catch (e: Exception) {
+            Log.w(TAG, "ZipVoice init failed: ${e.message}")
+            false
+        }
+    }
+
+    /**
+     * 用已保存的参考音频合成语音，写 WAV 文件返回。
+     * referenceText 必须是参考音频里说的原话（ZipVoice 靠它对齐音色）。
+     */
+    suspend fun synthesize(text: String, referenceText: String, outFile: File): String? = withContext(Dispatchers.Default) {
+        if (!init()) return@withContext "模型未就绪"
+        val ref = referenceFile()
+        if (!ref.exists()) return@withContext "未录制参考音色"
+        try {
+            val wave = WaveReader.readWave(ref.absolutePath)
+            val cfg = GenerationConfig(
+                referenceAudio = wave.samples,
+                referenceSampleRate = wave.sampleRate,
+                referenceText = referenceText,
+                numSteps = 4,
+                extra = mapOf("min_char_in_sentence" to "10")
+            )
+            val audio = tts!!.generateWithConfig(text = text, config = cfg)
+            if (audio.samples.isEmpty()) return@withContext "合成结果为空"
+            // FloatArray -> 16bit PCM WAV
+            writeWav(audio.samples, audio.sampleRate, outFile)
+            Log.d(TAG, "synthesized ${text.length} chars -> ${outFile.length()} bytes")
+            null
+        } catch (e: Exception) {
+            Log.w(TAG, "synthesize failed: ${e.message}")
+            e.message
+        }
+    }
+
+    private fun writeWav(samples: FloatArray, sampleRate: Int, out: File) {
+        val pcm = ByteArray(samples.size * 2)
+        for (i in samples.indices) {
+            val v = (samples[i].coerceIn(-1f, 1f) * 32767).toInt().toShort()
+            pcm[i * 2] = v.toByte()
+            pcm[i * 2 + 1] = (v.toInt() shr 8).toByte()
+        }
+        FileOutputStream(out).use { f ->
+            val dataLen = pcm.size
+            fun s4(v: Int) = byteArrayOf(v.toByte(), (v shr 8).toByte(), (v shr 16).toByte(), (v shr 24).toByte())
+            fun s2(v: Int) = byteArrayOf(v.toByte(), (v shr 8).toByte())
+            f.write("RIFF".toByteArray()); f.write(s4(36 + dataLen)); f.write("WAVE".toByteArray())
+            f.write("fmt ".toByteArray()); f.write(s4(16)); f.write(s2(1)); f.write(s2(1))
+            f.write(s4(sampleRate)); f.write(s4(sampleRate * 2)); f.write(s2(2)); f.write(s2(16))
+            f.write("data".toByteArray()); f.write(s4(dataLen)); f.write(pcm)
+        }
+    }
+
+    fun release() {
+        try { tts?.release() } catch (_: Exception) {}
+        tts = null
+    }
+}

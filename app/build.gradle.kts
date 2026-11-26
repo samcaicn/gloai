@@ -93,6 +93,9 @@ dependencies {
     // Maven 坐标是 com.microsoft.onnxruntime（包仍是 ai.onnxruntime.*）；中央仓库最高 1.20.0
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
 
+    // sherpa-onnx —— 端侧 ZipVoice 零样本声音克隆（本地 AAR，官方 v2.0.3 release）
+    implementation(files("libs/sherpa-onnx-2.0.3.aar"))
+
     // 网络：OkHttp（OpenAI 兼容 API + 天气/热点）
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.json:json:20240303")

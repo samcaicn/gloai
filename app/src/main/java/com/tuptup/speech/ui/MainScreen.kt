@@ -28,7 +28,9 @@ import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.tts.VoiceCloneEngine
 import com.tuptup.speech.ui.theme.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
@@ -274,22 +276,31 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
         Spacer(Modifier.height(16.dp))
         CardBox {
             Text("播讲音色切换", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
-            Hint(if (s.voiceMode == "clone") "当前：复刻音色（你的专属声音）" else "当前：默认音色（系统/在线）")
+            Hint(when (s.voiceMode) {
+                "local" -> "当前：本机克隆（端侧 ZipVoice，无需联网/Key）"
+                "clone" -> "当前：云复刻（Fish Audio，需 Key + 代理）"
+                else -> "当前：默认音色（系统/在线）"
+            })
             Spacer(Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                FilterChip(selected = s.voiceMode != "clone", onClick = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = s.voiceMode == "default", onClick = {
                     s.voiceMode = "default"
-                    vm.tts.setCloneState(if (s.cloneReady) "专属音色已就绪（未选用）" else "未配置声音复刻")
                     toast("已切换默认音色")
-                }, label = { Text("默认音色", fontSize = 12.sp) })
+                }, label = { Text("默认", fontSize = 12.sp) })
+                FilterChip(selected = s.voiceMode == "local", onClick = {
+                    s.voiceMode = "local"
+                    toast("已切换本机克隆（需先下载模型并录参考音）")
+                }, label = { Text("本机克隆", fontSize = 12.sp) })
                 FilterChip(selected = s.voiceMode == "clone", enabled = s.cloneReady, onClick = {
                     s.voiceMode = "clone"
                     vm.tts.setCloneState("复刻音色播讲中（已选用）")
-                    toast("已切换复刻音色")
-                }, label = { Text("复刻音色", fontSize = 12.sp) })
+                    toast("已切换云复刻音色")
+                }, label = { Text("云复刻", fontSize = 12.sp) })
             }
-            if (!s.cloneReady) Hint("复刻音色需先填 Key 并生成专属音色")
+            Hint("推荐本机克隆：完全离线，不消耗额度；云复刻需 Key 且国内要代理")
         }
+
+        LocalVoiceCard(vm, s)
 
         CardBox {
             Text("声音复刻（Fish Audio）", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
@@ -408,6 +419,104 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }
         }
         Spacer(Modifier.height(30.dp))
+    }
+}
+
+@Composable
+private fun LocalVoiceCard(vm: MainViewModel, s: Settings) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val local = vm.tts.local
+    var modelReady by remember { mutableStateOf(local.isDownloaded) }
+    var refReady by remember { mutableStateOf(local.hasReference()) }
+    var downloading by remember { mutableStateOf(false) }
+    var progress by remember { mutableIntStateOf(0) }
+    var recording by remember { mutableStateOf(false) }
+    var refText by remember { mutableStateOf(s.localRefText) }
+    var busy by remember { mutableStateOf(false) }
+    val main = Handler(Looper.getMainLooper())
+    fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_LONG).show()
+
+    CardBox {
+        Text("本机克隆（离线 ZipVoice）", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
+        Hint("3 秒录音即可克隆你的声音，全程离线，无需 Key/联网。模型约 130MB，仅首次下载。")
+        Spacer(Modifier.height(10.dp))
+        Text("模型：${if (modelReady) "已就绪" else "未下载"} ｜ 参考音：${if (refReady) "已录制" else "未录制"}",
+            color = Muted, fontSize = 12.sp)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = {
+                if (downloading) return@OutlinedButton
+                downloading = true; progress = 0
+                scope.launch {
+                    val ok = local.downloadAll { done, total, _ -> progress = done * 100 / total }
+                    withContext(Dispatchers.Main) {
+                        downloading = false
+                        modelReady = ok
+                        toast(if (ok) "模型下载完成，可录参考音" else "模型下载失败，请检查网络")
+                    }
+                }
+            }, modifier = Modifier.weight(1f), enabled = !downloading) {
+                Text(if (downloading) "下载中 $progress%" else (if (modelReady) "重新下载模型" else "下载模型"), fontSize = 12.sp)
+            }
+            Button(onClick = {
+                if (!modelReady) { toast("请先下载模型"); return@Button }
+                if (recording) return@Button
+                recording = true
+                Thread {
+                    try {
+                        val sr = 16000
+                        val minBuf = android.media.AudioRecord.getMinBufferSize(sr,
+                            android.media.AudioFormat.CHANNEL_IN_MONO,
+                            android.media.AudioFormat.ENCODING_PCM_16BIT)
+                        val rec = android.media.AudioRecord(android.media.MediaRecorder.AudioSource.MIC, sr,
+                            android.media.AudioFormat.CHANNEL_IN_MONO,
+                            android.media.AudioFormat.ENCODING_PCM_16BIT, maxOf(minBuf, 4096))
+                        val max = sr * 3
+                        val buf = ShortArray(max)
+                        val chunk = ShortArray(1600)
+                        rec.startRecording()
+                        var total = 0
+                        while (total < max) {
+                            val n = rec.read(chunk, 0, chunk.size)
+                            if (n > 0) { System.arraycopy(chunk, 0, buf, total, minOf(n, max - total)); total += n }
+                        }
+                        rec.stop(); rec.release()
+                        if (total > sr * 2) {
+                            VoiceCloneEngine.writeWav(buf.copyOf(total), sr, local.referenceFile())
+                            refReady = true
+                            main.post { toast("参考音已录制 ${total / sr} 秒，请填对应原文") }
+                        } else main.post { toast("录音太短，请重录") }
+                    } catch (e: Exception) {
+                        main.post { toast("录音失败：${e.message ?: ""}".take(60)) }
+                    } finally { main.post { recording = false } }
+                }.start()
+            }, modifier = Modifier.weight(1f), enabled = !recording,
+                colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                Text(if (recording) "录音中…" else "录 3 秒参考音", color = Color.White, fontSize = 12.sp)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(refText, { refText = it; s.localRefText = it },
+            label = { Text("参考音原文（照读内容，用于对齐音色）") },
+            modifier = Modifier.fillMaxWidth(), minLines = 2)
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = {
+            if (!modelReady || !refReady) { toast("请先下载模型并录参考音"); return@OutlinedButton }
+            if (refText.isBlank()) { toast("请填参考音原文"); return@OutlinedButton }
+            if (busy) return@OutlinedButton
+            busy = true
+            scope.launch {
+                val f = File(ctx.cacheDir, "zipvoice_preview.wav")
+                val err = local.synthesize("大家好，这是本机复刻后的试听效果。", refText, f)
+                withContext(Dispatchers.Main) {
+                    busy = false
+                    if (err == null) playPreview(vm, f, ctx) else toast("合成失败：$err")
+                }
+            }
+        }, modifier = Modifier.fillMaxWidth(), enabled = !busy) {
+            Text(if (busy) "本地合成中…" else "试听本机音色")
+        }
     }
 }
 
