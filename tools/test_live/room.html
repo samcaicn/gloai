@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="background:#111;color:#eee;font:14px sans-serif;padding:12px">
+<h3>模拟直播间（评论采集测试）</h3>
+<div id="comments">
+ <div class="comment-item"><span class="user">老王</span> 这个多少钱？</div>
+ <div class="comment-item"><span class="user">小李</span> 有质保吗</div>
+</div>
+<div style="margin-top:20px"><input id="msg" placeholder="输入评论…" style="padding:8px;width:80%"><button id="send" onclick="add()">发送</button></div>
+<script>
+function add(){var v=document.getElementById('msg').value;if(!v)return;var d=document.createElement('div');d.className='comment-item';d.innerHTML='<span class="user">测试</span> '+v;document.getElementById('comments').appendChild(d);document.getElementById('msg').value='';}
+</script></body></html>

@@ -132,8 +132,8 @@ fun CommentPage(mod: Modifier) {
                     settings.domStorageEnabled = true
                     settings.userAgentString = settings.userAgentString + " TuptupComment/1.0"
                     webViewRef = this
-                    loadUrl(url)
-                    // 页面加载完注入采集脚本
+                    // 关键：loadUrl 之前先注入 JS 桥接对象
+                    client.setupBridge(this)
                     webViewClient = object : android.webkit.WebViewClient() {
                         override fun onPageFinished(view: WebView?, u: String?) {
                             super.onPageFinished(view, u)
@@ -141,6 +141,7 @@ fun CommentPage(mod: Modifier) {
                             client.injectReplyScript("input, textarea, [contenteditable=true]")
                         }
                     }
+                    loadUrl(url)
                 }
             }, modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(260.dp)
                 .clip(RoundedCornerShape(14.dp)).background(Color.Black))
