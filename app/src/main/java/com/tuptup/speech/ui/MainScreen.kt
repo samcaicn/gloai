@@ -314,7 +314,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                             if (total > sr * 2) {
                                 ZipVoiceEngine.writeWav(buf.copyOf(total), sr, local.referenceFile())
                                 local.invalidateRef()
-                                main.post { refReady = true; toast("录好了，填一下刚才读的内容") }
+                                main.post { refReady = true; vm.tts.clearCache(); toast("录好了，填一下刚才读的内容") }
                             } else main.post { toast("录音太短，请重录") }
                         } catch (e: Exception) {
                             main.post { toast("录音失败".take(20)) }
@@ -500,7 +500,7 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
         }
         CardBox {
             Text("播讲语速", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
-            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it }, valueRange = 0.5f..2f)
+            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it; vm.tts.clearCache() }, valueRange = 0.5f..2f)
             Text("${String.format("%.1f", speed)}x", color = Muted, fontSize = 12.sp)
         }
         CardBox {

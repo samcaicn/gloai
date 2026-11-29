@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,6 +32,7 @@ import com.tuptup.speech.ui.theme.*
  * 用户在页面里自行登录 → 点「登录完成」flush cookie 并标记平台，开播页即可显示。
  */
 @SuppressLint("SetJavaScriptEnabled")
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     val ctx = LocalContext.current
@@ -66,9 +66,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                 Hint("选平台 → 页面里登录 → 点保存，开播页显示已登录平台")
                 Spacer(Modifier.height(10.dp))
 
-                // ---- 平台 chips：横向滚动，不换行挤占高度 ----
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // ---- 平台 chips：自动换行，10 个平台一眼全见（横向滚动会藏住后 5 个） ----
+                FlowRow(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
                     Platforms.ALL.forEach { p ->
                         val done = settings.isPlatformLoggedIn(p.name)
                         FilterChip(

@@ -117,11 +117,6 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
         }
 
         Spacer(Modifier.height(18.dp))
-        HomeSectionTitle("快捷入口", "SHORTCUTS")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Shortcut("数据中心", Icons.Default.InsertChart, Modifier.weight(1f)) { onTab(1) }
-            Shortcut("设置", Icons.Default.Settings, Modifier.weight(1f)) { onTab(2) }
-        }
         Text(
             "所有数据仅保存在本机 · 克隆他人声音须本人授权",
             color = Muted, fontSize = 10.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
@@ -168,18 +163,6 @@ private fun StepCard(no: String, title: String, sub: String, mod: Modifier) {
             Spacer(Modifier.height(6.dp))
             Text(title, color = TextMain, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Text(sub, color = Muted, fontSize = 9.sp, maxLines = 2)
-        }
-    }
-}
-
-@Composable
-private fun Shortcut(label: String, icon: ImageVector, mod: Modifier, onClick: () -> Unit) {
-    Surface(color = Card, shape = RoundedCornerShape(14.dp), modifier = mod.clickable(onClick = onClick),
-        tonalElevation = 1.dp) {
-        Column(Modifier.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, contentDescription = label, tint = Accent, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.height(6.dp))
-            Text(label, color = TextMain, fontSize = 11.sp)
         }
     }
 }
