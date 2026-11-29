@@ -161,12 +161,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val result = llm.reply(workInfo(), productsText(), text)
             val reply = result.lines.firstOrNull()
             if (!reply.isNullOrBlank()) {
-                android.util.Log.d("TuptupTTS", "AI reply(${result.mode}): $reply -> 发网页+播讲")
                 _aiReply.value = reply          // 发回直播间输入框
-                // AI 回复也要读出来——这才是"评论回复 TTS"。此前只发网页不播讲，
-                // 观众只听到循环欢迎语，看不到实质回复。
-                _queue.value = _queue.value + SpeechItem(reply, true)
-                pump()
+                // 只有真 AI 回复才播讲。未配接口时的 20 字模板回复又慢又和欢迎语重复，
+                // 只发网页不占播讲队列，避免每条评论都多等 10s 合成。
+                if (result.mode == "api") {
+                    android.util.Log.d("TuptupTTS", "AI reply: $reply -> 发网页+播讲")
+                    _queue.value = _queue.value + SpeechItem(reply, true)
+                    pump()
+                } else {
+                    android.util.Log.d("TuptupTTS", "模板回复(未配AI): $reply -> 仅发网页不播讲")
+                }
             }
         }
     }
