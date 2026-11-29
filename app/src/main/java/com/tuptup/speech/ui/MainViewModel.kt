@@ -41,8 +41,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         refreshProducts()
-        // 空闲预热：我的声音预热克隆模型，默认音色预热主播包
-        if (settings.useLocalVoice) tts.local.warmUp() else tts.anchor.warmUp()
+        // 空闲预热：克隆音要参考音频+参考文本齐全才真正可用，否则预热主播包别白等 477MB
+        val cloneReady = settings.useLocalVoice && tts.local.hasReference() && settings.localRefText.isNotBlank()
+        if (cloneReady) tts.local.warmUp() else tts.anchor.warmUp()
         _ui.value = _ui.value.copy(status = "已就绪")
         // 专业音色包没下过就后台自动下一次：否则默认音色会落到干涩的系统 TTS。
         // 仅 WiFi 下自动拉取 180MB，避免走流量；成功后置标记不再重复。
