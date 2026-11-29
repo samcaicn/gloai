@@ -33,6 +33,8 @@ class TtsEngine(private val ctx: Context) {
     val anchor = AnchorVoiceEngine(ctx.applicationContext, provider = "nnapi")
     /** NNAPI 不可用时的纯 CPU 兜底 */
     private val anchorCpu = AnchorVoiceEngine(ctx.applicationContext, provider = "cpu")
+    /** 豆包语音合成 2.0（云端神经音色 + 情绪指令 + 声音复刻） */
+    val doubao = DoubaoTtsEngine(ctx.applicationContext)
 
     companion object {
         private const val TAG = "TuptupTTS"
@@ -132,19 +134,68 @@ class TtsEngine(private val ctx: Context) {
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
-    /** 统一入口：我的声音 → 在线神经TTS(默认) → 主播音色包/系统离线兜底 */
+    /** 统一入口：我的声音 → 豆包云克隆 → 豆包2.0(默认) → 百度在线 → 端侧/系统兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
-        // 克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就不走克隆。
+        // 本机克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就不走克隆。
         val cloneReady = settings.useLocalVoice && local.hasReference() && settings.localRefText.isNotBlank()
         if (cloneReady) {
             speakZipVoice(text, voice, stylePitch, onDone)
             return
         }
-        // 默认走在线神经 TTS：实测端侧 Kokoro fp32 20 字要 8.6s 且机械，
-        // 百度在线端点 0.5s 返回、云端合成更自然。断网/失败再回退端侧音色包。
+        // 豆包云克隆：音色页选「豆包克隆」且已上传参考音得到 speaker_id
+        if (settings.voiceMode == "doubao_clone" && settings.doubaoCloneSpeaker.isNotBlank()) {
+            speakDoubao(text, voice, stylePitch, onDone, useClone = true)
+            return
+        }
+        // 豆包 2.0：6 个汉字音色 + 情绪指令，音质/语气远好于百度机械音。
+        // 密钥无效(401)/未开通服务时自动降级百度在线 → 端侧，不影响播讲。
+        if (settings.doubaoEnabled) {
+            speakDoubao(text, voice, stylePitch, onDone, useClone = false)
+            return
+        }
         speakOnline(text, onDone) {
             if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
             else speakLocal(text, voice, stylePitch, onDone)
+        }
+    }
+
+    /** 豆包云端播讲；失败自动降级百度在线 → 端侧音色包/系统 TTS */
+    private fun speakDoubao(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?, useClone: Boolean
+    ) {
+        val sid = settings.anchorVoiceSid
+        val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid"
+        val cacheKey = "$tag|${"%.2f".format(speed)}|$text"
+        val cached = synchronized(wavCache) { wavCache[cacheKey] }
+        if (cached != null && cached.exists()) {
+            releasePlayer()
+            _engine.value = "播讲中（缓存）"
+            playFile(cached, "播讲完成", onDone)
+            return
+        }
+        releasePlayer()
+        _engine.value = "豆包合成中…"
+        scope.launch {
+            val t0 = System.currentTimeMillis()
+            val out = File(ctx.cacheDir, "tts_doubao.mp3")
+            val err = doubao.synthesize(text, sid, out, useClone = useClone)
+            if (err == null) {
+                withContext(Dispatchers.Main) {
+                    val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.mp3")
+                    try { out.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包 ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
+                    playFile(out, "豆包播讲", onDone)
+                }
+            } else {
+                Log.w(TAG, "doubao failed: $err in ${System.currentTimeMillis() - t0}ms -> fallback online")
+                withContext(Dispatchers.Main) {
+                    speakOnline(text, onDone) {
+                        if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
+                        else speakLocal(text, voice, stylePitch, onDone)
+                    }
+                }
+            }
         }
     }
 
