@@ -160,19 +160,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val result = llm.reply(workInfo(), productsText(), text)
             val reply = result.lines.firstOrNull()
-            if (!reply.isNullOrBlank()) _aiReply.value = reply
+            if (!reply.isNullOrBlank()) {
+                android.util.Log.d("TuptupTTS", "AI reply(${result.mode}): $reply -> 发网页+播讲")
+                _aiReply.value = reply          // 发回直播间输入框
+                // AI 回复也要读出来——这才是"评论回复 TTS"。此前只发网页不播讲，
+                // 观众只听到循环欢迎语，看不到实质回复。
+                _queue.value = _queue.value + SpeechItem(reply, true)
+                pump()
+            }
         }
     }
 
     fun consumeAiReply() { _aiReply.value = null }
 
     private fun ackFor(user: String): String {
-        val who = if (user.isBlank() || user.length > 8) "宝宝" else user
+        // 短欢迎语：实测 20 字合成要 8.6s，砍到 8 字内降到约 3s，先出声再播 AI 回复。
+        // 实质内容交给后面的 AI 回复播讲（ackFor 只是即时点名反馈）。
+        val who = if (user.isBlank() || user.length > 6) "宝宝" else user
         val tpl = listOf(
-            "欢迎$who 来到直播间，喜欢的宝宝点个关注",
-            "谢谢$who 的支持，想要的宝宝在评论区扣个要",
-            "$who 来啦，马上给大家介绍今天的福利",
-            "看到$who 了，新进来的宝宝可以先看看讲解",
+            "欢迎$who",
+            "谢谢$who",
+            "$who 来啦",
+            "看到$who 了",
         )
         return tpl[ackIdx++ % tpl.size]
     }
@@ -194,6 +203,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun speakItem(item: SpeechItem) {
         speakingNow = true
+        android.util.Log.d("TuptupTTS", "播讲队列: 剩余=${_queue.value.size} isReply=${item.isReply} text=${item.text.take(30)}")
         tts.speed = settings.ttsSpeed
         val stylePitch = if (settings.hasVoiceProfile) settings.voicePitch else 1.0f
         if (!item.isReply) {
