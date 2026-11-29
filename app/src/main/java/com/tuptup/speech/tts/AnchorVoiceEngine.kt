@@ -138,7 +138,8 @@ class AnchorVoiceEngine(private val ctx: Context) {
                             tokens = "$d/tokens.txt",
                             lexicon = "$d/lexicon-zh.txt,$d/lexicon-us-en.txt,$d/lexicon-gb-en.txt"
                         ),
-                        numThreads = 4
+                        // 8 核 CPU（实测 OPPO 8 核）：4→8 线程，20 字合成 8.6s 的瓶颈主要在这
+                        numThreads = 8
                     ),
                     ruleFsts = "$d/date-zh.fst,$d/number-zh.fst,$d/phone-zh.fst"
                 )
