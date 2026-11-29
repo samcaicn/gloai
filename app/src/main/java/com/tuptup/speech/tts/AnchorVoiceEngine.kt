@@ -138,8 +138,9 @@ class AnchorVoiceEngine(private val ctx: Context) {
                             tokens = "$d/tokens.txt",
                             lexicon = "$d/lexicon-zh.txt,$d/lexicon-us-en.txt,$d/lexicon-gb-en.txt"
                         ),
-                        // 8 核 CPU（实测 OPPO 8 核）：4→8 线程，20 字合成 8.6s 的瓶颈主要在这
-                        numThreads = 8
+                        // 实测 8 核 OPPO：8 线程长文本反而更慢（19字 10.9s vs 4线程 20字 8.6s），
+                        // 大小核调度拖累，回退 4 线程。真正提速靠短文本 + 缓存。
+                        numThreads = 4
                     ),
                     ruleFsts = "$d/date-zh.fst,$d/number-zh.fst,$d/phone-zh.fst"
                 )
