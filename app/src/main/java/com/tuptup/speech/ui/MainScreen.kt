@@ -262,7 +262,9 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                     toast("已切换：$voiceName")
                 }, label = { Text("主播音色", fontSize = 12.sp) })
                 FilterChip(selected = mode == "mine", onClick = {
-                    mode = "mine"; s.voiceMode = "mine"; toast("已切换我的声音")
+                    mode = "mine"; s.voiceMode = "mine"
+                    toast(if (local.hasReference() && s.localRefText.isNotBlank())
+                        "已切换我的声音（克隆）" else "已切换：请先录 3 秒并填对应文本，否则仍用主播音色")
                 }, label = { Text("我的声音", fontSize = 12.sp) })
             }
         }

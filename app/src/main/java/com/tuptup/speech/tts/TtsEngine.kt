@@ -120,7 +120,10 @@ class TtsEngine(private val ctx: Context) {
 
     /** 统一入口：我的声音 → 主播音色包 → 系统离线/在线兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
-        if (settings.useLocalVoice) speakZipVoice(text, voice, stylePitch, onDone)
+        // 克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就直接用主播音色包，
+        // 否则合成出来的声音发飘，还平白多等一次 477MB 模型加载。
+        val cloneReady = settings.useLocalVoice && local.hasReference() && settings.localRefText.isNotBlank()
+        if (cloneReady) speakZipVoice(text, voice, stylePitch, onDone)
         else if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
         else speakLocal(text, voice, stylePitch, onDone)
     }
@@ -141,9 +144,15 @@ class TtsEngine(private val ctx: Context) {
                     playFile(File(ctx.cacheDir, "tts_local.wav"), "我的声音", onDone)
                 }
             } else {
-                Log.w(TAG, "local voice failed: $err -> fallback")
-                _engine.value = "播讲中"
-                withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
+                // 失败先降级到主播音色包（仍是自然合成音），只有它也没就绪才落系统 TTS。
+                // 直接掉系统 TTS 是「音色突然变得干涩」的主要来源。
+                Log.w(TAG, "local voice failed: $err -> fallback to anchor")
+                if (anchor.isDownloaded) {
+                    withContext(Dispatchers.Main) { speakAnchor(text, voice, stylePitch, onDone) }
+                } else {
+                    _engine.value = "播讲中"
+                    withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
+                }
             }
         }
     }

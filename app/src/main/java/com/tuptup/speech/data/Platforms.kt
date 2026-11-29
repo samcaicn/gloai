@@ -28,6 +28,18 @@ object Platforms {
         LivePlatform("视频号", "https://channels.weixin.qq.com/login.html", "https://channels.weixin.qq.com/",
             "[class*=comment], [class*=danmu], .chat-item"),
         LivePlatform("淘宝直播", "https://live.taobao.com/", "https://live.taobao.com/",
+            "[class*=comment], [class*=danmu], .chat-item"),
+        // 以下 5 个为 2026-11-29 新增：桌面 UA 实测登录页可达（HTTP 200 + 登录标题/扫码入口）。
+        // 小红书用创作服务平台（主播后台），主站 /login 只有扫码入口无管理后台。
+        LivePlatform("小红书", "https://creator.xiaohongshu.com/login", "https://creator.xiaohongshu.com/",
+            "[class*=comment], [class*=danmu], .chat-item"),
+        LivePlatform("拼多多", "https://mms.pinduoduo.com/login/", "https://mms.pinduoduo.com/",
+            "[class*=comment], [class*=danmu], .chat-item"),
+        LivePlatform("京东直播", "https://passport.jd.com/new/login.aspx", "https://live.jd.com/",
+            "[class*=comment], [class*=danmu], .chat-item"),
+        LivePlatform("斗鱼", "https://passport.douyu.com/", "https://www.douyu.com/",
+            "[class*=chat-item], [class*=comment], [class*=danmu]"),
+        LivePlatform("虎牙", "https://i.huya.com/", "https://www.huya.com/",
             "[class*=comment], [class*=danmu], .chat-item")
     )
 
