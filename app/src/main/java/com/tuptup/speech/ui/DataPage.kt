@@ -68,16 +68,6 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
             }
         }
 
-        Spacer(Modifier.height(16.dp))
-        SectionTitle("快捷管理", "MANAGE")
-        Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
-            tonalElevation = 1.dp) {
-            Column(Modifier.padding(8.dp)) {
-                ManageRow("音色设置", Icons.Default.RecordVoiceOver) { onTab(2) }
-                ManageRow("系统设置", Icons.Default.Settings) { onTab(2) }
-            }
-        }
-
         val now = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(Date())
         Text("本机时间 $now · 数据不上传", color = Muted, fontSize = 10.sp,
             modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp), textAlign = TextAlign.Center)
@@ -142,13 +132,3 @@ private fun StatusRow(label: String, value: String, ok: Boolean) {
     }
 }
 
-@Composable
-private fun ManageRow(label: String, icon: ImageVector, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(14.dp, 12.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, contentDescription = label, tint = Accent, modifier = Modifier.size(19.dp))
-        Spacer(Modifier.width(14.dp))
-        Text(label, color = TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
-        Text("›", color = Muted, fontSize = 18.sp)
-    }
-}

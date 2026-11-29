@@ -138,7 +138,7 @@ class AnchorVoiceEngine(private val ctx: Context) {
                             tokens = "$d/tokens.txt",
                             lexicon = "$d/lexicon-zh.txt,$d/lexicon-us-en.txt,$d/lexicon-gb-en.txt"
                         ),
-                        numThreads = 2
+                        numThreads = 4
                     ),
                     ruleFsts = "$d/date-zh.fst,$d/number-zh.fst,$d/phone-zh.fst"
                 )

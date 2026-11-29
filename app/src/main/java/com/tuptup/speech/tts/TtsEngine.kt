@@ -59,6 +59,17 @@ class TtsEngine(private val ctx: Context) {
         }
     }
 
+    // 合成结果缓存：话术/欢迎语/同一句评论重复播讲时直接回放，省掉几百毫秒到数秒的推理。
+    // key = 引擎+文本+sid/语速；最多 40 条，超出淘汰最早一条。
+    private val wavCache = object : LinkedHashMap<String, File>(40, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, File>?): Boolean {
+            return if (size > 40) {
+                try { eldest?.value?.delete() } catch (_: Exception) {}
+                true
+            } else false
+        }
+    }
+
     private var tts: TextToSpeech? = null
     private var ready = false
     private var mediaPlayer: MediaPlayer? = null
@@ -133,6 +144,14 @@ class TtsEngine(private val ctx: Context) {
         text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
         onDone: (() -> Unit)?
     ) {
+        val cacheKey = "z|${settings.localRefText.hashCode()}|${"%.2f".format(speed)}|$text"
+        val cached = synchronized(wavCache) { wavCache[cacheKey] }
+        if (cached != null && cached.exists()) {
+            releasePlayer()
+            _engine.value = "我的声音 · 播讲中（缓存）"
+            playFile(cached, "我的声音", onDone)
+            return
+        }
         releasePlayer()
         _engine.value = "正在准备…"
         scope.launch {
@@ -141,7 +160,10 @@ class TtsEngine(private val ctx: Context) {
                 anchor.releaseTts() // 克隆与主播包互斥加载，省内存
                 _engine.value = "我的声音 · 播讲中"
                 withContext(Dispatchers.Main) {
-                    playFile(File(ctx.cacheDir, "tts_local.wav"), "我的声音", onDone)
+                    val wav = File(ctx.cacheDir, "tts_local.wav")
+                    val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.wav")
+                    try { wav.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    playFile(wav, "我的声音", onDone)
                 }
             } else {
                 // 失败先降级到主播音色包（仍是自然合成音），只有它也没就绪才落系统 TTS。
@@ -162,17 +184,30 @@ class TtsEngine(private val ctx: Context) {
         text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
         onDone: (() -> Unit)?
     ) {
+        val sid = settings.anchorVoiceSid
+        val cacheKey = "a|$sid|${"%.2f".format(speed)}|$text"
+        val cached = synchronized(wavCache) { wavCache[cacheKey] }
+        if (cached != null && cached.exists()) {
+            releasePlayer()
+            _engine.value = "播讲中（缓存）"
+            playFile(cached, "播讲完成", onDone, adjustSpeed = false)
+            return
+        }
         releasePlayer()
         _engine.value = "正在准备…"
         scope.launch {
             // 语速只由 ttsSpeed 决定：stylePitch 是音高分析结果，乘进语速会让声音忽快忽慢发干
-            val err = anchor.synthesize(text, settings.anchorVoiceSid, File(ctx.cacheDir, "tts_anchor.wav"),
+            val err = anchor.synthesize(text, sid, File(ctx.cacheDir, "tts_anchor.wav"),
                 speed = speed)
             if (err == null) {
                 local.releaseTts() // 互斥加载
                 _engine.value = "播讲中"
                 withContext(Dispatchers.Main) {
-                    playFile(File(ctx.cacheDir, "tts_anchor.wav"), "播讲完成", onDone, adjustSpeed = false)
+                    val wav = File(ctx.cacheDir, "tts_anchor.wav")
+                    // 缓存副本：合成文件下次会被覆盖，必须 copy 一份独立文件
+                    val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.wav")
+                    try { wav.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    playFile(wav, "播讲完成", onDone, adjustSpeed = false)
                 }
             } else {
                 Log.w(TAG, "anchor voice failed: $err -> fallback")
@@ -288,6 +323,14 @@ class TtsEngine(private val ctx: Context) {
             try { it.release() } catch (_: Exception) {}
         }
         mediaPlayer = null
+    }
+
+    /** 换了参考音/音色/语速后调用，避免回放旧声音 */
+    fun clearCache() {
+        synchronized(wavCache) {
+            wavCache.values.forEach { try { it.delete() } catch (_: Exception) {} }
+            wavCache.clear()
+        }
     }
 
     fun stop() {
