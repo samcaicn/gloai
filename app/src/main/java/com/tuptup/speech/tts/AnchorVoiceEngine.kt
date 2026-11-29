@@ -158,25 +158,19 @@ class AnchorVoiceEngine(private val ctx: Context, private val provider: String =
         }
     }
 
-    /** 后台预热：初始化后跑一次基准合成，把本地推理耗时打进日志（判断 NNAPI 是否比 CPU 快） */
+    /**
+     * 后台预热。
+     * 实测：NNAPI 本地 GPU 5 字合成 2433ms（初始化 4288ms），远慢于云端 TTS 的 407ms，
+     * 且白占几百 MB 内存。因此默认播讲走云端，NNAPI 只作断网兜底，不再预热。
+     * 保留此方法供「我的声音」等明确需要端侧时调用。
+     */
     fun warmUp() {
         if (tts != null || !isDownloaded) return
         Thread {
             try {
                 val t0 = System.currentTimeMillis()
-                if (initBlocking()) {
-                    Log.d(TAG, "warmUp OK provider=$provider in ${System.currentTimeMillis() - t0}ms")
-                    // 基准：固定短句，纯推理耗时（不含模型加载）
-                    val b0 = System.currentTimeMillis()
-                    val audio = tts?.generateWithConfig(
-                        "欢迎宝子们",
-                        GenerationConfig(sid = 3, speed = 1f, silenceScale = 0.85f)
-                    )
-                    Log.d(TAG, "benchmark provider=$provider 5chars in ${System.currentTimeMillis() - b0}ms samples=${audio?.samples?.size}")
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "warmUp/benchmark failed: ${e.message}")
-            }
+                if (initBlocking()) Log.d(TAG, "warmUp OK provider=$provider in ${System.currentTimeMillis() - t0}ms")
+            } catch (_: Exception) {}
         }.apply { isDaemon = true; name = "anchor-warmup" }.start()
     }
 

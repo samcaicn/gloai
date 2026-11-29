@@ -41,9 +41,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         refreshProducts()
-        // 空闲预热：克隆音要参考音频+参考文本齐全才真正可用，否则预热主播包别白等 477MB
+        // 默认播讲走云端神经 TTS（0.4s），不预热端侧模型，省 4s 启动时间和几百 MB 内存；
+        // 端侧只作断网兜底，触发时才 lazy 加载。仅当主动选了「我的声音」且材料齐全时预热克隆音。
         val cloneReady = settings.useLocalVoice && tts.local.hasReference() && settings.localRefText.isNotBlank()
-        if (cloneReady) tts.local.warmUp() else tts.anchor.warmUp()
+        if (cloneReady) tts.local.warmUp()
         _ui.value = _ui.value.copy(status = "已就绪")
         // 专业音色包没下过就后台自动下一次：否则默认音色会落到干涩的系统 TTS。
         // 仅 WiFi 下自动拉取 180MB，避免走流量；成功后置标记不再重复。
@@ -59,7 +60,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 if (!wifi) return@launch
                 if (tts.anchor.downloadAll { _, _, _ -> Unit }) {
                     settings.anchorAutoDownloaded = true
-                    tts.anchor.warmUp()
+                    // 下载好即可，不预热：断网兜底时才 lazy init，避免占用内存
                 }
             }
         }
