@@ -129,14 +129,20 @@ class TtsEngine(private val ctx: Context) {
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
-    /** 统一入口：我的声音 → 主播音色包 → 系统离线/在线兜底 */
+    /** 统一入口：我的声音 → 在线神经TTS(默认) → 主播音色包/系统离线兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
-        // 克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就直接用主播音色包，
-        // 否则合成出来的声音发飘，还平白多等一次 477MB 模型加载。
+        // 克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就不走克隆。
         val cloneReady = settings.useLocalVoice && local.hasReference() && settings.localRefText.isNotBlank()
-        if (cloneReady) speakZipVoice(text, voice, stylePitch, onDone)
-        else if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
-        else speakLocal(text, voice, stylePitch, onDone)
+        if (cloneReady) {
+            speakZipVoice(text, voice, stylePitch, onDone)
+            return
+        }
+        // 默认走在线神经 TTS：实测端侧 Kokoro fp32 20 字要 8.6s 且机械，
+        // 百度在线端点 0.5s 返回、云端合成更自然。断网/失败再回退端侧音色包。
+        speakOnline(text, onDone) {
+            if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
+            else speakLocal(text, voice, stylePitch, onDone)
+        }
     }
 
     /** 我的声音播讲；合成失败自动降级默认音色，不让播讲卡死 */
@@ -250,11 +256,20 @@ class TtsEngine(private val ctx: Context) {
         }
     }
 
-    /** 在线兜底：百度翻译 TTS 返回 MP3，用 MediaPlayer 播 STREAM_MUSIC */
-    private fun speakOnline(text: String, onDone: (() -> Unit)?) {
+    /** 在线神经 TTS：百度翻译端点免 key，0.5s 返回；失败走 onFail 回退端侧 */
+    private fun speakOnline(text: String, onDone: (() -> Unit)?, onFail: (() -> Unit)? = null) {
+        val cacheKey = "o|${"%.2f".format(speed)}|$text"
+        val cached = synchronized(wavCache) { wavCache[cacheKey] }
+        if (cached != null && cached.exists()) {
+            releasePlayer()
+            _engine.value = "播讲中（缓存）"
+            playFile(cached, "播讲完成", onDone)
+            return
+        }
         releasePlayer()
         _engine.value = "播讲中…"
         scope.launch {
+            val t0 = System.currentTimeMillis()
             val ok = withContext(Dispatchers.IO) {
                 try {
                     val url = ONLINE_TTS + URLEncoder.encode(text, "UTF-8")
@@ -266,18 +281,26 @@ class TtsEngine(private val ctx: Context) {
                     } else {
                         val f = File(ctx.cacheDir, "tts_online.mp3")
                         f.writeBytes(bytes)
-                        Log.d(TAG, "online tts fetched bytes=${bytes.size}")
+                        // 缓存副本（源 mp3 下次会被覆盖）
+                        val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.mp3")
+                        try { f.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                        Log.d(TAG, "online tts fetched bytes=${bytes.size} in ${System.currentTimeMillis() - t0}ms")
                         withContext(Dispatchers.Main) { playFile(f, "播讲中", onDone) }
                         true
                     }
                 } catch (e: Exception) {
-                    Log.w(TAG, "online tts failed: ${e.message}")
+                    Log.w(TAG, "online tts failed: ${e.message} in ${System.currentTimeMillis() - t0}ms")
                     false
                 }
             }
             if (!ok) {
-                _engine.value = "暂时无法播讲"
-                onDone?.invoke()
+                if (onFail != null) {
+                    Log.w(TAG, "online tts 不可用 -> 回退端侧音色包")
+                    onFail()
+                } else {
+                    _engine.value = "暂时无法播讲"
+                    onDone?.invoke()
+                }
             }
         }
     }
