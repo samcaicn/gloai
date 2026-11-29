@@ -113,7 +113,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
             val o = JSONObject(text)
             if (o.optString("type", "") !in setOf("comment", "pinglun", "danmu", "barrage", "chat", "tokefu")) return
             val d = o.optJSONObject("data") ?: o
-            val user = d.optString("nickname", d.optString("user", d.optString("from", "观众")))
+            val user = d.optString("nickname", d.optString("user", d.optString("from", "宝子们")))
             val content = d.optString("content", d.optString("comment", d.optString("text", d.optString("msg", ""))))
             if (content.isNotBlank()) onComment(user, content)
         } catch (_: Exception) { }
@@ -166,7 +166,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         var key = text;
         if (window.__tuptupCollector.seen[key]) continue;
         window.__tuptupCollector.seen[key] = 1;
-        var u = '观众';
+        var u = '宝子们';
         if (userSel) {
           var un = n.querySelector(userSel);
           if (un) u = (un.innerText || un.textContent || '').trim();

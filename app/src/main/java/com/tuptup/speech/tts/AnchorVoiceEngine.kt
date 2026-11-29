@@ -20,7 +20,7 @@ import java.net.URL
  * 文件清单来自 csukuangfj/kokoro-multi-lang-v1_1（hf-mirror 可直连），
  * 语法合成走 lexicon（v2.0.3 起 dataDir 已废弃，无需 espeak-ng-data）。
  */
-class AnchorVoiceEngine(private val ctx: Context) {
+class AnchorVoiceEngine(private val ctx: Context, private val provider: String = "cpu") {
     companion object {
         private const val TAG = "AnchorVoice"
         private const val MODEL_DIR = "anchor"
@@ -140,7 +140,11 @@ class AnchorVoiceEngine(private val ctx: Context) {
                         ),
                         // 实测 8 核 OPPO：8 线程长文本反而更慢（19字 10.9s vs 4线程 20字 8.6s），
                         // 大小核调度拖累，回退 4 线程。真正提速靠短文本 + 缓存。
-                        numThreads = 4
+                        numThreads = 4,
+                        // provider="nnapi" → ONNX Runtime 经 Android NNAPI 把算子交给
+                        // 设备的 GPU/NPU/DSP（mt6835 无独立 GPU EP，NNAPI 是唯一本地硬件加速通路）。
+                        // 初始化失败或算子不支持时自动回退 cpu。
+                        provider = provider
                     ),
                     ruleFsts = "$d/date-zh.fst,$d/number-zh.fst,$d/phone-zh.fst"
                 )
@@ -154,14 +158,25 @@ class AnchorVoiceEngine(private val ctx: Context) {
         }
     }
 
-    /** 后台预热 */
+    /** 后台预热：初始化后跑一次基准合成，把本地推理耗时打进日志（判断 NNAPI 是否比 CPU 快） */
     fun warmUp() {
         if (tts != null || !isDownloaded) return
         Thread {
             try {
                 val t0 = System.currentTimeMillis()
-                if (initBlocking()) Log.d(TAG, "warmUp OK in ${System.currentTimeMillis() - t0}ms")
-            } catch (_: Exception) {}
+                if (initBlocking()) {
+                    Log.d(TAG, "warmUp OK provider=$provider in ${System.currentTimeMillis() - t0}ms")
+                    // 基准：固定短句，纯推理耗时（不含模型加载）
+                    val b0 = System.currentTimeMillis()
+                    val audio = tts?.generateWithConfig(
+                        "欢迎宝子们",
+                        GenerationConfig(sid = 3, speed = 1f, silenceScale = 0.85f)
+                    )
+                    Log.d(TAG, "benchmark provider=$provider 5chars in ${System.currentTimeMillis() - b0}ms samples=${audio?.samples?.size}")
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "warmUp/benchmark failed: ${e.message}")
+            }
         }.apply { isDaemon = true; name = "anchor-warmup" }.start()
     }
 
