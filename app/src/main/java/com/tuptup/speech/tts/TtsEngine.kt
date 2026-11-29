@@ -29,7 +29,10 @@ import java.util.concurrent.TimeUnit
 class TtsEngine(private val ctx: Context) {
     private val settings = Settings(ctx.applicationContext)
     val local = ZipVoiceEngine(ctx.applicationContext)
-    val anchor = AnchorVoiceEngine(ctx.applicationContext)
+    /** 本地硬件加速兜底：NNAPI 走 GPU/NPU/DSP（mt6835 无独立 GPU EP，NNAPI 是唯一通路） */
+    val anchor = AnchorVoiceEngine(ctx.applicationContext, provider = "nnapi")
+    /** NNAPI 不可用时的纯 CPU 兜底 */
+    private val anchorCpu = AnchorVoiceEngine(ctx.applicationContext, provider = "cpu")
 
     companion object {
         private const val TAG = "TuptupTTS"
@@ -203,20 +206,26 @@ class TtsEngine(private val ctx: Context) {
         _engine.value = "正在准备…"
         scope.launch {
             // 语速只由 ttsSpeed 决定：stylePitch 是音高分析结果，乘进语速会让声音忽快忽慢发干
-            val err = anchor.synthesize(text, sid, File(ctx.cacheDir, "tts_anchor.wav"),
-                speed = speed)
+            val out = File(ctx.cacheDir, "tts_anchor.wav")
+            // 本地 GPU（NNAPI）优先；失败再用 CPU 音色包；都不行才落系统 TTS。
+            var err = anchor.synthesize(text, sid, out, speed = speed)
+            Log.d(TAG, "anchor(nnapi) synth: ${if (err == null) "OK" else err}")
+            if (err != null) {
+                anchor.releaseTts()
+                err = anchorCpu.synthesize(text, sid, out, speed = speed)
+                Log.d(TAG, "anchor(cpu) synth: ${if (err == null) "OK" else err}")
+            }
             if (err == null) {
                 local.releaseTts() // 互斥加载
                 _engine.value = "播讲中"
                 withContext(Dispatchers.Main) {
-                    val wav = File(ctx.cacheDir, "tts_anchor.wav")
                     // 缓存副本：合成文件下次会被覆盖，必须 copy 一份独立文件
                     val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.wav")
-                    try { wav.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
-                    playFile(wav, "播讲完成", onDone, adjustSpeed = false)
+                    try { out.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    playFile(out, "播讲完成", onDone, adjustSpeed = false)
                 }
             } else {
-                Log.w(TAG, "anchor voice failed: $err -> fallback")
+                Log.w(TAG, "anchor voice failed: $err -> system TTS")
                 _engine.value = "播讲中"
                 withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
             }
