@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.tts.AnchorVoiceEngine
+import com.tuptup.speech.tts.DoubaoTtsEngine
 import com.tuptup.speech.tts.ZipVoiceEngine
 import com.tuptup.speech.ui.theme.*
 import kotlinx.coroutines.Dispatchers
@@ -230,7 +231,6 @@ fun ProductPage(vm: MainViewModel, list: List<Product>, mod: Modifier) {
 fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     val ctx = LocalContext.current
     val local = vm.tts.local
-    val anchor = vm.tts.anchor
     val scope = rememberCoroutineScope()
     var refText by remember { mutableStateOf(s.localRefText) }
     var modelReady by remember { mutableStateOf(local.isDownloaded) }
@@ -241,10 +241,11 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var busy by remember { mutableStateOf(false) }
     var filter by remember { mutableStateOf("all") }
     var mode by remember { mutableStateOf(s.voiceMode) }
-    var packReady by remember { mutableStateOf(anchor.isDownloaded) }
-    var packBusy by remember { mutableStateOf(false) }
-    var packProgress by remember { mutableIntStateOf(0) }
     var anchorSid by remember { mutableIntStateOf(AnchorVoiceEngine.normalizeSid(s.anchorVoiceSid)) }
+    var doubaoOn by remember { mutableStateOf(s.doubaoEnabled) }
+    var doubaoKey by remember { mutableStateOf(s.doubaoApiKey) }
+    var cloneSpeaker by remember { mutableStateOf(s.doubaoCloneSpeaker) }
+    var cloneBusy by remember { mutableStateOf(false) }
     val main = Handler(Looper.getMainLooper())
     fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
 
@@ -258,7 +259,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 FilterChip(selected = mode == "default", onClick = {
                     mode = "default"; s.voiceMode = "default"
-                    val voiceName = AnchorVoiceEngine.voice(anchorSid)?.name ?: "主播音色"
+                    val voiceName = DoubaoTtsEngine.voice(anchorSid)?.name ?: "温柔女声"
                     toast("已切换：$voiceName")
                 }, label = { Text("主播音色", fontSize = 12.sp) })
                 FilterChip(selected = mode == "mine", onClick = {
@@ -266,6 +267,34 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                     toast(if (local.hasReference() && s.localRefText.isNotBlank())
                         "已切换我的声音（克隆）" else "已切换：请先录 3 秒并填对应文本，否则仍用主播音色")
                 }, label = { Text("我的声音", fontSize = 12.sp) })
+                if (cloneSpeaker.isNotBlank()) {
+                    FilterChip(selected = mode == "doubao_clone", onClick = {
+                        mode = "doubao_clone"; s.voiceMode = "doubao_clone"
+                        toast("已切换：豆包云克隆")
+                    }, label = { Text("豆包克隆", fontSize = 12.sp) })
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Switch(checked = doubaoOn, onCheckedChange = {
+                    doubaoOn = it; s.doubaoEnabled = it; vm.tts.clearCache()
+                    toast(if (it) "已启用豆包 2.0 云端音色" else "已关闭，改用在线兜底音色")
+                })
+                Spacer(Modifier.width(8.dp))
+                Text("豆包 2.0 云端音色（自然语气）", fontSize = 12.sp, color = TextMain)
+            }
+            if (doubaoOn) {
+                Spacer(Modifier.height(6.dp))
+                OutlinedTextField(
+                    value = doubaoKey,
+                    onValueChange = { doubaoKey = it; s.doubaoApiKey = it.trim() },
+                    label = { Text("火山方舟 API Key（ark-…）", fontSize = 11.sp) },
+                    placeholder = { Text("在音色页填入你的有效 Key", fontSize = 11.sp) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 12.sp)
+                )
+                Hint("填 Key 后点下方「试听当前音色」；401 表示 Key 无效或未开通语音合成 2.0")
             }
         }
 
@@ -345,12 +374,36 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }, modifier = Modifier.fillMaxWidth(), enabled = !busy) {
                 Text(if (busy) "准备中…" else "试听我的声音")
             }
+            Spacer(Modifier.height(8.dp))
+            // 豆包云克隆：上传录音到火山，得到 speaker_id；注意本机录的 3 秒音频也可直接用
+            OutlinedButton(onClick = {
+                if (!refReady) { toast("请先录 3 秒"); return@OutlinedButton }
+                if (cloneBusy) return@OutlinedButton
+                cloneBusy = true
+                scope.launch {
+                    val sid = vm.tts.doubao.cloneVoice(local.referenceFile())
+                    withContext(Dispatchers.Main) {
+                        cloneBusy = false
+                        if (sid != null) {
+                            cloneSpeaker = sid; s.doubaoCloneSpeaker = sid
+                            mode = "doubao_clone"; s.voiceMode = "doubao_clone"
+                            vm.tts.clearCache()
+                            toast("豆包克隆成功，已切换")
+                        } else toast("克隆失败：检查豆包 Key 是否开通声音复刻 2.0")
+                    }
+                }
+            }, modifier = Modifier.fillMaxWidth(), enabled = !cloneBusy) {
+                Text(if (cloneBusy) "上传中…" else (if (cloneSpeaker.isNotBlank()) "重新上传到豆包克隆" else "上传到豆包克隆（需开通声音复刻 2.0）"))
+            }
+            if (cloneSpeaker.isNotBlank()) {
+                Hint("豆包克隆音色 ID：$cloneSpeaker")
+            }
         }
 
-        // 主播音色（含克隆，按性别筛选；点击即切换）
+        // 主播音色（豆包 2.0 云端，按性别筛选；点击即切换）
         CardBox {
             Text("音色列表", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain)
-            Hint("点击汉字名称即切换；女声 3 款 / 男声 3 款")
+            Hint("豆包 2.0 神经音色 · 女声 3 款 / 男声 3 款 · 点击即切换")
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("全部" to "all", "女声" to "女声", "男声" to "男声").forEach { (label, key) ->
@@ -359,72 +412,61 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 }
             }
             Spacer(Modifier.height(4.dp))
-            if (refReady) {
-                Row(Modifier.fillMaxWidth().clickable {
-                    mode = "mine"; s.voiceMode = "mine"; toast("已切换：我的声音")
-                }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.RecordVoiceOver, null, tint = if (mode == "mine") Accent else Muted)
-                    Spacer(Modifier.width(10.dp))
-                    Text("我的声音", fontSize = 14.sp, color = if (mode == "mine") Accent else TextMain)
-                    Spacer(Modifier.width(8.dp))
-                    VoiceTag("克隆", Accent)
-                    Spacer(Modifier.weight(1f))
-                    if (mode == "mine") Text("使用中", color = Accent, fontSize = 11.sp)
+            if (refReady || cloneSpeaker.isNotBlank()) {
+                if (refReady) {
+                    Row(Modifier.fillMaxWidth().clickable {
+                        mode = "mine"; s.voiceMode = "mine"; toast("已切换：我的声音（本机克隆）")
+                    }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.RecordVoiceOver, null, tint = if (mode == "mine") Accent else Muted)
+                        Spacer(Modifier.width(10.dp))
+                        Text("我的声音", fontSize = 14.sp, color = if (mode == "mine") Accent else TextMain)
+                        Spacer(Modifier.width(8.dp))
+                        VoiceTag("本机克隆", Accent)
+                        Spacer(Modifier.weight(1f))
+                        if (mode == "mine") Text("使用中", color = Accent, fontSize = 11.sp)
+                    }
+                    HorizontalDivider(color = Line)
                 }
-                HorizontalDivider(color = Line)
+                if (cloneSpeaker.isNotBlank()) {
+                    Row(Modifier.fillMaxWidth().clickable {
+                        mode = "doubao_clone"; s.voiceMode = "doubao_clone"; toast("已切换：豆包云克隆")
+                    }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.RecordVoiceOver, null, tint = if (mode == "doubao_clone") Accent else Muted)
+                        Spacer(Modifier.width(10.dp))
+                        Text("豆包克隆", fontSize = 14.sp, color = if (mode == "doubao_clone") Accent else TextMain)
+                        Spacer(Modifier.width(8.dp))
+                        VoiceTag("云端克隆", Accent)
+                        Spacer(Modifier.weight(1f))
+                        if (mode == "doubao_clone") Text("使用中", color = Accent, fontSize = 11.sp)
+                    }
+                    HorizontalDivider(color = Line)
+                }
             }
-            if (!packReady) {
-                // 主播音色包一键下载（约180MB，一次下载离线可用）
-                Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+            val shown = DoubaoTtsEngine.VOICES.filter { filter == "all" || it.gender == filter }
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
+                items(shown) { v ->
+                    val active = mode == "default" && anchorSid == v.sid
+                    Row(Modifier.fillMaxWidth().clickable {
+                        anchorSid = v.sid; s.anchorVoiceSid = v.sid
+                        mode = "default"; s.voiceMode = "default"
+                        vm.tts.clearCache()
+                        toast("已切换：${v.name}")
+                    }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
+                        Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("专业主播音色包", fontSize = 14.sp, color = TextMain)
-                            Hint("男女多款可选，下载后离线可用")
+                            Text(v.name, fontSize = 14.sp, color = if (active) Accent else TextMain)
+                            Spacer(Modifier.height(2.dp))
+                            VoiceTag(v.gender, if (v.gender == "女声") Accent else Muted)
                         }
-                        Button(onClick = {
-                            if (packBusy) return@Button
-                            packBusy = true; packProgress = 0
-                            scope.launch {
-                                val ok = anchor.downloadAll { done, total, _ -> packProgress = done * 100 / total }
-                                withContext(Dispatchers.Main) {
-                                    packBusy = false; packReady = ok
-                                    toast(if (ok) "音色包准备好了" else "下载失败，请检查网络后重试")
-                                    if (ok) vm.resumePlayback()
-                                }
-                            }
-                        }, enabled = !packBusy, colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                            Text(if (packBusy) "$packProgress%" else "下载", color = Color.White, fontSize = 12.sp)
-                        }
-                    }
-                    if (packBusy) LinearProgressIndicator(packProgress / 100f, Modifier.fillMaxWidth())
-                }
-            } else {
-                val shown = AnchorVoiceEngine.VOICES.filter { filter == "all" || it.gender == filter }
-                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
-                    items(shown) { v ->
-                        val active = mode != "mine" && anchorSid == v.sid
-                        Row(Modifier.fillMaxWidth().clickable {
-                            anchorSid = v.sid; s.anchorVoiceSid = v.sid
-                            mode = "default"; s.voiceMode = "default"
-                            toast("已切换：${v.name}")
-                        }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
-                            Spacer(Modifier.width(10.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(v.name, fontSize = 14.sp, color = if (active) Accent else TextMain)
-                                Spacer(Modifier.height(2.dp))
-                                VoiceTag(v.gender, if (v.gender == "女声") Accent else Muted)
-                            }
-                            if (active) Text("使用中", color = Accent, fontSize = 11.sp)
-                        }
+                        if (active) Text("使用中", color = Accent, fontSize = 11.sp)
                     }
                 }
-                if (mode == "mine" && refReady) {
-                    Hint("当前使用我的声音，点上面列表切回主播音色")
-                }
-                OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (mode == "mine" && refReady) "试听我的声音" else "试听")
-                }
+            }
+            Spacer(Modifier.height(6.dp))
+            Hint("豆包 Key 无效/断网时自动降级在线兜底；端侧音色包仍可保留作离线备用")
+            OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
+                Text("试听当前音色")
             }
         }
         Spacer(Modifier.height(30.dp))

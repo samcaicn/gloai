@@ -43,6 +43,21 @@ class Settings(ctx: Context) {
         const val BUILTIN_API_MODEL = "deepseek-v4-flash"
     }
 
+    /** 豆包 TTS 的方舟 API Key（音色页填写；密钥不入库） */
+    var doubaoApiKey: String
+        get() = sp.getString("doubaoApiKey", "") ?: ""
+        set(v) = sp.edit().putString("doubaoApiKey", v).apply()
+
+    /** 豆包声音复刻得到的 speaker_id（S_xxx），空则用官方音色 */
+    var doubaoCloneSpeaker: String
+        get() = sp.getString("doubaoCloneSpeaker", "") ?: ""
+        set(v) = sp.edit().putString("doubaoCloneSpeaker", v).apply()
+
+    /** 是否启用豆包云端 TTS（默认开；关闭则走百度在线端点） */
+    var doubaoEnabled: Boolean
+        get() = sp.getBoolean("doubaoEnabled", true)
+        set(v) = sp.edit().putBoolean("doubaoEnabled", v).apply()
+
     var selectedVoiceId: String
         get() = sp.getString("selectedVoiceId", "") ?: ""
         set(v) = sp.edit().putString("selectedVoiceId", v).apply()
