@@ -64,6 +64,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     IconButton(onClick = onClose) { Icon(Icons.Default.Close, "关闭", tint = Muted) }
                 }
                 Hint("选平台 → 页面里登录 → 点保存，开播页显示已登录平台")
+                Hint("桌面 UA 模式（手机 UA 不给登录入口）；页面偏宽时双指缩放、拖动画面查看")
                 Spacer(Modifier.height(10.dp))
 
                 // ---- 平台 chips：自动换行，10 个平台一眼全见（横向滚动会藏住后 5 个） ----
@@ -102,8 +103,11 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     this.settings.domStorageEnabled = true
                                     this.settings.useWideViewPort = true
                                     this.settings.loadWithOverviewMode = true
+                                    // 桌面 UA 页面宽，必须支持双指缩放 + 拖动才能看到完整登录入口
+                                    this.settings.setSupportZoom(true)
                                     this.settings.builtInZoomControls = true
                                     this.settings.displayZoomControls = false
+                                    this.isScrollbarFadingEnabled = false
                                     // 关键：桌面 UA 才会渲染出「登录」按钮
                                     this.settings.userAgentString = desktopUa
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
