@@ -137,8 +137,19 @@ class Settings(ctx: Context) {
         get() = sp.getString("loggedInPlatforms", "") ?: ""
         set(v) = sp.edit().putString("loggedInPlatforms", v).apply()
 
+    /** 每个平台的完整 cookie 快照（域名+路径+值），杀进程/重启后恢复用 */
+    fun platformCookies(name: String): String =
+        sp.getString("cookies_$name", "") ?: ""
+
+    fun savePlatformCookies(name: String, cookies: String) =
+        sp.edit().putString("cookies_$name", cookies).apply()
+
+    /** cookie 快照时间：用于提示登录态可能过期 */
+    fun cookieSavedAt(name: String): Long = sp.getLong("cookieAt_$name", 0L)
+
     fun isPlatformLoggedIn(name: String): Boolean =
-        loggedInPlatforms.split(",").any { it == name }
+        loggedInPlatforms.split(",").any { it == name } &&
+            platformCookies(name).isNotBlank() // 有 cookie 快照才算真的登录，避免只点按钮的空标记
 
     fun markPlatformLoggedIn(name: String) {
         val set = loggedInPlatforms.split(",").filter { it.isNotBlank() }.toMutableSet()
@@ -149,5 +160,6 @@ class Settings(ctx: Context) {
     fun clearPlatformLoggedIn(name: String) {
         val set = loggedInPlatforms.split(",").filter { it.isNotBlank() && it != name }.toMutableSet()
         loggedInPlatforms = set.joinToString(",")
+        sp.edit().remove("cookies_$name").remove("cookieAt_$name").apply()
     }
 }

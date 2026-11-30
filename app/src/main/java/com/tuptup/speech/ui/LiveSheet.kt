@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.tuptup.speech.data.CookieVault
 import com.tuptup.speech.data.Platforms
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.live.LiveCommentClient
@@ -38,6 +39,8 @@ import com.tuptup.speech.ui.theme.*
 @Composable
 fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     val ctx = LocalContext.current
+    // 进入开播即拉起前台服务：锁屏/切后台后网络合成与播放不被冻结
+    LaunchedEffect(Unit) { vm.startBackgroundSpeech() }
     val client = remember { LiveCommentClient.get(ctx) }
     val comments by client.comments.collectAsState()
     val status by client.status.collectAsState()
@@ -132,14 +135,36 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
                                             "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
                                         CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                        // 关键：开播页是另一个 WebView 实例，必须先恢复该平台 cookie，
+                                        // 否则登录页登录过、这里却是未登录状态。
+                                        CookieVault.restore(settings.platformCookies(platform.name), platform.liveUrl)
                                         webViewRef = this
                                         client.setupBridge(this)
+                                        var retryCount = 0
                                         webViewClient = object : android.webkit.WebViewClient() {
                                             override fun onPageFinished(view: WebView?, u: String?) {
                                                 super.onPageFinished(view, u)
+                                                retryCount = 0
+                                                CookieManager.getInstance().flush()
                                                 (view as? PanWebView)?.autoFitContent()
                                                 client.attachWebView(this@apply, platform.selector)
                                                 client.injectReplyScript("input, textarea, [contenteditable=true]")
+                                                // 登录态过期会跳回登录页，及时提示而不是静默采不到评论
+                                                view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
+                                                    val anon = CookieVault.isLoggedIn(r) == false && r?.contains("hasLogin\":true") == true
+                                                    if (anon) toast = "${platform.name} 登录态可能已过期，请回设置重新登录"
+                                                }
+                                            }
+
+                                            override fun onReceivedError(
+                                                view: WebView?, request: android.webkit.WebResourceRequest?,
+                                                error: android.webkit.WebResourceError?
+                                            ) {
+                                                super.onReceivedError(view, request, error)
+                                                if (request?.isForMainFrame == true && retryCount < 2) {
+                                                    retryCount++
+                                                    view?.postDelayed({ view.reload() }, 1200L * retryCount)
+                                                }
                                             }
                                         }
                                         loadUrl(platform.liveUrl)

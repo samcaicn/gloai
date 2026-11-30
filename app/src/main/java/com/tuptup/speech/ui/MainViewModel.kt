@@ -6,7 +6,11 @@ import androidx.lifecycle.viewModelScope
 import com.tuptup.speech.data.*
 import com.tuptup.speech.network.ContextApi
 import com.tuptup.speech.network.LlmApi
+import com.tuptup.speech.tts.SpeechService
 import com.tuptup.speech.tts.TtsEngine
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -27,7 +31,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val db = AppDatabase.get(app)
     private val llm = LlmApi(settings)
     private val contextApi = ContextApi(settings)
-    val tts = TtsEngine(app)
+    /** 应用级单例：ViewModel 重建/Activity 退出后播讲不中断 */
+    val tts = TtsEngine.get(app)
+    /** 播讲编排作用域：不随 viewModelScope 取消，锁屏后台继续把队列播完 */
+    private val speechScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val _ui = MutableStateFlow(UiState())
     val ui: StateFlow<UiState> = _ui.asStateFlow()
@@ -114,7 +121,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val stylePitch = if (settings.hasVoiceProfile) settings.voicePitch else 1.0f
         tts.speed = settings.ttsSpeed
         tts.speak(text, null, stylePitch) {
-            viewModelScope.launch { _ui.value = _ui.value.copy(playingIndex = -1) }
+            speechScope.launch { _ui.value = _ui.value.copy(playingIndex = -1) }
         }
     }
 
@@ -158,7 +165,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val now = System.currentTimeMillis()
         if (now - lastAiReplyAt < 8_000) return
         lastAiReplyAt = now
-        viewModelScope.launch {
+        speechScope.launch {
             val result = llm.reply(workInfo(), productsText(), text)
             val reply = result.lines.firstOrNull()
             if (!reply.isNullOrBlank()) {
@@ -217,7 +224,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         tts.speak(item.text, null, stylePitch) {
             speakingNow = false
-            viewModelScope.launch { _ui.value = _ui.value.copy(playingIndex = -1) }
+            speechScope.launch { _ui.value = _ui.value.copy(playingIndex = -1) }
             mainHandler.post { pump() }
         }
     }
@@ -225,7 +232,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** 无评论时自动生成产品讲解（AI 直出，去重） */
     private fun explainNext() {
         explaining = true
-        viewModelScope.launch {
+        speechScope.launch {
             val line = try { generateExplanationLine() } catch (e: Exception) {
                 _ui.value = _ui.value.copy(note = "讲解生成失败：${e.message?.take(40) ?: "稍后重试"}")
                 null
@@ -258,5 +265,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun refreshProducts() = viewModelScope.launch { _products.value = db.productDao().all() }
 
-    override fun onCleared() { super.onCleared(); tts.shutdown() }
+    /**
+     * 开播：拉起前台服务，保证切后台/锁屏后评论采集与播讲仍继续。
+     * 服务只负责保活与唤醒锁，队列编排在本 ViewModel 的应用级作用域里。
+     */
+    fun startBackgroundSpeech() {
+        SpeechService.start(getApplication())
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        // 不调用 tts.shutdown()：引擎是应用级单例，ViewModel 销毁（如切页面）后
+        // 队列和媒体播放器仍要继续播完，等 App 进程结束由系统回收。
+    }
 }

@@ -10,6 +10,7 @@ import android.util.Log
 import com.tuptup.speech.data.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,7 +27,14 @@ import java.util.concurrent.TimeUnit
  * 播讲引擎：优先系统离线 TTS；系统无引擎/无中文数据时自动切在线合成（百度翻译 TTS）。
  * 两条路都必须回调 onDone，否则 UI 的“播放中”会卡住。
  */
-class TtsEngine(private val ctx: Context) {
+class TtsEngine private constructor(private val ctx: Context) {
+    companion object {
+        @Volatile private var instance: TtsEngine? = null
+        /** 应用级单例：Activity 退出/旋转不重建播讲引擎，队列与媒体播放器得以延续 */
+        fun get(ctx: Context): TtsEngine = instance ?: synchronized(this) {
+            instance ?: TtsEngine(ctx.applicationContext).also { instance = it }
+        }
+    }
     private val settings = Settings(ctx.applicationContext)
     val local = ZipVoiceEngine(ctx.applicationContext)
     /** 本地硬件加速兜底：NNAPI 走 GPU/NPU/DSP（mt6835 无独立 GPU EP，NNAPI 是唯一通路） */
@@ -78,8 +86,10 @@ class TtsEngine(private val ctx: Context) {
     private var tts: TextToSpeech? = null
     private var ready = false
     private var mediaPlayer: MediaPlayer? = null
-    private val client = OkHttpClient.Builder().callTimeout(15, TimeUnit.SECONDS).build()
-    private val scope = CoroutineScope(Dispatchers.Main)
+    private val client = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS)
+        .readTimeout(12, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build()
+    /** 应用级作用域：不随 ViewModel/Activity 销毁而取消，锁屏后台也能把合成与播放跑完 */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     var speed: Float = 1.0f
     var pitch: Float = 1.0f
