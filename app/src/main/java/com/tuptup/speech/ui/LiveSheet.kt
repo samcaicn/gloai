@@ -135,6 +135,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                         webViewClient = object : android.webkit.WebViewClient() {
                                             override fun onPageFinished(view: WebView?, u: String?) {
                                                 super.onPageFinished(view, u)
+                                                (view as? PanWebView)?.autoFitContent()
                                                 client.attachWebView(this@apply, platform.selector)
                                                 client.injectReplyScript("input, textarea, [contenteditable=true]")
                                             }
@@ -147,7 +148,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         }
                     }
                     Spacer(Modifier.height(10.dp))
-                    Text("桌面 UA · 单指拖动/双指缩放，右侧按钮兜底平移", color = Muted, fontSize = 11.sp)
+                    Text("桌面 UA · 自动缩到屏宽，按钮缩放 + 单指拖动", color = Muted, fontSize = 11.sp)
                     Text("请在页面里进入自己的直播间，评论会自动采集并播讲", color = Muted, fontSize = 11.sp)
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

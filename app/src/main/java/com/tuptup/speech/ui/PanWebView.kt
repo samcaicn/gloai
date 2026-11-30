@@ -6,6 +6,7 @@ import android.util.Log
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.webkit.WebView
+import java.util.Locale
 import kotlin.math.abs
 
 /**
@@ -156,6 +157,49 @@ class PanWebView @JvmOverloads constructor(
     fun resetPan() {
         scrollTo(0, 0)
         evaluateJavascript("window.scrollTo(0,0)", null)
+    }
+
+    /**
+     * WebView.zoomOut()/zoomIn() 对视频号这种 viewport+min-width 页面无效，
+     * 直接给 body 加 CSS zoom。首次加载自动缩到屏宽，之后按钮可继续缩放。
+     */
+    fun autoFitContent() {
+        val fit = Runnable {
+            evaluateJavascript(
+                """(function(){
+                  var d = document.documentElement;
+                  var b = document.body;
+                  if (!b) return 'no body';
+                  var sw = Math.max(d.scrollWidth || 0, b.scrollWidth || 0);
+                  var vw = window.innerWidth || d.clientWidth || 0;
+                  if (sw <= vw + 4) return JSON.stringify({vw:vw, sw:sw, z:window.__tuptupZoom || 1, skipped:true});
+                  var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
+                  b.style.zoom = z;
+                  window.__tuptupZoom = z;
+                  return JSON.stringify({vw:vw, sw:sw, z:z});
+                })()"""
+            ) { result -> Log.d("PanWebViewDiag", "autofit=$result") }
+        }
+        fit.run()
+        // Vue 页面异步渲染，1.5s 后再量一次
+        postDelayed(fit, 1500)
+    }
+
+    fun zoomInCss() = applyCssZoom(1.2)
+
+    fun zoomOutCss() = applyCssZoom(1.0 / 1.2)
+
+    private fun applyCssZoom(factor: Double) {
+        val f = String.format(Locale.US, "%.4f", factor)
+        evaluateJavascript(
+            """(function(){
+              var z = parseFloat(window.__tuptupZoom || 1);
+              z = Math.max(0.25, Math.min(4, z * $f));
+              document.body.style.zoom = z;
+              window.__tuptupZoom = z;
+              return z;
+            })()""", null
+        )
     }
 
     /** 一次性诊断：确认页面是否真的可滚动、缩放比例是多少 */
