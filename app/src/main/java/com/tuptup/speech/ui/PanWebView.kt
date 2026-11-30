@@ -2,6 +2,7 @@ package com.tuptup.speech.ui
 
 import android.content.Context
 import android.util.AttributeSet
+import android.util.Log
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.webkit.WebView
@@ -71,7 +72,9 @@ class PanWebView @JvmOverloads constructor(
                             cancelSent = true
                         }
                         // 达阈值这一帧也位移，手感不丢
-                        scrollBy((lastX - ev.x).toInt(), (lastY - ev.y).toInt())
+                        val dxStart = (lastX - ev.x).toInt()
+                        val dyStart = (lastY - ev.y).toInt()
+                        panBy(dxStart, dyStart)
                         lastX = ev.x
                         lastY = ev.y
                         return true
@@ -83,7 +86,7 @@ class PanWebView @JvmOverloads constructor(
 
                 val dx = (lastX - ev.x).toInt()
                 val dy = (lastY - ev.y).toInt()
-                if (dx != 0 || dy != 0) scrollBy(dx, dy)
+                if (dx != 0 || dy != 0) panBy(dx, dy)
                 lastX = ev.x
                 lastY = ev.y
                 return true // 自己消费，页面不会把拖动当点击/滑动
@@ -102,8 +105,62 @@ class PanWebView @JvmOverloads constructor(
         }
     }
 
-    /** 供 UI 兜底按钮调用 */
-    fun panBy(dx: Int, dy: Int) = scrollBy(dx, dy)
+    /**
+     * 同时走两条滚动通道：
+     * 1) View.scrollBy —— 普通 WebView 页面；
+     * 2) JS window.scrollBy —— 视频号这类吞 touch / 用固定视口的页面。
+     */
+    fun panBy(dx: Int, dy: Int) {
+        scrollBy(dx, dy)
+        evaluateJavascript(
+            """(function(){
+              var s = (window.visualViewport && window.visualViewport.scale) || 1;
+              try { window.scrollBy(${dx} / s, ${dy} / s); } catch (e) {}
+              return window.scrollX + ',' + window.scrollY;
+            })()""", null
+        )
+    }
 
-    fun resetPan() = scrollTo(0, 0)
+    fun resetPan() {
+        scrollTo(0, 0)
+        evaluateJavascript("window.scrollTo(0,0)", null)
+    }
+
+    /** 一次性诊断：确认页面是否真的可滚动、缩放比例是多少 */
+    fun dumpScrollMetrics(tag: String) {
+        evaluateJavascript(
+            """(function(){
+              var d = document.documentElement;
+              var b = document.body;
+              var vv = window.visualViewport;
+              var app = document.querySelector('#app');
+              var info = {
+                innerWidth: window.innerWidth,
+                outerWidth: window.outerWidth,
+                clientWidth: d.clientWidth,
+                scrollWidth: d.scrollWidth,
+                clientHeight: d.clientHeight,
+                scrollHeight: d.scrollHeight,
+                bodyScrollWidth: b ? b.scrollWidth : -1,
+                vvWidth: vv ? vv.width : -1,
+                scale: vv ? vv.scale : -1,
+                scrollX: window.scrollX,
+                scrollY: window.scrollY,
+                appMinWidth: app ? getComputedStyle(app).minWidth : '',
+                appWidth: app ? app.getBoundingClientRect().width : -1
+              };
+              return JSON.stringify(info);
+            })()"""
+        ) { result -> Log.d("PanWebViewDiag", "$tag metrics=$result") }
+
+        evaluateJavascript(
+            """(function(){
+              var before = window.scrollX;
+              try { window.scrollTo(400, 0); } catch (e) { return 'ERR ' + e; }
+              var after = window.scrollX;
+              try { window.scrollTo(before, window.scrollY); } catch (e) {}
+              return JSON.stringify({before: before, after: after});
+            })()"""
+        ) { result -> Log.d("PanWebViewDiag", "$tag probe=$result") }
+    }
 }
