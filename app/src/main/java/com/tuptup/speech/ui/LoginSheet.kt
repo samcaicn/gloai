@@ -1,6 +1,8 @@
 package com.tuptup.speech.ui
 
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
 import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.compose.foundation.background
@@ -156,6 +158,16 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     // 页面偶尔加载不全（视频号二维码、快手骨架屏），提供刷新入口重载登录页
                     OutlinedButton(onClick = { webView?.reload() }, modifier = Modifier.fillMaxWidth()) {
                         Text("刷新登录页（加载不全时点这里）", fontSize = 12.sp)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    OutlinedButton(onClick = {
+                        try {
+                            ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(platform.loginUrl)))
+                        } catch (e: Exception) {
+                            toast = "没有可用浏览器：${e.message}"
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Text("用系统浏览器打开（原生缩放/拖动，仅查看）", fontSize = 12.sp)
                     }
                     Spacer(Modifier.height(6.dp))
                     Button(onClick = {
