@@ -71,14 +71,17 @@ object CookieVault {
 (function(){
   var body = document.body ? (document.body.innerText||'') : '';
   var html = document.documentElement ? document.documentElement.outerHTML : '';
-  var loginWords = ['登录','登陆','扫码登录','立即登录','Sign in','Log in','请先登录'];
-  var userWords = ['退出登录','个人中心','我的账号','我的主页','账号设置','登出','Sign out','我的直播'];
+  // 「登录」入口：明确的动作词，不含「我的」这种导航词（未登录页也有）
+  var loginWords = ['立即登录','扫码登录','密码登录','短信登录','请先登录','登录/注册','Sign in','Log in','登录后'];
+  // 「已登录」铁证：退出/账号菜单，或头像 class（各站通用命名）
+  var userWords = ['退出登录','账号设置','个人中心设置','Sign out','Logout'];
   var hasLogin = false, hasUser = false;
   for (var i=0;i<loginWords.length;i++) if (body.indexOf(loginWords[i])>=0) hasLogin = true;
   for (var j=0;j<userWords.length;j++) if (body.indexOf(userWords[j])>=0) hasUser = true;
-  // cookie 里是否有常见会话字段
+  if (/(avatar|user-?info|user-?name|head-?img|logout)/i.test(html)) hasUser = true;
+  // HttpOnly 的会话 cookie 在 document.cookie 里读不到，这里只是辅助信号
   var ck = document.cookie || '';
-  var sessionish = /(session|token|uid|user_id|passport|sso|sid|auth)/i.test(ck);
+  var sessionish = /(session|token|user_id|passport_auth|sso_token)/i.test(ck);
   return JSON.stringify({hasLogin:hasLogin, hasUser:hasUser, sessionish:sessionish, url:location.href});
 })()
 """.trimIndent()

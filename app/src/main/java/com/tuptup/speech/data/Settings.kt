@@ -142,7 +142,8 @@ class Settings(ctx: Context) {
         sp.getString("cookies_$name", "") ?: ""
 
     fun savePlatformCookies(name: String, cookies: String) =
-        sp.edit().putString("cookies_$name", cookies).apply()
+        sp.edit().putString("cookies_$name", cookies)
+            .putLong("cookieAt_$name", System.currentTimeMillis()).apply()
 
     /** cookie 快照时间：用于提示登录态可能过期 */
     fun cookieSavedAt(name: String): Long = sp.getLong("cookieAt_$name", 0L)
