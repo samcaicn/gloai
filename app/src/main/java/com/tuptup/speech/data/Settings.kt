@@ -41,11 +41,17 @@ class Settings(ctx: Context) {
         const val BUILTIN_API_BASE = "https://aiapi.tuptup.top/v1"
         const val BUILTIN_API_KEY = "sk-BBVvCQz8paR63jmgDpzwattVCxfi"
         const val BUILTIN_API_MODEL = "deepseek-v4-flash"
+        /**
+         * 豆包语音合成 3.0 的 API Key（语音控制台，UUID 格式，非方舟 ark-）。
+         * 当前阶段内置免用户设置；正式发版迁到 CF Worker 中转（App 只带 Worker 地址），
+         * 避免反编译拿到厂商密钥。用户若自行填入 Key 则覆盖此默认值。
+         */
+        const val BUILTIN_DOUBAO_KEY = "449b9cbd-d651-40b8-8685-c9482439c27e"
     }
 
-    /** 豆包 TTS 的 API Key（音色页填写；密钥不入库）。3.0/2.0 各用各自控制台的 Key。 */
+    /** 豆包 TTS API Key：内置默认，用户可填自己的覆盖 */
     var doubaoApiKey: String
-        get() = sp.getString("doubaoApiKey", "") ?: ""
+        get() = sp.getString("doubaoApiKey", "")?.takeIf { it.isNotBlank() } ?: BUILTIN_DOUBAO_KEY
         set(v) = sp.edit().putString("doubaoApiKey", v).apply()
 
     /** 豆包版本：3.0（默认，新控制台 + 82 个英文情感标签）/ 2.0（老 openspeech） */
