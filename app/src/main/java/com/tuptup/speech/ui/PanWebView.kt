@@ -145,10 +145,24 @@ class PanWebView @JvmOverloads constructor(
                 if (!canX && !canY) continue;
                 tryPan(e, tag + '#' + (e.id || '') + '.' + String(e.className || ''));
               }
+              // 站点把滚动锁死时（视频号就是），直接用 CSS transform 平移整个 body。
+              // transformOrigin 固定左上角，位移量按当前 CSS zoom 反算。
+              var z = parseFloat(window.__tuptupZoom || 1);
+              var px = parseFloat(window.__tuptupPanX || 0) + ${dx};
+              var py = parseFloat(window.__tuptupPanY || 0) + ${dy};
+              if (document.body) {
+                document.body.style.transformOrigin = '0 0';
+                document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';
+              }
+              window.__tuptupPanX = px;
+              window.__tuptupPanY = py;
               return JSON.stringify({
                 moved: moved,
                 windowX: window.scrollX,
-                bodyX: document.body ? document.body.scrollLeft : -1
+                bodyX: document.body ? document.body.scrollLeft : -1,
+                panX: px,
+                panY: py,
+                zoom: z
               });
             })()""", null
         )
@@ -156,7 +170,18 @@ class PanWebView @JvmOverloads constructor(
 
     fun resetPan() {
         scrollTo(0, 0)
-        evaluateJavascript("window.scrollTo(0,0)", null)
+        evaluateJavascript(
+            """(function(){
+              window.scrollTo(0,0);
+              window.__tuptupPanX = 0;
+              window.__tuptupPanY = 0;
+              if (document.body) {
+                document.body.scrollLeft = 0;
+                document.body.scrollTop = 0;
+                document.body.style.transform = 'translate(0px,0px)';
+              }
+            })()""", null
+        )
     }
 
     /**
@@ -176,6 +201,10 @@ class PanWebView @JvmOverloads constructor(
                   var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
                   b.style.zoom = z;
                   window.__tuptupZoom = z;
+                  b.style.transformOrigin = '0 0';
+                  b.style.transform = 'translate(0px,0px)';
+                  window.__tuptupPanX = 0;
+                  window.__tuptupPanY = 0;
                   return JSON.stringify({vw:vw, sw:sw, z:z});
                 })()"""
             ) { result -> Log.d("PanWebViewDiag", "autofit=$result") }
