@@ -64,7 +64,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     IconButton(onClick = onClose) { Icon(Icons.Default.Close, "关闭", tint = Muted) }
                 }
                 Hint("选平台 → 页面里登录 → 点保存，开播页显示已登录平台")
-                Hint("桌面 UA 模式（手机 UA 不给登录入口）；单指拖动画面、双指缩放，右侧也有平移按钮")
+                Hint("桌面 UA 模式（手机 UA 不给登录入口）；页面自动缩到屏宽，右侧可继续缩小/放大，单指拖动")
                 Spacer(Modifier.height(10.dp))
 
                 // ---- 平台 chips：自动换行，10 个平台一眼全见（横向滚动会藏住后 5 个） ----
@@ -117,7 +117,10 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             override fun onPageFinished(view: WebView?, u: String?) {
                                                 super.onPageFinished(view, u)
                                                 CookieManager.getInstance().flush()
-                                                (view as? PanWebView)?.dumpScrollMetrics(selected ?: "webview")
+                                                (view as? PanWebView)?.apply {
+                                                    dumpScrollMetrics(selected ?: "webview")
+                                                    autoFitContent()
+                                                }
                                                 // 页面加载完把登录按钮滚到可见处并高亮，避免用户找不到
                                                 view?.evaluateJavascript(
                                                     """(function(){

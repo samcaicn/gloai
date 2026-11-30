@@ -32,8 +32,12 @@ fun WebViewPanControls(webView: WebView?, modifier: Modifier = Modifier) {
         PanButton("→") { webView?.panBySafe(160, 0) }
         PanButton("↑") { webView?.panBySafe(0, -160) }
         PanButton("↓") { webView?.panBySafe(0, 160) }
-        PanButton("−") { webView?.zoomOut() }
-        PanButton("+") { webView?.zoomIn() }
+        PanButton("−") {
+            if (webView is PanWebView) (webView as PanWebView).zoomOutCss() else webView?.zoomOut()
+        }
+        PanButton("+") {
+            if (webView is PanWebView) (webView as PanWebView).zoomInCss() else webView?.zoomIn()
+        }
     }
 }
 
