@@ -117,6 +117,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             override fun onPageFinished(view: WebView?, u: String?) {
                                                 super.onPageFinished(view, u)
                                                 CookieManager.getInstance().flush()
+                                                (view as? PanWebView)?.dumpScrollMetrics(selected ?: "webview")
                                                 // 页面加载完把登录按钮滚到可见处并高亮，避免用户找不到
                                                 view?.evaluateJavascript(
                                                     """(function(){
