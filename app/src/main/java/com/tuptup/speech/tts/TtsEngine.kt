@@ -147,7 +147,7 @@ class TtsEngine(private val ctx: Context) {
             speakDoubao(text, voice, stylePitch, onDone, useClone = true)
             return
         }
-        // 豆包 2.0：6 个汉字音色 + 情绪指令，音质/语气远好于百度机械音。
+        // 豆包 3.0/2.0：6 个汉字音色 + 情感标签，音质/语气远好于百度机械音。
         // 密钥无效(401)/未开通服务时自动降级百度在线 → 端侧，不影响播讲。
         if (settings.doubaoEnabled) {
             speakDoubao(text, voice, stylePitch, onDone, useClone = false)
@@ -184,7 +184,8 @@ class TtsEngine(private val ctx: Context) {
                 withContext(Dispatchers.Main) {
                     val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.mp3")
                     try { out.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
-                    _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包 ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
+                    val ver = if (settings.doubaoVersion == "2.0") "2.0" else "3.0"
+                    _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包$ver ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
                     playFile(out, "豆包播讲", onDone)
                 }
             } else {

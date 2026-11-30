@@ -243,6 +243,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var mode by remember { mutableStateOf(s.voiceMode) }
     var anchorSid by remember { mutableIntStateOf(AnchorVoiceEngine.normalizeSid(s.anchorVoiceSid)) }
     var doubaoOn by remember { mutableStateOf(s.doubaoEnabled) }
+    var doubaoVer by remember { mutableStateOf(s.doubaoVersion) }
     var doubaoKey by remember { mutableStateOf(s.doubaoApiKey) }
     var cloneSpeaker by remember { mutableStateOf(s.doubaoCloneSpeaker) }
     var cloneBusy by remember { mutableStateOf(false) }
@@ -278,23 +279,38 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Switch(checked = doubaoOn, onCheckedChange = {
                     doubaoOn = it; s.doubaoEnabled = it; vm.tts.clearCache()
-                    toast(if (it) "已启用豆包 2.0 云端音色" else "已关闭，改用在线兜底音色")
+                    toast(if (it) "已启用豆包云端音色" else "已关闭，改用在线兜底音色")
                 })
                 Spacer(Modifier.width(8.dp))
-                Text("豆包 2.0 云端音色（自然语气）", fontSize = 12.sp, color = TextMain)
+                Text("豆包云端音色（情感语气）", fontSize = 12.sp, color = TextMain)
             }
             if (doubaoOn) {
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = doubaoVer == "3.0", onClick = {
+                        doubaoVer = "3.0"; s.doubaoVersion = "3.0"; vm.tts.clearCache()
+                        toast("已切豆包 3.0：需语音控制台 API Key")
+                    }, label = { Text("3.0 推荐", fontSize = 11.sp) })
+                    FilterChip(selected = doubaoVer == "2.0", onClick = {
+                        doubaoVer = "2.0"; s.doubaoVersion = "2.0"; vm.tts.clearCache()
+                        toast("已切豆包 2.0：需方舟/旧控制台 Key")
+                    }, label = { Text("2.0", fontSize = 11.sp) })
+                }
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = doubaoKey,
                     onValueChange = { doubaoKey = it; s.doubaoApiKey = it.trim() },
-                    label = { Text("火山方舟 API Key（ark-…）", fontSize = 11.sp) },
-                    placeholder = { Text("在音色页填入你的有效 Key", fontSize = 11.sp) },
+                    label = {
+                        Text(if (doubaoVer == "3.0") "语音控制台 API Key" else "方舟 / 旧控制台 API Key", fontSize = 11.sp)
+                    },
+                    placeholder = { Text("填入当前版本对应的有效 Key", fontSize = 11.sp) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     textStyle = androidx.compose.ui.text.TextStyle(fontSize = 12.sp)
                 )
-                Hint("填 Key 后点下方「试听当前音色」；401 表示 Key 无效或未开通语音合成 2.0")
+                Hint(if (doubaoVer == "3.0")
+                    "3.0 用 voice.cn-beijing.volces.com 控制台的 Key（非 ark-）；82 个情感标签自动加。401=Key 不匹配或未开通"
+                else "2.0 用方舟/旧控制台 Key；401=Key 无效或未开通语音合成 2.0")
             }
         }
 

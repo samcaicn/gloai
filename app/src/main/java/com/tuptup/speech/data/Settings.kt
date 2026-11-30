@@ -43,10 +43,15 @@ class Settings(ctx: Context) {
         const val BUILTIN_API_MODEL = "deepseek-v4-flash"
     }
 
-    /** 豆包 TTS 的方舟 API Key（音色页填写；密钥不入库） */
+    /** 豆包 TTS 的 API Key（音色页填写；密钥不入库）。3.0/2.0 各用各自控制台的 Key。 */
     var doubaoApiKey: String
         get() = sp.getString("doubaoApiKey", "") ?: ""
         set(v) = sp.edit().putString("doubaoApiKey", v).apply()
+
+    /** 豆包版本：3.0（默认，新控制台 + 82 个英文情感标签）/ 2.0（老 openspeech） */
+    var doubaoVersion: String
+        get() = sp.getString("doubaoVersion", "3.0") ?: "3.0"
+        set(v) = sp.edit().putString("doubaoVersion", v).apply()
 
     /** 豆包声音复刻得到的 speaker_id（S_xxx），空则用官方音色 */
     var doubaoCloneSpeaker: String
