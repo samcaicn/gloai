@@ -24,7 +24,7 @@ import android.webkit.WebView
 @Composable
 fun WebViewPanControls(webView: WebView?, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.padding(end = 6.dp, vertical = 10.dp),
+        modifier = modifier.padding(end = 6.dp).padding(vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
