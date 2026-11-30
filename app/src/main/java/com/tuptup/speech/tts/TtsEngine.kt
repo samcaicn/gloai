@@ -28,13 +28,6 @@ import java.util.concurrent.TimeUnit
  * 两条路都必须回调 onDone，否则 UI 的“播放中”会卡住。
  */
 class TtsEngine private constructor(private val ctx: Context) {
-    companion object {
-        @Volatile private var instance: TtsEngine? = null
-        /** 应用级单例：Activity 退出/旋转不重建播讲引擎，队列与媒体播放器得以延续 */
-        fun get(ctx: Context): TtsEngine = instance ?: synchronized(this) {
-            instance ?: TtsEngine(ctx.applicationContext).also { instance = it }
-        }
-    }
     private val settings = Settings(ctx.applicationContext)
     val local = ZipVoiceEngine(ctx.applicationContext)
     /** 本地硬件加速兜底：NNAPI 走 GPU/NPU/DSP（mt6835 无独立 GPU EP，NNAPI 是唯一通路） */
@@ -45,6 +38,12 @@ class TtsEngine private constructor(private val ctx: Context) {
     val doubao = DoubaoTtsEngine(ctx.applicationContext)
 
     companion object {
+        @Volatile private var instance: TtsEngine? = null
+        /** 应用级单例：Activity 退出/旋转不重建播讲引擎，队列与媒体播放器得以延续 */
+        fun get(ctx: Context): TtsEngine = instance ?: synchronized(this) {
+            instance ?: TtsEngine(ctx.applicationContext).also { instance = it }
+        }
+
         private const val TAG = "TuptupTTS"
         private const val SYSTEM_ENGINE = "com.yuemeng.speechsuite" // 本机预装讯飞语萌
         private const val ONLINE_TTS = "https://fanyi.baidu.com/gettts?lan=zh&spd=5&source=web&text="
