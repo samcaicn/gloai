@@ -114,37 +114,40 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     // WebView 占满剩余空间：加载直播页，复用登录 cookie，注入采集脚本
                     Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2)) {
                         key(selected) {
-                            AndroidView(factory = { c ->
-                                WebView(c).apply {
-                                    this.settings.javaScriptEnabled = true
-                                    this.settings.domStorageEnabled = true
-                                    this.settings.useWideViewPort = true
-                                    this.settings.loadWithOverviewMode = true
-                                    this.settings.setSupportZoom(true)
-                                    this.settings.builtInZoomControls = true
-                                    this.settings.displayZoomControls = false
-                                    this.isScrollbarFadingEnabled = false
-                                    // 桌面 UA：与登录页一致，评论区 DOM 才会渲染；页面宽可双指缩放+拖动
-                                    this.settings.userAgentString =
-                                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-                                        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
-                                    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
-                                    webViewRef = this
-                                    client.setupBridge(this)
-                                    webViewClient = object : android.webkit.WebViewClient() {
-                                        override fun onPageFinished(view: WebView?, u: String?) {
-                                            super.onPageFinished(view, u)
-                                            client.attachWebView(this@apply, platform.selector)
-                                            client.injectReplyScript("input, textarea, [contenteditable=true]")
+                            Box(Modifier.fillMaxSize()) {
+                                AndroidView(factory = { c ->
+                                    PanWebView(c).apply {
+                                        this.settings.javaScriptEnabled = true
+                                        this.settings.domStorageEnabled = true
+                                        this.settings.useWideViewPort = true
+                                        this.settings.loadWithOverviewMode = true
+                                        this.settings.setSupportZoom(true)
+                                        this.settings.builtInZoomControls = true
+                                        this.settings.displayZoomControls = false
+                                        this.isScrollbarFadingEnabled = false
+                                        // 桌面 UA：与登录页一致，评论区 DOM 才会渲染；页面宽可双指缩放+拖动
+                                        this.settings.userAgentString =
+                                            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
+                                            "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
+                                        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                        webViewRef = this
+                                        client.setupBridge(this)
+                                        webViewClient = object : android.webkit.WebViewClient() {
+                                            override fun onPageFinished(view: WebView?, u: String?) {
+                                                super.onPageFinished(view, u)
+                                                client.attachWebView(this@apply, platform.selector)
+                                                client.injectReplyScript("input, textarea, [contenteditable=true]")
+                                            }
                                         }
+                                        loadUrl(platform.liveUrl)
                                     }
-                                    loadUrl(platform.liveUrl)
-                                }
-                            }, modifier = Modifier.fillMaxSize())
+                                }, modifier = Modifier.fillMaxSize())
+                                WebViewPanControls(webViewRef, Modifier.align(Alignment.CenterEnd))
+                            }
                         }
                     }
                     Spacer(Modifier.height(10.dp))
-                    Text("桌面 UA · 双指缩放/拖动画面查看完整直播页", color = Muted, fontSize = 11.sp)
+                    Text("桌面 UA · 单指拖动/双指缩放，右侧按钮兜底平移", color = Muted, fontSize = 11.sp)
                     Text("请在页面里进入自己的直播间，评论会自动采集并播讲", color = Muted, fontSize = 11.sp)
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
