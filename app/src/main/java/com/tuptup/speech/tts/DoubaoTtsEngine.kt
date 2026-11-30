@@ -1,6 +1,7 @@
 package com.tuptup.speech.tts
 
 import android.content.Context
+import android.util.Base64
 import android.util.Log
 import com.tuptup.speech.data.Settings
 import kotlinx.coroutines.Dispatchers
@@ -10,50 +11,81 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import java.io.File
-import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
- * 豆包语音合成 2.0（火山引擎方舟 / openspeech V3 接口）。
+ * 豆包语音合成引擎：3.0（主）+ 2.0（备选）。
  *
- * - 普通音色：X-Api-Resource-Id = seed-tts-2.0，speaker 为官方 2.0 音色 ID（*_uranus_bigtts）
- * - 克隆音色：X-Api-Resource-Id = seed-icl-2.0，speaker 为声音复刻得到的 S_xxx
- * - 鉴权：X-Api-Key = 方舟 API Key（用户提供的 ark-xxx）
- * - 情绪：文本里可插 [开心地] / [温柔地] 等括号指令，模型按指令演绎语气
+ * 3.0 = 新控制台体系，域名 voice.cn-beijing.volces.com，X-Api-Key 鉴权（控制台 API Key），
+ *       POST /api/v3/text-to-speech/{voice_id}/streaming，返回 JSONL（ready/audio/final），
+ *       audio 为 base64 分片，需拼接解码。情感用英文 Inline Tag：82 个标签，如 [happy]。
+ * 2.0 = 老 openspeech 体系，X-Api-Resource-Id = seed-tts-2.0，speaker 为 2.0 音色 ID，
+ *       情感用中文方括号指令。两套 key 不同，不能混用。
  *
- * key 无效（401）时 synthesize 返回错误串，由 TtsEngine 自动降级到其他通道。
+ * 失败（401/未开通/网络错）返回错误串，由 TtsEngine 自动降级百度在线 → 端侧，不卡播讲。
  */
 class DoubaoTtsEngine(private val ctx: Context) {
     private val settings = Settings(ctx.applicationContext)
     private val client = OkHttpClient.Builder()
         .connectTimeout(10, TimeUnit.SECONDS)
         .writeTimeout(20, TimeUnit.SECONDS)
-        .readTimeout(30, TimeUnit.SECONDS)
-        .callTimeout(40, TimeUnit.SECONDS)
+        .readTimeout(45, TimeUnit.SECONDS)
+        .callTimeout(60, TimeUnit.SECONDS)
         .build()
 
     companion object {
         private const val TAG = "DoubaoTTS"
-        private const val TTS_URL = "https://openspeech.bytedance.com/api/v3/tts/unidirectional"
+        private const val V3_BASE = "https://voice.cn-beijing.volces.com/api/v3/text-to-speech/"
+        private const val TTS_V2 = "https://openspeech.bytedance.com/api/v3/tts/unidirectional"
+        private const val VOICE_CLONE = "https://openspeech.bytedance.com/api/v3/tts/voice_clone"
         const val RESOURCE_TTS = "seed-tts-2.0"
         const val RESOURCE_CLONE = "seed-icl-2.0"
 
-        /** 6 个汉字音色 → 豆包 2.0 官方音色 ID（沿用端侧 sid 映射，用户无感） */
-        data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String)
+        /**
+         * 6 个汉字音色 → 豆包 3.0 官方音色 ID（沿用端侧 sid 映射，用户无感）。
+         * speaker = 2.0 ID；voice3 = 3.0 ID（命名不同，不能互换）。
+         */
+        data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
         val VOICES = listOf(
-            Voice(3, "温柔女声", "女声", "zh_female_wenrouxiaoya_uranus_bigtts"),
-            Voice(9, "清亮女声", "女声", "zh_female_qingchezizi_uranus_bigtts"),
-            Voice(21, "甜美女声", "女声", "zh_female_tianmeixiaoyuan_uranus_bigtts"),
-            Voice(58, "沉稳男声", "男声", "zh_male_m191_uranus_bigtts"),
-            Voice(66, "磁性男声", "男声", "zh_male_ruyayichen_uranus_bigtts"),
-            Voice(77, "活力男声", "男声", "zh_male_kuailexiaodong_uranus_bigtts")
+            Voice(3, "温柔女声", "女声",
+                "zh_female_wenrouxiaoya_uranus_bigtts",
+                "multi_female_wenrouxiaoya_v3_uranus_bigtts"),
+            Voice(9, "清亮女声", "女声",
+                "zh_female_qingchezizi_uranus_bigtts",
+                "multi_female_zhixingnv_v3_uranus_bigtts"),
+            Voice(21, "甜美女声", "女声",
+                "zh_female_tianmeixiaoyuan_uranus_bigtts",
+                "multi_female_tuanzi_v3_uranus_bigtts"),
+            Voice(58, "沉稳男声", "男声",
+                "zh_male_m191_uranus_bigtts",
+                "multi_male_m191_v3_uranus_bigtts"),
+            Voice(66, "磁性男声", "男声",
+                "zh_male_ruyayichen_uranus_bigtts",
+                "multi_male_ruyayichen_v3_uranus_bigtts"),
+            Voice(77, "活力男声", "男声",
+                "zh_male_kuailexiaodong_uranus_bigtts",
+                "multi_male_yangguangqingnian_v3_uranus_bigtts")
         )
         fun voice(sid: Int): Voice? = VOICES.firstOrNull { it.sid == sid }
 
-        /** 方言/情绪指令：按文本特征自动加前缀，让模型用合适语气播报 */
-        fun decorate(text: String): String {
+        /** 3.0 情感标签：必须在官方 82 个闭集合内；写在 text 里，标签本身不朗读。 */
+        fun decorate3(text: String): String {
+            val t = text.trim()
+            if (t.length > 80) return t
+            return when {
+                Regex("欢迎|来了|欢迎来到|新进|进场").containsMatchIn(t) -> "[happy]$t"
+                Regex("谢谢|感谢|关注|点赞|支持").containsMatchIn(t) -> "[reassuring]$t"
+                Regex("买|下单|优惠|活动|福利|秒杀|库存").containsMatchIn(t) -> "[excited]$t"
+                Regex("\\?|？|吗|怎么|什么|为什么").containsMatchIn(t) -> "[curious]$t"
+                else -> t
+            }
+        }
+
+        /** 2.0 语气指令（中文方括号，仅 2.0 体系用） */
+        fun decorate2(text: String): String {
             val t = text.trim()
             if (t.length > 80) return t
             return when {
@@ -69,15 +101,104 @@ class DoubaoTtsEngine(private val ctx: Context) {
     /** 当前是否可用：key 非空即可试，失败由 synthesize 返回错误 */
     val configured: Boolean get() = settings.doubaoApiKey.isNotBlank()
 
+    /** 当前版本：3.0（默认）或 2.0 */
+    val version: String get() = settings.doubaoVersion
+
     /**
      * 合成到 outFile，成功返回 null，失败返回错误信息。
-     * useClone=true 时用克隆音色（settings.doubaoCloneSpeaker），资源 ID 切 seed-icl-2.0。
+     * useClone=true 时用 settings.doubaoCloneSpeaker（S_xxx 复刻音色 ID）。
      */
     suspend fun synthesize(text: String, sid: Int, outFile: File, useClone: Boolean = false): String? =
+        if (settings.doubaoVersion == "2.0") synthesizeV2(text, sid, outFile, useClone)
+        else synthesizeV3(text, sid, outFile, useClone)
+
+    /** 豆包 3.0：单向流式 HTTP，JSONL 事件里取 base64 音频分片拼接 */
+    private suspend fun synthesizeV3(text: String, sid: Int, outFile: File, useClone: Boolean): String? =
+        withContext(Dispatchers.IO) {
+            val key = settings.doubaoApiKey
+            if (key.isBlank()) return@withContext "未配置豆包 API Key（3.0 用语音控制台 Key）"
+            val cloneSpeaker = settings.doubaoCloneSpeaker
+            if (useClone && cloneSpeaker.isBlank()) return@withContext "未配置克隆音色 ID"
+
+            val voiceId = if (useClone) cloneSpeaker else (voice(sid)?.voice3 ?: VOICES.first().voice3)
+            val body = JSONObject().apply {
+                put("text", decorate3(text))
+                put("model_id", "doubao-seed-tts-3.0")
+                put("language_code", "zh-CN")
+                put("output_format", JSONObject().apply {
+                    put("format", "mp3")
+                    put("sample_rate", 24000)
+                    put("bit_rate", 64000)
+                })
+                put("enable_subtitle", false)
+                if (useClone) {
+                    put("voice_settings", JSONObject().apply {
+                        put("similarity_boost", true)
+                    })
+                }
+            }.toString()
+
+            val t0 = System.currentTimeMillis()
+            try {
+                val req = Request.Builder()
+                    .url(V3_BASE + voiceId + "/streaming")
+                    .header("X-Api-Key", key)
+                    .header("X-Request-Id", UUID.randomUUID().toString())
+                    .header("Content-Type", "application/json; charset=utf-8")
+                    .post(body.toRequestBody("application/json; charset=utf-8".toMediaType()))
+                    .build()
+                val resp = client.newCall(req).execute()
+                if (!resp.isSuccessful) {
+                    val s = resp.body?.string() ?: ""
+                    val msg = try {
+                        JSONObject(s).optJSONObject("error")?.optString("message") ?: ""
+                    } catch (_: Exception) { "" }
+                    Log.w(TAG, "v3 http=${resp.code} msg=$msg body=${s.take(120)}")
+                    return@withContext "豆包3.0失败 http=${resp.code} ${msg.take(60)}"
+                }
+                val source = resp.body?.source()
+                    ?: return@withContext "豆包3.0无响应体"
+                val pcm = ByteArrayOutputStream()
+                var chunks = 0
+                var finished = false
+                while (!source.exhausted() && !finished) {
+                    val line = source.readUtf8Line() ?: break
+                    if (line.isBlank()) continue
+                    val ev = try { JSONObject(line) } catch (_: Exception) { continue }
+                    when (ev.optString("event")) {
+                        "audio" -> {
+                            val b64 = ev.optString("audio")
+                            if (b64.isNotBlank()) {
+                                pcm.write(Base64.decode(b64, Base64.NO_WRAP))
+                                chunks++
+                            }
+                        }
+                        "error" -> {
+                            val err = ev.optJSONObject("error")?.optString("message") ?: "unknown"
+                            Log.w(TAG, "v3 stream error=$err")
+                            return@withContext "豆包3.0错误 ${err.take(60)}"
+                        }
+                        "final" -> finished = true
+                    }
+                }
+                if (pcm.size() < 100) {
+                    Log.w(TAG, "v3 empty audio chunks=$chunks finished=$finished")
+                    return@withContext "豆包3.0音频为空"
+                }
+                outFile.writeBytes(pcm.toByteArray())
+                Log.d(TAG, "v3 OK bytes=${pcm.size()} chunks=$chunks in ${System.currentTimeMillis() - t0}ms voice=$voiceId")
+                null
+            } catch (e: Exception) {
+                Log.w(TAG, "v3 failed: ${e.message} in ${System.currentTimeMillis() - t0}ms")
+                "豆包3.0异常 ${e.message?.take(60)}"
+            }
+        }
+
+    /** 豆包 2.0：老 openspeech 单向接口，成功直接返回 mp3 二进制 */
+    private suspend fun synthesizeV2(text: String, sid: Int, outFile: File, useClone: Boolean): String? =
         withContext(Dispatchers.IO) {
             val key = settings.doubaoApiKey
             if (key.isBlank()) return@withContext "未配置豆包 API Key"
-
             val cloneSpeaker = settings.doubaoCloneSpeaker
             if (useClone && cloneSpeaker.isBlank()) return@withContext "未配置克隆音色 ID"
 
@@ -85,7 +206,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
             val resource = if (useClone) RESOURCE_CLONE else RESOURCE_TTS
             val body = JSONObject().apply {
                 put("req_params", JSONObject().apply {
-                    put("text", decorate(text))
+                    put("text", decorate2(text))
                     put("speaker", speaker)
                     put("audio_params", JSONObject().apply {
                         put("format", "mp3")
@@ -95,9 +216,9 @@ class DoubaoTtsEngine(private val ctx: Context) {
             }.toString()
 
             val t0 = System.currentTimeMillis()
-            return@withContext try {
+            try {
                 val req = Request.Builder()
-                    .url(TTS_URL)
+                    .url(TTS_V2)
                     .header("X-Api-Key", key)
                     .header("X-Api-Resource-Id", resource)
                     .header("X-Api-Request-Id", UUID.randomUUID().toString())
@@ -110,35 +231,36 @@ class DoubaoTtsEngine(private val ctx: Context) {
                     val msg = bytes?.let {
                         try { JSONObject(String(it, Charsets.UTF_8)).optString("message", "") } catch (_: Exception) { "" }
                     } ?: ""
-                    Log.w(TAG, "http=${resp.code} size=${bytes?.size ?: 0} msg=$msg")
-                    "豆包合成失败 http=${resp.code} ${msg.take(60)}"
+                    Log.w(TAG, "v2 http=${resp.code} size=${bytes?.size ?: 0} msg=$msg")
+                    "豆包2.0失败 http=${resp.code} ${msg.take(60)}"
                 } else {
-                    // V3 单向接口成功时直接返回 mp3 二进制；失败返回 JSON（含 header.code）
                     val head = String(bytes.copyOf(minOf(200, bytes.size)), Charsets.UTF_8)
                     if (head.trimStart().startsWith("{") && head.contains("\"header\"")) {
-                        val code = try { JSONObject(String(bytes, Charsets.UTF_8)).getJSONObject("header").optInt("code") } catch (_: Exception) { -1 }
-                        Log.w(TAG, "biz error code=$code body=${head.take(120)}")
-                        "豆包合成错误 code=$code"
+                        val code = try {
+                            JSONObject(String(bytes, Charsets.UTF_8)).getJSONObject("header").optInt("code")
+                        } catch (_: Exception) { -1 }
+                        Log.w(TAG, "v2 biz error code=$code body=${head.take(120)}")
+                        "豆包2.0错误 code=$code"
                     } else {
                         outFile.writeBytes(bytes)
-                        Log.d(TAG, "OK bytes=${bytes.size} in ${System.currentTimeMillis() - t0}ms speaker=$speaker resource=$resource")
+                        Log.d(TAG, "v2 OK bytes=${bytes.size} in ${System.currentTimeMillis() - t0}ms speaker=$speaker")
                         null
                     }
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "failed: ${e.message} in ${System.currentTimeMillis() - t0}ms")
-                "豆包请求异常 ${e.message?.take(60)}"
+                Log.w(TAG, "v2 failed: ${e.message} in ${System.currentTimeMillis() - t0}ms")
+                "豆包2.0异常 ${e.message?.take(60)}"
             }
         }
 
     /**
-     * 声音复刻 2.0：上传 3 秒参考音频，返回 speaker_id（S_xxx）。
-     * 需在火山控制台开通「声音复刻模型 2.0」。
+     * 声音复刻：上传 3 秒参考音频，返回 speaker_id（S_xxx）。
+     * 两套控制台都用此接口；需开通「声音复刻」服务。
      */
     suspend fun cloneVoice(audioFile: File): String? = withContext(Dispatchers.IO) {
         val key = settings.doubaoApiKey
         if (key.isBlank()) return@withContext null
-        val b64 = android.util.Base64.encodeToString(audioFile.readBytes(), android.util.Base64.NO_WRAP)
+        val b64 = Base64.encodeToString(audioFile.readBytes(), Base64.NO_WRAP)
         val body = JSONObject().apply {
             put("audio", JSONObject().apply {
                 put("data", b64)
@@ -152,7 +274,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
         }.toString()
         try {
             val req = Request.Builder()
-                .url("https://openspeech.bytedance.com/api/v3/tts/voice_clone")
+                .url(VOICE_CLONE)
                 .header("X-Api-Key", key)
                 .header("X-Api-Request-Id", UUID.randomUUID().toString())
                 .header("Content-Type", "application/json; charset=utf-8")
