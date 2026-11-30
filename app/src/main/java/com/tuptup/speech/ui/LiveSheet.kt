@@ -1,6 +1,8 @@
 package com.tuptup.speech.ui
 
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.net.Uri
 import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.compose.foundation.background
@@ -150,6 +152,16 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     Spacer(Modifier.height(10.dp))
                     Text("桌面 UA · 自动缩到屏宽，按钮缩放 + 单指拖动", color = Muted, fontSize = 11.sp)
                     Text("请在页面里进入自己的直播间，评论会自动采集并播讲", color = Muted, fontSize = 11.sp)
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedButton(onClick = {
+                        try {
+                            ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(platform.liveUrl)))
+                        } catch (e: Exception) {
+                            toast = "没有可用浏览器：${e.message}"
+                        }
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Text("用系统浏览器打开直播页（原生缩放/拖动）", fontSize = 12.sp)
+                    }
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = {
