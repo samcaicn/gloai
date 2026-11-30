@@ -147,6 +147,25 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         wv.evaluateJavascript(js) { result ->
             if (result == null || result == "null") _status.value = "采集脚本注入失败"
         }
+        // 原生侧看门狗：锁屏后 WebView 的 setInterval 可能被系统冻结，
+        // 由原生 Handler 每 2s 主动调一次 read()，保证后台采集不中断。
+        handler.removeCallbacks(collectWatchdog)
+        handler.post(collectWatchdog)
+    }
+
+    private val collectWatchdog = object : Runnable {
+        override fun run() {
+            val wv = webView
+            if (wv != null) {
+                try {
+                    wv.evaluateJavascript(
+                        "window.__tuptupCollector && window.__tuptupCollector.read && window.__tuptupCollector.read(); 'ok'",
+                        null
+                    )
+                } catch (_: Exception) {}
+                handler.postDelayed(this, 2_000)
+            }
+        }
     }
 
     /** 注入到直播间页面的采集脚本：定时扫描评论 DOM，去重后回调 */
@@ -175,6 +194,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
       }
     } catch(e){}
   }
+  window.__tuptupCollector.read = read;
   window.__tuptupCollector.timer = setInterval(read, $interval);
   read();
   return 'ok';
@@ -232,6 +252,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         ws = null
         connected = false
         handler.removeCallbacks(heartbeat)
+        handler.removeCallbacks(collectWatchdog)
         webView?.evaluateJavascript("window.__tuptupCollector && clearInterval(window.__tuptupCollector.timer)", null)
         webView = null
         _status.value = "未连接"

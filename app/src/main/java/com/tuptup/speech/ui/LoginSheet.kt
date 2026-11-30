@@ -25,9 +25,35 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.tuptup.speech.data.CookieVault
 import com.tuptup.speech.data.Platforms
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.ui.theme.*
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** 合并登录页/直播页两份 cookie 快照，按 domain+pair 去重 */
+private fun mergeCookies(vararg snapshots: String): String {
+    val out = JSONArray()
+    val seen = HashSet<String>()
+    for (s in snapshots) {
+        if (s.isBlank()) continue
+        try {
+            val arr = JSONArray(s)
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val key = o.optString("domain", "") + "|" + o.optString("pair", "")
+                if (key in seen) continue
+                seen.add(key)
+                out.put(JSONObject().apply {
+                    put("domain", o.optString("domain", ""))
+                    put("pair", o.optString("pair", ""))
+                })
+            }
+        } catch (_: Exception) {}
+    }
+    return out.toString().takeIf { out.length() > 0 } ?: ""
+}
 
 /**
  * 设置内的「平台登录」全屏浮层：自适应屏幕，WebView 占满剩余空间，按钮常驻底部。
@@ -41,6 +67,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     var selected by remember { mutableStateOf<String?>(null) }
     var webView by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
+    var probeResult by remember { mutableStateOf<String>("检测中…") }
     if (toast != null) LaunchedEffect(toast) { kotlinx.coroutines.delay(1800); toast = null }
 
     LaunchedEffect(Unit) {
@@ -67,6 +94,14 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                 }
                 Hint("选平台 → 页面里登录 → 点保存，开播页显示已登录平台")
                 Hint("桌面 UA 模式（手机 UA 不给登录入口）；页面自动缩到屏宽，右侧可继续缩小/放大，单指拖动")
+                if (selected != null) {
+                    val ago = settings.cookieSavedAt(selected!!)
+                    val savedHint = if (ago > 0) {
+                        val mins = (System.currentTimeMillis() - ago) / 60000
+                        "登录态快照：${mins} 分钟前保存 · 当前检测：$probeResult"
+                    } else "登录态快照：尚未保存 · 当前检测：$probeResult"
+                    Hint(savedHint)
+                }
                 Spacer(Modifier.height(10.dp))
 
                 // ---- 平台 chips：自动换行，10 个平台一眼全见（横向滚动会藏住后 5 个） ----
@@ -115,13 +150,21 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                         this.settings.userAgentString = desktopUa
                                         CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                         webView = this
+                                        // 恢复上次保存的该平台 cookie：杀进程/切平台后登录态不丢
+                                        CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
+                                        var retryCount = 0
                                         webViewClient = object : android.webkit.WebViewClient() {
                                             override fun onPageFinished(view: WebView?, u: String?) {
                                                 super.onPageFinished(view, u)
+                                                retryCount = 0
                                                 CookieManager.getInstance().flush()
                                                 (view as? PanWebView)?.apply {
                                                     dumpScrollMetrics(selected ?: "webview")
                                                     autoFitContent()
+                                                }
+                                                // 探测真实登录态，结果显示给用户而不是盲目点「保存」
+                                                view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
+                                                    probeResult = if (CookieVault.isLoggedIn(r)) "已登录（检测到账号态）" else "未登录 / 检测不到登录态"
                                                 }
                                                 // 页面加载完把登录按钮滚到可见处并高亮，避免用户找不到
                                                 view?.evaluateJavascript(
@@ -140,6 +183,18 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                         }
                                                       }
                                                     })()""", null)
+                                            }
+
+                                            override fun onReceivedError(
+                                                view: WebView?, request: android.webkit.WebResourceRequest?,
+                                                error: android.webkit.WebResourceError?
+                                            ) {
+                                                super.onReceivedError(view, request, error)
+                                                // 主页面加载失败自动重试 2 次（视频号/淘宝首屏偶发 500/超时）
+                                                if (request?.isForMainFrame == true && retryCount < 2) {
+                                                    retryCount++
+                                                    view?.postDelayed({ view.reload() }, 1200L * retryCount)
+                                                }
                                             }
                                         }
                                         loadUrl(platform.loginUrl)
@@ -171,9 +226,21 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     }
                     Spacer(Modifier.height(6.dp))
                     Button(onClick = {
+                        // 导出完整 cookie 快照（含主域），杀进程后能恢复；同时重新探测一次登录态
                         CookieManager.getInstance().flush()
+                        val snapshot = CookieVault.export(platform.loginUrl)
+                        val liveSnapshot = CookieVault.export(platform.liveUrl)
+                        val merged = mergeCookies(snapshot, liveSnapshot)
+                        if (merged.isBlank()) {
+                            toast = "没抓到 cookie：先确认页面里真的登录了，再点保存"
+                            return@Button
+                        }
+                        settings.savePlatformCookies(platform.name, merged)
                         settings.markPlatformLoggedIn(platform.name)
-                        toast = "${platform.name} 登录态已保存到本机"
+                        webView?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
+                            probeResult = if (CookieVault.isLoggedIn(r)) "已登录（检测到账号态）" else "cookie 已存，页面未检测到账号标识"
+                        }
+                        toast = "${platform.name} 登录态已保存（${merged.length} 字节），重启后自动恢复"
                     }, modifier = Modifier.fillMaxWidth(),
                         colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
                         Text("登录完成，保存 cookie", color = Color.White, fontWeight = FontWeight.Bold)
