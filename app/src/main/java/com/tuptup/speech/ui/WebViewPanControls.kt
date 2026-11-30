@@ -24,8 +24,8 @@ import android.webkit.WebView
 @Composable
 fun WebViewPanControls(webView: WebView?, modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier.padding(end = 6.dp).padding(vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = modifier.padding(end = 6.dp).padding(vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         PanButton("←") { webView?.panBySafe(-160, 0) }
@@ -58,7 +58,7 @@ private fun PanButton(label: String, onClick: () -> Unit) {
             color = Color.White,
             fontSize = 16.sp,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier.size(30.dp).padding(top = 4.dp),
+            modifier = Modifier.size(28.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
     }

@@ -145,7 +145,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                         loadUrl(platform.liveUrl)
                                     }
                                 }, modifier = Modifier.fillMaxSize())
-                                WebViewPanControls(webViewRef, Modifier.align(Alignment.CenterEnd))
+                                WebViewPanControls(webViewRef, Modifier.align(Alignment.TopEnd))
                             }
                         }
                     }
