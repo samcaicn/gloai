@@ -64,7 +64,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     IconButton(onClick = onClose) { Icon(Icons.Default.Close, "关闭", tint = Muted) }
                 }
                 Hint("选平台 → 页面里登录 → 点保存，开播页显示已登录平台")
-                Hint("桌面 UA 模式（手机 UA 不给登录入口）；页面偏宽时双指缩放、拖动画面查看")
+                Hint("桌面 UA 模式（手机 UA 不给登录入口）；单指拖动画面、双指缩放，右侧也有平移按钮")
                 Spacer(Modifier.height(10.dp))
 
                 // ---- 平台 chips：自动换行，10 个平台一眼全见（横向滚动会藏住后 5 个） ----
@@ -97,47 +97,50 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     val platform = Platforms.byName(selected!!)!!
                     Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2)) {
                         key(selected) {
-                            AndroidView(factory = { c ->
-                                WebView(c).apply {
-                                    this.settings.javaScriptEnabled = true
-                                    this.settings.domStorageEnabled = true
-                                    this.settings.useWideViewPort = true
-                                    this.settings.loadWithOverviewMode = true
-                                    // 桌面 UA 页面宽，必须支持双指缩放 + 拖动才能看到完整登录入口
-                                    this.settings.setSupportZoom(true)
-                                    this.settings.builtInZoomControls = true
-                                    this.settings.displayZoomControls = false
-                                    this.isScrollbarFadingEnabled = false
-                                    // 关键：桌面 UA 才会渲染出「登录」按钮
-                                    this.settings.userAgentString = desktopUa
-                                    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
-                                    webView = this
-                                    webViewClient = object : android.webkit.WebViewClient() {
-                                        override fun onPageFinished(view: WebView?, u: String?) {
-                                            super.onPageFinished(view, u)
-                                            CookieManager.getInstance().flush()
-                                            // 页面加载完把登录按钮滚到可见处并高亮，避免用户找不到
-                                            view?.evaluateJavascript(
-                                                """(function(){
-                                                  var kws=['登录','登陆','立即登录','扫码登录','登录视频号助手'];
-                                                  var els=document.querySelectorAll('button,a,div,span,[role=button]');
-                                                  for(var i=0;i<els.length;i++){
-                                                    var e=els[i]; var t=(e.innerText||'').trim();
-                                                    if(t.length>10) continue;
-                                                    for(var j=0;j<kws.length;j++){
-                                                      if(t.indexOf(kws[j])>=0){
-                                                        try{e.scrollIntoView({block:'center'});}catch(_){}
-                                                        e.style.outline='3px solid #ff6b35';
-                                                        return;
+                            Box(Modifier.fillMaxSize()) {
+                                AndroidView(factory = { c ->
+                                    PanWebView(c).apply {
+                                        this.settings.javaScriptEnabled = true
+                                        this.settings.domStorageEnabled = true
+                                        this.settings.useWideViewPort = true
+                                        this.settings.loadWithOverviewMode = true
+                                        // 桌面 UA 页面宽，必须支持双指缩放 + 拖动才能看到完整登录入口
+                                        this.settings.setSupportZoom(true)
+                                        this.settings.builtInZoomControls = true
+                                        this.settings.displayZoomControls = false
+                                        this.isScrollbarFadingEnabled = false
+                                        // 关键：桌面 UA 才会渲染出「登录」按钮
+                                        this.settings.userAgentString = desktopUa
+                                        CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                        webView = this
+                                        webViewClient = object : android.webkit.WebViewClient() {
+                                            override fun onPageFinished(view: WebView?, u: String?) {
+                                                super.onPageFinished(view, u)
+                                                CookieManager.getInstance().flush()
+                                                // 页面加载完把登录按钮滚到可见处并高亮，避免用户找不到
+                                                view?.evaluateJavascript(
+                                                    """(function(){
+                                                      var kws=['登录','登陆','立即登录','扫码登录','登录视频号助手'];
+                                                      var els=document.querySelectorAll('button,a,div,span,[role=button]');
+                                                      for(var i=0;i<els.length;i++){
+                                                        var e=els[i]; var t=(e.innerText||'').trim();
+                                                        if(t.length>10) continue;
+                                                        for(var j=0;j<kws.length;j++){
+                                                          if(t.indexOf(kws[j])>=0){
+                                                            try{e.scrollIntoView({block:'center'});}catch(_){}
+                                                            e.style.outline='3px solid #ff6b35';
+                                                            return;
+                                                          }
+                                                        }
                                                       }
-                                                    }
-                                                  }
-                                                })()""", null)
+                                                    })()""", null)
+                                            }
                                         }
+                                        loadUrl(platform.loginUrl)
                                     }
-                                    loadUrl(platform.loginUrl)
-                                }
-                            }, modifier = Modifier.fillMaxSize())
+                                }, modifier = Modifier.fillMaxSize())
+                                WebViewPanControls(webView, Modifier.align(Alignment.CenterEnd))
+                            }
                         }
                     }
                 }
