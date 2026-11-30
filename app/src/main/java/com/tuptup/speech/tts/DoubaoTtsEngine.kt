@@ -124,7 +124,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
             val body = JSONObject().apply {
                 put("text", decorate3(text))
                 put("model_id", "doubao-seed-tts-3.0")
-                put("language_code", "zh-CN")
+                put("language_code", "auto")
                 put("output_format", JSONObject().apply {
                     put("format", "mp3")
                     put("sample_rate", 24000)
