@@ -145,7 +145,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                         loadUrl(platform.loginUrl)
                                     }
                                 }, modifier = Modifier.fillMaxSize())
-                                WebViewPanControls(webView, Modifier.align(Alignment.TopEnd))
+                                WebViewPanControls(webView, Modifier.align(Alignment.TopStart))
                             }
                         }
                     }
