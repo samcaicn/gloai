@@ -112,11 +112,43 @@ class PanWebView @JvmOverloads constructor(
      */
     fun panBy(dx: Int, dy: Int) {
         scrollBy(dx, dy)
+        // 视频号 login.html 把横向滚动放在 body 上（body{overflow:auto hidden!important}
+        // + #app{min-width:1096px}），window.scrollBy 完全没反应。
+        // 所以逐个滚动「真正有溢出且能滚」的容器，而不是只盯 window。
         evaluateJavascript(
             """(function(){
               var s = (window.visualViewport && window.visualViewport.scale) || 1;
-              try { window.scrollBy(${dx} / s, ${dy} / s); } catch (e) {}
-              return window.scrollX + ',' + window.scrollY;
+              var x = ${dx} / s, y = ${dy} / s;
+              var moved = [];
+              function tryPan(el, name) {
+                if (!el) return;
+                var sx = 0, sy = 0;
+                try { sx = el.scrollLeft || 0; sy = el.scrollTop || 0; } catch (e) { return; }
+                try {
+                  if (el.scrollLeft !== undefined) el.scrollLeft = sx + x;
+                  if (el.scrollTop !== undefined) el.scrollTop = sy + y;
+                  if ((el.scrollLeft || 0) !== sx || (el.scrollTop || 0) !== sy) moved.push(name);
+                } catch (e) {}
+              }
+              tryPan(window, 'window');
+              tryPan(document.scrollingElement, 'scrollingElement');
+              tryPan(document.documentElement, 'html');
+              tryPan(document.body, 'body');
+              var nodes = document.querySelectorAll('*');
+              for (var i = 0; i < nodes.length && moved.length < 4; i++) {
+                var e = nodes[i];
+                var tag = e.tagName || '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') continue;
+                var canX = ((e.scrollWidth || 0) - (e.clientWidth || 0)) > 4;
+                var canY = ((e.scrollHeight || 0) - (e.clientHeight || 0)) > 4;
+                if (!canX && !canY) continue;
+                tryPan(e, tag + '#' + (e.id || '') + '.' + String(e.className || ''));
+              }
+              return JSON.stringify({
+                moved: moved,
+                windowX: window.scrollX,
+                bodyX: document.body ? document.body.scrollLeft : -1
+              });
             })()""", null
         )
     }
