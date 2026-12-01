@@ -112,7 +112,7 @@ object CookieVault {
 (function(){
   var body = document.body ? (document.body.innerText||'') : '';
   var html = document.documentElement ? document.documentElement.outerHTML : '';
-  var loginWords = ['立即登录','扫码登录','密码登录','短信登录','请先登录','登录/注册','Sign in','Log in','登录后'];
+  var loginWords = ['立即登录','扫码登录','密码登录','短信登录','请先登录','登录/注册','Sign in','Log in','登录后','请在电脑上','请在电脑端'];
   var userWords = ['退出登录','账号设置','个人中心设置','Sign out','Logout'];
   var hasLogin = false, hasUser = false;
   for (var i=0;i<loginWords.length;i++) if (body.indexOf(loginWords[i])>=0) hasLogin = true;
@@ -144,7 +144,7 @@ object CookieVault {
                     // 按主域判断（passport.kuaishou.com → www.kuaishou.com 也算同一站）
                     val site = { h: String -> h.split(".").takeLast(2).joinToString(".") }
                     val sameSite = site(a) == site(b)
-                    val stillLogin = Regex("(^|[/-])(login|passport|signin)", RegexOption.IGNORE_CASE)
+                    val stillLogin = Regex("(^|[/-])(login|passport|signin|mobile)", RegexOption.IGNORE_CASE)
                         .containsMatchIn(URL(url).path)
                     sameSite && !stillLogin
                 } catch (_: Exception) { false }

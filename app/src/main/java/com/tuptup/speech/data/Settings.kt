@@ -6,6 +6,15 @@ import android.content.Context
 class Settings(ctx: Context) {
     private val sp = ctx.applicationContext.getSharedPreferences("tuptup_speech", Context.MODE_PRIVATE)
 
+    init {
+        // v183 的移动 UA 把视频号 mobile.html（「请在电脑上登录」）误判为已登录，
+        // 写过一份匿名 cookie 快照。一次性清掉，避免开播页带着假登录态采集不到评论。
+        if (!sp.getBoolean("clearedVhFalseLogin", false)) {
+            clearPlatformLoggedIn("视频号")
+            sp.edit().putBoolean("clearedVhFalseLogin", true).apply()
+        }
+    }
+
     /** 基本工作信息 = 店铺名称 + 工作内容，AI 据此生成话术 */
     var shopName: String
         get() = sp.getString("shopName", "") ?: ""
