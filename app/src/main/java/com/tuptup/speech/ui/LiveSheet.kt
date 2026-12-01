@@ -178,15 +178,15 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         key(selected) {
                             AndroidView(factory = { c ->
                                 PanWebView(c).apply {
-                                    settings.javaScriptEnabled = true
-                                    settings.domStorageEnabled = true
-                                    settings.useWideViewPort = true
-                                    settings.loadWithOverviewMode = true
+                                    this.settings.javaScriptEnabled = true
+                                    this.settings.domStorageEnabled = true
+                                    this.settings.useWideViewPort = true
+                                    this.settings.loadWithOverviewMode = true
                                     // 手势缩放由 PanWebView CSS zoom 接管
-                                    settings.setSupportZoom(false)
-                                    settings.builtInZoomControls = false
-                                    settings.displayZoomControls = false
-                                    settings.userAgentString =
+                                    this.settings.setSupportZoom(false)
+                                    this.settings.builtInZoomControls = false
+                                    this.settings.displayZoomControls = false
+                                    this.settings.userAgentString =
                                         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
                                         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
