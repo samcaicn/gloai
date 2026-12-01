@@ -78,13 +78,10 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
 
     LaunchedEffect(Unit) { CookieManager.getInstance().apply { setAcceptCookie(true); flush() } }
 
-    // 视频号必须用移动 UA：桌面 UA 在 WebView 里触发 1096px 固定宽度布局并白屏；
-    // 真机系统浏览器（移动 UA）实测能正常显示扫码登录页。其他平台继续用桌面 UA。
-    val mobileUa = "Mozilla/5.0 (Linux; Android 13; PLT120) AppleWebKit/537.36 " +
-        "(KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36"
+    // 全平台统一桌面 UA。实测：移动 UA 下视频号直接跳 mobile.html，只显示
+    // 「请在电脑上前往…登录」，连二维码都没有；系统浏览器能看到二维码正是桌面版页面。
     val desktopUa = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-    fun uaFor(name: String?) = if (name == "视频号") mobileUa else desktopUa
 
     fun saveSnapshot(platform: LivePlatform): Boolean {
         val wv = webView ?: return false
@@ -196,7 +193,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     this.settings.setSupportZoom(true)
                                     this.settings.builtInZoomControls = false
                                     this.settings.displayZoomControls = false
-                                    this.settings.userAgentString = uaFor(selected)
+                                    this.settings.userAgentString = desktopUa
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     webView = this
 
@@ -217,6 +214,27 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                   sw:document.body?document.body.scrollWidth:-1,
                                                   vw:window.innerWidth})})()"""
                                             ) { d -> Log.d("LoginSheetDiag", "$u page=$d") }
+                                            // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
+                                            // v177 就是靠这段「找登录按钮 → scrollIntoView + outline」
+                                            // 强制重绘才正常显示；v181 删掉后视频号整页空白。
+                                            view?.evaluateJavascript(
+                                                """(function(){
+                                                  var kws=['登录','登陆','立即登录','扫码登录','登录视频号助手'];
+                                                  var els=document.querySelectorAll('button,a,div,span,[role=button]');
+                                                  for(var i=0;i<els.length;i++){
+                                                    var e=els[i]; var t=(e.innerText||'').trim();
+                                                    if(t.length>10) continue;
+                                                    for(var j=0;j<kws.length;j++){
+                                                      if(t.indexOf(kws[j])>=0){
+                                                        try{e.scrollIntoView({block:'center'});}catch(_){}
+                                                        e.style.outline='3px solid #ff6b35';
+                                                        return 'highlighted';
+                                                      }
+                                                    }
+                                                  }
+                                                  return 'no-login-button';
+                                                })()"""
+                                            ) { d -> Log.d("LoginSheetDiag", "$u highlight=$d") }
                                             checkLogin(showToast = true)
                                         }
 
@@ -247,7 +265,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             val popup = WebView(context).apply {
                                                 this.settings.javaScriptEnabled = true
                                                 this.settings.domStorageEnabled = true
-                                                this.settings.userAgentString = uaFor(selected)
+                                                this.settings.userAgentString = desktopUa
                                                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                                 webViewClient = object : android.webkit.WebViewClient() {
                                                     override fun shouldOverrideUrlLoading(
