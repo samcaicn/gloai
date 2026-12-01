@@ -185,7 +185,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                     this.settings.loadWithOverviewMode = true
                                     // 保留原生 zoom（视频号 viewport 依赖），手势由 PanWebView 接管
                                     this.settings.setSupportZoom(true)
-                                    this.settings.builtInZoomControls = false
+                                    this.settings.builtInZoomControls = true
                                     this.settings.displayZoomControls = false
                                     // 统一桌面 UA：移动 UA 下视频号跳 mobile.html，无登录/直播入口
                                     this.settings.userAgentString =
@@ -203,7 +203,11 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             if (u != null) visitedUrls += u
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
-                                            (view as? PanWebView)?.autoFitContent()
+                                            // 强制 WebView 合成图层（视频号 DOM 有内容但空白时的解药）
+                                            (view as? PanWebView)?.apply {
+                                                dumpScrollMetrics(platform.name)
+                                                autoFitContent()
+                                            }
                                             view?.evaluateJavascript(
                                                 """(function(){return JSON.stringify({
                                                   url:location.href, ua:navigator.userAgent.slice(0,60),
