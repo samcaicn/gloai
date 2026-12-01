@@ -223,4 +223,42 @@ class PanWebView @JvmOverloads constructor(
     fun zoomInCss() = zoomBy(1.18f)
 
     fun zoomOutCss() = zoomBy(1f / 1.18f)
+
+    /**
+     * 一次性诊断 + 强制重绘。
+     *
+     * 视频号登录页在 WebView 里 DOM 加载完成（innerText 有「视频号助手 / 一站式服务」）
+     * 但像素全空白，直到执行一次 `window.scrollTo(400,0)` 再滚回才真正合成图层。
+     * v177 之所以能显示，就是因为 onPageFinished 里调了这个方法。
+     * 别删掉那句 scrollTo —— 它不是诊断残留，是视频号可见的必要条件。
+     */
+    fun dumpScrollMetrics(tag: String) {
+        evaluateJavascript(
+            """(function(){
+              var d = document.documentElement;
+              var b = document.body;
+              var vv = window.visualViewport;
+              var app = document.querySelector('#app');
+              var info = {
+                vw: window.innerWidth, sw: d.scrollWidth,
+                bodySw: b ? b.scrollWidth : -1,
+                scale: vv ? vv.scale : -1,
+                scrollX: window.scrollX,
+                appMinWidth: app ? getComputedStyle(app).minWidth : ''
+              };
+              return JSON.stringify(info);
+            })()"""
+        ) { result -> Log.d("PanWebView", "$tag metrics=$result") }
+
+        // ← 这句才是关键：强制 layout/composite，让空白页真正绘制出来
+        evaluateJavascript(
+            """(function(){
+              var before = window.scrollX;
+              try { window.scrollTo(400, 0); } catch (e) { return 'ERR ' + e; }
+              var after = window.scrollX;
+              try { window.scrollTo(before, window.scrollY); } catch (e) {}
+              return JSON.stringify({before: before, after: after});
+            })()"""
+        ) { result -> Log.d("PanWebView", "$tag probe=$result") }
+    }
 }

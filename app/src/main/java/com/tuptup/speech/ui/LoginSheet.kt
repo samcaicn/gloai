@@ -186,7 +186,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     // 保留 WebView 原生 zoom 支持：视频号页面的 viewport 依赖它，
                                     // 关掉会导致整页白屏。不显示原生按钮，手势由 PanWebView 接管。
                                     this.settings.setSupportZoom(true)
-                                    this.settings.builtInZoomControls = false
+                                    this.settings.builtInZoomControls = true
                                     this.settings.displayZoomControls = false
                                     this.settings.userAgentString = desktopUa
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
@@ -201,7 +201,13 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             if (u != null) visitedUrls += u
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
-                                            (view as? PanWebView)?.autoFitContent()
+                                            // v177 能显示视频号的关键：dumpScrollMetrics 内部会
+                                            // window.scrollTo(400,0) 再滚回，强制 WebView 合成图层。
+                                            // 少了这一步 DOM 有内容但像素全空白。
+                                            (view as? PanWebView)?.apply {
+                                                dumpScrollMetrics(selected ?: "webview")
+                                                autoFitContent()
+                                            }
                                             view?.evaluateJavascript(
                                                 """(function(){return JSON.stringify({
                                                   url:location.href, ua:navigator.userAgent.slice(0,60),
