@@ -29,6 +29,7 @@ import com.tuptup.speech.data.CookieVault
 import com.tuptup.speech.data.Platforms
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.live.LiveCommentClient
+import com.tuptup.speech.live.WechatChannelsClient
 import com.tuptup.speech.ui.theme.*
 
 /**
@@ -42,8 +43,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     // 进入开播即拉起前台服务：锁屏/切后台后网络合成与播放不被冻结
     LaunchedEffect(Unit) { vm.startBackgroundSpeech() }
     val client = remember { LiveCommentClient.get(ctx) }
+    val vhClient = remember { WechatChannelsClient.get(ctx) }
     val comments by client.comments.collectAsState()
     val status by client.status.collectAsState()
+    val vhStatus by vhClient.status.collectAsState()
     val aiReply by vm.aiReply.collectAsState()
 
     val logged = remember { Platforms.ALL.filter { settings.isPlatformLoggedIn(it.name) } }
@@ -51,6 +54,19 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
     if (toast != null) LaunchedEffect(toast) { kotlinx.coroutines.delay(1800); toast = null }
+
+    // 视频号走原生 HTTP 长轮询采集（不依赖 WebView 后台）；其他平台仍走 WebView DOM
+    val isVh = selected == "视频号"
+    LaunchedEffect(selected) {
+        if (isVh) {
+            // 先恢复视频号 cookie 到 CookieManager，原生客户端从中读取登录态
+            CookieVault.restore(settings.platformCookies("视频号"), "https://channels.weixin.qq.com/")
+            vhClient.start { user, text -> client.injectComment(user, text) }
+        } else {
+            vhClient.stop()
+        }
+    }
+    DisposableEffect(Unit) { onDispose { vhClient.stop() } }
 
     // 评论回流 → 播讲编排（讲完再切、超20s跳过、无评论自动讲解）
     LaunchedEffect(comments) {
@@ -78,10 +94,12 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         Text("开播中", color = TextMain, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                         Text("自动采集评论 · AI 回复 · 声音播讲", color = Muted, fontSize = 11.sp)
                     }
-                    Surface(color = if (status.contains("已")) AccentSoft else Card2, shape = RoundedCornerShape(20.dp)) {
-                        Text(if (status.contains("已")) "采集中" else "未连接",
-                            color = if (status.contains("已")) AccentDeep else Muted, fontSize = 11.sp,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                    Surface(color = if (isVh && vhStatus.contains("已连接") || status.contains("已")) AccentSoft else Card2,
+                        shape = RoundedCornerShape(20.dp)) {
+                        Text(if (isVh) vhStatus.removePrefix("视频号原生采集：") else if (status.contains("已")) "采集中" else "未连接",
+                            color = if (isVh && vhStatus.contains("已连接") || status.contains("已")) AccentDeep else Muted,
+                            fontSize = 10.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
                     }
                     IconButton(onClick = { client.disconnect(); onClose() }) {
                         Icon(Icons.Default.Close, "关闭", tint = Muted)
@@ -147,7 +165,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                                 retryCount = 0
                                                 CookieManager.getInstance().flush()
                                                 (view as? PanWebView)?.autoFitContent()
-                                                client.attachWebView(this@apply, platform.selector)
+                                                // 视频号走原生长轮询，不再注入 DOM 采集，避免重复播讲
+                                                if (platform.name != "视频号") {
+                                                    client.attachWebView(this@apply, platform.selector)
+                                                }
                                                 client.injectReplyScript("input, textarea, [contenteditable=true]")
                                                 // 登录态过期会跳回登录页，及时提示而不是静默采不到评论
                                                 view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
@@ -175,8 +196,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         }
                     }
                     Spacer(Modifier.height(10.dp))
-                    Text("桌面 UA · 自动缩到屏宽，按钮缩放 + 单指拖动", color = Muted, fontSize = 11.sp)
-                    Text("请在页面里进入自己的直播间，评论会自动采集并播讲", color = Muted, fontSize = 11.sp)
+                    Text(if (isVh) "视频号：原生协议长轮询采集，WebView 仅用于画面，切后台/锁屏照样收评论"
+                         else "桌面 UA · 自动缩到屏宽，按钮缩放 + 单指拖动", color = Muted, fontSize = 11.sp)
+                    Text(if (isVh) "开播后评论自动采集并播讲，无需保持此页在前台"
+                         else "请在页面里进入自己的直播间，评论会自动采集并播讲", color = Muted, fontSize = 11.sp)
                     Spacer(Modifier.height(8.dp))
                     OutlinedButton(onClick = {
                         try {
@@ -190,10 +213,14 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     Spacer(Modifier.height(8.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = {
-                            webViewRef?.evaluateJavascript("""(function(){
-                              window.TuptupCollector && window.TuptupCollector.onComment('自检', '这是一条自检评论，正在验证回流与播讲');
-                              return 'ok';
-                            })()""", null)
+                            if (isVh) {
+                                client.injectComment("自检", "这是一条自检评论，正在验证回流与播讲")
+                            } else {
+                                webViewRef?.evaluateJavascript("""(function(){
+                                  window.TuptupCollector && window.TuptupCollector.onComment('自检', '这是一条自检评论，正在验证回流与播讲');
+                                  return 'ok';
+                                })()""", null)
+                            }
                             toast = "已注入自检评论"
                         }, modifier = Modifier.weight(1f)) { Text("回流自检", fontSize = 12.sp) }
                         Button(onClick = { client.disconnect(); onClose() }, modifier = Modifier.weight(1f),

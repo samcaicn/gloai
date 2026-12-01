@@ -227,6 +227,11 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         webView?.evaluateJavascript("window.__tuptupReply && window.__tuptupReply(${JSONObject.quote(text)})", null)
     }
 
+    /** 供原生协议采集（如视频号 HTTP 长轮询）注入评论，与 WebView DOM 采集共用同一条播讲链路 */
+    fun injectComment(user: String, text: String) {
+        handler.post { onComment(user, text) }
+    }
+
     private fun onComment(user: String, text: String) {
         val c = Comment(user, text)
         _comments.value = (_comments.value + c).takeLast(200)
