@@ -114,14 +114,9 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
         onClose()
     }
 
-    // 登录后可能不刷新页面（SPA/弹窗），定时探测一次，确保「扫完码就保存」
-    LaunchedEffect(selected, webView) {
-        if (selected == null || webView == null) return@LaunchedEffect
-        while (true) {
-            checkLogin(showToast = true)
-            delay(2000)
-        }
-    }
+    // 不再每 2 秒轮询探测：视频号这类重页面被反复 evaluateJavascript
+    // （尤其原先要序列化整个 outerHTML）会拖死渲染线程导致白屏。
+    // 登录成功必然伴随页面跳转（扫码后进 /platform/），onPageFinished 足够捕获。
 
     Dialog(
         onDismissRequest = { closeSheet() },

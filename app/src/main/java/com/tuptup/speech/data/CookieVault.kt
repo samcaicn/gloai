@@ -111,13 +111,16 @@ object CookieVault {
     fun loginProbeJs(): String = """
 (function(){
   var body = document.body ? (document.body.innerText||'') : '';
-  var html = document.documentElement ? document.documentElement.outerHTML : '';
   var loginWords = ['立即登录','扫码登录','密码登录','短信登录','请先登录','登录/注册','Sign in','Log in','登录后','请在电脑上','请在电脑端'];
   var userWords = ['退出登录','账号设置','个人中心设置','Sign out','Logout'];
   var hasLogin = false, hasUser = false;
   for (var i=0;i<loginWords.length;i++) if (body.indexOf(loginWords[i])>=0) hasLogin = true;
   for (var j=0;j<userWords.length;j++) if (body.indexOf(userWords[j])>=0) hasUser = true;
-  if (/(avatar|user-?info|user-?name|head-?img|logout)/i.test(html)) hasUser = true;
+  // 不再序列化整个 outerHTML（视频号页面很大，反复序列化会拖死渲染线程），
+  // 改用轻量 DOM 查询判断头像/退出入口。
+  try {
+    if (document.querySelectorAll('[class*=avatar],[class*=user-info],[class*=userName],[class*=logout]').length > 0) hasUser = true;
+  } catch (e) {}
   var ck = document.cookie || '';
   var sessionish = /(session|token|user_id|passport_auth|sso_token)/i.test(ck);
   return JSON.stringify({hasLogin:hasLogin, hasUser:hasUser, sessionish:sessionish, url:location.href});

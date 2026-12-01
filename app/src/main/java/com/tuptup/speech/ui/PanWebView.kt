@@ -6,7 +6,6 @@ import android.util.Log
 import android.view.MotionEvent
 import android.view.ViewConfiguration
 import android.webkit.WebView
-import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.hypot
 
@@ -212,7 +211,7 @@ class PanWebView @JvmOverloads constructor(
                   window.__tuptupPanY = 0;
                   return JSON.stringify({
                     sw: Math.max(document.documentElement.scrollWidth||0, b.scrollWidth||0),
-                    vw: window.innerWidth||0, nativeScale: scaleX
+                    vw: window.innerWidth||0
                   });
                 })()"""
             ) { result -> Log.d("PanWebView", "autofit=$result") }
