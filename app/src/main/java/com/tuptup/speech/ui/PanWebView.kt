@@ -62,7 +62,7 @@ class PanWebView @JvmOverloads constructor(
                     val d = distance(ev)
                     if (pinchDistance > 1f) {
                         val ratio = d / pinchDistance
-                        if (abs(ratio - 1f) > 0.004f) scaleCssBy(ratio.toDouble())
+                        if (abs(ratio - 1f) > 0.004f) zoomBy(ratio.toFloat())
                     }
                     pinchDistance = d
                     sendCancelOnce(ev)
@@ -165,12 +165,11 @@ class PanWebView @JvmOverloads constructor(
               tryPan(document.scrollingElement);
               tryPan(document.documentElement);
               tryPan(document.body);
-              var z = parseFloat(window.__tuptupZoom || 1);
               var px = parseFloat(window.__tuptupPanX || 0) + ${dx};
               var py = parseFloat(window.__tuptupPanY || 0) + ${dy};
               if (document.body) {
                 document.body.style.transformOrigin = '0 0';
-                document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';
+                document.body.style.transform = 'translate(' + px + 'px,' + py + 'px)';
               }
               window.__tuptupPanX = px;
               window.__tuptupPanY = py;
@@ -194,61 +193,35 @@ class PanWebView @JvmOverloads constructor(
         )
     }
 
-    /** 首次加载自动缩到屏宽；Vue 异步渲染后再补一次 */
+    /**
+     * 页面加载完成：只重置平移，不自动改 CSS zoom。
+     *
+     * 实测教训：给视频号登录页的 body 设 `zoom:0.294` 会让整页像素全空白
+     * （DOM 有内容、scrollWidth=1096，但渲染不出来）。v181/v185 白屏就是这个原因。
+     * 现在改用 WebView 原生 zoomBy() 做缩放（双指手势触发），CSS zoom 只用于平移换算。
+     */
     fun autoFitContent() {
         val fit = Runnable {
             evaluateJavascript(
                 """(function(){
-                  var d = document.documentElement;
                   var b = document.body;
                   if (!b) return 'no body';
-                  var sw = Math.max(d.scrollWidth || 0, b.scrollWidth || 0);
-                  var vw = window.innerWidth || d.clientWidth || 0;
-                  if (sw <= vw + 4) return JSON.stringify({vw:vw, sw:sw, z:window.__tuptupZoom || 1, skipped:true});
-                  var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
-                  b.style.zoom = z;
-                  window.__tuptupZoom = z;
                   b.style.transformOrigin = '0 0';
                   b.style.transform = 'translate(0px,0px)';
                   window.__tuptupPanX = 0;
                   window.__tuptupPanY = 0;
-                  return JSON.stringify({vw:vw, sw:sw, z:z});
+                  return JSON.stringify({
+                    sw: Math.max(document.documentElement.scrollWidth||0, b.scrollWidth||0),
+                    vw: window.innerWidth||0, nativeScale: scaleX
+                  });
                 })()"""
             ) { result -> Log.d("PanWebView", "autofit=$result") }
         }
         fit.run()
         postDelayed(fit, 1500)
-        postDelayed(fit, 3500)
     }
 
-    fun zoomInCss() = scaleCssBy(1.18)
+    fun zoomInCss() = zoomBy(1.18f)
 
-    fun zoomOutCss() = scaleCssBy(1.0 / 1.18)
-
-    /** 按手指中心（视口中心近似）缩放，保持当前 viewing 位置不跳 */
-    private fun scaleCssBy(factor: Double) {
-        val f = String.format(Locale.US, "%.5f", factor)
-        evaluateJavascript(
-            """(function(){
-              var b = document.body;
-              if (!b) return;
-              var old = parseFloat(window.__tuptupZoom || 1);
-              var z = Math.max(0.2, Math.min(4, old * $f));
-              var real = z / old;
-              var vw = window.innerWidth || document.documentElement.clientWidth || 0;
-              var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-              var px = parseFloat(window.__tuptupPanX || 0);
-              var py = parseFloat(window.__tuptupPanY || 0);
-              var nx = vw / 2 - (vw / 2 - px) * real;
-              var ny = vh / 2 - (vh / 2 - py) * real;
-              b.style.zoom = z;
-              b.style.transformOrigin = '0 0';
-              b.style.transform = 'translate(' + (nx / z) + 'px,' + (ny / z) + 'px)';
-              window.__tuptupZoom = z;
-              window.__tuptupPanX = nx;
-              window.__tuptupPanY = ny;
-              return z;
-            })()""", null
-        )
-    }
+    fun zoomOutCss() = zoomBy(1f / 1.18f)
 }
