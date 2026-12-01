@@ -1,6 +1,7 @@
 package com.tuptup.speech.ui
 
 import android.annotation.SuppressLint
+import android.util.Log
 import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.compose.foundation.background
@@ -182,13 +183,18 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                     this.settings.domStorageEnabled = true
                                     this.settings.useWideViewPort = true
                                     this.settings.loadWithOverviewMode = true
-                                    // 手势缩放由 PanWebView CSS zoom 接管
-                                    this.settings.setSupportZoom(false)
+                                    // 保留原生 zoom（视频号 viewport 依赖），手势由 PanWebView 接管
+                                    this.settings.setSupportZoom(true)
                                     this.settings.builtInZoomControls = false
                                     this.settings.displayZoomControls = false
-                                    this.settings.userAgentString =
+                                    // 视频号用移动 UA（桌面 UA 会触发 1096px 布局白屏）；其他平台桌面 UA
+                                    this.settings.userAgentString = if (platform.name == "视频号") {
+                                        "Mozilla/5.0 (Linux; Android 13; PLT120) AppleWebKit/537.36 " +
+                                        "(KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36"
+                                    } else {
                                         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
                                         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
+                                    }
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.liveUrl)
                                     webViewRef = this
@@ -202,6 +208,13 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
                                             (view as? PanWebView)?.autoFitContent()
+                                            view?.evaluateJavascript(
+                                                """(function(){return JSON.stringify({
+                                                  url:location.href, ua:navigator.userAgent.slice(0,60),
+                                                  text:(document.body&&document.body.innerText||'').slice(0,80),
+                                                  sw:document.body?document.body.scrollWidth:-1,
+                                                  vw:window.innerWidth})})()"""
+                                            ) { d -> Log.d("LiveSheetDiag", "$u page=$d") }
                                             if (platform.name != "视频号") {
                                                 client.attachWebView(this@apply, platform.selector)
                                             }
