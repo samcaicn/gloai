@@ -182,16 +182,16 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                             AndroidView(factory = { c ->
                                 PanWebView(c).apply {
                                     val mainView = this
-                                    settings.javaScriptEnabled = true
-                                    settings.domStorageEnabled = true
-                                    settings.useWideViewPort = true
-                                    settings.loadWithOverviewMode = true
+                                    this.settings.javaScriptEnabled = true
+                                    this.settings.domStorageEnabled = true
+                                    this.settings.useWideViewPort = true
+                                    this.settings.loadWithOverviewMode = true
                                     // 缩放完全由 PanWebView 的 CSS zoom 接管；
                                     // WebView 原生 zoom 对视频号 viewport 无效且会和手势打架。
-                                    settings.setSupportZoom(false)
-                                    settings.builtInZoomControls = false
-                                    settings.displayZoomControls = false
-                                    settings.userAgentString = desktopUa
+                                    this.settings.setSupportZoom(false)
+                                    this.settings.builtInZoomControls = false
+                                    this.settings.displayZoomControls = false
+                                    this.settings.userAgentString = desktopUa
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     webView = this
 
@@ -233,9 +233,9 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             resultMsg: Message?
                                         ): Boolean {
                                             val popup = WebView(context).apply {
-                                                settings.javaScriptEnabled = true
-                                                settings.domStorageEnabled = true
-                                                settings.userAgentString = desktopUa
+                                                this.settings.javaScriptEnabled = true
+                                                this.settings.domStorageEnabled = true
+                                                this.settings.userAgentString = desktopUa
                                                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                                 webViewClient = object : android.webkit.WebViewClient() {
                                                     override fun shouldOverrideUrlLoading(
