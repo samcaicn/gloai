@@ -187,14 +187,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                     this.settings.setSupportZoom(true)
                                     this.settings.builtInZoomControls = false
                                     this.settings.displayZoomControls = false
-                                    // 视频号用移动 UA（桌面 UA 会触发 1096px 布局白屏）；其他平台桌面 UA
-                                    this.settings.userAgentString = if (platform.name == "视频号") {
-                                        "Mozilla/5.0 (Linux; Android 13; PLT120) AppleWebKit/537.36 " +
-                                        "(KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36"
-                                    } else {
+                                    // 统一桌面 UA：移动 UA 下视频号跳 mobile.html，无登录/直播入口
+                                    this.settings.userAgentString =
                                         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
                                         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
-                                    }
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.liveUrl)
                                     webViewRef = this
