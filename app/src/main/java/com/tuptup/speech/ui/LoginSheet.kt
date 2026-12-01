@@ -2,6 +2,7 @@ package com.tuptup.speech.ui
 
 import android.annotation.SuppressLint
 import android.os.Message
+import android.util.Log
 import android.webkit.CookieManager
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -77,9 +78,13 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
 
     LaunchedEffect(Unit) { CookieManager.getInstance().apply { setAcceptCookie(true); flush() } }
 
-    // 桌面 UA：移动 UA 下视频号/抖音等只显示「下载APP」，没有登录入口。
+    // 视频号必须用移动 UA：桌面 UA 在 WebView 里触发 1096px 固定宽度布局并白屏；
+    // 真机系统浏览器（移动 UA）实测能正常显示扫码登录页。其他平台继续用桌面 UA。
+    val mobileUa = "Mozilla/5.0 (Linux; Android 13; PLT120) AppleWebKit/537.36 " +
+        "(KHTML, like Gecko) Chrome/134.0.0.0 Mobile Safari/537.36"
     val desktopUa = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    fun uaFor(name: String?) = if (name == "视频号") mobileUa else desktopUa
 
     fun saveSnapshot(platform: LivePlatform): Boolean {
         val wv = webView ?: return false
@@ -186,12 +191,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     this.settings.domStorageEnabled = true
                                     this.settings.useWideViewPort = true
                                     this.settings.loadWithOverviewMode = true
-                                    // 缩放完全由 PanWebView 的 CSS zoom 接管；
-                                    // WebView 原生 zoom 对视频号 viewport 无效且会和手势打架。
-                                    this.settings.setSupportZoom(false)
+                                    // 保留 WebView 原生 zoom 支持：视频号页面的 viewport 依赖它，
+                                    // 关掉会导致整页白屏。不显示原生按钮，手势由 PanWebView 接管。
+                                    this.settings.setSupportZoom(true)
                                     this.settings.builtInZoomControls = false
                                     this.settings.displayZoomControls = false
-                                    this.settings.userAgentString = desktopUa
+                                    this.settings.userAgentString = uaFor(selected)
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     webView = this
 
@@ -205,6 +210,13 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
                                             (view as? PanWebView)?.autoFitContent()
+                                            view?.evaluateJavascript(
+                                                """(function(){return JSON.stringify({
+                                                  url:location.href, ua:navigator.userAgent.slice(0,60),
+                                                  text:(document.body&&document.body.innerText||'').slice(0,80),
+                                                  sw:document.body?document.body.scrollWidth:-1,
+                                                  vw:window.innerWidth})})()"""
+                                            ) { d -> Log.d("LoginSheetDiag", "$u page=$d") }
                                             checkLogin(showToast = true)
                                         }
 
@@ -235,7 +247,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             val popup = WebView(context).apply {
                                                 this.settings.javaScriptEnabled = true
                                                 this.settings.domStorageEnabled = true
-                                                this.settings.userAgentString = desktopUa
+                                                this.settings.userAgentString = uaFor(selected)
                                                 CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                                 webViewClient = object : android.webkit.WebViewClient() {
                                                     override fun shouldOverrideUrlLoading(
