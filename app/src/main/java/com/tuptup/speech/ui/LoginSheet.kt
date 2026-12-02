@@ -194,7 +194,6 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
 
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
                                     var retryCount = 0
-                                    var alreadyNativeZoomed = false
 
                                     webViewClient = object : android.webkit.WebViewClient() {
                                         override fun onPageFinished(view: WebView?, u: String?) {
@@ -207,17 +206,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             // 少了这一步 DOM 有内容但像素全空白。
                                             (view as? PanWebView)?.apply {
                                                 dumpScrollMetrics(selected ?: "webview")
-                                                if (platform.name == "视频号") {
-                                                    // 1096px 桌面布局缩到屏宽；原生 zoom 走渲染层，不触发白屏。
-                                                    // 只缩一次（onPageFinished 会在内部 iframe 完成时多次回调）。
-                                                    if (!alreadyNativeZoomed) {
-                                                        alreadyNativeZoomed = true
-                                                        postDelayed({
-                                                            val cur = scale
-                                                            if (cur < 1.01f) zoomBy(0.30f)
-                                                        }, 600)
-                                                    }
-                                                } else autoFitContent()
+                                                if (platform.name != "视频号") autoFitContent()
+                                                // 视频号不做任何 CSS/原生缩放，先靠诊断定位二维码元素位置
                                             }
                                             // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
                                             // v177 就是靠这段「找登录按钮 → scrollIntoView + outline」
@@ -226,20 +216,33 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 """(function(){
                                                   var kws=['登录','登陆','立即登录','扫码登录','登录视频号助手'];
                                                   var els=document.querySelectorAll('button,a,div,span,[role=button]');
+                                                  var hit=null;
                                                   for(var i=0;i<els.length;i++){
                                                     var e=els[i]; var t=(e.innerText||'').trim();
                                                     if(t.length>10) continue;
                                                     for(var j=0;j<kws.length;j++){
-                                                      if(t.indexOf(kws[j])>=0){
-                                                        try{e.scrollIntoView({block:'center'});}catch(_){}
-                                                        e.style.outline='3px solid #ff6b35';
-                                                        return 'highlighted';
-                                                      }
+                                                      if(t.indexOf(kws[j])>=0){ hit=e; break; }
                                                     }
+                                                    if(hit) break;
                                                   }
-                                                  return 'no-login-button';
+                                                  if(hit){
+                                                    try{hit.scrollIntoView({block:'center'});}catch(_){}
+                                                    hit.style.outline='3px solid #ff6b35';
+                                                  }
+                                                  // 只读诊断：二维码/img/canvas 元素的位置和尺寸
+                                                  var media=[];
+                                                  var imgs=document.querySelectorAll('img,canvas');
+                                                  for(var k=0;k<imgs.length && k<12;k++){
+                                                    var m=imgs[k]; var r=m.getBoundingClientRect();
+                                                    media.push((m.tagName||'')+':'+(m.className||'').toString().slice(0,20)+
+                                                      '@'+Math.round(r.left)+','+Math.round(r.top)+
+                                                      ' '+Math.round(r.width)+'x'+Math.round(r.height));
+                                                  }
+                                                  var txt=(document.body&&document.body.innerText||'').replace(/\s+/g,' ').slice(0,220);
+                                                  return JSON.stringify({hit:hit?hit.innerText:null,
+                                                    media:media, text:txt});
                                                 })()"""
-                                            ) { d -> Log.d("LoginSheetDiag", "$u highlight=$d") }
+                                            ) { d -> Log.d("LoginSheetDiag", "$u dom=$d") }
                                             checkLogin(showToast = true)
                                         }
 
