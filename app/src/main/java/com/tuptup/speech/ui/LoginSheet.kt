@@ -186,7 +186,17 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     this.settings.builtInZoomControls = true
                                     this.settings.displayZoomControls = false
                                     this.settings.userAgentString = desktopUa
+                                    // 视频号二维码是 iframe（login-iframe）+ postMessage 通信，
+                                    // 需要完整浏览器环境：第三方 cookie、DOM storage、允许内容访问。
+                                    if (android.os.Build.VERSION.SDK_INT >= 21) {
+                                        this.settings.mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                                    }
+                                    this.settings.setAllowContentAccess(true)
+                                    this.settings.setAllowFileAccess(true)
+                                    this.settings.loadsImagesAutomatically = true
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                    // 空 WebChromeClient：激活 iframe 的 postMessage / ready 回调
+                                    webChromeClient = object : android.webkit.WebChromeClient() {}
                                     webView = this
                                     // 视频号：对 body 加 CSS zoom/transform 会让整页不绘制（DOM 有内容
                                     // 但像素全白）。改用 WebView 原生缩放（zoomBy），手势走原生容器滚动。
@@ -238,6 +248,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                       '@'+Math.round(r.left)+','+Math.round(r.top)+
                                                       ' '+Math.round(r.width)+'x'+Math.round(r.height));
                                                   }
+                                                  var frames=[];
+                                                  var fs=document.querySelectorAll('iframe');
+                                                  for(var f=0;f<fs.length && f<8;f++){
+                                                    var fr=fs[f]; var rr=fr.getBoundingClientRect();
+                                                    frames.push((fr.src||'').slice(-60)+' '+Math.round(rr.width)+'x'+Math.round(rr.height));
+                                                  }
                                                   var txt=(document.body&&document.body.innerText||'').replace(/\s+/g,' ').slice(0,220);
                                                   // 视频号登录组件偶发「加载失败」，自动点一次重试
                                                   var retried=false;
@@ -252,7 +268,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                     }
                                                   }
                                                   return JSON.stringify({hit:hit?hit.innerText:null,
-                                                    media:media, text:txt, retried:retried});
+                                                    media:media, frames:frames, text:txt, retried:retried});
                                                 })()"""
                                             ) { d -> Log.d("LoginSheetDiag", "$u dom=$d") }
                                             checkLogin(showToast = true)
