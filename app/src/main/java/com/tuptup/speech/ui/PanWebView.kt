@@ -23,8 +23,6 @@ class PanWebView @JvmOverloads constructor(
 ) : WebView(context, attrs) {
 
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
-    /** 视频号禁用 CSS transform/zoom 兜底（会让整页不绘制），只用原生滚动 */
-    var cssPanEnabled = true
     private var downX = 0f
     private var downY = 0f
     private var lastX = 0f
@@ -147,18 +145,17 @@ class PanWebView @JvmOverloads constructor(
                 if (!canX && !canY) continue;
                 tryPan(e, tag + '#' + (e.id || '') + '.' + String(e.className || ''));
               }
-              // CSS transform 兜底：视频号禁用（会让整页不绘制），只靠上面的原生容器滚动。
+              // 站点把滚动锁死时（视频号就是），直接用 CSS transform 平移整个 body。
+              // transformOrigin 固定左上角，位移量按当前 CSS zoom 反算。
               var z = parseFloat(window.__tuptupZoom || 1);
               var px = parseFloat(window.__tuptupPanX || 0) + ${dx};
               var py = parseFloat(window.__tuptupPanY || 0) + ${dy};
-              if (${cssPanEnabled}) {
-                if (document.body) {
-                  document.body.style.transformOrigin = '0 0';
-                  document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';
-                }
-                window.__tuptupPanX = px;
-                window.__tuptupPanY = py;
+              if (document.body) {
+                document.body.style.transformOrigin = '0 0';
+                document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';
               }
+              window.__tuptupPanX = px;
+              window.__tuptupPanY = py;
               return JSON.stringify({
                 moved: moved,
                 windowX: window.scrollX,
@@ -215,88 +212,6 @@ class PanWebView @JvmOverloads constructor(
         fit.run()
         // Vue 页面异步渲染，1.5s 后再量一次
         postDelayed(fit, 1500)
-    }
-
-    /**
-     * 视频号专用：只给 body 加 CSS zoom 把 1096px 布局缩到屏宽，绝对不写 transform。
-     * 实测给视频号 body 设 transform（哪怕是 translate(0,0)）都会触发合成层 bug 整页不绘制；
-     * 而单独 zoom 可以正常显示（logo/导航能出来）。
-     */
-    fun autoFitZoomOnly() {
-        val fit = Runnable {
-            evaluateJavascript(
-                """(function(){
-                  var d = document.documentElement;
-                  var b = document.body;
-                  if (!b) return 'no body';
-                  // 视频号登录 iframe 在窄视口下被算成 0x0，二维码画不出来。
-                  // 强制给 iframe 一个可用尺寸，并把它的 src 里的 color_scheme 固定为 light。
-                  var ifs=document.querySelectorAll('iframe');
-                  for(var k=0;k<ifs.length;k++){
-                    var fr=ifs[k];
-                    if(fr.src && fr.src.indexOf('login')>=0){
-                      fr.style.width='300px';
-                      fr.style.height='300px';
-                      fr.style.minWidth='300px';
-                      fr.style.minHeight='300px';
-                    }
-                  }
-                  var sw = Math.max(d.scrollWidth || 0, b.scrollWidth || 0, 1096);
-                  var vw = window.innerWidth || d.clientWidth || 0;
-                  if (vw < 1) return 'no vw';
-                  var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
-                  b.style.zoom = z;
-                  window.__tuptupZoom = z;
-                  var dims=[];
-                  for(var n=0;n<ifs.length;n++){var r=ifs[n].getBoundingClientRect();
-                    dims.push(Math.round(r.width)+'x'+Math.round(r.height));}
-                  return JSON.stringify({vw:vw, sw:sw, z:z, frames:dims});
-                })()"""
-            ) { result -> Log.d("PanWebViewDiag", "autofitZoomOnly=$result") }
-        }
-        fit.run()
-        postDelayed(fit, 1200)
-        postDelayed(fit, 3000)
-    }
-
-    /**
-     * 视频号最终方案：不碰网页 CSS（CSS zoom/transform 会让 iframe 合成失败二维码空白），
-     * 改为缩放 WebView 这个 View 本身（系统合成，稳定）。网页按 1200px 桌面布局，
-     * View 缩放到屏宽即可完整显示二维码。
-     */
-    /** 只给视频号登录 iframe 一个可用尺寸，不碰 body 的 zoom/transform（那些会让整页不绘制） */
-    fun ensureQrcodeIframeSize() {
-        val apply = Runnable {
-            evaluateJavascript(
-                """(function(){
-                  var ifs=document.querySelectorAll('iframe');
-                  for(var k=0;k<ifs.length;k++){
-                    var fr=ifs[k];
-                    if(fr.src && (fr.src.indexOf('login')>=0 || fr.src.indexOf('qr')>=0)){
-                      fr.style.width='360px'; fr.style.height='360px';
-                      fr.style.minWidth='360px'; fr.style.minHeight='360px';
-                    }
-                  }
-                  var r=ifs.length?ifs[0].getBoundingClientRect():null;
-                  return r?Math.round(r.width)+'x'+Math.round(r.height):'no-iframe';
-                })()"""
-            ) { result -> Log.d("PanWebViewDiag", "iframeSize=$result") }
-        }
-        apply.run()
-        postDelayed(apply, 1200)
-        postDelayed(apply, 3000)
-    }
-
-    fun fitByViewScale() {
-        val parentW = (parent as? android.view.View)?.width?.takeIf { it > 0 } ?: width
-        if (parentW < 1) { postDelayed({ fitByViewScale() }, 300); return }
-        val contentW = 1200f
-        val s = (parentW.toFloat() / contentW).coerceIn(0.2f, 1f)
-        pivotX = 0f
-        pivotY = 0f
-        scaleX = s
-        scaleY = s
-        Log.d("PanWebViewDiag", "fitByViewScale parentW=$parentW s=$s")
     }
 
     fun zoomInCss() = applyCssZoom(1.2)
