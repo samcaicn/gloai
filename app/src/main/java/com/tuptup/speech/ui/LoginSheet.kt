@@ -188,6 +188,10 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     this.settings.userAgentString = desktopUa
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     webView = this
+                                    // 视频号：对 body 加 CSS zoom/transform 会让整页不绘制（DOM 有内容
+                                    // 但像素全白）。改用 WebView 原生初始缩放：1096px 桌面布局缩到屏宽，
+                                    // 双指捏合仍能继续缩放。其他平台保持 CSS zoom 自动适配。
+                                    if (platform.name == "视频号") this.setInitialScale(28)
 
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
                                     var retryCount = 0
@@ -203,7 +207,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             // 少了这一步 DOM 有内容但像素全空白。
                                             (view as? PanWebView)?.apply {
                                                 dumpScrollMetrics(selected ?: "webview")
-                                                autoFitContent()
+                                                // 视频号走 setInitialScale 原生缩放，不能再叠 CSS zoom
+                                                if (platform.name != "视频号") autoFitContent()
                                             }
                                             // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
                                             // v177 就是靠这段「找登录按钮 → scrollIntoView + outline」
