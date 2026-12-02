@@ -187,6 +187,19 @@ class DoubaoTtsEngine(private val ctx: Context) {
                 }
                 outFile.writeBytes(pcm.toByteArray())
                 Log.d(TAG, "v3 OK bytes=${pcm.size()} chunks=$chunks in ${System.currentTimeMillis() - t0}ms voice=$voiceId")
+                // 调试：把合成音频留档到公共目录，可直接拉出验听（保留最近 5 个）
+                try {
+                    val dbg = java.io.File(
+                        android.os.Environment.getExternalStoragePublicDirectory(
+                            android.os.Environment.DIRECTORY_DOWNLOADS
+                        ), "tts_debug.mp3"
+                    )
+                    dbg.parentFile?.mkdirs()
+                    dbg.writeBytes(pcm.toByteArray())
+                    outFile.parentFile?.listFiles()?.sortedByDescending { it.lastModified() }
+                        ?.drop(5)?.forEach { it.delete() }
+                    Log.d(TAG, "v3 debug saved ${dbg.absolutePath}")
+                } catch (_: Exception) {}
                 null
             } catch (e: Exception) {
                 Log.w(TAG, "v3 failed: ${e.message} in ${System.currentTimeMillis() - t0}ms")
