@@ -99,6 +99,7 @@ class WechatChannelsRpaService : AccessibilityService() {
         val items = ArrayList<String>()
         sources.forEach { collectTexts(it, items) }
         if (System.currentTimeMillis() - lastEvtLogAt > 4_500L) {
+            lastEvtLogAt = System.currentTimeMillis()
             Log.i(TAG, "capture lists=${lists.size} items=${items.size} sample=${items.take(8)}")
         }
 
@@ -123,7 +124,10 @@ class WechatChannelsRpaService : AccessibilityService() {
     private fun skip(t: String): Boolean =
         t.startsWith("主题") ||                       // 直播间主题标签
         UI_WORDS.any { it in t } || WARN_WORDS.any { it in t } ||
-        t.endsWith("来到直播间") || t.endsWith("来了") ||   // 进场欢迎语
+        Regex("^欢迎.{0,16}来到直播间$").matches(t) ||      // 「欢迎XX来到直播间」进场语
+        // 「昵称 + 空格 + 来了/进入直播间」进场消息；注意不能按 endsWith("来了") 误杀
+        // 观众真实评论（如「进来了」「我来了」）
+        Regex("^[^\\s　]{1,16}[\\s　]+(?:来了|进入直播间|来到直播间)$").matches(t) ||
         Regex("^(微信|视频号|直播|关注|粉丝|观众|点赞|评论|分享|更多|返回|设置|关闭|确定|取消|完成|发送|聊一聊|随机匹配|继续匹配)$")
             .matches(t)
 
