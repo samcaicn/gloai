@@ -68,6 +68,8 @@ class SpeechService : Service() {
         requestAudioFocus()
         // 提前建好应用级 TTS 单例，避免切后台后才初始化
         TtsEngine.get(this)
+        // 直播播讲期间显示悬浮控制窗（未授权悬浮窗权限时静默跳过）
+        TtsFloatWindow.show(this)
         Log.d(TAG, "onCreate: foreground + wakelock + audio focus acquired")
     }
 
@@ -167,6 +169,7 @@ class SpeechService : Service() {
     }
 
     private fun releaseAll() {
+        TtsFloatWindow.hide()
         try { wakeLock?.let { if (it.isHeld) it.release() } } catch (_: Exception) {}
         wakeLock = null
         try { wifiLock?.let { if (it.isHeld) it.release() } } catch (_: Exception) {}

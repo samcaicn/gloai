@@ -24,6 +24,7 @@ class WechatChannelsRpaService : AccessibilityService() {
     private val seen = LinkedHashMap<String, Long>()
     @Volatile private var inLive = false
     @Volatile private var lastVerifyAt = 0L
+    @Volatile private var lastEvtLogAt = 0L
 
     override fun onServiceConnected() {
         serviceInfo = serviceInfo?.apply {
@@ -57,6 +58,11 @@ class WechatChannelsRpaService : AccessibilityService() {
         val root = rootInActiveWindow ?: return
         val texts = ArrayList<String>()
         collectTexts(root, texts)
+        val now = System.currentTimeMillis()
+        if (now - lastEvtLogAt > 5_000L) {
+            lastEvtLogAt = now
+            Log.i(TAG, "evt type=${e.eventType} cls=${e.className} inLive=$inLive texts=${texts.size} head=${texts.take(6)}")
+        }
 
         when {
             texts.any { it.contains("录播验证提醒") } -> {
@@ -92,6 +98,9 @@ class WechatChannelsRpaService : AccessibilityService() {
         val sources = if (lists.isEmpty()) listOf(root) else lists
         val items = ArrayList<String>()
         sources.forEach { collectTexts(it, items) }
+        if (System.currentTimeMillis() - lastEvtLogAt > 4_500L) {
+            Log.i(TAG, "capture lists=${lists.size} items=${items.size} sample=${items.take(8)}")
+        }
 
         items.distinct().forEach { raw ->
             val t = raw.trim()
