@@ -170,8 +170,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /** 新评论：AI 生成回复 + 播讲 */
     fun onNewComment(user: String, text: String, ts: Long) {
         if (!settings.commentSpeakEnabled) return
-        val say = ackFor(user)
-        _queue.value = _queue.value + SpeechItem(say, true, ts)
+        // 积压保护：队列太深时跳过欢迎语只保 AI 回复，避免 TTS 越排越久观众等不到回应
+        val backlog = _queue.value.size
+        if (backlog < 6) {
+            val say = ackFor(user)
+            _queue.value = _queue.value + SpeechItem(say, true, ts)
+        } else {
+            android.util.Log.d("TuptupTTS", "积压 $backlog 条，跳过欢迎语")
+        }
         pump()
 
         // AI 回复节流：8 秒一条，避免频繁调用
