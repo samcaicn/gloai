@@ -120,8 +120,11 @@ class WechatChannelsRpaService : AccessibilityService() {
         }
     }
 
-    private fun skip(t: String): Boolean = UI_WORDS.any { it in t } || WARN_WORDS.any { it in t } ||
-        Regex("^(微信|视频号|直播|关注|粉丝|观众|点赞|评论|分享|更多|返回|设置|关闭|确定|取消|完成|发送|聊一聊)$")
+    private fun skip(t: String): Boolean =
+        t.startsWith("主题") ||                       // 直播间主题标签
+        UI_WORDS.any { it in t } || WARN_WORDS.any { it in t } ||
+        t.endsWith("来到直播间") || t.endsWith("来了") ||   // 进场欢迎语
+        Regex("^(微信|视频号|直播|关注|粉丝|观众|点赞|评论|分享|更多|返回|设置|关闭|确定|取消|完成|发送|聊一聊|随机匹配|继续匹配)$")
             .matches(t)
 
     private fun splitUser(raw: String): Pair<String, String> {
