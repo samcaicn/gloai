@@ -236,7 +236,9 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                     if(hit) break;
                                                   }
                                                   if(hit){
-                                                    try{hit.scrollIntoView({block:'center'});}catch(_){}
+                                                    // 不 scrollIntoView：视频号页面会把 hero 滚出视口导致二维码区域空白。
+                                                    // 直接回顶部，hero 主体（含二维码 iframe）就在最上方。
+                                                    try{window.scrollTo(0,0);}catch(_){}
                                                     hit.style.outline='3px solid #ff6b35';
                                                   }
                                                   // 只读诊断：二维码/img/canvas 元素的位置和尺寸
