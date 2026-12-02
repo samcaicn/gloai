@@ -21,7 +21,10 @@ import com.tuptup.speech.tts.TtsEngine
 class WechatChannelsRpaService : AccessibilityService() {
 
     private val handler = Handler(Looper.getMainLooper())
-    private val seen = LinkedHashMap<String, Long>()
+    /** 上一轮采集到的候选文本集：一直可见的旧评论不再重推 */
+    private val lastVisible = HashSet<String>()
+    /** 近 60 秒推过的文本：防节点闪烁/滚动往返造成的瞬间重放 */
+    private val recentPushed = LinkedHashMap<String, Long>()
     @Volatile private var inLive = false
     @Volatile private var lastVerifyAt = 0L
     @Volatile private var lastEvtLogAt = 0L
@@ -103,22 +106,30 @@ class WechatChannelsRpaService : AccessibilityService() {
             Log.i(TAG, "capture lists=${lists.size} items=${items.size} sample=${items.take(8)}")
         }
 
+        val current = HashSet<String>()
         items.distinct().forEach { raw ->
             val t = raw.trim()
             if (t.length < 2 || t.length > 200 || skip(t)) return@forEach
+            current.add(t)
             val now = System.currentTimeMillis()
-            val fresh = synchronized(seen) {
-                if (seen.size > 400) {
-                    val cutoff = now - 120_000L
-                    seen.entries.removeIf { it.value < cutoff }
+            // 判新两条：
+            //  1) 不在上一轮可见集 —— 一直挂在屏上的旧评论永不重推（旧逻辑 8s 时间窗过期
+            //     导致同一条评论每 8 秒回灌一次，把播讲队列刷到 140 条）
+            //  2) 60 秒内没推过 —— 防节点闪烁/滚动往返造成的瞬间重放
+            val fresh = !lastVisible.contains(t) && synchronized(recentPushed) {
+                if (recentPushed.size > 500) {
+                    val cutoff = now - 60_000L
+                    recentPushed.entries.removeIf { it.value < cutoff }
                 }
-                val last = seen[t] ?: 0L
-                if (now - last < 8_000L) false else { seen[t] = now; true }
+                val last = recentPushed[t] ?: 0L
+                if (now - last < 60_000L) false else { recentPushed[t] = now; true }
             }
             if (!fresh) return@forEach
             val (user, text) = splitUser(t)
             WechatChannelsRpa.onComment(user, text)
         }
+        lastVisible.clear()
+        lastVisible.addAll(current)
     }
 
     private fun skip(t: String): Boolean =
