@@ -145,6 +145,12 @@ class TtsEngine private constructor(private val ctx: Context) {
 
     /** 统一入口：我的声音 → 豆包云克隆 → 豆包2.0(默认) → 百度在线 → 端侧/系统兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
+        // 暂停中：丢弃新播讲任务（直播语义，不积压），只静默等待恢复
+        if (_paused.value) {
+            Log.d(TAG, "paused, drop: ${text.take(20)}")
+            onDone?.invoke()
+            return
+        }
         // 本机克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就不走克隆。
         val cloneReady = settings.useLocalVoice && local.hasReference() && settings.localRefText.isNotBlank()
         if (cloneReady) {
@@ -429,6 +435,31 @@ class TtsEngine private constructor(private val ctx: Context) {
     fun stop() {
         tts?.stop()
         releasePlayer()
+    }
+
+    // ---------- 暂停 / 继续（悬浮窗按钮调用） ----------
+
+    private val _paused = MutableStateFlow(false)
+    val paused = _paused.asStateFlow()
+
+    /** 暂停：停掉当前播讲；直播语义下暂停期间的新评论直接丢弃，不积压 */
+    fun pause() {
+        _paused.value = true
+        stop()
+        _engine.value = "已暂停"
+        Log.d(TAG, "paused")
+    }
+
+    /** 继续：恢复接收评论并播讲 */
+    fun resume() {
+        _paused.value = false
+        _engine.value = "继续播讲"
+        Log.d(TAG, "resumed")
+    }
+
+    fun togglePause(): Boolean {
+        if (_paused.value) resume() else pause()
+        return _paused.value
     }
 
     fun shutdown() {

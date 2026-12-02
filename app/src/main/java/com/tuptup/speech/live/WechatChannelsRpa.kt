@@ -70,10 +70,12 @@ object WechatChannelsRpa {
     }
 
     fun onState(text: String) {
+        android.util.Log.i("VhRpa", "state: $text")
         _status.value = text
     }
 
     fun onComment(user: String, text: String) {
+        android.util.Log.i("VhRpa", "comment: $user: $text")
         _comments.tryEmit(user to text)
     }
 
