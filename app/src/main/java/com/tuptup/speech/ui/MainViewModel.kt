@@ -192,10 +192,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 } else {
                     android.util.Log.d("TuptupTTS", "模板回复(未配AI): $reply -> 仅发网页不播讲")
                 }
-                // 视频号 RPA 会话（60s 内有 RPA 评论）：自动把回复发到微信输入框，
-                // 不依赖开播页是否打开。WebView 平台的发送仍由开播页消费 aiReply。
+                // 视频号 RPA 会话（60s 内有 RPA 评论）：仅真 AI 回复自动发到微信输入框，
+                // 模板回复没内容价值（原逻辑"仅发网页不播讲"），WebView 平台由开播页消费 aiReply。
                 val rpa = com.tuptup.speech.live.WechatChannelsRpa
-                if (rpa.service != null && System.currentTimeMillis() - lastRpaCommentAt < 60_000) {
+                if (result.mode == "api" && rpa.service != null &&
+                    System.currentTimeMillis() - lastRpaCommentAt < 60_000) {
                     speechScope.launch {
                         val sent = rpa.sendReply(reply)
                         android.util.Log.d("TuptupTTS", "RPA reply sent=$sent: ${reply.take(20)}")
