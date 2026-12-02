@@ -264,6 +264,29 @@ class PanWebView @JvmOverloads constructor(
      * 改为缩放 WebView 这个 View 本身（系统合成，稳定）。网页按 1200px 桌面布局，
      * View 缩放到屏宽即可完整显示二维码。
      */
+    /** 只给视频号登录 iframe 一个可用尺寸，不碰 body 的 zoom/transform（那些会让整页不绘制） */
+    fun ensureQrcodeIframeSize() {
+        val apply = Runnable {
+            evaluateJavascript(
+                """(function(){
+                  var ifs=document.querySelectorAll('iframe');
+                  for(var k=0;k<ifs.length;k++){
+                    var fr=ifs[k];
+                    if(fr.src && (fr.src.indexOf('login')>=0 || fr.src.indexOf('qr')>=0)){
+                      fr.style.width='360px'; fr.style.height='360px';
+                      fr.style.minWidth='360px'; fr.style.minHeight='360px';
+                    }
+                  }
+                  var r=ifs.length?ifs[0].getBoundingClientRect():null;
+                  return r?Math.round(r.width)+'x'+Math.round(r.height):'no-iframe';
+                })()"""
+            ) { result -> Log.d("PanWebViewDiag", "iframeSize=$result") }
+        }
+        apply.run()
+        postDelayed(apply, 1200)
+        postDelayed(apply, 3000)
+    }
+
     fun fitByViewScale() {
         val parentW = (parent as? android.view.View)?.width?.takeIf { it > 0 } ?: width
         if (parentW < 1) { postDelayed({ fitByViewScale() }, 300); return }
