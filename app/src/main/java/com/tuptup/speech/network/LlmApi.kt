@@ -114,6 +114,7 @@ class LlmApi(private val settings: Settings) {
                 if (lines.isEmpty()) throw Exception("未返回可解析回复")
                 ScriptResult(listOf(lines.first()), "api")
             } catch (e: Exception) {
+                android.util.Log.w("LlmApi", "AI 回复失败(${settings.apiModel}): ${e.message?.take(120)}")
                 ScriptResult(listOf(ackFallback(comment)), "template", "AI 回复失败：${e.message?.take(60)}")
             }
         }

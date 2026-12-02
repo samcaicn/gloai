@@ -49,7 +49,7 @@ class Settings(ctx: Context) {
     companion object {
         const val BUILTIN_API_BASE = "https://aiapi.tuptup.top/v1"
         const val BUILTIN_API_KEY = "sk-BBVvCQz8paR63jmgDpzwattVCxfi"
-        const val BUILTIN_API_MODEL = "deepseek-v4-flash"
+        const val BUILTIN_API_MODEL = "Auto"
         /**
          * 豆包语音合成 3.0 的 API Key（语音控制台，UUID 格式，非方舟 ark-）。
          * 当前阶段内置免用户设置；正式发版迁到 CF Worker 中转（App 只带 Worker 地址），
