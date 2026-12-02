@@ -69,7 +69,16 @@ object WechatChannelsRpa {
         onServiceConnected()
     }
 
+    @Volatile private var lastStateText: String? = null
+    @Volatile private var lastStateAt = 0L
+
     fun onState(text: String) {
+        val now = System.currentTimeMillis()
+        synchronized(this) {
+            // 同文本 3 秒内不重复推送，避免刷屏
+            if (text == lastStateText && now - lastStateAt < 3_000L) return
+            lastStateText = text; lastStateAt = now
+        }
         android.util.Log.i("VhRpa", "state: $text")
         _status.value = text
     }

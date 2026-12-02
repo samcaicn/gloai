@@ -120,7 +120,7 @@ class WechatChannelsRpaService : AccessibilityService() {
         }
     }
 
-    private fun skip(t: String): Boolean = UI_WORDS.any { t.contains(it) } ||
+    private fun skip(t: String): Boolean = UI_WORDS.any { it in t } || WARN_WORDS.any { it in t } ||
         Regex("^(微信|视频号|直播|关注|粉丝|观众|点赞|评论|分享|更多|返回|设置|关闭|确定|取消|完成|发送|聊一聊)$")
             .matches(t)
 
@@ -288,6 +288,11 @@ class WechatChannelsRpaService : AccessibilityService() {
             "观众总数", "点赞数", "关注数", "评论总数", "最高在线", "分享次数",
             "直播时长", "数据详情", "数据概览", "直播已结束", "回放生成后",
             "真人出镜", "口述以下内容", "录播验证", "结束直播", "生成", "更多", "横屏"
+        )
+        /** 微信系统提醒/违规警告横幅，不是观众评论，必须跳过 */
+        private val WARN_WORDS = arrayOf(
+            "可能影响观众体验", "请及时调整", "直播内容涉及", "画面光线",
+            "违规", "系统提示", "官方提醒", "存在风险", "审核", "申诉"
         )
     }
 }
