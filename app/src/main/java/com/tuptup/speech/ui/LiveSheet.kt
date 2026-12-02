@@ -86,7 +86,8 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
 
     val isVh = selected == "视频号"
     LaunchedEffect(selected) {
-        // 视频号改走微信 App 无障碍 RPA：不需要网页 Cookie，也不需要原生长轮询。
+        // 视频号改走微信 App 无障碍 RPA：评论采集与播讲由 MainViewModel 应用级自动接通，
+        // 不再依赖本页的 collect 转发（开播页关着也能采集+播讲）。
         vhClient.stop()
         if (isVh) {
             WechatChannelsRpa.onState(
@@ -95,24 +96,18 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
             )
         }
     }
-    LaunchedEffect(isVh) {
-        if (!isVh) return@LaunchedEffect
-        WechatChannelsRpa.comments.collect { (user, text) ->
-            client.injectComment(user, text)
-        }
-    }
     DisposableEffect(Unit) { onDispose { vhClient.stop() } }
 
     LaunchedEffect(comments) {
         val latest = comments.lastOrNull() ?: return@LaunchedEffect
-        vm.onNewComment(latest.user, latest.text, latest.ts)
+        // RPA（视频号）评论已由 MainViewModel 直接 onNewComment，这里只处理 WebView 平台，避免双播
+        if (!latest.fromRpa) vm.onNewComment(latest.user, latest.text, latest.ts)
     }
     LaunchedEffect(aiReply) {
         aiReply?.let {
-            val sent = if (isVh) WechatChannelsRpa.sendReply(it) else {
-                client.sendReplyToPage(it); true
-            }
-            toast = if (sent) "AI 回复：${it.take(16)}" else "回复未发出，请检查微信输入框"
+            // 视频号 RPA 的回复由 MainViewModel 自动发到微信输入框；这里只发 WebView 平台
+            if (!isVh) client.sendReplyToPage(it)
+            toast = "AI 回复：${it.take(16)}"
             vm.consumeAiReply()
         }
     }

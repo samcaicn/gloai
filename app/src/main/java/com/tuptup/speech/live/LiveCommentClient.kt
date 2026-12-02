@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
  */
 class LiveCommentClient private constructor(private val ctx: Context) {
 
-    data class Comment(val user: String, val text: String, val ts: Long = System.currentTimeMillis())
+    data class Comment(val user: String, val text: String, val ts: Long = System.currentTimeMillis(), val fromRpa: Boolean = false)
     data class ReplyRule(val keyword: String, val reply: String, val exact: Boolean = false)
 
     private val _comments = MutableStateFlow<List<Comment>>(emptyList())
@@ -227,13 +227,13 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         webView?.evaluateJavascript("window.__tuptupReply && window.__tuptupReply(${JSONObject.quote(text)})", null)
     }
 
-    /** 供原生协议采集（如视频号 HTTP 长轮询）注入评论，与 WebView DOM 采集共用同一条播讲链路 */
-    fun injectComment(user: String, text: String) {
-        handler.post { onComment(user, text) }
+    /** 供原生协议采集（如视频号 RPA/HTTP 长轮询）注入评论，与 WebView DOM 采集共用同一条播讲链路 */
+    fun injectComment(user: String, text: String, fromRpa: Boolean = false) {
+        handler.post { onComment(user, text, fromRpa) }
     }
 
-    private fun onComment(user: String, text: String) {
-        val c = Comment(user, text)
+    private fun onComment(user: String, text: String, fromRpa: Boolean = false) {
+        val c = Comment(user, text, fromRpa = fromRpa)
         _comments.value = (_comments.value + c).takeLast(200)
         // 关键词规则匹配 + 节流（原 App 用 2s 节流）
         val now = System.currentTimeMillis()

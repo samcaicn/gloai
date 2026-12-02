@@ -48,6 +48,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         refreshProducts()
+        // 视频号 RPA 评论自动接通：无障碍服务采集到微信直播评论后，
+        // 不依赖开播页是否打开，直接进播讲队列 + AI 回复。
+        // injectComment(fromRpa=true) 仅供开播页 UI 显示；开播页看到 fromRpa 不再重复 onNewComment。
+        viewModelScope.launch {
+            com.tuptup.speech.live.WechatChannelsRpa.comments.collect { (user, text) ->
+                val ts = System.currentTimeMillis()
+                lastRpaCommentAt = ts
+                com.tuptup.speech.live.LiveCommentClient.get(getApplication())
+                    .injectComment(user, text, fromRpa = true)
+                onNewComment(user, text, ts)
+            }
+        }
         // 默认播讲走云端神经 TTS（0.4s），不预热端侧模型，省 4s 启动时间和几百 MB 内存；
         // 端侧只作断网兜底，触发时才 lazy 加载。仅当主动选了「我的声音」且材料齐全时预热克隆音。
         val cloneReady = settings.useLocalVoice && tts.local.hasReference() && settings.localRefText.isNotBlank()
@@ -148,6 +160,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     @Volatile private var speakingNow = false
     @Volatile private var explaining = false
+    @Volatile private var lastRpaCommentAt = 0L
     private val spokenHistory = LinkedHashSet<String>()
     private var ackIdx = 0
     @Volatile private var lastAiReplyAt = 0L
@@ -178,6 +191,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     pump()
                 } else {
                     android.util.Log.d("TuptupTTS", "模板回复(未配AI): $reply -> 仅发网页不播讲")
+                }
+                // 视频号 RPA 会话（60s 内有 RPA 评论）：自动把回复发到微信输入框，
+                // 不依赖开播页是否打开。WebView 平台的发送仍由开播页消费 aiReply。
+                val rpa = com.tuptup.speech.live.WechatChannelsRpa
+                if (rpa.service != null && System.currentTimeMillis() - lastRpaCommentAt < 60_000) {
+                    speechScope.launch {
+                        val sent = rpa.sendReply(reply)
+                        android.util.Log.d("TuptupTTS", "RPA reply sent=$sent: ${reply.take(20)}")
+                    }
                 }
             }
         }
