@@ -216,7 +216,10 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             // 少了这一步 DOM 有内容但像素全空白。
                                             (view as? PanWebView)?.apply {
                                                 dumpScrollMetrics(selected ?: "webview")
-                                                if (platform.name == "视频号") fitByViewScale()
+                                                // 视频号：不做任何缩放（CSS zoom/transform/View scale 都会让
+                                                // 二维码 iframe 合成失败）。页面按 1200px 原生布局，
+                                                // cssPanEnabled=false 已关掉 transform，靠原生滚动拖动看二维码。
+                                                if (platform.name == "视频号") ensureQrcodeIframeSize()
                                                 else autoFitContent()
                                             }
                                             // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
