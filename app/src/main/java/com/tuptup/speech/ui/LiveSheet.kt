@@ -192,6 +192,8 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
                                         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                    // 视频号：CSS zoom/transform 会让整页不绘制，改用原生初始缩放
+                                    if (platform.name == "视频号") this.setInitialScale(28)
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.liveUrl)
                                     webViewRef = this
                                     client.setupBridge(this)
@@ -206,7 +208,8 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             // 强制 WebView 合成图层（视频号 DOM 有内容但空白时的解药）
                                             (view as? PanWebView)?.apply {
                                                 dumpScrollMetrics(platform.name)
-                                                autoFitContent()
+                                                // 视频号走 setInitialScale，不叠 CSS zoom
+                                                if (platform.name != "视频号") autoFitContent()
                                             }
                                             view?.evaluateJavascript(
                                                 """(function(){return JSON.stringify({
