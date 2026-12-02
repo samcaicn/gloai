@@ -259,6 +259,23 @@ class PanWebView @JvmOverloads constructor(
         postDelayed(fit, 3000)
     }
 
+    /**
+     * 视频号最终方案：不碰网页 CSS（CSS zoom/transform 会让 iframe 合成失败二维码空白），
+     * 改为缩放 WebView 这个 View 本身（系统合成，稳定）。网页按 1200px 桌面布局，
+     * View 缩放到屏宽即可完整显示二维码。
+     */
+    fun fitByViewScale() {
+        val parentW = (parent as? android.view.View)?.width?.takeIf { it > 0 } ?: width
+        if (parentW < 1) { postDelayed({ fitByViewScale() }, 300); return }
+        val contentW = 1200f
+        val s = (parentW.toFloat() / contentW).coerceIn(0.2f, 1f)
+        pivotX = 0f
+        pivotY = 0f
+        scaleX = s
+        scaleY = s
+        Log.d("PanWebViewDiag", "fitByViewScale parentW=$parentW s=$s")
+    }
+
     fun zoomInCss() = applyCssZoom(1.2)
 
     fun zoomOutCss() = applyCssZoom(1.0 / 1.2)
