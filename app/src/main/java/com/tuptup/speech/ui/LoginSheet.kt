@@ -3,7 +3,12 @@ package com.tuptup.speech.ui
 import android.annotation.SuppressLint
 import android.util.Log
 import android.webkit.CookieManager
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebView
+import java.io.ByteArrayInputStream
+import java.net.HttpURLConnection
+import java.net.URL
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -204,31 +209,50 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
 
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
                                     var retryCount = 0
-                                    var viewportPatched = false
 
                                     webViewClient = object : android.webkit.WebViewClient() {
+                                        /**
+                                         * 视频号根治：页面 <meta viewport width=device-width> 把布局视口锁成 328px，
+                                         * 而桌面 CSS min-width=1096px → 二维码 iframe 被挤成 0x0 画不出来。
+                                         * 在网络层把主文档 HTML 的 viewport 改成固定宽 1200，WebView 从第一帧
+                                         * 就按 1200px 布局，iframe 尺寸正常；再靠 loadWithOverviewMode 原生
+                                         * 缩放到屏宽（内核级缩放，无 CSS zoom/transform 的合成 bug）。
+                                         */
+                                        override fun shouldInterceptRequest(
+                                            view: WebView?, request: WebResourceRequest?
+                                        ): WebResourceResponse? {
+                                            if (platform.name != "视频号") return null
+                                            val req = request ?: return null
+                                            val url = req.url
+                                            if (!req.isForMainFrame || url.host != "channels.weixin.qq.com" ||
+                                                url.path != "/login.html") return null
+                                            return try {
+                                                val conn = URL(url.toString()).openConnection() as HttpURLConnection
+                                                conn.connectTimeout = 15000
+                                                conn.readTimeout = 15000
+                                                conn.requestMethod = "GET"
+                                                conn.setRequestProperty("User-Agent", desktopUa)
+                                                conn.setRequestProperty("Accept-Language", "zh-CN,zh;q=0.9")
+                                                val ck = CookieManager.getInstance().getCookie(url.toString())
+                                                if (!ck.isNullOrBlank()) conn.setRequestProperty("Cookie", ck)
+                                                val raw = conn.inputStream.use { it.readBytes() }
+                                                val html = String(raw, Charsets.UTF_8)
+                                                    .replace("width=device-width,initial-scale=1.0",
+                                                        "width=1200,initial-scale=1")
+                                                Log.d("LoginSheetDiag", "intercept patched viewport, len=${html.length}")
+                                                WebResourceResponse("text/html", "UTF-8",
+                                                    ByteArrayInputStream(html.toByteArray(Charsets.UTF_8)))
+                                            } catch (e: Exception) {
+                                                Log.d("LoginSheetDiag", "intercept failed: ${e.message}")
+                                                null // 失败则让 WebView 正常加载
+                                            }
+                                        }
+
                                         override fun onPageFinished(view: WebView?, u: String?) {
                                             super.onPageFinished(view, u)
                                             if (u != null) visitedUrls += u
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
-                                            // 视频号根因：页面 <meta viewport width=device-width> 把布局视口锁成 328px，
-                                            // 但桌面 CSS min-width=1096px → 二维码 iframe 被挤成 0x0。
-                                            // 改 meta 为固定宽 + loadWithOverviewMode，让 WebView 原生整体缩放（无合成 bug）。
-                                            if (platform.name == "视频号" && !viewportPatched && u?.contains("login.html") == true) {
-                                                viewportPatched = true
-                                                view?.evaluateJavascript(
-                                                    """(function(){
-                                                      var m=document.querySelector('meta[name=viewport]');
-                                                      if(m){m.setAttribute('content','width=1200, initial-scale=1'); return 'patched';}
-                                                      return 'no-meta';
-                                                    })()"""
-                                                ) { r ->
-                                                    Log.d("LoginSheetDiag", "viewport=$r")
-                                                    view?.reload()
-                                                }
-                                                return
-                                            }
                                             // v177 能显示视频号的关键：dumpScrollMetrics 内部会
                                             // window.scrollTo(400,0) 再滚回，强制 WebView 合成图层。
                                             // 少了这一步 DOM 有内容但像素全空白。
