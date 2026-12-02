@@ -23,6 +23,8 @@ class PanWebView @JvmOverloads constructor(
 ) : WebView(context, attrs) {
 
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
+    /** 视频号禁用 CSS transform/zoom 兜底（会让整页不绘制），只用原生滚动 */
+    var cssPanEnabled = true
     private var downX = 0f
     private var downY = 0f
     private var lastX = 0f
@@ -145,17 +147,18 @@ class PanWebView @JvmOverloads constructor(
                 if (!canX && !canY) continue;
                 tryPan(e, tag + '#' + (e.id || '') + '.' + String(e.className || ''));
               }
-              // 站点把滚动锁死时（视频号就是），直接用 CSS transform 平移整个 body。
-              // transformOrigin 固定左上角，位移量按当前 CSS zoom 反算。
+              // CSS transform 兜底：视频号禁用（会让整页不绘制），只靠上面的原生容器滚动。
               var z = parseFloat(window.__tuptupZoom || 1);
               var px = parseFloat(window.__tuptupPanX || 0) + ${dx};
               var py = parseFloat(window.__tuptupPanY || 0) + ${dy};
-              if (document.body) {
-                document.body.style.transformOrigin = '0 0';
-                document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';
+              if (${cssPanEnabled}) {
+                if (document.body) {
+                  document.body.style.transformOrigin = '0 0';
+                  document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';
+                }
+                window.__tuptupPanX = px;
+                window.__tuptupPanY = py;
               }
-              window.__tuptupPanX = px;
-              window.__tuptupPanY = py;
               return JSON.stringify({
                 moved: moved,
                 windowX: window.scrollX,
