@@ -3,7 +3,6 @@ package com.tuptup.speech.ui
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
-import android.provider.Settings
 import android.util.Log
 import android.webkit.CookieManager
 import android.webkit.WebView
@@ -303,12 +302,12 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         color = Muted, fontSize = 11.sp
                     )
                     Spacer(Modifier.height(8.dp))
-                    if (!Settings.canDrawOverlays(ctx)) {
+                    if (!android.provider.Settings.canDrawOverlays(ctx)) {
                         OutlinedButton(onClick = {
                             runCatching {
                                 ctx.startActivity(
                                     Intent(
-                                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                        android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                                         Uri.parse("package:${ctx.packageName}")
                                     ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 )
