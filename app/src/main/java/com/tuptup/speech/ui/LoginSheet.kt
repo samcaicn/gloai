@@ -216,7 +216,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             // 少了这一步 DOM 有内容但像素全空白。
                                             (view as? PanWebView)?.apply {
                                                 dumpScrollMetrics(selected ?: "webview")
-                                                if (platform.name == "视频号") autoFitZoomOnly()
+                                                if (platform.name == "视频号") fitByViewScale()
                                                 else autoFitContent()
                                             }
                                             // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
