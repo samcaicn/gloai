@@ -192,13 +192,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
                                         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
-                                    // 视频号：CSS zoom/transform 会让整页不绘制，改用原生缩放
-                                    if (platform.name == "视频号") this.cssPanEnabled = false
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.liveUrl)
                                     webViewRef = this
                                     client.setupBridge(this)
                                     var retryCount = 0
-                                    var alreadyNativeZoomed = false
 
                                     webViewClient = object : android.webkit.WebViewClient() {
                                         override fun onPageFinished(view: WebView?, u: String?) {
@@ -206,19 +203,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             if (u != null) visitedUrls += u
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
-                                            // 强制 WebView 合成图层（视频号 DOM 有内容但空白时的解药）
-                                            (view as? PanWebView)?.apply {
-                                                dumpScrollMetrics(platform.name)
-                                                if (platform.name == "视频号") {
-                                                    if (!alreadyNativeZoomed) {
-                                                        alreadyNativeZoomed = true
-                                                        postDelayed({
-                                                            val cur = scale
-                                                            if (cur < 1.01f) zoomBy(0.30f)
-                                                        }, 600)
-                                                    }
-                                                } else autoFitContent()
-                                            }
+                                            (view as? PanWebView)?.autoFitContent()
                                             view?.evaluateJavascript(
                                                 """(function(){return JSON.stringify({
                                                   url:location.href, ua:navigator.userAgent.slice(0,60),
