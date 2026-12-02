@@ -196,7 +196,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     this.settings.loadsImagesAutomatically = true
                                     // 关闭 WebView 强制暗色：视频号有 dark 分支会让登录 iframe 算成 0x0
                                     if (android.os.Build.VERSION.SDK_INT >= 29) {
-                                        this.settings.isForceDarkAllowed = false
+                                        @Suppress("DEPRECATION")
+                                        this.settings.forceDarkAllowed = false
                                     }
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     // 空 WebChromeClient：激活 iframe 的 postMessage / ready 回调
