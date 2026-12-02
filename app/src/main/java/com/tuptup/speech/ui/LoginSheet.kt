@@ -1,10 +1,8 @@
 package com.tuptup.speech.ui
 
 import android.annotation.SuppressLint
-import android.os.Message
 import android.util.Log
 import android.webkit.CookieManager
-import android.webkit.WebChromeClient
 import android.webkit.WebView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -178,7 +176,6 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                         key(selected) {
                             AndroidView(factory = { c ->
                                 PanWebView(c).apply {
-                                    val mainView = this
                                     this.settings.javaScriptEnabled = true
                                     this.settings.domStorageEnabled = true
                                     this.settings.useWideViewPort = true
@@ -208,13 +205,6 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 dumpScrollMetrics(selected ?: "webview")
                                                 autoFitContent()
                                             }
-                                            view?.evaluateJavascript(
-                                                """(function(){return JSON.stringify({
-                                                  url:location.href, ua:navigator.userAgent.slice(0,60),
-                                                  text:(document.body&&document.body.innerText||'').slice(0,80),
-                                                  sw:document.body?document.body.scrollWidth:-1,
-                                                  vw:window.innerWidth})})()"""
-                                            ) { d -> Log.d("LoginSheetDiag", "$u page=$d") }
                                             // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
                                             // v177 就是靠这段「找登录按钮 → scrollIntoView + outline」
                                             // 强制重绘才正常显示；v181 删掉后视频号整页空白。
@@ -253,39 +243,6 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 retryCount++
                                                 view?.postDelayed({ view.reload() }, 1200L * retryCount)
                                             }
-                                        }
-                                    }
-
-                                    // 登录常用 target=_blank 弹窗；默认 WebView 会直接吞掉，
-                                    // 这里把弹窗 URL 转回主 WebView，登录链路不断。
-                                    webChromeClient = object : WebChromeClient() {
-                                        override fun onCreateWindow(
-                                            view: WebView?, isDialog: Boolean, isUserGesture: Boolean,
-                                            resultMsg: Message?
-                                        ): Boolean {
-                                            val popup = WebView(context).apply {
-                                                this.settings.javaScriptEnabled = true
-                                                this.settings.domStorageEnabled = true
-                                                this.settings.userAgentString = desktopUa
-                                                CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
-                                                webViewClient = object : android.webkit.WebViewClient() {
-                                                    override fun shouldOverrideUrlLoading(
-                                                        v: WebView?, request: android.webkit.WebResourceRequest?
-                                                    ): Boolean {
-                                                        val u = request?.url?.toString() ?: return false
-                                                        visitedUrls += u
-                                                        mainView.loadUrl(u)
-                                                        return true
-                                                    }
-                                                    override fun onPageFinished(v: WebView?, u: String?) {
-                                                        if (u != null) visitedUrls += u
-                                                        checkLogin(showToast = true)
-                                                    }
-                                                }
-                                            }
-                                            (resultMsg?.obj as? WebView.WebViewTransport)?.webView = popup
-                                            resultMsg?.sendToTarget()
-                                            return true
                                         }
                                     }
 
