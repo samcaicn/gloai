@@ -229,19 +229,34 @@ class PanWebView @JvmOverloads constructor(
                   var d = document.documentElement;
                   var b = document.body;
                   if (!b) return 'no body';
+                  // 视频号登录 iframe 在窄视口下被算成 0x0，二维码画不出来。
+                  // 强制给 iframe 一个可用尺寸，并把它的 src 里的 color_scheme 固定为 light。
+                  var ifs=document.querySelectorAll('iframe');
+                  for(var k=0;k<ifs.length;k++){
+                    var fr=ifs[k];
+                    if(fr.src && fr.src.indexOf('login')>=0){
+                      fr.style.width='300px';
+                      fr.style.height='300px';
+                      fr.style.minWidth='300px';
+                      fr.style.minHeight='300px';
+                    }
+                  }
                   var sw = Math.max(d.scrollWidth || 0, b.scrollWidth || 0, 1096);
                   var vw = window.innerWidth || d.clientWidth || 0;
                   if (vw < 1) return 'no vw';
                   var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
                   b.style.zoom = z;
                   window.__tuptupZoom = z;
-                  return JSON.stringify({vw:vw, sw:sw, z:z, transform:b.style.transform||''});
+                  var dims=[];
+                  for(var n=0;n<ifs.length;n++){var r=ifs[n].getBoundingClientRect();
+                    dims.push(Math.round(r.width)+'x'+Math.round(r.height));}
+                  return JSON.stringify({vw:vw, sw:sw, z:z, frames:dims});
                 })()"""
             ) { result -> Log.d("PanWebViewDiag", "autofitZoomOnly=$result") }
         }
         fit.run()
-        postDelayed(fit, 1500)
-        postDelayed(fit, 3500)
+        postDelayed(fit, 1200)
+        postDelayed(fit, 3000)
     }
 
     fun zoomInCss() = applyCssZoom(1.2)
