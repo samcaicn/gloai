@@ -153,16 +153,20 @@ class WechatChannelsRpaService : AccessibilityService() {
         val chat = findByText(root, "聊一聊").firstOrNull { it.isEnabled }
         if (chat?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true) {
             WechatChannelsRpa.onState("正在打开聊天输入框…")
-            handler.postDelayed {
-                val r2 = rootInActiveWindow ?: run {
-                    WechatChannelsRpa.onState("回复失败：窗口不可用"); return@postDelayed
+            handler.postDelayed({
+                val r2 = rootInActiveWindow
+                if (r2 == null) {
+                    WechatChannelsRpa.onState("回复失败：窗口不可用")
+                    return@postDelayed
                 }
                 val es = ArrayList<AccessibilityNodeInfo>()
                 collectByClassName(r2, "android.widget.EditText", es)
-                val e2 = es.firstOrNull { it.isEnabled } ?: run {
-                    WechatChannelsRpa.onState("回复失败：未找到输入框"); return@postDelayed
+                val e2 = es.firstOrNull { it.isEnabled }
+                if (e2 == null) {
+                    WechatChannelsRpa.onState("回复失败：未找到输入框")
+                } else {
+                    sendInto(e2, r2, text)
                 }
-                sendInto(e2, r2, text)
             }, 800L)
             return true
         }
