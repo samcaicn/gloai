@@ -204,6 +204,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
 
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
                                     var retryCount = 0
+                                    var viewportPatched = false
 
                                     webViewClient = object : android.webkit.WebViewClient() {
                                         override fun onPageFinished(view: WebView?, u: String?) {
@@ -211,6 +212,23 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             if (u != null) visitedUrls += u
                                             retryCount = 0
                                             CookieManager.getInstance().flush()
+                                            // 视频号根因：页面 <meta viewport width=device-width> 把布局视口锁成 328px，
+                                            // 但桌面 CSS min-width=1096px → 二维码 iframe 被挤成 0x0。
+                                            // 改 meta 为固定宽 + loadWithOverviewMode，让 WebView 原生整体缩放（无合成 bug）。
+                                            if (platform.name == "视频号" && !viewportPatched && u?.contains("login.html") == true) {
+                                                viewportPatched = true
+                                                view?.evaluateJavascript(
+                                                    """(function(){
+                                                      var m=document.querySelector('meta[name=viewport]');
+                                                      if(m){m.setAttribute('content','width=1200, initial-scale=1'); return 'patched';}
+                                                      return 'no-meta';
+                                                    })()"""
+                                                ) { r ->
+                                                    Log.d("LoginSheetDiag", "viewport=$r")
+                                                    view?.reload()
+                                                }
+                                                return
+                                            }
                                             // v177 能显示视频号的关键：dumpScrollMetrics 内部会
                                             // window.scrollTo(400,0) 再滚回，强制 WebView 合成图层。
                                             // 少了这一步 DOM 有内容但像素全空白。
