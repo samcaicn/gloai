@@ -182,26 +182,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val result = llm.reply(workInfo(), productsText(), text)
             val reply = result.lines.firstOrNull()
             if (!reply.isNullOrBlank()) {
-                _aiReply.value = reply          // 发回直播间输入框
-                // 只有真 AI 回复才播讲。未配接口时的 20 字模板回复又慢又和欢迎语重复，
-                // 只发网页不占播讲队列，避免每条评论都多等 10s 合成。
-                if (result.mode == "api") {
-                    android.util.Log.d("TuptupTTS", "AI reply: $reply -> 发网页+播讲")
-                    _queue.value = _queue.value + SpeechItem(reply, true)
-                    pump()
-                } else {
-                    android.util.Log.d("TuptupTTS", "模板回复(未配AI): $reply -> 仅发网页不播讲")
-                }
-                // 视频号 RPA 会话（60s 内有 RPA 评论）：仅真 AI 回复自动发到微信输入框，
-                // 模板回复没内容价值（原逻辑"仅发网页不播讲"），WebView 平台由开播页消费 aiReply。
-                val rpa = com.tuptup.speech.live.WechatChannelsRpa
-                if (result.mode == "api" && rpa.service != null &&
-                    System.currentTimeMillis() - lastRpaCommentAt < 60_000) {
-                    speechScope.launch {
-                        val sent = rpa.sendReply(reply)
-                        android.util.Log.d("TuptupTTS", "RPA reply sent=$sent: ${reply.take(20)}")
-                    }
-                }
+                _aiReply.value = reply          // WebView 平台发回直播间网页输入框
+                android.util.Log.d("TuptupTTS", "reply(${result.mode}): $reply -> TTS 口播")
+                // 视频号 RPA 不发微信文字：回复一律 TTS 合成口播（欢迎语 + 回复都进队列）
+                _queue.value = _queue.value + SpeechItem(reply, true)
+                pump()
             }
         }
     }

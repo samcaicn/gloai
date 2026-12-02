@@ -92,8 +92,6 @@ object WechatChannelsRpa {
         onComment("自检", "这是一条自检评论，正在验证回流与播讲")
     }
 
-    fun sendReply(text: String): Boolean = service?.reply(text) ?: false
-
     /** 尽力而为的自动开播；失败时用户仍可手动在微信里开播，服务会自动接管采集 */
     fun startLive(title: String? = null): Boolean = service?.startLive(title) ?: false
 

@@ -143,53 +143,6 @@ class WechatChannelsRpaService : AccessibilityService() {
 
     // ---------- 回复 ----------
 
-    fun reply(text: String): Boolean {
-        val root = rootInActiveWindow ?: return false
-        val edits = ArrayList<AccessibilityNodeInfo>()
-        collectByClassName(root, "android.widget.EditText", edits)
-        val edit = edits.firstOrNull { it.isEnabled }
-        if (edit != null) return sendInto(edit, root, text)
-        // 输入框未展开：点「聊一聊」打开输入面板，延迟后重试发送
-        val chat = findByText(root, "聊一聊").firstOrNull { it.isEnabled }
-        if (chat?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true) {
-            WechatChannelsRpa.onState("正在打开聊天输入框…")
-            handler.postDelayed({
-                val r2 = rootInActiveWindow
-                if (r2 == null) {
-                    WechatChannelsRpa.onState("回复失败：窗口不可用")
-                    return@postDelayed
-                }
-                val es = ArrayList<AccessibilityNodeInfo>()
-                collectByClassName(r2, "android.widget.EditText", es)
-                val e2 = es.firstOrNull { it.isEnabled }
-                if (e2 == null) {
-                    WechatChannelsRpa.onState("回复失败：未找到输入框")
-                } else {
-                    sendInto(e2, r2, text)
-                }
-            }, 800L)
-            return true
-        }
-        WechatChannelsRpa.onState("回复失败：未找到聊一聊按钮")
-        return false
-    }
-
-    private fun sendInto(
-        edit: AccessibilityNodeInfo, root: AccessibilityNodeInfo, text: String
-    ): Boolean {
-        val args = Bundle().apply {
-            putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
-        }
-        if (!edit.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
-            WechatChannelsRpa.onState("回复失败：无法输入文本")
-            return false
-        }
-        val send = findByText(root, "发送").firstOrNull { it.isEnabled }
-        val ok = send?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
-        WechatChannelsRpa.onState(if (ok) "评论已回复" else "回复失败：未找到发送按钮")
-        return ok
-    }
-
     // ---------- 开播 / 关播（尽力而为，来自反编译的操作序列） ----------
 
     fun startLive(title: String?): Boolean {
