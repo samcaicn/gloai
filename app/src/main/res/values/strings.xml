@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">话术助手</string>
+    <string name="vh_rpa_desc">读取微信视频号直播间的评论、自动回复并播讲。仅用于你本人直播时的评论互动，不收集其他信息。</string>
 </resources>

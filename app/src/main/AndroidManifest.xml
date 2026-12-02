@@ -44,5 +44,18 @@
             android:name=".tts.SpeechService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+
+        <!-- 视频号 RPA：直接读取已登录微信 App 的直播评论（复刻 AI无人直播 的实现） -->
+        <service
+            android:name=".live.WechatChannelsRpaService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
     </application>
 </manifest>

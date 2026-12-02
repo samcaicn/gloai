@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.platform.LocalContext
+import com.tuptup.speech.live.WechatChannelsRpa
 import androidx.compose.ui.window.DialogProperties
 import com.tuptup.speech.data.CookieVault
 import com.tuptup.speech.data.LivePlatform
@@ -65,7 +67,9 @@ private fun mergeCookies(vararg snapshots: String): String {
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun LoginSheet(settings: Settings, onClose: () -> Unit) {
+    val ctx = LocalContext.current
     var selected by remember { mutableStateOf<String?>(null) }
+    var rpaEnabled by remember { mutableStateOf(WechatChannelsRpa.isEnabled(ctx)) }
     var webView by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
     var probeResult by remember { mutableStateOf("检测中…") }
@@ -75,6 +79,20 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
 
     LaunchedEffect(Unit) {
         CookieManager.getInstance().apply { setAcceptCookie(true); flush() }
+    }
+
+    // 视频号不需要网页登录：微信 App 本身已是登录态，授权无障碍即可采集。
+    LaunchedEffect(Unit) {
+        while (true) {
+            rpaEnabled = WechatChannelsRpa.isEnabled(ctx)
+            kotlinx.coroutines.delay(1500)
+        }
+    }
+    LaunchedEffect(rpaEnabled) {
+        if (selected == "视频号" && rpaEnabled) {
+            settings.markPlatformLoggedIn("视频号")
+            probeResult = "微信 App 已授权 · 直播评论可采集"
+        }
     }
 
     // 桌面 UA：移动 UA 下视频号跳 mobile.html 只剩「请在电脑上登录」，无二维码。
@@ -123,8 +141,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                         modifier = Modifier.weight(1f))
                     IconButton(onClick = { closeSheet() }) { Icon(Icons.Default.Close, "关闭", tint = Muted) }
                 }
-                Hint("选平台 → 在页面里登录 → 自动识别并保存，不用点按钮")
-                Hint("桌面 UA · 自动缩到屏宽 · 单指拖动 / 双指缩放")
+                if (selected == "视频号") {
+                    Hint("视频号走微信 App 无障碍采集，不用网页扫码登录")
+                } else {
+                    Hint("选平台 → 在页面里登录 → 自动识别并保存，不用点按钮")
+                    Hint("桌面 UA · 自动缩到屏宽 · 单指拖动 / 双指缩放")
+                }
                 if (selected != null) {
                     val ago = settings.cookieSavedAt(selected!!)
                     val savedHint = if (ago > 0) {
@@ -159,6 +181,37 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2),
                         contentAlignment = Alignment.Center) {
                         Text("请先选一个平台", color = Muted, fontSize = 13.sp)
+                    }
+                } else if (selected == "视频号") {
+                    Box(
+                        Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.padding(24.dp)) {
+                            Text("视频号：用微信 App 登录", color = TextMain,
+                                fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Spacer(Modifier.height(8.dp))
+                            Text("微信里已登录的账号就是直播账号。开启一次无障碍授权后，"
+                                + "开播时自动抓评论、AI 回复并播讲，不需要网页扫码。",
+                                color = Muted, fontSize = 12.sp)
+                            Spacer(Modifier.height(18.dp))
+                            Text(if (rpaEnabled) "无障碍：已开启 ✓" else "无障碍：未开启",
+                                color = if (rpaEnabled) Success else AccentDeep, fontSize = 13.sp)
+                            Spacer(Modifier.height(10.dp))
+                            if (!rpaEnabled) {
+                                Button(onClick = { WechatChannelsRpa.openSettings(ctx) },
+                                    colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                                    Text("去开启无障碍", color = Color.White, fontSize = 12.sp)
+                                }
+                            } else {
+                                Text("在系统设置里搜索「话术助手」即可开关", color = Muted, fontSize = 11.sp)
+                            }
+                            Spacer(Modifier.height(14.dp))
+                            OutlinedButton(onClick = { WechatChannelsRpa.openWechat(ctx) }) {
+                                Text("打开微信", fontSize = 12.sp)
+                            }
+                        }
                     }
                 } else {
                     val platform = Platforms.byName(selected!!)!!
