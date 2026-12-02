@@ -206,8 +206,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             // 少了这一步 DOM 有内容但像素全空白。
                                             (view as? PanWebView)?.apply {
                                                 dumpScrollMetrics(selected ?: "webview")
-                                                if (platform.name != "视频号") autoFitContent()
-                                                // 视频号不做任何 CSS/原生缩放，先靠诊断定位二维码元素位置
+                                                if (platform.name == "视频号") autoFitZoomOnly()
+                                                else autoFitContent()
                                             }
                                             // 关键：Vue 站点在 WebView 里常因未触发 layout 而白屏。
                                             // v177 就是靠这段「找登录按钮 → scrollIntoView + outline」
@@ -239,8 +239,20 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                       ' '+Math.round(r.width)+'x'+Math.round(r.height));
                                                   }
                                                   var txt=(document.body&&document.body.innerText||'').replace(/\s+/g,' ').slice(0,220);
+                                                  // 视频号登录组件偶发「加载失败」，自动点一次重试
+                                                  var retried=false;
+                                                  if (document.body && document.body.innerText.indexOf('加载失败')>=0) {
+                                                    var r=document.querySelectorAll('button,a,div,span');
+                                                    for(var q=0;q<r.length;q++){
+                                                      var rt=(r[q].innerText||'').trim();
+                                                      if(rt.indexOf('重试')>=0 && rt.length<12){
+                                                        try{r[q].click(); retried=true;}catch(_){}
+                                                        break;
+                                                      }
+                                                    }
+                                                  }
                                                   return JSON.stringify({hit:hit?hit.innerText:null,
-                                                    media:media, text:txt});
+                                                    media:media, text:txt, retried:retried});
                                                 })()"""
                                             ) { d -> Log.d("LoginSheetDiag", "$u dom=$d") }
                                             checkLogin(showToast = true)

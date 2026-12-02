@@ -217,6 +217,33 @@ class PanWebView @JvmOverloads constructor(
         postDelayed(fit, 1500)
     }
 
+    /**
+     * 视频号专用：只给 body 加 CSS zoom 把 1096px 布局缩到屏宽，绝对不写 transform。
+     * 实测给视频号 body 设 transform（哪怕是 translate(0,0)）都会触发合成层 bug 整页不绘制；
+     * 而单独 zoom 可以正常显示（logo/导航能出来）。
+     */
+    fun autoFitZoomOnly() {
+        val fit = Runnable {
+            evaluateJavascript(
+                """(function(){
+                  var d = document.documentElement;
+                  var b = document.body;
+                  if (!b) return 'no body';
+                  var sw = Math.max(d.scrollWidth || 0, b.scrollWidth || 0, 1096);
+                  var vw = window.innerWidth || d.clientWidth || 0;
+                  if (vw < 1) return 'no vw';
+                  var z = Math.max(0.25, Math.min(1, (vw - 6) / sw));
+                  b.style.zoom = z;
+                  window.__tuptupZoom = z;
+                  return JSON.stringify({vw:vw, sw:sw, z:z, transform:b.style.transform||''});
+                })()"""
+            ) { result -> Log.d("PanWebViewDiag", "autofitZoomOnly=$result") }
+        }
+        fit.run()
+        postDelayed(fit, 1500)
+        postDelayed(fit, 3500)
+    }
+
     fun zoomInCss() = applyCssZoom(1.2)
 
     fun zoomOutCss() = applyCssZoom(1.0 / 1.2)
