@@ -420,7 +420,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                     modifier = Modifier.weight(1f))
                 Text("${String.format("%.1f", speed)}x", color = Accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
-            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it; vm.tts.clearCache() },
+            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it },
                 valueRange = 0.5f..2f, colors = SliderDefaults.colors(
                     thumbColor = Accent, activeTrackColor = Accent, inactiveTrackColor = Line))
         }
@@ -450,7 +450,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Switch(checked = doubaoOn, onCheckedChange = {
-                    doubaoOn = it; s.doubaoEnabled = it; vm.tts.clearCache()
+                    doubaoOn = it; s.doubaoEnabled = it
                     toast(if (it) "已启用豆包云端音色" else "已关闭，改用在线兜底音色")
                 })
                 Spacer(Modifier.width(8.dp))
@@ -460,11 +460,11 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 Spacer(Modifier.height(6.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(selected = doubaoVer == "3.0", onClick = {
-                        doubaoVer = "3.0"; s.doubaoVersion = "3.0"; vm.tts.clearCache()
+                        doubaoVer = "3.0"; s.doubaoVersion = "3.0"
                         toast("已切豆包 3.0：需语音控制台 API Key")
                     }, label = { Text("3.0 推荐", fontSize = 11.sp) })
                     FilterChip(selected = doubaoVer == "2.0", onClick = {
-                        doubaoVer = "2.0"; s.doubaoVersion = "2.0"; vm.tts.clearCache()
+                        doubaoVer = "2.0"; s.doubaoVersion = "2.0"
                         toast("已切豆包 2.0：需方舟/旧控制台 Key")
                     }, label = { Text("2.0", fontSize = 11.sp) })
                 }
@@ -575,7 +575,6 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                         if (sid != null) {
                             cloneSpeaker = sid; s.doubaoCloneSpeaker = sid
                             mode = "doubao_clone"; s.voiceMode = "doubao_clone"
-                            vm.tts.clearCache()
                             toast("豆包克隆成功，已切换")
                         } else toast("克隆失败：检查豆包 Key 是否开通声音复刻 2.0")
                     }
@@ -643,7 +642,6 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                         .clickable {
                             anchorSid = v.sid; s.anchorVoiceSid = v.sid
                             mode = "default"; s.voiceMode = "default"
-                            vm.tts.clearCache()
                             toast("已切换：${v.name}")
                         },
                     tonalElevation = 1.dp
@@ -674,7 +672,6 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                         IconButton(onClick = {
                             anchorSid = v.sid; s.anchorVoiceSid = v.sid
                             mode = "default"; s.voiceMode = "default"
-                            vm.tts.clearCache()
                             vm.speakText("大家好，欢迎来到快直播。")
                         }) {
                             Icon(Icons.Default.PlayArrow, "试听 ${v.name}", tint = Accent)
@@ -758,8 +755,8 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
         }
         CardBox {
             Text("播讲语速", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
-            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it; vm.tts.clearCache() }, valueRange = 0.5f..2f)
             Text("${String.format("%.1f", speed)}x", color = Muted, fontSize = 12.sp)
+            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it }, valueRange = 0.5f..2f)
         }
         CardBox {
             Row(Modifier.fillMaxWidth().clickable { advanced = !advanced }, verticalAlignment = Alignment.CenterVertically) {
