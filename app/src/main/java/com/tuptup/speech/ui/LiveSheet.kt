@@ -86,6 +86,8 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
 
     val isVh = selected == "视频号"
     LaunchedEffect(selected) {
+        // 评论历史落库时记录平台来源
+        vm.setPlatformTag(if (selected.isBlank()) "" else selected)
         // 视频号改走微信 App 无障碍 RPA：评论采集与播讲由 MainViewModel 应用级自动接通，
         // 不再依赖本页的 collect 转发（开播页关着也能采集+播讲）。
         vhClient.stop()
