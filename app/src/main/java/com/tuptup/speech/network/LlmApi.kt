@@ -138,14 +138,32 @@ class LlmApi(private val settings: Settings) {
 
     private fun extract(text: String, limit: Int = 6): List<String> {
         var t = text.trim()
-        Regex("```(?:json)?\\s*(\\{[\\s\\S]*?\\})\\s*```").find(t)?.let { t = it.groupValues[1] }
+        // 1) 去掉 markdown 代码围栏（```json ... ```）——此前正则只配 {...}，
+        //    模型回 ```json\n{...}\n``` 带换行/数组时会解析失败，把原始行当话术返回
+        if (t.contains("```")) t = t.replace(Regex("```[a-zA-Z]*"), "").trim()
         val cap = limit.coerceIn(1, 40)
+        // 2) 整体是 {"lines":[...]} 直接取
         try {
-            val arr = JSONObject(t).optJSONArray("lines") ?: return emptyList()
-            return (0 until arr.length()).map { arr.getString(it).trim() }.filter { it.isNotEmpty() }.take(cap)
+            val arr = JSONObject(t).optJSONArray("lines")
+            if (arr != null) return (0 until arr.length()).map { arr.getString(it).trim() }
+                .filter { it.isNotEmpty() }.take(cap)
         } catch (_: Exception) {}
+        // 3) 文本里内嵌 JSON（前后有说明文字时）抠出来取
+        Regex("\\{[\\s\\S]*\"lines\"[\\s\\S]*\\}").find(t)?.let { m ->
+            try {
+                val arr = JSONObject(m.value).optJSONArray("lines")
+                if (arr != null) return (0 until arr.length()).map { arr.getString(it).trim() }
+                    .filter { it.isNotEmpty() }.take(cap)
+            } catch (_: Exception) {}
+        }
+        // 4) 纯文本兜底：只保留像人话的中文句子（丢围栏/JSON/符号行）
         return t.lines().map { it.replace(Regex("^\\s*[\\d.、\\-*]+\\s*"), "").trim() }
-            .filter { it.length > 3 }.take(cap).map { it.take(60) }
+            .filter {
+                it.length > 3 && !it.startsWith("```") && !it.startsWith("{") &&
+                    !it.startsWith("[") && !it.startsWith("\"") && !it.endsWith("{") &&
+                    Regex("[\\u4e00-\\u9fa5]").containsMatchIn(it)
+            }
+            .take(cap).map { it.take(60) }
     }
 
     private fun template(products: String, count: Int = 6): List<String> {

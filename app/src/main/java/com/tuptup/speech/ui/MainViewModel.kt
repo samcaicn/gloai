@@ -166,9 +166,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 lastNote = result.note
                 val known = _scripts.value.map { it.text.trim() }.toHashSet()
                 val fresh = result.lines.map { it.trim() }
-                    .filter { it.isNotBlank() && !it.startsWith("{") && !it.startsWith("[") && it !in known }
+                    .filter {
+                        it.isNotBlank() && !it.startsWith("{") && !it.startsWith("[") &&
+                            !it.startsWith("```") && it !in known
+                    }
                     .distinct().take(want)
-                if (fresh.isEmpty()) break
+                if (fresh.isEmpty()) {
+                    android.util.Log.w("TuptupTTS", "补全无新增 mode=${result.mode} note=${result.note} lines=${result.lines.take(2)}")
+                    break
+                }
                 db.scriptDao().insertAll(fresh.map { ScriptItem(text = it) })
                 reloadScripts()
                 android.util.Log.d("TuptupTTS", "话术池补全 +${fresh.size} = ${db.scriptDao().count()}/$SCRIPT_POOL_SIZE")
