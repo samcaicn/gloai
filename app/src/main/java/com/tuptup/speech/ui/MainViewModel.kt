@@ -138,6 +138,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun ensureScripts(auto: Boolean = false) = viewModelScope.launch { ensureScriptsSuspend(auto) }
 
     private suspend fun ensureScriptsSuspend(auto: Boolean) {
+        db.scriptDao().purgeInvalid() // 清掉历史遗留的原始 JSON 行
         if (db.scriptDao().count() >= SCRIPT_POOL_SIZE) {
             _ui.value = _ui.value.copy(scriptCount = SCRIPT_POOL_SIZE, status = "话术已就绪")
             return
@@ -154,7 +155,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 lastNote = result.note
                 val known = _scripts.value.map { it.text.trim() }.toHashSet()
                 val fresh = result.lines.map { it.trim() }
-                    .filter { it.isNotBlank() && it !in known }.distinct().take(want)
+                    .filter { it.isNotBlank() && !it.startsWith("{") && !it.startsWith("[") && it !in known }
+                    .distinct().take(want)
                 if (fresh.isEmpty()) break
                 db.scriptDao().insertAll(fresh.map { ScriptItem(text = it) })
                 reloadScripts()
@@ -385,7 +387,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private suspend fun randomScriptLine(): String? {
-        val pool = db.scriptDao().all()
+        // 防御性过滤：JSON 行不进播讲（purgeInvalid 兜底清理）
+        val pool = db.scriptDao().all().filter { !it.text.trimStart().startsWith("{") }
         if (pool.isEmpty()) return null
         val fresh = pool.filter { it.text !in spokenHistory }.randomOrNull() ?: pool.random()
         if (fresh.text in spokenHistory) spokenHistory.clear()
