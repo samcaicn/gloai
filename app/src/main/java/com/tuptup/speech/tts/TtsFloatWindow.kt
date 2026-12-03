@@ -6,6 +6,8 @@ import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
 import android.view.MotionEvent
@@ -17,8 +19,8 @@ import android.widget.TextView
 import kotlin.math.abs
 
 /**
- * 直播 TTS 悬浮控制窗：用户在微信/其他 App 里直播时，
- * 仍可一键暂停/继续播讲。可拖动，默认悬在右上角。
+ * 「快直播」TTS 悬浮控制窗：直播时 App 退到后台，仅保留这个小胶囊。
+ * 深色胶囊 + 波形动画 + 暂停/继续按钮，可拖动。
  */
 object TtsFloatWindow {
 
@@ -26,6 +28,21 @@ object TtsFloatWindow {
     @Volatile private var wm: WindowManager? = null
     @Volatile private var btn: Button? = null
     @Volatile private var status: TextView? = null
+    private val bars = ArrayList<View>()
+    private val waveHandler = Handler(Looper.getMainLooper())
+    private var waveRunning = false
+    private val waveTick = object : Runnable {
+        override fun run() {
+            if (!waveRunning) return
+            val t = System.currentTimeMillis() / 90L
+            bars.forEachIndexed { i, bar ->
+                val h = (5 + ((t + i * 2) % 9) * 1.3f).toInt()
+                bar.layoutParams.height = dp(bar.context, h)
+                bar.requestLayout()
+            }
+            waveHandler.postDelayed(this, 90L)
+        }
+    }
 
     fun show(ctx: Context) {
         if (view != null) return
@@ -51,50 +68,83 @@ object TtsFloatWindow {
             wmRef.addView(root, params)
             wm = wmRef
             view = root
+            startWave()
         } catch (e: Exception) {
             android.util.Log.w("TtsFloat", "show failed: ${e.message}")
         }
     }
 
     fun hide() {
+        stopWave()
         try { view?.let { wm?.removeView(it) } } catch (_: Exception) {}
         view = null; wm = null; btn = null; status = null
+        bars.clear()
+    }
+
+    private fun startWave() {
+        if (waveRunning) return
+        waveRunning = true
+        waveHandler.post(waveTick)
+    }
+
+    private fun stopWave() {
+        waveRunning = false
+        waveHandler.removeCallbacks(waveTick)
     }
 
     private fun buildUi(c: Context): LinearLayout {
         val root = LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(c, 10), dp(c, 6), dp(c, 10), dp(c, 6))
+            setPadding(dp(c, 14), dp(c, 8), dp(c, 8), dp(c, 8))
             background = GradientDrawable().apply {
-                cornerRadius = dp(c, 22).toFloat()
-                setColor(0xE6222222.toInt())
+                cornerRadius = dp(c, 999).toFloat()
+                setColor(0xF51B1D22.toInt())
             }
-            elevation = dp(c, 4).toFloat()
+            elevation = dp(c, 8).toFloat()
+        }
+        // 波形（4 根橙红柱）
+        val wave = LinearLayout(c).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, dp(c, 10), 0)
+        }
+        repeat(4) { i ->
+            val bar = View(c).apply {
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(c, 2).toFloat()
+                    setColor(0xFFFF5A2C.toInt())
+                }
+                layoutParams = LinearLayout.LayoutParams(dp(c, 3), dp(c, 5 + i * 2))
+            }
+            wave.addView(bar)
+            bars.add(bar)
         }
         val st = TextView(c).apply {
-            text = "TTS"
+            text = "TTS 播讲中"
             textSize = 12f
             setTextColor(Color.WHITE)
-            setPadding(dp(c, 4), 0, dp(c, 6), 0)
+            setPadding(0, 0, dp(c, 10), 0)
         }
         val b = Button(c).apply {
             text = "⏸ 暂停"
             textSize = 12f
             isAllCaps = false
-            setTextColor(Color.WHITE)
+            setTextColor(Color(0xFF181A1F))
             background = GradientDrawable().apply {
-                cornerRadius = dp(c, 16).toFloat()
-                setColor(0x66666666)
+                cornerRadius = dp(c, 999).toFloat()
+                setColor(Color.WHITE)
             }
             minWidth = 0; minimumWidth = 0
-            setPadding(dp(c, 12), 0, dp(c, 12), 0)
+            setPadding(dp(c, 14), dp(c, 4), dp(c, 14), dp(c, 4))
         }
         b.setOnClickListener {
             val engine = TtsEngine.get(c)
             val pausedNow = engine.togglePause()
             b.text = if (pausedNow) "▶ 继续" else "⏸ 暂停"
-            st.text = if (pausedNow) "已暂停" else "TTS"
+            st.text = if (pausedNow) "已暂停" else "TTS 播讲中"
+            if (pausedNow) stopWave() else startWave()
         }
+        root.addView(wave)
         root.addView(st)
         root.addView(b)
         btn = b; status = st
@@ -133,4 +183,5 @@ object TtsFloatWindow {
     }
 
     private fun dp(c: Context, v: Int): Int = (v * c.resources.displayMetrics.density).toInt()
+    private fun dp(v: View, value: Int): Int = dp(v.context, value)
 }
