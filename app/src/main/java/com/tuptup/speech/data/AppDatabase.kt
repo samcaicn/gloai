@@ -97,7 +97,7 @@ interface ScriptDao {
     suspend fun clearEditedFalse()
 
     /** 清理原始 JSON 行（AI 返回未解析整体入库，口播会把 JSON 念出来） */
-    @Query("DELETE FROM script_pool WHERE text LIKE '{%' OR text LIKE '[%' OR text LIKE '\`%'")
+    @Query("DELETE FROM script_pool WHERE text LIKE '{%' OR text LIKE '[%' OR text LIKE '`%'")
     suspend fun purgeInvalid()
 }
 
