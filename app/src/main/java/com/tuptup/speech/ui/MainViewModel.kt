@@ -376,7 +376,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 // 池子为空则补一次（首次启动网络慢的情况），稍后再来取
                 ensureScripts(auto = true)
                 mainHandler.postDelayed({ pump() }, 3000)
-            } else pump()
+            } else {
+                // 取到话术直接播：以前只调 pump() 会因队列为空再次 explainNext，互相空转从不发声
+                android.util.Log.d("TuptupTTS", "随机讲解: ${line.take(30)}")
+                speakItem(SpeechItem(line, false))
+            }
         }
     }
 
