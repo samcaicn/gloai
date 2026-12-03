@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -38,141 +39,137 @@ class ConnectState(ctx: Context) {
 @Composable
 fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit) {
     val ctx = LocalContext.current
-    val client = remember { LiveCommentClient.get(ctx) }
     val settings = remember { Settings(ctx) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
-    val loggedInEmpty = loggedCount == 0
-    val comments by client.comments.collectAsState()
+    val history by vm.history.collectAsState()
+    val ui by vm.ui.collectAsState()
+    val client = remember { LiveCommentClient.get(ctx) }
     val liveStatus by client.status.collectAsState()
     val engine by vm.tts.engineState.collectAsState()
-    val ui by vm.ui.collectAsState()
 
     val hour = SimpleDateFormat("HH", Locale.getDefault()).format(java.util.Date()).toIntOrNull() ?: 12
     val greet = when (hour) { in 0..5 -> "夜深了，主播"; in 6..10 -> "早上好，主播"; in 11..13 -> "中午好，主播"; in 14..18 -> "下午好，主播"; else -> "晚上好，主播" }
+    val timeStr = SimpleDateFormat("HH:mm", Locale.getDefault()).format(java.util.Date())
 
     Column(mod.fillMaxSize().verticalScroll(rememberScrollState()).background(Bg)) {
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
+        // 品牌行：闪电 Logo + 快直播
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(38.dp).clip(RoundedCornerShape(12.dp))
+                .background(brush = Brush.linearGradient(listOf(Gold, Accent))),
+                contentAlignment = Alignment.Center) {
+                Text("⚡", color = Color.White, fontSize = 20.sp)
+            }
+            Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text(greet, color = Muted, fontSize = 12.sp)
-                Text("Tuptup 直播中控", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Text("快直播", color = TextMain, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                Text(greet, color = Muted, fontSize = 11.sp)
             }
-            Surface(color = AccentSoft, shape = RoundedCornerShape(20.dp)) {
-                Text("AI 主播", color = AccentDeep, fontSize = 11.sp,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
-            }
+            Text(timeStr, color = Ink3, fontSize = 12.sp)
         }
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(16.dp))
 
-        // 两个核心任务
-        HeroCard(
-            icon = Icons.Default.Comment, title = "开播",
-            sub = if (loggedInEmpty) "登录后自动采集评论，无需手动配置" else "已登录 ${loggedCount} 个平台，点开播自动采集",
-            action = "开播", tint = Accent, mod = Modifier.padding(horizontal = 16.dp)
-        ) { onLive() }
-        Spacer(Modifier.height(12.dp))
-        HeroCard(
-            icon = Icons.Default.RecordVoiceOver, title = "我的声音",
-            sub = "录 3 秒，用你的声音播讲评论",
-            action = "去设置", tint = Success, mod = Modifier.padding(horizontal = 16.dp)
-        ) { onTab(2) }
-
-        Spacer(Modifier.height(12.dp))
-        HomeCardBox {
-            val logged = Platforms.ALL.filter { settings.isPlatformLoggedIn(it.name) }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("开播平台", color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f))
-                Text("设置 → 平台登录", color = Accent, fontSize = 11.sp)
-            }
-            Spacer(Modifier.height(8.dp))
-            if (logged.isEmpty()) {
-                Hint("还没登录任何平台。到「设置 → 平台登录」里用 WebView 登录并保存，这里会显示。")
-            } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    logged.forEach { p ->
-                        Surface(color = Success.copy(alpha = 0.12f), shape = RoundedCornerShape(12.dp)) {
-                            Text("${p.name} 已登录", color = Success, fontSize = 12.sp,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp))
-                        }
+        // ===== 英雄区：橙红渐变 + 一键开播 =====
+        Box(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(24.dp))
+                .background(brush = Brush.linearGradient(listOf(Color(0xFFFF6A3D), Color(0xFFFF4A1E))))
+                .clickable { onLive() }
+        ) {
+            Column(Modifier.padding(20.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("⚡ 快直播 · AI 主播", color = Color.White.copy(alpha = 0.92f),
+                        fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.weight(1f))
+                    Surface(color = Color.White.copy(alpha = 0.2f), shape = RoundedCornerShape(999.dp)) {
+                        Text("就绪", color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
                     }
+                }
+                Spacer(Modifier.height(12.dp))
+                Text("一键开播", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    if (loggedCount == 0) "去登录平台，开播后自动采集评论、AI 回复并播讲"
+                    else "已接入 $loggedCount 个平台 · 评论自动采集、AI 回复、语音播讲",
+                    color = Color.White.copy(alpha = 0.92f), fontSize = 12.sp
+                )
+                Spacer(Modifier.height(18.dp))
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color.White),
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Default.PlayArrow, null, tint = AccentDeep, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("开始直播", color = AccentDeep, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.padding(vertical = 13.dp))
                 }
             }
         }
 
-        Spacer(Modifier.height(22.dp))
-        HomeSectionTitle("使用步骤", "STEPS")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StepCard("1", "打开直播间", "登录后进入直播间", Modifier.weight(1f))
-            StepCard("2", "采集评论", "自动接收新评论", Modifier.weight(1f))
-            StepCard("3", "声音播讲", "评论用你的声音读出", Modifier.weight(1f))
+        // ===== 数据卡前置（三列） =====
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f))
+            MetricCard("评论历史", history.size.toString(), Success, Modifier.weight(1f))
+            MetricCard("话术", ui.lines.size.toString(), AiPurple, Modifier.weight(1f))
         }
 
-        Spacer(Modifier.height(22.dp))
+        // ===== 快捷入口四宫格 =====
+        HomeSectionTitle("快捷入口", "QUICK")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            QuickItem(Icons.Default.RecordVoiceOver, "声音", AccentSoft, Accent, Modifier.weight(1f)) { onTab(2) }
+            QuickItem(Icons.Default.ShoppingBag, "话术", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) { onTab(2) }
+            QuickItem(Icons.Default.Storefront, "店铺", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onTab(2) }
+            QuickItem(Icons.Default.LiveTv, "平台", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onLive() }
+        }
+
+        // ===== 运行状态 =====
         HomeSectionTitle("运行状态", "STATUS")
         HomeCardBox {
             StatusLine("评论采集", liveStatus, liveStatus.contains("已"))
-            StatusLine("评论条数", "${comments.size} 条", comments.isNotEmpty())
+            StatusLine("评论历史", "${history.size} 条", history.isNotEmpty())
             StatusLine("当前音色", engine.take(28), engine != "未初始化")
         }
 
-        Spacer(Modifier.height(18.dp))
-        Text(
-            "所有数据仅保存在本机 · 克隆他人声音须本人授权",
-            color = Muted, fontSize = 10.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
+        Spacer(Modifier.height(16.dp))
+        Text("所有数据仅保存在本机 · 克隆他人声音须本人授权",
+            color = Ink3, fontSize = 10.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Spacer(Modifier.height(60.dp))
     }
 }
 
 @Composable
-private fun HeroCard(
-    icon: ImageVector, title: String, sub: String, action: String, tint: Color,
-    mod: Modifier, onClick: () -> Unit
-) {
-    Surface(
-        color = Card, shape = RoundedCornerShape(18.dp),
-        modifier = mod.fillMaxWidth().clickable(onClick = onClick),
-        tonalElevation = 1.dp
-    ) {
-        Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(tint.copy(alpha = 0.12f)),
-                contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = title, tint = tint, modifier = Modifier.size(24.dp))
-            }
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, color = TextMain, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(4.dp))
-                Text(sub, color = Muted, fontSize = 11.sp, maxLines = 2)
-            }
-            Surface(color = tint, shape = RoundedCornerShape(18.dp)) {
-                Text(action, color = Color.White, fontSize = 11.sp,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp))
-            }
+private fun MetricCard(label: String, value: String, tint: Color, mod: Modifier) {
+    Surface(color = Card, shape = RoundedCornerShape(12.dp), modifier = mod, tonalElevation = 1.dp) {
+        Column(Modifier.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(value, color = tint, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            Spacer(Modifier.height(2.dp))
+            Text(label, color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
 
 @Composable
-private fun StepCard(no: String, title: String, sub: String, mod: Modifier) {
-    Surface(color = Card2, shape = RoundedCornerShape(14.dp), modifier = mod) {
-        Column(Modifier.padding(12.dp)) {
-            Text(no, color = Accent, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(6.dp))
-            Text(title, color = TextMain, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-            Text(sub, color = Muted, fontSize = 9.sp, maxLines = 2)
+private fun QuickItem(icon: ImageVector, label: String, bg: Color, tint: Color, mod: Modifier, onClick: () -> Unit) {
+    Surface(color = Card, shape = RoundedCornerShape(16.dp),
+        modifier = mod.clip(RoundedCornerShape(16.dp)).clickable { onClick() }, tonalElevation = 1.dp) {
+        Column(Modifier.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(bg), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(21.dp))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(label, color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
 
 @Composable
 private fun HomeSectionTitle(title: String, en: String) {
-    Row(Modifier.padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(title, color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+    Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.width(8.dp))
-        Text(en, color = Muted, fontSize = 9.sp)
+        Text(en, color = Ink3, fontSize = 9.sp)
     }
 }
 
@@ -187,7 +184,7 @@ private fun HomeCardBox(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun StatusLine(label: String, value: String, ok: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(6.dp).clip(RoundedCornerShape(3.dp)).background(if (ok) Success else Muted))
+        Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(if (ok) Success else Ink3))
         Spacer(Modifier.width(10.dp))
         Text(label, color = Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
         Text(value, color = if (ok) TextMain else Muted, fontSize = 12.sp, maxLines = 1,

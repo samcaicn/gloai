@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp" android:height="48dp"
-    android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#0F1115" android:pathData="M0,0h48v48h-48z"/>
-    <path android:strokeColor="#00D4A0" android:strokeWidth="2.5" android:fillColor="@android:color/transparent"
-        android:pathData="M24,10a14,14 0 1,0 0,28a14,14 0 1,0 0,-28z"/>
-    <path android:strokeColor="#00D4A0" android:strokeWidth="2" android:fillColor="@android:color/transparent"
-        android:pathData="M24,16v16M19,19v10M29,19v10"/>
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 橙红圆角底 -->
+    <path android:fillColor="#FF5A2C" android:pathData="M16,0h76c8.8,0 16,7.2 16,16v76c0,8.8 -7.2,16 -16,16h-76c-8.8,0 -16,-7.2 -16,-16v-76c0,-8.8 7.2,-16 16,-16z"/>
+    <!-- 白色闪电 -->
+    <path android:fillColor="#FFFFFF" android:pathData="M61,20 L34,59 h19 l-7,29 28,-41 h-19 l6,-27 z"/>
 </vector>

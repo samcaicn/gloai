@@ -359,11 +359,24 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var doubaoKey by remember { mutableStateOf(s.doubaoApiKey) }
     var cloneSpeaker by remember { mutableStateOf(s.doubaoCloneSpeaker) }
     var cloneBusy by remember { mutableStateOf(false) }
+    var speed by remember { mutableFloatStateOf(s.ttsSpeed) }
     val main = Handler(Looper.getMainLooper())
     fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
 
     Column(mod.fillMaxWidth().verticalScroll(rememberScrollState()).background(Bg)) {
         Spacer(Modifier.height(16.dp))
+
+        // 播讲语速（原型音色页）
+        CardBox {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("播讲语速", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain,
+                    modifier = Modifier.weight(1f))
+                Text("${String.format("%.1f", speed)}x", color = Accent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            }
+            Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it; vm.tts.clearCache() },
+                valueRange = 0.5f..2f, colors = SliderDefaults.colors(
+                    thumbColor = Accent, activeTrackColor = Accent, inactiveTrackColor = Line))
+        }
 
         // 音色切换
         CardBox {
@@ -571,31 +584,59 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 }
             }
             val shown = DoubaoTtsEngine.VOICES.filter { filter == "all" || it.gender == filter }
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
-                items(shown) { v ->
-                    val active = mode == "default" && anchorSid == v.sid
-                    Row(Modifier.fillMaxWidth().clickable {
-                        anchorSid = v.sid; s.anchorVoiceSid = v.sid
-                        mode = "default"; s.voiceMode = "default"
-                        vm.tts.clearCache()
-                        toast("已切换：${v.name}")
-                    }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.RecordVoiceOver, null, tint = if (active) Accent else Muted)
-                        Spacer(Modifier.width(10.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(v.name, fontSize = 14.sp, color = if (active) Accent else TextMain)
-                            Spacer(Modifier.height(2.dp))
-                            VoiceTag(v.gender, if (v.gender == "女声") Accent else Muted)
+            // 音色卡片列表（原型：头像色块 + 名称 + 女/男声 + 试听按钮 + 选中态）
+            shown.forEach { v ->
+                val active = mode == "default" && anchorSid == v.sid
+                val cardTint = if (v.gender == "女声") Accent else AiPurple
+                Surface(
+                    color = if (active) AccentSoft else Card,
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable {
+                            anchorSid = v.sid; s.anchorVoiceSid = v.sid
+                            mode = "default"; s.voiceMode = "default"
+                            vm.tts.clearCache()
+                            toast("已切换：${v.name}")
+                        },
+                    tonalElevation = 1.dp
+                ) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp))
+                            .background(cardTint.copy(alpha = if (active) 1f else 0.85f)),
+                            contentAlignment = Alignment.Center) {
+                            Text(v.name.take(2), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                         }
-                        if (active) Text("使用中", color = Accent, fontSize = 11.sp)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(v.name, fontSize = 14.sp, fontWeight = FontWeight.Bold,
+                                    color = if (active) AccentDeep else TextMain)
+                                if (active) {
+                                    Spacer(Modifier.width(6.dp))
+                                    Surface(color = Accent, shape = RoundedCornerShape(999.dp)) {
+                                        Text("当前", color = Color.White, fontSize = 9.sp,
+                                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp))
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(3.dp))
+                            VoiceTag(v.gender, cardTint)
+                        }
+                        // 试听
+                        IconButton(onClick = {
+                            anchorSid = v.sid; s.anchorVoiceSid = v.sid
+                            mode = "default"; s.voiceMode = "default"
+                            vm.tts.clearCache()
+                            vm.speakText("大家好，欢迎来到快直播。")
+                        }) {
+                            Icon(Icons.Default.PlayArrow, "试听 ${v.name}", tint = Accent)
+                        }
                     }
                 }
             }
             Spacer(Modifier.height(6.dp))
             Hint("豆包 Key 无效/断网时自动降级在线兜底；端侧音色包仍可保留作离线备用")
-            OutlinedButton(onClick = { vm.speakText("大家好，欢迎来到直播间。") }, modifier = Modifier.fillMaxWidth()) {
-                Text("试听当前音色")
-            }
         }
         Spacer(Modifier.height(30.dp))
     }
