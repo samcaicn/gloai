@@ -65,9 +65,8 @@ private val MIGRATION_1_2 = object : Migration(1, 2) {
             "CREATE TABLE IF NOT EXISTS comment_history (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
                 "user TEXT NOT NULL, text TEXT NOT NULL, reply TEXT, " +
-                "ts INTEGER NOT NULL, platform TEXT NOT NULL DEFAULT '')"
+                "ts INTEGER NOT NULL, platform TEXT NOT NULL)"
         )
-        db.execSQL("CREATE INDEX IF NOT EXISTS idx_comment_history_ts ON comment_history(ts DESC)")
     }
 }
 
