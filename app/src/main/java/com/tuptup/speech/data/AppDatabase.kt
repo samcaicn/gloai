@@ -95,6 +95,10 @@ interface ScriptDao {
     /** 信息变更时只丢弃 AI 原稿，用户手改过的条目保留 */
     @Query("DELETE FROM script_pool WHERE edited = 0")
     suspend fun clearEditedFalse()
+
+    /** 清理原始 JSON 行（AI 返回未解析整体入库，口播会把 JSON 念出来） */
+    @Query("DELETE FROM script_pool WHERE text LIKE '{%' OR text LIKE '[%'")
+    suspend fun purgeInvalid()
 }
 
 private val MIGRATION_1_2 = object : Migration(1, 2) {

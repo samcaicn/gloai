@@ -210,7 +210,11 @@ class TtsEngine private constructor(private val ctx: Context) {
         onDone: (() -> Unit)?, useClone: Boolean
     ) {
         val sid = settings.anchorVoiceSid
-        val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid"
+        // 缓存 key 必须带上实际音色 ID：换音色后同 sid 的旧缓存自动失效，不会播旧声音
+        val vid = DoubaoTtsEngine.voice(sid)?.let {
+            if (settings.doubaoVersion == "2.0") it.speaker else it.voice3
+        } ?: ""
+        val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid|$vid"
         val cacheKey = "$tag|${"%.2f".format(speed)}|$text"
         val cached = lookupCache(cacheKey)
         if (cached != null) {
