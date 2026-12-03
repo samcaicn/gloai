@@ -129,7 +129,7 @@ object TtsFloatWindow {
             text = "⏸ 暂停"
             textSize = 12f
             isAllCaps = false
-            setTextColor(Color(0xFF181A1F))
+            setTextColor(0xFF181A1F.toInt())
             background = GradientDrawable().apply {
                 cornerRadius = dp(c, 999).toFloat()
                 setColor(Color.WHITE)
