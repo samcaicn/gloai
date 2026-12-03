@@ -80,14 +80,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         // 暂停/继续联动：暂停会杀掉播放器，onDone 不再回调，必须手动复位 speakingNow，
         // 否则点「继续」后 pump() 被 speakingNow 卡死；继续时立即恢复随机续播（循环播放）。
-        viewModelScope.launch {
-            tts.paused.collect { paused ->
-                if (paused) {
-                    speakingNow = false
-                    explaining = false
-                    _ui.value = _ui.value.copy(playingId = -1L)
-                } else {
-                    pump()
+        // 注意：pump 依赖的 _queue/mainHandler 等属性在 init 之后才初始化，且 Main.immediate
+        // 会同步执行首帧 collect——必须把注册整体 post 到构造完成后的下一轮消息循环。
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            viewModelScope.launch {
+                tts.paused.collect { paused ->
+                    if (paused) {
+                        speakingNow = false
+                        explaining = false
+                        _ui.value = _ui.value.copy(playingId = -1L)
+                    } else {
+                        pump()
+                    }
                 }
             }
         }
