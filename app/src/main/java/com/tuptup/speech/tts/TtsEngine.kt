@@ -72,14 +72,44 @@ class TtsEngine private constructor(private val ctx: Context) {
     }
 
     // 合成结果缓存：话术/欢迎语/同一句评论重复播讲时直接回放，省掉几百毫秒到数秒的推理。
-    // key = 引擎+文本+sid/语速；最多 40 条，超出淘汰最早一条。
-    private val wavCache = object : LinkedHashMap<String, File>(40, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, File>?): Boolean {
-            return if (size > 40) {
-                try { eldest?.value?.delete() } catch (_: Exception) {}
-                true
-            } else false
+    // 音频落盘到 filesDir/tts_audio（持久目录，系统不清、重启不丢），文件名 = md5(引擎+音色+语速+文本)，
+    // 跨启动按文件名直接命中 → 已合成过的话术随机重播不再请求 API。
+    // wavCache 只是会话内索引（LRU），淘汰时不删磁盘文件。
+    private val audioCacheDir = File(ctx.filesDir, "tts_audio").apply { mkdirs() }
+
+    private val wavCache = object : LinkedHashMap<String, File>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, File>?): Boolean = size > 200
+    }
+
+    init { pruneDiskCache() }
+
+    /** 磁盘缓存上限保护：超过 400 个文件时删最旧的，防止无限膨胀 */
+    private fun pruneDiskCache(maxFiles: Int = 400) {
+        try {
+            val files = audioCacheDir.listFiles() ?: return
+            if (files.size <= maxFiles) return
+            files.sortedBy { it.lastModified() }.take(files.size - maxFiles)
+                .forEach { try { it.delete() } catch (_: Exception) {} }
+            Log.d(TAG, "audio cache pruned to $maxFiles, total=${audioCacheDir.listFiles()?.size}")
+        } catch (_: Exception) {}
+    }
+
+    private fun md5(s: String): String =
+        java.security.MessageDigest.getInstance("MD5").digest(s.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+
+    private fun cacheFile(key: String): File = File(audioCacheDir, md5(key) + ".mp3")
+
+    /** 两级查找：会话索引 → 磁盘确定性文件名（跨启动恢复） */
+    private fun lookupCache(key: String): File? {
+        synchronized(wavCache) { wavCache[key] }?.let { if (it.exists()) return it }
+        val f = cacheFile(key)
+        if (f.exists() && f.length() > 100) {
+            synchronized(wavCache) { wavCache[key] = f }
+            Log.d(TAG, "cache hit from disk: ${f.name}")
+            return f
         }
+        return null
     }
 
     private var tts: TextToSpeech? = null
@@ -182,8 +212,8 @@ class TtsEngine private constructor(private val ctx: Context) {
         val sid = settings.anchorVoiceSid
         val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid"
         val cacheKey = "$tag|${"%.2f".format(speed)}|$text"
-        val cached = synchronized(wavCache) { wavCache[cacheKey] }
-        if (cached != null && cached.exists()) {
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
             releasePlayer()
             _engine.value = "播讲中（缓存）"
             playFile(cached, "播讲完成", onDone)
@@ -197,8 +227,7 @@ class TtsEngine private constructor(private val ctx: Context) {
             val err = doubao.synthesize(text, sid, out, useClone = useClone)
             if (err == null) {
                 withContext(Dispatchers.Main) {
-                    val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.mp3")
-                    try { out.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    try { out.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
                     val ver = if (settings.doubaoVersion == "2.0") "2.0" else "3.0"
                     _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包$ver ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
                     playFile(out, "豆包播讲", onDone)
@@ -221,8 +250,8 @@ class TtsEngine private constructor(private val ctx: Context) {
         onDone: (() -> Unit)?
     ) {
         val cacheKey = "z|${settings.localRefText.hashCode()}|${"%.2f".format(speed)}|$text"
-        val cached = synchronized(wavCache) { wavCache[cacheKey] }
-        if (cached != null && cached.exists()) {
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
             releasePlayer()
             _engine.value = "我的声音 · 播讲中（缓存）"
             playFile(cached, "我的声音", onDone)
@@ -237,8 +266,7 @@ class TtsEngine private constructor(private val ctx: Context) {
                 _engine.value = "我的声音 · 播讲中"
                 withContext(Dispatchers.Main) {
                     val wav = File(ctx.cacheDir, "tts_local.wav")
-                    val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.wav")
-                    try { wav.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    try { wav.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
                     playFile(wav, "我的声音", onDone)
                 }
             } else {
@@ -262,8 +290,8 @@ class TtsEngine private constructor(private val ctx: Context) {
     ) {
         val sid = settings.anchorVoiceSid
         val cacheKey = "a|$sid|${"%.2f".format(speed)}|$text"
-        val cached = synchronized(wavCache) { wavCache[cacheKey] }
-        if (cached != null && cached.exists()) {
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
             releasePlayer()
             _engine.value = "播讲中（缓存）"
             playFile(cached, "播讲完成", onDone, adjustSpeed = false)
@@ -286,9 +314,8 @@ class TtsEngine private constructor(private val ctx: Context) {
                 local.releaseTts() // 互斥加载
                 _engine.value = "播讲中"
                 withContext(Dispatchers.Main) {
-                    // 缓存副本：合成文件下次会被覆盖，必须 copy 一份独立文件
-                    val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.wav")
-                    try { out.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                    // 缓存副本持久落盘（合成文件下次会被覆盖，必须 copy 一份独立文件）
+                    try { out.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
                     playFile(out, "播讲完成", onDone, adjustSpeed = false)
                 }
             } else {
@@ -335,8 +362,8 @@ class TtsEngine private constructor(private val ctx: Context) {
     /** 在线神经 TTS：百度翻译端点免 key，0.5s 返回；失败走 onFail 回退端侧 */
     private fun speakOnline(text: String, onDone: (() -> Unit)?, onFail: (() -> Unit)? = null) {
         val cacheKey = "o|${"%.2f".format(speed)}|$text"
-        val cached = synchronized(wavCache) { wavCache[cacheKey] }
-        if (cached != null && cached.exists()) {
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
             releasePlayer()
             _engine.value = "播讲中（缓存）"
             playFile(cached, "播讲完成", onDone)
@@ -357,9 +384,8 @@ class TtsEngine private constructor(private val ctx: Context) {
                     } else {
                         val f = File(ctx.cacheDir, "tts_online.mp3")
                         f.writeBytes(bytes)
-                        // 缓存副本（源 mp3 下次会被覆盖）
-                        val copy = File(ctx.cacheDir, "tts_cache_${System.currentTimeMillis()}.mp3")
-                        try { f.copyTo(copy, overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = copy } } catch (_: Exception) {}
+                        // 缓存副本持久落盘（源 mp3 下次会被覆盖）
+                        try { f.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
                         Log.d(TAG, "online tts fetched bytes=${bytes.size} in ${System.currentTimeMillis() - t0}ms")
                         withContext(Dispatchers.Main) { playFile(f, "播讲中", onDone) }
                         true
@@ -426,10 +452,8 @@ class TtsEngine private constructor(private val ctx: Context) {
 
     /** 换了参考音/音色/语速后调用，避免回放旧声音 */
     fun clearCache() {
-        synchronized(wavCache) {
-            wavCache.values.forEach { try { it.delete() } catch (_: Exception) {} }
-            wavCache.clear()
-        }
+        synchronized(wavCache) { wavCache.clear() }
+        audioCacheDir.listFiles()?.forEach { try { it.delete() } catch (_: Exception) {} }
     }
 
     fun stop() {

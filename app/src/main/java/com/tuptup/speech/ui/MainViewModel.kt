@@ -78,6 +78,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 onNewComment(user, text, ts)
             }
         }
+        // 暂停/继续联动：暂停会杀掉播放器，onDone 不再回调，必须手动复位 speakingNow，
+        // 否则点「继续」后 pump() 被 speakingNow 卡死；继续时立即恢复随机续播（循环播放）。
+        viewModelScope.launch {
+            tts.paused.collect { paused ->
+                if (paused) {
+                    speakingNow = false
+                    explaining = false
+                    _ui.value = _ui.value.copy(playingId = -1L)
+                } else {
+                    pump()
+                }
+            }
+        }
         // 默认播讲走云端神经 TTS（0.4s），不预热端侧模型，省 4s 启动时间和几百 MB 内存；
         // 端侧只作断网兜底，触发时才 lazy 加载。仅当主动选了「我的声音」且材料齐全时预热克隆音。
         val cloneReady = settings.useLocalVoice && tts.local.hasReference() && settings.localRefText.isNotBlank()
@@ -316,6 +329,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun pump() {
         if (speakingNow || explaining) return
         if (!settings.commentSpeakEnabled) return
+        if (tts.paused.value) return // 暂停中不排播，避免空转
         val now = System.currentTimeMillis()
         val q = _queue.value.filter { it.isReply || now - it.ts <= 20_000 }
         _queue.value = q
@@ -323,7 +337,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (item != null) {
             _queue.value = q - item
             speakItem(item)
-        } else if (com.tuptup.speech.live.LiveCommentClient.get(getApplication()).isLive) {
+        } else {
+            // 队列空：不点暂停就一直循环随机讲（缓存命中不请求 API；是否开播均可）
             explainNext()
         }
     }
