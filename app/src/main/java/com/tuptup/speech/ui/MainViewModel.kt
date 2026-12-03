@@ -132,13 +132,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     } catch (_: Exception) { "" }
 
     /** 话术池上限：自动生成到 100 条，播讲时随机取用 */
-    companion object { const val SCRIPT_POOL_SIZE = 100 }
+    companion object {
+        const val SCRIPT_POOL_SIZE = 100
+        /** 话术 prompt 风格版本：改 prompt 时 +1，启动时自动清旧稿重生成 */
+        const val SCRIPT_STYLE_VER = 2
+    }
 
     /** 启动/进入话术页时调用：纯自动补齐到 100 条，不覆盖用户改过的条目 */
     fun ensureScripts(auto: Boolean = false) = viewModelScope.launch { ensureScriptsSuspend(auto) }
 
     private suspend fun ensureScriptsSuspend(auto: Boolean) {
         db.scriptDao().purgeInvalid() // 清掉历史遗留的原始 JSON 行
+        // prompt 改版后旧话术整体作废：清掉 AI 原稿（用户手改的保留），触发重新生成
+        if (settings.scriptStyleVer != SCRIPT_STYLE_VER) {
+            db.scriptDao().clearEditedFalse()
+            settings.scriptStyleVer = SCRIPT_STYLE_VER
+            reloadScripts()
+            android.util.Log.d("TuptupTTS", "话术风格升级 v$SCRIPT_STYLE_VER，旧稿已清，重新生成")
+        }
         if (db.scriptDao().count() >= SCRIPT_POOL_SIZE) {
             _ui.value = _ui.value.copy(scriptCount = SCRIPT_POOL_SIZE, status = "话术已就绪")
             return
