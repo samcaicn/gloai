@@ -46,7 +46,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _aiReply = MutableStateFlow<String?>(null)
     val aiReply: StateFlow<String?> = _aiReply.asStateFlow()
 
+    /** 评论历史（含对应 AI 回复），落库持久化，App 重启后照样能查 */
+    private val _history = MutableStateFlow<List<CommentHistory>>(emptyList())
+    val history: StateFlow<List<CommentHistory>> = _history.asStateFlow()
+
     init {
+        viewModelScope.launch { reloadHistory() }
         refreshProducts()
         // 视频号 RPA 评论自动接通：无障碍服务采集到微信直播评论后，
         // 不依赖开播页是否打开，直接进播讲队列 + AI 回复。
@@ -167,34 +172,68 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private val mainHandler = android.os.Handler(android.os.Looper.getMainLooper())
 
-    /** 新评论：AI 生成回复 + 播讲 */
+    /**
+     * 新评论：先落库（评论本体），再 AI 生成回复 + 播讲，回复生成后回填到同一行。
+     * 即使 commentSpeakEnabled 关闭，评论本体仍然记录——「评论历史和对应回复都留着」。
+     */
     fun onNewComment(user: String, text: String, ts: Long) {
-        if (!settings.commentSpeakEnabled) return
-        // 积压保护：队列太深时跳过欢迎语只保 AI 回复，避免 TTS 越排越久观众等不到回应
-        val backlog = _queue.value.size
-        if (backlog < 6) {
-            val say = ackFor(user)
-            _queue.value = _queue.value + SpeechItem(say, true, ts)
-        } else {
-            android.util.Log.d("TuptupTTS", "积压 $backlog 条，跳过欢迎语")
+        // 欢迎语即时进队列（不依赖 rowId，保持先出声的手感）
+        if (settings.commentSpeakEnabled) {
+            val backlog = _queue.value.size
+            if (backlog < 6) {
+                _queue.value = _queue.value + SpeechItem(ackFor(user), true, ts)
+            } else {
+                android.util.Log.d("TuptupTTS", "积压 $backlog 条，跳过欢迎语")
+            }
+            pump()
         }
-        pump()
 
         // AI 回复节流：8 秒一条，避免频繁调用
         val now = System.currentTimeMillis()
-        if (now - lastAiReplyAt < 8_000) return
-        lastAiReplyAt = now
+        val doAi = now - lastAiReplyAt >= 8_000
+        if (doAi) lastAiReplyAt = now
+
+        // 落库 + AI 在同一个协程里顺序执行：rowId 是协程局部变量，
+        // 多条评论并发进来也不会把回复回填到错误的评论行。
         speechScope.launch {
+            val rowId = db.commentHistoryDao().insert(
+                CommentHistory(user = user, text = text, ts = ts, platform = currentPlatform())
+            )
+            reloadHistory()
+            android.util.Log.d("TuptupTTS", "历史落库 id=$rowId $user: ${text.take(30)}")
+
+            if (!doAi) return@launch
             val result = llm.reply(workInfo(), productsText(), text)
             val reply = result.lines.firstOrNull()
             if (!reply.isNullOrBlank()) {
                 _aiReply.value = reply          // WebView 平台发回直播间网页输入框
                 android.util.Log.d("TuptupTTS", "reply(${result.mode}): $reply -> TTS 口播")
+                db.commentHistoryDao().setReply(rowId, reply)
+                reloadHistory()
                 // 视频号 RPA 不发微信文字：回复一律 TTS 合成口播（欢迎语 + 回复都进队列）
-                _queue.value = _queue.value + SpeechItem(reply, true)
-                pump()
+                if (settings.commentSpeakEnabled) {
+                    _queue.value = _queue.value + SpeechItem(reply, true)
+                    pump()
+                }
+            } else {
+                android.util.Log.w("LlmApi", "回复为空/失败：mode=${result.mode} lines=${result.lines} note=${result.note}")
             }
         }
+    }
+
+    /** 当前采集平台标记：视频号走 RPA，其余由 LiveSheet 设置 */
+    @Volatile private var platformTag = ""
+    fun setPlatformTag(tag: String) { platformTag = tag }
+    private fun currentPlatform(): String =
+        if (platformTag.isBlank()) "视频号(RPA)" else platformTag
+
+    private suspend fun reloadHistory() {
+        _history.value = db.commentHistoryDao().recent()
+    }
+
+    fun clearHistory() = viewModelScope.launch {
+        db.commentHistoryDao().clear()
+        reloadHistory()
     }
 
     fun consumeAiReply() { _aiReply.value = null }

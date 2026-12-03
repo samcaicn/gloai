@@ -36,6 +36,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Date
+import java.util.Locale
 
 @Composable
 fun MainScreen(vm: MainViewModel) {
@@ -43,8 +45,10 @@ fun MainScreen(vm: MainViewModel) {
     val settings = remember { Settings(ctx) }
     val ui by vm.ui.collectAsState()
     val products by vm.products.collectAsState()
+    val history by vm.history.collectAsState()
     var tab by remember { mutableIntStateOf(0) }
     var showLive by remember { mutableStateOf(false) }
+    var showComments by remember { mutableStateOf(false) }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -56,7 +60,7 @@ fun MainScreen(vm: MainViewModel) {
     Scaffold(
         containerColor = Bg,
         bottomBar = {
-            NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            if (!showComments) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "首页" to Icons.Default.Home,
@@ -76,16 +80,124 @@ fun MainScreen(vm: MainViewModel) {
             }
         }
     ) { pad ->
-        when (tab) {
-            0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i }, onLive = { showLive = true })
-            1 -> DataPage(Modifier.padding(pad), ui, settings, products) { i -> tab = i }
-            2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad))
+        if (showComments) {
+            CommentHistoryPage(vm, Modifier.padding(pad), onBack = { showComments = false })
+        } else {
+            when (tab) {
+                0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i }, onLive = { showLive = true })
+                1 -> DataPage(Modifier.padding(pad), ui, settings, products, history.size,
+                    onComments = { showComments = true }) { i -> tab = i }
+                2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad))
+            }
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
 }
 
 private fun Modifier.borderTop(color: Color) = this.border(1.dp, color)
+
+/**
+ * 评论明细三级页：数据页「评论条数」卡片下钻进来。
+ * 每条评论与其 AI 回复一一对应持久化保存，App 重启后仍在。
+ */
+@Composable
+fun CommentHistoryPage(vm: MainViewModel, mod: Modifier, onBack: () -> Unit) {
+    val history by vm.history.collectAsState()
+    val ctx = LocalContext.current
+    var confirmClear by remember { mutableStateOf(false) }
+    val timeFmt = remember { java.text.SimpleDateFormat("MM-dd HH:mm:ss", Locale.getDefault()) }
+
+    Column(mod.fillMaxSize().background(Bg)) {
+        // 返回栏 + 面包屑
+        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, "返回数据", tint = Accent) }
+            Column(Modifier.weight(1f)) {
+                Text("评论明细", color = TextMain, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                Text("数据 › 评论", color = Muted, fontSize = 10.sp)
+            }
+            if (history.isNotEmpty()) {
+                TextButton(onClick = { confirmClear = true }) { Text("清空", color = Danger, fontSize = 12.sp) }
+            }
+        }
+
+        if (history.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
+                    Icon(Icons.Default.Comment, null, tint = Muted, modifier = Modifier.size(44.dp))
+                    Spacer(Modifier.height(12.dp))
+                    Text("还没有评论记录", color = TextMain, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(6.dp))
+                    Text("开播后，观众的评论和 AI 对应回复会自动保存在这里，重启应用也不会丢。",
+                        color = Muted, fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
+            }
+        } else {
+            LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                item {
+                    Text("共 ${history.size} 条 · 仅保存在此设备", color = Muted, fontSize = 11.sp,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 2.dp))
+                }
+                items(history) { h ->
+                    Surface(color = Card, shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth(), tonalElevation = 1.dp) {
+                        Column(Modifier.padding(14.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Surface(color = AccentSoft, shape = RoundedCornerShape(14.dp)) {
+                                    Text(h.user.ifBlank { "观众" }, color = AccentDeep, fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 4.dp))
+                                }
+                                Spacer(Modifier.width(8.dp))
+                                Text(timeFmt.format(Date(h.ts)), color = Muted, fontSize = 10.sp)
+                                Spacer(Modifier.weight(1f))
+                                if (h.platform.isNotBlank()) {
+                                    Text(h.platform, color = Muted, fontSize = 10.sp)
+                                }
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(h.text, color = TextMain, fontSize = 14.sp)
+                            Spacer(Modifier.height(10.dp))
+                            HorizontalDivider(color = Line)
+                            Spacer(Modifier.height(8.dp))
+                            Row(verticalAlignment = Alignment.Top) {
+                                Icon(Icons.Default.SmartToy, null, tint = Accent, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text("AI 回复", color = Accent, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Spacer(Modifier.height(3.dp))
+                                    if (h.reply.isNullOrBlank()) {
+                                        Text("（未生成回复：触发节流或模型不可用）", color = Muted, fontSize = 12.sp)
+                                    } else {
+                                        Text(h.reply, color = TextMain, fontSize = 13.sp)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                item { Spacer(Modifier.height(24.dp)) }
+            }
+        }
+    }
+
+    if (confirmClear) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text("清空评论历史") },
+            text = { Text("将删除本机全部 ${history.size} 条评论及对应 AI 回复，不可恢复。") },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.clearHistory()
+                    confirmClear = false
+                    android.widget.Toast.makeText(ctx, "已清空", android.widget.Toast.LENGTH_SHORT).show()
+                }) { Text("清空", color = Danger) }
+            },
+            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("取消") } }
+        )
+    }
+}
 
 @Composable
 fun CardBox(content: @Composable ColumnScope.() -> Unit) {

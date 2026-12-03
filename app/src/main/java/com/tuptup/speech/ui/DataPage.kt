@@ -30,11 +30,11 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Product>, onTab: (Int) -> Unit) {
+fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Product>,
+             historyCount: Int, onComments: () -> Unit, onTab: (Int) -> Unit) {
     val ctx = LocalContext.current
     val cs = remember { ConnectState(ctx) }
     val client = remember { LiveCommentClient.get(ctx) }
-    val comments by client.comments.collectAsState()
     val liveStatus by client.status.collectAsState()
     var connected by remember { mutableStateOf(cs.connected) }
     var toast by remember { mutableStateOf<String?>(null) }
@@ -49,7 +49,8 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
         Spacer(Modifier.height(16.dp))
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            DataTile("评论条数", comments.size.toString(), "条", Accent, Modifier.weight(1f))
+            // 评论条数改为持久化历史数，点击下钻到「评论明细」三级页
+            DataTile("评论历史", historyCount.toString(), "条", Accent, Modifier.weight(1f), onComments)
             DataTile("已生成话术", ui.lines.size.toString(), "条", Success, Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
@@ -83,10 +84,16 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
 }
 
 @Composable
-private fun DataTile(label: String, value: String, unit: String, color: Color, mod: Modifier) {
-    Surface(color = Card, shape = RoundedCornerShape(14.dp), modifier = mod, tonalElevation = 1.dp) {
+private fun DataTile(label: String, value: String, unit: String, color: Color, mod: Modifier,
+                     onClick: (() -> Unit)? = null) {
+    Surface(color = Card, shape = RoundedCornerShape(14.dp),
+        modifier = mod.then(if (onClick != null) Modifier.clickable { onClick() } else Modifier),
+        tonalElevation = 1.dp) {
         Column(Modifier.padding(16.dp)) {
-            Text(label, color = Muted, fontSize = 11.sp)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(label, color = Muted, fontSize = 11.sp, modifier = Modifier.weight(1f))
+                if (onClick != null) Text("查看 ›", color = Accent, fontSize = 10.sp)
+            }
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.Bottom) {
                 Text(value, color = color, fontSize = 24.sp, fontWeight = FontWeight.Bold)
