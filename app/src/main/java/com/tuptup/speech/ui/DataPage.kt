@@ -51,7 +51,7 @@ fun DataPage(mod: Modifier, ui: UiState, settings: Settings, products: List<Prod
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             // 评论条数改为持久化历史数，点击下钻到「评论明细」三级页
             DataTile("评论历史", historyCount.toString(), "条", Accent, Modifier.weight(1f), onComments)
-            DataTile("已生成话术", ui.lines.size.toString(), "条", Success, Modifier.weight(1f))
+            DataTile("话术池", ui.scriptCount.toString(), "条", Success, Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -59,6 +59,44 @@ interface CommentHistoryDao {
     suspend fun count(): Int
 }
 
+/**
+ * 话术池：App 自动生成并保存到 100 条，播讲时随机取用；用户改过的条目保留 edited 标记，
+ * 自动补全只填空位，不覆盖用户修改。
+ */
+@Entity(tableName = "script_pool")
+data class ScriptItem(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val text: String,
+    val ts: Long = System.currentTimeMillis(),
+    val edited: Boolean = false
+)
+
+@Dao
+interface ScriptDao {
+    @Query("SELECT * FROM script_pool ORDER BY edited DESC, id ASC")
+    suspend fun all(): List<ScriptItem>
+
+    @Query("SELECT COUNT(*) FROM script_pool")
+    suspend fun count(): Int
+
+    /** 随机取一条；优先取未讲过的由 ViewModel 层过滤 */
+    @Query("SELECT * FROM script_pool ORDER BY RANDOM() LIMIT 1")
+    suspend fun random(): ScriptItem?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(items: List<ScriptItem>)
+
+    @Query("UPDATE script_pool SET text = :text, edited = 1, ts = :ts WHERE id = :id")
+    suspend fun updateText(id: Long, text: String, ts: Long)
+
+    @Query("DELETE FROM script_pool")
+    suspend fun clear()
+
+    /** 信息变更时只丢弃 AI 原稿，用户手改过的条目保留 */
+    @Query("DELETE FROM script_pool WHERE edited = 0")
+    suspend fun clearEditedFalse()
+}
+
 private val MIGRATION_1_2 = object : Migration(1, 2) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(
@@ -70,10 +108,22 @@ private val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
-@Database(entities = [Product::class, CommentHistory::class], version = 2, exportSchema = false)
+private val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // 必须与 ScriptItem entity 完全一致：无 DEFAULT、无额外索引
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS script_pool (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                "text TEXT NOT NULL, ts INTEGER NOT NULL, edited INTEGER NOT NULL)"
+        )
+    }
+}
+
+@Database(entities = [Product::class, CommentHistory::class, ScriptItem::class], version = 3, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun productDao(): ProductDao
     abstract fun commentHistoryDao(): CommentHistoryDao
+    abstract fun scriptDao(): ScriptDao
 
     companion object {
         @Volatile
@@ -84,7 +134,7 @@ abstract class AppDatabase : RoomDatabase() {
                 ctx.applicationContext,
                 AppDatabase::class.java,
                 "tuptup_speech.db"
-            ).addMigrations(MIGRATION_1_2).build().also { INSTANCE = it }
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { INSTANCE = it }
         }
     }
 }
