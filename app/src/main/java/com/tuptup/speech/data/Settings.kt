@@ -141,6 +141,11 @@ class Settings(ctx: Context) {
         get() = sp.getBoolean("autoRegen", true)
         set(v) = sp.edit().putBoolean("autoRegen", v).apply()
 
+    /** 话术风格版本：prompt 改版后 +1，App 自动清掉旧风格 AI 原稿重新生成 */
+    var scriptStyleVer: Int
+        get() = sp.getInt("scriptStyleVer", 0)
+        set(v) = sp.edit().putInt("scriptStyleVer", v).apply()
+
     /** 已在 WebView 登录并保存 cookie 的平台名（逗号分隔） */
     var loggedInPlatforms: String
         get() = sp.getString("loggedInPlatforms", "") ?: ""

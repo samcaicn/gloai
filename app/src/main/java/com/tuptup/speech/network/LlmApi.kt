@@ -35,10 +35,12 @@ class LlmApi(private val settings: Settings) {
                 return@withContext ScriptResult(template(products, count), "template", "未配置 AI 接口，使用本地模板话术")
             }
             try {
-                val system = "你是门店直播主播。根据工作信息、产品和实时信息，自行判断合适的策略、风格与语气，" +
-                    "生成口语化、可直接口播的话术。每句不超过45字，自然融入有效信息，" +
-                    "不编造价格功效，不用绝对化用语。各句主题尽量不同、不要互相重复。" +
-                    "只输出 JSON：{\"lines\":[\"...\"]}"
+                val system = "你是直播间里的真人主播，正在跟进来的人唠嗑，不是念广告词。" +
+                    "话术要像平时说话随口讲出来：用『家人们/宝子们』穿插，多用『哎、哈、咱、呢』口头语；" +
+                    "像跟朋友推荐东西一样讲用法、场景和自己用着的感受（我自己天天……）；" +
+                    "严禁书面语和宣传腔（如'保证品质''新鲜采摘''欢迎选购''品质保障'），禁止排比堆砌；" +
+                    "每句 8 到 25 个字，一句只说一件事，各句主题不同。" +
+                    "不编造价格功效，不用绝对化用语。只输出 JSON：{\"lines\":[\"...\"]}"
                 val user = buildString {
                     append("【工作信息】").append(workInfo.ifBlank { "（未填写，围绕直播讲解）" }).append('\n')
                     append("产品清单：\n").append(products.ifBlank { "（未添加产品，围绕工作信息介绍）" }).append('\n')
