@@ -77,7 +77,14 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     val rpaStatus by WechatChannelsRpa.status.collectAsState()
     val aiReply by vm.aiReply.collectAsState()
 
-    val logged = remember { Platforms.ALL.filter { settings.isPlatformLoggedIn(it.name) } }
+    // 视频号走微信 App 无障碍采集，不需要网页 Cookie 快照；只要授权了 RPA 服务就算可用。
+    // 其余平台仍要求 isPlatformLoggedIn（有 cookie 快照），避免空标记进开播页。
+    val logged = remember {
+        val vhReady = WechatChannelsRpa.isEnabled(ctx)
+        Platforms.ALL.filter { p ->
+            (p.name == "视频号" && vhReady) || settings.isPlatformLoggedIn(p.name)
+        }
+    }
     var selected by remember { mutableStateOf(logged.firstOrNull()?.name ?: "") }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
