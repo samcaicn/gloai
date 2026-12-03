@@ -47,42 +47,31 @@ class DoubaoTtsEngine(private val ctx: Context) {
         /**
          * 6 个汉字音色 → 豆包 3.0 官方音色 ID（沿用端侧 sid 映射，用户无感）。
          * speaker = 2.0 ID；voice3 = 3.0 ID（命名不同，不能互换）。
+         * 2026-12-03：用户反馈内置音色太"播音腔"，主链路 voice3 全部换成
+         * 官方 3.0 列表里的生活化/口语化音色（俏皮/陪聊/方言/随性），sid 不变。
          */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
         val VOICES = listOf(
-            Voice(3, "温柔女声", "女声",
+            Voice(3, "邻家女声", "女声",
                 "zh_female_wenrouxiaoya_uranus_bigtts",
-                "multi_female_wenrouxiaoya_v3_uranus_bigtts"),
-            Voice(9, "清亮女声", "女声",
+                "multi_female_qiaopinv_v3_uranus_bigtts"),          // 俏皮女声：活泼随性，不像播音
+            Voice(9, "河南妮儿", "女声",
                 "zh_female_qingchezizi_uranus_bigtts",
-                "multi_female_zhixingnv_v3_uranus_bigtts"),
-            Voice(21, "甜美女声", "女声",
+                "multi_female_henandialectfemalevoicedb_1_v3_uranus_bigtts"), // 豫州小妮：河南话，接地气
+            Voice(21, "闲聊姐姐", "女声",
                 "zh_female_tianmeixiaoyuan_uranus_bigtts",
-                "multi_female_tuanzi_v3_uranus_bigtts"),
-            Voice(58, "沉稳男声", "男声",
+                "multi_female_chunribu_v3_uranus_bigtts"),          // 春日部姐姐：陪聊闲聊感
+            Voice(58, "开朗小伙", "男声",
                 "zh_male_m191_uranus_bigtts",
-                "multi_male_m191_v3_uranus_bigtts"),
-            Voice(66, "磁性男声", "男声",
+                "multi_male_kailangdidi_v3_uranus_bigtts"),         // 开朗弟弟：抖音同款生活化
+            Voice(66, "随性小哥", "男声",
                 "zh_male_ruyayichen_uranus_bigtts",
-                "multi_male_ruyayichen_v3_uranus_bigtts"),
-            Voice(77, "活力男声", "男声",
+                "multi_male_lanyinmianbao_v3_uranus_bigtts"),       // 懒音绵宝：慵懒随意
+            Voice(77, "街坊老哥", "男声",
                 "zh_male_kuailexiaodong_uranus_bigtts",
-                "multi_male_yangguangqingnian_v3_uranus_bigtts")
+                "multi_male_liangsangmengzai_v3_uranus_bigtts")     // 亮嗓萌仔：嗓门亮，吆喝感
         )
         fun voice(sid: Int): Voice? = VOICES.firstOrNull { it.sid == sid }
-
-        /** 3.0 情感标签：必须在官方 82 个闭集合内；写在 text 里，标签本身不朗读。 */
-        fun decorate3(text: String): String {
-            val t = text.trim()
-            if (t.length > 80) return t
-            return when {
-                Regex("欢迎|来了|欢迎来到|新进|进场").containsMatchIn(t) -> "[happy]$t"
-                Regex("谢谢|感谢|关注|点赞|支持").containsMatchIn(t) -> "[reassuring]$t"
-                Regex("买|下单|优惠|活动|福利|秒杀|库存").containsMatchIn(t) -> "[excited]$t"
-                Regex("\\?|？|吗|怎么|什么|为什么").containsMatchIn(t) -> "[curious]$t"
-                else -> t
-            }
-        }
 
         /** 2.0 语气指令（中文方括号，仅 2.0 体系用） */
         fun decorate2(text: String): String {
@@ -122,7 +111,7 @@ class DoubaoTtsEngine(private val ctx: Context) {
 
             val voiceId = if (useClone) cloneSpeaker else (voice(sid)?.voice3 ?: VOICES.first().voice3)
             val body = JSONObject().apply {
-                put("text", decorate3(text))
+                put("text", text) // 普通百姓口吻：不再叠 [happy]/[excited] 情感标签，避免播音腔表演感
                 put("model_id", "doubao-seed-tts-3.0")
                 put("language_code", "auto")
                 put("output_format", JSONObject().apply {

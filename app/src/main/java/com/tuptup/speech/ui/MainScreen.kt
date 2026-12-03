@@ -84,7 +84,8 @@ fun MainScreen(vm: MainViewModel) {
             CommentHistoryPage(vm, Modifier.padding(pad), onBack = { showComments = false })
         } else {
             when (tab) {
-                0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i }, onLive = { showLive = true })
+                0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
+                    onLive = { showLive = true }, onComments = { showComments = true })
                 1 -> DataPage(Modifier.padding(pad), ui, settings, products, history.size,
                     onComments = { showComments = true }) { i -> tab = i }
                 2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad))
@@ -212,43 +213,89 @@ fun Hint(text: String) { Text(text, color = Muted, fontSize = 12.sp) }
 
 @Composable
 fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
-    Column(mod.fillMaxWidth().verticalScroll(rememberScrollState()).background(Bg)) {
-        Spacer(Modifier.height(18.dp))
-        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("直播话术", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text("策略与风格由 AI 决定，无需手动设置", color = Muted, fontSize = 11.sp)
-            }
-            StatusDot(ui)
-        }
-        Spacer(Modifier.height(14.dp))
-        CardBox {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Button(onClick = { vm.generate() }, modifier = Modifier.weight(1f),
-                    enabled = !ui.generating,
-                    colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                    Text(if (ui.generating) "AI 生成中…" else "生成话术", color = Color.White, fontWeight = FontWeight.Bold)
+    val scripts by vm.scripts.collectAsState()
+    var editing by remember { mutableStateOf<Long?>(null) }
+    var editText by remember { mutableStateOf("") }
+    val current = scripts.firstOrNull { it.id == editing }
+
+    LazyColumn(mod.fillMaxSize().background(Bg), contentPadding = PaddingValues(bottom = 80.dp)) {
+        item {
+            Spacer(Modifier.height(18.dp))
+            Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("直播话术", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    Text("自动生成 100 条 · 直播随机取用 · 点击可修改", color = Muted, fontSize = 11.sp)
                 }
+                StatusDot(ui)
             }
-        }
-        if (ui.lines.isNotEmpty()) {
+            Spacer(Modifier.height(14.dp))
             CardBox {
-                Text("最近话术", fontWeight = FontWeight.Bold, color = TextMain)
-                ui.lines.forEachIndexed { i, line ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${i + 1}", color = Accent, fontWeight = FontWeight.Bold, modifier = Modifier.width(24.dp))
-                        Text(line, Modifier.weight(1f), fontSize = 14.sp,
-                            color = if (ui.playingIndex == i) Accent else TextMain)
-                        IconButton(onClick = { vm.speak(i) }) {
-                            Icon(Icons.Default.PlayArrow, "播放", tint = Accent)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("话术池", fontWeight = FontWeight.Bold, color = TextMain, modifier = Modifier.weight(1f))
+                    Text("${scripts.size} / ${MainViewModel.SCRIPT_POOL_SIZE}",
+                        color = if (scripts.size >= MainViewModel.SCRIPT_POOL_SIZE) Success else Accent,
+                        fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(10.dp))
+                LinearProgressIndicator(
+                    progress = { (scripts.size.toFloat() / MainViewModel.SCRIPT_POOL_SIZE).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+                    color = Accent, trackColor = AccentSoft
+                )
+                Spacer(Modifier.height(8.dp))
+                Hint(if (ui.generating) "AI 正在自动生成话术，无需操作；生成完即可随机口播。"
+                     else "话术全自动生成，直播空闲时随机口播一条。点任意一条即可修改文字。")
+            }
+            if (ui.note.isNotBlank()) CardBox { Hint(ui.note) }
+        }
+        items(scripts, key = { it.id }) { item ->
+            Surface(color = Card, shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 5.dp).fillMaxWidth()
+                    .clickable {
+                        editing = item.id; editText = item.text
+                        vm.stopSpeak()
+                    },
+                tonalElevation = 1.dp) {
+                Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${item.id}", color = if (item.edited) AccentDeep else Accent,
+                        fontWeight = FontWeight.Bold, fontSize = 11.sp, modifier = Modifier.width(28.dp))
+                    Text(item.text, Modifier.weight(1f), fontSize = 14.sp,
+                        color = if (ui.playingId == item.id) Accent else TextMain)
+                    if (item.edited) {
+                        Surface(color = AccentSoft, shape = RoundedCornerShape(8.dp)) {
+                            Text("已改", color = AccentDeep, fontSize = 9.sp,
+                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp))
                         }
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    IconButton(onClick = { vm.speakScript(item) }) {
+                        Icon(Icons.Default.PlayArrow, "播放", tint = Accent)
                     }
                 }
-                TextButton(onClick = { vm.stopSpeak() }, modifier = Modifier.fillMaxWidth()) { Text("停止播讲") }
             }
         }
-        if (ui.note.isNotBlank()) CardBox { Hint(ui.note) }
-        Spacer(Modifier.height(30.dp))
+        item {
+            TextButton(onClick = { vm.stopSpeak() }, modifier = Modifier.fillMaxWidth()) { Text("停止播讲") }
+            Spacer(Modifier.height(20.dp))
+        }
+    }
+
+    if (current != null && editing != null) {
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            title = { Text("修改话术") },
+            text = {
+                OutlinedTextField(editText, { editText = it }, modifier = Modifier.fillMaxWidth(),
+                    label = { Text("话术内容") }, minLines = 3, maxLines = 6)
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.updateScript(editing!!, editText)
+                    editing = null
+                }) { Text("保存", color = Accent) }
+            },
+            dismissButton = { TextButton(onClick = { editing = null }) { Text("取消") } }
+        )
     }
 }
 

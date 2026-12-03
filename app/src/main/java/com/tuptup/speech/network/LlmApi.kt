@@ -27,21 +27,23 @@ class LlmApi(private val settings: Settings) {
      * @param workInfo 用户设置的基本工作信息（店铺名称 + 工作内容）
      * @param products 产品清单（名称 + 介绍要点）
      * @param extra    实时补充信息（时间/天气/热点）；可能为空
+     * @param count    本次生成条数（话术池批量补全时一次多要，省请求）
      */
-    suspend fun generate(workInfo: String, products: String, extra: String): ScriptResult =
+    suspend fun generate(workInfo: String, products: String, extra: String, count: Int = 5): ScriptResult =
         withContext(Dispatchers.IO) {
             if (!settings.apiConfigured) {
-                return@withContext ScriptResult(template(products), "template", "未配置 AI 接口，使用本地模板话术")
+                return@withContext ScriptResult(template(products, count), "template", "未配置 AI 接口，使用本地模板话术")
             }
             try {
                 val system = "你是门店直播主播。根据工作信息、产品和实时信息，自行判断合适的策略、风格与语气，" +
                     "生成口语化、可直接口播的话术。每句不超过45字，自然融入有效信息，" +
-                    "不编造价格功效，不用绝对化用语。只输出 JSON：{\"lines\":[\"...\"]}"
+                    "不编造价格功效，不用绝对化用语。各句主题尽量不同、不要互相重复。" +
+                    "只输出 JSON：{\"lines\":[\"...\"]}"
                 val user = buildString {
                     append("【工作信息】").append(workInfo.ifBlank { "（未填写，围绕直播讲解）" }).append('\n')
                     append("产品清单：\n").append(products.ifBlank { "（未添加产品，围绕工作信息介绍）" }).append('\n')
                     if (extra.isNotBlank()) append("实时补充信息：\n").append(extra).append('\n')
-                    append("请生成 5 句直播话术，输出 JSON {\"lines\":[...]}")
+                    append("请生成 $count 句直播话术，输出 JSON {\"lines\":[...]}")
                 }
 
                 val messages = JSONArray()
@@ -66,11 +68,11 @@ class LlmApi(private val settings: Settings) {
                 val content = JSONObject(resp)
                     .getJSONArray("choices").getJSONObject(0)
                     .getJSONObject("message").getString("content")
-                val lines = extract(content)
+                val lines = extract(content, count)
                 if (lines.isEmpty()) throw Exception("未返回可解析话术")
                 ScriptResult(lines, "api")
             } catch (e: Exception) {
-                ScriptResult(template(products), "template", "AI 调用失败，使用本地模板：${e.message?.take(80)}")
+                ScriptResult(template(products, count), "template", "AI 调用失败，使用本地模板：${e.message?.take(80)}")
             }
         }
 
@@ -132,22 +134,39 @@ class LlmApi(private val settings: Settings) {
         } catch (e: Exception) { "失败：${e.message?.take(100)}" }
     }
 
-    private fun extract(text: String): List<String> {
+    private fun extract(text: String, limit: Int = 6): List<String> {
         var t = text.trim()
         Regex("```(?:json)?\\s*(\\{[\\s\\S]*?\\})\\s*```").find(t)?.let { t = it.groupValues[1] }
+        val cap = limit.coerceIn(1, 40)
         try {
             val arr = JSONObject(t).optJSONArray("lines") ?: return emptyList()
-            return (0 until arr.length()).map { arr.getString(it).trim() }.filter { it.isNotEmpty() }.take(6)
+            return (0 until arr.length()).map { arr.getString(it).trim() }.filter { it.isNotEmpty() }.take(cap)
         } catch (_: Exception) {}
         return t.lines().map { it.replace(Regex("^\\s*[\\d.、\\-*]+\\s*"), "").trim() }
-            .filter { it.length > 3 }.take(6).map { it.take(60) }
+            .filter { it.length > 3 }.take(cap).map { it.take(60) }
     }
 
-    private fun template(products: String): List<String> {
-        val out = mutableListOf("欢迎来到直播间，喜欢的朋友点个关注")
-        products.lines().map { it.trim() }.filter { it.isNotBlank() }.take(4).forEach { out.add(it) }
-        out.add("想了解哪一款，评论区告诉我")
-        return out
+    private fun template(products: String, count: Int = 6): List<String> {
+        val names = products.lines().map { it.trim() }.filter { it.isNotBlank() }
+        val openers = listOf(
+            "欢迎来到直播间，新来的宝子先点个关注",
+            "今天给宝子们讲讲我们家的好东西",
+            "刚进来的朋友别急着走，听我讲两句",
+            "直播间蹲一蹲，后面还有更多惊喜",
+            "有疑问直接打在评论区，我给大家解答"
+        )
+        val bodies = names.flatMap { n ->
+            listOf("这款$n 是很多老顾客的回购款", "想了解$n 的细节，评论区扣个 1", "$n 的用法我给大家演示一遍")
+        }.ifEmpty { listOf("这款产品平时用起来特别顺手", "细节我慢慢讲给宝子们听", "有问题欢迎随时在评论区问我") }
+        val closers = listOf(
+            "想了解哪一款，评论区告诉我",
+            "喜欢的朋友点点关注，不迷路",
+            "觉得有用的宝子扣个 1",
+            "下单前先听我把重点讲完",
+            "感谢大家陪我聊到这会儿"
+        )
+        val pool = (openers + bodies + closers).distinct()
+        return (0 until count.coerceAtMost(40)).map { pool[it % pool.size] }
     }
 
     private fun ackFallback(comment: String): String = "收到你的留言啦，想了解哪一款我给你介绍"

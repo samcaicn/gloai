@@ -37,7 +37,8 @@ class ConnectState(ctx: Context) {
 }
 
 @Composable
-fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit) {
+fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit,
+             onComments: () -> Unit) {
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
@@ -106,21 +107,21 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
             }
         }
 
-        // ===== 数据卡前置（三列） =====
+        // ===== 数据卡前置（按查看频次：评论历史 > 话术池 > 已接平台） =====
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f))
-            MetricCard("评论历史", history.size.toString(), Success, Modifier.weight(1f))
-            MetricCard("话术", ui.lines.size.toString(), AiPurple, Modifier.weight(1f))
+            MetricCard("评论历史", history.size.toString(), Success, Modifier.weight(1f), onComments)
+            MetricCard("话术池", ui.scriptCount.toString(), AiPurple, Modifier.weight(1f)) { onTab(2) }
+            MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f)) { onLive() }
         }
 
-        // ===== 快捷入口四宫格 =====
+        // ===== 快捷入口四宫格：按操作频次排布（评论明细最高频，设置类低频移除） =====
         HomeSectionTitle("快捷入口", "QUICK")
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            QuickItem(Icons.Default.Comment, "评论明细", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onComments() }
             QuickItem(Icons.Default.RecordVoiceOver, "声音", AccentSoft, Accent, Modifier.weight(1f)) { onTab(2) }
             QuickItem(Icons.Default.ShoppingBag, "话术", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) { onTab(2) }
-            QuickItem(Icons.Default.Storefront, "店铺", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onTab(2) }
-            QuickItem(Icons.Default.LiveTv, "平台", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onLive() }
+            QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
         }
 
         // ===== 运行状态 =====
@@ -140,8 +141,9 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
 }
 
 @Composable
-private fun MetricCard(label: String, value: String, tint: Color, mod: Modifier) {
-    Surface(color = Card, shape = RoundedCornerShape(12.dp), modifier = mod, tonalElevation = 1.dp) {
+private fun MetricCard(label: String, value: String, tint: Color, mod: Modifier, onClick: () -> Unit = {}) {
+    Surface(color = Card, shape = RoundedCornerShape(12.dp),
+        modifier = mod.clip(RoundedCornerShape(12.dp)).clickable { onClick() }, tonalElevation = 1.dp) {
         Column(Modifier.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(value, color = tint, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
             Spacer(Modifier.height(2.dp))

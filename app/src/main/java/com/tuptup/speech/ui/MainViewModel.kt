@@ -19,7 +19,11 @@ data class UiState(
     val status: String = "初始化中",
     val note: String = "",
     val generating: Boolean = false,
-    val playingIndex: Int = -1
+    val playingIndex: Int = -1,
+    /** 话术池条数（自动生成，最多 100） */
+    val scriptCount: Int = 0,
+    /** 正在播讲的话术 id，供话术列表高亮 */
+    val playingId: Long = -1L
 )
 
 /**
@@ -42,6 +46,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _products = MutableStateFlow<List<Product>>(emptyList())
     val products: StateFlow<List<Product>> = _products.asStateFlow()
 
+    /** 话术池：自动生成到 100 条，播讲随机取用，用户改过的条目不会覆盖 */
+    private val _scripts = MutableStateFlow<List<ScriptItem>>(emptyList())
+    val scripts: StateFlow<List<ScriptItem>> = _scripts.asStateFlow()
+
     /** AI 生成的评论回复，CommentPage 收到后发送回直播间页面 */
     private val _aiReply = MutableStateFlow<String?>(null)
     val aiReply: StateFlow<String?> = _aiReply.asStateFlow()
@@ -51,7 +59,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val history: StateFlow<List<CommentHistory>> = _history.asStateFlow()
 
     init {
-        viewModelScope.launch { reloadHistory() }
+        viewModelScope.launch {
+            reloadHistory()
+            reloadScripts()
+            // 话术纯自动生成：启动即补齐到 100 条，无需用户点按钮
+            ensureScripts(auto = true)
+        }
         refreshProducts()
         // 视频号 RPA 评论自动接通：无障碍服务采集到微信直播评论后，
         // 不依赖开播页是否打开，直接进播讲队列 + AI 回复。
@@ -101,22 +114,60 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         contextApi.build().asText()
     } catch (_: Exception) { "" }
 
-    /** 生成话术：全部交给 AI，端侧不再做策略决策 */
-    fun generate() = viewModelScope.launch {
-        _ui.value = _ui.value.copy(generating = true, status = "AI 生成话术…", note = "")
-        try {
-            val result = llm.generate(workInfo(), productsText(), extraInfo())
-            _ui.value = _ui.value.copy(
-                lines = result.lines, generating = false, note = result.note,
-                status = if (result.mode == "api") "AI 已生成" else "本地模板"
-            )
-        } catch (e: Exception) {
-            _ui.value = _ui.value.copy(
-                generating = false,
-                status = "生成失败：${e.message?.take(60) ?: "未知错误"}",
-                note = "可重试；检查网络与 AI 接口设置"
-            )
+    /** 话术池上限：自动生成到 100 条，播讲时随机取用 */
+    companion object { const val SCRIPT_POOL_SIZE = 100 }
+
+    /** 启动/进入话术页时调用：纯自动补齐到 100 条，不覆盖用户改过的条目 */
+    fun ensureScripts(auto: Boolean = false) = viewModelScope.launch { ensureScriptsSuspend(auto) }
+
+    private suspend fun ensureScriptsSuspend(auto: Boolean) {
+        if (db.scriptDao().count() >= SCRIPT_POOL_SIZE) {
+            _ui.value = _ui.value.copy(scriptCount = SCRIPT_POOL_SIZE, status = "话术已就绪")
+            return
         }
+        _ui.value = _ui.value.copy(generating = true, status = "AI 自动生成话术…", note = "")
+        var lastNote = ""
+        try {
+            val wi = workInfo(); val pts = productsText(); val extra = extraInfo()
+            var guard = 0
+            while (db.scriptDao().count() < SCRIPT_POOL_SIZE && guard++ < 12) {
+                val have = db.scriptDao().count()
+                val want = (SCRIPT_POOL_SIZE - have).coerceAtMost(20)
+                val result = llm.generate(wi, pts, extra, want)
+                lastNote = result.note
+                val known = _scripts.value.map { it.text.trim() }.toHashSet()
+                val fresh = result.lines.map { it.trim() }
+                    .filter { it.isNotBlank() && it !in known }.distinct().take(want)
+                if (fresh.isEmpty()) break
+                db.scriptDao().insertAll(fresh.map { ScriptItem(text = it) })
+                reloadScripts()
+                android.util.Log.d("TuptupTTS", "话术池补全 +${fresh.size} = ${db.scriptDao().count()}/$SCRIPT_POOL_SIZE")
+            }
+        } catch (e: Exception) {
+            lastNote = "生成失败：${e.message?.take(60) ?: "未知错误"}"
+        }
+        val n = db.scriptDao().count()
+        _ui.value = _ui.value.copy(
+            generating = false, scriptCount = n, note = lastNote,
+            status = if (n >= SCRIPT_POOL_SIZE) "话术已就绪 · 100 条" else "话术 $n/100 条",
+            lines = _scripts.value.take(6).map { it.text }
+        )
+    }
+
+    /** 工作/产品信息变更后：丢弃 AI 生成的旧条目，保留用户手改条目，再补满 100 */
+    fun generate() = viewModelScope.launch {
+        db.scriptDao().clearEditedFalse()
+        reloadScripts()
+        ensureScriptsSuspend(auto = false)
+    }
+
+    /** 用户点某条话术直接改文字：写回本机数据库，重启仍在，自动补全不会覆盖 */
+    fun updateScript(id: Long, text: String) = viewModelScope.launch {
+        val v = text.trim()
+        if (v.isBlank()) return@launch
+        db.scriptDao().updateText(id, v, System.currentTimeMillis())
+        reloadScripts()
+        android.widget.Toast.makeText(getApplication(), "已保存", android.widget.Toast.LENGTH_SHORT).show()
     }
 
     /** 工作信息/产品信息变更后调用：用新信息立即重新生成 */
@@ -133,12 +184,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun speak(index: Int) {
-        val text = _ui.value.lines.getOrNull(index) ?: return
-        _ui.value = _ui.value.copy(playingIndex = index)
+        val item = _scripts.value.getOrNull(index) ?: return
+        speakScript(item)
+    }
+
+    /** 点话术条目/播讲随机取用：TTS 口播并高亮当前条目 */
+    fun speakScript(item: ScriptItem) {
+        _ui.value = _ui.value.copy(playingId = item.id)
         val stylePitch = if (settings.hasVoiceProfile) settings.voicePitch else 1.0f
         tts.speed = settings.ttsSpeed
-        tts.speak(text, null, stylePitch) {
-            speechScope.launch { _ui.value = _ui.value.copy(playingIndex = -1) }
+        tts.speak(item.text, null, stylePitch) {
+            speechScope.launch { _ui.value = _ui.value.copy(playingId = -1L) }
         }
     }
 
@@ -146,7 +202,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _queue.value = emptyList()
         tts.stop()
         speakingNow = false
-        _ui.value = _ui.value.copy(playingIndex = -1)
+        _ui.value = _ui.value.copy(playingIndex = -1, playingId = -1L)
     }
 
     fun resumePlayback() { pump() }
@@ -231,6 +287,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _history.value = db.commentHistoryDao().recent()
     }
 
+    private suspend fun reloadScripts() {
+        val list = db.scriptDao().all()
+        _scripts.value = list
+        _ui.value = _ui.value.copy(scriptCount = list.size)
+    }
+
     fun clearHistory() = viewModelScope.launch {
         db.commentHistoryDao().clear()
         reloadHistory()
@@ -272,39 +334,41 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         tts.speed = settings.ttsSpeed
         val stylePitch = if (settings.hasVoiceProfile) settings.voicePitch else 1.0f
         if (!item.isReply) {
-            val idx = _ui.value.lines.indexOf(item.text)
-            _ui.value = _ui.value.copy(playingIndex = idx)
+            val matched = _scripts.value.firstOrNull { it.text == item.text }
+            _ui.value = _ui.value.copy(playingId = matched?.id ?: -1L)
         }
         tts.speak(item.text, null, stylePitch) {
             speakingNow = false
-            speechScope.launch { _ui.value = _ui.value.copy(playingIndex = -1) }
+            speechScope.launch { _ui.value = _ui.value.copy(playingId = -1L) }
             mainHandler.post { pump() }
         }
     }
 
-    /** 无评论时自动生成产品讲解（AI 直出，去重） */
+    /** 无评论时从话术池随机取一条讲解（不再逐条调 AI） */
     private fun explainNext() {
         explaining = true
         speechScope.launch {
-            val line = try { generateExplanationLine() } catch (e: Exception) {
-                _ui.value = _ui.value.copy(note = "讲解生成失败：${e.message?.take(40) ?: "稍后重试"}")
+            val line = try { randomScriptLine() } catch (e: Exception) {
+                _ui.value = _ui.value.copy(note = "讲解取用失败：${e.message?.take(40) ?: "稍后重试"}")
                 null
             }
             explaining = false
-            if (line == null) mainHandler.postDelayed({ pump() }, 3000) else pump()
+            if (line == null) {
+                // 池子为空则补一次（首次启动网络慢的情况），稍后再来取
+                ensureScripts(auto = true)
+                mainHandler.postDelayed({ pump() }, 3000)
+            } else pump()
         }
     }
 
-    private suspend fun generateExplanationLine(): String? {
-        val result = llm.generate(workInfo(), productsText(), extraInfo())
-        val fresh = result.lines.firstOrNull { it !in spokenHistory }
-            ?: result.lines.firstOrNull()
-            ?: return null
-        if (fresh in spokenHistory) spokenHistory.clear()
-        spokenHistory.add(fresh)
-        if (spokenHistory.size > 200) spokenHistory.remove(spokenHistory.first())
-        _ui.value = _ui.value.copy(lines = (_ui.value.lines + fresh).takeLast(6))
-        return fresh
+    private suspend fun randomScriptLine(): String? {
+        val pool = db.scriptDao().all()
+        if (pool.isEmpty()) return null
+        val fresh = pool.filter { it.text !in spokenHistory }.randomOrNull() ?: pool.random()
+        if (fresh.text in spokenHistory) spokenHistory.clear()
+        spokenHistory.add(fresh.text)
+        if (spokenHistory.size > SCRIPT_POOL_SIZE) spokenHistory.remove(spokenHistory.first())
+        return fresh.text
     }
 
     fun settings(): Settings = settings
