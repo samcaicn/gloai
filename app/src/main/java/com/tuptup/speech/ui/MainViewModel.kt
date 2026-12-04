@@ -135,7 +135,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     companion object {
         const val SCRIPT_POOL_SIZE = 100
         /** 话术 prompt 风格版本：改 prompt 时 +1，启动时自动清旧稿重生成 */
-        const val SCRIPT_STYLE_VER = 2
+        const val SCRIPT_STYLE_VER = 3
     }
 
     /** 启动/进入话术页时调用：纯自动补齐到 100 条，不覆盖用户改过的条目 */
