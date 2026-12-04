@@ -38,7 +38,7 @@ class ConnectState(ctx: Context) {
 
 @Composable
 fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit,
-             onComments: () -> Unit) {
+             onComments: () -> Unit, onCompanion: () -> Unit) {
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
@@ -115,13 +115,19 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
             MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f)) { onLive() }
         }
 
-        // ===== 快捷入口四宫格：按操作频次排布（评论明细最高频，设置类低频移除） =====
+        // ===== 快捷入口：按操作频次排布（评论明细最高频，设置类低频移除） =====
         HomeSectionTitle("快捷入口", "QUICK")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            QuickItem(Icons.Default.Comment, "评论明细", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onComments() }
-            QuickItem(Icons.Default.RecordVoiceOver, "声音", AccentSoft, Accent, Modifier.weight(1f)) { onTab(2) }
-            QuickItem(Icons.Default.ShoppingBag, "话术", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) { onTab(2) }
-            QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                QuickItem(Icons.Default.Comment, "评论明细", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onComments() }
+                QuickItem(Icons.Default.RecordVoiceOver, "声音", AccentSoft, Accent, Modifier.weight(1f)) { onTab(2) }
+                QuickItem(Icons.Default.ShoppingBag, "话术", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) { onTab(2) }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                QuickItem(Icons.Default.Mic, "AI 陪播", AccentSoft, AccentDeep, Modifier.weight(1f)) { onCompanion() }
+                QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
+                Spacer(Modifier.weight(1f))
+            }
         }
 
         // ===== 运行状态 =====

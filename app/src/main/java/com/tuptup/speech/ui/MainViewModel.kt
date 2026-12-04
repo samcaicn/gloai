@@ -3,8 +3,10 @@ package com.tuptup.speech.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.tuptup.speech.audio.MicCapture
 import com.tuptup.speech.data.*
 import com.tuptup.speech.network.ContextApi
+import com.tuptup.speech.network.DoubaoAsr
 import com.tuptup.speech.network.LlmApi
 import com.tuptup.speech.tts.SpeechService
 import com.tuptup.speech.tts.TtsEngine
@@ -23,7 +25,13 @@ data class UiState(
     /** 话术池条数（自动生成，最多 100） */
     val scriptCount: Int = 0,
     /** 正在播讲的话术 id，供话术列表高亮 */
-    val playingId: Long = -1L
+    val playingId: Long = -1L,
+    /** AI 陪播状态：idle / listening / thinking / responding */
+    val companionState: String = "idle",
+    /** 陪播识别到的店主原话（浮窗显示） */
+    val companionHeard: String = "",
+    /** 陪播角色回复（浮窗显示） */
+    val companionReply: String = ""
 )
 
 /**
@@ -35,6 +43,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val db = AppDatabase.get(app)
     private val llm = LlmApi(settings)
     private val contextApi = ContextApi(settings)
+    private val doubaoAsr = DoubaoAsr(settings)
+    val mic = MicCapture(settings)
     /** 应用级单例：ViewModel 重建/Activity 退出后播讲不中断 */
     val tts = TtsEngine.get(app)
     /** 播讲编排作用域：不随 viewModelScope 取消，锁屏后台继续把队列播完 */
@@ -238,7 +248,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _queue.value = emptyList()
         tts.stop()
         speakingNow = false
-        _ui.value = _ui.value.copy(playingIndex = -1, playingId = -1L)
+        _ui.value = _ui.value.copy(
+            playingIndex = -1, playingId = -1L,
+            companionState = if (companionRunning && settings.companionMicMode == "continuous") "listening" else "idle"
+        )
     }
 
     fun resumePlayback() { pump() }
@@ -248,9 +261,114 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         tts.speak(text, null, 1.0f)
     }
 
+    // ---------- AI 陪播：麦克风 → ASR → 角色回复 → 播讲队列 ----------
+
+    private var companionRunning = false
+    private val companionPcm = java.io.ByteArrayOutputStream()
+
+    /** 开/关陪播。开启时按设置里的收音模式启动采集。 */
+    fun toggleCompanion(): Boolean {
+        if (companionRunning) {
+            stopCompanion()
+            return false
+        }
+        settings.companionEnabled = true
+        companionRunning = true
+        if (settings.companionMicMode == "continuous") startContinuousListen()
+        else _ui.value = _ui.value.copy(companionState = "idle")
+        return true
+    }
+
+    fun stopCompanion() {
+        settings.companionEnabled = false
+        companionRunning = false
+        mic.stop()
+        _ui.value = _ui.value.copy(companionState = "idle", companionHeard = "", companionReply = "")
+    }
+
+    /** 长按模式下：按下开始收音 */
+    fun companionPressDown() {
+        if (!settings.companionEnabled || settings.companionMicMode != "push") return
+        companionPcm.reset()
+        _ui.value = _ui.value.copy(companionState = "listening")
+        val err = mic.start { companionPcm.write(it) }
+        if (err != null) {
+            _ui.value = _ui.value.copy(companionState = "idle", companionHeard = err)
+        }
+    }
+
+    /** 长按模式下：松开 → 识别 → 角色回复 → 入队播讲 */
+    fun companionPressUp() {
+        if (!settings.companionEnabled || settings.companionMicMode != "push") return
+        if (!mic.stop()) return
+        val pcm = companionPcm.toByteArray()
+        companionPcm.reset()
+        speechScope.launch { processHeard(pcm) }
+    }
+
+    /** 持续监听：边录边切片，每片单独识别（静音片会被 ASR 忽略） */
+    private fun startContinuousListen() {
+        _ui.value = _ui.value.copy(companionState = "listening")
+        val err = mic.start { chunk ->
+            // 简单能量门限：静音片不送 ASR，省请求
+            val peak = chunk.indices.step(2).maxOfOrNull { kotlin.math.abs(chunk[i].toInt()) } ?: 0
+            if (peak > 300) speechScope.launch { processHeard(chunk, continuous = true) }
+        }
+        if (err != null) {
+            _ui.value = _ui.value.copy(companionState = "idle", companionHeard = err)
+        }
+    }
+
+    /** 识别店主语音 → 生成角色回复 → 进播讲队列 */
+    private suspend fun processHeard(pcm: ByteArray, continuous: Boolean = false) {
+        if (pcm.size < 1600) return
+        _ui.value = _ui.value.copy(companionState = "thinking")
+        val asr = doubaoAsr.recognize(pcm)
+        if (asr.text.isNullOrBlank()) {
+            if (asr.error != null && !continuous) {
+                _ui.value = _ui.value.copy(companionState = "idle", companionHeard = asr.error)
+            } else {
+                _ui.value = _ui.value.copy(companionState = if (companionRunning) "listening" else "idle")
+            }
+            return
+        }
+        _ui.value = _ui.value.copy(companionHeard = asr.text)
+
+        val scene = CompanionScene.find(settings.companionSceneId)
+        val context = try { contextApi.build().asText() } catch (_: Exception) { "" }
+        val prompt = scene.buildPrompt(settings.shopName, settings.workInfo, productsText(), context)
+        val result = llm.companionReply(prompt, asr.text)
+        val reply = result.lines.firstOrNull()
+        if (reply.isNullOrBlank()) {
+            _ui.value = _ui.value.copy(companionState = "idle", companionReply = result.note)
+            return
+        }
+        _ui.value = _ui.value.copy(companionState = "responding", companionReply = reply)
+        android.util.Log.d("TuptupTTS", "陪播[${scene.name}] 听到=${asr.text.take(20)} 回复=$reply")
+
+        // 进播讲队列（isCompanion 标记，播完后由 speakItem 复位状态），串行输出不抢喇叭
+        _queue.value = _queue.value + SpeechItem(reply, true, isCompanion = true)
+        pump()
+    }
+
+    /** 陪播播完后的状态复位（由 speakItem 回调） */
+    private fun onCompanionSpoken() {
+        speechScope.launch {
+            _ui.value = _ui.value.copy(
+                companionState = if (companionRunning && settings.companionMicMode == "continuous") "listening" else "idle",
+                companionReply = ""
+            )
+        }
+    }
+
     // ---------- 播讲编排：评论优先、讲完再切、>20s 未回的评论跳过 ----------
 
-    data class SpeechItem(val text: String, val isReply: Boolean, val ts: Long = System.currentTimeMillis())
+    data class SpeechItem(
+        val text: String,
+        val isReply: Boolean,
+        val ts: Long = System.currentTimeMillis(),
+        val isCompanion: Boolean = false
+    )
 
     private val _queue = MutableStateFlow<List<SpeechItem>>(emptyList())
     val queueSize: StateFlow<Int> = _queue.map { it.size }.stateIn(viewModelScope, SharingStarted.Eagerly, 0)
@@ -378,6 +496,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         tts.speak(item.text, null, stylePitch) {
             speakingNow = false
             speechScope.launch { _ui.value = _ui.value.copy(playingId = -1L) }
+            if (item.isCompanion) onCompanionSpoken()
             mainHandler.post { pump() }
         }
     }
@@ -435,6 +554,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     override fun onCleared() {
         super.onCleared()
+        mic.stop() // 麦克风必须释放，否则锁屏后一直占用（系统状态栏常亮红灯）
         // 不调用 tts.shutdown()：引擎是应用级单例，ViewModel 销毁（如切页面）后
         // 队列和媒体播放器仍要继续播完，等 App 进程结束由系统回收。
     }

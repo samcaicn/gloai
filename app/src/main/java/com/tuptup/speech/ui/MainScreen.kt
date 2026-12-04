@@ -5,9 +5,11 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -23,6 +25,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,6 +54,7 @@ fun MainScreen(vm: MainViewModel) {
     var tab by remember { mutableIntStateOf(0) }
     var showLive by remember { mutableStateOf(false) }
     var showComments by remember { mutableStateOf(false) }
+    var showCompanion by remember { mutableStateOf(false) }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -106,7 +111,7 @@ fun MainScreen(vm: MainViewModel) {
             }
         },
         bottomBar = {
-            if (!showComments) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            if (!showComments && !showCompanion) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "首页" to Icons.Default.Home,
@@ -128,10 +133,13 @@ fun MainScreen(vm: MainViewModel) {
     ) { pad ->
         if (showComments) {
             CommentHistoryPage(vm, Modifier.padding(pad), onBack = { showComments = false })
+        } else if (showCompanion) {
+            CompanionPage(vm, settings, ui, Modifier.padding(pad), onBack = { showCompanion = false })
         } else {
             when (tab) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
-                    onLive = { showLive = true }, onComments = { showComments = true })
+                    onLive = { showLive = true }, onComments = { showComments = true },
+                    onCompanion = { showCompanion = true })
                 1 -> DataPage(Modifier.padding(pad), ui, settings, products, history.size,
                     onComments = { showComments = true }) { i -> tab = i }
                 2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad),
@@ -896,4 +904,164 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
         Spacer(Modifier.height(30.dp))
     }
     if (showLogin) LoginSheet(s, onClose = { showLogin = false })
+}
+
+/**
+ * AI 陪播：选角色 → 开陪播 → 长按说话（或持续监听）→ ASR → 角色回复 → 播讲。
+ * 无障碍：状态文字+图标双表达，卡片点击区≥48dp，选中态含对勾图标不靠颜色单独传达。
+ */
+@Composable
+fun CompanionPage(
+    vm: MainViewModel, s: Settings, ui: UiState, mod: Modifier, onBack: () -> Unit
+) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var enabled by remember { mutableStateOf(s.companionEnabled) }
+    var sceneId by remember { mutableStateOf(s.companionSceneId) }
+    var micMode by remember { mutableStateOf(s.companionMicMode) }
+    var key by remember { mutableStateOf(s.asrApiKey) }
+    var showKey by remember { mutableStateOf(false) }
+
+    val stateLabel = when (ui.companionState) {
+        "listening" -> "聆听中"
+        "thinking" -> "思考中"
+        "responding" -> "回应中"
+        else -> "未开启"
+    }
+    val stateIcon = when (ui.companionState) {
+        "listening" -> Icons.Default.Mic
+        "thinking" -> Icons.Default.HourglassEmpty
+        "responding" -> Icons.Default.VolumeUp
+        else -> Icons.Default.MicOff
+    }
+
+    Column(mod.fillMaxSize().verticalScroll(rememberScrollState())) {
+        // 顶部标题栏
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Default.ArrowBack, contentDescription = "返回")
+            }
+            Text("AI 陪播", fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Switch(checked = enabled, onCheckedChange = {
+                enabled = it
+                val micOk = vm.mic.hasPermission(ctx)
+                if (it && !micOk) {
+                    android.widget.Toast.makeText(ctx, "请先允许麦克风权限", android.widget.Toast.LENGTH_SHORT).show()
+                }
+                vm.toggleCompanion()
+            })
+        }
+
+        // 状态卡
+        Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+            colors = CardDefaults.cardColors(containerColor = Card)) {
+            Column(Modifier.padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(stateIcon, contentDescription = stateLabel, tint = Accent,
+                        modifier = Modifier.size(24.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text(stateLabel, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = AccentDeep)
+                }
+                if (ui.companionHeard.isNotBlank()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("听到：${ui.companionHeard}", fontSize = 13.sp, color = Muted)
+                }
+                if (ui.companionReply.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text("回复：${ui.companionReply}", fontSize = 13.sp, color = TextMain)
+                }
+            }
+        }
+
+        // 长按说话按钮（push 模式）：按下开始收音，松开识别
+        if (enabled && micMode == "push") {
+            Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                Surface(
+                    modifier = Modifier.size(140.dp).clip(RoundedCornerShape(70.dp))
+                        .pointerInput(Unit) {
+                            detectTapGestures(
+                                onPress = {
+                                    vm.companionPressDown()
+                                    val released = tryAwaitRelease()
+                                    if (released) vm.companionPressUp()
+                                    else vm.companionPressUp() // 取消也停麦，避免一直占用
+                                }
+                            )
+                        },
+                    color = if (ui.companionState == "listening") AccentDeep else Accent,
+                    shape = RoundedCornerShape(70.dp),
+                    shadowElevation = 4.dp
+                ) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(Icons.Default.Mic, contentDescription = "按住说话",
+                                tint = Color.White, modifier = Modifier.size(36.dp))
+                            Text(if (ui.companionState == "listening") "松开发送" else "按住说话",
+                                color = Color.White, fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+
+        // 角色列表
+        HomeSectionTitle("陪播角色", "ROLES")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CompanionScene.ALL.forEach { scene ->
+                val selected = scene.id == sceneId
+                Card(modifier = Modifier.fillMaxWidth().clickable {
+                    sceneId = scene.id; s.companionSceneId = scene.id
+                }.heightIn(min = 64.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (selected) AccentSoft else Card),
+                    border = if (selected) BorderStroke(2.dp, Accent) else null) {
+                    Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(scene.icon, fontSize = 24.sp)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(scene.name, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                                color = if (selected) AccentDeep else TextMain)
+                            Text(scene.tagline, fontSize = 12.sp, color = Muted)
+                        }
+                        if (selected) Icon(Icons.Default.CheckCircle, contentDescription = "已选中",
+                            tint = Accent, modifier = Modifier.size(24.dp))
+                    }
+                }
+            }
+        }
+
+        // 设置项
+        Spacer(Modifier.height(14.dp))
+        HomeSectionTitle("收音设置", "AUDIO")
+        Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+            colors = CardDefaults.cardColors(containerColor = Card)) {
+            Column(Modifier.padding(16.dp)) {
+                Text("收音模式", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = micMode == "push", onClick = {
+                        micMode = "push"; s.companionMicMode = "push"; vm.stopCompanion(); enabled = false
+                    }, label = { Text("长按说话") })
+                    FilterChip(selected = micMode == "continuous", onClick = {
+                        micMode = "continuous"; s.companionMicMode = "continuous"; vm.stopCompanion(); enabled = false
+                    }, label = { Text("持续监听") })
+                }
+                Spacer(Modifier.height(12.dp))
+                Text("语音识别 Key", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text("内置 Key 只开通了 TTS，ASR 需在火山语音控制台开通后填自己的 Key",
+                    fontSize = 11.sp, color = Muted)
+                OutlinedTextField(key, { key = it; s.asrApiKey = it },
+                    label = { Text("火山语音 API Key") }, modifier = Modifier.fillMaxWidth(),
+                    singleLine = true, visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                    trailingIcon = {
+                        IconButton(onClick = { showKey = !showKey }) {
+                            Icon(if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                contentDescription = if (showKey) "隐藏" else "显示")
+                        }
+                    })
+            }
+        }
+        Spacer(Modifier.height(30.dp))
+    }
 }

@@ -154,6 +154,32 @@ class Settings(ctx: Context) {
         get() = sp.getLong("hotUpdateLastCheck", 0L)
         set(v) = sp.edit().putLong("hotUpdateLastCheck", v).apply()
 
+    // ---- AI 陪播（麦克风 → ASR → AI 角色回复 → 播讲队列）----
+    /** 陪播总开关 */
+    var companionEnabled: Boolean
+        get() = sp.getBoolean("companionEnabled", false)
+        set(v) = sp.edit().putBoolean("companionEnabled", v).apply()
+
+    /** 当前选中的陪播角色 id */
+    var companionSceneId: String
+        get() = sp.getString("companionSceneId", "old_friend") ?: "old_friend"
+        set(v) = sp.edit().putString("companionSceneId", v).apply()
+
+    /** 收音模式：push=长按说话，continuous=持续监听 */
+    var companionMicMode: String
+        get() = sp.getString("companionMicMode", "push") ?: "push"
+        set(v) = sp.edit().putString("companionMicMode", v).apply()
+
+    /** 火山语音 ASR API Key（与 TTS Key 分开；内置 Key 实测未开通 ASR，需用户填自己的） */
+    var asrApiKey: String
+        get() = sp.getString("asrApiKey", "") ?: ""
+        set(v) = sp.edit().putString("asrApiKey", v).apply()
+
+    /** 端到端实时语音模式开关（阶段二；当前仅占位，未实现） */
+    var companionRealtimeMode: Boolean
+        get() = sp.getBoolean("companionRealtimeMode", false)
+        set(v) = sp.edit().putBoolean("companionRealtimeMode", v).apply()
+
     /** 已在 WebView 登录并保存 cookie 的平台名（逗号分隔） */
     var loggedInPlatforms: String
         get() = sp.getString("loggedInPlatforms", "") ?: ""
