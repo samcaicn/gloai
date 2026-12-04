@@ -923,6 +923,13 @@ fun CompanionPage(
     var micMode by remember { mutableStateOf(s.companionMicMode) }
     var key by remember { mutableStateOf(s.asrApiKey) }
     var showKey by remember { mutableStateOf(false) }
+    val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) {
+            android.widget.Toast.makeText(ctx, "需要麦克风权限才能陪播", android.widget.Toast.LENGTH_SHORT).show()
+            enabled = false
+            vm.stopCompanion()
+        }
+    }
 
     val stateLabel = when (ui.companionState) {
         "listening" -> "聆听中"
@@ -947,9 +954,8 @@ fun CompanionPage(
             Text("AI 陪播", fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             Switch(checked = enabled, onCheckedChange = {
                 enabled = it
-                val micOk = vm.mic.hasPermission(ctx)
-                if (it && !micOk) {
-                    android.widget.Toast.makeText(ctx, "请先允许麦克风权限", android.widget.Toast.LENGTH_SHORT).show()
+                if (it && !vm.mic.hasPermission(ctx)) {
+                    micPerm.launch(Manifest.permission.RECORD_AUDIO)
                 }
                 vm.toggleCompanion()
             })
