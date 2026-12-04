@@ -173,7 +173,7 @@ private fun QuickItem(icon: ImageVector, label: String, bg: Color, tint: Color, 
 }
 
 @Composable
-private fun HomeSectionTitle(title: String, en: String) {
+fun HomeSectionTitle(title: String, en: String) {
     Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(Modifier.width(8.dp))
