@@ -68,59 +68,58 @@ object HotUpdate {
 
     /** 下载最新 artifact zip 并解出 APK；失败抛异常给 UI 层提示。
      *  Pages 代理是限速流（实测 44MB / 27s），手机网络抖动可能截断：
-     *  逐轮校验 content-length、失败重试，解压时打印 entry 便于定位。 */
+     *  逐轮下载并把「实际字节数 + 能否解出 APK」当作成功判据（不依赖
+     *  content-length，Cloudflare chunked / gzip 时它不可靠），失败重试。 */
     @Throws(Exception::class)
     fun downloadApk(context: Context): File {
         val dir = File(context.cacheDir, "updates").apply { mkdirs() }
         val zip = File(dir, "update.zip")
+        val apk = File(dir, "app-arm64.apk")
         val base = Settings.HOT_UPDATE_BASE.trimEnd('/')
         val req = Request.Builder().url("$base/api/update-android/download").build()
         var lastError: Exception? = null
-        var ok = false
         for (attempt in 1..3) {
             try {
-                zip.delete()
+                zip.delete(); apk.delete()
+                var bytes = 0L
                 client.newCall(req).execute().use { resp ->
-                    if (!resp.isSuccessful) throw Exception("更新包下载失败 HTTP ${resp.code}")
+                    if (!resp.isSuccessful) throw Exception("下载失败 HTTP ${resp.code}")
                     val body = resp.body ?: throw Exception("更新包为空")
-                    val expect = body.contentLength()
-                    body.byteStream().use { input -> zip.outputStream().use { input.copyTo(it, 64 * 1024) } }
-                    if (expect > 0 && zip.length() != expect) {
-                        throw Exception("更新包不完整 ${zip.length()}/$expect")
+                    body.byteStream().use { input ->
+                        zip.outputStream().use { out ->
+                            val buf = ByteArray(64 * 1024)
+                            while (true) {
+                                val n = input.read(buf)
+                                if (n < 0) break
+                                out.write(buf, 0, n); bytes += n
+                            }
+                        }
                     }
-                    Log.i(TAG, "zip downloaded: ${zip.length()} bytes (attempt $attempt)")
                 }
-                lastError = null
-                ok = true
-                break
+                // ZIP 至少有本地头+中央目录；小于 1MB 基本可判为截断/错误响应
+                if (bytes < 1_000_000L) throw Exception("更新包只有 ${bytes}B，可能已截断")
+                ZipInputStream(zip.inputStream().buffered()).use { zin ->
+                    var entry = zin.nextEntry
+                    while (entry != null) {
+                        if (!entry.isDirectory && entry.name.endsWith(".apk")) {
+                            apk.outputStream().use { zin.copyTo(it) }
+                            break
+                        }
+                        entry = zin.nextEntry
+                    }
+                }
+                if (!apk.exists() || apk.length() < 1_000_000L) {
+                    throw Exception("解包失败(zip=${bytes}B,apk=${if (apk.exists()) apk.length() else 0}B)")
+                }
+                Log.i(TAG, "update ready: zip=$bytes apk=${apk.length()} (attempt $attempt)")
+                zip.delete()
+                return apk
             } catch (e: Exception) {
                 lastError = e
-                Log.w(TAG, "zip download attempt $attempt failed: ${e.message}")
+                Log.w(TAG, "update attempt $attempt failed: ${e.message}")
             }
         }
-        if (!ok) throw lastError ?: Exception("更新包下载失败")
-        // artifact zip 里只有 app-arm64.apk 一个文件
-        val apk = File(dir, "app-arm64.apk")
-        var found = false
-        ZipInputStream(zip.inputStream().buffered()).use { zin ->
-            var entry = zin.nextEntry
-            while (entry != null) {
-                Log.d(TAG, "zip entry: ${entry.name} dir=${entry.isDirectory} size=${entry.size}")
-                if (!entry.isDirectory && entry.name.endsWith(".apk")) {
-                    apk.outputStream().use { zin.copyTo(it) }
-                    found = true
-                    break
-                }
-                entry = zin.nextEntry
-            }
-        }
-        if (!found || !apk.exists() || apk.length() == 0L) {
-            zip.delete()
-            throw Exception("压缩包里没有找到安装包 (size=${zip.length()})")
-        }
-        Log.i(TAG, "apk extracted: ${apk.length()} bytes")
-        zip.delete()
-        return apk
+        throw lastError ?: Exception("更新包下载失败")
     }
 
     /** 拉起系统安装器（FileProvider 暴露 APK；安装确认仍由系统与用户完成）。 */
