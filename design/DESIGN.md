@@ -160,3 +160,30 @@
 6. 是否需要在原型中补充：话术库页、店铺商品页、录声克隆页？（当前入口指向设置，未展开独立页）
 
 > 确认后按此规范改 `app-android` 业务代码，构建仍走 CI（内层仓库提交 → REST 推 GitHub `speech-apk` 分支 → workflow 绿 → artifact → ADB 装机验证）。
+
+---
+
+## 9. APK 热更新（v1.3，参照 WeAuto 模式）
+
+**服务端**：独立 Cloudflare Pages Worker `kuaizhibo-update.pages.dev`（与 WeAuto 的 Worker 完全隔离）。
+- `GET /health`：健康检查（含 token 是否就绪）
+- `GET /api/update-android`：查 `samcaicn/gloai` 最新 `speech-apk-*` artifact，返回 `version_code`（= 100 + CI run_number）
+- `GET /api/update-android/download`：流式回包 zip（大陆设备不直连 GitHub/Azure，Worker 中转；token 只在服务端）
+- 源码：`web/hotupdate/`（worker.js + functions/[[path]].js + wrangler.toml）
+- 部署：`wrangler pages deploy . --project-name kuaizhibo-update`，GITHUB_TOKEN 用 `wrangler pages secret put` 注入
+
+**客户端**（`com.tuptup.speech.update.HotUpdate`）：
+- 启动后台检查，6h 节流；任何异常静默失败，绝不影响播讲主功能
+- versionCode 口径与 artifact 尾号一致，避免误报
+- 下载落 `cacheDir/updates`，解出 `app-arm64.apk`，FileProvider + 系统安装器（用户确认安装）
+
+**交互设计**（首页顶部横幅，WCAG 2.2 AA）：
+| 状态 | 文案 | 视觉 |
+|---|---|---|
+| 有更新 | 「发现新版本 v249 / 点击下载并安装 · 42MB」+ 更新按钮 | 橙红浅底 `AccentSoft`，深橙 `AccentDeep` 文字，对比度 ≥4.5:1 |
+| 下载中 | 「正在下载安装包，请稍候…」+ 旋转进度 | 状态同时用文字与图标表达，不仅靠颜色 |
+| 失败 | 「下载失败：原因」+ 可重试 | 更新按钮保留，用户可控 |
+| 无权限 | 「请先允许安装未知应用」+ 跳设置 | 权限引导清晰 |
+
+- 关闭按钮 32dp 图标 + 48dp 点击区；更新按钮点击区 ≥48dp
+- 横幅不遮挡核心开播区（Scaffold topBar 独立占位）
