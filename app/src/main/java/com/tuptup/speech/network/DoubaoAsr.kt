@@ -8,6 +8,8 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.WebSocket
+import okio.ByteString
+import okio.ByteString.Companion.toByteString
 import okhttp3.WebSocketListener
 import org.json.JSONObject
 import java.nio.ByteBuffer
@@ -83,13 +85,13 @@ class DoubaoAsr(private val settings: Settings) {
                             .put("enable_itn", true)
                             .put("enable_punc", true))
                     }
-                    webSocket.send(pack(req.toString().toByteArray(), MSG_FULL, SERIAL_JSON))
+                    webSocket.send(pack(req.toString().toByteArray(), MSG_FULL, SERIAL_JSON).toByteString())
                     // 200ms 一包（6400 字节），最后一包 sequence 取负值表示音频结束
                     val step = 6400
                     val chunks = (pcm.indices step step).map { pcm.copyOfRange(it, minOf(it + step, pcm.size)) }
                     chunks.forEachIndexed { i, chunk ->
                         val seq = if (i == chunks.size - 1) -(i + 1) else (i + 1)
-                        webSocket.send(pack(chunk, MSG_AUDIO, SERIAL_RAW, seq))
+                        webSocket.send(pack(chunk, MSG_AUDIO, SERIAL_RAW, seq).toByteString())
                     }
                     Log.d(TAG, "sent ${chunks.size} audio chunks (${pcm.size} bytes)")
                 } catch (e: Exception) {
@@ -99,12 +101,9 @@ class DoubaoAsr(private val settings: Settings) {
                 }
             }
 
-            override fun onMessage(webSocket: WebSocket, bytes: ByteBuffer) {
+            override fun onMessage(webSocket: WebSocket, bytes: ByteString) {
                 try {
-                    val data = bytes.duplicate()
-                    data.order(ByteOrder.BIG_ENDIAN)
-                    data.position(0)
-                    val raw = ByteArray(data.remaining()).also { data.get(it) }
+                    val raw = bytes.toByteArray()
                     val parsed = parse(raw) ?: return
                     val code = parsed.first
                     val msg = parsed.second
