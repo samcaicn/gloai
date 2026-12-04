@@ -59,6 +59,27 @@ fun MainScreen(vm: MainViewModel) {
     var updateNote by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
 
+    fun startDownload() {
+        updateBusy = true; updateNote = ""
+        scope.launch {
+            try {
+                val apk = withContext(Dispatchers.IO) { HotUpdate.downloadApk(ctx) }
+                HotUpdate.install(ctx, apk)
+                updateBusy = false
+            } catch (e: Exception) {
+                updateBusy = false
+                updateNote = "下载失败：${e.message?.take(40) ?: "稍后重试"}"
+            }
+        }
+    }
+    // 权限页返回后自动继续下载，不用用户再点一次“更新”
+    val installPermLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (HotUpdate.canInstall(ctx) && updateInfo != null && !updateBusy) startDownload()
+        else if (!HotUpdate.canInstall(ctx)) updateNote = "请允许「安装未知应用」后再更新"
+    }
+
     LaunchedEffect(Unit) {
         vm.tts.init { }
         micPerm.launch(Manifest.permission.RECORD_AUDIO)
@@ -75,20 +96,10 @@ fun MainScreen(vm: MainViewModel) {
                     onDismiss = { updateInfo = null; updateNote = "" },
                     onUpdate = {
                         if (!HotUpdate.canInstall(ctx)) {
-                            HotUpdate.openInstallPermSettings(ctx)
-                            updateNote = "请先允许「安装未知应用」，再点更新"
+                            installPermLauncher.launch(HotUpdate.installPermIntent(ctx))
+                            updateNote = "请允许「安装未知应用」，返回后自动下载"
                         } else {
-                            updateBusy = true; updateNote = ""
-                            scope.launch {
-                                try {
-                                    val apk = withContext(Dispatchers.IO) { HotUpdate.downloadApk(ctx) }
-                                    HotUpdate.install(ctx, apk)
-                                    updateBusy = false
-                                } catch (e: Exception) {
-                                    updateBusy = false
-                                    updateNote = "下载失败：${e.message?.take(40) ?: "稍后重试"}"
-                                }
-                            }
+                            startDownload()
                         }
                     }
                 )
