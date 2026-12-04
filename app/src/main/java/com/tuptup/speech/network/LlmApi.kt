@@ -84,6 +84,64 @@ class LlmApi(private val settings: Settings) {
             }
         }
 
+    /**
+     * AI 陪播：店主说了一句话，让 AI 按指定角色口吻接话。
+     * system 用角色的完整 prompt（已含店铺/产品/实时上下文），不套 JSON——角色说话要自然。
+     */
+    suspend fun companionReply(scenePrompt: String, heardText: String): ScriptResult =
+        withContext(Dispatchers.IO) {
+            if (!settings.apiConfigured) {
+                return@withContext ScriptResult(emptyList(), "template", "未配置 AI 接口")
+            }
+            try {
+                val user = "店主刚说：$heardText\n\n以你的角色接一句话。"
+                val messages = JSONArray()
+                    .put(JSONObject().put("role", "system").put("content", scenePrompt))
+                    .put(JSONObject().put("role", "user").put("content", user))
+                val body = JSONObject()
+                    .put("model", settings.apiModel)
+                    .put("messages", messages)
+                    .put("temperature", 0.9)
+                    .put("stream", false)
+                    .toString()
+                    .toRequestBody("application/json; charset=utf-8".toMediaType())
+                val req = Request.Builder()
+                    .url("${settings.apiBase}/chat/completions")
+                    .header("Authorization", "Bearer ${settings.apiKey}")
+                    .post(body).build()
+                val resp = client.newCall(req).execute().use { r ->
+                    if (!r.isSuccessful) throw Exception("HTTP ${r.code}")
+                    r.body?.string() ?: ""
+                }
+                val raw = JSONObject(resp)
+                    .getJSONArray("choices").getJSONObject(0)
+                    .getJSONObject("message").optString("content", "")
+                // 角色 prompt 已要求「直接输出要说的话」，但仍兼容模型自带引号/JSON 的情况
+                val line = cleanCompanionLine(raw)
+                if (line.isBlank()) throw Exception("回复为空")
+                ScriptResult(listOf(line), "api")
+            } catch (e: Exception) {
+                ScriptResult(emptyList(), "template", "陪播回复失败：${e.message?.take(60)}")
+            }
+        }
+
+    /** 清洗陪播回复：剥掉模型常带的引号、JSON 围栏、解释文字 */
+    private fun cleanCompanionLine(raw: String): String {
+        var s = raw.trim()
+        if (s.startsWith("```")) {
+            s = s.removePrefix("```json").removePrefix("```").substringBefore("```").trim()
+        }
+        if (s.startsWith("{")) {
+            try {
+                val j = JSONObject(s)
+                s = j.optJSONArray("lines")?.optString(0)
+                    ?: j.optString("text", "")
+            } catch (_: Exception) { }
+        }
+        return s.trim().trim('"', '“', '”', '\'', '‘', '’')
+            .lines().map { it.trim() }.firstOrNull { it.isNotBlank() }?.take(60) ?: ""
+    }
+
     /** 针对一条观众评论，让 AI 自行生成回复话术 */
     suspend fun reply(workInfo: String, products: String, comment: String): ScriptResult =
         withContext(Dispatchers.IO) {
