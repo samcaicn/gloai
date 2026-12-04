@@ -72,7 +72,7 @@ object HotUpdate {
      *  content-length，Cloudflare chunked / gzip 时它不可靠），失败重试。 */
     @Throws(Exception::class)
     fun downloadApk(context: Context): File {
-        val dir = File(context.cacheDir, "updates").apply { mkdirs() }
+        val dir = File(context.filesDir, "updates").apply { mkdirs() }
         val zip = File(dir, "update.zip")
         val apk = File(dir, "app-arm64.apk")
         val base = Settings.HOT_UPDATE_BASE.trimEnd('/')
