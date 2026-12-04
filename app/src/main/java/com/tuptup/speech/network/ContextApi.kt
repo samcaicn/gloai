@@ -10,7 +10,7 @@ import java.net.URLEncoder
 import java.util.concurrent.TimeUnit
 
 data class ContextInfo(val time: String, val weather: String, val hotspots: String) {
-    fun asText() = "时间：$time\n天气：$weather\n热点：$hotspots"
+    fun asText() = "时间：$time\n天气：$weather\n热点（仅供参考，与产品无关就别用）：$hotspots"
 }
 
 /** 实时上下文：时间(本机) + 天气(Open-Meteo 免Key) + 热点(多源尽力) */
