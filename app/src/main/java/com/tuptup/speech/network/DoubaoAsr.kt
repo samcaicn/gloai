@@ -101,7 +101,9 @@ class DoubaoAsr(private val settings: Settings) {
 
             override fun onMessage(webSocket: WebSocket, bytes: ByteBuffer) {
                 try {
-                    val data = bytes.copy().apply { order(ByteOrder.BIG_ENDIAN); position(0) }
+                    val data = bytes.duplicate()
+                    data.order(ByteOrder.BIG_ENDIAN)
+                    data.position(0)
                     val raw = ByteArray(data.remaining()).also { data.get(it) }
                     val parsed = parse(raw) ?: return
                     val code = parsed.first
