@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
+import com.tuptup.speech.update.HotUpdate
 import com.tuptup.speech.tts.AnchorVoiceEngine
 import com.tuptup.speech.tts.DoubaoTtsEngine
 import com.tuptup.speech.tts.ZipVoiceEngine
@@ -52,13 +53,47 @@ fun MainScreen(vm: MainViewModel) {
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    // 热更新：启动后台检查（6h 节流在 HotUpdate 内部），有更新才显示横幅
+    var updateInfo by remember { mutableStateOf<HotUpdate.Info?>(null) }
+    var updateBusy by remember { mutableStateOf(false) }
+    var updateNote by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
+
     LaunchedEffect(Unit) {
         vm.tts.init { }
         micPerm.launch(Manifest.permission.RECORD_AUDIO)
+        val info = withContext(Dispatchers.IO) { HotUpdate.check(ctx) }
+        updateInfo = info
     }
 
     Scaffold(
         containerColor = Bg,
+        topBar = {
+            if (updateInfo != null && !showComments) {
+                UpdateBanner(
+                    info = updateInfo!!, busy = updateBusy, note = updateNote,
+                    onDismiss = { updateInfo = null; updateNote = "" },
+                    onUpdate = {
+                        if (!HotUpdate.canInstall(ctx)) {
+                            HotUpdate.openInstallPermSettings(ctx)
+                            updateNote = "请先允许「安装未知应用」，再点更新"
+                        } else {
+                            updateBusy = true; updateNote = ""
+                            scope.launch {
+                                try {
+                                    val apk = withContext(Dispatchers.IO) { HotUpdate.downloadApk(ctx) }
+                                    HotUpdate.install(ctx, apk)
+                                    updateBusy = false
+                                } catch (e: Exception) {
+                                    updateBusy = false
+                                    updateNote = "下载失败：${e.message?.take(40) ?: "稍后重试"}"
+                                }
+                            }
+                        }
+                    }
+                )
+            }
+        },
         bottomBar = {
             if (!showComments) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
@@ -93,6 +128,47 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
+}
+
+/**
+ * 更新横幅：发现新版本时置顶提示，点击下载并拉起系统安装器。
+ * 无障碍：状态同时用文字 + 图标表达，不靠颜色单独传达；点击区≥48dp。
+ */
+@Composable
+private fun UpdateBanner(
+    info: HotUpdate.Info, busy: Boolean, note: String,
+    onDismiss: () -> Unit, onUpdate: () -> Unit
+) {
+    Surface(color = AccentSoft, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.SystemUpdate, contentDescription = "有新版本",
+                    tint = AccentDeep, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("发现新版本 v${info.versionCode}", color = AccentDeep,
+                        fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text(
+                        if (busy) "正在下载安装包，请稍候…"
+                        else if (note.isNotBlank()) note
+                        else "点击下载并安装 · ${info.sizeBytes / 1024 / 1024}MB",
+                        color = TextMain, fontSize = 11.sp
+                    )
+                }
+                if (busy) {
+                    CircularProgressIndicator(modifier = Modifier.size(22.dp), color = Accent,
+                        strokeWidth = 2.dp)
+                } else {
+                    TextButton(onClick = onUpdate, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text("更新", color = AccentDeep, fontWeight = FontWeight.Bold)
+                    }
+                }
+                IconButton(onClick = onDismiss, modifier = Modifier.size(32.dp)) {
+                    Icon(Icons.Default.Close, "关闭更新提示", tint = Muted, modifier = Modifier.size(16.dp))
+                }
+            }
+        }
+    }
 }
 
 private fun Modifier.borderTop(color: Color) = this.border(1.dp, color)
