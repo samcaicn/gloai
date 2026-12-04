@@ -47,6 +47,9 @@ class Settings(ctx: Context) {
         get() = apiBase.isNotBlank() && apiKey.isNotBlank() && apiModel.isNotBlank()
 
     companion object {
+        /** 热更新代理（独立 Pages Worker，大陆可达；token 只在服务端） */
+        const val HOT_UPDATE_BASE = "https://kuaizhibo-update.pages.dev"
+
         const val BUILTIN_API_BASE = "https://aiapi.tuptup.top/v1"
         const val BUILTIN_API_KEY = "sk-BBVvCQz8paR63jmgDpzwattVCxfi"
         const val BUILTIN_API_MODEL = "Auto"
@@ -145,6 +148,11 @@ class Settings(ctx: Context) {
     var scriptStyleVer: Int
         get() = sp.getInt("scriptStyleVer", 0)
         set(v) = sp.edit().putInt("scriptStyleVer", v).apply()
+
+    /** 热更新：上次检查时间（6h 节流，失败也会记时间避免频繁打服务端） */
+    var hotUpdateLastCheck: Long
+        get() = sp.getLong("hotUpdateLastCheck", 0L)
+        set(v) = sp.edit().putLong("hotUpdateLastCheck", v).apply()
 
     /** 已在 WebView 登录并保存 cookie 的平台名（逗号分隔） */
     var loggedInPlatforms: String

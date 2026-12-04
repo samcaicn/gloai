@@ -12,6 +12,8 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- APK 热更新：系统安装器需要「安装未知应用」权限（运行时引导） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- targetSdk 35 必须声明包可见性，否则 bindService 找不到系统 TTS 引擎 -->
     <queries>
@@ -45,6 +47,17 @@
             android:name=".tts.SpeechService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
+
+        <!-- APK 热更新：把缓存目录里的安装包安全暴露给系统安装器 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
 
         <!-- 视频号 RPA：直接读取已登录微信 App 的直播评论（复刻 AI无人直播 的实现） -->
         <service
