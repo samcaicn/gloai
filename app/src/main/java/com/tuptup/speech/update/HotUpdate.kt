@@ -11,7 +11,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
-import java.util.zip.ZipInputStream
+import java.util.zip.ZipFile
 
 /**
  * 快直播 APK 热更新（照搬 WeAuto 模式，服务端为独立 Pages Worker kuaizhibo-update）。
@@ -98,14 +98,14 @@ object HotUpdate {
                 }
                 // ZIP 至少有本地头+中央目录；小于 1MB 基本可判为截断/错误响应
                 if (bytes < 1_000_000L) throw Exception("更新包只有 ${bytes}B，可能已截断")
-                ZipInputStream(zip.inputStream().buffered()).use { zin ->
-                    var entry = zin.nextEntry
-                    while (entry != null) {
-                        if (!entry.isDirectory && entry.name.endsWith(".apk")) {
-                            apk.outputStream().use { zin.copyTo(it) }
-                            break
-                        }
-                        entry = zin.nextEntry
+                // GitHub artifact 的 zip 用 data-descriptor 标志(0x8)：本地头 size=0，
+                // ZipInputStream 读不出内容(apk=0B)。ZipFile 走中央目录，size 正确。
+                ZipFile(zip).use { zf ->
+                    val entry = zf.entries().toList().firstOrNull {
+                        !it.isDirectory && it.name.endsWith(".apk")
+                    } ?: throw Exception("压缩包里没有 APK 条目")
+                    zf.getInputStream(entry).use { input ->
+                        apk.outputStream().use { out -> input.copyTo(out, 64 * 1024) }
                     }
                 }
                 if (!apk.exists() || apk.length() < 1_000_000L) {
