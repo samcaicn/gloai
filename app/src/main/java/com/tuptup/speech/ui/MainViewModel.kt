@@ -311,7 +311,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _ui.value = _ui.value.copy(companionState = "listening")
         val err = mic.start { chunk ->
             // 简单能量门限：静音片不送 ASR，省请求
-            val peak = chunk.indices.step(2).maxOfOrNull { kotlin.math.abs(chunk[i].toInt()) } ?: 0
+            val peak = chunk.indices.step(2).maxOfOrNull { idx -> kotlin.math.abs(chunk[idx].toInt()) } ?: 0
             if (peak > 300) speechScope.launch { processHeard(chunk, continuous = true) }
         }
         if (err != null) {
