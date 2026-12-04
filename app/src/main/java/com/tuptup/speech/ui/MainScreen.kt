@@ -123,7 +123,8 @@ fun MainScreen(vm: MainViewModel) {
                     onLive = { showLive = true }, onComments = { showComments = true })
                 1 -> DataPage(Modifier.padding(pad), ui, settings, products, history.size,
                     onComments = { showComments = true }) { i -> tab = i }
-                2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad))
+                2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad),
+                    onUpdateFound = { updateInfo = it })
             }
         }
     }
@@ -782,7 +783,8 @@ private fun playPreview(vm: MainViewModel, f: File, ctx: android.content.Context
 }
 
 @Composable
-fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Product>, mod: Modifier) {
+fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Product>, mod: Modifier,
+                 onUpdateFound: (HotUpdate.Info?) -> Unit = {}) {
     var base by remember { mutableStateOf(s.apiBase) }
     var key by remember { mutableStateOf("") }
     var model by remember { mutableStateOf(s.apiModel) }
@@ -827,6 +829,22 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
                     colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
                     Text("平台登录", color = Color.White, fontSize = 12.sp)
                 }
+            }
+            Spacer(Modifier.height(8.dp))
+            OutlinedButton(onClick = {
+                // 强制检查（绕过 6h 节流）；有更新时回到首页横幅下载安装
+                scope.launch {
+                    val info = withContext(Dispatchers.IO) { HotUpdate.check(ctx, force = true) }
+                    onUpdateFound(info)
+                    android.widget.Toast.makeText(ctx,
+                        if (info != null) "发现新版本 v${info.versionCode}，回首页顶部点更新"
+                        else "已是最新版本",
+                        android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.SystemUpdate, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("检查更新", fontSize = 12.sp)
             }
         }
         CardBox {
