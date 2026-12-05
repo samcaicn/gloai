@@ -38,9 +38,9 @@ jobs:
     env:
       MODEL_TAG: ${{ github.event.inputs.model_tag || 'asr-models' }}
       HF_BASE: https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main
-      # 权威 sha256（首次发布后用真实值更新；置 auto 时首源结果即写入校验基准）
-      SHA_model: auto
-      SHA_tokens: auto
+      # 权威 sha256（2026-12-05 首次发布实测钉死；HF 镜像投毒/串源时 CI 直接红，坏包进不了 Release）
+      SHA_model: c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51
+      SHA_tokens: f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc
       MIN_model: '200000000'
       MIN_tokens: '100000'
     steps:
