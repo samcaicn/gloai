@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.tuptup.speech.audio.MicCapture
+import com.tuptup.speech.audio.SenseVoiceAsr
 import com.tuptup.speech.data.*
 import com.tuptup.speech.network.ContextApi
 import com.tuptup.speech.network.DoubaoAsr
@@ -44,6 +45,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val llm = LlmApi(settings)
     private val contextApi = ContextApi(settings)
     private val doubaoAsr = DoubaoAsr(settings)
+    /** 端侧 SenseVoice ASR（第三条链路：本地识别 → 角色 LLM → TTS，零 Key） */
+    val localAsr = SenseVoiceAsr(app.applicationContext)
     val mic = MicCapture(settings)
     /** 应用级单例：ViewModel 重建/Activity 退出后播讲不中断 */
     val tts = TtsEngine.get(app)
@@ -393,32 +396,79 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun processHeard(pcm: ByteArray, continuous: Boolean = false) {
         if (pcm.size < 1600) return
         _ui.value = _ui.value.copy(companionState = "thinking")
-        val asr = doubaoAsr.recognize(pcm)
-        if (asr.text.isNullOrBlank()) {
-            if (asr.error != null && !continuous) {
-                _ui.value = _ui.value.copy(companionState = "idle", companionHeard = asr.error)
+
+        // 阶段一 ASR 双来源：local=端侧 SenseVoice（零 Key，默认）/ cloud=云端豆包（需开通 Key）
+        val heardText: String?
+        val asrError: String?
+        if (settings.companionAsrSource == "local") {
+            if (!localAsr.isDownloaded) {
+                _ui.value = _ui.value.copy(
+                    companionState = "idle",
+                    companionHeard = "端侧模型未下载：请在陪播页点「下载本地模型」（约 228MB）"
+                )
+                return
+            }
+            val text = localAsr.recognize(localAsr.bytesToShorts(pcm))
+            heardText = text
+            asrError = if (text.isNullOrBlank()) "本地识别为空（可能环境嘈杂）" else null
+        } else {
+            val asr = doubaoAsr.recognize(pcm)
+            heardText = asr.text
+            asrError = asr.error
+        }
+
+        if (heardText.isNullOrBlank()) {
+            if (asrError != null && !continuous) {
+                _ui.value = _ui.value.copy(companionState = "idle", companionHeard = asrError)
             } else {
                 _ui.value = _ui.value.copy(companionState = if (companionRunning) "listening" else "idle")
             }
             return
         }
-        _ui.value = _ui.value.copy(companionHeard = asr.text)
+        _ui.value = _ui.value.copy(companionHeard = heardText)
 
         val scene = CompanionScene.find(settings.companionSceneId)
         val context = try { contextApi.build().asText() } catch (_: Exception) { "" }
         val prompt = scene.buildPrompt(settings.shopName, settings.workInfo, productsText(), context)
-        val result = llm.companionReply(prompt, asr.text)
+        val result = llm.companionReply(prompt, heardText)
         val reply = result.lines.firstOrNull()
         if (reply.isNullOrBlank()) {
             _ui.value = _ui.value.copy(companionState = "idle", companionReply = result.note)
             return
         }
         _ui.value = _ui.value.copy(companionState = "responding", companionReply = reply)
-        android.util.Log.d("TuptupTTS", "陪播[${scene.name}] 听到=${asr.text.take(20)} 回复=$reply")
+        android.util.Log.d("TuptupTTS", "陪播[${scene.name}] 听到=${heardText.take(20)} 回复=$reply")
 
         // 进播讲队列（isCompanion 标记，播完后由 speakItem 复位状态），串行输出不抢喇叭
         _queue.value = _queue.value + SpeechItem(reply, true, isCompanion = true)
         pump()
+    }
+
+    // ---------- 端侧模型下载（大文件铁律：四层源 + 断点续传 + 双校验）----------
+    private val _localModelProgress = MutableStateFlow("")
+    val localModelProgress: StateFlow<String> = _localModelProgress.asStateFlow()
+    val localModelReady: Boolean get() = localAsr.isDownloaded
+
+    /** 下载端侧 SenseVoice 模型。完成后自动预热初始化。 */
+    fun downloadLocalModel() {
+        if (localModelReady) {
+            _ui.value = _ui.value.copy(companionHeard = "本地模型已就绪")
+            return
+        }
+        speechScope.launch {
+            _localModelProgress.value = "准备下载…"
+            val ok = localAsr.download { done, total, name ->
+                _localModelProgress.value = if (total > 0) "$done/$total · $name" else name
+            }
+            _localModelProgress.value = ""
+            if (ok) {
+                _ui.value = _ui.value.copy(companionHeard = "本地模型下载完成，正在初始化…")
+                localAsr.init()
+                _ui.value = _ui.value.copy(companionHeard = "端侧识别已就绪（零 Key、可离线）")
+            } else {
+                _ui.value = _ui.value.copy(companionHeard = "模型下载失败：请检查网络或稍后重试（四层源已全部尝试）")
+            }
+        }
     }
 
     /** 陪播播完后的状态复位（由 speakItem 回调） */
