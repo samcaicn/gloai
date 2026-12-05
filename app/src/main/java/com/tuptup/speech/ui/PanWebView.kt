@@ -146,9 +146,11 @@ class PanWebView @JvmOverloads constructor(
               }
               // 站点把滚动锁死时（视频号就是），直接用 CSS transform 平移整个 body。
               // transformOrigin 固定左上角，位移量按当前 CSS zoom 反算。
+              // 注意方向：scrollBy/scrollLeft 是「视口移动」语义，translate 是「内容位移」语义，
+              // 两者符号相反。手势里的 dx/dy 是视口移动量，transform 必须取负号才跟手。
               var z = parseFloat(window.__tuptupZoom || 1);
-              var px = parseFloat(window.__tuptupPanX || 0) + ${dx};
-              var py = parseFloat(window.__tuptupPanY || 0) + ${dy};
+              var px = parseFloat(window.__tuptupPanX || 0) - ${dx};
+              var py = parseFloat(window.__tuptupPanY || 0) - ${dy};
               if (document.body) {
                 document.body.style.transformOrigin = '0 0';
                 document.body.style.transform = 'translate(' + (px / z) + 'px,' + (py / z) + 'px)';

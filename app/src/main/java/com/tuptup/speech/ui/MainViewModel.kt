@@ -84,6 +84,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // injectComment(fromRpa=true) 仅供开播页 UI 显示；开播页看到 fromRpa 不再重复 onNewComment。
         viewModelScope.launch {
             com.tuptup.speech.live.WechatChannelsRpa.comments.collect { (user, text) ->
+                // 网页登录态可用且原生采集正在跑时，忽略 RPA 评论，避免两条通道重复播讲。
+                // 原生采集只在开播页运行；页面关掉后 RPA 自动恢复兜底。
+                if (settings.platformCookies("视频号").isNotBlank() &&
+                    !settings.vhUseRpaFallback &&
+                    com.tuptup.speech.live.WechatChannelsClient.get(getApplication()).isRunning()
+                ) return@collect
                 val ts = System.currentTimeMillis()
                 lastRpaCommentAt = ts
                 com.tuptup.speech.live.LiveCommentClient.get(getApplication())

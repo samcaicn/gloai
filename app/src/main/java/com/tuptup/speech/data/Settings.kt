@@ -199,6 +199,14 @@ class Settings(ctx: Context) {
         get() = sp.getString("loggedInPlatforms", "") ?: ""
         set(v) = sp.edit().putString("loggedInPlatforms", v).apply()
 
+    /**
+     * 视频号采集通道：默认走「网页扫码登录 + 原生协议采集」。
+     * 只有用户在登录页主动点「无障碍兜底」才置 true；网页扫码成功时自动复位。
+     */
+    var vhUseRpaFallback: Boolean
+        get() = sp.getBoolean("vhUseRpaFallback", false)
+        set(v) = sp.edit().putBoolean("vhUseRpaFallback", v).apply()
+
     /** 每个平台的完整 cookie 快照（域名+路径+值），杀进程/重启后恢复用 */
     fun platformCookies(name: String): String =
         sp.getString("cookies_$name", "") ?: ""

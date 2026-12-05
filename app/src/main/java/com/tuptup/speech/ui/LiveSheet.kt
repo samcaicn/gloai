@@ -77,12 +77,16 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     val rpaStatus by WechatChannelsRpa.status.collectAsState()
     val aiReply by vm.aiReply.collectAsState()
 
-    // 视频号走微信 App 无障碍采集，不需要网页 Cookie 快照；只要授权了 RPA 服务就算可用。
+    // 视频号采集通道：优先「网页扫码登录 + 原生协议长轮询」；
+    // 只有没有 cookie 快照、或用户在登录页主动点过「无障碍兜底」时才走 RPA。
     // 其余平台仍要求 isPlatformLoggedIn（有 cookie 快照），避免空标记进开播页。
+    val vhUseWeb = remember {
+        settings.platformCookies("视频号").isNotBlank() && !settings.vhUseRpaFallback
+    }
     val logged = remember {
         val vhReady = WechatChannelsRpa.isEnabled(ctx)
         Platforms.ALL.filter { p ->
-            (p.name == "视频号" && vhReady) || settings.isPlatformLoggedIn(p.name)
+            (p.name == "视频号" && (vhUseWeb || vhReady)) || settings.isPlatformLoggedIn(p.name)
         }
     }
     var selected by remember { mutableStateOf(logged.firstOrNull()?.name ?: "") }
@@ -95,10 +99,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     LaunchedEffect(selected) {
         // 评论历史落库时记录平台来源
         vm.setPlatformTag(if (selected.isBlank()) "" else selected)
-        // 视频号改走微信 App 无障碍 RPA：评论采集与播讲由 MainViewModel 应用级自动接通，
-        // 不再依赖本页的 collect 转发（开播页关着也能采集+播讲）。
-        vhClient.stop()
-        if (isVh) {
+        // 网页通道由 WebView 加载后 startVhNative() 启动；无障碍通道由 MainViewModel 应用级自动接通，
+        // 不依赖本页的 collect 转发（开播页关着也能采集+播讲）。
+        if (!isVh || !vhUseWeb) vhClient.stop()
+        if (isVh && !vhUseWeb) {
             WechatChannelsRpa.onState(
                 if (WechatChannelsRpa.isEnabled(ctx)) "微信直播已就绪 · 等待开播"
                 else "请先在平台登录里开启无障碍授权"
@@ -118,6 +122,16 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
             if (!isVh) client.sendReplyToPage(it)
             toast = "AI 回复：${it.take(16)}"
             vm.consumeAiReply()
+        }
+    }
+
+    /** 视频号网页通道：复用 WebView 登录后的 cookie，走原生 HTTP 长轮询采评论 */
+    fun startVhNative() {
+        if (!vhUseWeb || vhClient.isRunning()) return
+        vhClient.start { user, text ->
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                vm.onNewComment(user, text, System.currentTimeMillis())
+            }
         }
     }
 
@@ -147,12 +161,16 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         Text("自动采集评论 · AI 回复 · 声音播讲", color = Muted, fontSize = 11.sp)
                     }
                     Surface(
-                        color = if (isVh || status.contains("已")) AccentSoft else Card2,
+                        color = if (vhUseWeb) (if (vhStatus.contains("已")) AccentSoft else Card2)
+                                else if (isVh || status.contains("已")) AccentSoft else Card2,
                         shape = RoundedCornerShape(20.dp)
                     ) {
                         Text(
-                            if (isVh) rpaStatus else if (status.contains("已")) "采集中" else "未连接",
-                            color = if (isVh || status.contains("已")) AccentDeep else Muted,
+                            if (vhUseWeb) vhStatus
+                            else if (isVh) rpaStatus
+                            else if (status.contains("已")) "采集中" else "未连接",
+                            color = if (vhUseWeb) (if (vhStatus.contains("已")) AccentDeep else Muted)
+                                    else if (isVh || status.contains("已")) AccentDeep else Muted,
                             fontSize = 10.sp,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                         )
@@ -192,15 +210,18 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     }
                     Spacer(Modifier.height(10.dp))
 
-                    if (isVh) {
+                    if (isVh && !vhUseWeb) {
                         Box(
                             Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2),
                             contentAlignment = Alignment.Center
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier.padding(24.dp)) {
-                                Text("视频号 · 微信直播 RPA", color = TextMain,
+                                Text("视频号 · 无障碍兜底", color = TextMain,
                                     fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.height(8.dp))
+                                Text("当前没有网页登录态。到平台登录里扫码成功后会自动切回网页通道。",
+                                    color = Muted, fontSize = 11.sp)
                                 Spacer(Modifier.height(8.dp))
                                 Text("在微信里开播（或点下面的自动开播），服务会自动读取评论、"
                                     + "让 AI 回复并用豆包播讲。锁屏也能继续。",
@@ -240,6 +261,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                         "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 TuptupComment/1.0"
                                     CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                                     CookieVault.restore(settings.platformCookies(platform.name), platform.liveUrl)
+                                    if (platform.name == "视频号") startVhNative()
                                     webViewRef = this
                                     client.setupBridge(this)
                                     var retryCount = 0
@@ -296,12 +318,14 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(
-                        if (isVh) "视频号：微信 App 无障碍采集，不依赖网页登录 / Cookie"
+                        if (vhUseWeb) "视频号：网页登录优先 · 原生协议采集评论"
+                        else if (isVh) "视频号：微信 App 无障碍兜底（登录页扫码可切回）"
                         else "桌面 UA · 自动缩到屏宽 · 单指拖动 / 双指缩放",
                         color = Muted, fontSize = 11.sp
                     )
                     Text(
-                        if (isVh) "开播后评论自动采集并播讲，无需保持此页在前台"
+                        if (vhUseWeb) "按扫码账号自动定位直播，评论采集并播讲无需保持此页在前台"
+                        else if (isVh) "开播后评论自动采集并播讲，无需保持此页在前台"
                         else "请在页面里进入自己的直播间，评论会自动采集并播讲",
                         color = Muted, fontSize = 11.sp
                     )
@@ -323,7 +347,9 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = {
-                            if (isVh) {
+                            if (vhUseWeb) {
+                                vm.onNewComment("自检", "这是一条自检评论，正在验证回流与播讲")
+                            } else if (isVh) {
                                 WechatChannelsRpa.selfTest()
                             } else {
                                 webViewRef?.evaluateJavascript(
@@ -336,8 +362,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                             toast = "已注入自检评论"
                         }, modifier = Modifier.weight(1f)) { Text("回流自检", fontSize = 12.sp) }
                         if (isVh) {
-                            OutlinedButton(onClick = { WechatChannelsRpa.stopLive() },
-                                modifier = Modifier.weight(1f)) { Text("关播", fontSize = 12.sp) }
+                            OutlinedButton(onClick = {
+                                vhClient.stop()
+                                WechatChannelsRpa.stopLive()
+                            }, modifier = Modifier.weight(1f)) { Text("关播", fontSize = 12.sp) }
                         }
                         Button(onClick = { client.disconnect(); onClose() }, modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
