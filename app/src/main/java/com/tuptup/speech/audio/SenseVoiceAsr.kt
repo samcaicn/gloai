@@ -117,16 +117,16 @@ class SenseVoiceAsr(private val ctx: Context) {
     }
 
     /**
-     * 识别一段 16k/16bit 单声道 PCM。
+     * 识别一段 16k 单声道归一化浮点采样（sherpa-onnx 2.0.3 的 acceptWaveform 要 FloatArray，非 ShortArray）。
      * @return 干净文本（已剥标签）；失败返回 null。
      */
-    suspend fun recognize(pcm: ShortArray): String? = withContext(Dispatchers.Default) {
+    suspend fun recognize(samples: FloatArray): String? = withContext(Dispatchers.Default) {
         if (!init()) return@withContext null
-        if (pcm.isEmpty()) return@withContext null
+        if (samples.isEmpty()) return@withContext null
         try {
             val stream = recognizer!!.createStream()
             try {
-                stream.acceptWaveform(pcm, SAMPLE_RATE)
+                stream.acceptWaveform(samples, SAMPLE_RATE)
                 recognizer!!.decode(stream)
                 val raw = recognizer!!.getResult(stream).text
                 val text = clean(raw)
@@ -141,13 +141,14 @@ class SenseVoiceAsr(private val ctx: Context) {
         }
     }
 
-    /** Byte 数组（MicCapture 输出）转 ShortArray 小端 */
-    fun bytesToShorts(bytes: ByteArray): ShortArray {
+    /** Byte 数组（MicCapture 输出的 16bit PCM 小端）转归一化 FloatArray（/32768，[-1,1]） */
+    fun bytesToFloats(bytes: ByteArray): FloatArray {
         val n = bytes.size / 2
-        val out = ShortArray(n)
+        val out = FloatArray(n)
         for (i in 0 until n) {
-            out[i] = ((bytes[i * 2].toInt() and 0xFF) or
+            val s = ((bytes[i * 2].toInt() and 0xFF) or
                     ((bytes[i * 2 + 1].toInt() and 0xFF) shl 8)).toShort()
+            out[i] = s / 32768f
         }
         return out
     }

@@ -408,7 +408,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 )
                 return
             }
-            val text = localAsr.recognize(localAsr.bytesToShorts(pcm))
+            val text = localAsr.recognize(localAsr.bytesToFloats(pcm))
             heardText = text
             asrError = if (text.isNullOrBlank()) "本地识别为空（可能环境嘈杂）" else null
         } else {
