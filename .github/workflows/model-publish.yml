@@ -9,14 +9,19 @@ name: Publish ASR Models
 # sha256 固定钉死：确保 HF 镜像被投毒/串源时 CI 直接红，坏包进不了 Release。
 
 on:
+  # 默认分支是空的 tmp-empty，workflow_dispatch/repository_dispatch 取默认分支定义 → 不可用。
+  # 因此用 push + paths 哨兵文件触发：改 model-release.trigger 即发布模型；普通 APK 提交不触发。
+  push:
+    branches: [ speech-apk ]
+    paths:
+      - 'model-release.trigger'
+      - '.github/workflows/model-publish.yml'
   workflow_dispatch:
     inputs:
       model_tag:
         description: 'Release tag'
         required: true
         default: 'asr-models'
-  release:
-    types: [published]
 
 permissions:
   contents: write   # 需要创建 release / 上传 asset
