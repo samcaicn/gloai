@@ -87,6 +87,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     var webView by remember { mutableStateOf<WebView?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
     var probeResult by remember { mutableStateOf("检测中…") }
+    var showRpaFallback by remember(selected) { mutableStateOf(false) }
     val visitedUrls = remember(selected) { mutableSetOf<String>() }
     val savedOnce = remember(selected) { mutableStateOf(false) }
     if (toast != null) LaunchedEffect(toast) { delay(1800); toast = null }
@@ -95,17 +96,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
         CookieManager.getInstance().apply { setAcceptCookie(true); flush() }
     }
 
-    // 视频号不需要网页登录：微信 App 本身已是登录态，授权无障碍即可采集。
+    // 视频号优先走内嵌 WebView 扫码登录；无障碍只在用户主动点兜底时启用，
+    // 不因为「服务已授权」就自动标记登录，否则开播页会误判成网页登录态。
     LaunchedEffect(Unit) {
         while (true) {
             rpaEnabled = WechatChannelsRpa.isEnabled(ctx)
             kotlinx.coroutines.delay(1500)
-        }
-    }
-    LaunchedEffect(rpaEnabled) {
-        if (selected == "视频号" && rpaEnabled) {
-            settings.markPlatformLoggedIn("视频号")
-            probeResult = "微信 App 已授权 · 直播评论可采集"
         }
     }
 
@@ -121,6 +117,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
         if (merged.isBlank()) return false
         settings.savePlatformCookies(platform.name, merged)
         settings.markPlatformLoggedIn(platform.name)
+        // 网页登录成功即夺回优先级，退出无障碍兜底模式
+        if (platform.name == "视频号") settings.vhUseRpaFallback = false
         return true
     }
 
@@ -156,11 +154,11 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                     IconButton(onClick = { closeSheet() }) { Icon(Icons.Default.Close, "关闭", tint = Muted) }
                 }
                 if (selected == "视频号") {
-                    Hint("视频号走微信 App 无障碍采集，不用网页扫码登录")
+                    Hint("视频号优先在上方网页扫码登录；登不上再用无障碍兜底")
                 } else {
                     Hint("选平台 → 在页面里登录 → 自动识别并保存，不用点按钮")
-                    Hint("桌面 UA · 自动缩到屏宽 · 单指拖动 / 双指缩放")
                 }
+                Hint("桌面 UA · 自动缩到屏宽 · 单指拖动 / 双指缩放")
                 if (selected != null) {
                     val ago = settings.cookieSavedAt(selected!!)
                     val savedHint = if (ago > 0) {
@@ -179,7 +177,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                 ) {
                     Platforms.ALL.forEach { p ->
                         val done = settings.isPlatformLoggedIn(p.name)
-                        val isRpa = p.name == "视频号"
+                        val rpaFallback = p.name == "视频号" && rpaEnabled
                         val sel = selected == p.name
                         Surface(
                             color = if (sel) AccentSoft else Card,
@@ -199,18 +197,18 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                     Text(p.name, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                                     Spacer(Modifier.height(3.dp))
                                     val state = when {
-                                        isRpa -> "RPA 无障碍"
                                         done -> "已登录"
+                                        rpaFallback -> "可无障碍兜底"
                                         else -> "未登录"
                                     }
                                     val stateColor = when {
-                                        isRpa -> AiPurple
                                         done -> Success
+                                        rpaFallback -> AiPurple
                                         else -> Ink3
                                     }
                                     Text(state, color = stateColor, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                 }
-                                if (done && !isRpa) Icon(Icons.Default.Check, null, tint = Success,
+                                if (done) Icon(Icons.Default.Check, null, tint = Success,
                                     modifier = Modifier.size(16.dp))
                             }
                         }
@@ -224,39 +222,9 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                         contentAlignment = Alignment.Center) {
                         Text("请先选一个平台", color = Muted, fontSize = 13.sp)
                     }
-                } else if (selected == "视频号") {
-                    Box(
-                        Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.padding(24.dp)) {
-                            Text("视频号：用微信 App 登录", color = TextMain,
-                                fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                            Spacer(Modifier.height(8.dp))
-                            Text("微信里已登录的账号就是直播账号。开启一次无障碍授权后，"
-                                + "开播时自动抓评论、AI 回复并播讲，不需要网页扫码。",
-                                color = Muted, fontSize = 12.sp)
-                            Spacer(Modifier.height(18.dp))
-                            Text(if (rpaEnabled) "无障碍：已开启 ✓" else "无障碍：未开启",
-                                color = if (rpaEnabled) Success else AccentDeep, fontSize = 13.sp)
-                            Spacer(Modifier.height(10.dp))
-                            if (!rpaEnabled) {
-                                Button(onClick = { WechatChannelsRpa.openSettings(ctx) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                                    Text("去开启无障碍", color = Color.White, fontSize = 12.sp)
-                                }
-                            } else {
-                                Text("在系统设置里搜索「快直播」即可开关", color = Muted, fontSize = 11.sp)
-                            }
-                            Spacer(Modifier.height(14.dp))
-                            OutlinedButton(onClick = { WechatChannelsRpa.openWechat(ctx) }) {
-                                Text("打开微信", fontSize = 12.sp)
-                            }
-                        }
-                    }
                 } else {
                     val platform = Platforms.byName(selected!!)!!
+                    Column(Modifier.fillMaxWidth().weight(1f)) {
                     Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(16.dp)).background(Card2)) {
                         key(selected) {
                             Box(Modifier.fillMaxSize()) {
@@ -326,6 +294,47 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                 }, modifier = Modifier.fillMaxSize())
                             }
                         }
+                    }
+                    if (selected == "视频号") {
+                        Spacer(Modifier.height(8.dp))
+                        Surface(
+                            color = Card, shape = RoundedCornerShape(14.dp),
+                            modifier = Modifier.fillMaxWidth().clickable { showRpaFallback = !showRpaFallback }
+                        ) {
+                            Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("网页登不上？用无障碍兜底", color = TextMain,
+                                        fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.weight(1f))
+                                    Text(if (showRpaFallback) "收起" else "展开", color = Muted, fontSize = 11.sp)
+                                }
+                                if (showRpaFallback) {
+                                    Spacer(Modifier.height(8.dp))
+                                    Text(
+                                        "无障碍：${if (rpaEnabled) "已开启 ✓" else "未开启"} · 微信 App 里开播后自动读评论",
+                                        color = if (rpaEnabled) Success else Muted, fontSize = 11.sp)
+                                    Spacer(Modifier.height(8.dp))
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        OutlinedButton(onClick = {
+                                            if (rpaEnabled) {
+                                                settings.vhUseRpaFallback = true
+                                                toast = "已切到无障碍兜底，扫码登录后会自动切回"
+                                            } else {
+                                                WechatChannelsRpa.openSettings(ctx)
+                                                toast = "请在系统设置里开启「快直播」无障碍"
+                                            }
+                                        }, modifier = Modifier.weight(1f)) {
+                                            Text(if (rpaEnabled) "切到无障碍兜底" else "去开启无障碍", fontSize = 11.sp)
+                                        }
+                                        OutlinedButton(onClick = { WechatChannelsRpa.openWechat(ctx) },
+                                            modifier = Modifier.weight(1f)) {
+                                            Text("打开微信", fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
