@@ -266,6 +266,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var companionRunning = false
     private val companionPcm = java.io.ByteArrayOutputStream()
 
+    // ---------- 阶段二：端到端实时语音（Seeduplex 3.0）----------
+    // 与阶段一（ASR+LLM+TTS）互斥：端到端自己收音、自己出声，走独立 AudioTrack，
+    // 工作期间暂停播讲队列，避免两条音频抢喇叭。
+    private var seeduplex: com.tuptup.speech.network.SeeduplexClient? = null
+    private val realtimeMode: Boolean get() = settings.companionRealtimeMode
+
     /** 开/关陪播。开启时按设置里的收音模式启动采集。 */
     fun toggleCompanion(): Boolean {
         if (companionRunning) {
@@ -274,8 +280,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         settings.companionEnabled = true
         companionRunning = true
-        if (settings.companionMicMode == "continuous") startContinuousListen()
-        else _ui.value = _ui.value.copy(companionState = "idle")
+        if (realtimeMode) {
+            startRealtime()
+        } else if (settings.companionMicMode == "continuous") {
+            startContinuousListen()
+        } else {
+            _ui.value = _ui.value.copy(companionState = "idle")
+        }
         return true
     }
 
@@ -283,6 +294,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         settings.companionEnabled = false
         companionRunning = false
         mic.stop()
+        seeduplex?.close()
+        seeduplex = null
+        // 端到端退出后恢复话术循环播讲（若之前被 pause）
+        if (realtimeMode && tts.paused.value) tts.resume()
         _ui.value = _ui.value.copy(companionState = "idle", companionHeard = "", companionReply = "")
     }
 
@@ -291,16 +306,25 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (!settings.companionEnabled || settings.companionMicMode != "push") return
         companionPcm.reset()
         _ui.value = _ui.value.copy(companionState = "listening")
+        if (realtimeMode) {
+            val err = mic.start { chunk -> seeduplex?.sendAudio(chunk) }
+            if (err != null) _ui.value = _ui.value.copy(companionState = "idle", companionHeard = err)
+            return
+        }
         val err = mic.start { companionPcm.write(it) }
         if (err != null) {
             _ui.value = _ui.value.copy(companionState = "idle", companionHeard = err)
         }
     }
 
-    /** 长按模式下：松开 → 识别 → 角色回复 → 入队播讲 */
+    /** 长按模式下：松开 → 阶段一走识别+队列；阶段二提交音频流给端到端模型 */
     fun companionPressUp() {
         if (!settings.companionEnabled || settings.companionMicMode != "push") return
         if (!mic.stop()) return
+        if (realtimeMode) {
+            seeduplex?.commitAudio()
+            return
+        }
         val pcm = companionPcm.toByteArray()
         companionPcm.reset()
         speechScope.launch { processHeard(pcm) }
@@ -316,6 +340,52 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         if (err != null) {
             _ui.value = _ui.value.copy(companionState = "idle", companionHeard = err)
+        }
+    }
+
+    /** 阶段二：建端到端会话 → 暂停话术循环 → 按收音模式起麦。 */
+    private fun startRealtime() {
+        speechScope.launch {
+            _ui.value = _ui.value.copy(companionState = "thinking", companionHeard = "正在连接实时语音…")
+            val scene = CompanionScene.find(settings.companionSceneId)
+            val context = try { contextApi.build().asText() } catch (_: Exception) { "" }
+            val prompt = scene.buildPrompt(settings.shopName, settings.workInfo, productsText(), context)
+            // 端到端音色：直接用玩家在原生 TTS 选的日常音色对应的豆包 speaker
+            val voice = settings.realtimeVoice.ifBlank { "zh_female_vv_jupiter_bigtts" }
+            val client = com.tuptup.speech.network.SeeduplexClient(
+                settings,
+                onState = { st -> _ui.value = _ui.value.copy(companionState = st) },
+                onHeard = { h -> _ui.value = _ui.value.copy(companionHeard = h) },
+                onReply = { r -> _ui.value = _ui.value.copy(companionReply = r) }
+            )
+            val result = client.connect(prompt, voice)
+            if (!result.ok) {
+                _ui.value = _ui.value.copy(companionState = "idle", companionHeard = result.error ?: "连接失败")
+                companionRunning = false
+                settings.companionEnabled = false
+                client.close()
+                return@launch
+            }
+            seeduplex = client
+            // 端到端独占喇叭：暂停话术循环，避免抢播
+            if (!tts.paused.value) tts.pause()
+            android.util.Log.d("Seeduplex", "端到端陪播已连接，角色=${scene.name} 音色=$voice")
+            if (settings.companionMicMode == "continuous") {
+                _ui.value = _ui.value.copy(companionState = "listening", companionHeard = "")
+                val err = mic.start { chunk ->
+                    val peak = chunk.indices.step(2).maxOfOrNull { idx -> kotlin.math.abs(chunk[idx].toInt()) } ?: 0
+                    if (peak > 300) {
+                        seeduplex?.unmute(); seeduplex?.sendAudio(chunk)
+                    } else {
+                        seeduplex?.mute()
+                    }
+                }
+                if (err != null) {
+                    _ui.value = _ui.value.copy(companionState = "idle", companionHeard = err)
+                }
+            } else {
+                _ui.value = _ui.value.copy(companionState = "idle", companionHeard = "")
+            }
         }
     }
 

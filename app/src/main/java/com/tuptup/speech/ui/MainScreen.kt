@@ -923,6 +923,8 @@ fun CompanionPage(
     var micMode by remember { mutableStateOf(s.companionMicMode) }
     var key by remember { mutableStateOf(s.asrApiKey) }
     var showKey by remember { mutableStateOf(false) }
+    var realtime by remember { mutableStateOf(s.companionRealtimeMode) }
+    var rtcVoice by remember { mutableStateOf(s.realtimeVoice) }
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) {
             android.widget.Toast.makeText(ctx, "需要麦克风权限才能陪播", android.widget.Toast.LENGTH_SHORT).show()
@@ -1056,18 +1058,43 @@ fun CompanionPage(
                     }, label = { Text("持续监听") })
                 }
                 Spacer(Modifier.height(12.dp))
-                Text("语音识别 Key", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                Text("内置 Key 只开通了 TTS，ASR 需在火山语音控制台开通后填自己的 Key",
+                Text("对话链路", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(selected = !realtime, onClick = {
+                        realtime = false; s.companionRealtimeMode = false; vm.stopCompanion(); enabled = false
+                    }, label = { Text("识别+回复") })
+                    FilterChip(selected = realtime, onClick = {
+                        realtime = true; s.companionRealtimeMode = true; vm.stopCompanion(); enabled = false
+                    }, label = { Text("端到端实时") })
+                }
+                Text(if (realtime) "语音直接进模型、直接出声，延迟更低；使用下方音色，与话术播讲互斥（播讲会自动暂停）"
+                    else "先转文字再让 AI 按角色回复，复用你选好的日常音色和播讲队列",
                     fontSize = 11.sp, color = Muted)
-                OutlinedTextField(key, { key = it; s.asrApiKey = it },
-                    label = { Text("火山语音 API Key") }, modifier = Modifier.fillMaxWidth(),
-                    singleLine = true, visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                    trailingIcon = {
-                        IconButton(onClick = { showKey = !showKey }) {
-                            Icon(if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (showKey) "隐藏" else "显示")
-                        }
-                    })
+
+                if (realtime) {
+                    Spacer(Modifier.height(12.dp))
+                    Text("端到端音色", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("豆包 speaker id，留空用默认 vv。需在火山控制台开通「豆包端到端实时语音」",
+                        fontSize = 11.sp, color = Muted)
+                    OutlinedTextField(rtcVoice, { rtcVoice = it; s.realtimeVoice = it },
+                        label = { Text("如 zh_female_vv_jupiter_bigtts") }, modifier = Modifier.fillMaxWidth(),
+                        singleLine = true)
+                } else {
+                    Spacer(Modifier.height(12.dp))
+                    Text("语音识别 Key", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Text("内置 Key 只开通了 TTS，ASR 需在火山语音控制台开通后填自己的 Key",
+                        fontSize = 11.sp, color = Muted)
+                    OutlinedTextField(key, { key = it; s.asrApiKey = it },
+                        label = { Text("火山语音 API Key") }, modifier = Modifier.fillMaxWidth(),
+                        singleLine = true, visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                        trailingIcon = {
+                            IconButton(onClick = { showKey = !showKey }) {
+                                Icon(if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                    contentDescription = if (showKey) "隐藏" else "显示")
+                            }
+                        })
+                }
             }
         }
         Spacer(Modifier.height(30.dp))

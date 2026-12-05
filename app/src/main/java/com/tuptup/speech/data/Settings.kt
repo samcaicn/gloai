@@ -175,10 +175,15 @@ class Settings(ctx: Context) {
         get() = sp.getString("asrApiKey", "") ?: ""
         set(v) = sp.edit().putString("asrApiKey", v).apply()
 
-    /** 端到端实时语音模式开关（阶段二；当前仅占位，未实现） */
+    /** 端到端实时语音模式开关（阶段二：Seeduplex 3.0，语音进语音出） */
     var companionRealtimeMode: Boolean
         get() = sp.getBoolean("companionRealtimeMode", false)
         set(v) = sp.edit().putBoolean("companionRealtimeMode", v).apply()
+
+    /** 端到端模式音色（豆包 speaker id；空则用默认 vv） */
+    var realtimeVoice: String
+        get() = sp.getString("realtimeVoice", "") ?: ""
+        set(v) = sp.edit().putString("realtimeVoice", v).apply()
 
     /** 已在 WebView 登录并保存 cookie 的平台名（逗号分隔） */
     var loggedInPlatforms: String
