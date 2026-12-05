@@ -175,6 +175,15 @@ class Settings(ctx: Context) {
         get() = sp.getString("asrApiKey", "") ?: ""
         set(v) = sp.edit().putString("asrApiKey", v).apply()
 
+    /**
+     * 阶段一陪播的 ASR 来源：local=端侧 SenseVoice（零 Key，默认）/ cloud=云端豆包 ASR（需开通 Key）。
+     * 端到端模式（companionRealtimeMode）不走这里。
+     * 默认 local：云端 Key 实测未开通（403），端侧是目前唯一开箱可用的链路。
+     */
+    var companionAsrSource: String
+        get() = sp.getString("companionAsrSource", "local") ?: "local"
+        set(v) = sp.edit().putString("companionAsrSource", v).apply()
+
     /** 端到端实时语音模式开关（阶段二：Seeduplex 3.0，语音进语音出） */
     var companionRealtimeMode: Boolean
         get() = sp.getBoolean("companionRealtimeMode", false)

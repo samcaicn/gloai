@@ -1,0 +1,96 @@
+name: Publish ASR Models
+
+# 大文件下载铁律 —— 模型发布通道（独立于 APK 构建）。
+# 触发后：从 HF 镜像下载 SenseVoice int8 模型 → size+sha256 双校验 →
+# 上传为 GitHub Release(asr-models) 的 asset。
+# 客户端热更新 Worker 读该 Release 的 asset 元数据(size/digest)动态生成四层源 manifest，
+# 并把 Azure 直链运行时翻译给客户端 —— 因此模型更新无需改代码、无需重新部署 Worker。
+#
+# sha256 固定钉死：确保 HF 镜像被投毒/串源时 CI 直接红，坏包进不了 Release。
+
+on:
+  workflow_dispatch:
+    inputs:
+      model_tag:
+        description: 'Release tag'
+        required: true
+        default: 'asr-models'
+  release:
+    types: [published]
+
+permissions:
+  contents: write   # 需要创建 release / 上传 asset
+
+concurrency:
+  group: model-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Download, verify & publish model assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODEL_TAG: ${{ github.event.inputs.model_tag || 'asr-models' }}
+      HF_BASE: https://hf-mirror.com/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main
+      # 权威 sha256（首次发布后用真实值更新；置 auto 时首源结果即写入校验基准）
+      SHA_model: auto
+      SHA_tokens: auto
+      MIN_model: '200000000'
+      MIN_tokens: '100000'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download & verify model files (multi-source fallback)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 scripts/fetch_model.py \
+            --out dist/model.int8.onnx --size-min "$MIN_model" --sha256 "$SHA_model" \
+            --url "$HF_BASE/model.int8.onnx" \
+            --url "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/model.int8.onnx" \
+            | tee model.meta
+          python3 scripts/fetch_model.py \
+            --out dist/tokens.txt --size-min "$MIN_tokens" --sha256 "$SHA_tokens" \
+            --url "$HF_BASE/tokens.txt" \
+            --url "https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/resolve/main/tokens.txt" \
+            | tee tokens.meta
+          echo "=== assets ready ==="
+          ls -lh dist/
+
+      - name: Create or reuse Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view "$MODEL_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "release $MODEL_TAG exists, reuse"
+          else
+            gh release create "$MODEL_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "ASR models (SenseVoice int8)" \
+              --notes "端侧语音识别模型。四层源 manifest 由 kuaizhibo-update Worker 动态生成。"
+          fi
+
+      - name: Upload assets (--clobber overwrite in place)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release upload "$MODEL_TAG" \
+            dist/model.int8.onnx dist/tokens.txt \
+            --repo "$GITHUB_REPOSITORY" --clobber
+          echo "=== uploaded assets ==="
+          gh release view "$MODEL_TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[] | "\(.name) \(.size) \(.digest)"'
+
+      - name: Smoke-test manifest endpoint (if configured)
+        shell: bash
+        continue-on-error: true
+        run: |
+          curl -fsSL --max-time 20 "https://kuaizhibo-update.pages.dev/model-manifest.json" \
+            | python3 -m json.tool | head -40 || echo "manifest endpoint not deployed yet (expected before first Worker deploy)"

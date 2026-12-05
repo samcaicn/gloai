@@ -925,6 +925,9 @@ fun CompanionPage(
     var showKey by remember { mutableStateOf(false) }
     var realtime by remember { mutableStateOf(s.companionRealtimeMode) }
     var rtcVoice by remember { mutableStateOf(s.realtimeVoice) }
+    var asrSource by remember { mutableStateOf(s.companionAsrSource) }
+    var modelReady by remember { mutableStateOf(vm.localModelReady) }
+    val modelProgress by vm.localModelProgress.collectAsState()
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) {
             android.widget.Toast.makeText(ctx, "需要麦克风权限才能陪播", android.widget.Toast.LENGTH_SHORT).show()
@@ -1082,18 +1085,48 @@ fun CompanionPage(
                         singleLine = true)
                 } else {
                     Spacer(Modifier.height(12.dp))
-                    Text("语音识别 Key", fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text("内置 Key 只开通了 TTS，ASR 需在火山语音控制台开通后填自己的 Key",
+                    Text("语音识别来源", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = asrSource == "local", onClick = {
+                            asrSource = "local"; s.companionAsrSource = "local"; vm.stopCompanion(); enabled = false
+                        }, label = { Text("端侧识别") })
+                        FilterChip(selected = asrSource == "cloud", onClick = {
+                            asrSource = "cloud"; s.companionAsrSource = "cloud"; vm.stopCompanion(); enabled = false
+                        }, label = { Text("云端识别") })
+                    }
+                    Text(if (asrSource == "local")
+                        "端侧 SenseVoice：零 Key、可离线、不花钱；首次需下载约 228MB 模型（四层源自动兜底）"
+                    else "云端豆包 ASR：需在火山控制台开通「豆包流式语音识别 2.0」并填 Key",
                         fontSize = 11.sp, color = Muted)
-                    OutlinedTextField(key, { key = it; s.asrApiKey = it },
-                        label = { Text("火山语音 API Key") }, modifier = Modifier.fillMaxWidth(),
-                        singleLine = true, visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                        trailingIcon = {
-                            IconButton(onClick = { showKey = !showKey }) {
-                                Icon(if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                    contentDescription = if (showKey) "隐藏" else "显示")
+
+                    if (asrSource == "local") {
+                        Spacer(Modifier.height(10.dp))
+                        if (modelReady) {
+                            Text("✓ 本地模型已就绪，可直接陪播", fontSize = 12.sp, color = androidx.compose.ui.graphics.Color(0xFF4CAF50))
+                        } else {
+                            Button(onClick = { vm.downloadLocalModel() }, modifier = Modifier.fillMaxWidth(),
+                                enabled = modelProgress.isEmpty()) {
+                                Text(if (modelProgress.isEmpty()) "下载本地模型（约 228MB）" else "下载中：$modelProgress")
                             }
-                        })
+                            Text("模型存手机本地，下好后离线可用；也可 adb push 到 Android/data/com.tuptup.speech/files/sense-voice/",
+                                fontSize = 10.sp, color = Muted)
+                        }
+                    } else {
+                        Spacer(Modifier.height(10.dp))
+                        Text("语音识别 Key", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text("内置 Key 只开通了 TTS，ASR 需在火山语音控制台开通后填自己的 Key",
+                            fontSize = 11.sp, color = Muted)
+                        OutlinedTextField(key, { key = it; s.asrApiKey = it },
+                            label = { Text("火山语音 API Key") }, modifier = Modifier.fillMaxWidth(),
+                            singleLine = true, visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+                            trailingIcon = {
+                                IconButton(onClick = { showKey = !showKey }) {
+                                    Icon(if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                        contentDescription = if (showKey) "隐藏" else "显示")
+                                }
+                            })
+                    }
                 }
             }
         }
