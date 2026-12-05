@@ -348,7 +348,8 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = {
                             if (vhUseWeb) {
-                                vm.onNewComment("自检", "这是一条自检评论，正在验证回流与播讲")
+                                vm.onNewComment("自检", "这是一条自检评论，正在验证回流与播讲",
+                                    System.currentTimeMillis())
                             } else if (isVh) {
                                 WechatChannelsRpa.selfTest()
                             } else {
