@@ -47,30 +47,35 @@ class DoubaoTtsEngine(private val ctx: Context) {
         /**
          * 6 个汉字音色 → 豆包 3.0 官方音色 ID（沿用端侧 sid 映射，用户无感）。
          * speaker = 2.0 ID；voice3 = 3.0 ID（命名不同，不能互换）。
-         * 2026-12-03 二次迭代：用户反馈上一批"声音吊着、太假"，换成更日常的组合——
-         * 通用自然系（流畅/阳光/播客/小天）+ 方言真实系（河南话/四川话）。
+         * 2026-12-05 三次迭代：用户明确"播音腔太假，全换成普通人的诚恳音色"。
+         *   上一批用的"流畅女声/播客/深夜/视频配音"全是视频配音、有声阅读类音色，
+         *   天生就是播音腔。本批只从官方【陪聊】+【通用】场景里选——
+         *   专为日常聊天训练，配上诚恳语气指令，才是普通人说话的感觉。
          */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
         val VOICES = listOf(
-            Voice(3, "流畅女声", "女声",
+            Voice(3, "邻家姐姐", "女声",
                 "zh_female_wenrouxiaoya_uranus_bigtts",
-                "multi_female_liuchangnv_v3_uranus_bigtts"),        // 流畅女声：顺滑自然不端着
-            Voice(9, "河南妮儿", "女声",
+                "multi_female_chunribu_v3_uranus_bigtts"),          // 春日部姐姐：陪聊场景，邻居唠嗑感
+            Voice(9, "随和小何", "女声",
                 "zh_female_qingchezizi_uranus_bigtts",
-                "multi_female_henandialectfemalevoicedb_1_v3_uranus_bigtts"), // 河南话：方言最真实
-            Voice(21, "安逸川妹", "女声",
+                "multi_female_xiaohe_taiwan_v3_uranus_bigtts"),     // 小何：陪聊场景，随和聊天
+            Voice(21, "温和邻居", "女声",
                 "zh_female_tianmeixiaoyuan_uranus_bigtts",
-                "multi_female_sichuandialectfemalevoicedb_3_v3_uranus_bigtts"), // 四川话：市井烟火气
-            Voice(58, "阳光小伙", "男声",
+                "multi_female_wenrouxiaoya_v3_uranus_bigtts"),      // 温柔小雅：通用场景，平和诚恳
+            Voice(58, "爽朗小弟", "男声",
                 "zh_male_m191_uranus_bigtts",
-                "multi_male_yangguangqingnian_v3_uranus_bigtts"),   // 阳光青年：抖音同款日常口语
-            Voice(66, "播客小哥", "男声",
+                "multi_male_kailangdidi_v3_uranus_bigtts"),         // 开朗弟弟：陪聊场景，爽朗不装
+            Voice(66, "踏实大哥", "男声",
                 "zh_male_ruyayichen_uranus_bigtts",
-                "multi_male_shenyeboke_v3_uranus_bigtts"),          // 深夜播客：松弛聊天感
-            Voice(77, "自然男声", "男声",
+                "multi_male_m191_v3_uranus_bigtts"),                // 云舟：通用场景，稳重踏实
+            Voice(77, "实在小天", "男声",
                 "zh_male_kuailexiaodong_uranus_bigtts",
-                "multi_male_taocheng_v3_uranus_bigtts")             // 小天：通用自然
+                "multi_male_taocheng_v3_uranus_bigtts")             // 小天：通用场景，实在自然
         )
+
+        /** 诚恳聊天气质指令（TTS 3.0 instructions 字段，实测支持）。去播音腔的核心。 */
+        const val INSTRUCTIONS = "普通人和朋友面对面聊天的语气，诚恳、自然、放松，语速偏慢，不要播音腔，不要字正腔圆，不要表演感"
         fun voice(sid: Int): Voice? = VOICES.firstOrNull { it.sid == sid }
 
         /** 2.0 语气指令（中文方括号，仅 2.0 体系用） */
@@ -111,20 +116,22 @@ class DoubaoTtsEngine(private val ctx: Context) {
 
             val voiceId = if (useClone) cloneSpeaker else (voice(sid)?.voice3 ?: VOICES.first().voice3)
             val body = JSONObject().apply {
-                put("text", text) // 普通百姓口吻：不再叠 [happy]/[excited] 情感标签，避免播音腔表演感
+                put("text", text) // 纯文本，不叠任何情感标签，避免播音腔表演感
                 put("model_id", "doubao-seed-tts-3.0")
                 put("language_code", "auto")
+                // 去播音腔核心：诚恳聊天气质指令（3.0 原生支持，实测可用）
+                put("instructions", INSTRUCTIONS)
                 put("output_format", JSONObject().apply {
                     put("format", "mp3")
                     put("sample_rate", 24000)
                     put("bit_rate", 64000)
                 })
                 put("enable_subtitle", false)
-                if (useClone) {
-                    put("voice_settings", JSONObject().apply {
-                        put("similarity_boost", true)
-                    })
-                }
+                put("voice_settings", JSONObject().apply {
+                    put("speed", 0.92)   // 略慢，去掉赶稿式播音节奏
+                    put("pitch", -2)     // 略降调，去掉吊着的高音假感
+                    if (useClone) put("similarity_boost", true)
+                })
             }.toString()
 
             val t0 = System.currentTimeMillis()

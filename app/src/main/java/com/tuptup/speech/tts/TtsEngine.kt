@@ -215,7 +215,8 @@ class TtsEngine private constructor(private val ctx: Context) {
             if (settings.doubaoVersion == "2.0") it.speaker else it.voice3
         } ?: ""
         val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid|$vid"
-        val cacheKey = "$tag|${"%.2f".format(speed)}|$text"
+        // v2=2026-12-05 诚恳音色版（instructions 语气指令 + 降速降调），换风格时旧缓存整体失效
+        val cacheKey = "$tag|v2|${"%.2f".format(speed)}|$text"
         val cached = lookupCache(cacheKey)
         if (cached != null) {
             releasePlayer()
