@@ -60,8 +60,8 @@ interface CommentHistoryDao {
 }
 
 /**
- * 话术池：App 自动生成并保存到 100 条，播讲时随机取用；用户改过的条目保留 edited 标记，
- * 自动补全只填空位，不覆盖用户修改。
+ * 话术池：App 自动生成到初始 30 条，播讲时随机取用；讲满一轮自动再补 3 条；
+ * 用户改过的条目保留 edited 标记，自动补全只填空位，不覆盖用户修改。
  */
 @Entity(tableName = "script_pool")
 data class ScriptItem(
