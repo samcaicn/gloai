@@ -47,22 +47,22 @@ class DoubaoTtsEngine(private val ctx: Context) {
         /**
          * 6 个汉字音色 → 豆包 3.0 官方音色 ID（沿用端侧 sid 映射，用户无感）。
          * speaker = 2.0 ID；voice3 = 3.0 ID（命名不同，不能互换）。
-         * 2026-12-05 三次迭代：用户明确"播音腔太假，全换成普通人的诚恳音色"。
-         *   上一批用的"流畅女声/播客/深夜/视频配音"全是视频配音、有声阅读类音色，
-         *   天生就是播音腔。本批只从官方【陪聊】+【通用】场景里选——
-         *   专为日常聊天训练，配上诚恳语气指令，才是普通人说话的感觉。
+         * 2026-12-06 迭代：用户明确"不要台湾腔，要内地本地普通话音色（如川普等）"。
+         *   上一批的"随和小何"用的官方 3.0 ID 是 multi_female_xiaohe_taiwan_v3_uranus_bigtts，
+         *   官方就是台湾口音——换成内地地方口音音色：
+         *   安逸川妹（四川话）+ 豫州小妮（河南话），来自官方「趣味口音」分类。
          */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
         val VOICES = listOf(
             Voice(3, "邻家姐姐", "女声",
                 "zh_female_wenrouxiaoya_uranus_bigtts",
                 "multi_female_chunribu_v3_uranus_bigtts"),          // 春日部姐姐：陪聊场景，邻居唠嗑感
-            Voice(9, "随和小何", "女声",
-                "zh_female_qingchezizi_uranus_bigtts",
-                "multi_female_xiaohe_taiwan_v3_uranus_bigtts"),     // 小何：陪聊场景，随和聊天
-            Voice(21, "温和邻居", "女声",
-                "zh_female_tianmeixiaoyuan_uranus_bigtts",
-                "multi_female_wenrouxiaoya_v3_uranus_bigtts"),      // 温柔小雅：通用场景，平和诚恳
+            Voice(9, "安逸川妹", "女声",
+                "zh_female_vv_uranus_bigtts",
+                "multi_female_sichuandialectfemalevoicedb_3_v3_uranus_bigtts"), // 安逸川妹：四川话口音
+            Voice(21, "豫州小妮", "女声",
+                "zh_female_linjianvhai_uranus_bigtts",
+                "multi_female_henandialectfemalevoicedb_1_v3_uranus_bigtts"),   // 豫州小妮：河南话口音
             Voice(58, "爽朗小弟", "男声",
                 "zh_male_m191_uranus_bigtts",
                 "multi_male_kailangdidi_v3_uranus_bigtts"),         // 开朗弟弟：陪聊场景，爽朗不装

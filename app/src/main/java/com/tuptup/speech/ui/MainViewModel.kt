@@ -23,7 +23,7 @@ data class UiState(
     val note: String = "",
     val generating: Boolean = false,
     val playingIndex: Int = -1,
-    /** 话术池条数（初始 30，讲满一轮自动 +3） */
+    /** 话术池条数（初始 30，每播讲 10 条自动 +1） */
     val scriptCount: Int = 0,
     /** 正在播讲的话术 id，供话术列表高亮 */
     val playingId: Long = -1L,
@@ -59,7 +59,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _products = MutableStateFlow<List<Product>>(emptyList())
     val products: StateFlow<List<Product>> = _products.asStateFlow()
 
-    /** 话术池：初始 30 条，播讲随机取用，讲满一轮自动 +3，用户改过的条目不会覆盖 */
+    /** 话术池：初始 30 条，播讲随机取用，每播讲 10 条自动 +1，用户改过的条目不会覆盖 */
     private val _scripts = MutableStateFlow<List<ScriptItem>>(emptyList())
     val scripts: StateFlow<List<ScriptItem>> = _scripts.asStateFlow()
 
@@ -150,11 +150,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         contextApi.build().asText()
     } catch (_: Exception) { "" }
 
-    /** 话术池初始条数：自动生成到 30 条，播讲时随机取用；讲满一轮自动 +3 */
+    /** 话术池初始条数：自动生成到 30 条，播讲时随机取用；每播讲 10 条自动 +1 */
     companion object {
         const val SCRIPT_POOL_SIZE = 30
-        /** 每讲满一轮（池内话术都讲过一遍）自动新增的话术条数 */
-        const val SCRIPT_GROW_PER_ROUND = 3
+        /** 每播讲 N 条话术，自动补充的新话术条数 */
+        const val SCRIPT_GROW_EVERY_SPOKEN = 10
+        const val SCRIPT_GROW_COUNT = 1
         /** 话术风格/规模版本：改 prompt 或规模时 +1，启动时自动清旧稿重生成 */
         const val SCRIPT_STYLE_VER = 4
     }
@@ -173,7 +174,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         val existing = db.scriptDao().count()
         if (existing >= SCRIPT_POOL_SIZE) {
-            _ui.value = _ui.value.copy(scriptCount = existing, status = "话术已就绪 · $existing 条（讲满一轮自动 +$SCRIPT_GROW_PER_ROUND）")
+            _ui.value = _ui.value.copy(scriptCount = existing, status = "话术已就绪 · $existing 条（每播讲 10 条自动 +$SCRIPT_GROW_COUNT）")
             return
         }
         _ui.value = _ui.value.copy(generating = true, status = "AI 自动生成话术…", note = "")
@@ -207,7 +208,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val n = db.scriptDao().count()
         _ui.value = _ui.value.copy(
             generating = false, scriptCount = n, note = lastNote,
-            status = if (n >= SCRIPT_POOL_SIZE) "话术已就绪 · $n 条（讲满一轮自动 +$SCRIPT_GROW_PER_ROUND）" else "话术 $n/$SCRIPT_POOL_SIZE 条",
+            status = if (n >= SCRIPT_POOL_SIZE) "话术已就绪 · $n 条（每播讲 10 条自动 +$SCRIPT_GROW_COUNT）" else "话术 $n/$SCRIPT_POOL_SIZE 条",
             lines = _scripts.value.take(6).map { it.text }
         )
     }
@@ -506,6 +507,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     @Volatile private var explaining = false
     @Volatile private var lastRpaCommentAt = 0L
     private val spokenHistory = LinkedHashSet<String>()
+    /** 累计播讲条数：每 SCRIPT_GROW_EVERY_SPOKEN 条触发一次补话术 */
+    private var spokenTotal = 0
     private var ackIdx = 0
     @Volatile private var lastAiReplyAt = 0L
 
@@ -655,31 +658,36 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // 防御性过滤：JSON 行不进播讲（purgeInvalid 兜底清理）
         val pool = db.scriptDao().all().filter { !it.text.trimStart().startsWith("{") }
         if (pool.isEmpty()) return null
-        // 本轮还没讲过的优先；讲满一轮（池内每条都讲过）后加 3 条新话术并开启新一轮
+        // 本轮还没讲过的优先；讲满一轮（池内每条都讲过）后清空历史开启新一轮
         val unspoken = pool.filter { it.text !in spokenHistory }
         if (unspoken.isEmpty()) {
-            android.util.Log.d("TuptupTTS", "讲满一轮：${pool.size} 条全部播过，补 $SCRIPT_GROW_PER_ROUND 条新话术")
+            android.util.Log.d("TuptupTTS", "讲满一轮：${pool.size} 条全部播过，开启新一轮")
             spokenHistory.clear()
-            growScriptsForNewRound()
         }
         val candidates = pool.filter { it.text !in spokenHistory }
         val fresh = (candidates.ifEmpty { pool }).random()
         spokenHistory.add(fresh.text)
+        // 每播讲 10 条自动补 1 条新话术（异步，不阻塞播讲）
+        spokenTotal++
+        if (spokenTotal % SCRIPT_GROW_EVERY_SPOKEN == 0) {
+            android.util.Log.d("TuptupTTS", "累计播讲 $spokenTotal 条，补 $SCRIPT_GROW_COUNT 条新话术")
+            growScriptsForNewRound()
+        }
         return fresh.text
     }
 
-    /** 每讲满一轮自动补 3 条新话术（异步，不阻塞播讲；去重、不覆盖手改条目） */
+    /** 每播讲 10 条自动补 1 条新话术（异步，不阻塞播讲；去重、不覆盖手改条目） */
     private fun growScriptsForNewRound() = viewModelScope.launch {
         try {
             val wi = workInfo(); val pts = productsText(); val extra = extraInfo()
-            val result = llm.generate(wi, pts, extra, SCRIPT_GROW_PER_ROUND)
+            val result = llm.generate(wi, pts, extra, SCRIPT_GROW_COUNT)
             val known = db.scriptDao().all().map { it.text.trim() }.toHashSet()
             val fresh = result.lines.map { it.trim() }
                 .filter {
                     it.isNotBlank() && !it.startsWith("{") && !it.startsWith("[") &&
                         !it.startsWith("```") && it !in known
                 }
-                .distinct().take(SCRIPT_GROW_PER_ROUND)
+                .distinct().take(SCRIPT_GROW_COUNT)
             if (fresh.isEmpty()) {
                 android.util.Log.w("TuptupTTS", "新一轮补话术无新增 mode=${result.mode} note=${result.note}")
                 return@launch
