@@ -322,7 +322,7 @@ fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("直播话术", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                    Text("初始 30 条 · 讲满一轮自动 +3 · 点击可修改", color = Muted, fontSize = 11.sp)
+                    Text("初始 30 条 · 每播讲 10 条自动 +1 · 点击可修改", color = Muted, fontSize = 11.sp)
                 }
                 StatusDot(ui)
             }
@@ -342,7 +342,7 @@ fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Hint(if (ui.generating) "AI 正在自动生成话术，无需操作；生成完即可随机口播。"
-                     else "初始 30 条，直播空闲时随机口播；每讲满一轮自动加 3 条新话术。点任意一条即可修改文字。")
+                     else "初始 30 条，直播空闲时随机口播；每播讲 10 条自动加 1 条新话术。点任意一条即可修改文字。")
             }
             if (ui.note.isNotBlank()) CardBox { Hint(ui.note) }
         }
