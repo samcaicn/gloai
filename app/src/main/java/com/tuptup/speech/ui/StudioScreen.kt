@@ -144,6 +144,7 @@ fun StudioScreen(
                                         room = room.copy(layers = room.layers.map {
                                             if (it.id == updated.id) updated else it
                                         }.toMutableList())
+                                        store.save(room)
                                     },
                                     onPickVideo = { pick(PickTarget.Layer("video"), "video/*") },
                                     onPickImage = { pick(PickTarget.Layer("image"), "image/*") }
@@ -243,7 +244,7 @@ fun StudioScreen(
                 sheet?.let { s ->
                     StudioSheetDialog(
                         sheet = s, room = room, scripts = scripts,
-                        onRoom = { room = it },
+                        onRoom = { room = it; store.save(it) },
                         onPick = { t, mime -> pick(t, mime) },
                         onMusic = { path, vol ->
                             if (path.isBlank()) musicPlayer.stop() else musicPlayer.play(ctx, path, vol)
