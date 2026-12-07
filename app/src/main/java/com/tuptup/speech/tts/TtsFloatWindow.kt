@@ -13,21 +13,25 @@ import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
-import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import kotlin.math.abs
 
 /**
- * 「快直播」TTS 悬浮控制窗：直播时 App 退到后台，仅保留这个小胶囊。
- * 深色胶囊 + 波形动画 + 暂停/继续按钮，可拖动。
+ * 「快直播」方形悬浮状态按钮：大小借鉴系统悬浮球（约 45dp，取 48dp 正方形），
+ * 深色方块 + 顶部迷你波形 + 状态文字（播讲中/已暂停），点按暂停/继续，可拖动。
  */
 object TtsFloatWindow {
 
+    private const val EDGE_SPEAK = 0xFFFF5A2C.toInt()   // 播讲中：橙
+    private const val EDGE_PAUSE = 0x66FFFFFF           // 已暂停：淡灰
+
     @Volatile private var view: View? = null
     @Volatile private var wm: WindowManager? = null
-    @Volatile private var btn: Button? = null
     @Volatile private var status: TextView? = null
+    @Volatile private var hint: TextView? = null
+    @Volatile private var frame: GradientDrawable? = null
     private val bars = ArrayList<View>()
     private val waveHandler = Handler(Looper.getMainLooper())
     private var waveRunning = false
@@ -36,7 +40,7 @@ object TtsFloatWindow {
             if (!waveRunning) return
             val t = System.currentTimeMillis() / 90L
             bars.forEachIndexed { i, bar ->
-                val h = (5 + ((t + i * 2) % 9) * 1.3f).toInt()
+                val h = (3 + ((t + i * 2) % 5) * 2)
                 bar.layoutParams.height = dp(bar.context, h)
                 bar.requestLayout()
             }
@@ -68,6 +72,7 @@ object TtsFloatWindow {
             wmRef.addView(root, params)
             wm = wmRef
             view = root
+            applyState(TtsEngine.get(c).paused.value)
             startWave()
         } catch (e: Exception) {
             android.util.Log.w("TtsFloat", "show failed: ${e.message}")
@@ -77,8 +82,18 @@ object TtsFloatWindow {
     fun hide() {
         stopWave()
         try { view?.let { wm?.removeView(it) } } catch (_: Exception) {}
-        view = null; wm = null; btn = null; status = null
+        view = null; wm = null; status = null; hint = null; frame = null
         bars.clear()
+    }
+
+    /** 按暂停状态刷新：文字带状态 + 边框变色 + 波形启停 */
+    private fun applyState(paused: Boolean) {
+        status?.text = if (paused) "已暂停" else "播讲中"
+        hint?.text = if (paused) "点按继续" else "点按暂停"
+        hint?.setTextColor(if (paused) 0xFF9AA0A6.toInt() else EDGE_SPEAK)
+        frame?.setStroke(dp(view!!.context, 1), if (paused) EDGE_PAUSE else EDGE_SPEAK)
+        if (paused) stopWave() else startWave()
+        bars.forEach { it.alpha = if (paused) 0.35f else 1f }
     }
 
     private fun startWave() {
@@ -92,67 +107,73 @@ object TtsFloatWindow {
         waveHandler.removeCallbacks(waveTick)
     }
 
-    private fun buildUi(c: Context): LinearLayout {
-        val root = LinearLayout(c).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(c, 14), dp(c, 8), dp(c, 8), dp(c, 8))
-            background = GradientDrawable().apply {
-                cornerRadius = dp(c, 999).toFloat()
+    private fun buildUi(c: Context): FrameLayout {
+        val side = dp(c, 48)  // 借鉴系统悬浮球实测 45dp，取 48dp 正方形
+        val root = FrameLayout(c).apply {
+            minimumWidth = side
+            minimumHeight = side
+            frame = GradientDrawable().apply {
+                cornerRadius = dp(c, 12).toFloat()
                 setColor(0xF51B1D22.toInt())
+                setStroke(dp(c, 1), EDGE_SPEAK)
             }
+            background = frame
             elevation = dp(c, 8).toFloat()
         }
-        // 波形（4 根橙红柱）
+        val col = LinearLayout(c).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+        }
+        // 迷你波形（3 根橙柱）
         val wave = LinearLayout(c).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, 0, dp(c, 10), 0)
+            gravity = Gravity.CENTER_VERTICAL or Gravity.CENTER_HORIZONTAL
         }
-        repeat(4) { i ->
+        repeat(3) { i ->
             val bar = View(c).apply {
                 background = GradientDrawable().apply {
-                    cornerRadius = dp(c, 2).toFloat()
-                    setColor(0xFFFF5A2C.toInt())
+                    cornerRadius = dp(c, 1).toFloat()
+                    setColor(EDGE_SPEAK)
                 }
-                layoutParams = LinearLayout.LayoutParams(dp(c, 3), dp(c, 5 + i * 2))
+                layoutParams = LinearLayout.LayoutParams(dp(c, 3), dp(c, 4 + i * 2)).apply {
+                    marginEnd = dp(c, 2)
+                }
             }
             wave.addView(bar)
             bars.add(bar)
         }
         val st = TextView(c).apply {
-            text = "TTS 播讲中"
-            textSize = 12f
+            text = "播讲中"
+            textSize = 10f
             setTextColor(Color.WHITE)
-            setPadding(0, 0, dp(c, 10), 0)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(c, 3), 0, 0)
         }
-        val b = Button(c).apply {
-            text = "⏸ 暂停"
-            textSize = 12f
-            isAllCaps = false
-            setTextColor(0xFF181A1F.toInt())
-            background = GradientDrawable().apply {
-                cornerRadius = dp(c, 999).toFloat()
-                setColor(Color.WHITE)
-            }
-            minWidth = 0; minimumWidth = 0
-            setPadding(dp(c, 14), dp(c, 4), dp(c, 14), dp(c, 4))
+        val h = TextView(c).apply {
+            text = "点按暂停"
+            textSize = 8f
+            setTextColor(EDGE_SPEAK)
+            gravity = Gravity.CENTER
+            setPadding(0, dp(c, 1), 0, 0)
         }
-        b.setOnClickListener {
+        col.addView(wave)
+        col.addView(st)
+        col.addView(h)
+        root.addView(col, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            Gravity.CENTER
+        ))
+        status = st; hint = h
+        root.setOnClickListener {
             val engine = TtsEngine.get(c)
-            val pausedNow = engine.togglePause()
-            b.text = if (pausedNow) "▶ 继续" else "⏸ 暂停"
-            st.text = if (pausedNow) "已暂停" else "TTS 播讲中"
-            if (pausedNow) stopWave() else startWave()
+            applyState(engine.togglePause())
         }
-        root.addView(wave)
-        root.addView(st)
-        root.addView(b)
-        btn = b; status = st
         attachDrag(root)
         return root
     }
 
-    /** 拖动移动窗口；滑动距离小于 touchSlop 视为点击，不与按钮冲突 */
+    /** 拖动移动窗口；滑动距离小于 touchSlop 视为点击，不与点按冲突 */
     @SuppressLint("ClickableViewAccessibility")
     private fun attachDrag(v: View) {
         var downX = 0f; var downY = 0f
