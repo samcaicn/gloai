@@ -62,6 +62,7 @@ fun StudioSheetDialog(
     onRoom: (StudioRoom) -> Unit,
     onPick: (PickTarget, String) -> Unit,
     onMusic: (String, Int) -> Unit,
+    onMusicVolume: (Int) -> Unit,
     onSpeak: (String) -> Unit,
     onCamera: () -> Unit,
     onDismiss: () -> Unit
@@ -115,7 +116,7 @@ fun StudioSheetDialog(
 
         StudioSheet.Voice -> VoiceSheet(room, scripts, onRoom, onSpeak, onDismiss)
 
-        StudioSheet.Music -> MusicSheet(room, onRoom, onPick, onMusic, onDismiss)
+        StudioSheet.Music -> MusicSheet(room, onRoom, onPick, onMusic, onMusicVolume, onDismiss)
 
         StudioSheet.Duration -> BottomSheet("设置直播时长", onDismiss) {
             var mode by remember { mutableStateOf(room.durationMode) }
