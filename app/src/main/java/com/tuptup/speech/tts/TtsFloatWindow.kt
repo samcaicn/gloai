@@ -40,7 +40,7 @@ object TtsFloatWindow {
             if (!waveRunning) return
             val t = System.currentTimeMillis() / 90L
             bars.forEachIndexed { i, bar ->
-                val h = (3 + ((t + i * 2) % 5) * 2)
+                val h = 3 + ((t + i * 2) % 5).toInt() * 2
                 bar.layoutParams.height = dp(bar.context, h)
                 bar.requestLayout()
             }
