@@ -46,12 +46,16 @@ import kotlin.math.roundToInt
 fun StudioScreen(
     vm: MainViewModel,
     onClose: () -> Unit,
-    onStartLive: () -> Unit
+    onStartLive: () -> Unit,
+    onOpenPlatform: () -> Unit = {}
 ) {
     val ctx = LocalContext.current
     val store = remember { StudioStore(ctx) }
     var room by remember { mutableStateOf(store.load()) }
     val scripts by vm.scripts.collectAsState()
+    val history by vm.history.collectAsState()
+    // 开播后留在导播台：工具栏/画布继续可调，采集与播讲走应用级后台服务。
+    var liveMode by remember { mutableStateOf(false) }
 
     var sheet by remember { mutableStateOf<StudioSheet?>(null) }
     var toast by remember { mutableStateOf<String?>(null) }
@@ -120,6 +124,17 @@ fun StudioScreen(
                         }) { Icon(Icons.Default.ArrowBack, "返回", tint = Color.White) }
                         Text(room.name, color = Color.White, fontSize = 16.sp,
                             fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        if (liveMode) {
+                            Surface(color = Color(0xFF05C48A), shape = RoundedCornerShape(10.dp),
+                                modifier = Modifier.padding(end = 8.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+                                    Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(Color.White))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("直播中", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
                         TextButton(onClick = { sheet = StudioSheet.Rename }) {
                             Text("保存", color = Color.White, fontSize = 14.sp)
                         }
@@ -209,33 +224,67 @@ fun StudioScreen(
                         TextButton(onClick = { sheet = StudioSheet.CanvasRatio }) {
                             Text("画布比例${room.canvasRatio}", color = Color.White.copy(0.8f), fontSize = 12.sp)
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Button(
-                                onClick = {
-                                    store.save(room)
-                                    if (room.voiceItems.isEmpty() && scripts.isEmpty()) {
-                                        toast = "请先添加语音素材或话术"
-                                    } else if (room.layers.none { it.type == "camera" || it.type == "video" || it.type == "digital" }) {
-                                        toast = "请先添加相机/视频/数字人组件"
-                                    } else {
-                                        onStartLive()
-                                    }
-                                },
-                                modifier = Modifier.weight(1f).height(46.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF05C48A)),
-                                shape = RoundedCornerShape(24.dp)
-                            ) {
-                                Icon(Icons.Default.PlayArrow, null, tint = Color.White, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(4.dp))
-                                Text("开始直播", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        // 直播中：最近评论一行滚动提示（采集/播讲在应用级后台跑）
+                        if (liveMode) {
+                            val last = history.lastOrNull()
+                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
+                                .background(Color(0xFF2A2A31)).padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Default.Comment, null, tint = Color(0xFF05C48A), modifier = Modifier.size(14.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text(if (last == null) "等待评论 · 后台采集与播讲已启动"
+                                     else "${last.user}：${last.text.take(24)}",
+                                    color = Color.White.copy(0.85f), fontSize = 11.sp, maxLines = 1,
+                                    modifier = Modifier.weight(1f))
+                                Text("${history.size}条", color = Color.White.copy(0.5f), fontSize = 10.sp)
                             }
-                            OutlinedButton(
-                                onClick = { sheet = StudioSheet.Timer },
-                                modifier = Modifier.weight(1f).height(46.dp),
-                                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF05C48A)),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF05C48A)),
-                                shape = RoundedCornerShape(24.dp)
-                            ) { Text("定时发布", fontSize = 14.sp) }
+                            Spacer(Modifier.height(6.dp))
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            if (!liveMode) {
+                                Button(
+                                    onClick = {
+                                        store.save(room)
+                                        if (room.voiceItems.isEmpty() && scripts.isEmpty()) {
+                                            toast = "请先添加语音素材或话术"
+                                        } else if (room.layers.none { it.type == "camera" || it.type == "video" || it.type == "digital" }) {
+                                            toast = "请先添加相机/视频/数字人组件"
+                                        } else {
+                                            liveMode = true
+                                            vm.startBackgroundSpeech()
+                                            onStartLive()
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f).height(46.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF05C48A)),
+                                    shape = RoundedCornerShape(24.dp)
+                                ) {
+                                    Icon(Icons.Default.PlayArrow, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text("开始直播", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                }
+                                OutlinedButton(
+                                    onClick = { sheet = StudioSheet.Timer },
+                                    modifier = Modifier.weight(1f).height(46.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF05C48A)),
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF05C48A)),
+                                    shape = RoundedCornerShape(24.dp)
+                                ) { Text("定时发布", fontSize = 14.sp) }
+                            } else {
+                                OutlinedButton(
+                                    onClick = onOpenPlatform,
+                                    modifier = Modifier.weight(1f).height(46.dp),
+                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF05C48A)),
+                                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF05C48A)),
+                                    shape = RoundedCornerShape(24.dp)
+                                ) { Text("平台页/评论", fontSize = 14.sp) }
+                                Button(
+                                    onClick = { liveMode = false; saveAnd("已结束直播") },
+                                    modifier = Modifier.weight(1f).height(46.dp),
+                                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8431A)),
+                                    shape = RoundedCornerShape(24.dp)
+                                ) { Text("结束直播", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+                            }
                         }
                     }
                 }
@@ -275,6 +324,29 @@ private fun StudioLayerView(
     onPickImage: () -> Unit
 ) {
     var selected by remember { mutableStateOf(false) }
+    // 相机是主画面：铺满整个画布，不做小窗定位/拖拽（导播台真机就是满屏预览）
+    if (layer.type == "camera") {
+        Box(Modifier.fillMaxSize().clickable { selected = !selected }) {
+            StudioCameraPreview(Modifier.fillMaxSize())
+            if (selected) {
+                Row(Modifier.align(Alignment.TopEnd).padding(6.dp)) {
+                    IconButton(onClick = { onChange(layer.copy(locked = !layer.locked)) },
+                        modifier = Modifier.size(30.dp).background(Color(0x88000000), RoundedCornerShape(8.dp))) {
+                        Icon(if (layer.locked) Icons.Default.Lock else Icons.Default.LockOpen, null,
+                            tint = Color.White, modifier = Modifier.size(16.dp))
+                    }
+                    IconButton(onClick = { onChange(layer.copy(visible = false)) },
+                        modifier = Modifier.size(30.dp).background(Color(0x88000000), RoundedCornerShape(8.dp))) {
+                        Icon(Icons.Default.VisibilityOff, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                    }
+                }
+                Text("相机 · 主画面", color = Color.White, fontSize = 11.sp,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)
+                        .background(Color(0x88000000), RoundedCornerShape(6.dp)).padding(6.dp))
+            }
+        }
+        return
+    }
     val w = 150.dp * layer.scale
     val h = 120.dp * layer.scale
     BoxWithConstraints(Modifier.fillMaxSize()) {
