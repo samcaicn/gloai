@@ -117,8 +117,8 @@ fun MainScreen(vm: MainViewModel) {
             if (!showComments && !showCompanion) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
-                    "首页" to Icons.Default.Home,
-                    "数据" to Icons.Default.BarChart, "设置" to Icons.Default.Settings
+                    "快速开播" to Icons.Default.PlayArrow,
+                    "直播助手" to Icons.Default.Build, "个人中心" to Icons.Default.Person
                 )
                 items.forEachIndexed { i, (label, icon) ->
                     NavigationBarItem(
@@ -143,19 +143,22 @@ fun MainScreen(vm: MainViewModel) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
                     onCompanion = { showCompanion = true }, onStudio = { showStudio = true })
-                1 -> DataPage(Modifier.padding(pad), ui, settings, products, history.size,
-                    onComments = { showComments = true }) { i -> tab = i }
+                1 -> AssistantPage(vm, Modifier.padding(pad), onLive = { showLive = true },
+                    onComments = { showComments = true }, onCompanion = { showCompanion = true },
+                    onTab = { i -> tab = i })
                 2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad),
                     onUpdateFound = { updateInfo = it })
             }
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
-    // 导播台：编辑完点「开始直播」→ 关编辑页、开直播页（评论采集走快直播自己的链路）
+    // 导播台：点「开始直播」后留在编辑页继续可调，采集/播讲走应用级后台；
+    // 需要看平台网页/评论时点「平台页」再开 LiveSheet。
     if (showStudio) StudioScreen(
         vm = vm,
         onClose = { showStudio = false },
-        onStartLive = { showStudio = false; showLive = true }
+        onStartLive = {},
+        onOpenPlatform = { showLive = true }
     )
 }
 
