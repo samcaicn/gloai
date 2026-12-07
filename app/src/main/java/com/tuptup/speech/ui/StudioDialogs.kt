@@ -62,12 +62,14 @@ fun StudioSheetDialog(
     onPick: (PickTarget, String) -> Unit,
     onMusic: (String, Int) -> Unit,
     onSpeak: (String) -> Unit,
+    onCamera: () -> Unit,
     onDismiss: () -> Unit
 ) {
     when (sheet) {
         StudioSheet.AddComponent -> BottomSheet("添加组件", onDismiss) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ComponentCard(Icons.Default.PhotoCamera, "相机") {
+                    onCamera()
                     if (room.layers.any { it.type == "camera" }) { /* 已存在，真机同样只允许一个 */ }
                     else onRoom(room.copy(layers = (room.layers + StudioLayer(type = "camera", name = "相机1")).toMutableList()))
                     onDismiss()

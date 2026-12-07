@@ -90,7 +90,7 @@ fun StudioScreen(
     val camPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         if (!ok) toast = "未授权相机，图层显示占位"
     }
-    LaunchedEffect(Unit) {
+    fun requestCamera() {
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             runCatching { camPerm.launch(Manifest.permission.CAMERA) }
         }
@@ -249,6 +249,7 @@ fun StudioScreen(
                             if (path.isBlank()) musicPlayer.stop() else musicPlayer.play(ctx, path, vol)
                         },
                         onSpeak = { text -> vm.speakText(text) },
+                        onCamera = { requestCamera() },
                         onDismiss = { sheet = null }
                     )
                 }
