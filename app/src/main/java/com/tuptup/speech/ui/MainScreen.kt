@@ -57,6 +57,7 @@ fun MainScreen(vm: MainViewModel) {
     var showLive by remember { mutableStateOf(false) }
     var showComments by remember { mutableStateOf(false) }
     var showCompanion by remember { mutableStateOf(false) }
+    var showStudio by remember { mutableStateOf(false) }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -141,7 +142,7 @@ fun MainScreen(vm: MainViewModel) {
             when (tab) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
-                    onCompanion = { showCompanion = true })
+                    onCompanion = { showCompanion = true }, onStudio = { showStudio = true })
                 1 -> DataPage(Modifier.padding(pad), ui, settings, products, history.size,
                     onComments = { showComments = true }) { i -> tab = i }
                 2 -> SettingsPage(vm, settings, ui, products, Modifier.padding(pad),
@@ -150,6 +151,12 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
+    // 导播台：编辑完点「开始直播」→ 关编辑页、开直播页（评论采集走快直播自己的链路）
+    if (showStudio) StudioScreen(
+        vm = vm,
+        onClose = { showStudio = false },
+        onStartLive = { showStudio = false; showLive = true }
+    )
 }
 
 /**
