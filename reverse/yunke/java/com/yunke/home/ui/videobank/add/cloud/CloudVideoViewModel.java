@@ -1,0 +1,115 @@
+package com.yunke.home.ui.videobank.add.cloud;
+public final class CloudVideoViewModel extends androidx.lifecycle.ViewModel implements com.yunke.home.model.DownloadCallback {
+    public final androidx.lifecycle.MutableLiveData a;
+    public final androidx.lifecycle.MutableLiveData b;
+
+    public CloudVideoViewModel()
+    {
+        this.a = new com.android.lib.base.utils.common.SingleLiveData();
+        this.b = new com.android.lib.base.utils.common.SingleLiveData();
+        com.yunke.home.model.MaterialDownloadManager.INSTANCE.addProgressCallback(this);
+        return;
+    }
+
+    public static final synthetic void a(com.yunke.home.ui.videobank.add.cloud.CloudVideoViewModel p0, com.yunke.home.model.vo.TreeGroupVO p1, int p2)
+    {
+        p0.c(p1, p2);
+        return;
+    }
+
+    public static final synthetic androidx.lifecycle.MutableLiveData b(com.yunke.home.ui.videobank.add.cloud.CloudVideoViewModel p0)
+    {
+        return p0.a;
+    }
+
+    public final void c(com.yunke.home.model.vo.TreeGroupVO p1, int p2)
+    {
+        p1.addOrUpdateProgress(com.yunke.home.view.MaterialState.DOWNLOADING, p2);
+        return;
+    }
+
+    public final void d(com.yunke.home.model.vo.TreeGroupVO p7, com.yunke.api.live.model.LivePlatform p8)
+    {
+        kotlinx.coroutines.g.b(androidx.lifecycle.ViewModelKt.getViewModelScope(this), 0, 0, new com.yunke.home.ui.videobank.add.cloud.CloudVideoViewModel$download$1(this, p7, p8, 0), 3, 0);
+        return;
+    }
+
+    public final androidx.lifecycle.LiveData e()
+    {
+        return this.b;
+    }
+
+    public final androidx.lifecycle.LiveData f()
+    {
+        return this.a;
+    }
+
+    public final void g(com.yunke.home.model.vo.TreeGroupVO p2, com.yunke.api.live.model.LivePlatform p3)
+    {
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p2, "chooseVideoLibraryVO");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p3, "livePlatform");
+        if (((com.yunke.home.model.response.VideoLibrary) p2.getPayload()) != null) {
+            this.d(p2, p3);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    public void onCleared()
+    {
+        super.onCleared();
+        com.yunke.home.model.MaterialDownloadManager.INSTANCE.removeProgressCallback(this);
+        return;
+    }
+
+    public void onComplete(String p2, com.yunke.api.live.model.LivePlatform p3, String p4, String p5, String p6)
+    {
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p2, "id");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p3, "livePlatform");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p4, "name");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p5, "url");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p6, "localFile");
+        int v6_2 = new StringBuilder();
+        v6_2.append("onComplete: ");
+        v6_2.append(p2);
+        v6_2.append(", ");
+        v6_2.append(p3);
+        v6_2.append(", ");
+        v6_2.append(p5);
+        int v6_4 = new Object[0];
+        timber.log.Timber.a.a(v6_2.toString(), v6_4);
+        this.b.postValue(new com.yunke.home.model.vo.UpdateMaterialItemVO(p2, p3, com.yunke.home.view.MaterialState.DOWNLOAD, 100));
+        return;
+    }
+
+    public void onFailure(String p9, com.yunke.api.live.model.LivePlatform p10, String p11, String p12, Exception p13)
+    {
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p9, "id");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p10, "livePlatform");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p11, "name");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p12, "url");
+        int v1_0 = new StringBuilder();
+        v1_0.append("onFailure: ");
+        v1_0.append(p9);
+        v1_0.append(", ");
+        v1_0.append(p10);
+        v1_0.append(", ");
+        v1_0.append(p12);
+        kotlinx.coroutines.m0 v2_2 = new Object[0];
+        timber.log.Timber.a.c(p13, v1_0.toString(), v2_2);
+        this.b.postValue(new com.yunke.home.model.vo.UpdateMaterialItemVO(p9, p10, com.yunke.home.view.MaterialState.INIT, 0));
+        kotlinx.coroutines.g.b(androidx.lifecycle.ViewModelKt.getViewModelScope(this), 0, 0, new com.yunke.home.ui.videobank.add.cloud.CloudVideoViewModel$onFailure$1(p11, 0), 3, 0);
+        return;
+    }
+
+    public void onProgress(String p2, com.yunke.api.live.model.LivePlatform p3, String p4, String p5, long p6, long p8)
+    {
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p2, "id");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p3, "livePlatform");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p4, "name");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p5, "url");
+        this.b.postValue(new com.yunke.home.model.vo.UpdateMaterialItemVO(p2, p3, com.yunke.home.view.MaterialState.DOWNLOADING, ((int) (((((float) p6) * 1065353216) / ((float) p8)) * ((float) 100)))));
+        return;
+    }
+}

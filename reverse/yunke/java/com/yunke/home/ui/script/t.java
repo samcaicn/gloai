@@ -1,0 +1,16 @@
+package com.yunke.home.ui.script;
+public final synthetic class t implements android.view.View$OnClickListener {
+    public final synthetic com.yunke.home.ui.script.ScriptDetailActivity a;
+
+    public synthetic t(com.yunke.home.ui.script.ScriptDetailActivity p1)
+    {
+        this.a = p1;
+        return;
+    }
+
+    public final void onClick(android.view.View p1)
+    {
+        com.yunke.home.ui.script.ScriptDetailActivity.o(this.a, p1);
+        return;
+    }
+}

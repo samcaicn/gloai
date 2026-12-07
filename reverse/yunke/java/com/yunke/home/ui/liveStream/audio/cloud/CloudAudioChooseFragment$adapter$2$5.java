@@ -1,0 +1,27 @@
+package com.yunke.home.ui.liveStream.audio.cloud;
+final class CloudAudioChooseFragment$adapter$2$5 extends kotlin.jvm.internal.Lambda implements j4.l {
+    public static final com.yunke.home.ui.liveStream.audio.cloud.CloudAudioChooseFragment$adapter$2$5 INSTANCE;
+
+    static CloudAudioChooseFragment$adapter$2$5()
+    {
+        com.yunke.home.ui.liveStream.audio.cloud.CloudAudioChooseFragment$adapter$2$5.INSTANCE = new com.yunke.home.ui.liveStream.audio.cloud.CloudAudioChooseFragment$adapter$2$5();
+        return;
+    }
+
+    public CloudAudioChooseFragment$adapter$2$5()
+    {
+        super(1);
+        return;
+    }
+
+    public bridge synthetic Object invoke(Object p1)
+    {
+        this.invoke(((Number) p1).intValue());
+        return kotlin.l.a;
+    }
+
+    public final void invoke(int p1)
+    {
+        return;
+    }
+}

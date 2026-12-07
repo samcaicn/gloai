@@ -1,0 +1,16 @@
+package com.yunke.home.ui.pasterbank.add.local.detail;
+public final class AddPasterDetailsFragment$a implements com.yunke.home.ui.dialog.DelDialog$a {
+    public final synthetic com.yunke.home.ui.pasterbank.add.local.detail.AddPasterDetailsFragment a;
+
+    public AddPasterDetailsFragment$a(com.yunke.home.ui.pasterbank.add.local.detail.AddPasterDetailsFragment p1)
+    {
+        this.a = p1;
+        return;
+    }
+
+    public void a()
+    {
+        this.a.requireActivity().finish();
+        return;
+    }
+}

@@ -1,0 +1,42 @@
+package com.yunke.home.ui.liveStream.video.sequence.local;
+final class LocalVideoSettingDialog$setupListeners$3$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements j4.p {
+    int label;
+    final synthetic com.yunke.home.ui.liveStream.video.sequence.local.LocalVideoSettingDialog this$0;
+
+    public LocalVideoSettingDialog$setupListeners$3$1(com.yunke.home.ui.liveStream.video.sequence.local.LocalVideoSettingDialog p1, kotlin.coroutines.c p2)
+    {
+        this.this$0 = p1;
+        super(2, p2);
+        return;
+    }
+
+    public final kotlin.coroutines.c create(Object p1, kotlin.coroutines.c p2)
+    {
+        return new com.yunke.home.ui.liveStream.video.sequence.local.LocalVideoSettingDialog$setupListeners$3$1(this.this$0, p2);
+    }
+
+    public bridge synthetic Object invoke(Object p1, Object p2)
+    {
+        return this.invoke(((kotlinx.coroutines.m0) p1), ((kotlin.coroutines.c) p2));
+    }
+
+    public final Object invoke(kotlinx.coroutines.m0 p1, kotlin.coroutines.c p2)
+    {
+        return ((com.yunke.home.ui.liveStream.video.sequence.local.LocalVideoSettingDialog$setupListeners$3$1) this.create(p1, p2)).invokeSuspend(kotlin.l.a);
+    }
+
+    public final Object invokeSuspend(Object p2)
+    {
+        kotlin.coroutines.intrinsics.a.e();
+        if (this.label != 0) {
+            IllegalStateException v1_4 = new IllegalStateException;
+            v1_4("call to \'resume\' before \'invoke\' with coroutine");
+            throw v1_4;
+        } else {
+            kotlin.e.b(p2);
+            java.util.Collections.shuffle(com.yunke.home.ui.liveStream.video.sequence.local.LocalVideoSettingDialog.W(this.this$0));
+            com.yunke.home.ui.liveStream.video.sequence.local.LocalVideoSettingDialog.U(this.this$0).notifyDataSetChanged();
+            return kotlin.l.a;
+        }
+    }
+}

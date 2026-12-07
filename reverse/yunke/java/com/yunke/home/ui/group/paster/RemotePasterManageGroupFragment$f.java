@@ -1,0 +1,27 @@
+package com.yunke.home.ui.group.paster;
+public final class RemotePasterManageGroupFragment$f implements com.yunke.home.ui.dialog.ShowChangeDialogFragment$a {
+    public final synthetic com.yunke.home.ui.group.paster.RemotePasterManageGroupFragment a;
+    public final synthetic int b;
+
+    public RemotePasterManageGroupFragment$f(com.yunke.home.ui.group.paster.RemotePasterManageGroupFragment p1, int p2)
+    {
+        this.a = p1;
+        this.b = p2;
+        return;
+    }
+
+    public void a(int p2)
+    {
+        if (p2 == null) {
+            com.yunke.home.ui.group.paster.RemotePasterManageGroupFragment.K(this.a, this.b);
+            return;
+        } else {
+            if (p2 == 1) {
+                com.yunke.home.ui.group.paster.RemotePasterManageGroupFragment.L(this.a, this.b);
+                return;
+            } else {
+                return;
+            }
+        }
+    }
+}

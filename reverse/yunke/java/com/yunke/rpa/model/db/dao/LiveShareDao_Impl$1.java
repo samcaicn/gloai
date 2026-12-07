@@ -1,0 +1,37 @@
+package com.yunke.rpa.model.db.dao;
+ class LiveShareDao_Impl$1 extends androidx.room.EntityInsertionAdapter {
+    final synthetic com.yunke.rpa.model.db.dao.LiveShareDao_Impl this$0;
+
+    public LiveShareDao_Impl$1(com.yunke.rpa.model.db.dao.LiveShareDao_Impl p1, androidx.room.RoomDatabase p2)
+    {
+        this.this$0 = p1;
+        super(p2);
+        return;
+    }
+
+    public void bind(androidx.sqlite.db.SupportSQLiteStatement p4, com.yunke.rpa.model.db.ShareEntity p5)
+    {
+        p4.bindLong(1, ((long) p5.getId()));
+        p4.bindLong(2, p5.getTaskId());
+        p4.bindString(3, p5.getNickname());
+        int v3_3 = com.yunke.rpa.model.db.dao.LiveShareDao_Impl.a(this.this$0).dateToTimestamp(p5.getRecordTime());
+        if (v3_3 != 0) {
+            p4.bindLong(4, v3_3.longValue());
+        } else {
+            p4.bindNull(4);
+        }
+        p4.bindLong(5, ((long) p5.isUpload()));
+        return;
+    }
+
+    public bridge synthetic void bind(androidx.sqlite.db.SupportSQLiteStatement p1, Object p2)
+    {
+        this.bind(p1, ((com.yunke.rpa.model.db.ShareEntity) p2));
+        return;
+    }
+
+    public String createQuery()
+    {
+        return "INSERT INTO `live_share_table` (`id`,`taskId`,`nickname`,`recordTime`,`isUpload`) VALUES (nullif(?, 0),?,?,?,?)";
+    }
+}

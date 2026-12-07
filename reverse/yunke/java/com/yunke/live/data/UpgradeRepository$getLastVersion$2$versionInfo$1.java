@@ -1,0 +1,55 @@
+package com.yunke.live.data;
+final class UpgradeRepository$getLastVersion$2$versionInfo$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements j4.l {
+    int label;
+    final synthetic com.yunke.live.data.UpgradeRepository this$0;
+
+    public UpgradeRepository$getLastVersion$2$versionInfo$1(com.yunke.live.data.UpgradeRepository p1, kotlin.coroutines.c p2)
+    {
+        this.this$0 = p1;
+        super(1, p2);
+        return;
+    }
+
+    public final kotlin.coroutines.c create(kotlin.coroutines.c p2)
+    {
+        return new com.yunke.live.data.UpgradeRepository$getLastVersion$2$versionInfo$1(this.this$0, p2);
+    }
+
+    public bridge synthetic Object invoke(Object p1)
+    {
+        return this.invoke(((kotlin.coroutines.c) p1));
+    }
+
+    public final Object invoke(kotlin.coroutines.c p1)
+    {
+        return ((com.yunke.live.data.UpgradeRepository$getLastVersion$2$versionInfo$1) this.create(p1)).invokeSuspend(kotlin.l.a);
+    }
+
+    public final Object invokeSuspend(Object p5)
+    {
+        Object v0 = kotlin.coroutines.intrinsics.a.e();
+        String v1_1 = this.label;
+        if (v1_1 == null) {
+            kotlin.e.b(p5);
+            String v5_3 = com.yunke.live.data.UpgradeRepository.a(this.this$0);
+            String v1_0 = com.yunke.base.utils.j.a.d();
+            int v3 = com.android.lib.base.utils.a.b();
+            this.label = 1;
+            IllegalStateException v4_1 = v5_3.c(v1_0, v3, this);
+            if (v4_1 != v0) {
+                return v4_1;
+            } else {
+                return v0;
+            }
+        } else {
+            if (v1_1 != 1) {
+                IllegalStateException v4_2 = new IllegalStateException;
+                v4_2("call to \'resume\' before \'invoke\' with coroutine");
+                throw v4_2;
+            } else {
+                kotlin.e.b(p5);
+                return p5;
+            }
+        }
+    }
+}

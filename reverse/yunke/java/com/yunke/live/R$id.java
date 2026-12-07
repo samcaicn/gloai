@@ -1,0 +1,77 @@
+package com.yunke.live;
+public final class R$id {
+    public static int btnAudioFaster = 2131361935;
+    public static int btnAudioSlower = 2131361936;
+    public static int btnClose = 2131361943;
+    public static int btnCloseHelp = 2131361944;
+    public static int btnConfirmHelp = 2131361946;
+    public static int btnHelp = 2131361949;
+    public static int btnPostDanmu = 2131361958;
+    public static int cl_live = 2131362074;
+    public static int cl_living = 2131362076;
+    public static int cl_task_execute = 2131362095;
+    public static int cl_task_title = 2131362096;
+    public static int cvClose = 2131362168;
+    public static int cvExpand = 2131362169;
+    public static int cvHelp = 2131362170;
+    public static int cvHelpPanel = 2131362171;
+    public static int cvRefresh = 2131362172;
+    public static int etInputDanmu = 2131362257;
+    public static int img = 2131362426;
+    public static int ivExpand = 2131362469;
+    public static int iv_execute_log_title = 2131362562;
+    public static int iv_play_state = 2131362597;
+    public static int iv_task_execute_log_logo = 2131362621;
+    public static int layoutContent = 2131362647;
+    public static int layoutContentLive = 2131362648;
+    public static int llButtonContainer = 2131362713;
+    public static int llContrast = 2131362716;
+    public static int llMicVolume = 2131362728;
+    public static int llPostDanmu = 2131362736;
+    public static int llSpeakerDelay = 2131362739;
+    public static int rv_task_execute_log = 2131363039;
+    public static int scrollView = 2131363051;
+    public static int seekBarContrast = 2131363065;
+    public static int seekBarVolume = 2131363074;
+    public static int tvClose = 2131363281;
+    public static int tvCloseLive = 2131363282;
+    public static int tvContrast = 2131363289;
+    public static int tvContrastProgress = 2131363290;
+    public static int tvContrastRestore = 2131363291;
+    public static int tvDanmu = 2131363295;
+    public static int tvFineHint = 2131363321;
+    public static int tvFineStatus = 2131363322;
+    public static int tvGetWss = 2131363326;
+    public static int tvMic = 2131363384;
+    public static int tvMic2 = 2131363385;
+    public static int tvOpenLive = 2131363397;
+    public static int tvPauseDigitalPerson = 2131363402;
+    public static int tvReCreatePlayer = 2131363422;
+    public static int tvRefresh = 2131363424;
+    public static int tvSaveBaselineK = 2131363436;
+    public static int tvScriptTtsControl = 2131363443;
+    public static int tvSpeakerDelay = 2131363451;
+    public static int tvStopLive = 2131363462;
+    public static int tvTestDanmu = 2131363475;
+    public static int tvVoicePause = 2131363511;
+    public static int tvVolume = 2131363513;
+    public static int tv_execute_log = 2131363602;
+    public static int tv_execute_log_title = 2131363603;
+    public static int tv_execute_timer = 2131363605;
+    public static int tv_execute_timer_tips = 2131363606;
+    public static int tv_msg = 2131363663;
+    public static int tv_speed = 2131363751;
+    public static int tv_stop = 2131363759;
+    public static int tv_suspend_byai = 2131363764;
+    public static int tv_suspend_cancel = 2131363765;
+    public static int tv_suspend_closed = 2131363766;
+    public static int tv_task_execute_log = 2131363771;
+    public static int tv_task_msg = 2131363772;
+    public static int tv_task_name = 2131363773;
+    public static int webview = 2131363868;
+
+    private R$id()
+    {
+        return;
+    }
+}
