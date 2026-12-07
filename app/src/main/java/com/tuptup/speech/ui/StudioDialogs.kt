@@ -396,9 +396,9 @@ private fun SheetTitle(title: String, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun ComponentCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+private fun RowScope.ComponentCard(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
     Column(Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).background(Card2)
-        .clickable(onClick).padding(vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        .clickable { onClick() }.padding(vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(icon, contentDescription = label, tint = TextMain, modifier = Modifier.size(28.dp))
         Spacer(Modifier.height(8.dp))
         Text(label, color = TextMain, fontSize = 12.sp)
@@ -408,7 +408,7 @@ private fun ComponentCard(icon: androidx.compose.ui.graphics.vector.ImageVector,
 @Composable
 private fun SettingRow(label: String, selected: Boolean = false, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Card2)
-        .clickable(onClick).padding(horizontal = 14.dp, vertical = 14.dp),
+        .clickable { onClick() }.padding(horizontal = 14.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text(label, color = TextMain, fontSize = 14.sp, modifier = Modifier.weight(1f))
         if (selected) Icon(Icons.Default.CheckCircle, null, tint = Accent, modifier = Modifier.size(18.dp))
@@ -418,7 +418,7 @@ private fun SettingRow(label: String, selected: Boolean = false, onClick: () -> 
 
 @Composable
 private fun RadioRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(onClick).padding(vertical = 8.dp),
+    Row(Modifier.fillMaxWidth().clickable { onClick() }.padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically) {
         RadioButton(selected = selected, onClick = onClick)
         Text(label, color = TextMain, fontSize = 14.sp)
