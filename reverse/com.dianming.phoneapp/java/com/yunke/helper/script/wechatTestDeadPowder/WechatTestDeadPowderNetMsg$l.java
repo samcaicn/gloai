@@ -1,0 +1,21 @@
+package com.yunke.helper.script.wechatTestDeadPowder;
+final class WechatTestDeadPowderNetMsg$l extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+    Object a;
+    synthetic Object b;
+    final synthetic com.yunke.helper.script.wechatTestDeadPowder.WechatTestDeadPowderNetMsg c;
+    int d;
+
+    WechatTestDeadPowderNetMsg$l(com.yunke.helper.script.wechatTestDeadPowder.WechatTestDeadPowderNetMsg p1, kotlin.coroutines.Continuation p2)
+    {
+        this.c = p1;
+        super(p2);
+        return;
+    }
+
+    public final Object invokeSuspend(Object p2)
+    {
+        this.b = p2;
+        this.d = (this.d | -2147483648);
+        return com.yunke.helper.script.wechatTestDeadPowder.WechatTestDeadPowderNetMsg.n(this.c, this);
+    }
+}

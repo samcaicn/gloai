@@ -1,0 +1,24 @@
+package com.yunke.helper.autoTask;
+final class AutoTaskQueueService$h extends kotlin.jvm.internal.Lambda implements kotlin.jvm.functions.Function2 {
+    final synthetic com.yunke.helper.autoTask.AutoTaskQueueService a;
+
+    AutoTaskQueueService$h(com.yunke.helper.autoTask.AutoTaskQueueService p1)
+    {
+        this.a = p1;
+        super(2);
+        return;
+    }
+
+    public final void a(String p2, boolean p3)
+    {
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p2, "userId");
+        com.yunke.helper.autoTask.AutoTaskQueueService.o(this.a, p2, p3);
+        return;
+    }
+
+    public bridge synthetic Object invoke(Object p1, Object p2)
+    {
+        this.a(((String) p1), ((Boolean) p2).booleanValue());
+        return kotlin.Unit.INSTANCE;
+    }
+}

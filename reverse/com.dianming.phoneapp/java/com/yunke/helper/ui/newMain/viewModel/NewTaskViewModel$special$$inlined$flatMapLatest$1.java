@@ -1,0 +1,49 @@
+package com.yunke.helper.ui.newMain.viewModel;
+public final class NewTaskViewModel$special$$inlined$flatMapLatest$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function3 {
+    int a;
+    private synthetic Object b;
+    synthetic Object c;
+    final synthetic com.yunke.helper.ui.newMain.viewModel.NewTaskViewModel d;
+
+    public NewTaskViewModel$special$$inlined$flatMapLatest$1(kotlin.coroutines.Continuation p1, com.yunke.helper.ui.newMain.viewModel.NewTaskViewModel p2)
+    {
+        this.d = p2;
+        super(3, p1);
+        return;
+    }
+
+    public bridge synthetic Object invoke(Object p1, Object p2, Object p3)
+    {
+        return this.invoke(((kotlinx.coroutines.flow.FlowCollector) p1), p2, ((kotlin.coroutines.Continuation) p3));
+    }
+
+    public final Object invoke(kotlinx.coroutines.flow.FlowCollector p3, Object p4, kotlin.coroutines.Continuation p5)
+    {
+        com.yunke.helper.ui.newMain.viewModel.NewTaskViewModel$special$$inlined$flatMapLatest$1 v0_1 = new com.yunke.helper.ui.newMain.viewModel.NewTaskViewModel$special$$inlined$flatMapLatest$1(p5, this.d);
+        v0_1.b = p3;
+        v0_1.c = p4;
+        return v0_1.invokeSuspend(kotlin.Unit.INSTANCE);
+    }
+
+    public final Object invokeSuspend(Object p14)
+    {
+        String v0_0 = kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        kotlinx.coroutines.flow.Flow v1_0 = this.a;
+        if (v1_0 == null) {
+            kotlin.ResultKt.throwOnFailure(p14);
+            kotlin.Unit v14_6 = ((kotlinx.coroutines.flow.FlowCollector) this.b);
+            kotlinx.coroutines.flow.Flow v1_1 = new androidx.paging.Pager(new androidx.paging.PagingConfig(10, 0, 0, 10, 0, 0, 50, 0), 0, new com.yunke.helper.ui.newMain.viewModel.NewTaskViewModel$timelineItems$2$1(((java.time.LocalDate) this.c), this.d), 2, 0).getFlow();
+            this.a = 1;
+            if (kotlinx.coroutines.flow.FlowKt.emitAll(v14_6, v1_1, this) == v0_0) {
+                return v0_0;
+            }
+        } else {
+            if (v1_0 != 1) {
+                throw new IllegalStateException("call to \'resume\' before \'invoke\' with coroutine");
+            } else {
+                kotlin.ResultKt.throwOnFailure(p14);
+            }
+        }
+        return kotlin.Unit.INSTANCE;
+    }
+}

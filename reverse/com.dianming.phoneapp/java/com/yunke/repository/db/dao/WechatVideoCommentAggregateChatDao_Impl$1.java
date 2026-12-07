@@ -1,0 +1,103 @@
+package com.yunke.repository.db.dao;
+ class WechatVideoCommentAggregateChatDao_Impl$1 extends androidx.room.EntityInsertionAdapter {
+    final synthetic com.yunke.repository.db.dao.WechatVideoCommentAggregateChatDao_Impl this$0;
+
+    WechatVideoCommentAggregateChatDao_Impl$1(com.yunke.repository.db.dao.WechatVideoCommentAggregateChatDao_Impl p1, androidx.room.RoomDatabase p2)
+    {
+        this.this$0 = p1;
+        super(p2);
+        return;
+    }
+
+    public void bind(androidx.sqlite.db.SupportSQLiteStatement p5, com.yunke.repository.db.table.WechatVideoCommentAggregateChatModel p6)
+    {
+        p5.bindLong(1, ((long) p6.getChatId()));
+        if (p6.getUserId() != null) {
+            p5.bindString(2, p6.getUserId());
+        } else {
+            p5.bindNull(2);
+        }
+        if (p6.getId() != null) {
+            p5.bindString(3, p6.getId());
+        } else {
+            p5.bindNull(3);
+        }
+        if (p6.getTaskKey() != null) {
+            p5.bindString(4, p6.getTaskKey());
+        } else {
+            p5.bindNull(4);
+        }
+        if (p6.getMsgId() != null) {
+            p5.bindString(5, p6.getMsgId());
+        } else {
+            p5.bindNull(5);
+        }
+        p5.bindLong(6, ((long) p6.getIndex()));
+        p5.bindLong(7, ((long) p6.isSend()));
+        p5.bindLong(8, ((long) p6.getSendStatus()));
+        long v0_34 = com.yunke.repository.db.dao.WechatVideoCommentAggregateChatDao_Impl.b(this.this$0).dateToTimestamp(p6.getUpdateTime());
+        if (v0_34 != 0) {
+            p5.bindLong(9, v0_34.longValue());
+        } else {
+            p5.bindNull(9);
+        }
+        if (p6.getVideoName() != null) {
+            p5.bindString(10, p6.getVideoName());
+        } else {
+            p5.bindNull(10);
+        }
+        if (p6.getThirdUserId() != null) {
+            p5.bindString(11, p6.getThirdUserId());
+        } else {
+            p5.bindNull(11);
+        }
+        if (p6.getThirdUserNickName() != null) {
+            p5.bindString(12, p6.getThirdUserNickName());
+        } else {
+            p5.bindNull(12);
+        }
+        if (p6.getThirdFriendId() != null) {
+            p5.bindString(13, p6.getThirdFriendId());
+        } else {
+            p5.bindNull(13);
+        }
+        if (p6.getThirdFriendNickName() != null) {
+            p5.bindString(14, p6.getThirdFriendNickName());
+        } else {
+            p5.bindNull(14);
+        }
+        if (p6.getComment() != null) {
+            p5.bindString(15, p6.getComment());
+        } else {
+            p5.bindNull(15);
+        }
+        if (p6.getPrivateReply() != null) {
+            p5.bindString(16, p6.getPrivateReply());
+        } else {
+            p5.bindNull(16);
+        }
+        if (p6.getCommentReply() != null) {
+            p5.bindString(17, p6.getCommentReply());
+        } else {
+            p5.bindNull(17);
+        }
+        p5.bindLong(18, ((long) p6.isLike()));
+        p5.bindLong(19, ((long) p6.isFollow()));
+        p5.bindLong(20, ((long) p6.getFailuresNumber()));
+        p5.bindLong(21, ((long) p6.getLikeFrequency()));
+        p5.bindLong(22, ((long) p6.getReplyFrequency()));
+        p5.bindLong(23, ((long) p6.getFollowFrequency()));
+        return;
+    }
+
+    public bridge synthetic void bind(androidx.sqlite.db.SupportSQLiteStatement p1, Object p2)
+    {
+        this.bind(p1, ((com.yunke.repository.db.table.WechatVideoCommentAggregateChatModel) p2));
+        return;
+    }
+
+    public String createQuery()
+    {
+        return "INSERT OR REPLACE INTO `wechat_video_comment_aggregate_chat_table` (`chatId`,`userId`,`id`,`taskKey`,`msgId`,`index`,`isSend`,`sendStatus`,`updateTime`,`videoName`,`thirdUserId`,`thirdUserNickName`,`thirdFriendId`,`thirdFriendNickName`,`comment`,`privateReply`,`commentReply`,`isLike`,`isFollow`,`failuresNumber`,`likeFrequency`,`replyFrequency`,`followFrequency`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+    }
+}

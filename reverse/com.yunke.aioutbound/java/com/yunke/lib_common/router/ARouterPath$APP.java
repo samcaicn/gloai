@@ -1,0 +1,118 @@
+package com.yunke.lib_common.router;
+public final class ARouterPath$APP {
+    public static final String AITaskActivity = "/App/AITaskActivity";
+    public static final String AITaskDetailActivity = "/App/AITaskDetailActivity";
+    public static final String AboutUsActivity = "/App/AboutUsActivity";
+    public static final String AgreementWebActivity = "/App/AgreementWebActivity";
+    public static final String AreaSelectActivity = "/App/AreaSelectActivity";
+    public static final String AudioClipActivity = "/App/AudioClipActivity";
+    public static final String BackchannelActivity = "/App/BackchannelActivity";
+    public static final String BrowserActivity = "/App/BrowserActivity";
+    public static final String CallConsumptionDetailActivity = "/App/CallConsumptionDetailActivity";
+    public static final String CallDetailActivity = "/App/CallDetailActivity";
+    public static final String CallRecordActivity = "/App/CallRecordActivity";
+    public static final String CallRecordListActivity = "/App/CallRecordListActivity";
+    public static final String CallingActivity = "/App/CallingActivity";
+    public static final String ChangeIdentityActivity = "/App/ChangeIdentityActivity";
+    public static final String ChooseIdentityActivity = "/App/ChooseIdentityActivity";
+    public static final String ClueDetailActivity = "/App/ClueDetailActivity";
+    public static final String ClueEntryActivity = "/App/ClueEntryActivity";
+    public static final String ClueFlowActivity = "/App/ClueFlowActivity";
+    public static final String ClueFollowActivity = "/App/ClueFollowActivity";
+    public static final String ClueNoPermissionActivity = "/App/ClueNoPermissionActivity";
+    public static final String CompanyKnowledgeActivity = "/App/CompanyKnowledgeActivity";
+    public static final String ConsumptionDetailsActivity = "/App/ConsumptionDetailsActivity";
+    public static final String CreateCustomerActivity = "/App/CreateCustomerActivity";
+    public static final String CreatePhoneActivity = "/App/CreatePhoneActivity";
+    public static final String CreateTaskActivity = "/App/CreateTaskActivity";
+    public static final String CustomerAssistActivity = "/App/CustomerAssistActivity";
+    public static final String CustomerDetailActivity = "/App/CustomerDetailActivity";
+    public static final String CustomerFollowActivity = "/App/CustomerFollowActivity";
+    public static final String CustomerListActivity = "/App/CustomerListActivity";
+    public static final String CustomerTagActivity = "/App/CustomerTagActivity";
+    public static final String CustomerWechatActivity = "/App/CustomerWechatActivity";
+    public static final String CustomerWechatSearchActivity = "/App/CustomerWechatSearchActivity";
+    public static final String DouBaoRecordSoundActivity = "/App/DouBaoRecordSoundActivity";
+    public static final String DouBaoTimbreActivity = "/App/DouBaoTimbreActivity";
+    public static final String EntRegActivity = "/App/EntRegActivity";
+    public static final String FeedbackActivity = "/App/FeedbackActivity";
+    public static final String FirmwareActivity = "/App/FirmwareActivity";
+    public static final String ForgetPswActivity = "/App/ForgetPswActivity";
+    public static final String GLMActivity = "/App/GLMActivity";
+    public static final String GuideActivity = "/App/GuideActivity";
+    public static final String HelpCenterActivity = "/App/HelpCenterActivity";
+    public static final com.yunke.lib_common.router.ARouterPath$APP INSTANCE = None;
+    public static final String ImportDataFileActivity = "/App/ImportDataFileActivity";
+    public static final String IntentionActivity = "/App/IntentionActivity";
+    public static final String KnowledgeActivity = "/App/KnowledgeActivity";
+    public static final String KnowledgeActivity2 = "/App/KnowledgeActivity2";
+    public static final String LocalScriptActivity = "/App/LocalScriptActivity";
+    public static final String LoginByCodeActivity = "/App/LoginByCodeActivity";
+    public static final String LoginByPSWActivity = "/App/LoginByPSWActivity";
+    public static final String MainActivity = "/App/MainActivity";
+    public static final String ManagePersonalScriptActivity = "/App/ManagePersonalScriptActivity";
+    public static final String ModelSettingActivity = "/App/ModelSettingActivity";
+    public static final String MonthlyMinuteDetailActivity = "/App/MonthlyMinuteDetailActivity";
+    public static final String NewAiScriptActivity = "/App/NewAiScriptActivity";
+    public static final String NewScriptDetailActivity = "/App/NewScriptDetailActivity";
+    public static final String OutboundAssistantActivity = "/App/OutboundAssistantActivity";
+    public static final String OutboundDialMethodActivity = "/App/OutboundDialMethodActivity";
+    public static final String PayActivity = "/App/PayActivity";
+    public static final String PersonalActivity = "/App/PersonalActivity";
+    public static final String PersonalRechargeActivity = "/App/PersonalRechargeActivity";
+    public static final String PersonalRegActivity = "/App/PersonalRegActivity";
+    public static final String PersonnelActivity = "/App/PersonnelActivity";
+    public static final String PreciseClueActivity = "/App/PreciseClueActivity";
+    public static final String PromptChatActivity = "/App/PromptChatActivity";
+    public static final String PromptListActivity = "/App/PromptListActivity";
+    public static final String PromptWizardActivity = "/App/PromptWizardActivity";
+    public static final String PromptWordActivity = "/App/PromptWordActivity";
+    public static final String ProvisioningActivity = "/App/ProvisioningActivity";
+    public static final String ProvisioningDetailActivity = "/App/ProvisioningDetailActivity";
+    public static final String RechargeActivity = "/App/RechargeActivity";
+    public static final String RechargeDetailActivity = "/App/RechargeDetailActivity";
+    public static final String RecordListActivity = "/App/RecordListActivity";
+    public static final String RecordSoundActivity = "/App/RecordSoundActivity";
+    public static final String ReproductionActivity = "/App/ReproductionActivity";
+    public static final String ScriptDetailActivity = "/App/ScriptDetailActivity";
+    public static final String ScriptGroupActivity = "/App/ScriptGroupActivity";
+    public static final String ScriptListActivity = "/App/ScriptListActivity";
+    public static final String SeaActivity = "/App/SeaActivity";
+    public static final String SeaCustomerActivity = "/App/SeaCustomerActivity";
+    public static final String SearchListActivity = "/App/SearchListActivity";
+    public static final String SelectCustomerActivity = "/App/SelectCustomerActivity";
+    public static final String SelectRolesActivity = "/App/SelectRolesActivity";
+    public static final String SelectScriptListActivity = "/App/SelectScriptListActivity";
+    public static final String SettingActivity = "/App/SettingActivity";
+    public static final String SettingQYWechatActivity = "/App/SettingQYWechatActivity";
+    public static final String SettingSmsActivity = "/App/SettingSmsActivity";
+    public static final String SettingWechatActivity = "/App/SettingWechatActivity";
+    public static final String SettingWhatsAppActivity = "/App/SettingWhatsAppActivity";
+    public static final String SetupWizardActivity = "/App/SetupWizardActivity";
+    public static final String SkbClueDetailActivity = "/App/SkbClueDetailActivity";
+    public static final String SkbCompanyDetailActivity = "/App/SkbCompanyDetailActivity";
+    public static final String SkbEntryActivity = "/App/SkbEntryActivity";
+    public static final String StatisticsReportActivity = "/App/StatisticsReportActivity";
+    public static final String TaskCallDetailActivity = "/App/TaskCallDetailActivity";
+    public static final String TaskConfigActivity = "/App/TaskConfigActivity";
+    public static final String TaskEditActivity = "/App/TaskEditActivity";
+    public static final String TimbreActivity = "/App/TimbreActivity";
+    public static final String TrialListeningActivity = "/App/TrialListeningActivity";
+    public static final String UnlimitedMinuteDetailActivity = "/App/UnlimitedMinuteDetailActivity";
+    public static final String WechatBindPhoneActivity = "/App/WechatBindPhoneActivity";
+    public static final String WxQueueActivity = "/App/WxQueueActivity";
+    public static final String XiaomiTimbreActivity = "/App/XiaomiTimbreActivity";
+    public static final String XiaoouTimbreActivity = "/App/XiaoouTimbreActivity";
+    public static final String XiaotianTimbreActivity = "/App/XiaotianTimbreActivity";
+
+    static ARouterPath$APP()
+    {
+        com.yunke.lib_common.router.ARouterPath$APP.INSTANCE = new com.yunke.lib_common.router.ARouterPath$APP();
+        return;
+    }
+
+    private ARouterPath$APP()
+    {
+        return;
+    }
+}

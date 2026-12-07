@@ -1,0 +1,23 @@
+package com.yunke.helper.ui.materialHome.windowReply;
+final class AddWindowNotificationReplyGroupActivity$onClick$3 extends kotlin.jvm.internal.Lambda implements kotlin.jvm.functions.Function0 {
+    final synthetic com.yunke.helper.ui.materialHome.windowReply.AddWindowNotificationReplyGroupActivity a;
+
+    AddWindowNotificationReplyGroupActivity$onClick$3(com.yunke.helper.ui.materialHome.windowReply.AddWindowNotificationReplyGroupActivity p1)
+    {
+        this.a = p1;
+        super(0);
+        return;
+    }
+
+    public bridge synthetic Object invoke()
+    {
+        this.invoke();
+        return kotlin.Unit.INSTANCE;
+    }
+
+    public final void invoke()
+    {
+        kotlinx.coroutines.BuildersKt.launch$default(com.yunke.common.AppScopeKt.getMainScope(), 0, 0, new com.yunke.helper.ui.materialHome.windowReply.AddWindowNotificationReplyGroupActivity$onClick$3$1(this.a, 0), 3, 0);
+        return;
+    }
+}

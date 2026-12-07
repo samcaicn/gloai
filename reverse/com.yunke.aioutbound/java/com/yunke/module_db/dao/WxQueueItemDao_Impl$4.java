@@ -1,0 +1,16 @@
+package com.yunke.module_db.dao;
+ class WxQueueItemDao_Impl$4 extends androidx.room.SharedSQLiteStatement {
+    final synthetic com.yunke.module_db.dao.WxQueueItemDao_Impl this$0;
+
+    public WxQueueItemDao_Impl$4(com.yunke.module_db.dao.WxQueueItemDao_Impl p1, androidx.room.RoomDatabase p2)
+    {
+        this.this$0 = p1;
+        super(p2);
+        return;
+    }
+
+    public String createQuery()
+    {
+        return "DELETE FROM wx_queue_item WHERE status = 2";
+    }
+}

@@ -1,0 +1,27 @@
+package com.yunke.helper.script;
+final class WechatAutomaticFriendVerificationSuspendScript$c extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+    Object a;
+    Object b;
+    Object c;
+    Object d;
+    Object e;
+    Object f;
+    Object g;
+    synthetic Object h;
+    final synthetic com.yunke.helper.script.WechatAutomaticFriendVerificationSuspendScript i;
+    int j;
+
+    WechatAutomaticFriendVerificationSuspendScript$c(com.yunke.helper.script.WechatAutomaticFriendVerificationSuspendScript p1, kotlin.coroutines.Continuation p2)
+    {
+        this.i = p1;
+        super(p2);
+        return;
+    }
+
+    public final Object invokeSuspend(Object p2)
+    {
+        this.h = p2;
+        this.j = (this.j | -2147483648);
+        return com.yunke.helper.script.WechatAutomaticFriendVerificationSuspendScript.c(this.i, 0, 0, 0, this);
+    }
+}

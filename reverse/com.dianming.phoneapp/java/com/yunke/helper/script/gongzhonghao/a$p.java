@@ -1,0 +1,20 @@
+package com.yunke.helper.script.gongzhonghao;
+final class a$p extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+    synthetic Object a;
+    final synthetic com.yunke.helper.script.gongzhonghao.a b;
+    int c;
+
+    a$p(com.yunke.helper.script.gongzhonghao.a p1, kotlin.coroutines.Continuation p2)
+    {
+        this.b = p1;
+        super(p2);
+        return;
+    }
+
+    public final Object invokeSuspend(Object p2)
+    {
+        this.a = p2;
+        this.c = (this.c | -2147483648);
+        return com.yunke.helper.script.gongzhonghao.a.W(this.b, 0, 0, this);
+    }
+}

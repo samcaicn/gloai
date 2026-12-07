@@ -1,0 +1,78 @@
+package com.yunke.helper.util;
+public class WeworkUI {
+    public static final String AUTO_TUO_MING_PACKAGE_NAME = "com.tuoming.tuoming";
+    public static String ID_ADDRESS_SEARCH = "";
+    public static String ID_ADMIN_WEWORK_SEARCH_LIST = "";
+    public static String ID_CHATTING_BACK_BUTTON = "";
+    public static String ID_CHATTING_TITLE = "";
+    public static String ID_CHAT_EDIT = "";
+    public static String ID_CHAT_EDIT_ENTER = "";
+    public static String ID_CUSTOMER_INFO_ADD_TIME = "";
+    public static String ID_CUSTOMER_INFO_LABELS = "";
+    public static String ID_CUSTOMER_INFO_LIST = "";
+    public static String ID_CUSTOMER_INFO_NICKNAME = "";
+    public static String ID_CUSTOMER_INFO_NOTE = "";
+    public static String ID_CUSTOMER_INFO_PHONE = "";
+    public static String ID_CUSTOMER_INFO_PHONE_TEXT = "";
+    public static String ID_CUSTOMER_INFO_SOURCE = "";
+    public static String ID_CUSTOMER_INFO_TEXT = "";
+    public static String ID_FRIEND_SETTING_COMPANY_400 = "";
+    public static String ID_GROUP_ADD_IMAGE = "";
+    public static String ID_GROUP_LIST = "";
+    public static String ID_GROUP_LIST_NAME = "";
+    public static String ID_GROUP_SEND_MORE = "";
+    public static String ID_HOME_LEFT_BUTTON = "";
+    public static String ID_HOME_TOP_SEARCH = "";
+    public static String ID_LABEL_TOP_NAME = "";
+    public static String ID_MAIN_BUTTOM = "";
+    public static String ID_MAIN_FRIEND_NAME = "";
+    public static String ID_MY_COMPANY = "";
+    public static String ID_PHOTO_ALBUM = "";
+    public static String ID_PHOTO_ALBUN_VIDEO = "";
+    public static String ID_PHOTO_CHECKBOX = "";
+    public static String ID_SEARCH_COMPANY_VIEW_GROUP = "";
+    public static String ID_WECHAT_FRIEND_NICKNAME = "";
+    public static String ID_WEWORK_FRIEND_CARD = "";
+    public static String ID_WEWORK_SEARCH_LIST = "";
+    public static String ID_WORKBENCH = "";
+    public static final String UI_ADMIN_CONTACT_BRIEF_INFO = "com.tencent.wework.contact.controller.SubAdminContactDetailBriefInfoProfileActivity";
+    public static final String UI_ADMIN_MY_GROUP_CHOOSE = "com.tencent.wework.customerservice.controller.EnterpriseAllCustomGrpConvFilterActivity";
+    public static final String UI_CIDEO_PLAY = "com.tencent.wework.msg.controller.AlbumPreviewActivity";
+    public static final String UI_CONTACT_BRIEF_INFO = "com.tencent.wework.contact.controller.ContactDetailBriefInfoProfileActivity";
+    public static final String UI_CONTACT_DETAIL = "com.tencent.wework.contact.controller.ContactDetailActivity";
+    public static final String UI_CONTACT_INFO = "com.tencent.wework.contact.controller.WechatContactInfoActivity";
+    public static final String UI_CONTACT_MULTI_IDENTITY = "com.tencent.wework.friends.controller.FriendAddMultiIdentityActivity";
+    public static final String UI_CONVERSATION = "com.tencent.wework.msg.controller.MessageListActivity";
+    public static final String UI_CONVERSATION_SELF = "com.tencent.wework.msg.controller.SelfMessageListActivity";
+    public static final String UI_CONVERSATION_SETTING = "com.tencent.wework.msg.controller.ExternalPersonalConversationSettingActivity";
+    public static final String UI_CUSTOM_DIALOG = "com.tencent.wework.common.views.dialog.CustomDialog";
+    public static final String UI_DEPARTMENT_SEARCH = "com.tencent.wework.contact.controller.DepartmentSearchActivity";
+    public static final String UI_EXTERNAL_CONTACT_DETAIL = "com.tencent.wework.contact.controller.ExternalWechatContactDetailActivity";
+    public static final String UI_EXTERNAL_CONTACT_DETAIL2 = "com.tencent.wework.contact.controller.ExternalWechatContactFromConversationDetailActivity";
+    public static final String UI_EXTERNAL_FRIEND = "com.tencent.wework.msg.controller.ExternalWechatUserMessageListActivity";
+    public static final String UI_EXTERNAL_FRIEND_ROBOT = "com.tencent.wework.msg.controller.ExternalContactMessageListActivity";
+    public static final String UI_EXTERNAL_GROUP = "com.tencent.wework.msg.controller.ExternalGroupMessageListActivity";
+    public static final String UI_EXTERNAL_GROUP_FRIEND_LIST = "com.tencent.wework.msg.controller.ExternalGroupMemberActivity";
+    public static final String UI_FRIEND_ADD = "com.tencent.wework.friends.controller.FriendAddMenu3rdActivity";
+    public static final String UI_FRIEND_ADD_SEARCH = "com.tencent.wework.friends.controller.WechatFriendAddSearchActivity";
+    public static final String UI_FRIEND_VERIFY = "com.tencent.wework.friends.controller.FriendAddVerifyActivity";
+    public static final String UI_GROUP_LIST = "com.tencent.wework.common.list.BaseContentActivity";
+    public static final String UI_GROUP_MANAGEMENT = "com.tencent.wework.customerservice.controller.GroupManagementWelcomeActivity";
+    public static final String UI_GROUP_SCREENING = "com.tencent.wework.customerservice.controller.EnterpriseCustomerGrpConvFilterActivity";
+    public static final String UI_GROUP_SETTING = "com.tencent.wework.msg.controller.GroupSettingActivity";
+    public static final String UI_MAIN = "com.tencent.wework.launch.WwMainActivity";
+    public static final String UI_MASS_GROUP_SETTING = "com.tencent.wework.customerservice.controller.GroupManagementMainActivity";
+    public static final String UI_MY_GROUP_ENTRANCE_SETTING = "com.tencent.wework.msg.controller.ExternalGroupManagerEntranceSettingActivity";
+    public static final String UI_PHOTO_ALBUM = "com.tencent.wework.msg.controller.CustomAlbumActivity";
+    public static final String UI_SELECT_SHARE = "com.tencent.wework.contact.controller.CommonSelectActivity";
+    public static final String UI_SEND_ADD_FRIEND_VERIFY = "com.tencent.wework.friends.controller.WechatContactSendVerifyActivity";
+    public static final String UI_SPLASH = "com.tencent.wework.launch.LaunchSplashActivity";
+    public static final String UI_WECHAT_FRIEND_SETTING = "com.tencent.wework.msg.controller.ExternalWechatUserGroupSettingActivity";
+    public static final String WEWORK_BASE_ID = "com.tencent.wework:id/";
+    public static final String WEWORK_PACKAGE_NAME = "com.tencent.wework";
+
+    public WeworkUI()
+    {
+        return;
+    }
+}

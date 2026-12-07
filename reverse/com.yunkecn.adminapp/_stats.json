@@ -1,0 +1,9 @@
+{
+ "package": "com.yunkecn.adminapp",
+ "java_files": 11,
+ "apk_sha256": "c0165b4456b1af7a1c018b07bf02df0c63150b1af4407f46ed85f981e888a22b",
+ "apk_bytes": 4910843,
+ "packages": {
+  "com/yunkecn/adminapp": 11
+ }
+}

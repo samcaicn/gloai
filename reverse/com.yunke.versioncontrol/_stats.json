@@ -1,0 +1,13 @@
+{
+ "package": "com.yunke.versioncontrol",
+ "java_files": 525,
+ "apk_sha256": "c7ecdb947906cec9d34b25bd189296f85c651e8133da6221e414226915fd06c1",
+ "apk_bytes": 9204835,
+ "packages": {
+  "com/yunke/versioncontrol": 292,
+  "com/yunke/enterprise": 210,
+  "com/yunke/enterprisep": 20,
+  "com/yunke/librarykeystorage": 2,
+  "com/yunke/HeartBeatReceiver": 1
+ }
+}

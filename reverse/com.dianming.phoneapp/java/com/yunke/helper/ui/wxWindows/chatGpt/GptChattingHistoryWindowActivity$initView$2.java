@@ -1,0 +1,16 @@
+package com.yunke.helper.ui.wxWindows.chatGpt;
+public final class GptChattingHistoryWindowActivity$initView$2 implements com.hjq.bar.b {
+    final synthetic com.yunke.helper.ui.wxWindows.chatGpt.GptChattingHistoryWindowActivity a;
+
+    GptChattingHistoryWindowActivity$initView$2(com.yunke.helper.ui.wxWindows.chatGpt.GptChattingHistoryWindowActivity p1)
+    {
+        this.a = p1;
+        return;
+    }
+
+    public void onLeftClick(com.hjq.bar.TitleBar p1)
+    {
+        this.a.finish();
+        return;
+    }
+}

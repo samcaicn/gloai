@@ -1,0 +1,14 @@
+{
+ "package": "com.yunke.qq",
+ "java_files": 43,
+ "apk_sha256": "72d4adc5514395a1c8b2d8fd98abad17dc267b249ba130bd75c57890ca97d640",
+ "apk_bytes": 23896470,
+ "packages": {
+  "com/yunke/enterprisep": 17,
+  "com/yunke/util": 13,
+  "com/yunke/qq": 9,
+  "com/yunke/librarykeystorage": 2,
+  "com/yunke/HeartBeatReceiver$1": 1,
+  "com/yunke/HeartBeatReceiver": 1
+ }
+}

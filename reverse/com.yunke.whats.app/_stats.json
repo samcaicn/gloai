@@ -1,0 +1,14 @@
+{
+ "package": "com.yunke.whats.app",
+ "java_files": 116,
+ "apk_sha256": "48d5b7002d483f180eee264c98c578e2001771e6c008e84db5e8a2df9f542f7d",
+ "apk_bytes": 36578712,
+ "packages": {
+  "com/yunke/util": 42,
+  "com/yunke/entity": 24,
+  "com/yunke/net": 20,
+  "com/yunke/whats": 16,
+  "com/yunke/enterprisep": 12,
+  "com/yunke/librarykeystorage": 2
+ }
+}

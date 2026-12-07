@@ -1,0 +1,11 @@
+{
+ "package": "com.yunke.dialer",
+ "java_files": 7,
+ "apk_sha256": "c683262ba02cac5eccef36a022081a32f7f79c71f90200c382ea30b8ffdc250c",
+ "apk_bytes": 102688373,
+ "packages": {
+  "com/yunke/enterprisep": 4,
+  "com/yunke/librarykeystorage": 2,
+  "com/yunke/HeartBeatReceiver": 1
+ }
+}

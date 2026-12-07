@@ -1,0 +1,80 @@
+package com.yunke.material.frag;
+public final class WindowQuickReplyFragment$bindLiveData$3$1 extends com.zhy.view.flowlayout.b {
+    final synthetic com.yunke.material.frag.WindowQuickReplyFragment d;
+
+    WindowQuickReplyFragment$bindLiveData$3$1(com.yunke.material.frag.WindowQuickReplyFragment p1, java.util.List p2)
+    {
+        this.d = p1;
+        super(p2);
+        return;
+    }
+
+    public bridge synthetic android.view.View d(com.zhy.view.flowlayout.FlowLayout p1, int p2, Object p3)
+    {
+        return this.k(p1, p2, ((com.yunke.common.net.entity.MaterialLabelEntity) p3));
+    }
+
+    public void f(int p6, android.view.View p7)
+    {
+        com.yunke.material.vm.WindowQuickReplyViewModel v7_4 = com.yunke.material.frag.WindowQuickReplyFragment.x(this.d);
+        String v1 = 0;
+        if (v7_4 == null) {
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("mLabelAdapter");
+            v7_4 = 0;
+        }
+        com.yunke.material.vm.WindowQuickReplyViewModel v7_1 = v7_4.getData().iterator();
+        while (v7_1.hasNext()) {
+            int v2_10 = ((com.yunke.common.net.entity.MaterialLabelEntity) v7_1.next());
+            int v3_0 = v2_10.getId();
+            String v4_1 = com.yunke.material.frag.WindowQuickReplyFragment.x(this.d);
+            if (v4_1 == null) {
+                kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("mLabelAdapter");
+                v4_1 = 0;
+            }
+            if (!v3_0.equals(((com.yunke.common.net.entity.MaterialLabelEntity) v4_1.getData().get(p6)).getId())) {
+                v2_10.setSelected(0);
+            } else {
+                v2_10.setSelected((v2_10.isSelected() ^ 1));
+            }
+        }
+        com.yunke.material.vm.WindowQuickReplyViewModel v7_3 = com.yunke.material.frag.WindowQuickReplyFragment.z(this.d);
+        int v2_2 = com.yunke.material.frag.WindowQuickReplyFragment.x(this.d);
+        if (v2_2 == 0) {
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("mLabelAdapter");
+            v2_2 = 0;
+        }
+        String v6_1;
+        if (!((com.yunke.common.net.entity.MaterialLabelEntity) v2_2.getData().get(p6)).isSelected()) {
+            v6_1 = "";
+        } else {
+            int v2_8 = com.yunke.material.frag.WindowQuickReplyFragment.x(this.d);
+            if (v2_8 == 0) {
+                kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("mLabelAdapter");
+                v2_8 = 0;
+            }
+            v6_1 = ((com.yunke.common.net.entity.MaterialLabelEntity) v2_8.getData().get(p6)).getId();
+        }
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v6_1, "if (mLabelAdapter.data[p…data[position].id else \"\"");
+        v7_3.h(v6_1);
+        String v6_5 = com.yunke.material.frag.WindowQuickReplyFragment.y(this.d);
+        if (v6_5 != null) {
+            v1 = v6_5;
+        } else {
+            kotlin.jvm.internal.Intrinsics.throwUninitializedPropertyAccessException("mLabelFlowAdapter");
+        }
+        v1.e();
+        return;
+    }
+
+    public android.view.View k(com.zhy.view.flowlayout.FlowLayout p2, int p3, com.yunke.common.net.entity.MaterialLabelEntity p4)
+    {
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p2, "parent");
+        kotlin.jvm.internal.Intrinsics.checkNotNullParameter(p4, "publishLableEntity");
+        android.view.View v2_1 = android.view.LayoutInflater.from(this.d.requireContext()).inflate(com.yunke.material.R$layout.item_material_lable_flow_card, 0);
+        String v3_3 = ((android.widget.CheckedTextView) v2_1.findViewById(com.yunke.material.R$id.tv_name));
+        v3_3.setText(p4.getContent());
+        v3_3.setChecked(p4.isSelected());
+        kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(v2_1, "rl");
+        return v2_1;
+    }
+}

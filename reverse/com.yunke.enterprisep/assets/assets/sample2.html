@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            width: 200px; /* adjust as needed */
+            margin: 0 auto; /* center-align container */
+        }
+        .button-container button {
+            margin: 5px 0;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+    <title>Android WebView Callback</title>
+</head>
+<body>
+<h1>调用 Android 方法并获取回调</h1>
+<div class="button-container">
+    <button onclick="showToast111()">登陆获取回调</button>
+    <button onclick="bodadianhua()">拨打电话</button>
+    <button onclick="tianjiaweixin()">添加微信</button>
+    <button onclick="fasongweixin()">发送微信</button>
+    <button onclick="fasongduanxin()">发送短信</button>
+    <button onclick="baocun()">新建客户保存数据</button>
+    <button onclick="fanhui()">h5返回所有页面均适用</button>
+    <button onclick="bangdingweixin()">客户详情绑定微信成功返回客户详情并刷新Webview</button>
+    <button onclick="kehubodadianhua()">客户详情拨打电话</button>
+    <button onclick="kehuxiangqingxiegenjin()">客户详情跳转写跟进，保存返回并刷新Webview</button>
+    <button onclick="xianchangjs()">现场录音关联客户返回</button>
+</div>
+
+<script>
+
+        //拨打电话
+          function bodadianhua() {
+             console.log(localStorage.getItem('name'));//zs
+          }
+
+</script>
+</body>
+</html>

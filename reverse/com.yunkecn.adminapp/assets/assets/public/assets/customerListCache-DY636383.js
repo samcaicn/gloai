@@ -1,0 +1,1 @@
+var e=null,t=()=>e,n=t=>{e=t},r=()=>{e=null},i=()=>!!e&&Date.now()-e.savedAt<6e4;export{n as i,i as n,t as r,r as t};

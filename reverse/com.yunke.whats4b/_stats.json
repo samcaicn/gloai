@@ -1,0 +1,16 @@
+{
+ "package": "com.yunke.whats4b",
+ "java_files": 454,
+ "apk_sha256": "e0033fce05148f1c522de897e336d5c3c6dab94487847d3f0a882fb4a0063efc",
+ "apk_bytes": 34562567,
+ "packages": {
+  "com/yunke/whats4b": 258,
+  "com/yunke/taskmanager": 95,
+  "com/yunke/util": 42,
+  "com/yunke/entity": 24,
+  "com/yunke/net": 20,
+  "com/yunke/enterprisep": 12,
+  "com/yunke/librarykeystorage": 2,
+  "com/yunke/HeartBeatReceiver": 1
+ }
+}

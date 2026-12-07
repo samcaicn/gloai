@@ -1,0 +1,27 @@
+package com.yunke.helper.ui.newMain.aiHosting.screen;
+final class HostingEmployeeEditScreenKt$HostingEmployeeEditCreatePreview$2 extends kotlin.jvm.internal.Lambda implements kotlin.jvm.functions.Function0 {
+    public static final com.yunke.helper.ui.newMain.aiHosting.screen.HostingEmployeeEditScreenKt$HostingEmployeeEditCreatePreview$2 a;
+
+    static HostingEmployeeEditScreenKt$HostingEmployeeEditCreatePreview$2()
+    {
+        com.yunke.helper.ui.newMain.aiHosting.screen.HostingEmployeeEditScreenKt$HostingEmployeeEditCreatePreview$2.a = new com.yunke.helper.ui.newMain.aiHosting.screen.HostingEmployeeEditScreenKt$HostingEmployeeEditCreatePreview$2();
+        return;
+    }
+
+    HostingEmployeeEditScreenKt$HostingEmployeeEditCreatePreview$2()
+    {
+        super(0);
+        return;
+    }
+
+    public bridge synthetic Object invoke()
+    {
+        this.invoke();
+        return kotlin.Unit.INSTANCE;
+    }
+
+    public final void invoke()
+    {
+        return;
+    }
+}

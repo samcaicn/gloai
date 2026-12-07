@@ -1,0 +1,13 @@
+{
+ "package": "com.yunke.aiassistance",
+ "java_files": 500,
+ "apk_sha256": "ec63df59c358e7465085a46bf62e629e96ffa51e0be510ff1d1396e01115f136",
+ "apk_bytes": 27555248,
+ "packages": {
+  "com/yunke/auxiliary": 264,
+  "com/yunke/enterprise": 189,
+  "com/yunke/enterprisep": 19,
+  "com/yunke/phonebridge": 17,
+  "com/yunke/aiassistance": 11
+ }
+}

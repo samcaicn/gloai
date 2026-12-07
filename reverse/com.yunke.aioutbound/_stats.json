@@ -1,0 +1,23 @@
+{
+ "package": "com.yunke.aioutbound",
+ "java_files": 2221,
+ "apk_sha256": "f7eddd436108aba216c55f4812d9ff0b02cc8f6db63b23530a0a945eef3c3695",
+ "apk_bytes": 145175324,
+ "packages": {
+  "com/yunke/aioutbound": 1080,
+  "com/yunke/lib_call": 294,
+  "com/yunke/module_api": 249,
+  "com/yunke/module_db": 189,
+  "com/yunke/lib_common": 120,
+  "com/yunke/module_base": 64,
+  "com/yunke/earphonehub": 60,
+  "com/yunke/module_call": 60,
+  "com/yunke/lib_http": 47,
+  "com/yunke/mqtt": 34,
+  "com/yunke/phonebridge": 8,
+  "com/yunke/lib_speech": 8,
+  "com/yunke/lib_yunke": 3,
+  "com/yunke/lib_ble_audio": 3,
+  "com/yunke/aoq": 2
+ }
+}

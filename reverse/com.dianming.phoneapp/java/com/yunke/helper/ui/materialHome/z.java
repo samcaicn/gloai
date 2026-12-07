@@ -1,0 +1,15 @@
+package com.yunke.helper.ui.materialHome;
+public final synthetic class z implements java.util.function.Predicate {
+    public final synthetic kotlin.jvm.functions.Function1 a;
+
+    public synthetic z(kotlin.jvm.functions.Function1 p1)
+    {
+        this.a = p1;
+        return;
+    }
+
+    public final boolean test(Object p2)
+    {
+        return com.yunke.helper.ui.materialHome.MaterialLabelSettingActivity$initLiveData$2.a(this.a, p2);
+    }
+}

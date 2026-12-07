@@ -1,0 +1,10 @@
+{
+ "package": "com.yunke.oppo.voip",
+ "java_files": 135,
+ "apk_sha256": "5755d365481858637c12f59c242e509e83efc415556004ab7eb2666d8fbf3320",
+ "apk_bytes": 7095324,
+ "packages": {
+  "com/yunke/enterprise": 84,
+  "com/yunke/oppo": 51
+ }
+}

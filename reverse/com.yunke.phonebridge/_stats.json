@@ -1,0 +1,10 @@
+{
+ "package": "com.yunke.phonebridge",
+ "java_files": 14,
+ "apk_sha256": "3a80a9c906cd016168d0bb7d260abdac98afd669d6be1031e7e3a2d2a9f31a3d",
+ "apk_bytes": 12581312,
+ "packages": {
+  "com/yunke/phonebridge": 13,
+  "com/yunke/enterprisep": 1
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "package": "com.yunke.enterprisep",
+ "java_files": 497,
+ "apk_sha256": "6dd93193e6dc582c2273542bdebb5162bd27994a381e93cbeff26622c2f598db",
+ "apk_bytes": 78419767,
+ "packages": {
+  "com/yunke/module_auxiliary": 202,
+  "com/yunke/enterprise": 159,
+  "com/yunke/enterprisep": 42,
+  "com/yunke/tingwuasr": 37,
+  "com/yunke/recording": 20,
+  "com/yunke/stream": 12,
+  "com/yunke/phonebridge": 8,
+  "com/yunke/b": 1,
+  "com/yunke/ThirdPartyRecordingService$3": 1,
+  "com/yunke/ThirdPartyRecordingService$2": 1,
+  "com/yunke/c": 1,
+  "com/yunke/ThirdPartyRecordingService": 1,
+  "com/yunke/ThirdPartyRecordingReceiver": 1,
+  "com/yunke/ThirdPartyRecordingProvider": 1,
+  "com/yunke/d": 1,
+  "com/yunke/RecordingSessionStore$SessionParams": 1,
+  "com/yunke/ThirdPartyRecordingService$5": 1,
+  "com/yunke/ThirdPartyRecordingService$4": 1,
+  "com/yunke/RecordingSessionStore": 1,
+  "com/yunke/e": 1,
+  "com/yunke/ThirdPartyRecordingService$LocalBinder": 1,
+  "com/yunke/ThirdPartyRecordingService$1": 1,
+  "com/yunke/a": 1,
+  "com/yunke/HeartBeatReceiver": 1
+ }
+}

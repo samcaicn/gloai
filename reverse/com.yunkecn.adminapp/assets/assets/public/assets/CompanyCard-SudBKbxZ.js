@@ -1,0 +1,1 @@
+import{t as e}from"./index-C4WYVy4Z.js";var t={card:`_card_14kp4_1`,name:`_name_14kp4_11`,code:`_code_14kp4_20`},n=e();function r({name:e,code:r,className:i}){return(0,n.jsxs)(`div`,{className:`${t.card} ${i??``}`,children:[(0,n.jsx)(`span`,{className:t.name,children:e||`未命名客户`}),r?(0,n.jsxs)(`span`,{className:t.code,children:[`(`,r,`)`]}):null]})}export{r as t};

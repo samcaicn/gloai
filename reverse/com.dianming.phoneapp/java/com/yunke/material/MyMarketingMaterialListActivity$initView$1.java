@@ -1,0 +1,22 @@
+package com.yunke.material;
+public final class MyMarketingMaterialListActivity$initView$1 implements com.yunke.view.TitlebarUI$a {
+    final synthetic com.yunke.material.MyMarketingMaterialListActivity a;
+
+    MyMarketingMaterialListActivity$initView$1(com.yunke.material.MyMarketingMaterialListActivity p1)
+    {
+        this.a = p1;
+        return;
+    }
+
+    public void onTitleLeftClick(android.view.View p1)
+    {
+        this.a.finish();
+        return;
+    }
+
+    public void onTitleRightClick(android.view.View p2)
+    {
+        new com.yunke.material.b1(this.a).e();
+        return;
+    }
+}

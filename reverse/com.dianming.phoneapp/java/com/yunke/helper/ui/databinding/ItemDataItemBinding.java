@@ -1,0 +1,52 @@
+package com.yunke.helper.ui.databinding;
+public final class ItemDataItemBinding implements androidx.viewbinding.ViewBinding {
+    private final android.widget.LinearLayout rootView;
+    public final android.widget.TextView tvTitle;
+    public final com.yunke.view.YunkeNumberTextView tvValue;
+
+    private ItemDataItemBinding(android.widget.LinearLayout p1, android.widget.TextView p2, com.yunke.view.YunkeNumberTextView p3)
+    {
+        this.rootView = p1;
+        this.tvTitle = p2;
+        this.tvValue = p3;
+        return;
+    }
+
+    public static com.yunke.helper.ui.databinding.ItemDataItemBinding bind(android.view.View p3)
+    {
+        com.yunke.helper.ui.databinding.ItemDataItemBinding v0_0 = 2131366050;
+        String v1_2 = ((android.widget.TextView) androidx.viewbinding.ViewBindings.findChildViewById(p3, 2131366050));
+        if (v1_2 != null) {
+            v0_0 = 2131366113;
+            com.yunke.view.YunkeNumberTextView v2_1 = ((com.yunke.view.YunkeNumberTextView) androidx.viewbinding.ViewBindings.findChildViewById(p3, 2131366113));
+            if (v2_1 != null) {
+                return new com.yunke.helper.ui.databinding.ItemDataItemBinding(((android.widget.LinearLayout) p3), v1_2, v2_1);
+            }
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(p3.getResources().getResourceName(v0_0)));
+    }
+
+    public static com.yunke.helper.ui.databinding.ItemDataItemBinding inflate(android.view.LayoutInflater p2)
+    {
+        return com.yunke.helper.ui.databinding.ItemDataItemBinding.inflate(p2, 0, 0);
+    }
+
+    public static com.yunke.helper.ui.databinding.ItemDataItemBinding inflate(android.view.LayoutInflater p2, android.view.ViewGroup p3, boolean p4)
+    {
+        com.yunke.helper.ui.databinding.ItemDataItemBinding v2_1 = p2.inflate(2131559582, p3, 0);
+        if (p4) {
+            p3.addView(v2_1);
+        }
+        return com.yunke.helper.ui.databinding.ItemDataItemBinding.bind(v2_1);
+    }
+
+    public bridge synthetic android.view.View getRoot()
+    {
+        return this.getRoot();
+    }
+
+    public android.widget.LinearLayout getRoot()
+    {
+        return this.rootView;
+    }
+}

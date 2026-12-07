@@ -1,0 +1,12 @@
+{
+	"appId": "com.yunkecn.adminapp",
+	"appName": "运营助手",
+	"webDir": "dist",
+	"android": {
+		"adjustMarginsForEdgeToEdge": "disable"
+	},
+	"server": {
+		"url": "https://admin168.yunkecn.com/adminapp/login",
+		"androidScheme": "https"
+	}
+}

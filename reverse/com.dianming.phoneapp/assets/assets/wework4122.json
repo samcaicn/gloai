@@ -1,0 +1,34 @@
+{
+  "ID_LABEL_TOP_NAME": "lyy",// 标签成员上面的标签名11
+  "ID_PHOTO_ALBUM": "of",//相册的GridView11
+  "ID_PHOTO_CHECKBOX": "kb5",//相册勾选框的外围11
+  "ID_PHOTO_ALBUN_VIDEO": "oi",//相册 child下方android.widget.RelativeLayout11
+  "ID_MAIN_BUTTOM": "law",//主页下方导航栏viewGroup11
+  "ID_MAIN_FRIEND_NAME": "gyw",//通讯录界面好友姓名 viewGroup11
+  "ID_GROUP_ADD_IMAGE":"hbk",//群聊界面输入框笑脸右边的+弹出窗11
+  "ID_GROUP_SEND_MORE": "aa4",//发消息弹出窗口之后的 GridView11
+  "ID_WORKBENCH": "ji1",//工作台界面viewgroup下面的android.support.v7.widget.RecylerView11
+  "ID_GROUP_LIST": "ji1",//群发微信群，我的客户群，群列表android.support.v7.widget.RecyclerView11
+  "ID_CHAT_EDIT": "hbw",//群组界面聊天输入框11
+  "ID_CHAT_EDIT_ENTER": "hbs",//群组界面发送按钮11
+  "ID_HOME_TOP_SEARCH": "lzm",//首页右上角 +  的TextView11
+  "ID_CUSTOMER_INFO_NOTE": "l_0",//个人信息备注ID，没有备注就是昵称/我界面 名字也是11
+  "ID_CUSTOMER_INFO_NICKNAME": "l9p",//个人信息昵称,有备注下的昵称11
+  "ID_CUSTOMER_INFO_PHONE": "j23",//个人信息手机号上的Lin
+  "ID_GROUP_LIST_NAME": "mlx",//我的客户群群名字上面的viewGroup
+  "ID_CUSTOMER_INFO_LABELS": "cvu",//个人信息标签的父11
+  "ID_CUSTOMER_INFO_ADD_TIME": "byh",//个人信息添加时间（List 添加时间模块Child）
+  "ID_CUSTOMER_INFO_SOURCE": "c7p",//个人信息来源（List 添加时间模块Child）
+  "ID_CUSTOMER_INFO_TEXT": "by8",//个人信息来源字体
+  "ID_SEARCH_COMPANY_VIEW_GROUP":"gvh",//搜索结果外部联系人，有公司上的viewgroup
+  "ID_MY_COMPANY": "l34",//我 界面公司名称
+  "ID_ADDRESS_SEARCH": "lzx",//通讯录界面 搜索TextView11
+  "ID_CHATTING_TITLE": "ltg",//聊天界面Title总成
+  "ID_HOME_LEFT_BUTTON": "m0b",//首页左上角更多11
+  "ID_CUSTOMER_INFO_LIST": "iqt",//内部员工个人信息界面List
+  "ID_CUSTOMER_INFO_PHONE_TEXT": "by8",//内部员工个人信息界面手机号字体
+  "ID_WECHAT_FRIEND_NICKNAME": "l88",//有备注装下下 微信昵称
+  "ID_CHATTING_BACK_BUTTON": "lyw",//聊天界面返回按钮11
+  "ID_WEWORK_SEARCH_LIST": "k7o",//搜索结果list11
+  "ID_ADMIN_WEWORK_SEARCH_LIST": "ji1"//管理员搜索结果RecyclerView11
+}

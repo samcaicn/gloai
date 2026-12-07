@@ -1,0 +1,26 @@
+package com.yunke.helper.script;
+final class ChatContentScript$m extends kotlin.coroutines.jvm.internal.ContinuationImpl {
+    Object a;
+    Object b;
+    Object c;
+    int d;
+    int e;
+    int f;
+    synthetic Object g;
+    final synthetic com.yunke.helper.script.ChatContentScript h;
+    int i;
+
+    ChatContentScript$m(com.yunke.helper.script.ChatContentScript p1, kotlin.coroutines.Continuation p2)
+    {
+        this.h = p1;
+        super(p2);
+        return;
+    }
+
+    public final Object invokeSuspend(Object p2)
+    {
+        this.g = p2;
+        this.i = (this.i | -2147483648);
+        return this.h.g(0, this);
+    }
+}

@@ -1,0 +1,72 @@
+package com.yunke.auxiliary;
+public final class R$color {
+    public static int app_edit_hint_color = 2131034141;
+    public static int app_text_color = 2131034142;
+    public static int app_text_sub_color = 2131034143;
+    public static int app_theme_bg_gray_color = 2131034144;
+    public static int app_theme_color = 2131034145;
+    public static int app_theme_color_tran = 2131034146;
+    public static int app_theme_gray_color = 2131034147;
+    public static int app_title_color = 2131034148;
+    public static int app_title_color_64 = 2131034149;
+    public static int black = 2131034154;
+    public static int black_tran = 2131034155;
+    public static int blue = 2131034156;
+    public static int card_outline = 2131034167;
+    public static int card_outline_end = 2131034168;
+    public static int card_outline_start = 2131034169;
+    public static int col_1D7BFF = 2131034175;
+    public static int col_6644db = 2131034176;
+    public static int col_818898 = 2131034177;
+    public static int col_996644db = 2131034178;
+    public static int col_caced4 = 2131034179;
+    public static int col_f2f3f5 = 2131034180;
+    public static int colorAccent = 2131034181;
+    public static int colorCardBg = 2131034182;
+    public static int colorHomeTab = 2131034183;
+    public static int colorLine = 2131034184;
+    public static int colorPrimary = 2131034185;
+    public static int colorPrimaryDark = 2131034186;
+    public static int colorSubText = 2131034187;
+    public static int colorSubTitle = 2131034188;
+    public static int colorText = 2131034189;
+    public static int colorTitle = 2131034190;
+    public static int color_006AFF = 2131034191;
+    public static int color_1677FE = 2131034192;
+    public static int color_1C2A4E = 2131034193;
+    public static int color_1a1a1a = 2131034194;
+    public static int color_6C7B92 = 2131034195;
+    public static int color_748194 = 2131034196;
+    public static int color_777777 = 2131034197;
+    public static int color_8694A7 = 2131034198;
+    public static int color_95A3B8 = 2131034199;
+    public static int color_98AAC4 = 2131034200;
+    public static int color_9EAABA = 2131034201;
+    public static int color_ADBACC = 2131034202;
+    public static int color_EFF2F6 = 2131034203;
+    public static int color_F6F7FA = 2131034204;
+    public static int color_F8F8F9 = 2131034205;
+    public static int color_FF3042 = 2131034206;
+    public static int color_call_text = 2131034207;
+    public static int color_call_text_c8 = 2131034208;
+    public static int color_ceiling_bg = 2131034209;
+    public static int color_ceiling_text = 2131034210;
+    public static int color_dialog = 2131034211;
+    public static int color_invisible = 2131034212;
+    public static int color_must = 2131034213;
+    public static int color_violation = 2131034214;
+    public static int color_violation_20 = 2131034215;
+    public static int gray = 2131034262;
+    public static int refresh_text_color = 2131034372;
+    public static int text_gray = 2131034389;
+    public static int transparent = 2131034392;
+    public static int white = 2131034395;
+    public static int white_78 = 2131034396;
+    public static int white_n = 2131034397;
+    public static int xuanze_select_color = 2131034398;
+
+    private R$color()
+    {
+        return;
+    }
+}

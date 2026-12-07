@@ -1,0 +1,9 @@
+{
+ "package": "com.yunke.shenlanvoice",
+ "java_files": 189,
+ "apk_sha256": "f37eed09ce3c6691ac64acf8516b5158532686158207ec586613962d39a7a5db",
+ "apk_bytes": 8051322,
+ "packages": {
+  "com/yunke/shenlanvoice": 189
+ }
+}

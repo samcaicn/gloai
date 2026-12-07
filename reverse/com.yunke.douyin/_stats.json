@@ -1,0 +1,16 @@
+{
+ "package": "com.yunke.douyin",
+ "java_files": 306,
+ "apk_sha256": "33df20a5b91300a13b607044f90113d5a1c9f2fb255d0d28ed276a73e645eed6",
+ "apk_bytes": 25345595,
+ "packages": {
+  "com/yunke/enterprise": 253,
+  "com/yunke/util": 16,
+  "com/yunke/entity": 12,
+  "com/yunke/douyin": 9,
+  "com/yunke/net": 8,
+  "com/yunke/enterprisep": 5,
+  "com/yunke/librarykeystorage": 2,
+  "com/yunke/HeartBeatReceiver": 1
+ }
+}

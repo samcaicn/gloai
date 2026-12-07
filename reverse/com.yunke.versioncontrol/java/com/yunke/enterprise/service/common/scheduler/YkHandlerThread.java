@@ -1,0 +1,342 @@
+package com.yunke.enterprise.service.common.scheduler;
+public class YkHandlerThread {
+    private static final long MESSAGE_THREAD_QUIT_DELAY = 0;
+    private static final String TAG = "CustomHandlerThread";
+    private static final java.util.concurrent.atomic.AtomicInteger poolNumber;
+    final android.os.Handler$Callback callback;
+    private boolean closed;
+    private boolean isDispatching;
+    private final Object lock;
+    volatile android.os.Handler mHandler;
+    private final java.util.LinkedList messageQueue;
+    private final Runnable quitTask;
+    private final String threadName;
+    private final long threadQuitDelay;
+
+    static YkHandlerThread()
+    {
+        com.yunke.enterprise.service.common.scheduler.YkHandlerThread.poolNumber = new java.util.concurrent.atomic.AtomicInteger(1);
+        com.yunke.enterprise.service.common.scheduler.YkHandlerThread.MESSAGE_THREAD_QUIT_DELAY = java.util.concurrent.TimeUnit.MINUTES.toMillis(1);
+        return;
+    }
+
+    public YkHandlerThread(android.os.Handler$Callback p3, String p4)
+    {
+        long v0_2 = new StringBuilder("aht-");
+        v0_2.append(com.yunke.enterprise.service.common.scheduler.YkHandlerThread.poolNumber.getAndIncrement());
+        v0_2.append("-");
+        v0_2.append(p4);
+        this(p3, v0_2.toString(), com.yunke.enterprise.service.common.scheduler.YkHandlerThread.MESSAGE_THREAD_QUIT_DELAY);
+        return;
+    }
+
+    public YkHandlerThread(android.os.Handler$Callback p2, String p3, long p4)
+    {
+        this.messageQueue = new java.util.LinkedList();
+        this.lock = new Object();
+        this.quitTask = new com.yunke.enterprise.service.common.scheduler.YkHandlerThread$1(this);
+        this.callback = p2;
+        this.threadName = p3;
+        this.threadQuitDelay = p4;
+        return;
+    }
+
+    public YkHandlerThread(String p2)
+    {
+        this(0, p2);
+        return;
+    }
+
+    public static bridge synthetic boolean a(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0)
+    {
+        return p0.closed;
+    }
+
+    public static bridge synthetic Object b(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0)
+    {
+        return p0.lock;
+    }
+
+    public static bridge synthetic java.util.LinkedList c(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0)
+    {
+        return p0.messageQueue;
+    }
+
+    private void checkLooper()
+    {
+        if (!Thread.holdsLock(this.lock)) {
+            throw new IllegalStateException("lock not possessed");
+        } else {
+            if ((!this.isDispatching) && (this.messageQueue.isEmpty())) {
+                this.mHandler.removeCallbacks(this.quitTask);
+                this.mHandler.postDelayed(this.quitTask, this.threadQuitDelay);
+            }
+            return;
+        }
+    }
+
+    public static bridge synthetic Runnable d(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0)
+    {
+        return p0.quitTask;
+    }
+
+    public static bridge synthetic void e(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0, boolean p1)
+    {
+        p0.isDispatching = p1;
+        return;
+    }
+
+    public static bridge synthetic void f(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0)
+    {
+        p0.checkLooper();
+        return;
+    }
+
+    public static bridge synthetic void g(com.yunke.enterprise.service.common.scheduler.YkHandlerThread p0, android.os.Message p1)
+    {
+        p0.onDispatchMessage(p1);
+        return;
+    }
+
+    private void initHandlerLocked()
+    {
+        if (!Thread.holdsLock(this.lock)) {
+            throw new IllegalStateException("lock not possessed");
+        } else {
+            if (this.mHandler == null) {
+                android.os.Looper v0_2 = new android.os.HandlerThread(this.threadName);
+                v0_2.start();
+                this.mHandler = new com.yunke.enterprise.service.common.scheduler.YkHandlerThread$2(this, v0_2.getLooper(), this.callback);
+            }
+            return;
+        }
+    }
+
+    private void onAddMessage(android.os.Message p2)
+    {
+        if (!Thread.holdsLock(this.lock)) {
+            throw new IllegalStateException("lock not possessed");
+        } else {
+            this.messageQueue.add(p2);
+            this.mHandler.removeCallbacks(this.quitTask);
+            return;
+        }
+    }
+
+    private void onDispatchMessage(android.os.Message p3)
+    {
+        if (!Thread.holdsLock(this.lock)) {
+            throw new IllegalStateException("lock not possessed");
+        } else {
+            String v0_1 = this.messageQueue.iterator();
+            while (v0_1.hasNext()) {
+                if (((android.os.Message) v0_1.next()) == p3) {
+                    v0_1.remove();
+                    break;
+                }
+            }
+            return;
+        }
+    }
+
+    private void onRemoveMessage(int p4, Object p5, Runnable p6)
+    {
+        if (!Thread.holdsLock(this.lock)) {
+            throw new IllegalStateException("lock not possessed");
+        } else {
+            java.util.Iterator v0_1 = this.messageQueue.iterator();
+            while (v0_1.hasNext()) {
+                Object v1_2 = ((android.os.Message) v0_1.next());
+                if (p6 == null) {
+                    if ((v1_2.what == p4) && ((p5 == null) || (v1_2.obj == p5))) {
+                        v0_1.remove();
+                    }
+                } else {
+                    if ((v1_2.getCallback() == p6) && ((p5 == null) || (v1_2.obj == p5))) {
+                        v0_1.remove();
+                    }
+                }
+            }
+            this.checkLooper();
+            return;
+        }
+    }
+
+    private void onRemoveMessage(Object p3)
+    {
+        if (!Thread.holdsLock(this.lock)) {
+            throw new IllegalStateException("lock not possessed");
+        } else {
+            String v0_1 = this.messageQueue.iterator();
+            while (v0_1.hasNext()) {
+                Object v1_1 = v0_1.next();
+                if ((p3 == null) || (((android.os.Message) v1_1).obj == p3)) {
+                    v0_1.remove();
+                }
+            }
+            this.checkLooper();
+            return;
+        }
+    }
+
+    public boolean hasCallbacks(Runnable p5)
+    {
+        if (this.mHandler != null) {
+            java.util.Iterator v1_2 = this.messageQueue.iterator();
+            while (v1_2.hasNext()) {
+                if (((android.os.Message) v1_2.next()).getCallback() == p5) {
+                    return 1;
+                }
+            }
+            return 0;
+        } else {
+            return 0;
+        }
+    }
+
+    public final boolean hasMessages(int p3)
+    {
+        if ((this.mHandler == null) || (!this.mHandler.hasMessages(p3))) {
+            int v3_3 = 0;
+        } else {
+            v3_3 = 1;
+        }
+        return v3_3;
+    }
+
+    public final void post(Runnable p2)
+    {
+        this.sendMessage(android.os.Message.obtain(0, p2));
+        return;
+    }
+
+    public final void postDelayed(Runnable p2, long p3)
+    {
+        this.sendMessageDelayed(android.os.Message.obtain(0, p2), p3);
+        return;
+    }
+
+    public void quit()
+    {
+        this.closed = 1;
+        this.lock.notifyAll();
+        if (this.mHandler != null) {
+            this.messageQueue.clear();
+            this.mHandler.getLooper().quit();
+            this.mHandler = 0;
+        }
+        return;
+    }
+
+    public final void removeCallbacks(Runnable p4)
+    {
+        if ((this.mHandler != null) && (p4 != null)) {
+            this.onRemoveMessage(0, 0, p4);
+            this.mHandler.removeCallbacks(p4);
+        }
+        return;
+    }
+
+    public final void removeCallbacks(Runnable p3, Object p4)
+    {
+        if ((this.mHandler != null) && (p3 != null)) {
+            this.onRemoveMessage(0, p4, p3);
+            this.mHandler.removeCallbacks(p3, p4);
+        }
+        return;
+    }
+
+    public final void removeCallbacksAndMessages(Object p1)
+    {
+        this.removeMessageAndCallback(p1);
+        return;
+    }
+
+    public final void removeMessage(int p3, Object p4)
+    {
+        if (this.mHandler != null) {
+            this.onRemoveMessage(p3, p4, 0);
+            this.mHandler.removeMessages(p3, p4);
+        }
+        return;
+    }
+
+    public final void removeMessageAndCallback(Object p3)
+    {
+        if (this.mHandler != null) {
+            this.onRemoveMessage(p3);
+            this.mHandler.removeCallbacksAndMessages(p3);
+        }
+        return;
+    }
+
+    public final void removeMessages(int p3)
+    {
+        if (this.mHandler != null) {
+            this.onRemoveMessage(p3, 0, 0);
+            this.mHandler.removeMessages(p3);
+        }
+        return;
+    }
+
+    public final boolean runWithScissors(Runnable p4, long p5)
+    {
+        if (!p4) {
+            throw new IllegalArgumentException("runnable must not be null");
+        } else {
+            if (p5 < 0) {
+                throw new IllegalArgumentException("timeout must be non-negative");
+            } else {
+                if ((this.mHandler == null) || (android.os.Looper.myLooper() != this.mHandler.getLooper())) {
+                    Throwable v1_2 = 0;
+                } else {
+                    v1_2 = p4;
+                }
+                if (v1_2 == null) {
+                    return new com.yunke.enterprise.service.common.scheduler.YkHandlerThread$BlockingRunnable(this, p4).postAndWait(this, p5);
+                } else {
+                    v1_2.run();
+                    return 1;
+                }
+            }
+        }
+    }
+
+    public final boolean sendEmptyMessage(int p3)
+    {
+        return this.sendEmptyMessageDelayed(p3, 0);
+    }
+
+    public final boolean sendEmptyMessageDelayed(int p2, long p3)
+    {
+        return this.sendMessageDelayed(android.os.Message.obtain(0, p2), p3);
+    }
+
+    public final boolean sendMessage(android.os.Message p3)
+    {
+        return this.sendMessageDelayed(p3, 0);
+    }
+
+    public final boolean sendMessageAtTime(android.os.Message p4, long p5)
+    {
+        if (!this.closed) {
+            boolean v5_1 = (p5 - android.os.SystemClock.uptimeMillis());
+            this.initHandlerLocked();
+            if (this.mHandler.sendMessageDelayed(p4, v5_1)) {
+                this.onAddMessage(p4);
+            }
+            return 1;
+        } else {
+            p4.recycle();
+            return 0;
+        }
+    }
+
+    public final boolean sendMessageDelayed(android.os.Message p4, long p5)
+    {
+        if (p5 < 0) {
+            p5 = 0;
+        }
+        return this.sendMessageAtTime(p4, (android.os.SystemClock.uptimeMillis() + p5));
+    }
+}

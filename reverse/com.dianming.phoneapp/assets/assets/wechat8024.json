@@ -1,0 +1,296 @@
+{
+  "WECHAT_MAIN_VIEWPAGER_ID":"hqu",
+  "ids": {
+    "ID_SELECT_PIC_LIST_VIEW":"ahh",//11
+    "ID_OK_BUTTON":"en",// 设置备注标签确定按钮/群组——删除聊天成员的删除按钮/标签好友选择完下一步按钮/界面右上角完成按钮/添加好友验证 发送按钮
+    "ID_POP_WINDOW_OK_BUTTON": "guw",//弹窗确定按钮。 发送收藏内容弹框的确定按钮/群组删除好友弹出框确认按钮
+    "ID_POP_WINDOW_CANCEL_BUTTON": "mm_alert_cancel_btn",//弹窗取消按钮。 群公告发布确认未出现时的取消兜底
+    "ID_TRANSFER_ROOM_OWNER_MEMBER_NAME": "mjq",//转让群主选择新群主页(TransferRoomOwnerUI)搜索结果行主名节点(主行恒为备注名)
+    "ID_SELECT_DEL_MEMBER_ROW_NAME": "mjq",//移出成员页(SelectDelMemberUI)搜索结果行名节点,踢人单结果兜底(8.0.80 dump 实证与上行同布局同值)
+    "ID_CHATTING_MORE": "eo",//聊天界面右上角更多/收藏搜索/朋友圈照相按钮
+    "ID_CLICK_ADD_FRIEND": "knx",//+弹出框添加朋友字体11
+    "ID_CLICK_SEARCH_BOX": "dl",//viewGroupd11
+    "ID_INPUT_EDIT_TEXT": "cd7",//搜索框textview//11
+    "ID_NEW_ADD_FRIEND": "eat",//通讯录添加好友，添加按钮11
+    "ID_CONVERSATION_DETAIL_PP_LIST": "bpc",//群成员list下面//11
+    "ID_CONVERSATION_DETAIL_CONTACT_LIST_ITEM_NAME": "iw8",//群成员名称11
+    "ID_CONTACT_INFO_NAME": "bq1",//个人详情名字//11
+    "ID_PP_DETAIL_ADD2CONTACTS": "khj",//添加到通讯录//11
+    "ID_ADD_FIREND_VERIFY_MESSAGE": "j0w",//输入字体//11
+    "ID_NEW_FRIEND_SEARCH_WINDOW": "j56",//11
+    //搜索添加好友 查找XXX的字体
+    "ID_CONTACT_SEND_INFO": "bq5",//11
+    //好友详情 发送消息按钮1
+    "ID_MAIN_ADDRESSBOOK": "f1f",//11
+    //主界下方菜单list的第二个属性通讯录LinearLayout
+    "ID_ALL_LABLE": "fgz",//11
+    //标签功能的ListView1
+    "ID_SON_LABLE": "fgx",//11
+    //标签字体textView
+    "ID_MY_MAIN_IWE_PAGER":"hqu",//主页面-我的模块ViewPager//11
+    "ID_START_MASS_TEXTING":"iwg",//功能设置-开始群发界面 LinearLayout//11
+    "ID_NEW_MASS_SEND":"gpi",//第一次新建群发//11
+    "ID_NEW_MASS_SEND_TWO": "gpg",//第二次新建群发//11
+    "ID_RECIPIENT_TEXT_BOX": "h7o",//选择收件人搜索框//11
+    "ID_CHOOSE_LABLE": "bp_",//选择收件人标签的ViewGroup//11
+    "ID_LABLE_FRIEND": "j9m",//标签好友的ListView//11
+    "ID_FRIEND_CHOOSE_BOX": "j9g",//标签好友选择框//11
+    "ID_INPUT_TEXT_SEND_KEYS": "b8k",//群发输入数据 发送按钮//11
+    "ID_CHOOSE_ONE_GROUP": "bsk",//发起群聊界面，选择一个群的extView//11
+    "ID_GROUP_OVER_RETURN":"g0",//群发消息——返回按钮//11
+    "ID_ADDRESS_BOOK_LIST_VIEW":"js",//通讯录模块的listview//11
+    "ID_GROUP_NAME_FROM_BUSINESS_CARD": "gy9",//群名片界面的群名称//11
+    "ID_GROUP_BUSINESS_CARD_SAVE": "hfe",//群名片界面的保存按钮//11
+    "ID_FROM_BOOK_FRIENG": "hg4",//通讯录好友的名称//11
+    "ID_DELETE_CHAT_MEMBER": "gri",//群组——删除聊天成员的list view//11
+    "ID_CHOOSE_GROUP_FROM_SEND_GROUP": "er4",//发起群聊——选择一个群聊——listview//11
+    "ID_DOWN_MORE_FROM_FRIEND": "b3q",//好友聊天界面下方的更多按钮//11
+    "ID_COLLECT_CONTENT_LIST_VIEW": "cxu",//发送收藏内容的ListView//11
+    "ID_DOWN_MORE_LINEAR_LAYOUT": "h_g",//好友聊天界面下方的更多展开之后的LinearLayout//11
+    "ID_CARD_SEARCH_FRIEND_BACK_PUS": "g0",//搜索名片后，选择联系人界面的返回按钮//11
+    "ID_SEARCH_OVER_TEXT_FROM_CARD": "kpm",//搜索出来之后第一个的字体ID//11
+    "ID_FRIEND_CHAT_LINEAR_LAYOUT": "bzq",//群发助手再发一条界面的VIEWGROUP11
+    "ID_SEND_KEYS_NEWS": "b4b",//好友，聊天内容的ID//11
+    "ID_SEARCH_FRIEND_LIST_VIEW": "j6x",//主页面搜索框搜索结果的list view//11
+    "ID_SEARCH_FRIEND_BACK_PUSH": "apy",//主页面搜索框搜索结果的返回按钮//11
+    "ID_WECHAT_ID": "bq9", //详细资料界面好友微信号//11
+    "ID_GROUP_SEE_ALL_MEMBER_GRIDVIEW": "b15",//查看群组全部成员页面grideview//11
+    "ID_NOT_ADDED_POP": "guo",//拉群不是好友弹窗字体//11
+    "ID_RESEND_PUSH": "b8v", //重发/11
+    "ID_CONTACT_NEW_FIRENDS_LISTVIEW": "eb_" ,//通讯录新的朋友listview/11
+    "ID_ADD_FIREND_VERIFY_REMARK": "j0z",//添加好友验证 备注//11
+    "ID_MESSAGE_LIST_ITEM_AVATER": "b3s",//好友，聊天内容头像//11
+    "ID_CHOOSE_GROUP_ITEM_GROUP_NAME": "er3",//选择群组 item群组名称//11
+    "ID_FIREND_DETAIL_LABEL_TEXT": "bny",//好友详情 标签内容//11
+    "ID_SELECT_FILE_FILE_NAME_TEXT": "fc2",//选择微信文件页面 文件的名称//11
+    "ID_SEE_ALL_GROUP_MEMBER_ITEM_NAME": "j8j",//查看全部群组成员界面 每个人的名称//11
+    "ID_NEW_FRIENDS": "eb7",//新的朋友//11
+    "ID_PRESS_SPEAK": "lbh",//按住说话//11
+    "ID_SWITCH_KEYBOARD": "b7l",//切换到键盘//11
+    "ID_SELECT_FILE_ITEM_CHECKBOX": "fbu" ,//选择微信文件页面 文件的选择框的checkbox//11
+    "ID_AUTOMATIC_PRAISE_LIST_VIEW": "jv8",//朋友圈界面listview//11
+    "ID_AUTOMATIC_PRAISE_FRAME_LAYOUT": "jtr",//朋友圈动态的 istview child//11
+    "ID_AUTOMATIC_PRAISE_FRAME_LAYOUT_8030": "nq_",//803朋友圈动态的 istview child//11
+    "ID_COMMENTS_PUSH": "nh",//朋友圈动态评论控件//11
+    "ID_COMMENTS_POPUP": "m2",//点击评论之后的弹出窗//11
+    "ID_PRAISE_PUSH": "n3",//朋友圈动态赞按钮//11
+    "ID_COMMENTS_POPUP_CLICK": "mg",//弹出窗口的评论//11
+    "ID_COMMENTS_INPUT_BOX": "m3",//评论的输入框//11
+    "ID_COMMENTS_INPUT_TEXT_SEND_PUSH": "m7",//输入框的发送按钮//11
+    "ID_PUBLIC_ACCOUNTS_NAME": "brg",//公众号列表的FrameLayout//11
+    "ID_PUBLIC_ACCOUNTS_NO_ATTENTION": "aa6",//点击不再关注//11
+    "ID_WECHAT_MAIN_LIST_VIEW": "gkp",//微信主界面的LISTVIEW//11
+    "ID_WECHAT_MAIN_LIST_VIEW_8080": "j99",//微信主界面的LISTVIEW//11
+    "ID_CLEA_NUNREAD_MESSAGE_READ": "kmv" ,//未读消息小红点//11
+    "ID_CLEA_NUNREAD_MESSAGE_READ_": "a2f",//未读消息小红点 不带数字//11
+    "ID_SHARE_FRIEND_DIALOG_EDITTEXT":"blm",//分享图片给好友 选择好友弹出框输入框//11
+    "ID_PUBLISH_EDITTEXT":"jsy",//发布朋友圈输入框//11
+    "ID_ALBUM_GIRD_VIEW":"gqb",//相册gridView//11
+    "ID_ALBUM_GIRD_VIEW_ITEM_CHECK_BOX":"gpy" ,//相册gridView item  的checkbox下面的view(兄弟节点)//11
+    "ID_REMARK_TEXT":"bof",//备注//11
+    "ID_REMARK_EDIT":"bo5",//备注编辑框//11
+    "ID_CONTACT_INFO_GENDER":"bq6" ,//联系人详情 性别//11
+    "ID_CONTACT_INFO_NICK_NAME":"bq0" ,//联系人详情 昵称/11
+    "ID_SET_REMARK_LABLE_LABLE_TEXTVIEW":"bo0" ,//设置备注标签  标签栏（当前没有标签）//11
+    "ID_SET_REMARK_LABLE_LABLE_VIEWGROUP":"bnz",//设置备注标签  标签栏//(暂未使用)11
+    "ID_NEW_FRIENDS_ACCEPT_APPLY":"eb6", //新的朋友 接受好友请求按钮//11
+    "ID_CONVERSATION_TITLE":"hg4" ,//微信主界面 会话名称名字//11
+    "ID_CONVERSATION_MSG":"ht5" ,//微信主界面 会话消息//11
+    "ID_CONTACT_INFO_SNS":"o8", //好友详情 朋友圈Text/11
+    "ID_USER_SNS_SPECIAL_LINE_BLACK":"g39", //好友朋友圈 拉黑不让看朋友圈的线//11
+    "ID_USER_SNS_ITEM_TEXT_OR_LINK":"kpq", //好友朋友圈 链接字体//11
+    "ID_USER_SNS_ITEM_PIC_OR_VIDEO":"f5t", //好友朋友圈 单张图片的图片View11
+    "ID_USER_SNS_ITEM_PIC_OR_VIDEO_DETAIL_BOTTOM_MENU":"k0v",//图片视频详情 底部功能控件//11
+    "ID_CONVERSATION_TOP_ACCEPT_FREND_AVATER": "j8",//微信主界面会话中 接受好友邀请 左边的头像//11
+    "ID_WECHAT_WID":"c2h",//名片搜索结果的微信号11
+    "ID_FRIEND_DYNAMIC_LINEARLAYOUT":"fpg",//好友朋友圈动态的LinearLayout chlid de chlid//11
+    "ID_FRIEND_CIRCLE_VIDEO":"jvq",//好友视频动态//11
+    "ID_FRIEND_CIRCLE_DAY_TEXT":"jsu",//好友动态天//11
+    "ID_FRIEND_CIRCLE_MONTH_TEXT":"juc",//好友动态月份11
+    "ID_FRIEND_CIRCLE_TEXT":"jsv",//好友朋友圈详情的字体//11
+    "ID_FRIEND_CIRCLE_DETAILS_RECYCLERVIEW":"ahh",//好友动态点击更多出现的RecyclerView//11
+    "ID_FRIEND_CIRCLE_HEART":"brx",//好友动态图片详情下面的心和评论//11
+    "ID_FRIEND_CIRCLE_DETAILS_PHOTO_FRAMELAYOUT":"hvu",//好友动态详情多张照片的FrameLayout//11
+    "ID_FRIEND_CIRCLE_LONG_CLICK_COMPLETE":"cco",//长按图片后的完成按钮11
+    "ID_FRIEND_CIRCLE_SAVE_PHOTO_LIST_VIEW":"ahh",//点完成之后弹出框的listview//11
+    "ID_USER_SNS_TEXT":"c2h",//朋友圈界面动态字体//11
+    "ID_USER_SNS_VIDEO_VIEW":"b47",//朋友圈video的View//11
+    "ID_USER_SNS_VIDEO_VIEW_LITTLE":"nwr",//朋友圈video的View（小的）//不知道是干啥的  8018用的级下方视频DESC//11，8030改版了使用当前ID吧
+    "ID_USER_SNS_VIDEO_LONG_CLICK_RELATIVELAYOUT":"l7y",//朋友圈视频里面的RelativeLayout //11
+    "ID_MY_WECHAT_ID":"l29",//我的界面 我的微信号//11
+    "ID_WECHAT_AREA":"bpz",//详细资料界面好友地区//11
+    "ID_WECHAT_PHONE":"hux",//详细资料界面好友手机号的LinearLayout/11
+    "ID_ADD_NEW_FRIEND_MOBILE_CONTACT_ACCEPT_BTN":"efh",//添加新的朋友 添加通讯录好友 接受按钮// 添加按钮11
+    "ID_ADD_NEW_FRIEND_MOBILE_WECHAT_NICK_NAME":"efi",//添加新的朋友 添加通讯录好友 微信: 昵称//11
+    "ID_ADD_NEW_FRIEND_MOBILE_WECHAT_LIST_VIEW":"gvz",//添加新的朋友 添加通讯录好友 listview//11
+    "ID_FIREND_DETAIL_DESPRATION":"bnm",//好友详情描述//11
+    "ID_SAVE_PHOTO_TAILOR":"ccs",//朋友圈保存图片裁剪按钮11
+    "ID_TAILOR_TRUE":"bwm",//裁剪完之后的确定按钮11
+    "ID_FILE_EXPLORER_SELECT_DIR_ITEM":"fbd",//弹窗item 字体text11
+    "ID_NO_PROMPT":"d0f",// 不在提示 //暂未使用11
+    "ID_NEAR_FRIENDS_LIST":"h_z",//附近的人list11
+    "ID_ID_NEAR_FRIENDS_NAMES":"ha0",//附近人界面列表每个人的名字11
+    "ID_MINI_MORE":"d9",//小程序更多按钮 //暂未使用11
+    "ID_LABELS_COUNT":"fgw",//标签名字后面的数字11
+    "ID_STEP_LIST":"cmi",//运动界面list11
+    "ID_STEP_RELATIVE_LAYOUT":"br0",//运动界面RELATIVE_LAYOU11
+    "ID_STEP_NUMBER":"clm",//微信步数11
+    "ID_STEP_NAME":"cmp",//微信姓名11
+    "ID_STEP_LIKE_IMAGE":"cmb",//ImageView赞运动11
+    "ID_STEP_LIST_TEXT_INDEX":"cml",//列表排行榜的字体，1 2 311
+    "ID_CHATTING_UI_TITLE":"ko4",//聊天页面标题11
+    "ID_MINI_GROUP_RECOMMENDED":"ejw",//小程序介绍界面的推荐给朋友//暂未使用11
+    "ID_SNS_SINGLE_LINE_TEXT":"c2i",//朋友圈文本被隐藏成一行11
+    "ID_SNS_SINGLE_LINE_TEXT_DETAIL_TEXTVIEW":"jwm",//朋友圈文本被隐藏成一行的详情页面的textview11
+    "ID_SNS_BROWSER_VIDEO_PROGRESS":"l6a",//朋友圈点开视频中间加载的转圈11
+    "ID_ADD_FRIEND_NAME":"eff",//手机通讯录名字11
+    "ID_SAVE_SNS_VIDEO_PROGRESS":"l70",//朋友圈保存视频中间加载的转圈11
+    "ID_COLLECTION_SEARCH_LISTVIEW":"kej",//收藏搜索之后页面中的listView11
+    "ID_FRIEND_CIRCLE_YEAR_TEXT": "jxl",//好友朋友圈年份11
+    "ID_FRIEND_CIRCLE_NOTE": "c22",//好友朋友圈 动态的字体11
+    "ID_SAVE_CHAT_VIDEO_PROGRESS": "l5i",//好友聊天界面下载视频中间加载的转圈11
+    "ID_CHAT_LIST": "b79",//好友聊天界面listview11
+    "ID_CHAT_PHOTO": "b4c",//好友聊天界面图片11
+    "ID_CHAT_VIDEO":"b8w",//好友聊天界面视频播放控件11
+    "ID_CHAT_PHOTO_SAVE_VIEW": "btn",//好友聊天界面图片下载按钮暂未使用11
+    "ID_CHAT_LOADING_DOWN": "cok",//下载图片加载 暂未使用11
+    "ID_CHAT_VIDEO_MORE": "l6v",//聊天窗口转发，视频界面下方的更多按钮11
+    "ID_MY_CARD_QR_CODE": "i_e",//二维码RelativeLayout11
+    "ID_MY_HEAD_PICTURE": "eu6",//我的头像11
+    "ID_MY_ADDRESS_LIST": "jeo",//我的地址list11
+    "ID_MY_ADDRESS_PHONE": "k7",//我的地址手机号11
+    "ID_SAVE_PHOTO_EDIT": "cc_",//聊天窗口转发保存图片，下方四个属性的父亲LinearLayout11
+    "ID_CUT_LONG_VIDEO": "cbc",//视频超过30秒截取的确定按钮11
+    "ID_AUTOMATIC_PRAISE_LIST_VIEW_TOP": "jvh",//朋友圈界面listview上方FrameLayout11
+    "ID_CLONE_LOADING": "nb",//克隆朋友圈花瓶正在加载左面的转圈控件11
+    "ID_MINI_CLOSE": "d8",//小程序关闭按钮//暂未使用11
+    "ID_GOTO_MINI": "eiw",//小程序推荐界面，进入小程序字体//暂未使用11
+    "ID_GROUP_CROP": "b6r",//群发助手选择图片放大缩小的父亲//暂未使用11
+    "ID_GROUP_ROTATING": "b78",//群发助手选择图片反转//暂未使用11
+    "ID_GROUP_SHRINK": "b7_",//群发助手选择图片缩小//暂未使用11
+    "ID_GROUP_BIG": "b79",//群发助手选择图片放大//暂未使用11
+    "ID_EDITOR_IMAGE": "cc_",//朋友圈裁剪图片五个控件的父亲RelativeLayout11
+    "ID_COLLECT_SEARCH_LIST": "j6w",//收藏搜索列表list11
+    "ID_STEP_FRIEND_HOME_LIST": "cmi",//好友运动主页list11
+    "ID_SEND_TEXT_HINT": "h2o",//发送文字朋友圈提醒页面的字体11
+    "ID_HOME_MAIN_BOTTOM": "fj3",//主页底部四个控件的父亲11
+    "ID_HOME_MAIN_BOTTOM_TEXT": "f2s",//主页底部四个控件的字体，微信，通讯录11
+    "ID_GROUP_MODIFY_NAME": "gya",//修改群聊名称字体11
+    "ID_ADD_FRIEND_TEXT": "ipm",//申请添加朋友字体 806后没了11
+    "ID_PHONE_LOADING": "g6h",//手机号登陆字体11
+    "ID_MORE_LOADING": "g5x",//用微信号/QQ号/邮箱登录字体11
+    "ID_REGISTERED_TEXT": "gz0",//注册字体 8018没了11
+    "ID_PHONE_REGISTERED_TEXT": "ik6",//注册界面手机号注册字体11
+    "ID_BROWSE_UI_IMAGEVIEW": "ehh",//朋友圈浏览图片界面imageview11
+    "ID_SNS_ONLY_TEXT_TIME": "ng",//朋友圈纯文本详情的时间11
+    "ID_WINDOW_CONFIRM": "e9s" ,//新版拉人进群下方的确定按钮11
+    "ID_SNS_LABEL_LIST": "jtw",//谁可以看界面android.widget.ExpandableListView11
+    "ID_SNS_LABEL_NAME": "ju2",//谁可以看界面 标签名字11
+    "ID_SNS_LABEL_FOLD": "jty",//谁可以看界面 折叠省略号11
+    "ID_FILE_TOP_TEXT": "f6",//文件界面上方聊天中的文件字体11
+    "ID_FILE_TOP_TITLE": "h1",//文件/图片视频选择界面顶部"图片和视频"标题字体
+    "ID_FILE_TOP_SEARCH": "gs5",//文件界面上方搜索按钮11
+    "ID_FRIEND_PHONE": "hv4",//设置备注标签界面手机号的EditText11
+    "ID_GROUP_OPTIONS_CHECKBOX": "bab",//群聊选项的checkbox11
+    "ID_LABEL_CREATE_BTN": "hdf",//标签界面新建按钮11
+    "ID_PHOTO_WINDOW_UP_TEXT": "ebv",//相册tpowindow字体11
+    "ID_NEAR_FRIEND_TEXT": "kd1",//附近和直播的人上方android.widget.HorizontalScrollView11
+    "ID_MINI_LONG_CLICK": "b47",//聊天页面小程序可长按控件11
+    "ID_MINI_POP_WINDOW": "gsg",//聊天页面小程序可长按后弹窗 顶部的四个控件父亲11
+    "ID_VIDEO_PUBLIC": "jtc",//朋友圈视频号视频播放上上 viewgroup11
+    "ID_VIDEO_PUBLIC_PARENT": "i6k",//视频号界面android.support.v7.widget.RecyclerView11
+    "ID_VIDEO_PUBLIC_SHARE": "ji4",//视频号界面转发字体LinearLayout11
+    "ID_FRIEND_CIRCLE_VIDEO_PUBLIC":"k0s",//好友视频号视频播放按钮11
+    "ID_PUBLIC_VIDEO_VIEW_GROUP": "jtc",//视频号详情，viewgroup11
+    "ID_SETTING_NOTE_REMARK_SETTING_TITLE": "ko6",//设置备注和标签的字体11
+    "ID_ADD_FIREND_BTN": "e9q",//806,添加朋友完成按钮11
+    "ID_SNS_MINI_IMAGE": "le1111111",//朋友圈小程序标示 图标 找不到界面 暂未使用11
+    "ID_SNS_SMALL_PROGRAM_MORE": "ktv111111",//小程序转发更多按钮 找不到界面 暂未使用11
+    "ID_SNS_ADVERTISING": "hr",//朋友圈广告字体上方的Lin11
+    "ID_NEAR_MORE_RIGHT": "hak",//首页右上角更多功能按钮11
+    "ID_ADDRESS_BOOK_LIST_VIEW_TO":"js",//通讯录模块的listview 这个list两个ID11
+    "ID_MORE_FRIEND_LIST": "j9o",//多选——更多联系人——选择联系人界面的list11
+    "ID_CARD_SEARCH_LIST": "j55",//名片群发，搜索后的list   androidx.recyclerview.widget.RecyclerView11
+    "ID_GROUP_ITEM_IMAGE": "iwa",//群组聊天信息成员头像11
+    "ID_PERSONAL_INFORMATION_IMAGE_BACKGROUD": "kin",//自定义背景，在头像的组件下11
+    "ID_PUBLIC_MORE": "eq",//公众号详情界面更多按钮imagView11
+    "ID_VIDEO_PUBLIC_SHARE_VIEW_GROUP": "edb",//视频号界面转发上的viewgroup11
+    "ID_MINI_TEXT": "b2r",//转发小程序，小程序字体的TectView11
+    "ID_ADD_NEW_FRIEND_MOBILE_CONTACT_BTN": "efc",//8014 添加通讯录好友 添加按钮(8014添加和已经添加是两个按钮)11
+    "ID_SHARE_CHOOSE_ADDRESS_BOOK_TEXT": "bs4",//分享多选后，从通讯录选择字体LIN11
+    "ID_WEWORK_FRIEND_COMPANY": "bpk",//企业微信好友@公司名称11
+    "ID_ADDRESS_BOOK_WEWORK_FRIEND": "ckc",//通讯录界面企业微信联系人字体TextView11
+    "ID_NEW_FRIEND_SUCCESS": "eav",//新的朋友已添加字体
+    "ID_NEW_FRIEND_REMARK": "eb2",//新的朋友已添加的人昵称字体11
+    "ID_MASSAGE_SEND_AGAIN": "gp3",//群发助手，再发一条TextView 字体11
+    "ID_MORE_FUNCTION_BUTTON": "grs",//首页右上角更多功能按钮，android.widget.RelativeLayout Content-desc是更多功能按钮11
+    "ID_SEARCH_FUNCTION_BUTTON": "gsl",//首页右上角搜索按钮，android.widget.RelativeLayout Content-desc搜索11
+    "ID_FRIEND_DELETE_TEXT": "bq8",//对方已经删除账号字体11
+    "ID_TEXT_ALL_FRIEND": "bmm",//通讯录底部多少个朋友textview11
+    "ID_FRIEND_HEARD_IMAGE": "bpr",//好友详情发消息界面头像id11
+    "ID_CHATTING_TITLE_COMPANY": "k9n",//企业联系人标题下方的公司名称11
+    "ID_CHATTING_VIEW": "b7h",//聊天界面多选后 child下的view
+    "ID_CHATTING_SHARE_BUTTON": "b5_",//聊天界面多选后 底部多个ImageButton控件的父亲
+    "ID_FRIEND_CONTACT_INFO_HEAD_IMAGE": "bpr",//好友信息头像ID
+    "ID_SNS_ONE_PHOTO": "nq7",//朋友圈单个图片的ID。cons是图片
+    "ID_SNS_MY_HEAD_IMAGE": "a27",//朋友圈我的头像
+    "ID_SNS_COMMENTS": "m5",//朋友圈评论内容
+    "ID_SNS_RECYCLERVIEW_8033": "oez",//小版本朋友圈ID
+    "ID_PHOTOGRAPH_BUTTON": "oiz",//小版本朋友圈照相按钮ID
+    "ID_ADD_FRIEND_ERROR_TEXT": "bmp",//加好友失败字体
+    "ID_SEARCH_FRIEND_ITEM": "bmk",//异常搜索结果item  13648578088
+    "ID_EDIT_PARENT": "bpe",//编辑框item下的Lin
+    "ID_PUSH_VIDEO_MORE_BTN": "p7h",//发布视频确定时，更多编辑功能TextView
+    "ID_CHATTING_TIME": "b8z",//聊天时间，几点几分textView
+    "ID_SNS_HEAD_BOTTOM_REMARK":"mwr",//客户朋友圈下方的签名TextView
+    "ID_POP_SEND_BUTTON_8056": "b08",//8056下的收藏悬浮窗发送按钮
+    "ID_FIREND_DETAIL_LABEL_TEXT_8056": "sdg",//好友详情 标签内容
+    "ID_FIREND_DETAIL_LABEL_TEXT_8057": "sfk",//好友详情 标签内容
+    "ID_MY_PAGE_REMARK_8056": "kbb",//8056下我的界面昵称
+    "ID_FIREND_DETAIL_LABEL_TEXT_8058": "sgw",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8058": "sgy",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8060": "sh7",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8060": "sh9",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8061": "sid",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8061": "sif",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8062": "sl7",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8062": "sl_",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8063": "smk",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8063": "smn",//好友详情 标签字体
+    "ID_VIDEO_DURATION": "ors",//相册视频时长TextView
+    "ID_FIREND_DETAIL_LABEL_TEXT_8064": "sno",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8064": "snr",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8065": "som",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8065": "sop",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8066": "spy",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8066": "sq1",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8067": "srg",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8067": "srj",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8068": "ssy",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8068": "st1",//好友详情 标签字体
+    "ID_VIDEO_TITLE": "o45",//微信发现里面的视频号，标题
+    "ID_VIDEO_NAME": "dzo",//微信发现里面的视频号，名称控件
+    "ID_VIDEO_LIVE_NAME": "ify",//微信发现里面的视频号，名称控件
+    "ID_VIDEO_LIKE": "ng3",//微信发现里面的视频号，点赞控件
+    "ID_VIDEO_SC": "i1g",//微信发现里面的视频号，收藏控件
+    "ID_VIDEO_MSG": "c6s",//微信发现里面的视频号，评论控件
+    "ID_FIREND_DETAIL_LABEL_TEXT_8070": "su8",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8070": "sua",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8071": "suj",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8071": "sum",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8072": "suz",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8072": "sv2",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8074": "sxw",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8074": "sxz",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8076": "syo",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8076": "syr",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8077": "t02",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8077": "t05",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8078": "t1m",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8078": "t1p",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8079": "t3_",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8079": "t3c",//好友详情 标签字体
+    "ID_FIREND_DETAIL_LABEL_TEXT_8080": "t46",//好友详情 标签内容
+    "ID_FIREND_LABEL_LEFT_TEXT_8080": "t49"//好友详情 标签字体
+  }
+}

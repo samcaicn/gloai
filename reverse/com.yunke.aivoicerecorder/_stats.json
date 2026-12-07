@@ -1,0 +1,9 @@
+{
+ "package": "com.yunke.aivoicerecorder",
+ "java_files": 169,
+ "apk_sha256": "b45a3683a8c2403bc59ea20064f72ffffaa5a04d7dbd8322dbb7bd0f645ddd15",
+ "apk_bytes": 7793820,
+ "packages": {
+  "com/yunke/aivoicerecorder": 169
+ }
+}

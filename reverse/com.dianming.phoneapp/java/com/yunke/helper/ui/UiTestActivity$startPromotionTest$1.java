@@ -1,0 +1,42 @@
+package com.yunke.helper.ui;
+final class UiTestActivity$startPromotionTest$1 extends kotlin.coroutines.jvm.internal.SuspendLambda implements kotlin.jvm.functions.Function1 {
+    int a;
+    final synthetic com.yunke.common.net.entity.TiktokVideoPromotionConfigEntity b;
+
+    UiTestActivity$startPromotionTest$1(com.yunke.common.net.entity.TiktokVideoPromotionConfigEntity p1, kotlin.coroutines.Continuation p2)
+    {
+        this.b = p1;
+        super(1, p2);
+        return;
+    }
+
+    public final kotlin.coroutines.Continuation create(kotlin.coroutines.Continuation p3)
+    {
+        return new com.yunke.helper.ui.UiTestActivity$startPromotionTest$1(this.b, p3);
+    }
+
+    public bridge synthetic Object invoke(Object p1)
+    {
+        return this.invoke(((kotlin.coroutines.Continuation) p1));
+    }
+
+    public final Object invoke(kotlin.coroutines.Continuation p2)
+    {
+        return ((com.yunke.helper.ui.UiTestActivity$startPromotionTest$1) this.create(p2)).invokeSuspend(kotlin.Unit.INSTANCE);
+    }
+
+    public final Object invokeSuspend(Object p3)
+    {
+        kotlin.coroutines.intrinsics.IntrinsicsKt.getCOROUTINE_SUSPENDED();
+        if (this.a != 0) {
+            throw new IllegalStateException("call to \'resume\' before \'invoke\' with coroutine");
+        } else {
+            kotlin.ResultKt.throwOnFailure(p3);
+            if (!com.yunke.helper.script.TiktokScriptSend.a.Q(this.b, "")) {
+                return "失败";
+            } else {
+                return "";
+            }
+        }
+    }
+}

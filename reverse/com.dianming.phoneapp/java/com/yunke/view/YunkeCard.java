@@ -1,0 +1,58 @@
+package com.yunke.view;
+public abstract class YunkeCard extends androidx.recyclerview.widget.RecyclerView$ViewHolder implements android.view.View$OnClickListener {
+    protected x2.b a;
+    protected android.app.Activity b;
+
+    public YunkeCard(int p3, android.view.ViewGroup p4, android.app.Activity p5)
+    {
+        super(android.view.LayoutInflater.from(p5).inflate(p3, p4, 0));
+        super.b = p5;
+        super.itemView.setOnClickListener(super);
+        return;
+    }
+
+    public YunkeCard(android.view.View p1, android.app.Activity p2)
+    {
+        super(p1);
+        super.b = p2;
+        p1.setOnClickListener(super);
+        return;
+    }
+
+    public YunkeCard(android.view.ViewGroup p1, android.content.Context p2)
+    {
+        super(0);
+        return;
+    }
+
+    protected void a(x2.b p1)
+    {
+        this.a = p1;
+        if (p1 != null) {
+            this.b(p1);
+            return;
+        } else {
+            return;
+        }
+    }
+
+    protected abstract void b(x2.b p0);
+
+    public x2.b c()
+    {
+        return this.a;
+    }
+
+    protected abstract void d(android.view.View p0, x2.b p1);
+
+    public void onClick(android.view.View p2)
+    {
+        if (p2 == this.itemView) {
+            x2.b v0_1 = this.a;
+            if (v0_1 != null) {
+                this.d(p2, v0_1);
+            }
+        }
+        return;
+    }
+}

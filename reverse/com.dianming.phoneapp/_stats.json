@@ -1,0 +1,29 @@
+{
+ "package": "com.dianming.phoneapp",
+ "java_files": 16815,
+ "apk_sha256": "1566fcb24eca630e5067a1b3566b50014af5e983f8d7965ac1082ceb7893100a",
+ "apk_bytes": 63539083,
+ "packages": {
+  "com/yunke/helper": 14008,
+  "com/yunke/repository": 801,
+  "com/yunke/common": 733,
+  "com/yunke/material": 428,
+  "com/yunke/login": 202,
+  "com/yunke/rpa": 145,
+  "com/yunke/util": 110,
+  "com/yunke/view": 103,
+  "com/yunke/dispatcher": 97,
+  "com/yunke/mqtt": 47,
+  "com/yunke/enterprise": 39,
+  "com/yunke/phonebridge": 26,
+  "com/yunke/wrapper": 17,
+  "com/yunke/entity": 17,
+  "com/yunke/service": 16,
+  "com/yunke/capture": 12,
+  "com/yunke/net": 7,
+  "com/dianming/phoneapp": 3,
+  "com/yunke/materialx": 2,
+  "com/yunke/HeartBeatReceiver": 1,
+  "com/yunke/librarykeystorage": 1
+ }
+}
