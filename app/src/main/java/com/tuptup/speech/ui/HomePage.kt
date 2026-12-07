@@ -38,7 +38,7 @@ class ConnectState(ctx: Context) {
 
 @Composable
 fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit,
-             onComments: () -> Unit, onCompanion: () -> Unit) {
+             onComments: () -> Unit, onCompanion: () -> Unit, onStudio: () -> Unit) {
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
@@ -105,6 +105,25 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
                         modifier = Modifier.padding(vertical = 13.dp))
                 }
             }
+        }
+
+        // ===== 导播台入口：完整直播间编辑（组件/背景/语音/音乐/弹窗/定时） =====
+        Spacer(Modifier.height(10.dp))
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(16.dp))
+                .background(Card).clickable { onStudio() }.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(AccentSoft),
+                contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.DashboardCustomize, null, tint = Accent, modifier = Modifier.size(22.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("导播台 · 直播间编辑", color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text("组件 / 背景 / 语音 / 音乐 / 弹窗 / 定时发布", color = Muted, fontSize = 10.sp)
+            }
+            Icon(Icons.Default.ChevronRight, null, tint = Muted, modifier = Modifier.size(18.dp))
         }
 
         // ===== 数据卡前置（按查看频次：评论历史 > 话术池 > 已接平台） =====
