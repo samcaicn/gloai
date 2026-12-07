@@ -92,7 +92,7 @@ fun StudioCameraPreview(modifier: Modifier) {
                                 setDisplayOrientation(90)
                                 setParameters(parameters.apply {
                                     supportedPreviewSizes?.maxByOrNull { it.width * it.height }
-                                        ?.let { setPreviewSize(it) }
+                                        ?.let { setPreviewSize(it.width, it.height) }
                                 })
                                 setPreviewDisplay(holder)
                                 startPreview()
