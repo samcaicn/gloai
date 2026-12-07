@@ -282,7 +282,7 @@ private fun StudioLayerView(
         val canvasH = androidx.compose.ui.platform.LocalDensity.current.run { ch.toPx() }
         Box(
             Modifier
-                .offset(x = layer.x * cw - w / 2, y = layer.y * ch - h / 2)
+                .offset(x = cw * layer.x - w / 2, y = ch * layer.y - h / 2)
                 .width(w).height(h)
                 .pointerInput(layer.id, layer.locked) {
                     if (layer.locked) return@pointerInput

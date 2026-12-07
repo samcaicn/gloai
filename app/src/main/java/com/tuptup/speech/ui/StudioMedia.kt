@@ -90,9 +90,9 @@ fun StudioCameraPreview(modifier: Modifier) {
                         try {
                             cam = Camera.open(0).apply {
                                 setDisplayOrientation(90)
-                                parameters = parameters.apply {
+                                setParameters(parameters.apply {
                                     previewSize = supportedPreviewSizes?.maxByOrNull { it.width * it.height }
-                                }
+                                })
                                 setPreviewDisplay(holder)
                                 startPreview()
                             }
