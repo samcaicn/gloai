@@ -82,8 +82,17 @@ fun StudioScreen(
             is PickTarget.Cover -> { room = room.copy(coverPath = path); toast = "封面已更新" }
             is PickTarget.Music -> {
                 val nm = uri.toString().substringAfterLast('/').take(20)
-                room = room.copy(musicItems = (room.musicItems + com.tuptup.speech.data.MusicItem(nm, path)).toMutableList())
-                toast = "已添加音乐：$nm"
+                // 取真实音频时长，用于「可播放N分钟」统计
+                val mmr = android.media.MediaMetadataRetriever()
+                val durSec = runCatching {
+                    mmr.setDataSource(ctx, uri)
+                    (mmr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)
+                        ?.toLongOrNull() ?: 0L).toInt() / 1000
+                }.getOrDefault(0)
+                runCatching { mmr.release() }
+                room = room.copy(musicItems = (room.musicItems +
+                    com.tuptup.speech.data.MusicItem(nm, path, durSec)).toMutableList())
+                toast = "已添加音乐：$nm（${durSec / 60}分${durSec % 60}秒）"
             }
             null -> {}
         }
@@ -102,6 +111,53 @@ fun StudioScreen(
 
     val musicPlayer = rememberStudioMusicPlayer()
     DisposableEffect(Unit) { onDispose { musicPlayer.stop() } }
+
+    // ---- 直播业务：定时开播 / 时长倒计时 / 商品卡片弹出 ----
+    var showPopupCard by remember { mutableStateOf(false) }
+    var popupIdx by remember { mutableIntStateOf(0) }
+    // 定时发布：到点自动进入直播
+    LaunchedEffect(room.timedStartAt, liveMode) {
+        val at = room.timedStartAt
+        if (at > 0 && !liveMode) {
+            val wait = at - System.currentTimeMillis()
+            if (wait > 0) {
+                toast = "已定时 " + java.text.SimpleDateFormat("MM-dd HH:mm", java.util.Locale.getDefault())
+                    .format(java.util.Date(at)) + " 自动开播"
+                kotlinx.coroutines.delay(wait)
+                if (!liveMode && room.timedStartAt > 0) {
+                    liveMode = true
+                    vm.startBackgroundSpeech()
+                    onStartLive()
+                    toast = "定时时间到，已自动开播"
+                }
+            } else {
+                toast = "定时时间已过，请在定时发布里重新设置"
+            }
+        }
+    }
+    // 自定义直播时长：到点自动结束并停止播讲
+    if (liveMode && room.durationMode == "custom" && room.customDurationMin > 0) {
+        LaunchedEffect(liveMode, room.customDurationMin) {
+            kotlinx.coroutines.delay(room.customDurationMin * 60_000L)
+            liveMode = false
+            vm.stopSpeak()
+            toast = "直播时长已到（${room.customDurationMin}分钟），已自动结束"
+        }
+    }
+    // 弹窗规则：按播放列表顺序（45s 一轮）/ 自定义时间（每 60s）弹出商品卡片
+    if (liveMode && (room.popupByList || room.popupByTime)) {
+        LaunchedEffect(liveMode, room.popupByList, room.popupByTime) {
+            while (true) {
+                kotlinx.coroutines.delay(if (room.popupByList) 45_000L else 60_000L)
+                popupIdx += 1
+                showPopupCard = true
+                kotlinx.coroutines.delay(4000)
+                showPopupCard = false
+            }
+        }
+    }
+    // 图层管理面板
+    var showLayerPanel by remember { mutableStateOf(false) }
 
     // 画布比例 -> 宽高比（9:16=0.5625 / 16:9=1.777 / 1:1=1）
     val canvasRatio = when (room.canvasRatio) { "16:9" -> 16f / 9f; "1:1" -> 1f; else -> 9f / 16f }
@@ -155,6 +211,7 @@ fun StudioScreen(
                             room.layers.filter { it.visible }.forEach { layer ->
                                 StudioLayerView(
                                     layer = layer,
+                                    hideChrome = room.clearScreen,
                                     onChange = { updated ->
                                         room = room.copy(layers = room.layers.map {
                                             if (it.id == updated.id) updated else it
@@ -165,14 +222,81 @@ fun StudioScreen(
                                     onPickImage = { pick(PickTarget.Layer("image"), "image/*") }
                                 )
                             }
-                            // 图层列表标题（导播台在画布顶部覆盖一行）
-                            Row(
-                                Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(Icons.Default.Layers, null, tint = Color.White.copy(0.75f), modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("图层列表", color = Color.White.copy(0.75f), fontSize = 12.sp)
+                            // 安全区参考框：左右 12% / 上下 6% 内为平台 UI 不遮挡区
+                            if (room.showSafeArea) {
+                                Box(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 28.dp)
+                                    .border(1.dp, Color(0x88FF5A2C), RoundedCornerShape(4.dp)))
+                                Text("安全区", color = Color(0xFFFF5A2C), fontSize = 10.sp,
+                                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp)
+                                        .background(Color(0x88000000), RoundedCornerShape(6.dp)).padding(6.dp, 3.dp))
+                            }
+                            // 商品卡片弹出（弹窗规则生效时）
+                            if (showPopupCard) {
+                                Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
+                                    shadowElevation = 8.dp,
+                                    modifier = Modifier.align(Alignment.TopCenter).padding(top = 46.dp)) {
+                                    Row(Modifier.padding(14.dp, 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Box(Modifier.size(40.dp).clip(RoundedCornerShape(10.dp))
+                                            .background(Color(0xFFFF5A2C).copy(0.15f)),
+                                            contentAlignment = Alignment.Center) {
+                                            Icon(Icons.Default.ShoppingBag, null, tint = Color(0xFFFF5A2C),
+                                                modifier = Modifier.size(22.dp))
+                                        }
+                                        Spacer(Modifier.width(10.dp))
+                                        Column {
+                                            Text("商品讲解 第${popupIdx}号", color = Color(0xFF15233D),
+                                                fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                            Text("关联商品卡片已自动弹出", color = Color(0xFF6B7A93), fontSize = 10.sp)
+                                        }
+                                    }
+                                }
+                            }
+                            // 图层列表标题（导播台在画布顶部覆盖一行；清屏时隐藏）
+                            if (!room.clearScreen) {
+                                Row(
+                                    Modifier.fillMaxWidth().clickable { showLayerPanel = !showLayerPanel }
+                                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(Icons.Default.Layers, null, tint = Color.White.copy(0.75f), modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(6.dp))
+                                    Text("图层列表${if (showLayerPanel) " ▴" else " ▾"}",
+                                        color = Color.White.copy(0.75f), fontSize = 12.sp)
+                                }
+                                // 图层管理面板：显示/隐藏/删除
+                                if (showLayerPanel) {
+                                    Column(Modifier.fillMaxWidth(0.72f)
+                                        .padding(horizontal = 10.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(Color(0xCC1A1A20))
+                                        .padding(8.dp)) {
+                                        if (room.layers.isEmpty()) {
+                                            Text("暂无图层，点左侧「组件」添加", color = Color.White.copy(0.6f), fontSize = 11.sp)
+                                        }
+                                        room.layers.forEach { l ->
+                                            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically) {
+                                                Text(if (l.path.isNotBlank()) "${l.name} · 已选素材" else l.name,
+                                                    color = Color.White, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                                                IconButton(onClick = {
+                                                    room = room.copy(layers = room.layers.map {
+                                                        if (it.id == l.id) l.copy(visible = !l.visible) else it
+                                                    }.toMutableList())
+                                                    store.save(room)
+                                                }, modifier = Modifier.size(26.dp)) {
+                                                    Icon(if (l.visible) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                                                        "显示", tint = Color.White.copy(0.8f), modifier = Modifier.size(15.dp))
+                                                }
+                                                IconButton(onClick = {
+                                                    room = room.copy(layers = room.layers.filter { it.id != l.id }.toMutableList())
+                                                    store.save(room)
+                                                }, modifier = Modifier.size(26.dp)) {
+                                                    Icon(Icons.Default.Close, "删除", tint = Color(0xFFFF6A5A), modifier = Modifier.size(15.dp))
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
 
@@ -279,7 +403,11 @@ fun StudioScreen(
                                     shape = RoundedCornerShape(24.dp)
                                 ) { Text("平台页/评论", fontSize = 14.sp) }
                                 Button(
-                                    onClick = { liveMode = false; saveAnd("已结束直播") },
+                                    onClick = {
+                                        liveMode = false
+                                        vm.stopSpeak()
+                                        saveAnd("已结束直播")
+                                    },
                                     modifier = Modifier.weight(1f).height(46.dp),
                                     colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE8431A)),
                                     shape = RoundedCornerShape(24.dp)
@@ -298,6 +426,7 @@ fun StudioScreen(
                         onMusic = { path, vol ->
                             if (path.isBlank()) musicPlayer.stop() else musicPlayer.play(ctx, path, vol)
                         },
+                        onMusicVolume = { vol -> musicPlayer.setVolume(vol) },
                         onSpeak = { text -> vm.speakText(text) },
                         onCamera = { requestCamera() },
                         onDismiss = { sheet = null }
@@ -319,6 +448,7 @@ fun StudioScreen(
 @Composable
 private fun StudioLayerView(
     layer: StudioLayer,
+    hideChrome: Boolean = false,
     onChange: (StudioLayer) -> Unit,
     onPickVideo: () -> Unit,
     onPickImage: () -> Unit
@@ -328,7 +458,7 @@ private fun StudioLayerView(
     if (layer.type == "camera") {
         Box(Modifier.fillMaxSize().clickable { selected = !selected }) {
             StudioCameraPreview(Modifier.fillMaxSize())
-            if (selected) {
+            if (selected && !hideChrome) {
                 Row(Modifier.align(Alignment.TopEnd).padding(6.dp)) {
                     IconButton(onClick = { onChange(layer.copy(locked = !layer.locked)) },
                         modifier = Modifier.size(30.dp).background(Color(0x88000000), RoundedCornerShape(8.dp))) {
@@ -385,7 +515,7 @@ private fun StudioLayerView(
                     Text("数字人\n(需云端开通)", color = Color.White.copy(0.7f), fontSize = 11.sp)
                 }
             }
-            if (selected) {
+            if (selected && !hideChrome) {
                 Row(Modifier.align(Alignment.TopEnd).padding(2.dp)) {
                     IconButton(onClick = { onChange(layer.copy(locked = !layer.locked)) }, modifier = Modifier.size(26.dp)) {
                         Icon(if (layer.locked) Icons.Default.Lock else Icons.Default.LockOpen, null, tint = Color.White, modifier = Modifier.size(14.dp))

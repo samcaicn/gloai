@@ -89,6 +89,7 @@ data class StudioRoom(
     var voiceItems: MutableList<VoiceItem> = mutableListOf(),
     var voiceOrder: String = "sequential",   // sequential / random
     var voiceVolume: Int = 100,
+    var musicVolume: Int = 100,              // 背景音乐音量独立于语音音量
     var musicItems: MutableList<MusicItem> = mutableListOf(),
     var durationMode: String = "custom",     // material / custom
     var customDurationMin: Int = 60,
@@ -106,6 +107,7 @@ data class StudioRoom(
         put("backgroundPath", backgroundPath)
         put("voiceItems", JSONArray().apply { voiceItems.forEach { put(it.toJson()) } })
         put("voiceOrder", voiceOrder); put("voiceVolume", voiceVolume)
+        put("musicVolume", musicVolume)
         put("musicItems", JSONArray().apply { musicItems.forEach { put(it.toJson()) } })
         put("durationMode", durationMode); put("customDurationMin", customDurationMin)
         put("replySource", replySource)
@@ -130,6 +132,7 @@ data class StudioRoom(
             else mutableListOf<VoiceItem>().apply { for (i in 0 until va.length()) add(VoiceItem.from(va.getJSONObject(i))) }
             voiceOrder = o.optString("voiceOrder", "sequential")
             voiceVolume = o.optInt("voiceVolume", 100)
+            musicVolume = o.optInt("musicVolume", 100)
             val ma = o.optJSONArray("musicItems")
             musicItems = if (ma == null) mutableListOf()
             else mutableListOf<MusicItem>().apply { for (i in 0 until ma.length()) add(MusicItem.from(ma.getJSONObject(i))) }

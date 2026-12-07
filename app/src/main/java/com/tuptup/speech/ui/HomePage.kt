@@ -53,11 +53,12 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
     Column(mod.fillMaxSize().verticalScroll(rememberScrollState())
         .background(Brush.verticalGradient(listOf(Color(0xFFF3F8FF), Color(0xFFFFFFFF), Color(0xFFF7F9FD))))) {
         Spacer(Modifier.height(28.dp))
-        Text("快速开播", color = Color(0xFF15233D), fontSize = 30.sp, fontWeight = FontWeight.ExtraBold,
-            modifier = Modifier.padding(horizontal = 22.dp))
-        Spacer(Modifier.height(6.dp))
-        Text("一键开播抢先一步", color = Color(0xFF6B7A93), fontSize = 13.sp,
-            modifier = Modifier.padding(horizontal = 22.dp))
+        Column(Modifier.fillMaxWidth().clickable { onStudio() }
+            .padding(horizontal = 22.dp, vertical = 4.dp)) {
+            Text("快速开播", color = Color(0xFF15233D), fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+            Spacer(Modifier.height(6.dp))
+            Text("一键开播抢先一步 ›", color = Color(0xFF6B7A93), fontSize = 13.sp)
+        }
         Spacer(Modifier.height(22.dp))
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {

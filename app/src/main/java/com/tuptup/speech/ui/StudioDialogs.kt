@@ -1,6 +1,7 @@
 package com.tuptup.speech.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -65,6 +66,7 @@ fun StudioSheetDialog(
     onCamera: () -> Unit,
     onDismiss: () -> Unit
 ) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     when (sheet) {
         StudioSheet.AddComponent -> BottomSheet("添加组件", onDismiss) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -87,7 +89,28 @@ fun StudioSheetDialog(
         StudioSheet.Background -> BottomSheet("选择背景图片", onDismiss) {
             SettingRow("默认") { onRoom(room.copy(backgroundPath = "")); onDismiss() }
             SettingRow("手机相册") { onPick(PickTarget.Background, "image/*") }
-            SettingRow("贴片库") { onPick(PickTarget.Background, "image/*") }
+            // 贴片库：内置渐变背景，点击即用（真机导播台是素材库，这里先给 4 款常用底色）
+            Text("贴片库", color = Muted, fontSize = 11.sp, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(
+                    intArrayOf(0xFF1E3A5F.toInt(), 0xFF3D6B9E.toInt()),
+                    intArrayOf(0xFF14432A.toInt(), 0xFF2E7D52.toInt()),
+                    intArrayOf(0xFF5F2E1E.toInt(), 0xFF9E6B3D.toInt()),
+                    intArrayOf(0xFF2E1E4F.toInt(), 0xFF5E4A9E.toInt())
+                ).forEachIndexed { i, colors ->
+                    val brush = androidx.compose.ui.graphics.Brush.verticalGradient(listOf(
+                        androidx.compose.ui.graphics.Color(colors[0]),
+                        androidx.compose.ui.graphics.Color(colors[1])))
+                    Box(Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(10.dp))
+                        .background(brush)
+                        .border(1.dp, Color.White.copy(0.35f), RoundedCornerShape(10.dp))
+                        .clickable {
+                            val f = com.tuptup.speech.ui.StudioMediaHelper.saveGradientPatch(
+                                ctx, colors, "patch_$i.png")
+                            if (f != null) { onRoom(room.copy(backgroundPath = f)); onDismiss() }
+                        })
+                }
+            }
         }
 
         StudioSheet.Voice -> VoiceSheet(room, scripts, onRoom, onSpeak, onDismiss)
@@ -226,15 +249,17 @@ private fun VoiceSheet(
             Text("${room.voiceVolume}", color = Muted, fontSize = 11.sp)
         }
         Spacer(Modifier.height(10.dp))
+        Text("播放列表", color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text("播放列表", color = TextMain, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text("素材来源：${if (room.replySource == "local") "本地话术池" else "云端素材"}",
+                color = Muted, fontSize = 11.sp)
             Spacer(Modifier.weight(1f))
             TextButton(onClick = {
                 if (playList.isNotEmpty()) {
                     val idx = if (room.voiceOrder == "random") (0 until playList.size).random() else 0
                     onSpeak(playList[idx].text)
                 }
-            }) { Text("+ 添加语音 / 试播") }
+            }) { Text("▶ 试播", color = Accent) }
         }
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 320.dp)) {
             itemsIndexed(playList) { i, item ->
@@ -270,16 +295,17 @@ private fun VoiceSheet(
     }
 }
 
-/** 背景音乐页：本地曲库，选择后独立循环播放，不抢 TTS 喇叭 */
+/** 背景音乐页：本地曲库，选择后独立循环播放，不抢 TTS 喇叭；音量独立于语音 */
 @Composable
 private fun MusicSheet(
     room: StudioRoom,
     onRoom: (StudioRoom) -> Unit,
     onPick: (PickTarget, String) -> Unit,
     onMusic: (String, Int) -> Unit,
+    onMusicVolume: (Int) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var volume by remember { mutableIntStateOf(room.voiceVolume) }
+    var volume by remember { mutableIntStateOf(room.musicVolume) }
     FullSheet("选择背景音乐", onDismiss) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = { onPick(PickTarget.Music, "audio/*") }) { Text("添加本地音乐") }
@@ -287,7 +313,8 @@ private fun MusicSheet(
             Text("音量", color = TextMain, fontSize = 12.sp)
             Slider(value = volume / 100f, onValueChange = {
                 volume = (it * 100).roundToInt()
-                onMusic(room.musicItems.firstOrNull()?.path ?: "", volume)
+                onRoom(room.copy(musicVolume = volume))
+                onMusicVolume(volume)   // 实时改音量，不重启播放
             }, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))
@@ -325,7 +352,8 @@ private fun MusicSheet(
 private fun TimerSheet(room: StudioRoom, onRoom: (StudioRoom) -> Unit, onDismiss: () -> Unit) {
     var hour by remember { mutableIntStateOf(9) }
     var minute by remember { mutableIntStateOf(0) }
-    Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Card).padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
         Text("定时发布", color = TextMain, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
         Text("到点后自动进入开播，配置将按当前直播间保存。", color = Muted, fontSize = 11.sp)
