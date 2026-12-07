@@ -176,3 +176,21 @@ fun rememberStudioMusicPlayer(): StudioMusicPlayer {
     DisposableEffect(Unit) { onDispose { p.stop() } }
     return p
 }
+
+/** 贴片库工具：生成渐变背景 PNG 存到 studio_assets，返回绝对路径 */
+object StudioMediaHelper {
+    fun saveGradientPatch(ctx: Context, colors: IntArray, name: String): String? = runCatching {
+        val dir = java.io.File(ctx.filesDir, "studio_assets").apply { mkdirs() }
+        val f = java.io.File(dir, name)
+        val bmp = android.graphics.Bitmap.createBitmap(720, 1280, android.graphics.Bitmap.Config.ARGB_8888)
+        val cv = android.graphics.Canvas(bmp)
+        cv.drawRect(0f, 0f, 720f, 1280f, android.graphics.Paint().apply {
+            shader = android.graphics.LinearGradient(
+                0f, 0f, 0f, 1280f,
+                colors[0], colors[1], android.graphics.Shader.TileMode.CLAMP)
+        })
+        f.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 90, it) }
+        bmp.recycle()
+        f.absolutePath
+    }.getOrNull()
+}
