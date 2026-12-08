@@ -1,0 +1,21 @@
+name = "zhiboapp"
+main = "src/index.ts"
+compatibility_date = "2026-12-08"
+
+# 公网入口：https://zhibo.tuptup.top（主域）
+# workers.dev 作为第一备份（免费、自动随 deploy 更新）；pages.dev 作为第二备份见下方 Pages 部署说明
+workers_dev = true
+routes = [
+  { pattern = "zhibo.tuptup.top", custom_domain = true }
+]
+
+# 敏感信息只作为 Worker secret，绝不进 git / 客户端：
+#   npx wrangler secret put DOUBAO_API_KEY
+# 可选：SSO token 验签走 JWKS（公开端点，无需 secret）
+[vars]
+SSO_ISSUER = "https://sso.tuptup.top"
+SSO_JWKS = "https://sso.tuptup.top/.well-known/jwks.json"
+SSO_AUDIENCE = "app_mobile"
+
+[observability]
+enabled = true

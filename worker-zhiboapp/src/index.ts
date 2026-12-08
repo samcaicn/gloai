@@ -1,0 +1,218 @@
+/**
+ * zhiboapp TTS 代理 Worker
+ *
+ * 安全边界：
+ * - 火山豆包 API Key 只存 Worker secret（DOUBAO_API_KEY），客户端永远拿不到；
+ * - 客户端只持 SSO access_token（短时效、可撤销、存 Android Keystore），
+ *   每次请求由本 Worker 走 SSO JWKS 验签 + audience 校验 + 文本/参数白名单；
+ * - token 泄露最多冒用该用户的 TTS 额度，拿不到厂商 Key。
+ */
+import { createRemoteJWKSet, jwtVerify } from 'jose'
+
+interface Env {
+  DOUBAO_API_KEY: string
+  SSO_ISSUER: string
+  SSO_JWKS: string
+  SSO_AUDIENCE: string
+}
+
+const V3_BASE = 'https://voice.cn-beijing.volces.com/api/v3/text-to-speech/'
+const VOICE_CLONE = 'https://openspeech.bytedance.com/api/v3/tts/voice_clone'
+
+// 只允许已在 App 音色页登记的音色，防止客户端拿 token 调任意音色刷额度
+const ALLOWED_VOICES = new Set([
+  'multi_female_huoliyingxiao_nv_v3_uranus_bigtts', // 01 元气小满（用户确认合格，默认）
+  'multi_female_tvbnv_v3_uranus_bigtts',            // 09 TVB女声（抖音同款）
+  'multi_female_mizai_v3_uranus_bigtts',            // 10 黑猫咪仔（抖音同款）
+  'multi_male_qingcang_v3_uranus_bigtts',           // 13 擎苍（抖音同款）
+  'multi_female_qiaopinv_v3_uranus_bigtts',         // 14 俏皮女声
+])
+
+// 主播语气指令固定放服务端：客户端不能改提示词套额度/绕过内容约束
+const INSTRUCTIONS =
+  '直播间带货主播的语气，热情、有感染力，语速稍快，重音明显，口语化，像在跟直播间老朋友唠嗑，重点词上调，不要新闻联播式播报'
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET,POST,OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization,Content-Type',
+  'Access-Control-Max-Age': '86400',
+}
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS, 'Content-Type': 'application/json; charset=utf-8' },
+  })
+}
+
+/** SSO token 验签：ES256 / JWKS / issuer / audience 四项全过才放行 */
+async function auth(request: Request, env: Env): Promise<{ ok: true; sub: string } | { ok: false; status: number; error: string }> {
+  const h = request.headers.get('Authorization') || ''
+  const token = h.startsWith('Bearer ') ? h.slice(7).trim() : ''
+  if (!token) return { ok: false, status: 401, error: '缺少 Bearer token' }
+  try {
+    const JWKS = createRemoteJWKSet(new URL(env.SSO_JWKS))
+    const { payload } = await jwtVerify(token, JWKS, {
+      issuer: env.SSO_ISSUER,
+      audience: env.SSO_AUDIENCE,
+    })
+    const sub = String(payload.sub || (payload.properties as any)?.id || 'anonymous')
+    return { ok: true, sub }
+  } catch (e: any) {
+    return { ok: false, status: 401, error: `SSO token 无效: ${String(e?.message || e).slice(0, 80)}` }
+  }
+}
+
+/** 豆包 3.0 流式合成：把 JSONL 的 audio base64 分片拼成 mp3 返回 */
+async function doTts(request: Request, env: Env, sub: string): Promise<Response> {
+  let body: any
+  try {
+    body = await request.json()
+  } catch {
+    return json({ error: '请求体不是 JSON' }, 400)
+  }
+  const text = typeof body.text === 'string' ? body.text.trim() : ''
+  const voice = typeof body.voice === 'string' ? body.voice : ''
+  if (!text) return json({ error: 'text 为空' }, 400)
+  if (text.length > 2000) return json({ error: 'text 超过 2000 字' }, 413)
+  const cloneSpeaker = typeof body.cloneSpeaker === 'string' && body.cloneSpeaker.startsWith('S_')
+    ? body.cloneSpeaker
+    : ''
+  // 云克隆音色是 S_xxx 的 speaker_id，不走官方音色白名单，否则克隆播讲必 400
+  if (!cloneSpeaker && !ALLOWED_VOICES.has(voice)) return json({ error: 'voice 不在白名单' }, 400)
+  if (!env.DOUBAO_API_KEY) return json({ error: '服务端未配置 DOUBAO_API_KEY' }, 500)
+
+  const speed = Math.min(2, Math.max(0.5, Number(body.speed) || 1.08))
+  const pitch = Math.min(12, Math.max(-12, Number(body.pitch) || 0))
+  const voiceId = cloneSpeaker || voice
+
+  const payload = {
+    text,
+    model_id: 'doubao-seed-tts-3.0',
+    language_code: 'auto',
+    instructions: INSTRUCTIONS,
+    output_format: { format: 'mp3', sample_rate: 24000, bit_rate: 64000 },
+    enable_subtitle: false,
+    voice_settings: cloneSpeaker
+      ? { speed, pitch, similarity_boost: true }
+      : { speed, pitch },
+  }
+
+  const t0 = Date.now()
+  try {
+    const upstream = await fetch(V3_BASE + encodeURIComponent(voiceId) + '/streaming', {
+      method: 'POST',
+      headers: {
+        'X-Api-Key': env.DOUBAO_API_KEY,
+        'X-Request-Id': crypto.randomUUID(),
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      body: JSON.stringify(payload),
+    })
+    if (!upstream.ok || !upstream.body) {
+      const detail = (await upstream.text()).slice(0, 200)
+      console.warn('tts upstream http', upstream.status, detail)
+      return json({ error: `TTS 上游 ${upstream.status}`, detail }, 502)
+    }
+
+    const chunks: Uint8Array[] = []
+    let total = 0
+    const decoder = new TextDecoder()
+    let buffer = ''
+    for await (const piece of upstream.body as any) {
+      buffer += decoder.decode(piece as Uint8Array, { stream: true })
+      let idx: number
+      while ((idx = buffer.indexOf('\n')) >= 0) {
+        const line = buffer.slice(0, idx).trim()
+        buffer = buffer.slice(idx + 1)
+        if (!line) continue
+        let ev: any
+        try { ev = JSON.parse(line) } catch { continue }
+        if (ev.event === 'audio' && typeof ev.audio === 'string') {
+          const bytes = Uint8Array.from(atob(ev.audio), (c) => c.charCodeAt(0))
+          chunks.push(bytes)
+          total += bytes.length
+        } else if (ev.event === 'error') {
+          return json({ error: 'TTS 上游返回错误', detail: String(ev.error?.message || '').slice(0, 120) }, 502)
+        }
+      }
+    }
+    if (total < 100) return json({ error: 'TTS 音频为空' }, 502)
+
+    const out = new Uint8Array(total)
+    let off = 0
+    for (const c of chunks) { out.set(c, off); off += c.length }
+    console.log('tts ok', { sub, bytes: total, ms: Date.now() - t0, voice: voiceId })
+    return new Response(out, {
+      status: 200,
+      headers: {
+        ...CORS,
+        'Content-Type': 'audio/mpeg',
+        'Cache-Control': 'no-store',
+        'X-TTS-Voice': voiceId,
+      },
+    })
+  } catch (e: any) {
+    console.warn('tts failed', String(e?.message || e))
+    return json({ error: `TTS 异常 ${String(e?.message || e).slice(0, 100)}` }, 500)
+  }
+}
+
+/** 极速复刻：参考音频由客户端上传（base64），Key 仍只在服务端 */
+async function doClone(request: Request, env: Env, sub: string): Promise<Response> {
+  let body: any
+  try { body = await request.json() } catch { return json({ error: '请求体不是 JSON' }, 400) }
+  const audio = typeof body.audioBase64 === 'string' ? body.audioBase64 : ''
+  if (!audio || audio.length > 4 * 1024 * 1024) return json({ error: '音频为空或过大' }, 400)
+  if (!env.DOUBAO_API_KEY) return json({ error: '服务端未配置 DOUBAO_API_KEY' }, 500)
+
+  const payload = {
+    audio: { data: audio, format: 'wav' },
+    speaker_id: 'S_' + crypto.randomUUID().replaceAll('-', '').slice(0, 12),
+    language: 0,
+    extra_params: { demo_text: typeof body.demoText === 'string' ? body.demoText.slice(0, 100) : '大家好，欢迎来到直播间' },
+  }
+  try {
+    const upstream = await fetch(VOICE_CLONE, {
+      method: 'POST',
+      headers: {
+        'X-Api-Key': env.DOUBAO_API_KEY,
+        'X-Api-Request-Id': crypto.randomUUID(),
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      body: JSON.stringify(payload),
+    })
+    const text = await upstream.text()
+    console.log('clone', { sub, http: upstream.status, resp: text.slice(0, 160) })
+    if (!upstream.ok) return json({ error: `复刻上游 ${upstream.status}`, detail: text.slice(0, 200) }, 502)
+    let obj: any = {}
+    try { obj = JSON.parse(text) } catch { return json({ error: '复刻响应非 JSON' }, 502) }
+    const speakerId = obj.speaker_id || obj.data?.speaker_id
+    if (!speakerId) return json({ error: '复刻未返回 speaker_id', detail: text.slice(0, 200) }, 502)
+    return json({ speaker_id: speakerId })
+  } catch (e: any) {
+    return json({ error: `复刻异常 ${String(e?.message || e).slice(0, 100)}` }, 500)
+  }
+}
+
+export async function handleFetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url)
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
+    if (url.pathname === '/health') {
+      return json({ ok: true, service: 'zhiboapp-tts', time: new Date().toISOString() })
+    }
+    if (url.pathname !== '/api/tts' && url.pathname !== '/api/tts/clone') {
+      return json({ error: 'Not Found' }, 404)
+    }
+    if (request.method !== 'POST') return json({ error: 'Method Not Allowed' }, 405)
+
+    const a = await auth(request, env)
+    if (!a.ok) return json({ error: a.error }, a.status)
+
+    return url.pathname === '/api/tts'
+      ? doTts(request, env, a.sub)
+      : doClone(request, env, a.sub)
+}
+
+export default { fetch: handleFetch }
