@@ -211,12 +211,10 @@ class TtsEngine private constructor(private val ctx: Context) {
     ) {
         val sid = settings.anchorVoiceSid
         // 缓存 key 必须带上实际音色 ID：换音色后同 sid 的旧缓存自动失效，不会播旧声音
-        val vid = DoubaoTtsEngine.voice(sid)?.let {
-            if (settings.doubaoVersion == "2.0") it.speaker else it.voice3
-        } ?: ""
+        val vid = DoubaoTtsEngine.voice(sid)?.voice3 ?: ""
         val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid|$vid"
-        // v2=2026-12-05 诚恳音色版（instructions 语气指令 + 降速降调），换风格时旧缓存整体失效
-        val cacheKey = "$tag|v2|${"%.2f".format(speed)}|$text"
+        // v3=2026-12-08 Worker 代理 + 主播向音色/购物主播语气，旧缓存整体失效
+        val cacheKey = "$tag|v3|${"%.2f".format(speed)}|$text"
         val cached = lookupCache(cacheKey)
         if (cached != null) {
             releasePlayer()
@@ -233,8 +231,7 @@ class TtsEngine private constructor(private val ctx: Context) {
             if (err == null) {
                 withContext(Dispatchers.Main) {
                     try { out.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
-                    val ver = if (settings.doubaoVersion == "2.0") "2.0" else "3.0"
-                    _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包$ver ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
+                    _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包3.0 ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
                     playFile(out, "豆包播讲", onDone)
                 }
             } else {

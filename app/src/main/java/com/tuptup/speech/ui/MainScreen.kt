@@ -35,6 +35,7 @@ import com.tuptup.speech.data.CompanionScene
 import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.update.HotUpdate
+import com.tuptup.speech.sso.SsoManager
 import com.tuptup.speech.tts.AnchorVoiceEngine
 import com.tuptup.speech.tts.DoubaoTtsEngine
 import com.tuptup.speech.tts.ZipVoiceEngine
@@ -510,8 +511,8 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var mode by remember { mutableStateOf(s.voiceMode) }
     var anchorSid by remember { mutableIntStateOf(AnchorVoiceEngine.normalizeSid(s.anchorVoiceSid)) }
     var doubaoOn by remember { mutableStateOf(s.doubaoEnabled) }
-    var doubaoVer by remember { mutableStateOf(s.doubaoVersion) }
-    var doubaoKey by remember { mutableStateOf(s.doubaoApiKey) }
+    var ssoLogged by remember { mutableStateOf(SsoManager.isLoggedIn(ctx)) }
+    var ssoSheetUrl by remember { mutableStateOf<String?>(null) }
     var cloneSpeaker by remember { mutableStateOf(s.doubaoCloneSpeaker) }
     var cloneBusy by remember { mutableStateOf(false) }
     var speed by remember { mutableFloatStateOf(s.ttsSpeed) }
@@ -566,31 +567,26 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }
             if (doubaoOn) {
                 Spacer(Modifier.height(6.dp))
+                Hint("厂商 Key 只存在服务端 Worker，客户端不再保存；用 SSO 登录换取短时效 token")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(selected = doubaoVer == "3.0", onClick = {
-                        doubaoVer = "3.0"; s.doubaoVersion = "3.0"
-                        toast("已切豆包 3.0：需语音控制台 API Key")
-                    }, label = { Text("3.0 推荐", fontSize = 11.sp) })
-                    FilterChip(selected = doubaoVer == "2.0", onClick = {
-                        doubaoVer = "2.0"; s.doubaoVersion = "2.0"
-                        toast("已切豆包 2.0：需方舟/旧控制台 Key")
-                    }, label = { Text("2.0", fontSize = 11.sp) })
+                    Button(onClick = {
+                        scope.launch {
+                            try {
+                                ssoSheetUrl = SsoManager.beginLogin(ctx)
+                            } catch (e: Exception) {
+                                toast("登录页打开失败：${e.message?.take(30)}")
+                            }
+                        }
+                    }) { Text(if (ssoLogged) "重新登录 SSO" else "登录 SSO", fontSize = 12.sp) }
+                    OutlinedButton(onClick = { ssoSheetUrl = SsoManager.payUrl() }) {
+                        Text("充值 / 支付", fontSize = 12.sp)
+                    }
                 }
-                Spacer(Modifier.height(6.dp))
-                OutlinedTextField(
-                    value = doubaoKey,
-                    onValueChange = { doubaoKey = it; s.doubaoApiKey = it.trim() },
-                    label = {
-                        Text(if (doubaoVer == "3.0") "语音控制台 API Key" else "方舟 / 旧控制台 API Key", fontSize = 11.sp)
-                    },
-                    placeholder = { Text("填入当前版本对应的有效 Key", fontSize = 11.sp) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                    textStyle = androidx.compose.ui.text.TextStyle(fontSize = 12.sp)
-                )
-                Hint(if (doubaoVer == "3.0")
-                    "3.0 用 voice.cn-beijing.volces.com 控制台的 Key（非 ark-）；82 个情感标签自动加。401=Key 不匹配或未开通"
-                else "2.0 用方舟/旧控制台 Key；401=Key 无效或未开通语音合成 2.0")
+                if (ssoLogged) {
+                    TextButton(onClick = { SsoManager.logout(ctx); ssoLogged = false; toast("已退出 SSO") }) {
+                        Text("退出登录", fontSize = 11.sp)
+                    }
+                }
             }
         }
 
@@ -788,9 +784,24 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 }
             }
             Spacer(Modifier.height(6.dp))
-            Hint("豆包 Key 无效/断网时自动降级在线兜底；端侧音色包仍可保留作离线备用")
+            Hint("未登录 SSO / Worker 不可达时自动降级在线兜底；端侧音色包仍可保留作离线备用")
         }
         Spacer(Modifier.height(30.dp))
+    }
+
+    ssoSheetUrl?.let { url ->
+        SsoWebViewSheet(
+            url = url,
+            onClose = { ssoSheetUrl = null },
+            onCode = { code ->
+                ssoSheetUrl = null
+                scope.launch {
+                    val ok = SsoManager.completeLogin(ctx, code)
+                    ssoLogged = ok
+                    toast(if (ok) "SSO 登录成功，TTS 走 Worker" else "SSO 登录失败")
+                }
+            }
+        )
     }
 }
 
