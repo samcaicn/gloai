@@ -116,14 +116,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
         // RPA（视频号）评论已由 MainViewModel 直接 onNewComment，这里只处理 WebView 平台，避免双播
         if (!latest.fromRpa) vm.onNewComment(latest.user, latest.text, latest.ts)
     }
-    LaunchedEffect(aiReply) {
-        aiReply?.let {
-            // 视频号 RPA 的回复由 MainViewModel 自动发到微信输入框；这里只发 WebView 平台
-            if (!isVh) client.sendReplyToPage(it)
-            toast = "AI 回复：${it.take(16)}"
-            vm.consumeAiReply()
-        }
-    }
+    // 直播间只语音讲解：AI 回复不发送到任何平台的直播间输入框，仅由 MainViewModel 进 TTS 口播队列
 
     /** 视频号网页通道：复用 WebView 登录后的 cookie，走原生 HTTP 长轮询采评论 */
     fun startVhNative() {
@@ -283,7 +276,6 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                             if (platform.name != "视频号") {
                                                 client.attachWebView(this@apply, platform.selector)
                                             }
-                                            client.injectReplyScript("input, textarea, [contenteditable=true]")
                                             view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
                                                 val anon = CookieVault.isLoggedIn(r, platform.loginUrl) == false &&
                                                     r?.contains("hasLogin\":true") == true

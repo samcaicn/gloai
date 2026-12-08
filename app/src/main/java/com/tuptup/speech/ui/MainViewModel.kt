@@ -548,8 +548,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val result = llm.reply(workInfo(), productsText(), text)
             val reply = result.lines.firstOrNull()
             if (!reply.isNullOrBlank()) {
-                _aiReply.value = reply          // WebView 平台发回直播间网页输入框
-                android.util.Log.d("TuptupTTS", "reply(${result.mode}): $reply -> TTS 口播")
+                // 直播间只做语音讲解：回复不注入直播间输入框，只进 TTS 口播队列
+                android.util.Log.d("TuptupTTS", "reply(${result.mode}): $reply -> TTS 口播(不发表文字)")
                 db.commentHistoryDao().setReply(rowId, reply)
                 reloadHistory()
                 // 视频号 RPA 不发微信文字：回复一律 TTS 合成口播（欢迎语 + 回复都进队列）
