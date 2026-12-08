@@ -47,35 +47,34 @@ class DoubaoTtsEngine(private val ctx: Context) {
         /**
          * 6 个汉字音色 → 豆包 3.0 官方音色 ID（沿用端侧 sid 映射，用户无感）。
          * speaker = 2.0 ID；voice3 = 3.0 ID（命名不同，不能互换）。
-         * 2026-12-06 迭代：用户明确"不要台湾腔，要内地本地普通话音色（如川普等）"。
-         *   上一批的"随和小何"用的官方 3.0 ID 是 multi_female_xiaohe_taiwan_v3_uranus_bigtts，
-         *   官方就是台湾口音——换成内地地方口音音色：
-         *   安逸川妹（四川话）+ 豫州小妮（河南话），来自官方「趣味口音」分类。
+         * 2026-12-08 迭代：用户嫌上一批方言音色"很垃圾、完全没有主播应有的音色"，
+         *   换成官方音色库里的抖音/剪映同款 + 营销活力音色（普通话），
+         *   配合直播间主播语气指令 + 稍快语速，做真正的"主播感"而非素人念稿。
          */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
         val VOICES = listOf(
-            Voice(3, "邻家姐姐", "女声",
+            Voice(3, "元气小满", "女声",
                 "zh_female_wenrouxiaoya_uranus_bigtts",
-                "multi_female_chunribu_v3_uranus_bigtts"),          // 春日部姐姐：陪聊场景，邻居唠嗑感
-            Voice(9, "安逸川妹", "女声",
+                "multi_female_huoliyingxiao_nv_v3_uranus_bigtts"),  // 活力小满：营销活力，直播带货感
+            Voice(9, "俏皮阿妹", "女声",
                 "zh_female_vv_uranus_bigtts",
-                "multi_female_sichuandialectfemalevoicedb_3_v3_uranus_bigtts"), // 安逸川妹：四川话口音
-            Voice(21, "豫州小妮", "女声",
+                "multi_female_qiaopinv_v3_uranus_bigtts"),          // 俏皮女声：视频配音，年轻有梗
+            Voice(21, "邻家姐姐", "女声",
                 "zh_female_linjianvhai_uranus_bigtts",
-                "multi_female_henandialectfemalevoicedb_1_v3_uranus_bigtts"),   // 豫州小妮：河南话口音
-            Voice(58, "爽朗小弟", "男声",
+                "multi_female_chunribu_v3_uranus_bigtts"),          // 春日部姐姐：陪聊剪映同款，亲切
+            Voice(58, "开朗小弟", "男声",
                 "zh_male_m191_uranus_bigtts",
-                "multi_male_kailangdidi_v3_uranus_bigtts"),         // 开朗弟弟：陪聊场景，爽朗不装
-            Voice(66, "踏实大哥", "男声",
+                "multi_male_kailangdidi_v3_uranus_bigtts"),         // 开朗弟弟：抖音/剪映同款陪聊
+            Voice(66, "阳光小伙", "男声",
                 "zh_male_ruyayichen_uranus_bigtts",
-                "multi_male_m191_v3_uranus_bigtts"),                // 云舟：通用场景，稳重踏实
-            Voice(77, "实在小天", "男声",
+                "multi_male_yangguangqingnian_v3_uranus_bigtts"),   // 阳光青年：年轻明亮
+            Voice(77, "亮嗓小哥", "男声",
                 "zh_male_kuailexiaodong_uranus_bigtts",
-                "multi_male_taocheng_v3_uranus_bigtts")             // 小天：通用场景，实在自然
+                "multi_male_liangsangmengzai_v3_uranus_bigtts")     // 亮嗓萌仔：嗓门亮、有能量
         )
 
-        /** 诚恳聊天气质指令（TTS 3.0 instructions 字段，实测支持）。去播音腔的核心。 */
-        const val INSTRUCTIONS = "普通人和朋友面对面聊天的语气，诚恳、自然、放松，语速偏慢，不要播音腔，不要字正腔圆，不要表演感"
+        /** 直播间主播语气指令（TTS 3.0 instructions 字段）：热情、有感染力、快节奏、重音明显。 */
+        const val INSTRUCTIONS = "直播间带货主播的语气，热情、有感染力，语速稍快，重音明显，口语化，像在跟直播间老朋友唠嗑，重点词上调，不要新闻联播式播报"
         fun voice(sid: Int): Voice? = VOICES.firstOrNull { it.sid == sid }
 
         /** 2.0 语气指令（中文方括号，仅 2.0 体系用） */
@@ -128,8 +127,8 @@ class DoubaoTtsEngine(private val ctx: Context) {
                 })
                 put("enable_subtitle", false)
                 put("voice_settings", JSONObject().apply {
-                    put("speed", 0.92)   // 略慢，去掉赶稿式播音节奏
-                    put("pitch", -2)     // 略降调，去掉吊着的高音假感
+                    put("speed", 1.08)   // 主播节奏：稍快，有推进感
+                    put("pitch", 1)      // 略提亮，避免沉闷念稿感
                     if (useClone) put("similarity_boost", true)
                 })
             }.toString()

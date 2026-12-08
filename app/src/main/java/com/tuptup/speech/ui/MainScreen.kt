@@ -698,7 +698,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
         // 主播音色（豆包 2.0 云端，按性别筛选；点击即切换）
         CardBox {
             Text("音色列表", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain)
-            Hint("豆包 2.0 神经音色 · 女声 3 款 / 男声 3 款 · 点击即切换")
+            Hint("豆包 3.0 主播音色 · 女声 3 款 / 男声 3 款 · 点击即切换")
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("全部" to "all", "女声" to "女声", "男声" to "男声").forEach { (label, key) ->
