@@ -371,7 +371,10 @@ private fun TimerSheet(room: StudioRoom, onRoom: (StudioRoom) -> Unit, onDismiss
         }
         Spacer(Modifier.height(18.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = { onRoom(room.copy(timedStartAt = 0)) }, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = {
+                onRoom(room.copy(timedStartAt = 0))
+                onDismiss()
+            }, modifier = Modifier.weight(1f)) {
                 Text("取消定时")
             }
             Button(onClick = {

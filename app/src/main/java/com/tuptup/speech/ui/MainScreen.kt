@@ -578,7 +578,16 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                             }
                         }
                     }) { Text(if (ssoLogged) "重新登录 SSO" else "登录 SSO", fontSize = 12.sp) }
-                    OutlinedButton(onClick = { ssoSheetUrl = SsoManager.payUrl() }) {
+                    OutlinedButton(onClick = {
+                        if (!ssoLogged) {
+                            // /pay/* 未登录只返回 401 JSON，WebView 会是一片空白：先走登录
+                            toast("请先登录 SSO，再进入支付页")
+                            scope.launch {
+                                try { ssoSheetUrl = SsoManager.beginLogin(ctx) }
+                                catch (e: Exception) { toast("登录页打开失败：${e.message?.take(30)}") }
+                            }
+                        } else ssoSheetUrl = SsoManager.payUrl()
+                    }) {
                         Text("充值 / 支付", fontSize = 12.sp)
                     }
                 }
@@ -680,7 +689,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                             cloneSpeaker = sid; s.doubaoCloneSpeaker = sid
                             mode = "doubao_clone"; s.voiceMode = "doubao_clone"
                             toast("豆包克隆成功，已切换")
-                        } else toast("克隆失败：检查豆包 Key 是否开通声音复刻 2.0")
+                        } else toast("克隆失败：请检查 SSO 登录 / 声音复刻权限")
                     }
                 }
             }, modifier = Modifier.fillMaxWidth(), enabled = !cloneBusy) {
@@ -694,7 +703,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
         // 主播音色（豆包 2.0 云端，按性别筛选；点击即切换）
         CardBox {
             Text("音色列表", fontWeight = FontWeight.Bold, fontSize = 15.sp, color = TextMain)
-            Hint("豆包 3.0 主播音色 · 女声 3 款 / 男声 3 款 · 点击即切换")
+            Hint("豆包 3.0 主播音色 · 女声 4 款 / 男声 1 款 · 点击即切换")
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("全部" to "all", "女声" to "女声", "男声" to "男声").forEach { (label, key) ->
