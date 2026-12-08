@@ -267,6 +267,57 @@ class SsoClient(
         return tokens
     }
 
+    /**
+     * 原生 headless 密码登录（不走 H5 登录页，App 内直接出原生表单）：
+     * POST /password/authorize（带 Accept: application/json 进 JSON 模式）
+     * → {"ok":true,"redirect":"tuptup://callback?code=..&state=.."}
+     * 返回 (code, verifier)；调用方用 completeHumanLogin(code, verifier, redirectUri) 换 token。
+     * 🔴 Origin 必须命中服务端 ALLOWED_ORIGINS（*.tuptup.top），否则 403 origin_not_allowed。
+     * JSON 模式（非表单流）服务端跳过人机验证字段校验，限流照常生效。
+     */
+    fun headlessPasswordLogin(email: String, password: String, redirectUri: String): Pair<String, String> {
+        ensureDevice()
+        val (verifier, challenge) = pkce()
+        val state = nonce()
+        val q = listOf(
+            "client_id" to clientId,
+            "redirect_uri" to redirectUri,
+            "response_type" to "code",
+            "code_challenge" to challenge,
+            "code_challenge_method" to "S256",
+            "state" to state,
+        ).joinToString("&") { (k, v) -> "${Uri.encode(k)}=${Uri.encode(v)}" }
+        val form = listOf(
+            "email" to email,
+            "password" to password,
+        ).joinToString("&") { (k, v) -> "${Uri.encode(k)}=${Uri.encode(v)}" }
+        val conn = URL("${base()}/password/authorize?$q").openConnection() as HttpURLConnection
+        conn.requestMethod = "POST"
+        conn.doOutput = true
+        conn.connectTimeout = TimeUnit.SECONDS.toMillis(10).toInt()
+        conn.readTimeout = TimeUnit.SECONDS.toMillis(15).toInt()
+        conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+        conn.setRequestProperty("Accept", "application/json")
+        conn.setRequestProperty("Origin", "https://zhibo.tuptup.top")
+        OutputStreamWriter(conn.outputStream).use { it.write(form) }
+        val code = conn.responseCode
+        val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
+            ?.bufferedReader()?.use { it.readText() } ?: ""
+        val j = try {
+            JSONObject(text)
+        } catch (_: Exception) {
+            throw IllegalStateException("SSO 服务响应异常（HTTP $code）")
+        }
+        if (!j.optBoolean("ok") || j.optString("redirect").isBlank()) {
+            throw IllegalStateException(
+                j.optString("message").ifBlank { j.optString("error", "登录失败（HTTP $code）") }
+            )
+        }
+        val authCode = Uri.parse(j.getString("redirect")).getQueryParameter("code")
+            ?: throw IllegalStateException("SSO 未返回授权码")
+        return authCode to verifier
+    }
+
     /** deep link 里取到的 code → token */
     fun exchangeCode(code: String, verifier: String, redirectUri: String): JSONObject {
         val form = listOf(
