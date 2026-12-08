@@ -3,7 +3,6 @@ package com.tuptup.speech.sso
 import android.content.Context
 import android.content.SharedPreferences
 import android.util.Base64
-import java.security.SecureRandom
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -56,8 +55,11 @@ class SsoStore(private val context: Context, private val clientId: String) {
             put("savedAt", System.currentTimeMillis())
         }.toString()
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        val iv = ByteArray(12).also { SecureRandom().nextBytes(it) }
-        cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey(), GCMParameterSpec(128, iv))
+        // AndroidKeyStore 的 AES-GCM key 默认 randomizedEncryptionRequired=true，
+        // 加密时禁止调用方自带 IV（会抛 "Caller-provided IV not permitted"）。
+        // 由 Keystore 生成 IV，再从 cipher.iv 取出和密文一起持久化，解密时显式传入。
+        cipher.init(Cipher.ENCRYPT_MODE, getOrCreateKey())
+        val iv = cipher.iv
         val enc = cipher.doFinal(json.toByteArray())
         prefs.edit()
             .putString("enc", Base64.encodeToString(enc, Base64.NO_WRAP))
