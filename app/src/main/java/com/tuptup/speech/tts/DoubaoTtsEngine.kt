@@ -36,27 +36,24 @@ class DoubaoTtsEngine(private val ctx: Context) {
         private const val TAG = "DoubaoTTS"
         private const val WORKER_BASE = "https://zhibo.tuptup.top"
 
-        /** 6 个汉字音色 → 豆包 3.0 官方音色 ID（与 Worker 白名单一致） */
+        /** 5 款直播带货向音色 → 豆包 3.0 官方音色 ID（与 Worker 白名单一致） */
         data class Voice(val sid: Int, val name: String, val gender: String, val speaker: String, val voice3: String)
         val VOICES = listOf(
             Voice(3, "元气小满", "女声",
                 "zh_female_wenrouxiaoya_uranus_bigtts",
                 "multi_female_huoliyingxiao_nv_v3_uranus_bigtts"),
-            Voice(9, "营销小楠", "女声",
-                "zh_female_vv_uranus_bigtts",
-                "multi_female_yingxiaokefu_xiaonan_v3_uranus_bigtts"),
-            Voice(21, "邻家姐姐", "女声",
-                "zh_female_linjianvhai_uranus_bigtts",
-                "multi_female_chunribu_v3_uranus_bigtts"),
-            Voice(58, "开朗小弟", "男声",
-                "zh_male_m191_uranus_bigtts",
-                "multi_male_kailangdidi_v3_uranus_bigtts"),
-            Voice(66, "阳光小伙", "男声",
-                "zh_male_ruyayichen_uranus_bigtts",
-                "multi_male_yangguangqingnian_v3_uranus_bigtts"),
-            Voice(77, "流畅女声", "女声",
-                "zh_male_kuailexiaodong_uranus_bigtts",
-                "multi_female_liuchangnv_v3_uranus_bigtts")
+            Voice(9, "TVB女声", "女声",
+                "zh_female_tvbnv_uranus_bigtts",
+                "multi_female_tvbnv_v3_uranus_bigtts"),
+            Voice(21, "黑猫咪仔", "女声",
+                "zh_female_mizai_saturn_bigtts",
+                "multi_female_mizai_v3_uranus_bigtts"),
+            Voice(58, "擎苍", "男声",
+                "zh_male_qingcang_uranus_bigtts",
+                "multi_male_qingcang_v3_uranus_bigtts"),
+            Voice(66, "俏皮女声", "女声",
+                "zh_female_qiaopinv_uranus_bigtts",
+                "multi_female_qiaopinv_v3_uranus_bigtts")
         )
 
         /** 购物主播语气（Worker 侧同一套指令） */
