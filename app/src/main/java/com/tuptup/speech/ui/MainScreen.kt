@@ -513,6 +513,8 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var doubaoOn by remember { mutableStateOf(s.doubaoEnabled) }
     var ssoLogged by remember { mutableStateOf(SsoManager.isLoggedIn(ctx)) }
     var ssoSheetUrl by remember { mutableStateOf<String?>(null) }
+    var showNativeLogin by remember { mutableStateOf(false) }
+    var loginBusy by remember { mutableStateOf(false) }
     var cloneSpeaker by remember { mutableStateOf(s.doubaoCloneSpeaker) }
     var cloneBusy by remember { mutableStateOf(false) }
     var speed by remember { mutableFloatStateOf(s.ttsSpeed) }
@@ -569,23 +571,14 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                 Spacer(Modifier.height(6.dp))
                 Hint("厂商 Key 只存在服务端 Worker，客户端不再保存；用 SSO 登录换取短时效 token")
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = {
-                        scope.launch {
-                            try {
-                                ssoSheetUrl = SsoManager.beginLogin(ctx)
-                            } catch (e: Exception) {
-                                toast("登录页打开失败：${e.message?.take(30)}")
-                            }
-                        }
-                    }) { Text(if (ssoLogged) "重新登录 SSO" else "登录 SSO", fontSize = 12.sp) }
+                    Button(onClick = { showNativeLogin = true }) {
+                        Text(if (ssoLogged) "重新登录 SSO" else "登录 SSO", fontSize = 12.sp)
+                    }
                     OutlinedButton(onClick = {
                         if (!ssoLogged) {
                             // /pay/* 未登录只返回 401 JSON，WebView 会是一片空白：先走登录
                             toast("请先登录 SSO，再进入支付页")
-                            scope.launch {
-                                try { ssoSheetUrl = SsoManager.beginLogin(ctx) }
-                                catch (e: Exception) { toast("登录页打开失败：${e.message?.take(30)}") }
-                            }
+                            showNativeLogin = true
                         } else ssoSheetUrl = SsoManager.payUrl()
                     }) {
                         Text("充值 / 支付", fontSize = 12.sp)
@@ -809,6 +802,64 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
                     ssoLogged = ok
                     toast(if (ok) "SSO 登录成功，TTS 走 Worker" else "SSO 登录失败")
                 }
+            }
+        )
+    }
+
+    // 原生 SSO 登录（headless JSON 直连 /password/authorize，不经过 H5 登录页）
+    if (showNativeLogin) {
+        var email by remember { mutableStateOf("") }
+        var pwd by remember { mutableStateOf("") }
+        var err by remember { mutableStateOf<String?>(null) }
+        AlertDialog(
+            onDismissRequest = { if (!loginBusy) showNativeLogin = false },
+            title = { Text("登录统一账号", fontSize = 16.sp) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = email, onValueChange = { email = it },
+                        label = { Text("邮箱") }, singleLine = true, enabled = !loginBusy
+                    )
+                    OutlinedTextField(
+                        value = pwd, onValueChange = { pwd = it },
+                        label = { Text("密码") }, singleLine = true, enabled = !loginBusy,
+                        visualTransformation = PasswordVisualTransformation()
+                    )
+                    err?.let { Text(it, color = Danger, fontSize = 12.sp) }
+                    Text(
+                        "没有账号 / 忘记密码？用网页登录页注册找回",
+                        fontSize = 11.sp, color = Muted,
+                        modifier = Modifier.clickable {
+                            showNativeLogin = false
+                            scope.launch {
+                                try { ssoSheetUrl = SsoManager.beginLogin(ctx) }
+                                catch (e: Exception) { toast("登录页打开失败：${e.message?.take(30)}") }
+                            }
+                        }
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = !loginBusy && email.isNotBlank() && pwd.isNotBlank(),
+                    onClick = {
+                        loginBusy = true; err = null
+                        scope.launch {
+                            try {
+                                SsoManager.loginPassword(ctx, email.trim(), pwd)
+                                ssoLogged = true
+                                showNativeLogin = false
+                                toast("SSO 登录成功，TTS 走 Worker")
+                            } catch (e: Exception) {
+                                err = e.message?.take(80) ?: "登录失败"
+                            }
+                            loginBusy = false
+                        }
+                    }
+                ) { Text(if (loginBusy) "登录中…" else "登录") }
+            },
+            dismissButton = {
+                TextButton(onClick = { if (!loginBusy) showNativeLogin = false }) { Text("取消") }
             }
         )
     }

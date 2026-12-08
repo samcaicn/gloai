@@ -63,6 +63,24 @@ object SsoManager {
         step.authorizeUrl
     }
 
+    /**
+     * 原生账号密码登录（headless JSON，不经过 H5 登录页）：
+     * 设备归并、token 落 AndroidKeyStore 加密存储，与 WebView 路径完全一致。
+     * 失败抛 IllegalStateException（message 为服务端返回的中文错误）。
+     */
+    suspend fun loginPassword(ctx: Context, email: String, password: String): Unit =
+        withContext(Dispatchers.IO) {
+            val (code, verifier) = client(ctx).headlessPasswordLogin(email, password, REDIRECT_URI)
+            val tokens = client(ctx).completeHumanLogin(code, verifier, REDIRECT_URI)
+            val access = tokens.optString("access_token")
+            if (access.isBlank()) throw IllegalStateException("token 交换失败")
+            store(ctx).save(
+                access,
+                tokens.optString("refresh_token"),
+                tokens.optLong("expires_in", 3600)
+            )
+        }
+
     /** deep link 拿到的 code 换 token 并落安全存储 */
     suspend fun completeLogin(ctx: Context, code: String): Boolean = withContext(Dispatchers.IO) {
         val verifier = pendingVerifier ?: return@withContext false
