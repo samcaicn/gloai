@@ -1,0 +1,96 @@
+package com.tuptup.speech.sso
+
+import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+/**
+ * 快直播 App 的 SSO 接入层：
+ * - 设备静默登录（已绑定设备）或人类账号登录（首次绑定）；
+ * - token 存 AndroidKeyStore 加密的 SsoTokenStore，自动刷新；
+ * - TTS Worker 每次请求取这里的短时效 access_token。
+ */
+object SsoManager {
+    private const val ISSUER = "https://sso.tuptup.top"
+    private const val CLIENT_ID = "app_mobile"
+    private const val REDIRECT_URI = "tuptup://callback"
+    private const val PAY_BASE = "https://sso.tuptup.top/pay"
+
+    @Volatile private var tokenStore: SsoTokenStore? = null
+    @Volatile private var pendingVerifier: String? = null
+    @Volatile private var pendingHuman = false
+
+    private fun store(ctx: Context): SsoTokenStore =
+        tokenStore ?: synchronized(this) {
+            tokenStore ?: SsoTokenStore(ctx.applicationContext, CLIENT_ID).also { tokenStore = it }
+        }
+
+    private fun client(ctx: Context): SsoClient =
+        SsoClient(ctx.applicationContext, ISSUER, CLIENT_ID)
+
+    fun isLoggedIn(ctx: Context): Boolean = store(ctx).get() != null
+
+    /** 取可用的 access_token；过期自动用 refresh_token 续期，失败返回 null */
+    suspend fun accessToken(ctx: Context): String? = withContext(Dispatchers.IO) {
+        val st = store(ctx)
+        val cur = st.get() ?: return@withContext null
+        if (cur.valid()) return@withContext cur.access
+        if (cur.refresh.isBlank()) return@withContext null
+        try {
+            val fresh = client(ctx).refresh(cur.refresh)
+            val access = fresh.optString("access_token")
+            if (access.isBlank()) {
+                st.clear()
+                return@withContext null
+            }
+            st.save(
+                access,
+                fresh.optString("refresh_token", cur.refresh),
+                fresh.optLong("expires_in", 3600)
+            )
+            access
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** 返回登录页 URL；调用方用 WebView/Custom Tab 打开，回调走 tuptup://callback?code= */
+    suspend fun beginLogin(ctx: Context): String = withContext(Dispatchers.IO) {
+        val step = client(ctx).beginLoginOrBind(REDIRECT_URI)
+        pendingVerifier = step.verifier
+        pendingHuman = step is SsoClient.LoginStep.Human
+        step.authorizeUrl
+    }
+
+    /** deep link 拿到的 code 换 token 并落安全存储 */
+    suspend fun completeLogin(ctx: Context, code: String): Boolean = withContext(Dispatchers.IO) {
+        val verifier = pendingVerifier ?: return@withContext false
+        try {
+            val tokens = if (pendingHuman) {
+                client(ctx).completeHumanLogin(code, verifier, REDIRECT_URI)
+            } else {
+                client(ctx).exchangeCode(code, verifier, REDIRECT_URI)
+            }
+            val access = tokens.optString("access_token")
+            if (access.isBlank()) return@withContext false
+            store(ctx).save(
+                access,
+                tokens.optString("refresh_token"),
+                tokens.optLong("expires_in", 3600)
+            )
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    fun logout(ctx: Context) {
+        try { client(ctx).revoke() } catch (_: Exception) {}
+        store(ctx).clear()
+        pendingVerifier = null
+    }
+
+    /** 支付页：同域 sso_sess + Bearer 双通道，WebView 登录后可直接使用 */
+    fun payUrl(path: String = "/wallet"): String = PAY_BASE + path
+}
