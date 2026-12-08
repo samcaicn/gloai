@@ -197,7 +197,12 @@ object TtsFloatWindow {
                     }
                     moved
                 }
-                MotionEvent.ACTION_UP -> moved
+                MotionEvent.ACTION_UP -> {
+                    // DOWN 已被本监听器消费，View 的 OnClickListener 收不到完整点击链，
+                    // 未拖动时在这里显式补发点击
+                    if (!moved) v.performClick()
+                    moved
+                }
                 else -> false
             }
         }
