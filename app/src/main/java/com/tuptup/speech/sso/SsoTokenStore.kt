@@ -35,11 +35,11 @@ class SsoTokenStore(context: Context, clientId: String) {
             kg.init(
                 android.security.keystore.KeyGenParameterSpec.Builder(
                     keyAlias,
-                    android.security.keystore.KeyGenParameterSpec.PURPOSE_ENCRYPT or
-                        android.security.keystore.KeyGenParameterSpec.PURPOSE_DECRYPT
+                    android.security.keystore.KeyProperties.PURPOSE_ENCRYPT or
+                        android.security.keystore.KeyProperties.PURPOSE_DECRYPT
                 )
-                    .setBlockModes(android.security.keystore.KeyGenParameterSpec.BLOCK_MODE_GCM)
-                    .setEncryptionPaddings(android.security.keystore.KeyGenParameterSpec.ENCRYPTION_PADDING_NONE)
+                    .setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE)
                     .setKeySize(256)
                     .build()
             )

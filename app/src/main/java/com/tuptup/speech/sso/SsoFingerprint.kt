@@ -57,9 +57,9 @@ object SsoFingerprint {
                 kg.init(
                     android.security.keystore.KeyGenParameterSpec.Builder(
                         KEY_ALIAS,
-                        KeyStore.Purpose.SIGN or KeyStore.Purpose.VERIFY
+                        android.security.keystore.KeyProperties.PURPOSE_SIGN or android.security.keystore.KeyProperties.PURPOSE_VERIFY
                     )
-                        .setDigests(android.security.keystore.KeyGenParameterSpec.DIGEST_SHA256)
+                        .setDigests(android.security.keystore.KeyProperties.DIGEST_SHA256)
                         .build()
                 )
                 kg.generateKey()
