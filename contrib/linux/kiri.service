@@ -1,0 +1,43 @@
+# Kiri on a Linux host: containers on this machine's kernel, no VM.
+# Install: cargo xtask linux, copy target/linux/release/{kiri,kiri-init} to
+# /usr/local/bin, then:  cp kiri.service /etc/systemd/system/ &&
+#   groupadd -f kiri && systemctl enable --now kiri
+# Users in the `kiri` group:  docker context create kiri --docker host=unix:///run/kiri/docker.sock
+# Membership of the `kiri` group is root-equivalent (a member can mount any
+# path into a container as root), exactly like the `docker` group.
+[Unit]
+Description=Kiri container engine
+Documentation=https://kiri.canestack.com
+# After docker.service, when Docker is installed (ordering only: Kiri starts
+# without it): at boot Docker's docker0 and networks are up first, and Kiri
+# picks its subnets around them, rather than the two taking the same one.
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/kiri daemon
+Environment=KIRI_SOCKET=/run/kiri/docker.sock
+Environment=KIRI_SOCKET_GROUP=kiri
+Environment=HOME=/var/lib/kiri-daemon
+# The daemon creates the cgroups its containers run in.
+Delegate=yes
+# What containers inherit, as docker.service and containerd.service set it:
+# no process or core-size limit (systemd's defaults give a per-user process
+# limit and a soft core size of 0), and no task limit on the unit, whose
+# cgroup holds every container. Open files need nothing here: each
+# container gets Docker's 1048576 of its own.
+LimitNPROC=infinity
+LimitCORE=infinity
+TasksMax=infinity
+# Not docker.service's KillMode=process: nothing of the engine outlives it
+# (containers stop with it). Nor its OOMScoreAdjust=-500: containers would
+# inherit it, where Docker gives a container 0.
+KillMode=mixed
+Restart=on-failure
+RuntimeDirectory=kiri
+# 0755: members of kiri reach the socket (itself 0660 root:kiri) through it.
+RuntimeDirectoryMode=0755
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
