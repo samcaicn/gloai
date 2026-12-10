@@ -318,6 +318,91 @@ class SsoClient(
         return authCode to verifier
     }
 
+    /**
+     * 原生 headless 注册（复刻 sso-ui 注册页，不走 H5）：
+     * POST /password/register（Accept: application/json）
+     *   - 用户名（非邮箱）注册：一步成功 → {"ok":true,"redirect":"...code=.."}
+     *   - 邮箱注册：返回 {"ok":true,"step":"verify","tx":"..."} 需再走 [headlessRegisterVerify]
+     * 返回 RegisterStep；PKCE verifier 由调用方保存，verify/换 token 时沿用。
+     */
+    fun headlessRegister(username: String, password: String, redirectUri: String): RegisterStep {
+        ensureDevice()
+        val (verifier, challenge) = pkce()
+        val state = nonce()
+        val q = listOf(
+            "client_id" to clientId,
+            "redirect_uri" to redirectUri,
+            "response_type" to "code",
+            "code_challenge" to challenge,
+            "code_challenge_method" to "S256",
+            "state" to state,
+        ).joinToString("&") { (k, v) -> "${Uri.encode(k)}=${Uri.encode(v)}" }
+        val form = listOf(
+            "action" to "register",
+            "username" to username,
+            "password" to password,
+            "repeat" to password,
+        ).joinToString("&") { (k, v) -> "${Uri.encode(k)}=${Uri.encode(v)}" }
+        val j = postPasswordJson("${base()}/password/register?$q", form, null)
+        if (!j.optBoolean("ok")) {
+            throw IllegalStateException(j.optString("message").ifBlank { j.optString("error", "注册失败") })
+        }
+        if (j.optString("step", "") == "verify") {
+            return RegisterStep.Verify(tx = j.optString("tx"), verifier = verifier, email = username)
+        }
+        val authCode = Uri.parse(j.optString("redirect")).getQueryParameter("code")
+            ?: throw IllegalStateException("注册未返回授权码")
+        return RegisterStep.Done(code = authCode, verifier = verifier)
+    }
+
+    /** 邮箱验证码：把上一轮 tx 用 X-SSO-TX 回传，POST action=verify 完成建号并拿 code */
+    fun headlessRegisterVerify(email: String, code: String, tx: String, verifier: String, redirectUri: String): String {
+        val q = listOf(
+            "client_id" to clientId,
+            "redirect_uri" to redirectUri,
+            "response_type" to "code",
+            "state" to nonce(),
+        ).joinToString("&") { (k, v) -> "${Uri.encode(k)}=${Uri.encode(v)}" }
+        val form = listOf(
+            "action" to "verify",
+            "email" to email,
+            "code" to code,
+        ).joinToString("&") { (k, v) -> "${Uri.encode(k)}=${Uri.encode(v)}" }
+        val j = postPasswordJson("${base()}/password/register?$q", form, tx)
+        if (!j.optBoolean("ok")) {
+            throw IllegalStateException(j.optString("message").ifBlank { j.optString("error", "验证码错误") })
+        }
+        return Uri.parse(j.optString("redirect")).getQueryParameter("code")
+            ?: throw IllegalStateException("验证通过但未返回授权码")
+    }
+
+    /** /password/* headless JSON 公共 POST：带 Origin、可选 X-SSO-TX 接力 */
+    private fun postPasswordJson(url: String, form: String, tx: String?): JSONObject {
+        val conn = URL(url).openConnection() as HttpURLConnection
+        conn.requestMethod = "POST"
+        conn.doOutput = true
+        conn.connectTimeout = TimeUnit.SECONDS.toMillis(10).toInt()
+        conn.readTimeout = TimeUnit.SECONDS.toMillis(15).toInt()
+        conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+        conn.setRequestProperty("Accept", "application/json")
+        conn.setRequestProperty("Origin", "https://zhibo.tuptup.top")
+        if (!tx.isNullOrBlank()) conn.setRequestProperty("X-SSO-TX", tx)
+        OutputStreamWriter(conn.outputStream).use { it.write(form) }
+        val code = conn.responseCode
+        val text = (if (code in 200..299) conn.inputStream else conn.errorStream)
+            ?.bufferedReader()?.use { it.readText() } ?: ""
+        return try {
+            JSONObject(text)
+        } catch (_: Exception) {
+            throw IllegalStateException("SSO 服务响应异常（HTTP $code）")
+        }
+    }
+
+    sealed class RegisterStep {
+        data class Done(val code: String, val verifier: String) : RegisterStep()
+        data class Verify(val tx: String, val verifier: String, val email: String) : RegisterStep()
+    }
+
     /** deep link 里取到的 code → token */
     fun exchangeCode(code: String, verifier: String, redirectUri: String): JSONObject {
         val form = listOf(
