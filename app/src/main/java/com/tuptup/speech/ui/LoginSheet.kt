@@ -149,7 +149,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
         Surface(modifier = Modifier.fillMaxSize(), color = Bg) {
             Column(Modifier.fillMaxSize().statusBarsPadding()
                 // Dialog 窗口导航栏 inset 不可靠（ColorOS 报 0），用 Activity 真实值兜底
-                .padding(bottom = remember { dialogNavBarBottom(ctx, LocalDensity.current) })
+                .padding(bottom = dialogNavBarBottom(ctx, LocalDensity.current))
                 .padding(horizontal = 16.dp)) {
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
