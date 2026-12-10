@@ -3,14 +3,23 @@
  *
  * 安全边界：
  * - 火山豆包 API Key 只存 Worker secret（DOUBAO_API_KEY），客户端永远拿不到；
+ * - 话术网关 Key 只存 Worker secret（AI_API_KEY），内置请求 aiapi.tuptup.top，
+ *   客户端界面已去掉接口/凭据配置，只传评论文本，看不到网关地址与 Key；
  * - 客户端只持 SSO access_token（短时效、可撤销、存 Android Keystore），
  *   每次请求由本 Worker 走 SSO JWKS 验签 + audience 校验 + 文本/参数白名单；
- * - token 泄露最多冒用该用户的 TTS 额度，拿不到厂商 Key。
+ * - token 泄露最多冒用该用户的 TTS/话术额度，拿不到厂商 Key。
+ *
+ * 端点：/api/tts（合成）· /api/tts/clone（复刻）· /api/script（话术/AI 回复，内置 aiapi）
  */
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 
 interface Env {
   DOUBAO_API_KEY: string
+  // 话术/AI 回复网关密钥：只存 Worker secret（npx wrangler secret put AI_API_KEY），
+  // 绝不进 git、绝不进客户端。客户端只拿 SSO token，调本 Worker 的 /api/script。
+  AI_API_KEY: string
+  AI_API_BASE?: string
+  AI_MODEL?: string
   SSO_ISSUER: string
   SSO_JWKS: string
   SSO_AUDIENCE: string
@@ -196,13 +205,75 @@ async function doClone(request: Request, env: Env, sub: string): Promise<Respons
   }
 }
 
+/**
+ * 话术 / 弹幕 AI 回复生成：内置请求 aiapi.tuptup.top（OpenAI 兼容 /v1/chat/completions）。
+ * 🔴 网关 Key 只在 Worker secret（AI_API_KEY），APK 端看不到也拿不到——界面已去掉接口/凭据配置。
+ * 客户端只传评论文本 + 可选人设/产品上下文，本函数拼装 system 提示词，防止端侧注入套额度/越权。
+ */
+async function doScript(request: Request, env: Env, sub: string): Promise<Response> {
+  let body: any
+  try { body = await request.json() } catch { return json({ error: '请求体不是 JSON' }, 400) }
+
+  const comment = typeof body.comment === 'string' ? body.comment.trim() : ''
+  const context = typeof body.context === 'string' ? body.context.slice(0, 500) : ''
+  if (!comment) return json({ error: 'comment 为空' }, 400)
+  if (comment.length > 500) return json({ error: 'comment 超过 500 字' }, 413)
+
+  if (!env.AI_API_KEY) return json({ error: '服务端未配置 AI_API_KEY' }, 500)
+  const base = (env.AI_API_BASE || 'https://aiapi.tuptup.top/v1').replace(/\/+$/, '')
+  const model = env.AI_MODEL || 'deepseek-v4.1-flash'
+
+  // 人设/带货产品来自 admin 下发（context），端侧只能传评论，不能改 system 提示词
+  const system = [
+    '你是直播间的带货主播助手，用口语化、热情的语气简短回复观众评论，控制在 80 字以内。',
+    context ? `本场人设与带货产品：${context}` : '',
+  ].filter(Boolean).join('\n')
+
+  const payload = {
+    model,
+    messages: [
+      { role: 'system', content: system },
+      { role: 'user', content: comment },
+    ],
+    temperature: 0.8,
+    max_tokens: 200,
+  }
+
+  const t0 = Date.now()
+  try {
+    const upstream = await fetch(base + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${env.AI_API_KEY}`,
+        'Content-Type': 'application/json; charset=utf-8',
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(25000),
+    })
+    const text = await upstream.text()
+    if (!upstream.ok) {
+      console.warn('script upstream http', upstream.status, text.slice(0, 200))
+      return json({ error: `话术网关 ${upstream.status}`, detail: text.slice(0, 200) }, 502)
+    }
+    let data: any
+    try { data = JSON.parse(text) } catch { return json({ error: '话术网关响应非 JSON' }, 502) }
+    const reply = String(data?.choices?.[0]?.message?.content || '').trim()
+    if (!reply) return json({ error: '话术网关返回空回复' }, 502)
+    console.log('script ok', { sub, ms: Date.now() - t0, model, chars: reply.length })
+    return json({ reply, model })
+  } catch (e: any) {
+    // 网关抖动/超时：客户端不应干等，直接返回可降级的错误
+    return json({ error: `话术网关异常 ${String(e?.message || e).slice(0, 100)}` }, 502)
+  }
+}
+
 export async function handleFetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
     if (url.pathname === '/health') {
       return json({ ok: true, service: 'zhiboapp-tts', time: new Date().toISOString() })
     }
-    if (url.pathname !== '/api/tts' && url.pathname !== '/api/tts/clone') {
+    if (!['/api/tts', '/api/tts/clone', '/api/script'].includes(url.pathname)) {
       return json({ error: 'Not Found' }, 404)
     }
     if (request.method !== 'POST') return json({ error: 'Method Not Allowed' }, 405)
@@ -210,6 +281,7 @@ export async function handleFetch(request: Request, env: Env): Promise<Response>
     const a = await auth(request, env)
     if (!a.ok) return json({ error: a.error }, a.status)
 
+    if (url.pathname === '/api/script') return doScript(request, env, a.sub)
     return url.pathname === '/api/tts'
       ? doTts(request, env, a.sub)
       : doClone(request, env, a.sub)

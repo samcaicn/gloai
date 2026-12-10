@@ -10,12 +10,16 @@ routes = [
 ]
 
 # 敏感信息只作为 Worker secret，绝不进 git / 客户端：
-#   npx wrangler secret put DOUBAO_API_KEY
+#   npx wrangler secret put DOUBAO_API_KEY    # 火山 TTS Key
+#   npx wrangler secret put AI_API_KEY        # aiapi.tuptup.top 话术网关 Key（APK 端不可见）
 # 可选：SSO token 验签走 JWKS（公开端点，无需 secret）
 [vars]
 SSO_ISSUER = "https://sso.tuptup.top"
 SSO_JWKS = "https://sso.tuptup.top/.well-known/jwks.json"
 SSO_AUDIENCE = "app_mobile"
+# 话术/AI 回复网关：内置 aiapi.tuptup.top，界面不再提供接口配置
+AI_API_BASE = "https://aiapi.tuptup.top/v1"
+AI_MODEL = "deepseek-v4.1-flash"
 
 [observability]
 enabled = true
