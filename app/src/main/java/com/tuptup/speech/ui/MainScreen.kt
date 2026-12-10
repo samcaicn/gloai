@@ -1,8 +1,10 @@
 package com.tuptup.speech.ui
 
 import android.Manifest
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings as AndroidSettings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -26,11 +28,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.tuptup.speech.data.CompanionScene
 import com.tuptup.speech.data.Product
 import com.tuptup.speech.data.Settings
@@ -94,6 +99,45 @@ fun MainScreen(vm: MainViewModel) {
         micPerm.launch(Manifest.permission.RECORD_AUDIO)
         val info = withContext(Dispatchers.IO) { HotUpdate.check(ctx) }
         updateInfo = info
+    }
+
+    // 悬浮窗权限：每次启动检测 1 次。没有就提示，用户点「去授权」跳系统悬浮窗设置页。
+    // 从设置页返回（ON_RESUME）自动复检，授权过就不再打扰。
+    var overlayTip by remember { mutableStateOf(!AndroidSettings.canDrawOverlays(ctx)) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val obs = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                overlayTip = !AndroidSettings.canDrawOverlays(ctx)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(obs)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(obs) }
+    }
+    if (overlayTip) {
+        AlertDialog(
+            onDismissRequest = { overlayTip = false },
+            title = { Text("开启悬浮窗权限", fontSize = 16.sp) },
+            text = {
+                Text("播讲时悬浮状态球（暂停/继续）需要悬浮窗权限才能显示。去「显示在其他应用上层」里允许本应用后，回到 App 即可。",
+                    fontSize = 13.sp, color = Muted)
+            },
+            confirmButton = {
+                Button(onClick = {
+                    overlayTip = false
+                    runCatching {
+                        ctx.startActivity(android.content.Intent(
+                            AndroidSettings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:com.tuptup.speech")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                    }.onFailure {
+                        android.widget.Toast.makeText(ctx, "打开设置失败，请到系统设置里手动开启", android.widget.Toast.LENGTH_SHORT).show()
+                    }
+                }) { Text("去授权") }
+            },
+            dismissButton = {
+                TextButton(onClick = { overlayTip = false }) { Text("暂不") }
+            }
+        )
     }
 
     Scaffold(
@@ -333,7 +377,7 @@ fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("直播话术", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                    Text("初始 30 条 · 每播讲 10 条自动 +1 · 点击可修改", color = Muted, fontSize = 11.sp)
+                    Text("初始 10 条 · 每播讲 20 条请求 AI +1 · 点击可修改", color = Muted, fontSize = 11.sp)
                 }
                 StatusDot(ui)
             }
@@ -353,7 +397,7 @@ fun ScriptPage(vm: MainViewModel, ui: UiState, mod: Modifier) {
                 )
                 Spacer(Modifier.height(8.dp))
                 Hint(if (ui.generating) "AI 正在自动生成话术，无需操作；生成完即可随机口播。"
-                     else "初始 30 条，直播空闲时随机口播；每播讲 10 条自动加 1 条新话术。点任意一条即可修改文字。")
+                     else "初始 10 条，直播空闲时随机口播；每播讲 20 条请求 AI 接口加 1 条新话术。点任意一条即可修改文字。")
             }
             if (ui.note.isNotBlank()) CardBox { Hint(ui.note) }
         }
@@ -875,7 +919,6 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
         onClose = { showAccount = false },
         onChanged = { ssoLogged = it },
         onPay = { ssoSheetUrl = SsoManager.payUrl() },
-        onOpenUrl = { ssoSheetUrl = it },
     )
     ssoSheetUrl?.let { url ->
         SsoWebViewSheet(url = url, onClose = { ssoSheetUrl = null },
@@ -902,7 +945,6 @@ private fun AccountSheet(
     onClose: () -> Unit,
     onChanged: (Boolean) -> Unit,
     onPay: () -> Unit,
-    onOpenUrl: (String) -> Unit,
 ) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -966,15 +1008,19 @@ private fun AccountSheet(
                     }
                     err?.let { Text(it, color = Danger, fontSize = 12.sp) }
                     if (tab == 0 && v == null) {
-                        Text("忘记密码？用网页找回", fontSize = 11.sp, color = Accent,
+                        Text("忘记密码？用浏览器找回", fontSize = 11.sp, color = Accent,
                             modifier = Modifier.clickable {
-                                scope.launch {
-                                    try {
-                                        val url = SsoManager.beginLogin(ctx)
-                                        onClose()
-                                        onOpenUrl(url)
-                                    } catch (e: Exception) { err = e.message?.take(80) }
-                                }
+                                // 找回密码走系统默认浏览器，不用 App 内 WebView：
+                                // 重置密码是独立流程，不需要 deep link 回跳拿 code，
+                                // 浏览器里操作完回 App 用原生账号密码登录即可。
+                                try {
+                                    val intent = android.content.Intent(
+                                        android.content.Intent.ACTION_VIEW,
+                                        android.net.Uri.parse(SsoManager.forgotPasswordUrl())
+                                    ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    ctx.startActivity(intent)
+                                    onClose()
+                                } catch (e: Exception) { err = "打开浏览器失败：${e.message?.take(60)}" }
                             })
                     }
                 }
