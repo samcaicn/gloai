@@ -376,7 +376,7 @@ class SsoClient(
             ?: throw IllegalStateException("验证通过但未返回授权码")
     }
 
-    /** /password/* headless JSON 公共 POST：带 Origin、可选 X-SSO-TX 接力 */
+    /** password 端点 headless JSON 公共 POST：带 Origin、可选 X-SSO-TX 接力 */
     private fun postPasswordJson(url: String, form: String, tx: String?): JSONObject {
         val conn = URL(url).openConnection() as HttpURLConnection
         conn.requestMethod = "POST"
