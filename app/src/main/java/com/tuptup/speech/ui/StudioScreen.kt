@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -162,12 +163,17 @@ fun StudioScreen(
     // 画布比例 -> 宽高比（9:16=0.5625 / 16:9=1.777 / 1:1=1）
     val canvasRatio = when (room.canvasRatio) { "16:9" -> 16f / 9f; "1:1" -> 1f; else -> 9f / 16f }
 
+    // Dialog 窗口 insets 不全（ColorOS 上导航栏 inset=0）：用 Activity 主窗口真实值兜底，
+    // 否则底部「开始直播/定时发布」会被手势条压住裁切。
+    val density = LocalDensity.current
+    val navBottom = remember { dialogNavBarBottom(ctx, density) }
+
     Dialog(
         onDismissRequest = onClose,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         Surface(Modifier.fillMaxSize(), color = Color(0xFF0B0B0D)) {
-            Box(Modifier.fillMaxSize().systemBarsPadding()) {
+            Box(Modifier.fillMaxSize()) {
                 Column(Modifier.fillMaxSize()) {
                     // ===== 顶部栏 =====
                     Row(
@@ -342,7 +348,9 @@ fun StudioScreen(
 
                     // ===== 底部栏 =====
                     Column(
-                        Modifier.fillMaxWidth().background(Color(0xFF1E1E24)).padding(12.dp),
+                        Modifier.fillMaxWidth().background(Color(0xFF1E1E24))
+                            // Dialog 窗口导航栏 inset 不可靠，用 Activity 真实导航栏高度兜底
+                            .padding(bottom = navBottom).padding(12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         TextButton(onClick = { sheet = StudioSheet.CanvasRatio }) {

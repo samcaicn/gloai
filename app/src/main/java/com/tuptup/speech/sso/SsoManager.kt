@@ -149,4 +149,7 @@ object SsoManager {
 
     /** 支付页：同域 sso_sess + Bearer 双通道，WebView 登录后可直接使用 */
     fun payUrl(path: String = "/wallet"): String = PAY_BASE + path
+
+    /** 找回密码页：交给系统默认浏览器打开（独立流程，不需要 deep link 回跳） */
+    fun forgotPasswordUrl(): String = ISSUER + "/password/change"
 }

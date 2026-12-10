@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -146,7 +147,10 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         Surface(modifier = Modifier.fillMaxSize(), color = Bg) {
-            Column(Modifier.fillMaxSize().systemBarsPadding().navigationBarsPadding().padding(horizontal = 16.dp)) {
+            Column(Modifier.fillMaxSize().statusBarsPadding()
+                // Dialog 窗口导航栏 inset 不可靠（ColorOS 报 0），用 Activity 真实值兜底
+                .padding(bottom = remember { dialogNavBarBottom(ctx, LocalDensity.current) })
+                .padding(horizontal = 16.dp)) {
                 Spacer(Modifier.height(10.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {

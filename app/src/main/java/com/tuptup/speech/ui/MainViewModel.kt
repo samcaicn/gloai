@@ -23,7 +23,7 @@ data class UiState(
     val note: String = "",
     val generating: Boolean = false,
     val playingIndex: Int = -1,
-    /** 话术池条数（初始 30，每播讲 10 条自动 +1） */
+    /** 话术池条数（初始 10 条，每播讲 20 条自动请求 AI +1） */
     val scriptCount: Int = 0,
     /** 正在播讲的话术 id，供话术列表高亮 */
     val playingId: Long = -1L,
@@ -59,7 +59,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _products = MutableStateFlow<List<Product>>(emptyList())
     val products: StateFlow<List<Product>> = _products.asStateFlow()
 
-    /** 话术池：初始 30 条，播讲随机取用，每播讲 10 条自动 +1，用户改过的条目不会覆盖 */
+    /** 话术池：初始 10 条，播讲随机取用，每播讲 20 条请求 AI 接口 +1，用户改过的条目不会覆盖 */
     private val _scripts = MutableStateFlow<List<ScriptItem>>(emptyList())
     val scripts: StateFlow<List<ScriptItem>> = _scripts.asStateFlow()
 
@@ -75,7 +75,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             reloadHistory()
             reloadScripts()
-            // 话术纯自动生成：启动即补齐到 30 条，无需用户点按钮
+            // 话术纯自动生成：启动即补齐到 10 条，无需用户点按钮
             ensureScripts(auto = true)
         }
         refreshProducts()
@@ -150,17 +150,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         contextApi.build().asText()
     } catch (_: Exception) { "" }
 
-    /** 话术池初始条数：自动生成到 30 条，播讲时随机取用；每播讲 10 条自动 +1 */
+    /** 话术池初始条数：自动生成到 10 条，播讲时随机取用；每播讲 20 条请求 AI 接口 +1 */
     companion object {
-        const val SCRIPT_POOL_SIZE = 30
-        /** 每播讲 N 条话术，自动补充的新话术条数 */
-        const val SCRIPT_GROW_EVERY_SPOKEN = 10
+        const val SCRIPT_POOL_SIZE = 10
+        /** 每播讲 N 条话术，自动请求 AI 补充的新话术条数 */
+        const val SCRIPT_GROW_EVERY_SPOKEN = 20
         const val SCRIPT_GROW_COUNT = 1
         /** 话术风格/规模版本：改 prompt 或规模时 +1，启动时自动清旧稿重生成 */
-        const val SCRIPT_STYLE_VER = 4
+        const val SCRIPT_STYLE_VER = 5
     }
 
-    /** 启动/进入话术页时调用：纯自动补齐到 30 条，不覆盖用户改过的条目 */
+    /** 启动/进入话术页时调用：纯自动补齐到 10 条，不覆盖用户改过的条目 */
     fun ensureScripts(auto: Boolean = false) = viewModelScope.launch { ensureScriptsSuspend(auto) }
 
     private suspend fun ensureScriptsSuspend(auto: Boolean) {
@@ -174,7 +174,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         val existing = db.scriptDao().count()
         if (existing >= SCRIPT_POOL_SIZE) {
-            _ui.value = _ui.value.copy(scriptCount = existing, status = "话术已就绪 · $existing 条（每播讲 10 条自动 +$SCRIPT_GROW_COUNT）")
+            _ui.value = _ui.value.copy(scriptCount = existing, status = "话术已就绪 · $existing 条（每播讲 $SCRIPT_GROW_EVERY_SPOKEN 条自动 +$SCRIPT_GROW_COUNT）")
             return
         }
         _ui.value = _ui.value.copy(generating = true, status = "AI 自动生成话术…", note = "")
@@ -208,12 +208,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val n = db.scriptDao().count()
         _ui.value = _ui.value.copy(
             generating = false, scriptCount = n, note = lastNote,
-            status = if (n >= SCRIPT_POOL_SIZE) "话术已就绪 · $n 条（每播讲 10 条自动 +$SCRIPT_GROW_COUNT）" else "话术 $n/$SCRIPT_POOL_SIZE 条",
+            status = if (n >= SCRIPT_POOL_SIZE) "话术已就绪 · $n 条（每播讲 $SCRIPT_GROW_EVERY_SPOKEN 条自动 +$SCRIPT_GROW_COUNT）" else "话术 $n/$SCRIPT_POOL_SIZE 条",
             lines = _scripts.value.take(6).map { it.text }
         )
     }
 
-    /** 工作/产品信息变更后：丢弃 AI 生成的旧条目，保留用户手改条目，再补满 30 */
+    /** 工作/产品信息变更后：丢弃 AI 生成的旧条目，保留用户手改条目，再补满 10 */
     fun generate() = viewModelScope.launch {
         db.scriptDao().clearEditedFalse()
         reloadScripts()
@@ -667,7 +667,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val candidates = pool.filter { it.text !in spokenHistory }
         val fresh = (candidates.ifEmpty { pool }).random()
         spokenHistory.add(fresh.text)
-        // 每播讲 10 条自动补 1 条新话术（异步，不阻塞播讲）
+        // 每播讲 20 条请求 AI 接口补 1 条新话术（异步，不阻塞播讲）
         spokenTotal++
         if (spokenTotal % SCRIPT_GROW_EVERY_SPOKEN == 0) {
             android.util.Log.d("TuptupTTS", "累计播讲 $spokenTotal 条，补 $SCRIPT_GROW_COUNT 条新话术")
@@ -676,7 +676,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         return fresh.text
     }
 
-    /** 每播讲 10 条自动补 1 条新话术（异步，不阻塞播讲；去重、不覆盖手改条目） */
+    /** 每播讲 20 条请求 AI 接口补 1 条新话术（异步，不阻塞播讲；去重、不覆盖手改条目） */
     private fun growScriptsForNewRound() = viewModelScope.launch {
         try {
             val wi = workInfo(); val pts = productsText(); val extra = extraInfo()
