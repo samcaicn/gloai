@@ -17,10 +17,29 @@ import androidx.core.view.WindowInsetsCompat
  * 由各全屏 Dialog 显式加到底部。竖屏锁定场景下 insets 不会中途变化，取一次即可。
  */
 fun dialogNavBarBottom(ctx: Context, density: Density): Dp = with(density) {
-    runCatching {
-        val decor = (ctx as? Activity)?.window?.decorView ?: return@runCatching 0.dp
-        val bottom = WindowInsetsCompat.toWindowInsetsCompat(decor.rootWindowInsets)
+    val px = runCatching {
+        val decor = (ctx as? Activity)?.window?.decorView ?: return@runCatching 0
+        WindowInsetsCompat.toWindowInsetsCompat(decor.rootWindowInsets)
             .getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-        bottom.toDp()
-    }.getOrDefault(0.dp)
+    }.getOrDefault(0)
+    android.util.Log.d("DialogInsets",
+        "activityNavPx=$px density=${density.density} ctx=${ctx.javaClass.name}")
+    px.toDp()
+}
+
+/** Dialog 窗口内的真实 insets 诊断：把各类 inset 与视图尺寸打到 logcat */
+fun logDialogInsets(view: android.view.View, tag: String = "DialogInsets") {
+    val ins = view.rootWindowInsets
+    if (ins == null) {
+        android.util.Log.w(tag, "$tag: rootWindowInsets=null view=${view.width}x${view.height}")
+        return
+    }
+    val c = WindowInsetsCompat.toWindowInsetsCompat(ins)
+    android.util.Log.d(tag,
+        "$tag: view=${view.width}x${view.height} " +
+            "sysBars=${c.getInsets(WindowInsetsCompat.Type.systemBars())} " +
+            "nav=${c.getInsets(WindowInsetsCompat.Type.navigationBars())} " +
+            "mandGest=${c.getInsets(WindowInsetsCompat.Type.mandatorySystemGestures())} " +
+            "tappable=${c.getInsets(WindowInsetsCompat.Type.tappableElement())} " +
+            "cutout=${c.getInsets(WindowInsetsCompat.Type.displayCutout())}")
 }
