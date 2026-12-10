@@ -81,6 +81,44 @@ object SsoManager {
             )
         }
 
+    /**
+     * 原生账号注册：用户名一步成功直接换 token；邮箱则返回"需要验证码"，
+     * 由调用方弹验证码框后再调 [registerVerify]。失败抛 IllegalStateException（中文错误）。
+     */
+    suspend fun registerPassword(ctx: Context, username: String, password: String): Result = withContext(Dispatchers.IO) {
+        when (val step = client(ctx).headlessRegister(username.trim(), password, REDIRECT_URI)) {
+            is SsoClient.RegisterStep.Done -> {
+                val tokens = client(ctx).completeHumanLogin(step.code, step.verifier, REDIRECT_URI)
+                persist(ctx, tokens)
+                Result.Done
+            }
+            is SsoClient.RegisterStep.Verify -> Result.NeedVerify(step.tx, step.verifier, step.email)
+        }
+    }
+
+    /** 邮箱注册验证码 → 换 token 落安全存储 */
+    suspend fun registerVerify(ctx: Context, email: String, code: String, tx: String, verifier: String): Unit =
+        withContext(Dispatchers.IO) {
+            val authCode = client(ctx).headlessRegisterVerify(email, code, tx, verifier, REDIRECT_URI)
+            val tokens = client(ctx).completeHumanLogin(authCode, verifier, REDIRECT_URI)
+            persist(ctx, tokens)
+        }
+
+    private fun persist(ctx: Context, tokens: org.json.JSONObject) {
+        val access = tokens.optString("access_token")
+        if (access.isBlank()) throw IllegalStateException("token 交换失败")
+        store(ctx).save(
+            access,
+            tokens.optString("refresh_token"),
+            tokens.optLong("expires_in", 3600)
+        )
+    }
+
+    sealed class Result {
+        object Done : Result()
+        data class NeedVerify(val tx: String, val verifier: String, val email: String) : Result()
+    }
+
     /** deep link 拿到的 code 换 token 并落安全存储 */
     suspend fun completeLogin(ctx: Context, code: String): Boolean = withContext(Dispatchers.IO) {
         val verifier = pendingVerifier ?: return@withContext false

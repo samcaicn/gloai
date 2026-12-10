@@ -42,7 +42,7 @@ data class UiState(
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val settings = Settings(app)
     private val db = AppDatabase.get(app)
-    private val llm = LlmApi(settings)
+    private val llm = LlmApi(settings, app.applicationContext)
     private val contextApi = ContextApi(settings)
     private val doubaoAsr = DoubaoAsr(settings)
     /** 端侧 SenseVoice ASR（第三条链路：本地识别 → 角色 LLM → TTS，零 Key） */

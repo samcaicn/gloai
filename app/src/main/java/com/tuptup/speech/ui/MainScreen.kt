@@ -511,10 +511,6 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
     var mode by remember { mutableStateOf(s.voiceMode) }
     var anchorSid by remember { mutableIntStateOf(AnchorVoiceEngine.normalizeSid(s.anchorVoiceSid)) }
     var doubaoOn by remember { mutableStateOf(s.doubaoEnabled) }
-    var ssoLogged by remember { mutableStateOf(SsoManager.isLoggedIn(ctx)) }
-    var ssoSheetUrl by remember { mutableStateOf<String?>(null) }
-    var showNativeLogin by remember { mutableStateOf(false) }
-    var loginBusy by remember { mutableStateOf(false) }
     var cloneSpeaker by remember { mutableStateOf(s.doubaoCloneSpeaker) }
     var cloneBusy by remember { mutableStateOf(false) }
     var speed by remember { mutableFloatStateOf(s.ttsSpeed) }
@@ -569,26 +565,7 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
             }
             if (doubaoOn) {
                 Spacer(Modifier.height(6.dp))
-                Hint("厂商 Key 只存在服务端 Worker，客户端不再保存；用 SSO 登录换取短时效 token")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { showNativeLogin = true }) {
-                        Text(if (ssoLogged) "重新登录 SSO" else "登录 SSO", fontSize = 12.sp)
-                    }
-                    OutlinedButton(onClick = {
-                        if (!ssoLogged) {
-                            // /pay/* 未登录只返回 401 JSON，WebView 会是一片空白：先走登录
-                            toast("请先登录 SSO，再进入支付页")
-                            showNativeLogin = true
-                        } else ssoSheetUrl = SsoManager.payUrl()
-                    }) {
-                        Text("充值 / 支付", fontSize = 12.sp)
-                    }
-                }
-                if (ssoLogged) {
-                    TextButton(onClick = { SsoManager.logout(ctx); ssoLogged = false; toast("已退出 SSO") }) {
-                        Text("退出登录", fontSize = 11.sp)
-                    }
-                }
+                Hint("厂商 Key 只存服务端 Worker，客户端不再保存；统一账号请到「设置」右上角登录/注册")
             }
         }
 
@@ -791,78 +768,6 @@ fun VoicePage(vm: MainViewModel, s: Settings, mod: Modifier) {
         Spacer(Modifier.height(30.dp))
     }
 
-    ssoSheetUrl?.let { url ->
-        SsoWebViewSheet(
-            url = url,
-            onClose = { ssoSheetUrl = null },
-            onCode = { code ->
-                ssoSheetUrl = null
-                scope.launch {
-                    val ok = SsoManager.completeLogin(ctx, code)
-                    ssoLogged = ok
-                    toast(if (ok) "SSO 登录成功，TTS 走 Worker" else "SSO 登录失败")
-                }
-            }
-        )
-    }
-
-    // 原生 SSO 登录（headless JSON 直连 /password/authorize，不经过 H5 登录页）
-    if (showNativeLogin) {
-        var email by remember { mutableStateOf("") }
-        var pwd by remember { mutableStateOf("") }
-        var err by remember { mutableStateOf<String?>(null) }
-        AlertDialog(
-            onDismissRequest = { if (!loginBusy) showNativeLogin = false },
-            title = { Text("登录统一账号", fontSize = 16.sp) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = email, onValueChange = { email = it },
-                        label = { Text("邮箱") }, singleLine = true, enabled = !loginBusy
-                    )
-                    OutlinedTextField(
-                        value = pwd, onValueChange = { pwd = it },
-                        label = { Text("密码") }, singleLine = true, enabled = !loginBusy,
-                        visualTransformation = PasswordVisualTransformation()
-                    )
-                    err?.let { Text(it, color = Danger, fontSize = 12.sp) }
-                    Text(
-                        "没有账号 / 忘记密码？用网页登录页注册找回",
-                        fontSize = 11.sp, color = Muted,
-                        modifier = Modifier.clickable {
-                            showNativeLogin = false
-                            scope.launch {
-                                try { ssoSheetUrl = SsoManager.beginLogin(ctx) }
-                                catch (e: Exception) { toast("登录页打开失败：${e.message?.take(30)}") }
-                            }
-                        }
-                    )
-                }
-            },
-            confirmButton = {
-                Button(
-                    enabled = !loginBusy && email.isNotBlank() && pwd.isNotBlank(),
-                    onClick = {
-                        loginBusy = true; err = null
-                        scope.launch {
-                            try {
-                                SsoManager.loginPassword(ctx, email.trim(), pwd)
-                                ssoLogged = true
-                                showNativeLogin = false
-                                toast("SSO 登录成功，TTS 走 Worker")
-                            } catch (e: Exception) {
-                                err = e.message?.take(80) ?: "登录失败"
-                            }
-                            loginBusy = false
-                        }
-                    }
-                ) { Text(if (loginBusy) "登录中…" else "登录") }
-            },
-            dismissButton = {
-                TextButton(onClick = { if (!loginBusy) showNativeLogin = false }) { Text("取消") }
-            }
-        )
-    }
 }
 
 @Composable
@@ -887,15 +792,14 @@ private fun playPreview(vm: MainViewModel, f: File, ctx: android.content.Context
 @Composable
 fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Product>, mod: Modifier,
                  onUpdateFound: (HotUpdate.Info?) -> Unit = {}) {
-    var base by remember { mutableStateOf(s.apiBase) }
-    var key by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf(s.apiModel) }
     var speed by remember { mutableFloatStateOf(s.ttsSpeed) }
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var sub by remember { mutableStateOf("") }
-    var showLogin by remember { mutableStateOf(false) }
-    var advanced by remember { mutableStateOf(false) }
+    var showLogin by remember { mutableStateOf(false) }       // 平台 cookie 登录（视频号/抖音…）
+    var showAccount by remember { mutableStateOf(false) }     // 统一账号（登录/注册/支付）
+    var ssoLogged by remember { mutableStateOf(SsoManager.isLoggedIn(ctx)) }
+    var ssoSheetUrl by remember { mutableStateOf<String?>(null) } // 支付 / 忘记密码 H5 兜底
     if (sub.isNotBlank()) {
         Box(mod.fillMaxSize().background(Bg)) {
             when (sub) {
@@ -913,8 +817,17 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
     }
     Column(mod.fillMaxWidth().verticalScroll(rememberScrollState()).background(Bg)) {
         Spacer(Modifier.height(18.dp))
-        Text("设置", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 20.dp))
+        // 标题行：右上角 = 统一账号入口（登录 / 注册 / 支付 / 退出）
+        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("设置", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f))
+            OutlinedButton(onClick = { showAccount = true },
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Accent)) {
+                Icon(Icons.Default.Person, contentDescription = null, modifier = Modifier.size(15.dp))
+                Spacer(Modifier.width(4.dp))
+                Text(if (ssoLogged) "账号" else "登录/注册", fontSize = 12.sp)
+            }
+        }
         Spacer(Modifier.height(14.dp))
         CardBox {
             Text("功能", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
@@ -954,39 +867,152 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
             Text("${String.format("%.1f", speed)}x", color = Muted, fontSize = 12.sp)
             Slider(speed, { speed = it; s.ttsSpeed = it; vm.tts.speed = it }, valueRange = 0.5f..2f)
         }
-        CardBox {
-            Row(Modifier.fillMaxWidth().clickable { advanced = !advanced }, verticalAlignment = Alignment.CenterVertically) {
-                Text("高级设置", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain, modifier = Modifier.weight(1f))
-                Text(if (advanced) "收起" else "展开", color = Accent, fontSize = 12.sp)
-            }
-        }
-        if (advanced) {
-        CardBox {
-            Text("自定义话术接口", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
-            Hint("填写接口后话术由它生成，仅保存在本机")
-            OutlinedTextField(base, { base = it; s.apiBase = it }, label = { Text("base_url") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(key, { key = it }, label = { Text(if (s.apiKey.isNotBlank()) "API Key（留空不改）" else "API Key") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Spacer(Modifier.height(8.dp))
-            OutlinedTextField(model, { model = it; s.apiModel = it }, label = { Text("模型名") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            Spacer(Modifier.height(10.dp))
-            Row {
-                Button(onClick = {
-                    if (key.isNotBlank()) s.apiKey = key
-                    android.widget.Toast.makeText(ctx, "API 设置已保存", android.widget.Toast.LENGTH_SHORT).show()
-                }, modifier = Modifier.weight(1f), colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                    Text("保存", color = Color.White)
-                }
-                Spacer(Modifier.width(8.dp))
-                OutlinedButton(onClick = { scope.launch {
-                    android.widget.Toast.makeText(ctx, vm.testApi(), android.widget.Toast.LENGTH_SHORT).show()
-                } }, modifier = Modifier.weight(1f)) { Text("测试连接") }
-            }
-        }
-        } // advanced
         Spacer(Modifier.height(30.dp))
     }
     if (showLogin) LoginSheet(s, onClose = { showLogin = false })
+    if (showAccount) AccountSheet(
+        logged = ssoLogged,
+        onClose = { showAccount = false },
+        onChanged = { ssoLogged = it },
+        onPay = { ssoSheetUrl = SsoManager.payUrl() },
+        onOpenUrl = { ssoSheetUrl = it },
+    )
+    ssoSheetUrl?.let { url ->
+        SsoWebViewSheet(url = url, onClose = { ssoSheetUrl = null },
+            onCode = { code ->
+                ssoSheetUrl = null
+                scope.launch {
+                    val ok = SsoManager.completeLogin(ctx, code)
+                    ssoLogged = ok
+                    android.widget.Toast.makeText(ctx,
+                        if (ok) "SSO 登录成功" else "SSO 登录失败", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            })
+    }
+}
+
+/**
+ * 统一账号面板：原生复刻 sso-ui 的「登录 / 注册」两 Tab。
+ * 登录走 headless /password/authorize；注册走 /password/register（用户名一步 / 邮箱验证码两步）。
+ * 忘记密码用 H5 登录页兜底（由外层 SsoWebViewSheet 承载）。
+ */
+@Composable
+private fun AccountSheet(
+    logged: Boolean,
+    onClose: () -> Unit,
+    onChanged: (Boolean) -> Unit,
+    onPay: () -> Unit,
+    onOpenUrl: (String) -> Unit,
+) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var tab by remember { mutableIntStateOf(0) } // 0 登录 1 注册
+    var user by remember { mutableStateOf("") }
+    var pwd by remember { mutableStateOf("") }
+    var repeat by remember { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
+    var verifying by remember { mutableStateOf<SsoManager.Result.NeedVerify?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    var err by remember { mutableStateOf<String?>(null) }
+    fun toast(m: String) = android.widget.Toast.makeText(ctx, m, android.widget.Toast.LENGTH_SHORT).show()
+    AlertDialog(
+        onDismissRequest = { if (!busy) onClose() },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("统一账号", fontSize = 17.sp, color = TextMain, modifier = Modifier.weight(1f))
+                if (logged) Surface(color = Success.copy(alpha = 0.14f), shape = RoundedCornerShape(10.dp)) {
+                    Text("已登录", color = Success, fontSize = 11.sp, modifier = Modifier.padding(6.dp, 3.dp))
+                }
+            }
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (logged) {
+                    Hint("登录态已加密保存，仅用于向 Worker 换取短时效 token；厂商 Key 永不下发客户端")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = onPay, modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                            Text("充值 / 支付", color = Color.White, fontSize = 12.sp)
+                        }
+                        OutlinedButton(onClick = {
+                            SsoManager.logout(ctx); onChanged(false); toast("已退出登录")
+                        }, modifier = Modifier.weight(1f)) { Text("退出登录", fontSize = 12.sp) }
+                    }
+                } else {
+                    TabRow(selectedTabIndex = tab, containerColor = Bg) {
+                        Tab(selected = tab == 0, onClick = { tab = 0; err = null },
+                            text = { Text("登录") })
+                        Tab(selected = tab == 1, onClick = { tab = 1; err = null },
+                            text = { Text("注册") })
+                    }
+                    val v = verifying
+                    if (v != null) {
+                        Hint("验证码已发往 ${v.email}，请输入 6 位验证码完成注册")
+                        OutlinedTextField(code, { code = it }, label = { Text("验证码") },
+                            singleLine = true, enabled = !busy, modifier = Modifier.fillMaxWidth())
+                    } else {
+                        OutlinedTextField(user, { user = it },
+                            label = { Text(if (tab == 0) "邮箱 / 用户名" else "用户名或邮箱") },
+                            singleLine = true, enabled = !busy, modifier = Modifier.fillMaxWidth())
+                        OutlinedTextField(pwd, { pwd = it }, label = { Text("密码") }, singleLine = true,
+                            enabled = !busy, visualTransformation = PasswordVisualTransformation(),
+                            modifier = Modifier.fillMaxWidth())
+                        if (tab == 1) {
+                            OutlinedTextField(repeat, { repeat = it }, label = { Text("确认密码") },
+                                singleLine = true, enabled = !busy,
+                                visualTransformation = PasswordVisualTransformation(),
+                                modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                    err?.let { Text(it, color = Danger, fontSize = 12.sp) }
+                    if (tab == 0 && v == null) {
+                        Text("忘记密码？用网页找回", fontSize = 11.sp, color = Accent,
+                            modifier = Modifier.clickable {
+                                scope.launch {
+                                    try {
+                                        val url = SsoManager.beginLogin(ctx)
+                                        onClose()
+                                        onOpenUrl(url)
+                                    } catch (e: Exception) { err = e.message?.take(80) }
+                                }
+                            })
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            if (!logged) Button(
+                enabled = !busy && (verifying != null || (user.isNotBlank() && pwd.isNotBlank())),
+                onClick = {
+                    busy = true; err = null
+                    scope.launch {
+                        try {
+                            val v = verifying
+                            if (v != null) {
+                                SsoManager.registerVerify(ctx, v.email, code.trim(), v.tx, v.verifier)
+                                onChanged(true); onClose(); toast("注册成功，已登录")
+                            } else if (tab == 0) {
+                                SsoManager.loginPassword(ctx, user.trim(), pwd)
+                                onChanged(true); onClose(); toast("登录成功")
+                            } else {
+                                if (pwd != repeat) throw IllegalStateException("两次密码不一致")
+                                when (val r = SsoManager.registerPassword(ctx, user.trim(), pwd)) {
+                                    is SsoManager.Result.Done -> { onChanged(true); onClose(); toast("注册成功，已登录") }
+                                    is SsoManager.Result.NeedVerify -> verifying = r
+                                }
+                            }
+                        } catch (e: Exception) {
+                            err = e.message?.take(100) ?: "操作失败"
+                        }
+                        busy = false
+                    }
+                }
+            ) { Text(if (busy) "处理中…" else if (verifying != null) "提交验证码" else if (tab == 0) "登录" else "注册") }
+        },
+        dismissButton = {
+            TextButton(onClick = { if (!busy) onClose() }) { Text("关闭") }
+        }
+    )
 }
 
 /**

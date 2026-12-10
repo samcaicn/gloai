@@ -29,31 +29,11 @@ class Settings(ctx: Context) {
         get() = sp.getString("city", "郑州") ?: "郑州"
         set(v) = sp.edit().putString("city", v).apply()
 
-    // 内置 AI 网关：默认免设置即可用；用户填入自己的配置则覆盖。
-    // 空白也回退内置，兼容早期版本在 SharedPreferences 里残留的空字符串。
-    var apiBase: String
-        get() = sp.getString("apiBase", "")?.takeIf { it.isNotBlank() } ?: BUILTIN_API_BASE
-        set(v) = sp.edit().putString("apiBase", v).apply()
-
-    var apiKey: String
-        get() = sp.getString("apiKey", "")?.takeIf { it.isNotBlank() } ?: BUILTIN_API_KEY
-        set(v) = sp.edit().putString("apiKey", v).apply()
-
-    var apiModel: String
-        get() = sp.getString("apiModel", "")?.takeIf { it.isNotBlank() } ?: BUILTIN_API_MODEL
-        set(v) = sp.edit().putString("apiModel", v).apply()
-
-    val apiConfigured: Boolean
-        get() = apiBase.isNotBlank() && apiKey.isNotBlank() && apiModel.isNotBlank()
-
     companion object {
         /** 热更新代理（独立 Pages Worker，大陆可达；token 只在服务端） */
         const val HOT_UPDATE_BASE = "https://kuaizhibo-update.pages.dev"
-
-        const val BUILTIN_API_BASE = "https://aiapi.tuptup.top/v1"
-        const val BUILTIN_API_KEY = "sk-BBVvCQz8paR63jmgDpzwattVCxfi"
-        const val BUILTIN_API_MODEL = "Auto"
-        // 豆包 Key 已迁到 zhiboapp Worker secret（DOUBAO_API_KEY），客户端不再内置。
+        // 话术网关 aiapi.tuptup.top 的 Key 只存 zhiboapp Worker secret（AI_API_KEY），
+        // 客户端不再内置 Key、也不提供接口/模型配置；话术一律走 Worker /api/script。
     }
 
     /**

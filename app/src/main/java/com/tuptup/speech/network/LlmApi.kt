@@ -1,6 +1,8 @@
 package com.tuptup.speech.network
 
+import android.content.Context
 import com.tuptup.speech.data.Settings
+import com.tuptup.speech.sso.SsoManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
@@ -14,14 +16,61 @@ import java.util.concurrent.TimeUnit
 data class ScriptResult(val lines: List<String>, val mode: String, val note: String = "")
 
 /**
- * OpenAI 兼容 chat/completions —— 话术的一切（策略/风格/语气/场景）都由 AI 判断。
- * 用户只需提供工作信息与产品信息；时间/天气/热点由 App 自动补充注入。
+ * 话术/AI 回复生成：全部走 zhiboapp Worker（/api/script）。
+ *
+ * 安全边界：网关 Key（aiapi.tuptup.top）只存 Worker secret，APK 里看不到也拿不到；
+ * 客户端只持 SSO access_token（AndroidKeyStore 加密、可撤销），每次请求带 Bearer。
+ * system prompt 与解析逻辑留在端侧（非密钥），Worker 只做转发，不注入凭据。
+ * 未登录 / Worker 不可达时各方法自动降级到本地模板，不影响直播主流程。
  */
-class LlmApi(private val settings: Settings) {
+class LlmApi(private val settings: Settings, private val ctx: Context) {
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         .build()
+
+    companion object {
+        private const val WORKER_BASE = "https://zhibo.tuptup.top"
+        private const val SCRIPT_PATH = "/api/script"
+    }
+
+    /**
+     * 统一 LLM 通道：拿 SSO token → POST Worker /api/script → 取回 assistant content。
+     * 任何一步失败都抛异常，由各业务方法决定降级策略。
+     */
+    private suspend fun chat(
+        system: String,
+        user: String,
+        temperature: Double = 0.8,
+        maxTokens: Int = 1024,
+    ): String = withContext(Dispatchers.IO) {
+        val token = SsoManager.accessToken(ctx)
+            ?: throw IllegalStateException("未登录统一账号")
+        val messages = JSONArray()
+            .put(JSONObject().put("role", "system").put("content", system))
+            .put(JSONObject().put("role", "user").put("content", user))
+        val body = JSONObject()
+            .put("messages", messages)
+            .put("temperature", temperature)
+            .put("max_tokens", maxTokens)
+            .toString()
+            .toRequestBody("application/json; charset=utf-8".toMediaType())
+        val req = Request.Builder()
+            .url(WORKER_BASE + SCRIPT_PATH)
+            .header("Authorization", "Bearer $token")
+            .post(body).build()
+        val resp = client.newCall(req).execute().use { r ->
+            val text = r.body?.string() ?: ""
+            if (!r.isSuccessful) {
+                val msg = try { JSONObject(text).optString("error") } catch (_: Exception) { "" }
+                throw Exception("Worker ${r.code}${if (msg.isNotBlank()) ": $msg" else ""}")
+            }
+            text
+        }
+        val content = JSONObject(resp).optString("content", "")
+        if (content.isBlank()) throw Exception("话术网关返回空内容")
+        content
+    }
 
     /**
      * @param workInfo 用户设置的基本工作信息（店铺名称 + 工作内容）
@@ -31,9 +80,6 @@ class LlmApi(private val settings: Settings) {
      */
     suspend fun generate(workInfo: String, products: String, extra: String, count: Int = 5): ScriptResult =
         withContext(Dispatchers.IO) {
-            if (!settings.apiConfigured) {
-                return@withContext ScriptResult(template(products, count), "template", "未配置 AI 接口，使用本地模板话术")
-            }
             try {
                 val system = "你是直播间里的真人主播，镜头前正拿着东西给观众讲解。" +
                     "每句话都要有实在内容：这是什么、给谁用、怎么用、什么场景用、你自己用的真实感受，" +
@@ -53,34 +99,12 @@ class LlmApi(private val settings: Settings) {
                     if (extra.isNotBlank()) append("实时参考信息（时间/天气/热点仅供酌情取用，跟产品无关的热点请完全忽略）：\n").append(extra).append('\n')
                     append("请生成 $count 句直播间讲解话术，每句讲一个具体点，输出 JSON {\"lines\":[...]}")
                 }
-
-                val messages = JSONArray()
-                    .put(JSONObject().put("role", "system").put("content", system))
-                    .put(JSONObject().put("role", "user").put("content", user))
-                val body = JSONObject()
-                    .put("model", settings.apiModel)
-                    .put("messages", messages)
-                    .put("temperature", 0.8)
-                    .put("stream", false)
-                    .toString()
-                    .toRequestBody("application/json; charset=utf-8".toMediaType())
-
-                val req = Request.Builder()
-                    .url("${settings.apiBase}/chat/completions")
-                    .header("Authorization", "Bearer ${settings.apiKey}")
-                    .post(body).build()
-                val resp = client.newCall(req).execute().use { r ->
-                    if (!r.isSuccessful) throw Exception("HTTP ${r.code}")
-                    r.body?.string() ?: ""
-                }
-                val content = JSONObject(resp)
-                    .getJSONArray("choices").getJSONObject(0)
-                    .getJSONObject("message").getString("content")
+                val content = chat(system, user, 0.8, (count * 90).coerceIn(512, 4096))
                 val lines = extract(content, count)
                 if (lines.isEmpty()) throw Exception("未返回可解析话术")
                 ScriptResult(lines, "api")
             } catch (e: Exception) {
-                ScriptResult(template(products, count), "template", "AI 调用失败，使用本地模板：${e.message?.take(80)}")
+                ScriptResult(template(products, count), "template", "AI 生成失败，使用本地模板：${e.message?.take(80)}")
             }
         }
 
@@ -90,34 +114,10 @@ class LlmApi(private val settings: Settings) {
      */
     suspend fun companionReply(scenePrompt: String, heardText: String): ScriptResult =
         withContext(Dispatchers.IO) {
-            if (!settings.apiConfigured) {
-                return@withContext ScriptResult(emptyList(), "template", "未配置 AI 接口")
-            }
             try {
                 val user = "店主刚说：$heardText\n\n以你的角色接一句话。"
-                val messages = JSONArray()
-                    .put(JSONObject().put("role", "system").put("content", scenePrompt))
-                    .put(JSONObject().put("role", "user").put("content", user))
-                val body = JSONObject()
-                    .put("model", settings.apiModel)
-                    .put("messages", messages)
-                    .put("temperature", 0.9)
-                    .put("stream", false)
-                    .toString()
-                    .toRequestBody("application/json; charset=utf-8".toMediaType())
-                val req = Request.Builder()
-                    .url("${settings.apiBase}/chat/completions")
-                    .header("Authorization", "Bearer ${settings.apiKey}")
-                    .post(body).build()
-                val resp = client.newCall(req).execute().use { r ->
-                    if (!r.isSuccessful) throw Exception("HTTP ${r.code}")
-                    r.body?.string() ?: ""
-                }
-                val raw = JSONObject(resp)
-                    .getJSONArray("choices").getJSONObject(0)
-                    .getJSONObject("message").optString("content", "")
-                // 角色 prompt 已要求「直接输出要说的话」，但仍兼容模型自带引号/JSON 的情况
-                val line = cleanCompanionLine(raw)
+                val content = chat(scenePrompt, user, 0.9, 256)
+                val line = cleanCompanionLine(content)
                 if (line.isBlank()) throw Exception("回复为空")
                 ScriptResult(listOf(line), "api")
             } catch (e: Exception) {
@@ -145,9 +145,6 @@ class LlmApi(private val settings: Settings) {
     /** 针对一条观众评论，让 AI 自行生成回复话术 */
     suspend fun reply(workInfo: String, products: String, comment: String): ScriptResult =
         withContext(Dispatchers.IO) {
-            if (!settings.apiConfigured) {
-                return@withContext ScriptResult(listOf(ackFallback(comment)), "template", "未配置 AI 接口，使用简短回复")
-            }
             try {
                 val system = "你是门店直播主播。针对观众评论，自行判断语气和内容，生成一句得体、口语化、可直接发出的回复。" +
                     "不超过40字，不编造价格功效，不用绝对化用语。只输出 JSON：{\"lines\":[\"...\"]}"
@@ -157,53 +154,29 @@ class LlmApi(private val settings: Settings) {
                     append("观众评论：").append(comment).append('\n')
                     append("请生成一句回复，输出 JSON {\"lines\":[...]}")
                 }
-                val messages = JSONArray()
-                    .put(JSONObject().put("role", "system").put("content", system))
-                    .put(JSONObject().put("role", "user").put("content", user))
-                val body = JSONObject()
-                    .put("model", settings.apiModel)
-                    .put("messages", messages)
-                    .put("temperature", 0.8)
-                    .put("stream", false)
-                    .toString()
-                    .toRequestBody("application/json; charset=utf-8".toMediaType())
-                val req = Request.Builder()
-                    .url("${settings.apiBase}/chat/completions")
-                    .header("Authorization", "Bearer ${settings.apiKey}")
-                    .post(body).build()
-                val resp = client.newCall(req).execute().use { r ->
-                    if (!r.isSuccessful) throw Exception("HTTP ${r.code}")
-                    r.body?.string() ?: ""
-                }
-                val content = JSONObject(resp)
-                    .getJSONArray("choices").getJSONObject(0)
-                    .getJSONObject("message").getString("content")
+                val content = chat(system, user, 0.8, 256)
                 val lines = extract(content)
                 if (lines.isEmpty()) throw Exception("未返回可解析回复")
                 ScriptResult(listOf(lines.first()), "api")
             } catch (e: Exception) {
-                android.util.Log.w("LlmApi", "AI 回复失败(${settings.apiModel}): ${e.message?.take(120)}")
+                android.util.Log.w("LlmApi", "AI 回复失败: ${e.message?.take(120)}")
                 ScriptResult(listOf(ackFallback(comment)), "template", "AI 回复失败：${e.message?.take(60)}")
             }
         }
 
     suspend fun testConnection(): String = withContext(Dispatchers.IO) {
-        if (!settings.apiConfigured) return@withContext "请先配置 base_url / key / model"
+        if (!SsoManager.isLoggedIn(ctx)) return@withContext "请先登录统一账号（设置右上角）"
         try {
-            val body = JSONObject()
-                .put("model", settings.apiModel)
-                .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", "回复OK")))
-                .put("max_tokens", 5).toString().toRequestBody("application/json; charset=utf-8".toMediaType())
-            val req = Request.Builder().url("${settings.apiBase}/chat/completions")
-                .header("Authorization", "Bearer ${settings.apiKey}").post(body).build()
-            client.newCall(req).execute().use { if (it.isSuccessful) "连接成功" else "HTTP ${it.code}" }
-        } catch (e: Exception) { "失败：${e.message?.take(100)}" }
+            chat("你是测试助手", "回复 OK", 0.2, 16)
+            "连接成功（Worker 话术网关）"
+        } catch (e: Exception) {
+            "失败：${e.message?.take(100)}"
+        }
     }
 
     private fun extract(text: String, limit: Int = 6): List<String> {
         var t = text.trim()
-        // 1) 去掉 markdown 代码围栏（```json ... ```）——此前正则只配 {...}，
-        //    模型回 ```json\n{...}\n``` 带换行/数组时会解析失败，把原始行当话术返回
+        // 1) 去掉 markdown 代码围栏（```json ... ```）
         if (t.contains("```")) t = t.replace(Regex("```[a-zA-Z]*"), "").trim()
         val cap = limit.coerceIn(1, 40)
         // 2) 整体是 {"lines":[...]} 直接取
