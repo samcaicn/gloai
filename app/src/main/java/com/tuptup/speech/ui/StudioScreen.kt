@@ -24,9 +24,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -172,9 +169,6 @@ fun StudioScreen(
     val navBottom = remember { dialogNavBarBottom(ctx, density) }
     // 兜底下限：手势条 inset 实测 48px=16dp；Activity 读不到时至少留出手势条高度
     val bottomPad = if (navBottom > 0.dp) navBottom else 16.dp
-    // 诊断：Dialog 窗口自身的真实 insets + 视图尺寸（logcat tag=DialogInsets）
-    val dlgView = LocalView.current
-    SideEffect { logDialogInsets(dlgView, "DialogInsets-studio") }
 
     Dialog(
         onDismissRequest = onClose,
@@ -358,11 +352,7 @@ fun StudioScreen(
                     Column(
                         Modifier.fillMaxWidth().background(Color(0xFF1E1E24))
                             // Dialog 窗口导航栏 inset 不可靠，用 Activity 真实导航栏高度兜底
-                            .padding(bottom = bottomPad).padding(12.dp)
-                            .onGloballyPositioned {
-                                android.util.Log.d("DialogInsets-studio",
-                                    "bottomBar posInWindow=${it.positionInWindow()} size=${it.size}")
-                            },
+                            .padding(bottom = bottomPad).padding(12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         TextButton(onClick = { sheet = StudioSheet.CanvasRatio }) {
