@@ -360,7 +360,7 @@ fun StudioScreen(
                             .padding(bottom = bottomPad).padding(12.dp)
                             .onGloballyPositioned {
                                 android.util.Log.d("DialogInsets-studio",
-                                    "bottomBar boundsInWindow=${it.boundsInWindow()} size=${it.size}")
+                                    "bottomBar posInWindow=${it.positionInWindow()} size=${it.size}")
                             },
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
