@@ -1,229 +1,1004 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<title>AI直播助手 · V播客</title>
-<style>
-  :root{
-    --bg:#08080f; --bg2:#0f1018; --card:#14151f; --card2:#1b1d29;
-    --line:#252836; --tx:#e9ecf2; --sub:#8c8a9a; --green:#07c160;
-    --lime:#c7ff3d; --red:#e65232; --blue:#5b8cff;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-  html,body{height:100%;background:#000;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
-  #phone{width:100%;max-width:430px;height:100dvh;max-height:932px;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column}
-  .hidden{display:none !important}
-  .status{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:13px;font-weight:600;color:#fff;position:relative;z-index:5}
-  .status .dot{display:inline-flex;align-items:center;gap:6px}
-  .status .dot i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 8px var(--green)}
-  .screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:78px;scrollbar-width:none}
-  .screen::-webkit-scrollbar{display:none}
-  .page{display:none;padding:0 16px}
-  .page.on{display:block}
-  .hd{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 16px}
-  .hd .brand{font-size:22px;font-weight:800;letter-spacing:.5px}
-  .hd .brand b{color:var(--green)}
-  .hd .tag{font-size:11px;color:var(--lime);border:1px solid #3d4a1f;background:#1b2010;padding:3px 8px;border-radius:20px}
-  .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2b3040,#454b64);display:grid;place-items:center;font-size:14px;font-weight:700;color:#cfd6ff}
-  .hero{background:linear-gradient(135deg,#111520,#0c1d16);border:1px solid #1d3327;border-radius:18px;padding:18px;margin-bottom:16px;position:relative;overflow:hidden}
-  .hero:after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(7,193,96,.22),transparent 70%)}
-  .hero .ttl{font-size:12px;color:var(--sub);margin-bottom:6px}
-  .hero .big{font-size:30px;font-weight:800;line-height:1.1}
-  .hero .big small{font-size:12px;color:var(--sub);font-weight:500;margin-left:6px}
-  .hero .row{display:flex;gap:0;margin-top:18px;position:relative;z-index:2}
-  .hero .row div{flex:1;text-align:center;border-right:1px solid #223}
-  .hero .row div:last-child{border:0}
-  .hero .row b{display:block;font-size:17px;font-weight:700}
-  .hero .row span{font-size:10px;color:var(--sub)}
-  .sec-h{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}
-  .sec-h h3{font-size:15px;font-weight:700}
-  .sec-h span{font-size:11px;color:var(--sub)}
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 4px 10px;text-align:center;transition:.15s}
-  .q:active{transform:scale(.95)}
-  .q .ic{width:38px;height:38px;border-radius:12px;margin:0 auto 8px;display:grid;place-items:center;font-size:19px;font-weight:700}
-  .q p{font-size:11px;color:#c9ccd6}
-  .ic.g{background:rgba(7,193,96,.15);color:var(--green)}
-  .ic.l{background:rgba(199,255,61,.12);color:var(--lime)}
-  .ic.b{background:rgba(91,140,255,.15);color:var(--blue)}
-  .ic.r{background:rgba(230,82,50,.15);color:var(--red)}
-  .scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
-  .scene .thumb{width:52px;height:52px;border-radius:10px;flex:0 0 52px;background:linear-gradient(135deg,#203048,#101826);display:grid;place-items:center;font-size:20px}
-  .scene .meta{flex:1;min-width:0}
-  .scene .meta b{font-size:13px;display:block;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .scene .meta span{font-size:10px;color:var(--sub)}
-  .pill{font-size:10px;padding:2px 7px;border-radius:10px;margin-left:6px}
-  .pill.live{background:rgba(230,82,50,.18);color:#ff8a6b}
-  .pill.off{background:#222431;color:var(--sub)}
-  .btn{border:0;border-radius:9px;padding:8px 13px;font-size:11px;font-weight:700;cursor:pointer;color:#04140b;background:var(--green)}
-  .btn.ghost{background:#222431;color:#c9ccd6}
-  .live-top{background:linear-gradient(160deg,#101318,#0a0b10);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
-  .stage{height:200px;position:relative;background:radial-gradient(ellipse at 50% 30%,#2a2140,#0c0d14 70%);display:grid;place-items:center;overflow:hidden}
-  .stage .avatar-dh{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#5b6cff,#c74dff);box-shadow:0 0 40px rgba(140,90,255,.5);display:grid;place-items:center;font-size:34px;animation:float 3s ease-in-out infinite}
-  @keyframes float{50%{transform:translateY(-8px)}}
-  .stage .lbl{position:absolute;bottom:12px;left:14px;font-size:11px;color:#cfd2e0;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:8px}
-  .stage .rec{position:absolute;top:12px;left:12px;font-size:10px;color:#fff;background:rgba(230,82,50,.9);padding:3px 8px;border-radius:6px;display:flex;align-items:center;gap:5px}
-  .stage .rec i{width:6px;height:6px;background:#fff;border-radius:50%;animation:blink 1s infinite}
-  @keyframes blink{50%{opacity:.2}}
-  .stage .goods-tag{position:absolute;right:12px;bottom:40px;width:64px;height:64px;border-radius:10px;background:#fff2;border:1px solid #fff4;display:grid;place-items:center;font-size:10px;color:#fff;text-align:center;padding:4px;backdrop-filter:blur(4px)}
-  .live-ctrl{display:flex;align-items:center;gap:8px;padding:12px}
-  .live-ctrl .state{flex:1;font-size:12px}
-  .live-ctrl .state b{font-size:14px;color:var(--green)}
-  .live-ctrl .state.off b{color:var(--sub)}
-  .btn.sm{padding:9px 12px;font-size:11px}
-  .btn.red{background:var(--red);color:#fff}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-  .panel h4{font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-  .panel h4 i{width:4px;height:13px;background:var(--green);border-radius:2px;display:inline-block}
-  .rowline{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:8px 0;border-top:1px solid #1e202b}
-  .rowline:first-of-type{border:0}
-  .rowline .k{color:var(--sub)}
-  .switch{width:38px;height:22px;border-radius:12px;background:#333646;position:relative;cursor:pointer;transition:.2s}
-  .switch:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
-  .switch.on{background:var(--green)}
-  .switch.on:after{left:19px}
-  textarea{width:100%;min-height:64px;background:#0d0e15;border:1px solid var(--line);border-radius:10px;color:var(--tx);font-size:12px;padding:10px;resize:none;outline:none;font-family:inherit}
-  .dm{height:150px;overflow:hidden;background:#0a0b11;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
-  .dm-item{font-size:11px;line-height:1.5;animation:slide .35s ease}
-  @keyframes slide{from{opacity:0;transform:translateX(-10px)}}
-  .dm-item .u{color:var(--blue)}
-  .dm-item .ai{color:var(--lime);background:rgba(199,255,61,.08);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:2px}
-  .me-hd{background:linear-gradient(135deg,#121826,#0c1d16);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px}
-  .me-hd .avatar{width:54px;height:54px;font-size:18px}
-  .me-hd b{font-size:16px;display:block}
-  .me-hd span{font-size:11px;color:var(--sub)}
-  .quota{display:flex;gap:10px;margin-bottom:16px}
-  .quota div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-  .quota b{font-size:19px;display:block;color:var(--lime)}
-  .quota span{font-size:10px;color:var(--sub)}
-  .mlist{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .mi{display:flex;align-items:center;gap:12px;padding:13px 14px;border-bottom:1px solid #1e202b;font-size:13px}
-  .mi:last-child{border:0}
-  .mi .ic{width:30px;height:30px;border-radius:9px;font-size:14px}
-  .mi .arrow{margin-left:auto;color:var(--sub);font-size:16px}
-  .tabbar{position:absolute;bottom:0;left:0;right:0;height:66px;background:rgba(13,12,24,.96);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom);z-index:10;backdrop-filter:blur(10px)}
-  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--sub);font-size:10px;cursor:pointer}
-  .tab .ti{font-size:20px;line-height:1}
-  .tab.on{color:var(--green)}
-  .toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#2b2e3d;color:#fff;font-size:12px;padding:9px 16px;border-radius:20px;z-index:30;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
-  .toast.show{opacity:1}
-  .foot{text-align:center;color:#4d5060;font-size:10px;padding:16px 0 4px}
+<html data-page-node-id="PdCLM2SjQHDYo3UdlnVBmx" lang="zh-CN"><head data-page-node-id="R7fAGmBwxoSN06ZB6UVcTA">
+<meta data-page-node-id="p1uFYHI1wFCXDhkwnWNMLk" charset="UTF-8">
+<meta data-page-node-id="LGzQIYikQij9g4to76PqJz" name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-page-node-id="rhaoFwFkJE0gFbskel4yay" data-pnid-children="eOkM0D8NHRAFBc9rPBYekF">快直播 · 界面重构原型 v1</title>
+<style data-page-node-id="S4NmD47Xe9xaeSaO4Y1GT8" data-pnid-children="78HDkVsu3zhtuwCdy8chF0">
+/* ============ Design Tokens ============ */
+:root{
+  --brand:#FF5A2C; --brand-700:#E8431A; --brand-050:#FFF1EB;
+  --accent:#FFB020; --accent-050:#FFF7E6;
+  --bg:#F4F5F7; --surface:#FFFFFF; --surface-2:#FAFAFB; --surface-dark:#1B1D22;
+  --line:#ECEEF1; --line-strong:#E2E5EA;
+  --ink:#181A1F; --ink-2:#6B7280; --ink-3:#9CA3AF; --ink-on:#FFFFFF;
+  --ok:#16A34A; --ok-050:#EAF7EF; --warn:#F59E0B; --warn-050:#FFF6E6; --err:#DC2626;
+  --radius-s:10px; --radius-m:16px; --radius-l:24px; --radius-pill:999px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px;
+  --fs-12:12px; --fs-14:14px; --fs-16:16px; --fs-20:20px; --fs-24:24px; --fs-32:32px;
+  --shadow-1:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04);
+  --shadow-2:0 12px 32px rgba(16,24,40,.12);
+  --ease:cubic-bezier(.2,.8,.2,1); --dur:.22s;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);font-size:var(--fs-14);line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+svg{display:block}
+
+/* ============ Board layout ============ */
+.board{min-height:100vh;padding:var(--sp-8) var(--sp-6) 80px}
+.board-head{max-width:1200px;margin:0 auto var(--sp-8);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--sp-4);flex-wrap:wrap}
+.brand-lockup{display:flex;align-items:center;gap:var(--sp-3)}
+.brand-mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(255,90,44,.35)}
+.brand-mark svg{width:26px;height:26px}
+.brand-name{font-size:var(--fs-32);font-weight:800;letter-spacing:-1px}
+.brand-name span{color:var(--brand)}
+.board-sub{color:var(--ink-2);font-size:var(--fs-14);margin-top:2px}
+.ver-pill{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:8px 14px;font-size:var(--fs-12);font-weight:600;color:var(--ink-2);box-shadow:var(--shadow-1)}
+
+.stage{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:230px 1fr 300px;gap:var(--sp-6);align-items:start}
+
+/* nav */
+.side-nav{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:var(--sp-2);box-shadow:var(--shadow-1);position:sticky;top:24px}
+.nav-title{font-size:var(--fs-12);color:var(--ink-3);font-weight:700;padding:10px 10px 6px;letter-spacing:.5px}
+.nav-item{width:100%;display:flex;align-items:center;gap:var(--sp-3);padding:11px 12px;border-radius:var(--radius-s);font-weight:600;color:var(--ink-2);transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease);text-align:left}
+.nav-item svg{width:18px;height:18px;flex:none}
+.nav-item:hover{background:var(--surface-2);transform:translateX(2px)}
+.nav-item.active{background:var(--brand-050);color:var(--brand-700)}
+.nav-item .dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+
+/* phone frame */
+.phone-wrap{display:flex;justify-content:center}
+.phone{width:390px;max-width:100%;height:844px;max-height:calc(100vh - 160px);min-height:680px;background:var(--surface);border-radius:44px;box-shadow:var(--shadow-2),0 0 0 10px #fff,0 0 0 11px var(--line-strong);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;color:var(--ink);position:relative;z-index:5;background:var(--surface)}
+.statusbar .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#111;border-radius:var(--radius-pill)}
+.sb-right{display:flex;align-items:center;gap:6px}
+.sb-right svg{width:15px;height:15px}
+.battery{width:22px;height:11px;border:1.5px solid var(--ink);border-radius:3px;position:relative;padding:1.5px}
+.battery:after{content:"";position:absolute;right:-4px;top:3px;width:2px;height:5px;background:var(--ink);border-radius:0 2px 2px 0}
+.battery i{display:block;height:100%;width:70%;background:var(--ink);border-radius:1px}
+
+.screens{position:relative;flex:1;overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;padding:8px 20px 96px;scrollbar-width:none;animation:rise var(--dur) var(--ease)}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:82px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:10px 8px 18px;z-index:20}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-3);font-size:11px;font-weight:600;border-radius:12px;padding:6px 0;transition:color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.tab svg{width:22px;height:22px;transition:transform var(--dur) var(--ease)}
+.tab:hover svg{transform:translateY(-2px)}
+.tab.active{color:var(--brand)}
+.tab.active svg{transform:translateY(-2px)}
+
+/* ============ Shared components ============ */
+.page-h{display:flex;align-items:center;justify-content:space-between;margin:6px 0 18px}
+.page-title{font-size:var(--fs-24);font-weight:800;letter-spacing:-.4px}
+.page-kicker{font-size:var(--fs-12);color:var(--ink-3);font-weight:600;margin-top:2px}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.icon-btn:hover{transform:scale(1.06);background:var(--brand-050)}
+.icon-btn svg{width:19px;height:19px}
+.section-t{font-size:var(--fs-12);font-weight:800;color:var(--ink-3);letter-spacing:.6px;margin:22px 2px 12px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.section-t .more{color:var(--brand);font-weight:700;letter-spacing:0;text-transform:none}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:var(--sp-4)}
+
+/* home hero */
+.hero{background:linear-gradient(135deg,#FF6A3D,#FF4A1E);color:#fff;border-radius:var(--radius-l);padding:20px;position:relative;overflow:hidden;box-shadow:0 12px 28px rgba(255,90,44,.28)}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1);right:-60px;top:-70px}
+.hero:before{content:"";position:absolute;width:110px;height:110px;border-radius:50%;border:22px solid rgba(255,255,255,.08);right:24px;bottom:-58px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.hero-greet{font-size:var(--fs-12);opacity:.9;font-weight:600}
+.hero-time{font-size:var(--fs-12);opacity:.85;font-variant-numeric:tabular-nums}
+.hero-status{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);border-radius:var(--radius-pill);padding:6px 12px;font-size:var(--fs-12);font-weight:700;margin-top:14px;position:relative;z-index:1}
+.pulse{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.hero-title{font-size:26px;font-weight:800;margin:8px 0 4px;position:relative;z-index:1;letter-spacing:-.5px}
+.hero-desc{font-size:var(--fs-12);opacity:.92;position:relative;z-index:1}
+.btn-live{margin-top:18px;width:100%;background:#fff;color:var(--brand-700);font-weight:800;font-size:var(--fs-16);padding:14px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;z-index:1;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.btn-live:hover{transform:scale(1.02);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.btn-live:active{transform:scale(.97)}
+.btn-live svg{width:18px;height:18px}
+
+/* metric strip */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 10px;text-align:center}
+.metric b{display:block;font-size:var(--fs-20);font-weight:800;font-variant-numeric:tabular-nums}
+.metric span{font-size:11px;color:var(--ink-2);font-weight:600}
+.metric.c1 b{color:var(--brand)} .metric.c2 b{color:var(--ok)} .metric.c3 b{color:#7C5CFC}
+
+/* quick grid */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.q-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.q-item:hover{transform:translateY(-3px);border-color:var(--brand)}
+.q-ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center}
+.q-ico svg{width:22px;height:22px}
+.q-ico.a{background:var(--brand-050);color:var(--brand)}
+.q-ico.b{background:#F0EDFF;color:#7C5CFC}
+.q-ico.c{background:var(--accent-050);color:#D97706}
+.q-ico.d{background:var(--ok-050);color:var(--ok)}
+.q-item span{font-size:11px;font-weight:700;color:var(--ink-2)}
+
+/* list card */
+.list-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .ava{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:14px;font-weight:800;color:#fff}
+.row .body{flex:1;min-width:0}
+.row .body b{font-size:var(--fs-14);font-weight:700;display:block}
+.row .body p{font-size:var(--fs-12);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .time{font-size:11px;color:var(--ink-3);flex:none;font-variant-numeric:tabular-nums}
+
+/* live console */
+.live-screen{padding:8px 0 96px!important}
+.live-head{padding:6px 20px 14px}
+.live-head .lh-row{display:flex;justify-content:space-between;align-items:center}
+.live-badge{display:inline-flex;align-items:center;gap:7px;background:#FEECE8;color:var(--brand-700);font-weight:800;font-size:var(--fs-12);padding:6px 12px;border-radius:var(--radius-pill)}
+.live-badge .pulse{background:var(--brand);box-shadow:0 0 0 0 rgba(255,90,44,.5);animation:pulse-brand 2s infinite}
+@keyframes pulse-brand{70%{box-shadow:0 0 0 9px rgba(255,90,44,0)}100%{box-shadow:0 0 0 0 rgba(255,90,44,0)}}
+.live-timer{font-size:var(--fs-20);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.live-sub{font-size:var(--fs-12);color:var(--ink-2);margin-top:8px;display:flex;gap:14px}
+.live-sub span b{color:var(--ink);font-weight:700}
+
+.feed{background:var(--surface-2);min-height:300px;padding:14px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feed-h{font-size:var(--fs-12);font-weight:800;color:var(--ink-3);letter-spacing:.5px;display:flex;justify-content:space-between;margin-bottom:12px}
+.feed-h .live-dot{color:var(--ok);display:flex;align-items:center;gap:5px}
+.feed-h .live-dot i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.feed-item{margin-bottom:14px;animation:slidein .3s var(--ease)}
+@keyframes slidein{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.cmt{display:flex;gap:10px}
+.cmt .ava{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.cmt .bubble{background:var(--surface);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 12px;max-width:250px;box-shadow:var(--shadow-1)}
+.cmt .bubble .nick{font-size:11px;color:var(--brand);font-weight:700;margin-bottom:2px}
+.cmt .bubble .txt{font-size:var(--fs-14);color:var(--ink)}
+.reply{margin-left:40px;margin-top:6px;display:flex;gap:8px;align-items:flex-start}
+.reply .tag{font-size:10px;font-weight:800;color:#7C5CFC;background:#F0EDFF;border-radius:6px;padding:3px 6px;flex:none;margin-top:1px}
+.reply .txt{font-size:var(--fs-12);color:var(--ink-2);background:#F0EDFF88;border-radius:0 10px 10px 10px;padding:8px 10px;flex:1}
+.tts-wave{display:inline-flex;align-items:center;gap:2px;height:12px;margin-left:4px;vertical-align:middle}
+.tts-wave i{width:2px;background:#7C5CFC;border-radius:2px;animation:wave .8s ease-in-out infinite alternate}
+.tts-wave i:nth-child(1){height:5px;animation-delay:0}.tts-wave i:nth-child(2){height:11px;animation-delay:.15s}.tts-wave i:nth-child(3){height:7px;animation-delay:.3s}.tts-wave i:nth-child(4){height:12px;animation-delay:.1s}
+@keyframes wave{to{transform:scaleY(.35)}}
+.live-foot{padding:14px 20px}
+.ctl-row{display:flex;gap:10px}
+.ctl{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;font-weight:700;font-size:var(--fs-14);transition:transform var(--dur) var(--ease)}
+.ctl:hover{transform:scale(1.02)}.ctl:active{transform:scale(.97)}
+.ctl svg{width:18px;height:18px}
+.ctl.ghost{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ctl.danger{background:#FEECE8;color:var(--err)}
+
+/* TTS floating capsule */
+.tts-float{position:absolute;z-index:25;right:16px;bottom:100px;background:var(--surface-dark);color:#fff;border-radius:var(--radius-pill);padding:9px 10px 9px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 28px rgba(0,0,0,.28);transition:transform var(--dur) var(--ease)}
+.tts-float:hover{transform:translateY(-2px)}
+.tts-float .wave{display:flex;align-items:center;gap:2px;height:14px}
+.tts-float .wave i{width:3px;background:var(--brand);border-radius:2px;animation:wave .7s ease-in-out infinite alternate}
+.tts-float .wave i:nth-child(1){height:7px}.tts-float .wave i:nth-child(2){height:14px;animation-delay:.12s}.tts-float .wave i:nth-child(3){height:9px;animation-delay:.25s}.tts-float .wave i:nth-child(4){height:12px;animation-delay:.07s}
+.tts-float .lbl{font-size:12px;font-weight:700}
+.tts-float .tbtn{background:#fff;color:#181A1F;font-weight:800;font-size:12px;padding:7px 12px;border-radius:var(--radius-pill);display:flex;align-items:center;gap:5px;transition:transform var(--dur) var(--ease)}
+.tts-float .tbtn:hover{transform:scale(1.05)}
+.tts-float .tbtn svg{width:12px;height:12px}
+.tts-float.paused .wave i{animation-play-state:paused;opacity:.4}
+.tts-float.paused .lbl{opacity:.7}
+.tts-float.hidden{display:none}
+.toast{position:absolute;left:50%;bottom:150px;transform:translate(-50%,10px);z-index:40;background:rgba(24,26,31,.94);color:#fff;font-size:12px;font-weight:600;padding:10px 16px;border-radius:12px;max-width:300px;text-align:center;line-height:1.5;opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* data */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px;position:relative;overflow:hidden}
+.stat .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px}
+.stat .ic svg{width:17px;height:17px}
+.stat .val{font-size:var(--fs-32);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.stat .lab{font-size:var(--fs-12);color:var(--ink-2);font-weight:600;margin-top:6px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:16px}
+.chart-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.chart-h b{font-size:var(--fs-16);font-weight:800}
+.chart-h .legend{font-size:11px;color:var(--ink-2);display:flex;gap:12px}
+.chart-h .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.bars{height:110px;display:flex;align-items:flex-end;gap:8px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.bar{width:100%;background:linear-gradient(180deg,var(--brand),#FFB79F);border-radius:6px 6px 2px 2px;min-height:4px;transition:height .5s var(--ease)}
+.bar.dim{background:var(--line-strong)}
+.bar-col span{font-size:10px;color:var(--ink-3)}
+.status-line{display:flex;align-items:center;justify-content:space-between}
+.status-line .left{display:flex;align-items:center;gap:10px;font-weight:700}
+.status-line .sdot{width:9px;height:9px;border-radius:50%;background:var(--ok)}
+.status-line .sdot.off{background:var(--ink-3)}
+.status-line small{color:var(--ink-2);font-weight:500}
+
+/* subpage (三级页面) */
+.subpage-head{display:flex;align-items:center;gap:10px;margin:6px 0 16px}
+.back-btn{width:36px;height:36px;border-radius:11px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none;transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.back-btn:hover{transform:translateX(-2px);background:var(--brand-050)}
+.back-btn svg{width:18px;height:18px}
+.subpage-head .st{font-size:var(--fs-20);font-weight:800;letter-spacing:-.3px}
+.subpage-head .ss{font-size:11px;color:var(--ink-3);font-weight:600}
+.crumb{margin-left:auto;font-size:10px;color:var(--ink-3);font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-pill);padding:5px 9px}
+.stat.tappable{cursor:pointer;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.stat.tappable:hover{transform:translateY(-3px);border-color:var(--brand)}
+.stat .go-hint{position:absolute;right:10px;top:12px;color:var(--brand);opacity:.65}
+.stat .go-hint svg{width:14px;height:14px}
+
+/* platforms */
+.plat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:14px;display:flex;align-items:center;gap:12px;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.plat:hover{transform:translateY(-2px);border-color:var(--brand)}
+.plat .logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.plat .info{flex:1;min-width:0}
+.plat .info b{font-size:var(--fs-14);font-weight:700;display:block}
+.plat .info small{font-size:11px;color:var(--ink-2)}
+.badge-state{font-size:10px;font-weight:800;padding:4px 8px;border-radius:var(--radius-pill);flex:none}
+.badge-state.on{background:var(--ok-050);color:var(--ok)}
+.badge-state.off{background:var(--surface-2);color:var(--ink-3)}
+.badge-state.rpa{background:#F0EDFF;color:#7C5CFC}
+.tip-bar{background:var(--accent-050);border:1px solid #FDE9BF;border-radius:var(--radius-s);padding:11px 13px;font-size:var(--fs-12);color:#92610A;display:flex;gap:9px;line-height:1.5}
+.tip-bar svg{width:16px;height:16px;flex:none;margin-top:1px}
+
+/* voices */
+.voice-list{display:flex;flex-direction:column;gap:10px}
+.voice{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-m);padding:12px 14px;transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.voice:hover{transform:translateX(2px)}
+.voice.sel{border-color:var(--brand);background:var(--brand-050)}
+.voice .vav{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.voice .vinfo{flex:1}
+.voice .vinfo b{font-size:var(--fs-14);font-weight:700;display:flex;align-items:center;gap:7px}
+.voice .vinfo small{font-size:11px;color:var(--ink-2);display:block;margin-top:2px}
+.voice .chk{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;flex:none}
+.voice.sel .chk{background:var(--brand);border-color:var(--brand);color:#fff}
+.voice.sel .chk svg{width:13px;height:13px}
+.mini-play{width:34px;height:34px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.mini-play:hover{background:var(--brand-050)}
+.mini-play svg{width:14px;height:14px;color:var(--brand)}
+.slider-wrap{padding:2px}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;background:linear-gradient(90deg,var(--brand) 0 var(--fill,42%),var(--line) var(--fill,42%) 100%);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer}
+
+/* settings */
+.set-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);overflow:hidden}
+.set-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-row .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none}
+.set-row .ic svg{width:16px;height:16px}
+.set-row .t{flex:1;font-weight:700;font-size:var(--fs-14)}
+.set-row .t small{display:block;font-weight:500;color:var(--ink-2);font-size:11px;margin-top:1px}
+.set-row .chev{color:var(--ink-3)}
+.set-row .chev svg{width:16px;height:16px}
+.pill-tag{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-050);padding:4px 9px;border-radius:var(--radius-pill)}
+
+/* ============ Right spec panel ============ */
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:var(--sp-5);position:sticky;top:24px;box-shadow:var(--shadow-1)}
+.spec h3{font-size:var(--fs-16);font-weight:800;margin-bottom:4px}
+.spec .sh-sub{font-size:var(--fs-12);color:var(--ink-2);margin-bottom:18px}
+.spec-sec{margin-bottom:20px}
+.spec-sec h4{font-size:11px;font-weight:800;color:var(--ink-3);letter-spacing:.6px;text-transform:uppercase;margin-bottom:9px}
+.chg{display:flex;gap:9px;font-size:var(--fs-12);margin-bottom:9px;line-height:1.5}
+.chg .n{width:20px;height:20px;border-radius:6px;background:var(--brand-050);color:var(--brand-700);font-weight:800;font-size:11px;display:grid;place-items:center;flex:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.foot-note{max-width:1200px;margin:var(--sp-6) auto 0;text-align:center;color:var(--ink-3);font-size:var(--fs-12)}
+
+@media(max-width:1080px){.stage{grid-template-columns:200px 1fr}.spec{display:none}}
+@media(max-width:720px){
+  .board{padding:var(--sp-5) 12px 60px}
+  .stage{grid-template-columns:1fr}
+  .side-nav{position:static;display:flex;flex-wrap:wrap;gap:4px}
+  .nav-title{width:100%}
+  .nav-item{width:auto;flex:1;min-width:84px;justify-content:center;font-size:12px;padding:9px 6px}
+  .nav-item svg{width:16px;height:16px}
+  .nav-item .dot{display:none}
+  .phone{height:760px}
+  .brand-name{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 话术库：可点击修改的话术行 */
+.scr-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--surface-2);cursor:pointer}
+.scr-item:last-child{border-bottom:none}
+.scr-item b{font-size:11px;color:var(--brand);min-width:16px}
+.scr-item p{flex:1;font-size:13px;color:var(--ink);margin:0;line-height:1.45}
+.scr-item svg{width:15px;height:15px;color:var(--brand);flex:none}
+.scr-item:active{background:var(--brand-050)}
+
+/* ============ 需求标注层（原型说明，非产品UI） ============ */
+.rq-toggle{position:fixed;top:16px;right:16px;z-index:200;background:var(--surface-dark);color:#fff;border-radius:var(--radius-pill);padding:9px 15px;font-size:12px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:7px}
+.rq-toggle .tg{width:30px;height:17px;border-radius:9px;background:#4b5563;position:relative;transition:.2s}
+.rq-toggle .tg:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+.rq-toggle.on .tg{background:var(--brand)}
+.rq-toggle.on .tg:after{left:15px}
+.rq-badge{position:absolute;top:5px;right:5px;z-index:30;background:var(--brand);color:#fff;font-size:9px;font-weight:800;padding:2px 5px;border-radius:5px;box-shadow:0 2px 6px rgba(255,90,44,.4);display:none;pointer-events:none}
+body.rq-on .rq-badge{display:block}
+.admin-tag{display:none;font-size:9px;font-weight:800;color:#7C5CFC;background:#F0EDFF;border:1px solid #E3DBFF;border-radius:5px;padding:1px 5px;margin-left:5px;white-space:nowrap}
+body.rq-on .admin-tag{display:inline-block}
+.rq-panel{position:fixed;top:64px;right:16px;width:290px;max-height:calc(100vh - 90px);overflow-y:auto;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-m);box-shadow:var(--shadow-2);z-index:199;padding:16px;display:none}
+body.rq-on .rq-panel{display:block}
+.rq-panel h4{font-size:13px;font-weight:800;margin-bottom:3px}
+.rq-panel .sub{font-size:11px;color:var(--ink-2);margin-bottom:12px;line-height:1.5}
+.rq-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;cursor:pointer;transition:.18s}
+.rq-item:hover{border-color:var(--brand);background:var(--brand-050)}
+.rq-item .h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800}
+.rq-item .no{background:var(--brand);color:#fff;font-size:10px;padding:2px 6px;border-radius:5px}
+.rq-item .no.admin{background:#7C5CFC}
+.rq-item p{font-size:11px;color:var(--ink-2);margin-top:5px;line-height:1.5}
+.rq-item .tagline{font-size:10px;color:var(--brand-700);font-weight:700;margin-top:4px}
+.rq-legend{display:flex;gap:12px;font-size:10px;color:var(--ink-2);margin-top:10px;padding-top:10px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rq-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:3px;vertical-align:-1px}
+
+/* ============ 视频号登录弹窗 ============ */
+.modal{position:absolute;inset:0;background:rgba(24,26,31,.55);backdrop-filter:blur(3px);z-index:60;display:none;align-items:flex-end}
+.modal.show{display:flex}
+.modal-card{width:100%;background:var(--surface);border-radius:24px 24px 0 0;padding:20px 20px 26px;animation:rise .25s var(--ease)}
+.modal-card .mh{display:flex;align-items:center;gap:11px;margin-bottom:6px}
+.modal-card .plogo{width:42px;height:42px;border-radius:12px;background:#07C160;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.modal-card .mt{font-size:var(--fs-20);font-weight:800}
+.modal-card .ms{font-size:11px;color:var(--ink-2);margin:4px 0 16px}
+.login-way{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:var(--radius-m);padding:13px 14px;margin-bottom:11px;cursor:pointer;transition:.18s}
+.login-way:hover{border-color:var(--brand);background:var(--brand-050)}
+.login-way .lw-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.login-way .lw-ic svg{width:20px;height:20px}
+.login-way .lw-b{flex:1;min-width:0}
+.login-way .lw-b b{font-size:13px;font-weight:800;display:block}
+.login-way .lw-b small{font-size:11px;color:var(--ink-2);display:block;margin-top:2px;line-height:1.4}
+.login-way .lw-go{color:var(--brand);font-weight:800;font-size:18px}
+.qr-mock{border:1.5px dashed var(--line-strong);border-radius:var(--radius-m);padding:16px;text-align:center;background:var(--surface-2);display:none;margin-bottom:11px}
+.qr-mock.show{display:block}
+.qr-mock .qbox{width:118px;height:118px;margin:0 auto 10px;background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;font-size:52px;position:relative}
+.qr-mock .qbox:after{content:"";position:absolute;inset:14px;background:repeating-linear-gradient(45deg,#181A1F 0 4px,transparent 4px 8px);opacity:.82;border-radius:4px}
+.qr-mock p{font-size:11px;color:var(--ink-2);line-height:1.6}
+/* v3.2 账号登录/注册浮层：原生化复刻 sso-ui 三 tab，红版配色 */
+.auth-hd{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.auth-logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.auth-hd .t{font-size:var(--fs-20);font-weight:800}
+.auth-hd .s{font-size:11px;color:var(--ink-2);margin-top:2px}
+.auth-tabs{display:flex;gap:2px;margin:0 0 16px;border-bottom:1px solid var(--line-strong)}
+.auth-tab{flex:1;padding:10px 4px;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-2);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.auth-tab.on{color:var(--brand);border-bottom-color:var(--brand)}
+.auth-tab svg{width:15px;height:15px;vertical-align:-2px;margin-right:3px;fill:currentColor}
+.auth-pane{display:none}
+.auth-pane.on{display:block}
+.auth-lbl{display:block;margin:13px 0 6px;color:var(--ink-2);font-size:12px;font-weight:600}
+.auth-inp{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font-size:15px;font-family:inherit;outline:none}
+.auth-inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,90,44,.15)}
+.auth-submit{width:100%;margin-top:18px;padding:13px;border:0;border-radius:11px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit}
+.auth-submit:hover{filter:brightness(1.08)}
+.auth-foot{display:flex;justify-content:space-between;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.auth-foot a{color:var(--brand);cursor:pointer;font-weight:600;text-decoration:none}
+.auth-err{background:var(--brand-050);border:1px solid #FFD0BC;color:var(--brand-700);border-radius:9px;padding:9px 12px;font-size:12px;margin:0 0 12px;display:none}
+.auth-err.show{display:block}
+.auth-ok{background:#EBF9EF;border:1px solid #BFE9CB;color:#16A34A;border-radius:9px;padding:9px 12px;font-size:12px;margin:0 0 12px;display:none}
+.auth-ok.show{display:block}
+.auth-wx{width:100%;margin-top:4px;padding:13px;border:1px solid var(--line-strong);border-radius:11px;background:transparent;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.auth-wx:hover{border-color:#07C160;color:#07C160}
+.auth-wx svg{width:19px;height:19px;fill:currentColor}
+.auth-note{font-size:10.5px;color:var(--ink-3);text-align:center;line-height:1.5;margin-top:14px}
+.login-chip{display:inline-flex;align-items:center;gap:5px;background:var(--brand-050);color:var(--brand-700);border:1px solid #FFD0BC;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer}
+
+/* ============ AI 回复配额条 ============ */
+.quota-bar{background:var(--brand-050);border:1px solid #FFD9C9;border-radius:var(--radius-m);padding:12px 14px;margin:0 20px 12px}
+.quota-bar .qh{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:8px}
+.quota-bar .qh b{color:var(--brand-700);font-variant-numeric:tabular-nums}
+.quota-bar .qtrack{height:7px;background:#fff;border-radius:6px;overflow:hidden}
+.quota-bar .qfill{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:6px;transition:width .4s}
+.quota-bar .qt{font-size:10px;color:var(--ink-2);margin-top:6px;line-height:1.4}
+/* v3.1 开播就绪检查 */
+.ready-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;z-index:1}
+.ready-chip{font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.2px}
+.ready-chip.ok{background:rgba(255,255,255,.18);color:#fff}
+.ready-chip.warn{background:rgba(255,255,255,.18);color:#FFD48A}
+.hero.live .pulse{animation:none;background:#fff}
+.hero.live .pulse:after{content:''}
+.metric b em{font-style:normal;font-size:12px;color:var(--ink-3);font-weight:700;margin-left:1px}
+.btn-live.stop{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.35)}
+
+/* ===== APK WebView 全屏模式：隐藏设计展示层，手机屏铺满 ===== */
+html,body{margin:0;padding:0;background:#fff}
+body{min-height:100vh}
+.board{padding:0!important;min-height:100vh}
+.board-head,.side-nav,.spec,.rq-panel,.rq-toggle,.foot-note{display:none!important}
+.stage{display:block!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}
+.phone-wrap{display:block!important}
+.phone{width:100vw!important;max-width:none!important;height:100vh!important;max-height:none!important;min-height:100vh!important;border-radius:0!important;box-shadow:none!important;border:0!important}
+body.rq-on .rq-badge{display:none!important}
 </style>
 </head>
-<body>
-<div id="phone">
-  <div class="status"><span>9:41</span><span class="dot"><i></i> AI直播助手</span><span>●●● ▰</span></div>
-  <div class="screen">
-    <div class="page on" id="p-home">
-      <div class="hd"><div><div class="brand">AI<b>直播</b>助手</div><div style="font-size:11px;color:var(--sub);margin-top:2px">无人直播 · 数字人中控</div></div>
-        <div style="display:flex;align-items:center;gap:8px"><span class="tag">V播客 v1.3.0</span><div class="avatar">播</div></div></div>
-      <div class="hero">
-        <div class="ttl">今日直播概览</div>
-        <div class="big" id="statDuration">06<small>小时 32 分</small></div>
-        <div class="row">
-          <div><b>3</b><span>直播场次</span></div><div><b>1,284</b><span>互动弹幕</span></div><div><b>¥ 8,640</b><span>成交金额</span></div>
-        </div>
-      </div>
-      <div class="sec-h"><h3>快捷入口</h3><span>常用功能</span></div>
-      <div class="grid">
-        <div class="q" onclick="go('live');toast('进入导播控制台')"><div class="ic g">▶</div><p>一键开播</p></div>
-        <div class="q" onclick="toast('数字人形象库')"><div class="ic b">人</div><p>数字人</p></div>
-        <div class="q" onclick="toast('智能体工作台')"><div class="ic l">AI</div><p>智能体</p></div>
-        <div class="q" onclick="toast('爆款复刻')"><div class="ic r">复</div><p>爆款复刻</p></div>
-        <div class="q" onclick="toast('漫剧工场')"><div class="ic b">剧</div><p>漫剧工场</p></div>
-        <div class="q" onclick="toast('商品库')"><div class="ic g">品</div><p>商品库</p></div>
-        <div class="q" onclick="toast('话术库')"><div class="ic l">话</div><p>话术库</p></div>
-        <div class="q" onclick="toast('更多功能')"><div class="ic r">···</div><p>更多</p></div>
-      </div>
-      <div class="sec-h"><h3>直播场景</h3><span id="sceneCount">3 个场景</span></div>
-      <div id="scenes"></div>
-    </div>
-    <div class="page" id="p-live">
-      <div class="hd"><div><div class="brand" style="font-size:18px">导播控制台</div><div style="font-size:11px;color:var(--sub);margin-top:2px">场景：家电好物专场</div></div><span class="tag" id="livePlat">抖音平台</span></div>
-      <div class="live-top">
-        <div class="stage">
-          <div class="rec" id="rec"><i></i> <span id="recTxt">待开播</span></div>
-          <div class="avatar-dh">主</div>
-          <div class="goods-tag">1号商品<br>讲解中</div>
-          <div class="lbl">数字人 · 主播「小播」</div>
-        </div>
-        <div class="live-ctrl">
-          <div class="state off" id="liveState"><b id="liveStateTxt">未开播</b><br><span id="liveTime" style="font-size:10px;color:var(--sub)">准备就绪</span></div>
-          <button class="btn ghost sm" onclick="toast('场景设置')">设置</button>
-          <button class="btn sm" id="startBtn" onclick="toggleLive()">一键开播</button>
-        </div>
-      </div>
-      <div class="panel">
-        <h4><i></i>话术下发</h4>
-        <textarea id="script" placeholder="输入主播话术，数字人将按剧本口播…">欢迎来到直播间，今天这款破壁机限时特惠，原价599，现在只要299！</textarea>
-        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" onclick="pushScript()">下发话术</button><button class="btn ghost sm" onclick="toast('已选择话术模板')">话术模板</button><button class="btn ghost sm" onclick="toast('语音合成播报')">🔊 播报</button></div>
-      </div>
-      <div class="panel">
-        <h4><i></i>场控与弹幕回复</h4>
-        <div class="rowline"><span class="k">AI 智能回复</span><div class="switch on" onclick="this.classList.toggle('on');toast('AI 智能回复开关')"></div></div>
-        <div class="rowline"><span class="k">自动点「讲解」</span><div class="switch on" onclick="this.classList.toggle('on');toast('自动讲解开关')"></div></div>
-        <div class="rowline"><span class="k">回复音色</span><span style="color:var(--lime)">助播 · 甜美女声</span></div>
-        <div class="dm" id="dm"><div style="font-size:10px;color:#5a5d6b;text-align:center">— 弹幕流（模拟）—</div></div>
-      </div>
-      <div class="panel">
-        <h4><i></i>单品讲解</h4>
-        <div class="rowline"><span class="k">当前讲解</span><span>第 1 件 · 破壁机</span></div>
-        <div class="rowline"><span class="k">讲解间隔</span><span>每 5 分钟切换</span></div>
-        <div class="rowline"><span class="k">随机语速</span><div class="switch on" onclick="this.classList.toggle('on')"></div></div>
+<body data-page-node-id="IqWkyltRDCG0xvjRQYDiOc" class="rq-on">
+
+<!-- 需求标注层：右上角开关 + 需求清单（原型说明，不属于产品UI，可一键关闭） -->
+<button class="rq-toggle on" id="rqToggle" title="显示/隐藏需求标注"><span class="tg"></span> 需求标注</button>
+<aside class="rq-panel" id="rqPanel">
+  <h4>需求标注 · 红色版补全</h4>
+  <div class="sub">以腾讯内网仓库 design/prototype.html（快直播红色版）为蓝本，保留全部 7 屏功能；叠加「厚后台 + 瘦终端」边界与视频号链路。点条目定位到对应界面。</div>
+  <div class="rq-item" data-goto="home"><div class="h"><span class="no">R-01</span>首页开播英雄区</div><p>橙红主色 #FF5A2C，一键开播驱动；数据卡前置（今日评论/已播讲/语速）。</p><div class="tagline">交互优化 · 视觉补回</div></div>
+  <div class="rq-item" data-goto="comments"><div class="h"><span class="no">R-02</span>评论明细三级页</div><p>数据页 →「评论条数」下钻；评论 + AI 回复 + TTS 波形同屏；回流自检。</p><div class="tagline">交互优化 · 保留</div></div>
+  <div class="rq-item" data-goto="data"><div class="h"><span class="no">R-03</span>数据中心</div><p>本机实时数据：评论/话术池/观众/时长 + 趋势柱状图 + 运行状态。</p><div class="tagline">功能补回</div></div>
+  <div class="rq-item" data-goto="platform"><div class="h"><span class="no">R-04</span>平台管理（10 平台）</div><p>登录态/RPA 状态卡片矩阵；<b>视频号</b>走 admin 添加的平台入口 + 两种登录方式。</p><div class="tagline">红版保留 + 视频号链路</div></div>
+  <div class="rq-item" data-goto="voice"><div class="h"><span class="no no admin">admin</span>声音音色</div><p>6 款音色 + 试听 + 选中 + 语速；<b>音色清单由 admin 下发</b>，端侧可录制克隆后切换。</p><div class="tagline">后台下发 · 端侧只读+切换</div></div>
+  <div class="rq-item" data-goto="script"><div class="h"><span class="no no admin">admin</span>话术库</div><p>100 条话术池随机口播；<b>人设/带货产品/话术由 admin 配置</b>，端侧不编辑模型/提示词。</p><div class="tagline">后台下发 · 端侧只读</div></div>
+  <div class="rq-item" data-goto="settings"><div class="h"><span class="no">R-07</span>设置</div><p>功能入口 + 播讲设置 + 帮助；素材页入口指向 <b>kcp.tuptup.top/m/{账号}</b>（WebView 嵌入）。</p><div class="tagline">功能补回 + 素材嵌入</div></div>
+  <div class="rq-item" data-goto="home"><div class="h"><span class="no">R-08</span>TTS 全局浮窗</div><p>直播退后台后各页面常驻，波形 + 暂停/继续；状态文字 + 图标双通道。</p><div class="tagline">交互优化 · 保留</div></div>
+  <div class="rq-legend"><span><i style="background:#FF5A2C"></i>交互/视觉</span><span><i style="background:#7C5CFC"></i>admin 下发</span><span><i style="background:#16A34A"></i>端侧执行</span></div>
+</aside>
+
+<div data-page-node-id="zR79XklaSwMc7IhByZ12m7" class="board">
+  <header data-page-node-id="FVF487Z5dvDqLqnTZeakE4" class="board-head">
+    <div data-page-node-id="g6DBoOiAC72BTfkln0Gxse" class="brand-lockup">
+      <div data-page-node-id="JgBzCjhSOlUvHyuWR4uQu1" class="brand-mark"><svg data-page-node-id="AFBuydaSD7vzoVvcD1Ylbn" viewBox="0 0 24 24" fill="none"><path data-page-node-id="z0zMKWbj3aRRXqXThWFsRk" d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="currentColor"></path></svg></div>
+      <div data-page-node-id="OqpbiYdIDYCk9KqgHst9DY">
+        <div data-page-node-id="99Ufwd5XNqkQYCeYY14e33" class="brand-name">快<span data-page-node-id="mVy00SqTz14BLgrwFHWF70">直播</span></div>
+        <div data-page-node-id="a7VMkKsUbB1Ab9LCUByYBe" class="board-sub">评论明细为三级页 · 界面重构交互原型 · 移动优先 390px</div>
       </div>
     </div>
-    <div class="page" id="p-me">
-      <div class="me-hd"><div class="avatar">播</div><div><b>V播客用户</b><span>ID: VB-88231 · 普通会员</span></div><span class="tag" style="margin-left:auto">v1.3.0</span></div>
-      <div class="quota"><div><b>2,400</b><span>剩余算力(分钟)</span></div><div><b>3</b><span>音色克隆</span></div><div><b>12</b><span>直播场次</span></div></div>
-      <div class="mlist">
-        <div class="mi"><div class="ic g">额</div>我的额度<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic b">音</div>音色复刻<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic l">卡</div>卡密充值<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic r">算</div>算力明细<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic b">号</div>平台账号<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic g">乐</div>音乐库<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic l">控</div>场控管理<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic r">图</div>贴图库<span class="arrow">›</span></div>
-        <div class="mi"><div class="ic b">备</div>数据备份<span class="arrow">›</span></div>
+    <div data-page-node-id="CBv9yHBuctEHy2IKMbsG1d" class="ver-pill">PROTOTYPE v1 · 待确认</div>
+  </header>
+
+  <div data-page-node-id="ZqZlA0iZyvmqGGJAusYQjt" class="stage">
+    <!-- side nav -->
+    <nav data-page-node-id="p32gZAg9oEv3EiqEpq4sDE" class="side-nav" aria-label="页面导航">
+      <div data-page-node-id="aLGwuCEzGR2IZkbictqGn7" class="nav-title">屏幕 SCREENS</div>
+      <button data-page-node-id="L5cVgaQESYxX2NjgtFYHMq" class="nav-item active" data-go="home"><svg data-page-node-id="KD3na4P9ggFJAwfLTQYaj5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="4T9SlE884H8WrdGSEsQ2oR" d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>工作台</button>
+      <button data-page-node-id="GeYeWoOXIk4BGec6R1Vrxh" class="nav-item" data-go="data"><svg data-page-node-id="AwNBeeJXt6XMw4zRh68RwR" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="0RAjekvdAvfApK9TJGgFLj" d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>数据中心</button>
+      <button data-page-node-id="ksOHPj2vkaUcsbyxFwTRNX" class="nav-item" data-go="comments"><svg data-page-node-id="O0mCRUgziBQKcjDDR3FZVz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="SuykVM2Md0yGTsYTCdBGV0" d="M21 15a4 4 0 0 1-4 4H8l-5 3V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg>评论明细 <span data-page-node-id="2Pul7HHdNjmXnC0X1d3Vjd" style="font-size:9px;opacity:.6;margin-left:2px">三级</span></button>
+      <button data-page-node-id="3ATADBsfz409gFBsbqDR02" class="nav-item" data-go="platform"><svg data-page-node-id="M2Oq5GnJ39WW1JyTNiztRb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect data-page-node-id="Ey6DBMAGJdWxrWF7B7DS1U" x="3" y="3" width="7" height="7" rx="1"></rect><rect data-page-node-id="83j91Hvfjwuty31VPbzWx0" x="14" y="3" width="7" height="7" rx="1"></rect><rect data-page-node-id="hUE5i9a3AjgsFzaUlyKUU0" x="3" y="14" width="7" height="7" rx="1"></rect><rect data-page-node-id="6KtiIGulT8AX5hPtWKaE3I" x="14" y="14" width="7" height="7" rx="1"></rect></svg>平台管理</button>
+      <button data-page-node-id="uVN9vwSAd4jB5TrzcFZ6z9" class="nav-item" data-go="voice"><svg data-page-node-id="1IRYGBu4HKtyb8tNDAoIMI" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="4CTNJtE7szQspjHfTrXtdp" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>声音音色</button>
+      <button data-page-node-id="kCp4m2fHuZC1zWkR0HfF5G" class="nav-item" data-go="settings"><svg data-page-node-id="GHRESiRGqARVwFnWaPxeFj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle data-page-node-id="PTwpHui68iPDW0ev9jF8wE" cx="12" cy="12" r="3"></circle><path data-page-node-id="K6JWcmYz52WU7gvkFxqWUY" d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-3v-.1A1.7 1.7 0 0 0 11 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6v-3h.1A1.7 1.7 0 0 0 7.6 11a1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12 6V6h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1H21v3h-.1a1.7 1.7 0 0 0-1.5 1Z"></path></svg>设置</button>
+    </nav>
+
+    <!-- phone -->
+    <div data-page-node-id="janPrECBFBosZkCAGrOocg" class="phone-wrap">
+      <div data-page-node-id="eAbCyDKuM3b8yTN4mB8eX4" class="phone" role="application" aria-label="快直播 App 原型">
+        <div data-page-node-id="mUDI6LnWSimiQubfH5oRN6" class="statusbar"><span data-page-node-id="FOkA53cEj5H04xIj8jeKh4">9:41</span><div data-page-node-id="K2YmiaYirMdOo5TDgG7P0M" class="notch"></div><div data-page-node-id="9FADVnrpVlIrBHsUm3dTih" class="sb-right">
+          <svg data-page-node-id="DXWEdZQdSPPaFuRrgdbcdm" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="odkfymAVDh99wfF9LIq7Ev" d="M2 17h3v4H2zM8 13h3v8H8zM14 9h3v12h-3zM20 5h3v16h-3z"></path></svg>
+          <svg data-page-node-id="hGquLGybqB5l1qqoAsnSS6" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="0FThBOfkGGJzudwL7wgSms" d="M12 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0-5c2 0 3.8.8 5 2l2-2a12 12 0 0 0-14 0l2 2c1.2-1.2 3-2 5-2Z"></path></svg>
+          <div data-page-node-id="hqrpgcs0nh4MMUVipHV9AM" class="battery"><i data-page-node-id="AHl6dxMgsa8fVjh401eFHh"></i></div>
+        </div></div>
+
+        <div data-page-node-id="ljDVxZlKMZiLYbc5nlXLQT" class="screens">
+          <!-- HOME -->
+          <section data-page-node-id="VSGYyvbKsCWP3eo7CHC5o5" class="screen active" id="screen-home" aria-label="工作台">
+            <div data-page-node-id="CSXd5r9VDlp3w1HhbNHFHm" class="page-h">
+              <div data-page-node-id="gRTpJ0NIToWCy1m2OJpri9"><div data-page-node-id="EEHYWlGGECYAZKY2bRUX53" class="page-title" style="position:relative">快直播<span class="rq-badge">R-01</span></div><div data-page-node-id="MFCgNbzyXWQaJ9mGxoIbjS" class="page-kicker">AI直播助手 · 中午好，主播 👋</div></div>
+              <button data-page-node-id="xjNC2yOVFj59JXjT2NF0IN" class="icon-btn" aria-label="通知"><svg data-page-node-id="isIDpryASNu0A3zsbLqKUa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="l5ca9FKDEIVj23fFHjK5Er" d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg></button>
+            </div>
+            <div class="hero">
+              <div class="hero-top"><span class="hero-greet" id="heroGreet">开播就绪检查</span><span class="hero-time" id="heroChip">● 就绪</span></div>
+              <div class="hero-status"><span class="pulse" id="heroPulse"></span> <span id="heroStateTxt">待开播 · 已连接 2 个平台</span></div>
+              <div class="hero-title" id="heroTitle">3 秒确认，一键开播</div>
+              <div class="hero-desc" id="heroDesc">自动采集评论 · AI 回复（按配额）· 语音播讲，开播后可退回桌面</div>
+              <div class="ready-row" id="readyRow">
+                <span class="ready-chip ok">✓ 平台已登录 2</span>
+                <span class="ready-chip ok">✓ 音色 · 甜美女声</span>
+                <span class="ready-chip warn" id="quotaChip">配额 32/50</span>
+              </div>
+              <button class="btn-live" id="startLive"><svg viewBox="0 0 24 24" fill="currentColor"><path id="liveIco" d="M8 5v14l11-7z"></path></svg><span id="liveTxt">开始直播</span></button>
+            </div>
+            <div class="metrics">
+              <div class="metric c1"><b>128</b><span>今日评论</span></div>
+              <div class="metric c2"><b>96</b><span>AI 已回复</span></div>
+              <div class="metric c3"><b id="quotaMetric">32<em>/50</em></b><span>配额剩余 <span class="admin-tag">admin下发</span></span></div>
+            </div>
+            <div class="quick">
+              <button class="q-item" data-go="platform"><span class="q-ico d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"></rect></svg></span><span>平台登录</span></button>
+              <button class="q-item" data-go="voice"><span class="q-ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg></span><span>声音音色</span></button>
+              <button class="q-item" data-go="script"><span class="q-ico c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg></span><span>话术库</span></button>
+              <button class="q-item" data-media><span class="q-ico a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="m3 15 5-5 4 4 3-3 6 6"></path></svg></span><span>视频素材</span></button>
+            </div>
+          </section>
+
+          <!-- LIVE -->
+          <section data-page-node-id="OyIaiUh6ZWEDvfv76gELqn" class="screen live-screen" id="screen-comments" aria-label="评论明细">
+            <div data-page-node-id="subhead-comments" class="subpage-head" style="padding:6px 20px 0">
+              <button data-page-node-id="R1OjegPSMSUtfyI1hbQ1fX" class="back-btn" data-go="data" aria-label="返回数据中心"><svg data-page-node-id="XmzWA3lPZt9EGJFigF6D3v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="cNdbGt5GIu1ajztH2UcweA" d="m15 18-6-6 6-6"></path></svg></button>
+              <div data-page-node-id="XZ0dIAfpGqn3jRPljeqClK"><div data-page-node-id="fOMbYIxYZ582IcxwiAsdIW" class="st" style="position:relative">评论明细<span class="rq-badge">R-02</span></div><div data-page-node-id="82UVHH2N1Oxu0PiJkEDxr6" class="ss">实时评论 · AI 回复 · 播讲记录</div></div>
+              <span data-page-node-id="Uw9vAHaPqroTtRIyArPCeX" class="crumb">数据 › 评论</span>
+            </div>
+            <div data-page-node-id="1m0F3rnsD6DGIzGwU4jHfs" class="live-head">
+              <div data-page-node-id="z0tN4rADW27QZotmkmITaM" class="lh-row"><span data-page-node-id="0bndHDg5K0ByoUi0IVlV95" class="live-badge"><span data-page-node-id="XPLFU5VFfmsccJplC3wWzA" class="pulse"></span> 直播中</span><span data-page-node-id="hIxNu7wf8Wx1ydmV332ou0" class="live-timer" id="timer">00:42:18</span></div>
+              <div data-page-node-id="DQF5t3Uv6GA0FdiaRXGM7n" class="live-sub"><span data-page-node-id="tOXjvnw4czUADX4EZINTqp">平台 <b data-page-node-id="VAIU0XnAmOtVgU2QCZ6WrS">视频号</b></span><span data-page-node-id="g3qcGMDHkWdcECU40opvBE">观众 <b data-page-node-id="vlDO7xHqf19qDKyxDLKWVF">1,204</b></span><span data-page-node-id="g5ApWIGh1DYojAdwNOfURj">评论 <b data-page-node-id="WiEmLDV7nxePAuxvHno7C7">128</b></span></div>
+            </div>
+            <div class="quota-bar" style="margin-top:2px">
+              <div class="qh"><span>AI 回复配额 <span class="admin-tag">admin下发</span></span><b id="quotaTxt">32 / 50 条</b></div>
+              <div class="qtrack"><div class="qfill" id="quotaFill" style="width:64%"></div></div>
+              <div class="qt">每回复 1 条扣 1 条，用尽自动停止回复 · 配额由 admin 后台按账号下发，端侧只消耗和显示</div>
+            </div>
+            <div data-page-node-id="kFChpyWdBQ8ODj6CijlWyM" class="feed">
+              <div data-page-node-id="ccIAVfWeu86ersa4rP5css" class="feed-h"><span data-page-node-id="Lh6lwBGvkFYSfI4OF3PfJ2">实时评论 · AI 自动回复</span><span data-page-node-id="YjQCYgGH7jGFFDcR18Imb5" class="live-dot"><i data-page-node-id="tS2m3nGsXzDH8mqskhJXjV"></i>采集中</span></div>
+              <div data-page-node-id="cWpWDTK2dEt4japT1RQDSc" id="feed-list">
+                <div data-page-node-id="8EQK9kVSI8IBC0EsyBdivW" class="feed-item"><div data-page-node-id="0WBeSJF7H7YlUE5gBvylhB" class="cmt"><div data-page-node-id="DwXnXiTYqBomN79BYE1zTH" class="ava" style="background:#FF7A8A">星</div><div data-page-node-id="X2dYZLlG5fvA3m8yRz55CO" class="bubble"><div data-page-node-id="pSLDXHpixYTZHhuXYSjHvx" class="nick">星星之火</div><div data-page-node-id="g7vCPK8IWr8Dg3vSelHenj" class="txt">这个怎么用呀？</div></div></div><div data-page-node-id="Z8uFZp3CA5L9taTBcbJ1Aj" class="reply"><span data-page-node-id="aa8kqCgvCrOfIO7pNPNzi5" class="tag">AI</span><span data-page-node-id="2BXESsBYruzZ7ChKIlcayi" class="txt">宝子们好～点开下方小黄车就能看到详细说明哦<span data-page-node-id="xEDxcLm8whmDKvUSnrYEM9" class="tts-wave"><i data-page-node-id="6VKvvNXFaam8WqOlVWzsbZ"></i><i data-page-node-id="uwwsiN3iHVP4RDM3eDAxYP"></i><i data-page-node-id="TLlOEnlMsx1z1x2MB14FtB"></i><i data-page-node-id="ajT5oOomjC3UJF4aKm8xYF"></i></span></span></div></div>
+                <div data-page-node-id="b4rkVgnl1I5aOMl4y0Nwi4" class="feed-item"><div data-page-node-id="b7sAAHqYH1nmeyaY61WLpi" class="cmt"><div data-page-node-id="z5GGpCcuql5OybBhFF8UcK" class="ava" style="background:#7C5CFC">小</div><div data-page-node-id="QFIsOF2Q0DMEyHAF4pkoYl" class="bubble"><div data-page-node-id="HQcvYM8KoOsM2ZfSMZajYH" class="nick">小雨</div><div data-page-node-id="S3GehtsnhBXFIZtv4ljwuC" class="txt">价格多少</div></div></div><div data-page-node-id="RkhnAMZ88u2Uftn4PiJRiv" class="reply"><span data-page-node-id="EHCwUmHAkz1eoFvwNy11nM" class="tag">AI</span><span data-page-node-id="h5JDiKsqEG449UIHvDvqDA" class="txt">今天直播间专属价，比平时划算很多呢～</span></div></div>
+                <div data-page-node-id="MGAVSZOxb2kuUWW1FONP2v" class="feed-item"><div data-page-node-id="56o3rCP2N6svKR0OU0LPIu" class="cmt"><div data-page-node-id="Geo1KBUqtIhBvM5mx3quZZ" class="ava" style="background:#16A34A">阿</div><div data-page-node-id="FJmA6a4ob5golWBfXh6Dqf" class="bubble"><div data-page-node-id="cUjYACFwkHwu57Gjcl95ye" class="nick">阿泽</div><div data-page-node-id="e7tEazD9jnDGi5xH0dFyZk" class="txt">支持一下主播</div></div></div><div data-page-node-id="wI9NJQXDY6elgBHy1a5d40" class="reply"><span data-page-node-id="tQPM6LQUQpnYXcTW9rLA4G" class="tag">AI</span><span data-page-node-id="vkzY7sRrRVghIaBjLnUHor" class="txt">谢谢宝子的支持！</span></div></div>
+              </div>
+            </div>
+            <div data-page-node-id="atRXXvOMFpzkb1ElaKSaM5" class="live-foot"><div data-page-node-id="KX6krudbG7iksyvtsXb00x" class="ctl-row">
+              <button data-page-node-id="LFfSa7vvGhdbQGP4RxDRQz" class="ctl ghost" id="selfcheck"><svg data-page-node-id="Rg5dXG2Pk20NcPhGmOsOq9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="sj1vg5bu3eZnV4tvMBGlEI" d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"></path></svg>回流自检</button>
+            </div>
+            <div data-page-node-id="kR5IamLZbBekl0zdTIGgNS" style="font-size:11px;color:var(--ink-3);text-align:center;margin-top:10px;line-height:1.5">直播时本软件在后台运行，仅保留 TTS 小浮窗<br data-page-node-id="9xNwRHsMiuERniAkLiY5jd">在此查看评论不会中断播讲</div></div>
+          </section>
+
+          <!-- DATA -->
+          <section data-page-node-id="Kk7l6qlvCVi3Y9STytfJWd" class="screen" id="screen-data" aria-label="数据中心">
+            <div data-page-node-id="Zhcy8dYUfOG88BlNWgul5g" class="page-h"><div data-page-node-id="F94Vkr1tMg6rySMHY8N5zu"><div data-page-node-id="juwDLaaDA3v2NCeMqzxT8i" class="page-title" style="position:relative">数据中心<span class="rq-badge">R-03</span></div><div data-page-node-id="jQWCxtMdfvl7mEMIbbAUEd" class="page-kicker">本机实时数据 · 仅保存在此设备</div></div><button data-page-node-id="L4IQjF46CgjLwnxmLF5LNT" class="icon-btn" aria-label="刷新"><svg data-page-node-id="dMI74zEII0A2OWfwZFemF6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="RDbB3BHPSho8EKFLB6hiy3" d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"></path></svg></button></div>
+            <div data-page-node-id="39JUl7CEUNYIPPP5zH0flS" class="stat-grid">
+              <div data-page-node-id="mN8aHeC0wqzY0zavqvEiFK" class="stat tappable" data-go="comments" role="button" tabindex="0" aria-label="查看评论明细"><span data-page-node-id="VkpT68TQecsUfjCY0NwQFj" class="go-hint"><svg data-page-node-id="VSYBWNJZeiVaC8Y8AigWsQ" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="11EOO2CFRt5x3bAGb4Tgx3" d="m9 6 6 6-6 6"></path></svg></span><div data-page-node-id="Fs341ZA3JPX1tDoCcZzEJX" class="ic" style="background:var(--brand-050);color:var(--brand)"><svg data-page-node-id="vnifRk7lx5ZkVeSZHArlYr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="MF7zDzOnfOmU0KOMtVEbHk" d="M21 15a4 4 0 0 1-4 4H8l-5 3V5a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg></div><div data-page-node-id="DoVyDwvwp8ogwRoTALuYGy" class="val">128</div><div data-page-node-id="HujMX7Z9CRqmVn9qzSNRG6" class="lab">评论条数 ›</div></div>
+              <div data-page-node-id="abl84JYtECiYKLGRHzs9qC" class="stat"><div data-page-node-id="oEBdu7jxIERw3hIjWrBQsL" class="ic" style="background:var(--ok-050);color:var(--ok)"><svg data-page-node-id="44oAYVzyjGp9nZJKW6K49D" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="1AdoN2JJLYEhbavO8Jmyns" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0"></path></svg></div><div data-page-node-id="DoVyDwvwp8ogwRoTALuYGy" class="val">100</div><div data-page-node-id="DXg1dF6O5rArij139P8DHB" class="lab">话术池 ›</div></div>
+              <div data-page-node-id="oRuCLwBkteb1FayLt25WrA" class="stat"><div data-page-node-id="lvrDOfshMSCgPqFsV51B1E" class="ic" style="background:#F0EDFF;color:#7C5CFC"><svg data-page-node-id="ucPnaCWNLNNrnIEkPEc9aA" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="r8qOAuk2cB8OzvRa1hZWeP" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path></svg></div><div data-page-node-id="EB0ujr7BxrxYhQsisaFa1z" class="val">1,204</div><div data-page-node-id="FIWLPNKrR3NLZRNlpaYDWq" class="lab">观众总数</div></div>
+              <div data-page-node-id="coRsFOLM1vH4ZKS0Xc4jcD" class="stat"><div data-page-node-id="RSzSuglFqBAsZ3LHWvnCnl" class="ic" style="background:var(--accent-050);color:#D97706"><svg data-page-node-id="ziaZEz5F1IvnHMZQYw9rTC" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle data-page-node-id="yVzh7HFEkIF4C3yFMwVMmX" cx="12" cy="12" r="9"></circle><path data-page-node-id="DstAZi13a9vB6ItkfUbav5" d="M12 7v5l3 2"></path></svg></div><div data-page-node-id="goojro7f4MKJFO3kpgknZ0" class="val">42<span data-page-node-id="0GPmCcsJgJQIkSYeDoZ1NY" style="font-size:16px">min</span></div><div data-page-node-id="B1clJsTsp2TOqujUhBpZFW" class="lab">本次时长</div></div>
+            </div>
+            <div data-page-node-id="syNO1AVtlCzw4fkTEJXAGu" class="chart">
+              <div data-page-node-id="qMDa1tJqcZaqyUgp4BRqyj" class="chart-h"><b data-page-node-id="SVMy1XGDWCKFeDPdMPYcVJ">评论趋势</b><span data-page-node-id="8w9cRhzF0AHHWCqULrW4Wr" class="legend"><span data-page-node-id="n3b3tMKKpWP3ADAmBG7N6R"><i data-page-node-id="KQhFcCfpERUDVqDQFRq0ZT" style="background:var(--brand)"></i>评论</span></span></div>
+              <div data-page-node-id="9QHAUXNP3CdbAJk7riGICB" class="bars">
+                <div data-page-node-id="0QZgOSnOFFy4r3lS8KAdP4" class="bar-col"><div data-page-node-id="OTbYRsdNfIaw7o7ExZP4Da" class="bar" style="height:35%"></div><span data-page-node-id="dSzLzGxwU2fAiiZnJ5REGk">10:00</span></div>
+                <div data-page-node-id="9EACwCjSieYGvCTOtHGn61" class="bar-col"><div data-page-node-id="4UjmFEuicXCLHd9pDfMFCd" class="bar" style="height:55%"></div><span data-page-node-id="X0busz4PDhYUcTcvAx5TNg">10:15</span></div>
+                <div data-page-node-id="8f0b0rfCvQbdHjb2TQ1ypg" class="bar-col"><div data-page-node-id="hPO6IeYwlL5FA7msI3sgQi" class="bar" style="height:42%"></div><span data-page-node-id="eSS5NsPeaIdmGIAmcxSQwD">10:30</span></div>
+                <div data-page-node-id="9KWjkyzOraYT6eE4FCF6VJ" class="bar-col"><div data-page-node-id="RoR3rshgWUC3HuZe9Khdmy" class="bar" style="height:78%"></div><span data-page-node-id="4CJWsIUVfNDBwdx39zmCa8">10:45</span></div>
+                <div data-page-node-id="v3iOq4rE9HakcKNGHfBG49" class="bar-col"><div data-page-node-id="74sQxRvSIN5evJKz0rBSTm" class="bar" style="height:64%"></div><span data-page-node-id="4ABs4tZI815WUvQhm5XbMl">11:00</span></div>
+                <div data-page-node-id="zHz4vgfJNWApM5UUKpkulC" class="bar-col"><div data-page-node-id="JydRyicz1BxN91fdSbCR2U" class="bar" style="height:92%"></div><span data-page-node-id="ycGmbfZ83fyBzhnw81Mw1p">11:15</span></div>
+              </div>
+            </div>
+            <div data-page-node-id="1t9qCGaXEMtMo6Gb9Z9D19" class="section-t">运行状态</div>
+            <div data-page-node-id="UXrh6OECWaJKGgZGnJ1Fo6" class="card">
+              <div data-page-node-id="QFCyjyX8MAgHN867kGt9JG" class="row" style="padding:12px 0"><div data-page-node-id="OIxO5wMWXjvVrVHmAGDt7F" class="status-line" style="width:100%"><span data-page-node-id="3aQZhIIIDXwmaj8DfQXa3R" class="left"><i data-page-node-id="JVxpZpUEMTJKi3WBjmLXbn" class="sdot"></i>评论采集</span><small data-page-node-id="OSC70Mgk73HvMWgRkXFKQT">运行中</small></div></div>
+              <div data-page-node-id="tBAKdSz6yvbmy1NAmZ7OTz" class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><div data-page-node-id="ihqNs4iOPh8Mx6OF6ps1c0" class="status-line" style="width:100%"><span data-page-node-id="jJL9yVhhEFtwR7l7eVqPrR" class="left"><i data-page-node-id="bWHasKBGpQZHlml8Ec31GT" class="sdot"></i>AI 回复</span><small data-page-node-id="5NqxLDlALxqarmAaoVu0Ap">正常</small></div></div>
+              <div data-page-node-id="4FTLwINSyEBeU362n7QTRY" class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><div data-page-node-id="v8TMCJRvoKyZ1VrS8nC4AK" class="status-line" style="width:100%"><span data-page-node-id="hemGLjcdgB068JiTo1aBWI" class="left"><i data-page-node-id="Zb50524pzzF0rcMmZEDXN8" class="sdot"></i>TTS 播讲</span><small data-page-node-id="lZCM1qCj8kmx8s9nNPCdsa">播讲中</small></div></div>
+              <div data-page-node-id="gtvLjF49bKmtuPcNb260yR" class="row" style="padding:12px 0;border-bottom:1px solid var(--line)"><div data-page-node-id="H0ZEhAgD9CGgYD11ksqFli" class="status-line" style="width:100%"><span data-page-node-id="bTryL18j0MNWkDlOBFW1ME" class="left"><i data-page-node-id="z8SJirY0iqMSEB4mwgKQA6" class="sdot off"></i>商品同步</span><small data-page-node-id="nMtsGnbiTX4k2XG4p4N0oj">未连接</small></div></div>
+            </div>
+          </section>
+
+          <!-- PLATFORM -->
+          <section data-page-node-id="JHlFcWliU1PzPpZn88lBIZ" class="screen" id="screen-platform" aria-label="平台管理">
+            <div data-page-node-id="rkETHFjNpOULZGYsGdyYN5" class="page-h"><div data-page-node-id="Ak4GOwZiRvaVKEvBVo4QSz"><div data-page-node-id="k2HDmo2jhYVFzMXpvlzF0P" class="page-title" style="position:relative">平台管理<span class="rq-badge">R-04</span></div><div data-page-node-id="ie2W9rm8tSOJZtILssrEtd" class="page-kicker">平台由 admin 添加 · 在页面内登录 · 自动识别保存 <span class="admin-tag">admin下发</span></div></div><button data-page-node-id="kOSKptYDP7SRzK6hz4KVMA" class="icon-btn" aria-label="关闭"><svg data-page-node-id="vIJTtQyAI1lnKBORxZCGCF" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="vZa0O7NRqijYwawTaFEYfU" d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+            <div data-page-node-id="uRdJPMnGLGmY1q5yjtrANT" class="tip-bar"><svg data-page-node-id="lskrKv4PexIkUEdXNWQOLB" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle data-page-node-id="aQknP6iJxGtzO7KToOcbdD" cx="12" cy="12" r="9"></circle><path data-page-node-id="FTlDBEzo6J9l5K2nNxzFze" d="M12 11v5M12 8h.01"></path></svg><span data-page-node-id="X3AhaCmHuYQmzlFrCKEHsO">登录态自动识别并保存，无需手动点按钮。登录页支持单指拖动 / 双指缩放。</span></div>
+            <div class="tip-bar" style="background:var(--accent-050);border-color:#FDE9BF;margin-top:9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span><b>视频号（优先实现）</b>：点视频号卡片 → ①手机浏览器打开 <b>channels.weixin.qq.com/login.html</b> 登录后确认；②或 App 内 WebView 载登录页扫码。登录后抓评论 → 调 admin AI 接口回复（按配额）→ TTS 播讲。<span class="admin-tag">admin下发</span></span></div>
+            <div data-page-node-id="4Gto8JCeclC8eD03xcTGFS" class="section-t">已登录 <span data-page-node-id="1kMmgItdX4a8BBID4CzBQE" class="more">3 / 10</span></div>
+            <div data-page-node-id="LTZy0PCfVlHVI5UeoI8eTR" class="plat-grid">
+              <div data-page-node-id="MWu2dY35iT01CfDLDGhGph" class="plat" data-plat=""><div data-page-node-id="Fs95FhRVojSWyCoNzauDK9" class="logo" style="background:#FE2C55">抖</div><div data-page-node-id="gK6DJVMCClyEC5lGj0F2o5" class="info"><b data-page-node-id="rVxtoAw8onMj5U5mLGJu27">抖音</b><small data-page-node-id="FFXfFSeHj6E9jjM6UkLtCG">登录态已保存</small></div><span data-page-node-id="W2i2bCDEgV6ZXM4KZs5zrs" class="badge-state on">已登录</span></div>
+              <div data-page-node-id="57BLd5LDQAnpXsJgtIxksP" class="plat" data-plat=""><div data-page-node-id="1GDlfnU0hN91GHD5kxpMhp" class="logo" style="background:#FF4906">快</div><div data-page-node-id="BcjVLRVGPISXfJhdEQjTTb" class="info"><b data-page-node-id="OKonitdPI7o79iLMmgug60">快手</b><small data-page-node-id="Kldhjii3ayYNJArSwyfTOz">点击登录</small></div><span data-page-node-id="Ymv9BZABvxnGL8btRnITWp" class="badge-state off">未登录</span></div>
+              <div data-page-node-id="y8A4s4e0OV70EQYUiyqfkQ" class="plat" data-plat=""><div data-page-node-id="LPrDFm8MyPHaH8tpmojqWK" class="logo" style="background:#FB7299">B</div><div data-page-node-id="U4U63YFC3nDM8RG7wk9ABI" class="info"><b data-page-node-id="607H4ZubUdM4VSCCVLVS9l">B站</b><small data-page-node-id="NeN7PRApEwL8UAhB7KAGFI">登录态已保存</small></div><span data-page-node-id="iAmt6aH5gqWr7D1d5svNOv" class="badge-state on">已登录</span></div>
+              <div data-page-node-id="tCis5qyTTJXxG4R0XfV2nY" class="plat" data-plat="" data-wxlogin><div data-page-node-id="PBJcodQ8zALdOpHOcRUMKf" class="logo" style="background:#07C160">视</div><div data-page-node-id="iLWlm449d0evNiAAQYnk9Z" class="info"><b data-page-node-id="ORjHqkuPZsHyAzgMrwjIag">视频号 <span class="admin-tag">admin添加</span></b><small data-page-node-id="rDctV7I4xJMTQnvmlf6uXe">点击选择登录方式 · 采集评论</small></div><span data-page-node-id="3Fj5lOBe6BaEMXEjR8AGiZ" class="badge-state rpa">待登录</span></div>
+              <div data-page-node-id="FXjEkuLwgXtIDZh3caS8y6" class="plat" data-plat=""><div data-page-node-id="ZUn0k0hmWDZ3CVhTBvjQLC" class="logo" style="background:#FF5000">淘</div><div data-page-node-id="k2kGbGgsvngIjQqrEAtRx2" class="info"><b data-page-node-id="CC3bagiaTKQg1EDoMZkSnR">淘宝直播</b><small data-page-node-id="D8hurhluzYImgJUoxcCXST">登录态已保存</small></div><span data-page-node-id="MTvxhTr2NUa7NaijGDhTyb" class="badge-state on">已登录</span></div>
+              <div data-page-node-id="bPmdf3HAh6UvC361QeARVi" class="plat" data-plat=""><div data-page-node-id="LGOggLcJOi3tS3FJVVCwKj" class="logo" style="background:#FF2442">小</div><div data-page-node-id="KVT2s89dyjRZkYhJqdZ3Ox" class="info"><b data-page-node-id="qRYLizBT3fCwImBnyxpGS0">小红书</b><small data-page-node-id="IZaeIMmwsZr8mJFMNtgn4T">点击登录</small></div><span data-page-node-id="EWnH2xKjYdtJmvrNKGGTv3" class="badge-state off">未登录</span></div>
+              <div data-page-node-id="Gdfz2HP9jByGPtJr8PnWqC" class="plat" data-plat=""><div data-page-node-id="Y0z4ib82YOC64sizDCRTxB" class="logo" style="background:#E02E24">拼</div><div data-page-node-id="LVwcGfM6NlvdAs1qXzi3ic" class="info"><b data-page-node-id="25BkO0FQBGq5HszH70uqxD">拼多多</b><small data-page-node-id="edFS5sEtddERR2svlxWu39">点击登录</small></div><span data-page-node-id="ekrEJ5wLlQ9x4VnTzlx3ZF" class="badge-state off">未登录</span></div>
+              <div data-page-node-id="nCiJ3f1D0gmKzJ4q9K7JwP" class="plat" data-plat=""><div data-page-node-id="cQ0i5AOj3KCd1gOOG9FlHH" class="logo" style="background:#E1251B">京</div><div data-page-node-id="21WV9Kh3khDPFJYDa64RJq" class="info"><b data-page-node-id="SOsQm47eoZLO3A5Tw9ANMI">京东直播</b><small data-page-node-id="ll6Nyn2XezgvJkrt3SYG3N">点击登录</small></div><span data-page-node-id="nWklFUSszPDpDX6eFwIJm8" class="badge-state off">未登录</span></div>
+              <div data-page-node-id="hukzqT9HWD4FsBpI5uF3sq" class="plat" data-plat=""><div data-page-node-id="B7m6z8EzuzzTUb1ofz7ej0" class="logo" style="background:#FF5D23">斗</div><div data-page-node-id="GSpP63uRFvMksao8GSUTbS" class="info"><b data-page-node-id="yChNrfHNEtFg9iIFkQS2AZ">斗鱼</b><small data-page-node-id="NwYlW8gcm28IOIy2DFJYQK">点击登录</small></div><span data-page-node-id="04voXUT5RB17pmMfSPZpCx" class="badge-state off">未登录</span></div>
+              <div data-page-node-id="jKOPGn6OfH159UFnyzNaEj" class="plat" data-plat=""><div data-page-node-id="u103GlApfPynqwiPuBXQrH" class="logo" style="background:#03A9F4">虎</div><div data-page-node-id="JZ3zM3GwKTJUa4OSwmYPxd" class="info"><b data-page-node-id="4EziXKDMQZjXVN7XMwDePl">虎牙</b><small data-page-node-id="G13icZsF9kzf0yquf41mEF">点击登录</small></div><span data-page-node-id="W7dQTSyNIGO1MYwd6zWiAM" class="badge-state off">未登录</span></div>
+            </div>
+          </section>
+
+          <!-- VOICE -->
+          <section data-page-node-id="JtsjMrgxw9p8ULAuM6iFjL" class="screen" id="screen-voice" aria-label="声音音色">
+            <div data-page-node-id="H4ntW03dmaMeeG3b3jRjdH" class="page-h"><div data-page-node-id="WhM0HmGN89NKYgFiR28nVF"><div data-page-node-id="0O8uTDNSCMT3pWyE5mZcTo" class="page-title" style="position:relative">声音音色<span class="rq-badge">R-05</span></div><div data-page-node-id="xITyGmTVqV4aTUq4sH06eb" class="page-kicker">音色清单由 admin 下发 · 可录制后切换 · 实时试听 <span class="admin-tag">admin下发</span></div></div><button data-page-node-id="PgmI5lHS1xBPOIYHHwEopw" class="icon-btn" aria-label="更多"><svg data-page-node-id="Uid8sESChlT7x9Jo0n9hCk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="T28ayOAJZIUOTCCcNDJjXz" d="M12 5h.01M12 12h.01M12 19h.01"></path></svg></button></div>
+            <div data-page-node-id="eAauwcCOYGQhYyBBvtTdcS" class="section-t">推荐音色 <span data-page-node-id="jUWM7DD28v4joBOfiw3y4k" class="more">6 款</span></div>
+            <div data-page-node-id="hIDfG1qZUXPuIntv5sbjKZ" class="voice-list">
+              <div data-page-node-id="E3CCCe2F70ts7qj1FsWkAf" class="voice sel" data-voice=""><div data-page-node-id="KPAmwLQR4uU4rVONu2XQIe" class="vav" style="background:linear-gradient(135deg,#FFB0A0,#FF7A5C)">邻</div><div data-page-node-id="M9iAvv8P068hpf5VtvnDLe" class="vinfo"><b data-page-node-id="HwdVFmSJBxB9bRqDC5g02a">流畅女声 <span data-page-node-id="MAjTOAGGaxhkBVpzDMCjHF" class="pill-tag">当前</span></b><small data-page-node-id="OQdHijJSEbrEz5jdZBNM0s">顺滑自然 · 不端着</small></div><button data-page-node-id="JzkVCS3UPSSC0iUXByqlLH" class="mini-play" aria-label="试听"><svg data-page-node-id="AVXSLIY1g9IJz78u4fMY7u" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="2rVsAnzQttO8OYl1AwbyUW" d="M8 5v14l11-7z"></path></svg></button><span data-page-node-id="4XXhgRkKlPXTyrF7Miz1Qo" class="chk"><svg data-page-node-id="WVZPs0DpD6KKkU2Jp3tzTs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path data-page-node-id="eHfKYrVEAMh6NwWHRDFext" d="m5 12 5 5L19 7"></path></svg></span></div>
+              <div data-page-node-id="HcXnoY4FWk6OwAbsaFsmP7" class="voice" data-voice=""><div data-page-node-id="ABeUuHht9KhuUkgoQjkqBK" class="vav" style="background:linear-gradient(135deg,#9FD8FF,#5BA8F5)">豫</div><div data-page-node-id="GLOi57D8cOB1YtdZtfKOiw" class="vinfo"><b data-page-node-id="4iOuJmY19hi0xXECWMGXDK">河南妮儿</b><small data-page-node-id="RMjtmJUuIhaall6kyvmyPJ">河南话 · 本地街坊味</small></div><button data-page-node-id="vT751WhQBblWonyyxIgkJ2" class="mini-play" aria-label="试听"><svg data-page-node-id="Zj3qY5cFp0jr8MHPcBfMYv" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="AZFEkKrF6hOCFLrypHGI63" d="M8 5v14l11-7z"></path></svg></button><span data-page-node-id="mnDQ0QrsFeX9tCdjJItexl" class="chk"></span></div>
+              <div data-page-node-id="41JKkrUdwFgs7F8sP7n2bG" class="voice" data-voice=""><div data-page-node-id="r56vvm3LQVU38yXNnibRQc" class="vav" style="background:linear-gradient(135deg,#FFC7E0,#F472B6)">姐</div><div data-page-node-id="Gj24lxiTeDwVCrQo47BnQf" class="vinfo"><b data-page-node-id="pggTSlmuoAK43Ejnnydppl">安逸川妹</b><small data-page-node-id="16isata0bdZLZsOBhI5qIQ">四川话 · 市井烟火气</small></div><button data-page-node-id="j2AbHos0fAzIwYAfR8ZEfI" class="mini-play" aria-label="试听"><svg data-page-node-id="n5kqGZsI1jtDD7tC3u5Ux0" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="0iaSe76FA88F6kXGI3j886" d="M8 5v14l11-7z"></path></svg></button><span data-page-node-id="Ugme3xOSUzT1OjdSGwlQbs" class="chk"></span></div>
+              <div data-page-node-id="0X2emZlIK4H0EyLb6uhI3f" class="voice" data-voice=""><div data-page-node-id="ZO4gIRia8o6Cd8gQjCFnTk" class="vav" style="background:linear-gradient(135deg,#A9B4C2,#5B6775)">开</div><div data-page-node-id="lZkTSOGvJb8ujGx3NZlQxE" class="vinfo"><b data-page-node-id="CeBweyWpLpiX5USPCiKLgo">阳光小伙</b><small data-page-node-id="2SUnuPozgHynmKQg2WVXFC">抖音同款 · 日常口语</small></div><button data-page-node-id="FnB23FknFeyzSmQ61j2jDb" class="mini-play" aria-label="试听"><svg data-page-node-id="kEeAPzoIZvRLr4hQnCwB0g" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="Ksq7b2shMUPTZgtKBAQPYw" d="M8 5v14l11-7z"></path></svg></button><span data-page-node-id="ZdcGas2UUdn2bmJDJyVgS2" class="chk"></span></div>
+              <div data-page-node-id="5boXhf67xUt67AxkEMy591" class="voice" data-voice=""><div data-page-node-id="awPBaGB6MmUSY3cCREjWQx" class="vav" style="background:linear-gradient(135deg,#8E9AA8,#3E4C5A)">随</div><div data-page-node-id="VEnLt2pzeFekpaFNcpCeiR" class="vinfo"><b data-page-node-id="Vwr8jNG2dAqlm0HWM1ijhz">播客小哥</b><small data-page-node-id="eK3w8uLxaXBP2wbED7byzu">深夜播客 · 松弛聊天感</small></div><button data-page-node-id="X0E445klEgWOLKf044qPk7" class="mini-play" aria-label="试听"><svg data-page-node-id="cZgqoNq0BnpYSKTwYEqGwE" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="G7bt4rvNqYNIViC3T8KFap" d="M8 5v14l11-7z"></path></svg></button><span data-page-node-id="1KMqqhg0396IwYmwPATp5Q" class="chk"></span></div>
+              <div data-page-node-id="iNnwkqSCHwuaGosmzvZqt6" class="voice" data-voice=""><div data-page-node-id="lOf27XsKRcV9ez7GM7rZVS" class="vav" style="background:linear-gradient(135deg,#FFD79A,#FF9A3C)">街</div><div data-page-node-id="aom31db4O8ZnXizfUctrgS" class="vinfo"><b data-page-node-id="iDpoROB5cVWNIBEw6om39r">自然男声</b><small data-page-node-id="xMtoc9RvcBtlcV5H5ToP1e">小天 · 通用自然</small></div><button data-page-node-id="OxMJ8z9JNTSSg9x3q7EWXR" class="mini-play" aria-label="试听"><svg data-page-node-id="rTkOJiy7RQb7js4sDBrrgp" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="ltoTudK5aS8r1deVye9wHA" d="M8 5v14l11-7z"></path></svg></button><span data-page-node-id="1bxKO78OAHFcIdQrKs3Dsi" class="chk"></span></div>
+            </div>
+            <div data-page-node-id="Skivqqm5AIKQl7zFHq4DBr" class="section-t">个性化</div>
+            <div data-page-node-id="GhR8TRTksNTk4TXiDbNDlu" class="set-group">
+              <div data-page-node-id="oAKDwmoDg3qwILPW76zVpO" class="set-row"><div data-page-node-id="viFlhC7acuwDLSBOlHuVtG" class="ic" style="background:var(--brand-050);color:var(--brand)"><svg data-page-node-id="RXfsiSLPIAvNI3yNYaKXJT" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="vc4Vo0bIKFYykcGpeApdSw" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"></path></svg></div><div data-page-node-id="BfDARzziPmzoMa0QNgxOqx" class="t">录 3 秒，克隆我的声音<small data-page-node-id="pXplhVdSvI8m5CimQ57pua">用你自己的声音播讲评论</small></div><span data-page-node-id="nnElybDxGHxVyGoRFr8dUs" class="chev"><svg data-page-node-id="CxXkTk76q8I2q1UCjLonK2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="y4Gcwyfvi0vJIBONsMrIdE" d="m9 6 6 6-6 6"></path></svg></span></div>
+            </div>
+            <div data-page-node-id="Tka0xz2H9Bqw5Yrw0R3Nkq" class="section-t">播讲语速 <span data-page-node-id="MUj0xtjZctPEj4TK6r1EJe" class="more" id="speedLbl">1.4x</span></div>
+            <div data-page-node-id="VNW1IgIdLZoHWB4dwcu5KA" class="card slider-wrap"><input data-page-node-id="VhwyXSadhaSfq8xNKAkdEo" type="range" id="speed" min="5" max="25" value="14" aria-label="播讲语速"></div>
+          </section>
+
+          <!-- SETTINGS -->
+          <!-- SCRIPT POOL 话术库：纯自动生成 100 条，随机取用，点击可修改 -->
+          <section class="screen" id="screen-script" aria-label="话术库">
+            <div class="subpage-head" style="padding:6px 20px 0">
+              <button class="back-btn" data-go="settings" aria-label="返回设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg></button>
+              <div><div class="st" style="position:relative">话术库<span class="rq-badge">R-06</span></div><div class="ss">人设/产品/话术由 admin 配置 · 满 100 条随机取用 <span class="admin-tag">admin下发</span></div></div>
+              <span class="crumb">设置 › 话术</span>
+            </div>
+            <div class="tip-bar" style="margin:10px 20px 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>AI 回复接口已内置：<b>aiapi.tuptup.top</b> 经 Worker 代理，APK 不配置接口地址/凭据；Key 只在服务端 secret，端侧只传评论文本。<span class="admin-tag">内置·无需配置</span></span></div>
+            <div class="card" style="margin:12px 20px 0">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <b style="font-size:14px">生成进度</b>
+                <span class="pill-tag" style="color:var(--ok)">全自动 · 无需操作</span>
+              </div>
+              <div style="height:6px;border-radius:3px;background:var(--surface-2);margin:10px 0;overflow:hidden">
+                <div style="width:100%;height:100%;border-radius:3px;background:var(--brand)"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3)">
+                <span>话术池 <b style="color:var(--brand)">100 / 100</b> 条</span><span>直播空闲时段随机口播一条</span>
+              </div>
+            </div>
+            <div class="section-t" style="margin-top:14px">全部话术 <span class="more">点任意一条即可修改</span></div>
+            <div class="card" style="margin:0 20px 20px">
+              <div class="scr-item" data-scr><b>1</b><p>欢迎刚进来的宝子，先点个关注不迷路</p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+              <div class="scr-item" data-scr><b>2</b><p>咱家这款就是好用，好多老主顾都回头再拿</p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+              <div class="scr-item" data-scr><b>3</b><p>想了解哪一款，评论区说一声，我给你细讲</p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+              <div class="scr-item" data-scr data-edit><b>4</b><p>别看它不起眼，用起来是真顺手</p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+              <div class="scr-item" data-scr><b>5</b><p>中午下单的宝子都已经发货了哈</p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+              <div class="scr-item" data-scr><b>6</b><p>有啥不懂的直接问，我随时都在</p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></div>
+            </div>
+          </section>
+
+          <section data-page-node-id="OMNlNoS8xkpJaNZFZy29p3" class="screen" id="screen-settings" aria-label="设置">
+            <div data-page-node-id="8H2uRm2cNMS5chYQQNPyHK" class="page-h"><div data-page-node-id="aBGdD57bPh3hLO1wisJe5C"><div data-page-node-id="EYLhmMAF5mBOoGAWlyYk08" class="page-title" style="position:relative">设置<span class="rq-badge">R-07</span></div><div data-page-node-id="QQFnp1A8GK2qbkcEaraeZO" class="page-kicker">快直播 · v1.0 · 技术设置一律在 admin 后台</div></div><button class="login-chip" id="accountBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span id="accountTxt">登录 / 注册</span></button></div>
+            <div data-page-node-id="lHz58MoqSrI25YDMSkOcHK" class="section-t">功能</div>
+            <div data-page-node-id="mQfjRhmA2qtS5CYzGhiDBB" class="quick" style="grid-template-columns:repeat(3,1fr)">
+              <button data-page-node-id="40tfP3y3s7HcnXnBlL1cIH" class="q-item" data-go="settings"><span data-page-node-id="VEVM8EqhTJqrS1kQGdK1lW" class="q-ico a"><svg data-page-node-id="T6wkEYNsaFplqZNEtm9zp4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="I3f9Q0nFRVoA89HBqaJhs1" d="M3 9 12 4l9 5v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span data-page-node-id="VvUtuK0E9HlR0ADyS6Lz7a">店铺</span></button>
+              <button data-page-node-id="lzGGVVVa8qpD1HCo6mdYw4" class="q-item" data-go="settings"><span data-page-node-id="PIzJDRgRqN6JI5u1Ln6CXk" class="q-ico c"><svg data-page-node-id="jNSx4uIi6kDdlKjf7tf20b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="kqotfMmQjjd05ngWh3vP9m" d="M20 7 12 3 4 7v10l8 4 8-4zM4 7l8 4 8-4M12 21V11"></path></svg></span><span data-page-node-id="DMsv9YRyBlTUrF0qvGbUoD">产品</span></button>
+              <button data-page-node-id="nbKTTNCm9D1yZ6B3kGtTFm" class="q-item" data-go="voice"><span data-page-node-id="FG3Xik8r9UF5DHRYRBz06I" class="q-ico b"><svg data-page-node-id="p62eaVK2FJxJxH3fA6ScPd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="ck2dXzvs7vAGnVJZUf8g6P" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0"></path></svg></span><span data-page-node-id="dHr0ifmoI4110HSz0m69t4">音色</span></button>
+              <button data-page-node-id="Gp5cjTXOj2LSf7P8CcYU99" class="q-item" data-go="script"><span data-page-node-id="CzZmIYrHI67SytenmM0aAW" class="q-ico d"><svg data-page-node-id="lPB0Oxwce7TGKV3gDw5s7m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="w0CeMhMoRaGa7vBWBNfQUr" d="M4 7h16M4 12h16M4 17h10"></path></svg></span><span data-page-node-id="nXIqSqKLDf37vzhzHCgGFg">话术</span></button>
+              <button data-page-node-id="FikDAZqykyJs3P8sAM4HBA" class="q-item" data-go="platform"><span data-page-node-id="cyGWYEJof7TuWGJSlfPleq" class="q-ico a"><svg data-page-node-id="saAOhqLVNJPjZwWTHqdV6a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect data-page-node-id="94mU2HGXPkpHIsx1aqndqQ" x="3" y="5" width="18" height="14" rx="2"></rect><path data-page-node-id="SY8WqQQRZNQTNwrWeaX3uG" d="M3 9h18"></path></svg></span><span data-page-node-id="Vg7jDFrxscoKaNoRrYrWT4">平台登录</span></button>
+              <button class="q-item" id="mediaEntry"><span class="q-ico c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="m3 14 5-5 4 4 3-3 6 6"></path></svg></span><span>视频素材</span></button>
+            </div>
+            <div class="tip-bar" id="mediaTip" style="display:none;margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;flex:none;margin-top:1px"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="m3 14 5-5 4 4 3-3 6 6"></path></svg><span>APK 内嵌 WebView 直接打开 <b>kcp.tuptup.top/m/{账号}</b>（素材由 admin 后台生成），端侧不配置素材内容。<span class="admin-tag">admin下发</span></span></div>
+            <div data-page-node-id="H95eGePSPmvr10IWJAf1vQ" class="section-t">播讲设置</div>
+            <div data-page-node-id="smlpC6018GQKosQpbFjT5A" class="set-group">
+              <div data-page-node-id="CeWOZuKiCkHvatSTzvwWBd" class="set-row"><div data-page-node-id="w8HLEIFkz8zNGbWMTvyGfz" class="ic" style="background:#F0EDFF;color:#7C5CFC"><svg data-page-node-id="r9g0QFBSIhlPaYCDpOaxuB" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="bfdUDp8eD4LCdTgs5HPVYc" d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"></path></svg></div><div data-page-node-id="ihwqTDNnqO2NmUlerSpoNs" class="t">播讲语速<small data-page-node-id="oz7iFd7DfA39LxwHRIr63r">当前 1.4x</small></div><span data-page-node-id="YZwjSOJumPp4kcDO903nXV" class="pill-tag">1.4x</span></div>
+              <div data-page-node-id="CofkkBoWGGHhcDEN6hZtrE" class="set-row"><div data-page-node-id="bikOni6SFpxSugUGIIJ7KG" class="ic" style="background:var(--ok-050);color:var(--ok)"><svg data-page-node-id="o2LNNY3AAiKNmm01Z1lASx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="17zFmGLMikVxwwd9ADag6X" d="M5 12 10 17 19 8"></path></svg></div><div data-page-node-id="6lCiLRqI6x5ooAB7xKT3Fo" class="t">AI 自动回复<small data-page-node-id="ESXkCQ0dFdJ6h1cjdLDpxv">根据评论内容智能生成</small></div><span data-page-node-id="ZSFG3mfLw1yQ504F7QXZKq" class="pill-tag">已开启</span></div>
+            </div>
+            <div data-page-node-id="2Yd8xflyFOpBJOtx6VJqv5" class="section-t">帮助与支持</div>
+            <div data-page-node-id="73y1FQ4N92OeVgf09bC1wl" class="set-group">
+              <div data-page-node-id="6k23ZtpfjtDYDLGHblKjzb" class="set-row"><div data-page-node-id="0vWlyKs6rRu6mBJLjUEF4L" class="ic" style="background:var(--surface-2);color:var(--ink-2)"><svg data-page-node-id="4qQXa7FjwynH2Y5PzvSNjV" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle data-page-node-id="KxUloGW4ZCHdRCmMXRvQJ9" cx="12" cy="12" r="9"></circle><path data-page-node-id="XLAdAnPD9Rrcz4bGSIiTOB" d="M12 11v5M12 8h.01"></path></svg></div><div data-page-node-id="YHeRXjApI3lFAYdskWc5yI" class="t">使用指南</div><span data-page-node-id="3askLkxBRV8UYCjHgY9BH8" class="chev"><svg data-page-node-id="W4SqYLOFn60J1ZgSKBR4uq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="5Yd13CWL1JGttzS9Q3RoT9" d="m9 6 6 6-6 6"></path></svg></span></div>
+              <div data-page-node-id="wiSvtvxKdiDxQxiaazLudH" class="set-row"><div data-page-node-id="25uBhiwSllkkb5DJCf5YLj" class="ic" style="background:var(--surface-2);color:var(--ink-2)"><svg data-page-node-id="ePBDl5vGJaDKPU1hIzv8HR" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="t4EHFriES5soCaOjoH8uBZ" d="M4 4h16v12H8l-4 4z"></path></svg></div><div data-page-node-id="A7p9oSGFanRwCI3K6RNiPm" class="t">意见反馈</div><span data-page-node-id="weKNAdBKE1oCm4zLrnaanM" class="chev"><svg data-page-node-id="NzzaErkAhjILjW0idZ8xoX" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="Qo0u7G87JVaE43g74EiJgH" d="m9 6 6 6-6 6"></path></svg></span></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 视频号登录弹窗（两种登录方式） -->
+        <div class="modal" id="wxModal">
+          <div class="modal-card">
+            <div class="mh"><div class="plogo">视</div><div><div class="mt">视频号登录</div><div class="ms" style="margin:2px 0 0">平台由 admin 添加 · 登录 URL 由 admin 下发 <span class="admin-tag">admin下发</span></div></div></div>
+            <div class="login-way" id="wayBrowser">
+              <div class="lw-ic" style="background:var(--brand-050);color:var(--brand)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M9 18h6"></path></svg></div>
+              <div class="lw-b"><b>方式一 · 手机浏览器登录</b><small>打开 channels.weixin.qq.com/login.html 登录后，回到此页确认</small></div>
+              <span class="lw-go">›</span>
+            </div>
+            <div class="qr-mock" id="qrMock"><div class="qbox"></div><p>App 内 WebView 已加载登录页<br>请用手机微信扫码登录，登录态自动识别保存</p></div>
+            <div class="login-way" id="wayScan">
+              <div class="lw-ic" style="background:#F0EDFF;color:#7C5CFC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM19 19h2v2h-2z"></path></svg></div>
+              <div class="lw-b"><b>方式二 · App 内扫码登录</b><small>WebView 加载登录页展示二维码，扫码后自动识别登录态</small></div>
+              <span class="lw-go">›</span>
+            </div>
+            <div class="ms" style="margin:12px 0 0;text-align:center">登录后可抓直播间评论 → AI 回复（按配额）→ 语音播讲</div>
+          </div>
+        </div>
+
+        <!-- 账号登录/注册浮层：原生化复刻 sso-ui 三 tab，接口走 zhibo.tuptup.top Worker 代理 -->
+        <div class="modal" id="authModal">
+          <div class="modal-card">
+            <div class="auth-hd"><div class="auth-logo">快</div><div><div class="t" id="authTitle">登录快直播</div><div class="s">账号由 SSO 统一管理 · 登录后 admin 分配的功能生效</div></div></div>
+            <div class="auth-tabs">
+              <button type="button" class="auth-tab" data-authview="wx"><svg viewBox="0 0 24 24"><path d="M8.7 3C4.9 3 2 5.6 2 8.9c0 1.9 1 3.5 2.6 4.6L3.8 16l3-1.5c.6.2 1.2.3 1.9.3h.6a5 5 0 0 1-.2-1.4c0-3.1 3-5.6 6.8-5.6h.5C16.1 5 12.7 3 8.7 3ZM6.2 7.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"></path><path d="M22 13.7c0-2.6-2.5-4.7-5.6-4.7s-5.6 2.1-5.6 4.7 2.5 4.7 5.6 4.7c.7 0 1.3-.1 1.9-.3l2.5 1.2-.7-2c1.2-.9 1.9-2.2 1.9-3.6Zm-7.4-1.5a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm3.7 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z"></path></svg>微信登录</button>
+              <button type="button" class="auth-tab on" data-authview="login">邮箱登录</button>
+              <button type="button" class="auth-tab" data-authview="register">注册</button>
+            </div>
+            <div class="auth-err" id="authErr"></div>
+            <div class="auth-ok" id="authOk"></div>
+
+            <!-- 微信登录 -->
+            <div class="auth-pane" data-pane="wx">
+              <button type="button" class="auth-wx" id="authWx"><svg viewBox="0 0 24 24"><path d="M8.7 3C4.9 3 2 5.6 2 8.9c0 1.9 1 3.5 2.6 4.6L3.8 16l3-1.5c.6.2 1.2.3 1.9.3h.6a5 5 0 0 1-.2-1.4c0-3.1 3-5.6 6.8-5.6h.5C16.1 5 12.7 3 8.7 3ZM6.2 7.5a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm5 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Z"></path></svg>微信一键登录</button>
+              <div class="auth-note">拉起微信授权，回调后由 Worker 换 token；<br>不在 WebView 内做网页授权（原生化）</div>
+            </div>
+
+            <!-- 邮箱登录 -->
+            <div class="auth-pane on" data-pane="login">
+              <label class="auth-lbl">邮箱 / 账号</label>
+              <input class="auth-inp" id="authEmail" type="text" placeholder="请输入邮箱或账号" autocomplete="username">
+              <label class="auth-lbl">密码</label>
+              <input class="auth-inp" id="authPwd" type="password" placeholder="请输入密码" autocomplete="current-password">
+              <button type="button" class="auth-submit" id="authLoginBtn">登录</button>
+              <div class="auth-foot"><a data-authview="register">没有账号？立即注册</a><a data-authview="forgot">忘记密码</a></div>
+            </div>
+
+            <!-- 注册 -->
+            <div class="auth-pane" data-pane="register">
+              <label class="auth-lbl">用户名 / 邮箱</label>
+              <input class="auth-inp" id="regUser" type="text" placeholder="填用户名直接建号，填邮箱发验证码" autocomplete="username">
+              <label class="auth-lbl">密码</label>
+              <input class="auth-inp" id="regPwd" type="password" placeholder="请输入密码" autocomplete="new-password">
+              <label class="auth-lbl">确认密码</label>
+              <input class="auth-inp" id="regPwd2" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+              <button type="button" class="auth-submit" id="authRegBtn">注册并继续</button>
+              <div class="auth-foot"><a data-authview="login">已有账号？去登录</a></div>
+            </div>
+
+            <!-- 忘记密码 -->
+            <div class="auth-pane" data-pane="forgot">
+              <label class="auth-lbl">邮箱</label>
+              <input class="auth-inp" id="forgotEmail" type="text" placeholder="请输入注册邮箱" autocomplete="email">
+              <button type="button" class="auth-submit" id="authForgotBtn">发送验证码</button>
+              <div class="auth-foot"><a data-authview="login">返回登录</a></div>
+            </div>
+
+            <div class="auth-note">登录/注册接口由 <b>zhibo.tuptup.top</b> Worker 代理，<br>不在 APK 暴露 SSO 域名与技术配置 <span class="admin-tag">admin下发</span></div>
+          </div>
+        </div>
+
+        <!-- tabbar -->
+        <nav data-page-node-id="MBoHtcFxHZqCb4uKjUOIdU" class="tabbar" aria-label="主导航">
+          <button data-page-node-id="ivTUJBMrBtzrK70CfM6yzh" class="tab active" data-tab="home"><svg data-page-node-id="1VPORmxZCB1LZGlWxQDcwX" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="PG3vV6MuN4VURQZrPP8uDd" d="M3 10.5 12 3l9 7.5V21H3z"></path></svg><span data-page-node-id="B3aPn8Y3OV02ydXZX79aGk">首页</span></button>
+          <button data-page-node-id="MkgVEsbZalVXzF8K2EjvOG" class="tab" data-tab="data"><svg data-page-node-id="bfoJ2jCmr9lqFShyXI0nK5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path data-page-node-id="JDhRa9VgGf9zF8lxbyeKoK" d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg><span data-page-node-id="VF3ot7B50lbKbZTAp4OnP4">数据</span></button>
+          <button data-page-node-id="PAb0DgkOY9yhry1P94DIHD" class="tab" data-tab="settings"><svg data-page-node-id="oFrP6lk3AG8x6bZJScMM9K" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle data-page-node-id="oIJCsbFazZJAaAlAPT3Gfb" cx="12" cy="12" r="3"></circle><path data-page-node-id="iDz6Wiy6Jkp6Bv2GRmwzE9" d="M19.4 15a1.7 1.7 0 0 0 .3 1.9M4.6 9a1.7 1.7 0 0 0-.3-1.9"></path></svg><span data-page-node-id="qxWe5OPvDLo45orlkn0PkE">设置</span></button>
+        </nav>
+
+        <!-- 全局 TTS 浮窗：直播时 App 退到后台，全 App 各页面常驻 -->
+        <div data-page-node-id="tUbmVsTUIzzgCszM4IwHve" class="tts-float" id="ttsFloat">
+          <span data-page-node-id="uAMQDz2aUfoY7rFq4Ne3kK" class="wave"><i data-page-node-id="XGmuvpL4ukpawV4KqV69fL"></i><i data-page-node-id="5uqBCictwqYZ0ToYBzREVC"></i><i data-page-node-id="ipao6G2JzAFMpfnHBNkAwX"></i><i data-page-node-id="uEuODlN3bDNWEcw7Yw4FRh"></i></span>
+          
+          <button data-page-node-id="5v3hPuvJUxlwUktcVpA5Sj" class="tbtn" id="ttsBtn" aria-label="暂停播讲"><svg data-page-node-id="WP39SmZYcUYLYsmqLc84G3" viewBox="0 0 24 24" fill="currentColor"><path data-page-node-id="UxB3wlR5u5fLBmi1OFCa7N" d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg><span data-page-node-id="lzPGRHGv7rrpLSFZyBr7JP">暂停</span></button>
+        </div>
       </div>
-      <div class="foot">AI直播助手 · V播客 · 反编译还原原型</div>
     </div>
+
+    <!-- spec panel -->
+    <aside data-page-node-id="BqLmEHNQPDF3iJxe6N8k2P" class="spec">
+      <h3 data-page-node-id="kQi3v2TWJzs5R0nBANEJyH">本次重构要点</h3>
+      <div data-page-node-id="QnN3eZiocRaBK9nz7FZzRR" class="sh-sub">从「Tuptup 直播中控」→「快直播」</div>
+      <div data-page-node-id="kHU8dWVgPlL4XookcAQ6VR" class="spec-sec">
+        <h4 data-page-node-id="pI3tO5SWUfdOmK44qZMxjH">核心改动</h4>
+        <div data-page-node-id="OKk0mfzTCvDJyg4PnrbmYM" class="chg"><span data-page-node-id="0zGD37eMD6ljtUGyy6qyt9" class="n">1</span><span data-page-node-id="YUexY05RuPt2DYbEEuEIEq">品牌重塑：快直播 Logo + 橙红主色，首页改为「一键开播」驱动的英雄区</span></div>
+        <div data-page-node-id="wgyF1BiyfAmKzAd9TKOSUX" class="chg"><span data-page-node-id="kXcn6fWNQaNFepqqq0znOt" class="n">2</span><span data-page-node-id="ifHCiBLZ98gufdIEw1N1ZD">信息层级：数据卡片前置，核心指标（评论/播讲/语速）一眼可见</span></div>
+        <div data-page-node-id="MQZfKtitnDbU33hDOd93PQ" class="chg"><span data-page-node-id="IwSNCLtbkGPC8eYdQKGHPP" class="n">3</span><span data-page-node-id="dWcJoAwZbOcfVN4H0D5oHc">取消底部「直播」Tab：直播时 App 退到后台只剩小浮窗，App 内无直播主页面</span></div>
+        <div data-page-node-id="sgFX0GxYLrx6wd3WQBGDwx" class="chg"><span data-page-node-id="nWUk6wrP9yNngAHEWanmnm" class="n">4</span><span data-page-node-id="je1CZrSIEfBEsuQeHfMBj9">评论明细三级页：数据页 →「评论条数」→ 评论流 + AI 回复 + 播讲波形</span></div>
+        <div data-page-node-id="fKEsSMjl3hpWxMHm8FIr3A" class="chg"><span data-page-node-id="ayoWE5rzUeuXFSLGVpstP8" class="n">5</span><span data-page-node-id="lI5V7kPBDAxaTuuQax0CGK">平台矩阵：10 平台卡片网格，登录/RPA 状态清晰标识</span></div>
+        <div class="chg"><span class="n">6</span><span>音色页：6 款音色卡片 + 试听 + 语速滑块，选中态明确</span></div>
+        <div class="chg"><span class="n">7</span><span><b>v3.1 按使用频率重构首页</b>：删除「最近评论」信息流（无决策价值，实时流只在评论明细页）</span></div>
+        <div class="chg"><span class="n">8</span><span>Hero 升级为「开播就绪检查」：平台/音色/配额 3 秒确认 + 开播→停播真实状态切换</span></div>
+        <div class="chg"><span class="n">9</span><span>快捷入口按频率重排：平台登录 → 音色 → 话术 → 素材；评论明细回归数据页下钻链路</span></div>
+        <div class="chg"><span class="n">10</span><span><b>v3.2 账号体系</b>：设置页右上角登录/注册，原生化复刻 sso-ui 三 tab（微信/邮箱/注册），接口走 zhibo.tuptup.top Worker 代理</span></div>
+        <div class="chg"><span class="n">11</span><span>话术接口内置 aiapi.tuptup.top：界面不再暴露接口地址/凭据，APK 只传评论文本，Key 只在 Worker secret</span></div>
+      </div>
+      <div data-page-node-id="AaBAeeJmIQubivcNJzJZCN" class="spec-sec">
+        <h4 data-page-node-id="CG1BfAKUpPCkwToIDK5yeC">品牌色板</h4>
+        <div data-page-node-id="oipcQ26y1eur8r6rhd2rcG" class="swatches">
+          <div data-page-node-id="0UkoHdnXk6RUNmbgmquEQV" class="sw" title="主色 #FF5A2C" style="background:#FF5A2C"></div>
+          <div data-page-node-id="Z8O1kYYMbFnjf01S7hDmnx" class="sw" title="深主色 #E8431A" style="background:#E8431A"></div>
+          <div data-page-node-id="Jps1KquDcf3CqR1i6rgi9d" class="sw" title="强调 #FFB020" style="background:#FFB020"></div>
+          <div data-page-node-id="WOLDgCzz1TG6HrSdEseLyw" class="sw" title="成功 #16A34A" style="background:#16A34A"></div>
+          <div data-page-node-id="U1gxfPASxG4FAsT2qPGWOa" class="sw" title="AI #7C5CFC" style="background:#7C5CFC"></div>
+          <div data-page-node-id="PNH2IRD5gueYEhpblFYun8" class="sw" title="深色面 #1B1D22" style="background:#1B1D22"></div>
+        </div>
+      </div>
+      <div data-page-node-id="j5ZFHCk1nidKS7nGw6KiDF" class="spec-sec">
+        <h4 data-page-node-id="OtL1w1UQrUTB2jUeVckmyv">设计基线</h4>
+        <div data-page-node-id="4JEbVKcnEdMC4c2aXzaLSu" class="chg"><span data-page-node-id="r3vV6dyBXL84RgSTB5QA82" class="n">·</span><span data-page-node-id="UYTqiXSTOD8EFl3uYWwcsP">移动优先 390px · 8px 间距栅格 · 圆角 10/16/24</span></div>
+        <div data-page-node-id="YWic4z0RiBRmULmtFEk8VG" class="chg"><span data-page-node-id="V8664IvmX7VleJm9H3jhaP" class="n">·</span><span data-page-node-id="VhdW0yx79WlNAR84lOGKMt">字号 12/14/16/20/24/32 · 动效仅 transform/opacity 220ms</span></div>
+        <div data-page-node-id="fFX6lNH7Kkk0YiXlAcivqG" class="chg"><span data-page-node-id="TXfmdhaYm0pnlAez65smaw" class="n">·</span><span data-page-node-id="lkZLj91w0BDAQHzpH9WMHw">WCAG 2.2 AA：正文对比度 ≥4.5:1 · 焦点可见 · 语义化标签</span></div>
+      </div>
+    </aside>
   </div>
-  <div class="tabbar">
-    <div class="tab on" data-p="home" onclick="go('home')"><span class="ti">⌂</span>首页</div>
-    <div class="tab" data-p="live" onclick="go('live')"><span class="ti">▶</span>直播</div>
-    <div class="tab" data-p="me" onclick="go('me')"><span class="ti">◉</span>我的</div>
-  </div>
-  <div class="toast" id="toast"></div>
+  <div class="foot-note">交互提示：底部 3 Tab（首页/数据/设置）· 首页点「开始直播」体验开播→停播状态切换 · 数据页点「评论条数」进评论明细 · 回流自检可看配额扣减</div>
 </div>
-<script>
-const scenes=[
-  {icon:'🛋',name:'家电好物专场',time:'今日 09:30 · 已结束',live:false},
-  {icon:'🍲',name:'食品生鲜日播',time:'每日 14:00 · 定时',live:false},
-  {icon:'👗',name:'服饰上新直播间',time:'直播中 · 01:12:36',live:true},
-];
-const sc=document.getElementById('scenes');
-sc.innerHTML=scenes.map(s=>`<div class="scene"><div class="thumb">${s.icon}</div><div class="meta"><b>${s.name}<span class="pill ${s.live?'live':'off'}">${s.live?'直播中':'待开播'}</span></b><span>${s.time}</span></div><button class="btn ${s.live?'ghost':''}" onclick="go('live');toast('${s.name}')">${s.live?'进入':'开播'}</button></div>`).join('');
-function go(p){
-  document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));
-  document.getElementById('p-'+p).classList.add('on');
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));
-  document.querySelector('.screen').scrollTop=0;
-}
-let toastT;
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1600)}
-let living=false,sec=0,timer=null;
-function toggleLive(){
-  living=!living;const b=document.getElementById('startBtn'),s=document.getElementById('liveState'),r=document.getElementById('rec');
-  if(living){b.textContent='结束直播';b.classList.add('red');s.classList.remove('off');document.getElementById('liveStateTxt').textContent='直播中';r.style.display='flex';document.getElementById('recTxt').textContent='直播中';
-    timer=setInterval(()=>{sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s2=String(sec%60).padStart(2,'0');document.getElementById('liveTime').textContent='已持续 '+h+':'+m+':'+s2;pushDM()},1000);
-    toast('已开播 · 数字人开始口播');
-  }else{clearInterval(timer);b.textContent='一键开播';b.classList.remove('red');s.classList.add('off');document.getElementById('liveStateTxt').textContent='未开播';document.getElementById('liveTime').textContent='已结束';document.getElementById('recTxt').textContent='待开播';toast('直播已结束')}
-}
-const dmPool=[['用户_8821','这个多少钱呀？','主播：299 包邮哦～'],['采购老王','有质保吗','一年质保，放心购买'],['小刚','能开发票吗','支持电子发票'],['用户_3390','链接在哪','点击左下角小黄车'],['阿美','声音好听','感谢关注，点个灯牌']];let di=0;
-function pushDM(){const d=document.getElementById('dm'),p=dmPool[di++%dmPool.length],el=document.createElement('div');el.className='dm-item';el.innerHTML=`<span class="u">${p[0]}：</span>${p[1]}<br><span class="ai">AI：${p[2]}</span>`;d.appendChild(el);while(d.children.length>6)d.removeChild(d.firstChild);d.scrollTop=d.scrollHeight}
-function pushScript(){const v=document.getElementById('script').value.trim();toast(v?'话术已下发 · 数字人开始口播':'请先输入话术')}
+
+<script data-page-node-id="anZOo8tqKnX1BitEPKdbLC" data-pnid-children="odgEEeY9wgHu5DXmVCOslQ">
+(function(){
+  const screens=document.querySelectorAll('.screen');
+  const navs=document.querySelectorAll('.nav-item');
+  const tabs=document.querySelectorAll('.tab');
+  function go(name){
+    screens.forEach(s=>s.classList.toggle('active',s.id==='screen-'+name));
+    navs.forEach(n=>n.classList.toggle('active',n.dataset.go===name));
+    const tabName=['home','data','settings'].includes(name)?name:null;
+    tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===tabName));
+    const sc=document.getElementById('screen-'+name);
+    if(sc) sc.scrollTop=0;
+  }
+  document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+  tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.tab)));
+
+  // TTS 浮窗 暂停/继续
+  const ttsBtn=document.getElementById('ttsBtn'),ttsFloat=document.getElementById('ttsFloat'),ttsLbl=document.getElementById('ttsLbl');
+  let paused=false;
+  ttsBtn.addEventListener('click',()=>{
+    paused=!paused;
+    ttsFloat.classList.toggle('paused',paused);
+    ttsLbl.textContent=paused?'TTS 已暂停':'TTS 播讲中';
+    ttsBtn.setAttribute('aria-label',paused?'继续播讲':'暂停播讲');
+    ttsBtn.innerHTML=paused
+      ?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>继续</span>'
+      :'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>暂停</span>';
+  });
+
+  // 平台卡片 登录状态切换（视频号走专属登录弹窗，不在此切换）
+  document.querySelectorAll('[data-plat]').forEach(p=>{
+    p.addEventListener('click',()=>{
+      if(p.hasAttribute('data-wxlogin'))return;
+      const b=p.querySelector('.badge-state'),s=p.querySelector('.info small');
+      if(b.classList.contains('on')){b.className='badge-state off';b.textContent='未登录';s.textContent='点击登录';}
+      else if(b.classList.contains('rpa')){return;}
+      else{b.className='badge-state on';b.textContent='已登录';s.textContent='登录态已保存';}
+    });
+  });
+
+  // 音色选中
+  document.querySelectorAll('[data-voice]').forEach(v=>{
+    v.addEventListener('click',()=>{
+      document.querySelectorAll('[data-voice]').forEach(x=>{
+        x.classList.remove('sel');
+        const tag=x.querySelector('.pill-tag'); if(tag) tag.remove();
+        x.querySelector('.chk').innerHTML='';
+      });
+      v.classList.add('sel');
+      v.querySelector('.vinfo b').insertAdjacentHTML('beforeend',' <span class="pill-tag">当前</span>');
+      v.querySelector('.chk').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L19 7"/></svg>';
+    });
+  });
+
+  // 话术库：点话术行提示可修改
+  document.querySelectorAll('[data-scr]').forEach(r=>r.addEventListener('click',()=>showToast('演示：点任意一条话术可直接修改文字，改完立即生效')));
+
+  // 语速滑块
+  const speed=document.getElementById('speed'),speedLbl=document.getElementById('speedLbl');
+  function updSpeed(){
+    const v=(speed.value/10).toFixed(1)+'x';
+    speed.style.setProperty('--fill',((speed.value-5)/20*100)+'%');
+    document.getElementById('speedLbl').textContent=v;
+  }
+  speed.addEventListener('input',updSpeed); updSpeed();
+
+  // 回流自检：插入一条评论
+  document.getElementById('selfcheck').addEventListener('click',()=>{
+    const list=document.getElementById('feed-list');
+    const el=document.createElement('div');
+    el.className='feed-item';
+    el.innerHTML='<div class="cmt"><div class="ava" style="background:#0EA5E9">检</div><div class="bubble"><div class="nick">回流自检</div><div class="txt">这是一条测试评论</div></div></div><div class="reply"><span class="tag">AI</span><span class="txt">自检成功，播讲链路正常 ✓</span></div>';
+    list.prepend(el);
+    list.parentElement.scrollTop=0;
+  });
+
+  // 开播/停播：首页 Hero 状态切换 + TTS 浮窗常驻（开播跳数据页看运行状态，停播回首页）
+  const startLiveBtn=document.getElementById('startLive');
+  const heroEl=document.querySelector('.hero');
+  const heroEls={chip:document.getElementById('heroChip'),state:document.getElementById('heroStateTxt'),title:document.getElementById('heroTitle'),desc:document.getElementById('heroDesc'),liveTxt:document.getElementById('liveTxt')};
+  let liveOn=false;
+  function renderHero(){
+    heroEl.classList.toggle('live',liveOn);
+    startLiveBtn.classList.toggle('stop',liveOn);
+    if(liveOn){
+      heroEls.chip.textContent='● 直播中';
+      heroEls.state.textContent='值守运行中 · AI 正在回复评论';
+      heroEls.title.textContent='正在值守，随时可停';
+      heroEls.desc.textContent='AI 按人设回复并语音播讲 · 配额用尽自动停止';
+      heroEls.liveTxt.textContent='停止直播';
+    }else{
+      heroEls.chip.textContent='● 就绪';
+      heroEls.state.textContent='待开播 · 已连接 2 个平台';
+      heroEls.title.textContent='3 秒确认，一键开播';
+      heroEls.desc.textContent='自动采集评论 · AI 回复（按配额）· 语音播讲，开播后可退回桌面';
+      heroEls.liveTxt.textContent='开始直播';
+    }
+  }
+  startLiveBtn.addEventListener('click',()=>{
+    liveOn=!liveOn;
+    renderHero();
+    if(liveOn){
+      ttsFloat.classList.remove('hidden');
+      paused=false;
+      ttsFloat.classList.remove('paused');
+      ttsLbl.textContent='TTS 播讲中';
+      ttsBtn.setAttribute('aria-label','暂停播讲');
+      ttsBtn.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span>暂停</span>';
+      go('data');
+      showToast('已开播 · 可退回桌面，TTS 小浮窗将持续播讲');
+    }else{
+      ttsFloat.classList.add('hidden');
+      go('home');
+      showToast('已停播 · 今日值守数据已保存');
+    }
+  });
+
+  // 简易 toast
+  let toastEl=document.getElementById('toast');
+  function showToast(msg){
+    if(!toastEl){toastEl=document.createElement('div');toastEl.id='toast';toastEl.className='toast';document.querySelector('.phone').appendChild(toastEl);}
+    toastEl.textContent=msg;toastEl.classList.add('show');
+    clearTimeout(window.__toastT);window.__toastT=setTimeout(()=>toastEl.classList.remove('show'),2600);
+  }
+
+  /* ===== 需求标注层 ===== */
+  const rqToggle=document.getElementById('rqToggle');
+  rqToggle.addEventListener('click',()=>{
+    const on=document.body.classList.toggle('rq-on');
+    rqToggle.classList.toggle('on',on);
+  });
+  document.querySelectorAll('.rq-item').forEach(it=>it.addEventListener('click',()=>{
+    const t=it.dataset.goto;
+    go(t);
+    document.getElementById('rqPanel').scrollTop=0;
+  }));
+
+  /* ===== 视频号登录弹窗 ===== */
+  const wxModal=document.getElementById('wxModal');
+  const wxCard=document.querySelector('[data-wxlogin]');
+  if(wxCard)wxCard.addEventListener('click',()=>wxModal.classList.add('show'));
+  wxModal.addEventListener('click',e=>{if(e.target===wxModal)wxModal.classList.remove('show');});
+  const wayBrowser=document.getElementById('wayBrowser'),wayScan=document.getElementById('wayScan'),qrMock=document.getElementById('qrMock');
+  if(wayBrowser)wayBrowser.addEventListener('click',()=>{
+    wxModal.classList.remove('show');
+    go('comments');
+    showToast('请在手机浏览器打开 channels.weixin.qq.com/login.html 登录，完成后评论采集自动开始');
+  });
+  if(wayScan)wayScan.addEventListener('click',()=>{
+    qrMock.classList.toggle('show');
+    const st=wxCard.querySelector('.badge-state');
+    qrMock.classList.contains('show') && showToast('WebView 已加载登录页，请用微信扫码');
+  });
+
+  /* ===== 账号登录/注册浮层（原生化复刻 sso-ui 三 tab） ===== */
+  const authModal=document.getElementById('authModal');
+  const accountBtn=document.getElementById('accountBtn'),accountTxt=document.getElementById('accountTxt');
+  const authErr=document.getElementById('authErr'),authOk=document.getElementById('authOk');
+  let logged=false;
+  function authOpen(){authModal.classList.add('show');}
+  function authClose(){authModal.classList.remove('show');}
+  function authSwitch(v){
+    const map={wx:'微信登录',login:'邮箱登录',register:'注册账号',forgot:'找回密码'};
+    document.getElementById('authTitle').textContent=(v==='login'||v==='forgot'?'登录快直播':'快直播 · '+map[v]);
+    document.querySelectorAll('.auth-tab').forEach(t=>t.classList.toggle('on',t.dataset.authview===v));
+    document.querySelectorAll('.auth-pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===v));
+    authErr.classList.remove('show');authOk.classList.remove('show');
+  }
+  accountBtn.addEventListener('click',()=>{
+    if(logged){showToast('当前账号：主播 0088 · admin 已分配 3 个平台');return;}
+    authOpen();
+  });
+  authModal.addEventListener('click',e=>{if(e.target===authModal)authClose();});
+  document.querySelectorAll('[data-authview]').forEach(el=>el.addEventListener('click',()=>authSwitch(el.dataset.authview)));
+  function authDone(msg){
+    logged=true;
+    authOk.textContent=msg;authOk.classList.add('show');authErr.classList.remove('show');
+    accountTxt.textContent='主播 0088';
+    setTimeout(()=>{authClose();showToast('登录成功 · admin 已下发平台/音色/话术配置');},700);
+  }
+  function authFail(msg){authErr.textContent=msg;authErr.classList.add('show');authOk.classList.remove('show');}
+  const loginBtn=document.getElementById('authLoginBtn');
+  if(loginBtn)loginBtn.addEventListener('click',()=>{
+    const email=document.getElementById('authEmail').value.trim(),pwd=document.getElementById('authPwd').value;
+    if(!email||!pwd){authFail('请填写邮箱/账号与密码');return;}
+    authDone('✓ 登录成功（演示：真实请求走 zhibo.tuptup.top Worker 代理 SSO）');
+  });
+  const regBtn=document.getElementById('authRegBtn');
+  if(regBtn)regBtn.addEventListener('click',()=>{
+    const u=document.getElementById('regUser').value.trim(),p=document.getElementById('regPwd').value,r=document.getElementById('regPwd2').value;
+    if(!u||!p){authFail('请填写用户名与密码');return;}
+    if(p!==r){authFail('两次输入的密码不一致');return;}
+    authDone('✓ 注册成功并已登录（填邮箱时走验证码两步流程）');
+  });
+  const forgotBtn=document.getElementById('authForgotBtn');
+  if(forgotBtn)forgotBtn.addEventListener('click',()=>{
+    const e=document.getElementById('forgotEmail').value.trim();
+    if(!e){authFail('请填写注册邮箱');return;}
+    authOk.textContent='✓ 验证码已发送，请查收邮箱（演示）';authOk.classList.add('show');authErr.classList.remove('show');
+  });
+  const authWx=document.getElementById('authWx');
+  if(authWx)authWx.addEventListener('click',()=>{
+    authClose();showToast('拉起微信授权（原生化：不在 WebView 内做网页授权）');
+  });
+
+  /* ===== 素材页 WebView 入口（设置页 + 首页快捷） ===== */
+  const mediaTip=document.getElementById('mediaTip');
+  document.querySelectorAll('#mediaEntry,[data-media]').forEach(el=>el.addEventListener('click',()=>{
+    if(mediaTip && el.id==='mediaEntry'){mediaTip.style.display='flex';}
+    showToast('内嵌 WebView 打开 kcp.tuptup.top/m/{账号} 素材生成页');
+  }));
+
+  /* ===== AI 回复配额：回流自检时扣减，首页指标与就绪 chip 同步 ===== */
+  let quota=32,quotaMax=50;
+  function updateQuota(){
+    const qf=document.getElementById('quotaFill'),qt=document.getElementById('quotaTxt');
+    const qc=document.getElementById('quotaChip'),qm=document.getElementById('quotaMetric');
+    if(qf)qf.style.width=Math.max(0,quota/quotaMax*100)+'%';
+    if(qt)qt.textContent=quota+' / '+quotaMax+' 条';
+    if(qc)qc.textContent='配额 '+quota+'/'+quotaMax;
+    if(qm)qm.innerHTML=quota+'<em>/'+quotaMax+'</em>';
+  }
+  const selfcheckBtn=document.getElementById('selfcheck');
+  if(selfcheckBtn)selfcheckBtn.addEventListener('click',()=>{
+    if(quota>0){quota--;updateQuota();}
+    else showToast('AI 回复配额已用尽，已自动停止回复（配额由 admin 下发）');
+  });
+
+  // 计时器
+  let sec=42*60+18;
+  setInterval(()=>{sec++;const h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');const t=document.getElementById('timer');if(t)t.textContent=`${h}:${m}:${s}`;},1000);
+})();
 </script>
-</body>
-</html>
+
+
+</body></html>
