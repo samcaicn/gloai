@@ -10,6 +10,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -176,7 +178,10 @@ fun StudioScreen(
     ) {
         Surface(Modifier.fillMaxSize(), color = Color(0xFF0B0B0D)) {
             Box(Modifier.fillMaxSize()) {
-                Column(Modifier.fillMaxSize()) {
+                // 整页可上下滚动兜底：小屏/手势条机型上若内容超出，底部按钮可滚到可视区，
+                // 不再依赖 Dialog insets（ColorOS 上不可靠，真机实测会顶到屏幕底边）。
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.SpaceBetween) {
                     // ===== 顶部栏 =====
                     Row(
                         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp),
@@ -205,11 +210,12 @@ fun StudioScreen(
                     }
 
                     // ===== 中央画布区 =====
-                    Box(Modifier.fillMaxWidth().weight(1f)) {
+                    // 固定宽高比（宽驱动），不再 weight(1f)：可滚动 Column 里 weight 不可用，
+                    // 且固定尺寸保证底部栏不会因画布撑满而被挤出屏幕。
+                    Box(Modifier.fillMaxWidth().aspectRatio(canvasRatio)) {
                         // 画布（安全区：左右留白，避免被平台 UI 遮挡）
                         Box(
-                            Modifier.fillMaxHeight().align(Alignment.Center)
-                                .aspectRatio(canvasRatio)
+                            Modifier.fillMaxSize()
                                 .background(if (room.showSafeArea) Color(0xFF1A1A1E) else Color.Black)
                                 .clip(RoundedCornerShape(2.dp))
                         ) {
