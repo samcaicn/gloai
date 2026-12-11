@@ -189,10 +189,6 @@ fun StudioScreen(
                         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        IconButton(onClick = {
-                            saveAnd("已保存，退出编辑")
-                            onClose()
-                        }) { Icon(Icons.Default.ArrowBack, "返回", tint = Color.White) }
                         Text(room.name, color = Color.White, fontSize = 16.sp,
                             fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         if (liveMode) {
@@ -315,6 +311,17 @@ fun StudioScreen(
                                     }
                                 }
                             }
+                            // 返回按钮：直播画面右上角（导航控件，清屏时也保持可见可点）
+                            // 放最后绘制，位于图层标题之上，避免点击被图层标题的 clickable 拦截
+                            IconButton(
+                                onClick = {
+                                    saveAnd("已保存，退出编辑")
+                                    onClose()
+                                },
+                                modifier = Modifier.align(Alignment.TopEnd).padding(6.dp)
+                                    .size(40.dp).clip(RoundedCornerShape(50))
+                                    .background(Color(0x99000000))
+                            ) { Icon(Icons.Default.ArrowBack, "返回", tint = Color.White) }
                         }
 
                         // 左侧工具栏

@@ -718,6 +718,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * 服务只负责保活与唤醒锁，队列编排在本 ViewModel 的应用级作用域里。
      */
     fun startBackgroundSpeech() {
+        // 悬浮球常驻后可能在开播前被误触暂停，开播时强制恢复，避免话术被 speak() 全部丢弃
+        tts.resume()
         SpeechService.start(getApplication())
     }
 
