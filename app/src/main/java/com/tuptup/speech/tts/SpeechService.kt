@@ -169,7 +169,8 @@ class SpeechService : Service() {
     }
 
     private fun releaseAll() {
-        TtsFloatWindow.hide()
+        // 悬浮球改为 App 级常驻（启动即显示），停止播讲不再隐藏它。
+        // 隐藏只发生在 App 进程结束时由系统回收窗口；TtsFloatWindow.show() 幂等。
         try { wakeLock?.let { if (it.isHeld) it.release() } } catch (_: Exception) {}
         wakeLock = null
         try { wifiLock?.let { if (it.isHeld) it.release() } } catch (_: Exception) {}

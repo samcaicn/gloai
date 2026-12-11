@@ -43,6 +43,7 @@ import com.tuptup.speech.update.HotUpdate
 import com.tuptup.speech.sso.SsoManager
 import com.tuptup.speech.tts.AnchorVoiceEngine
 import com.tuptup.speech.tts.DoubaoTtsEngine
+import com.tuptup.speech.tts.TtsFloatWindow
 import com.tuptup.speech.tts.ZipVoiceEngine
 import com.tuptup.speech.ui.theme.*
 import kotlinx.coroutines.Dispatchers
@@ -108,7 +109,10 @@ fun MainScreen(vm: MainViewModel) {
     DisposableEffect(lifecycleOwner) {
         val obs = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                overlayTip = !AndroidSettings.canDrawOverlays(ctx)
+                val granted = AndroidSettings.canDrawOverlays(ctx)
+                overlayTip = !granted
+                // 授权通过后立即显示常驻悬浮球（show 幂等，已显示则跳过）
+                if (granted) TtsFloatWindow.show(ctx)
             }
         }
         lifecycleOwner.lifecycle.addObserver(obs)

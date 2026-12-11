@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import com.tuptup.speech.ui.MainScreen
 import com.tuptup.speech.ui.MainViewModel
 import com.tuptup.speech.ui.theme.TuptupTheme
+import com.tuptup.speech.tts.TtsFloatWindow
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
@@ -24,6 +25,15 @@ class MainActivity : ComponentActivity() {
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 9001)
         }
+        // 悬浮球改为启动即常驻：App 一进来就显示，不再等点「开始直播」。
+        // show() 内部检查悬浮窗权限，未授权静默跳过；授权后由 MainScreen 的 ON_RESUME 复检补显示。
+        TtsFloatWindow.show(this)
         setContent { TuptupTheme { MainScreen(vm) } }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 从悬浮窗设置页授权返回后立即显示（未授权仍静默跳过）
+        TtsFloatWindow.show(this)
     }
 }
