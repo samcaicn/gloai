@@ -180,8 +180,10 @@ fun StudioScreen(
             Box(Modifier.fillMaxSize()) {
                 // 整页可上下滚动兜底：小屏/手势条机型上若内容超出，底部按钮可滚到可视区，
                 // 不再依赖 Dialog insets（ColorOS 上不可靠，真机实测会顶到屏幕底边）。
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.SpaceBetween) {
+                // 整页可上下滚动兜底：小屏/手势条机型上若内容超出，底部按钮可滚到可视区。
+                // 注意：可滚动 Column 里不能用 Arrangement.SpaceBetween——内容超出时会产生
+                // 负间距把底部栏挤到错误位置（真机实测 padding 全部失效、按钮贴屏底）。
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
                     // ===== 顶部栏 =====
                     Row(
                         Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp),
