@@ -212,9 +212,10 @@ fun StudioScreen(
                     }
 
                     // ===== 中央画布区 =====
-                    // 固定宽高比（宽驱动），不再 weight(1f)：可滚动 Column 里 weight 不可用，
-                    // 且固定尺寸保证底部栏不会因画布撑满而被挤出屏幕。
-                    Box(Modifier.fillMaxWidth().aspectRatio(canvasRatio)) {
+                    // 固定宽高比 + 高度上限：真机 1080x2412 实测全宽 9:16 画布(1806px)会把
+                    // 底部栏挤出屏幕（顶栏 322 + 底部栏 ~355），限高后画布变窄居中，
+                    // 整页一屏放得下，底部按钮无需滚动即可见；滚动仅作小屏兜底。
+                    Box(Modifier.fillMaxWidth().heightIn(max = 490.dp).aspectRatio(canvasRatio)) {
                         // 画布（安全区：左右留白，避免被平台 UI 遮挡）
                         Box(
                             Modifier.fillMaxSize()
