@@ -173,6 +173,22 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
             QuickItem(Icons.Default.ShoppingBag, "话术", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onTab(2) }
             QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
         }
+        Spacer(Modifier.height(10.dp))
+        // 制作视频：跳系统默认浏览器打开 kcp.tuptup.top（视频制作工作台）
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            QuickItem(Icons.Default.Movie, "制作视频", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) {
+                runCatching {
+                    ctx.startActivity(
+                        android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://kcp.tuptup.top"))
+                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }.onFailure {
+                    android.widget.Toast.makeText(ctx, "未找到可用的浏览器", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+            Spacer(Modifier.weight(3f))
+        }
         Spacer(Modifier.height(40.dp))
     }
 }
