@@ -101,7 +101,7 @@ jobs:
           VER="$((${{ github.run_number }} + 100))"
           APK="zleap-shell/app/build/outputs/apk/release/app-release.apk"
           [ -s "$APK" ] || { echo "::error::APK 未生成"; exit 1; }
-          apksigner verify --print-certs "$APK" | head -5
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | head -5
           cp "$APK" "../zleap-shell-$VER.apk"
           echo "=== built ==="
           ls -lh "../zleap-shell-$VER.apk"
