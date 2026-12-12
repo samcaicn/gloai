@@ -111,5 +111,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: zleap-shell-${{ env.VER }}
-          path: zleap-shell-*.apk
+          path: ../zleap-shell-*.apk
           retention-days: 30
