@@ -1,7 +1,9 @@
 # PDF Edit (Android)
 
-一个离线、无广告、无账号的 Android PDF 编辑器。基于开源项目
+一个本地处理、无广告的 Android PDF 编辑器，可选接入在线文档分享。基于开源项目
 [shardulvs/pdfinspector-android](https://github.com/shardulvs/pdfinspector-android)（MIT）构建。
+
+PDF 的打开、查看、点选、编辑、删除全部在本机完成，不上传；仅当你主动使用「在线分享」时才会上传文档。
 
 ## 一期范围（当前）
 
@@ -16,6 +18,16 @@
 - **另存副本**：通过系统文件选择器另存为新文件，原文件永不被修改。
 
 编辑能力（移动/缩放/改色/改字、字体回退、撤销重做、导入字体等）来自上游，**已保留**，继续可用。
+
+## 在线分享（可选）
+
+接入 [ppt.tuptup.top](https://ppt.tuptup.top) 文档分享站（页面与 SSO 登录 SDK 来自
+`tupai/pdf_share`）：
+
+- **在线分享入口**：空状态页或工具栏进入内嵌浏览器（WebView），直接上传/查看 PDF、PPT，
+  登录走站点自带的统一账号（sso.js），App 不单独做登录页。
+- **分享此文档**：打开 PDF 后点工具栏分享按钮，App 把当前（含编辑）的 PDF 上传并生成
+  8 位短码链接，可一键复制。上传链路：`/api/token` 签发凭证 → 七牛直传 → `/api/share` 注册短码。
 
 ## 二期规划
 
