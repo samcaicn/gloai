@@ -11,8 +11,10 @@ android {
         minSdk 24
         targetSdk 35
         // CI 用 -PversionCode 注入（versionCode = 100 + run_number）
-        versionCode (project.findProperty("versionCode") ?: 1)
-        versionName (project.findProperty("versionName") ?: "1.0")
+        def vCode = project.findProperty("versionCode")
+        def vName = project.findProperty("versionName")
+        versionCode (vCode != null ? vCode.toInteger() : 1)
+        versionName (vName != null ? vName.toString() : "1.0")
     }
 
     signingConfigs {
