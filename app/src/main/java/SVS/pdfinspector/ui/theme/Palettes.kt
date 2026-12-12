@@ -62,12 +62,12 @@ private class AccentRoles(
 )
 
 private fun rolesFor(accent: Accent, dark: Boolean): AccentRoles = when (accent) {
-    Accent.TEAL -> if (!dark) AccentRoles(
-        Color(0xFF006B5B), Color(0xFFFFFFFF), Color(0xFF7DF8DD), Color(0xFF00201A),
-        Color(0xFF4A635C), Color(0xFF426277), Color(0xFF5DDBC1),
+    Accent.RED -> if (!dark) AccentRoles(
+        Color(0xFFC62828), Color(0xFFFFFFFF), Color(0xFFFFDAD4), Color(0xFF410001),
+        Color(0xFF6F5B58), Color(0xFF6B5A4E), Color(0xFFFF8A80),
     ) else AccentRoles(
-        Color(0xFF5DDBC1), Color(0xFF00382F), Color(0xFF005144), Color(0xFF7DF8DD),
-        Color(0xFFB1CCC2), Color(0xFFAACBE3), Color(0xFF006B5B),
+        Color(0xFFFF8A80), Color(0xFF690005), Color(0xFF8E0E0E), Color(0xFFFFDAD4),
+        Color(0xFFD3B8B4), Color(0xFFD3C0A8), Color(0xFFC62828),
     )
     Accent.BLUE -> if (!dark) AccentRoles(
         Color(0xFF215FA6), Color(0xFFFFFFFF), Color(0xFFD6E3FF), Color(0xFF001B3D),
@@ -75,6 +75,13 @@ private fun rolesFor(accent: Accent, dark: Boolean): AccentRoles = when (accent)
     ) else AccentRoles(
         Color(0xFFA9C7FF), Color(0xFF00315F), Color(0xFF004787), Color(0xFFD6E3FF),
         Color(0xFFBEC6DC), Color(0xFFDCBCE0), Color(0xFF215FA6),
+    )
+    Accent.TEAL -> if (!dark) AccentRoles(
+        Color(0xFF006B5B), Color(0xFFFFFFFF), Color(0xFF7DF8DD), Color(0xFF00201A),
+        Color(0xFF4A635C), Color(0xFF426277), Color(0xFF5DDBC1),
+    ) else AccentRoles(
+        Color(0xFF5DDBC1), Color(0xFF00382F), Color(0xFF005144), Color(0xFF7DF8DD),
+        Color(0xFFB1CCC2), Color(0xFFAACBE3), Color(0xFF006B5B),
     )
     Accent.VIOLET -> if (!dark) AccentRoles(
         Color(0xFF6750A4), Color(0xFFFFFFFF), Color(0xFFEADDFF), Color(0xFF21005D),

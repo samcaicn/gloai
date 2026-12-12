@@ -1,5 +1,7 @@
 package SVS.pdfinspector.engine
 
+import SVS.pdfinspector.InspectorApp
+import SVS.pdfinspector.R
 import com.tom_roush.pdfbox.contentstream.operator.Operator
 import com.tom_roush.pdfbox.cos.COSArray
 import com.tom_roush.pdfbox.cos.COSBase
@@ -95,8 +97,8 @@ object ContentStreamEngine {
             val root = DrawNode(
                 id = 0,
                 kind = NodeKind.GROUP,
-                label = "Page",
-                detail = "${rootChildren.size} top-level items",
+                label = InspectorApp.appContext.getString(R.string.kind_page),
+                detail = InspectorApp.appContext.getString(R.string.detail_top_items, rootChildren.size),
                 startIndex = 0,
                 endIndex = tokens.lastIndex,
                 bounds = if (rootBounds.isValid) rootBounds else null,
@@ -233,8 +235,8 @@ object ContentStreamEngine {
             val node = DrawNode(
                 id = nextId++,
                 kind = NodeKind.GROUP,
-                label = "Group",
-                detail = "${frame.children.size} items",
+                label = InspectorApp.appContext.getString(R.string.kind_group),
+                detail = InspectorApp.appContext.getString(R.string.detail_items, frame.children.size),
                 startIndex = frame.openIndex,
                 endIndex = closeIndex,
                 bounds = if (bounds.isValid) bounds else null,
@@ -396,7 +398,11 @@ object ContentStreamEngine {
         private fun emitRun(op: String, opStart: Int, opIndex: Int) {
             if (!runBounds.isValid) return
             val preview = runText.toString().trim().take(40)
-            val label = if (preview.isEmpty()) "Text" else "Text “$preview”"
+            val label = if (preview.isEmpty()) {
+                InspectorApp.appContext.getString(R.string.kind_text)
+            } else {
+                InspectorApp.appContext.getString(R.string.kind_text_preview, preview)
+            }
             val size = if (fontSize > 0f) "  ${fontSize.toInt()}pt" else ""
             textRuns.add(
                 DrawNode(
@@ -422,7 +428,11 @@ object ContentStreamEngine {
         private fun emitText(endIndex: Int) {
             if (!textBounds.isValid) return
             val preview = textPreview.toString().trim()
-            val label = if (preview.isEmpty()) "Text" else "Text “$preview”"
+            val label = if (preview.isEmpty()) {
+                InspectorApp.appContext.getString(R.string.kind_text)
+            } else {
+                InspectorApp.appContext.getString(R.string.kind_text_preview, preview)
+            }
             val size = if (fontSize > 0f) "  ${fontSize.toInt()}pt" else ""
             addLeaf(
                 DrawNode(
@@ -459,9 +469,9 @@ object ContentStreamEngine {
             if (b != null && b.isValid) {
                 val stroked = op == "S" || op == "s"
                 val label = when {
-                    op == "S" || op == "s" -> "Path stroke"
-                    op.startsWith("B") || op.startsWith("b") -> "Path fill+stroke"
-                    else -> "Path fill"
+                    op == "S" || op == "s" -> InspectorApp.appContext.getString(R.string.kind_path_stroke)
+                    op.startsWith("B") || op.startsWith("b") -> InspectorApp.appContext.getString(R.string.kind_path_fill_stroke)
+                    else -> InspectorApp.appContext.getString(R.string.kind_path_fill)
                 }
                 addLeaf(
                     DrawNode(
@@ -488,14 +498,14 @@ object ContentStreamEngine {
             if (name == null) return
             val n = name.name
             var kind = NodeKind.IMAGE
-            var label = "Image"
+            var label = InspectorApp.appContext.getString(R.string.kind_image)
             var detail = n
             var bounds = unitSquare()
             try {
                 when (val x = resources?.getXObject(name)) {
                     is PDImageXObject -> detail = "$n  ${x.width}×${x.height}"
                     is PDFormXObject -> {
-                        label = "Form"
+                        label = InspectorApp.appContext.getString(R.string.kind_form)
                         formBounds(x)?.let { bounds = it }
                     }
                     else -> {}

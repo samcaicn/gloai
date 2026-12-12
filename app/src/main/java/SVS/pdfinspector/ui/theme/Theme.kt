@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 fun InspectorTheme(
     mode: ThemeMode = ThemeMode.SYSTEM,
     dynamicColor: Boolean = true,
-    accent: Accent = Accent.TEAL,
+    accent: Accent = Accent.RED,
     content: @Composable () -> Unit,
 ) {
     val dark = when (mode) {

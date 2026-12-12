@@ -9,14 +9,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 
-enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
+enum class ThemeMode(val label: String) { SYSTEM("跟随系统"), LIGHT("浅色"), DARK("深色") }
 
 enum class Accent(val label: String) {
-    TEAL("Teal"),
-    BLUE("Blue"),
-    VIOLET("Violet"),
-    GREEN("Green"),
-    AMBER("Amber"),
+    RED("朱红"),
+    BLUE("靛蓝"),
+    TEAL("青绿"),
+    VIOLET("紫罗兰"),
+    GREEN("草绿"),
+    AMBER("琥珀"),
 }
 
 class ThemeState(
@@ -64,8 +65,8 @@ fun rememberThemeState(): ThemeState {
             ThemeMode.valueOf(prefs.getString(ThemeState.KEY_MODE, ThemeMode.SYSTEM.name)!!)
         }.getOrDefault(ThemeMode.SYSTEM)
         val accent = runCatching {
-            Accent.valueOf(prefs.getString(ThemeState.KEY_ACCENT, Accent.TEAL.name)!!)
-        }.getOrDefault(Accent.TEAL)
+            Accent.valueOf(prefs.getString(ThemeState.KEY_ACCENT, Accent.RED.name)!!)
+        }.getOrDefault(Accent.RED)
         val dynamic = prefs.getBoolean(ThemeState.KEY_DYNAMIC, true)
         ThemeState(mode, dynamic, accent, prefs)
     }

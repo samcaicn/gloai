@@ -67,7 +67,7 @@ class PdfDocumentViewModel : ViewModel() {
             try {
                 val loaded = withContext(Dispatchers.IO) {
                     val bytes = context.contentResolver.openInputStream(uri).use { input ->
-                        requireNotNull(input) { "Cannot open the selected file" }.readBytes()
+                        requireNotNull(input) { context.getString(R.string.error_open_failed) }.readBytes()
                     }
                     val file = File(context.cacheDir, "working.pdf")
                     file.writeBytes(bytes)
@@ -103,7 +103,7 @@ class PdfDocumentViewModel : ViewModel() {
         val doc = document ?: return
         if (index < 0 || index >= doc.numberOfPages || index == state.pageIndex) return
         viewModelScope.launch {
-            state = state.copy(busy = "Loading page")
+            state = state.copy(busy = InspectorApp.appContext.getString(R.string.status_loading))
             renderPage(index)
             state = state.copy(busy = null, pageIndex = index)
         }
@@ -121,7 +121,7 @@ class PdfDocumentViewModel : ViewModel() {
         val text = node.text ?: return
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("PDF text", text))
-        Toast.makeText(context, "Copied text", Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, R.string.toast_copied, Toast.LENGTH_SHORT).show()
     }
 
     fun toggleExpand(id: Int) {
@@ -139,7 +139,7 @@ class PdfDocumentViewModel : ViewModel() {
         val node = findNode(parsedPage.root, state.selectedId) ?: return
         val pageIndex = state.pageIndex
         viewModelScope.launch {
-            state = state.copy(busy = "Deleting")
+            state = state.copy(busy = InspectorApp.appContext.getString(R.string.status_deleting))
             withContext(Dispatchers.IO) {
                 recordUndo(doc, pageIndex)
                 ElementEditor.deleteRange(
@@ -244,7 +244,7 @@ class PdfDocumentViewModel : ViewModel() {
             }
             when (result) {
                 is EditResult.Applied -> {
-                    state = state.copy(editingId = null, busy = "Applying edits")
+                    state = state.copy(editingId = null, busy = context.getString(R.string.status_applying))
                     resyncCacheAndReopen()
                     renderPage(pageIndex)
                     state = state.copy(
@@ -254,14 +254,14 @@ class PdfDocumentViewModel : ViewModel() {
                 is EditResult.TextEncodeFailed -> {
                     val chars = result.chars
                     val msg = if (chars.isNullOrBlank()) {
-                        "This font cannot encode that text"
+                        context.getString(R.string.toast_font_encode_failed)
                     } else {
-                        "This font lacks: $chars"
+                        context.getString(R.string.toast_font_missing_chars, chars)
                     }
                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                 }
                 EditResult.Degenerate ->
-                    Toast.makeText(context, "Cannot transform this element", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.toast_transform_failed, Toast.LENGTH_SHORT).show()
                 EditResult.NoChange -> state = state.copy(editingId = null)
             }
         }
@@ -288,16 +288,16 @@ class PdfDocumentViewModel : ViewModel() {
     fun importFont(context: Context, uri: Uri) {
         val cat = fontCatalog
         if (cat == null) {
-            Toast.makeText(context, "Open a document first", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.toast_open_first, Toast.LENGTH_SHORT).show()
             return
         }
         viewModelScope.launch {
             val ok = withContext(Dispatchers.IO) { cat.importFont(uri) }
             if (ok) {
                 state = state.copy(fontCatalogTick = state.fontCatalogTick + 1)
-                Toast.makeText(context, "Font added", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.toast_font_added, Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(context, "Could not import that font", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.toast_font_import_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -310,7 +310,7 @@ class PdfDocumentViewModel : ViewModel() {
         val doc = document ?: return
         if (from.isEmpty()) return
         viewModelScope.launch {
-            state = state.copy(busy = "Working")
+            state = state.copy(busy = InspectorApp.appContext.getString(R.string.status_working))
             val entry = from.removeLast()
             historyBytes -= entry.content.size
             val pageIndex = entry.pageIndex
@@ -358,16 +358,16 @@ class PdfDocumentViewModel : ViewModel() {
     fun saveCopy(context: Context, uri: Uri) {
         val doc = document ?: return
         viewModelScope.launch {
-            state = state.copy(busy = "Saving")
+            state = state.copy(busy = context.getString(R.string.status_saving))
             try {
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri)?.use { doc.save(it) }
                 }
                 state = state.copy(dirty = false)
-                Toast.makeText(context, "Saved a copy", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, R.string.toast_saved, Toast.LENGTH_SHORT).show()
             } catch (t: Throwable) {
                 Log.e(TAG, "save failed", t)
-                Toast.makeText(context, "Failed to save", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, R.string.toast_save_failed, Toast.LENGTH_LONG).show()
             } finally {
                 state = state.copy(busy = null)
             }
@@ -419,7 +419,7 @@ class PdfDocumentViewModel : ViewModel() {
             )
         } catch (t: Throwable) {
             Log.e(TAG, "render failed page=$index", t)
-            state = state.copy(error = t.message ?: "Failed to render page")
+            state = state.copy(error = t.message ?: InspectorApp.appContext.getString(R.string.error_render_failed))
         }
     }
 

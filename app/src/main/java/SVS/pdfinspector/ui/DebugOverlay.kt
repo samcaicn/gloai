@@ -91,7 +91,7 @@ fun DebugOverlay(
         }
         Spacer(Modifier.height(4.dp))
         Text(
-            text = "four-finger tap to dismiss",
+            text = "四指轻触关闭",
             color = Color(0xFFAAAAAA),
             fontSize = 9.sp,
             fontFamily = FontFamily.Monospace,

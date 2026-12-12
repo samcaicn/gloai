@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -39,6 +40,7 @@ import compose.icons.tablericons.Edit
 import compose.icons.tablericons.LayoutBottombar
 import compose.icons.tablericons.LayoutSidebarRight
 import compose.icons.tablericons.Trash
+import SVS.pdfinspector.R
 import SVS.pdfinspector.engine.DrawNode
 import SVS.pdfinspector.engine.NodeKind
 import SVS.pdfinspector.engine.ParsedPage
@@ -79,14 +81,14 @@ fun InspectorPane(
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Inspector",
+                    stringResource(R.string.inspector_title),
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     softWrap = false,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    "${page.leaves.size} elements",
+                    stringResource(R.string.element_count, page.leaves.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -95,17 +97,17 @@ fun InspectorPane(
                 )
             }
             IconToggleButton(checked = showRaw, onCheckedChange = { onToggleRaw() }) {
-                Icon(TablerIcons.Code, "Toggle raw operators", Modifier.size(20.dp))
+                Icon(TablerIcons.Code, stringResource(R.string.toggle_raw), Modifier.size(20.dp))
             }
             IconButton(onClick = onToggleDock) {
                 Icon(
                     imageVector = if (dock == Dock.BOTTOM) TablerIcons.LayoutSidebarRight else TablerIcons.LayoutBottombar,
-                    contentDescription = "Dock side or bottom",
+                    contentDescription = stringResource(R.string.dock_switch),
                     modifier = Modifier.size(20.dp),
                 )
             }
             IconToggleButton(checked = transparent, onCheckedChange = { onToggleTransparent() }) {
-                Icon(TablerIcons.Droplet, "Toggle transparency", Modifier.size(20.dp))
+                Icon(TablerIcons.Droplet, stringResource(R.string.toggle_transparency), Modifier.size(20.dp))
             }
             FilledTonalIconButton(
                 onClick = onDelete,
@@ -115,7 +117,7 @@ fun InspectorPane(
                     contentColor = MaterialTheme.colorScheme.onErrorContainer,
                 ),
             ) {
-                Icon(TablerIcons.Trash, "Delete element", Modifier.size(20.dp))
+                Icon(TablerIcons.Trash, stringResource(R.string.delete_element), Modifier.size(20.dp))
             }
         }
         HorizontalDivider()
@@ -217,7 +219,7 @@ private fun TreeRowItem(
         if (selected && node.kind != NodeKind.GROUP) {
             Spacer(Modifier.width(4.dp))
             IconButton(onClick = { onEdit(node.id) }, modifier = Modifier.size(28.dp)) {
-                Icon(TablerIcons.Edit, "Edit element", Modifier.size(18.dp))
+                Icon(TablerIcons.Edit, stringResource(R.string.edit_element), Modifier.size(18.dp))
             }
         }
     }

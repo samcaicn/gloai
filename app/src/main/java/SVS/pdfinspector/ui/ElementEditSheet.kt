@@ -30,10 +30,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import SVS.pdfinspector.AUTO_FONT_ID
+import SVS.pdfinspector.R
 import SVS.pdfinspector.EditTarget
 import SVS.pdfinspector.FontOption
 import SVS.pdfinspector.FontSource
@@ -81,17 +83,17 @@ fun ElementEditSheet(
 
             if (caps.canGeom) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Position", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.edit_position), style = MaterialTheme.typography.labelLarge)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         NumberField("X", x, { x = it }, Modifier.weight(1f))
                         NumberField("Y", y, { y = it }, Modifier.weight(1f))
                     }
                     Text(
-                        "PDF points, origin bottom-left",
+                        stringResource(R.string.edit_points_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Text("Size", style = MaterialTheme.typography.labelLarge)
+                    Text(stringResource(R.string.edit_size), style = MaterialTheme.typography.labelLarge)
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         NumberField("W", w, { w = it }, Modifier.weight(1f))
                         NumberField("H", h, { h = it }, Modifier.weight(1f))
@@ -103,7 +105,7 @@ fun ElementEditSheet(
                 OutlinedTextField(
                     value = fill,
                     onValueChange = { fill = it },
-                    label = { Text("Fill color  #RRGGBB") },
+                    label = { Text(stringResource(R.string.edit_fill_color)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                     modifier = Modifier.fillMaxWidth(),
@@ -113,7 +115,7 @@ fun ElementEditSheet(
                 OutlinedTextField(
                     value = stroke,
                     onValueChange = { stroke = it },
-                    label = { Text("Stroke color  #RRGGBB") },
+                    label = { Text(stringResource(R.string.edit_stroke_color)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                     modifier = Modifier.fillMaxWidth(),
@@ -123,7 +125,7 @@ fun ElementEditSheet(
             val cs = target.colorSpace
             if ((caps.canFill || caps.canStroke) && cs != null && cs != "RGB") {
                 Text(
-                    "Color space: $cs. Editing saves it as RGB.",
+                    stringResource(R.string.edit_color_space, cs),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -133,7 +135,7 @@ fun ElementEditSheet(
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    label = { Text("Text") },
+                    label = { Text(stringResource(R.string.edit_text)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -144,7 +146,7 @@ fun ElementEditSheet(
                             if (on && fontId == null) fontId = AUTO_FONT_ID
                         },
                     )
-                    Text("Use fallback font")
+                    Text(stringResource(R.string.edit_use_fallback))
                 }
                 if (useFallback) {
                     FontPicker(
@@ -155,13 +157,10 @@ fun ElementEditSheet(
                     )
                 }
                 Text(
-                    if (useFallback) {
-                        "Auto picks the closest match to the original font. Pick " +
-                            "another or add your own from the list."
-                    } else {
-                        "Re-encoded with the element's own font, swapping to an " +
-                            "exact match only when one is recognised."
-                    },
+                    stringResource(
+                        if (useFallback) R.string.edit_fallback_hint_auto
+                        else R.string.edit_fallback_hint_own
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -171,7 +170,7 @@ fun ElementEditSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
             ) {
-                TextButton(onClick = onDismiss) { Text("Cancel") }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
                 Button(onClick = {
                     onApply(
                         buildRequest(
@@ -179,7 +178,7 @@ fun ElementEditSheet(
                             if (useFallback) fontId ?: AUTO_FONT_ID else null,
                         ),
                     )
-                }) { Text("Apply") }
+                }) { Text(stringResource(R.string.action_apply)) }
             }
         }
     }
@@ -211,17 +210,20 @@ private fun FontPicker(
     onAddCustom: () -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val autoLabel = stringResource(R.string.edit_font_auto)
+    val systemTpl = stringResource(R.string.font_system)
+    val customTpl = stringResource(R.string.font_custom)
     val label = if (selectedId == AUTO_FONT_ID) {
-        "Auto (match original)"
+        autoLabel
     } else {
-        options.firstOrNull { it.id == selectedId }?.let(::fontLabel) ?: "Auto (match original)"
+        options.firstOrNull { it.id == selectedId }?.let { fontLabel(it, systemTpl, customTpl) } ?: autoLabel
     }
     ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
         OutlinedTextField(
             value = label,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Fallback font") },
+            label = { Text(stringResource(R.string.edit_font_label)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
@@ -229,27 +231,27 @@ private fun FontPicker(
         )
         ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text("Auto (match original)") },
+                text = { Text(autoLabel) },
                 onClick = { onSelect(AUTO_FONT_ID); expanded = false },
             )
             options.forEach { opt ->
                 DropdownMenuItem(
-                    text = { Text(fontLabel(opt)) },
+                    text = { Text(fontLabel(opt, systemTpl, customTpl)) },
                     onClick = { onSelect(opt.id); expanded = false },
                 )
             }
             HorizontalDivider()
             DropdownMenuItem(
-                text = { Text("Add custom font") },
+                text = { Text(stringResource(R.string.edit_font_add)) },
                 onClick = { expanded = false; onAddCustom() },
             )
         }
     }
 }
 
-private fun fontLabel(o: FontOption): String = when (o.source) {
-    FontSource.SYSTEM -> "${o.displayName} (system)"
-    FontSource.CUSTOM -> "${o.displayName} (custom)"
+private fun fontLabel(o: FontOption, systemTpl: String, customTpl: String): String = when (o.source) {
+    FontSource.SYSTEM -> systemTpl.format(o.displayName)
+    FontSource.CUSTOM -> customTpl.format(o.displayName)
     FontSource.BUNDLED -> o.displayName
 }
 

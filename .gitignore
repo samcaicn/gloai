@@ -17,3 +17,5 @@ _upstream/
 build_release.log
 dist/
 artifacts/
+
+gen_icons.py

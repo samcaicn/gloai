@@ -1,3 +1,107 @@
 <resources>
-    <string name="app_name">PDF Edit</string>
+    <string name="app_name">PDF 编辑</string>
+
+    <!-- Toolbar -->
+    <string name="action_copy_text">复制文字</string>
+    <string name="action_save_copy">保存副本</string>
+    <string name="action_open">打开 PDF</string>
+    <string name="action_prev_page">上一页</string>
+    <string name="action_next_page">下一页</string>
+    <string name="action_undo">撤销</string>
+    <string name="action_redo">重做</string>
+    <string name="action_fullscreen">切换全屏</string>
+    <string name="action_exit_fullscreen">退出全屏</string>
+    <string name="action_fit_page">适应页面</string>
+    <string name="fit_width">适应宽度</string>
+    <string name="fit_height">适应高度</string>
+    <string name="action_settings">设置</string>
+    <string name="page_indicator">%1$d / %2$d</string>
+
+    <!-- Inspector panel -->
+    <string name="inspector_title">元素检查器</string>
+    <string name="element_count">%1$d 个元素</string>
+    <string name="toggle_raw">显示原始操作符</string>
+    <string name="dock_switch">切换停靠位置</string>
+    <string name="toggle_transparency">切换透明背景</string>
+    <string name="delete_element">删除元素</string>
+    <string name="edit_element">编辑元素</string>
+    <string name="fold_expand">展开或折叠</string>
+
+    <!-- Empty state -->
+    <string name="empty_title">查看并编辑任意 PDF</string>
+    <string name="empty_desc">打开文档后浏览其元素，在页面或目录中点选，即可移动、缩放、改色、改字或删除。</string>
+    <string name="empty_open">打开 PDF 文件</string>
+    <string name="empty_hint">支持从设备中选择 PDF 文档</string>
+    <string name="chip_features">功能建议</string>
+    <string name="chip_bugs">问题反馈</string>
+    <string name="chip_about">关于我们</string>
+
+    <!-- Element edit sheet -->
+    <string name="edit_position">位置</string>
+    <string name="edit_size">尺寸</string>
+    <string name="edit_points_hint">单位为 PDF 点，原点在左下角</string>
+    <string name="edit_fill_color">填充颜色  #RRGGBB</string>
+    <string name="edit_stroke_color">描边颜色  #RRGGBB</string>
+    <string name="edit_color_space">色彩空间：%1$s，编辑后将保存为 RGB。</string>
+    <string name="edit_text">文字内容</string>
+    <string name="edit_use_fallback">使用替代字体</string>
+    <string name="edit_fallback_hint_auto">自动选择与原始字体最接近的字体，也可在列表中选择或导入自己的字体。</string>
+    <string name="edit_fallback_hint_own">使用元素自带字体重新编码，仅在能精确匹配时才替换。</string>
+    <string name="edit_font_auto">自动（匹配原字体）</string>
+    <string name="edit_font_label">替代字体</string>
+    <string name="edit_font_add">导入自定义字体</string>
+    <string name="font_system">%1$s（系统）</string>
+    <string name="font_custom">%1$s（自定义）</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_apply">应用</string>
+
+    <!-- Theme settings -->
+    <string name="theme_title">外观设置</string>
+    <string name="theme_mode">主题模式</string>
+    <string name="theme_dynamic">动态配色</string>
+    <string name="theme_dynamic_desc">让应用颜色跟随壁纸变化</string>
+    <string name="theme_accent">主题强调色</string>
+    <string name="theme_accent_hint">关闭动态配色后即可选择强调色</string>
+
+    <!-- Element tree labels -->
+    <string name="kind_page">页面</string>
+    <string name="kind_group">编组</string>
+    <string name="kind_text">文字</string>
+    <string name="kind_text_preview">文字 “%1$s”</string>
+    <string name="kind_image">图像</string>
+    <string name="kind_form">表单</string>
+    <string name="kind_path_stroke">路径描边</string>
+    <string name="kind_path_fill_stroke">路径填充+描边</string>
+    <string name="kind_path_fill">路径填充</string>
+    <string name="detail_top_items">%1$d 个顶层对象</string>
+    <string name="detail_items">%1$d 个对象</string>
+
+    <!-- Toast / status -->
+    <string name="toast_copied">已复制文字</string>
+    <string name="toast_font_added">字体已添加</string>
+    <string name="toast_font_import_failed">无法导入该字体</string>
+    <string name="toast_transform_failed">无法变换此元素</string>
+    <string name="toast_open_first">请先打开文档</string>
+    <string name="toast_saved">已保存副本</string>
+    <string name="toast_save_failed">保存失败</string>
+    <string name="toast_font_encode_failed">此字体无法编码该文字</string>
+    <string name="toast_font_missing_chars">此字体缺少字形：%1$s</string>
+    <string name="status_loading">正在加载页面</string>
+    <string name="status_deleting">正在删除</string>
+    <string name="status_applying">正在应用修改</string>
+    <string name="status_working">正在处理</string>
+    <string name="status_saving">正在保存</string>
+    <string name="error_load_failed">加载失败：%1$s</string>
+    <string name="error_open_failed">无法打开所选文件</string>
+    <string name="error_render_failed">页面渲染失败</string>
+
+    <!-- About -->
+    <string name="about_title">关于我们</string>
+    <string name="about_slogan">轻巧专业的 PDF 元素编辑器</string>
+    <string name="about_publisher">出品方</string>
+    <string name="about_publisher_name">拓谱达科技有限公司</string>
+    <string name="about_version">版本</string>
+    <string name="about_desc">可打开 PDF 文档，逐层解析页面元素，并在页面上点选后移动、缩放、改色、改字或精准删除。所有处理均在本机完成，无需联网。</string>
+    <string name="about_source">基于开源项目 pdfinspector-android（MIT）定制</string>
+    <string name="about_close">关闭</string>
 </resources>

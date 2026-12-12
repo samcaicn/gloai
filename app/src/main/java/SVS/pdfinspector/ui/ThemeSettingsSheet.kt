@@ -5,9 +5,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +27,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -32,6 +35,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import compose.icons.TablerIcons
 import compose.icons.tablericons.Check
+import compose.icons.tablericons.InfoCircle
+import SVS.pdfinspector.R
 import SVS.pdfinspector.ui.theme.Accent
 import SVS.pdfinspector.ui.theme.Palettes
 import SVS.pdfinspector.ui.theme.ThemeMode
@@ -39,7 +44,7 @@ import SVS.pdfinspector.ui.theme.ThemeState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ThemeSettingsSheet(theme: ThemeState, onDismiss: () -> Unit) {
+fun ThemeSettingsSheet(theme: ThemeState, onAbout: () -> Unit, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState()
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
@@ -49,10 +54,10 @@ fun ThemeSettingsSheet(theme: ThemeState, onDismiss: () -> Unit) {
                 .padding(bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
-            Text("Appearance", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.theme_title), style = MaterialTheme.typography.titleLarge)
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Theme", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.theme_mode), style = MaterialTheme.typography.labelLarge)
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
                     val modes = ThemeMode.entries
                     modes.forEachIndexed { index, m ->
@@ -73,9 +78,9 @@ fun ThemeSettingsSheet(theme: ThemeState, onDismiss: () -> Unit) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {
-                        Text("Dynamic color", style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.theme_dynamic), style = MaterialTheme.typography.bodyLarge)
                         Text(
-                            "Match colors to your wallpaper",
+                            stringResource(R.string.theme_dynamic_desc),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -87,7 +92,7 @@ fun ThemeSettingsSheet(theme: ThemeState, onDismiss: () -> Unit) {
             val accentEnabled = !(theme.dynamic && dynamicAvailable)
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    "Accent",
+                    stringResource(R.string.theme_accent),
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.alpha(if (accentEnabled) 1f else 0.5f),
                 )
@@ -103,11 +108,38 @@ fun ThemeSettingsSheet(theme: ThemeState, onDismiss: () -> Unit) {
                 }
                 if (!accentEnabled) {
                     Text(
-                        "Turn off dynamic color to pick an accent.",
+                        stringResource(R.string.theme_accent_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+            }
+
+            HorizontalDivider()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onAbout)
+                    .padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    TablerIcons.InfoCircle,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp),
+                )
+                Spacer(Modifier.size(12.dp))
+                Text(
+                    stringResource(R.string.about_title),
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    "›",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

@@ -35,7 +35,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AssistChip
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -66,6 +65,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
@@ -83,14 +83,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import compose.icons.TablerIcons
-import compose.icons.tablericons.Bug
-import compose.icons.tablericons.Bulb
 import compose.icons.tablericons.FileText
 import compose.icons.tablericons.Folder
-import compose.icons.tablericons.Heart
 import compose.icons.tablericons.Settings
 import SVS.pdfinspector.engine.NodeKind
 import SVS.pdfinspector.engine.findNode
+import SVS.pdfinspector.ui.AboutSheet
 import SVS.pdfinspector.ui.Dock
 import SVS.pdfinspector.ui.ElementEditSheet
 import SVS.pdfinspector.ui.FitMode
@@ -137,6 +135,7 @@ fun InspectorScreen(
     val view = LocalView.current
     val state = viewModel.state
     var showSettings by remember { mutableStateOf(false) }
+    var showAbout by remember { mutableStateOf(false) }
 
     LaunchedEffect(initialUri) {
         if (initialUri != null) viewModel.open(context, initialUri)
@@ -250,8 +249,8 @@ fun InspectorScreen(
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 when {
                     state.loading -> CircularProgressIndicator()
-                    state.error != null -> Text("Error: ${state.error}")
-                    else -> EmptyState(onOpen = ::pickPdf)
+                    state.error != null -> Text(stringResource(R.string.error_load_failed, state.error ?: ""))
+                    else -> EmptyState(onOpen = ::pickPdf, onAbout = { showAbout = true })
                 }
             }
             IconButton(
@@ -261,13 +260,25 @@ fun InspectorScreen(
                     .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(8.dp),
             ) {
-                Icon(TablerIcons.Settings, contentDescription = "Settings", modifier = Modifier.size(22.dp))
+                Icon(
+                    TablerIcons.Settings,
+                    contentDescription = stringResource(R.string.action_settings),
+                    modifier = Modifier.size(22.dp),
+                )
             }
         }
     }
 
     if (showSettings) {
-        ThemeSettingsSheet(theme = themeState, onDismiss = { showSettings = false })
+        ThemeSettingsSheet(
+            theme = themeState,
+            onAbout = { showSettings = false; showAbout = true },
+            onDismiss = { showSettings = false },
+        )
+    }
+
+    if (showAbout) {
+        AboutSheet(onDismiss = { showAbout = false })
     }
 
     if (state.editingId != null) {
@@ -347,10 +358,10 @@ private fun Workspace(
     }
     val fontDebugRows: List<Pair<String, String>> = fontDebug?.let { e ->
         buildList {
-            add("Font" to e.original)
-            add("Step" to e.step + if (e.confident) "" else " (soft)")
-            add("Pick" to (e.match ?: "-"))
-            e.detail?.let { add("Width" to it) }
+            add("字体" to e.original)
+            add("步骤" to e.step + if (e.confident) "" else "（模糊）")
+            add("匹配" to (e.match ?: "-"))
+            e.detail?.let { add("宽度" to it) }
         }
     } ?: emptyList()
 
@@ -537,66 +548,80 @@ private fun InlineTextEditor(
 
 private const val FEATURE_URL = "https://github.com/shardulvs/pdfinspector-android/issues/new?labels=enhancement"
 private const val BUG_URL = "https://github.com/shardulvs/pdfinspector-android/issues/new?labels=bug"
-private const val SPONSOR_URL = "https://github.com/sponsors/shardulvs"
 
 @Composable
-private fun EmptyState(onOpen: () -> Unit) {
+private fun EmptyState(onOpen: () -> Unit, onAbout: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier.padding(24.dp),
+        modifier = Modifier
+            .padding(24.dp)
+            .fillMaxWidth(),
     ) {
-        Icon(
-            imageVector = TablerIcons.FileText,
-            contentDescription = null,
-            modifier = Modifier.size(72.dp),
-            tint = MaterialTheme.colorScheme.primary,
-        )
-        Spacer(Modifier.height(16.dp))
-        Text("Inspect any PDF", style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(6.dp))
+        // Foxit-style document hero: brand-colored rounded tile with a page glyph.
+        Surface(
+            modifier = Modifier.size(96.dp),
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.primary,
+            shadowElevation = 8.dp,
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(
+                    imageVector = TablerIcons.FileText,
+                    contentDescription = null,
+                    modifier = Modifier.size(52.dp),
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
+        }
+        Spacer(Modifier.height(22.dp))
         Text(
-            text = "Open a document to explore its elements, select them on the page or in the tree, then move, resize, recolor, edit text or delete them.",
+            stringResource(R.string.empty_title),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.empty_desc),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.widthIn(max = 360.dp),
+            modifier = Modifier.widthIn(max = 380.dp),
         )
-        Spacer(Modifier.height(20.dp))
-        FilledTonalButton(onClick = onOpen) {
-            Icon(TablerIcons.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text("Open a PDF")
+        Spacer(Modifier.height(28.dp))
+        FilledTonalButton(
+            onClick = onOpen,
+            modifier = Modifier
+                .fillMaxWidth()
+                .widthIn(max = 320.dp)
+                .height(52.dp),
+            shape = RoundedCornerShape(14.dp),
+        ) {
+            Icon(TablerIcons.Folder, contentDescription = null, modifier = Modifier.size(22.dp))
+            Spacer(Modifier.size(10.dp))
+            Text(stringResource(R.string.empty_open), style = MaterialTheme.typography.titleSmall)
         }
-        Spacer(Modifier.height(40.dp))
+        Spacer(Modifier.height(8.dp))
         Text(
-            "Help make PdfInspector better",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            stringResource(R.string.empty_hint),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.outline,
         )
-        Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AssistChip(
-                onClick = { uriHandler.openUri(FEATURE_URL) },
-                label = { Text("Feature") },
-                leadingIcon = {
-                    Icon(TablerIcons.Bulb, contentDescription = null, modifier = Modifier.size(18.dp))
-                },
-            )
-            AssistChip(
-                onClick = { uriHandler.openUri(BUG_URL) },
-                label = { Text("Bug") },
-                leadingIcon = {
-                    Icon(TablerIcons.Bug, contentDescription = null, modifier = Modifier.size(18.dp))
-                },
-            )
-            AssistChip(
-                onClick = { uriHandler.openUri(SPONSOR_URL) },
-                label = { Text("Sponsor") },
-                leadingIcon = {
-                    Icon(TablerIcons.Heart, contentDescription = null, modifier = Modifier.size(18.dp))
-                },
-            )
+
+        Spacer(Modifier.height(32.dp))
+        Row(
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.material3.TextButton(onClick = { uriHandler.openUri(FEATURE_URL) }) {
+                Text(stringResource(R.string.chip_features))
+            }
+            androidx.compose.material3.TextButton(onClick = { uriHandler.openUri(BUG_URL) }) {
+                Text(stringResource(R.string.chip_bugs))
+            }
+            androidx.compose.material3.TextButton(onClick = onAbout) {
+                Text(stringResource(R.string.chip_about))
+            }
         }
     }
 }

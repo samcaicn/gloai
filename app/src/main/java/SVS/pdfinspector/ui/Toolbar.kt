@@ -29,6 +29,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import compose.icons.TablerIcons
@@ -43,6 +44,7 @@ import compose.icons.tablericons.Folder
 import compose.icons.tablericons.Maximize
 import compose.icons.tablericons.Minimize
 import compose.icons.tablericons.Settings
+import SVS.pdfinspector.R
 
 @Composable
 fun InspectorToolbar(
@@ -99,7 +101,7 @@ fun InspectorToolbar(
             ) {
                 if (copyText != null) {
                     IconButton(onClick = onCopyText) {
-                        Icon(TablerIcons.Copy, "Copy text", Modifier.size(20.dp))
+                        Icon(TablerIcons.Copy, stringResource(R.string.action_copy_text), Modifier.size(20.dp))
                     }
                 }
 
@@ -110,34 +112,39 @@ fun InspectorToolbar(
                         contentColor = MaterialTheme.colorScheme.primary,
                     ),
                 ) {
-                    Icon(TablerIcons.DeviceFloppy, "Save a copy", Modifier.size(20.dp))
+                    Icon(TablerIcons.DeviceFloppy, stringResource(R.string.action_save_copy), Modifier.size(20.dp))
                 }
                 IconButton(onClick = onOpen) {
-                    Icon(TablerIcons.Folder, "Open a PDF", Modifier.size(20.dp))
+                    Icon(TablerIcons.Folder, stringResource(R.string.action_open), Modifier.size(20.dp))
                 }
 
                 ToolDivider()
                 IconButton(onClick = onPrev, enabled = pageIndex > 0) {
-                    Icon(TablerIcons.ChevronLeft, "Previous page", Modifier.size(20.dp))
+                    Icon(TablerIcons.ChevronLeft, stringResource(R.string.action_prev_page), Modifier.size(20.dp))
                 }
-                Text("${pageIndex + 1} / $pageCount", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    stringResource(R.string.page_indicator, pageIndex + 1, pageCount),
+                    style = MaterialTheme.typography.labelLarge,
+                )
                 IconButton(onClick = onNext, enabled = pageIndex < pageCount - 1) {
-                    Icon(TablerIcons.ChevronRight, "Next page", Modifier.size(20.dp))
+                    Icon(TablerIcons.ChevronRight, stringResource(R.string.action_next_page), Modifier.size(20.dp))
                 }
 
                 ToolDivider()
                 IconButton(onClick = onUndo, enabled = canUndo) {
-                    Icon(TablerIcons.ArrowBackUp, "Undo", Modifier.size(20.dp))
+                    Icon(TablerIcons.ArrowBackUp, stringResource(R.string.action_undo), Modifier.size(20.dp))
                 }
                 IconButton(onClick = onRedo, enabled = canRedo) {
-                    Icon(TablerIcons.ArrowForwardUp, "Redo", Modifier.size(20.dp))
+                    Icon(TablerIcons.ArrowForwardUp, stringResource(R.string.action_redo), Modifier.size(20.dp))
                 }
 
                 ToolDivider()
                 IconButton(onClick = onToggleFullscreen) {
                     Icon(
                         imageVector = if (fullscreen) TablerIcons.Minimize else TablerIcons.Maximize,
-                        contentDescription = "Toggle full screen",
+                        contentDescription = stringResource(
+                            if (fullscreen) R.string.action_exit_fullscreen else R.string.action_fullscreen
+                        ),
                         modifier = Modifier.size(20.dp),
                         tint = if (fullscreen) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -145,7 +152,7 @@ fun InspectorToolbar(
                 }
                 FitMenuButton(onFitWidth = onFitWidth, onFitHeight = onFitHeight)
                 IconButton(onClick = onSettings) {
-                    Icon(TablerIcons.Settings, "Settings", Modifier.size(20.dp))
+                    Icon(TablerIcons.Settings, stringResource(R.string.action_settings), Modifier.size(20.dp))
                 }
             }
         }
@@ -157,15 +164,15 @@ private fun FitMenuButton(onFitWidth: () -> Unit, onFitHeight: () -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(onClick = { expanded = true }) {
-            Icon(TablerIcons.AspectRatio, "Fit page", Modifier.size(20.dp))
+            Icon(TablerIcons.AspectRatio, stringResource(R.string.action_fit_page), Modifier.size(20.dp))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text("Fit to width") },
+                text = { Text(stringResource(R.string.fit_width)) },
                 onClick = { expanded = false; onFitWidth() },
             )
             DropdownMenuItem(
-                text = { Text("Fit to height") },
+                text = { Text(stringResource(R.string.fit_height)) },
                 onClick = { expanded = false; onFitHeight() },
             )
         }
