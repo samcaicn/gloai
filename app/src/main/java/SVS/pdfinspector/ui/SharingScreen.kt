@@ -135,9 +135,10 @@ private fun buildWebView(
         cacheMode = WebSettings.LOAD_DEFAULT
         userAgentString = "$userAgentString PDFEdit/1.0"
     }
+    val self = this
     CookieManager.getInstance().apply {
         setAcceptCookie(true)
-        setAcceptThirdPartyCookies(this@apply, true)
+        setAcceptThirdPartyCookies(self, true)
     }
     webViewClient = object : WebViewClient() {
         override fun onPageFinished(view: WebView?, url: String?) {

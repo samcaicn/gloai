@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -41,34 +42,34 @@ fun ShareUploadDialog(
 ) {
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
-    var phase by remember { mutableStateOf(if (pdfFile == null) Phase.NO_DOC else Phase.UPLOADING) }
+    var phase by remember { mutableStateOf(if (pdfFile == null) SharePhase.NO_DOC else SharePhase.UPLOADING) }
     var progress by remember { mutableIntStateOf(0) }
     var link by remember { mutableStateOf("") }
 
     LaunchedEffect(pdfFile) {
         if (pdfFile == null) return@LaunchedEffect
-        phase = Phase.UPLOADING
+        phase = SharePhase.UPLOADING
         val result = ShareManager.uploadPdf(pdfFile, displayName) { pct ->
             progress = pct
         }
         when (result) {
             is ShareManager.UploadResult.Success -> {
                 link = result.link
-                phase = Phase.SUCCESS
+                phase = SharePhase.SUCCESS
             }
-            ShareManager.UploadResult.Failed -> phase = Phase.FAILED
+            ShareManager.UploadResult.Failed -> phase = SharePhase.FAILED
         }
     }
 
     when (phase) {
-        Phase.NO_DOC -> AlertDialog(
+        SharePhase.NO_DOC -> AlertDialog(
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.share_online)) },
             text = { Text(stringResource(R.string.share_no_doc)) },
             confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.about_close)) } },
         )
 
-        Phase.UPLOADING -> AlertDialog(
+        SharePhase.UPLOADING -> AlertDialog(
             onDismissRequest = { /* keep until done */ },
             title = { Text(stringResource(R.string.share_upload)) },
             text = {
@@ -92,7 +93,7 @@ fun ShareUploadDialog(
             confirmButton = {},
         )
 
-        Phase.SUCCESS -> AlertDialog(
+        SharePhase.SUCCESS -> AlertDialog(
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.share_success_title)) },
             text = {
@@ -119,7 +120,7 @@ fun ShareUploadDialog(
             },
         )
 
-        Phase.FAILED -> AlertDialog(
+        SharePhase.FAILED -> AlertDialog(
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.share_online)) },
             text = { Text(stringResource(R.string.share_failed)) },
@@ -133,4 +134,4 @@ fun ShareUploadDialog(
     }
 }
 
-private enum class Phase { NO_DOC, UPLOADING, SUCCESS, FAILED }
+private enum class SharePhase { NO_DOC, UPLOADING, SUCCESS, FAILED }
