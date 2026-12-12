@@ -46,21 +46,25 @@ JAVA_HOME=/path/to/jdk-17 ./gradlew assembleDebug
 
 产物：`app/build/outputs/apk/debug/app-debug.apk`
 
-## GitHub CI
+## GitHub CI 与自动热更新
 
-`.github/workflows/android.yml` 配置如下：
+`.github/workflows/android.yml`：push 到 `pdfedit-apk` 分支（或手动触发）后，CI 用固定 keystore 签名构建 arm64 release APK，`versionCode = 100 + run_number`，然后：
 
-- push / PR 到 `master` 或 `main`：自动构建 debug APK，并上传为 Actions artifact（`pdfedit-debug-apk`）。
-- 推送 `v*` 标签（如 `v1.0.0`）：构建 APK 并自动发布到 GitHub Releases。
+1. 上传 Actions artifact（`pdfedit-apk-<versionCode>`）。
+2. 发布/更新公开 GitHub Release，tag 为 `pdfedit-v<versionCode>`，附带 `pdfedit-arm64.apk`。
 
-工作流使用 JDK 17 + Android SDK + Gradle wrapper，无需本地安装 Android 环境。
+**App 内自动更新**：在「关于我们 → 检查更新」中匿名查询上述 Release feed（无需登录），发现更高 `versionCode` 即提示下载并拉起系统安装器。因所有构建使用同一签名，覆盖安装不会丢失数据。
+
+工作流使用 JDK 17 + Android SDK + Gradle wrapper，无需本地安装 Android 环境；需要 4 个仓库 secrets（复用同仓其它 APK 通道的签名 key）：
+`SIGNING_KEY` / `SIGNING_KEY_ALIAS` / `SIGNING_KEY_PASSWORD` / `SIGNING_STORE_PASSWORD`。
 
 ## 目录结构
 
 ```
 app/src/main/java/SVS/pdfinspector/
 ├── engine/            # 内容流解析、几何、删除/编辑
-├── ui/                # 画布、元素树、工具栏、主题
+├── ui/                # 画布、元素树、工具栏、主题、关于/更新弹窗
+├── update/            # 自动更新：Release 查询、下载、覆盖安装
 ├── PdfDocumentViewModel.kt
 └── MainActivity.kt
 ```
