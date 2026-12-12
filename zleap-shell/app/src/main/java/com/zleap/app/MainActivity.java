@@ -20,6 +20,7 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.CookieManager;
@@ -94,7 +95,7 @@ public class MainActivity extends Activity {
         webView.loadUrl(TARGET_URL);
 
         // ── 热更新：首屏渲染后静默检查新版（不阻塞）──────────────────
-        ZleapUpdater.startCheck(this, currentVersionCode());
+        ZleapUpdater.INSTANCE.startCheck(this, currentVersionCode());
     }
 
     /** 当前安装包的 versionCode（热更新比对用）。 */
