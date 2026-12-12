@@ -52,8 +52,6 @@ jobs:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          cache-provider: basic
 
       - name: Decode and validate signing keystore
         id: keystore
@@ -81,6 +79,7 @@ jobs:
       - name: Build release APK
         shell: bash
         run: |
+          chmod +x ./gradlew
           VERSION_CODE=$(( 100 + ${{ github.run_number }} ))
           echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
           echo "pdfedit versionCode=$VERSION_CODE (run_number=${{ github.run_number }})"
