@@ -6,12 +6,11 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Release signing comes from a gitignored keystore.properties; absent on F-Droid.
-val keystorePropertiesFile = rootProject.file("keystore.properties")
-val hasReleaseSigning = keystorePropertiesFile.exists()
-val keystoreProperties = Properties().apply {
-    if (hasReleaseSigning) keystorePropertiesFile.inputStream().use { load(it) }
-}
+// Hot-update channel: a fixed signing key lets `adb install -r` overwrite the
+// installed build without losing data. CI injects SIGNING_* env vars from repo
+// secrets; local builds can drop a gitignored keystore.properties instead.
+val envStore = System.getenv("SIGNING_STORE_FILE")
+val propsFile = rootProject.file("keystore.properties")
 
 android {
     namespace = "SVS.pdfinspector"
@@ -21,8 +20,13 @@ android {
         applicationId = "SVS.pdfinspector"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "0.3.2"
+        // CI passes -PciRun=<100 + run_number> so versionCode rises every build;
+        // artifact name uses the same value. Keep 1 for unsigned local builds.
+        versionCode = (project.findProperty("ciRun") as? String)?.toIntOrNull() ?: 1
+        versionName = "1.0"
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     dependenciesInfo {
@@ -31,24 +35,36 @@ android {
     }
 
     signingConfigs {
-        if (hasReleaseSigning) {
-            create("release") {
-                storeFile = file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+        if (!envStore.isNullOrBlank() || propsFile.exists()) {
+            create("releaseKey") {
+                if (!envStore.isNullOrBlank()) {
+                    storeFile = file(envStore)
+                    storePassword = System.getenv("SIGNING_STORE_PASSWORD")
+                    keyAlias = System.getenv("SIGNING_KEY_ALIAS")
+                    keyPassword = System.getenv("SIGNING_KEY_PASSWORD")
+                } else {
+                    val p = Properties()
+                    propsFile.inputStream().use { p.load(it) }
+                    storeFile = rootProject.file(p.getProperty("storeFile"))
+                    storePassword = p.getProperty("storePassword")
+                    keyAlias = p.getProperty("keyAlias")
+                    keyPassword = p.getProperty("keyPassword")
+                }
             }
         }
     }
 
     buildTypes {
         release {
-            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+            signingConfigs.findByName("releaseKey")?.let { signingConfig = it }
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+        }
+        getByName("debug") {
+            signingConfigs.findByName("releaseKey")?.let { signingConfig = it }
         }
     }
 
@@ -64,6 +80,11 @@ android {
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+        }
     }
 }
 

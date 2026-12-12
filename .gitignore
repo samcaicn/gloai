@@ -11,3 +11,8 @@ build/
 *.apk
 *.keystore
 /keystore.properties
+.workbuddy/
+_ref_aizhibo/
+_upstream/
+build_release.log
+dist/

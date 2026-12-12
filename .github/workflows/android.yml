@@ -1,51 +1,120 @@
-name: Android CI
+name: PDFEdit APK
 
+# Hot-update channel, mirroring the speech-apk workflow that the project's
+# iron rules point to: fixed keystore signature + CI run_number injected into
+# versionCode, arm64-only release build, artifact name carries the final
+# versionCode. Signing uses the SIGNING_* secrets already configured on the
+# repo (same key as the sibling APK channels), so `adb install -r` overwrites
+# the installed build in place.
 on:
   push:
-    branches: [master, main]
-    tags: ['v*']
-  pull_request:
-    branches: [master, main]
+    branches: [pdfedit-apk]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: pdfedit-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build:
+  apk:
+    name: Build signed arm64 APK
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - name: Require signing secrets
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        run: |
+          if [ -z "${SIGNING_KEY:-}" ] || [ -z "${SIGNING_KEY_ALIAS:-}" ] || \
+             [ -z "${SIGNING_KEY_PASSWORD:-}" ] || [ -z "${SIGNING_STORE_PASSWORD:-}" ]; then
+            echo "::error::构建需要 4 个仓库 secrets：SIGNING_KEY / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD / SIGNING_STORE_PASSWORD"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-provider: basic
 
-      - name: Make Gradle wrapper executable
-        run: chmod +x ./gradlew
+      - name: Decode and validate signing keystore
+        id: keystore
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/keystore.p12"
+          printf '%s' "$SIGNING_KEY" | base64 -d > "$KS"
+          [ -s "$KS" ] || { echo "::error::SIGNING_KEY 解码后为空或损坏"; exit 1; }
+          keytool -list -keystore "$KS" -storetype PKCS12 \
+            -storepass "$SIGNING_STORE_PASSWORD" -alias "$SIGNING_KEY_ALIAS" > /dev/null 2>&1 \
+            || { echo "::error::keystore 校验失败（口令/别名/格式）"; exit 1; }
+          {
+            echo "SIGNING_STORE_FILE=$KS"
+            echo "SIGNING_KEY_ALIAS=$SIGNING_KEY_ALIAS"
+            echo "SIGNING_KEY_PASSWORD=$SIGNING_KEY_PASSWORD"
+            echo "SIGNING_STORE_PASSWORD=$SIGNING_STORE_PASSWORD"
+          } >> "$GITHUB_ENV"
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build release APK
+        shell: bash
+        run: |
+          VERSION_CODE=$(( 100 + ${{ github.run_number }} ))
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          echo "pdfedit versionCode=$VERSION_CODE (run_number=${{ github.run_number }})"
+          ./gradlew :app:assembleRelease -PciRun=$VERSION_CODE --stacktrace > build_release.log 2>&1 \
+            || { grep -E '^e: ' build_release.log | head -80 || true; tail -60 build_release.log; exit 1; }
 
-      - name: Upload debug APK
+      - name: Collect and verify APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          APK=$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -type f | head -1)
+          if [ -z "$APK" ]; then echo "::error::没有找到 release APK"; exit 1; fi
+          cp "$APK" dist/pdfedit-arm64.apk
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
+          [ -n "$APKSIGNER" ] || { echo "::error::找不到 apksigner"; exit 1; }
+          "$APKSIGNER" verify --verbose --print-certs dist/pdfedit-arm64.apk | tee apk_verify.log
+          "$APKSIGNER" verify dist/pdfedit-arm64.apk > /dev/null 2>&1 \
+            || { echo "::error::APK 签名校验失败"; exit 1; }
+          ls -lh dist/
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pdfedit-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: pdfedit-apk-${{ env.VERSION_CODE }}
+          path: dist/
           if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
 
-      - name: Publish release APK on tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
         with:
-          files: app/build/outputs/apk/debug/*.apk
-          generate_release_notes: true
+          name: pdfedit-build-logs
+          path: build_release.log
+          if-no-files-found: ignore
