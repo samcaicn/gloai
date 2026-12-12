@@ -2,6 +2,7 @@ package SVS.pdfinspector.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +18,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -47,13 +49,23 @@ fun AboutSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Spacer(Modifier.height(4.dp))
-            Image(
-                painter = painterResource(R.mipmap.ic_launcher),
-                contentDescription = null,
+            // Use the plain foreground PNG, NOT R.mipmap.ic_launcher: the latter
+            // resolves to an AdaptiveIconDrawable on API 26+ which painterResource
+            // cannot decode and crashes the About sheet on open.
+            Surface(
                 modifier = Modifier
                     .size(72.dp)
                     .clip(RoundedCornerShape(16.dp)),
-            )
+                color = MaterialTheme.colorScheme.primary,
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Image(
+                        painter = painterResource(R.mipmap.ic_launcher_foreground),
+                        contentDescription = null,
+                        modifier = Modifier.size(56.dp),
+                    )
+                }
+            }
             Text(
                 stringResource(R.string.app_name),
                 style = MaterialTheme.typography.titleLarge,

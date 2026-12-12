@@ -94,7 +94,20 @@ fun UpdateDialog(
 
         Phase.FOUND -> {
             val rel = release
-            if (rel == null) { onDismiss(); return }
+            // Never call onDismiss() during composition (Phase.CHECKING handles the
+            // empty case); if state is inconsistent, fall back to a retry prompt.
+            if (rel == null) {
+                AlertDialog(
+                    onDismissRequest = onDismiss,
+                    title = { Text(stringResource(R.string.update_check)) },
+                    text = { Text(stringResource(R.string.update_check_failed)) },
+                    confirmButton = {
+                        TextButton(onClick = { scope.launch { runCheck() } }) {
+                            Text(stringResource(R.string.action_apply))
+                        }
+                    },
+                )
+            } else {
             AlertDialog(
                 onDismissRequest = onDismiss,
                 icon = { Icon(TablerIcons.Download, contentDescription = null) },
@@ -145,6 +158,7 @@ fun UpdateDialog(
                     }
                 },
             )
+            } // end else (rel != null)
         }
 
         Phase.DOWNLOADING -> AlertDialog(
