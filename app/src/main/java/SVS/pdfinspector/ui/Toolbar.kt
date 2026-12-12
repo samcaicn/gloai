@@ -66,6 +66,7 @@ fun InspectorToolbar(
     onRedo: () -> Unit,
     onOpen: () -> Unit,
     onSave: () -> Unit,
+    onShare: () -> Unit,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -113,6 +114,9 @@ fun InspectorToolbar(
                     ),
                 ) {
                     Icon(TablerIcons.DeviceFloppy, stringResource(R.string.action_save_copy), Modifier.size(20.dp))
+                }
+                IconButton(onClick = onShare) {
+                    Icon(TablerIcons.ArrowForwardUp, stringResource(R.string.share_upload), Modifier.size(20.dp))
                 }
                 IconButton(onClick = onOpen) {
                     Icon(TablerIcons.Folder, stringResource(R.string.action_open), Modifier.size(20.dp))

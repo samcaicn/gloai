@@ -122,4 +122,23 @@
     <string name="update_later">稍后</string>
     <string name="update_install_page">安装 APK</string>
     <string name="update_notification_channel">应用更新</string>
+
+    <!-- Online sharing -->
+    <string name="share_online">在线分享</string>
+    <string name="share_online_desc">打开 ppt.tuptup.top 上传与分享 PDF / PPT</string>
+    <string name="share_upload">分享此文档</string>
+    <string name="share_uploading">正在上传文档 %1$d%%</string>
+    <string name="share_publishing">正在生成分享链接…</string>
+    <string name="share_success_title">分享链接已生成</string>
+    <string name="share_success_body">链接有效期由分享站决定，复制后即可发给对方在线查看。</string>
+    <string name="share_copy_link">复制链接</string>
+    <string name="share_open_link">打开链接</string>
+    <string name="share_failed">分享失败，请检查网络后重试</string>
+    <string name="share_no_doc">请先打开一个 PDF 文档</string>
+    <string name="share_link_copied">链接已复制</string>
+    <string name="share_need_login">登录后可上传更大文件</string>
+    <string name="share_webview_title">在线文档分享</string>
+    <string name="share_webview_error">页面加载失败</string>
+    <string name="share_retry">重试</string>
+    <string name="action_back">返回</string>
 </resources>

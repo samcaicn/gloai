@@ -374,6 +374,21 @@ class PdfDocumentViewModel : ViewModel() {
         }
     }
 
+    /** Export the current (possibly edited) PDF to a cache file for online sharing. */
+    fun exportForShare(context: Context): java.io.File? {
+        val doc = document ?: return null
+        return try {
+            val dir = java.io.File(context.cacheDir, "share")
+            if (!dir.exists()) dir.mkdirs()
+            val out = java.io.File(dir, "share-${System.currentTimeMillis()}.pdf")
+            java.io.FileOutputStream(out).use { doc.save(it) }
+            out
+        } catch (t: Throwable) {
+            Log.e(TAG, "export for share failed", t)
+            null
+        }
+    }
+
     fun closeDocument() {
         closeRenderer()
         document?.close()

@@ -97,8 +97,11 @@ import SVS.pdfinspector.ui.InspectorPane
 import SVS.pdfinspector.ui.InspectorToolbar
 import SVS.pdfinspector.ui.LeafRect
 import SVS.pdfinspector.ui.PdfCanvas
+import SVS.pdfinspector.ui.ShareUploadDialog
+import SVS.pdfinspector.ui.SharingScreen
 import SVS.pdfinspector.ui.ThemeSettingsSheet
 import SVS.pdfinspector.ui.UpdateDialog
+import SVS.pdfinspector.share.ShareManager
 import SVS.pdfinspector.ui.theme.InspectorTheme
 import SVS.pdfinspector.ui.theme.ThemeState
 import SVS.pdfinspector.ui.theme.rememberThemeState
@@ -138,6 +141,10 @@ fun InspectorScreen(
     var showSettings by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
     var showUpdate by remember { mutableStateOf(false) }
+    var showSharing by remember { mutableStateOf(false) }
+    var shareUrl by remember { mutableStateOf(ShareManager.HOME_URL) }
+    var shareFile by remember { mutableStateOf<java.io.File?>(null) }
+    var showShareUpload by remember { mutableStateOf(false) }
 
     LaunchedEffect(initialUri) {
         if (initialUri != null) viewModel.open(context, initialUri)
@@ -151,6 +158,16 @@ fun InspectorScreen(
     ) { uri -> uri?.let { viewModel.saveCopy(context, it) } }
 
     fun pickPdf() = openLauncher.launch(arrayOf("application/pdf"))
+
+    fun openSharing(url: String = ShareManager.HOME_URL) {
+        shareUrl = url
+        showSharing = true
+    }
+
+    fun shareCurrent() {
+        shareFile = viewModel.exportForShare(context)
+        showShareUpload = true
+    }
 
     val configuration = LocalConfiguration.current
     val landscape = configuration.screenWidthDp > configuration.screenHeightDp
@@ -195,7 +212,9 @@ fun InspectorScreen(
         ?.takeIf { it.kind == NodeKind.TEXT }
         ?.text
 
-    if (state.hasDocument) {
+    if (showSharing) {
+        SharingScreen(startUrl = shareUrl, onBack = { showSharing = false })
+    } else if (state.hasDocument) {
         Box(Modifier.fillMaxSize()) {
             Scaffold(
                 topBar = {
@@ -218,6 +237,7 @@ fun InspectorScreen(
                         onRedo = { viewModel.redo() },
                         onOpen = { pickPdf() },
                         onSave = { saveLauncher.launch("inspected.pdf") },
+                        onShare = { shareCurrent() },
                         onSettings = { showSettings = true },
                     )
                 },
@@ -252,7 +272,11 @@ fun InspectorScreen(
                 when {
                     state.loading -> CircularProgressIndicator()
                     state.error != null -> Text(stringResource(R.string.error_load_failed, state.error ?: ""))
-                    else -> EmptyState(onOpen = ::pickPdf, onAbout = { showAbout = true })
+                    else -> EmptyState(
+                        onOpen = ::pickPdf,
+                        onAbout = { showAbout = true },
+                        onShare = { openSharing() },
+                    )
                 }
             }
             IconButton(
@@ -288,6 +312,15 @@ fun InspectorScreen(
 
     if (showUpdate) {
         UpdateDialog(context = context, onDismiss = { showUpdate = false })
+    }
+
+    if (showShareUpload) {
+        ShareUploadDialog(
+            context = context,
+            pdfFile = shareFile,
+            displayName = state.fileName.ifBlank { "document.pdf" },
+            onDismiss = { showShareUpload = false; shareFile = null },
+        )
     }
 
     if (state.editingId != null) {
@@ -559,7 +592,7 @@ private const val FEATURE_URL = "https://tuptup.top"
 private const val BUG_URL = "https://tuptup.top"
 
 @Composable
-private fun EmptyState(onOpen: () -> Unit, onAbout: () -> Unit) {
+private fun EmptyState(onOpen: () -> Unit, onAbout: () -> Unit, onShare: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -617,7 +650,12 @@ private fun EmptyState(onOpen: () -> Unit, onAbout: () -> Unit) {
             color = MaterialTheme.colorScheme.outline,
         )
 
-        Spacer(Modifier.height(32.dp))
+        Spacer(Modifier.height(16.dp))
+        androidx.compose.material3.TextButton(onClick = onShare) {
+            Text(stringResource(R.string.share_online))
+        }
+
+        Spacer(Modifier.height(16.dp))
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
