@@ -555,8 +555,8 @@ private fun InlineTextEditor(
     LaunchedEffect(runId) { focusRequester.requestFocus() }
 }
 
-private const val FEATURE_URL = "https://github.com/shardulvs/pdfinspector-android/issues/new?labels=enhancement"
-private const val BUG_URL = "https://github.com/shardulvs/pdfinspector-android/issues/new?labels=bug"
+private const val FEATURE_URL = "https://tuptup.top"
+private const val BUG_URL = "https://tuptup.top"
 
 @Composable
 private fun EmptyState(onOpen: () -> Unit, onAbout: () -> Unit) {
