@@ -103,12 +103,13 @@ jobs:
           [ -s "$APK" ] || { echo "::error::APK 未生成"; exit 1; }
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK" | head -5
           cp "$APK" "../zleap-shell-$VER.apk"
+          echo "VER=$VER" >> "$GITHUB_ENV"
           echo "=== built ==="
           ls -lh "../zleap-shell-$VER.apk"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: zleap-shell-${{ github.run_number }}
-          path: zleap-shell-${{ github.run_number }}.apk
+          name: zleap-shell-${{ env.VER }}
+          path: zleap-shell-*.apk
           retention-days: 30
