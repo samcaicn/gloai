@@ -1,0 +1,14 @@
+# macOS / 系统
+.DS_Store
+
+# 构建产物
+app/build/
+app/.gradle/
+.local.properties
+
+# 签名材料（本机可选）
+app/keystore.jks
+keystore.jks
+
+# Node（wrangler）
+update-worker/node_modules/

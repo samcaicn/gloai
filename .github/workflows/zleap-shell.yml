@@ -1,0 +1,114 @@
+name: Build Zleap Shell APK
+
+# Zleap 全屏 WebView 壳 APK —— 复用本仓库已配置的 SIGNING_* secrets
+# （与 speech-apk/mika 同一把 keystore，install -r 覆盖安装）。
+# 源码在 samcaicn/zleap-apk；本 workflow 只负责 CI 构建 + versionCode 注入。
+# 版本口径：versionCode = 100 + run_number，artifact 名 zleap-shell-*，
+# 热更新 Worker 从 artifact 名尾号取 version 比对。
+on:
+  push:
+    branches: [ zleap-shell ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zleap-shell-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Build signed arm64 APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Require signing secrets
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        run: |
+          if [ -z "${SIGNING_KEY:-}" ] || [ -z "${SIGNING_KEY_ALIAS:-}" ] || \
+             [ -z "${SIGNING_KEY_PASSWORD:-}" ] || [ -z "${SIGNING_STORE_PASSWORD:-}" ]; then
+            echo "::error::构建需要 4 个仓库 secrets：SIGNING_KEY / SIGNING_KEY_ALIAS / SIGNING_KEY_PASSWORD / SIGNING_STORE_PASSWORD"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+
+      - name: Decode and validate signing keystore
+        id: keystore
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KS="$RUNNER_TEMP/keystore.p12"
+          printf '%s' "$SIGNING_KEY" | base64 -d > "$KS"
+          [ -s "$KS" ] || { echo "::error::SIGNING_KEY 解码后为空或损坏"; exit 1; }
+          keytool -list -keystore "$KS" -storetype PKCS12 \
+            -storepass "$SIGNING_STORE_PASSWORD" -alias "$SIGNING_KEY_ALIAS" > /dev/null 2>&1 \
+            || { echo "::error::keystore 校验失败（口令/别名/格式）"; exit 1; }
+          {
+            echo "KS=$KS"
+            echo "ALIAS=$SIGNING_KEY_ALIAS"
+          } >> "$GITHUB_ENV"
+          echo "keystore ok ($SIGNING_KEY_ALIAS)"
+
+      - name: Build release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd zleap-shell
+          # sign.* 注入 gradle.properties（secrets 只经这里进构建）
+          printf '%s\n' \
+            "sign.storeFile=$KS" \
+            "sign.storePassword=${{ secrets.SIGNING_STORE_PASSWORD }}" \
+            "sign.keyAlias=${{ env.ALIAS }}" \
+            "sign.keyPassword=${{ secrets.SIGNING_KEY_PASSWORD }}" >> gradle.properties
+          # versionCode = 100 + run_number（热更新版本口径，与 speech-apk 一致）
+          ./gradlew :app:assembleRelease \
+            -PversionCode="$((${{ github.run_number }} + 100))" \
+            -PversionName="1.0.${{ github.run_number }}" \
+            --no-daemon
+
+      - name: Verify & name artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="$((${{ github.run_number }} + 100))"
+          APK="zleap-shell/app/build/outputs/apk/release/app-release.apk"
+          [ -s "$APK" ] || { echo "::error::APK 未生成"; exit 1; }
+          apksigner verify --print-certs "$APK" | head -5
+          cp "$APK" "../zleap-shell-$VER.apk"
+          echo "=== built ==="
+          ls -lh "../zleap-shell-$VER.apk"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zleap-shell-${{ github.run_number }}
+          path: zleap-shell-${{ github.run_number }}.apk
+          retention-days: 30
