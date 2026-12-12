@@ -19,3 +19,5 @@ dist/
 artifacts/
 
 gen_icons.py
+
+/release/
