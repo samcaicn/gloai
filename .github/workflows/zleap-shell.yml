@@ -83,7 +83,7 @@ jobs:
           set -euo pipefail
           cd zleap-shell
           # sign.* 注入 gradle.properties（secrets 只经这里进构建）
-          printf '%s\n' \
+          printf '\n%s\n' \
             "sign.storeFile=$KS" \
             "sign.storePassword=${{ secrets.SIGNING_STORE_PASSWORD }}" \
             "sign.keyAlias=${{ env.ALIAS }}" \
