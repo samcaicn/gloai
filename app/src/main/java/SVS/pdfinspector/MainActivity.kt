@@ -98,6 +98,7 @@ import SVS.pdfinspector.ui.InspectorToolbar
 import SVS.pdfinspector.ui.LeafRect
 import SVS.pdfinspector.ui.PdfCanvas
 import SVS.pdfinspector.ui.ThemeSettingsSheet
+import SVS.pdfinspector.ui.UpdateDialog
 import SVS.pdfinspector.ui.theme.InspectorTheme
 import SVS.pdfinspector.ui.theme.ThemeState
 import SVS.pdfinspector.ui.theme.rememberThemeState
@@ -136,6 +137,7 @@ fun InspectorScreen(
     val state = viewModel.state
     var showSettings by remember { mutableStateOf(false) }
     var showAbout by remember { mutableStateOf(false) }
+    var showUpdate by remember { mutableStateOf(false) }
 
     LaunchedEffect(initialUri) {
         if (initialUri != null) viewModel.open(context, initialUri)
@@ -278,7 +280,14 @@ fun InspectorScreen(
     }
 
     if (showAbout) {
-        AboutSheet(onDismiss = { showAbout = false })
+        AboutSheet(
+            onDismiss = { showAbout = false },
+            onCheckUpdate = { showAbout = false; showUpdate = true },
+        )
+    }
+
+    if (showUpdate) {
+        UpdateDialog(context = context, onDismiss = { showUpdate = false })
     }
 
     if (state.editingId != null) {

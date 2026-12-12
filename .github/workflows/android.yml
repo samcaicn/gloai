@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: pdfedit-apk-${{ github.ref }}
@@ -109,6 +109,27 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
+
+      # Public release feed consumed by the app's anonymous updater.
+      # The tag encodes versionCode so the checker can rank releases without a token.
+      - name: Publish update release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION_CODE: ${{ env.VERSION_CODE }}
+        run: |
+          set -euo pipefail
+          TAG="pdfedit-v${VERSION_CODE}"
+          TITLE="PDF 编辑 v${VERSION_CODE}"
+          NOTES="自动构建（run #${{ github.run_number }}）。versionCode=${VERSION_CODE}，arm64 release，固定签名可覆盖安装。"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            gh release upload "$TAG" dist/pdfedit-arm64.apk --clobber
+          else
+            gh release create "$TAG" dist/pdfedit-arm64.apk \
+              --title "$TITLE" --notes "$NOTES" --target "${{ github.sha }}"
+          fi
+          echo "Published $TAG with dist/pdfedit-arm64.apk"
 
       - name: Upload build log on failure
         if: failure()

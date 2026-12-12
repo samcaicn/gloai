@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -31,7 +32,10 @@ import SVS.pdfinspector.R
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutSheet(onDismiss: () -> Unit) {
+fun AboutSheet(
+    onDismiss: () -> Unit,
+    onCheckUpdate: () -> Unit,
+) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
@@ -68,6 +72,13 @@ fun AboutSheet(onDismiss: () -> Unit) {
                 "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             )
             HorizontalDivider()
+            Spacer(Modifier.height(2.dp))
+            FilledTonalButton(
+                onClick = onCheckUpdate,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.update_check))
+            }
             Spacer(Modifier.height(2.dp))
             Text(
                 stringResource(R.string.about_desc),
