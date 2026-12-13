@@ -22,6 +22,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import SVS.pdfinspector.BuildConfig
 import SVS.pdfinspector.R
+import SVS.pdfinspector.update.UpdateManager
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,6 +42,8 @@ fun AboutSheet(
     onCheckUpdate: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val context = LocalContext.current
+    val pendingCode = remember { UpdateManager.pendingInstall(context)?.versionCode ?: 0 }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier = Modifier
@@ -83,6 +88,14 @@ fun AboutSheet(
                 stringResource(R.string.about_version),
                 "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             )
+            if (pendingCode > 0) {
+                Text(
+                    stringResource(R.string.update_pending_hint, pendingCode),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    textAlign = TextAlign.Center,
+                )
+            }
             HorizontalDivider()
             Spacer(Modifier.height(2.dp))
             FilledTonalButton(
@@ -96,12 +109,6 @@ fun AboutSheet(
                 stringResource(R.string.about_desc),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                stringResource(R.string.about_source),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.outline,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(8.dp))

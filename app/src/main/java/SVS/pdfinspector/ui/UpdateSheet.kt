@@ -46,6 +46,11 @@ fun UpdateDialog(
     var progress by remember { mutableIntStateOf(0) }
 
     suspend fun runCheck() {
+        // 已有下载好的待安装包：直接提示下次启动安装，无需重新下载。
+        if (UpdateManager.pendingInstall(context) != null) {
+            phase = Phase.SCHEDULED
+            return
+        }
         phase = Phase.CHECKING
         when (val result = UpdateManager.check()) {
             is UpdateManager.CheckResult.Available -> {
@@ -59,23 +64,16 @@ fun UpdateDialog(
 
     androidx.compose.runtime.LaunchedEffect(Unit) { runCheck() }
 
-    // 下载并拉起安装器；Android 8+ 缺「安装未知应用」权限时先引导去设置页。
+    // 下载后不立即安装：标记待安装，下次 App 启动时自动拉起安装器替换。
+    // 因此这里不再要求「安装未知应用」权限——权限检查放到下次启动真正安装时。
     fun requestDownload(rel: UpdateManager.Release) {
-        if (!UpdateManager.canInstall(context)) {
-            UpdateManager.openInstallPermSettings(context)
-            return
-        }
         phase = Phase.DOWNLOADING
         progress = 0
         scope.launch {
             val file = UpdateManager.download(context, rel) { progress = it }
             if (file != null) {
-                try {
-                    context.startActivity(UpdateManager.installIntent(context, file))
-                    onDismiss()
-                } catch (e: Exception) {
-                    phase = Phase.FAILED_DOWNLOAD
-                }
+                UpdateManager.markPending(context, rel.versionCode, file)
+                phase = Phase.SCHEDULED
             } else {
                 phase = Phase.FAILED_DOWNLOAD
             }
@@ -184,6 +182,18 @@ fun UpdateDialog(
             confirmButton = {},
         )
 
+        Phase.SCHEDULED -> AlertDialog(
+            onDismissRequest = onDismiss,
+            title = { Text(stringResource(R.string.update_found_title)) },
+            text = { Text(stringResource(R.string.update_downloaded_pending)) },
+            dismissButton = {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) }
+            },
+            confirmButton = {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.about_close)) }
+            },
+        )
+
         Phase.FAILED_DOWNLOAD -> AlertDialog(
             onDismissRequest = onDismiss,
             title = { Text(stringResource(R.string.update_check)) },
@@ -203,5 +213,5 @@ fun UpdateDialog(
 }
 
 private enum class Phase {
-    CHECKING, UPTODATE, FAILED_CHECK, FOUND, DOWNLOADING, FAILED_DOWNLOAD
+    CHECKING, UPTODATE, FAILED_CHECK, FOUND, DOWNLOADING, SCHEDULED, FAILED_DOWNLOAD
 }

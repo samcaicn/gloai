@@ -2,6 +2,7 @@ package SVS.pdfinspector.update
 
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.Dispatchers
@@ -35,6 +36,16 @@ object UpdateManager {
     private const val CONNECT_TIMEOUT = 12_000
     private const val READ_TIMEOUT = 60_000
     private const val MIN_APK_BYTES = 1_000_000L
+
+    // 待安装标记：下载成功后记录到本地，下次启动时由 App 自动拉起安装器替换。
+    private const val PREFS_NAME = "pdfedit_update"
+    private const val KEY_PENDING_CODE = "pending_version_code"
+    private const val KEY_PENDING_PATH = "pending_apk_path"
+    private const val CHECK_INTERVAL_MS = 6 * 3600_000L
+    private const val KEY_LAST_CHECK = "last_auto_check"
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     /**
      * api.github.com releases feed 的中转前缀（按优先级）。空串=官方直连。
@@ -249,6 +260,77 @@ object UpdateManager {
         } catch (t: Throwable) {
             false
         }
+    }
+
+    // ---------------------------------------------------------------------
+    // 自动热更新调度：启动时后台静默检查+下载，下载好记 pending；
+    // 下次启动时 consumePending() 交出 APK，由 App 拉起安装器替换。
+    // ---------------------------------------------------------------------
+
+    data class Pending(val versionCode: Int, val apk: File)
+
+    /**
+     * 应用启动时调用：后台限频检查更新，发现新版本就静默下载并标记待安装。
+     * 全程无 UI、无通知；任何失败都吞掉，绝不影响主功能。
+     * 6 小时内只真正检查一次，避免每次冷启动都打网络。
+     */
+    suspend fun autoUpdateIfDue(context: Context) = withContext(Dispatchers.IO) {
+        try {
+            val p = prefs(context)
+            val now = System.currentTimeMillis()
+            val last = p.getLong(KEY_LAST_CHECK, 0L)
+            if (last > 0 && now - last < CHECK_INTERVAL_MS) return@withContext
+            p.edit().putLong(KEY_LAST_CHECK, now).apply()
+
+            // 已有更高版本的待安装包就不再重复下载。
+            val existing = pendingInstall(context)
+            if (existing != null) return@withContext
+
+            when (val result = check()) {
+                is CheckResult.Available -> {
+                    val apk = download(context, result.release) { /* 后台静默，不报进度 */ }
+                    if (apk != null) markPending(context, result.release.versionCode, apk)
+                }
+                else -> Unit
+            }
+        } catch (t: Throwable) {
+            // 热更新绝不影响主功能
+        }
+    }
+
+    /** 记录待安装包，供下次启动替换。 */
+    fun markPending(context: Context, versionCode: Int, apk: File) {
+        prefs(context).edit()
+            .putInt(KEY_PENDING_CODE, versionCode)
+            .putString(KEY_PENDING_PATH, apk.absolutePath)
+            .apply()
+    }
+
+    /**
+     * 取出待安装包。仅当标记的版本仍高于当前安装版本、且文件仍是合法 APK 时返回；
+     * 否则判定已失效（已经装上 / 文件被清），清除标记并返回 null。
+     */
+    fun pendingInstall(context: Context): Pending? {
+        val p = prefs(context)
+        val code = p.getInt(KEY_PENDING_CODE, 0)
+        val path = p.getString(KEY_PENDING_PATH, null)
+        if (code <= BuildConfig.VERSION_CODE || path.isNullOrBlank()) {
+            clearPending(context)
+            return null
+        }
+        val apk = File(path)
+        if (!isPlausibleApk(apk)) {
+            clearPending(context)
+            return null
+        }
+        return Pending(code, apk)
+    }
+
+    fun clearPending(context: Context) {
+        prefs(context).edit()
+            .remove(KEY_PENDING_CODE)
+            .remove(KEY_PENDING_PATH)
+            .apply()
     }
 
     /** Android 8+ 安装未知来源 APK 需要用户授权；未授权时拉起系统设置页引导。 */
