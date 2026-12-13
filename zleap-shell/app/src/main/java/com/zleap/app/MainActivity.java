@@ -13,16 +13,21 @@ package com.zleap.app;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
@@ -49,8 +54,36 @@ public class MainActivity extends Activity {
         // 某些 ROM（如 Android 11 广电定制）在 onCreate 早期 getInsetsController()
         // 内部 DecorView 为 null 会直接 NPE，用 post 延后 + onWindowFocusChanged 兜底。
 
+        // 根容器：WebView + 右上角系统设置按钮（桌面模式下唯一可见的原生控件）
+        FrameLayout root = new FrameLayout(this);
         webView = new WebView(this);
-        setContentView(webView);
+        root.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
+
+        // 右上角齿轮按钮：点开系统设置（WiFi/网络等），不覆盖 WebView 主体
+        ImageButton settingsBtn = new ImageButton(this);
+        settingsBtn.setImageResource(android.R.drawable.ic_menu_manage);
+        settingsBtn.setBackgroundColor(0x00000000);
+        settingsBtn.setAlpha(0.55f);
+        settingsBtn.setContentDescription("系统设置");
+        FrameLayout.LayoutParams bp = new FrameLayout.LayoutParams(
+                dp(44), dp(44), Gravity.TOP | Gravity.END);
+        bp.setMargins(0, dp(12), dp(12), 0);
+        settingsBtn.setLayoutParams(bp);
+        settingsBtn.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Settings.ACTION_SETTINGS));
+            } catch (Exception e) {
+                Log.w(TAG, "open settings failed: " + e);
+                try {
+                    startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+                } catch (Exception ignored) {
+                }
+            }
+        });
+        root.addView(settingsBtn);
+        setContentView(root);
         getWindow().getDecorView().post(this::hideSystemBars);
 
         WebSettings ws = webView.getSettings();
@@ -84,11 +117,11 @@ public class MainActivity extends Activity {
             }
         });
 
-        // 返回键优先页面后退；无后退则退出（全屏壳没有系统栏，必须接管返回）
+        // 桌面模式：返回键优先页面后退；无后退则回主页，不退出（避免退回 FallbackHome 黑屏）
         webView.setOnKeyListener((v, keyCode, event) -> {
             if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
                 if (webView.canGoBack()) webView.goBack();
-                else finish();
+                else webView.loadUrl(TARGET_URL);
                 return true;
             }
             return false;
@@ -99,6 +132,10 @@ public class MainActivity extends Activity {
 
         // ── 热更新：首屏渲染后静默检查新版（不阻塞）──────────────────
         ZleapUpdater.INSTANCE.startCheck(this, currentVersionCode());
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     /** 当前安装包的 versionCode（热更新比对用）。 */
