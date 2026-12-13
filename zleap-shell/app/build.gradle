@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId 'com.zleap.app'
-        minSdk 24
+        minSdk 21
         targetSdk 35
         // CI 用 -PversionCode 注入（versionCode = 100 + run_number）
         def vCode = project.findProperty("versionCode")

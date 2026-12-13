@@ -82,9 +82,9 @@ public class MainActivity extends Activity {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
 
-        // 右上角齿轮按钮：点开系统设置（WiFi/网络等），不覆盖 WebView 主体
+        // 右上角小齿轮按钮：点开出厂设置应用（vanzeaksettings），图标代码绘制保证全版本一致
         ImageButton settingsBtn = new ImageButton(this);
-        settingsBtn.setImageResource(android.R.drawable.ic_menu_manage);
+        settingsBtn.setImageBitmap(drawGearIcon(dp(22)));
         settingsBtn.setBackgroundColor(0x00000000);
         settingsBtn.setAlpha(0.55f);
         settingsBtn.setContentDescription("系统设置");
@@ -93,12 +93,15 @@ public class MainActivity extends Activity {
         bp.setMargins(0, dp(12), dp(12), 0);
         settingsBtn.setLayoutParams(bp);
         settingsBtn.setOnClickListener(v -> {
+            // 优先启动出厂设置应用（广电定制 vanzeaksettings），回退 AOSP Settings
             try {
-                startActivity(new Intent(Settings.ACTION_SETTINGS));
+                startActivity(new Intent().setClassName(
+                        "com.vanzeak.vanzeaksettings",
+                        "com.vanzeak.vanzeaksettings.ui.activity.SettingsActivity2"));
             } catch (Exception e) {
-                Log.w(TAG, "open settings failed: " + e);
+                Log.w(TAG, "factory settings failed: " + e);
                 try {
-                    startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
+                    startActivity(new Intent(Settings.ACTION_SETTINGS));
                 } catch (Exception ignored) {
                 }
             }
@@ -253,6 +256,35 @@ public class MainActivity extends Activity {
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    /** 小齿轮图标（代码绘制，API 21+ 全版本一致，不依赖系统资源）。 */
+    private android.graphics.Bitmap drawGearIcon(int sizePx) {
+        android.graphics.Bitmap bmp = android.graphics.Bitmap.createBitmap(
+                sizePx, sizePx, android.graphics.Bitmap.Config.ARGB_8888);
+        android.graphics.Canvas c = new android.graphics.Canvas(bmp);
+        float cx = sizePx / 2f, cy = sizePx / 2f;
+        float outerR = sizePx * 0.42f, innerR = sizePx * 0.30f, holeR = sizePx * 0.14f;
+        android.graphics.Paint p = new android.graphics.Paint(
+                android.graphics.Paint.ANTI_ALIAS_FLAG);
+        p.setColor(0xFFB8C0D0);
+        p.setStyle(android.graphics.Paint.Style.FILL);
+        // 齿轮齿（12 个矩形绕圆心旋转）
+        for (int i = 0; i < 12; i++) {
+            c.save();
+            c.rotate(i * 30f, cx, cy);
+            c.drawRect(cx - outerR * 0.13f, cy - outerR,
+                       cx + outerR * 0.13f, cy - outerR * 0.72f, p);
+            c.restore();
+        }
+        // 主体圆 + 中心孔
+        c.drawCircle(cx, cy, innerR, p);
+        p.setColor(0x00000000);
+        p.setXfermode(new android.graphics.PorterDuffXfermode(
+                android.graphics.PorterDuff.Mode.CLEAR));
+        c.drawCircle(cx, cy, holeR, p);
+        p.setXfermode(null);
+        return bmp;
     }
 
     /** 当前安装包的 versionCode（热更新比对用）。 */
