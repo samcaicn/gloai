@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
+    <!-- 更新包落在 cache/updates/；cache-root 作为兜底，避免路径变动再次导致
+         FileProvider 找不到配置根目录而使安装失败。 -->
     <cache-path name="updates" path="updates/" />
+    <cache-path name="cache-root" path="." />
 </paths>

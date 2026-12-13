@@ -169,7 +169,10 @@ object UpdateManager {
         release: Release,
         onProgress: (Int) -> Unit,
     ): File? = withContext(Dispatchers.IO) {
-        val out = File(context.cacheDir, "update-${release.versionCode}.apk")
+        // 必须落在 file_paths.xml 授权的 cache/updates/ 下，否则 FileProvider.getUriForFile
+        // 抛「Failed to find configured root」——APK 下好了却在拉起安装器时失败。
+        val outDir = File(context.cacheDir, "updates").apply { mkdirs() }
+        val out = File(outDir, "update-${release.versionCode}.apk")
         for (prefix in DOWNLOAD_MIRRORS) {
             val url = withMirror(prefix, release.apkUrl)
             val ok = tryDownload(url, out, release.apkSize, onProgress)
@@ -246,6 +249,19 @@ object UpdateManager {
         } catch (t: Throwable) {
             false
         }
+    }
+
+    /** Android 8+ 安装未知来源 APK 需要用户授权；未授权时拉起系统设置页引导。 */
+    fun canInstall(context: Context): Boolean =
+        android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O ||
+            context.packageManager.canRequestPackageInstalls()
+
+    fun openInstallPermSettings(context: Context) {
+        val i = Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES).apply {
+            data = Uri.parse("package:${context.packageName}")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        context.startActivity(i)
     }
 
     /** Build an ACTION_VIEW intent that opens the system package installer. */

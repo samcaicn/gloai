@@ -59,6 +59,29 @@ fun UpdateDialog(
 
     androidx.compose.runtime.LaunchedEffect(Unit) { runCheck() }
 
+    // 下载并拉起安装器；Android 8+ 缺「安装未知应用」权限时先引导去设置页。
+    fun requestDownload(rel: UpdateManager.Release) {
+        if (!UpdateManager.canInstall(context)) {
+            UpdateManager.openInstallPermSettings(context)
+            return
+        }
+        phase = Phase.DOWNLOADING
+        progress = 0
+        scope.launch {
+            val file = UpdateManager.download(context, rel) { progress = it }
+            if (file != null) {
+                try {
+                    context.startActivity(UpdateManager.installIntent(context, file))
+                    onDismiss()
+                } catch (e: Exception) {
+                    phase = Phase.FAILED_DOWNLOAD
+                }
+            } else {
+                phase = Phase.FAILED_DOWNLOAD
+            }
+        }
+    }
+
     when (phase) {
         Phase.CHECKING -> AlertDialog(
             onDismissRequest = onDismiss,
@@ -135,23 +158,7 @@ fun UpdateDialog(
                     TextButton(onClick = onDismiss) { Text(stringResource(R.string.update_later)) }
                 },
                 confirmButton = {
-                    FilledTonalButton(onClick = {
-                        phase = Phase.DOWNLOADING
-                        progress = 0
-                        scope.launch {
-                            val file = UpdateManager.download(context, rel) { progress = it }
-                            if (file != null) {
-                                try {
-                                    context.startActivity(UpdateManager.installIntent(context, file))
-                                    onDismiss()
-                                } catch (e: Exception) {
-                                    phase = Phase.FAILED_DOWNLOAD
-                                }
-                            } else {
-                                phase = Phase.FAILED_DOWNLOAD
-                            }
-                        }
-                    }) {
+                    FilledTonalButton(onClick = { requestDownload(rel) }) {
                         Icon(TablerIcons.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.update_download))
@@ -186,16 +193,7 @@ fun UpdateDialog(
             },
             confirmButton = {
                 TextButton(onClick = {
-                    phase = Phase.FOUND
-                    release?.let { rel ->
-                        scope.launch {
-                            val file = UpdateManager.download(context, rel) { progress = it }
-                            if (file != null) {
-                                context.startActivity(UpdateManager.installIntent(context, file))
-                                onDismiss()
-                            }
-                        }
-                    }
+                    release?.let { requestDownload(it) }
                 }) {
                     Text(stringResource(R.string.action_apply))
                 }
