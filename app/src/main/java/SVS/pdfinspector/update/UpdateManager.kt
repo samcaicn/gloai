@@ -11,25 +11,54 @@ import java.io.File
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.zip.ZipFile
 import SVS.pdfinspector.BuildConfig
 
 /**
- * Auto-update channel.
+ * Auto-update channel (mirror-first, fallback chain).
  *
- * Update source is a PUBLIC GitHub Releases feed: every CI build on the
- * pdfedit-apk branch publishes a release tagged `pdfedit-v<versionCode>` with
- * the signed arm64 APK attached. The app reads the feed anonymously (no token,
- * no login), picks the highest versionCode, downloads the asset to its own
- * cache and hands it to the system installer. Because CI always signs with the
- * same keystore, the system treats it as an in-place update and keeps app data.
+ * 大陆设备直连 api.github.com / github.com release asset 会超时（实测 000/20s），
+ * 因此参照同账号 speech/mika 项目的多源兜底思路：
+ *   1) 元数据接口与 APK 下载都先走公共 GitHub 中转镜像（ghfast.top / gh-proxy.com …），
+ *      这些镜像等价于别人搭好的下载 worker，大陆可达（实测 206）。
+ *   2) 每个源失败自动切下一个，最后才试官方直连（海外/无墙环境可直连）。
+ *   3) 成功判据不依赖 content-length（Cloudflare chunked/gzip 时不可靠，照 speech 版经验），
+ *      用「字节数 > 1MB + ZIP 中央目录能解析出 classes.dex」双重校验，避免把截断页当 APK。
+ *
+ * CI 每次构建发布公开 Release：tag `pdfedit-v<versionCode>` + asset `pdfedit-arm64.apk`。
+ * 固定签名，装包时系统按同签名覆盖安装、保留数据。
  */
 object UpdateManager {
 
-    const val RELEASES_API = "https://api.github.com/repos/samcaicn/gloai/releases?per_page=100"
     private const val TAG_PREFIX = "pdfedit-v"
     private const val ASSET_NAME = "pdfedit-arm64.apk"
     private const val CONNECT_TIMEOUT = 12_000
-    private const val READ_TIMEOUT = 20_000
+    private const val READ_TIMEOUT = 60_000
+    private const val MIN_APK_BYTES = 1_000_000L
+
+    /**
+     * api.github.com releases feed 的中转前缀（按优先级）。空串=官方直连。
+     * 实测(2026-12)：ghfast.top / ghproxy.net 对 API 请求回 403「Invalid input」，
+     * 只有 gh-proxy.com 能转发 JSON；官方直连在国内时通时不通，放其后兜底。
+     */
+    private val API_MIRRORS = listOf(
+        "https://gh-proxy.com/",
+        "", // 官方直连兜底
+    )
+
+    /** release asset 下载的中转前缀，按实测速度排序；空串=官方兜底。 */
+    private val DOWNLOAD_MIRRORS = listOf(
+        "https://ghfast.top/",
+        "https://gh-proxy.com/",
+        "https://ghproxy.net/",
+        "",
+    )
+
+    private const val RELEASES_PATH =
+        "https://api.github.com/repos/samcaicn/gloai/releases?per_page=100"
+    private const val BROWSER_UA =
+        "Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 " +
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
 
     data class Release(
         val versionCode: Int,
@@ -45,83 +74,135 @@ object UpdateManager {
         data object Failed : CheckResult()
     }
 
-    /** Query the release feed and return the newest build, if any. */
-    suspend fun check(): CheckResult = withContext(Dispatchers.IO) {
+    /** 把官方 URL 套上镜像前缀；prefix 为空返回原 URL。 */
+    private fun withMirror(prefix: String, official: String): String =
+        if (prefix.isEmpty()) official else prefix.trimEnd('/') + "/" + official
+
+    /** 通用 GET，返回 (code, body)；异常返回 null。 */
+    private fun httpGet(url: String, accept: String?, readTimeout: Int = READ_TIMEOUT): Pair<Int, String>? {
+        var conn: HttpURLConnection? = null
         try {
-            val conn = URL(RELEASES_API).openConnection() as HttpURLConnection
-            conn.connectTimeout = CONNECT_TIMEOUT
-            conn.readTimeout = READ_TIMEOUT
-            conn.setRequestProperty("Accept", "application/vnd.github+json")
-            conn.setRequestProperty("User-Agent", "pdfedit-updater")
+            conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                connectTimeout = CONNECT_TIMEOUT
+                this.readTimeout = readTimeout
+                setRequestProperty("User-Agent", BROWSER_UA)
+                if (accept != null) setRequestProperty("Accept", accept)
+                instanceFollowRedirects = true
+            }
             val code = conn.responseCode
-            if (code !in 200..299) return@withContext CheckResult.Failed
-            val body = conn.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
-            val releases = JSONArray(body)
-            var best: Release? = null
-            for (i in 0 until releases.length()) {
-                val rel = releases.optJSONObject(i) ?: continue
-                val tag = rel.optString("tag_name", "")
-                if (!tag.startsWith(TAG_PREFIX)) continue
-                val vc = tag.removePrefix(TAG_PREFIX).toIntOrNull() ?: continue
-                var apkUrl = ""
-                var apkSize = 0L
-                val assets = rel.optJSONArray("assets")
-                if (assets != null) {
-                    for (j in 0 until assets.length()) {
-                        val a = assets.optJSONObject(j) ?: continue
-                        if (a.optString("name", "") == ASSET_NAME) {
-                            apkUrl = a.optString("browser_download_url", "")
-                            apkSize = a.optLong("size", 0L)
-                            break
-                        }
-                    }
-                }
-                if (apkUrl.isEmpty()) continue
-                if (best == null || vc > best!!.versionCode) {
-                    best = Release(
-                        versionCode = vc,
-                        versionLabel = rel.optString("name", tag).ifBlank { tag },
-                        apkUrl = apkUrl,
-                        apkSize = apkSize,
-                        notes = rel.optString("body", ""),
-                    )
-                }
-            }
-            val latest = best ?: return@withContext CheckResult.Failed
-            if (latest.versionCode > BuildConfig.VERSION_CODE) {
-                CheckResult.Available(latest)
-            } else {
-                CheckResult.UpToDate
-            }
+            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+            val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+            return code to body
         } catch (t: Throwable) {
-            CheckResult.Failed
+            return null
+        } finally {
+            conn?.disconnect()
         }
     }
 
+    /** 依次尝试各元数据镜像，取最高版本号的 pdfedit release。 */
+    suspend fun check(): CheckResult = withContext(Dispatchers.IO) {
+        for (prefix in API_MIRRORS) {
+            val resp = httpGet(
+                withMirror(prefix, RELEASES_PATH),
+                "application/vnd.github+json",
+                readTimeout = 20_000,
+            ) ?: continue
+            if (resp.first !in 200..299) continue
+            val parsed = parseReleases(resp.second) ?: continue
+            return@withContext if (parsed.versionCode > BuildConfig.VERSION_CODE) {
+                CheckResult.Available(parsed)
+            } else {
+                CheckResult.UpToDate
+            }
+        }
+        // 有响应但没解析出目标 release，仍算失败（UI 层统一提示检查失败）。
+        CheckResult.Failed
+    }
+
+    /** 从 releases JSON 里挑 tag=pdfedit-v<num> 且带 asset 的最新一条。 */
+    private fun parseReleases(body: String): Release? {
+        val releases = try {
+            JSONArray(body)
+        } catch (t: Throwable) {
+            return null
+        }
+        var best: Release? = null
+        for (i in 0 until releases.length()) {
+            val rel = releases.optJSONObject(i) ?: continue
+            val tag = rel.optString("tag_name", "")
+            if (!tag.startsWith(TAG_PREFIX)) continue
+            val vc = tag.removePrefix(TAG_PREFIX).toIntOrNull() ?: continue
+            var apkUrl = ""
+            var apkSize = 0L
+            val assets = rel.optJSONArray("assets")
+            if (assets != null) {
+                for (j in 0 until assets.length()) {
+                    val a = assets.optJSONObject(j) ?: continue
+                    if (a.optString("name", "") == ASSET_NAME) {
+                        apkUrl = a.optString("browser_download_url", "")
+                        apkSize = a.optLong("size", 0L)
+                        break
+                    }
+                }
+            }
+            if (apkUrl.isEmpty()) continue
+            if (best == null || vc > best!!.versionCode) {
+                best = Release(
+                    versionCode = vc,
+                    versionLabel = rel.optString("name", tag).ifBlank { tag },
+                    apkUrl = apkUrl,
+                    apkSize = apkSize,
+                    notes = rel.optString("body", ""),
+                )
+            }
+        }
+        return best
+    }
+
     /**
-     * Download the APK into the app's own cache and return the file.
-     * onProgress receives 0..100.
+     * 下载 APK：镜像链逐个尝试，每个源单轮下载 + 完整性校验。
+     * onProgress 收到 0..100（单轮内），切源时回到 0。
      */
     suspend fun download(
         context: Context,
         release: Release,
         onProgress: (Int) -> Unit,
     ): File? = withContext(Dispatchers.IO) {
+        val out = File(context.cacheDir, "update-${release.versionCode}.apk")
+        for (prefix in DOWNLOAD_MIRRORS) {
+            val url = withMirror(prefix, release.apkUrl)
+            val ok = tryDownload(url, out, release.apkSize, onProgress)
+            if (ok) return@withContext out
+        }
+        if (out.exists()) out.delete()
+        null
+    }
+
+    /** 单源下载 + 校验；成功 true，任何失败 false（删除半成品）。 */
+    private suspend fun tryDownload(
+        url: String,
+        out: File,
+        expectedSize: Long,
+        onProgress: (Int) -> Unit,
+    ): Boolean {
+        var conn: HttpURLConnection? = null
+        if (out.exists()) out.delete()
         try {
-            val out = File(context.cacheDir, "update-${release.versionCode}.apk")
-            if (out.exists()) out.delete()
-            val conn = URL(release.apkUrl).openConnection() as HttpURLConnection
-            conn.connectTimeout = CONNECT_TIMEOUT
-            conn.readTimeout = 60_000
-            conn.setRequestProperty("User-Agent", "pdfedit-updater")
+            conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                connectTimeout = CONNECT_TIMEOUT
+                readTimeout = READ_TIMEOUT
+                setRequestProperty("User-Agent", BROWSER_UA)
+                instanceFollowRedirects = true
+            }
             val code = conn.responseCode
-            if (code !in 200..299) return@withContext null
-            val total = if (release.apkSize > 0) release.apkSize else conn.contentLengthLong
+            if (code !in 200..299) return false
+            val total = if (expectedSize > 0) expectedSize else conn.contentLengthLong
             var downloaded = 0L
             var lastPct = -1
             conn.inputStream.use { input: InputStream ->
                 out.outputStream().use { output ->
-                    val buf = ByteArray(16 * 1024)
+                    val buf = ByteArray(64 * 1024)
                     while (true) {
                         val n = input.read(buf)
                         if (n <= 0) break
@@ -137,10 +218,33 @@ object UpdateManager {
                     }
                 }
             }
-            if (out.length() < 1024 * 1024) return@withContext null // sanity: APKs are >1MB
-            out
+            if (!isPlausibleApk(out)) {
+                out.delete()
+                return false
+            }
+            return true
         } catch (t: Throwable) {
-            null
+            if (out.exists()) out.delete()
+            return false
+        } finally {
+            conn?.disconnect()
+        }
+    }
+
+    /**
+     * 不依赖 content-length 的完整性判据：
+     *   1) 体积 > 1MB；2) ZIP 中央目录能打开且含 classes.dex（APK 都满足）。
+     * 镜像偶尔回「错误 HTML 页」或被截断，这条能挡住。
+     */
+    private fun isPlausibleApk(file: File): Boolean {
+        if (!file.exists() || file.length() < MIN_APK_BYTES) return false
+        return try {
+            ZipFile(file).use { zf ->
+                val names = zf.entries().toList().map { it.name }
+                names.any { it == "classes.dex" || it.startsWith("classes") && it.endsWith(".dex") }
+            }
+        } catch (t: Throwable) {
+            false
         }
     }
 
