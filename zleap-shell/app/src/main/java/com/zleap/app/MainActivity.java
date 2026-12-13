@@ -1,12 +1,12 @@
 // Zleap 全屏 WebView 壳 —— 纯原生（抄 /Volumes/d/ai/zhibo/mobile 的骨架：
 // 自定义 MainActivity + 无 Capacitor webDir + GitHub Actions CI 签名构建 + 热更新）。
 //
-// 缓存策略（用户要求「离线不刷新，在线即时加载但不刷新」）：
-//   引擎 = WebView 自己的 HTTP 栈协商缓存 + SW 为辅
-//   - LOAD_DEFAULT：命中且无失效 → 完全不请求（离线秒开，无刷新）
-//   - 命中但 no-cache（index.html）→ 后台校验，拿到新内容立刻渲染；
-//     已加载页面不动（在线无需整页刷新）
-//   - 未命中 → 正常网络加载；离线时显示错误页 + 重试按钮
+// 缓存策略（用户要求「网页要做缓存 性能优化」）：
+//   1. 冷启动秒开：本地缓存 HTML 直接 loadDataWithBaseURL 渲染，不发网络请求
+//   2. 在线静默更新：后台线程拉最新 HTML → hash 比对 → 变化才 silent swap
+//   3. 离线兜底：缓存即最后内容，一直显示
+//   4. 子资源（js/css/图片）仍走 WebView HTTP 栈：带 hash 文件名天然不可变，
+//      命中即用，index.html no-cache 后台校验
 
 package com.zleap.app;
 
@@ -14,10 +14,14 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
+import android.util.Base64;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -26,8 +30,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
-import android.widget.FrameLayout;
-import android.widget.ImageButton;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
@@ -36,13 +38,32 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.ImageButton;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.MessageDigest;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
 
     private static final String TAG = "zleap-shell";
     static final String TARGET_URL = "https://os.zleap.com";
+    private static final String PREFS = "zleap_html_cache";
+    private static final String KEY_HTML = "index_html";
+    private static final String KEY_HASH = "index_hash";
+    /** 静默更新最小间隔：避免开机瞬间高频请求（秒开后 5s 再刷新一次即可） */
+    private static final long REFETCH_MIN_INTERVAL_MS = 5_000;
 
     private WebView webView;
+    private final ExecutorService bg = Executors.newSingleThreadExecutor();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private long lastFetchAt = 0;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -100,10 +121,8 @@ public class MainActivity extends Activity {
         ws.setBuiltInZoomControls(false);
         ws.setDisplayZoomControls(false);
 
-        // ── 缓存策略核心：LOAD_DEFAULT
-        //    命中 & 未失效 → 用缓存，不发网络请求（离线秒开不刷新）
-        //    命中 & no-cache → 后台校验；新内容直接替换渲染（页面不整页刷新）
-        //    未命中 → 正常网络加载（离线失败进错误页，可重试）
+        // ── WebView HTTP 栈缓存：子资源（hash 文件名，不可变）命中即用；
+        //    index.html no-cache 走后台校验（下面 loadDataWithBaseURL 已接管主文档）──
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
 
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true);
@@ -127,11 +146,109 @@ public class MainActivity extends Activity {
             return false;
         });
 
-        // 启动即加载目标站点
-        webView.loadUrl(TARGET_URL);
+        // ── 缓存秒开 + 后台静默更新 ────────────────────────────────
+        String cached = readCachedHtml();
+        if (cached != null) {
+            // 缓存秒开：直接用本地 HTML 渲染（baseUrl 保留真实 origin，
+            // 子资源 js/css 仍走 WebView HTTP 栈缓存与网络）
+            webView.loadDataWithBaseURL(TARGET_URL, cached,
+                    "text/html", "UTF-8", null);
+            Log.i(TAG, "boot from cache, " + cached.length() + " chars");
+        } else {
+            // 首次运行（无缓存）：直接网络加载
+            webView.loadUrl(TARGET_URL);
+        }
+        // 在线静默更新
+        checkUpdateInBackground();
 
         // ── 热更新：首屏渲染后静默检查新版（不阻塞）──────────────────
         ZleapUpdater.INSTANCE.startCheck(this, currentVersionCode());
+    }
+
+    /** 读 HTML 缓存（SharedPreferences 里 base64 存储）。 */
+    private String readCachedHtml() {
+        try {
+            SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
+            String b64 = sp.getString(KEY_HTML, null);
+            if (b64 == null || b64.isEmpty()) return null;
+            return new String(Base64.decode(b64, Base64.DEFAULT), "UTF-8");
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** 后台线程拉最新 HTML：成功则存缓存；内容变化 → 主线程 silent swap。 */
+    private void checkUpdateInBackground() {
+        bg.execute(() -> {
+            try {
+                if (System.currentTimeMillis() - lastFetchAt < REFETCH_MIN_INTERVAL_MS) {
+                    return; // 5s 内不重复请求
+                }
+                lastFetchAt = System.currentTimeMillis();
+
+                HttpURLConnection conn = (HttpURLConnection)
+                        new URL(TARGET_URL).openConnection();
+                conn.setRequestProperty("Accept-Encoding", "identity");
+                conn.setConnectTimeout(8000);
+                conn.setReadTimeout(10000);
+                conn.setInstanceFollowRedirects(true);
+                int code = conn.getResponseCode();
+                if (code != 200) {
+                    conn.disconnect();
+                    return;
+                }
+                String fresh = readStream(conn);
+                conn.disconnect();
+
+                String hash = sha256(fresh);
+                SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
+                String oldHash = sp.getString(KEY_HASH, null);
+                if (!hash.equals(oldHash)) {
+                    // 内容变了 → 存缓存并 silent swap（同一 baseURL，WebView 平滑替换）
+                    sp.edit()
+                            .putString(KEY_HTML, Base64.encodeToString(
+                                    fresh.getBytes("UTF-8"), Base64.DEFAULT))
+                            .putString(KEY_HASH, hash)
+                            .apply();
+                    Log.i(TAG, "html updated, silent swap");
+                    main.post(() -> webView.loadDataWithBaseURL(
+                            TARGET_URL, fresh, "text/html", "UTF-8", null));
+                } else {
+                    Log.i(TAG, "html unchanged");
+                }
+            } catch (Exception e) {
+                Log.w(TAG, "bg fetch failed: " + e);
+            }
+        });
+    }
+
+    /** 强制刷新（错误页重试键用）：忽略间隔直接拉。 */
+    void forceRefresh() {
+        lastFetchAt = 0;
+        checkUpdateInBackground();
+    }
+
+    private static String readStream(HttpURLConnection conn) throws IOException {
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        try (InputStream in = conn.getInputStream()) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+        }
+        return new String(bos.toByteArray(), "UTF-8");
+    }
+
+    private static String sha256(String s) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] d = md.digest(s.getBytes("UTF-8"));
+            StringBuilder sb = new StringBuilder(d.length * 2);
+            for (byte b : d) sb.append(Character.forDigit((b >> 4) & 0xF, 16))
+                                  .append(Character.forDigit(b & 0xF, 16));
+            return sb.toString();
+        } catch (Exception e) {
+            return String.valueOf(s.length());
+        }
     }
 
     private int dp(int value) {
@@ -184,8 +301,8 @@ public class MainActivity extends Activity {
         if (hasFocus) hideSystemBars();
     }
 
-    /** 断网/加载失败 → 内嵌错误页（全屏，无任何 UI 残留）。 */
-    private void showErrorPage(int resId) {
+    /** 断网/加载失败 → 内嵌错误页（全屏，无任何 UI 残留）+ 手动重试。 */
+    private void showErrorPage() {
         webView.loadDataWithBaseURL(null,
                 "<html><head><meta name='viewport' content='width=device-width,initial-scale=1'>"
                 + "<style>html,body{margin:0;height:100%;background:#0b0f19;color:#e6e9f0;"
@@ -219,7 +336,7 @@ public class MainActivity extends Activity {
                 android.webkit.WebResourceError err) {
             if (req.isForMainFrame()) {
                 Log.w(TAG, "main frame error: " + err.getDescription());
-                showErrorPage(0);
+                showErrorPage();
             }
         }
 
@@ -228,7 +345,7 @@ public class MainActivity extends Activity {
                 android.webkit.WebResourceResponse resp) {
             if (req.isForMainFrame() && resp.getStatusCode() >= 500) {
                 Log.w(TAG, "http error " + resp.getStatusCode());
-                showErrorPage(0);
+                showErrorPage();
             }
         }
 
