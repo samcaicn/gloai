@@ -3,6 +3,7 @@ package SVS.pdfinspector.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.net.Uri
+import android.os.Message
 import android.webkit.CookieManager
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -133,16 +134,38 @@ private fun buildWebView(
         displayZoomControls = false
         allowFileAccess = true
         cacheMode = WebSettings.LOAD_DEFAULT
-        userAgentString = "$userAgentString PDFEdit/1.0"
+        // SSO 站点会按 UA 嗅探环境（sso.js detectEnvironment）。原生 WebView 默认 UA
+        // 含 "Version/4.0 ... wv" 特征，部分 SSO 风控会据此拒绝 WebView 内登录。
+        // 伪装成标准 Android Chrome UA，与独立浏览器登录时一致，避免被判为受限客户端。
+        userAgentString = ("Mozilla/5.0 (Linux; Android 12; Pixel 5) AppleWebKit/537.36 " +
+            "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36")
+        // 允许混合内容，避免个别 http 登录资源被拦导致登录脚本中断。
+        mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
     }
     val self = this
     CookieManager.getInstance().apply {
         setAcceptCookie(true)
+        // OAuth 授权码在跨域 302 链（ppt -> sso -> callback）中传递，必须放行第三方 cookie。
         setAcceptThirdPartyCookies(self, true)
+        flush()
     }
     webViewClient = object : WebViewClient() {
+        // 关键：授权跳转 / 回调（含自定义 scheme 的登录跳转）必须留在 WebView 栈顶加载，
+        // 否则系统会外拉浏览器，登录态与 sessionStorage 留在 WebView 外，回调回不来。
+        override fun shouldOverrideUrlLoading(
+            view: WebView?,
+            request: WebResourceRequest?,
+        ): Boolean {
+            val url = request?.url?.toString() ?: return false
+            // http/https 一律在 WebView 内加载；非 http scheme 也交给 WebView 尝试，
+            // 由外部 App（如微信）处理的场景交给系统。这里仅放行，不做拦截。
+            return false
+        }
+
         override fun onPageFinished(view: WebView?, url: String?) {
             super.onPageFinished(view, url)
+            // 每次页面加载完成后 flush，确保 OAuth 状态 cookie 及时落盘。
+            CookieManager.getInstance().flush()
             onLoading(false)
             view?.title?.let(onTitle)
         }
@@ -160,6 +183,21 @@ private fun buildWebView(
             super.onReceivedTitle(view, title)
             if (!title.isNullOrBlank()) onTitle(title)
         }
+
+        // 站点 sso-ui.js 存在 target=_blank 登录/注册链接。开启了多窗口支持就必须
+        // 处理 onCreateWindow：把新窗口请求指回当前 WebView，否则登录弹窗被静默丢弃。
+        override fun onCreateWindow(
+            view: WebView?,
+            isDialog: Boolean,
+            isUserGesture: Boolean,
+            resultMsg: Message?,
+        ): Boolean {
+            val transport = resultMsg?.obj as? WebView.WebViewTransport ?: return false
+            transport.webView = view
+            resultMsg?.sendToTarget()
+            return true
+        }
+
         override fun onShowFileChooser(
             webView: WebView?,
             filePathCallback: ValueCallback<Array<Uri>>?,
