@@ -38,6 +38,8 @@ object CookieVault {
                 if (url.isBlank()) continue
                 val host = try { URL(url).host } catch (_: Exception) { continue }
                 if (host.isBlank()) continue
+                // open.weixin.qq.com 只是扫码授权的中转域，它的 cookie 对直播间接口无用，别混进快照
+                if (host.equals("open.weixin.qq.com", ignoreCase = true)) continue
                 val raw = mgr.getCookie(url).orEmpty()
                 for (part in raw.split(";")) {
                     val kv = part.trim()
@@ -147,12 +149,25 @@ object CookieVault {
                     // 按主域判断（passport.kuaishou.com → www.kuaishou.com 也算同一站）
                     val site = { h: String -> h.split(".").takeLast(2).joinToString(".") }
                     val sameSite = site(a) == site(b)
-                    val stillLogin = Regex("(^|[/-])(login|passport|signin|mobile)", RegexOption.IGNORE_CASE)
-                        .containsMatchIn(URL(url).path)
+                    // qrconnect/connect 也是登录组件路径：视频号扫码前停在 open.weixin.qq.com/connect/qrconnect，
+                    // 不能算「已离开登录页」，否则没扫码就被误判成已登录。
+                    val stillLogin =
+                        Regex("(^|[/-])(login|passport|signin|mobile|qrconnect|connect)", RegexOption.IGNORE_CASE)
+                            .containsMatchIn(URL(url).path)
                     sameSite && !stillLogin
                 } catch (_: Exception) { false }
             }
-            (hasUser || sessionish || leftLoginPage) && !hasLogin
+            // stillLogin 页面（如 qrconnect 授权页）自带会话类 cookie，不能被 sessionish/hasUser 采信，
+            // 否则没扫码就显示「已登录」。只有真正离开登录组件页后才认账。
+            val inLoginComponent = if (url.isBlank()) false else {
+                try {
+                    val u = URL(url)
+                    Regex("(^|[.-])(weixin|qq)\\.com$", RegexOption.IGNORE_CASE).containsMatchIn(u.host) &&
+                        Regex("(^|[/-])(connect|qrconnect|login|passport|signin|mobile)", RegexOption.IGNORE_CASE)
+                            .containsMatchIn(u.path)
+                } catch (_: Exception) { false }
+            }
+            ((hasUser || sessionish || leftLoginPage) && !hasLogin && !inLoginComponent)
         } catch (_: Exception) { false }
     }
 }

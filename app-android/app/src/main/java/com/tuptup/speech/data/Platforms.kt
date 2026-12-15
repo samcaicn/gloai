@@ -15,7 +15,11 @@ object Platforms {
     //   快手 passport.kuaishou.com → 302 到 /pc/account/login（扫码/密码/验证码登录）
     //       （www.kuaishou.com 首页在 WebView 里常卡在骨架屏，登录按钮在侧栏看不到，不可用）
     //   B站 passport.bilibili.com/login → 直接密码/短信/扫码登录页
-    //   视频号 channels.weixin.qq.com/login.html → 视频号助手扫码登录页（必须桌面 UA，平板 UA 会被踢到「请在电脑上登录」）
+    //   视频号：必须走微信开放平台 qrconnect 纯网页授权。channels.weixin.qq.com/login.html
+    //     是给「电脑上有 PC 微信」的环境用的：它的登录组件会先探测 localhost.weixin.qq.com:130xx-140xx
+    //     （PC 微信客户端在本机开的桥接端口），手机上必然全部 ERR_CONNECTION_REFUSED → 「加载失败，点击重试」。
+    //     qrconnect 页只展示二维码（桌面 UA），用户微信扫码确认后 302 回 oauth-callback 换登录态，不依赖任何本地端口。
+    //     appId=wx20d84d087938fd46（视频号助手），redirect_uri 用它官方回调地址。
     //   淘宝 live.taobao.com → 302 到 login.taobao.com 密码/短信/扫码登录
     // 注意 taobaolive.taobao.com 已返回 500，不可用。
     val ALL = listOf(
@@ -25,8 +29,16 @@ object Platforms {
             "[class*=comment-item], [class*=comment], [class*=danmu]"),
         LivePlatform("B站", "https://passport.bilibili.com/login", "https://live.bilibili.com/",
             ".chat-item, [class*=danmaku], [class*=comment]"),
-        LivePlatform("视频号", "https://channels.weixin.qq.com/login.html", "https://channels.weixin.qq.com/",
-            "[class*=comment], [class*=danmu], .chat-item"),
+        // 视频号：微信开放平台 qrconnect（手机可用，无需 PC 微信在线）；scope=snsapi_login，
+        // 回调 oauth-callback.html?dark=1 由视频号助手官方页面处理并下发 Cookie。
+        LivePlatform(
+            "视频号",
+            "https://open.weixin.qq.com/connect/qrconnect?appid=wx20d84d087938fd46" +
+                "&scope=snsapi_login&redirect_uri=https%3A%2F%2Fchannels.weixin.qq.com%2Fplatform%2Foauth-callback.html%3Fdark%3D1" +
+                "&state=vhub",
+            "https://channels.weixin.qq.com/",
+            "[class*=comment], [class*=danmu], .chat-item"
+        ),
         LivePlatform("淘宝直播", "https://live.taobao.com/", "https://live.taobao.com/",
             "[class*=comment], [class*=danmu], .chat-item"),
         // 以下 5 个为 2026-11-29 新增：桌面 UA 实测登录页可达（HTTP 200 + 登录标题/扫码入口）。
