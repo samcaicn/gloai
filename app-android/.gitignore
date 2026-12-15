@@ -8,3 +8,6 @@ keystore.properties
 .idea/
 *.iml
 .DS_Store
+
+# sherpa-onnx AAR 由 CI 在构建前下载，不入 git
+app/libs/*.aar

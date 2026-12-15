@@ -23,6 +23,8 @@ interface Env {
   SSO_ISSUER: string
   SSO_JWKS: string
   SSO_AUDIENCE: string
+  // 直播场景素材桶（复刻易创相机「场景组」）：APK 内置 2 个，其余走本 Worker 边缘分发
+  SCENES: any
 }
 
 const V3_BASE = 'https://voice.cn-beijing.volces.com/api/v3/text-to-speech/'
@@ -214,14 +216,54 @@ async function doScript(request: Request, env: Env, sub: string): Promise<Respon
   let body: any
   try { body = await request.json() } catch { return json({ error: '请求体不是 JSON' }, 400) }
 
+  if (!env.AI_API_KEY) return json({ error: '服务端未配置 AI_API_KEY' }, 500)
+  const base = (env.AI_API_BASE || 'https://aiapi.tuptup.top/v1').replace(/\/+$/, '')
+  const model = env.AI_MODEL || 'deepseek-v4.1-flash'
+
+  // ── 通用 messages 模式（话术池生成 / 陪播 / 评论回复三路共用）──────────────
+  // 客户端把拼好的 system/user messages 传上来，Worker 只注入网关 Key 后转发到
+  // aiapi.tuptup.top。system prompt 留在端侧（非密钥），网关 Key 永不下发到 APK。
+  if (Array.isArray(body.messages) && body.messages.length > 0) {
+    const messages = body.messages.slice(0, 12).map((m: any) => ({
+      role: ['system', 'user', 'assistant'].includes(m?.role) ? m.role : 'user',
+      content: String(m?.content ?? '').slice(0, 8000),
+    })).filter((m: any) => m.content.length > 0)
+    if (!messages.length) return json({ error: 'messages 为空' }, 400)
+    const temperature = Math.min(1.5, Math.max(0, Number(body.temperature) || 0.8))
+    // 一次生成多条话术要给足 max_tokens；上限 4096 防止单请求刷额度
+    const maxTokens = Math.min(4096, Math.max(64, Number(body.max_tokens) || 1024))
+    const payload = { model, messages, temperature, max_tokens: maxTokens, stream: false }
+    const t0 = Date.now()
+    try {
+      const upstream = await fetch(base + '/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${env.AI_API_KEY}`,
+          'Content-Type': 'application/json; charset=utf-8',
+        },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(30000),
+      })
+      const text = await upstream.text()
+      if (!upstream.ok) {
+        console.warn('script upstream http', upstream.status, text.slice(0, 200))
+        return json({ error: `话术网关 ${upstream.status}`, detail: text.slice(0, 200) }, 502)
+      }
+      let data: any
+      try { data = JSON.parse(text) } catch { return json({ error: '话术网关响应非 JSON' }, 502) }
+      const content = String(data?.choices?.[0]?.message?.content ?? '').trim()
+      console.log('script ok(messages)', { sub, ms: Date.now() - t0, model, chars: content.length })
+      return json({ content, model, reply: content })
+    } catch (e: any) {
+      return json({ error: `话术网关异常 ${String(e?.message || e).slice(0, 100)}` }, 502)
+    }
+  }
+
+  // ── legacy 评论短回复模式（旧客户端兼容）────────────────────────────────
   const comment = typeof body.comment === 'string' ? body.comment.trim() : ''
   const context = typeof body.context === 'string' ? body.context.slice(0, 500) : ''
   if (!comment) return json({ error: 'comment 为空' }, 400)
   if (comment.length > 500) return json({ error: 'comment 超过 500 字' }, 413)
-
-  if (!env.AI_API_KEY) return json({ error: '服务端未配置 AI_API_KEY' }, 500)
-  const base = (env.AI_API_BASE || 'https://aiapi.tuptup.top/v1').replace(/\/+$/, '')
-  const model = env.AI_MODEL || 'deepseek-v4.1-flash'
 
   // 人设/带货产品来自 admin 下发（context），端侧只能传评论，不能改 system 提示词
   const system = [
@@ -270,6 +312,10 @@ async function doScript(request: Request, env: Env, sub: string): Promise<Respon
 export async function handleFetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
+    // 场景素材静态分发：/scenes/<key> -> R2 zhibo-scenes
+    if (url.pathname.startsWith('/scenes/')) {
+      return serveScene(request, env, decodeURIComponent(url.pathname.replace(/^\/+/, '')))
+    }
     if (url.pathname === '/health') {
       return json({ ok: true, service: 'zhiboapp-tts', time: new Date().toISOString() })
     }
@@ -285,6 +331,36 @@ export async function handleFetch(request: Request, env: Env): Promise<Response>
     return url.pathname === '/api/tts'
       ? doTts(request, env, a.sub)
       : doClone(request, env, a.sub)
+}
+
+/**
+ * 场景素材分发：从 R2 读取对象，返回不可变长缓存（CDN 边缘命中）。
+ * key 兼容带/不带 scenes/ 前缀两种命名。
+ */
+async function serveScene(request: Request, env: Env, rawKey: string): Promise<Response> {
+  const candidates = [rawKey]
+  if (rawKey.startsWith('scenes/')) candidates.push(rawKey.slice('scenes/'.length))
+  let obj: any = null
+  for (const k of candidates) {
+    try {
+      const o = await env.SCENES.get(decodeURIComponent(k))
+      if (o) { obj = o; break }
+    } catch { /* 继续尝试下一个 key */ }
+  }
+  if (!obj) return json({ error: 'Not Found' }, 404)
+
+  const md = obj.httpMetadata || {}
+  const headers: Record<string, string> = {
+    ...CORS,
+    'ETag': obj.httpEtag || '',
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    'Content-Type': md.contentType || 'application/octet-stream',
+  }
+  if (md.contentDisposition) headers['Content-Disposition'] = md.contentDisposition
+  if (md.contentLanguage) headers['Content-Language'] = md.contentLanguage
+  if (obj.size != null) headers['Content-Length'] = String(obj.size)
+  return new Response(obj.body as any, { status: 200, headers })
 }
 
 export default { fetch: handleFetch }

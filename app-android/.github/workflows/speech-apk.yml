@@ -75,6 +75,18 @@ jobs:
             echo "SIGNING_STORE_PASSWORD=$SIGNING_STORE_PASSWORD"
           } >> "$GITHUB_ENV"
 
+      - name: Fetch sherpa-onnx AAR (on-device ZipVoice)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/libs
+          if [ ! -s app/libs/sherpa-onnx-2.0.3.aar ]; then
+            curl -fsSL --retry 3 -o app/libs/sherpa-onnx-2.0.3.aar \
+              https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-2.0.3.aar
+          fi
+          test -s app/libs/sherpa-onnx-2.0.3.aar || { echo "::error::sherpa-onnx AAR 下载失败"; exit 1; }
+          echo "AAR size: $(stat -c%s app/libs/sherpa-onnx-2.0.3.aar) bytes"
+
       - name: Build release APK
         shell: bash
         env:

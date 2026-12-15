@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
  */
 class LiveCommentClient private constructor(private val ctx: Context) {
 
-    data class Comment(val user: String, val text: String, val ts: Long = System.currentTimeMillis())
+    data class Comment(val user: String, val text: String, val ts: Long = System.currentTimeMillis(), val fromRpa: Boolean = false)
     data class ReplyRule(val keyword: String, val reply: String, val exact: Boolean = false)
 
     private val _comments = MutableStateFlow<List<Comment>>(emptyList())
@@ -45,6 +45,8 @@ class LiveCommentClient private constructor(private val ctx: Context) {
     private val handler = Handler(Looper.getMainLooper())
     private var webView: WebView? = null
     private var connected = false
+    /** 是否已接入直播间（决定是否自动讲解） */
+    val isLive: Boolean get() = connected || webView != null
     private var lastReplyAt = 0L
     private var replyIntervalMs = 2000L
 
@@ -111,7 +113,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
             val o = JSONObject(text)
             if (o.optString("type", "") !in setOf("comment", "pinglun", "danmu", "barrage", "chat", "tokefu")) return
             val d = o.optJSONObject("data") ?: o
-            val user = d.optString("nickname", d.optString("user", d.optString("from", "观众")))
+            val user = d.optString("nickname", d.optString("user", d.optString("from", "宝子们")))
             val content = d.optString("content", d.optString("comment", d.optString("text", d.optString("msg", ""))))
             if (content.isNotBlank()) onComment(user, content)
         } catch (_: Exception) { }
@@ -145,6 +147,25 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         wv.evaluateJavascript(js) { result ->
             if (result == null || result == "null") _status.value = "采集脚本注入失败"
         }
+        // 原生侧看门狗：锁屏后 WebView 的 setInterval 可能被系统冻结，
+        // 由原生 Handler 每 2s 主动调一次 read()，保证后台采集不中断。
+        handler.removeCallbacks(collectWatchdog)
+        handler.post(collectWatchdog)
+    }
+
+    private val collectWatchdog = object : Runnable {
+        override fun run() {
+            val wv = webView
+            if (wv != null) {
+                try {
+                    wv.evaluateJavascript(
+                        "window.__tuptupCollector && window.__tuptupCollector.read && window.__tuptupCollector.read(); 'ok'",
+                        null
+                    )
+                } catch (_: Exception) {}
+                handler.postDelayed(this, 2_000)
+            }
+        }
     }
 
     /** 注入到直播间页面的采集脚本：定时扫描评论 DOM，去重后回调 */
@@ -164,7 +185,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         var key = text;
         if (window.__tuptupCollector.seen[key]) continue;
         window.__tuptupCollector.seen[key] = 1;
-        var u = '观众';
+        var u = '宝子们';
         if (userSel) {
           var un = n.querySelector(userSel);
           if (un) u = (un.innerText || un.textContent || '').trim();
@@ -173,6 +194,7 @@ class LiveCommentClient private constructor(private val ctx: Context) {
       }
     } catch(e){}
   }
+  window.__tuptupCollector.read = read;
   window.__tuptupCollector.timer = setInterval(read, $interval);
   read();
   return 'ok';
@@ -205,8 +227,13 @@ class LiveCommentClient private constructor(private val ctx: Context) {
         webView?.evaluateJavascript("window.__tuptupReply && window.__tuptupReply(${JSONObject.quote(text)})", null)
     }
 
-    private fun onComment(user: String, text: String) {
-        val c = Comment(user, text)
+    /** 供原生协议采集（如视频号 RPA/HTTP 长轮询）注入评论，与 WebView DOM 采集共用同一条播讲链路 */
+    fun injectComment(user: String, text: String, fromRpa: Boolean = false) {
+        handler.post { onComment(user, text, fromRpa) }
+    }
+
+    private fun onComment(user: String, text: String, fromRpa: Boolean = false) {
+        val c = Comment(user, text, fromRpa = fromRpa)
         _comments.value = (_comments.value + c).takeLast(200)
         // 关键词规则匹配 + 节流（原 App 用 2s 节流）
         val now = System.currentTimeMillis()
@@ -220,11 +247,17 @@ class LiveCommentClient private constructor(private val ctx: Context) {
 
     fun clearComments() { _comments.value = emptyList() }
 
+    /** 关键词规则匹配：命中返回回复文案，未命中返回 null */
+    fun matchReply(text: String): String? = _rules.value.firstOrNull {
+        if (it.exact) text == it.keyword else text.contains(it.keyword, ignoreCase = true)
+    }?.reply
+
     fun disconnect() {
         ws?.close(1000, "bye")
         ws = null
         connected = false
         handler.removeCallbacks(heartbeat)
+        handler.removeCallbacks(collectWatchdog)
         webView?.evaluateJavascript("window.__tuptupCollector && clearInterval(window.__tuptupCollector.timer)", null)
         webView = null
         _status.value = "未连接"

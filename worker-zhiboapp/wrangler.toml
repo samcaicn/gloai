@@ -23,3 +23,8 @@ AI_MODEL = "deepseek-v4.1-flash"
 
 [observability]
 enabled = true
+
+# 直播场景素材（复刻易创相机「场景组」）：APK 内置 2 个，其余走 R2 边缘静态分发
+[[r2_buckets]]
+bucket_name = "zhibo-scenes"
+binding = "SCENES"

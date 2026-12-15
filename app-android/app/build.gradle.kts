@@ -66,6 +66,7 @@ android {
     buildFeatures { compose = true }
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+        jniLibs { pickFirsts += listOf("**/libonnxruntime.so") }
     }
 }
 
@@ -89,11 +90,13 @@ dependencies {
     implementation("androidx.room:room-ktx:2.6.1")
     ksp("androidx.room:room-compiler:2.6.1")
 
-    // ONNX Runtime Android —— Jev 决策模型推理（XNNPACK CPU + NNAPI GPU/NPU）
-    // Maven 坐标是 com.microsoft.onnxruntime（包仍是 ai.onnxruntime.*）；中央仓库最高 1.20.0
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.20.0")
+    // sherpa-onnx —— 端侧 ZipVoice 零样本声音克隆（本地 AAR，官方 v2.0.3 release）
+    implementation(files("libs/sherpa-onnx-2.0.3.aar"))
 
     // 网络：OkHttp（OpenAI 兼容 API + 天气/热点）
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.json:json:20240303")
+
+    // MediaPipe Tasks Vision：开播「AI」模式端侧离线抠像（Apache-2.0，模型随包）
+    implementation("com.google.mediapipe:tasks-vision:0.10.35")
 }

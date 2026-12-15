@@ -7,8 +7,10 @@ import android.media.MediaPlayer
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import com.tuptup.speech.data.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,8 +27,23 @@ import java.util.concurrent.TimeUnit
  * 播讲引擎：优先系统离线 TTS；系统无引擎/无中文数据时自动切在线合成（百度翻译 TTS）。
  * 两条路都必须回调 onDone，否则 UI 的“播放中”会卡住。
  */
-class TtsEngine(private val ctx: Context) {
+class TtsEngine private constructor(private val ctx: Context) {
+    private val settings = Settings(ctx.applicationContext)
+    val local = ZipVoiceEngine(ctx.applicationContext)
+    /** 本地硬件加速兜底：NNAPI 走 GPU/NPU/DSP（mt6835 无独立 GPU EP，NNAPI 是唯一通路） */
+    val anchor = AnchorVoiceEngine(ctx.applicationContext, provider = "nnapi")
+    /** NNAPI 不可用时的纯 CPU 兜底 */
+    private val anchorCpu = AnchorVoiceEngine(ctx.applicationContext, provider = "cpu")
+    /** 豆包语音合成 2.0（云端神经音色 + 情绪指令 + 声音复刻） */
+    val doubao = DoubaoTtsEngine(ctx.applicationContext)
+
     companion object {
+        @Volatile private var instance: TtsEngine? = null
+        /** 应用级单例：Activity 退出/旋转不重建播讲引擎，队列与媒体播放器得以延续 */
+        fun get(ctx: Context): TtsEngine = instance ?: synchronized(this) {
+            instance ?: TtsEngine(ctx.applicationContext).also { instance = it }
+        }
+
         private const val TAG = "TuptupTTS"
         private const val SYSTEM_ENGINE = "com.yuemeng.speechsuite" // 本机预装讯飞语萌
         private const val ONLINE_TTS = "https://fanyi.baidu.com/gettts?lan=zh&spd=5&source=web&text="
@@ -54,11 +71,54 @@ class TtsEngine(private val ctx: Context) {
         }
     }
 
+    // 合成结果缓存：话术/欢迎语/同一句评论重复播讲时直接回放，省掉几百毫秒到数秒的推理。
+    // 音频落盘到 filesDir/tts_audio（持久目录，系统不清、重启不丢），文件名 = md5(引擎+音色+语速+文本)，
+    // 跨启动按文件名直接命中 → 已合成过的话术随机重播不再请求 API。
+    // wavCache 只是会话内索引（LRU），淘汰时不删磁盘文件。
+    private val audioCacheDir = File(ctx.filesDir, "tts_audio").apply { mkdirs() }
+
+    private val wavCache = object : LinkedHashMap<String, File>(64, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, File>?): Boolean = size > 200
+    }
+
+    init { pruneDiskCache() }
+
+    /** 磁盘缓存上限保护：超过 400 个文件时删最旧的，防止无限膨胀 */
+    private fun pruneDiskCache(maxFiles: Int = 400) {
+        try {
+            val files = audioCacheDir.listFiles() ?: return
+            if (files.size <= maxFiles) return
+            files.sortedBy { it.lastModified() }.take(files.size - maxFiles)
+                .forEach { try { it.delete() } catch (_: Exception) {} }
+            Log.d(TAG, "audio cache pruned to $maxFiles, total=${audioCacheDir.listFiles()?.size}")
+        } catch (_: Exception) {}
+    }
+
+    private fun md5(s: String): String =
+        java.security.MessageDigest.getInstance("MD5").digest(s.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+
+    private fun cacheFile(key: String): File = File(audioCacheDir, md5(key) + ".mp3")
+
+    /** 两级查找：会话索引 → 磁盘确定性文件名（跨启动恢复） */
+    private fun lookupCache(key: String): File? {
+        synchronized(wavCache) { wavCache[key] }?.let { if (it.exists()) return it }
+        val f = cacheFile(key)
+        if (f.exists() && f.length() > 100) {
+            synchronized(wavCache) { wavCache[key] = f }
+            Log.d(TAG, "cache hit from disk: ${f.name}")
+            return f
+        }
+        return null
+    }
+
     private var tts: TextToSpeech? = null
     private var ready = false
     private var mediaPlayer: MediaPlayer? = null
-    private val client = OkHttpClient.Builder().callTimeout(15, TimeUnit.SECONDS).build()
-    private val scope = CoroutineScope(Dispatchers.Main)
+    private val client = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS)
+        .readTimeout(12, TimeUnit.SECONDS).callTimeout(20, TimeUnit.SECONDS).build()
+    /** 应用级作用域：不随 ViewModel/Activity 销毁而取消，锁屏后台也能把合成与播放跑完 */
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     var speed: Float = 1.0f
     var pitch: Float = 1.0f
@@ -98,8 +158,7 @@ class TtsEngine(private val ctx: Context) {
                 _voices.value = inst?.voices?.filter {
                     it.locale.language.startsWith("zh", true)
                 }?.toList() ?: emptyList()
-                _engine.value = if (ok) "系统离线 TTS（${engine ?: "默认"}）· ${_voices.value.size} 中文音色"
-                                else "系统 TTS 不可用 → 在线合成兜底"
+                _engine.value = if (ok) "默认音色 · ${_voices.value.size} 种可选" else "默认音色"
                 Log.d(TAG, "bind engine=$engine status=$status lang=$langResult ready=$ok voices=${_voices.value.size}")
                 onBound(ok)
             }
@@ -107,14 +166,169 @@ class TtsEngine(private val ctx: Context) {
         } catch (e: Exception) {
             Log.w(TAG, "bind($engine) threw: ${e.message}")
             ready = false
-            _engine.value = "系统 TTS 初始化异常 → 在线合成兜底"
+            _engine.value = "默认音色"
             onBound(false)
         }
     }
 
     fun voices(): List<android.speech.tts.Voice> = _voices.value
 
+    /** 统一入口：我的声音 → 豆包云克隆 → 豆包2.0(默认) → 百度在线 → 端侧/系统兜底 */
     fun speak(text: String, voice: android.speech.tts.Voice?, stylePitch: Float = 1f, onDone: (() -> Unit)? = null) {
+        // 暂停中：丢弃新播讲任务（直播语义，不积压），只静默等待恢复
+        if (_paused.value) {
+            Log.d(TAG, "paused, drop: ${text.take(20)}")
+            onDone?.invoke()
+            return
+        }
+        // 本机克隆音要「参考音频 + 对应文本」齐全才自然；缺一样就不走克隆。
+        val cloneReady = settings.useLocalVoice && local.hasReference() && settings.localRefText.isNotBlank()
+        if (cloneReady) {
+            speakZipVoice(text, voice, stylePitch, onDone)
+            return
+        }
+        // 豆包云克隆：音色页选「豆包克隆」且已上传参考音得到 speaker_id
+        if (settings.voiceMode == "doubao_clone" && settings.doubaoCloneSpeaker.isNotBlank()) {
+            speakDoubao(text, voice, stylePitch, onDone, useClone = true)
+            return
+        }
+        // 豆包 3.0/2.0：6 个汉字音色 + 情感标签，音质/语气远好于百度机械音。
+        // 密钥无效(401)/未开通服务时自动降级百度在线 → 端侧，不影响播讲。
+        if (settings.doubaoEnabled) {
+            speakDoubao(text, voice, stylePitch, onDone, useClone = false)
+            return
+        }
+        speakOnline(text, onDone) {
+            if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
+            else speakLocal(text, voice, stylePitch, onDone)
+        }
+    }
+
+    /** 豆包云端播讲；失败自动降级百度在线 → 端侧音色包/系统 TTS */
+    private fun speakDoubao(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?, useClone: Boolean
+    ) {
+        val sid = settings.anchorVoiceSid
+        // 缓存 key 必须带上实际音色 ID：换音色后同 sid 的旧缓存自动失效，不会播旧声音
+        val vid = DoubaoTtsEngine.voice(sid)?.voice3 ?: ""
+        val tag = if (useClone) "dc|${settings.doubaoCloneSpeaker.hashCode()}" else "d|$sid|$vid"
+        // v3=2026-12-08 Worker 代理 + 主播向音色/购物主播语气，旧缓存整体失效
+        val cacheKey = "$tag|v3|${"%.2f".format(speed)}|$text"
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
+            releasePlayer()
+            _engine.value = "播讲中（缓存）"
+            playFile(cached, "播讲完成", onDone)
+            return
+        }
+        releasePlayer()
+        _engine.value = "豆包合成中…"
+        scope.launch {
+            val t0 = System.currentTimeMillis()
+            val out = File(ctx.cacheDir, "tts_doubao.mp3")
+            val err = doubao.synthesize(text, sid, out, useClone = useClone)
+            if (err == null) {
+                withContext(Dispatchers.Main) {
+                    try { out.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
+                    _engine.value = if (useClone) "豆包克隆 · 播讲中" else "豆包3.0 ${DoubaoTtsEngine.voice(sid)?.name ?: "音色"} · 播讲中"
+                    playFile(out, "豆包播讲", onDone)
+                }
+            } else {
+                Log.w(TAG, "doubao failed: $err in ${System.currentTimeMillis() - t0}ms -> fallback online")
+                withContext(Dispatchers.Main) {
+                    speakOnline(text, onDone) {
+                        if (anchor.isDownloaded) speakAnchor(text, voice, stylePitch, onDone)
+                        else speakLocal(text, voice, stylePitch, onDone)
+                    }
+                }
+            }
+        }
+    }
+
+    /** 我的声音播讲；合成失败自动降级默认音色，不让播讲卡死 */
+    private fun speakZipVoice(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?
+    ) {
+        val cacheKey = "z|${settings.localRefText.hashCode()}|${"%.2f".format(speed)}|$text"
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
+            releasePlayer()
+            _engine.value = "我的声音 · 播讲中（缓存）"
+            playFile(cached, "我的声音", onDone)
+            return
+        }
+        releasePlayer()
+        _engine.value = "正在准备…"
+        scope.launch {
+            val err = local.synthesize(text, settings.localRefText, File(ctx.cacheDir, "tts_local.wav"))
+            if (err == null) {
+                anchor.releaseTts() // 克隆与主播包互斥加载，省内存
+                _engine.value = "我的声音 · 播讲中"
+                withContext(Dispatchers.Main) {
+                    val wav = File(ctx.cacheDir, "tts_local.wav")
+                    try { wav.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
+                    playFile(wav, "我的声音", onDone)
+                }
+            } else {
+                // 失败先降级到主播音色包（仍是自然合成音），只有它也没就绪才落系统 TTS。
+                // 直接掉系统 TTS 是「音色突然变得干涩」的主要来源。
+                Log.w(TAG, "local voice failed: $err -> fallback to anchor")
+                if (anchor.isDownloaded) {
+                    withContext(Dispatchers.Main) { speakAnchor(text, voice, stylePitch, onDone) }
+                } else {
+                    _engine.value = "播讲中"
+                    withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
+                }
+            }
+        }
+    }
+
+    /** 主播音色包播讲；失败自动降级系统音色 */
+    private fun speakAnchor(
+        text: String, voice: android.speech.tts.Voice?, stylePitch: Float,
+        onDone: (() -> Unit)?
+    ) {
+        val sid = settings.anchorVoiceSid
+        val cacheKey = "a|$sid|${"%.2f".format(speed)}|$text"
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
+            releasePlayer()
+            _engine.value = "播讲中（缓存）"
+            playFile(cached, "播讲完成", onDone, adjustSpeed = false)
+            return
+        }
+        releasePlayer()
+        _engine.value = "正在准备…"
+        scope.launch {
+            // 语速只由 ttsSpeed 决定：stylePitch 是音高分析结果，乘进语速会让声音忽快忽慢发干
+            val out = File(ctx.cacheDir, "tts_anchor.wav")
+            // 本地 GPU（NNAPI）优先；失败再用 CPU 音色包；都不行才落系统 TTS。
+            var err = anchor.synthesize(text, sid, out, speed = speed)
+            Log.d(TAG, "anchor(nnapi) synth: ${if (err == null) "OK" else err}")
+            if (err != null) {
+                anchor.releaseTts()
+                err = anchorCpu.synthesize(text, sid, out, speed = speed)
+                Log.d(TAG, "anchor(cpu) synth: ${if (err == null) "OK" else err}")
+            }
+            if (err == null) {
+                local.releaseTts() // 互斥加载
+                _engine.value = "播讲中"
+                withContext(Dispatchers.Main) {
+                    // 缓存副本持久落盘（合成文件下次会被覆盖，必须 copy 一份独立文件）
+                    try { out.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
+                    playFile(out, "播讲完成", onDone, adjustSpeed = false)
+                }
+            } else {
+                Log.w(TAG, "anchor voice failed: $err -> system TTS")
+                _engine.value = "播讲中"
+                withContext(Dispatchers.Main) { speakLocal(text, voice, stylePitch, onDone) }
+            }
+        }
+    }
+
+    private fun speakLocal(text: String, voice: android.speech.tts.Voice?, stylePitch: Float, onDone: (() -> Unit)?) {
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         val vol = am?.getStreamVolume(AudioManager.STREAM_MUSIC) ?: -1
         val max = am?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: -1
@@ -147,11 +361,20 @@ class TtsEngine(private val ctx: Context) {
         }
     }
 
-    /** 在线兜底：百度翻译 TTS 返回 MP3，用 MediaPlayer 播 STREAM_MUSIC */
-    private fun speakOnline(text: String, onDone: (() -> Unit)?) {
+    /** 在线神经 TTS：百度翻译端点免 key，0.5s 返回；失败走 onFail 回退端侧 */
+    private fun speakOnline(text: String, onDone: (() -> Unit)?, onFail: (() -> Unit)? = null) {
+        val cacheKey = "o|${"%.2f".format(speed)}|$text"
+        val cached = lookupCache(cacheKey)
+        if (cached != null) {
+            releasePlayer()
+            _engine.value = "播讲中（缓存）"
+            playFile(cached, "播讲完成", onDone)
+            return
+        }
         releasePlayer()
-        _engine.value = "在线合成中…"
+        _engine.value = "播讲中…"
         scope.launch {
+            val t0 = System.currentTimeMillis()
             val ok = withContext(Dispatchers.IO) {
                 try {
                     val url = ONLINE_TTS + URLEncoder.encode(text, "UTF-8")
@@ -163,23 +386,30 @@ class TtsEngine(private val ctx: Context) {
                     } else {
                         val f = File(ctx.cacheDir, "tts_online.mp3")
                         f.writeBytes(bytes)
-                        Log.d(TAG, "online tts fetched bytes=${bytes.size}")
-                        withContext(Dispatchers.Main) { playFile(f, onDone) }
+                        // 缓存副本持久落盘（源 mp3 下次会被覆盖）
+                        try { f.copyTo(cacheFile(cacheKey), overwrite = true); synchronized(wavCache) { wavCache[cacheKey] = cacheFile(cacheKey) } } catch (_: Exception) {}
+                        Log.d(TAG, "online tts fetched bytes=${bytes.size} in ${System.currentTimeMillis() - t0}ms")
+                        withContext(Dispatchers.Main) { playFile(f, "播讲中", onDone) }
                         true
                     }
                 } catch (e: Exception) {
-                    Log.w(TAG, "online tts failed: ${e.message}")
+                    Log.w(TAG, "online tts failed: ${e.message} in ${System.currentTimeMillis() - t0}ms")
                     false
                 }
             }
             if (!ok) {
-                _engine.value = "TTS 不可用：无系统引擎且网络合成失败"
-                onDone?.invoke()
+                if (onFail != null) {
+                    Log.w(TAG, "online tts 不可用 -> 回退端侧音色包")
+                    onFail()
+                } else {
+                    _engine.value = "暂时无法播讲"
+                    onDone?.invoke()
+                }
             }
         }
     }
 
-    private fun playFile(f: File, onDone: (() -> Unit)?) {
+    private fun playFile(f: File, label: String, onDone: (() -> Unit)?, adjustSpeed: Boolean = true) {
         try {
             val mp = MediaPlayer()
             mp.setAudioAttributes(
@@ -189,9 +419,9 @@ class TtsEngine(private val ctx: Context) {
                     .build()
             )
             mp.setDataSource(f.absolutePath)
-            try { mp.playbackParams = mp.playbackParams.setSpeed(speed) } catch (_: Exception) {}
+            if (adjustSpeed) try { mp.playbackParams = mp.playbackParams.setSpeed(speed) } catch (_: Exception) {}
             mp.setOnCompletionListener { p ->
-                _engine.value = "在线合成（百度）· 播讲完成"
+                _engine.value = "$label · 播讲完成"
                 onDone?.invoke()
                 p.release()
                 if (mediaPlayer === p) mediaPlayer = null
@@ -222,9 +452,40 @@ class TtsEngine(private val ctx: Context) {
         mediaPlayer = null
     }
 
+    /** 换了参考音/音色/语速后调用，避免回放旧声音 */
+    fun clearCache() {
+        synchronized(wavCache) { wavCache.clear() }
+        audioCacheDir.listFiles()?.forEach { try { it.delete() } catch (_: Exception) {} }
+    }
+
     fun stop() {
         tts?.stop()
         releasePlayer()
+    }
+
+    // ---------- 暂停 / 继续（悬浮窗按钮调用） ----------
+
+    private val _paused = MutableStateFlow(false)
+    val paused = _paused.asStateFlow()
+
+    /** 暂停：停掉当前播讲；直播语义下暂停期间的新评论直接丢弃，不积压 */
+    fun pause() {
+        _paused.value = true
+        stop()
+        _engine.value = "已暂停"
+        Log.d(TAG, "paused")
+    }
+
+    /** 继续：恢复接收评论并播讲 */
+    fun resume() {
+        _paused.value = false
+        _engine.value = "继续播讲"
+        Log.d(TAG, "resumed")
+    }
+
+    fun togglePause(): Boolean {
+        if (_paused.value) resume() else pause()
+        return _paused.value
     }
 
     fun shutdown() {

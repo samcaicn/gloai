@@ -1,14 +1,11 @@
 package com.tuptup.speech.ui
 
 import android.content.Context
-import androidx.compose.animation.core.*
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -18,37 +15,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.*
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.tuptup.speech.data.Platforms
 import com.tuptup.speech.data.Settings
-import kotlin.math.cos
-import kotlin.math.sin
-import kotlin.math.PI
+import com.tuptup.speech.live.LiveCommentClient
+import com.tuptup.speech.ui.theme.*
+import java.text.SimpleDateFormat
+import java.util.Locale
 
-// 截图同款配色（V播客 v1.3.0）
-private val VGreen = Color(0xFF07C160)
-private val VLime = Color(0xFFC7FF3D)
-private val VCard = Color(0xFF12121C)
-private val VCard2 = Color(0xFF1B1D29)
-private val VLine = Color(0xFF252836)
-private val VTx = Color(0xFFE9ECF2)
-private val VSub = Color(0xFF8C8A9A)
-
-private data class Platform(val name: String, val mark: String, val color: Color, val angle: Float)
-private val platforms = listOf(
-    Platform("抖音", "♪", Color(0xFF161823), -90f),
-    Platform("快手", "K", Color(0xFFFF6600), -18f),
-    Platform("小红书", "红", Color(0xFFFF2442), 54f),
-    Platform("视频号", "视", Color(0xFF07C160), 126f),
-    Platform("淘宝", "淘", Color(0xFFFF5000), 198f),
-)
-
+/** 首页平台接入标记（仅本机记录，不代表真实登录态） */
 class ConnectState(ctx: Context) {
     private val sp = ctx.getSharedPreferences("connect", Context.MODE_PRIVATE)
     var connected: Set<String>
@@ -56,246 +37,269 @@ class ConnectState(ctx: Context) {
         set(v) = sp.edit().putStringSet("connected", v).apply()
 }
 
+/**
+ * 首页 = 导播台「快速开播」主页 + 设计稿 v3.1「开播就绪检查卡」。
+ * - 设计参考：design/apk-hifi.html + 界面重设计说明.md（红色系 #FF5A2C，3 秒确认一键开播）
+ * - 保留导播台双卡片交互：卡片点进去就是可编辑/可开播的工作区，开播后留在编辑页可继续调整。
+ * - 所有指标取真实数据，不硬编码演示数字。
+ */
 @Composable
-fun HomePage(mod: Modifier, onTab: (Int) -> Unit) {
+fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit,
+onComments: () -> Unit, onCompanion: () -> Unit, onStudio: () -> Unit,
+onYcLive: () -> Unit = onStudio) {
     val ctx = LocalContext.current
-    val cs = remember { ConnectState(ctx) }
-    var connected by remember { mutableStateOf(cs.connected) }
-    var showPicker by remember { mutableStateOf(false) }
-    var toast by remember { mutableStateOf<String?>(null) }
-    val scroll = rememberScrollState()
+    val settings = remember { Settings(ctx) }
+    val store = remember { com.tuptup.speech.data.StudioStore(ctx) }
+    var room by remember { mutableStateOf(store.load()) }
+    val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
+    val history by vm.history.collectAsState()
+    val ui by vm.ui.collectAsState()
+    val replied = history.count { !it.reply.isNullOrBlank() }
+    val voiceName = com.tuptup.speech.tts.DoubaoTtsEngine.voice(settings.anchorVoiceSid)?.name
+        ?: (if (settings.doubaoCloneSpeaker.isNotBlank()) "克隆音色" else "默认音色")
+    val ssoLogged = com.tuptup.speech.sso.SsoManager.isLoggedIn(ctx)
 
-    fun toggle(name: String) {
-        connected = if (name in connected) connected - name else connected + name
-        cs.connected = connected
-        toast = if (name in connected) "$name 已接入中控台" else "$name 已断开"
-    }
-
-    if (toast != null) {
-        LaunchedEffect(toast) { kotlinx.coroutines.delay(1600); toast = null }
-    }
-
-    Column(mod.fillMaxSize().verticalScroll(scroll).background(Color(0xFF08080F))) {
-        Spacer(Modifier.height(14.dp))
-        // 01 接入直播账号
-        Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("01", color = VGreen, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.width(10.dp))
-            Text("接入直播账号", color = VTx, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-        }
-        Text("选定平台并登录账号，登录态保存在本机，即刻注入中控台。",
-            color = VSub, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 18.dp, vertical = 6.dp))
-        // 信号条纹
-        Row(Modifier.padding(horizontal = 18.dp, vertical = 6.dp), verticalAlignment = Alignment.Bottom) {
-            val bars = listOf(6, 11, 17, 23, 29, 19, 13, 8)
-            bars.forEach { h ->
-                Box(Modifier.width(3.dp).height(h.dp).clip(RoundedCornerShape(2.dp))
-                    .background(if (h > 20) VGreen else Color(0xFF1E5C3D)))
-                Spacer(Modifier.width(3.dp))
+    Column(mod.fillMaxSize().verticalScroll(rememberScrollState()).background(Bg)) {
+        Spacer(Modifier.height(26.dp))
+        // 页头（对齐设计稿 page-title：问候语 + 入口图标）
+        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("午安，主播 👋", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+                Spacer(Modifier.height(4.dp))
+                Text("快直播 · 3 秒确认即可开播", color = Muted, fontSize = 12.sp)
+            }
+            Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(AccentSoft)
+                .clickable { onTab(2) }, contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.Person, null, tint = Accent, modifier = Modifier.size(22.dp))
             }
         }
-        Spacer(Modifier.height(6.dp))
-        Divider(color = VLine, thickness = 1.dp, modifier = Modifier.padding(horizontal = 18.dp))
+        Spacer(Modifier.height(16.dp))
 
-        // 雷达卡片
-        Box(
-            Modifier.padding(horizontal = 16.dp, vertical = 14.dp)
-                .fillMaxWidth().height(300.dp)
-                .clip(RoundedCornerShape(18.dp))
-                .background(VCard)
-                .border(1.dp, VLine, RoundedCornerShape(18.dp))
-        ) {
-            val sweep by rememberInfiniteTransition().animateFloat(
-                initialValue = 0f, targetValue = 360f,
-                infiniteRepeatable(tween(6000, easing = LinearEasing))
-            )
-            Canvas(Modifier.matchParentSize()) {
-                val cx = size.width / 2
-                val cy = size.height / 2 - 6.dp.toPx()
-                val r = minOf(cx, cy) - 20.dp.toPx()
-                // 外圈刻度
-                for (i in 0 until 72) {
-                    val a = (i * 5f) * PI.toFloat() / 180f
-                    val inner = if (i % 6 == 0) r - 10.dp.toPx() else r - 5.dp.toPx()
-                    drawLine(
-                        color = if (i % 6 == 0) Color(0xFF3A4A44) else Color(0xFF242B2A),
-                        start = Offset(cx + cos(a) * inner, cy + sin(a) * inner),
-                        end = Offset(cx + cos(a) * r, cy + sin(a) * r),
-                        strokeWidth = if (i % 6 == 0) 1.5.dp.toPx() else 1.dp.toPx()
-                    )
-                }
-                // 同心圆
-                listOf(1f, 0.72f, 0.45f).forEach { f ->
-                    drawCircle(Color(0xFF243229), radius = r * f, center = Offset(cx, cy),
-                        style = Stroke(width = 1.dp.toPx()))
-                }
-                // 扫描扇形
-                val a0 = (sweep - 28f) * PI.toFloat() / 180f
-                drawArc(
-                    color = Color(0x5507C160),
-                    startAngle = sweep - 28f, sweepAngle = 28f, useCenter = true,
-                    topLeft = Offset(cx - r * 0.72f, cy - r * 0.72f),
-                    size = androidx.compose.ui.geometry.Size(r * 1.44f, r * 1.44f)
-                )
-                // 中心圆底
-                drawCircle(Color(0xFF0D2419), radius = r * 0.42f, center = Offset(cx, cy))
-                drawCircle(VGreen.copy(alpha = 0.35f), radius = r * 0.42f, center = Offset(cx, cy),
-                    style = Stroke(width = 1.dp.toPx()))
-            }
-            // 平台图标
-            platforms.forEachIndexed { i, p ->
-                val rad = p.angle * PI.toFloat() / 180f
-                val rr = 108.dp.value
-                val x = (rr * cos(rad)).dp
-                val y = (rr * sin(rad)).dp - 6.dp
-                Box(
-                    Modifier.align(Alignment.Center).offset(x = x, y = y)
-                        .size(40.dp).clip(RoundedCornerShape(12.dp))
-                        .background(if (p.name in connected) VGreen else p.color)
-                        .border(1.dp, if (p.name in connected) VLime else Color(0xFF3A3D4A), RoundedCornerShape(12.dp))
-                        .clickable { toggle(p.name) },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(p.mark, color = if (p.color == Color(0xFF161823)) Color.White else Color.White,
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                }
-            }
-            // 中心按钮
-            Box(
-                Modifier.align(Alignment.Center).offset(y = (-6).dp)
-                    .size(124.dp).clip(CircleShape).background(VGreen)
-                    .clickable { showPicker = true },
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("CONNECT", color = Color(0xFF04231A), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    Text("选择平台", color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("${platforms.size} CH", color = Color(0xFFDFFFEF), fontSize = 12.sp)
-                }
-            }
-            Text("ORBIT-R120_06_NODES", color = Color(0xFF4A4E5C), fontSize = 9.sp,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
-        }
-
-        // SIGNAL LOCK
-        Row(Modifier.padding(horizontal = 20.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween) {
+        // 开播就绪检查卡（设计稿 hero：橙红渐变 + 就绪 chip + 一键开播）
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFFFF6A3D), Color(0xFFFF4A1E))))
+            .padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(5.dp).clip(CircleShape).background(VGreen))
-                Spacer(Modifier.width(6.dp))
-                Text("SIGNAL LOCK", color = VGreen, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            }
-            Text("${connected.size.toString().padStart(2, '0')} / ${platforms.size} ON",
-                color = VSub, fontSize = 11.sp)
-        }
-        Spacer(Modifier.height(10.dp))
-
-        // 三个统计
-        Row(Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp)).background(VCard)
-            .border(1.dp, VLine, RoundedCornerShape(14.dp)).padding(vertical = 16.dp)) {
-            val stats = listOf(
-                Triple(connected.size.toString().padStart(2, '0'), "CH", "已接入平台"),
-                Triple(connected.size.toString().padStart(2, '0'), "ID", "已存账号"),
-                Triple(platforms.size.toString(), "LINE", "可选通道")
-            )
-            stats.forEachIndexed { i, st ->
-                val (num, unit, label) = st
-                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(num, color = if (i < 2) VGreen else VLime, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.width(3.dp))
-                        Text(unit, color = VSub, fontSize = 10.sp, modifier = Modifier.padding(bottom = 4.dp))
-                    }
-                    Text(label, color = VSub, fontSize = 11.sp)
-                }
-                if (i < 2) Box(Modifier.width(1.dp).height(38.dp).background(VLine))
-            }
-        }
-        Spacer(Modifier.height(18.dp))
-
-        // 开播工具
-        Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.width(3.dp).height(16.dp).background(VGreen))
-            Spacer(Modifier.width(8.dp))
-            Text("开播工具", color = VTx, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.weight(1f))
-            Text("08 MODULES", color = VSub, fontSize = 11.sp)
-        }
-        Spacer(Modifier.height(12.dp))
-
-        val tools = listOf(
-            "场景库" to Icons.Default.Folder, "算力明细" to Icons.Default.Memory,
-            "音色复刻" to Icons.Default.Mic, "音乐库" to Icons.Default.MusicNote,
-            "场控管理" to Icons.Default.SwapHoriz, "贴纸库" to Icons.Default.Image,
-            "卡密充值" to Icons.Default.CreditCard, "数据备份" to Icons.Default.Shield
-        )
-        for (row in 0 until 2) {
-            Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                for (col in 0 until 4) {
-                    val (name, icon) = tools[row * 4 + col]
-                    Column(
-                        Modifier.weight(1f).height(88.dp).clip(RoundedCornerShape(14.dp))
-                            .background(VCard2).border(1.dp, VLine, RoundedCornerShape(14.dp))
-                            .clickable {
-                                when (name) {
-                                    "音色复刻" -> onTab(4)
-                                    "算力明细", "数据备份" -> onTab(3)
-                                    else -> toast = "$name · 按账户配置下发"
-                                }
-                            },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Icon(icon, contentDescription = name, tint = VGreen, modifier = Modifier.size(22.dp))
-                        Spacer(Modifier.height(8.dp))
-                        Text(name, color = VTx, fontSize = 11.sp)
-                    }
+                Text("开播就绪检查", color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.width(8.dp))
+                Surface(color = Color.White.copy(alpha = 0.18f), shape = RoundedCornerShape(999.dp)) {
+                    Text("● 就绪", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp))
                 }
             }
             Spacer(Modifier.height(10.dp))
-        }
-        Text("开播能力与素材均按账户配置下发，平台差异以控制台内提示为准",
-            color = Color(0xFF4A4E5C), fontSize = 10.sp, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp))
-        Spacer(Modifier.height(70.dp))
-    }
-
-    if (showPicker) {
-        AlertDialog(
-            onDismissRequest = { showPicker = false },
-            title = { Text("选择接入平台", color = VTx) },
-            text = {
-                Column {
-                    platforms.forEach { p ->
-                        Row(Modifier.fillMaxWidth().clickable { toggle(p.name); showPicker = false }
-                            .padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(30.dp).clip(RoundedCornerShape(8.dp)).background(p.color),
-                                contentAlignment = Alignment.Center) {
-                                Text(p.mark, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                            }
-                            Spacer(Modifier.width(12.dp))
-                            Text(p.name, color = VTx, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                            if (p.name in connected) {
-                                Icon(Icons.Default.CheckCircle, contentDescription = "已接入", tint = VGreen,
-                                    modifier = Modifier.size(18.dp))
-                            }
-                        }
-                        Divider(color = VLine)
-                    }
-                    Text("登录态仅保存在本机，本 App 不上传任何平台凭据。", color = VSub, fontSize = 11.sp,
-                        modifier = Modifier.padding(top = 10.dp))
+            Text("3 秒确认，一键开播", color = Color.White, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold)
+            Spacer(Modifier.height(5.dp))
+            Text("自动采集评论 · AI 回复 · 语音播讲，开播后可退回桌面",
+                color = Color.White.copy(0.92f), fontSize = 11.sp)
+            Spacer(Modifier.height(14.dp))
+            // 两行 chip（窄屏自动均分，避免溢出；符号+颜色双通道表达状态）
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.weight(1f)) { ReadyChip(if (loggedCount > 0) "✓ 平台 $loggedCount" else "! 平台未登录", loggedCount > 0) }
+                Box(Modifier.weight(1f)) { ReadyChip("✓ $voiceName", true) }
+            }
+            Spacer(Modifier.height(8.dp))
+            ReadyChip(if (ssoLogged) "✓ 云端已授权" else "! 云端未登录", ssoLogged)
+            Spacer(Modifier.height(16.dp))
+            Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onYcLive() }) {
+                Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
+                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.PlayArrow, null, tint = AccentDeep, modifier = Modifier.size(19.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("开始直播", color = AccentDeep, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
                 }
-            },
-            confirmButton = { TextButton(onClick = { showPicker = false }) { Text("完成") } },
-            containerColor = VCard2
-        )
-    }
-    if (toast != null) {
-        Box(Modifier.fillMaxSize().padding(bottom = 90.dp), contentAlignment = Alignment.BottomCenter) {
-            Box(Modifier.clip(RoundedCornerShape(20.dp)).background(Color(0xFF2A2F3A)).padding(10.dp, 18.dp)) {
-                Text(toast!!, color = VTx, fontSize = 13.sp)
             }
         }
+
+        Spacer(Modifier.height(16.dp))
+        // 指标行（真实数据：今日评论 / AI 已回复 / 话术池）
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MetricCard("今日评论", history.size.toString(), AiPurple, Modifier.weight(1f), onComments)
+            MetricCard("AI 已回复", replied.toString(), Accent, Modifier.weight(1f), onComments)
+            MetricCard("话术池", ui.scriptCount.toString(), Success, Modifier.weight(1f)) { onTab(2) }
+        }
+
+        Spacer(Modifier.height(22.dp))
+        // 导播台双卡片（保留原有交互）
+        HomeSectionTitle("直播间", "STUDIO")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.weight(1f).aspectRatio(0.82f).clip(RoundedCornerShape(16.dp))
+                .background(Card).border(2.dp, AccentSoft, RoundedCornerShape(16.dp))
+                .clickable { store.clear(); room = store.load(); onStudio() },
+                contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(64.dp).clip(RoundedCornerShape(20.dp))
+                        .background(Brush.linearGradient(listOf(AccentSoft, Color(0xFFFFDCCB)))),
+                        contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Add, null, tint = Accent, modifier = Modifier.size(30.dp))
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text("添加直播间", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+            Box(Modifier.weight(1f).aspectRatio(0.82f).clip(RoundedCornerShape(16.dp))
+                .background(Card).clickable { onStudio() }) {
+                Box(Modifier.fillMaxWidth().aspectRatio(0.9f).clip(RoundedCornerShape(14.dp))
+                    .background(Brush.linearGradient(listOf(Color(0xFFFFE4D6), Color(0xFFFFD0B8))))) {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.SmartToy, null, tint = Color.White, modifier = Modifier.size(46.dp))
+                    }
+                    Box(Modifier.size(26.dp).clip(RoundedCornerShape(50)).background(Color.White)
+                        .align(Alignment.TopEnd).padding(3.dp), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Check, null, tint = Accent, modifier = Modifier.size(16.dp))
+                    }
+                    Surface(color = Color(0xCC1E2A3C), shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
+                            Icon(Icons.Default.LiveTv, null, tint = Color.White, modifier = Modifier.size(12.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text(if (loggedCount > 0) room.platform else "未登录", color = Color.White, fontSize = 10.sp)
+                        }
+                    }
+                }
+                Text(room.name, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                    maxLines = 1, modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 6.dp, vertical = 6.dp))
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+        // 快捷入口：按操作频次排（评论明细 › 声音 › 话术 › 平台登录），低频入口不进首页
+        HomeSectionTitle("快捷入口", "QUICK")
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            QuickItem(Icons.Default.Comment, "评论明细", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) { onComments() }
+            QuickItem(Icons.Default.RecordVoiceOver, "声音", AccentSoft, Accent, Modifier.weight(1f)) { onTab(2) }
+            QuickItem(Icons.Default.ShoppingBag, "话术", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onTab(2) }
+            QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
+        }
+        Spacer(Modifier.height(10.dp))
+        // 制作视频：跳系统默认浏览器打开 kcp.tuptup.top（视频制作工作台）
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            QuickItem(Icons.Default.Movie, "制作视频", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) {
+                runCatching {
+                    ctx.startActivity(
+                        android.content.Intent(android.content.Intent.ACTION_VIEW,
+                            android.net.Uri.parse("https://kcp.tuptup.top"))
+                            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                    )
+                }.onFailure {
+                    android.widget.Toast.makeText(ctx, "未找到可用的浏览器", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            }
+            Spacer(Modifier.weight(3f))
+        }
+        Spacer(Modifier.height(40.dp))
+    }
+}
+
+/** 就绪状态 chip：同时用 ✓/! 符号 + 颜色，不靠颜色单独传达状态（WCAG 1.4.1） */
+@Composable
+private fun ReadyChip(text: String, ok: Boolean) {
+    Surface(color = Color.White.copy(alpha = 0.18f), shape = RoundedCornerShape(999.dp)) {
+        Text(text, color = if (ok) Color.White else Color(0xFFFFD48A),
+            fontSize = 10.sp, fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp))
+    }
+}
+
+/** 直播助手：原首页的评论/话术/声音/陪播/平台登录 + 运行状态，从导播台首页分流过来。 */
+@Composable
+fun AssistantPage(vm: MainViewModel, mod: Modifier, onLive: () -> Unit,
+                  onComments: () -> Unit, onCompanion: () -> Unit, onTab: (Int) -> Unit) {
+    val ctx = LocalContext.current
+    val settings = remember { Settings(ctx) }
+    val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
+    val history by vm.history.collectAsState()
+    val ui by vm.ui.collectAsState()
+    val client = remember { LiveCommentClient.get(ctx) }
+    val liveStatus by client.status.collectAsState()
+    val engine by vm.tts.engineState.collectAsState()
+
+    Column(mod.fillMaxSize().verticalScroll(rememberScrollState()).background(Bg)) {
+        Spacer(Modifier.height(20.dp))
+        Text("直播助手", color = TextMain, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold,
+            modifier = Modifier.padding(horizontal = 20.dp))
+        Spacer(Modifier.height(14.dp))
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MetricCard("评论历史", history.size.toString(), Success, Modifier.weight(1f), onComments)
+            MetricCard("话术池", ui.scriptCount.toString(), AiPurple, Modifier.weight(1f)) { onTab(2) }
+            MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f)) { onLive() }
+        }
+        HomeSectionTitle("快捷入口", "QUICK")
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                QuickItem(Icons.Default.Comment, "评论明细", Success.copy(alpha = 0.12f), Success, Modifier.weight(1f)) { onComments() }
+                QuickItem(Icons.Default.RecordVoiceOver, "声音", AccentSoft, Accent, Modifier.weight(1f)) { onTab(2) }
+                QuickItem(Icons.Default.ShoppingBag, "话术", AiPurple.copy(alpha = 0.12f), AiPurple, Modifier.weight(1f)) { onTab(2) }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                QuickItem(Icons.Default.Mic, "AI 陪播", AccentSoft, AccentDeep, Modifier.weight(1f)) { onCompanion() }
+                QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
+                Spacer(Modifier.weight(1f))
+            }
+        }
+        HomeSectionTitle("运行状态", "STATUS")
+        HomeCardBox {
+            StatusLine("评论采集", liveStatus, liveStatus.contains("已"))
+            StatusLine("评论历史", "${history.size} 条", history.isNotEmpty())
+            StatusLine("当前音色", engine.take(28), engine != "未初始化")
+        }
+        Spacer(Modifier.height(40.dp))
+    }
+}
+
+@Composable
+private fun MetricCard(label: String, value: String, tint: Color, mod: Modifier, onClick: () -> Unit = {}) {
+    Surface(color = Card, shape = RoundedCornerShape(12.dp),
+        modifier = mod.clip(RoundedCornerShape(12.dp)).clickable { onClick() }, tonalElevation = 1.dp) {
+        Column(Modifier.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(value, color = tint, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+            Spacer(Modifier.height(2.dp))
+            Text(label, color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun QuickItem(icon: ImageVector, label: String, bg: Color, tint: Color, mod: Modifier, onClick: () -> Unit) {
+    Surface(color = Card, shape = RoundedCornerShape(16.dp),
+        modifier = mod.clip(RoundedCornerShape(16.dp)).clickable { onClick() }, tonalElevation = 1.dp) {
+        Column(Modifier.padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(bg), contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(21.dp))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(label, color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+fun HomeSectionTitle(title: String, en: String) {
+    Row(Modifier.padding(horizontal = 18.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.width(8.dp))
+        Text(en, color = Ink3, fontSize = 9.sp)
+    }
+}
+
+@Composable
+private fun HomeCardBox(content: @Composable ColumnScope.() -> Unit) {
+    Surface(color = Card, shape = RoundedCornerShape(16.dp), modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth(),
+        tonalElevation = 1.dp) {
+        Column(Modifier.padding(16.dp), content = content)
+    }
+}
+
+@Composable
+private fun StatusLine(label: String, value: String, ok: Boolean) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(if (ok) Success else Ink3))
+        Spacer(Modifier.width(10.dp))
+        Text(label, color = Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
+        Text(value, color = if (ok) TextMain else Muted, fontSize = 12.sp, maxLines = 1,
+            modifier = Modifier.weight(1.5f))
     }
 }
