@@ -36,7 +36,10 @@ class WechatChannelsRpaService : AccessibilityService() {
                 AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED or
                 AccessibilityEvent.TYPE_VIEW_CLICKED
             flags = flags or AccessibilityServiceInfo.FLAG_REPORT_VIEW_IDS or
-                AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS
+                AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS or
+                // 部分 ROM（含 ColorOS）不声明该 flag 时 rootInActiveWindow 读到空树，
+                // 表现为「收到直播页事件但 collectTexts=0」
+                AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
             notificationTimeout = 120
         }
         WechatChannelsRpa.bindService(this)
