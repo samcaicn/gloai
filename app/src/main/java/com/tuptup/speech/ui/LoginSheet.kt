@@ -83,6 +83,7 @@ private fun mergeCookies(vararg snapshots: String): String {
 @Composable
 fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     var selected by remember { mutableStateOf<String?>(null) }
     var rpaEnabled by remember { mutableStateOf(WechatChannelsRpa.isEnabled(ctx)) }
     var webView by remember { mutableStateOf<WebView?>(null) }
@@ -91,6 +92,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     var showRpaFallback by remember(selected) { mutableStateOf(false) }
     val visitedUrls = remember(selected) { mutableSetOf<String>() }
     val savedOnce = remember(selected) { mutableStateOf(false) }
+    /** 主文档连续加载失败：在 WebView 中央盖一个「重新加载」按钮，不再白屏 */
+    var loadFailed by remember(selected) { mutableStateOf(false) }
     if (toast != null) LaunchedEffect(toast) { delay(1800); toast = null }
 
     LaunchedEffect(Unit) {
@@ -132,7 +135,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
             probeResult = if (ok) "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
             if (ok && saveSnapshot(platform) && showToast && !savedOnce.value) {
                 savedOnce.value = true
-                toast = "${platform.name} 登录成功，登录态已自动保存"
+                toast = "${platform.name} 登录成功，登录态已保存，即将返回…"
+                // 扫码成功要有明确反馈：1.5s 后自动收起登录页，用户直接回首页开播
+                scope.launch {
+                    delay(1500)
+                    onClose()
+                }
             }
         }
     }
@@ -252,6 +260,7 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 super.onPageFinished(view, u)
                                                 if (u != null) visitedUrls += u
                                                 retryCount = 0
+                                                loadFailed = false
                                                 CookieManager.getInstance().flush()
                                                 (view as? PanWebView)?.apply {
                                                     dumpScrollMetrics(selected ?: "webview")
@@ -287,15 +296,34 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 error: android.webkit.WebResourceError?
                                             ) {
                                                 super.onReceivedError(view, request, error)
-                                                if (request?.isForMainFrame == true && retryCount < 2) {
-                                                    retryCount++
-                                                    view?.postDelayed({ view.reload() }, 1200L * retryCount)
+                                                if (request?.isForMainFrame == true) {
+                                                    if (retryCount < 2) {
+                                                        retryCount++
+                                                        view?.postDelayed({ view.reload() }, 1200L * retryCount)
+                                                    } else {
+                                                        // 三次都失败必须让用户看到，否则一直白屏不知道发生了什么
+                                                        loadFailed = true
+                                                        toast = "登录页加载失败，请检查网络后重新加载"
+                                                    }
                                                 }
                                             }
                                         }
                                         loadUrl(platform.loginUrl)
                                     }
                                 }, modifier = Modifier.fillMaxSize())
+                                // 主文档重试 3 次仍失败时，盖住白屏给出重试入口
+                                if (loadFailed) {
+                                    Surface(
+                                        color = Card, shape = RoundedCornerShape(14.dp),
+                                        tonalElevation = 2.dp,
+                                        modifier = Modifier.align(Alignment.Center)
+                                            .clickable { webView?.reload(); loadFailed = false }
+                                    ) {
+                                        Text("重新加载登录页", color = AccentDeep, fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp))
+                                    }
+                                }
                             }
                         }
                     }
