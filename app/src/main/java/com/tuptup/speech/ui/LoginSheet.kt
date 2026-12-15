@@ -272,6 +272,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                     probeResult = if (CookieVault.isLoggedIn(r, platform.loginUrl))
                                                         "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
                                                 }
+                                                // 诊断：SPA 若 JS 没跑起来 #app 会是空壳，直接读 URL + body 文本 + DOM 节点数
+                                                view?.evaluateJavascript(
+                                                    "(function(){var b=document.body||document.documentElement;" +
+                                                    "return JSON.stringify({u:location.href,n:(b?b.getElementsByTagName('*').length:-1)," +
+                                                    "t:((b&&b.innerText)?b.innerText:'').slice(0,200)})})()"
+                                                ) { r -> android.util.Log.d("PanWebViewDiag", "页面内容 $selected $r") }
                                                 checkLogin(showToast = true)
                                                 // 把登录按钮滚到可见处并高亮
                                                 view?.evaluateJavascript(
