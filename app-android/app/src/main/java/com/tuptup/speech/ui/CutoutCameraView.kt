@@ -84,13 +84,25 @@ class CutoutCameraView(ctx: Context) : View(ctx) {
 
     // ---------------- 相机 ----------------
 
-    private fun openCamera() {
+    private fun openCamera() { openCamera(true) }
+
+    /** 切换前后摄像头（开播界面「翻转」按钮调用） */
+    fun switchCamera() {
+        handler?.post {
+            runCatching { camera?.setPreviewCallbackWithBuffer(null); camera?.stopPreview(); camera?.release() }
+            camera = null
+            openCamera(!front)
+        }
+    }
+
+    private fun openCamera(preferFront: Boolean) {
         try {
+            val want = if (preferFront) Camera.CameraInfo.CAMERA_FACING_FRONT else Camera.CameraInfo.CAMERA_FACING_BACK
             var id = -1
             for (i in 0 until Camera.getNumberOfCameras()) {
                 val info = Camera.CameraInfo()
                 Camera.getCameraInfo(i, info)
-                if (info.facing == Camera.CameraInfo.CAMERA_FACING_FRONT) { id = i; break }
+                if (info.facing == want) { id = i; break }
             }
             if (id < 0) id = 0
 

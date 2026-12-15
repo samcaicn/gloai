@@ -29,6 +29,11 @@ class Settings(ctx: Context) {
         get() = sp.getString("city", "郑州") ?: "郑州"
         set(v) = sp.edit().putString("city", v).apply()
 
+    /** 开播场景：unmanned=无人开播（现有导播台）/ hosted=有人开播（相机抠像+场景组） */
+    var liveMode: String
+        get() = sp.getString("liveMode", "unmanned") ?: "unmanned"
+        set(v) = sp.edit().putString("liveMode", v).apply()
+
     companion object {
         /** 热更新代理（独立 Pages Worker，大陆可达；token 只在服务端） */
         const val HOT_UPDATE_BASE = "https://kuaizhibo-update.pages.dev"

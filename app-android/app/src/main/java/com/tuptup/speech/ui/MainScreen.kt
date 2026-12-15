@@ -64,8 +64,14 @@ fun MainScreen(vm: MainViewModel) {
     var showLive by remember { mutableStateOf(false) }
     var showComments by remember { mutableStateOf(false) }
     var showCompanion by remember { mutableStateOf(false) }
-    var showStudio by remember { mutableStateOf(false) }
     var showYcLive by remember { mutableStateOf(false) }
+
+    // 无人开播：启动应用级后台（评论采集 + AI 回复 + TTS 播讲），隐藏界面只留悬浮球
+    fun startUnmanned() {
+        vm.startBackgroundSpeech()
+        TtsFloatWindow.show(ctx)
+        (ctx as? android.app.Activity)?.moveTaskToBack(true)
+    }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -164,7 +170,8 @@ fun MainScreen(vm: MainViewModel) {
             }
         },
         bottomBar = {
-            if (!showComments && !showCompanion) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            // 有人开播/陪播/评论页为全屏工作区，隐藏底部导航避免遮挡
+            if (!showComments && !showCompanion && !showYcLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "快速开播" to Icons.Default.PlayArrow,
@@ -192,7 +199,7 @@ fun MainScreen(vm: MainViewModel) {
             when (tab) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
-                    onCompanion = { showCompanion = true }, onStudio = { showStudio = true },
+                    onCompanion = { showCompanion = true }, onUnmanned = { startUnmanned() },
                     onYcLive = { showYcLive = true })
                 1 -> AssistantPage(vm, Modifier.padding(pad), onLive = { showLive = true },
                     onComments = { showComments = true }, onCompanion = { showCompanion = true },
@@ -203,14 +210,6 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
-    // 导播台：点「开始直播」后留在编辑页继续可调，采集/播讲走应用级后台；
-    // 需要看平台网页/评论时点「平台页」再开 LiveSheet。
-    if (showStudio) StudioScreen(
-        vm = vm,
-        onClose = { showStudio = false },
-        onStartLive = {},
-        onOpenPlatform = { showLive = true }
-    )
     // 易创风格开播界面：场景组背景切换（内置 2 个 + R2 边缘）
     if (showYcLive) YcLiveScreen(
         vm = vm,
