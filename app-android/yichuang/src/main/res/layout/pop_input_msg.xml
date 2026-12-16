@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="70dp">
+        <EditText
+            android:textSize="14sp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/white"
+            android:gravity="center_vertical"
+            android:id="@+id/edit_send_msg"
+            android:background="@color/black_40"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:hint="说点什么吧..."
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            app:bl_corners_radius="10dp"
+            app:bl_solid_color="@color/black_40"
+            app:bl_stroke_color="@color/white_40"
+            app:bl_stroke_width="1dp"/>
+        <TextView
+            android:textSize="14sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:id="@+id/tv_send_msg"
+            android:background="@drawable/sel_main_click_bg2"
+            android:layout_width="60dp"
+            android:layout_height="30dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:text="发送"/>
+    </LinearLayout>
+</LinearLayout>

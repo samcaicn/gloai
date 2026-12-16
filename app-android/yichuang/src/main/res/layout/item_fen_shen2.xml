@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/ll_fen_shen_root_view"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="6dp"
+    android:layout_marginRight="6dp"
+    android:layout_marginBottom="13dp">
+    <FrameLayout
+        android:background="#353535"
+        android:layout_width="match_parent"
+        android:layout_height="128dp"
+        app:bl_corners_radius="10dp"
+        app:bl_solid_color="#353535"
+        app:bl_stroke_color="#5e5e5e"
+        app:bl_stroke_width="2dp">
+        <ImageView
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/iv_fen_shen_type"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="19dp"
+            android:src="@drawable/icon_fen_shen_mirror_x"/>
+        <TextView
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:ellipsize="middle"
+            android:gravity="center"
+            android:id="@+id/tv_fen_shen_name"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginTop="92dp"
+            android:text="镜像分身"
+            android:singleLine="true"/>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_root_view"
+    android:layout_width="80dp"
+    android:layout_height="44dp">
+    <View
+        android:id="@+id/view_sel"
+        android:background="#349efd"
+        android:layout_width="3dp"
+        android:layout_height="match_parent"/>
+    <TextView
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:id="@+id/tv_name"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="6dp"
+        android:layout_marginRight="6dp"
+        android:text="热门热门热门热门热门热门热门热门热门热门热门"
+        android:maxLines="2"/>
+</RelativeLayout>

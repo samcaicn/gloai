@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#8e92aa"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/tv_tab_title"
+        android:background="@drawable/shape_e7e8fa_line_r16"
+        android:layout_width="64dp"
+        android:layout_height="54dp"
+        android:text="我的\10场景组"/>
+</FrameLayout>
