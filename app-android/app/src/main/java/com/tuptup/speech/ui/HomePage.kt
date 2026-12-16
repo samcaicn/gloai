@@ -57,8 +57,6 @@ onYcLive: () -> Unit = {}) {
     val voiceName = com.tuptup.speech.tts.DoubaoTtsEngine.voice(settings.anchorVoiceSid)?.name
         ?: (if (settings.doubaoCloneSpeaker.isNotBlank()) "克隆音色" else "默认音色")
     val ssoLogged = com.tuptup.speech.sso.SsoManager.isLoggedIn(ctx)
-    // 开播场景：无人开播（现有导播台）/ 有人开播（相机抠像+场景组），本地记忆上次选择
-    var liveMode by remember { mutableStateOf(settings.liveMode) }
 
     Column(mod.fillMaxSize().verticalScroll(rememberScrollState()).background(Bg)) {
         Spacer(Modifier.height(26.dp))
@@ -75,19 +73,6 @@ onYcLive: () -> Unit = {}) {
             }
         }
         Spacer(Modifier.height(16.dp))
-
-        // 开播场景：无人开播（AI 播讲，不出镜）/ 有人开播（真人出镜 + 相机抠像 + 场景背景）
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            SceneModeCard("无人开播", "AI 播讲 · 评论采集 · 无需出镜", Icons.Default.SmartToy,
-                liveMode == "unmanned", Modifier.weight(1f)) {
-                liveMode = "unmanned"; settings.liveMode = "unmanned"
-            }
-            SceneModeCard("有人开播", "真人出镜 · 相机抠像 · 场景背景", Icons.Default.Videocam,
-                liveMode == "hosted", Modifier.weight(1f)) {
-                liveMode = "hosted"; settings.liveMode = "hosted"
-            }
-        }
 
         // 开播就绪检查卡（设计稿 hero：橙红渐变 + 就绪 chip + 一键开播）
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp)
@@ -116,16 +101,25 @@ onYcLive: () -> Unit = {}) {
             Spacer(Modifier.height(8.dp))
             ReadyChip(if (ssoLogged) "✓ 云端已授权" else "! 云端未登录", ssoLogged)
             Spacer(Modifier.height(16.dp))
-            Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable {
-                    if (liveMode == "hosted") onYcLive() else onUnmanned()
-                }) {
-                Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
-                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.PlayArrow, null, tint = AccentDeep, modifier = Modifier.size(19.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(if (liveMode == "hosted") "进入有人开播" else "开始无人开播",
-                        color = AccentDeep, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
+            // 两个开播入口：无人开播（隐藏到悬浮窗，后台播讲）/ 有人开播（易创风格相机抠像）
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onUnmanned() }) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
+                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.VisibilityOff, null, tint = AccentDeep, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("无人开播", color = AccentDeep, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                }
+                Surface(color = AccentDeep, shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onYcLive() }) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
+                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Videocam, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("有人开播", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                    }
                 }
             }
         }
@@ -139,52 +133,6 @@ onYcLive: () -> Unit = {}) {
         }
 
         Spacer(Modifier.height(22.dp))
-        // 两个开播入口：无人开播（隐藏到悬浮窗）/ 有人开播（易创风格）
-        HomeSectionTitle("开播", "LIVE")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            // 无人开播：一键隐藏界面，仅留悬浮窗继续采集/回复/播讲
-            Box(Modifier.weight(1f).aspectRatio(0.82f).clip(RoundedCornerShape(16.dp))
-                .background(Card).border(2.dp, AccentSoft, RoundedCornerShape(16.dp))
-                .clickable { onUnmanned() },
-                contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.size(64.dp).clip(RoundedCornerShape(20.dp))
-                        .background(Brush.linearGradient(listOf(AccentSoft, Color(0xFFFFDCCB)))),
-                        contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.VisibilityOff, null, tint = Accent, modifier = Modifier.size(30.dp))
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Text("无人开播", color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(4.dp))
-                    Text("隐藏界面 · 仅悬浮窗播讲", color = Muted, fontSize = 10.sp)
-                }
-            }
-            Box(Modifier.weight(1f).aspectRatio(0.82f).clip(RoundedCornerShape(16.dp))
-                .background(Card).clickable { onYcLive() }) {
-                Box(Modifier.fillMaxWidth().aspectRatio(0.9f).clip(RoundedCornerShape(14.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFFFFE4D6), Color(0xFFFFD0B8))))) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.SmartToy, null, tint = Color.White, modifier = Modifier.size(46.dp))
-                    }
-                    Box(Modifier.size(26.dp).clip(RoundedCornerShape(50)).background(Color.White)
-                        .align(Alignment.TopEnd).padding(3.dp), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Check, null, tint = Accent, modifier = Modifier.size(16.dp))
-                    }
-                    Surface(color = Color(0xCC1E2A3C), shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-                            Icon(Icons.Default.LiveTv, null, tint = Color.White, modifier = Modifier.size(12.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(if (loggedCount > 0) "已接平台 $loggedCount" else "未接平台", color = Color.White, fontSize = 10.sp)
-                        }
-                    }
-                }
-                Text("有人开播", color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                    modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 6.dp, vertical = 6.dp))
-            }
-        }
-
         Spacer(Modifier.height(10.dp))
         // 快捷入口：按操作频次排（评论明细 › 声音 › 话术 › 平台登录），低频入口不进首页
         HomeSectionTitle("快捷入口", "QUICK")
@@ -321,32 +269,5 @@ private fun StatusLine(label: String, value: String, ok: Boolean) {
         Text(label, color = Muted, fontSize = 12.sp, modifier = Modifier.weight(1f))
         Text(value, color = if (ok) TextMain else Muted, fontSize = 12.sp, maxLines = 1,
             modifier = Modifier.weight(1.5f))
-    }
-}
-
-/** 开播场景选择卡：无人开播（AI 播讲）/ 有人开播（真人出镜） */
-@Composable
-private fun SceneModeCard(
-    title: String, desc: String, icon: ImageVector, selected: Boolean,
-    modifier: Modifier = Modifier, onClick: () -> Unit
-) {
-    Surface(
-        color = if (selected) AccentSoft else Card,
-        shape = RoundedCornerShape(14.dp),
-        border = if (selected) BorderStroke(2.dp, Accent) else null,
-        modifier = modifier.clickable { onClick() }
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp))
-                .background(if (selected) Accent else Ink3.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = if (selected) Color.White else Muted,
-                    modifier = Modifier.size(18.dp))
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(title, color = if (selected) AccentDeep else TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(3.dp))
-            Text(desc, color = Muted, fontSize = 10.sp, maxLines = 2)
-        }
     }
 }

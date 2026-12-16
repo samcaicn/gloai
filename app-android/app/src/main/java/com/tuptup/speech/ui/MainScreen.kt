@@ -64,13 +64,20 @@ fun MainScreen(vm: MainViewModel) {
     var showLive by remember { mutableStateOf(false) }
     var showComments by remember { mutableStateOf(false) }
     var showCompanion by remember { mutableStateOf(false) }
-    var showYcLive by remember { mutableStateOf(false) }
 
-    // 无人开播：启动应用级后台（评论采集 + AI 回复 + TTS 播讲），隐藏界面只留悬浮球
+    // 无人开播：先把界面隐藏（退回后台），再开始播讲——只留悬浮窗继续采集/回复/播讲。
+    // 顺序有意为之：先隐藏再出声，避免「点开就播报」的突兀。
     fun startUnmanned() {
+        (ctx as? android.app.Activity)?.moveTaskToBack(true)
         vm.startBackgroundSpeech()
         TtsFloatWindow.show(ctx)
-        (ctx as? android.app.Activity)?.moveTaskToBack(true)
+    }
+
+    // 有人开播：直接拉起易创相机移植过来的原生开播界面（LmZbActivity，含实景/绿幕/蓝幕/AI 四模式）。
+    fun startYcLive() {
+        val intent = android.content.Intent(ctx, com.luxin.yichuang.ui.act.LmZbActivity::class.java)
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        ctx.startActivity(intent)
     }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
@@ -200,7 +207,7 @@ fun MainScreen(vm: MainViewModel) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
                     onCompanion = { showCompanion = true }, onUnmanned = { startUnmanned() },
-                    onYcLive = { showYcLive = true })
+                    onYcLive = { startYcLive() })
                 1 -> AssistantPage(vm, Modifier.padding(pad), onLive = { showLive = true },
                     onComments = { showComments = true }, onCompanion = { showCompanion = true },
                     onTab = { i -> tab = i })
@@ -210,12 +217,6 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
-    // 易创风格开播界面：场景组背景切换（内置 2 个 + R2 边缘）
-    if (showYcLive) YcLiveScreen(
-        vm = vm,
-        onClose = { showYcLive = false },
-        onStartLive = {}
-    )
 }
 
 /**

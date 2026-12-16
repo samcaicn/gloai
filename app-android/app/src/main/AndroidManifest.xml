@@ -26,7 +26,10 @@
         <package android:name="com.yuemeng.speechsuite" />
     </queries>
 
+    <!-- Application 指向易创移植模块的 MyApp：其全局单例(f.r.a.d.e()/q.a.a.c.c() 等)
+         与开播链路共用；无人开播(自研 TTS)不依赖它，二者互不干扰。 -->
     <application
+        android:name="com.luxin.yichuang.app.MyApp"
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
