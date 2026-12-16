@@ -342,7 +342,21 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                     "HTTP错误 main=${request?.isForMainFrame} url=${request?.url} status=${error?.statusCode}")
                                             }
                                         }
-                                        loadUrl(platform.loginUrl)
+                                        if (platform.embedIframe) {
+                                            // 同源容器 + iframe 嵌入：让必须在 iframe 环境里才能完成登录的站点（视频号助手）
+                                            // 自己跑完「取 token→展示二维码→轮询→换登录态」，全程真实网页，Cookie 落在本域可直接导出。
+                                            val html = ("<!doctype html><html><head>" +
+                                                "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1\">" +
+                                                "<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}" +
+                                                "iframe{width:100%;height:100%;border:0;display:block}</style></head>" +
+                                                "<body><iframe src=\"" + platform.loginUrl + "\"></iframe></body></html>")
+                                            loadDataWithBaseURL(
+                                                "https://channels.weixin.qq.com/", html,
+                                                "text/html", "utf-8", null
+                                            )
+                                        } else {
+                                            loadUrl(platform.loginUrl)
+                                        }
                                     }
                                 }, modifier = Modifier.fillMaxSize())
                                 // 主文档重试 3 次仍失败时，盖住白屏给出重试入口

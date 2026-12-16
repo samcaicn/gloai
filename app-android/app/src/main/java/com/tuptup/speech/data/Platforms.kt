@@ -5,7 +5,9 @@ data class LivePlatform(
     val name: String,
     val loginUrl: String,
     val liveUrl: String,
-    val selector: String
+    val selector: String,
+    /** true = 用同源容器页把 loginUrl 以 iframe 嵌入（给「必须在 iframe 里才能完成登录」的站点用，如视频号助手）。 */
+    val embedIframe: Boolean = false
 )
 
 object Platforms {
@@ -29,15 +31,21 @@ object Platforms {
             "[class*=comment-item], [class*=comment], [class*=danmu]"),
         LivePlatform("B站", "https://passport.bilibili.com/login", "https://live.bilibili.com/",
             ".chat-item, [class*=danmaku], [class*=comment]"),
-        // 视频号：微信开放平台 qrconnect（手机可用，无需 PC 微信在线）；scope=snsapi_login，
-        // 回调 oauth-callback.html?dark=1 由视频号助手官方页面处理并下发 Cookie。
+        // 视频号：用视频号助手自己的登录路由 /platform/login（SPA 渲染官方 OAuthQrcode 扫码组件，
+        // 网页内完成「展示二维码→轮询扫描→确认→换登录态」，App 只需兜住 WebView 并导出 Cookie）。
+        // 踩坑记录：
+        //   - login.html：登录组件先探测 localhost.weixin.qq.com:130xx-140xx（PC 微信桥接端口），手机上必然 refused → 「加载失败」；
+        //   - /platform/login-for-iframe：带 beforeRouteEnter 守卫会 replace 到 /login.html，顶层打开只会白屏；
+        //   - 直开 open.weixin.qq.com/connect/qrconnect：能出码能拿到 code，但 oauth-callback 靠 postMessage 找父页面，
+        //     顶层没有宿主消费 code，Cookie 一样落不下来。
         LivePlatform(
             "视频号",
-            "https://open.weixin.qq.com/connect/qrconnect?appid=wx20d84d087938fd46" +
-                "&scope=snsapi_login&redirect_uri=https%3A%2F%2Fchannels.weixin.qq.com%2Fplatform%2Foauth-callback.html%3Fdark%3D1" +
-                "&state=vhub",
+            "https://channels.weixin.qq.com/platform/login",
             "https://channels.weixin.qq.com/",
-            "[class*=comment], [class*=danmu], .chat-item"
+            "[class*=comment], [class*=danmu], .chat-item",
+            // SPA 登录组件靠 commIframe 桥接父窗口才能跑完「取 token→画码→轮询→换登录态」，顶层直开会被守卫兜底跳走；
+            // 由 App 提供同源容器 + iframe 嵌入，让真实网页自己闭环（Cookie 落在 channels 域，可被 CookieVault 导出）。
+            embedIframe = true
         ),
         LivePlatform("淘宝直播", "https://live.taobao.com/", "https://live.taobao.com/",
             "[class*=comment], [class*=danmu], .chat-item"),
