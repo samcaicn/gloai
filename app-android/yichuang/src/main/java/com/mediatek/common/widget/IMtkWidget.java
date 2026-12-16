@@ -1,0 +1,40 @@
+package com.mediatek.common.widget;
+
+import android.os.Bundle;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_71_039.dex */
+public interface IMtkWidget {
+    void enterAppwidgetScreen();
+
+    int getPermittedCount();
+
+    int getScreen();
+
+    int getWidgetId();
+
+    void leaveAppwidgetScreen();
+
+    void moveIn(int i);
+
+    boolean moveOut(int i);
+
+    void onPauseWhenShown(int i);
+
+    void onRestoreInstanceState(Bundle bundle);
+
+    void onResumeWhenShown(int i);
+
+    void onSaveInstanceState(Bundle bundle);
+
+    void setScreen(int i);
+
+    void setWidgetId(int i);
+
+    void startCovered(int i);
+
+    void startDrag();
+
+    void stopCovered(int i);
+
+    void stopDrag();
+}

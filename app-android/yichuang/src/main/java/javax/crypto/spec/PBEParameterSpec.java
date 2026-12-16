@@ -1,0 +1,35 @@
+package javax.crypto.spec;
+
+import java.security.spec.AlgorithmParameterSpec;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_41_039.dex */
+public class PBEParameterSpec implements AlgorithmParameterSpec {
+    private int iterationCount;
+    private AlgorithmParameterSpec paramSpec;
+    private byte[] salt;
+
+    public PBEParameterSpec(byte[] salt, int iterationCount) {
+        this.paramSpec = null;
+        this.salt = (byte[]) salt.clone();
+        this.iterationCount = iterationCount;
+    }
+
+    public PBEParameterSpec(byte[] salt, int iterationCount, AlgorithmParameterSpec paramSpec) {
+        this.paramSpec = null;
+        this.salt = (byte[]) salt.clone();
+        this.iterationCount = iterationCount;
+        this.paramSpec = paramSpec;
+    }
+
+    public byte[] getSalt() {
+        return (byte[]) this.salt.clone();
+    }
+
+    public int getIterationCount() {
+        return this.iterationCount;
+    }
+
+    public AlgorithmParameterSpec getParameterSpec() {
+        return this.paramSpec;
+    }
+}

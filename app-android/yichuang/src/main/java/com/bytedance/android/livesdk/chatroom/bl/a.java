@@ -1,0 +1,313 @@
+package com.bytedance.android.livesdk.chatroom.bl;
+
+import com.bytedance.android.livesdk.message.model.DailyRankMessage;
+import com.bytedance.android.livesdk.message.model.FansclubStatisticMessage;
+import com.bytedance.android.livesdk.message.model.GamePromoteMessage;
+import com.bytedance.android.livesdk.message.model.LotteryEventMessage;
+import com.bytedance.android.livesdk.message.model.PullStreamUpdateMessage;
+import com.bytedance.android.livesdk.message.model.RankEntranceMessage;
+import com.bytedance.android.livesdk.message.model.RankListAwardMessage;
+import com.bytedance.android.livesdk.message.model.RoomStatsMessage;
+import com.bytedance.android.livesdk.message.model.StampMessage;
+import com.bytedance.android.livesdk.message.model.VIPInfoMessage;
+import com.bytedance.android.livesdk.message.model.VIPSeatMessage;
+import com.bytedance.android.livesdk.message.model.aa;
+import com.bytedance.android.livesdk.message.model.ab;
+import com.bytedance.android.livesdk.message.model.ad;
+import com.bytedance.android.livesdk.message.model.ae;
+import com.bytedance.android.livesdk.message.model.af;
+import com.bytedance.android.livesdk.message.model.ai;
+import com.bytedance.android.livesdk.message.model.aj;
+import com.bytedance.android.livesdk.message.model.ak;
+import com.bytedance.android.livesdk.message.model.al;
+import com.bytedance.android.livesdk.message.model.am;
+import com.bytedance.android.livesdk.message.model.an;
+import com.bytedance.android.livesdk.message.model.ao;
+import com.bytedance.android.livesdk.message.model.ap;
+import com.bytedance.android.livesdk.message.model.aq;
+import com.bytedance.android.livesdk.message.model.ar;
+import com.bytedance.android.livesdk.message.model.as;
+import com.bytedance.android.livesdk.message.model.at;
+import com.bytedance.android.livesdk.message.model.au;
+import com.bytedance.android.livesdk.message.model.av;
+import com.bytedance.android.livesdk.message.model.ay;
+import com.bytedance.android.livesdk.message.model.bb;
+import com.bytedance.android.livesdk.message.model.bc;
+import com.bytedance.android.livesdk.message.model.bd;
+import com.bytedance.android.livesdk.message.model.bf;
+import com.bytedance.android.livesdk.message.model.bg;
+import com.bytedance.android.livesdk.message.model.bh;
+import com.bytedance.android.livesdk.message.model.bi;
+import com.bytedance.android.livesdk.message.model.bk;
+import com.bytedance.android.livesdk.message.model.bm;
+import com.bytedance.android.livesdk.message.model.bn;
+import com.bytedance.android.livesdk.message.model.bo;
+import com.bytedance.android.livesdk.message.model.bp;
+import com.bytedance.android.livesdk.message.model.bq;
+import com.bytedance.android.livesdk.message.model.br;
+import com.bytedance.android.livesdk.message.model.bs;
+import com.bytedance.android.livesdk.message.model.bt;
+import com.bytedance.android.livesdk.message.model.bu;
+import com.bytedance.android.livesdk.message.model.bv;
+import com.bytedance.android.livesdk.message.model.bw;
+import com.bytedance.android.livesdk.message.model.bx;
+import com.bytedance.android.livesdk.message.model.by;
+import com.bytedance.android.livesdk.message.model.bz;
+import com.bytedance.android.livesdk.message.model.ca;
+import com.bytedance.android.livesdk.message.model.cc;
+import com.bytedance.android.livesdk.message.model.cd;
+import com.bytedance.android.livesdk.message.model.ce;
+import com.bytedance.android.livesdk.message.model.cf;
+import com.bytedance.android.livesdk.message.model.cg;
+import com.bytedance.android.livesdk.message.model.ch;
+import com.bytedance.android.livesdk.message.model.ci;
+import com.bytedance.android.livesdk.message.model.cj;
+import com.bytedance.android.livesdk.message.model.ck;
+import com.bytedance.android.livesdk.message.model.cm;
+import com.bytedance.android.livesdk.message.model.cn;
+import com.bytedance.android.livesdk.message.model.co;
+import com.bytedance.android.livesdk.message.model.cp;
+import com.bytedance.android.livesdk.message.model.cr;
+import com.bytedance.android.livesdk.message.model.cs;
+import com.bytedance.android.livesdk.message.model.ct;
+import com.bytedance.android.livesdk.message.model.cu;
+import com.bytedance.android.livesdk.message.model.cw;
+import com.bytedance.android.livesdk.message.model.cx;
+import com.bytedance.android.livesdk.message.model.cy;
+import com.bytedance.android.livesdk.message.model.cz;
+import com.bytedance.android.livesdk.message.model.da;
+import com.bytedance.android.livesdk.message.model.db;
+import com.bytedance.android.livesdk.message.model.dc;
+import com.bytedance.android.livesdk.message.model.dd;
+import com.bytedance.android.livesdk.message.model.de;
+import com.bytedance.android.livesdk.message.model.df;
+import com.bytedance.android.livesdk.message.model.dh;
+import com.bytedance.android.livesdk.message.model.dj;
+import com.bytedance.android.livesdk.message.model.dk;
+import com.bytedance.android.livesdk.message.model.dm;
+import com.bytedance.android.livesdk.message.model.dp;
+import com.bytedance.android.livesdk.message.model.dr;
+import com.bytedance.android.livesdk.message.model.ds;
+import com.bytedance.android.livesdk.message.model.dt;
+import com.bytedance.android.livesdk.message.model.du;
+import com.bytedance.android.livesdk.message.model.dv;
+import com.bytedance.android.livesdk.message.model.dw;
+import com.bytedance.android.livesdk.message.model.dx;
+import com.bytedance.android.livesdk.message.model.dy;
+import com.bytedance.android.livesdk.message.model.dz;
+import com.bytedance.android.livesdk.message.model.eb;
+import com.bytedance.android.livesdk.message.model.ed;
+import com.bytedance.android.livesdk.message.model.ee;
+import com.bytedance.android.livesdk.message.model.ef;
+import com.bytedance.android.livesdk.message.model.eg;
+import com.bytedance.android.livesdk.message.model.eh;
+import com.bytedance.android.livesdk.message.model.ei;
+import com.bytedance.android.livesdk.message.model.ek;
+import com.bytedance.android.livesdk.message.model.em;
+import com.bytedance.android.livesdk.message.model.en;
+import com.bytedance.android.livesdk.message.model.eo;
+import com.bytedance.android.livesdk.message.model.ep;
+import com.bytedance.android.livesdk.message.model.eq;
+import com.bytedance.android.livesdk.message.model.er;
+import com.bytedance.android.livesdk.message.model.es;
+import com.bytedance.android.livesdk.message.model.et;
+import com.bytedance.android.livesdk.message.model.eu;
+import com.bytedance.android.livesdk.message.model.ev;
+import com.bytedance.android.livesdk.message.model.ew;
+import com.bytedance.android.livesdk.message.model.ex;
+import com.bytedance.android.livesdk.message.model.ey;
+import com.bytedance.android.livesdk.message.model.ez;
+import com.bytedance.android.livesdk.message.model.f;
+import com.bytedance.android.livesdk.message.model.fa;
+import com.bytedance.android.livesdk.message.model.g;
+import com.bytedance.android.livesdk.message.model.h;
+import com.bytedance.android.livesdk.message.model.i;
+import com.bytedance.android.livesdk.message.model.k;
+import com.bytedance.android.livesdk.message.model.l;
+import com.bytedance.android.livesdk.message.model.m;
+import com.bytedance.android.livesdk.message.model.n;
+import com.bytedance.android.livesdk.message.model.o;
+import com.bytedance.android.livesdk.message.model.p;
+import com.bytedance.android.livesdk.message.model.r;
+import com.bytedance.android.livesdk.message.model.s;
+import com.bytedance.android.livesdk.message.model.t;
+import com.bytedance.android.livesdk.message.model.u;
+import com.bytedance.android.livesdk.message.model.v;
+import com.bytedance.android.livesdk.message.model.w;
+import com.bytedance.android.livesdk.message.model.x;
+import com.bytedance.android.livesdk.message.model.y;
+import com.bytedance.android.livesdkapi.depend.message.MessageType;
+import com.volcengine.zeus.transform.ZeusTransformUtils;
+import java.util.HashMap;
+
+/* compiled from: LiveMessage.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
+public enum a {
+    CHAT(MessageType.CHAT.getWsMethod(), s.class),
+    AUDIO_CHAT(MessageType.AUDIO_CHAT.getWsMethod(), com.bytedance.android.livesdk.message.model.d.class),
+    CONTROL(MessageType.CONTROL.getWsMethod(), aa.class),
+    DIGG(MessageType.DIGG.getWsMethod(), ae.class),
+    GIFT(MessageType.GIFT.getWsMethod(), bb.class),
+    MEMBER(MessageType.MEMBER.getWsMethod(), cp.class),
+    ENTER(MessageType.ENTER.getWsMethod(), ex.class),
+    ROOM(MessageType.ROOM.getWsMethod(), dy.class),
+    SOCIAL(MessageType.SOCIAL.getWsMethod(), ei.class),
+    SCREEN(MessageType.SCREEN.getWsMethod(), eg.class),
+    ROOM_NOTIFY(MessageType.ROOM_NOTIFY.getWsMethod(), dz.class),
+    REMIND(MessageType.REMIND.getWsMethod(), dp.class),
+    DAILY_RANK(MessageType.DAILY_RANK.getWsMethod(), DailyRankMessage.class),
+    DAILY_REGION_RANK(MessageType.DAILY_REGION_RANK.getWsMethod(), DailyRankMessage.class),
+    RANK_ENTRANCE(MessageType.RANK_ENTRANCE.getWsMethod(), RankEntranceMessage.class),
+    DOODLE_GIFT(MessageType.DOODLE_GIFT.getWsMethod(), af.class),
+    MODIFY_DECORATION(MessageType.MODIFY_DECORATION.getWsMethod(), ad.class),
+    ROOM_PUSH(MessageType.ROOM_PUSH.getWsMethod(), eb.class),
+    PRIVILEGE_BARRAGE(MessageType.PRIVILEGE_BARRAGE.getWsMethod(), dc.class),
+    UPDATE_FAN_TICKET_MESSAGE(MessageType.UPDATE_FAN_TICKET_MESSAGE.getWsMethod(), er.class),
+    GAMECP_BASE_MESSAGE(MessageType.GAMECP_BASE_MESSAGE.getWsMethod(), GamePromoteMessage.class),
+    USER_STATS(MessageType.USER_STATS.getWsMethod(), eu.class),
+    USER_PRIVILEGE_CHANGE(MessageType.USER_PRIVILEGE_CHANGE.getWsMethod(), et.class),
+    IN_ROOM_BANNER(MessageType.IN_ROOM_BANNER_MESSAGE.getWsMethod(), bh.class),
+    ROOM_RICH_CHAT(MessageType.ROOM_RICH_CHAT_MESSAGE.getWsMethod(), dr.class),
+    LINK_MIC(MessageType.LINK_MIC.getWsMethod(), ca.class),
+    LINKER(MessageType.LINKER.getWsMethod(), ch.class),
+    LINK_MIC_BATTLE_FRONT_RANK(MessageType.LINK_MIC_BATTLE_FRONT_RANK.getWsMethod(), bp.class),
+    LINK_MIC_BATTLE_PRECISION_MATCH(MessageType.LINK_MIC_BATTLE_PRECISION_MATCH.getWsMethod(), bt.class),
+    LINK_MIC_BATTLE_INVITE(MessageType.LINK_MIC_BATTLE_INVITE.getWsMethod(), bq.class),
+    LINK_MIC_BATTLE_REJECT(MessageType.LINK_MIC_BATTLE_REJECT.getWsMethod(), bv.class),
+    LINK_MIC_BATTLE_CANCEL(MessageType.LINK_MIC_BATTLE_CANCEL.getWsMethod(), bn.class),
+    LINK_MIC_PK_ICON_BUBBLE(MessageType.LINK_MIC_PK_ICON_BUBBLE.getWsMethod(), cc.class),
+    LINK_MIC_SIGNAL(MessageType.LINK_MIC_SIGNAL.getWsMethod(), cd.class),
+    ROOM_IMG(MessageType.ROOM_IMG_MESSAGE.getWsMethod(), dw.class),
+    BATTLE_MODE(MessageType.BATTLE_MODE.getWsMethod(), bs.class),
+    BANNER_UPDATE(MessageType.BANNER_UPDATE.getWsMethod(), h.class),
+    GAME_GUIZ(MessageType.GAME_QUIZ.getWsMethod(), ay.class),
+    LINK_MIC_ARMIES(MessageType.LINK_MIC_ARMIES.getWsMethod(), bm.class),
+    LINK_MIC_BATTLE(MessageType.LINK_MIC_BATTLE.getWsMethod(), br.class),
+    LINK_MIC_BATTLE_FINISH(MessageType.LINK_MIC_BATTLE_FINISH.getWsMethod(), bo.class),
+    LINK_MIC_BATTLE_TEAM_TASK(MessageType.LINK_MIC_BATTLE_TEAM_TASK.getWsMethod(), bx.class),
+    LINK_MIC_BATTLE_TASK(MessageType.LINK_MIC_BATTLE_TASK.getWsMethod(), bw.class),
+    LINK_MIC_BATTLE_PUNISH(MessageType.LINK_MIC_BATTLE_PUNISH.getWsMethod(), bu.class),
+    TURN_TABLE_BURST_V2(MessageType.TURN_TABLE_BURST_V2.getWsMethod(), eq.class),
+    GIFT_UPDATE(MessageType.GIFT_UPDATE.getWsMethod(), bc.class),
+    COMMON_TOAST(MessageType.COMMON_TOAST.getWsMethod(), y.class),
+    COMMON_GUIDE(MessageType.COMMON_GUIDE.getWsMethod(), w.class),
+    LUCKY_BOX(MessageType.LUCKY_BOX.getWsMethod(), cm.class),
+    SHORT_TOUCH_AREA(MessageType.SHORT_TOUCH_AREA_MESSAGE.getWsMethod(), eh.class),
+    COMMENT_IMAGE(MessageType.COMMENT_IMAGE.getWsMethod(), u.class),
+    FANS_CLUB_STATISTICS(MessageType.FANS_CLUB_STATISTICS.getWsMethod(), FansclubStatisticMessage.class),
+    USER_SEQ(MessageType.USER_SEQ.getWsMethod(), ee.class),
+    ROOM_STATS(MessageType.ROOM_STATS.getWsMethod(), RoomStatsMessage.class),
+    ROOM_VERIFY(MessageType.ROOM_VERIFY.getWsMethod(), ef.class),
+    LIVE_SHOPPING(MessageType.LIVE_SHOPPING.getWsMethod(), cj.class),
+    FANS_CLUB(MessageType.FANS_CLUB.getWsMethod(), an.class),
+    CREATE_RED_PACKET(MessageType.CREATE_RED_PACKET.getWsMethod(), ab.class),
+    RECOMMEND_GOODS(MessageType.RECOMMEND_GOODS.getWsMethod(), fa.class),
+    RECOMMEND_COUPON(MessageType.RECOMMEND_COUPON.getWsMethod(), ez.class),
+    GOODS_ORDER(MessageType.GOODS_ORDER.getWsMethod(), ey.class),
+    FANS_CLUB_REVIEW(MessageType.FANS_CLUB_REVIEW.getWsMethod(), ao.class),
+    FANS_CLUB_GUIDE(MessageType.FANS_CLUB_GUIDE.getWsMethod(), am.class),
+    MEDIA_REPLAY(MessageType.MEDIA_REPLAY.getWsMethod(), co.class),
+    FOLLOW_GUIDE(MessageType.FOLLOW_GUIDE.getWsMethod(), ap.class),
+    FREE_CELL_GIFT_MESSAGE(MessageType.FREE_CELL_GIFT_MESSAGE.getWsMethod(), ar.class),
+    DUTY_GIFT_MESSAGE(MessageType.DUTY_GIFT_MESSAGE.getWsMethod(), al.class),
+    GUIDE_MESSAGE(MessageType.GUIDE_MESSAGE.getWsMethod(), bf.class),
+    ASSET_MESSAGE(MessageType.ASSET_MESSAGE.getWsMethod(), com.bytedance.android.livesdk.message.model.c.class),
+    DOU_PLUS_MESSAGE(MessageType.DOU_PLUS_MESSAGE.getWsMethod(), ai.class),
+    IM_DELETE(MessageType.IM_DELETE.getWsMethod(), bg.class),
+    LIVE_ECOM_MESSAGE(MessageType.LIVE_ECOM_MESSAGE.getWsMethod(), ci.class),
+    DOUYIN_OFFICIAL_TASK_INFO(MessageType.DOUYIN_OFFICIAL_TASK_INFO.getWsMethod(), df.class),
+    CEREMONY_MESSAGE(MessageType.CEREMONY_MESSAGE.getWsMethod(), r.class),
+    RECOMMEND_USER_MESSAGE(MessageType.RECOMMEND_USER_MESSAGE.getWsMethod(), dm.class),
+    D_H5_Message(MessageType.D_H5_MESSAGE.getWsMethod(), de.class),
+    GAME_GIFT_MESSAGE(MessageType.GAME_GIFT_MESSAGE.getWsMethod(), as.class),
+    FRATERNITY_MESSAGE(MessageType.FRATERNITY_MESSAGE.getWsMethod(), aq.class),
+    DRIVE_GIFT_MESSAGE(MessageType.DRIVE_GIFT_MESSAGE.getWsMethod(), ak.class),
+    PORTAL_MESSAGE(MessageType.PORTAL_MESSAGE.getWsMethod(), db.class),
+    LOTTERY_EVENT_V2_MESSAGE(MessageType.LOTTERY_V2_EVENT.getWsMethod(), LotteryEventMessage.class),
+    QUIZ_START_MESSAGE(MessageType.QUIZ_START_MESSAGE.getWsMethod(), dk.class),
+    QUIZ_CHANGE_MESSAGE(MessageType.QUIZ_CHANGE_MESSAGE.getWsMethod(), dh.class),
+    QUIZ_RESULT_MESSAGE(MessageType.QUIZ_RESULT_MESSAGE.getWsMethod(), dj.class),
+    NOBLE_UPGRADE_MESSAGE(MessageType.NOBLE_UPGRADE_MESSAGE.getWsMethod(), cu.class),
+    NOBLE_TOAST_MESSAGE(MessageType.NOBLE_TOAST_MESSAGE.getWsMethod(), ct.class),
+    NOBLE_ENTER_LEAVE_MESSAGE(MessageType.NOBLE_ENTER_LEAVE_MESSAGE.getWsMethod(), cs.class),
+    BINDING_GIFT_MESSAGE(MessageType.BINDING_GIFT_MESSAGE.getWsMethod(), l.class),
+    BEGINNER_GUIDE_MESSAGE(MessageType.BEGINNER_GUIDE_MESSAGE.getWsMethod(), k.class),
+    GIFT_VOTE_MESSAGE(MessageType.GIFT_VOTE_MESSAGE.getWsMethod(), bd.class),
+    CHIJI_NOTICE_MESSAGE(MessageType.CHIJI_NOTICE_MESSAGE.getWsMethod(), t.class),
+    POPULAR_CARD_MESSAGE(MessageType.POPULAR_CARD_MESSAGE.getWsMethod(), da.class),
+    OFFICIAL_ROOM_MESSAGE(MessageType.OFFICIAL_ROOM_MESSAGE.getWsMethod(), cz.class),
+    UPDATE_KOI_ROOM_STATUS_MESSAGE(MessageType.UPDATE_KOI_ROOM_STATUS_MESSAGE.getWsMethod(), es.class),
+    COMMON_POPUP_MESSAGE(MessageType.COMMON_POPUP_MESSAGE.getWsMethod(), x.class),
+    REWARD_TASK_MESSAGE(MessageType.REWARD_TASK_MESSAGE.getWsMethod(), ek.class),
+    IN_ROOM_BANNER_REFRESH(MessageType.IN_ROOM_BANNER_REFRESH_MESSAGE.getWsMethod(), bi.class),
+    ROOM_AUTH_MESSAGE(MessageType.ROOM_AUTH_MESSAGE.getWsMethod(), ds.class),
+    CAR_SHOW_MESSAGE(MessageType.CAR_SHOW_MESSAGE.getWsMethod(), o.class),
+    CAR_SERIES_INFO_MESSAGE(MessageType.CAR_SERIES_INFO_MESSAGE.getWsMethod(), p.class),
+    CNY_A_TASK_MESSAGE(MessageType.CNY_A_TASK_MESSAGE.getWsMethod(), m.class),
+    CNY_REWARD_MESSAGE(MessageType.CNY_REWARD_MESSAGE.getWsMethod(), n.class),
+    DOU_PLUS_INDICATOR_MESSAGE(MessageType.DOU_PLUS_INDICATOR_MESSAGE.getWsMethod(), aj.class),
+    AUTH_NOTIFY_MESSAGE(MessageType.AUTH_NOTIFY_MESSAGE.getWsMethod(), f.class),
+    VIP_SEAT_MESSAGE(MessageType.VIP_SEAT_MESSAGE.getWsMethod(), VIPSeatMessage.class),
+    VIP_RENEW_MESSAGE(MessageType.VIP_INFO_MESSAGE.getWsMethod(), VIPInfoMessage.class),
+    ROOM_HOTSPOT_MESSAGE(MessageType.ROOM_HOTSPOT_MESSAGE.getWsMethod(), dv.class),
+    LIKE_MESSAGE(MessageType.LIKE_MESSAGE.getWsMethod(), bk.class),
+    LIVE_STAMP_MESSAGE(MessageType.STAMP_MESSAGE.getWsMethod(), StampMessage.class),
+    NABOB_IM_MESSAGE(MessageType.NABOB_IM_MESSAGE.getWsMethod(), cr.class),
+    TOOLBAR_ITEM_MESSAGE(MessageType.TOOLBAR_ITEM_MESSAGE.getWsMethod(), eo.class),
+    COVER_MESSAGE(MessageType.COVER_MESSAGE.getWsMethod(), ed.class),
+    VERIFY_CODE_MESSAGE(MessageType.VERIFY_CODE_MESSAGE.getWsMethod(), ev.class),
+    COMMERCE_MESSAGE(MessageType.COMMERCE_MESSAGE.getWsMethod(), v.class),
+    OFFICIAL_CHANNEL_FOR_USER_MESSAGE(MessageType.OFFICIAL_CHANNEL_FOR_USER_MESSAGE.getWsMethod(), cy.class),
+    OFFICIAL_CHANNEL_FOR_ANCHOR_MESSAGE(MessageType.OFFICIAL_CHANNEL_FOR_ANCHOR_MESSAGE.getWsMethod(), cx.class),
+    OFFICIAL_CHANNEL_MODIFY_MESSAGE(MessageType.OFFICIAL_CHANNEL_MODIFY_MESSAGE.getWsMethod(), cw.class),
+    ANCHOR_GAME_GIFT_STATUS_MESSAGE(MessageType.ANCHOR_GAME_GIFT_STATUS_MESSAGE.getWsMethod(), at.class),
+    ANCHOR_BACK_RECORD_MESSAGE(MessageType.ANCHOR_BACK_RECORD_MESSAGE.getWsMethod(), g.class),
+    LINKER_CONTRIBUTE_MESSAGE(MessageType.LINKER_CONTRIBUTE_MESSAGE.getWsMethod(), cg.class),
+    LINK_SETTING_NOTIFY_MESSAGE(MessageType.LINK_SETTING_NOTIFY_MESSAGE.getWsMethod(), cf.class),
+    ANCHOR_TASK_MESSAGE(MessageType.ANCHOR_TASK_MESSAGE.getWsMethod(), com.bytedance.android.livesdk.message.model.b.class),
+    ANCHOR_GAME_STATE_MESSAGE(MessageType.ANCHOR_GAME_STATE_MESSAGE.getWsMethod(), com.bytedance.android.livesdk.message.model.a.class),
+    ROOM_CONFIG_MESSAGE(MessageType.ROOM_CONFIG_MESSAGE.getWsMethod(), du.class),
+    GAME_INVITE_REPLY_MESSAGE(MessageType.GAME_INVITE_REPLY_MESSAGE.getWsMethod(), av.class),
+    RankListAwardMessage(MessageType.DAILY_RANK_AWARD.getWsMethod(), RankListAwardMessage.class),
+    STREAM_CONTROL_MESSAGE(MessageType.STREAM_CONTROL_MESSAGE.getWsMethod(), ck.class),
+    LINK_MIC_GUIDE_MESSAGE(MessageType.LINK_MIC_GUIDE_MESSAGE.getWsMethod(), bz.class),
+    GAME_UPDATE_PRESENT_MESSAGE(MessageType.GAME_UPDATE_PRESENT_MESSAGE.getWsMethod(), ew.class),
+    GAME_INVITE_MESSAGE(MessageType.GAME_INVITE_MESSAGE.getWsMethod(), au.class),
+    LINK_MIC_DYNAMIC_EMOJI_MESSAGE(MessageType.LINK_MIC_DYNAMIC_EMOJI_MESSAGE.getWsMethod(), by.class),
+    PULL_STREAM_UPDATE(MessageType.PULL_STREAM_UPDATE.getWsMethod(), PullStreamUpdateMessage.class),
+    TOAST_MESSAGE(MessageType.TOAST_MESSAGE.getWsMethod(), em.class),
+    MAGIC_GESTURE_ACTIVITY_MESSAGE(MessageType.MAGIC_GESTURE_ACTIVITY_MESSAGE.getWsMethod(), cn.class),
+    ROOM_INTRO_MESSAGE(MessageType.ROOM_INTRO_MESSAGE.getWsMethod(), dx.class),
+    OFFICIAL_CHANNEL_MESSAGE(MessageType.OFFICIAL_CHANNEL_MESSAGE.getWsMethod(), ce.class),
+    ROOM_BORDER_MESSAGE(MessageType.ROOM_BORDER_MESSAGE.getWsMethod(), dt.class),
+    PRIZE_NOTICE_MESSAGE(MessageType.PRIZE_NOTICE_MESSAGE.getWsMethod(), dd.class),
+    TOOLBAR_CONTROL(MessageType.TOOLBAR_CONTROL_MESSAGE.getWsMethod(), en.class),
+    TRACK_REPORT_MESSAGE(MessageType.TRACK_REPORT_MESSAGE.getWsMethod(), ep.class);
+
+    private static final HashMap<String, a> bK = new HashMap<>();
+    private String bL;
+    private Class<? extends i> bM;
+
+    public static a valueOf(String str) {
+        return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
+    }
+
+    static {
+        for (a aVar : values()) {
+            bK.put(aVar.bL, aVar);
+        }
+    }
+
+    a(String str, Class cls) {
+        this.bL = str;
+        this.bM = cls;
+    }
+
+    public static Class<? extends i> a(String str) {
+        HashMap<String, a> hashMap = bK;
+        if (hashMap.containsKey(str)) {
+            return ((a) ZeusTransformUtils.preCheckCast(hashMap.get(str), a.class, "com.byted.broadcast.lite")).bM;
+        }
+        return null;
+    }
+}

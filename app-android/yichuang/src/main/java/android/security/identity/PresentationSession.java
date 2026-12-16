@@ -1,0 +1,18 @@
+package android.security.identity;
+
+import java.security.InvalidKeyException;
+import java.security.KeyPair;
+import java.security.PublicKey;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_33_039.dex */
+public abstract class PresentationSession {
+    public abstract CredentialDataResult getCredentialData(String str, CredentialDataRequest credentialDataRequest) throws NoAuthenticationKeyAvailableException, InvalidReaderSignatureException, InvalidRequestMessageException, EphemeralPublicKeyNotFoundException;
+
+    public abstract long getCredstoreOperationHandle();
+
+    public abstract KeyPair getEphemeralKeyPair();
+
+    public abstract void setReaderEphemeralPublicKey(PublicKey publicKey) throws InvalidKeyException;
+
+    public abstract void setSessionTranscript(byte[] bArr);
+}

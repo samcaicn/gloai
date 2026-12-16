@@ -1,0 +1,11 @@
+package androidx.camera.camera2.interop;
+
+import androidx.annotation.experimental.Experimental;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+
+@Experimental
+@Retention(RetentionPolicy.CLASS)
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
+public @interface ExperimentalCamera2Interop {
+}

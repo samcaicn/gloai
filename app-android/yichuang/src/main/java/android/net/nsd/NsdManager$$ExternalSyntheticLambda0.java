@@ -1,0 +1,12 @@
+package android.net.nsd;
+
+import java.util.concurrent.Executor;
+
+/* compiled from: D8$$SyntheticClass */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_44_039.dex */
+public final /* synthetic */ class NsdManager$$ExternalSyntheticLambda0 implements Executor {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+}

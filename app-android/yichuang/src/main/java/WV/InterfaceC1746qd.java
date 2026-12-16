@@ -1,0 +1,12 @@
+package WV;
+
+/* compiled from: chromium-TrichromeWebViewGoogle.aab-stable-699813531 */
+/* renamed from: WV.qd, reason: case insensitive filesystem */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_9_039.dex */
+public interface InterfaceC1746qd {
+    void a(C1809rd c1809rd);
+
+    void b(C1809rd c1809rd);
+
+    void c();
+}

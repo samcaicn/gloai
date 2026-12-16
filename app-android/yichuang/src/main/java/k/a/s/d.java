@@ -1,0 +1,7 @@
+package k.a.s;
+
+/* compiled from: Consumer.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
+public interface d<T> {
+    void accept(T t2);
+}

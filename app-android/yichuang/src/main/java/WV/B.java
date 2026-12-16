@@ -1,0 +1,13 @@
+package WV;
+
+/* compiled from: chromium-TrichromeWebViewGoogle.aab-stable-699813531 */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_9_039.dex */
+public final class B {
+    public static final B c = new Object();
+    public volatile Thread a;
+    public volatile B b;
+
+    public B() {
+        C.e.e(this, Thread.currentThread());
+    }
+}

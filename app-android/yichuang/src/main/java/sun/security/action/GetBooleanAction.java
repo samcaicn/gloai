@@ -1,0 +1,26 @@
+package sun.security.action;
+
+import java.security.AccessController;
+import java.security.PrivilegedAction;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_41_039.dex */
+public class GetBooleanAction implements PrivilegedAction<Boolean> {
+    private String theProp;
+
+    public GetBooleanAction(String theProp) {
+        this.theProp = theProp;
+    }
+
+    /* JADX WARN: Can't rename method to resolve collision */
+    @Override // java.security.PrivilegedAction
+    public Boolean run() {
+        return Boolean.valueOf(Boolean.getBoolean(this.theProp));
+    }
+
+    public static boolean privilegedGetProperty(String theProp) {
+        if (System.getSecurityManager() == null) {
+            return Boolean.getBoolean(theProp);
+        }
+        return ((Boolean) AccessController.doPrivileged(new GetBooleanAction(theProp))).booleanValue();
+    }
+}

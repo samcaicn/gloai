@@ -1,0 +1,20 @@
+package android.net;
+
+import android.util.EventLog;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_33_039.dex */
+public class EventLogTags {
+    public static final int NTP_FAILURE = 50081;
+    public static final int NTP_SUCCESS = 50080;
+
+    private EventLogTags() {
+    }
+
+    public static void writeNtpSuccess(String server, long rtt, long offset) {
+        EventLog.writeEvent(NTP_SUCCESS, server, Long.valueOf(rtt), Long.valueOf(offset));
+    }
+
+    public static void writeNtpFailure(String server, String msg) {
+        EventLog.writeEvent(NTP_FAILURE, server, msg);
+    }
+}

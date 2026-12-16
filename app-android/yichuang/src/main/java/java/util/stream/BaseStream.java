@@ -1,0 +1,25 @@
+package java.util.stream;
+
+import java.util.Iterator;
+import java.util.Spliterator;
+import java.util.stream.BaseStream;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_41_039.dex */
+public interface BaseStream<T, S extends BaseStream<T, S>> extends AutoCloseable {
+    @Override // java.lang.AutoCloseable
+    void close();
+
+    boolean isParallel();
+
+    Iterator<T> iterator();
+
+    S onClose(Runnable runnable);
+
+    S parallel();
+
+    S sequential();
+
+    Spliterator<T> spliterator();
+
+    S unordered();
+}

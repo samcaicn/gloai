@@ -1,0 +1,12 @@
+package WV;
+
+/* compiled from: chromium-TrichromeWebViewGoogle.aab-stable-699813531 */
+/* renamed from: WV.as, reason: case insensitive filesystem */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_9_039.dex */
+public final class C0732as {
+    public final /* synthetic */ C0797bs a;
+
+    public C0732as(C0797bs c0797bs) {
+        this.a = c0797bs;
+    }
+}

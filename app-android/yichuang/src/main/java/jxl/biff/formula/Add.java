@@ -1,0 +1,19 @@
+package jxl.biff.formula;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
+public class Add extends BinaryOperator implements ParsedThing {
+    @Override // jxl.biff.formula.Operator
+    public int getPrecedence() {
+        return 4;
+    }
+
+    @Override // jxl.biff.formula.BinaryOperator
+    public String getSymbol() {
+        return "+";
+    }
+
+    @Override // jxl.biff.formula.BinaryOperator
+    public Token getToken() {
+        return Token.ADD;
+    }
+}

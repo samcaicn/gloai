@@ -1,0 +1,9 @@
+package android.bluetooth.hfp;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_37_039.dex */
+public final class BluetoothHfpProtoEnums {
+    public static final int SCO_CODEC_CVSD = 1;
+    public static final int SCO_CODEC_LC3 = 3;
+    public static final int SCO_CODEC_MSBC = 2;
+    public static final int SCO_CODEC_UNKNOWN = 0;
+}

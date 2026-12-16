@@ -1,0 +1,36 @@
+package f.m.c.p.r.g.e;
+
+import com.google.zxing.FormatException;
+
+/* compiled from: DecodedNumeric.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
+public final class o extends p {
+    public final int b;
+    public final int c;
+
+    public o(int i, int i2, int i3) {
+        super(i);
+        if (i2 >= 0 && i2 <= 10 && i3 >= 0 && i3 <= 10) {
+            this.b = i2;
+            this.c = i3;
+            return;
+        }
+        throw FormatException.getFormatInstance();
+    }
+
+    public int b() {
+        return this.b;
+    }
+
+    public int c() {
+        return this.c;
+    }
+
+    public boolean d() {
+        return this.b == 10;
+    }
+
+    public boolean e() {
+        return this.c == 10;
+    }
+}

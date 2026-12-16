@@ -1,0 +1,12 @@
+package WV;
+
+/* compiled from: chromium-TrichromeWebViewGoogle.aab-stable-699813531 */
+/* renamed from: WV.Og, reason: case insensitive filesystem */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_9_039.dex */
+public final /* synthetic */ class RunnableC0369Og implements Runnable {
+    @Override // java.lang.Runnable
+    public final void run() {
+        J.N.V(21);
+        AbstractC0721ah.a.registerComponentCallbacks(new AC());
+    }
+}

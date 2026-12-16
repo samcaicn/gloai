@@ -1,0 +1,30 @@
+package com.airbnb.lottie.model.animatable;
+
+import com.airbnb.lottie.animation.keyframe.BaseKeyframeAnimation;
+import com.airbnb.lottie.animation.keyframe.GradientColorKeyframeAnimation;
+import com.airbnb.lottie.model.content.GradientColor;
+import com.airbnb.lottie.value.Keyframe;
+import com.volcengine.zeus.transform.ZeusTransformUtils;
+import java.util.List;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
+public class AnimatableGradientColorValue extends BaseAnimatableValue<GradientColor, GradientColor> {
+    @Override // com.airbnb.lottie.model.animatable.BaseAnimatableValue
+    public /* bridge */ /* synthetic */ List<Keyframe<GradientColor>> getKeyframes() {
+        return super.getKeyframes();
+    }
+
+    @Override // com.airbnb.lottie.model.animatable.BaseAnimatableValue
+    public /* bridge */ /* synthetic */ String toString() {
+        return super.toString();
+    }
+
+    public AnimatableGradientColorValue(List<Keyframe<GradientColor>> list) {
+        super((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
+    }
+
+    @Override // com.airbnb.lottie.model.animatable.AnimatableValue
+    public BaseKeyframeAnimation<GradientColor, GradientColor> createAnimation() {
+        return new GradientColorKeyframeAnimation(this.keyframes);
+    }
+}

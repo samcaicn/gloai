@@ -1,0 +1,8 @@
+package com.bytedance.android.live.core.rxutils.autodispose.c;
+
+import io.reactivex.MaybeObserver;
+import io.reactivex.disposables.Disposable;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
+public interface a extends MaybeObserver, Disposable {
+}

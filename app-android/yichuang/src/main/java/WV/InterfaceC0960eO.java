@@ -1,0 +1,10 @@
+package WV;
+
+import java.util.Iterator;
+
+/* compiled from: chromium-TrichromeWebViewGoogle.aab-stable-699813531 */
+/* renamed from: WV.eO, reason: case insensitive filesystem */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_9_039.dex */
+public interface InterfaceC0960eO {
+    Iterator iterator();
+}

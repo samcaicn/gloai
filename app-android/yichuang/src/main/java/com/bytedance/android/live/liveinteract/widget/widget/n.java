@@ -1,0 +1,18 @@
+package com.bytedance.android.live.liveinteract.widget.widget;
+
+import com.bytedance.android.live.linkpk.c;
+import com.bytedance.android.livesdk.message.model.DailyRankMessage;
+import kotlin.Metadata;
+
+@Metadata(bv = {1, 0, 3}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
+public final /* synthetic */ class n {
+    public static final /* synthetic */ int[] a;
+
+    static {
+        int[] iArr = new int[c.e.values().length];
+        a = iArr;
+        iArr[c.e.d.ordinal()] = 1;
+        iArr[c.e.b.ordinal()] = 2;
+    }
+}
