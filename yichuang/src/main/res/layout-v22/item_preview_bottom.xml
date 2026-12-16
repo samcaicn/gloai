@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginLeft="6dp"
+    android:layout_marginRight="6dp"
+    android:layout_marginHorizontal="6dp">
+    <FrameLayout
+        android:layout_width="68dp"
+        android:layout_height="80dp">
+        <com.six.common.view.NiceImageView
+            android:id="@+id/iv_img"
+            android:layout_width="68dp"
+            android:layout_height="80dp"
+            android:scaleType="centerCrop"
+            app:corner_radius="10dp"/>
+        <View
+            android:layout_gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:bl_corners_radius="10dp"
+            app:bl_stroke_color="@color/white"
+            app:bl_stroke_width="1dp"/>
+        <View
+            android:layout_gravity="center"
+            android:id="@+id/view_select"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:bl_corners_radius="9dp"
+            app:bl_stroke_color="@color/font_main"
+            app:bl_stroke_width="2dp"/>
+    </FrameLayout>
+</FrameLayout>

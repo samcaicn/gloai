@@ -1,0 +1,55 @@
+package f.g.a.j.m.d;
+
+import android.graphics.Bitmap;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/* compiled from: BitmapResource.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
+public class e implements f.g.a.j.k.s<Bitmap>, f.g.a.j.k.o {
+    public final Bitmap a;
+    public final f.g.a.j.k.x.e b;
+
+    public e(@NonNull Bitmap bitmap, @NonNull f.g.a.j.k.x.e eVar) {
+        f.g.a.p.i.e(bitmap, "Bitmap must not be null");
+        this.a = bitmap;
+        f.g.a.p.i.e(eVar, "BitmapPool must not be null");
+        this.b = eVar;
+    }
+
+    @Nullable
+    public static e d(@Nullable Bitmap bitmap, @NonNull f.g.a.j.k.x.e eVar) {
+        if (bitmap == null) {
+            return null;
+        }
+        return new e(bitmap, eVar);
+    }
+
+    @Override // f.g.a.j.k.s
+    public void a() {
+        this.b.c(this.a);
+    }
+
+    @Override // f.g.a.j.k.s
+    @NonNull
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public Bitmap get() {
+        return this.a;
+    }
+
+    @Override // f.g.a.j.k.s
+    @NonNull
+    public Class<Bitmap> c() {
+        return Bitmap.class;
+    }
+
+    @Override // f.g.a.j.k.s
+    public int getSize() {
+        return f.g.a.p.j.g(this.a);
+    }
+
+    @Override // f.g.a.j.k.o
+    public void initialize() {
+        this.a.prepareToDraw();
+    }
+}

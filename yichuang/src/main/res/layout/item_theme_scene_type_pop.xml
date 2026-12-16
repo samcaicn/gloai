@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_root_view"
+    android:background="@color/bg_2E2849"
+    android:layout_width="96dp"
+    android:layout_height="40dp">
+    <View
+        android:id="@+id/view_sel"
+        android:background="@color/font_958CFE"
+        android:layout_width="4dp"
+        android:layout_height="18dp"
+        android:layout_centerVertical="true"
+        app:bl_corners_bottomRightRadius="2dp"
+        app:bl_corners_topRightRadius="2dp"
+        app:bl_solid_color="@color/font_958CFE"/>
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true">
+        <ImageView
+            android:id="@+id/iv_icon"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:src="@drawable/icon_pendant_classify_manage"
+            android:layout_marginEnd="3dp"/>
+        <TextView
+            android:textSize="13sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:id="@+id/tv_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="热门"/>
+    </LinearLayout>
+    <View
+        android:id="@+id/view_line"
+        android:background="@color/white_10"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_alignParentBottom="true"/>
+</RelativeLayout>

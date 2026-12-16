@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingRight="12dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="12dp">
+    <ImageView
+        android:id="@+id/beauty_box_img"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:src="@drawable/demo_icon_buffing_nor"
+        android:adjustViewBounds="true"/>
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp">
+        <TextView
+            android:textSize="12sp"
+            android:textColor="@color/color_349EFD"
+            android:id="@+id/beauty_box_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <View
+            android:id="@+id/view_sel"
+            android:background="@drawable/shape_cir_ffffff"
+            android:layout_width="4dp"
+            android:layout_height="4dp"
+            android:layout_marginStart="4dp"/>
+    </LinearLayout>
+</LinearLayout>

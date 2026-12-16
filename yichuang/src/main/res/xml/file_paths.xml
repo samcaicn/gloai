@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <external-path
+        name="files_root"
+        path="Android/data/${applicationId}/"/>
+    <external-path
+        name="external_storage_root"
+        path="."/>
+    <external-path
+        name="tt_external_root"
+        path="."/>
+    <external-path
+        name="tt_external_download"
+        path="Download"/>
+    <external-files-path
+        name="tt_external_files_download"
+        path="Download"/>
+    <files-path
+        name="tt_internal_file_download"
+        path="Download"/>
+    <cache-path
+        name="tt_internal_cache_download"
+        path="Download"/>
+    <root-path
+        name="root_path"
+        path="/"/>
+    <files-path
+        name="files_path"
+        path="/"/>
+    <cache-path
+        name="cache_path"
+        path="/"/>
+    <external-path
+        name="external_path"
+        path="/"/>
+    <external-files-path
+        name="external_file_path"
+        path="/"/>
+    <external-cache-path
+        name="external_cache_path"
+        path="/"/>
+</resources>

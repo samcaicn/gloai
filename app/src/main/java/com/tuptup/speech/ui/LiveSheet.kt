@@ -84,10 +84,20 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
     val vhUseWeb = remember {
         settings.platformCookies("视频号").isNotBlank() && !settings.vhUseRpaFallback
     }
+    // 无障碍授权状态实时刷新（开启后卡片自动从「引导」切到「就绪」）
+    var rpaOn by remember { mutableStateOf(WechatChannelsRpa.isEnabled(ctx)) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            rpaOn = WechatChannelsRpa.isEnabled(ctx)
+            kotlinx.coroutines.delay(1200)
+        }
+    }
     val logged = remember {
-        val vhReady = WechatChannelsRpa.isEnabled(ctx)
+        // 视频号始终展示：没有网页登录态、无障碍也没开时仍显示入口，
+        // 选中后给出「开启无障碍 / 扫码登录」的明确引导。
+        // 旧逻辑把它藏起来，用户看不到任何提示，误以为 App 没在采集。
         Platforms.ALL.filter { p ->
-            (p.name == "视频号" && (vhUseWeb || vhReady)) || settings.isPlatformLoggedIn(p.name)
+            p.name == "视频号" || settings.isPlatformLoggedIn(p.name)
         }
     }
     var selected by remember { mutableStateOf(logged.firstOrNull()?.name ?: "") }
@@ -106,7 +116,7 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
         if (isVh && !vhUseWeb) {
             WechatChannelsRpa.onState(
                 if (WechatChannelsRpa.isEnabled(ctx)) "微信直播已就绪 · 等待开播"
-                else "请先在平台登录里开启无障碍授权"
+                else "未开启无障碍 · 点下方「去开启无障碍」"
             )
         }
     }
@@ -214,28 +224,47 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                         ) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally,
                                 modifier = Modifier.padding(24.dp)) {
-                                Text("视频号 · 无障碍兜底", color = TextMain,
-                                    fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                Text(if (rpaOn) "视频号 · 评论采集中" else "视频号 · 未开启无障碍",
+                                    color = TextMain, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(8.dp))
-                                Text("当前没有网页登录态。到平台登录里扫码成功后会自动切回网页通道。",
-                                    color = Muted, fontSize = 11.sp)
-                                Spacer(Modifier.height(8.dp))
-                                Text("在微信里开播（或点下面的自动开播），服务会自动读取评论、"
-                                    + "让 AI 回复并用豆包播讲。锁屏也能继续。",
-                                    color = Muted, fontSize = 12.sp)
-                                Spacer(Modifier.height(14.dp))
-                                Text(rpaStatus, color = AccentDeep, fontSize = 12.sp)
-                                Spacer(Modifier.height(16.dp))
-                                Button(onClick = { WechatChannelsRpa.openWechat(ctx) },
-                                    colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                                    Text("打开微信", color = Color.White, fontSize = 12.sp)
-                                }
-                                Spacer(Modifier.height(8.dp))
-                                OutlinedButton(onClick = {
-                                    if (!WechatChannelsRpa.startLive(null)) {
-                                        toast = "请先在平台登录里开启无障碍授权"
+                                if (!rpaOn) {
+                                    // 明确告诉用户：不开启就采不到，并给出两条可用路径
+                                    Text("评论自动采集需要「快直播」的无障碍权限。",
+                                        color = Muted, fontSize = 12.sp)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text("注意：无障碍只能读取本机主微信的直播页；" +
+                                        "如果直播开在「微信分身」里，请改用网页扫码登录。",
+                                        color = Muted, fontSize = 11.sp)
+                                    Spacer(Modifier.height(14.dp))
+                                    Button(onClick = { WechatChannelsRpa.openSettings(ctx) },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                                        Text("去开启无障碍", color = Color.White, fontSize = 12.sp)
                                     }
-                                }) { Text("自动开播", fontSize = 12.sp) }
+                                    Spacer(Modifier.height(8.dp))
+                                    OutlinedButton(onClick = {
+                                        toast = "也可在 个人中心 → 平台登录 → 视频号 里扫码登录（不依赖无障碍）"
+                                    }) { Text("改用网页扫码登录", fontSize = 11.sp) }
+                                } else {
+                                    Text("当前没有网页登录态。到平台登录里扫码成功后会自动切回网页通道。",
+                                        color = Muted, fontSize = 11.sp)
+                                    Spacer(Modifier.height(8.dp))
+                                    Text("在微信里开播（或点下面的自动开播），服务会自动读取评论、"
+                                        + "让 AI 回复并用豆包播讲。锁屏也能继续。",
+                                        color = Muted, fontSize = 12.sp)
+                                    Spacer(Modifier.height(14.dp))
+                                    Text(rpaStatus, color = AccentDeep, fontSize = 12.sp)
+                                    Spacer(Modifier.height(16.dp))
+                                    Button(onClick = { WechatChannelsRpa.openWechat(ctx) },
+                                        colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                                        Text("打开微信", color = Color.White, fontSize = 12.sp)
+                                    }
+                                    Spacer(Modifier.height(8.dp))
+                                    OutlinedButton(onClick = {
+                                        if (!WechatChannelsRpa.startLive(null)) {
+                                            toast = "无障碍未就绪，请检查系统设置里的授权"
+                                        }
+                                    }) { Text("自动开播", fontSize = 12.sp) }
+                                }
                             }
                         }
                     } else {
@@ -347,6 +376,11 @@ fun LiveSheet(vm: MainViewModel, settings: Settings, onClose: () -> Unit) {
                                 vm.onNewComment("自检", "这是一条自检评论，正在验证回流与播讲",
                                     System.currentTimeMillis())
                             } else if (isVh) {
+                                if (!WechatChannelsRpa.isEnabled(ctx)) {
+                                    // 未授权时先说清楚：自检只验证「注入→播讲」链路，
+                                    // 真实评论仍采不到，避免用户误以为采集正常
+                                    toast = "未开启无障碍，真实评论暂采不到；本次仅验证回流与播讲"
+                                }
                                 WechatChannelsRpa.selfTest()
                             } else {
                                 webViewRef?.evaluateJavascript(

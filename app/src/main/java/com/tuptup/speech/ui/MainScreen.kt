@@ -64,7 +64,21 @@ fun MainScreen(vm: MainViewModel) {
     var showLive by remember { mutableStateOf(false) }
     var showComments by remember { mutableStateOf(false) }
     var showCompanion by remember { mutableStateOf(false) }
-    var showStudio by remember { mutableStateOf(false) }
+
+    // 无人开播：先把界面隐藏（退回后台），再开始播讲——只留悬浮窗继续采集/回复/播讲。
+    // 顺序有意为之：先隐藏再出声，避免「点开就播报」的突兀。
+    fun startUnmanned() {
+        (ctx as? android.app.Activity)?.moveTaskToBack(true)
+        vm.startBackgroundSpeech()
+        TtsFloatWindow.show(ctx)
+    }
+
+    // 有人开播：直接拉起易创相机移植过来的原生开播界面（LmZbActivity，含实景/绿幕/蓝幕/AI 四模式）。
+    fun startYcLive() {
+        val intent = android.content.Intent(ctx, com.luxin.yichuang.ui.act.LmZbActivity::class.java)
+        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        ctx.startActivity(intent)
+    }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -163,7 +177,8 @@ fun MainScreen(vm: MainViewModel) {
             }
         },
         bottomBar = {
-            if (!showComments && !showCompanion) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            // 有人开播/陪播/评论页为全屏工作区，隐藏底部导航避免遮挡
+            if (!showComments && !showCompanion && !showYcLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "快速开播" to Icons.Default.PlayArrow,
@@ -191,7 +206,8 @@ fun MainScreen(vm: MainViewModel) {
             when (tab) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
-                    onCompanion = { showCompanion = true }, onStudio = { showStudio = true })
+                    onCompanion = { showCompanion = true }, onUnmanned = { startUnmanned() },
+                    onYcLive = { startYcLive() })
                 1 -> AssistantPage(vm, Modifier.padding(pad), onLive = { showLive = true },
                     onComments = { showComments = true }, onCompanion = { showCompanion = true },
                     onTab = { i -> tab = i })
@@ -201,14 +217,6 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
-    // 导播台：点「开始直播」后留在编辑页继续可调，采集/播讲走应用级后台；
-    // 需要看平台网页/评论时点「平台页」再开 LiveSheet。
-    if (showStudio) StudioScreen(
-        vm = vm,
-        onClose = { showStudio = false },
-        onStartLive = {},
-        onOpenPlatform = { showLive = true }
-    )
 }
 
 /**

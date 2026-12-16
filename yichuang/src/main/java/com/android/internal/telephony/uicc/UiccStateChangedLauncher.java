@@ -1,0 +1,70 @@
+package com.android.internal.telephony.uicc;
+
+import android.R;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Handler;
+import android.os.Message;
+import android.os.UserHandle;
+import android.telephony.TelephonyManager;
+import android.util.Log;
+import com.android.internal.telephony.uicc.IccCardStatus;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_29_039.dex */
+public class UiccStateChangedLauncher extends Handler {
+    private static final String TAG = "com.android.internal.telephony.uicc.UiccStateChangedLauncher";
+    private static String sDeviceProvisioningPackage;
+    private Context mContext;
+    private boolean[] mIsRestricted = null;
+    private UiccController mUiccController;
+
+    public UiccStateChangedLauncher(Context context, UiccController uiccController) {
+        String string = context.getResources().getString(R.string.contentServiceSync);
+        sDeviceProvisioningPackage = string;
+        if (string == null || string.isEmpty()) {
+            return;
+        }
+        this.mContext = context;
+        this.mUiccController = uiccController;
+        uiccController.registerForIccChanged(this, 1, null);
+    }
+
+    @Override // android.os.Handler
+    public void handleMessage(Message message) {
+        boolean z;
+        if (message.what == 1) {
+            if (this.mIsRestricted == null) {
+                this.mIsRestricted = new boolean[TelephonyManager.getDefault().getPhoneCount()];
+                z = true;
+            } else {
+                z = false;
+            }
+            for (int i = 0; i < this.mIsRestricted.length; i++) {
+                UiccCard uiccCardForPhone = this.mUiccController.getUiccCardForPhone(i);
+                boolean z2 = uiccCardForPhone == null || uiccCardForPhone.getCardState() != IccCardStatus.CardState.CARDSTATE_RESTRICTED;
+                boolean[] zArr = this.mIsRestricted;
+                boolean z3 = zArr[i];
+                if (z2 != z3) {
+                    zArr[i] = !z3;
+                    z = true;
+                }
+            }
+            if (z) {
+                notifyStateChanged();
+                return;
+            }
+            return;
+        }
+        throw new RuntimeException("unexpected event not handled");
+    }
+
+    private void notifyStateChanged() {
+        Intent intent = new Intent("android.intent.action.SIM_STATE_CHANGED");
+        intent.setPackage(sDeviceProvisioningPackage);
+        try {
+            this.mContext.sendBroadcastAsUser(intent, UserHandle.ALL);
+        } catch (Exception e) {
+            Log.e(TAG, e.toString());
+        }
+    }
+}

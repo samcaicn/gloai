@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="155dp"
+    android:layout_marginLeft="5dp"
+    android:layout_marginRight="5dp">
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
+        <com.six.common.view.NiceImageView
+            android:id="@+id/iv_cover"
+            android:layout_width="93dp"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            app:corner_radius="10dp"/>
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/iv_video_type"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/icon_zb_reservation_play"/>
+    </FrameLayout>
+</FrameLayout>

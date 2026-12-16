@@ -34,6 +34,7 @@ import com.tuptup.speech.data.Platforms
 import com.tuptup.speech.data.Settings
 import com.tuptup.speech.ui.theme.*
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -83,6 +84,7 @@ private fun mergeCookies(vararg snapshots: String): String {
 @Composable
 fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     var selected by remember { mutableStateOf<String?>(null) }
     var rpaEnabled by remember { mutableStateOf(WechatChannelsRpa.isEnabled(ctx)) }
     var webView by remember { mutableStateOf<WebView?>(null) }
@@ -91,6 +93,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
     var showRpaFallback by remember(selected) { mutableStateOf(false) }
     val visitedUrls = remember(selected) { mutableSetOf<String>() }
     val savedOnce = remember(selected) { mutableStateOf(false) }
+    /** 主文档连续加载失败：在 WebView 中央盖一个「重新加载」按钮，不再白屏 */
+    var loadFailed by remember(selected) { mutableStateOf(false) }
     if (toast != null) LaunchedEffect(toast) { delay(1800); toast = null }
 
     LaunchedEffect(Unit) {
@@ -114,6 +118,11 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
         CookieManager.getInstance().flush()
         val urls = CookieVault.urlsFor(platform.loginUrl, platform.liveUrl, visitedUrls)
         val snapshot = CookieVault.export(urls)
+        // 新快照为空 = 这次根本没拿到凭证。绝不能拿历史遗留的旧数据充数，否则会误报「已登录」。
+        if (snapshot.isBlank()) {
+            android.util.Log.w("LoginSheet", "saveSnapshot(${platform.name}) 新快照为空，放弃保存")
+            return false
+        }
         val merged = mergeCookies(snapshot, settings.platformCookies(platform.name))
         if (merged.isBlank()) return false
         settings.savePlatformCookies(platform.name, merged)
@@ -132,7 +141,8 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
             probeResult = if (ok) "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
             if (ok && saveSnapshot(platform) && showToast && !savedOnce.value) {
                 savedOnce.value = true
-                toast = "${platform.name} 登录成功，登录态已自动保存"
+                // 只提示不自动关闭：是否登出由用户在浮动条上亲自确认，避免误判把登录页关掉
+                toast = "${platform.name} 登录态已保存 · 点下方「保存并返回」"
             }
         }
     }
@@ -248,10 +258,26 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                         CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
                                         var retryCount = 0
                                         webViewClient = object : android.webkit.WebViewClient() {
+                                            override fun onPageStarted(
+                                                view: WebView?, u: String?,
+                                                favicon: android.graphics.Bitmap?
+                                            ) {
+                                                super.onPageStarted(view, u, favicon)
+                                                android.util.Log.d("PanWebViewDiag", "页面开始 $u")
+                                            }
+
+                                            override fun shouldOverrideUrlLoading(
+                                                view: WebView?, request: WebResourceRequest?
+                                            ): Boolean {
+                                                android.util.Log.d("PanWebViewDiag", "URL跳转 ${request?.url}")
+                                                return false
+                                            }
+
                                             override fun onPageFinished(view: WebView?, u: String?) {
                                                 super.onPageFinished(view, u)
                                                 if (u != null) visitedUrls += u
                                                 retryCount = 0
+                                                loadFailed = false
                                                 CookieManager.getInstance().flush()
                                                 (view as? PanWebView)?.apply {
                                                     dumpScrollMetrics(selected ?: "webview")
@@ -262,6 +288,12 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                     probeResult = if (CookieVault.isLoggedIn(r, platform.loginUrl))
                                                         "已登录 · cookie 自动保存" else "未登录 / 检测不到登录态"
                                                 }
+                                                // 诊断：SPA 若 JS 没跑起来 #app 会是空壳，直接读 URL + body 文本 + DOM 节点数
+                                                view?.evaluateJavascript(
+                                                    "(function(){var b=document.body||document.documentElement;" +
+                                                    "return JSON.stringify({u:location.href,n:(b?b.getElementsByTagName('*').length:-1)," +
+                                                    "t:((b&&b.innerText)?b.innerText:'').slice(0,200)})})()"
+                                                ) { r -> android.util.Log.d("PanWebViewDiag", "页面内容 $selected $r") }
                                                 checkLogin(showToast = true)
                                                 // 把登录按钮滚到可见处并高亮
                                                 view?.evaluateJavascript(
@@ -287,15 +319,71 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 error: android.webkit.WebResourceError?
                                             ) {
                                                 super.onReceivedError(view, request, error)
-                                                if (request?.isForMainFrame == true && retryCount < 2) {
-                                                    retryCount++
-                                                    view?.postDelayed({ view.reload() }, 1200L * retryCount)
+                                                android.util.Log.d("PanWebViewDiag",
+                                                    "资源错误 main=${request?.isForMainFrame} url=${request?.url} code=${error?.errorCode} desc=${error?.description}")
+                                                if (request?.isForMainFrame == true) {
+                                                    if (retryCount < 2) {
+                                                        retryCount++
+                                                        view?.postDelayed({ view.reload() }, 1200L * retryCount)
+                                                    } else {
+                                                        // 三次都失败必须让用户看到，否则一直白屏不知道发生了什么
+                                                        loadFailed = true
+                                                        toast = "登录页加载失败，请检查网络后重新加载"
+                                                    }
                                                 }
+                                            }
+
+                                            override fun onReceivedHttpError(
+                                                view: WebView?, request: WebResourceRequest?,
+                                                error: android.webkit.WebResourceResponse?
+                                            ) {
+                                                super.onReceivedHttpError(view, request, error)
+                                                android.util.Log.d("PanWebViewDiag",
+                                                    "HTTP错误 main=${request?.isForMainFrame} url=${request?.url} status=${error?.statusCode}")
                                             }
                                         }
                                         loadUrl(platform.loginUrl)
                                     }
                                 }, modifier = Modifier.fillMaxSize())
+                                // 主文档重试 3 次仍失败时，盖住白屏给出重试入口
+                                if (loadFailed) {
+                                    Surface(
+                                        color = Card, shape = RoundedCornerShape(14.dp),
+                                        tonalElevation = 2.dp,
+                                        modifier = Modifier.align(Alignment.Center)
+                                            .clickable { webView?.reload(); loadFailed = false }
+                                    ) {
+                                        Text("重新加载登录页", color = AccentDeep, fontSize = 13.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 10.dp))
+                                    }
+                                }
+                                // 登录完成确认条：扫码/网页登录成功后由用户亲自点一下保存并返回。
+                                // 不做成自动关闭——探测可能误判（例如授权页自带会话 cookie），自动关会丢登录态。
+                                Surface(
+                                    color = AccentDeep, shape = RoundedCornerShape(22.dp),
+                                    shadowElevation = 8.dp,
+                                    modifier = Modifier.align(Alignment.BottomCenter)
+                                        .padding(bottom = 16.dp)
+                                        .clickable {
+                                            val p = Platforms.byName(selected ?: "") ?: return@clickable
+                                            if (saveSnapshot(p)) {
+                                                toast = "${p.name} 登录态已保存，正在返回…"
+                                                scope.launch { delay(900); onClose() }
+                                            } else {
+                                                toast = "还没拿到登录凭证，请先在网页里完成登录"
+                                            }
+                                        }
+                                ) {
+                                    Row(Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
+                                        verticalAlignment = Alignment.CenterVertically) {
+                                        Icon(Icons.Default.Check, null, tint = Color.White,
+                                            modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(8.dp))
+                                        Text("我已完成登录 · 保存并返回", color = Color.White,
+                                            fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
                             }
                         }
                     }

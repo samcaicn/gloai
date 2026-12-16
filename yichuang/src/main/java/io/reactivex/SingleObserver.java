@@ -1,0 +1,12 @@
+package io.reactivex;
+
+import io.reactivex.disposables.Disposable;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
+public interface SingleObserver<T> {
+    void onError(Throwable th);
+
+    void onSubscribe(Disposable disposable);
+
+    void onSuccess(T t);
+}

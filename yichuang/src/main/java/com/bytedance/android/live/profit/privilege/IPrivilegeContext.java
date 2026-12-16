@@ -1,0 +1,20 @@
+package com.bytedance.android.live.profit.privilege;
+
+import com.bytedance.android.live.profit.privilege.model.PrivilegeBarrageResponse;
+import com.bytedance.android.live.profit.privilege.model.ScreenChatTabList;
+import com.bytedance.android.livesdk.message.model.DailyRankMessage;
+import com.bytedance.c.a.w;
+import io.reactivex.Single;
+import kotlin.Metadata;
+
+/* compiled from: IPrivilegeContext.kt */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u000b\u001a\u00020\fH&J\u001e\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000e2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H&R\u0018\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0005\u0010\u0006R$\u0010\u0007\u001a\u0014\u0012\u0006\b\u0001\u0012\u00020\b0\u0003j\b\u0012\u0004\u0012\u00020\b`\tX¦\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\u0006¨\u0006\u0014"}, d2 = {"Lcom/bytedance/android/live/profit/privilege/IPrivilegeContext;", "", "canInvisibleGuideShow", "Lcom/bytedance/live/datacontext/IMutableNonNull;", "", "getCanInvisibleGuideShow", "()Lcom/bytedance/live/datacontext/IMutableNonNull;", "screenChatTabList", "Lcom/bytedance/android/live/profit/privilege/model/ScreenChatTabList;", "Lcom/bytedance/android/live/core/utils/IReadonlyNonNull;", "getScreenChatTabList", "queryScreenChatTabItems", "", "sendPrivilegeBarrage", "Lio/reactivex/Single;", "Lcom/bytedance/android/live/profit/privilege/model/PrivilegeBarrageResponse;", "content", "", "style", "", "liveprofit-api_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+/* renamed from: com.bytedance.android.live.profit.privilege.a, reason: from Kotlin metadata */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
+public interface IPrivilegeContext {
+    w<? extends ScreenChatTabList> a();
+
+    Single<PrivilegeBarrageResponse> a(String str, int i);
+
+    void b();
+}

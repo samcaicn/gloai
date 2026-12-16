@@ -1,6 +1,7 @@
 package com.tuptup.speech.ui
 
 import android.content.Context
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,11 +46,10 @@ class ConnectState(ctx: Context) {
  */
 @Composable
 fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () -> Unit,
-             onComments: () -> Unit, onCompanion: () -> Unit, onStudio: () -> Unit) {
+onComments: () -> Unit, onCompanion: () -> Unit, onUnmanned: () -> Unit = {},
+onYcLive: () -> Unit = {}) {
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
-    val store = remember { com.tuptup.speech.data.StudioStore(ctx) }
-    var room by remember { mutableStateOf(store.load()) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
     val history by vm.history.collectAsState()
     val ui by vm.ui.collectAsState()
@@ -101,13 +101,25 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
             Spacer(Modifier.height(8.dp))
             ReadyChip(if (ssoLogged) "✓ 云端已授权" else "! 云端未登录", ssoLogged)
             Spacer(Modifier.height(16.dp))
-            Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onStudio() }) {
-                Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
-                    horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Default.PlayArrow, null, tint = AccentDeep, modifier = Modifier.size(19.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("开始直播", color = AccentDeep, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
+            // 两个开播入口：无人开播（隐藏到悬浮窗，后台播讲）/ 有人开播（易创风格相机抠像）
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Surface(color = Color.White, shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onUnmanned() }) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
+                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.VisibilityOff, null, tint = AccentDeep, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("无人开播", color = AccentDeep, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                }
+                Surface(color = AccentDeep, shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(14.dp)).clickable { onYcLive() }) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 13.dp),
+                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Videocam, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("有人开播", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                    }
                 }
             }
         }
@@ -121,49 +133,6 @@ fun HomePage(vm: MainViewModel, mod: Modifier, onTab: (Int) -> Unit, onLive: () 
         }
 
         Spacer(Modifier.height(22.dp))
-        // 导播台双卡片（保留原有交互）
-        HomeSectionTitle("直播间", "STUDIO")
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.weight(1f).aspectRatio(0.82f).clip(RoundedCornerShape(16.dp))
-                .background(Card).border(2.dp, AccentSoft, RoundedCornerShape(16.dp))
-                .clickable { store.clear(); room = store.load(); onStudio() },
-                contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.size(64.dp).clip(RoundedCornerShape(20.dp))
-                        .background(Brush.linearGradient(listOf(AccentSoft, Color(0xFFFFDCCB)))),
-                        contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Add, null, tint = Accent, modifier = Modifier.size(30.dp))
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    Text("添加直播间", color = Muted, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                }
-            }
-            Box(Modifier.weight(1f).aspectRatio(0.82f).clip(RoundedCornerShape(16.dp))
-                .background(Card).clickable { onStudio() }) {
-                Box(Modifier.fillMaxWidth().aspectRatio(0.9f).clip(RoundedCornerShape(14.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFFFFE4D6), Color(0xFFFFD0B8))))) {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.SmartToy, null, tint = Color.White, modifier = Modifier.size(46.dp))
-                    }
-                    Box(Modifier.size(26.dp).clip(RoundedCornerShape(50)).background(Color.White)
-                        .align(Alignment.TopEnd).padding(3.dp), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Check, null, tint = Accent, modifier = Modifier.size(16.dp))
-                    }
-                    Surface(color = Color(0xCC1E2A3C), shape = RoundedCornerShape(10.dp),
-                        modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {
-                            Icon(Icons.Default.LiveTv, null, tint = Color.White, modifier = Modifier.size(12.dp))
-                            Spacer(Modifier.width(4.dp))
-                            Text(if (loggedCount > 0) room.platform else "未登录", color = Color.White, fontSize = 10.sp)
-                        }
-                    }
-                }
-                Text(room.name, color = TextMain, fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                    maxLines = 1, modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 6.dp, vertical = 6.dp))
-            }
-        }
-
         Spacer(Modifier.height(10.dp))
         // 快捷入口：按操作频次排（评论明细 › 声音 › 话术 › 平台登录），低频入口不进首页
         HomeSectionTitle("快捷入口", "QUICK")

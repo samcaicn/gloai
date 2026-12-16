@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:background="@color/black_40"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        app:bl_corners_radius="14dp"
+        app:bl_solid_color="@color/black_40">
+        <ImageView
+            android:id="@+id/iv_pm_bj_suo"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/icon_pm_bj_suo"
+            android:layout_marginStart="12dp"/>
+        <TextView
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:id="@+id/tv_pm_bj_suo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="已解锁，可换页面，当前画笔已停用，点击可启用"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="12dp"/>
+    </LinearLayout>
+</FrameLayout>

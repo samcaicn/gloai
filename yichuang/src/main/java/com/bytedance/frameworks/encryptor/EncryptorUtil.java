@@ -1,0 +1,26 @@
+package com.bytedance.frameworks.encryptor;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
+public class EncryptorUtil {
+    private static native byte[] ttEncrypt(byte[] bArr, int i);
+
+    static {
+        try {
+            System.loadLibrary("Encryptor");
+        } catch (UnsatisfiedLinkError e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static byte[] a(byte[] bArr, int i) {
+        if (bArr != null && i > 0) {
+            try {
+                if (bArr.length == i) {
+                    return ttEncrypt(bArr, i);
+                }
+            } catch (Throwable unused) {
+            }
+        }
+        return null;
+    }
+}

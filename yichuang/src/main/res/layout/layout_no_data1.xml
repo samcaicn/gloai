@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/bg_main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/ll_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/img_no_data1"/>
+        <TextView
+            android:textSize="13sp"
+            android:textColor="@color/font_BB"
+            android:layout_gravity="center"
+            android:id="@+id/tv_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="82dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="82dp"
+            android:text="小盒获取不到您的台词 请稍后再试。"
+            android:lineSpacingExtra="5dp"/>
+        <TextView
+            android:textSize="16sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:id="@+id/tv_affirm"
+            android:background="@drawable/sel_main_click_bg2"
+            android:layout_width="109dp"
+            android:layout_height="43dp"
+            android:layout_marginTop="32dp"
+            android:text="重新获取"/>
+    </LinearLayout>
+</RelativeLayout>

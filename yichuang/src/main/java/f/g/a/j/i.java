@@ -1,0 +1,12 @@
+package f.g.a.j;
+
+import android.content.Context;
+import androidx.annotation.NonNull;
+import f.g.a.j.k.s;
+
+/* compiled from: Transformation.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
+public interface i<T> extends c {
+    @NonNull
+    s<T> b(@NonNull Context context, @NonNull s<T> sVar, int i, int i2);
+}

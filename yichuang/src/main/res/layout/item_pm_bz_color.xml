@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="40dp">
+    <androidx.cardview.widget.CardView
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_centerInParent="true"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="13dp"
+        app:cardElevation="0dp">
+        <View
+            android:id="@+id/view_color"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/iv_sel"
+            android:visibility="gone"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@drawable/ic_marquee_selcolor_gou_white"/>
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

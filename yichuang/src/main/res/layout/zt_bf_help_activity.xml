@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="#f8fcff"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.six.common.view.TitleBar
+        android:id="@+id/title_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="要求：两部手机都安装最新版本的易创相机"
+        android:layout_marginStart="16dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginRight="16dp"
+        android:text="第一步：备份场景组操作步骤"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:text="_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:text="进入到我的-》应用设置-》场景组备份-》选择场景组备份-》选择需要备份的场景组-》点击开始备份-》等待备份完成。备份完成后，生成一个文件名为 主题备份_易创_年月日的备份zip，例如 主题备份_易创_231123.zip"
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:text="易创相机跟直播魔盒的备份zip文件 在手机上存储的位置：  文件管理-手机存储-Download-直播魔盒-主题备份   的文件夹下"
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginRight="16dp"
+        android:text="第二步：移动备份zip文件 到 要导入到新的手机的方式"
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:text="_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:text="方式1：手机连接电脑 按照提示的路径 去 复制 到电脑，然后再由电脑转移到新手机 导入的指定目录下，等待导入。"
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:text="方式2：将备份zip文件 分享到微信或钉钉等社交软件，然后在目标手机上下载，然后用文件管理 移动到 备份导入的目录，等待导入。"
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginRight="16dp"
+        android:text="第三步：导入备份的场景组操作步骤："
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:text="_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:text="将备份zip文件(可以是易创相机导出的，也可以是直播魔盒导出的) 放入到 文件管理-手机存储-Download-直播魔盒-备份导入 文件夹里"
+        android:lineSpacingExtra="3dp"/>
+    <TextView
+        android:textSize="14sp"
+        android:textColor="#29325a"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:text="在新手机上 打开易创相机-》我的-》应用设置-》场景组备份-》选择场景组导入-》 选择放入的zip文件，点击开始导入，等待导入完成"
+        android:lineSpacingExtra="3dp"/>
+</LinearLayout>
