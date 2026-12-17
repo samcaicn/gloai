@@ -575,7 +575,7 @@ public final class VideoCameraRoomWindowAdapterV2 extends RecyclerView.Adapter<R
         }
 
         private final void linkSucAnimationSelf(d dVar) {
-            if (!this.mIsLinkSucAnimFinished && dVar.E == com.bytedance.android.live.liveinteract.api.b.c.b.c.a()) {
+            if (!this.mIsLinkSucAnimFinished && dVar.E == com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType.c.a()) {
                 bindLinkSuccessGuestInfo(dVar);
             } else {
                 bindGuestInfo();
@@ -1136,7 +1136,7 @@ public final class VideoCameraRoomWindowAdapterV2 extends RecyclerView.Adapter<R
             } else {
                 this.mEmptyTv.setText(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_invite_friend, "string", "ttlive_live_radio_interact_invite_friend"));
             }
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().b();
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b();
         }
 
         public final void stopInviteGuideEffect() {

@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.broadcast.api;
 
 import com.bytedance.android.live.base.model.user.f;
-import com.bytedance.android.live.broadcast.api.model.p;
+import com.bytedance.android.live.broadcast.api.model.RoomStatsResponse;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.live.network.response.e;
 import com.bytedance.android.livesdkapi.depend.model.live.OpenLightRoom;

@@ -19,7 +19,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: LiveAnchorBacktrackPreviewDialog.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class h extends com.bytedance.android.livesdk.widget.c implements Observer<com.bytedance.ies.sdk.widgets.d> {
+public class h extends com.bytedance.android.livesdk.widget.CommonBottomDialog implements Observer<com.bytedance.ies.sdk.widgets.d> {
     private int a;
     private com.bytedance.ies.sdk.widgets.a b;
     private IAnchorBacktrackService c;

@@ -16,8 +16,8 @@ import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.h;
 import com.bytedance.android.live.browser.IBrowserService;
-import com.bytedance.android.live.browser.w;
-import com.bytedance.android.live.browser.x;
+import com.bytedance.android.live.browser.LynxCallback;
+import com.bytedance.android.live.browser.LynxThreadStrategy;
 import com.bytedance.android.live.core.rxutils.autodispose.v;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.ac;
@@ -56,7 +56,7 @@ import org.json.JSONObject;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, a.InterfaceC0065a {
     private com.bytedance.android.livesdk.chatroom.presenter.a a;
-    private com.bytedance.android.live.e.a b;
+    private com.bytedance.android.live.hybrid.IHybridComponent b;
     private Room c;
     private boolean d;
     private com.bytedance.android.livesdk.chatroom.model.i e;
@@ -212,7 +212,7 @@ public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implement
             boolean booleanValue = ((Boolean) ZeusTransformUtils.preCheckCast(dVar.b(), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
             UIUtils.setViewVisibility(this.contentView, booleanValue ? 4 : 0);
             a(booleanValue);
-            com.bytedance.android.live.e.a aVar = this.b;
+            com.bytedance.android.live.hybrid.IHybridComponent aVar = this.b;
             if (aVar != null) {
                 aVar.c();
                 if (booleanValue) {
@@ -253,7 +253,7 @@ public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implement
         if (!w() && (((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_hiding_landscape_buttons", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || ((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.du.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue())) {
             UIUtils.setViewVisibility(this.containerView, 4);
         }
-        com.bytedance.android.live.e.a aVar = this.b;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.b;
         if (aVar != null) {
             aVar.c().setVisibility(4);
             this.containerView.setVisibility(4);
@@ -348,7 +348,7 @@ public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implement
 
     private void e() {
         ((ViewGroup) ZeusTransformUtils.preCheckCast(this.contentView, ViewGroup.class, "com.byted.broadcast.lite")).removeAllViews();
-        com.bytedance.android.live.e.a aVar = this.b;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.b;
         if (aVar != null) {
             aVar.e();
         }

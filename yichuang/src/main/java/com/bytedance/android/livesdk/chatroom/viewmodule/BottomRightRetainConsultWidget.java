@@ -72,7 +72,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
     /* compiled from: BottomRightRetainConsultWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0015\u0010\u0002\u001a\u00110\u0003¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0006¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "p1", "Lcom/bytedance/android/livesdk/event/GetRetainConsultEvent;", "Lkotlin/ParameterName;", "name", "event", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final /* synthetic */ class c extends kotlin.jvm.internal.j implements Function1<com.bytedance.android.livesdk.q.e, ab> {
+    static final /* synthetic */ class c extends kotlin.jvm.internal.j implements Function1<com.bytedance.android.livesdk.TobGoldBoxHelper.e, ab> {
         c(BottomRightRetainConsultWidget bottomRightRetainConsultWidget) {
             super(1, bottomRightRetainConsultWidget);
         }
@@ -90,11 +90,11 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
         }
 
         public /* synthetic */ Object invoke(Object obj) {
-            a((com.bytedance.android.livesdk.q.e) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.e.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.livesdk.TobGoldBoxHelper.e) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.e.class, "com.byted.broadcast.lite"));
             return ab.a;
         }
 
-        public final void a(com.bytedance.android.livesdk.q.e eVar) {
+        public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.e eVar) {
             kotlin.jvm.internal.l.d(eVar, "p1");
             ((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this.receiver, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")).a(eVar);
         }
@@ -103,7 +103,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
     /* compiled from: BottomRightRetainConsultWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0015\u0010\u0002\u001a\u00110\u0003¢\u0006\f\b\u0004\u0012\b\b\u0005\u0012\u0004\b\b(\u0006¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "p1", "Lcom/bytedance/android/livesdk/event/RetainConsultDestroyEvent;", "Lkotlin/ParameterName;", "name", "event", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final /* synthetic */ class d extends kotlin.jvm.internal.j implements Function1<com.bytedance.android.livesdk.q.j, ab> {
+    static final /* synthetic */ class d extends kotlin.jvm.internal.j implements Function1<com.bytedance.android.livesdk.TobGoldBoxHelper.j, ab> {
         d(BottomRightRetainConsultWidget bottomRightRetainConsultWidget) {
             super(1, bottomRightRetainConsultWidget);
         }
@@ -121,11 +121,11 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
         }
 
         public /* synthetic */ Object invoke(Object obj) {
-            a((com.bytedance.android.livesdk.q.j) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.j.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.livesdk.TobGoldBoxHelper.j) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.j.class, "com.byted.broadcast.lite"));
             return ab.a;
         }
 
-        public final void a(com.bytedance.android.livesdk.q.j jVar) {
+        public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.j jVar) {
             kotlin.jvm.internal.l.d(jVar, "p1");
             ((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this.receiver, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")).a(jVar);
         }
@@ -255,7 +255,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
         this.dataCenter.a("data_full_video_button_is_showing", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         this.dataCenter.a("data_online_changed_list", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         this.dataCenter.a("data_link_state", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
-        this.d.addAll(new Disposable[]{com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.e.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new c((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite")), com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.j.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new d((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite")), com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.chatroom.event.ab.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new e((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite"))});
+        this.d.addAll(new Disposable[]{com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.e.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new c((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite")), com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.j.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new d((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite")), com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.chatroom.event.ab.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new e((BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this, BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite"))});
     }
 
     public void a_() {
@@ -324,7 +324,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void a(com.bytedance.android.livesdk.q.e eVar) {
+    public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.e eVar) {
         float a2 = eVar.a();
         Context context = this.context;
         kotlin.jvm.internal.l.b(context, "context");
@@ -350,7 +350,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void a(com.bytedance.android.livesdk.q.j jVar) {
+    public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.j jVar) {
         this.dataCenter.a("data_right_bottom_banner_show", new be(0, false));
         ViewGroup viewGroup = this.containerView;
         kotlin.jvm.internal.l.b(viewGroup, "containerView");

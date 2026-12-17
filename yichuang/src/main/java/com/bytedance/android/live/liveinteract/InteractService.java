@@ -589,7 +589,7 @@ public class InteractService implements IInteractService {
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public com.bytedance.android.livesdk.widget.c getDynamicEmojiDialog(Context context, com.bytedance.ies.sdk.widgets.a aVar, String str) {
+    public com.bytedance.android.livesdk.widget.CommonBottomDialog getDynamicEmojiDialog(Context context, com.bytedance.ies.sdk.widgets.a aVar, String str) {
         return DynamicEmojiDialog.Companion.newInstance((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), aVar, false, str);
     }
 
@@ -698,7 +698,7 @@ public class InteractService implements IInteractService {
         Room currentRoom = ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         if (currentRoom != null) {
             boolean equals = currentRoom.getOwnerUserId().equals(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b());
-            boolean z = ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2;
+            boolean z = ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2;
             if (equals) {
                 return com.bytedance.android.live.liveinteract.plantform.model.j.b;
             }
@@ -781,7 +781,7 @@ public class InteractService implements IInteractService {
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void logAnchorFastMatchShow() {
         ChatMatchWidget.b.a("live_end");
-        new com.bytedance.android.live.liveinteract.voicechat.match.b((Room) null).a(LinkMatchType.MATCH.getH());
+        new com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger((Room) null).a(LinkMatchType.MATCH.getH());
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService

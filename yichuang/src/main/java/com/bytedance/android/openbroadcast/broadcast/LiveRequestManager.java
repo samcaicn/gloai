@@ -2,7 +2,7 @@ package com.bytedance.android.openbroadcast.broadcast;
 
 import android.os.Build;
 import com.bytedance.android.dy.saas.auth.b;
-import com.bytedance.android.dy.saas.auth.c;
+import com.bytedance.android.dy.saas.auth.Token;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.openbroadcast.broadcast.HeaderParams;
 import com.bytedance.android.openbroadcast.broadcast.util.EventReport;

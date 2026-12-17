@@ -1,6 +1,6 @@
 package com.bytedance.android.live.liveinteract.videotalk.presenter;
 
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListContract;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.d;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

@@ -43,7 +43,7 @@ import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.bs;
-import com.bytedance.android.livesdk.utils.bu;
+import com.bytedance.android.livesdk.utils.UserProfileUtil;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -672,7 +672,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         if (this.h == null) {
             return;
         }
-        if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
+        if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_guest_can_not_jump, "string", "ttlive_live_interact_guest_can_not_jump"));
             return;
         }

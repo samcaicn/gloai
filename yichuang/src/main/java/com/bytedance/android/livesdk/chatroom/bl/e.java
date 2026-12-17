@@ -13,7 +13,7 @@ import com.bytedance.android.livesdk.chatroom.model.MultiRoomInfo;
 import com.bytedance.android.livesdk.chatroom.model.o;
 import com.bytedance.android.livesdk.chatroom.utils.t;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.utils.ag;
+import com.bytedance.android.livesdk.utils.LiveActivityHelper;
 import com.bytedance.android.livesdk.utils.x;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -144,7 +144,7 @@ public class e implements l {
             java.lang.String r4 = "cps_track"
             r5 = r26
             com.bytedance.android.livesdk.utils.x r2 = r2.a(r4, r5)
-            com.bytedance.android.livesdk.utils.ag r4 = com.bytedance.android.livesdk.utils.ag.a
+            com.bytedance.android.livesdk.utils.LiveActivityHelper r4 = com.bytedance.android.livesdk.utils.LiveActivityHelper.a
             java.lang.String r4 = r4.a()
             java.lang.String r5 = "enter_from_tob"
             com.bytedance.android.livesdk.utils.x r2 = r2.a(r5, r4)

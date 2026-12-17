@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk;
 
 import android.content.Context;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.core.setting.a.b.e;
+import com.bytedance.android.live.core.setting.v2.helper.SettingOptConfig;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
 import com.bytedance.android.live.saas.middleware.monitor.IMonitorReport;
 import com.bytedance.android.livehostapi.foundation.IHostContext;

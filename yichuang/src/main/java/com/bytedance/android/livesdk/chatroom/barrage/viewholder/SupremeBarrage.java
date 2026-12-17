@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.gift.platform.business.normal.view.NormalGi
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
 import com.ss.ugc.live.barrage.a.a;
-import com.ss.ugc.live.barrage.a.d;
+import com.ss.ugc.live.barrage.barrage.MultilineBarrage;
 import com.ss.ugc.live.barrage.c.d;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

@@ -18,6 +18,6 @@ public final class GetRetainConsultSizeMethod extends com.bytedance.ies.web.jsbr
     public void a(JSONObject jSONObject, com.bytedance.ies.web.jsbridge2.g gVar) {
         kotlin.jvm.internal.l.d(jSONObject, "size");
         kotlin.jvm.internal.l.d(gVar, "p1");
-        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.e(jSONObject.optInt("width"), jSONObject.optInt("height")));
+        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.e(jSONObject.optInt("width"), jSONObject.optInt("height")));
     }
 }

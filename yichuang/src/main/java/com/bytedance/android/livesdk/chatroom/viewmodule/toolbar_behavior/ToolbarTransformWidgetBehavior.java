@@ -178,7 +178,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
         l.b(a2, "ServiceManager.getService(IHostApp::class.java)");
         if (ZeusTransformUtils.instanceOf((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((IHostApp) ZeusTransformUtils.preCheckCast(a2, IHostApp.class, "com.byted.broadcast.lite")).getCurrentActivity(), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite"), FragmentActivity.class) && str != null) {
             if (((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite")).length() > 0) {
-                com.bytedance.android.live.browser.webview.b.d a3 = ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite")).buildWebDialog(str).c((int) an.e(an.b())).d(484).f(8).e(0).g(80).h(-1).f(true).a();
+                com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a3 = ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite")).buildWebDialog(str).c((int) an.e(an.b())).d(484).f(8).e(0).g(80).h(-1).f(true).a();
                 if (ZeusTransformUtils.instanceOf(this.i, FragmentActivity.class)) {
                     LiveDialogFragment.Companion companion = LiveDialogFragment.INSTANCE;
                     Context context = this.i;

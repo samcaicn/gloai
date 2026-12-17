@@ -19,7 +19,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveAnchorOneOffKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.h;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

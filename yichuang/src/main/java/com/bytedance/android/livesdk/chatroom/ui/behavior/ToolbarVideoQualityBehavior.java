@@ -165,7 +165,7 @@ public final class ToolbarVideoQualityBehavior implements n.b {
             textView.setVisibility(0);
             textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"));
             this.e = (Observer) ZeusTransformUtils.preCheckCast(new c(), Observer.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.e);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.e);
             return;
         }
         View view3 = this.a;
@@ -235,7 +235,7 @@ public final class ToolbarVideoQualityBehavior implements n.b {
         }
         Observer<Integer> observer = this.e;
         if (observer != null) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a(observer);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(observer);
         }
     }
 

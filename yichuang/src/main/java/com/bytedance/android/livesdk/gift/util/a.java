@@ -13,10 +13,10 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.
 import com.bytedance.android.livesdk.gift.platform.core.GiftContext;
 import com.bytedance.android.livesdk.gift.platform.core.GiftStructInfo;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.q;
-import com.bytedance.c.a.t;
+import com.bytedance.live.datacontext.IConstantNonNull;
+import com.bytedance.live.datacontext.IEventMember;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Iterator;
 import java.util.List;

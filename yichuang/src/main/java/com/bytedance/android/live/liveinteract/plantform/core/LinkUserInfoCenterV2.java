@@ -871,9 +871,9 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
                 this.h.clear();
                 this.h.addAll((Collection) ZeusTransformUtils.preCheckCast(list2, Collection.class, "com.byted.broadcast.lite"));
                 boolean k2 = k();
-                kotlin.jvm.internal.l.b(com.bytedance.android.live.liveinteract.api.a.a.a.a().h, "LinkPlayerState.inst().isPreOnline");
+                kotlin.jvm.internal.l.b(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().h, "LinkPlayerState.inst().isPreOnline");
                 if (!kotlin.jvm.internal.l.a((Boolean) ZeusTransformUtils.preCheckCast(r0.getValue(), Boolean.class, "com.byted.broadcast.lite"), Boolean.valueOf(k2))) {
-                    MutableLiveData mutableLiveData = com.bytedance.android.live.liveinteract.api.a.a.a.a().h;
+                    MutableLiveData mutableLiveData = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().h;
                     kotlin.jvm.internal.l.b(mutableLiveData, "LinkPlayerState.inst().isPreOnline");
                     mutableLiveData.setValue(Boolean.valueOf(k2));
                 }

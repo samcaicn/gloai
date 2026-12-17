@@ -20,7 +20,7 @@ import androidx.core.graphics.drawable.DrawableCompat;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.broadcast.api.LocationApi;
-import com.bytedance.android.live.broadcast.api.model.s;
+import com.bytedance.android.live.broadcast.api.model.WeightLocationResponse;
 import com.bytedance.android.live.core.rxutils.autodispose.ac;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.an;

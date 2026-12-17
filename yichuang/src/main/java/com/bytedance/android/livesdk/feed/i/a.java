@@ -19,7 +19,7 @@ import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.live.EntryType;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRoomService;
 import com.bytedance.android.livesdkapi.depend.live.LiveRoomIntentBuilder;

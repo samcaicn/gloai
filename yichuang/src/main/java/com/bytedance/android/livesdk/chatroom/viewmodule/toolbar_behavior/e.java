@@ -23,7 +23,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.z;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.command.NewMessageCommand;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.e;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.e.b;
+import com.bytedance.android.livesdk.ITobTaskMgrProxy.b;
 import com.bytedance.android.livesdk.gift.platform.business.effect.assets.g;
 import com.bytedance.android.livesdk.popup.c;
 import com.bytedance.android.livesdk.log.model.s;
@@ -96,7 +96,7 @@ public class e extends a {
         c();
         this.i = view;
         this.j = (LottieAnimationView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.more_toolbar_icon, "id", "more_toolbar_icon")), LottieAnimationView.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.p);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.p);
         this.c.a("cmd_apply_tips", this);
         this.c.a("cmd_dismiss_apply_popup", this);
         this.c.a("data_more_dialog_is_show_interact_more", this);
@@ -105,7 +105,7 @@ public class e extends a {
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.a, com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n.b
     public void b(View view, a aVar) {
         super.b(view, aVar);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.p);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.p);
         this.c.a(this);
         Disposable disposable = this.n;
         if (disposable != null && !disposable.isDisposed()) {
@@ -284,7 +284,7 @@ public class e extends a {
         }
         switch (c) {
             case 0:
-                a((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite"));
+                a((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite"));
                 return;
             case 1:
                 e();

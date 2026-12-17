@@ -10,8 +10,8 @@ import kotlin.u;
 
 /* compiled from: HostSettingCache.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000*\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\n\u0010\u000b\u001a\u0004\u0018\u00010\u0006H\u0002J'\u0010\f\u001a\u0002H\r\"\b\b\u0000\u0010\r*\u00020\u00012\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u0002H\rH\u0007¢\u0006\u0002\u0010\u0011J\u0018\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0014\u001a\u00020\u0001H\u0007R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u001c\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u0015"}, d2 = {"Lcom/bytedance/android/live/core/setting/HostSettingCache;", "", "()V", "NAME", "", "sharedPreferences", "Landroid/content/SharedPreferences;", "getSharedPreferences", "()Landroid/content/SharedPreferences;", "setSharedPreferences", "(Landroid/content/SharedPreferences;)V", "getSp", "getValue", "T", "key", "Lcom/bytedance/android/livesdkapi/setting/HostSettingKey;", "defaultValue", "(Lcom/bytedance/android/livesdkapi/setting/HostSettingKey;Ljava/lang/Object;)Ljava/lang/Object;", "putValue", "", "value", "livefoundation_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.core.setting.d, reason: from Kotlin metadata */
-/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
+/* renamed from: com.bytedance.android.live.core.setting.HostSettingCache, reason: from Kotlin metadata */
+/* loaded from: /Volumes/HostSettingCache/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public final class HostSettingCache {
 
     /* renamed from: a, reason: collision with root package name */
@@ -32,8 +32,8 @@ public final class HostSettingCache {
 
     @JvmStatic
     public static final <T> T a(HostSettingKey hostSettingKey, T t) {
-        kotlin.jvm.internal.l.d(hostSettingKey, "key");
-        kotlin.jvm.internal.l.d(t, "defaultValue");
+        kotlin.jvm.internal.l.HostSettingCache(hostSettingKey, "key");
+        kotlin.jvm.internal.l.HostSettingCache(t, "defaultValue");
         SharedPreferences a2 = f3557a.a();
         if (a2 != null) {
             String key = hostSettingKey.getKey();
@@ -65,8 +65,8 @@ public final class HostSettingCache {
 
     @JvmStatic
     public static final boolean b(HostSettingKey hostSettingKey, Object obj) {
-        kotlin.jvm.internal.l.d(hostSettingKey, "key");
-        kotlin.jvm.internal.l.d(obj, "value");
+        kotlin.jvm.internal.l.HostSettingCache(hostSettingKey, "key");
+        kotlin.jvm.internal.l.HostSettingCache(obj, "value");
         SharedPreferences a2 = f3557a.a();
         if (a2 != null) {
             String key = hostSettingKey.getKey();

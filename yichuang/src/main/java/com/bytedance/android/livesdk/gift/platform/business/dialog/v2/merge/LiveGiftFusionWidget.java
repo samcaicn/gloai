@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.f;
-import com.bytedance.android.livesdk.utils.bt;
+import com.bytedance.android.livesdk.utils.UriQueryView;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

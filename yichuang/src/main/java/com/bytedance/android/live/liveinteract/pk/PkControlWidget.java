@@ -139,7 +139,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
         /* compiled from: PkControlWidget.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "latestBanRecordResponse", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/liveinteract/api/chatroom/model/LatestBanRecord;", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-        static final class a<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.api.b.c.a>> {
+        static final class a<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.api.b.model.LatestBanRecord>> {
             final /* synthetic */ WeakReference a;
 
             a(WeakReference weakReference) {
@@ -150,7 +150,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
 
-            public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.api.b.c.a> dVar) {
+            public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.api.b.model.LatestBanRecord> dVar) {
                 kotlin.jvm.internal.l.d(dVar, "latestBanRecordResponse");
                 com.bytedance.android.live.liveinteract.chatroom.chatroom.b.a.a((Context) ZeusTransformUtils.preCheckCast(this.a.get(), Context.class, "com.byted.broadcast.lite"), dVar, ZeusTransformUtils.mapRes(R.string.ttlive_pk_interact_ban_title, "string", "ttlive_pk_interact_ban_title"), ZeusTransformUtils.mapRes(R.string.ttlive_pk_ban_time_left_content, "string", "ttlive_pk_ban_time_left_content"), "pk");
             }
@@ -581,7 +581,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
         this.j = new LinkRtcManager(room2, cVar2, this.dataCenter, true);
         kotlin.n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(c.a, Function0.class, "com.byted.broadcast.lite"));
         ((PKServiceContext) ZeusTransformUtils.preCheckCast(a2.a(), PKServiceContext.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "IPKService");
+        com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "IPKService");
         this.b = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
     }
 

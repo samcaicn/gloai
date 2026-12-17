@@ -58,7 +58,7 @@ import java.util.TreeSet;
 
 /* compiled from: LiveToolbarMoreDialog.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class z extends com.bytedance.android.livesdk.widget.c implements View.OnClickListener, Observer<com.bytedance.ies.sdk.widgets.d>, InteractGameIconListener, com.bytedance.android.livesdk.utils.ab {
+public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog implements View.OnClickListener, Observer<com.bytedance.ies.sdk.widgets.d>, InteractGameIconListener, com.bytedance.android.livesdk.utils.ab {
     private CompositeDisposable A;
     private PublishSubject<kotlin.ab> B;
     private List<ToolbarButton> a;

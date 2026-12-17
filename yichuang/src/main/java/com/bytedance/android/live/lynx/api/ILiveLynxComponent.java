@@ -1,7 +1,7 @@
 package com.bytedance.android.live.lynx.api;
 
 import android.view.View;
-import com.bytedance.android.live.e.a;
+import com.bytedance.android.live.hybrid.IHybridComponent;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import java.util.Map;

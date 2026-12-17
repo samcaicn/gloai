@@ -14,9 +14,9 @@ import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.utils.bt;
+import com.bytedance.android.livesdk.utils.UriQueryView;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.Map;
@@ -87,7 +87,7 @@ public final class PKLastBattleResultLayout extends LinearLayout {
     }
 
     public final void a() {
-        com.bytedance.c.a.q<Boolean> h;
+        com.bytedance.live.datacontext.IConstantNonNull<Boolean> h;
         HashMap hashMap = new HashMap();
         com.bytedance.android.live.linkpk.c h2 = com.bytedance.android.live.linkpk.c.h();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("pk_id", String.valueOf(h2.d));

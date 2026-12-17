@@ -26,8 +26,8 @@ import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.android.uicomponent.a.a;
-import com.bytedance.android.uicomponent.a.b;
+import com.bytedance.android.uicomponent.modaldialog.Action;
+import com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observer;
@@ -54,7 +54,7 @@ public final class DelayAuthActionRoutine implements IAuthActionRoutine {
     private final int e;
     private final int f;
     private com.bytedance.ies.e.a g;
-    private com.bytedance.android.uicomponent.a.b h;
+    private com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog h;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: DelayAuthActionRoutine.kt */
@@ -91,11 +91,11 @@ public final class DelayAuthActionRoutine implements IAuthActionRoutine {
         }
 
         public final void a(l lVar) {
-            com.bytedance.android.uicomponent.a.b bVar = DelayAuthActionRoutine.this.h;
+            com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar = DelayAuthActionRoutine.this.h;
             if (bVar != null) {
                 bVar.dismiss();
             }
-            DelayAuthActionRoutine.this.h = (com.bytedance.android.uicomponent.a.b) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.uicomponent.a.b.class, "com.byted.broadcast.lite");
+            DelayAuthActionRoutine.this.h = (com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog.class, "com.byted.broadcast.lite");
         }
     }
 
@@ -297,13 +297,13 @@ public final class DelayAuthActionRoutine implements IAuthActionRoutine {
             kotlin.jvm.internal.l.b(settingKey2, "LiveConfigSettingKeys.ACCOUNT_AUTH_GUIDE");
             c2 = ((AccountAuthConfig) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), AccountAuthConfig.class, "com.byted.broadcast.lite")).getC();
         }
-        com.bytedance.android.uicomponent.a.b k = new b.a(context2).a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_account_auth_title, "string", "ttlive_account_auth_title"))).b(c2).a(b(context2, aVar2)).b(false).k();
+        com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog k = new b.a(context2).a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_account_auth_title, "string", "ttlive_account_auth_title"))).b(c2).a(b(context2, aVar2)).b(false).k();
         this.h = k;
         if (k != null) {
             k.setOnKeyListener((DialogInterface.OnKeyListener) ZeusTransformUtils.preCheckCast(new e(this, context2), DialogInterface.OnKeyListener.class, "com.byted.broadcast.lite"));
         }
         Disposable subscribe = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().i().onBackpressureLatest().filter((Predicate) ZeusTransformUtils.preCheckCast(g.a, Predicate.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new h(), Consumer.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.uicomponent.a.b bVar = this.h;
+        com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar = this.h;
         if (bVar != null) {
             bVar.setOnDismissListener((DialogInterface.OnDismissListener) ZeusTransformUtils.preCheckCast(new f(subscribe), DialogInterface.OnDismissListener.class, "com.byted.broadcast.lite"));
         }
@@ -352,13 +352,13 @@ public final class DelayAuthActionRoutine implements IAuthActionRoutine {
         }
     }
 
-    private final List<com.bytedance.android.uicomponent.a.a> b(Context context, AccountAuthHelper.a aVar) {
+    private final List<com.bytedance.android.uicomponent.modaldialog.Action> b(Context context, AccountAuthHelper.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         AccountAuthHelper.a aVar2 = (AccountAuthHelper.a) ZeusTransformUtils.wrapperContextForParams(aVar, AccountAuthHelper.a.class, "com.byted.broadcast.lite");
-        com.bytedance.android.uicomponent.a.a aVar3 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar3 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar3.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_account_auth_later, "string", "ttlive_account_auth_later")));
         aVar3.a((a.a) ZeusTransformUtils.preCheckCast(new b(this, aVar2, context2), a.a.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.uicomponent.a.a aVar4 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar4 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar4.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_account_auth, "string", "ttlive_account_auth")));
         aVar4.a((a.a) ZeusTransformUtils.preCheckCast(new c(aVar2), a.a.class, "com.byted.broadcast.lite"));
         ArrayList arrayList = new ArrayList(2);
@@ -384,7 +384,7 @@ public final class DelayAuthActionRoutine implements IAuthActionRoutine {
             this.c = ZeusTransformUtils.wrapperContext(context2, "com.byted.broadcast.lite");
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             kotlin.jvm.internal.l.d(bVar, "dialog");
             bVar.dismiss();
             this.b.b();
@@ -403,7 +403,7 @@ public final class DelayAuthActionRoutine implements IAuthActionRoutine {
             this.a = (AccountAuthHelper.a) ZeusTransformUtils.wrapperContextForParams(aVar, AccountAuthHelper.a.class, "com.byted.broadcast.lite");
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             kotlin.jvm.internal.l.d(bVar, "dialog");
             this.a.a();
         }

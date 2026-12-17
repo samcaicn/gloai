@@ -12,7 +12,7 @@ import com.bytedance.android.livehostapi.platform.depend.FpsMonitorCallback;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveInitSettingKeys;
-import com.bytedance.android.livesdk.config.ad;
+import com.bytedance.android.livesdk.config.LiveGpuMonitorConfig;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.performance.IStallCallback;

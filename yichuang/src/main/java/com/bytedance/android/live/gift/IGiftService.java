@@ -29,7 +29,7 @@ public interface IGiftService extends ILiveGiftService {
 
     GiftExtraInfo findGiftExtraInfo(long j);
 
-    Widget getAnchorTicketWidget(Context context, com.bytedance.ies.sdk.widgets.a aVar);
+    Widget getAnchorTicketWidget(Context context, com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
 
     AssetsModel getAssets(String str, long j);
 
@@ -41,15 +41,15 @@ public interface IGiftService extends ILiveGiftService {
 
     com.bytedance.android.livesdk.gift.model.c getFastGift();
 
-    Dialog getGiftGuideDialog(Context context, Room room, h hVar, com.bytedance.android.live.gift.b.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.a aVar);
+    Dialog getGiftGuideDialog(Context context, Room room, h hVar, com.bytedance.android.live.gift.b.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
 
-    com.bytedance.android.live.gift.b.a getGiftGuidePresenter(com.bytedance.ies.sdk.widgets.a aVar);
+    com.bytedance.android.live.gift.b.BaseCommentGiftGuideView getGiftGuidePresenter(com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
 
     bb getGiftMessage(long j, j jVar, User user);
 
     IOuterGiftUIStrategy getGiftUIStrategy();
 
-    IGiftWidget getGiftWidget(Context context, Fragment fragment, com.bytedance.ies.sdk.widgets.a aVar);
+    IGiftWidget getGiftWidget(Context context, Fragment fragment, com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
 
     y getSendGiftResultLog(j jVar);
 
@@ -59,7 +59,7 @@ public interface IGiftService extends ILiveGiftService {
 
     boolean isAssetsDownloaded(String str, long j);
 
-    void registerMonkeyGameEngine(com.bytedance.android.live.gift.a.a.a aVar);
+    void registerMonkeyGameEngine(com.bytedance.android.live.gift.BaseCommentGiftGuideView.BaseCommentGiftGuideView.BaseCommentGiftGuideView aVar);
 
     void removeAnimationEngine(b bVar);
 

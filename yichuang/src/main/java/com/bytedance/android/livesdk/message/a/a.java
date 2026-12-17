@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.an;
 import com.bytedance.android.livesdk.utils.at;
-import com.bytedance.android.livesdk.utils.au;
+import com.bytedance.android.livesdk.utils.LiveWsUtils;
 import com.bytedance.android.livesdk.utils.bb;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.utils.k;

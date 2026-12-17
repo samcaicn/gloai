@@ -431,7 +431,7 @@ public final class ToolbarBubble implements IToolbarBubble<IconBubbleCommand> {
     private final void a(Map<String, String> map, int i, String str) {
         String str2;
         com.bytedance.android.live.base.model.user.m userHonor;
-        com.bytedance.c.a.w<User> b2;
+        com.bytedance.live.datacontext.IMutableNonNull<User> b2;
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         RoomContext a2 = RoomContext.a.a(RoomContext.b, null, 0L, 3, null);
         String str3 = null;
@@ -487,7 +487,7 @@ public final class ToolbarBubble implements IToolbarBubble<IconBubbleCommand> {
         kotlin.n nVar;
         Integer num;
         Long l;
-        com.bytedance.c.a.w<User> b2;
+        com.bytedance.live.datacontext.IMutableNonNull<User> b2;
         User user;
         com.bytedance.android.livesdk.ao.c<Map<String, kotlin.n<Long, Integer>>> cVar = com.bytedance.android.livesdk.ao.b.fW;
         kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.TOOLBAR_BUBBLE_SHOW_TIMES");

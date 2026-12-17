@@ -57,10 +57,10 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         final /* synthetic */ int b;
         final /* synthetic */ long c;
         final /* synthetic */ int d;
-        final /* synthetic */ com.bytedance.android.live.liveinteract.api.b.c.b e;
+        final /* synthetic */ com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType e;
         final /* synthetic */ String f;
 
-        a(int i, long j, int i2, com.bytedance.android.live.liveinteract.api.b.c.b bVar, String str) {
+        a(int i, long j, int i2, com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar, String str) {
             this.b = i;
             this.c = j;
             this.d = i2;
@@ -81,8 +81,8 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
                 GuestLinkManager.this.getI().b(cVar.d);
             }
             GuestLinkManager.this.getI().a(cVar.c);
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a(1);
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().g = this.b;
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(1);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = this.b;
             LinkSlardarMonitor.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.a(this.c), cVar.h, this.b, this.d, 0, this.e.a(), this.f);
             Iterator it = GuestLinkManager.this.e.iterator();
             while (it.hasNext()) {
@@ -190,7 +190,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
 
         public final void a(com.bytedance.android.live.network.response.d<w> dVar) {
             GuestLinkManager.this.f = false;
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a(2);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(2);
             LinkSlardarMonitor.d(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.a(this.b));
             Iterator it = GuestLinkManager.this.e.iterator();
             while (it.hasNext()) {
@@ -422,7 +422,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
             r0.dispose()
         L1e:
             r0 = 2
-            com.bytedance.android.live.liveinteract.api.a.a.a r2 = com.bytedance.android.live.liveinteract.api.a.a.a.a()
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a r2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a()
             java.lang.String r3 = "LinkPlayerState.inst()"
             kotlin.jvm.internal.l.b(r2, r3)
             java.lang.Object r2 = r2.q()
@@ -436,7 +436,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
             if (r0 == r2) goto L5a
         L3d:
             r0 = 1
-            com.bytedance.android.live.liveinteract.api.a.a.a r2 = com.bytedance.android.live.liveinteract.api.a.a.a.a()
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a r2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a()
             kotlin.jvm.internal.l.b(r2, r3)
             java.lang.Object r2 = r2.q()
             java.lang.Class<java.lang.Integer> r3 = java.lang.Integer.class
@@ -559,14 +559,14 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         }
     }
 
-    public static /* synthetic */ void a(GuestLinkManager guestLinkManager, int i2, int i3, int i4, com.bytedance.android.live.liveinteract.api.b.c.b bVar, boolean z, String str, int i5, Object obj) {
+    public static /* synthetic */ void a(GuestLinkManager guestLinkManager, int i2, int i3, int i4, com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar, boolean z, String str, int i5, Object obj) {
         if ((i5 & 8) != 0) {
-            bVar = com.bytedance.android.live.liveinteract.api.b.c.b.a;
+            bVar = com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType.a;
         }
         guestLinkManager.a(i2, i3, i4, bVar, (i5 & 16) != 0 ? false : z, str);
     }
 
-    public final void a(int i2, int i3, int i4, com.bytedance.android.live.liveinteract.api.b.c.b bVar, boolean z, String str) {
+    public final void a(int i2, int i3, int i4, com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar, boolean z, String str) {
         l.d(bVar, "applyType");
         l.d(str, "fromSource");
         if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d() == 4 && !com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.e()) {
@@ -577,7 +577,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_function_not_supported, "string", "ttlive_function_not_supported"));
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().g = i2;
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = i2;
         com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
         l.b(h2, "LinkInRoomDataHolder.inst()");
         h2.b(false);
@@ -619,7 +619,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
         l.b(h2, "LinkInRoomDataHolder.inst()");
         h2.b(false);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().g = i3;
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = i3;
         this.b.add(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).reply(j2, str, i2, 16, i3, str3).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(i2, str, currentTimeMillis), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new j(str, i2, currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
     }
 

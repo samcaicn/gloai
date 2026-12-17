@@ -55,7 +55,7 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bk;
 import com.bytedance.android.livesdk.message.model.dy;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;
@@ -525,7 +525,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
         this.o = 0;
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
         kotlin.jvm.internal.l.b(aVar, "dataCenter");
-        com.bytedance.android.live.core.utils.k a2 = com.bytedance.android.live.core.utils.l.a(aVar);
+        com.bytedance.android.live.core.utils.DataCenterCommonFields a2 = com.bytedance.android.live.core.utils.l.a(aVar);
         this.q = a2.a();
         this.r = a2.b();
         this.s = a2.c();

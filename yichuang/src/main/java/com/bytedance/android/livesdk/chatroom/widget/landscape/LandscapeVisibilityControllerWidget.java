@@ -12,7 +12,7 @@ import android.widget.TextView;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.browser.jsbridge.event.aa;
+import com.bytedance.android.live.browser.jsbridge.event.WebDialogShowEvent;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.ay;

@@ -304,7 +304,7 @@ public final class BroadcastToolbarConfig implements IBroadcastToolbarConfig {
     }
 
     private final boolean f(com.bytedance.ies.sdk.widgets.a aVar) {
-        com.bytedance.android.live.core.utils.k a2;
+        com.bytedance.android.live.core.utils.DataCenterCommonFields a2;
         return (aVar == null || (a2 = com.bytedance.android.live.core.utils.l.a(aVar)) == null || !a2.c()) ? false : true;
     }
 

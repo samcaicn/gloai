@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.utils.x;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView;
 import com.bytedance.android.livesdk.widget.recyclerview.i;
-import com.bytedance.android.livesdk.widget.recyclerview.v;
+import com.bytedance.android.livesdk.widget.recyclerview.ViewTypeAdapter;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;

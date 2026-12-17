@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.schema;
 import android.content.Context;
 import android.net.Uri;
 import com.bytedance.android.live.core.monitor.a;
-import com.bytedance.android.live.core.c.g;
+import com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor;
 import com.bytedance.android.livesdk.chatroom.utils.q;
 import com.bytedance.android.livesdk.schema.model.RoomDrawSchemaModel;
 import com.bytedance.android.livesdkapi.app.AppConstants;
@@ -112,13 +112,13 @@ public final class RoomDrawActionHandler implements com.bytedance.android.livesd
 
         public void a(OpenRoom openRoom) {
             kotlin.jvm.internal.l.d(openRoom, "data");
-            com.bytedance.android.live.core.c.g.a(a.a.b, g.b.a, "金币任务进房成功", this.a.toString(), "RoomDrawActionHandler", (JSONObject) null, 32, (Object) null);
+            com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor.a(a.a.b, g.b.a, "金币任务进房成功", this.a.toString(), "RoomDrawActionHandler", (JSONObject) null, 32, (Object) null);
         }
 
         @Override // com.bytedance.android.livesdkapi.service.ILiveCallback
         public void onFailed(Throwable throwable) {
             kotlin.jvm.internal.l.d(throwable, "throwable");
-            com.bytedance.android.live.core.c.g.a(a.a.b, g.b.g, "金币任务进房获取房间信息失败", this.a.toString(), "RoomDrawActionHandler", (JSONObject) null, 32, (Object) null);
+            com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor.a(a.a.b, g.b.g, "金币任务进房获取房间信息失败", this.a.toString(), "RoomDrawActionHandler", (JSONObject) null, 32, (Object) null);
             UIToastUtil.a.a(this.b, "进入直播间失败，请稍后重试", 0, true);
         }
     }

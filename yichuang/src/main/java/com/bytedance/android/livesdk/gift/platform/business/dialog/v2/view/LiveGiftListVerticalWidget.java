@@ -31,7 +31,7 @@ import com.bytedance.android.livesdk.gift.platform.core.GiftContext;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.gift.util.GuideHelper;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.q;
+import com.bytedance.live.datacontext.IConstantNonNull;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.CompositeDisposable;

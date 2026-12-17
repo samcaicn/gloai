@@ -23,7 +23,7 @@ import com.bytedance.android.livesdk.feed.context.LiveFeedContext;
 import com.bytedance.android.livesdk.feed.i.c;
 import com.bytedance.android.livesdk.feed.ui.BannerSwipeRefreshLayout;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.live.LiveRoomIntentBuilder;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.feed.LiveRoomListDataSource;

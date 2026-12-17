@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftTabViewModelNew;
 import com.bytedance.android.livesdk.gift.platform.core.GiftContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.q;
+import com.bytedance.live.datacontext.IConstantNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Collection;

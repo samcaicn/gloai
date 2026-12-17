@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.e;
+package com.bytedance.android.livesdk.ITobTaskMgrProxy;
 
 import com.google.gson.annotations.SerializedName;
 

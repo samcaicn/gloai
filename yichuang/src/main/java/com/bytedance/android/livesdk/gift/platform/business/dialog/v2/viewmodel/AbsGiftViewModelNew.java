@@ -6,7 +6,7 @@ import androidx.lifecycle.Observer;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.gift.platform.core.GiftContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.t;
+import com.bytedance.live.datacontext.IEventMember;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.disposables.CompositeDisposable;

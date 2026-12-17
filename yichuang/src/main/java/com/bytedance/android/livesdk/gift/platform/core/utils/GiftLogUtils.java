@@ -27,8 +27,8 @@ import com.bytedance.android.livesdk.log.model.v;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.w;
-import com.bytedance.c.a.x;
+import com.bytedance.live.datacontext.IMutableNonNull;
+import com.bytedance.live.datacontext.IMutableNullable;
 import com.bytedance.ies.sdk.widgets.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Arrays;
@@ -678,7 +678,7 @@ public final class GiftLogUtils {
             java.lang.String r1 = "com.byted.broadcast.lite"
             r2 = 0
             if (r0 == 0) goto L1d
-            com.bytedance.c.a.w r0 = r0.w()
+            com.bytedance.live.datacontext.IMutableNonNull r0 = r0.w()
             if (r0 == 0) goto L1d
             java.lang.Object r0 = r0.a()
             java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.c> r3 = com.bytedance.android.livesdk.gift.platform.core.GiftEventTime.class
@@ -750,7 +750,7 @@ public final class GiftLogUtils {
             if (r2 == 0) goto L98
             com.bytedance.android.livesdk.gift.platform.core.b r3 = com.bytedance.android.livesdk.gift.util.a.a()
             if (r3 == 0) goto L98
-            com.bytedance.c.a.w r3 = r3.w()
+            com.bytedance.live.datacontext.IMutableNonNull r3 = r3.w()
             if (r3 == 0) goto L98
             r3.a(r2)
         L98:
@@ -793,7 +793,7 @@ public final class GiftLogUtils {
             java.lang.String r1 = "com.byted.broadcast.lite"
             r2 = 0
             if (r0 == 0) goto L1d
-            com.bytedance.c.a.w r0 = r0.w()
+            com.bytedance.live.datacontext.IMutableNonNull r0 = r0.w()
             if (r0 == 0) goto L1d
             java.lang.Object r0 = r0.a()
             java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.c> r3 = com.bytedance.android.livesdk.gift.platform.core.GiftEventTime.class
@@ -865,7 +865,7 @@ public final class GiftLogUtils {
             if (r2 == 0) goto L98
             com.bytedance.android.livesdk.gift.platform.core.b r3 = com.bytedance.android.livesdk.gift.util.a.a()
             if (r3 == 0) goto L98
-            com.bytedance.c.a.w r3 = r3.w()
+            com.bytedance.live.datacontext.IMutableNonNull r3 = r3.w()
             if (r3 == 0) goto L98
             r3.a(r2)
         L98:
@@ -908,7 +908,7 @@ public final class GiftLogUtils {
             java.lang.String r1 = "com.byted.broadcast.lite"
             r2 = 0
             if (r0 == 0) goto L1d
-            com.bytedance.c.a.w r0 = r0.w()
+            com.bytedance.live.datacontext.IMutableNonNull r0 = r0.w()
             if (r0 == 0) goto L1d
             java.lang.Object r0 = r0.a()
             java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.c> r3 = com.bytedance.android.livesdk.gift.platform.core.GiftEventTime.class
@@ -980,7 +980,7 @@ public final class GiftLogUtils {
             if (r2 == 0) goto L98
             com.bytedance.android.livesdk.gift.platform.core.b r3 = com.bytedance.android.livesdk.gift.util.a.a()
             if (r3 == 0) goto L98
-            com.bytedance.c.a.w r3 = r3.w()
+            com.bytedance.live.datacontext.IMutableNonNull r3 = r3.w()
             if (r3 == 0) goto L98
             r3.a(r2)
         L98:
@@ -1023,7 +1023,7 @@ public final class GiftLogUtils {
             java.lang.String r1 = "com.byted.broadcast.lite"
             r2 = 0
             if (r0 == 0) goto L1d
-            com.bytedance.c.a.w r0 = r0.w()
+            com.bytedance.live.datacontext.IMutableNonNull r0 = r0.w()
             if (r0 == 0) goto L1d
             java.lang.Object r0 = r0.a()
             java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.c> r3 = com.bytedance.android.livesdk.gift.platform.core.GiftEventTime.class
@@ -1095,7 +1095,7 @@ public final class GiftLogUtils {
             if (r2 == 0) goto L98
             com.bytedance.android.livesdk.gift.platform.core.b r3 = com.bytedance.android.livesdk.gift.util.a.a()
             if (r3 == 0) goto L98
-            com.bytedance.c.a.w r3 = r3.w()
+            com.bytedance.live.datacontext.IMutableNonNull r3 = r3.w()
             if (r3 == 0) goto L98
             r3.a(r2)
         L98:

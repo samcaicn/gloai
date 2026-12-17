@@ -106,7 +106,7 @@ public class c extends ConstraintLayout implements com.bytedance.android.live.em
     }
 
     private void c() {
-        com.bytedance.android.livesdk.widget.c.a aVar = new com.bytedance.android.livesdk.widget.c.a() { // from class: com.bytedance.android.live.emoji.h.c.1
+        com.bytedance.android.livesdk.widget.CommonBottomDialog.a aVar = new com.bytedance.android.livesdk.widget.CommonBottomDialog.a() { // from class: com.bytedance.android.live.emoji.h.c.1
             public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2) {
                 c.this.f = super.findTargetSnapPosition(layoutManager, i, i2);
                 c cVar = c.this;

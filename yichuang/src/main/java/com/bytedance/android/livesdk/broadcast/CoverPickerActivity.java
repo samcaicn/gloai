@@ -24,7 +24,7 @@ import com.bytedance.android.livesdk.broadcast.presettings.PreSettingsContext;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.c.a.r;
+import com.bytedance.live.datacontext.IConstantNullable;
 import com.bytedance.retrofit2.mime.MultipartTypedOutput;
 import com.bytedance.retrofit2.mime.TypedFile;
 import com.bytedance.retrofit2.mime.TypedOutput;

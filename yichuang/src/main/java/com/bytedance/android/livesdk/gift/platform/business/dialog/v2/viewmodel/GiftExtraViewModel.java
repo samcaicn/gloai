@@ -17,8 +17,8 @@ import com.bytedance.android.livesdk.utils.bg;
 import com.bytedance.android.livesdk.utils.bm;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.q;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IConstantNonNull;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableTransformer;
 import io.reactivex.functions.Consumer;
@@ -305,11 +305,11 @@ public final class GiftExtraViewModel extends AbsGiftViewModelNew {
         List list4 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         Function1 function12 = (Function1) ZeusTransformUtils.wrapperContextForParams(function1, Function1.class, "com.byted.broadcast.lite");
         l.d(function12, "callback");
-        com.bytedance.c.a.g a3 = j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a3 = j.a(RoomContext.class);
         if (!ZeusTransformUtils.instanceOf(a3, RoomContext.class)) {
             a3 = null;
         }
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a3, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a3, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
         if (roomContext == null || (a2 = roomContext.a()) == null) {
             return;
         }

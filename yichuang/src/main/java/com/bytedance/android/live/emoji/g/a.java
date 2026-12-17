@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.livesdk.chatroom.utils.l;
-import com.bytedance.android.livesdk.f;
+import com.bytedance.android.livesdk.LiveAccessibilityHelper;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: BaseEmojiViewHolder.java */

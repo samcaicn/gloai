@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdk.user.e;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.user.g;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;

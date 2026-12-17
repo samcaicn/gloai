@@ -411,7 +411,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         if (!(i == 25 || i == 24)) {
             return false;
         }
-        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.a(0, i, keyEvent));
+        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.a(0, i, keyEvent));
         return true;
     }
 

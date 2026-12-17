@@ -149,7 +149,7 @@ public interface LiveSettingKeys {
     public static final SettingKey<Boolean> LIVE_BAN_USER_CARD_ENABLE = new SettingKey<>("live_ban_user_card_enable", "是否开启禁止打开用户个人卡片", true, true);
     public static final SettingKey<Boolean> LIVE_IS_LOAD_GIFT_AFTER_FEED_END = new SettingKey<>("live_is_load_gift_after_feed_end", "是否在直播Feed首刷后再加载资源", false, false);
     public static final SettingKey<Integer> LIVE_PROFILE_MANAGE_DIALOG_STYLE = new SettingKey<>("live_profile_manage_dialog_style", "直播间管理面板样式", 1, 1, new String[]{"0:旧样式", "1:新样式"});
-    public static final SettingKey<com.bytedance.android.livesdk.e.b> ASSET_ANIM_ID_MAP = new SettingKey<>("webcast_asset_anim_id_map", "动态下发的特效ID的集合", new com.bytedance.android.livesdk.e.b(), new com.bytedance.android.livesdk.e.b());
+    public static final SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> ASSET_ANIM_ID_MAP = new SettingKey<>("webcast_asset_anim_id_map", "动态下发的特效ID的集合", new com.bytedance.android.livesdk.ITobTaskMgrProxy.b(), new com.bytedance.android.livesdk.ITobTaskMgrProxy.b());
     public static final SettingKey<com.bytedance.android.livesdk.model.e> LIVE_AUDIO_LIVE_BG = new SettingKey<>("live_audio_live_bg", new com.bytedance.android.livesdk.model.e(), "语音直播间背景图配置");
     public static final SettingKey<String> LIVE_AUDIO_LIVE_WEBP = new SettingKey<>("live_audio_live_webp", "https://lf1-webcastcdn-tos.douyinstatic.com/obj/webcast/b8f8464c681354b9c43e0120f6beac9b", "语音直播间动效资源");
     public static final SettingKey<String> LIVE_AUDIO_INTERACT_AVATAR_EFFECT = new SettingKey<>("live_audio_interact_avatar_effect", "http://lf1-webcastcdn-tos.douyinstatic.com/obj/ttfe/ttlive/webp/calling__1582181149601.webp", "语音聊天室头像动效");

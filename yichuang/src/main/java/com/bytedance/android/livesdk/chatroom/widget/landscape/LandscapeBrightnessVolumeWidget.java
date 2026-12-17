@@ -7,7 +7,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.bl;
-import com.bytedance.android.livesdk.widget.gesture.c;
+import com.bytedance.android.livesdk.widget.gesture.IIndicatorView;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.bytedance.ies.sdk.widgets.d;
@@ -52,15 +52,15 @@ public final class LandscapeBrightnessVolumeWidget extends LiveRecyclableWidget 
     /* compiled from: LandscapeBrightnessVolumeWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "event", "Lcom/bytedance/android/livesdk/event/ActivityKeyEvent;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class a<T> implements Consumer<com.bytedance.android.livesdk.q.a> {
+    static final class a<T> implements Consumer<com.bytedance.android.livesdk.TobGoldBoxHelper.a> {
         a() {
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.android.livesdk.q.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.a.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.livesdk.TobGoldBoxHelper.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.a.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.livesdk.q.a aVar) {
+        public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.a aVar) {
             LandscapeBrightnessVolumeWidget landscapeBrightnessVolumeWidget = LandscapeBrightnessVolumeWidget.this;
             l.b(aVar, "event");
             landscapeBrightnessVolumeWidget.a(aVar);
@@ -105,14 +105,14 @@ public final class LandscapeBrightnessVolumeWidget extends LiveRecyclableWidget 
         com.bytedance.ies.sdk.widgets.a aVar4 = this.dataCenter;
         l.b(aVar4, "dataCenter");
         aVar3.a(aVar4);
-        Disposable subscribe = com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.a.class).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(getAutoUnbindTransformer(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"));
+        Disposable subscribe = com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.a.class).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(getAutoUnbindTransformer(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "RxBus.getInstance().regi…event -> onEvent(event) }");
         this.o = subscribe;
         com.bytedance.android.livesdk.provideservices.a.a().a((ViewModel) ZeusTransformUtils.preCheckCast(this.dataCenter, ViewModel.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void a(com.bytedance.android.livesdk.q.a aVar) {
+    public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.a aVar) {
         if (aVar.a != 0) {
             return;
         }

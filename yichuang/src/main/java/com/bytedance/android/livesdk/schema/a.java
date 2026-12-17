@@ -15,7 +15,7 @@ import java.util.Objects;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class a implements IWebViewActionHandler {
     @Override // com.bytedance.android.livesdk.schema.interfaces.IWebViewActionHandler
-    public com.bytedance.android.live.browser.webview.b.d a(Uri uri) {
+    public com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a(Uri uri) {
         return null;
     }
 

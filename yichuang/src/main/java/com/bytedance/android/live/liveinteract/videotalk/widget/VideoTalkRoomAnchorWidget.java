@@ -61,7 +61,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrl;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrlExtra;
 import com.bytedance.android.livesdkapi.model.LinkAudioInviteGuideConfig;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.ss.avframework.livestreamv2.c.b;
@@ -267,7 +267,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseAnchorLinkWidget
     public void onCreate() {
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a;
         IWindowManager iWindowManager;
@@ -397,7 +397,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         this.mStartTime = System.currentTimeMillis();
         this.dataCenter.a("cmd_video_talk_invite", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         this.dataCenter.a("cmd_video_talk_guest_battle_open_panel", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
-        Disposable subscribe = com.bytedance.android.live.core.rxutils.g.a.a(1L, 1L, TimeUnit.MINUTES).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Long>() { // from class: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget$onCreate$2
+        Disposable subscribe = com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(1L, 1L, TimeUnit.MINUTES).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Long>() { // from class: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget$onCreate$2
             public /* synthetic */ void accept(Object obj) {
                 accept((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
             }
@@ -508,7 +508,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         com.ss.avframework.livestreamv2.c.b.e.a d;
         com.ss.avframework.livestreamv2.c.b.e.a e;
         com.ss.avframework.livestreamv2.c.b.e.a a7;
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a8;
         this.mStreamMixer = new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d((d.a) ZeusTransformUtils.preCheckCast(this, d.a.class, "com.byted.broadcast.lite"));
@@ -559,7 +559,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     }
 
     public int getSeiVer() {
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a;
         RoomContext roomContext = getRoomContext();
@@ -812,10 +812,10 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService
     public void switchScene(final int toScene) {
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a;
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r2;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r2;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene2;
         SwitchSceneWithPlayModeEvent a2;
         final w.b bVar = new w.b();
@@ -855,7 +855,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
                 View findViewById;
                 View findViewById2;
                 List<Integer> list2;
-                com.bytedance.c.a.r<IVideoTalkRoomSubScene> r3;
+                com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r3;
                 IVideoTalkRoomSubScene iVideoTalkRoomSubScene3;
                 com.bytedance.android.live.pushstream.b bVar3;
                 View findViewById3;
@@ -1095,7 +1095,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     /* JADX INFO: Access modifiers changed from: private */
     public final void displayEqualRoom() {
         RoomContext roomContext;
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         View findViewById;
         loadGuestBattleWidget();
@@ -1354,9 +1354,9 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseAnchorLinkWidget
     public void onDestroy() {
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
-        com.bytedance.c.a.r<IVideoTalkRoomSubScene> r2;
+        com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r2;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene2;
         SwitchSceneWithPlayModeEvent a;
         super.onDestroy();
@@ -1428,7 +1428,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         map.put("shoot_way", str);
         TalkRoomLogUtils.b((Map<String, String>) map, Integer.valueOf(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d()));
         com.bytedance.android.livesdk.log.h.a().a("anchor_audience_connection_over", map, new Object[]{Room.class, s.class});
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         this.compositeDisposable.dispose();
         RoomContext roomContext2 = getRoomContext();
         if (roomContext2 == null || (r = roomContext2.r()) == null || (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null) {

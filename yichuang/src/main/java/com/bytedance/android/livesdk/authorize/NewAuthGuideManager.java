@@ -13,7 +13,7 @@ import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.base.api.callback.CallbackWrapper;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.core.utils.av;
+import com.bytedance.android.live.core.utils.TypeDelegationPrefs;
 import com.bytedance.android.live.room.IEnterConfigManager;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.TTLiveSDK;
@@ -713,7 +713,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
             java.lang.Object r8 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r8, r3, r1)
             com.bytedance.android.live.room.m r8 = (com.bytedance.android.live.room.m) r8
             if (r8 == 0) goto L41
-            com.bytedance.android.live.room.c r8 = r8.getEnterConfigManager()
+            com.bytedance.android.live.room.IEnterConfigManager r8 = r8.getEnterConfigManager()
             if (r8 == 0) goto L41
             com.bytedance.android.live.room.c$a r8 = r8.a()
             if (r8 == 0) goto L41
@@ -742,9 +742,9 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
             kotlin.jvm.internal.l.b(r8, r3)
             r6.<init>(r8, r7, r0)
             com.bytedance.android.livesdk.authorize.k r7 = com.bytedance.android.livesdk.authorize.NewAuthGuideManager.b
-            java.lang.Class<com.bytedance.android.livesdk.widget.c> r8 = com.bytedance.android.livesdk.widget.c.class
+            java.lang.Class<com.bytedance.android.livesdk.widget.CommonBottomDialog> r8 = com.bytedance.android.livesdk.widget.CommonBottomDialog.class
             java.lang.Object r8 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r6, r8, r1)
-            com.bytedance.android.livesdk.widget.c r8 = (com.bytedance.android.livesdk.widget.c) r8
+            com.bytedance.android.livesdk.widget.CommonBottomDialog r8 = (com.bytedance.android.livesdk.widget.CommonBottomDialog) r8
             com.bytedance.ies.sdk.widgets.a r5 = r5.dataCenter
             r7.a(r8, r5)
             r6.show()
@@ -763,7 +763,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
         Context context = liveWidget.context;
         kotlin.jvm.internal.l.b(context, "widget.context");
         CouponAuthGuideDialog couponAuthGuideDialog = new CouponAuthGuideDialog(context, jSONObject);
-        b.a((com.bytedance.android.livesdk.widget.c) ZeusTransformUtils.preCheckCast(couponAuthGuideDialog, com.bytedance.android.livesdk.widget.c.class, "com.byted.broadcast.lite"), liveWidget.dataCenter);
+        b.a((com.bytedance.android.livesdk.widget.CommonBottomDialog) ZeusTransformUtils.preCheckCast(couponAuthGuideDialog, com.bytedance.android.livesdk.widget.CommonBottomDialog.class, "com.byted.broadcast.lite"), liveWidget.dataCenter);
         couponAuthGuideDialog.show();
         return true;
     }
@@ -786,7 +786,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
         }
     }
 
-    private final void a(com.bytedance.android.livesdk.widget.c cVar, com.bytedance.ies.sdk.widgets.a aVar) {
+    private final void a(com.bytedance.android.livesdk.widget.CommonBottomDialog cVar, com.bytedance.ies.sdk.widgets.a aVar) {
         if (cVar == null || aVar == null) {
             return;
         }
@@ -855,7 +855,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r6, r4)
             com.bytedance.android.live.room.m r3 = (com.bytedance.android.live.room.m) r3
             if (r3 == 0) goto L4e
-            com.bytedance.android.live.room.c r3 = r3.getEnterConfigManager()
+            com.bytedance.android.live.room.IEnterConfigManager r3 = r3.getEnterConfigManager()
             if (r3 == 0) goto L4e
             com.bytedance.android.live.room.c$a r3 = r3.a()
             if (r3 == 0) goto L4e
@@ -890,9 +890,9 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
             com.bytedance.android.livesdk.chatroom.model.g r10 = r10.getJ()
             r3.<init>(r6, r11, r10, r0)
             com.bytedance.android.livesdk.authorize.k r10 = com.bytedance.android.livesdk.authorize.NewAuthGuideManager.b
-            java.lang.Class<com.bytedance.android.livesdk.widget.c> r11 = com.bytedance.android.livesdk.widget.c.class
+            java.lang.Class<com.bytedance.android.livesdk.widget.CommonBottomDialog> r11 = com.bytedance.android.livesdk.widget.CommonBottomDialog.class
             java.lang.Object r11 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r11, r4)
-            com.bytedance.android.livesdk.widget.c r11 = (com.bytedance.android.livesdk.widget.c) r11
+            com.bytedance.android.livesdk.widget.CommonBottomDialog r11 = (com.bytedance.android.livesdk.widget.CommonBottomDialog) r11
             com.bytedance.ies.sdk.widgets.a r0 = r9.dataCenter
             r10.a(r11, r0)
             long r10 = r1.getEnterRoomWaitSecond()

@@ -17,7 +17,7 @@ import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.core.d.b;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.au;
-import com.bytedance.android.live.core.utils.p;
+import com.bytedance.android.live.core.utils.FeedUrl;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
 import com.bytedance.android.livesdk.feed.c.b;

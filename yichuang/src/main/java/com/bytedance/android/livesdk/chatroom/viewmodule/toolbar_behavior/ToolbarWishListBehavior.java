@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.schema.interfaces.d;
-import com.bytedance.android.livesdk.schema.interfaces.f;
+import com.bytedance.android.livesdk.schema.interfaces.IWebViewActionHandler;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.util.url.UrlBuilder;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -86,7 +86,7 @@ public final class ToolbarWishListBehavior implements n.b {
         if (handler == null) {
             throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.schema.interfaces.IWebViewActionHandler");
         }
-        com.bytedance.android.live.browser.webview.b.d a = ((f) ZeusTransformUtils.preCheckCast(handler, f.class, "com.byted.broadcast.lite")).a(parse);
+        com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a = ((f) ZeusTransformUtils.preCheckCast(handler, f.class, "com.byted.broadcast.lite")).a(parse);
         if (a != null) {
             try {
                 View view = this.a;

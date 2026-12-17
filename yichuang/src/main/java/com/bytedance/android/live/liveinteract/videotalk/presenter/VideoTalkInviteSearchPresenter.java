@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.videotalk.presenter;
 
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.k;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.m;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteSearchContract;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteSearchPresenter;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import kotlin.Metadata;

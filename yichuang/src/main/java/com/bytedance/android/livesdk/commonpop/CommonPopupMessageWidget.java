@@ -14,7 +14,7 @@ import android.widget.TextView;
 import androidx.lifecycle.LifecycleOwner;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.browser.IBrowserService;
-import com.bytedance.android.live.browser.x;
+import com.bytedance.android.live.browser.LynxThreadStrategy;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.gift.IGiftService;
 import com.bytedance.android.live.lynx.api.ILiveLynxComponent;
@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodel.CommonPopupModel;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.utils.k;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.collection.WeakHandler;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -45,7 +45,7 @@ import kotlin.u;
 public final class CommonPopupMessageWidget extends LiveRecyclableWidget implements com.bytedance.android.livesdk.commonpop.d, WeakHandler.IHandler {
     public static final a a = new a(null);
     private com.bytedance.android.livesdk.commonpop.c b;
-    private com.bytedance.android.live.e.a c;
+    private com.bytedance.android.live.hybrid.IHybridComponent c;
     private boolean d;
     private boolean f;
     private LinkedList<ShowItem> e = new LinkedList<>();
@@ -144,16 +144,16 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
         View view = this.contentView;
         l.b(view, "contentView");
         view.setVisibility(4);
-        com.bytedance.android.live.e.a aVar = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.c;
         if (aVar != null && (c2 = aVar.c()) != null) {
             c2.setVisibility(4);
         }
         String url = showItem.getUrl();
-        com.bytedance.android.live.e.a aVar2 = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar2 = this.c;
         if (ZeusTransformUtils.instanceOf(aVar2 != null ? aVar2.c() : null, WebView.class)) {
             url = ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite")).appendCommonParams(url);
         }
-        com.bytedance.android.live.e.a aVar3 = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar3 = this.c;
         if (aVar3 == null) {
             l.a();
         }
@@ -193,7 +193,7 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
                 IBrowserService iBrowserService = (IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite");
                 Context context = this.context;
                 if (context != null) {
-                    this.c = (com.bytedance.android.live.e.a) ZeusTransformUtils.preCheckCast(iBrowserService.createLynxComponent((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite"), -1, showItem.getUrl(), showItem.getLoadTaro(), x.a, (com.bytedance.android.live.browser.w) ZeusTransformUtils.preCheckCast(new c(showItem), com.bytedance.android.live.browser.w.class, "com.byted.broadcast.lite")), com.bytedance.android.live.e.a.class, "com.byted.broadcast.lite");
+                    this.c = (com.bytedance.android.live.hybrid.IHybridComponent) ZeusTransformUtils.preCheckCast(iBrowserService.createLynxComponent((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite"), -1, showItem.getUrl(), showItem.getLoadTaro(), x.a, (com.bytedance.android.live.browser.LynxCallback) ZeusTransformUtils.preCheckCast(new c(showItem), com.bytedance.android.live.browser.LynxCallback.class, "com.byted.broadcast.lite")), com.bytedance.android.live.hybrid.IHybridComponent.class, "com.byted.broadcast.lite");
                     c();
                 } else {
                     throw new u("null cannot be cast to non-null type android.app.Activity");
@@ -205,41 +205,41 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
             IBrowserService iBrowserService2 = (IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite");
             Context context2 = this.context;
             if (context2 != null) {
-                this.c = (com.bytedance.android.live.e.a) ZeusTransformUtils.preCheckCast(iBrowserService2.createWebViewRecord((Activity) ZeusTransformUtils.preCheckCast(context2, Activity.class, "com.byted.broadcast.lite"), (IBrowserService.d) ZeusTransformUtils.preCheckCast(new d(), IBrowserService.d.class, "com.byted.broadcast.lite")), com.bytedance.android.live.e.a.class, "com.byted.broadcast.lite");
+                this.c = (com.bytedance.android.live.hybrid.IHybridComponent) ZeusTransformUtils.preCheckCast(iBrowserService2.createWebViewRecord((Activity) ZeusTransformUtils.preCheckCast(context2, Activity.class, "com.byted.broadcast.lite"), (IBrowserService.d) ZeusTransformUtils.preCheckCast(new d(), IBrowserService.d.class, "com.byted.broadcast.lite")), com.bytedance.android.live.hybrid.IHybridComponent.class, "com.byted.broadcast.lite");
                 c();
             } else {
                 throw new u("null cannot be cast to non-null type android.app.Activity");
             }
         }
-        com.bytedance.android.live.e.a aVar = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.c;
         if (aVar == null) {
             l.a();
         }
         if (ZeusTransformUtils.instanceOf(aVar.c(), WebView.class)) {
             if (Build.VERSION.SDK_INT <= 19) {
-                com.bytedance.android.live.e.a aVar2 = this.c;
+                com.bytedance.android.live.hybrid.IHybridComponent aVar2 = this.c;
                 if (aVar2 == null) {
                     l.a();
                 }
                 aVar2.c().setLayerType(1, null);
             }
-            com.bytedance.android.live.e.a aVar3 = this.c;
+            com.bytedance.android.live.hybrid.IHybridComponent aVar3 = this.c;
             if (aVar3 == null) {
                 l.a();
             }
             aVar3.c().setBackgroundColor(0);
-            com.bytedance.android.live.e.a aVar4 = this.c;
+            com.bytedance.android.live.hybrid.IHybridComponent aVar4 = this.c;
             if (aVar4 == null) {
                 l.a();
             }
             aVar4.c().setVisibility(4);
         }
-        com.bytedance.android.live.e.a aVar5 = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar5 = this.c;
         if (aVar5 == null) {
             l.a();
         }
         if (aVar5.c().getParent() == null) {
-            com.bytedance.android.live.e.a aVar6 = this.c;
+            com.bytedance.android.live.hybrid.IHybridComponent aVar6 = this.c;
             if (aVar6 == null) {
                 l.a();
             }
@@ -249,7 +249,7 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
                 throw new u("null cannot be cast to non-null type android.view.ViewGroup");
             }
             ViewGroup viewGroup = (ViewGroup) ZeusTransformUtils.preCheckCast(view, ViewGroup.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.e.a aVar7 = this.c;
+            com.bytedance.android.live.hybrid.IHybridComponent aVar7 = this.c;
             if (aVar7 == null) {
                 l.a();
             }
@@ -263,7 +263,7 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
     /* compiled from: CommonPopupMessageWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H\u0016J\u0010\u0010\u0004\u001a\u00020\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\u0016¨\u0006\u0007"}, d2 = {"com/bytedance/android/livesdk/commonpop/CommonPopupMessageWidget$initHybridComponent$1", "Lcom/bytedance/android/live/browser/LynxCallback;", "onFallback", "", "onRuntimeReady", "lynxView", "Landroid/view/View;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class c extends com.bytedance.android.live.browser.w {
+    public static final class c extends com.bytedance.android.live.browser.LynxCallback {
         final /* synthetic */ ShowItem b;
 
         c(ShowItem showItem) {
@@ -310,7 +310,7 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
     }
 
     private final void c() {
-        com.bytedance.android.live.e.a aVar = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.c;
         if (aVar != null) {
             aVar.a("close", (com.bytedance.ies.web.jsbridge2.f) ZeusTransformUtils.preCheckCast(new i(), com.bytedance.ies.web.jsbridge2.f.class, "com.byted.broadcast.lite"));
         }
@@ -445,11 +445,11 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
             throw new u("null cannot be cast to non-null type android.view.ViewGroup");
         }
         ((ViewGroup) ZeusTransformUtils.preCheckCast(view, ViewGroup.class, "com.byted.broadcast.lite")).removeAllViews();
-        com.bytedance.android.live.e.a aVar = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.c;
         if (aVar != null) {
             aVar.e();
         }
-        this.c = (com.bytedance.android.live.e.a) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.e.a.class, "com.byted.broadcast.lite");
+        this.c = (com.bytedance.android.live.hybrid.IHybridComponent) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.hybrid.IHybridComponent.class, "com.byted.broadcast.lite");
     }
 
     public int getLayoutId() {
@@ -562,7 +562,7 @@ public final class CommonPopupMessageWidget extends LiveRecyclableWidget impleme
         if (view != null) {
             view.setVisibility(8);
         }
-        com.bytedance.android.live.e.a aVar = this.c;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.c;
         if (aVar != null && (c2 = aVar.c()) != null) {
             c2.setVisibility(8);
         }

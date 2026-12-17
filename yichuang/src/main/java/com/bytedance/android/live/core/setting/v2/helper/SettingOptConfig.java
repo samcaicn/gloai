@@ -6,7 +6,7 @@ import kotlin.jvm.internal.g;
 
 /* compiled from: SettingOptConfig.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0006\bÆ\u0002\u0018\u00002\u00020\u0001:\u0001\tB\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004J\u0006\u0010\u0005\u001a\u00020\u0004J\u0006\u0010\u0006\u001a\u00020\u0004J\u0006\u0010\u0007\u001a\u00020\u0004J\u0006\u0010\b\u001a\u00020\u0004¨\u0006\n"}, d2 = {"Lcom/bytedance/android/live/core/setting/v2/helper/SettingOptConfig;", "", "()V", "isAnnieOPt", "", "isOptV2", "isPreloadOpt", "isTransientMode", "isTypeOpt", "NewOptConfig", "live-setting_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.core.setting.a.b.e, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.core.setting.v2.helper.SettingOptConfig, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public final class SettingOptConfig {
 

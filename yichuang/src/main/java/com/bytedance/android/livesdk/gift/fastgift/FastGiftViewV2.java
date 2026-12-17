@@ -585,15 +585,15 @@ public final class FastGiftViewV2 extends FrameLayout implements LifecycleOwner,
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void d() {
-        com.bytedance.c.a.r<IAnimatedButtonController> q2;
+        com.bytedance.live.datacontext.IConstantNullable<IAnimatedButtonController> q2;
         if (this.f && this.o.p() && !this.o.getO()) {
             FastGiftLoggerHelper.a(this.g);
-            com.bytedance.c.a.g a2 = com.bytedance.c.a.j.a(RoomContext.class);
+            com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
             IAnimatedButtonController iAnimatedButtonController = null;
             if (!ZeusTransformUtils.instanceOf(a2, RoomContext.class)) {
                 a2 = null;
             }
-            RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a2, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
+            RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a2, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
             if (roomContext != null && (q2 = roomContext.q()) != null) {
                 iAnimatedButtonController = (IAnimatedButtonController) ZeusTransformUtils.preCheckCast(q2.c(), IAnimatedButtonController.class, "com.byted.broadcast.lite");
             }

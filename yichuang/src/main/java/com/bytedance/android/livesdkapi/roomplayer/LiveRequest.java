@@ -2,7 +2,7 @@ package com.bytedance.android.livesdkapi.roomplayer;
 
 import android.net.Uri;
 import androidx.lifecycle.MutableLiveData;
-import com.bytedance.android.live.player.utils.a;
+import com.bytedance.android.live.player.utils.StringUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.model.StreamSrConfig;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

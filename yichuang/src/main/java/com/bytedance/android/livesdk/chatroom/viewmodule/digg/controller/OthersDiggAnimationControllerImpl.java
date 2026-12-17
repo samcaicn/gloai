@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.chatroom.viewmodule.digg.controller;
 
-import com.bytedance.android.live.core.rxutils.g;
+import com.bytedance.android.live.core.rxutils.ObservableCompat;
 import com.bytedance.android.livesdk.barrage.OthersDiggAnimationController;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

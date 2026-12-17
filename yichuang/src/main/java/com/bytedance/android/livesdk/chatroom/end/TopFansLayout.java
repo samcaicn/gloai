@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.chatroom.end.c;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.log.model.v;
 import com.bytedance.android.livesdk.user.LoginParams;
-import com.bytedance.android.livesdk.utils.bu;
+import com.bytedance.android.livesdk.utils.UserProfileUtil;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

@@ -15,7 +15,7 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.combo
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.combo.LiveGiftComboViewNew;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
@@ -47,7 +47,7 @@ public final class LiveGiftComboWidget extends LiveRecyclableWidget {
     }
 
     public LiveGiftComboWidget() {
-        com.bytedance.c.a.g a2 = com.bytedance.c.a.j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
         this.c = (RoomContext) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf(a2, RoomContext.class) ? a2 : null, RoomContext.class, "com.byted.broadcast.lite");
     }
 

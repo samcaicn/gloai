@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
-import com.bytedance.android.livesdk.utils.af;
+import com.bytedance.android.livesdk.utils.LargeFontUtils;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;
@@ -340,7 +340,7 @@ public final class PkGuestInfoLayout extends RelativeLayout {
         String linkAnchorCount = ((IInteractService) ZeusTransformUtils.preCheckCast(a3, IInteractService.class, "com.byted.broadcast.lite")).getLinkAnchorCount();
         kotlin.jvm.internal.l.b(linkAnchorCount, "ServiceManager.getServic…ass.java).linkAnchorCount");
         map2.put("anchor_cnt", linkAnchorCount);
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class, com.bytedance.android.livesdk.u.c.p.class, u.class, com.bytedance.android.livesdk.log.model.j.a(), com.bytedance.android.livesdk.u.c.m.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class, com.bytedance.android.livesdk.log.model.LiveShareLog.class, u.class, com.bytedance.android.livesdk.log.model.j.a(), com.bytedance.android.livesdk.u.c.m.class});
         HashMap hashMap2 = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("follow_anchor_id", user.getId().toString());
         ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("follow_identity", z ? "anchor" : "audience");

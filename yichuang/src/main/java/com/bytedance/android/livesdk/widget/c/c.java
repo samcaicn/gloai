@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.widget.c;
+package com.bytedance.android.livesdk.widget.CommonBottomDialog;
 
 import android.content.Context;
 import android.util.DisplayMetrics;
@@ -17,7 +17,7 @@ public abstract class c extends RecyclerView.OnFlingListener {
     protected static final float MILLISECONDS_PER_INCH = 100.0f;
     private Scroller mGravityScroller;
     protected RecyclerView mRecyclerView;
-    private final RecyclerView.OnScrollListener mScrollListener = new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.widget.c.c.1
+    private final RecyclerView.OnScrollListener mScrollListener = new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.widget.CommonBottomDialog.c.1
         boolean a = false;
 
         public void onScrollStateChanged(RecyclerView recyclerView, int i) {
@@ -111,7 +111,7 @@ public abstract class c extends RecyclerView.OnFlingListener {
 
     public LinearSmoothScroller createSnapScroller(RecyclerView.LayoutManager layoutManager) {
         if (ZeusTransformUtils.instanceOf(layoutManager, RecyclerView.SmoothScroller.ScrollVectorProvider.class)) {
-            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.mRecyclerView.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.bytedance.android.livesdk.widget.c.c.2
+            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.mRecyclerView.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.bytedance.android.livesdk.widget.CommonBottomDialog.c.2
                 final /* synthetic */ c a;
 
                 /* JADX WARN: Illegal instructions before constructor call */
@@ -126,7 +126,7 @@ public abstract class c extends RecyclerView.OnFlingListener {
                         r2.<init>(r4)
                         return
                     */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.widget.c.c.AnonymousClass2.<init>(com.bytedance.android.livesdk.widget.c.c, android.content.Context):void");
+                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.widget.CommonBottomDialog.c.AnonymousClass2.<init>(com.bytedance.android.livesdk.widget.CommonBottomDialog.c, android.content.Context):void");
                 }
 
                 public void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {

@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.feed.repository.open;
 import android.util.Pair;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.core.feed.FeedApi;
-import com.bytedance.android.live.core.feed.f;
+import com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper;
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.android.live.saas.middleware.store.FileUtils;
 import com.bytedance.android.livesdk.feed.log.OpenFeedLogger;

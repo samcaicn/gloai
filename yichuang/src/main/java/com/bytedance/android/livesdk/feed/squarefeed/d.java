@@ -28,7 +28,7 @@ import com.bytedance.android.live.core.setting.CoreSettingKeys;
 import com.bytedance.android.live.core.utils.ac;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.fresco.ImageTypeRecorder;
-import com.bytedance.android.live.core.utils.p;
+import com.bytedance.android.live.core.utils.FeedUrl;
 import com.bytedance.android.live.uikit.refresh.b;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
@@ -178,9 +178,9 @@ public class d extends com.bytedance.android.livesdk.feed.f.b implements com.byt
         super.onCreate(bundle);
         if (((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_FEED_URL_USE_NEW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             if (this.E != null) {
-                this.L = com.bytedance.android.live.core.feed.f.a(i(), j(), this.E.getFeedType());
+                this.L = com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a(i(), j(), this.E.getFeedType());
             } else {
-                this.L = com.bytedance.android.live.core.feed.f.a(i(), j(), FeedType.COMMON_FEED);
+                this.L = com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a(i(), j(), FeedType.COMMON_FEED);
             }
         } else {
             OpenFeedParams openFeedParams = this.E;

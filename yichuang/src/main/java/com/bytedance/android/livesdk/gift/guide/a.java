@@ -368,7 +368,7 @@ public class a extends c implements View.OnClickListener {
         if (jVar == null || (room = this.d) == null || !room.isStar() || (findGiftById = GiftManager.inst().findGiftById(jVar.g)) == null || !findGiftById.F()) {
             return;
         }
-        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.b(1, "cny_send_gift", new JSONObject()));
+        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.b(1, "cny_send_gift", new JSONObject()));
     }
 
     @Override // com.bytedance.android.livesdk.common.c, android.app.Dialog

@@ -31,7 +31,7 @@ import com.bytedance.android.livehostapi.IBaseHostService;
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livesdk.ao.c;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.config.as;
+import com.bytedance.android.livesdk.config.LiveToBFeatureConfig;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.android.openlive.utils.HostLiveCoreContext;

@@ -6,7 +6,7 @@ import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.m.e;
-import com.bytedance.android.live.room.c;
+import com.bytedance.android.live.room.IEnterConfigManager;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.log.h;

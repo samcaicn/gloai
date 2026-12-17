@@ -481,7 +481,7 @@ public class f extends FrameLayout implements ILivePreviewLayoutWrapper {
         String string = this.h.getString("enter_from_merge", lowerName);
         String string2 = this.h.getString("enter_method", lowerName2);
         String conventRequestFrom = FeedDraw.conventRequestFrom(string, string2, new Bundle());
-        String a2 = com.bytedance.android.live.core.feed.f.a(string, string2);
+        String a2 = com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a(string, string2);
         this.c = a2;
         com.bytedance.android.livesdk.live.c.b bVar = new com.bytedance.android.livesdk.live.c.b(bundle, a2, conventRequestFrom, string + Constants.KEY_SEPARATOR + string2);
         bVar.a();

@@ -10,14 +10,14 @@ import kotlin.jvm.functions.Function1;
 
 /* compiled from: HorizontalImagePicker.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u00002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\u0018\u00002\u00020\u0001BG\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\t\u0012\u0006\u0010\f\u001a\u00020\t\u0012\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0002\u0010\u000fJ\b\u0010\u0012\u001a\u00020\u0013H\u0016R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0011¨\u0006\u0014"}, d2 = {"Lcom/bytedance/android/livesdk/utils/HorizontalImagePicker;", "Lcom/bytedance/android/livesdk/utils/ImagePicker;", "activity", "Landroid/app/Activity;", "fragment", "Landroidx/fragment/app/Fragment;", "tag", "", "aspectWidth", "", "aspectHeight", "minWidth", "minHeight", "listener", "Lcom/bytedance/android/live/room/IImagePicker$PickListener;", "(Landroid/app/Activity;Landroid/support/v4/app/Fragment;Ljava/lang/String;IIIILcom/bytedance/android/live/room/IImagePicker$PickListener;)V", "getActivity", "()Landroid/app/Activity;", "showChooserDialog", "", "livesdk_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.livesdk.utils.aa, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.utils.HorizontalImagePicker, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class HorizontalImagePicker extends ac {
     private final Activity h;
 
     /* compiled from: HorizontalImagePicker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "type", "", "invoke"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.utils.aa$a */
+    /* renamed from: com.bytedance.android.livesdk.utils.HorizontalImagePicker$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class a extends kotlin.jvm.internal.m implements Function1<Integer, kotlin.ab> {
         final /* synthetic */ HorizontalImagePicker a;
@@ -110,7 +110,7 @@ public final class HorizontalImagePicker extends ac {
 
     /* compiled from: HorizontalImagePicker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "run"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.utils.aa$b */
+    /* renamed from: com.bytedance.android.livesdk.utils.HorizontalImagePicker$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class b implements Runnable {
         b() {

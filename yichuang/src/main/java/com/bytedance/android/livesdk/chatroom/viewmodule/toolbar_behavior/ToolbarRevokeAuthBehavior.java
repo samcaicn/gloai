@@ -20,8 +20,8 @@ import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.android.uicomponent.a.a;
-import com.bytedance.android.uicomponent.a.b;
+import com.bytedance.android.uicomponent.modaldialog.Action;
+import com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.List;
@@ -94,12 +94,12 @@ public final class ToolbarRevokeAuthBehavior implements n.b {
         a(this, "livesdk_authorization_relieve__pop_show", null, 2, null);
     }
 
-    private final List<com.bytedance.android.uicomponent.a.a> a(Context context) {
+    private final List<com.bytedance.android.uicomponent.modaldialog.Action> a(Context context) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.bytedance.android.uicomponent.a.a aVar = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_revoke_auth_dialog_cancel, "string", "ttlive_revoke_auth_dialog_cancel")));
         aVar.a((a.a) ZeusTransformUtils.preCheckCast(new a(), a.a.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.uicomponent.a.a aVar2 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar2 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar2.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_revoke_auth_dialog_confirm, "string", "ttlive_revoke_auth_dialog_confirm")));
         aVar2.a((a.a) ZeusTransformUtils.preCheckCast(new b(), a.a.class, "com.byted.broadcast.lite"));
         ArrayList arrayList = new ArrayList(2);
@@ -116,7 +116,7 @@ public final class ToolbarRevokeAuthBehavior implements n.b {
         a() {
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             l.d(bVar, "dialog");
             ToolbarRevokeAuthBehavior.a(ToolbarRevokeAuthBehavior.this, "livesdk_authorization_relieve__pop_click", ak.a(t.a("button_name", "cancel")));
             bVar.dismiss();
@@ -131,7 +131,7 @@ public final class ToolbarRevokeAuthBehavior implements n.b {
         b() {
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             f user;
             l.d(bVar, "dialog");
             ToolbarRevokeAuthBehavior.a(ToolbarRevokeAuthBehavior.this, "livesdk_authorization_relieve__pop_click", ak.a(t.a("button_name", "confirm")));

@@ -428,7 +428,7 @@ public interface LiveConfigSettingKeys {
     public static final SettingKey<Integer> BLOCK_TIP_STYLE_WITHOUT_AUTH = new SettingKey<>("block_tip_style_without_auth", "未授权进房的block提示", 0, 0, new String[]{"0:打开确认授权弹窗引导用户授权", "1:toast提示后直接进入授权页"});
     public static final SettingKey<Boolean> ENABLE_LONG_PRESS_IN_ROOM = new SettingKey<>("enable_long_press_in_room", "是否开启直播间内长按", true, true);
     public static final SettingKey<Boolean> ENABLE_DISLIKE_IN_FEED = new SettingKey<>("enable_dislike_in_feed", "是否开启对外feed长按dislike", false, false);
-    public static final SettingKey<com.bytedance.android.live.core.utils.p> LIVE_FEED_URL = new SettingKey<>("live_feed_url", "直播广场配置", new com.bytedance.android.live.core.utils.p(), new com.bytedance.android.live.core.utils.p());
+    public static final SettingKey<com.bytedance.android.live.core.utils.FeedUrl> LIVE_FEED_URL = new SettingKey<>("live_feed_url", "直播广场配置", new com.bytedance.android.live.core.utils.FeedUrl(), new com.bytedance.android.live.core.utils.FeedUrl());
     public static final SettingKey<Boolean> ROOM_INJECT_FRAMEWORK_DEBUG = new SettingKey<>(LiveInitSettingKeys.ROOM_INJECT_FRAMEWORK_DEBUG, "local test controller环境检查", true, true);
     public static final SettingKey<InternalAuthDialogContentConfig> INTERNAL_AUTH_DIALOG_CONTENT_CONFIG = new SettingKey<>("internal_auth_dialog_content_config", "内部授权使用手机号获取dy信息的弹窗文案", new InternalAuthDialogContentConfig(), new InternalAuthDialogContentConfig());
     public static final SettingKey<InternalFollowSyncContentConfig> INTERNAL_FOLLOW_SYNC_CONTENT_CONFIG_SETTING_KEY = new SettingKey<>("internal_follow_sync_content_config_setting_key", "内部授权使用手机号获取dy信息的弹窗文案", new InternalFollowSyncContentConfig(), new InternalFollowSyncContentConfig());

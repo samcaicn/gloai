@@ -10,7 +10,7 @@ import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.LiveTextView;
 import com.bytedance.android.livesdk.broadcast.floatwindow.game.window.msgwindow.GameMsgRecyclerView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.y;
+import com.bytedance.android.livesdk.utils.GiftMessageUtils;
 import com.bytedance.android.livesdk.widget.n;
 import com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

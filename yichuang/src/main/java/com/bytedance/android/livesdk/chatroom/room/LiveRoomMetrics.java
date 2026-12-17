@@ -23,7 +23,7 @@ import com.bytedance.android.livesdk.log.filter.v;
 import com.bytedance.android.livesdk.log.filter.y;
 import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.log.l;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.business.ILiveDouPlusService;
 import com.bytedance.android.livesdkapi.depend.model.live.EnterExtra;
 import com.bytedance.android.livesdkapi.depend.model.live.OfficialChannelInfo;
@@ -1068,7 +1068,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (ZeusTransformUtils.instanceOf(a2, y.class)) {
             ((y) ZeusTransformUtils.preCheckCast(a2, y.class, "com.byted.broadcast.lite")).a(room);
-            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.o.class);
+            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.LiveSearchLog.class);
             if (!ZeusTransformUtils.instanceOf(a3, com.bytedance.android.livesdk.u.b.q.class)) {
                 a3 = null;
             }

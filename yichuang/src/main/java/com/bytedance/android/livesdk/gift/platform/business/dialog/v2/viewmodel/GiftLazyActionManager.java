@@ -5,8 +5,8 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.
 import com.bytedance.android.livesdk.gift.platform.core.GiftContext;
 import com.bytedance.android.livesdk.gift.util.a;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.t;
-import com.bytedance.c.a.u;
+import com.bytedance.live.datacontext.IEventMember;
+import com.bytedance.live.datacontext.IInterceptorSet;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Iterator;
 import java.util.LinkedHashMap;

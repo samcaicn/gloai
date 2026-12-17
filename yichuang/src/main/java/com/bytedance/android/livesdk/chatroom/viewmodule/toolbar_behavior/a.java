@@ -511,12 +511,12 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
     }
 
     private void l() {
-        this.o.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.h.class).compose(j.a()).subscribe(new Consumer<com.bytedance.android.livesdk.q.h>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.a.1
+        this.o.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.h.class).compose(j.a()).subscribe(new Consumer<com.bytedance.android.livesdk.TobGoldBoxHelper.h>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.a.1
             public /* synthetic */ void accept(Object obj) throws Exception {
-                a((com.bytedance.android.livesdk.q.h) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.h.class, "com.byted.broadcast.lite"));
+                a((com.bytedance.android.livesdk.TobGoldBoxHelper.h) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.h.class, "com.byted.broadcast.lite"));
             }
 
-            public void a(com.bytedance.android.livesdk.q.h hVar) throws Exception {
+            public void a(com.bytedance.android.livesdk.TobGoldBoxHelper.h hVar) throws Exception {
                 if (a.this.t == null || a.this.r == null || TextUtils.isEmpty(a.this.r.getSchemaUrl())) {
                     return;
                 }

@@ -19,7 +19,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.rank.IRankService;
 import com.bytedance.android.livesdk.viewmodel.VideoTalkRoomSubScene;
 import com.bytedance.android.livesdk.viewmodel.VoiceTalkRoomSubScene;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;

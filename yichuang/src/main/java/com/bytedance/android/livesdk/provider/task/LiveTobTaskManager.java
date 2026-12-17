@@ -4,16 +4,16 @@ import com.bytedance.android.live.base.api.MethodChannelServiceWrapper;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.au;
-import com.bytedance.android.live.room.c;
+import com.bytedance.android.live.room.IEnterConfigManager;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ToolbarButton;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.al;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.config.at;
-import com.bytedance.android.livesdk.e;
+import com.bytedance.android.livesdk.config.LiveToBTaskConfig;
+import com.bytedance.android.livesdk.ITobTaskMgrProxy;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.q;
+import com.bytedance.android.livesdk.TobGoldBoxHelper;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRoomPlayFragment;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveToolbarData;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -189,7 +189,7 @@ public final class LiveTobTaskManager implements e {
 
     public final void a(String str) {
         Object obj;
-        com.bytedance.android.live.room.c enterConfigManager;
+        com.bytedance.android.live.room.IEnterConfigManager enterConfigManager;
         c.a a2;
         String str2;
         Long d2;

@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.broadcast.api.model.p;
+import com.bytedance.android.live.broadcast.api.model.RoomStatsResponse;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.at;
 import com.bytedance.android.live.network.response.d;

@@ -8,7 +8,7 @@ import com.bytedance.android.live.m.b;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.LiveAccessibilityHelper;
 import com.bytedance.android.livesdk.gift.model.j;
-import com.bytedance.android.livesdk.u.c.p;
+import com.bytedance.android.livesdk.log.model.LiveShareLog;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.log.model.y;

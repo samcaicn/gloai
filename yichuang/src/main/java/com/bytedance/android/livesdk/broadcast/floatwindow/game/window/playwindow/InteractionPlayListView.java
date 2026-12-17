@@ -12,7 +12,7 @@ import com.bytedance.android.livesdk.broadcast.floatwindow.game.window.playwindo
 import com.bytedance.android.livesdk.broadcast.floatwindow.game.window.playwindow.models.PlayInfoAnchorData;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView;
-import com.bytedance.android.livesdk.widget.recyclerview.v;
+import com.bytedance.android.livesdk.widget.recyclerview.ViewTypeAdapter;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.functions.Consumer;
 import java.util.List;

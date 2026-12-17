@@ -5,7 +5,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.s;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.ListCallback;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

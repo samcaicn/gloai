@@ -9,8 +9,8 @@ import android.view.ViewGroup;
 import android.webkit.WebView;
 import androidx.lifecycle.Observer;
 import com.bytedance.android.live.browser.IBrowserService;
-import com.bytedance.android.live.browser.w;
-import com.bytedance.android.live.browser.x;
+import com.bytedance.android.live.browser.LynxCallback;
+import com.bytedance.android.live.browser.LynxThreadStrategy;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkCrossRoomWidget;
@@ -35,7 +35,7 @@ public final class LinkPKLynxTaskInfoWidget extends LinkCrossRoomWidget.SubWidge
     public static final a d = new a(null);
     private int e;
     private final String f;
-    private com.bytedance.android.live.e.a g;
+    private com.bytedance.android.live.hybrid.IHybridComponent g;
     private LinkedList<String> h;
     private LinkedList<String> i;
     private LinkedList<String> j;
@@ -126,7 +126,7 @@ public final class LinkPKLynxTaskInfoWidget extends LinkCrossRoomWidget.SubWidge
         IBrowserService iBrowserService2 = (IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite");
         Context context = this.context;
         if (context != null) {
-            this.g = (com.bytedance.android.live.e.a) ZeusTransformUtils.preCheckCast(iBrowserService2.createLynxComponent((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite"), -1, appendCommonParams, false, x.a, (w) ZeusTransformUtils.preCheckCast(new e(), w.class, "com.byted.broadcast.lite")), com.bytedance.android.live.e.a.class, "com.byted.broadcast.lite");
+            this.g = (com.bytedance.android.live.hybrid.IHybridComponent) ZeusTransformUtils.preCheckCast(iBrowserService2.createLynxComponent((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite"), -1, appendCommonParams, false, x.a, (w) ZeusTransformUtils.preCheckCast(new e(), w.class, "com.byted.broadcast.lite")), com.bytedance.android.live.hybrid.IHybridComponent.class, "com.byted.broadcast.lite");
             Logger.i("LinkPKLynxTaskInfoWidget", "load start time = " + SystemClock.elapsedRealtime());
             return;
         }
@@ -190,7 +190,7 @@ public final class LinkPKLynxTaskInfoWidget extends LinkCrossRoomWidget.SubWidge
             viewGroup.removeAllViews();
         }
         this.k = false;
-        com.bytedance.android.live.e.a aVar = this.g;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.g;
         if (aVar != null) {
             aVar.f();
         }
@@ -377,7 +377,7 @@ public final class LinkPKLynxTaskInfoWidget extends LinkCrossRoomWidget.SubWidge
     }
 
     private final void b(JSONObject jSONObject) {
-        com.bytedance.android.live.e.a aVar = this.e == 1 ? this.g : (com.bytedance.android.live.e.a) ZeusTransformUtils.preCheckCast(c(), com.bytedance.android.live.e.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.e == 1 ? this.g : (com.bytedance.android.live.hybrid.IHybridComponent) ZeusTransformUtils.preCheckCast(c(), com.bytedance.android.live.hybrid.IHybridComponent.class, "com.byted.broadcast.lite");
         if (aVar != null) {
             aVar.a("H5_webcastNotification", jSONObject);
         }
@@ -459,7 +459,7 @@ public final class LinkPKLynxTaskInfoWidget extends LinkCrossRoomWidget.SubWidge
 
     public void onDestroy() {
         super.onDestroy();
-        com.bytedance.android.live.e.a aVar = this.g;
+        com.bytedance.android.live.hybrid.IHybridComponent aVar = this.g;
         if (aVar != null) {
             aVar.e();
         }

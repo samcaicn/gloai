@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.plantform.utils;
 
 import android.util.Log;
 import com.bytedance.android.live.linkpk.d;
-import com.bytedance.android.live.liveinteract.api.a.a.a;
+import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

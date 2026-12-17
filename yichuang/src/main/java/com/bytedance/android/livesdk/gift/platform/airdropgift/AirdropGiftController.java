@@ -14,7 +14,7 @@ import com.bytedance.android.livesdk.chatroom.wgamex.WGameCommonRetrofitApi;
 import com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.ToolbarAirdropGiftBehavior;
 import com.bytedance.android.livesdk.gift.platform.core.e;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.widget.f;
+import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableTransformer;
 import io.reactivex.disposables.CompositeDisposable;
