@@ -27,7 +27,7 @@ import com.bytedance.android.livesdk.common.e;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrlExtra;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.UIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.Disposable;

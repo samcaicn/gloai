@@ -446,7 +446,7 @@ public abstract class BaseAnchorLinkWidget<T extends h.c> extends BaseLinkWidget
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onEndSuccess() {
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         if (this.dataCenter != null) {
             this.dataCenter.a("cmd_interact_state_change", new v(8));
         }
@@ -455,7 +455,7 @@ public abstract class BaseAnchorLinkWidget<T extends h.c> extends BaseLinkWidget
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onEndFailed(long code, Exception exception) {
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         this.dataCenter.a("cmd_interact_state_change", new v(8));
         com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.live.liveinteract.api.b.a.a(1));
     }

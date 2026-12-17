@@ -1,6 +1,6 @@
 package com.bytedance.android.live.saas.middleware.utuid.network;
 
-import com.bytedance.android.dy.saas.b.a.a;
+import com.bytedance.android.dy.saas.utuid.network.IUtUidNetwork;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.common.utility.NetworkClient;

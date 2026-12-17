@@ -31,7 +31,7 @@ import com.bytedance.android.livesdk.utils.g;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.CollectionUtils;
 import com.facebook.fbui.textlayoutbuilder.TextLayoutBuilder;
-import com.ss.android.ugc.a.a.b.a;
+import com.ss.android.ugc.live.async_pre_layout_view.provider.AbsLayoutProvider;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -40,7 +40,7 @@ import java.util.List;
 
 /* compiled from: TextMessageLayoutProvider.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class a extends com.ss.android.ugc.a.a.b.a {
+public class a extends com.ss.android.ugc.live.async_pre_layout_view.provider.AbsLayoutProvider {
     private static float e;
     private static Paint f;
     private static Paint g;

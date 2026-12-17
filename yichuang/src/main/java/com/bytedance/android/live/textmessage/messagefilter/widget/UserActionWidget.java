@@ -9,7 +9,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.core.widget.f;
+import com.bytedance.android.live.core.widget.IWidgetShowCallback;
 import com.bytedance.android.live.textmessage.messagefilter.MessageFilterViewModel;
 import com.bytedance.android.live.textmessage.ui.NoMoreSpaceTextView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;

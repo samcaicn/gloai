@@ -16,7 +16,7 @@ import kotlin.jvm.internal.l;
 
 /* compiled from: StrongGuideActionViewBuilder.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u00002\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0002J.\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fH\u0002J.\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\n2\f\u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fH\u0016¨\u0006\u000f"}, d2 = {"Lcom/bytedance/android/uicomponent/modaldialog/viewbuilder/StrongGuideActionViewBuilder;", "Lcom/bytedance/android/uicomponent/modaldialog/viewbuilder/ActionViewBuilder;", "()V", "addVerticalActionView", "", "context", "Landroid/content/Context;", "dialog", "Lcom/bytedance/android/uicomponent/modaldialog/CommonAlertDialog;", "view", "Landroid/view/View;", "list", "", "Lcom/bytedance/android/uicomponent/modaldialog/Action;", "buildActionView", "uicomponent_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.uicomponent.a.a.c, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.uicomponent.modaldialog.Action.c, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class StrongGuideActionViewBuilder implements ActionViewBuilder {
     @Override // com.bytedance.android.uicomponent.modaldialog.viewbuilder.ActionViewBuilder
@@ -52,7 +52,7 @@ public final class StrongGuideActionViewBuilder implements ActionViewBuilder {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: StrongGuideActionViewBuilder.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.uicomponent.a.a.c$a */
+    /* renamed from: com.bytedance.android.uicomponent.modaldialog.Action.c$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class a implements View.OnClickListener {
         final /* synthetic */ Action a;
@@ -76,7 +76,7 @@ public final class StrongGuideActionViewBuilder implements ActionViewBuilder {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: StrongGuideActionViewBuilder.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.uicomponent.a.a.c$b */
+    /* renamed from: com.bytedance.android.uicomponent.modaldialog.Action.c$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class b implements View.OnClickListener {
         final /* synthetic */ Action a;

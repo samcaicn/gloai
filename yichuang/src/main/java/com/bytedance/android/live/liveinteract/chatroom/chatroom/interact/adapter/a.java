@@ -225,7 +225,7 @@ public class a extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     private List<d> a(List<d> list, boolean z) {
         List<d> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        boolean z2 = ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2;
+        boolean z2 = ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2;
         ListIterator<d> listIterator = list2.listIterator();
         while (true) {
             if (!listIterator.hasNext()) {
@@ -235,7 +235,7 @@ public class a extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             if (!z2 && dVar != null && dVar.a() != null && TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b())) {
                 listIterator.set(new d());
                 if (z) {
-                    g.b(dVar.a().getId(), ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue());
+                    g.b(dVar.a().getId(), ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue());
                 }
             }
         }

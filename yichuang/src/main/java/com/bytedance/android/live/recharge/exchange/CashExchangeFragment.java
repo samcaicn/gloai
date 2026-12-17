@@ -297,14 +297,14 @@ public final class CashExchangeFragment extends LiveDialogFragment implements On
     public void onCreate(Bundle savedInstanceState) {
         int i2;
         String str;
-        com.bytedance.c.a.w<Boolean> c2;
+        com.bytedance.live.datacontext.IMutableNonNull<Boolean> c2;
         Boolean bool;
         super.onCreate(savedInstanceState);
-        com.bytedance.c.a.g a2 = com.bytedance.c.a.j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
         if (!ZeusTransformUtils.instanceOf(a2, RoomContext.class)) {
             a2 = null;
         }
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a2, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a2, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
         this.f = roomContext;
         setVertical((roomContext == null || (c2 = roomContext.c()) == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(c2.a(), Boolean.class, "com.byted.broadcast.lite")) == null) ? false : bool.booleanValue());
         if (getIsVertical()) {
@@ -1181,7 +1181,7 @@ public final class CashExchangeFragment extends LiveDialogFragment implements On
     public final void g() {
         String a2 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_balance_tip_text, "string", "ttlive_cash_exchange_balance_tip_text"));
         if (LiveRechargeUtils.a.d()) {
-            a2 = (String) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.d.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_TIPS, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_balance_tip_text, "string", "ttlive_cash_exchange_balance_tip_text"))), String.class, "com.byted.broadcast.lite");
+            a2 = (String) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.HostSettingCache.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_TIPS, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_balance_tip_text, "string", "ttlive_cash_exchange_balance_tip_text"))), String.class, "com.byted.broadcast.lite");
         }
         Dialog dialog = this.w;
         if (dialog != null) {
@@ -1510,7 +1510,7 @@ public final class CashExchangeFragment extends LiveDialogFragment implements On
         }
         ExchangePayDialogNew exchangePayDialogNew3 = this.H;
         if (exchangePayDialogNew3 != null) {
-            String a3 = com.bytedance.android.livesdk.utils.w.a((String) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.d.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_PAY_DIALOG_TEXT, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_pay_dialog_desc_new, "string", "ttlive_cash_exchange_pay_dialog_desc_new"))), String.class, "com.byted.broadcast.lite"), new Object[]{ExchangeUtils.a.a((int) (((float) j2) * 10.0f))});
+            String a3 = com.bytedance.android.livesdk.utils.w.a((String) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.HostSettingCache.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_PAY_DIALOG_TEXT, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_pay_dialog_desc_new, "string", "ttlive_cash_exchange_pay_dialog_desc_new"))), String.class, "com.byted.broadcast.lite"), new Object[]{ExchangeUtils.a.a((int) (((float) j2) * 10.0f))});
             kotlin.jvm.internal.l.b(a3, "FormatUtils.format(HostS…HANGE_RATE_10F).toInt()))");
             exchangePayDialogNew3.a(i2, a3, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new ab(j2, j3), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new ac(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new ad(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
         }
@@ -2033,11 +2033,11 @@ public final class CashExchangeFragment extends LiveDialogFragment implements On
 
     /* JADX INFO: Access modifiers changed from: private */
     public final boolean j() {
-        if (((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.d.a(HostSettingKey.LIVE_EXCHANGE_AUTHORIZE_ENABLE, false), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+        if (((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.HostSettingCache.a(HostSettingKey.LIVE_EXCHANGE_AUTHORIZE_ENABLE, false), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             com.bytedance.android.livesdk.ao.c<Boolean> cVar = com.bytedance.android.livesdk.ao.b.di;
             kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.INC…BALANCE_VISIBLE_AUTHORITY");
             if (!((Boolean) ZeusTransformUtils.preCheckCast(cVar.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-                new al.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 2).a((CharSequence) ZeusTransformUtils.preCheckCast(an.getResources().getString(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_title, "string", "ttlive_exchange_authority_title")), CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.d.a(HostSettingKey.LIVE_EXCHANGE_AUTHORIZATION_ALERT_TEXT, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_content, "string", "ttlive_exchange_authority_content"))), CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(an.getResources().getString(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_cancel, "string", "ttlive_exchange_authority_cancel")), CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(y.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).c((CharSequence) ZeusTransformUtils.preCheckCast(an.getResources().getString(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_confirm, "string", "ttlive_exchange_authority_confirm")), CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new z(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(false).a().show();
+                new al.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 2).a((CharSequence) ZeusTransformUtils.preCheckCast(an.getResources().getString(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_title, "string", "ttlive_exchange_authority_title")), CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.HostSettingCache.a(HostSettingKey.LIVE_EXCHANGE_AUTHORIZATION_ALERT_TEXT, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_content, "string", "ttlive_exchange_authority_content"))), CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(an.getResources().getString(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_cancel, "string", "ttlive_exchange_authority_cancel")), CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(y.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).c((CharSequence) ZeusTransformUtils.preCheckCast(an.getResources().getString(ZeusTransformUtils.mapRes(R.string.ttlive_exchange_authority_confirm, "string", "ttlive_exchange_authority_confirm")), CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new z(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(false).a().show();
                 LiveCashExchangeLogHelper.a.b("tobsdk_livesdk_revenue_authorization_popup_show", null, null);
                 return true;
             }

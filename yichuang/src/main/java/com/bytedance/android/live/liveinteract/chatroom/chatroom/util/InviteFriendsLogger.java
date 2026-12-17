@@ -11,7 +11,7 @@ import com.bytedance.android.livesdk.chatroom.i;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.q;
+import com.bytedance.live.datacontext.IConstantNonNull;
 import com.bytedance.ies.sdk.widgets.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Arrays;

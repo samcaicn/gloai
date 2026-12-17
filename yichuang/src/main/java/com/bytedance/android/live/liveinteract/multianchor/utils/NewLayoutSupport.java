@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.multianchor.utils;
 
 import com.bytedance.android.live.base.api.push.ILivePushWrapper;
 import com.bytedance.android.live.core.setting.SettingKey;
-import com.bytedance.android.livesdk.ab.a;
+import com.bytedance.android.livesdk.padutils.PadConfigUtils;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

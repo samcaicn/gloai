@@ -148,7 +148,7 @@ public class InRoomPKAnimationView extends FrameLayout {
                 InRoomPKAnimationView.this.a(new Uri.Builder().scheme("file").path(a3).build());
             }
         };
-        long b2 = LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue() == null ? 0L : ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).b();
+        long b2 = LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue() == null ? 0L : ((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).b();
         if (com.bytedance.android.live.m.e.a(IGiftService.class) == null || (assetsManager = ((IGiftService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IGiftService.class), IGiftService.class, "com.byted.broadcast.lite")).getAssetsManager()) == null) {
             return;
         }

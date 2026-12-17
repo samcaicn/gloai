@@ -134,7 +134,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
                     d.this.a(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_audience_guest_no_bg, "drawable", "ttlive_ic_audience_guest_no_bg"), 1.0f);
                     d.this.C.setText(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getText(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_apply, "string", "ttlive_live_interact_apply")));
                 } else {
-                    com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).e, d.this.D, d.this.E);
+                    com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).e, d.this.D, d.this.E);
                     d.this.C.setText(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getText(ZeusTransformUtils.mapRes(R.string.ttlive_anchor_link_window_applying_2, "string", "ttlive_anchor_link_window_applying_2")));
                 }
             }
@@ -179,7 +179,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
         textView.setVisibility(4);
         this.d.addView(this.f);
         this.r.a();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.G);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.G);
         k();
         this.d.addOnLayoutChangeListener(this.I);
         this.A = 0;
@@ -225,7 +225,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
     public void c() {
         this.u = false;
         this.d.removeOnLayoutChangeListener(this.I);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.G);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.G);
         this.r.b();
         this.d.removeAllViews();
         com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.live.liveinteract.api.b.b.a(false, 0));

@@ -4,9 +4,9 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.liveinteract.plantform.core.AnchorLinkManager;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.r;
+import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 

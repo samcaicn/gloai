@@ -206,7 +206,7 @@ public final class CashExchangeWidget extends ICashExchangeWidget {
         } else {
             TextView textView3 = this.c;
             if (textView3 != null) {
-                textView3.setText((CharSequence) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.d.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_ENTER_TEXT, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_tips, "string", "ttlive_cash_exchange_tips"))), CharSequence.class, "com.byted.broadcast.lite"));
+                textView3.setText((CharSequence) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.HostSettingCache.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_ENTER_TEXT, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_tips, "string", "ttlive_cash_exchange_tips"))), CharSequence.class, "com.byted.broadcast.lite"));
             }
             TextView textView4 = this.d;
             if (textView4 != null) {

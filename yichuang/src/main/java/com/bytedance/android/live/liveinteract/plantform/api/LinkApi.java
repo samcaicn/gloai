@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.plantform.api;
 
 import com.bytedance.android.live.base.model.Extra;
-import com.bytedance.android.live.liveinteract.api.b.c.a;
+import com.bytedance.android.live.liveinteract.api.b.model.LatestBanRecord;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.model.SendTalkRoomEmojiResponse;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.model.TalkRoomEmojiListResponse;
 import com.bytedance.android.live.network.response.b;

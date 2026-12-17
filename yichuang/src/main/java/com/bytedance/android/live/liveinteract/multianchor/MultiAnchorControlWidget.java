@@ -26,7 +26,7 @@ import com.bytedance.android.live.liveinteract.plantform.a.b;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.live.liveinteract.plantform.a.i;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
-import com.bytedance.android.live.liveinteract.plantform.d.k;
+import com.bytedance.android.live.liveinteract.plantform.core.IFilter;
 import com.bytedance.android.live.liveinteract.plantform.d.m;
 import com.bytedance.android.live.liveinteract.plantform.d.t;
 import com.bytedance.android.livesdk.chatroom.g.a.o;
@@ -71,7 +71,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
     public MultiAnchorControlPresenter e;
     private boolean g;
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a i;
-    private com.bytedance.android.livesdk.widget.c j;
+    private com.bytedance.android.livesdk.widget.CommonBottomDialog j;
     private com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
     private b.a k = (b.a) ZeusTransformUtils.preCheckCast(new a(), b.a.class, "com.byted.broadcast.lite");
 
@@ -246,7 +246,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
         multiAnchorControlPresenter.a((IMultiAnchorControlView) ZeusTransformUtils.preCheckCast(this, IMultiAnchorControlView.class, "com.byted.broadcast.lite"));
         n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(b.f5509a, Function0.class, "com.byted.broadcast.lite"));
         ((MultiAnchorServiceContext) ZeusTransformUtils.preCheckCast(a2.a(), MultiAnchorServiceContext.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "IMultiAnchorService");
+        com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "IMultiAnchorService");
         this.f5506b = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
     }
 
@@ -281,8 +281,8 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
     }
 
     public final void b() {
-        com.bytedance.android.livesdk.widget.c cVar;
-        com.bytedance.android.livesdk.widget.c cVar2 = this.j;
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar;
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar2 = this.j;
         if (cVar2 != null && cVar2.isShowing() && (cVar = this.j) != null) {
             cVar.dismiss();
         }
@@ -290,7 +290,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
         l.b(context, "getContext()");
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
         l.b(aVar, "dataCenter");
-        com.bytedance.android.livesdk.widget.c cVar3 = (com.bytedance.android.livesdk.widget.c) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.liveinteract.multianchor.pk.e(context, aVar), com.bytedance.android.livesdk.widget.c.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar3 = (com.bytedance.android.livesdk.widget.CommonBottomDialog) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.liveinteract.multianchor.pk.e(context, aVar), com.bytedance.android.livesdk.widget.CommonBottomDialog.class, "com.byted.broadcast.lite");
         this.j = cVar3;
         if (cVar3 != null) {
             cVar3.show();

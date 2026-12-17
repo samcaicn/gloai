@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.au;
-import com.bytedance.android.live.liveinteract.api.b.c.c;
+import com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkGuestService;
 import com.bytedance.android.live.liveinteract.voicechat.match.utils.ShakeUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
@@ -95,7 +95,7 @@ public final class ChatMatchWidget extends LiveWidget implements g {
         public final void a(Boolean bool) {
             String str = "pop_panel";
             if (!l.a(bool, true)) {
-                com.bytedance.android.live.liveinteract.api.a.a.a a = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+                com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
                 l.b(a, "LinkPlayerState.inst()");
                 Integer num = (Integer) ZeusTransformUtils.preCheckCast(a.q(), Integer.class, "com.byted.broadcast.lite");
                 if (num != null && num.intValue() == 2) {
@@ -120,7 +120,7 @@ public final class ChatMatchWidget extends LiveWidget implements g {
         n a2 = j.a((Function0) ZeusTransformUtils.preCheckCast(new c(), Function0.class, "com.byted.broadcast.lite"));
         this.c = (ChatMatchViewModel) ZeusTransformUtils.preCheckCast(a2.a(), ChatMatchViewModel.class, "com.byted.broadcast.lite");
         this.e = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
-        h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), a);
+        h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), a);
         Object b2 = this.dataCenter.b("data_is_anchor", false);
         l.b(b2, "dataCenter.get(WidgetCon…ant.DATA_IS_ANCHOR,false)");
         this.i = ((Boolean) ZeusTransformUtils.preCheckCast(b2, Boolean.class, "com.byted.broadcast.lite")).booleanValue();
@@ -221,8 +221,8 @@ public final class ChatMatchWidget extends LiveWidget implements g {
                     return;
                 }
                 int i = com.bytedance.android.live.liveinteract.plantform.c.a.f;
-                com.bytedance.android.live.liveinteract.api.b.c.b bVar = f() ? com.bytedance.android.live.liveinteract.api.b.c.b.d : com.bytedance.android.live.liveinteract.api.b.c.b.c;
-                c.a aVar = com.bytedance.android.live.liveinteract.api.b.c.c.f;
+                com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar = f() ? com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType.d : com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType.c;
+                c.a aVar = com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType.f;
                 String f = tVar.f();
                 l.b(f, "it.matchType");
                 a2.matchApply(-1, i, bVar, aVar.a(f), "chat_match_auto_apply__" + tVar.e());

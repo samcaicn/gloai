@@ -12,7 +12,7 @@ import android.widget.TextView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.uikit.layout.WrapLineFlowLayout;
-import com.bytedance.android.livesdk.rank.model.k;
+import com.bytedance.android.livesdk.rank.model.SubCategoryInputType;
 import com.bytedance.android.livesdk.utils.bq;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;
@@ -47,7 +47,7 @@ public final class PkFeedbackView extends ScrollView {
     private ArrayList<com.bytedance.android.livesdk.rank.model.d> g;
     private ArrayList<com.bytedance.android.livesdk.rank.model.d> h;
     private String i;
-    private com.bytedance.android.livesdk.rank.model.f j;
+    private com.bytedance.android.livesdk.rank.model.PkFeedbackIssues j;
     private View k;
     private View l;
     private boolean m;
@@ -210,7 +210,7 @@ public final class PkFeedbackView extends ScrollView {
                         }
                     }
                 }
-                com.bytedance.android.livesdk.rank.model.f fVar = PkFeedbackView.this.j;
+                com.bytedance.android.livesdk.rank.model.PkFeedbackIssues fVar = PkFeedbackView.this.j;
                 List a2 = fVar != null ? fVar.a() : null;
                 if (a2 != null) {
                     Iterator it2 = ((Iterable) ZeusTransformUtils.preCheckCast(a2, Iterable.class, "com.byted.broadcast.lite")).iterator();
@@ -595,7 +595,7 @@ public final class PkFeedbackView extends ScrollView {
         }
     }
 
-    public final void a(com.bytedance.android.livesdk.rank.model.f fVar, boolean z, boolean z2) {
+    public final void a(com.bytedance.android.livesdk.rank.model.PkFeedbackIssues fVar, boolean z, boolean z2) {
         l.d(fVar, "issues");
         this.j = fVar;
         this.o = z;

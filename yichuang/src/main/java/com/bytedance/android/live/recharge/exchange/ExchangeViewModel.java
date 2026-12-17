@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.ChargeDeal;
 import com.bytedance.android.livesdkapi.depend.model.ChargeDealSet;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableTransformer;
@@ -362,11 +362,11 @@ public final class ExchangeViewModel extends ViewModel {
         Observable take;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(context2, "context");
-        com.bytedance.c.a.g a2 = com.bytedance.c.a.j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
         if (!ZeusTransformUtils.instanceOf(a2, RoomContext.class)) {
             a2 = null;
         }
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a2, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a2, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite");
         if (roomContext == null || (c2 = roomContext.c()) == null || (b2 = c2.b()) == null || (filter = b2.filter((Predicate) ZeusTransformUtils.preCheckCast(l.a, Predicate.class, "com.byted.broadcast.lite"))) == null || (take = filter.take(1L)) == null) {
             return;
         }

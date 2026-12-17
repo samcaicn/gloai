@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.core.setting.d;
+import com.bytedance.android.live.core.setting.HostSettingCache;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.recharge.exchange.util.LiveCashExchangeLogHelper;
@@ -23,7 +23,7 @@ import kotlin.jvm.internal.l;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\b\u0010\u000b\u001a\u00020\fH\u0016J\b\u0010\r\u001a\u00020\u000eH\u0002J\b\u0010\u000f\u001a\u00020\u000eH\u0002J\u0012\u0010\u0010\u001a\u00020\u000e2\b\u0010\u0011\u001a\u0004\u0018\u00010\u0012H\u0014R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u0013"}, d2 = {"Lcom/bytedance/android/live/recharge/exchange/CashExchangeSettingDialog;", "Lcom/bytedance/android/livesdk/widget/CommonBottomDialog;", "context", "Landroid/content/Context;", "requestPage", "", "(Landroid/content/Context;Ljava/lang/String;)V", "getRequestPage", "()Ljava/lang/String;", "setRequestPage", "(Ljava/lang/String;)V", "getLayoutId", "", "initListener", "", "initView", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "liverecharge-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.live.recharge.exchange.b, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class CashExchangeSettingDialog extends com.bytedance.android.livesdk.widget.c {
+public final class CashExchangeSettingDialog extends com.bytedance.android.livesdk.widget.CommonBottomDialog {
     private String a;
 
     /* JADX WARN: Illegal instructions before constructor call */

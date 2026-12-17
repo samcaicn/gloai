@@ -3,8 +3,8 @@ package com.bytedance.android.live.profit.api;
 import com.bytedance.android.live.profit.lottery.ILotteryContext;
 import com.bytedance.android.live.profit.privilege.IPrivilegeContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.r;
-import com.bytedance.c.a.t;
+import com.bytedance.live.datacontext.IConstantNullable;
+import com.bytedance.live.datacontext.IEventMember;
 import kotlin.Metadata;
 
 /* compiled from: IProfitContext.kt */

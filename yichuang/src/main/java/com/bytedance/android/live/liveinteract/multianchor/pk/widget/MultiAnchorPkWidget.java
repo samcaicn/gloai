@@ -31,8 +31,8 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleScorePair;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleSetting;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.q;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IConstantNonNull;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.UIUtils;
 import com.facebook.drawee.view.SimpleDraweeView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -363,16 +363,16 @@ public final class MultiAnchorPkWidget extends RoomWidget implements IPlayWidget
         if (hSImageView != null) {
             hSImageView.setVisibility(0);
         }
-        SettingKey<com.bytedance.android.livesdk.e.b> settingKey = LiveSettingKeys.ASSET_ANIM_ID_MAP;
+        SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> settingKey = LiveSettingKeys.ASSET_ANIM_ID_MAP;
         l.b(settingKey, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
         if (settingKey.getValue() == null) {
             a2 = 0;
         } else {
-            SettingKey<com.bytedance.android.livesdk.e.b> settingKey2 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
+            SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> settingKey2 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
             l.b(settingKey2, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
             Object value = settingKey2.getValue();
             l.b(value, "LiveSettingKeys.ASSET_ANIM_ID_MAP.value");
-            a2 = ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(value, com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).a();
+            a2 = ((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(value, com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).a();
         }
         ViewGroup viewGroup3 = this.containerView;
         l.b(viewGroup3, "containerView");
@@ -386,11 +386,11 @@ public final class MultiAnchorPkWidget extends RoomWidget implements IPlayWidget
         HSImageView hSImageView;
         w<Room> a2;
         Room room;
-        SettingKey<com.bytedance.android.livesdk.e.b> settingKey = LiveSettingKeys.ASSET_ANIM_ID_MAP;
+        SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> settingKey = LiveSettingKeys.ASSET_ANIM_ID_MAP;
         l.b(settingKey, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
         Object value = settingKey.getValue();
         l.b(value, "LiveSettingKeys.ASSET_ANIM_ID_MAP.value");
-        ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(value, com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).e();
+        ((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(value, com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).e();
         RoomContext roomContext = getDataContext();
         if (roomContext == null || (a2 = roomContext.a()) == null || (room = (Room) ZeusTransformUtils.preCheckCast(a2.a(), Room.class, "com.byted.broadcast.lite")) == null || (obj = room.getOwnerUserId()) == null) {
             obj = 0L;
@@ -399,25 +399,25 @@ public final class MultiAnchorPkWidget extends RoomWidget implements IPlayWidget
         Integer num = map != null ? (Integer) ZeusTransformUtils.preCheckCast(map.get(obj), Integer.class, "com.byted.broadcast.lite") : null;
         int b2 = MultiAnchorPkDataContext.b.b();
         if (num != null && num.intValue() == b2) {
-            SettingKey<com.bytedance.android.livesdk.e.b> settingKey2 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
+            SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> settingKey2 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
             l.b(settingKey2, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
             Object value2 = settingKey2.getValue();
             l.b(value2, "LiveSettingKeys.ASSET_ANIM_ID_MAP.value");
-            e2 = ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(value2, com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).c();
+            e2 = ((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(value2, com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).c();
         } else {
             int c2 = MultiAnchorPkDataContext.b.c();
             if (num != null && num.intValue() == c2) {
-                SettingKey<com.bytedance.android.livesdk.e.b> settingKey3 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
+                SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> settingKey3 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
                 l.b(settingKey3, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
                 Object value3 = settingKey3.getValue();
                 l.b(value3, "LiveSettingKeys.ASSET_ANIM_ID_MAP.value");
-                e2 = ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(value3, com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).d();
+                e2 = ((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(value3, com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).d();
             } else {
-                SettingKey<com.bytedance.android.livesdk.e.b> settingKey4 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
+                SettingKey<com.bytedance.android.livesdk.ITobTaskMgrProxy.b> settingKey4 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
                 l.b(settingKey4, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
                 Object value4 = settingKey4.getValue();
                 l.b(value4, "LiveSettingKeys.ASSET_ANIM_ID_MAP.value");
-                e2 = ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(value4, com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).e();
+                e2 = ((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(value4, com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).e();
             }
         }
         ViewGroup viewGroup = this.containerView;

@@ -26,7 +26,7 @@ import com.bytedance.android.live.liveinteract.plantform.d.e;
 import com.bytedance.android.live.liveinteract.plantform.d.t;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.chatroom.g.a.u;
-import com.bytedance.android.livesdk.chatroom.model.interact.k;
+import com.bytedance.android.livesdk.chatroom.model.interact.PkCancelDialogInfo;
 import com.bytedance.android.livesdk.h;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;

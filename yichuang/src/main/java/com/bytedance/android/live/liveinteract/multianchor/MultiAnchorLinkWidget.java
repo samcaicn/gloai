@@ -73,7 +73,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
     private long l;
     private int m;
     private boolean n;
-    private com.bytedance.android.livesdk.widget.c o;
+    private com.bytedance.android.livesdk.widget.CommonBottomDialog o;
     private final a p;
     private MultiAnchorPkWidget q;
     private MultiPKLastResultWidget r;
@@ -243,7 +243,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         if (roomContext != null) {
             n a3 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(new b(roomContext), Function0.class, "com.byted.broadcast.lite"));
             this.s = (com.bytedance.android.live.liveinteract.multianchor.pk.b) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.android.live.liveinteract.multianchor.pk.b.class, "com.byted.broadcast.lite");
-            com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), com.bytedance.android.live.liveinteract.multianchor.pk.b.b.a());
+            com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), com.bytedance.android.live.liveinteract.multianchor.pk.b.b.a());
             this.t = (Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite");
         }
         MultiAnchorLinkPresenter multiAnchorLinkPresenter = new MultiAnchorLinkPresenter();
@@ -375,8 +375,8 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
     public final void b() {
         Integer valueOf;
         com.bytedance.ies.sdk.widgets.e b2;
-        com.bytedance.android.livesdk.widget.c cVar;
-        com.bytedance.android.livesdk.widget.c cVar2 = this.o;
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar;
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar2 = this.o;
         if (cVar2 != null && cVar2.isShowing() && (cVar = this.o) != null) {
             cVar.dismiss();
         }
@@ -389,7 +389,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         if (valueOf == null || valueOf.intValue() != a2) {
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             l.b(context, "getContext()");
-            com.bytedance.android.livesdk.widget.c cVar3 = (com.bytedance.android.livesdk.widget.c) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.liveinteract.multianchor.pk.c(context), com.bytedance.android.livesdk.widget.c.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.widget.CommonBottomDialog cVar3 = (com.bytedance.android.livesdk.widget.CommonBottomDialog) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.liveinteract.multianchor.pk.c(context), com.bytedance.android.livesdk.widget.CommonBottomDialog.class, "com.byted.broadcast.lite");
             this.o = cVar3;
             if (cVar3 != null) {
                 cVar3.show();
@@ -401,7 +401,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         l.b(context2, "getContext()");
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
         l.b(aVar, "dataCenter");
-        com.bytedance.android.livesdk.widget.c cVar4 = (com.bytedance.android.livesdk.widget.c) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.liveinteract.multianchor.pk.e(context2, aVar), com.bytedance.android.livesdk.widget.c.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar4 = (com.bytedance.android.livesdk.widget.CommonBottomDialog) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.liveinteract.multianchor.pk.e(context2, aVar), com.bytedance.android.livesdk.widget.CommonBottomDialog.class, "com.byted.broadcast.lite");
         this.o = cVar4;
         if (cVar4 != null) {
             cVar4.show();
@@ -619,7 +619,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
     }
 
     public void onUserLeaved(String linkInd, long reason) {
-        com.bytedance.android.livesdk.widget.c cVar;
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar;
         com.bytedance.android.live.liveinteract.multianchor.g.e a2;
         com.bytedance.android.live.liveinteract.plantform.a.i a3;
         t e2;
@@ -644,7 +644,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         } catch (Exception e4) {
             com.bytedance.android.livesdk.log.j.b().a("ttlive_anchor", (Throwable) ZeusTransformUtils.preCheckCast(e4, Throwable.class, "com.byted.broadcast.lite"));
         }
-        com.bytedance.android.livesdk.widget.c cVar2 = this.o;
+        com.bytedance.android.livesdk.widget.CommonBottomDialog cVar2 = this.o;
         if (cVar2 == null || !cVar2.isShowing() || (cVar = this.o) == null) {
             return;
         }

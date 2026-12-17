@@ -15,7 +15,7 @@ import androidx.core.app.NotificationCompat;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.uikit.layout.WrapLineFlowLayout;
-import com.bytedance.android.livesdk.rank.model.l;
+import com.bytedance.android.livesdk.rank.model.TalkRoomFeedbackIssues;
 import com.bytedance.android.livesdk.utils.bq;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;

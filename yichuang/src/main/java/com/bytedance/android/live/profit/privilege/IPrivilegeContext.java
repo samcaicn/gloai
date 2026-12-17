@@ -3,7 +3,7 @@ package com.bytedance.android.live.profit.privilege;
 import com.bytedance.android.live.profit.privilege.model.PrivilegeBarrageResponse;
 import com.bytedance.android.live.profit.privilege.model.ScreenChatTabList;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import io.reactivex.Single;
 import kotlin.Metadata;
 

@@ -1,16 +1,16 @@
 package com.bytedance.android.live.liveinteract.plantform.base;
 
 import android.view.SurfaceView;
-import com.bytedance.android.live.liveinteract.api.b.c.b;
-import com.bytedance.android.live.liveinteract.api.b.c.c;
+import com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType;
+import com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType;
 import com.bytedance.android.live.liveinteract.plantform.core.GuestLinkManager;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.VideoTalkGuestContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ca;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.r;
+import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 

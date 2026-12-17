@@ -3,7 +3,7 @@ package com.bytedance.android.live.saas.middleware;
 import android.app.Application;
 import android.content.Context;
 import android.util.Log;
-import com.bytedance.android.dy.saas.b.d;
+import com.bytedance.android.dy.saas.utuid.IUtUidStore;
 import com.bytedance.android.live.base.api.IHostPermissionWrapper;
 import com.bytedance.android.live.saas.middleware.alog.ILogProtocol;
 import com.bytedance.android.live.saas.middleware.applog.IAppLog;

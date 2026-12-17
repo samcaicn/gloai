@@ -1,7 +1,7 @@
 package com.bytedance.android.live.recharge.util;
 
 import com.bytedance.android.live.core.setting.SettingKey;
-import com.bytedance.android.live.core.setting.d;
+import com.bytedance.android.live.core.setting.HostSettingCache;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.recharge.IRechargeService;
 import com.bytedance.android.live.recharge.model.ExchangeInfo;

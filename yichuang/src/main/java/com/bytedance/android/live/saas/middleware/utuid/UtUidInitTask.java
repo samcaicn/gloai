@@ -2,7 +2,7 @@ package com.bytedance.android.live.saas.middleware.utuid;
 
 import android.app.Application;
 import android.content.Context;
-import com.bytedance.android.dy.saas.b.a.a;
+import com.bytedance.android.dy.saas.utuid.network.IUtUidNetwork;
 import com.bytedance.android.dy.saas.b.e;
 import com.bytedance.android.dy.saas.b.f;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;

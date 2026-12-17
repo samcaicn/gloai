@@ -168,7 +168,7 @@ public class p extends n<a> implements g {
 
     private void t() {
         this.w.a("cmd_interact_state_change", new v(4));
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         if (getViewInterface() == null) {
             return;
         }
@@ -326,7 +326,7 @@ public class p extends n<a> implements g {
             com.bytedance.android.live.core.b.a.e("ttlive_link", "intercept guide since during request");
             return true;
         }
-        if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 1 && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 2) {
+        if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 1 && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 2) {
             return false;
         }
         com.bytedance.android.live.core.b.a.e("ttlive_link", "intercept guide since guest is not idle");
@@ -362,7 +362,7 @@ public class p extends n<a> implements g {
         if (iWalletService != null) {
             iWalletService.walletCenter().c();
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 2);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 2);
         this.m = true;
         com.bytedance.android.live.liveinteract.plantform.g.g.b();
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).h();
@@ -429,7 +429,7 @@ public class p extends n<a> implements g {
         }
         this.m = false;
         this.w.a("cmd_interact_state_change", new v(3));
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 2);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 2);
     }
 
     public void g() {
@@ -449,7 +449,7 @@ public class p extends n<a> implements g {
                 p.this.a((Throwable) obj);
             }
         });
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
     }
 
     public void h() {
@@ -537,7 +537,7 @@ public class p extends n<a> implements g {
                 return;
             }
         }
-        if (this.t || ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0) {
+        if (this.t || ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0) {
             return;
         }
         x();
@@ -756,7 +756,7 @@ public void onSuccess(String str) {
     public /* synthetic */ void d(com.bytedance.android.live.network.response.d dVar) throws Exception {
         this.g = false;
         com.bytedance.android.live.liveinteract.plantform.g.g.c();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).g();
     }
 
@@ -765,7 +765,7 @@ public void onSuccess(String str) {
         a(th);
         this.g = false;
         com.bytedance.android.live.liveinteract.plantform.g.g.c(th);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).e(th);
     }
 
@@ -957,8 +957,8 @@ public void onSuccess(String str) {
             com.bytedance.android.live.linkpk.d.h().f = true;
         }
         com.bytedance.android.live.linkpk.d.h().h = cVar.c;
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 1);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().g = 1;
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 1);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = 1;
         com.bytedance.android.live.liveinteract.plantform.g.g.a();
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(cVar, this.u);
     }
@@ -1037,11 +1037,11 @@ public void onSuccess(String str) {
     }
 
     public void detachView() {
-        if (2 == ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() || 1 == ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue()) {
+        if (2 == ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() || 1 == ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue()) {
             ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.s.getId()).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(Functions.emptyConsumer(), new com.bytedance.android.live.liveinteract.api.c.h());
         }
         this.w.c("cmd_interact_state_change", this.z);
-        if (!this.t && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0) {
+        if (!this.t && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0) {
             t();
         }
         super.detachView();

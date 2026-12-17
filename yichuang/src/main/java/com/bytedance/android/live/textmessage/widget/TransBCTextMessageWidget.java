@@ -3,7 +3,7 @@ package com.bytedance.android.live.textmessage.widget;
 import android.text.TextUtils;
 import androidx.lifecycle.Observer;
 import com.bytedance.android.live.base.model.user.User;
-import com.bytedance.android.live.core.widget.f;
+import com.bytedance.android.live.core.widget.IWidgetShowCallback;
 import com.bytedance.android.live.textmessage.api.ITextMessageView;
 import com.bytedance.android.live.textmessage.i.e;
 import com.bytedance.android.livesdk.chatroom.event.ag;

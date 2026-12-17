@@ -56,7 +56,7 @@ import com.bytedance.android.livesdk.chatroom.g.a.w;
 import com.bytedance.android.livesdk.chatroom.g.a.z;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.model.f;
+import com.bytedance.android.livesdk.model.LiveAudioPkConfig;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.utils.bs;

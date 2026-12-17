@@ -1,6 +1,6 @@
 package com.bytedance.android.live.liveinteract.voicechat.api;
 
-import com.bytedance.android.live.liveinteract.voicechat.match.b.a;
+import com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.retrofit2.http.GET;
 import com.bytedance.retrofit2.http.Query;

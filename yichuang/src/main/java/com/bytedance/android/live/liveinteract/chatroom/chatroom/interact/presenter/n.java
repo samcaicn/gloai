@@ -35,7 +35,7 @@ import com.bytedance.android.livesdk.chatroom.event.v;
 import com.bytedance.android.livesdk.chatroom.g.a.o;
 import com.bytedance.android.livesdk.chatroom.g.a.r;
 import com.bytedance.android.livesdk.chatroom.i;
-import com.bytedance.android.livesdk.chatroom.o.f;
+import com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeEvent;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bt;
@@ -47,7 +47,7 @@ import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.br;
-import com.bytedance.android.livesdk.widget.f;
+import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.BattlePrecisionMatcher;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleScorePair;
@@ -736,7 +736,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                             str = "ttlive_interact_anchor_close_camera";
                         }
                         au.a(ZeusTransformUtils.mapRes(i, "string", str));
-                        com.bytedance.android.live.liveinteract.plantform.b.c a2 = com.bytedance.android.live.liveinteract.plantform.b.c.a.a();
+                        com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager a2 = com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager.a.a();
                         if (a2 != null && !rVar.a() && a2.a(com.bytedance.android.live.linkpk.d.h().d)) {
                             a2.a(false, false, true, true, (com.bytedance.android.live.liveinteract.plantform.b.a) null);
                         }
@@ -975,7 +975,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                 com.bytedance.android.livesdk.ak.a.a().a(new v(14));
             }
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 2);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 2);
         ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().j().subscribe(new com.bytedance.android.livesdk.user.g());
         if (z) {
             a(eVar, i, z3);
@@ -1097,13 +1097,13 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                         if (room.linkerDetail == null) {
                             arrayList = null;
                         }
-                        bVar.a(new com.bytedance.android.livesdk.chatroom.o.f(12, arrayList));
+                        bVar.a(new com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeEvent(12, arrayList));
                     } else {
                         com.bytedance.android.livesdk.chatroom.o.b bVar2 = (com.bytedance.android.livesdk.chatroom.o.b) ZeusTransformUtils.preCheckCast(this.k.r().c(), com.bytedance.android.livesdk.chatroom.o.b.class, "com.byted.broadcast.lite");
                         if (room.linkerDetail == null) {
                             arrayList = null;
                         }
-                        bVar2.a(new com.bytedance.android.livesdk.chatroom.o.f(8, arrayList));
+                        bVar2.a(new com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeEvent(8, arrayList));
                     }
                 }
                 com.bytedance.android.live.linkpk.d.h().a((Boolean) true);
