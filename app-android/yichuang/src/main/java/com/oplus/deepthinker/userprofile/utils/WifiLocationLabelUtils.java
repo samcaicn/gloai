@@ -87,7 +87,7 @@ public class WifiLocationLabelUtils {
     private static Set<String> strToSet(String str) {
         SDKLog.d(TAG, "strToSet: input str=" + str);
         Set<String> result = new HashSet<>();
-        StringBuilder sb = new StringBuilder(str.replaceAll("\\\\"", "\""));
+        StringBuilder sb = new StringBuilder(str.replaceAll("\\\\\"", "\""));
         if (sb.length() < 4) {
             SDKLog.d(TAG, "strToSet: str.len < CONFIG_KEY_MIN_LEN, return");
             return result;

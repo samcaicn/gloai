@@ -58,6 +58,7 @@ public class b extends f {
     private Disposable s;
     private LottieAnimationView t;
 
+    /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void a(Boolean bool) {
     }
 
@@ -168,7 +169,8 @@ public class b extends f {
             x.a(this.k, this.h.t(), new z.a() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b.1
                 public void a(ImageModel imageModel) {
                 }
-public void a(ImageModel imageModel, int i, int i2, boolean z) {
+
+                public void a(ImageModel imageModel, int i, int i2, boolean z) {
                     ViewGroup.LayoutParams layoutParams = b.this.k.getLayoutParams();
                     layoutParams.width = (int) (layoutParams.height * (i / i2));
                     b.this.k.setLayoutParams(layoutParams);
@@ -181,24 +183,6 @@ public void a(ImageModel imageModel, int i, int i2, boolean z) {
             });
         } else {
             this.k.setVisibility(8);
-        }
-    }
-
-    /* compiled from: AirdropDefaultGiftViewHolderNew.java */
-    /* renamed from: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b$1 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass1 implements z.a {
-        public void a(ImageModel imageModel) {
-        }
-public void a(ImageModel imageModel, int i, int i2, boolean z) {
-            ViewGroup.LayoutParams layoutParams = b.this.k.getLayoutParams();
-            layoutParams.width = (int) (layoutParams.height * (i / i2));
-            b.this.k.setLayoutParams(layoutParams);
-            b.this.k.setVisibility(0);
-        }
-
-        public void a(ImageModel imageModel, Exception exc) {
-            b.this.k.setVisibility(8);
         }
     }
 
@@ -259,7 +243,8 @@ public void a(ImageModel imageModel, int i, int i2, boolean z) {
 
                 public void a(ImageModel imageModel, Exception exc) {
                 }
-public void a(ImageModel imageModel, int i, int i2, boolean z2) {
+
+                public void a(ImageModel imageModel, int i, int i2, boolean z2) {
                     if (i == 0 || i2 == 0) {
                         return;
                     }
@@ -277,25 +262,6 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         }
     }
 
-    /* compiled from: AirdropDefaultGiftViewHolderNew.java */
-    /* renamed from: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b$2 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass2 implements z.a {
-        public void a(ImageModel imageModel) {
-        }
-
-        public void a(ImageModel imageModel, Exception exc) {
-        }
-public void a(ImageModel imageModel, int i, int i2, boolean z2) {
-            if (i == 0 || i2 == 0) {
-                return;
-            }
-            ViewGroup.LayoutParams layoutParams = b.this.j.getLayoutParams();
-            layoutParams.width = (int) (i * (b.this.o / i2));
-            b.this.j.setLayoutParams(layoutParams);
-        }
-    }
-
     boolean e() {
         if (this.h.u()) {
             this.itemView.setAlpha(0.4f);
@@ -305,22 +271,25 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         return this.h.u();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public boolean a(View view, MotionEvent motionEvent) {
         a(view, motionEvent, 1, 0);
         return true;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public boolean b(View view, MotionEvent motionEvent) {
         a(view, motionEvent, 2, 0);
         return true;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public boolean c(View view, MotionEvent motionEvent) {
         a(view, motionEvent, 2, 3);
         return true;
     }
 
-    private boolean a(View view, MotionEvent motionEvent, int i, int i2) {
+    private boolean a(final View view, MotionEvent motionEvent, int i, final int i2) {
         if (motionEvent == null) {
             return true;
         }
@@ -328,14 +297,6 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
             this.q = false;
             this.p = 0;
             com.bytedance.android.livesdk.utils.c.b.a(20L, 20L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<Long>() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b.3
-                final /* synthetic */ int a;
-                final /* synthetic */ View b;
-
-                AnonymousClass3(int i22, View view2) {
-                    r2 = i22;
-                    r3 = view2;
-                }
-
                 public /* synthetic */ void onNext(Object obj) {
                     a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
                 }
@@ -347,7 +308,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
                 public void a(Long l) {
                     b.this.p += 20;
                     if (b.this.p >= 500) {
-                        b.this.a(r2, r3);
+                        b.this.a(i2, view);
                         b.this.v();
                     }
                 }
@@ -367,7 +328,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         if (motionEvent.getAction() == 2 && this.p >= 500) {
             float x = motionEvent.getX();
             float y = motionEvent.getY();
-            if (x < 0.0f || x > view2.getWidth() || y < 0.0f || y > view2.getHeight()) {
+            if (x < 0.0f || x > view.getWidth() || y < 0.0f || y > view.getHeight()) {
                 m();
                 this.q = true;
                 v();
@@ -376,7 +337,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
             if (this.p < 500) {
                 if (motionEvent.getAction() != 3) {
-                    a(i, view2);
+                    a(i, view);
                 }
             } else {
                 m();
@@ -387,43 +348,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         return true;
     }
 
-    /* compiled from: AirdropDefaultGiftViewHolderNew.java */
-    /* renamed from: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b$3 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass3 implements Observer<Long> {
-        final /* synthetic */ int a;
-        final /* synthetic */ View b;
-
-        AnonymousClass3(int i22, View view2) {
-            r2 = i22;
-            r3 = view2;
-        }
-
-        public /* synthetic */ void onNext(Object obj) {
-            a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
-        }
-
-        public void onSubscribe(Disposable disposable) {
-            b.a(b.this, (Disposable) ZeusTransformUtils.wrapperContextForParams(disposable, Disposable.class, "com.byted.broadcast.lite"));
-        }
-
-        public void a(Long l) {
-            b.this.p += 20;
-            if (b.this.p >= 500) {
-                b.this.a(r2, r3);
-                b.this.v();
-            }
-        }
-
-        public void onError(Throwable th) {
-            b.this.v();
-        }
-
-        public void onComplete() {
-            b.this.v();
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public void a(int i, View view) {
         if (i == 0) {
             a(view);
@@ -441,6 +366,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     public void f() {
         if (s() && this.c.a()) {
             this.n.a(new Runnable() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.-$$Lambda$b$zw-K2hv1G_k6MfH2vNnk-WcDp0s
@@ -453,6 +379,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void w() {
         this.c.a(new com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.b(7, Integer.valueOf(this.n.getComboCount())));
     }
@@ -507,7 +434,7 @@ public void a(ImageModel imageModel, int i, int i2, boolean z2) {
     private void o() {
         p();
         Observable.timer(4000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<Long>() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b.4
-public /* synthetic */ void onNext(Object obj) {
+            public /* synthetic */ void onNext(Object obj) {
                 a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
             }
 
@@ -533,35 +460,7 @@ public /* synthetic */ void onNext(Object obj) {
         });
     }
 
-    /* compiled from: AirdropDefaultGiftViewHolderNew.java */
-    /* renamed from: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b$4 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass4 implements Observer<Long> {
-public /* synthetic */ void onNext(Object obj) {
-            a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
-        }
-
-        public void onSubscribe(Disposable disposable) {
-            Disposable disposable2 = (Disposable) ZeusTransformUtils.wrapperContextForParams(disposable, Disposable.class, "com.byted.broadcast.lite");
-            b.this.t.setVisibility(0);
-            b.this.t.playAnimation();
-            b.b(b.this, disposable2);
-            b.this.c.a(b.this.t, b.this.s);
-        }
-
-        public void a(Long l) {
-            b.this.p();
-        }
-
-        public void onError(Throwable th) {
-            b.this.p();
-        }
-
-        public void onComplete() {
-            b.this.p();
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public void p() {
         this.c.p();
     }
@@ -593,6 +492,7 @@ public /* synthetic */ void onNext(Object obj) {
         return r() && !((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.ak.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     public void c(boolean z) {
         this.n.b();
         this.n.setVisibility(8);
@@ -629,6 +529,7 @@ public /* synthetic */ void onNext(Object obj) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     public void h() {
         d(false);
         p();
@@ -651,6 +552,7 @@ public /* synthetic */ void onNext(Object obj) {
         this.n.a(new $$Lambda$b$vbajK5JxQVciOhFQhJ4b6KR6Jes(this));
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void u() {
         this.n.setVisibility(8);
         if (i()) {
@@ -664,6 +566,7 @@ public /* synthetic */ void onNext(Object obj) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void v() {
         Disposable disposable = this.r;
         if (disposable == null || disposable.isDisposed()) {

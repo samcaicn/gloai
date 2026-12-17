@@ -13,18 +13,24 @@ import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.base.model.live.RoomStats;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
-import com.bytedance.android.live.core.utils.DataCenterCommonFields;
+import com.bytedance.android.live.core.setting.SettingKey;
+import com.bytedance.android.live.core.utils.k;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.saas.middleware.store.FileUtils;
+import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.model.LiveEndInfo;
 import com.bytedance.android.livesdk.chatroom.model.RecommendedRooms;
 import com.bytedance.android.livesdk.chatroom.ui.v;
+import com.bytedance.android.livesdk.chatroom.utils.r;
+import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.log.filter.i;
-import com.bytedance.android.livesdk.log.model.LiveShareLog;
-import com.bytedance.android.livesdk.log.l;
-import com.bytedance.android.livesdk.utils.LiveTypeUtils;
+import com.bytedance.android.livesdk.schema.interfaces.c;
+import com.bytedance.android.livesdk.u.b.i;
+import com.bytedance.android.livesdk.u.c.p;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.widget.LiveCoverOptView;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -45,7 +51,6 @@ import java.util.Map;
 import java.util.Set;
 import kotlin.Metadata;
 import kotlin.ab;
-import kotlin.collections.s;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.j;
 import kotlin.jvm.internal.l;
@@ -124,7 +129,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
 
         public final void a(Map<String, String> map) {
             this.a.putAll((Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(this.a, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(this.a, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class});
         }
     }
 
@@ -313,14 +318,57 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public final void a(com.bytedance.android.livesdkapi.depend.model.live.Room r17, boolean r18, int r19) {
-        /*
-            Method dump skipped, instructions count: 488
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.end.LiveEndRecommendWidget.a(com.bytedance.android.livesdkapi.depend.model.live.Room, boolean, int):void");
+    public final void a(Room room, boolean z, int i) {
+        if (room == null) {
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putString("enter_from", l.a(this.l, true) ? "anchor_live_ending" : "live_end");
+        bundle.putString(DefaultLivePlayerActivity.LOG_PB, room.getLog_pb());
+        bundle.putString("request_id", room.getRequestId());
+        bundle.putString("enter_from_merge", "live_end");
+        bundle.putString("live.intent.extra.LOG_PB", room.getLog_pb());
+        bundle.putString("live.intent.extra.REQUEST_ID", room.getRequestId());
+        bundle.putString("enter_method", "live_cover");
+        bundle.putString("anchor_id", room.getOwnerUserId());
+        r.b(bundle, this.dataCenter);
+        String a2 = l.-CC.a("enter_from_merge", com.bytedance.android.livesdk.u.h.a().a(s.class));
+        String a3 = l.-CC.a("enter_method", com.bytedance.android.livesdk.u.h.a().a(s.class));
+        Bundle bundle2 = this.m;
+        Bundle a4 = bundle2 != null ? com.bytedance.android.livesdk.chatroom.h.a(bundle2) : null;
+        String str = a2 + '_' + a3;
+        if (!kotlin.jvm.internal.l.a("homepage_hot", a2) || (!kotlin.jvm.internal.l.a("live_cell", a3) && !kotlin.jvm.internal.l.a("video_head", a3))) {
+            SettingKey<Map<String, Boolean>> settingKey = LiveConfigSettingKeys.LIVE_END_SLIDE_ENTRY;
+            kotlin.jvm.internal.l.b(settingKey, "LiveConfigSettingKeys.LIVE_END_SLIDE_ENTRY");
+        }
+        if (a4 != null) {
+            bundle.putBoolean("live.intent.extra.CURRENT_ROOM_IS_DRAW", a4.getBoolean("live.intent.extra.PRE_ROOM_IS_DRAW", false));
+            bundle.putInt("live.intent.extra.CURRENT_ROOM_DRAW_TYPE", a4.getInt("live.intent.extra.PRE_ROOM_DRAW_TYPE", -1));
+            bundle.putString("live.intent.extra.CURRENT_ROOM_INNER_URL", a4.getString("live.intent.extra.PRE_ROOM_INNER_URL", ""));
+        }
+        if (kotlin.jvm.internal.l.a("live_merge", a2)) {
+            bundle.putString("live.intent.extra.LIVE_END_FIRST_REQUEST_PAGE", "live_merge");
+        } else if (kotlin.jvm.internal.l.a("homepage_hot", a2) && kotlin.jvm.internal.l.a("video_head", a3)) {
+            bundle.putString("live.intent.extra.LIVE_END_FIRST_REQUEST_PAGE", "feed_video_head");
+        } else if (kotlin.jvm.internal.l.a("homepage_hot", a2) && kotlin.jvm.internal.l.a("live_cell", a3)) {
+            bundle.putString("live.intent.extra.LIVE_END_FIRST_REQUEST_PAGE", "feed_live_cell");
+        }
+        bundle.putString("live.intent.extra.LIVE_END_IS_AUTO_PLAY", z ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
+        bundle.putString("live.intent.extra.LIVE_END_ORDER", String.valueOf(i + 1));
+        com.bytedance.android.livesdk.al.h.k().i().openRoom((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), new c.a().a(room.getId()).p(room.getRequestId()).e("live_end").t("live_cover").q(room.getLog_pb()).r(room.getUserFrom()).s("live_end").b(bundle).a(room));
+        com.bytedance.android.livesdk.al.h.k().d().a(new com.bytedance.android.livesdk.live.b.a("live_end"));
+        if (this.dataCenter != null) {
+            com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
+            kotlin.jvm.internal.l.b(aVar, "dataCenter");
+            Object e2 = aVar.e("is_embedded_live_room");
+            if (e2 == null) {
+                e2 = false;
+            }
+            if (((Boolean) ZeusTransformUtils.preCheckCast(e2, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                com.bytedance.android.livesdk.ak.a.a().a((Object) 40);
+            }
+        }
     }
 
     public int getLayoutId() {
@@ -332,16 +380,16 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
             if ((dVar != null ? dVar.a() : null) == null) {
                 return;
             }
-            if (l.a(dVar.a(), "cmd_live_end_switch_to_next_room")) {
+            if (kotlin.jvm.internal.l.a(dVar.a(), "cmd_live_end_switch_to_next_room")) {
                 a((Boolean) ZeusTransformUtils.preCheckCast(dVar.a(false), Boolean.class, "com.byted.broadcast.lite"));
-            } else if (l.a(dVar.a(), "data_live_end_info")) {
+            } else if (kotlin.jvm.internal.l.a(dVar.a(), "data_live_end_info")) {
                 a((LiveEndInfo) ZeusTransformUtils.preCheckCast(dVar.a((Object) null), LiveEndInfo.class, "com.byted.broadcast.lite"));
             }
         }
     }
 
     private final void a(Boolean bool) {
-        if (l.a(bool, false) || this.k.get(0) == null) {
+        if (kotlin.jvm.internal.l.a(bool, false) || this.k.get(0) == null) {
             return;
         }
         a((Room) ZeusTransformUtils.preCheckCast(this.k.get(0), Room.class, "com.byted.broadcast.lite"), true, 0);
@@ -349,13 +397,13 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
 
     public void a(Object[] objArr) {
         View findViewById = findViewById(ZeusTransformUtils.mapRes(R.id.recommend_live_container_1, "id", "recommend_live_container_1"));
-        l.b(findViewById, "findViewById(R.id.recommend_live_container_1)");
+        kotlin.jvm.internal.l.b(findViewById, "findViewById(R.id.recommend_live_container_1)");
         this.h = (LinearLayout) ZeusTransformUtils.preCheckCast(findViewById, LinearLayout.class, "com.byted.broadcast.lite");
         View findViewById2 = findViewById(ZeusTransformUtils.mapRes(R.id.recommend_live_container_2, "id", "recommend_live_container_2"));
-        l.b(findViewById2, "findViewById(R.id.recommend_live_container_2)");
+        kotlin.jvm.internal.l.b(findViewById2, "findViewById(R.id.recommend_live_container_2)");
         this.i = (LinearLayout) ZeusTransformUtils.preCheckCast(findViewById2, LinearLayout.class, "com.byted.broadcast.lite");
         View findViewById3 = findViewById(ZeusTransformUtils.mapRes(R.id.recommend_title, "id", "recommend_title"));
-        l.b(findViewById3, "findViewById(R.id.recommend_title)");
+        kotlin.jvm.internal.l.b(findViewById3, "findViewById(R.id.recommend_title)");
         this.j = (LinearLayout) ZeusTransformUtils.preCheckCast(findViewById3, LinearLayout.class, "com.byted.broadcast.lite");
     }
 
@@ -376,12 +424,12 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
     public void a_() {
         LinearLayout linearLayout = this.h;
         if (linearLayout == null) {
-            l.c("container1");
+            kotlin.jvm.internal.l.c("container1");
         }
         linearLayout.removeAllViews();
         LinearLayout linearLayout2 = this.i;
         if (linearLayout2 == null) {
-            l.c("container2");
+            kotlin.jvm.internal.l.c("container2");
         }
         linearLayout2.removeAllViews();
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
@@ -411,19 +459,19 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
             return;
         }
         View view = this.contentView;
-        l.b(view, "contentView");
+        kotlin.jvm.internal.l.b(view, "contentView");
         int i = 0;
         view.setVisibility(0);
         int dip2Px = (int) UIUtils.dip2Px(this.context, this.c);
         LinearLayout linearLayout = this.j;
         if (linearLayout == null) {
-            l.c("mLlRecommendTitleParent");
+            kotlin.jvm.internal.l.c("mLlRecommendTitleParent");
         }
         a(this, (ViewGroup) ZeusTransformUtils.preCheckCast(linearLayout, ViewGroup.class, "com.byted.broadcast.lite"), 0, 0, dip2Px, dip2Px, 6, null);
         for (Object obj : (Iterable) ZeusTransformUtils.preCheckCast(list2, Iterable.class, "com.byted.broadcast.lite")) {
             int i2 = i + 1;
             if (i < 0) {
-                s.b();
+                kotlin.collections.s.b();
             }
             Room room = (Room) ZeusTransformUtils.preCheckCast(obj, Room.class, "com.byted.broadcast.lite");
             if (i <= 3 && Room.isValid(room)) {
@@ -432,13 +480,13 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
                 if (i < 2) {
                     LinearLayout linearLayout2 = this.h;
                     if (linearLayout2 == null) {
-                        l.c("container1");
+                        kotlin.jvm.internal.l.c("container1");
                     }
                     linearLayout2.addView(a2);
                 } else {
                     LinearLayout linearLayout3 = this.i;
                     if (linearLayout3 == null) {
-                        l.c("container2");
+                        kotlin.jvm.internal.l.c("container2");
                     }
                     linearLayout3.addView(a2);
                 }
@@ -458,18 +506,18 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         int screenWidth = UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         if (context == null) {
-            l.a();
+            kotlin.jvm.internal.l.a();
         }
         int dip2Px = (int) UIUtils.dip2Px(context, this.a);
         float f2 = screenWidth;
         Context context2 = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         if (context2 == null) {
-            l.a();
+            kotlin.jvm.internal.l.a();
         }
         float f3 = 2;
         int dip2Px2 = (int) (((f2 - UIUtils.dip2Px(context2, this.c * f3)) - dip2Px) / f3);
         int i2 = (int) (dip2Px2 * 1.17d);
-        l.b(inflate, "view");
+        kotlin.jvm.internal.l.b(inflate, "view");
         inflate.setTag(Integer.valueOf(i));
         LiveCoverOptView liveCoverOptView = (LiveCoverOptView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.live_cover_opt_view, "id", "live_cover_opt_view")), LiveCoverOptView.class, "com.byted.broadcast.lite");
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.live_tag, "id", "live_tag")), TextView.class, "com.byted.broadcast.lite");
@@ -477,10 +525,10 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         TextView textView2 = (TextView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.end_recommend_live_title, "id", "end_recommend_live_title")), TextView.class, "com.byted.broadcast.lite");
         if (room.getOwner() != null) {
             User owner = room.getOwner();
-            l.b(owner, "room.owner");
+            kotlin.jvm.internal.l.b(owner, "room.owner");
             if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(owner.getNickName(), CharSequence.class, "com.byted.broadcast.lite"))) {
                 User owner2 = room.getOwner();
-                l.b(owner2, "room.owner");
+                kotlin.jvm.internal.l.b(owner2, "room.owner");
                 UIUtils.setText(textView2, (CharSequence) ZeusTransformUtils.preCheckCast(owner2.getNickName(), CharSequence.class, "com.byted.broadcast.lite"));
             }
         }
@@ -488,11 +536,11 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         if (cover != null) {
             com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView, cover);
         }
-        l.b(liveCoverOptView, "liveCoverOptView");
+        kotlin.jvm.internal.l.b(liveCoverOptView, "liveCoverOptView");
         liveCoverOptView.setVisibility(0);
-        l.b(textView2, "liveTitle");
+        kotlin.jvm.internal.l.b(textView2, "liveTitle");
         textView2.setVisibility(8);
-        l.b(textView, "liveTag");
+        kotlin.jvm.internal.l.b(textView, "liveTag");
         textView.setVisibility(8);
         liveCoverOptView.a(room);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(dip2Px2, i2);
@@ -565,7 +613,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
                 userCount = room.getUserCount();
             } else {
                 RoomStats stats = room.getStats();
-                l.b(stats, "room.stats");
+                kotlin.jvm.internal.l.b(stats, "room.stats");
                 userCount = stats.getTotalUser();
             }
             jSONObject.put("user_count", userCount);
@@ -575,17 +623,17 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         if (room.contentLabel != null) {
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             ImageModel imageModel = room.contentLabel;
-            l.b(imageModel, "room.contentLabel");
+            kotlin.jvm.internal.l.b(imageModel, "room.contentLabel");
             map.put("main_info", String.valueOf(imageModel.getImageType()));
         }
         if (room.operationLabel != null) {
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             ImageModel imageModel2 = room.operationLabel;
-            l.b(imageModel2, "room.operationLabel");
+            kotlin.jvm.internal.l.b(imageModel2, "room.operationLabel");
             map2.put("sub_info", String.valueOf(imageModel2.getImageType()));
         }
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("basic_info", jSONObject.toString());
-        com.bytedance.android.livesdk.log.h.a().a("live_cover_info", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.u.h.a().a("live_cover_info", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -593,7 +641,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         if (room == null) {
             return;
         }
-        String str = l.a(this.l, true) ? "anchor_live_ending" : "live_end";
+        String str = kotlin.jvm.internal.l.a(this.l, true) ? "anchor_live_ending" : "live_end";
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_belong", "live_view");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("action_type", "click");
@@ -608,7 +656,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("enter_method", "live_cover");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("order", String.valueOf(i + 1));
         hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(room), Map.class, "com.byted.broadcast.lite"));
-        i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
+        i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
         String a3 = l.-CC.a("enter_from_merge", a2);
         String a4 = l.-CC.a("enter_method", a2);
         if (kotlin.jvm.internal.l.a("live_merge", a3)) {
@@ -620,7 +668,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         }
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.-CC.a("from_room_id", a2));
         if (room.getLinkMicInfo() == null) {
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class, new com.bytedance.android.livesdk.log.model.s()});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class, new s()});
         } else {
             ((y) ZeusTransformUtils.preCheckCast(Observable.just(room.getLinkMicInfo()).map((Function) ZeusTransformUtils.preCheckCast(a.a, Function.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.io()).observeOn(Schedulers.io()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new b(hashMap), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(c.a, Consumer.class, "com.byted.broadcast.lite"));
         }

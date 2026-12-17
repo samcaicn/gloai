@@ -1,6 +1,7 @@
 package com.bytedance.android.livesdk.feed.adapter;
 
 import android.os.Handler;
+import android.os.Looper;
 import androidx.core.util.Pair;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,6 +15,7 @@ import com.bytedance.android.livesdk.feed.setting.LiveFeedSettings;
 import com.bytedance.common.utility.Lists;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
+import io.reactivex.functions.Consumer;
 import io.reactivex.subjects.PublishSubject;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -49,82 +51,31 @@ public abstract class a extends c<FeedItem> {
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public a(androidx.recyclerview.widget.DiffUtil.ItemCallback<com.bytedance.android.live.base.model.feed.FeedItem> r3, java.util.Map<java.lang.Integer, com.bytedance.android.live.core.g.b> r4, com.bytedance.android.livesdk.feed.c.b r5) {
-        /*
-            r2 = this;
-            java.lang.Class<java.util.Map> r0 = java.util.Map.class
-            java.lang.String r1 = "com.byted.broadcast.lite"
-            java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
-            java.util.Map r4 = (java.util.Map) r4
-            java.lang.Class<com.bytedance.android.livesdk.feed.c.b> r0 = com.bytedance.android.livesdk.feed.c.b.class
-            java.lang.Object r5 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r5, r0, r1)
-            com.bytedance.android.livesdk.feed.c.b r5 = (com.bytedance.android.livesdk.feed.c.b) r5
-            r2.<init>(r3, r4)
-            android.os.Handler r3 = new android.os.Handler
-            android.os.Looper r4 = android.os.Looper.getMainLooper()
-            r3.<init>(r4)
-            r2.b = r3
-            io.reactivex.subjects.PublishSubject r3 = io.reactivex.subjects.PublishSubject.create()
-            r2.g = r3
-            io.reactivex.subjects.PublishSubject r3 = io.reactivex.subjects.PublishSubject.create()
-            r2.h = r3
-            io.reactivex.subjects.PublishSubject r3 = io.reactivex.subjects.PublishSubject.create()
-            r2.i = r3
-            io.reactivex.subjects.PublishSubject r3 = io.reactivex.subjects.PublishSubject.create()
-            r2.j = r3
-            io.reactivex.subjects.PublishSubject r3 = io.reactivex.subjects.PublishSubject.create()
-            r2.k = r3
-            io.reactivex.subjects.PublishSubject r3 = io.reactivex.subjects.PublishSubject.create()
-            r2.l = r3
-            r3 = 1
-            r2.n = r3
-            r2.a = r5
-            java.util.HashMap r3 = new java.util.HashMap
-            r3.<init>()
-            r2.d = r3
-            java.util.HashMap r3 = new java.util.HashMap
-            r3.<init>()
-            r2.e = r3
-            io.reactivex.subjects.PublishSubject<com.bytedance.android.live.base.model.feed.FeedItem> r3 = r2.h
-            com.bytedance.android.livesdk.feed.a.-$$Lambda$a$gHSY7Bb6-3GUA7rP0AlihPBZEtU r4 = new com.bytedance.android.livesdk.feed.a.-$$Lambda$a$gHSY7Bb6-3GUA7rP0AlihPBZEtU
-            r4.<init>()
-            com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ r5 = new io.reactivex.functions.Consumer() { // from class: com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
-                static {
-                    /*
-                        com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ r0 = new com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
-                        r0.<init>()
-                        
-                        // error: 0x0005: SPUT (r0 I:com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ) com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ.INSTANCE com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
-                        return
-                    */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.adapter.$$Lambda$lWHeFLNpgoRF5McqX9gHqhQJaQ.<clinit>():void");
-                }
-
-                {
-                    /*
-                        r0 = this;
-                        r0.<init>()
-                        return
-                    */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.adapter.$$Lambda$lWHeFLNpgoRF5McqX9gHqhQJaQ.<init>():void");
-                }
-
-                public final void accept(java.lang.Object r1) {
-                    /*
-                        r0 = this;
-                        java.lang.Throwable r1 = (java.lang.Throwable) r1
-                        r1.printStackTrace()
-                        return
-                    */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.adapter.$$Lambda$lWHeFLNpgoRF5McqX9gHqhQJaQ.accept(java.lang.Object):void");
-                }
+    public a(DiffUtil.ItemCallback<FeedItem> itemCallback, Map<Integer, com.bytedance.android.live.core.g.b> map, b bVar) {
+        super(itemCallback, r4);
+        Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
+        b bVar2 = (b) ZeusTransformUtils.wrapperContextForParams(bVar, b.class, "com.byted.broadcast.lite");
+        this.b = new Handler(Looper.getMainLooper());
+        this.g = PublishSubject.create();
+        this.h = PublishSubject.create();
+        this.i = PublishSubject.create();
+        this.j = PublishSubject.create();
+        this.k = PublishSubject.create();
+        this.l = PublishSubject.create();
+        this.n = true;
+        this.a = bVar2;
+        this.d = new HashMap();
+        this.e = new HashMap();
+        this.h.subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.feed.a.-$$Lambda$a$gHSY7Bb6-3GUA7rP0AlihPBZEtU
+            public final void accept(Object obj) {
+                a.this.d((FeedItem) obj);
             }
-            r3.subscribe(r4, r5)
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.adapter.a.<init>(androidx.recyclerview.widget.DiffUtil$ItemCallback, java.util.Map, com.bytedance.android.livesdk.feed.c.b):void");
+        }, new Consumer() { // from class: com.bytedance.android.livesdk.feed.a.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
+            public final void accept(Object obj) {
+                ((Throwable) obj).printStackTrace();
+            }
+        });
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -29,8 +29,8 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.j.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
-import com.bytedance.android.live.liveinteract.plantform.core.u;
-import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
+import com.bytedance.android.live.liveinteract.plantform.d.u;
+import com.bytedance.android.live.liveinteract.plantform.g.j;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog;
 import com.bytedance.android.live.m.e;
@@ -208,7 +208,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
             for (int i2 = 0; i2 < list2.size(); i2++) {
                 d dVar2 = (d) ZeusTransformUtils.preCheckCast(list2.get(i2), d.class, "com.byted.broadcast.lite");
                 if (dVar2.c > 0 && dVar2.c < 9) {
-                    if (this.p && this.l != null && dVar2.a() != null && TextUtils.equals(dVar2.a().getId(), ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()) && dVar2.f() != 1) {
+                    if (this.p && this.l != null && dVar2.a() != null && TextUtils.equals(dVar2.a().getId(), ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()) && dVar2.f() != 1) {
                         dVar2.f();
                     }
                     dVar2.B = booleanValue;
@@ -225,7 +225,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
 
     public void onWaitingListChanged(List<d> list, int i) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        if (this.g || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+        if (this.g || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
             com.bytedance.android.livesdk.chatroom.g.f fVar = this.j;
             if (fVar != null) {
                 fVar.a(list2);
@@ -392,7 +392,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
             a(z, "seat");
             return;
         }
-        if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+        if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
             a(z, "seat");
             return;
         }
@@ -421,7 +421,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         if (this.g) {
             return;
         }
-        if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+        if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
             a(false, "bottom");
             return;
         }
@@ -441,7 +441,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
             return;
         }
         this.v = g();
-        d b2 = this.e.b(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b(), com.bytedance.android.live.linkpk.d.h().d);
+        d b2 = this.e.b(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b(), com.bytedance.android.live.linkpk.d.h().d);
         if (b2 != null) {
             c c2 = new c(this.f5199a, this.l, b2, this.v, this.g, this.m, this.n).c("bottom");
             this.w = c2;
@@ -461,14 +461,14 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
             newInstance.show();
             return;
         }
-        if (this.g || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h() || d(dVar).booleanValue()) {
+        if (this.g || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h() || d(dVar).booleanValue()) {
             this.v = g();
             c c2 = new c(this.f5199a, this.l, dVar, this.v, this.g, this.m, this.n).c("seat");
             this.w = c2;
             c2.show();
             return;
         }
-        if (dVar == null || TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b())) {
+        if (dVar == null || TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b())) {
             return;
         }
         com.bytedance.android.livesdk.ak.a.a().a(new UserProfileEvent(dVar.a()).setClickUserPosition("linked_audience_multiaudience").setReportSource("audience_audio").setReportType("data_card_linked_audience_mutiaudience").setShowSendGift(true));
@@ -482,7 +482,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     }
 
     private Boolean d(d dVar) {
-        return Boolean.valueOf((dVar == null || dVar.a() == null || !TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b())) ? false : true);
+        return Boolean.valueOf((dVar == null || dVar.a() == null || !TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b())) ? false : true);
     }
 
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.b g() {

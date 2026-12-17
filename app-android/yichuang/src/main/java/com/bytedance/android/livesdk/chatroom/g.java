@@ -25,7 +25,6 @@ import android.widget.Toast;
 import androidx.core.app.BundleCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
-import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.GenericLifecycleObserver;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.LifecycleOwner;
@@ -34,16 +33,18 @@ import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.airbnb.lottie.LottieAnimationView;
 import com.byted.broadcast.lite.R;
+import com.bytedance.android.live.core.c.a;
+import com.bytedance.android.live.core.c.g;
 import com.bytedance.android.live.core.performance.c;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.setting.CoreSettingKeys;
+import com.bytedance.android.live.core.utils.FeedDraw;
 import com.bytedance.android.live.core.utils.af;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.aq;
 import com.bytedance.android.live.core.utils.at;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.n;
-import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.live.livepullstream.api.IPullStreamService;
 import com.bytedance.android.live.pushstream.IPushStreamService;
 import com.bytedance.android.live.room.EnterConfig;
@@ -53,6 +54,7 @@ import com.bytedance.android.live.saas.middleware.BDLiveSdk;
 import com.bytedance.android.live.saas.middleware.applog.IAppLog;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.foundation.IHostContext;
+import com.bytedance.android.livehostapi.foundation.IHostNetwork;
 import com.bytedance.android.livehostapi.foundation.callback.TicketCallback;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
@@ -65,8 +67,10 @@ import com.bytedance.android.livesdk.chatroom.authroutine.impl.DelayAuthActionRo
 import com.bytedance.android.livesdk.chatroom.backroom.LiveBackRoomManager;
 import com.bytedance.android.livesdk.chatroom.event.ToolbarClearScreenEvent;
 import com.bytedance.android.livesdk.chatroom.g;
+import com.bytedance.android.livesdk.chatroom.utils.ChannelIdUtils;
 import com.bytedance.android.livesdk.chatroom.utils.LiveAdUtils;
 import com.bytedance.android.livesdk.chatroom.utils.r;
+import com.bytedance.android.livesdk.chatroom.utils.w;
 import com.bytedance.android.livesdk.chatroom.viewmodule.BottomGuideManager;
 import com.bytedance.android.livesdk.chatroom.viewmodule.CrossRoomCountdownProvider;
 import com.bytedance.android.livesdk.chatroom.viewmodule.IndividualTaskManager;
@@ -76,33 +80,37 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.config.LiveToBFeatureConfig;
 import com.bytedance.android.livesdk.config.feed.LiveFeedAdParams;
+import com.bytedance.android.livesdk.config.feed.LiveFeedDynamic;
 import com.bytedance.android.livesdk.dislike.DislikeOptionsPopupWindow;
 import com.bytedance.android.livesdk.dislike.event.DislikeMenuEvent;
+import com.bytedance.android.livesdk.floatview.FieldUtils;
 import com.bytedance.android.livesdk.floatview.VideoFloatWindowHelper;
 import com.bytedance.android.livesdk.list.MultiRoomIdListProvider;
 import com.bytedance.android.livesdk.live.RoomWatchTimer;
 import com.bytedance.android.livesdk.live.api.DislikeApi;
 import com.bytedance.android.livesdk.live.listprovider.DrawRoomListProvider;
+import com.bytedance.android.livesdk.live.model.LiveInnerUrl;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.pangle.PangleAdLogger;
 import com.bytedance.android.livesdk.player.aj;
 import com.bytedance.android.livesdk.player.l;
-import com.bytedance.android.livesdk.slideuptip.SlideTaskManager;
+import com.bytedance.android.livesdk.slideuptip.a;
 import com.bytedance.android.livesdk.slideuptip.b;
-import com.bytedance.android.livesdk.log.filter.ab;
-import com.bytedance.android.livesdk.log.filter.ac;
-import com.bytedance.android.livesdk.log.filter.u;
-import com.bytedance.android.livesdk.log.model.aa;
-import com.bytedance.android.livesdk.log.model.LiveShareLog;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.log.model.t;
-import com.bytedance.android.livesdk.log.model.v;
-import com.bytedance.android.livesdk.log.model.z;
-import com.bytedance.android.livesdk.log.l;
-import com.bytedance.android.livesdk.utils.LiveActivityHelper;
+import com.bytedance.android.livesdk.u.b.ab;
+import com.bytedance.android.livesdk.u.b.ac;
+import com.bytedance.android.livesdk.u.b.t;
+import com.bytedance.android.livesdk.u.b.u;
+import com.bytedance.android.livesdk.u.c.aa;
+import com.bytedance.android.livesdk.u.c.o;
+import com.bytedance.android.livesdk.u.c.p;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.c.v;
+import com.bytedance.android.livesdk.u.c.z;
+import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.utils.ag;
 import com.bytedance.android.livesdk.utils.ai;
 import com.bytedance.android.livesdk.utils.ao;
-import com.bytedance.android.livesdk.utils.LiveTypeUtils;
+import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.widget.LiveSwipeRefreshLayout;
 import com.bytedance.android.livesdk.widget.LiveVerticalViewPager;
 import com.bytedance.android.livesdkapi.AppLifeCycleMonitor;
@@ -218,7 +226,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private PublishSubject<Boolean> S = PublishSubject.create();
     private PublishSubject<Boolean> T = PublishSubject.create();
     private ao.a U = new ao.a() { // from class: com.bytedance.android.livesdk.chatroom.g.1
-public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
+        public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
             if (networkType == NetworkUtils.NetworkType.NONE) {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_toast_network_exception, "string", "ttlive_toast_network_exception"));
                 com.bytedance.android.livesdk.chatroom.detail.f.a(1);
@@ -235,7 +243,7 @@ public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
         }
     };
     private final Observer<Boolean> W = new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.g.6
-public /* synthetic */ void onChanged(Object obj) {
+        public /* synthetic */ void onChanged(Object obj) {
             a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
         }
 
@@ -257,7 +265,7 @@ public /* synthetic */ void onChanged(Object obj) {
     private int ag = 0;
     private long aj = 0;
     private final Observer<Boolean> ak = new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.g.7
-public /* synthetic */ void onChanged(Object obj) {
+        public /* synthetic */ void onChanged(Object obj) {
             a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
         }
 
@@ -270,7 +278,7 @@ public /* synthetic */ void onChanged(Object obj) {
         }
     };
     private final Runnable al = new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.11
-@Override // java.lang.Runnable
+        @Override // java.lang.Runnable
         public void run() {
             ArrayList arrayList = new ArrayList(100);
             List roomList = g.this.z != null ? g.this.z.getRoomList() : null;
@@ -381,7 +389,7 @@ public /* synthetic */ void onChanged(Object obj) {
     }
 
     private static void a(Bundle bundle) {
-        if (com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.a()) {
+        if (com.bytedance.android.livesdk.utils.a.b.a()) {
             String b = h.b(bundle);
             if (!TextUtils.isEmpty(b)) {
                 bundle.remove("live.intent.extra.PULL_STREAM_DATA");
@@ -453,6 +461,7 @@ public /* synthetic */ void onChanged(Object obj) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public static void b(String str, Bundle bundle) {
         if (TextUtils.isEmpty(str)) {
             return;
@@ -590,46 +599,11 @@ public /* synthetic */ void onChanged(Object obj) {
         return inflate;
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$1 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass1 implements ao.a {
-public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
-            if (networkType == NetworkUtils.NetworkType.NONE) {
-                au.a(ZeusTransformUtils.mapRes(R.string.ttlive_toast_network_exception, "string", "ttlive_toast_network_exception"));
-                com.bytedance.android.livesdk.chatroom.detail.f.a(1);
-            }
-            if (NetworkUtils.isMobile((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
-                au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_network_on_mobile, "string", "ttlive_live_network_on_mobile"), 1, true);
-                g.this.P();
-            }
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(ILiveRecordService.RecordStatus recordStatus) {
         LiveVerticalViewPager liveVerticalViewPager = this.b;
         if (liveVerticalViewPager != null) {
             liveVerticalViewPager.setCanScrollByRecord(recordStatus != ILiveRecordService.RecordStatus.RECORDING);
-        }
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$6 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass6 implements Observer<Boolean> {
-public /* synthetic */ void onChanged(Object obj) {
-            a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
-        }
-
-        public void a(Boolean bool) {
-            if (bool.booleanValue()) {
-                com.bytedance.android.livesdk.performance.c.a().b();
-                com.bytedance.android.livesdk.performance.c.a().a(true);
-            } else {
-                com.bytedance.android.livesdk.performance.c.a().registerReceiver();
-            }
         }
     }
 
@@ -703,8 +677,8 @@ public /* synthetic */ void onChanged(Object obj) {
             EnterConfig a3 = EnterConfig.a.a(a2);
             enterConfigManager.a(a3, hashCode());
             if (a3.getD() != CoinTaskStatus.UNKNOWN) {
-                com.bytedance.android.livesdk.log.h.a().a(z.class, new ab());
-                com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(z.class);
+                com.bytedance.android.livesdk.u.h.a().a(z.class, new ab());
+                com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(z.class);
                 a4.a("task_source", a3.getD().getLogName());
                 a4.a("pop_type", "task_area");
             }
@@ -728,6 +702,7 @@ public /* synthetic */ void onChanged(Object obj) {
         AppLifeCycleMonitor.INSTANCE.getAppEnterBackgroundOb().observe(this, this.W);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ boolean g(boolean z) {
         if (z) {
             boolean y = y();
@@ -740,6 +715,7 @@ public /* synthetic */ void onChanged(Object obj) {
         return true;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ boolean f(boolean z) {
         if (z) {
             boolean y = y();
@@ -752,6 +728,7 @@ public /* synthetic */ void onChanged(Object obj) {
         return true;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void a(com.bytedance.android.livesdk.chatroom.event.f fVar) {
         com.bytedance.android.livesdk.chatroom.viewmodule.l lVar;
         if (this.c == null || (lVar = this.y) == null) {
@@ -763,7 +740,7 @@ public /* synthetic */ void onChanged(Object obj) {
     private void a(String str) {
         HashMap hashMap = new HashMap();
         hashMap.put("page_name", g.class.getName());
-        com.bytedance.android.livesdk.log.j.b().b("ttlive_page", hashMap);
+        com.bytedance.android.livesdk.u.j.b().b("ttlive_page", hashMap);
     }
 
     public <T> void a(Class<T> cls, Consumer<T> consumer) {
@@ -799,16 +776,16 @@ public /* synthetic */ void onChanged(Object obj) {
         if (this.y != null) {
             this.y.a(getArguments() != null ? getArguments().getLong("live.intent.extra.ROOM_ID") : 0L, getArguments() != null ? getArguments().getLong("live.intent.extra.FROM_PORTAL_ID") : 0L);
         }
-        com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.a(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$Tzq-P2Lpg6clm0wk5jNg5Fngng8
+        com.bytedance.android.livesdk.slideuptip.a.a.a(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$Tzq-P2Lpg6clm0wk5jNg5Fngng8
             public final boolean show(boolean z) {
                 boolean e;
                 e = g.this.e(z);
                 return e;
             }
         });
-        a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
+        a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
         if (f != null && f.a() && f.c()) {
-            com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$IRv4s72g5zbmkIdu9u83NcVMQtU
+            com.bytedance.android.livesdk.slideuptip.a.a.b(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$IRv4s72g5zbmkIdu9u83NcVMQtU
                 public final boolean show(boolean z) {
                     boolean d;
                     d = g.this.d(z);
@@ -832,10 +809,11 @@ public /* synthetic */ void onChanged(Object obj) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ boolean e(boolean z) {
         if (z) {
             boolean w = w();
-            long j = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.j();
+            long j = com.bytedance.android.livesdk.slideuptip.a.a.j();
             if ((j > 0) & w) {
                 this.am.postDelayed(new $$Lambda$g$ZFHrMeSh1WGrHYsR0vTnjQQJJGs(this), j);
             }
@@ -845,6 +823,7 @@ public /* synthetic */ void onChanged(Object obj) {
         return true;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ boolean d(boolean z) {
         ILiveRoomPlayFragment currentFragment;
         if (z) {
@@ -854,7 +833,7 @@ public /* synthetic */ void onChanged(Object obj) {
             }
             boolean x = x();
             if (x) {
-                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b("tobsdk_livesdk_minus_time_guide_show");
+                com.bytedance.android.livesdk.slideuptip.a.a.b("tobsdk_livesdk_minus_time_guide_show");
                 this.am.postDelayed(new $$Lambda$g$ZFHrMeSh1WGrHYsR0vTnjQQJJGs(this), 3000L);
             }
             return x;
@@ -865,107 +844,42 @@ public /* synthetic */ void onChanged(Object obj) {
 
     /* JADX WARN: Code restructure failed: missing block: B:25:0x009a, code lost:
     
-        if (r2.equals(r7.getLocalClassName()) != false) goto L65;
+        if (r2.equals(r7.getLocalClassName()) != false) goto L27;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    private boolean a(android.app.Activity r7) {
-        /*
-            r6 = this;
-            java.lang.Class<android.app.Activity> r0 = android.app.Activity.class
-            java.lang.String r1 = "com.byted.broadcast.lite"
-            java.lang.Object r7 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r7, r0, r1)
-            android.app.Activity r7 = (android.app.Activity) r7
-            r0 = 0
-            if (r7 != 0) goto Le
-            return r0
-        Le:
-            java.lang.Class<com.bytedance.android.livehostapi.foundation.IHostContext> r2 = com.bytedance.android.livehostapi.foundation.IHostContext.class
-            com.bytedance.android.live.base.IService r2 = com.bytedance.android.live.m.e.a(r2)
-            java.lang.Class<com.bytedance.android.livehostapi.foundation.IHostContext> r3 = com.bytedance.android.livehostapi.foundation.IHostContext.class
-            java.lang.Object r2 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r2, r3, r1)
-            com.bytedance.android.livehostapi.foundation.IHostContext r2 = (com.bytedance.android.livehostapi.foundation.IHostContext) r2
-            java.lang.String r2 = r2.getPlayActivityName()
-            java.lang.Class r3 = r7.getClass()
-            java.lang.String r3 = r3.getName()
-            boolean r3 = r2.equals(r3)
-            r4 = 1
-            if (r3 != 0) goto L39
-            java.lang.String r3 = r7.getLocalClassName()
-            boolean r3 = r2.equals(r3)
-            if (r3 == 0) goto L3a
-        L39:
-            r0 = 1
-        L3a:
-            if (r0 != 0) goto Laa
-            java.lang.Class r3 = r7.getClass()
-            java.lang.Class r3 = r3.getSuperclass()
-            if (r3 == 0) goto Laa
-            java.lang.Class r3 = r7.getClass()
-            java.lang.Class r3 = r3.getSuperclass()
-            java.lang.Class r3 = r3.getSuperclass()
-            if (r3 == 0) goto Laa
-            java.lang.Class r3 = r7.getClass()
-            java.lang.Class r3 = r3.getSuperclass()
-            java.lang.Class r3 = r3.getSuperclass()
-            java.lang.String r3 = r3.getSimpleName()
-            java.lang.String r5 = "GenerateProxyAppCompatActivity"
-            boolean r5 = android.text.TextUtils.equals(r3, r5)
-            if (r5 != 0) goto L74
-            java.lang.String r5 = "GenerateProxyActivity"
-            boolean r3 = android.text.TextUtils.equals(r3, r5)
-            if (r3 == 0) goto Laa
-        L74:
-            java.lang.String r3 = "mTargetActivity"
-            java.lang.Object r7 = com.bytedance.android.livesdk.floatview.FieldUtils.readField(r7, r3)     // Catch: java.lang.Exception -> La0
-            java.lang.Class<android.app.Activity> r3 = android.app.Activity.class
-            java.lang.Object r7 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r7, r3, r1)     // Catch: java.lang.Exception -> La0
-            android.app.Activity r7 = (android.app.Activity) r7     // Catch: java.lang.Exception -> La0
-            if (r7 == 0) goto L9d
-            java.lang.Class r1 = r7.getClass()     // Catch: java.lang.Exception -> La0
-            java.lang.String r1 = r1.getName()     // Catch: java.lang.Exception -> La0
-            boolean r1 = r2.equals(r1)     // Catch: java.lang.Exception -> La0
-            if (r1 != 0) goto L9e
-            java.lang.String r7 = r7.getLocalClassName()     // Catch: java.lang.Exception -> La0
-            boolean r7 = r2.equals(r7)     // Catch: java.lang.Exception -> La0
-            if (r7 == 0) goto L9d
-            goto L9e
-        L9d:
-            r4 = r0
-        L9e:
-            r0 = r4
-            goto Laa
-        La0:
-            r7 = move-exception
-            com.bytedance.android.livesdk.log.j r1 = com.bytedance.android.livesdk.log.j.b()
-            java.lang.String r2 = "LiveRoomFragment"
-            r1.a(r2, r7)
-        Laa:
-            return r0
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.g.a(android.app.Activity):boolean");
-    }
-
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$7 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass7 implements Observer<Boolean> {
-public /* synthetic */ void onChanged(Object obj) {
-            a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
+    private boolean a(Activity activity) {
+        Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
+        if (activity2 == null) {
+            return false;
         }
-
-        public void a(Boolean bool) {
-            Context context;
-            if (!bool.booleanValue() || (context = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || VideoFloatWindowHelper.a.a(context)) {
-                return;
+        String playActivityName = ((IHostContext) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostContext.class), IHostContext.class, "com.byted.broadcast.lite")).getPlayActivityName();
+        boolean z = true;
+        boolean z2 = playActivityName.equals(activity2.getClass().getName()) || playActivityName.equals(activity2.getLocalClassName());
+        if (z2 || activity2.getClass().getSuperclass() == null || activity2.getClass().getSuperclass().getSuperclass() == null) {
+            return z2;
+        }
+        String simpleName = activity2.getClass().getSuperclass().getSuperclass().getSimpleName();
+        if (!TextUtils.equals(simpleName, "GenerateProxyAppCompatActivity") && !TextUtils.equals(simpleName, "GenerateProxyActivity")) {
+            return z2;
+        }
+        try {
+            Activity activity3 = (Activity) ZeusTransformUtils.preCheckCast(FieldUtils.readField(activity2, "mTargetActivity"), Activity.class, "com.byted.broadcast.lite");
+            if (activity3 != null) {
+                if (!playActivityName.equals(activity3.getClass().getName())) {
+                }
+                return z;
             }
-            g.this.e();
+            z = z2;
+            return z;
+        } catch (Exception e) {
+            com.bytedance.android.livesdk.u.j.b().a("LiveRoomFragment", e);
+            return z2;
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void e() {
         ILiveRoomPlayFragment currentFragment = getCurrentFragment();
         FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
@@ -978,7 +892,7 @@ public /* synthetic */ void onChanged(Object obj) {
             fragmentActivity.finish();
             com.bytedance.android.livesdk.provider.a.a().a(1000, false);
         } catch (Throwable th) {
-            com.bytedance.android.livesdk.log.j.b().a("LiveRoomFragment", th);
+            com.bytedance.android.livesdk.u.j.b().a("LiveRoomFragment", th);
         }
     }
 
@@ -1027,7 +941,7 @@ public /* synthetic */ void onChanged(Object obj) {
         if (((LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), LiveToBFeatureConfig.class, "com.byted.broadcast.lite")).getC()) {
             AppLifeCycleMonitor.INSTANCE.getAppEnterBackgroundOb().removeObserver(this.ak);
         }
-        com.bytedance.android.livesdk.log.h.a().b();
+        com.bytedance.android.livesdk.u.h.a().b();
         ILiveRoomPlayFragment currentFragment = getCurrentFragment();
         Room curRoom = currentFragment != null ? currentFragment.getCurRoom() : null;
         com.bytedance.android.livesdk.al.h.k().j().addRecordStatsChangeListener(this.V);
@@ -1075,7 +989,7 @@ public /* synthetic */ void onChanged(Object obj) {
             HashMap hashMap = new HashMap();
             hashMap.put("is_null", true);
             hashMap.put("from", "LiveRoomFragment");
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_set_current_room", new Object[]{hashMap});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_set_current_room", new Object[]{hashMap});
         }
         com.bytedance.android.livesdk.m.a().b();
         if (!TextUtils.isEmpty(this.D)) {
@@ -1107,17 +1021,18 @@ public /* synthetic */ void onChanged(Object obj) {
             disposable2.dispose();
         }
         DrawerGuideUtils.a.k();
-        com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.h();
-        com.bytedance.android.livesdk.log.model.j.a().e();
+        com.bytedance.android.livesdk.slideuptip.a.a.h();
+        com.bytedance.android.livesdk.u.c.j.a().e();
         if (mVar != null && (enterConfigManager = mVar.getEnterConfigManager()) != null) {
             enterConfigManager.a(hashCode());
         }
         BottomGuideManager.a(true);
         IndividualTaskManager.a(true);
-        com.bytedance.android.livesdk.log.h.a().b(z.class);
+        com.bytedance.android.livesdk.u.h.a().b(z.class);
         g();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(FragmentActivity fragmentActivity, LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
         FragmentActivity fragmentActivity2 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
         if (fragmentActivity2.isFinishing() && event.equals(Lifecycle.Event.ON_DESTROY)) {
@@ -1199,7 +1114,7 @@ public /* synthetic */ void onChanged(Object obj) {
             Bundle arguments = getArguments();
             if (arguments != null) {
                 c(arguments.getString("live.intent.extra.ENTER_LIVE_SOURCE"), h.a(arguments));
-                com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+                com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
                 if (a2 != null) {
                     a2.a("action_type", str);
                 }
@@ -1215,7 +1130,7 @@ public /* synthetic */ void onChanged(Object obj) {
         }
         Bundle arguments2 = currentFragment.getFragment().getArguments();
         if (arguments2 != null && arguments2.getBoolean("enter_from_detail_live")) {
-            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(s.class);
             Bundle a4 = h.a(arguments2);
             if (a4 != null) {
                 String string = a4.getString("enter_method");
@@ -1252,7 +1167,7 @@ public /* synthetic */ void onChanged(Object obj) {
     private void h() {
         ILiveRoomPlayFragment currentFragment = getCurrentFragment();
         if (currentFragment != null) {
-            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "resetViews cause to hide interaction");
+            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "resetViews cause to hide interaction");
             currentFragment.stopRoom();
         }
         try {
@@ -1277,7 +1192,7 @@ public /* synthetic */ void onChanged(Object obj) {
 
     /* JADX WARN: Code restructure failed: missing block: B:240:0x0289, code lost:
     
-        if (r3.b() != 2) goto L380;
+        if (r3.b() != 2) goto L87;
      */
     /* JADX WARN: Removed duplicated region for block: B:102:0x0464  */
     /* JADX WARN: Removed duplicated region for block: B:109:0x060f  */
@@ -1295,14 +1210,521 @@ public /* synthetic */ void onChanged(Object obj) {
     /* JADX WARN: Removed duplicated region for block: B:99:0x0451  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    private void f(android.os.Bundle r28) {
-        /*
-            Method dump skipped, instructions count: 1656
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.g.f(android.os.Bundle):void");
+    private void f(Bundle bundle) {
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        long j;
+        boolean z;
+        String str5;
+        boolean z2;
+        FeedDraw defaultInstance;
+        String innerUrl;
+        String str6;
+        String str7;
+        boolean z3;
+        int i2;
+        IEnterConfigManager.a a2;
+        boolean canDraw;
+        int i3;
+        String str8;
+        boolean z4;
+        boolean z5;
+        int i4;
+        int i5;
+        boolean z6;
+        int i6;
+        boolean z7;
+        String reqFrom;
+        com.bytedance.android.livesdk.u.b.i a3;
+        String string;
+        String string2;
+        Room currentRoom;
+        com.bytedance.android.live.core.feed.a.d().a();
+        h();
+        com.bytedance.android.livesdk.chatroom.helper.a.a(bundle);
+        this.ad = false;
+        this.ae = false;
+        this.af = false;
+        this.ac = "";
+        String b = (TTLiveSDKContext.getHostService() == null || TTLiveSDKContext.getHostService().g() == null) ? "" : TTLiveSDKContext.getHostService().g().b();
+        if (!TextUtils.isEmpty(b) && (currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom()) != null && currentRoom.getOwner() != null && TextUtils.equals(currentRoom.getOwner().getId(), b)) {
+            Toast.makeText((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.string.ttlive_live_schema_anchor_can_not_jump, "string", "ttlive_live_schema_anchor_can_not_jump"), 0).show();
+            this.F = true;
+            a(123, getString(ZeusTransformUtils.mapRes(R.string.ttlive_live_schema_anchor_can_not_jump, "string", "ttlive_live_schema_anchor_can_not_jump")));
+            a(String.valueOf(b), currentRoom.getId(), "user_is_broadcasting");
+            this.f.exitRoom();
+            return;
+        }
+        com.bytedance.android.live.core.c.g.a(a.a.b, g.b.a, "进房成功", bundle.getString("live.intent.extra.EXTRA_ENTER_ROOM_FROM_SCHEMA"), "LiveRoomFragment");
+        String string3 = bundle.getString("live.intent.extra.ENTER_LIVE_SOURCE");
+        String string4 = bundle.getString("live.intent.extra.EXTRA_ENTER_FEED_STYLE");
+        if (bundle.containsKey("live.intent.extra.EXTRA_PENETRATE_PARAMS_CLICK")) {
+            com.bytedance.android.livesdk.u.h.a().a((HashMap) ZeusTransformUtils.preCheckCast(bundle.getSerializable("live.intent.extra.EXTRA_PENETRATE_PARAMS_CLICK"), HashMap.class, "com.byted.broadcast.lite"));
+        }
+        this.aa = string4;
+        long j2 = bundle.getLong("live.intent.extra.FROM_ROOM_ID", 0L);
+        Bundle a4 = h.a(bundle);
+        if (a4 != null) {
+            this.Z = a4.getLong("live.intent.extra.ENTER_LIVE_TIME", 0L);
+            String string5 = a4.getString("enter_from_merge");
+            String string6 = a4.getString("enter_method");
+            str = "";
+            String string7 = a4.getString("ugp_tasktoken", str);
+            if (!TextUtils.isEmpty(string7)) {
+                com.bytedance.android.live.core.gift.a.d().a(string7);
+            }
+            str2 = string5;
+            str3 = string6;
+        } else {
+            str = "";
+            a4 = new Bundle();
+            str2 = string3;
+            str3 = str;
+        }
+        if (bundle.getSerializable("live_effect_ad_log_extra_map") != null) {
+            bundle.putBoolean("enter_from_effect_ad", true);
+        }
+        if (!a4.containsKey("enter_from_merge")) {
+            a4.putString("enter_from_merge", getArguments().getString("enter_from_merge", str));
+        }
+        if (!a4.containsKey("enter_method")) {
+            a4.putString("enter_method", getArguments().getString("enter_method", str));
+        }
+        if (a4.getBoolean("live.intent.extra.IS_MULTI", false)) {
+            bundle.putBoolean("live.intent.extra.IS_MULTI", true);
+        }
+        if (a4.getInt("live.intent.extra.POSITION", 0) != 0) {
+            bundle.putInt("live.intent.extra.POSITION", a4.getInt("live.intent.extra.POSITION", 0));
+        }
+        if (bundle.getInt("live.intent.extra.ENTER_LIVE_ORDER", -1) != -1) {
+            a4.putInt("live.intent.extra.ENTER_LIVE_ORDER", bundle.getInt("live.intent.extra.ENTER_LIVE_ORDER", -1));
+        }
+        a4.putString("live_cell_position", bundle.getString("live_cell_position"));
+        this.P = a4.getBoolean("live.intent.extra.EXTRA_FLAG_FROM_NEW_AB_OF_BACK_PRE_ROOM", false);
+        if (StringUtils.isEmpty(a4.getString("live.intent.extra.WINDOW_MODE", str))) {
+            a4.putString("live.intent.extra.WINDOW_MODE", bundle.getString("live.intent.extra.WINDOW_MODE", str));
+        }
+        if (a4.containsKey("from_lable")) {
+            a4.getString("from_lable", str);
+        }
+        String string8 = bundle.getString("double_stream_feed_url");
+        boolean z8 = !TextUtils.isEmpty(string8);
+        if (TextUtils.isEmpty(bundle.getString("anchor_id"))) {
+            str4 = string8;
+        } else {
+            str4 = string8;
+            a4.putString("anchor_id", bundle.getString("anchor_id"));
+        }
+        if (!TextUtils.isEmpty(bundle.getString("live.intent.extra.REQUEST_ID", str))) {
+            a4.putString("request_id", bundle.getString("live.intent.extra.REQUEST_ID", str));
+        }
+        if ("homepage_follow".equals(str2) && ("live_cell_cover".equals(str3) || TextUtils.equals("live_cell", str3))) {
+            j = j2;
+            z = true;
+        } else {
+            j = j2;
+            z = false;
+        }
+        boolean z9 = "homepage_hot".equals(str2) && "live_cell".equals(str3);
+        if ("general_search".equals(str2) && "drawer_cover".equals(str3)) {
+            str5 = string4;
+            z2 = true;
+        } else {
+            str5 = string4;
+            z2 = false;
+        }
+        boolean z10 = "live_challenge".equals(str2) && "live_cell".equals(str3);
+        com.bytedance.android.live.j.a.b bVar = (com.bytedance.android.live.j.a.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.j.a.b.class), com.bytedance.android.live.j.a.b.class, "com.byted.broadcast.lite");
+        if (!bundle.getBoolean("live.intent.extra.FORCE_NO_RECOMMEND_DRAW", false) && !z10) {
+            if (!z2 || bVar == null || !bVar.a()) {
+            }
+            if (r.c(bundle)) {
+                bundle.putBoolean("live.intent.extra.IS_MULTI", false);
+            } else {
+                String b2 = r.b(bundle);
+                if (!StringUtils.isEmpty(b2)) {
+                    innerUrl = b2;
+                    str6 = innerUrl;
+                    str7 = null;
+                    z3 = true;
+                } else if (z8) {
+                    z3 = ((Integer) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DOUBLE_STEAM_INNER_STYLE.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0;
+                    str6 = b2;
+                    innerUrl = str4;
+                    str7 = null;
+                } else {
+                    if (z) {
+                        if (LiveConfigSettingKeys.LIVE_FOLLOW_DRAW_URL.getValue() == null) {
+                            innerUrl = FeedDraw.defaultInstance(((IHostNetwork) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostNetwork.class), IHostNetwork.class, "com.byted.broadcast.lite")).getHostDomain()).getUrl();
+                        } else {
+                            innerUrl = ((FeedDraw) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_FOLLOW_DRAW_URL.getValue(), FeedDraw.class, "com.byted.broadcast.lite")).getUrl();
+                        }
+                        z3 = !TextUtils.isEmpty(innerUrl);
+                        str6 = b2;
+                        str7 = null;
+                        i2 = 1;
+                    } else if (z9) {
+                        innerUrl = LiveConfigSettingKeys.LIVE_RECOMMEND_DRAW_URL.getValue() != null ? ((FeedDraw) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_RECOMMEND_DRAW_URL.getValue(), FeedDraw.class, "com.byted.broadcast.lite")).getUrl() : str4;
+                        z3 = !TextUtils.isEmpty(innerUrl);
+                        str6 = b2;
+                        str7 = null;
+                        i2 = -1;
+                    } else {
+                        LiveInnerUrl a5 = LiveInnerUrl.INSTANCE.a(str2, str3);
+                        if (a5 != null && !TextUtils.isEmpty(a5.getInnerUrl())) {
+                            String innerUrl2 = a5.getInnerUrl();
+                            str6 = b2;
+                            z3 = true;
+                            i2 = 2;
+                            str7 = a5.getReqFrom();
+                            innerUrl = innerUrl2;
+                        } else if (a4.getBoolean("live.intent.extra.CURRENT_ROOM_IS_DRAW", false) && !TextUtils.isEmpty(a4.getString("live.intent.extra.CURRENT_ROOM_INNER_URL", str))) {
+                            innerUrl = a4.getString("live.intent.extra.CURRENT_ROOM_INNER_URL");
+                            str6 = b2;
+                            i2 = a4.getInt("live.intent.extra.CURRENT_ROOM_DRAW_TYPE", -1);
+                            str7 = null;
+                            z3 = true;
+                        } else {
+                            if (LiveConfigSettingKeys.LIVE_FEED_DRAW.getValue() != null) {
+                                defaultInstance = (FeedDraw) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_FEED_DRAW.getValue(), FeedDraw.class, "com.byted.broadcast.lite");
+                            } else {
+                                defaultInstance = FeedDraw.defaultInstance(((IHostNetwork) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostNetwork.class), IHostNetwork.class, "com.byted.broadcast.lite")).getHostDomain());
+                            }
+                            innerUrl = defaultInstance.getInnerUrl(FeedDraw.conventRequestFrom(str2, str3, a4));
+                            str6 = b2;
+                            str7 = null;
+                            z3 = false;
+                            i2 = 2;
+                        }
+                    }
+                    a2 = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getEnterConfigManager().a();
+                    if (a2 != null && a2.getC()) {
+                        innerUrl = ChannelIdUtils.a(innerUrl, !a2.getS() ? "165001" : "164001");
+                    }
+                    if (a4.containsKey("live.intent.extra.EXTRA_LIVE_FEED_URL_NEW")) {
+                        innerUrl = a4.getString("live.intent.extra.EXTRA_LIVE_FEED_URL_NEW");
+                    } else {
+                        if (com.bytedance.android.live.core.feed.c.a()) {
+                            LiveFeedDynamic a6 = com.bytedance.android.live.core.feed.c.a(str2, str3, com.bytedance.android.live.core.feed.g.b);
+                            String liveFeedUrl = a6.getLiveFeedUrl();
+                            canDraw = a6.getCanDraw();
+                            innerUrl = liveFeedUrl;
+                            this.X = !canDraw ? i2 : -1;
+                            a4.putBoolean("live.intent.extra.PRE_ROOM_IS_DRAW", canDraw);
+                            a4.putInt("live.intent.extra.PRE_ROOM_DRAW_TYPE", this.X);
+                            a4.putString("live.intent.extra.PRE_ROOM_INNER_URL", innerUrl);
+                            this.B = false;
+                            boolean z11 = bundle.getBoolean("live.intent.extra.IS_MULTI", false);
+                            i3 = bundle.getInt("live.intent.extra.POSITION", 0);
+                            if (i3 < 0) {
+                                i3 = 0;
+                            }
+                            long[] longArray = bundle.getLongArray("live.intent.extra.ENTER_ROOM_IDS");
+                            boolean[] booleanArray = bundle.getBooleanArray("live.intent.extra.PSEUDO_LIVING_STATUS");
+                            int i7 = i3;
+                            if (!this.P && com.bytedance.android.livesdk.chatroom.helper.a.a != null) {
+                                this.z = com.bytedance.android.livesdk.chatroom.helper.a.a;
+                                str8 = str6;
+                                z4 = canDraw;
+                            } else {
+                                if (canDraw) {
+                                    str8 = str6;
+                                    z4 = canDraw;
+                                    if (z11) {
+                                        this.z = this.e.getLiveRoomListProvider();
+                                    } else {
+                                        if (longArray != null && longArray.length >= 1) {
+                                            if (w.a(str3) && !w.a(r.d(getArguments()), longArray)) {
+                                                this.z = new com.bytedance.android.livesdk.list.a(bundle);
+                                                z5 = false;
+                                                a(bundle.getLong("live.intent.extra.ROOM_ID", 0L));
+                                            } else {
+                                                long j3 = bundle.getLong("live.intent.extra.ROOM_ID");
+                                                boolean z12 = bundle.getBoolean("live.intent.extra.IS_PSEUDO_LIVING", false);
+                                                if (booleanArray != null && longArray.length == booleanArray.length) {
+                                                    for (int i8 = 0; i8 < longArray.length; i8++) {
+                                                        if (longArray[i8] == j3 && z12 == booleanArray[i8]) {
+                                                            i4 = i8;
+                                                            break;
+                                                        }
+                                                    }
+                                                    i4 = i7;
+                                                    this.z = new MultiRoomIdListProvider(getLifecycle(), longArray, booleanArray, bundle);
+                                                    a(longArray);
+                                                    i5 = i4;
+                                                    z6 = true;
+                                                } else {
+                                                    for (int i9 = 0; i9 < longArray.length; i9++) {
+                                                        if (longArray[i9] == j3) {
+                                                            i4 = i9;
+                                                            break;
+                                                        }
+                                                    }
+                                                    i4 = i7;
+                                                    this.z = new MultiRoomIdListProvider(getLifecycle(), longArray, booleanArray, bundle);
+                                                    a(longArray);
+                                                    i5 = i4;
+                                                    z6 = true;
+                                                }
+                                                RoomPreloadDataSource.getInstance().reset();
+                                                this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                                                this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                                                a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                                                if (a3 != null) {
+                                                }
+                                                c(string3, a4);
+                                                if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                                                    a4.putString("ecom_live_params", string2);
+                                                }
+                                                string = a4.getString("live_auth_extra_info", str);
+                                                if (!TextUtils.isEmpty(string)) {
+                                                }
+                                                a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+                                            }
+                                        } else {
+                                            this.z = new com.bytedance.android.livesdk.list.a(bundle);
+                                            z5 = false;
+                                            a(bundle.getLong("live.intent.extra.ROOM_ID", 0L));
+                                        }
+                                        z6 = z11;
+                                        i5 = i7;
+                                        RoomPreloadDataSource.getInstance().reset();
+                                        this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                                        this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                                        a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                                        if (a3 != null) {
+                                        }
+                                        c(string3, a4);
+                                        if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                                        }
+                                        string = a4.getString("live_auth_extra_info", str);
+                                        if (!TextUtils.isEmpty(string)) {
+                                        }
+                                        a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+                                    }
+                                } else {
+                                    z4 = canDraw;
+                                    str8 = str6;
+                                    if ((bundle.getBoolean("enter_from_live_follow", false) && longArray != null && longArray.length > 0) || (w.a(str3) && w.a(r.d(getArguments()), longArray))) {
+                                        long j4 = bundle.getLong("live.intent.extra.ROOM_ID");
+                                        boolean z13 = bundle.getBoolean("live.intent.extra.IS_PSEUDO_LIVING", false);
+                                        if (booleanArray != null && longArray.length == booleanArray.length) {
+                                            i6 = 0;
+                                            while (i6 < longArray.length) {
+                                                if (longArray[i6] == j4 && z13 == booleanArray[i6]) {
+                                                    break;
+                                                } else {
+                                                    i6++;
+                                                }
+                                            }
+                                            i6 = i7;
+                                            this.z = new MultiRoomIdListProvider(getLifecycle(), longArray, booleanArray, bundle);
+                                            a(longArray);
+                                            z7 = z11;
+                                        } else {
+                                            for (int i10 = 0; i10 < longArray.length; i10++) {
+                                                if (longArray[i10] == j4) {
+                                                    i6 = i10;
+                                                    break;
+                                                }
+                                            }
+                                            i6 = i7;
+                                            this.z = new MultiRoomIdListProvider(getLifecycle(), longArray, booleanArray, bundle);
+                                            a(longArray);
+                                            z7 = z11;
+                                        }
+                                        RoomPreloadDataSource.getInstance().reset();
+                                        this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                                        this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                                        a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                                        if (a3 != null) {
+                                            a3.a("from_user_id");
+                                            String string9 = bundle.getString("share_user_id", null);
+                                            if (!TextUtils.isEmpty(string9)) {
+                                                a3.a("from_user_id", string9);
+                                            }
+                                        }
+                                        c(string3, a4);
+                                        if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && (string2 = bundle.getString("ecom_live_params", null)) != null && string2.length() > 0) {
+                                            a4.putString("ecom_live_params", string2);
+                                        }
+                                        string = a4.getString("live_auth_extra_info", str);
+                                        if (!TextUtils.isEmpty(string)) {
+                                            bundle.putString("live_auth_extra_info", string);
+                                        }
+                                        a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+                                    }
+                                    if (!TextUtils.isEmpty(str7)) {
+                                        this.z = new DrawRoomListProvider(bundle, innerUrl, str7);
+                                    } else {
+                                        String str9 = z8 ? "draw" : str;
+                                        if ("drawer_cover".equals(str3) && TextUtils.isEmpty(str9)) {
+                                            if (!TextUtils.isEmpty(a4.getString("drawer_inner_req_from"))) {
+                                                reqFrom = a4.getString("drawer_inner_req_from");
+                                            } else {
+                                                reqFrom = e.a().getReqFrom();
+                                            }
+                                            str9 = TextUtils.isEmpty(reqFrom) ? str : reqFrom + "_draw";
+                                        }
+                                        this.z = new DrawRoomListProvider(bundle, innerUrl, str9);
+                                    }
+                                    i6 = i7;
+                                    z7 = true;
+                                    z6 = z7;
+                                    i5 = i6;
+                                }
+                                z5 = false;
+                                RoomPreloadDataSource.getInstance().reset();
+                                this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                                this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                                a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                                if (a3 != null) {
+                                }
+                                c(string3, a4);
+                                if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                                }
+                                string = a4.getString("live_auth_extra_info", str);
+                                if (!TextUtils.isEmpty(string)) {
+                                }
+                                a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+                            }
+                            z5 = false;
+                            z6 = z11;
+                            i5 = i7;
+                            RoomPreloadDataSource.getInstance().reset();
+                            this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                            this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                            a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                            if (a3 != null) {
+                            }
+                            c(string3, a4);
+                            if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                            }
+                            string = a4.getString("live_auth_extra_info", str);
+                            if (!TextUtils.isEmpty(string)) {
+                            }
+                            a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+                        }
+                        if (((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_FEED_URL_USE_NEW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                            innerUrl = com.bytedance.android.live.core.feed.e.a(innerUrl, str2, str3);
+                        }
+                    }
+                    canDraw = z3;
+                    this.X = !canDraw ? i2 : -1;
+                    a4.putBoolean("live.intent.extra.PRE_ROOM_IS_DRAW", canDraw);
+                    a4.putInt("live.intent.extra.PRE_ROOM_DRAW_TYPE", this.X);
+                    a4.putString("live.intent.extra.PRE_ROOM_INNER_URL", innerUrl);
+                    this.B = false;
+                    boolean z112 = bundle.getBoolean("live.intent.extra.IS_MULTI", false);
+                    i3 = bundle.getInt("live.intent.extra.POSITION", 0);
+                    if (i3 < 0) {
+                    }
+                    long[] longArray2 = bundle.getLongArray("live.intent.extra.ENTER_ROOM_IDS");
+                    boolean[] booleanArray2 = bundle.getBooleanArray("live.intent.extra.PSEUDO_LIVING_STATUS");
+                    int i72 = i3;
+                    if (!this.P) {
+                    }
+                    if (canDraw) {
+                    }
+                    z5 = false;
+                    RoomPreloadDataSource.getInstance().reset();
+                    this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                    this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                    a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                    if (a3 != null) {
+                    }
+                    c(string3, a4);
+                    if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                    }
+                    string = a4.getString("live_auth_extra_info", str);
+                    if (!TextUtils.isEmpty(string)) {
+                    }
+                    a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+                }
+                i2 = 0;
+                a2 = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getEnterConfigManager().a();
+                if (a2 != null) {
+                    innerUrl = ChannelIdUtils.a(innerUrl, !a2.getS() ? "165001" : "164001");
+                }
+                if (a4.containsKey("live.intent.extra.EXTRA_LIVE_FEED_URL_NEW")) {
+                }
+                canDraw = z3;
+                this.X = !canDraw ? i2 : -1;
+                a4.putBoolean("live.intent.extra.PRE_ROOM_IS_DRAW", canDraw);
+                a4.putInt("live.intent.extra.PRE_ROOM_DRAW_TYPE", this.X);
+                a4.putString("live.intent.extra.PRE_ROOM_INNER_URL", innerUrl);
+                this.B = false;
+                boolean z1122 = bundle.getBoolean("live.intent.extra.IS_MULTI", false);
+                i3 = bundle.getInt("live.intent.extra.POSITION", 0);
+                if (i3 < 0) {
+                }
+                long[] longArray22 = bundle.getLongArray("live.intent.extra.ENTER_ROOM_IDS");
+                boolean[] booleanArray22 = bundle.getBooleanArray("live.intent.extra.PSEUDO_LIVING_STATUS");
+                int i722 = i3;
+                if (!this.P) {
+                }
+                if (canDraw) {
+                }
+                z5 = false;
+                RoomPreloadDataSource.getInstance().reset();
+                this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+                this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+                a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+                if (a3 != null) {
+                }
+                c(string3, a4);
+                if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                }
+                string = a4.getString("live_auth_extra_info", str);
+                if (!TextUtils.isEmpty(string)) {
+                }
+                a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
+            }
+        }
+        str6 = str;
+        innerUrl = str4;
+        str7 = null;
+        z3 = false;
+        i2 = -1;
+        a2 = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getEnterConfigManager().a();
+        if (a2 != null) {
+        }
+        if (a4.containsKey("live.intent.extra.EXTRA_LIVE_FEED_URL_NEW")) {
+        }
+        canDraw = z3;
+        this.X = !canDraw ? i2 : -1;
+        a4.putBoolean("live.intent.extra.PRE_ROOM_IS_DRAW", canDraw);
+        a4.putInt("live.intent.extra.PRE_ROOM_DRAW_TYPE", this.X);
+        a4.putString("live.intent.extra.PRE_ROOM_INNER_URL", innerUrl);
+        this.B = false;
+        boolean z11222 = bundle.getBoolean("live.intent.extra.IS_MULTI", false);
+        i3 = bundle.getInt("live.intent.extra.POSITION", 0);
+        if (i3 < 0) {
+        }
+        long[] longArray222 = bundle.getLongArray("live.intent.extra.ENTER_ROOM_IDS");
+        boolean[] booleanArray222 = bundle.getBooleanArray("live.intent.extra.PSEUDO_LIVING_STATUS");
+        int i7222 = i3;
+        if (!this.P) {
+        }
+        if (canDraw) {
+        }
+        z5 = false;
+        RoomPreloadDataSource.getInstance().reset();
+        this.K = bundle.getBoolean("live.intent.extra.EXTRA_ROOM_MANUAL_START", z5);
+        this.L = bundle.getBoolean("live.intent.extra.EXTRA_IS_EMBEDDED_LIVE_ROOM", z5);
+        a3 = com.bytedance.android.livesdk.u.h.a().a(p.class);
+        if (a3 != null) {
+        }
+        c(string3, a4);
+        if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DISABLE_FIRST_ECOM_TO_DRAW.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+        }
+        string = a4.getString("live_auth_extra_info", str);
+        if (!TextUtils.isEmpty(string)) {
+        }
+        a(i5, z6, string3, str5, j, false, str2, str3, a4, str8, z4, false);
     }
 
     private void a(long... jArr) {
@@ -1326,14 +1748,256 @@ public /* synthetic */ void onChanged(Object obj) {
     /* JADX WARN: Removed duplicated region for block: B:184:0x035d  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    private void c(java.lang.String r24, android.os.Bundle r25) {
-        /*
-            Method dump skipped, instructions count: 1262
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.g.c(java.lang.String, android.os.Bundle):void");
+    private void c(String str, Bundle bundle) {
+        long j;
+        String str2;
+        String str3;
+        String str4;
+        String str5;
+        g(getArguments());
+        if (bundle != null) {
+            com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            if (a2 != null) {
+                a2.a("source");
+                a2.a("enter_from");
+                a2.a("enter_from_merge");
+                a2.a("video_id");
+                a2.a("superior_page_from");
+                a2.a("push_type");
+                a2.a("instation_push_type");
+                a2.a("from_room_id");
+                a2.a("enter_method");
+                a2.a("top_message_type");
+                a2.a("card_id");
+                a2.a("card_position");
+                a2.a("is_other_channel");
+                a2.a("search_id");
+                a2.a("search_type");
+                a2.a("drawer_page");
+                a2.a("enter_type");
+                a2.a("anchor_type");
+                a2.a("live_reason");
+                a2.a("video_point_type");
+                if (bundle.containsKey("video_point_type")) {
+                    str2 = "card_id";
+                    a2.a("video_point_type", bundle.getString("video_point_type"));
+                } else {
+                    str2 = "card_id";
+                }
+                if (bundle.containsKey("enter_method")) {
+                    String string = bundle.getString("enter_method", "");
+                    a2.a("enter_method", string);
+                    if (ZeusTransformUtils.instanceOf(a2, t.class)) {
+                        if (!TextUtils.equals(com.bytedance.android.livesdk.chatroom.a.a(getArguments()), "jump_source_room_back")) {
+                            ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).b(string);
+                        } else {
+                            ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).b("");
+                        }
+                    }
+                } else if (ZeusTransformUtils.instanceOf(a2, t.class)) {
+                    ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).b("");
+                }
+                if (bundle.containsKey("match_type")) {
+                    String string2 = bundle.getString("match_type", "");
+                    if (ZeusTransformUtils.instanceOf(a2, t.class)) {
+                        ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).c(string2);
+                    }
+                } else if (ZeusTransformUtils.instanceOf(a2, t.class)) {
+                    ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).c("");
+                }
+                if (bundle.containsKey("enter_from_merge")) {
+                    a2.a("enter_from_merge", bundle.getString("enter_from_merge", ""));
+                }
+                if (bundle.containsKey("source")) {
+                    String string3 = bundle.getString("source", "");
+                    bundle.remove("source");
+                    a2.a("source", String.valueOf(string3));
+                }
+                a2.a("enter_from", str);
+                if (bundle.containsKey("enter_from")) {
+                    a2.a("enter_from", bundle.getString("enter_from", ""));
+                }
+                j = 0;
+                if (bundle.containsKey("from_room_id")) {
+                    long j2 = bundle.getLong("from_room_id", 0L);
+                    bundle.remove("from_room_id");
+                    a2.a("from_room_id", String.valueOf(j2));
+                }
+                if (bundle.containsKey("video_id")) {
+                    long j3 = bundle.getLong("video_id", 0L);
+                    String valueOf = String.valueOf(j3);
+                    if (j3 == 0) {
+                        valueOf = bundle.getString("video_id");
+                    }
+                    bundle.remove("video_id");
+                    a2.a("video_id", valueOf);
+                }
+                if (bundle.containsKey("superior_page_from")) {
+                    String string4 = bundle.getString("superior_page_from", "");
+                    bundle.remove("superior_page_from");
+                    a2.a("superior_page_from", string4);
+                }
+                if (bundle.containsKey("push_type")) {
+                    String string5 = bundle.getString("push_type", "");
+                    bundle.remove("push_type");
+                    a2.a("push_type", string5);
+                }
+                if (bundle.containsKey("instation_push_type")) {
+                    int i2 = bundle.getInt("instation_push_type", 0);
+                    bundle.remove("instation_push_type");
+                    a2.a("instation_push_type", String.valueOf(i2));
+                }
+                if (bundle.containsKey("top_message_type")) {
+                    String string6 = bundle.getString("top_message_type", "");
+                    bundle.remove("top_message_type");
+                    a2.a("top_message_type", string6);
+                }
+                if (bundle.containsKey("previous_enter_from_merge") && !a2.a().containsKey("previous_enter_from_merge")) {
+                    String string7 = bundle.getString("previous_enter_from_merge");
+                    bundle.remove("previous_enter_from_merge");
+                    a2.a("previous_enter_from_merge", string7);
+                }
+                if (bundle.containsKey("previous_enter_method") && !a2.a().containsKey("previous_enter_method")) {
+                    String string8 = bundle.getString("previous_enter_method");
+                    bundle.remove("previous_enter_method");
+                    a2.a("previous_enter_method", string8);
+                }
+                if (bundle.containsKey("gd_label")) {
+                    a2.a("gd_label", bundle.getString("gd_label", ""));
+                }
+                String str6 = str2;
+                if (bundle.containsKey(str6)) {
+                    a2.a(str6, bundle.getString(str6));
+                }
+                if (bundle.containsKey("card_position")) {
+                    a2.a("card_position", bundle.getString("card_position"));
+                }
+                if (bundle.containsKey("live_reason")) {
+                    a2.a("live_reason", bundle.getString("live_reason", ""));
+                }
+                if (bundle.containsKey("challenge_page")) {
+                    a2.a("challenge_page", bundle.getString("challenge_page"));
+                }
+                if (bundle.containsKey("tag_id")) {
+                    a2.a("tag_id", bundle.getString("tag_id"));
+                }
+                if (bundle.containsKey("hotspot_title")) {
+                    a2.a("hotspot_title", bundle.getString("hotspot_title"));
+                }
+                if (getArguments() != null && getArguments().containsKey("search_type")) {
+                    a2.a("search_type", getArguments().getString("search_type"));
+                }
+                if (getArguments() == null || !getArguments().getBoolean("enter_from_effect_ad", false)) {
+                    str3 = "is_other_channel";
+                } else {
+                    str3 = "is_other_channel";
+                    a2.a(str3, "effective_ad");
+                }
+                if (getArguments() != null && getArguments().getBoolean("enter_from_dou_plus", false)) {
+                    a2.a(str3, "dou_plus");
+                }
+                if (PangleAdLogger.a.a().a(getArguments() != null ? getArguments().getLong("live.intent.extra.ROOM_ID") : 0L)) {
+                    getArguments().putString(str3, "union_ad");
+                    g(getArguments());
+                }
+                if (getArguments() != null) {
+                    str4 = "enter_type";
+                    if (getArguments().containsKey(str4)) {
+                        a2.a(str4, getArguments().getString(str4));
+                        if (getArguments() == null) {
+                            str5 = "anchor_type";
+                            if (getArguments().containsKey(str5)) {
+                                a2.a(str5, getArguments().getString(str5));
+                                if (bundle.containsKey("drawer_page")) {
+                                    a2.a("drawer_page", bundle.getString("drawer_page", ""));
+                                }
+                            }
+                        } else {
+                            str5 = "anchor_type";
+                        }
+                        if (bundle.containsKey(str5)) {
+                            a2.a(str5, bundle.getString(str5));
+                        }
+                        if (bundle.containsKey("drawer_page")) {
+                        }
+                    }
+                } else {
+                    str4 = "enter_type";
+                }
+                if (bundle.containsKey(str4)) {
+                    a2.a(str4, bundle.getString(str4));
+                }
+                if (getArguments() == null) {
+                }
+                if (bundle.containsKey(str5)) {
+                }
+                if (bundle.containsKey("drawer_page")) {
+                }
+            } else {
+                j = 0;
+            }
+            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.m.class);
+            if (a3 != null) {
+                a3.a("order");
+                a3.a("is_auto_play");
+                a3.a("first_request_page");
+                if (bundle.containsKey("live.intent.extra.LIVE_END_ORDER")) {
+                    String string9 = bundle.getString("live.intent.extra.LIVE_END_ORDER", "");
+                    bundle.remove("live.intent.extra.LIVE_END_ORDER");
+                    a3.a("order", string9);
+                }
+                if (bundle.containsKey("live.intent.extra.LIVE_END_IS_AUTO_PLAY")) {
+                    String string10 = bundle.getString("live.intent.extra.LIVE_END_IS_AUTO_PLAY", "");
+                    bundle.remove("live.intent.extra.LIVE_END_IS_AUTO_PLAY");
+                    a3.a("is_auto_play", string10);
+                }
+                if (bundle.containsKey("live.intent.extra.LIVE_END_FIRST_REQUEST_PAGE")) {
+                    String string11 = bundle.getString("live.intent.extra.LIVE_END_FIRST_REQUEST_PAGE", "");
+                    bundle.remove("live.intent.extra.LIVE_END_FIRST_REQUEST_PAGE");
+                    a3.a("first_request_page", string11);
+                }
+            }
+            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.k.class);
+            if (ZeusTransformUtils.instanceOf(a4, com.bytedance.android.livesdk.u.b.m.class)) {
+                ((com.bytedance.android.livesdk.u.b.m) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.m.class, "com.byted.broadcast.lite")).a(getArguments() != null ? getArguments().getLong("live.intent.extra.ROOM_ID") : j);
+            }
+            com.bytedance.android.livesdk.u.b.i a5 = com.bytedance.android.livesdk.u.h.a().a(o.class);
+            if (a5 != null) {
+                o oVar = new o();
+                long[] longArray = bundle.getLongArray("live_drawer_search_room_id");
+                if (longArray != null && longArray.length > 0) {
+                    String[] stringArray = bundle.getStringArray("live_drawer_search_id");
+                    if (bundle.containsKey("live_drawer_search_id")) {
+                        bundle.remove("live_drawer_search_id");
+                    }
+                    String[] stringArray2 = bundle.getStringArray("live_drawer_search_result_id");
+                    if (bundle.containsKey("live_drawer_search_result_id")) {
+                        bundle.remove("live_drawer_search_result_id");
+                    }
+                    int i3 = 0;
+                    while (i3 < longArray.length) {
+                        String str7 = (stringArray == null || i3 >= stringArray.length) ? "" : stringArray[i3];
+                        String str8 = (stringArray2 == null || i3 >= stringArray2.length) ? "" : stringArray2[i3];
+                        oVar.c().put(Long.valueOf(longArray[i3]), str7);
+                        oVar.b().put(Long.valueOf(longArray[i3]), str8);
+                        i3++;
+                    }
+                } else {
+                    a5.a().clear();
+                }
+                a5.a(oVar);
+            }
+            com.bytedance.android.livesdk.u.b.i a6 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            if (a6 != null) {
+                a6.a("from_room_id", String.valueOf(getArguments() != null ? getArguments().getLong("live.intent.extra.ROOM_ID") : j));
+            }
+        }
+        if (getArguments() == null || !getArguments().containsKey("sort_type")) {
+            return;
+        }
+        com.bytedance.android.livesdk.u.g.a().a(getArguments().getLong("live.intent.extra.ROOM_ID"), "sort_type", getArguments().getString("sort_type"));
+        getArguments().remove("sort_type");
     }
 
     private void a(int i2, boolean z, final String str, final String str2, final long j, boolean z2, final String str3, String str4, final Bundle bundle, String str5, boolean z3, boolean z4) {
@@ -1356,29 +2020,15 @@ public /* synthetic */ void onChanged(Object obj) {
             final /* synthetic */ int f;
             final /* synthetic */ g g;
 
-            /* JADX WARN: Illegal instructions before constructor call */
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-                To view partially-correct add '--show-bad-code' argument
-            */
-            AnonymousClass8(com.bytedance.android.livesdk.chatroom.g r16, androidx.fragment.app.FragmentManager r4, com.bytedance.android.livesdkapi.feed.ILiveRoomList r5, com.bytedance.android.livesdk.widget.LiveVerticalViewPager r6, final java.lang.String r19, final android.os.Bundle r26, final java.lang.String r24, java.lang.String r27, java.lang.String r25, int r17) {
-                /*
-                    r2 = this;
-                    java.lang.Class<com.bytedance.android.livesdkapi.feed.ILiveRoomList> r0 = com.bytedance.android.livesdkapi.feed.ILiveRoomList.class
-                    java.lang.String r1 = "com.byted.broadcast.lite"
-                    java.lang.Object r5 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r5, r0, r1)
-                    com.bytedance.android.livesdkapi.feed.ILiveRoomList r5 = (com.bytedance.android.livesdkapi.feed.ILiveRoomList) r5
-                    r2.g = r3
-                    r2.a = r7
-                    r2.b = r8
-                    r2.c = r9
-                    r2.d = r10
-                    r2.e = r11
-                    r2.f = r12
-                    r2.<init>(r4, r5, r6)
-                    return
-                */
-                throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.g.AnonymousClass8.<init>(com.bytedance.android.livesdk.chatroom.g, androidx.fragment.app.FragmentManager, com.bytedance.android.livesdkapi.feed.ILiveRoomList, com.bytedance.android.livesdk.widget.LiveVerticalViewPager, java.lang.String, android.os.Bundle, java.lang.String, java.lang.String, java.lang.String, int):void");
+            {
+                ILiveRoomList iLiveRoomList = (ILiveRoomList) ZeusTransformUtils.wrapperContextForParams(r5, ILiveRoomList.class, "com.byted.broadcast.lite");
+                this.g = this;
+                this.a = str;
+                this.b = bundle;
+                this.c = str3;
+                this.d = str5;
+                this.e = str4;
+                this.f = i2;
             }
 
             @Override // com.bytedance.android.livesdk.chatroom.a.a
@@ -1413,26 +2063,10 @@ public /* synthetic */ void onChanged(Object obj) {
                 return iLiveRoomPlayFragment;
             }
 
-            /* compiled from: LiveRoomFragment.java */
-            /* renamed from: com.bytedance.android.livesdk.chatroom.g$8$1 */
-            /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-            class AnonymousClass1 implements Runnable {
-@Override // java.lang.Runnable
-                public void run() {
-                    if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
-                        return;
-                    }
-                    if (AnonymousClass8.this.g.getCurrentFragment() != null && AnonymousClass8.this.g.H != null) {
-                        AnonymousClass8.this.g.H.onPageSelected(AnonymousClass8.this.g.b.getCurrentItem());
-                    }
-                    AnonymousClass8.this.g.j();
-                }
-            }
-
             public void notifyDataSetChanged() {
                 super.notifyDataSetChanged();
                 this.g.b.post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.8.1
-@Override // java.lang.Runnable
+                    @Override // java.lang.Runnable
                     public void run() {
                         if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
                             return;
@@ -1462,27 +2096,21 @@ public /* synthetic */ void onChanged(Object obj) {
         if (z || ((iLiveRoomListProvider = this.z) != null && iLiveRoomListProvider.size() > 1)) {
             com.bytedance.android.livesdk.aa.g a2 = com.bytedance.android.livesdk.aa.f.a(this.d, this.b);
             this.I = a2;
-            View b = a2.b();
+            final View b = a2.b();
             if (this.a) {
                 UIUtils.setViewVisibility(b, 8);
             }
             com.bytedance.android.livesdk.aa.a aVar2 = this.I;
             if (aVar2 != null) {
                 aVar2.a(new com.bytedance.android.livesdk.aa.c() { // from class: com.bytedance.android.livesdk.chatroom.g.9
-                    final /* synthetic */ View a;
-
-                    AnonymousClass9(View b2) {
-                        r2 = b2;
-                    }
-
                     @Override // com.bytedance.android.livesdk.aa.c
                     public void a(com.bytedance.android.livesdk.aa.a aVar3, int i3, float f) {
-                        UIUtils.setViewVisibility(r2, 0);
+                        UIUtils.setViewVisibility(b, 0);
                     }
 
                     @Override // com.bytedance.android.livesdk.aa.c
                     public void a() {
-                        com.bytedance.android.livesdk.log.h.a().a("end", new Object[]{new s(), Room.class});
+                        com.bytedance.android.livesdk.u.h.a().a("end", new Object[]{new s(), Room.class});
                     }
                 });
                 this.I.a(true);
@@ -1503,8 +2131,9 @@ public /* synthetic */ void onChanged(Object obj) {
         B();
         this.b.setOverScrollListener(new LiveVerticalViewPager.f() { // from class: com.bytedance.android.livesdk.chatroom.g.10
             private long b = 0;
-public void a() {
-                com.bytedance.android.livesdk.log.h.a().a("top", new Object[]{new s(), Room.class});
+
+            public void a() {
+                com.bytedance.android.livesdk.u.h.a().a("top", new Object[]{new s(), Room.class});
             }
 
             public void b() {
@@ -1528,142 +2157,7 @@ public void a() {
         }
     }
 
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$8 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass8 extends com.bytedance.android.livesdk.chatroom.a.a {
-        final /* synthetic */ String a;
-        final /* synthetic */ Bundle b;
-        final /* synthetic */ String c;
-        final /* synthetic */ String d;
-        final /* synthetic */ String e;
-        final /* synthetic */ int f;
-        final /* synthetic */ g g;
-
-        AnonymousClass8(g gVar, FragmentManager fragmentManager, ILiveRoomList iLiveRoomList, LiveVerticalViewPager liveVerticalViewPager, String str, Bundle bundle, String str2, String str3, String str4, int i) {
-            /*  JADX ERROR: Method code generation error
-                java.lang.NullPointerException: Cannot invoke "jadx.core.dex.nodes.IContainer.get(jadx.api.plugins.input.data.attributes.IJadxAttrType)" because "cont" is null
-                	at jadx.core.codegen.RegionGen.declareVars(RegionGen.java:70)
-                	at jadx.core.codegen.RegionGen.makeRegion(RegionGen.java:65)
-                	at jadx.core.codegen.MethodGen.addRegionInsns(MethodGen.java:297)
-                	at jadx.core.codegen.MethodGen.addInstructions(MethodGen.java:276)
-                	at jadx.core.codegen.ClassGen.addMethodCode(ClassGen.java:406)
-                	at jadx.core.codegen.ClassGen.addMethod(ClassGen.java:335)
-                	at jadx.core.codegen.ClassGen.lambda$addInnerClsAndMethods$3(ClassGen.java:301)
-                	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
-                	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-                	at java.base/java.util.stream.SortedOps$RefSortingSink.end(SortedOps.java:395)
-                	at java.base/java.util.stream.Sink$ChainedReference.end(Sink.java:258)
-                */
-            /*
-                this = this;
-                java.lang.Class<com.bytedance.android.livesdkapi.feed.ILiveRoomList> r0 = com.bytedance.android.livesdkapi.feed.ILiveRoomList.class
-                java.lang.String r1 = "com.byted.broadcast.lite"
-                java.lang.Object r5 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r5, r0, r1)
-                com.bytedance.android.livesdkapi.feed.ILiveRoomList r5 = (com.bytedance.android.livesdkapi.feed.ILiveRoomList) r5
-                r2.g = r3
-                r2.a = r7
-                r2.b = r8
-                r2.c = r9
-                r2.d = r10
-                r2.e = r11
-                r2.f = r12
-                r2.<init>(r4, r5, r6)
-                return
-            */
-            throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.g.AnonymousClass8.<init>(com.bytedance.android.livesdk.chatroom.g, androidx.fragment.app.FragmentManager, com.bytedance.android.livesdkapi.feed.ILiveRoomList, com.bytedance.android.livesdk.widget.LiveVerticalViewPager, java.lang.String, android.os.Bundle, java.lang.String, java.lang.String, java.lang.String, int):void");
-        }
-
-        @Override // com.bytedance.android.livesdk.chatroom.a.a
-        public Object instantiateItem(ViewGroup viewGroup, int i3) {
-            long currentTimeMillis = System.currentTimeMillis();
-            ILiveRoomPlayFragment iLiveRoomPlayFragment = (ILiveRoomPlayFragment) ZeusTransformUtils.preCheckCast(super.instantiateItem(viewGroup, i3), ILiveRoomPlayFragment.class, "com.byted.broadcast.lite");
-            iLiveRoomPlayFragment.setLiveRoomListener(this.g);
-            if (iLiveRoomPlayFragment.getFragment() != null) {
-                iLiveRoomPlayFragment.getFragment().getArguments().putString("live.intent.extra.ENTER_LIVE_SOURCE", this.a);
-                iLiveRoomPlayFragment.getFragment().getArguments().putString("enter_from", this.b.getString("enter_from"));
-                iLiveRoomPlayFragment.getFragment().getArguments().putString("enter_from_merge", this.c);
-                iLiveRoomPlayFragment.getFragment().getArguments().putString("live.intent.extra.EXTRA_LIVE_FEED_URL_NEW", this.d);
-                iLiveRoomPlayFragment.getFragment().getArguments().putString("enter_method", this.e);
-                iLiveRoomPlayFragment.getFragment().getArguments().putLong("live.intent.extra.EXTRA_LIVE_PLAY_FRAGMENT_CREATE", currentTimeMillis);
-                if (this.g.J()) {
-                    iLiveRoomPlayFragment.getFragment().getArguments().putString("scene_id", "1005");
-                }
-                if (this.f == i3) {
-                    iLiveRoomPlayFragment.getFragment().getArguments().putBoolean("first_enter_room", true);
-                }
-                h.a(iLiveRoomPlayFragment.getFragment().getArguments(), this.b);
-                iLiveRoomPlayFragment.setScrollStatusObservable(this.g.T);
-                iLiveRoomPlayFragment.setRefreshStatusObservable(this.g.S);
-                int i4 = this.g.getArguments().getInt("live.intent.extra.DESIRED_TOP_SPACE_HEIGHT", -1);
-                if (i4 == -1) {
-                    aq.b = false;
-                } else {
-                    aq.b = true;
-                    iLiveRoomPlayFragment.getFragment().getArguments().putInt("live.intent.extra.DESIRED_TOP_SPACE_HEIGHT", i4);
-                }
-            }
-            return iLiveRoomPlayFragment;
-        }
-
-        /* compiled from: LiveRoomFragment.java */
-        /* renamed from: com.bytedance.android.livesdk.chatroom.g$8$1 */
-        /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-        class AnonymousClass1 implements Runnable {
-@Override // java.lang.Runnable
-            public void run() {
-                if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
-                    return;
-                }
-                if (AnonymousClass8.this.g.getCurrentFragment() != null && AnonymousClass8.this.g.H != null) {
-                    AnonymousClass8.this.g.H.onPageSelected(AnonymousClass8.this.g.b.getCurrentItem());
-                }
-                AnonymousClass8.this.g.j();
-            }
-        }
-
-        public void notifyDataSetChanged() {
-            super.notifyDataSetChanged();
-            this.g.b.post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.8.1
-@Override // java.lang.Runnable
-                public void run() {
-                    if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
-                        return;
-                    }
-                    if (AnonymousClass8.this.g.getCurrentFragment() != null && AnonymousClass8.this.g.H != null) {
-                        AnonymousClass8.this.g.H.onPageSelected(AnonymousClass8.this.g.b.getCurrentItem());
-                    }
-                    AnonymousClass8.this.g.j();
-                }
-            });
-            if (this.g.v != null) {
-                com.bytedance.android.livesdk.slideuptip.b.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), this.g.z, this.g.B, this.g.v);
-                g.a(this.g, (b.a) null);
-            }
-        }
-    }
-
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$9 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass9 implements com.bytedance.android.livesdk.aa.c {
-        final /* synthetic */ View a;
-
-        AnonymousClass9(View b2) {
-            r2 = b2;
-        }
-
-        @Override // com.bytedance.android.livesdk.aa.c
-        public void a(com.bytedance.android.livesdk.aa.a aVar3, int i3, float f) {
-            UIUtils.setViewVisibility(r2, 0);
-        }
-
-        @Override // com.bytedance.android.livesdk.aa.c
-        public void a() {
-            com.bytedance.android.livesdk.log.h.a().a("end", new Object[]{new s(), Room.class});
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(String str, Bundle bundle, String str2, String str3, long j) {
         String str4;
         String str5;
@@ -1677,7 +2171,7 @@ public void a() {
             this.E = null;
             a aVar = this.H;
             if (aVar == null) {
-                com.bytedance.android.livesdk.log.j.b().c("LiveRoomFragment", "mPageChangeListener is null !");
+                com.bytedance.android.livesdk.u.j.b().c("LiveRoomFragment", "mPageChangeListener is null !");
                 return;
             }
             a.a(aVar, currentFragment);
@@ -1741,9 +2235,9 @@ public void a() {
                 a(str3, string2, currentFragment, currentFragment.getFragment().getArguments(), 0);
                 z2 = true;
             } else {
-                com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(t.class);
+                com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.t.class);
                 if (ZeusTransformUtils.instanceOf(a3, u.class)) {
-                    ((u) ZeusTransformUtils.preCheckCast(a3, u.class, "com.byted.broadcast.lite")).a(new t(0, this.r));
+                    ((u) ZeusTransformUtils.preCheckCast(a3, u.class, "com.byted.broadcast.lite")).a(new com.bytedance.android.livesdk.u.c.t(0, this.r));
                 }
                 str4 = string2;
                 str5 = "com.byted.broadcast.lite";
@@ -1751,7 +2245,7 @@ public void a() {
                 z2 = false;
             }
             if ("live_treasure_box_task".equals(str2)) {
-                com.bytedance.android.livesdk.log.j.b().a("tqh_coin_task", "setup: needLogShow=" + z4 + "; firstEnterType=" + str4 + "; isFromBack=" + z3 + "; enterMerge=" + str2 + "; realEnterLog=" + z2 + "; enterFromLiteCoinTask=" + z);
+                com.bytedance.android.livesdk.u.j.b().a("tqh_coin_task", "setup: needLogShow=" + z4 + "; firstEnterType=" + str4 + "; isFromBack=" + z3 + "; enterMerge=" + str2 + "; realEnterLog=" + z2 + "; enterFromLiteCoinTask=" + z);
             }
             if (currentFragment.getCurState() == null || currentFragment.getCurState() == LiveRoomState.IDLE) {
                 Toast.makeText((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), str5), Context.class, str5), ZeusTransformUtils.mapRes(R.string.ttlive_live_enter_failed, "string", "ttlive_live_enter_failed"), 0).show();
@@ -1786,7 +2280,7 @@ public void a() {
                 str6 = str3;
                 bundle2 = null;
             }
-            com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(s.class);
             if (a4 != null) {
                 a4.a("action_type", str4);
             }
@@ -1799,35 +2293,15 @@ public void a() {
         j();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void J(g gVar) throws Exception {
         if (DrawerGuideUtils.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             v();
         }
     }
 
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$10 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass10 implements LiveVerticalViewPager.f {
-        private long b = 0;
-public void a() {
-            com.bytedance.android.livesdk.log.h.a().a("top", new Object[]{new s(), Room.class});
-        }
-
-        public void b() {
-            if (System.currentTimeMillis() - this.b <= 2500) {
-                return;
-            }
-            this.b = System.currentTimeMillis();
-            if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) != null) {
-                au.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), g.this.getString(ZeusTransformUtils.mapRes(R.string.ttlive_swipe_room_no_more_below_tips, "string", "ttlive_swipe_room_no_more_below_tips")));
-            }
-            g.this.i();
-        }
-    }
-
     private void a(String str, String str2, boolean z) {
-        com.bytedance.android.livesdk.log.j.b().a("LiveRoomFragment", String.format("pullToRefresh disabled. enterMerge: %s, enterMethod: %s, isDraw: %s", str, str2, String.valueOf(z)));
+        com.bytedance.android.livesdk.u.j.b().a("LiveRoomFragment", String.format("pullToRefresh disabled. enterMerge: %s, enterMethod: %s, isDraw: %s", str, str2, String.valueOf(z)));
         this.ah.setEnabled(this.ai);
     }
 
@@ -1848,40 +2322,12 @@ public void a() {
         liveSwipeRefreshLayout.setEnabled(z2);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void i() {
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_draw_load_to_bottom", new Object[]{new s(), new v(), Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_draw_load_to_bottom", new Object[]{new s(), new v(), Room.class});
     }
 
-    /* JADX INFO: Access modifiers changed from: package-private */
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$11 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass11 implements Runnable {
-@Override // java.lang.Runnable
-        public void run() {
-            ArrayList arrayList = new ArrayList(100);
-            List roomList = g.this.z != null ? g.this.z.getRoomList() : null;
-            if (roomList != null) {
-                ArrayList arrayList2 = new ArrayList(roomList);
-                if (!Lists.isEmpty(arrayList2)) {
-                    try {
-                        int currentItem = g.this.b.getCurrentItem();
-                        if (currentItem >= 0 && currentItem < arrayList2.size()) {
-                            arrayList.addAll(arrayList2.subList(Math.max(0, currentItem - 50), currentItem));
-                            arrayList.addAll(arrayList2.subList(currentItem + 1, Math.min(arrayList2.size(), currentItem + 50)));
-                        }
-                        arrayList.addAll(arrayList2);
-                    } catch (Throwable th) {
-                        com.bytedance.android.live.core.b.a.a(4, "LiveRoomFragment", th.getStackTrace());
-                    }
-                }
-            }
-            if (g.this.G != null) {
-                g.this.G.a(arrayList);
-            }
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public void j() {
         com.bytedance.android.livesdk.chatroom.a.a aVar;
         int currentItem = this.b.getCurrentItem();
@@ -1899,6 +2345,7 @@ public void a() {
         return c;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void l() {
         m();
         this.am.postDelayed(this.al, 180000L);
@@ -1921,6 +2368,7 @@ public void a() {
         });
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void S() {
         Runnable runnable = this.E;
         if (runnable == null) {
@@ -2054,6 +2502,7 @@ public void a() {
         });
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(Room room, com.bytedance.android.live.network.response.d dVar) throws Exception {
         ILiveRoomListProvider iLiveRoomListProvider = this.z;
         if (iLiveRoomListProvider != null && iLiveRoomListProvider.size() > 1) {
@@ -2062,8 +2511,9 @@ public void a() {
         au.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.string.ttlive_dislike_video_success_douyin, "string", "ttlive_dislike_video_success_douyin"));
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(Throwable th) throws Exception {
-        o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), th);
+        com.bytedance.android.live.core.utils.o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), th);
     }
 
     public void douyinDislike(Room room, boolean z) {
@@ -2120,6 +2570,7 @@ public void a() {
         return ((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.ENABLE_BACK_PRE_ROOM_INTERCEPTOR.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && (lVar = this.y) != null && lVar.a("draw");
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void p() {
         com.bytedance.ies.e.a a2 = com.bytedance.ies.e.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         if (a2.a("live.pref.PREF_SHOW_DISLIKE_TIPS", true)) {
@@ -2151,7 +2602,7 @@ public void a() {
     private void q() {
         HashMap hashMap = new HashMap();
         hashMap.put("layer_show_page", "live_detail");
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_click_trans_layer", hashMap, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_click_trans_layer", hashMap, new Object[]{s.class, Room.class});
     }
 
     private void b(Room room) {
@@ -2174,12 +2625,12 @@ public void a() {
         hashMap.put(DefaultLivePlayerActivity.LOG_PB, room.getLog_pb());
         hashMap.put("room_in_or_out", "out");
         boolean z = !(room == null || TextUtils.isEmpty(room.adRawString)) || "ad_link_goldcoin".equals(K());
-        if (!TextUtils.isEmpty(com.bytedance.android.livesdk.log.model.j.a().c())) {
+        if (!TextUtils.isEmpty(com.bytedance.android.livesdk.u.c.j.a().c())) {
             z = true;
         }
         hashMap.put("is_ad", z ? "yes_ad" : "no_ad");
         hashMap.put("to_user_id", room.getOwnerUserId());
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_dislike", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_dislike", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
     }
 
     private void c(Room room) {
@@ -2187,13 +2638,13 @@ public void a() {
         hashMap.put("request_page", "long_press");
         hashMap.put("live_type", ar.a.a(room.getStreamType()));
         hashMap.putAll(ar.a.a(room));
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
     }
 
     private void r() {
         HashMap hashMap = new HashMap();
         hashMap.put("request_page", "long_press");
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_unfollow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_unfollow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
     }
 
     private void a(final Room room, String str) {
@@ -2224,10 +2675,12 @@ public void a() {
         this.x.showAtLocation(((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getWindow().getDecorView(), 51, 0, 0);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void c(View view) {
         this.x.dismiss();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void c(Room room, View view) {
         if (NetworkUtils.isNetworkAvailable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             a(room);
@@ -2238,6 +2691,7 @@ public void a() {
         this.x.dismiss();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void b(Room room, View view) {
         if (NetworkUtils.isNetworkAvailable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             com.bytedance.android.livesdk.ak.a.a().a(new DislikeMenuEvent(0, room, ""));
@@ -2267,10 +2721,12 @@ public void a() {
         this.x.showAtLocation(((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getWindow().getDecorView(), 51, 0, 0);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void b(View view) {
         this.x.dismiss();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(Room room, View view) {
         if (NetworkUtils.isNetworkAvailable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             com.bytedance.android.livesdk.ak.a.a().a(new DislikeMenuEvent(1, room, ""));
@@ -2333,32 +2789,36 @@ public void a() {
         q();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(View view) {
         this.x.dismiss();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(boolean z, View view) {
         com.bytedance.android.livesdk.ak.a.a().a(new ToolbarClearScreenEvent(!z));
         this.x.dismiss();
         HashMap hashMap = new HashMap();
         hashMap.put("clear_type", "long_press_button");
-        com.bytedance.android.livesdk.log.h.a().a(z ? "livesdk_screen_clear_cancel" : "livesdk_screen_clear", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.u.h.a().a(z ? "livesdk_screen_clear_cancel" : "livesdk_screen_clear", hashMap, new Object[]{new s(), Room.class});
     }
 
-    /* renamed from: s */
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: s, reason: merged with bridge method [inline-methods] */
     public void Q() {
         t();
         com.bytedance.android.livesdk.slideuptip.b.i();
         DrawerGuideUtils.a.k();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void t() {
         com.bytedance.android.livesdk.chatroom.widget.l lVar = this.w;
         if (lVar != null) {
             lVar.setClickable(false);
             this.w.b();
             this.d.postDelayed(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.12
-@Override // java.lang.Runnable
+                @Override // java.lang.Runnable
                 public void run() {
                     if (!g.this.isViewValid() || g.this.w == null) {
                         return;
@@ -2371,21 +2831,6 @@ public void a() {
         }
         com.bytedance.android.livesdk.b.a().c();
         b(false);
-    }
-
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$12 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass12 implements Runnable {
-@Override // java.lang.Runnable
-        public void run() {
-            if (!g.this.isViewValid() || g.this.w == null) {
-                return;
-            }
-            g.this.d.removeView(g.this.w);
-            g.this.w.c();
-            g.this.w = null;
-        }
     }
 
     private void u() {
@@ -2413,17 +2858,19 @@ public void a() {
                 HashMap hashMap = new HashMap();
                 hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(currentRoom.getId()));
                 hashMap.put("anchor_id", currentRoom.author().getId());
-                com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
+                com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
             }
             DrawerGuideUtils.a.a(new $$Lambda$g$twsdiuTNomXxozqiiIecjutfgU(this));
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void R() {
         this.w.setClickable(false);
         Q();
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void v() {
         Room curRoom = getCurrentFragment() != null ? getCurrentFragment().getCurRoom() : null;
         if (!com.bytedance.android.livesdk.chatroom.utils.k.a(getArguments(), curRoom) || com.bytedance.android.livesdk.slideuptip.b.a() || com.bytedance.android.livesdk.b.a().d() || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getRequestedOrientation() == 0) {
@@ -2462,10 +2909,11 @@ public void a() {
             HashMap hashMap = new HashMap();
             hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(curRoom.getId()));
             hashMap.put("anchor_id", curRoom.author().getId());
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void I(g gVar) throws Exception {
         Q();
     }
@@ -2526,8 +2974,8 @@ public void a() {
                 final /* synthetic */ Runnable a;
                 final /* synthetic */ g b;
 
-                AnonymousClass2(g this, final Runnable runnable22) {
-                    Runnable runnable3 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable22, Runnable.class, "com.byted.broadcast.lite");
+                {
+                    Runnable runnable3 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable2, Runnable.class, "com.byted.broadcast.lite");
                     this.b = this;
                     this.a = runnable3;
                 }
@@ -2546,43 +2994,26 @@ public void a() {
         this.w.a();
         this.w.setClickable(true);
         com.bytedance.android.livesdk.chatroom.widget.l lVar2 = this.w;
-        runnable22.getClass();
+        runnable2.getClass();
         lVar2.setClickListener(new l.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g3ca4VEt7ETLPXe7-d-0tI7PUsY
             @Override // com.bytedance.android.livesdk.chatroom.widget.l.a
             public final void onClick() {
-                runnable22.run();
+                runnable2.run();
             }
         });
         this.d.addView(this.w);
         com.bytedance.android.livesdk.b.a().b();
-        com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b(true);
+        com.bytedance.android.livesdk.slideuptip.a.a.b(true);
         b(true);
     }
 
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$2 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass2 extends AnimatorListenerAdapter {
-        final /* synthetic */ Runnable a;
-        final /* synthetic */ g b;
-
-        AnonymousClass2(g this, final Runnable runnable22) {
-            Runnable runnable3 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable22, Runnable.class, "com.byted.broadcast.lite");
-            this.b = this;
-            this.a = runnable3;
-        }
-
-        @Override // android.animation.Animator.AnimatorListener
-        public void onAnimationEnd(Animator animator, boolean z) {
-            this.a.run();
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public void z() {
         if (TTLiveSDKContext.getHostService().b().appConfig().enableHotsoonCityLiveVideoMix() != 1 || !isViewValid()) {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void c(boolean z) {
         B();
     }
@@ -2594,6 +3025,7 @@ public void a() {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Removed duplicated region for block: B:100:0x0325  */
     /* JADX WARN: Removed duplicated region for block: B:103:0x0337  */
     /* JADX WARN: Removed duplicated region for block: B:114:0x0372  */
@@ -2615,16 +3047,299 @@ public void a() {
     /* JADX WARN: Removed duplicated region for block: B:97:0x0313  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public void a(java.lang.String r32, long r33, java.lang.String r35, android.os.Bundle r36, android.os.Bundle r37) {
-        /*
-            Method dump skipped, instructions count: 1173
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.g.a(java.lang.String, long, java.lang.String, android.os.Bundle, android.os.Bundle):void");
+    public void a(String str, long j, String str2, Bundle bundle, Bundle bundle2) {
+        String str3;
+        Bundle bundle3;
+        String str4;
+        String str5;
+        String str6;
+        String str7;
+        HashMap hashMap;
+        String str8;
+        Bundle bundle4;
+        Bundle bundle5;
+        String str9;
+        long j2;
+        boolean z;
+        long j3;
+        String string = bundle.getString("live.intent.extra.REQUEST_ID");
+        Bundle a2 = h.a(bundle);
+        if (TextUtils.isEmpty(string)) {
+            string = a2 != null ? a2.getString("request_id") : "";
+        }
+        String string2 = a2 != null ? a2.getString("request_page") : "";
+        String string3 = a2 != null ? a2.getString("anchor_type") : "";
+        String string4 = bundle.getString("live.intent.extra.LOG_PB");
+        if (TextUtils.isEmpty(string4)) {
+            string4 = bundle.getString(DefaultLivePlayerActivity.LOG_PB);
+        }
+        String string5 = bundle.getString("live.intent.extra.USER_FROM");
+        String str10 = string3;
+        long j4 = bundle.getLong("live.intent.extra.ROOM_ID", 0L);
+        bundle.getString("live.intent.extra.USER_ID", "");
+        String string6 = bundle.getString("anchor_id", "");
+        String string7 = bundle.getString("live.intent.extra.SOURCE_EXTRA");
+        String str11 = string2;
+        String string8 = bundle.getString("scene_id");
+        String C = C();
+        bundle.getString("card_id");
+        bundle.getString("card_position");
+        String string9 = bundle.getString("enter_from_merge_recommend");
+        Bundle a3 = h.a(bundle);
+        if (a3 != null) {
+            Bundle bundle6 = a3.getBundle("live.intent.extra.ENTER_LIVE_EXTRA_V1");
+            r24 = bundle6 != null ? bundle6.getString("pull_type") : null;
+            str3 = (bundle6 == null || !bundle6.containsKey("subtab")) ? str : (String) ZeusTransformUtils.preCheckCast(bundle6.get("subtab"), String.class, "com.byted.broadcast.lite");
+            if (TextUtils.isEmpty(string6)) {
+                string6 = a3.getString("anchor_id", "");
+            }
+        } else {
+            str3 = str;
+        }
+        String str12 = r24;
+        int i2 = a2 != null ? a2.getInt("live.intent.extra.ENTER_LIVE_ORDER", -1) : -1;
+        if (a2 != null) {
+            str4 = a2.getString("hotspot_title");
+            bundle3 = a2;
+        } else {
+            bundle3 = a2;
+            str4 = "";
+        }
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put("request_id", string);
+            jSONObject.put(DefaultLivePlayerActivity.LOG_PB, string4);
+            str5 = str4;
+            try {
+                jSONObject.put("source", string5);
+                str6 = str12;
+                str7 = string4;
+                try {
+                    jSONObject.put("from_room_id", j);
+                    jSONObject.put("enter_type", str2);
+                    if (!C.equals(str3)) {
+                        jSONObject.put("is_fix", str3);
+                    }
+                    if (!TextUtils.isEmpty(string7)) {
+                        jSONObject.put("moment_room_source", string7);
+                    }
+                    if (bundle2 != null) {
+                        Iterator<String> it = bundle2.keySet().iterator();
+                        while (it.hasNext()) {
+                            String str13 = (String) ZeusTransformUtils.preCheckCast(it.next(), String.class, "com.byted.broadcast.lite");
+                            jSONObject.put(str13, String.valueOf(bundle2.get(str13)));
+                        }
+                    }
+                    if (com.bytedance.android.livesdk.u.h.a().a(s.class).a().containsKey("video_id")) {
+                        jSONObject.put("video_id", com.bytedance.android.livesdk.u.h.a().a(s.class).a().get("video_id"));
+                    }
+                } catch (Exception unused) {
+                }
+            } catch (Exception unused2) {
+                str6 = str12;
+                str7 = string4;
+                hashMap = new HashMap();
+                hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j4));
+                hashMap.put("anchor_id", string6);
+                hashMap.put("room_type", "normal");
+                hashMap.put("request_id", string);
+                hashMap.put(DefaultLivePlayerActivity.LOG_PB, str7);
+                if (!TextUtils.isEmpty(string7)) {
+                }
+                Bundle arguments = getArguments();
+                String str14 = IHostAction.IBeautyValueChangeService.GENDER_MALE;
+                hashMap.put("is_preview", arguments.getString("is_preview", IHostAction.IBeautyValueChangeService.GENDER_MALE));
+                hashMap.put("is_sale", "unknown");
+                hashMap.put("orientation", String.valueOf(getArguments().getInt("orientation")));
+                if (!TextUtils.isEmpty(str6)) {
+                    hashMap.put("pull_type", str6);
+                }
+                if (bundle == null) {
+                }
+                str8 = "";
+                if (!this.ap) {
+                }
+                if (!TextUtils.isEmpty(string8)) {
+                    hashMap.put("scene_id", string8);
+                }
+                hashMap.put("growth_deepevent", String.valueOf(1));
+                hashMap.put("live_cover_mode", this.aa);
+                hashMap.put("request_page", str11);
+                hashMap.put("anchor_type", str10);
+                bundle4 = bundle.getBundle("live.intent.extra.BACK_PRE_ROOM_EXTRA");
+                if (bundle4 == null) {
+                }
+                if ("draw".equals(str2)) {
+                    hashMap.put("previous_page", this.ac);
+                }
+                if (StringUtils.equal(string9, "pop_card")) {
+                }
+                if (i2 != -1) {
+                }
+                hashMap.put("trending_topic", str5);
+                if (bundle3 == null) {
+                }
+                if (!TextUtils.isEmpty(str9)) {
+                }
+                if (bundle5 != null) {
+                    hashMap.put("is_live_record", bundle5.getString("is_live_record"));
+                }
+                if (bundle5 != null) {
+                    hashMap.put("is_watched_record", bundle5.getString("is_watched_record"));
+                }
+                if (!TextUtils.isEmpty(bundle.getString("is_live_recall"))) {
+                }
+                if (bundle == null) {
+                }
+                if (bundle != null) {
+                    hashMap.put("xg_uid", String.valueOf(bundle.getLong("xg_uid")));
+                }
+                if (bundle != null) {
+                    hashMap.put("is_media", !bundle.getBoolean("is_media", false) ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
+                }
+                if (bundle5 == null && bundle5.getBoolean("live.intent.extra.IS_BACK_PRE_ROOM_NOW", false)) {
+                }
+                hashMap.put("is_return", str14);
+                if (bundle5 != null) {
+                    hashMap.put("cover_type", bundle5.getString("cover_type", str8));
+                }
+                boolean z2 = bundle.getBoolean("live.intent.extra.EXTRA_LIVE_IS_AUTO_ENTER_ROOM", false);
+                bundle.remove("live.intent.extra.EXTRA_LIVE_IS_AUTO_ENTER_ROOM");
+                hashMap.put("is_auto", !z2 ? "10" : "-1");
+                z = bundle.getBoolean("is_mic_room_refresh", false);
+                if (z) {
+                }
+                if ("live_treasure_box_task".equals(bundle.getString("enter_from_merge", str8))) {
+                }
+                com.bytedance.android.livesdk.u.c.a(bundle, "live_play", string6, String.valueOf(j3));
+            }
+        } catch (Exception unused3) {
+            str5 = str4;
+        }
+        hashMap = new HashMap();
+        hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j4));
+        hashMap.put("anchor_id", string6);
+        hashMap.put("room_type", "normal");
+        hashMap.put("request_id", string);
+        hashMap.put(DefaultLivePlayerActivity.LOG_PB, str7);
+        if (!TextUtils.isEmpty(string7)) {
+            hashMap.put("moment_room_source", string7);
+        }
+        Bundle arguments2 = getArguments();
+        String str142 = IHostAction.IBeautyValueChangeService.GENDER_MALE;
+        hashMap.put("is_preview", arguments2.getString("is_preview", IHostAction.IBeautyValueChangeService.GENDER_MALE));
+        hashMap.put("is_sale", "unknown");
+        hashMap.put("orientation", String.valueOf(getArguments().getInt("orientation")));
+        if (!TextUtils.isEmpty(str6) && TextUtils.equals("click", str2)) {
+            hashMap.put("pull_type", str6);
+        }
+        if (bundle == null && bundle.containsKey("live.intent.extra.WINDOW_MODE")) {
+            str8 = "";
+            hashMap.put("live_window_mode", bundle.getString("live.intent.extra.WINDOW_MODE", str8));
+        } else {
+            str8 = "";
+        }
+        if (!this.ap) {
+            if (a3 != null) {
+                if (!TextUtils.isEmpty(a3.getString("request_id"))) {
+                    hashMap.put("request_id", a3.getString("request_id"));
+                }
+                if (!TextUtils.isEmpty(a3.getString(DefaultLivePlayerActivity.LOG_PB))) {
+                    hashMap.put(DefaultLivePlayerActivity.LOG_PB, a3.getString(DefaultLivePlayerActivity.LOG_PB));
+                }
+            }
+            r.a(this.ap, bundle);
+            this.ap = false;
+        } else {
+            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+            if (ZeusTransformUtils.instanceOf(a4, com.bytedance.android.livesdk.u.b.y.class)) {
+                ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).b(String.valueOf(j4));
+                ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).c(TTLiveSDKContext.getHostService().g().b());
+            }
+            r.a(this.ap, bundle);
+        }
+        if (!TextUtils.isEmpty(string8) && "draw".equals(str2)) {
+            hashMap.put("scene_id", string8);
+        }
+        hashMap.put("growth_deepevent", String.valueOf(1));
+        hashMap.put("live_cover_mode", this.aa);
+        hashMap.put("request_page", str11);
+        hashMap.put("anchor_type", str10);
+        bundle4 = bundle.getBundle("live.intent.extra.BACK_PRE_ROOM_EXTRA");
+        if (bundle4 == null && bundle4.getBundle("log_extra") != null) {
+            String string10 = bundle4.getBundle("log_extra").getString("enter_from_merge", str8);
+            if (!TextUtils.isEmpty(string10)) {
+                hashMap.put("previous_page", string10);
+                this.ac = string10;
+            }
+        } else if ("draw".equals(str2) && !StringUtils.isEmpty(this.ac)) {
+            hashMap.put("previous_page", this.ac);
+        }
+        if (StringUtils.equal(string9, "pop_card")) {
+            hashMap.put("is_popcard", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
+        }
+        if (i2 != -1) {
+            hashMap.put("order", String.valueOf(i2));
+        }
+        hashMap.put("trending_topic", str5);
+        if (bundle3 == null) {
+            bundle5 = bundle3;
+            str9 = bundle5.getString("room_level", str8);
+        } else {
+            bundle5 = bundle3;
+            str9 = str8;
+        }
+        if (!TextUtils.isEmpty(str9)) {
+            hashMap.put("room_level", str9);
+        }
+        if (bundle5 != null && !TextUtils.isEmpty(bundle5.getString("is_live_record"))) {
+            hashMap.put("is_live_record", bundle5.getString("is_live_record"));
+        }
+        if (bundle5 != null && !TextUtils.isEmpty(bundle5.getString("is_watched_record"))) {
+            hashMap.put("is_watched_record", bundle5.getString("is_watched_record"));
+        }
+        if (!TextUtils.isEmpty(bundle.getString("is_live_recall"))) {
+            hashMap.put("is_live_recall", bundle.getString("is_live_recall"));
+        }
+        if (bundle == null) {
+            j2 = 0;
+            if (bundle.getLong("anchor_aid") != 0) {
+                hashMap.put("anchor_aid", String.valueOf(bundle.getLong("anchor_aid")));
+            }
+        } else {
+            j2 = 0;
+        }
+        if (bundle != null && bundle.getLong("xg_uid") != j2) {
+            hashMap.put("xg_uid", String.valueOf(bundle.getLong("xg_uid")));
+        }
+        if (bundle != null && bundle.containsKey("is_media")) {
+            hashMap.put("is_media", !bundle.getBoolean("is_media", false) ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
+        }
+        if (bundle5 == null && bundle5.getBoolean("live.intent.extra.IS_BACK_PRE_ROOM_NOW", false)) {
+            str142 = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;
+        }
+        hashMap.put("is_return", str142);
+        if (bundle5 != null && !StringUtils.isEmpty(bundle5.getString("cover_type", str8))) {
+            hashMap.put("cover_type", bundle5.getString("cover_type", str8));
+        }
+        boolean z22 = bundle.getBoolean("live.intent.extra.EXTRA_LIVE_IS_AUTO_ENTER_ROOM", false);
+        bundle.remove("live.intent.extra.EXTRA_LIVE_IS_AUTO_ENTER_ROOM");
+        hashMap.put("is_auto", !z22 ? "10" : "-1");
+        z = bundle.getBoolean("is_mic_room_refresh", false);
+        if (z) {
+            j3 = j4;
+            com.bytedance.android.livesdk.u.h.a().a("rec_live_play", hashMap, new Object[]{p.class, com.bytedance.android.livesdk.u.c.m.class, com.bytedance.android.livesdk.u.c.t.class, new o().a(j3), new com.bytedance.android.livesdk.u.c.k().a(j3), new s().b("live_view").g(str2), com.bytedance.android.livesdk.u.c.j.a()});
+        } else {
+            j3 = j4;
+        }
+        if ("live_treasure_box_task".equals(bundle.getString("enter_from_merge", str8))) {
+            com.bytedance.android.livesdk.u.j.b().a("tqh_coin_task", "logAudienceEnter: enterType=" + str2 + "; fromMicRoomRefresh=" + z);
+        }
+        com.bytedance.android.livesdk.u.c.a(bundle, "live_play", string6, String.valueOf(j3));
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void g(Bundle bundle) {
         if (bundle == null) {
             return;
@@ -2633,18 +3348,18 @@ public void a() {
         Serializable serializable = bundle.getSerializable("live_effect_ad_log_extra_map");
         if (ZeusTransformUtils.instanceOf(serializable, HashMap.class)) {
             HashMap hashMap = (HashMap) ZeusTransformUtils.preCheckCast(serializable, HashMap.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.log.model.j.a().a(LiveAdUtils.a((String) ZeusTransformUtils.preCheckCast(hashMap.get("log_extra"), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(hashMap.get("value"), String.class, "com.byted.broadcast.lite")));
-            com.bytedance.android.livesdk.log.model.j.a().b((String) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), String.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.u.c.j.a().a(LiveAdUtils.a((String) ZeusTransformUtils.preCheckCast(hashMap.get("log_extra"), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(hashMap.get("value"), String.class, "com.byted.broadcast.lite")));
+            com.bytedance.android.livesdk.u.c.j.a().b((String) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), String.class, "com.byted.broadcast.lite"));
         }
         String string = bundle.getString("IESLiveEffectAdTrackExtraServiceKey");
         if (!TextUtils.isEmpty(string)) {
-            com.bytedance.android.livesdk.log.model.j.a().a(string);
+            com.bytedance.android.livesdk.u.c.j.a().a(string);
         }
         String string2 = bundle.getString("is_other_channel");
         if (TextUtils.isEmpty(string2)) {
             return;
         }
-        com.bytedance.android.livesdk.log.model.j.a().b(string2);
+        com.bytedance.android.livesdk.u.c.j.a().b(string2);
     }
 
     private void a(String str, String str2, ILiveRoomPlayFragment iLiveRoomPlayFragment, Bundle bundle, int i2) {
@@ -2652,7 +3367,7 @@ public void a() {
         int i3;
         ILiveRoomListProvider iLiveRoomListProvider;
         int i4;
-        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
         String string = bundle.getString("live.intent.extra.REQUEST_ID");
         Bundle a3 = h.a(bundle);
         if (TextUtils.isEmpty(string)) {
@@ -2669,10 +3384,10 @@ public void a() {
         HashMap hashMap = new HashMap();
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j2));
         hashMap.put("anchor_id", string3);
-        com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
-        if (ZeusTransformUtils.instanceOf(a4, com.bytedance.android.livesdk.log.filter.y.class)) {
-            ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).b(String.valueOf(j2));
-            ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).c(TTLiveSDKContext.getHostService().g().b());
+        com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        if (ZeusTransformUtils.instanceOf(a4, com.bytedance.android.livesdk.u.b.y.class)) {
+            ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).b(String.valueOf(j2));
+            ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).c(TTLiveSDKContext.getHostService().g().b());
         }
         String string6 = bundle.getString("enter_from_merge", "");
         String string7 = bundle.getString("enter_method", "");
@@ -2688,8 +3403,8 @@ public void a() {
         if (!TextUtils.isEmpty(string4)) {
             hashMap.put("moment_room_source", string4);
         }
-        if (TextUtils.isEmpty(string2) && ZeusTransformUtils.instanceOf(com.bytedance.android.livesdk.log.h.a().a(Room.class), com.bytedance.android.livesdk.log.filter.y.class)) {
-            hashMap.put(DefaultLivePlayerActivity.LOG_PB, ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(Room.class), com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).d(String.valueOf(j2)));
+        if (TextUtils.isEmpty(string2) && ZeusTransformUtils.instanceOf(com.bytedance.android.livesdk.u.h.a().a(Room.class), com.bytedance.android.livesdk.u.b.y.class)) {
+            hashMap.put(DefaultLivePlayerActivity.LOG_PB, ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(Room.class), com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).d(String.valueOf(j2)));
         }
         if (!TextUtils.isEmpty(string5) && "draw".equals(str2)) {
             hashMap.put("scene_id", string5);
@@ -2728,8 +3443,8 @@ public void a() {
         hashMap.put("is_auto_pass", String.valueOf(i5));
         hashMap.put("trending_topic", string9);
         Room room = null;
-        if (com.bytedance.android.livesdk.log.h.a().a(Room.class) != null) {
-            room = ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(Room.class), com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).a(j2);
+        if (com.bytedance.android.livesdk.u.h.a().a(Room.class) != null) {
+            room = ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(Room.class), com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).a(j2);
             if (room != null || (iLiveRoomListProvider = this.z) == null || iLiveRoomListProvider.getRoomList() == null) {
                 i3 = i2;
             } else {
@@ -2754,19 +3469,19 @@ public void a() {
         if (i3 > this.r) {
             this.r = i3;
         }
-        com.bytedance.android.livesdk.log.filter.i a6 = com.bytedance.android.livesdk.log.h.a().a(t.class);
+        com.bytedance.android.livesdk.u.b.i a6 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.t.class);
         if (ZeusTransformUtils.instanceOf(a6, u.class)) {
-            ((u) ZeusTransformUtils.preCheckCast(a6, u.class, "com.byted.broadcast.lite")).a(new t(i3, this.r));
+            ((u) ZeusTransformUtils.preCheckCast(a6, u.class, "com.byted.broadcast.lite")).a(new com.bytedance.android.livesdk.u.c.t(i3, this.r));
         }
         if (!z2) {
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", hashMap, new Object[]{p.class, t.class, new s().a(str3).b("live_view").f("core").c(str4), com.bytedance.android.livesdk.log.model.j.a()});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", hashMap, new Object[]{p.class, com.bytedance.android.livesdk.u.c.t.class, new s().a(str3).b("live_view").f("core").c(str4), com.bytedance.android.livesdk.u.c.j.a()});
             if (room != null && PangleAdLogger.a.a().a(room.getId())) {
                 PangleAdLogger.a.a().a(room, "draw_ad", Integer.valueOf(i2));
                 PangleAdLogger.a.a().b(room, "draw_ad", Integer.valueOf(i2));
             }
         }
         if ("live_treasure_box_task".equals(string6)) {
-            com.bytedance.android.livesdk.log.j.b().a("tqh_coin_task", "logShow: micRoomRefresh=" + z2 + "; enterType=" + str2);
+            com.bytedance.android.livesdk.u.j.b().a("tqh_coin_task", "logShow: micRoomRefresh=" + z2 + "; enterType=" + str2);
         }
     }
 
@@ -2784,6 +3499,7 @@ public void a() {
         iLiveRoomPlayFragment2.getFragment().getArguments().putString("live.intent.extra.EXTRA_USER_ACTION_ENTER_ROOM_TYPE", "type_slide");
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: LiveRoomFragment.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class a implements ViewPager.OnPageChangeListener {
@@ -2832,7 +3548,7 @@ public void a() {
                 hashMap.put("enter_from_merge", g.this.K());
                 hashMap.put("enter_method", g.this.L());
             }
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_draw_room_bottom", hashMap, new Object[]{new com.bytedance.android.livesdk.log.filter.t()});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_draw_room_bottom", hashMap, new Object[]{new t()});
             this.n = true;
         }
 
@@ -2955,7 +3671,7 @@ public void a() {
                 return;
             }
             if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) == null) {
-                com.bytedance.android.livesdk.log.j.b().c("LiveRoomFragment", "onPageSelected getContext==null");
+                com.bytedance.android.livesdk.u.j.b().c("LiveRoomFragment", "onPageSelected getContext==null");
                 return;
             }
             if (b.getFragment().getArguments() != null) {
@@ -2967,12 +3683,12 @@ public void a() {
                 g.this.J.a(this.j);
             }
             if (this.j) {
-                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.e();
+                com.bytedance.android.livesdk.slideuptip.a.a.e();
             }
             if (this.j && i == 1) {
-                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.c(true);
+                com.bytedance.android.livesdk.slideuptip.a.a.c(true);
             } else {
-                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.c(false);
+                com.bytedance.android.livesdk.slideuptip.a.a.c(false);
             }
             this.h = i;
             this.b = i;
@@ -3058,7 +3774,7 @@ public void a() {
             }
             Bundle arguments = fragment.getArguments();
             if (arguments == null || !arguments.getBoolean("live.intent.extra.EXTRA_PENETRATE_PARAMS_EFFECT_DRAW", false)) {
-                com.bytedance.android.livesdk.log.h.a().b();
+                com.bytedance.android.livesdk.u.h.a().b();
             }
         }
 
@@ -3081,7 +3797,7 @@ public void a() {
                 if (iLiveRoomPlayFragment3.getFragment() != null) {
                     this.c.getFragment().getArguments().putString("live.intent.extra.EXTRA_ENTER_ROOM_STOP_KEY_TYPE", com.bytedance.android.livesdk.chatroom.helper.c.a(iLiveRoomPlayFragment2));
                 }
-                com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "change page cause to hide interaction");
+                com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "change page cause to hide interaction");
                 this.c.stopRoomWithoutReleasePlayer();
                 if (this.c.getFragment() != null) {
                     this.c.getFragment().getArguments().remove("live.intent.extra.ENTER_TYPE");
@@ -3107,11 +3823,11 @@ public void a() {
                     }
                 }
                 if (g.this.ae && this.j) {
-                    com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.a("tobsdk_livesdk_slide_task_guide_use");
+                    com.bytedance.android.livesdk.slideuptip.a.a.a("tobsdk_livesdk_slide_task_guide_use");
                     g.this.ae = false;
                 }
                 if (g.this.af && this.j) {
-                    com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b("tobsdk_livesdk_minus_time_guide_use");
+                    com.bytedance.android.livesdk.slideuptip.a.a.b("tobsdk_livesdk_minus_time_guide_use");
                     g.this.af = false;
                 }
             }
@@ -3155,7 +3871,7 @@ public void a() {
                 iLiveRoomPlayFragment2.updateCurrentController();
                 iLiveRoomPlayFragment2.startRoom();
                 if (this.c != null) {
-                    com.bytedance.android.livesdk.log.filter.i a5 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+                    com.bytedance.android.livesdk.u.b.i a5 = com.bytedance.android.livesdk.u.h.a().a(s.class);
                     if (a5 != null) {
                         a5.a("action_type", "draw");
                         Bundle arguments = iLiveRoomPlayFragment2.getFragment().getArguments();
@@ -3206,6 +3922,7 @@ public void a() {
             g.this.l();
         }
 
+        /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void a(a aVar) throws Exception {
             if (DrawerGuideUtils.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
                 g.this.v();
@@ -3213,6 +3930,7 @@ public void a() {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void h(Bundle bundle) {
         IAppLog appLog = BDLiveSdk.appLog();
         if (appLog == null || !appLog.isTob()) {
@@ -3224,7 +3942,7 @@ public void a() {
         if (enterConfigManager != null && enterConfigManager.a() != null) {
             i2 = enterConfigManager.a().getI();
         }
-        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(aa.class);
+        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(aa.class);
         if (ZeusTransformUtils.instanceOf(a2, ac.class)) {
             aa aaVar = new aa(string);
             aaVar.a(i2);
@@ -3245,13 +3963,19 @@ public void a() {
         ((IHostContext) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostContext.class), IHostContext.class, "com.byted.broadcast.lite")).getXTTicket(new AnonymousClass3());
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$3 */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.g$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass3 implements TicketCallback {
+        /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ void a(Throwable th) throws Exception {
         }
-@Override // com.bytedance.android.livehostapi.foundation.callback.TicketCallback
+
+        AnonymousClass3() {
+        }
+
+        @Override // com.bytedance.android.livehostapi.foundation.callback.TicketCallback
         public void onGetValidTicketInfo(String str, boolean z) {
             if (TextUtils.isEmpty(str)) {
                 return;
@@ -3267,6 +3991,7 @@ public void a() {
             });
         }
 
+        /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void a(com.bytedance.android.live.network.response.d dVar) throws Exception {
             if (dVar.data != 0) {
                 g.this.q = ((PreConditionResponse) ZeusTransformUtils.preCheckCast(dVar.data, PreConditionResponse.class, "com.byted.broadcast.lite")).getA();
@@ -3284,6 +4009,7 @@ public void a() {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void b(int i2) {
         if (this.m || this.n != i2 + 1 || TextUtils.isEmpty(this.q)) {
             return;
@@ -3296,6 +4022,7 @@ public void a() {
         });
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(Long l) throws Exception {
         F();
     }
@@ -3323,6 +4050,7 @@ public void a() {
         });
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(SubscriberJsEvent subscriberJsEvent) throws Exception {
         if (subscriberJsEvent != null) {
             this.q = null;
@@ -3331,8 +4059,9 @@ public void a() {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void H() {
-        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
         if (a2 != null) {
             a2.a("is_other_channel");
         }
@@ -3343,16 +4072,16 @@ public void a() {
     }
 
     private void I() {
-        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
         if (a2 != null) {
             a2.a("is_other_channel");
         }
-        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.j.class);
+        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.j.class);
         if (a3 != null) {
             a3.a("is_other_channel");
             a3.a("IESLiveEffectAdTrackExtraServiceKey");
         }
-        com.bytedance.android.livesdk.log.model.j.a().e();
+        com.bytedance.android.livesdk.u.c.j.a().e();
     }
 
     public void onConfigurationChanged(Configuration configuration) {
@@ -3369,6 +4098,7 @@ public void a() {
         b(this.C);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void c(int i2) {
         int size;
         long j;
@@ -3395,16 +4125,19 @@ public void a() {
         this.ar = z;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public boolean J() {
         return ZeusTransformUtils.instanceOf(this.z, DrawRoomListProvider.class);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public String K() {
         Bundle a2;
         Bundle arguments = getArguments();
         return (arguments == null || (a2 = h.a(arguments)) == null) ? "" : a2.getString("enter_from_merge", "");
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public String L() {
         Bundle a2;
         Bundle arguments = getArguments();
@@ -3435,31 +4168,10 @@ public void a() {
         }
     }
 
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$4 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass4 implements IRoomAction {
-public void exitRoom() {
-            FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
-            if (fragmentActivity != null) {
-                CrossRoomCountdownProvider.a.a().a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
-                IHostCommerceServiceLive i = TTLiveSDKContext.getHostService().i();
-                if (i != null) {
-                    try {
-                        i.sendMessage(new JSONObject().put("onExitRoom", true), (Function1) null);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
-                    }
-                }
-                fragmentActivity.finish();
-            }
-        }
-    }
-
     private void N() {
         if (this.f == null) {
             this.f = new IRoomAction() { // from class: com.bytedance.android.livesdk.chatroom.g.4
-public void exitRoom() {
+                public void exitRoom() {
                     FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
                     if (fragmentActivity != null) {
                         CrossRoomCountdownProvider.a.a().a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
@@ -3483,7 +4195,8 @@ public void exitRoom() {
 
                 public void onEnterRoom() {
                 }
-public void onFirsFrame() {
+
+                public void onFirsFrame() {
                     g.this.O();
                 }
 
@@ -3510,40 +4223,7 @@ public void onFirsFrame() {
         }
     }
 
-    /* compiled from: LiveRoomFragment.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g$5 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public class AnonymousClass5 implements IRoomEventListener {
-        public void onDislikeItem(long j) {
-        }
-
-        public void onEnterRoom() {
-        }
-public void onFirsFrame() {
-            g.this.O();
-        }
-
-        public void onLiveEnd(View view, View view2) {
-            aq.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
-        }
-
-        public void onInteractionViewsAdapt(boolean z, View view, View view2, View view3, View view4) {
-            Window window;
-            FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
-            if (fragmentActivity == null || (window = ZeusTransformUtils.getWindow(fragmentActivity, "com.byted.broadcast.lite")) == null) {
-                return;
-            }
-            if (z) {
-                if (n.a(fragmentActivity)) {
-                    window.clearFlags(1024);
-                    return;
-                }
-                return;
-            }
-            ZeusTransformUtils.getWindow(fragmentActivity, "com.byted.broadcast.lite").setFlags(1024, 1024);
-        }
-    }
-
+    /* JADX INFO: Access modifiers changed from: private */
     public void O() {
         if (!NetworkUtils.isMobile((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) || this.Q) {
             return;
@@ -3554,12 +4234,13 @@ public void onFirsFrame() {
         com.bytedance.android.livesdk.config.u.a = true;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void P() {
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_no_wifi_toast", new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_no_wifi_toast", new Object[]{new s(), Room.class});
     }
 
     private void a(String str, long j, String str2) {
-        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
         if (a2 == null || a2.a() == null || a2.a().get("enter_method") == null || getArguments() == null) {
             return;
         }
@@ -3574,7 +4255,7 @@ public void onFirsFrame() {
         if (a2.a().get("enter_method") == null || !TextUtils.equals(a2.a().get("enter_method").toString(), "push")) {
             return;
         }
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_push_error", l.a.a().a("anchor_id", str).a("anchor_status", str2).a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j)).a("push_lookup_status", string).b(), new Object[0]);
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_push_error", l.a.a().a("anchor_id", str).a("anchor_status", str2).a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j)).a("push_lookup_status", string).b(), new Object[0]);
     }
 
     private void a(long j) {

@@ -43,8 +43,8 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bj;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.utils.MessageTextUtils;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.utils.bc;
 import com.bytedance.android.livesdk.widget.GestureDetectLayout;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.live.MvpListInfo;
@@ -612,7 +612,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(User user, SpannableStringBuilder spannableStringBuilder) throws Exception {
         int b2 = an.b();
-        com.bytedance.android.livesdk.chatroom.utils.l.a(this.g, user.getAvatarThumb());
+        com.bytedance.android.livesdk.chatroom.n.l.a(this.g, user.getAvatarThumb());
         this.h.setText(spannableStringBuilder);
         if (this.q == null || this.r == null) {
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.f, "translationX", b2, 0.0f);
@@ -636,7 +636,10 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkPKMvpWidget$4, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class AnonymousClass4 extends AnimatorListenerAdapter {
-@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        AnonymousClass4() {
+        }
+
+        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationStart(Animator animator) {
             LinkPKMvpWidget.this.f.setVisibility(0);
             ((ac) ZeusTransformUtils.preCheckCast(Single.timer(10L, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).as(LinkPKMvpWidget.this.autoDispose()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$4$xKkSC7hWKAg-KtSA72rhv449n2I
@@ -660,7 +663,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             hashMap.put("click_identity", this.f4485c ? "anchor" : "audience");
             hashMap.put("click_from", "seat");
             hashMap.put("show_object", this.f4485c ? "anchor" : "audience");
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_mvpseats_click", hashMap, new Object[]{com.bytedance.android.live.linkpk.c.h().l(), Room.class, s.class});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_mvpseats_click", hashMap, new Object[]{com.bytedance.android.live.linkpk.c.h().l(), Room.class, s.class});
             String m = m();
             if (TextUtils.isEmpty(m)) {
                 return;
@@ -687,7 +690,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             if (!z) {
                 str = this.f4484b.getOwner().getSecUid();
             }
-            Uri.Builder appendQueryParameter = Uri.parse(m).buildUpon().appendQueryParameter("channel_id", String.valueOf(this.f4483a.f4368c)).appendQueryParameter("anchor_id", String.valueOf(id)).appendQueryParameter("sec_anchor_id", secUid).appendQueryParameter("opposite_anchor_id", String.valueOf(str3)).appendQueryParameter("opposite_sec_anchor_id", str).appendQueryParameter("enable_show_contribute_list_optimize", "0").appendQueryParameter("is_admin", l() ? "1" : "0").appendQueryParameter("room_id", String.valueOf(this.f4484b.getId())).appendQueryParameter("user_id", String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()));
+            Uri.Builder appendQueryParameter = Uri.parse(m).buildUpon().appendQueryParameter("channel_id", String.valueOf(this.f4483a.f4368c)).appendQueryParameter("anchor_id", String.valueOf(id)).appendQueryParameter("sec_anchor_id", secUid).appendQueryParameter("opposite_anchor_id", String.valueOf(str3)).appendQueryParameter("opposite_sec_anchor_id", str).appendQueryParameter("enable_show_contribute_list_optimize", "0").appendQueryParameter("is_admin", l() ? "1" : "0").appendQueryParameter("room_id", String.valueOf(this.f4484b.getId())).appendQueryParameter("user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
             if (!TextUtils.isEmpty(str2)) {
                 appendQueryParameter.appendQueryParameter("mvp_id", String.valueOf(str2));
             }
@@ -700,7 +703,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
 
     private void k() {
         String str;
-        com.bytedance.android.livesdk.chatroom.RoomContext a2 = com.bytedance.android.livesdk.chatroom.RoomContext.b.a(this.dataCenter, 0L);
+        com.bytedance.android.livesdk.chatroom.i a2 = com.bytedance.android.livesdk.chatroom.i.b.a(this.dataCenter, 0L);
         if (a2 == null || a2.a() == null || a2.a().a() == null) {
             return;
         }
@@ -710,7 +713,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
         hashMap.put("room_id", String.valueOf(room.getId()));
         hashMap.put("channel_id", String.valueOf(this.f4483a.f4368c));
         hashMap.put("is_anchor", this.f4485c ? "1" : "0");
-        hashMap.put("click_user_id", String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()));
+        hashMap.put("click_user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
         com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
         if (s != null) {
             String str2 = null;
@@ -729,11 +732,11 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
                 hashMap.put("connection_type", str2);
             }
         }
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_list_click", hashMap, new Object[]{room});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_list_click", hashMap, new Object[]{room});
     }
 
     private boolean l() {
-        k userAttr = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a().getUserAttr();
+        k userAttr = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a().getUserAttr();
         if (userAttr == null) {
             return false;
         }
@@ -741,7 +744,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             return true;
         }
         User user = (User) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_user_in_room", (Object) null), User.class, "com.byted.broadcast.lite");
-        return !(user == null || user.getUserAttr() == null || !user.getUserAttr().b()) || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b() == this.f4484b.getOwner().getId();
+        return !(user == null || user.getUserAttr() == null || !user.getUserAttr().b()) || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b() == this.f4484b.getOwner().getId();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -773,7 +776,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            com.bytedance.android.livesdk.chatroom.utils.l.b(this.f4508c, mvpExtra.avatar);
+            com.bytedance.android.livesdk.chatroom.n.l.b(this.f4508c, mvpExtra.avatar);
             if (i == 0) {
                 this.f4507b.setBackgroundResource(ZeusTransformUtils.mapRes(R.drawable.ttlive_bg_mvp_ring1, "drawable", "ttlive_bg_mvp_ring1"));
                 this.d.setTextColor(Color.parseColor("#FFF1B1"));

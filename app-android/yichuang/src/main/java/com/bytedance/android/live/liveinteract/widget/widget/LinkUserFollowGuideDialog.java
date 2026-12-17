@@ -17,8 +17,8 @@ import com.bytedance.android.live.liveinteract.plantform.model.UserType;
 import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.log.l;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.l;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
@@ -38,21 +38,21 @@ import java.util.concurrent.TimeUnit;
 import kotlin.Metadata;
 
 /* compiled from: LinkUserFollowGuideDialog.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\u001eB-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\b\u0010\u0013\u001a\u00020\u0014H\u0002J\b\u0010\u0015\u001a\u00020\u0014H\u0002J\b\u0010\u0016\u001a\u00020\u0014H\u0016J\b\u0010\u0017\u001a\u00020\u0012H\u0016J\b\u0010\u0018\u001a\u00020\u0014H\u0002J\b\u0010\u0019\u001a\u00020\u0014H\u0002J\u0012\u0010\u001a\u001a\u00020\u00142\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cH\u0014J\b\u0010\u001d\u001a\u00020\u0014H\u0016R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082D¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog;", "Lcom/bytedance/android/livesdk/widget/CommonBottomDialog;", "context", "Landroid/content/Context;", "lifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "linkerFollowStringGuideContent", "Lcom/bytedance/android/livesdkapi/depend/model/live/linker/LinkerFollowStrongGuideContent;", "linkUserFollowGuideCallback", "Lcom/bytedance/android/live/liveinteract/api/LinkUserFollowGuideCallback;", "dismissCallback", "Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog$DismissCallback;", "(Landroid/content/Context;Landroid/arch/lifecycle/LifecycleOwner;Lcom/bytedance/android/livesdkapi/depend/model/live/linker/LinkerFollowStrongGuideContent;Lcom/bytedance/android/live/liveinteract/api/LinkUserFollowGuideCallback;Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog$DismissCallback;)V", "identityText", "", "mCompositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "mTimeDown", "", "autoDismiss", "", "bind", "dismiss", "getLayoutId", "logFollow", "onClickFollow", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onDetachedFromWindow", "DismissCallback", "liveinteract-impl_release"}, LinkUserFollowGuideDialog = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog, reason: from Kotlin metadata */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000L\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001:\u0001\u001eB-\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\b\u0010\u0013\u001a\u00020\u0014H\u0002J\b\u0010\u0015\u001a\u00020\u0014H\u0002J\b\u0010\u0016\u001a\u00020\u0014H\u0016J\b\u0010\u0017\u001a\u00020\u0012H\u0016J\b\u0010\u0018\u001a\u00020\u0014H\u0002J\b\u0010\u0019\u001a\u00020\u0014H\u0002J\u0012\u0010\u001a\u001a\u00020\u00142\b\u0010\u001b\u001a\u0004\u0018\u00010\u001cH\u0014J\b\u0010\u001d\u001a\u00020\u0014H\u0016R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082D¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog;", "Lcom/bytedance/android/livesdk/widget/CommonBottomDialog;", "context", "Landroid/content/Context;", "lifecycleOwner", "Landroidx/lifecycle/LifecycleOwner;", "linkerFollowStringGuideContent", "Lcom/bytedance/android/livesdkapi/depend/model/live/linker/LinkerFollowStrongGuideContent;", "linkUserFollowGuideCallback", "Lcom/bytedance/android/live/liveinteract/api/LinkUserFollowGuideCallback;", "dismissCallback", "Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog$DismissCallback;", "(Landroid/content/Context;Landroid/arch/lifecycle/LifecycleOwner;Lcom/bytedance/android/livesdkapi/depend/model/live/linker/LinkerFollowStrongGuideContent;Lcom/bytedance/android/live/liveinteract/api/LinkUserFollowGuideCallback;Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog$DismissCallback;)V", "identityText", "", "mCompositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "mTimeDown", "", "autoDismiss", "", "bind", "dismiss", "getLayoutId", "logFollow", "onClickFollow", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onDetachedFromWindow", "DismissCallback", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+/* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class LinkUserFollowGuideDialog extends com.bytedance.android.livesdk.widget.CommonBottomDialog {
+public final class LinkUserFollowGuideDialog extends com.bytedance.android.livesdk.widget.c {
     private String a;
     private final int b;
     private CompositeDisposable c;
     private final LifecycleOwner d;
     private final LinkerFollowStrongGuideContent e;
-    private final com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog f;
+    private final com.bytedance.android.live.liveinteract.api.k f;
     private final a g;
 
     /* compiled from: LinkUserFollowGuideDialog.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&¨\u0006\u0004"}, d2 = {"Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog$DismissCallback;", "", "dismiss", "", "liveinteract-impl_release"}, LinkUserFollowGuideDialog = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$a */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H&¨\u0006\u0004"}, d2 = {"Lcom/bytedance/android/live/liveinteract/widget/widget/LinkUserFollowGuideDialog$DismissCallback;", "", "dismiss", "", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public interface a {
         void d();
@@ -60,8 +60,8 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkUserFollowGuideDialog.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n¢\u0006\u0004\b\u0003\u0010\u0004"}, d2 = {"<anonymous>", "", "sec", "apply", "(Ljava/lang/Long;)J"}, LinkUserFollowGuideDialog = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$b */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n¢\u0006\u0004\b\u0003\u0010\u0004"}, d2 = {"<anonymous>", "", "sec", "apply", "(Ljava/lang/Long;)J"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class b<T, R> implements Function<T, R> {
         b() {
@@ -79,8 +79,8 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkUserFollowGuideDialog.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, LinkUserFollowGuideDialog = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$c */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class c<T> implements Consumer<Long> {
         c() {
@@ -99,8 +99,8 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkUserFollowGuideDialog.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/android/livesdkapi/depend/model/follow/FollowPair;", "kotlin.jvm.PlatformType", "accept"}, LinkUserFollowGuideDialog = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$d */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/android/livesdkapi/depend/model/follow/FollowPair;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class d<T> implements Consumer<FollowPair> {
         d() {
@@ -111,7 +111,7 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
         }
 
         public final void a(FollowPair followPair) {
-            com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog kVar = LinkUserFollowGuideDialog.this.f;
+            com.bytedance.android.live.liveinteract.api.k kVar = LinkUserFollowGuideDialog.this.f;
             String a = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_follow_back_to_user, "string", "ttlive_interact_follow_back_to_user"), new Object[]{LinkUserFollowGuideDialog.c(LinkUserFollowGuideDialog.this)});
             kotlin.jvm.internal.l.b(a, "ResUtil.getString(R.stri…ck_to_user, identityText)");
             kVar.a(a);
@@ -120,8 +120,8 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkUserFollowGuideDialog.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, LinkUserFollowGuideDialog = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$e */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class e<T> implements Consumer<Throwable> {
         e() {
@@ -133,13 +133,13 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
 
         public final void a(Throwable th) {
             if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog kVar = LinkUserFollowGuideDialog.this.f;
+                com.bytedance.android.live.liveinteract.api.k kVar = LinkUserFollowGuideDialog.this.f;
                 String c = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
                 kotlin.jvm.internal.l.b(c, "it.prompt");
                 kVar.a(c);
                 return;
             }
-            com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog kVar2 = LinkUserFollowGuideDialog.this.f;
+            com.bytedance.android.live.liveinteract.api.k kVar2 = LinkUserFollowGuideDialog.this.f;
             String string = ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LinkUserFollowGuideDialog.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getString(ZeusTransformUtils.mapRes(R.string.ttlive_interact_follow_failed, "string", "ttlive_interact_follow_failed"));
             kotlin.jvm.internal.l.b(string, "context.getString(R.stri…e_interact_follow_failed)");
             kVar2.a(string);
@@ -157,47 +157,24 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public LinkUserFollowGuideDialog(android.content.Context r3, androidx.lifecycle.LifecycleOwner r4, com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerFollowStrongGuideContent r5, com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog r6, com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog.a r7) {
-        /*
-            r2 = this;
-            java.lang.Class<android.content.Context> r0 = android.content.Context.class
-            java.lang.String r1 = "com.byted.broadcast.lite"
-            java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            android.content.Context r3 = (android.content.Context) r3
-            java.lang.Class<androidx.lifecycle.LifecycleOwner> r0 = androidx.lifecycle.LifecycleOwner.class
-            java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
-            androidx.lifecycle.LifecycleOwner r4 = (androidx.lifecycle.LifecycleOwner) r4
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog> r0 = com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog.class
-            java.lang.Object r6 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r6, r0, r1)
-            com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog r6 = (com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog) r6
-            java.lang.Class<com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$a> r0 = com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog.a.class
-            java.lang.Object r7 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r7, r0, r1)
-            com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$a r7 = (com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog.a) r7
-            java.lang.String r0 = "context"
-            kotlin.jvm.internal.l.d(r3, r0)
-            java.lang.String r0 = "lifecycleOwner"
-            kotlin.jvm.internal.l.d(r4, r0)
-            java.lang.String r0 = "linkerFollowStringGuideContent"
-            kotlin.jvm.internal.l.d(r5, r0)
-            java.lang.String r0 = "linkUserFollowGuideCallback"
-            kotlin.jvm.internal.l.d(r6, r0)
-            java.lang.String r0 = "dismissCallback"
-            kotlin.jvm.internal.l.d(r7, r0)
-            r2.<init>(r3)
-            r2.d = r4
-            r2.e = r5
-            r2.f = r6
-            r2.g = r7
-            r3 = 10
-            r2.b = r3
-            io.reactivex.disposables.CompositeDisposable r3 = new io.reactivex.disposables.CompositeDisposable
-            r3.<init>()
-            r2.c = r3
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog.<init>(android.content.Context, androidx.lifecycle.LifecycleOwner, com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerFollowStrongGuideContent, com.bytedance.android.live.liveinteract.api.LinkUserFollowGuideDialog, com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$a):void");
+    public LinkUserFollowGuideDialog(Context context, LifecycleOwner lifecycleOwner, LinkerFollowStrongGuideContent linkerFollowStrongGuideContent, com.bytedance.android.live.liveinteract.api.k kVar, a aVar) {
+        super(r3);
+        Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
+        LifecycleOwner lifecycleOwner2 = (LifecycleOwner) ZeusTransformUtils.wrapperContextForParams(lifecycleOwner, LifecycleOwner.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.liveinteract.api.k kVar2 = (com.bytedance.android.live.liveinteract.api.k) ZeusTransformUtils.wrapperContextForParams(kVar, com.bytedance.android.live.liveinteract.api.k.class, "com.byted.broadcast.lite");
+        a aVar2 = (a) ZeusTransformUtils.wrapperContextForParams(aVar, a.class, "com.byted.broadcast.lite");
+        kotlin.jvm.internal.l.d(context2, "context");
+        kotlin.jvm.internal.l.d(lifecycleOwner2, "lifecycleOwner");
+        kotlin.jvm.internal.l.d(linkerFollowStrongGuideContent, "linkerFollowStringGuideContent");
+        kotlin.jvm.internal.l.d(kVar2, "linkUserFollowGuideCallback");
+        kotlin.jvm.internal.l.d(aVar2, "dismissCallback");
+        this.d = lifecycleOwner2;
+        this.e = linkerFollowStrongGuideContent;
+        this.f = kVar2;
+        this.g = aVar2;
+        this.b = 10;
+        this.c = new CompositeDisposable();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -210,8 +187,8 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
     }
 
     /* compiled from: LinkUserFollowGuideDialog.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, LinkUserFollowGuideDialog = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog$f */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.k$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class f implements View.OnClickListener {
         f() {
@@ -298,10 +275,10 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
         TalkRoomLogUtils.b((Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), this.e.fromUserType);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "link_user_popup");
         Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-        String a3 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(s.class));
+        String a3 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class));
         kotlin.jvm.internal.l.b(a3, "Mob.getValue(Mob.KEY.INN…geSourceLog::class.java))");
         map.put("from_room_id", a3);
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
     }
 
     private final void d() {
