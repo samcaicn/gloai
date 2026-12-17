@@ -293,7 +293,7 @@ public class a extends h implements m.b {
                 }
             });
             this.f = autoRTLImageView;
-            com.bytedance.android.livesdk.f.a(autoRTLImageView, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_label_back, "string", "ttlive_label_back")), true);
+            com.bytedance.android.livesdk.LiveAccessibilityHelper.a(autoRTLImageView, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_label_back, "string", "ttlive_label_back")), true);
         }
         return this.f;
     }

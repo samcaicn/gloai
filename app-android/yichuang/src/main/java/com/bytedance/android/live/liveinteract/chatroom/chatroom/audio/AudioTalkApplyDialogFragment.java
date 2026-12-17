@@ -15,7 +15,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkAp
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListFragment;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.ListCallback;
 import com.bytedance.android.live.liveinteract.plantform.g.j;
-import com.bytedance.android.live.liveinteract.plantform.g.k;
+import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomOperate;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.List;

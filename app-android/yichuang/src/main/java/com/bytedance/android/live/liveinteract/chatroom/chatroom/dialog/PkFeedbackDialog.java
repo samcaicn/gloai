@@ -118,7 +118,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006¨\u0006\u0007"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/livesdk/rank/model/PkFeedbackIssues;", "kotlin.jvm.PlatformType", "accept", "com/bytedance/android/live/liveinteract/chatroom/chatroom/dialog/PkFeedbackDialog$onViewCreated$5$1"}, k = 3, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.c.d$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    static final class c<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.f>> {
+    static final class c<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.PkFeedbackIssues>> {
 
         /* renamed from: b, reason: collision with root package name */
         final /* synthetic */ View f4621b;
@@ -131,9 +131,9 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
             a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.f> dVar) {
-            com.bytedance.android.livesdk.rank.model.f fVar;
-            if (dVar == null || (fVar = (com.bytedance.android.livesdk.rank.model.f) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.rank.model.f.class, "com.byted.broadcast.lite")) == null) {
+        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.PkFeedbackIssues> dVar) {
+            com.bytedance.android.livesdk.rank.model.PkFeedbackIssues fVar;
+            if (dVar == null || (fVar = (com.bytedance.android.livesdk.rank.model.PkFeedbackIssues) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.rank.model.PkFeedbackIssues.class, "com.byted.broadcast.lite")) == null) {
                 return;
             }
             View view = this.f4621b;

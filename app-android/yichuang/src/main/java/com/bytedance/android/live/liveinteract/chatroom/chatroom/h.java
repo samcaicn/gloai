@@ -37,7 +37,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.config.ap;
-import com.bytedance.android.livesdk.config.ax;
+import com.bytedance.android.livesdk.config.MultiAnchorAssetConfig;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bt;
 import com.bytedance.android.livesdk.message.model.cc;

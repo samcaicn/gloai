@@ -47,7 +47,7 @@ public interface g {
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public final /* synthetic */ class CC {
         public static g s() {
-            com.bytedance.c.a.g a = j.a("ILinkInternalService");
+            com.bytedance.live.datacontext.DataContext a = j.a("ILinkInternalService");
             if (ZeusTransformUtils.instanceOf(a, LinkInternalServiceContext.class)) {
                 return (g) ZeusTransformUtils.preCheckCast(((LinkInternalServiceContext) ZeusTransformUtils.preCheckCast(a, LinkInternalServiceContext.class, "com.byted.broadcast.lite")).a().c(), g.class, "com.byted.broadcast.lite");
             }

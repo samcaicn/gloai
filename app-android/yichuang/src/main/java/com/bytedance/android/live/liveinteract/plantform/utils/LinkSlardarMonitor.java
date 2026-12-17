@@ -617,7 +617,7 @@ public final class LinkSlardarMonitor {
         HashMap hashMap = new HashMap();
         if (ZeusTransformUtils.instanceOf(aVar2, d.class)) {
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
             map.put("link_mode", Integer.valueOf(a2 != null ? a2.g : 0));
         }
         a("rtc_turn_on", (Map<String, Object>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), aVar2);

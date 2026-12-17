@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.chatroom.chatroom.api;
 
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.rank.model.f;
+import com.bytedance.android.livesdk.rank.model.PkFeedbackIssues;
 import com.bytedance.retrofit2.http.GET;
 import com.bytedance.retrofit2.http.Query;
 import com.bytedance.retrofit2.http.QueryMap;

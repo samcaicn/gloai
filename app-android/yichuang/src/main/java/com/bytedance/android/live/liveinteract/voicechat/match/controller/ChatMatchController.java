@@ -50,14 +50,14 @@ public final class ChatMatchController {
     }
 
     public final void a() {
-        com.bytedance.android.live.liveinteract.voicechat.match.b.a aVar = (com.bytedance.android.live.liveinteract.voicechat.match.b.a) ZeusTransformUtils.preCheckCast(this.d.a().getValue(), com.bytedance.android.live.liveinteract.voicechat.match.b.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a aVar = (com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a) ZeusTransformUtils.preCheckCast(this.d.a().getValue(), com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a.class, "com.byted.broadcast.lite");
         if (aVar != null) {
             l.b(aVar, "it");
             a(aVar);
         }
     }
 
-    private final void a(com.bytedance.android.live.liveinteract.voicechat.match.b.a aVar) {
+    private final void a(com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a aVar) {
         String str;
         Map a2;
         Boolean bool;

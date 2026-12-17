@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.broadcast.a.a.b;
 import com.bytedance.android.live.core.utils.au;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveCoreSDKData;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

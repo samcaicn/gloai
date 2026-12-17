@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.voicechat.match.b;
+package com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger;
 
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.liveinteract.multianchor.g.e;

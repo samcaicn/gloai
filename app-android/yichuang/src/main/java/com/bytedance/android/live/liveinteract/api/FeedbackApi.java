@@ -19,5 +19,5 @@ public interface FeedbackApi {
     Observable<com.bytedance.android.live.network.response.d<ab>> feedback(@FieldMap Map<String, Object> map);
 
     @GET("/webcast/openapi/linkmic_audience/get_feedback_type/")
-    Observable<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.l>> getFeedbackType(@Query("room_id") long roomId, @Query("channel_id") long channelId, @Query("scene") int scene, @Query("third_party_scene") String thirdPartyScene);
+    Observable<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.TalkRoomFeedbackIssues>> getFeedbackType(@Query("room_id") long roomId, @Query("channel_id") long channelId, @Query("scene") int scene, @Query("third_party_scene") String thirdPartyScene);
 }

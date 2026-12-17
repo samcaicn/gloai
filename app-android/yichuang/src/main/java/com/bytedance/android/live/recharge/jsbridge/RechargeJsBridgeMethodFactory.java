@@ -1,6 +1,6 @@
 package com.bytedance.android.live.recharge.jsbridge;
 
-import com.bytedance.android.live.browser.jsbridge.c;
+import com.bytedance.android.live.browser.jsbridge.BaseJsBridgeMethodFactory;
 import com.bytedance.android.live.browser.jsbridge.d;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.ies.web.jsbridge2.e;

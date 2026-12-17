@@ -31,7 +31,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ak;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.al;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.config.bm;
+import com.bytedance.android.livesdk.config.WebpOptimizeConfig;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -226,7 +226,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
     }
 
     public final void b() {
-        com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a2, "LinkPlayerState.inst()");
         if (a2.d()) {
             SettingKey settingKey = LiveSettingKeys.LIVE_ROOM_CALL_LINK_GUIDE_URL;
@@ -313,7 +313,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
                 }
             }
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.v);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.v);
         w.d dVar = new w.d();
         dVar.a = (LiveMode) ZeusTransformUtils.preCheckCast(aVar.e("data_live_mode"), LiveMode.class, "com.byted.broadcast.lite");
         if (this.e && (((LiveMode) ZeusTransformUtils.preCheckCast(dVar.a, LiveMode.class, "com.byted.broadcast.lite")) == LiveMode.VIDEO || ((LiveMode) ZeusTransformUtils.preCheckCast(dVar.a, LiveMode.class, "com.byted.broadcast.lite")) == LiveMode.AUDIO)) {
@@ -414,7 +414,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
         if (aVar2 != null) {
             aVar2.a((Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.v);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.v);
     }
 
     public void onClick(View v) {
@@ -603,7 +603,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
         }
         SettingKey settingKey3 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
         l.b(settingKey3, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
-        com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).b, this.l, this.A);
+        com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).b, this.l, this.A);
         LottieAnimationView lottieAnimationView3 = this.l;
         if (lottieAnimationView3 != null) {
             lottieAnimationView3.setBackgroundResource(ZeusTransformUtils.mapRes(R.drawable.ttlive_bg_toolbar_audience_interact, "drawable", "ttlive_bg_toolbar_audience_interact"));
@@ -648,7 +648,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
         }
         SettingKey settingKey3 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
         l.b(settingKey3, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
-        com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).e, this.l, this.A);
+        com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).e, this.l, this.A);
         LottieAnimationView lottieAnimationView3 = this.l;
         if (lottieAnimationView3 != null) {
             lottieAnimationView3.setBackgroundResource(ZeusTransformUtils.mapRes(R.drawable.ttlive_bg_toolbar_audience_interact, "drawable", "ttlive_bg_toolbar_audience_interact"));

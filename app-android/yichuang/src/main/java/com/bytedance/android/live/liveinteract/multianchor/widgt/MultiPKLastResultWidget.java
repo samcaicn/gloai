@@ -11,7 +11,7 @@ import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.widget.RoomWidget;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleSetting;
-import com.bytedance.c.a.q;
+import com.bytedance.live.datacontext.IConstantNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Collection;

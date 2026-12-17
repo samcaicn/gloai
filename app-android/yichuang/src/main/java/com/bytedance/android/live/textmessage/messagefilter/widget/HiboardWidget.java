@@ -9,7 +9,7 @@ import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.broadcast.api.IBroadcastService;
 import com.bytedance.android.live.core.utils.ay;
-import com.bytedance.android.live.core.widget.f;
+import com.bytedance.android.live.core.widget.IWidgetShowCallback;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.textmessage.api.IMessageFilterView;
 import com.bytedance.android.live.textmessage.api.SlideGuideCallback;

@@ -31,7 +31,7 @@ import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.live.liveinteract.plantform.ui.LinkNoScrollViewPager;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.f;
+import com.bytedance.android.livesdk.LiveAccessibilityHelper;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.br;

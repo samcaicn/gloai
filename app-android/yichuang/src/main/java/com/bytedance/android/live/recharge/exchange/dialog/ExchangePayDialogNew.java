@@ -147,7 +147,7 @@ public final class ExchangePayDialogNew extends AppCompatDialog {
         l.d(onClickListener6, "notRemindListener");
         TextView textView = this.d;
         if (textView != null) {
-            textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(r.a((String) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.d.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_PAY_DIALOG_TITLE, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_pay_dialog_title_new, "string", "ttlive_cash_exchange_pay_dialog_title_new"))), String.class, "com.byted.broadcast.lite"), new Object[]{String.valueOf(i)}), CharSequence.class, "com.byted.broadcast.lite"));
+            textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(r.a((String) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.setting.HostSettingCache.a(HostSettingKey.LIVE_SAAS_CASH_EXCHANGE_PAY_DIALOG_TITLE, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_pay_dialog_title_new, "string", "ttlive_cash_exchange_pay_dialog_title_new"))), String.class, "com.byted.broadcast.lite"), new Object[]{String.valueOf(i)}), CharSequence.class, "com.byted.broadcast.lite"));
         }
         TextView textView2 = this.e;
         if (textView2 != null) {

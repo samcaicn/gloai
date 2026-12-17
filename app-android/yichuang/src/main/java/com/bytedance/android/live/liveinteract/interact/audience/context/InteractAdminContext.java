@@ -2,10 +2,10 @@ package com.bytedance.android.live.liveinteract.interact.audience.context;
 
 import androidx.core.app.NotificationCompat;
 import com.bytedance.android.live.liveinteract.plantform.a.c;
-import com.bytedance.c.a.g;
-import com.bytedance.c.a.p;
-import com.bytedance.c.a.r;
-import com.bytedance.c.a.z;
+import com.bytedance.live.datacontext.DataContext;
+import com.bytedance.live.datacontext.IConstantMember;
+import com.bytedance.live.datacontext.IConstantNullable;
+import com.bytedance.live.datacontext.MemberDelegate;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.ab;
@@ -36,7 +36,7 @@ public final class InteractAdminContext extends g {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001*\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0002H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "Lcom/bytedance/live/datacontext/ConstantMemberConfig;", "Lcom/bytedance/android/live/liveinteract/plantform/base/IInteractAdminService;", "invoke"}, k = 3, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.a.a$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    static final class a extends m implements Function1<com.bytedance.c.a.c<c>, ab> {
+    static final class a extends m implements Function1<com.bytedance.live.datacontext.ConstantMemberConfig<c>, ab> {
 
         /* renamed from: a, reason: collision with root package name */
         public static final a f5382a = new a();
@@ -70,11 +70,11 @@ public final class InteractAdminContext extends g {
         }
 
         public /* synthetic */ Object invoke(Object obj) {
-            a((com.bytedance.c.a.c) ZeusTransformUtils.preCheckCast(obj, com.bytedance.c.a.c.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.live.datacontext.ConstantMemberConfig) ZeusTransformUtils.preCheckCast(obj, com.bytedance.live.datacontext.ConstantMemberConfig.class, "com.byted.broadcast.lite"));
             return ab.a;
         }
 
-        public final void a(com.bytedance.c.a.c<c> cVar) {
+        public final void a(com.bytedance.live.datacontext.ConstantMemberConfig<c> cVar) {
             l.d(cVar, "$receiver");
             cVar.a((Function1) ZeusTransformUtils.preCheckCast(AnonymousClass1.f5383a, Function1.class, "com.byted.broadcast.lite"));
         }

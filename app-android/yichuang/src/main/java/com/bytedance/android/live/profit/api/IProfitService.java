@@ -3,7 +3,7 @@ package com.bytedance.android.live.profit.api;
 import android.content.Context;
 import com.bytedance.android.live.base.IService;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import kotlin.Metadata;
 
 /* compiled from: IProfitService.kt */

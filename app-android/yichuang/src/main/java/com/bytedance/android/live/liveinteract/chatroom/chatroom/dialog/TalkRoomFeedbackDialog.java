@@ -27,7 +27,7 @@ import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.b.b.a.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.widget.TalkRoomFeedbackView;
 import com.bytedance.android.live.room.m;
-import com.bytedance.android.livesdk.rank.model.l;
+import com.bytedance.android.livesdk.rank.model.TalkRoomFeedbackIssues;
 import com.bytedance.android.livesdk.u.c.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.ss.avframework.livestreamv2.c.b.e.a;

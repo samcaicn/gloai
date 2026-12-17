@@ -6,7 +6,7 @@ import com.bytedance.android.annie.service.AnnieServiceCenter;
 import com.bytedance.android.annie.service.network.IAnnieNetworkService;
 import com.bytedance.android.annie.service.protobuf.IExternalProtobufDecoder;
 import com.bytedance.android.annie.service.protobuf.IExternalProtobufService;
-import com.bytedance.ies.c.a.h;
+import com.bytedance.ies.tools.prefetch.INetworkExecutor;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -316,7 +316,7 @@ public final class PrefetchNetworkExecutorImpl implements h {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private final com.bytedance.ies.c.a.h.b a(com.bytedance.android.annie.service.network.f r11, java.lang.String r12, java.util.Map<java.lang.String, java.lang.String> r13, com.bytedance.android.annie.service.protobuf.IExternalProtobufDecoder r14) {
+    private final com.bytedance.ies.tools.prefetch.INetworkExecutor.b a(com.bytedance.android.annie.service.network.f r11, java.lang.String r12, java.util.Map<java.lang.String, java.lang.String> r13, com.bytedance.android.annie.service.protobuf.IExternalProtobufDecoder r14) {
         /*
             Method dump skipped, instructions count: 440
             To view this dump add '--comments-level debug' option

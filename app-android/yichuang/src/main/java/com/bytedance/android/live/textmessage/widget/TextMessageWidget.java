@@ -21,7 +21,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.core.widget.f;
+import com.bytedance.android.live.core.widget.IWidgetShowCallback;
 import com.bytedance.android.live.textmessage.a.b;
 import com.bytedance.android.live.textmessage.api.ITextMessageView;
 import com.bytedance.android.live.textmessage.foldstrategy.a.a;

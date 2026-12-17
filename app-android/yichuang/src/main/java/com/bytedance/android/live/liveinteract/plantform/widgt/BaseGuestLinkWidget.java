@@ -240,7 +240,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
             l.c("room");
         }
         this.rtcManager = new RtcManager(room, getDataHolder(), (IRtcInvocation) ZeusTransformUtils.preCheckCast(this, IRtcInvocation.class, "com.byted.broadcast.lite"), false);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         getLinkUserCenter().a();
         GuestLinkManager guestLinkManager = this.linkManager;
         if (guestLinkManager != null) {
@@ -321,7 +321,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
         final /* synthetic */ int b;
         final /* synthetic */ int c;
         final /* synthetic */ int d;
-        final /* synthetic */ com.bytedance.android.live.liveinteract.api.b.c.b e;
+        final /* synthetic */ com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType e;
         final /* synthetic */ String f;
 
         @Override // com.bytedance.android.live.liveinteract.plantform.permission.Consumer
@@ -329,7 +329,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
             l.d(baseCheckException, "exception");
         }
 
-        a(int i, int i2, int i3, com.bytedance.android.live.liveinteract.api.b.c.b bVar, String str) {
+        a(int i, int i2, int i3, com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar, String str) {
             this.b = i;
             this.c = i2;
             this.d = i3;
@@ -351,17 +351,17 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
         }
     }
 
-    public static /* synthetic */ void checkAndApply$default(BaseGuestLinkWidget baseGuestLinkWidget, int i, int i2, int i3, com.bytedance.android.live.liveinteract.api.b.c.b bVar, String str, int i4, Object obj) {
+    public static /* synthetic */ void checkAndApply$default(BaseGuestLinkWidget baseGuestLinkWidget, int i, int i2, int i3, com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar, String str, int i4, Object obj) {
         if (obj != null) {
             throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: checkAndApply");
         }
         if ((i4 & 8) != 0) {
-            bVar = com.bytedance.android.live.liveinteract.api.b.c.b.a;
+            bVar = com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType.a;
         }
         baseGuestLinkWidget.checkAndApply(i, i2, i3, bVar, str);
     }
 
-    public void checkAndApply(int i, int i2, int i3, com.bytedance.android.live.liveinteract.api.b.c.b bVar, String str) {
+    public void checkAndApply(int i, int i2, int i3, com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType bVar, String str) {
         l.d(bVar, "applyType");
         l.d(str, "fromSource");
         checkLinkPermission(OperateType.APPLY, i, (Consumer) ZeusTransformUtils.preCheckCast(new a(i, i2, i3, bVar, str), Consumer.class, "com.byted.broadcast.lite"));
@@ -543,7 +543,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
         if (this.dataCenter != null) {
             this.dataCenter.a("cmd_interact_state_change", new v(4));
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
@@ -554,7 +554,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
         if (aVar != null) {
             aVar.a("cmd_interact_state_change", new v(3));
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(2);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(2);
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
@@ -573,20 +573,20 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onFirstRemoteVideoFrame(String linkId, SurfaceView surfaceView, int width, int height) {
-        long j = com.bytedance.android.live.liveinteract.api.a.a.a.a().a;
+        long j = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a;
         if (!TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(linkId, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(getDataHolder().a(), CharSequence.class, "com.byted.broadcast.lite")) || j <= 0) {
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a = 0L;
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a = 0L;
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onFirstRemoteVideoFrame(String linkId, TextureView textureView, int width, int height) {
-        long j = com.bytedance.android.live.liveinteract.api.a.a.a.a().a;
+        long j = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a;
         if (!TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(linkId, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(getDataHolder().a(), CharSequence.class, "com.byted.broadcast.lite")) || j <= 0) {
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a = 0L;
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a = 0L;
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener

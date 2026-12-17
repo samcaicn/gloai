@@ -42,7 +42,7 @@ import com.bytedance.android.live.liveinteract.plantform.api.LinkAnchorApi;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.core.r;
 import com.bytedance.android.live.liveinteract.plantform.core.u;
-import com.bytedance.android.live.liveinteract.plantform.g.k;
+import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomOperate;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog;
 import com.bytedance.android.live.room.ILiveSDKService;
 import com.bytedance.android.live.room.e;
@@ -302,7 +302,7 @@ public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long 
         aVar.a();
         this.e.a((p.a) this);
         if (!this.o) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         } else {
             this.l = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createLinkInRoomView(this.k, this.context, 0);
         }
@@ -403,7 +403,7 @@ public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long 
             this.I.dispose();
         }
         this.E = null;
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         w();
         super.onDestroy();
     }
@@ -519,7 +519,7 @@ public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long 
 
     public boolean a(Runnable runnable, boolean z) {
         final Runnable runnable2 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite");
-        if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 0 || 2 != ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue()) {
+        if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 0 || 2 != ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue()) {
             return false;
         }
         new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).c(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_player_exit_room_confirm, "string", "ttlive_live_interact_player_exit_room_confirm")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_ok, "string", "ttlive_ok"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$d179kmaLOjBzyEQx1u5y4ScHwIc
@@ -633,7 +633,7 @@ public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long 
             return;
         }
         u uVar = this.g;
-        if (uVar != null && uVar.d() <= 0 && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 0) {
+        if (uVar != null && uVar.d() <= 0 && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 0) {
             this.e.k();
         } else {
             a(false, "bottom");
@@ -910,7 +910,7 @@ public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.a
     public void h() {
         if (isViewValid()) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().f4411a = SystemClock.currentThreadTimeMillis();
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().f4411a = SystemClock.currentThreadTimeMillis();
             if (this.s.getStreamUrl().getExtra() != null) {
                 this.s.getStreamUrl().getExtra().isEnableH265();
             }

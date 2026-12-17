@@ -6,7 +6,7 @@ import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.broadcast.api.IBroadcastService;
 import com.bytedance.android.live.core.gift.IGiftCoreService;
 import com.bytedance.android.live.core.setting.SettingKey;
-import com.bytedance.android.live.core.utils.k;
+import com.bytedance.android.live.core.utils.DataCenterCommonFields;
 import com.bytedance.android.live.gift.IGiftService;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.textmessage.intercept.BaseMessageShowInterceptor;

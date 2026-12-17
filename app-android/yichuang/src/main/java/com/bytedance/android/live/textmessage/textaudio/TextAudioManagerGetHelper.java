@@ -3,7 +3,7 @@ package com.bytedance.android.live.textmessage.textaudio;
 import androidx.lifecycle.ViewModel;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.r;
+import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.jvm.JvmStatic;

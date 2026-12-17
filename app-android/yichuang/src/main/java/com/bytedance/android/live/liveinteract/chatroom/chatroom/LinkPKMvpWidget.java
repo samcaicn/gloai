@@ -44,7 +44,7 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bj;
 import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.utils.bc;
+import com.bytedance.android.livesdk.utils.MessageTextUtils;
 import com.bytedance.android.livesdk.widget.GestureDetectLayout;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.live.MvpListInfo;

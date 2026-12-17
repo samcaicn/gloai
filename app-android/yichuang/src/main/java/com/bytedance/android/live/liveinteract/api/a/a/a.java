@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.api.a.a;
+package com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a;
 
 import android.os.Looper;
 import androidx.lifecycle.MutableLiveData;

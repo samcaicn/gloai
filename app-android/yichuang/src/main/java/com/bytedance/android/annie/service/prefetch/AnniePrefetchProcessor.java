@@ -277,7 +277,7 @@ public final class AnniePrefetchProcessor {
                 public List<String> a() {
                     return this.f1764a;
                 }
-            }, com.bytedance.ies.c.a.e.class, "com.byted.broadcast.lite")).a((com.bytedance.ies.c.a.h) ZeusTransformUtils.preCheckCast(new PrefetchNetworkExecutorImpl(), com.bytedance.ies.c.a.h.class, "com.byted.broadcast.lite")).a(), com.bytedance.ies.c.a.a.a.class, "com.byted.broadcast.lite");
+            }, com.bytedance.ies.c.a.e.class, "com.byted.broadcast.lite")).a((com.bytedance.ies.tools.prefetch.INetworkExecutor) ZeusTransformUtils.preCheckCast(new PrefetchNetworkExecutorImpl(), com.bytedance.ies.tools.prefetch.INetworkExecutor.class, "com.byted.broadcast.lite")).a(), com.bytedance.ies.c.a.a.a.class, "com.byted.broadcast.lite");
         }
     }
 

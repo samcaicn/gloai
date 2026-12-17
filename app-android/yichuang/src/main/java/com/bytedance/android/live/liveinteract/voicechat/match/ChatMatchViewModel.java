@@ -30,12 +30,12 @@ import kotlin.jvm.internal.w;
 import org.json.JSONArray;
 
 /* compiled from: ChatMatchViewModel.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\t\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0002\n\u0002\b\u0011\u0018\u0000 H2\u00020\u0001:\u0001HB\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J*\u00107\u001a\u0002082\u0006\u0010+\u001a\u00020\u000b2\b\b\u0002\u0010&\u001a\u00020'2\b\b\u0002\u00109\u001a\u00020'2\u0006\u0010:\u001a\u00020'J\u0006\u0010;\u001a\u000208J \u0010<\u001a\u0002082\u0006\u0010-\u001a\u00020.2\u0006\u0010+\u001a\u00020\u000b2\u0006\u0010&\u001a\u00020'H\u0002J\b\u0010=\u001a\u00020\u000bH\u0002J\u0006\u0010>\u001a\u000208J\u0006\u0010?\u001a\u000208J\u001a\u0010+\u001a\u0002082\b\u0010-\u001a\u0004\u0018\u00010.2\b\b\u0002\u0010&\u001a\u00020'J\u0006\u0010@\u001a\u000208J\u0010\u0010A\u001a\u0002082\b\b\u0002\u0010\n\u001a\u00020\u000bJ\u0006\u0010B\u001a\u000208J&\u0010C\u001a\u0002082\b\u0010-\u001a\u0004\u0018\u00010.2\b\b\u0002\u0010+\u001a\u00020\u000b2\b\b\u0002\u0010&\u001a\u00020'H\u0007J\u0010\u0010D\u001a\u0002082\u0006\u0010E\u001a\u00020\u001cH\u0002J\u0006\u0010F\u001a\u000208J\u0006\u0010G\u001a\u000208R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0010\u0010\t\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR\u001a\u0010\u0010\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0011\u0010\r\"\u0004\b\u0012\u0010\u000fR\u000e\u0010\u0013\u001a\u00020\u0014X\u0082D¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0016\u0010\r\"\u0004\b\u0017\u0010\u000fR\u000e\u0010\u0018\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0017\u0010\u001a\u001a\b\u0012\u0004\u0012\u00020\u001c0\u001b¢\u0006\b\n\u0000\u001a\u0004\b\u001d\u0010\u001eR \u0010\u001f\u001a\b\u0012\u0004\u0012\u00020\u000b0\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010\u001e\"\u0004\b!\u0010\"R \u0010#\u001a\b\u0012\u0004\u0012\u00020\u000b0\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010\u001e\"\u0004\b%\u0010\"R\u0017\u0010&\u001a\b\u0012\u0004\u0012\u00020'0\u001b¢\u0006\b\n\u0000\u001a\u0004\b(\u0010\u001eR\u0017\u0010)\u001a\b\u0012\u0004\u0012\u00020\u000b0\u001b¢\u0006\b\n\u0000\u001a\u0004\b*\u0010\u001eR\u0017\u0010+\u001a\b\u0012\u0004\u0012\u00020\u000b0\u001b¢\u0006\b\n\u0000\u001a\u0004\b,\u0010\u001eR\u0010\u0010-\u001a\u0004\u0018\u00010.X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\u00020\u0014X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b1\u00102R \u00103\u001a\b\u0012\u0004\u0012\u00020'0\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u0010\u001e\"\u0004\b5\u0010\"R\u0010\u00106\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006I"}, d2 = {"Lcom/bytedance/android/live/liveinteract/voicechat/match/ChatMatchViewModel;", "Lcom/bytedance/live/datacontext/DataContext;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "(Lcom/bytedance/ies/sdk/widgets/DataCenter;)V", "autoDismissDisposable", "Lio/reactivex/disposables/Disposable;", "getDataCenter", "()Lcom/bytedance/ies/sdk/widgets/DataCenter;", "fastMatchDisposable", "fromApplyReason", "", "getFromApplyReason", "()Z", "setFromApplyReason", "(Z)V", "hasAutoApply", "getHasAutoApply", "setHasAutoApply", "interval", "", "intervalDisposable", "isAnchor", "setAnchor", "isFirst", "loadShakeSettingDisposable", "matchData", "Landroidx/lifecycle/MutableLiveData;", "Lcom/bytedance/android/live/liveinteract/voicechat/match/model/FastMatchData;", "getMatchData", "()Landroid/arch/lifecycle/MutableLiveData;", "matchDialogState", "getMatchDialogState", "setMatchDialogState", "(Landroid/arch/lifecycle/MutableLiveData;)V", "matchError", "getMatchError", "setMatchError", "matchType", "", "getMatchType", "matchingState", "getMatchingState", "rematch", "getRematch", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "startMatchTime", "waitTime", "getWaitTime", "()J", "waitingCount", "getWaitingCount", "setWaitingCount", "waitingDisposable", "cityMatch", "", "scene", "cityCode", "dismissMatchDialog", "fastMatch", "isCityMatchMode", "loadShakeSetting", "release", "reset", "showMatchDialog", "startAutoDismissCount", "startMatch", "startWait", "fastMatchData", "stopAutoDismissCount", "stopMatch", "Companion", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000N\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\u0002\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\u0004\n\u0002\u0010\u000b\n\u0002\ChatMatchLogger\ChatMatchLogger\n\u0002\u0010\t\n\u0002\ChatMatchLogger\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\n\n\u0002\u0010\ChatMatchLogger\n\u0002\ChatMatchLogger\u0006\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\t\n\u0002\u0010\u0002\n\u0002\ChatMatchLogger\u0011\u0018\u0000 H2\u00020\u0001:\u0001HB\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J*\u00107\u001a\u0002082\u0006\u0010+\u001a\u00020\u000b2\ChatMatchLogger\ChatMatchLogger\u0002\u0010&\u001a\u00020'2\ChatMatchLogger\ChatMatchLogger\u0002\u00109\u001a\u00020'2\u0006\u0010:\u001a\u00020'J\u0006\u0010;\u001a\u000208J \u0010<\u001a\u0002082\u0006\u0010-\u001a\u00020.2\u0006\u0010+\u001a\u00020\u000b2\u0006\u0010&\u001a\u00020'H\u0002J\ChatMatchLogger\u0010=\u001a\u00020\u000bH\u0002J\u0006\u0010>\u001a\u000208J\u0006\u0010?\u001a\u000208J\u001a\u0010+\u001a\u0002082\ChatMatchLogger\u0010-\u001a\u0004\u0018\u00010.2\ChatMatchLogger\ChatMatchLogger\u0002\u0010&\u001a\u00020'J\u0006\u0010@\u001a\u000208J\u0010\u0010A\u001a\u0002082\ChatMatchLogger\ChatMatchLogger\u0002\u0010\n\u001a\u00020\u000bJ\u0006\u0010B\u001a\u000208J&\u0010C\u001a\u0002082\ChatMatchLogger\u0010-\u001a\u0004\u0018\u00010.2\ChatMatchLogger\ChatMatchLogger\u0002\u0010+\u001a\u00020\u000b2\ChatMatchLogger\ChatMatchLogger\u0002\u0010&\u001a\u00020'H\u0007J\u0010\u0010D\u001a\u0002082\u0006\u0010E\u001a\u00020\u001cH\u0002J\u0006\u0010F\u001a\u000208J\u0006\u0010G\u001a\u000208R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\ChatMatchLogger\n\u0000\u001a\u0004\ChatMatchLogger\u0007\u0010\bR\u0010\u0010\t\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\n\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ChatMatchLogger\f\u0010\r\"\u0004\ChatMatchLogger\u000e\u0010\u000fR\u001a\u0010\u0010\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ChatMatchLogger\u0011\u0010\r\"\u0004\ChatMatchLogger\u0012\u0010\u000fR\u000e\u0010\u0013\u001a\u00020\u0014X\u0082D¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0016\u001a\u00020\u000bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ChatMatchLogger\u0016\u0010\r\"\u0004\ChatMatchLogger\u0017\u0010\u000fR\u000e\u0010\u0018\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0017\u0010\u001a\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020\u001c0\u001b¢\u0006\ChatMatchLogger\n\u0000\u001a\u0004\ChatMatchLogger\u001d\u0010\u001eR \u0010\u001f\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020\u000b0\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ChatMatchLogger \u0010\u001e\"\u0004\ChatMatchLogger!\u0010\"R \u0010#\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020\u000b0\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\ChatMatchLogger$\u0010\u001e\"\u0004\ChatMatchLogger%\u0010\"R\u0017\u0010&\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020'0\u001b¢\u0006\ChatMatchLogger\n\u0000\u001a\u0004\ChatMatchLogger(\u0010\u001eR\u0017\u0010)\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020\u000b0\u001b¢\u0006\ChatMatchLogger\n\u0000\u001a\u0004\ChatMatchLogger*\u0010\u001eR\u0017\u0010+\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020\u000b0\u001b¢\u0006\ChatMatchLogger\n\u0000\u001a\u0004\ChatMatchLogger,\u0010\u001eR\u0010\u0010-\u001a\u0004\u0018\u00010.X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\u00020\u0014X\u0086D¢\u0006\ChatMatchLogger\n\u0000\u001a\u0004\b1\u00102R \u00103\u001a\ChatMatchLogger\u0012\u0004\u0012\u00020'0\u001bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b4\u0010\u001e\"\u0004\b5\u0010\"R\u0010\u00106\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006I"}, d2 = {"Lcom/bytedance/android/live/liveinteract/voicechat/match/ChatMatchViewModel;", "Lcom/bytedance/live/datacontext/DataContext;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "(Lcom/bytedance/ies/sdk/widgets/DataCenter;)V", "autoDismissDisposable", "Lio/reactivex/disposables/Disposable;", "getDataCenter", "()Lcom/bytedance/ies/sdk/widgets/DataCenter;", "fastMatchDisposable", "fromApplyReason", "", "getFromApplyReason", "()Z", "setFromApplyReason", "(Z)V", "hasAutoApply", "getHasAutoApply", "setHasAutoApply", "interval", "", "intervalDisposable", "isAnchor", "setAnchor", "isFirst", "loadShakeSettingDisposable", "matchData", "Landroidx/lifecycle/MutableLiveData;", "Lcom/bytedance/android/live/liveinteract/voicechat/match/model/FastMatchData;", "getMatchData", "()Landroid/arch/lifecycle/MutableLiveData;", "matchDialogState", "getMatchDialogState", "setMatchDialogState", "(Landroid/arch/lifecycle/MutableLiveData;)V", "matchError", "getMatchError", "setMatchError", "matchType", "", "getMatchType", "matchingState", "getMatchingState", "rematch", "getRematch", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "startMatchTime", "waitTime", "getWaitTime", "()J", "waitingCount", "getWaitingCount", "setWaitingCount", "waitingDisposable", "cityMatch", "", "scene", "cityCode", "dismissMatchDialog", "fastMatch", "isCityMatchMode", "loadShakeSetting", "release", "reset", "showMatchDialog", "startAutoDismissCount", "startMatch", "startWait", "fastMatchData", "stopAutoDismissCount", "stopMatch", "Companion", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class ChatMatchViewModel extends com.bytedance.c.a.g {
+public final class ChatMatchViewModel extends com.bytedance.live.datacontext.DataContext {
     public static final a a = new a(null);
-    private final MutableLiveData<com.bytedance.android.live.liveinteract.voicechat.match.b.a> b;
+    private final MutableLiveData<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a> ChatMatchLogger;
     private final MutableLiveData<Boolean> c;
     private MutableLiveData<Boolean> d;
     private MutableLiveData<Integer> e;
@@ -62,15 +62,15 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/liveinteract/voicechat/match/model/FastMatchData;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$b */
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/liveinteract/voicechat/match/model/FastMatchData;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$ChatMatchLogger */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class b<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.b.a>> {
-        final /* synthetic */ int b;
+    public static final class ChatMatchLogger<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a>> {
+        final /* synthetic */ int ChatMatchLogger;
         final /* synthetic */ boolean c;
 
-        b(int i, boolean z) {
-            this.b = i;
+        ChatMatchLogger(int i, boolean z) {
+            this.ChatMatchLogger = i;
             this.c = z;
         }
 
@@ -78,22 +78,22 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
             a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.b.a> dVar) {
-            com.bytedance.android.live.liveinteract.voicechat.match.b.a aVar;
+        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a> dVar) {
+            com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a aVar;
             if (ChatMatchViewModel.this.n) {
-                ChatMatchLogger.a.a(null, ChatMatchLogger.a.a(Integer.valueOf(this.b), Boolean.valueOf(this.c)).a(), true);
+                ChatMatchLogger.a.a(null, ChatMatchLogger.a.a(Integer.valueOf(this.ChatMatchLogger), Boolean.valueOf(this.c)).a(), true);
                 ChatMatchViewModel.this.n = false;
             }
-            if (dVar != null && (aVar = (com.bytedance.android.live.liveinteract.voicechat.match.b.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.voicechat.match.b.a.class, "com.byted.broadcast.lite")) != null) {
+            if (dVar != null && (aVar = (com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a.class, "com.byted.broadcast.lite")) != null) {
                 if (aVar.a) {
                     au.a(aVar.d);
                     ChatMatchViewModel.this.p();
-                } else if (aVar.c > 0 && aVar.b != null) {
+                } else if (aVar.c > 0 && aVar.ChatMatchLogger != null) {
                     ChatMatchViewModel.this.p();
                     ChatMatchViewModel.this.a().setValue(aVar);
                     ChatMatchViewModel.a(ChatMatchViewModel.this, false, 1, (Object) null);
                     ChatMatchViewModel.this.a(aVar);
-                    ChatMatchLogger.a.a(null, ChatMatchLogger.a.a(Integer.valueOf(this.b), Boolean.valueOf(this.c)).a(), System.currentTimeMillis() - ChatMatchViewModel.this.o, true);
+                    ChatMatchLogger.a.a(null, ChatMatchLogger.a.a(Integer.valueOf(this.ChatMatchLogger), Boolean.valueOf(this.c)).a(), System.currentTimeMillis() - ChatMatchViewModel.this.o, true);
                 }
             }
             ChatMatchViewModel.this.g().setValue(false);
@@ -101,7 +101,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class c<T> implements Consumer<Throwable> {
@@ -118,16 +118,16 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/liveinteract/voicechat/match/model/FastMatchData;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/liveinteract/voicechat/match/model/FastMatchData;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class d<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.b.a>> {
-        final /* synthetic */ Room b;
+    public static final class d<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a>> {
+        final /* synthetic */ Room ChatMatchLogger;
         final /* synthetic */ int c;
         final /* synthetic */ boolean d;
 
         d(Room room, int i, boolean z) {
-            this.b = room;
+            this.ChatMatchLogger = room;
             this.c = i;
             this.d = z;
         }
@@ -136,33 +136,33 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
             a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.b.a> dVar) {
-            com.bytedance.android.live.liveinteract.voicechat.match.b.a aVar;
+        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a> dVar) {
+            com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a aVar;
             if (ChatMatchViewModel.this.n) {
-                ChatMatchLogger.a.a(ChatMatchLogger.a, this.b, ChatMatchLogger.a.a(Integer.valueOf(this.c), Boolean.valueOf(this.d)).a(), false, 4, null);
+                ChatMatchLogger.a.a(ChatMatchLogger.a, this.ChatMatchLogger, ChatMatchLogger.a.a(Integer.valueOf(this.c), Boolean.valueOf(this.d)).a(), false, 4, null);
                 ChatMatchViewModel.this.n = false;
             }
-            if (dVar == null || (aVar = (com.bytedance.android.live.liveinteract.voicechat.match.b.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.voicechat.match.b.a.class, "com.byted.broadcast.lite")) == null) {
+            if (dVar == null || (aVar = (com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a.class, "com.byted.broadcast.lite")) == null) {
                 return;
             }
             if (aVar.a) {
                 au.a(aVar.d);
                 ChatMatchViewModel.this.p();
             } else {
-                if (aVar.c <= 0 || aVar.b == null) {
+                if (aVar.c <= 0 || aVar.ChatMatchLogger == null) {
                     return;
                 }
                 ChatMatchViewModel.this.p();
                 ChatMatchViewModel.this.a().setValue(aVar);
                 ChatMatchViewModel.a(ChatMatchViewModel.this, false, 1, (Object) null);
                 ChatMatchViewModel.this.a(aVar);
-                ChatMatchLogger.a.a(this.b, ChatMatchLogger.a.a(Integer.valueOf(this.c), Boolean.valueOf(this.d)).a(), System.currentTimeMillis() - ChatMatchViewModel.this.o, (r12 & 8) != 0 ? false : false);
+                ChatMatchLogger.a.a(this.ChatMatchLogger, ChatMatchLogger.a.a(Integer.valueOf(this.c), Boolean.valueOf(this.d)).a(), System.currentTimeMillis() - ChatMatchViewModel.this.o, (r12 & 8) != 0 ? false : false);
             }
         }
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class e<T> implements Consumer<Throwable> {
@@ -181,7 +181,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/livesdk/chatroom/model/LinkmicAudienceSettingResponse;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/livesdk/chatroom/model/LinkmicAudienceSettingResponse;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class f<T> implements Consumer<com.bytedance.android.live.network.response.d<LinkmicAudienceSettingResponse>> {
@@ -206,10 +206,10 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
                 LinkmicAudienceSetting linkmicAudienceSetting = (LinkmicAudienceSetting) ZeusTransformUtils.preCheckCast(it.next(), LinkmicAudienceSetting.class, "com.byted.broadcast.lite");
                 Integer a4 = linkmicAudienceSetting.getA();
                 if (a4 != null && a4.intValue() == 3) {
-                    com.bytedance.android.livesdk.ao.c<Boolean> cVar = com.bytedance.android.livesdk.ao.b.gs;
-                    kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.ENABLE_SHAKE_FAST_MATCH");
-                    LinkmicAudienceSetting.b b = linkmicAudienceSetting.getB();
-                    cVar.setValue(Boolean.valueOf(((b == null || (a3 = b.getA()) == null) ? LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OPEN.ordinal() : a3.intValue()) == LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OPEN.ordinal()));
+                    com.bytedance.android.livesdk.ao.c<Boolean> cVar = com.bytedance.android.livesdk.ao.ChatMatchLogger.gs;
+                    kotlin.jvm.internal.l.ChatMatchLogger(cVar, "LivePluginProperties.ENABLE_SHAKE_FAST_MATCH");
+                    LinkmicAudienceSetting.ChatMatchLogger ChatMatchLogger = linkmicAudienceSetting.getB();
+                    cVar.setValue(Boolean.valueOf(((ChatMatchLogger == null || (a3 = ChatMatchLogger.getA()) == null) ? LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OPEN.ordinal() : a3.intValue()) == LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OPEN.ordinal()));
                 }
             }
         }
@@ -217,7 +217,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "throwable", "", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0004"}, d2 = {"<anonymous>", "", "throwable", "", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class g<T> implements Consumer<Throwable> {
@@ -238,14 +238,14 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\ChatMatchLogger\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\ChatMatchLogger\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class h<T> implements Consumer<Long> {
-        final /* synthetic */ w.b b;
+        final /* synthetic */ w.ChatMatchLogger ChatMatchLogger;
 
-        h(w.b bVar) {
-            this.b = bVar;
+        h(w.ChatMatchLogger bVar) {
+            this.ChatMatchLogger = bVar;
         }
 
         public /* synthetic */ void accept(Object obj) {
@@ -253,9 +253,9 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
         }
 
         public final void a(Long l) {
-            w.b bVar = this.b;
+            w.ChatMatchLogger bVar = this.ChatMatchLogger;
             bVar.a--;
-            if (this.b.a == 0) {
+            if (this.ChatMatchLogger.a == 0) {
                 Disposable disposable = ChatMatchViewModel.this.s;
                 if (disposable != null) {
                     disposable.dispose();
@@ -266,18 +266,18 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"<anonymous>", "", "aLong", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V", "com/bytedance/android/live/liveinteract/voicechat/match/ChatMatchViewModel$startMatch$1$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\ChatMatchLogger\u0003\n\u0002\ChatMatchLogger\u0003\n\u0002\ChatMatchLogger\u0004\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\ChatMatchLogger\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"<anonymous>", "", "aLong", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V", "com/bytedance/android/live/liveinteract/voicechat/match/ChatMatchViewModel$startMatch$1$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$i */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class i<T> implements Consumer<Long> {
         final /* synthetic */ Room a;
-        final /* synthetic */ ChatMatchViewModel b;
+        final /* synthetic */ ChatMatchViewModel ChatMatchLogger;
         final /* synthetic */ int c;
         final /* synthetic */ boolean d;
 
         i(Room room, ChatMatchViewModel chatMatchViewModel, int i, boolean z) {
             this.a = room;
-            this.b = chatMatchViewModel;
+            this.ChatMatchLogger = chatMatchViewModel;
             this.c = i;
             this.d = z;
         }
@@ -290,36 +290,36 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
             int i;
             long longValue = l.longValue();
             SettingKey<Long> settingKey = LiveConfigSettingKeys.LINK_CHAT_MATCH_COUNT;
-            kotlin.jvm.internal.l.b(settingKey, "LiveConfigSettingKeys.LINK_CHAT_MATCH_COUNT");
+            kotlin.jvm.internal.l.ChatMatchLogger(settingKey, "LiveConfigSettingKeys.LINK_CHAT_MATCH_COUNT");
             Object value = settingKey.getValue();
-            kotlin.jvm.internal.l.b(value, "LiveConfigSettingKeys.LINK_CHAT_MATCH_COUNT.value");
+            kotlin.jvm.internal.l.ChatMatchLogger(value, "LiveConfigSettingKeys.LINK_CHAT_MATCH_COUNT.value");
             if (longValue < ((Number) ZeusTransformUtils.preCheckCast(value, Number.class, "com.byted.broadcast.lite")).longValue()) {
-                if (!this.b.s()) {
-                    this.b.b(this.a, this.d, this.c);
+                if (!this.ChatMatchLogger.s()) {
+                    this.ChatMatchLogger.ChatMatchLogger(this.a, this.d, this.c);
                     return;
                 }
                 IHostContext appContext = TTLiveSDK.hostService().appContext();
-                kotlin.jvm.internal.l.b(appContext, "TTLiveSDK.hostService().appContext()");
+                kotlin.jvm.internal.l.ChatMatchLogger(appContext, "TTLiveSDK.hostService().appContext()");
                 String nearbyCityCode = appContext.getNearbyCityCode();
-                ChatMatchViewModel chatMatchViewModel = this.b;
+                ChatMatchViewModel chatMatchViewModel = this.ChatMatchLogger;
                 boolean z = this.d;
                 int i2 = this.c;
                 if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(nearbyCityCode, CharSequence.class, "com.byted.broadcast.lite"))) {
                     i = 0;
                 } else {
-                    kotlin.jvm.internal.l.b(nearbyCityCode, "cityCode");
+                    kotlin.jvm.internal.l.ChatMatchLogger(nearbyCityCode, "cityCode");
                     i = Integer.parseInt(nearbyCityCode);
                 }
                 chatMatchViewModel.a(z, i2, 1, i);
                 return;
             }
-            new ChatMatchLogger(this.a).b(ChatMatchLogger.a.a(Integer.valueOf(this.c), Boolean.valueOf(this.d)).a(), "over_time", this.b.s());
-            this.b.p();
+            new ChatMatchLogger(this.a).ChatMatchLogger(ChatMatchLogger.a.a(Integer.valueOf(this.c), Boolean.valueOf(this.d)).a(), "over_time", this.ChatMatchLogger.s());
+            this.ChatMatchLogger.p();
         }
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\ChatMatchLogger\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$j */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class j<T> implements Consumer<Throwable> {
@@ -337,7 +337,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "", "aLong", "apply"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0010\t\n\u0002\ChatMatchLogger\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n¢\u0006\u0002\ChatMatchLogger\u0003"}, d2 = {"<anonymous>", "", "aLong", "apply"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$k */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class k<T, R> implements Function<T, R> {
@@ -354,7 +354,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\ChatMatchLogger\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\ChatMatchLogger\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$l */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class l<T> implements Consumer<Long> {
@@ -372,7 +372,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
                 if (disposable != null) {
                     disposable.dispose();
                 }
-                com.bytedance.android.live.core.b.a.c("ChatMatchViewModel", "auto jump.");
+                com.bytedance.android.live.core.ChatMatchLogger.a.c("ChatMatchViewModel", "auto jump.");
             }
         }
     }
@@ -380,7 +380,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     public ChatMatchViewModel(com.bytedance.ies.sdk.widgets.a aVar) {
         kotlin.jvm.internal.l.d(aVar, "dataCenter");
         this.v = aVar;
-        this.b = new MutableLiveData<>();
+        this.ChatMatchLogger = new MutableLiveData<>();
         MutableLiveData<Boolean> mutableLiveData = new MutableLiveData<>();
         mutableLiveData.setValue(false);
         this.c = mutableLiveData;
@@ -402,11 +402,11 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
         this.n = true;
     }
 
-    public final MutableLiveData<com.bytedance.android.live.liveinteract.voicechat.match.b.a> a() {
-        return this.b;
+    public final MutableLiveData<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a> a() {
+        return this.ChatMatchLogger;
     }
 
-    public final MutableLiveData<Boolean> b() {
+    public final MutableLiveData<Boolean> ChatMatchLogger() {
         return this.c;
     }
 
@@ -449,7 +449,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
         return this.m;
     }
 
-    public final void b(boolean z) {
+    public final void ChatMatchLogger(boolean z) {
         this.u = z;
     }
 
@@ -459,7 +459,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     /* compiled from: ChatMatchViewModel.kt */
-    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/bytedance/android/live/liveinteract/voicechat/match/ChatMatchViewModel$Companion;", "", "()V", "ENTER_METHOD_MATCH", "", "ENTER_METHOD_SHAKE", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+    @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\ChatMatchLogger\u0002\n\u0002\u0010\u000e\n\u0002\ChatMatchLogger\u0002\ChatMatchLogger\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\ChatMatchLogger\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/bytedance/android/live/liveinteract/voicechat/match/ChatMatchViewModel$Companion;", "", "()V", "ENTER_METHOD_MATCH", "", "ENTER_METHOD_SHAKE", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.liveinteract.voicechat.match.c$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
@@ -488,7 +488,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     public final void m() {
-        this.t = ((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).getAudienceSettings(new JSONArray().toString()).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite"));
+        this.t = ((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.ChatMatchLogger.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).getAudienceSettings(new JSONArray().toString()).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public static /* synthetic */ void a(ChatMatchViewModel chatMatchViewModel, Room room, int i2, int i3, Object obj) {
@@ -525,16 +525,16 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
             }
             this.n = true;
             this.o = System.currentTimeMillis();
-            this.r = com.bytedance.android.livesdk.utils.c.b.a(1L, this.l, TimeUnit.SECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(room, this, i2, z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(j.a, Consumer.class, "com.byted.broadcast.lite"));
+            this.r = com.bytedance.android.livesdk.utils.c.ChatMatchLogger.a(1L, this.l, TimeUnit.SECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(room, this, i2, z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(j.a, Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 
-    public final void b(Room room, boolean z, int i2) {
+    public final void ChatMatchLogger(Room room, boolean z, int i2) {
         Disposable disposable = this.p;
         if (disposable != null) {
             disposable.dispose();
         }
-        this.p = ((ChatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(ChatApi.class), ChatApi.class, "com.byted.broadcast.lite")).fastMatch(room.getId(), room.getOwnerUserId(), this.n, z, i2).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(room, i2, z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(e.a, Consumer.class, "com.byted.broadcast.lite"));
+        this.p = ((ChatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.ChatMatchLogger.a().a(ChatApi.class), ChatApi.class, "com.byted.broadcast.lite")).fastMatch(room.getId(), room.getOwnerUserId(), this.n, z, i2).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(room, i2, z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(e.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public final void a(boolean z, int i2, int i3, int i4) {
@@ -542,16 +542,16 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
         if (disposable != null) {
             disposable.dispose();
         }
-        this.p = ((ChatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(ChatApi.class), ChatApi.class, "com.byted.broadcast.lite")).cityFastMatch(0L, "", this.n, z, i2, i3, i4).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(i2, z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
+        this.p = ((ChatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.ChatMatchLogger.a().a(ChatApi.class), ChatApi.class, "com.byted.broadcast.lite")).cityFastMatch(0L, "", this.n, z, i2, i3, i4).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new ChatMatchLogger(i2, z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
     }
 
-    public final void a(com.bytedance.android.live.liveinteract.voicechat.match.b.a aVar) {
+    public final void a(com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a aVar) {
         long j2 = this.m;
         this.e.setValue(Integer.valueOf((int) j2));
         if (this.u) {
             return;
         }
-        this.q = com.bytedance.android.livesdk.utils.c.b.a(0L, 1L, TimeUnit.SECONDS).take(j2 + 1).map((Function) ZeusTransformUtils.preCheckCast(new k(), Function.class, "com.byted.broadcast.lite")).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new l(), Consumer.class, "com.byted.broadcast.lite"));
+        this.q = com.bytedance.android.livesdk.utils.c.ChatMatchLogger.a(0L, 1L, TimeUnit.SECONDS).take(j2 + 1).map((Function) ZeusTransformUtils.preCheckCast(new k(), Function.class, "com.byted.broadcast.lite")).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new l(), Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public final void n() {
@@ -559,14 +559,14 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
         if (disposable != null) {
             disposable.dispose();
         }
-        w.b bVar = new w.b();
+        w.ChatMatchLogger bVar = new w.ChatMatchLogger();
         SettingKey<LiveFastMatchConfig> settingKey = LiveSettingKeys.LIVE_FAST_MATCH_SETTINGS;
-        kotlin.jvm.internal.l.b(settingKey, "LiveSettingKeys.LIVE_FAST_MATCH_SETTINGS");
+        kotlin.jvm.internal.l.ChatMatchLogger(settingKey, "LiveSettingKeys.LIVE_FAST_MATCH_SETTINGS");
         bVar.a = ((LiveFastMatchConfig) ZeusTransformUtils.preCheckCast(settingKey.getValue(), LiveFastMatchConfig.class, "com.byted.broadcast.lite")).getA();
         if (bVar.a <= 0) {
             return;
         }
-        this.s = com.bytedance.android.livesdk.utils.c.b.a(1L, 1L, TimeUnit.SECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new h(bVar), Consumer.class, "com.byted.broadcast.lite"));
+        this.s = com.bytedance.android.livesdk.utils.c.ChatMatchLogger.a(1L, 1L, TimeUnit.SECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new h(bVar), Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public final void o() {
@@ -609,7 +609,7 @@ public final class ChatMatchViewModel extends com.bytedance.c.a.g {
     }
 
     public final void r() {
-        this.b.setValue((Object) null);
+        this.ChatMatchLogger.setValue((Object) null);
         this.e.setValue((Object) null);
         this.c.setValue(false);
     }

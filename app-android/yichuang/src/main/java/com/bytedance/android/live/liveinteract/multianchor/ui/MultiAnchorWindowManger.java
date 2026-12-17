@@ -40,7 +40,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrlExtra;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;
 import com.facebook.drawee.d.q;
@@ -984,11 +984,11 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
     }
 
     private final MultiAnchorPkDataContext y() {
-        com.bytedance.c.a.g a2 = com.bytedance.c.a.j.a(MultiAnchorPkDataContext.b.a());
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(MultiAnchorPkDataContext.b.a());
         if (!ZeusTransformUtils.instanceOf(a2, MultiAnchorPkDataContext.class)) {
             a2 = null;
         }
-        return (MultiAnchorPkDataContext) ZeusTransformUtils.preCheckCast((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast((MultiAnchorPkDataContext) ZeusTransformUtils.preCheckCast(a2, MultiAnchorPkDataContext.class, "com.byted.broadcast.lite"), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), MultiAnchorPkDataContext.class, "com.byted.broadcast.lite");
+        return (MultiAnchorPkDataContext) ZeusTransformUtils.preCheckCast((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast((MultiAnchorPkDataContext) ZeusTransformUtils.preCheckCast(a2, MultiAnchorPkDataContext.class, "com.byted.broadcast.lite"), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), MultiAnchorPkDataContext.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.a.b.a, com.bytedance.android.live.liveinteract.plantform.base.b.InterfaceC0003b

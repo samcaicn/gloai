@@ -22,13 +22,13 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.message.model.dq;
 import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.widget.f;
+import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerUpdateLinkTypeApplyContent;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerUpdateLinkTypeReplyContent;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.r;
+import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.SingleTransformer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -175,7 +175,7 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
         }
         n a2 = j.a((Function0) ZeusTransformUtils.preCheckCast(e.a, Function0.class, "com.byted.broadcast.lite"));
         ((SwitchCameraContext) ZeusTransformUtils.preCheckCast(a2.a(), SwitchCameraContext.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "ISwitchCameraManager");
+        com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "ISwitchCameraManager");
         this.b.add((Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite"));
     }
 

@@ -648,7 +648,7 @@ public class d extends b<com.bytedance.android.live.textmessage.widget.a> implem
         return this.i;
     }
 
-    public void a(com.ss.android.ugc.a.a.b.a aVar) {
+    public void a(com.ss.android.ugc.live.async_pre_layout_view.provider.AbsLayoutProvider aVar) {
         if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.live.textmessage.e.a.class)) {
             com.bytedance.android.live.textmessage.e.a aVar2 = (com.bytedance.android.live.textmessage.e.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.live.textmessage.e.a.class, "com.byted.broadcast.lite");
             com.bytedance.android.livesdk.chatroom.textmessage.b bVar = (com.bytedance.android.livesdk.chatroom.textmessage.b) ZeusTransformUtils.preCheckCast(aVar2.g(), com.bytedance.android.livesdk.chatroom.textmessage.b.class, "com.byted.broadcast.lite");

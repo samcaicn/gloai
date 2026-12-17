@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.bn;
+import com.bytedance.android.livesdk.utils.StringLimitUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import kotlin.Metadata;
