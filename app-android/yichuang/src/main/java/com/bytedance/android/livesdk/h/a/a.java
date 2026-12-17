@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.h.a;
+package com.bytedance.android.livesdk.LiveDialogFragment.a;
 
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.android.live.network.response.d;
@@ -13,7 +13,7 @@ import io.reactivex.functions.Consumer;
 public class a extends b<InterfaceC0145a> {
 
     /* compiled from: BanUserCardPresenter.java */
-    /* renamed from: com.bytedance.android.livesdk.h.a.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.livesdk.LiveDialogFragment.a.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public interface InterfaceC0145a extends com.bytedance.ies.a.a {
         void a();
@@ -30,11 +30,11 @@ public class a extends b<InterfaceC0145a> {
     }
 
     public void a(long j, final boolean z) {
-        ((RoomSwitchApi) ZeusTransformUtils.preCheckCast(h.k().b().a(RoomSwitchApi.class), RoomSwitchApi.class, "com.byted.broadcast.lite")).updateSwitch(j, 1L, z).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.h.a.-$$Lambda$a$neiV0t9oIV5_aXrjv5cg6bpr8IM
+        ((RoomSwitchApi) ZeusTransformUtils.preCheckCast(h.k().b().a(RoomSwitchApi.class), RoomSwitchApi.class, "com.byted.broadcast.lite")).updateSwitch(j, 1L, z).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.a.-$$Lambda$a$neiV0t9oIV5_aXrjv5cg6bpr8IM
             public final void accept(Object obj) {
                 a.this.a(z, (d) obj);
             }
-        }, new Consumer() { // from class: com.bytedance.android.livesdk.h.a.-$$Lambda$a$dqC4Br5kCbFoo26ABfzuhO11Pnk
+        }, new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.a.-$$Lambda$a$dqC4Br5kCbFoo26ABfzuhO11Pnk
             public final void accept(Object obj) {
                 a.this.a(z, (Throwable) obj);
             }

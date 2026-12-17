@@ -94,7 +94,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     private TextView h;
     private View i;
     private j j;
-    private com.bytedance.android.livesdk.h k;
+    private com.bytedance.android.livesdk.LiveDialogFragment k;
     private PkGuestInfoLayout l;
     private View m;
     private Space n;
@@ -125,7 +125,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     }
 
     public void a(com.bytedance.ies.sdk.widgets.d dVar) {
-        com.bytedance.android.livesdk.h hVar;
+        com.bytedance.android.livesdk.LiveDialogFragment hVar;
         if (dVar == null || dVar.b() == null) {
             return;
         }
@@ -430,7 +430,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
         if (this.u.b() != null) {
             ((PkProgressBarV2) ZeusTransformUtils.preCheckCast(this.u.b(), PkProgressBarV2.class, "com.byted.broadcast.lite")).c();
         }
-        com.bytedance.android.livesdk.h hVar = this.k;
+        com.bytedance.android.livesdk.LiveDialogFragment hVar = this.k;
         if (hVar != null && hVar.isShowing()) {
             this.k.dismiss();
         }
@@ -536,7 +536,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(PkProgressBarV2 pkProgressBarV2, String str) {
-        com.bytedance.android.livesdk.chatroom.i a2 = com.bytedance.android.livesdk.chatroom.i.b.a(this.dataCenter, 0L);
+        com.bytedance.android.livesdk.chatroom.RoomContext a2 = com.bytedance.android.livesdk.chatroom.RoomContext.b.a(this.dataCenter, 0L);
         boolean z = false;
         if (a2 != null && !((Boolean) ZeusTransformUtils.preCheckCast(a2.z().a(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && !((Boolean) ZeusTransformUtils.preCheckCast(a2.A().a(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && ((Boolean) ZeusTransformUtils.preCheckCast(a2.B().a(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             z = true;
@@ -1188,7 +1188,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
         }
         this.f4483a.x = true;
         this.dataCenter.a("cmd_pk_operational_play_startup", 0);
-        com.bytedance.android.livesdk.h hVar = this.k;
+        com.bytedance.android.livesdk.LiveDialogFragment hVar = this.k;
         if (hVar == null || !hVar.isShowing()) {
             return;
         }
@@ -1262,7 +1262,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     }
 
     private void a(String str) {
-        com.bytedance.android.livesdk.h.show((FragmentActivity) ZeusTransformUtils.preCheckCast(this.context, FragmentActivity.class, "com.byted.broadcast.lite"), ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite")).buildWebDialog(str).c(280).d(384).a());
+        com.bytedance.android.livesdk.LiveDialogFragment.show((FragmentActivity) ZeusTransformUtils.preCheckCast(this.context, FragmentActivity.class, "com.byted.broadcast.lite"), ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite")).buildWebDialog(str).c(280).d(384).a());
     }
 
     public void k() {

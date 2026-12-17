@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.gift.platform.core.GiftEventTime;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.f;
-import com.bytedance.android.livesdk.utils.bm;
+import com.bytedance.android.livesdk.utils.StateMachine;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.eventbus.SwitchScreenAndOpenRechargeEvent;
 import com.bytedance.android.livesdkapi.util.url.UrlBuilder;
@@ -156,7 +156,7 @@ public final class GiftDialogViewModelNew extends AbsGiftViewModelNew {
             kotlin.jvm.functions.Function1 r3 = (kotlin.jvm.functions.Function1) r3
             r2.d = r3
             com.bytedance.android.livesdk.gift.platform.business.dialog.v2.a.o r4 = com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig.a
-            com.bytedance.android.livesdk.utils.bm r3 = r4.a(r3)
+            com.bytedance.android.livesdk.utils.StateMachine r3 = r4.a(r3)
             r2.e = r3
             return
         */
@@ -410,7 +410,7 @@ public final class GiftDialogViewModelNew extends AbsGiftViewModelNew {
         }
         Bundle bundle = new Bundle();
         com.bytedance.ies.sdk.widgets.a aVar = this.g;
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(Integer.valueOf(aVar != null ? aVar.hashCode() : 0)), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(Integer.valueOf(aVar != null ? aVar.hashCode() : 0)), RoomContext.class, "com.byted.broadcast.lite");
         if (roomContext == null || (h = roomContext.h()) == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(h.c(), Boolean.class, "com.byted.broadcast.lite")) == null) {
             return;
         }

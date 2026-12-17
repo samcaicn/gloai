@@ -687,7 +687,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             if (!z) {
                 str = this.f4484b.getOwner().getSecUid();
             }
-            Uri.Builder appendQueryParameter = Uri.parse(m).buildUpon().appendQueryParameter("channel_id", String.valueOf(this.f4483a.f4368c)).appendQueryParameter("anchor_id", String.valueOf(id)).appendQueryParameter("sec_anchor_id", secUid).appendQueryParameter("opposite_anchor_id", String.valueOf(str3)).appendQueryParameter("opposite_sec_anchor_id", str).appendQueryParameter("enable_show_contribute_list_optimize", "0").appendQueryParameter("is_admin", l() ? "1" : "0").appendQueryParameter("room_id", String.valueOf(this.f4484b.getId())).appendQueryParameter("user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
+            Uri.Builder appendQueryParameter = Uri.parse(m).buildUpon().appendQueryParameter("channel_id", String.valueOf(this.f4483a.f4368c)).appendQueryParameter("anchor_id", String.valueOf(id)).appendQueryParameter("sec_anchor_id", secUid).appendQueryParameter("opposite_anchor_id", String.valueOf(str3)).appendQueryParameter("opposite_sec_anchor_id", str).appendQueryParameter("enable_show_contribute_list_optimize", "0").appendQueryParameter("is_admin", l() ? "1" : "0").appendQueryParameter("room_id", String.valueOf(this.f4484b.getId())).appendQueryParameter("user_id", String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()));
             if (!TextUtils.isEmpty(str2)) {
                 appendQueryParameter.appendQueryParameter("mvp_id", String.valueOf(str2));
             }
@@ -700,7 +700,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
 
     private void k() {
         String str;
-        com.bytedance.android.livesdk.chatroom.i a2 = com.bytedance.android.livesdk.chatroom.i.b.a(this.dataCenter, 0L);
+        com.bytedance.android.livesdk.chatroom.RoomContext a2 = com.bytedance.android.livesdk.chatroom.RoomContext.b.a(this.dataCenter, 0L);
         if (a2 == null || a2.a() == null || a2.a().a() == null) {
             return;
         }
@@ -710,7 +710,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
         hashMap.put("room_id", String.valueOf(room.getId()));
         hashMap.put("channel_id", String.valueOf(this.f4483a.f4368c));
         hashMap.put("is_anchor", this.f4485c ? "1" : "0");
-        hashMap.put("click_user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
+        hashMap.put("click_user_id", String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()));
         com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
         if (s != null) {
             String str2 = null;
@@ -733,7 +733,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     }
 
     private boolean l() {
-        k userAttr = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a().getUserAttr();
+        k userAttr = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a().getUserAttr();
         if (userAttr == null) {
             return false;
         }
@@ -741,7 +741,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             return true;
         }
         User user = (User) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_user_in_room", (Object) null), User.class, "com.byted.broadcast.lite");
-        return !(user == null || user.getUserAttr() == null || !user.getUserAttr().b()) || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b() == this.f4484b.getOwner().getId();
+        return !(user == null || user.getUserAttr() == null || !user.getUserAttr().b()) || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b() == this.f4484b.getOwner().getId();
     }
 
     /* JADX INFO: Access modifiers changed from: private */

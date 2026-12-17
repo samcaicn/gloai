@@ -94,7 +94,7 @@ public class n {
     }
 
     public static boolean D(String str) {
-        return Pattern.compile("^http(s)?://([a-z0-9_\\-]+\\.)*(alipaydev|alipay|taobao)\\.(com|net)(:\\d+)?(/.*)?$").matcher(str).matches();
+        return Pattern.compile("^http(s)?://([a-z0-9_\\-]+\\.)*(alipaydev|alipay|taobao)\\com|net(:\\d+)?(/.*)?$").matcher(str).matches();
     }
 
     public static String E(Context context) {

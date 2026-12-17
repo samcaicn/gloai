@@ -427,7 +427,7 @@ public final class a {
         if (str == null || str.length() < 7 || str.length() > 15 || "".equals(str)) {
             return false;
         }
-        return Pattern.compile("([1-9]|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5])(\\.(\\d|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5])){3}").matcher(str).find();
+        return Pattern.compile("([1-9]|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5])(\\\\d|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5]){3}").matcher(str).find();
     }
 
     public void b() {

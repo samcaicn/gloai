@@ -20,7 +20,7 @@ import com.bytedance.android.live.liveinteract.interact.audience.log.InteractAud
 import com.bytedance.android.live.liveinteract.plantform.a.e;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

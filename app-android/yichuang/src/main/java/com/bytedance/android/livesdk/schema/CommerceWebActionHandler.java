@@ -72,7 +72,7 @@ public final class CommerceWebActionHandler extends o {
         if (a2 != null && (dialog = a2.getDialog()) != null) {
             dialog.setOnDismissListener((DialogInterface.OnDismissListener) ZeusTransformUtils.preCheckCast(a.a, DialogInterface.OnDismissListener.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
-        if (o.b(context2, (com.bytedance.android.livesdk.h) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.livesdk.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
+        if (o.b(context2, (com.bytedance.android.livesdk.LiveDialogFragment) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.livesdk.LiveDialogFragment.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
             return true;
         }
         return a(uri.toString(), context2, uri);

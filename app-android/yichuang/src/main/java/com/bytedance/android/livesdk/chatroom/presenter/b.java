@@ -5,7 +5,7 @@ import android.os.Message;
 import android.text.TextUtils;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.broadcast.api.IBroadcastService;
-import com.bytedance.android.live.broadcast.api.model.q;
+import com.bytedance.android.live.broadcast.api.model.ScheduledSettingInfo;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.chatroom.api.DecorationApi;
 import com.bytedance.android.livesdk.chatroom.api.RoomRetrofitApi;

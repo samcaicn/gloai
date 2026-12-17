@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.model.LinkmicAudienceSetting;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.service.ILinkDistributionSettingCallback;
 import com.bytedance.live.datacontext.IMutableNonNull;
@@ -45,14 +45,14 @@ import org.json.JSONObject;
 
 /* compiled from: LinkDistributeSettingDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\b\u0018\u0000 72\u00020\u0001:\u00017B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\nJ\u0010\u0010 \u001a\u00020!2\u0006\u0010\"\u001a\u00020\u001aH\u0002J\u0006\u0010#\u001a\u00020!J\u0006\u0010$\u001a\u00020%J\b\u0010&\u001a\u00020\u0005H\u0016J\b\u0010'\u001a\u00020!H\u0002J\b\u0010(\u001a\u00020!H\u0002J\b\u0010)\u001a\u00020!H\u0002J\b\u0010*\u001a\u00020!H\u0002J\u0010\u0010+\u001a\u00020!2\u0006\u0010,\u001a\u00020-H\u0002J\u0012\u0010.\u001a\u00020!2\b\u0010/\u001a\u0004\u0018\u000100H\u0014J\b\u00101\u001a\u00020!H\u0002J\u000e\u00102\u001a\u00020!2\u0006\u0010,\u001a\u00020-J\u001c\u00103\u001a\u00020!2\f\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u00112\u0006\u00104\u001a\u00020%J\u0010\u00105\u001a\u00020!2\u0006\u00106\u001a\u00020\u001aH\u0002R\u0014\u0010\u000b\u001a\u00020\u0005X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\u00120\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u0013\u001a\u00020\u00148BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0017\u0010\u0018\u001a\u0004\b\u0015\u0010\u0016R\u0014\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u001a0\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u001b\u001a\u0004\u0018\u00010\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001c\u0010\u001d\"\u0004\b\u001e\u0010\u001f¨\u00068"}, d2 = {"Lcom/bytedance/android/live/liveinteract/widget/widget/LinkDistributeSettingDialog;", "Lcom/bytedance/android/livesdk/widget/CommonBottomDialog;", "context", "Landroid/content/Context;", "curItemValue", "", "from", "", "mSettingCallback", "Lcom/bytedance/android/livesdkapi/service/ILinkDistributionSettingCallback;", "(Landroid/content/Context;ILjava/lang/String;Lcom/bytedance/android/livesdkapi/service/ILinkDistributionSettingCallback;)V", "RES_ID_NONE", "getRES_ID_NONE", "()I", "compositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "itemData", "", "Lcom/bytedance/android/live/liveinteract/widget/widget/ItemData;", "mItemContainer", "Landroid/view/ViewGroup;", "getMItemContainer", "()Landroid/view/ViewGroup;", "mItemContainer$delegate", "Lkotlin/Lazy;", "mList", "Landroid/view/View;", "requestPage", "getRequestPage", "()Ljava/lang/String;", "setRequestPage", "(Ljava/lang/String;)V", "addView", "", "view", "buildLinkDistributeDialog", "getItemListener", "Landroid/view/View$OnClickListener;", "getLayoutId", "initCancelBtn", "initHeader", "initItemView", "logDistributionItemSelect", "logDistributionItemSelectFromSetting", "status", "Lcom/bytedance/android/livesdk/chatroom/model/LinkmicAudienceSetting$LinkmicSettingStatus;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "resetCheckState", "sendRequest", "setChatControlItemData", "listener", "setPickedItem", "itemView", "Companion", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class LinkDistributeSettingDialog extends com.bytedance.android.livesdk.widget.CommonBottomDialog {
     public static final a a = new a(null);
     private final kotlin.g b;
     private List<View> c;
     private CompositeDisposable d;
-    private final int e;
+    private final int LinkDistributeSettingDialog;
     private List<ItemData> f;
     private final int g;
     private final String h;
@@ -65,7 +65,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006¨\u0006\u0007"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/android/live/network/response/Response;", "Ljava/lang/Void;", "kotlin.jvm.PlatformType", "accept", "com/bytedance/android/live/liveinteract/widget/widget/LinkDistributeSettingDialog$sendRequest$1$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$f */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class f<T> implements Consumer<com.bytedance.android.live.network.response.d<Void>> {
         final /* synthetic */ JSONArray b;
@@ -91,7 +91,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "throwable", "", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$g */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class g<T> implements Consumer<Throwable> {
         public static final g a = new g();
@@ -132,7 +132,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
             r2.g = r4
             r2.h = r5
             r2.i = r6
-            com.bytedance.android.live.liveinteract.widget.widget.e$e r3 = new com.bytedance.android.live.liveinteract.widget.widget.e$e
+            com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$LinkDistributeSettingDialog r3 = new com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$LinkDistributeSettingDialog
             r3.<init>()
             java.lang.Class<kotlin.jvm.functions.Function0> r4 = kotlin.jvm.functions.Function0.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
@@ -161,10 +161,10 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
 
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Landroid/view/ViewGroup;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$e */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$LinkDistributeSettingDialog */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class e extends kotlin.jvm.internal.m implements Function0<ViewGroup> {
-        e() {
+    static final class LinkDistributeSettingDialog extends kotlin.jvm.internal.m implements Function0<ViewGroup> {
+        LinkDistributeSettingDialog() {
             super(0);
         }
 
@@ -180,7 +180,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
 
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0003\u001a\u00020\u0004J\u0006\u0010\u0005\u001a\u00020\u0006¨\u0006\u0007"}, d2 = {"Lcom/bytedance/android/live/liveinteract/widget/widget/LinkDistributeSettingDialog$Companion;", "", "()V", "getDistributionlogStatus", "", "logUpdateSetting", "", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$a */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {
@@ -192,7 +192,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
 
         public final void a() {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
-            IService a = com.bytedance.android.live.m.e.a(IInteractService.class);
+            IService a = com.bytedance.android.live.m.LinkDistributeSettingDialog.a(IInteractService.class);
             kotlin.jvm.internal.l.b(a, "ServiceManager.getServic…eractService::class.java)");
             int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(a, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
             String str = "radio";
@@ -209,7 +209,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
             Boolean value = cVar.getValue();
             kotlin.jvm.internal.l.b(value, "LivePluginProperties.ENA…ISTRIBUTE_TO_FRIEND.value");
             map.put("switch_status", ((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "on" : "off");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_link_distribute_switch", map, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_link_distribute_switch", map, new Object[]{Room.class, s.class});
         }
 
         public final String b() {
@@ -227,7 +227,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         d();
-        e();
+        LinkDistributeSettingDialog();
         f();
     }
 
@@ -266,7 +266,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004¨\u0006\u0006"}, d2 = {"<anonymous>", "", "view", "Landroid/view/View;", "onClick", "com/bytedance/android/live/liveinteract/widget/widget/LinkDistributeSettingDialog$initHeader$1$2$1", "com/bytedance/android/live/liveinteract/widget/widget/LinkDistributeSettingDialog$$special$$inlined$let$lambda$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$d */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class d implements View.OnClickListener {
         final /* synthetic */ String a;
@@ -280,7 +280,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
             kotlin.jvm.internal.l.d(view, "view");
-            LinkDistributionHelpDialog linkDistributionHelpDialog = new LinkDistributionHelpDialog(this.a, (LinkDistributionHelpDialog.b) ZeusTransformUtils.preCheckCast(new LinkDistributionHelpDialog.b() { // from class: com.bytedance.android.live.liveinteract.widget.widget.e.d.1
+            LinkDistributionHelpDialog linkDistributionHelpDialog = new LinkDistributionHelpDialog(this.a, (LinkDistributionHelpDialog.b) ZeusTransformUtils.preCheckCast(new LinkDistributionHelpDialog.b() { // from class: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog.d.1
                 @Override // com.bytedance.android.live.liveinteract.widget.widget.LinkDistributionHelpDialog.b
                 public void a() {
                     d.this.b.show();
@@ -291,7 +291,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
         }
     }
 
-    private final void e() {
+    private final void LinkDistributeSettingDialog() {
         Iterator<ItemData> it = this.f.iterator();
         while (it.hasNext()) {
             ItemData itemData = (ItemData) ZeusTransformUtils.preCheckCast(it.next(), ItemData.class, "com.byted.broadcast.lite");
@@ -338,7 +338,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$c */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class c implements View.OnClickListener {
         c() {
@@ -371,7 +371,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     private final void g() {
         Iterator<View> it = this.c.iterator();
         while (it.hasNext()) {
-            ((ImageView) ZeusTransformUtils.preCheckCast(((View) ZeusTransformUtils.preCheckCast(it.next(), View.class, "com.byted.broadcast.lite")).findViewById(ZeusTransformUtils.mapRes(R.id.item_right_icon, "id", "item_right_icon")), ImageView.class, "com.byted.broadcast.lite")).setImageResource(this.e);
+            ((ImageView) ZeusTransformUtils.preCheckCast(((View) ZeusTransformUtils.preCheckCast(it.next(), View.class, "com.byted.broadcast.lite")).findViewById(ZeusTransformUtils.mapRes(R.id.item_right_icon, "id", "item_right_icon")), ImageView.class, "com.byted.broadcast.lite")).setImageResource(this.LinkDistributeSettingDialog);
         }
     }
 
@@ -382,7 +382,7 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LinkDistributeSettingDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "curItemView", "Landroid/view/View;", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.e$b */
+    /* renamed from: com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class b implements View.OnClickListener {
         b() {
@@ -464,14 +464,14 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
     /* JADX INFO: Access modifiers changed from: private */
     public final void h() {
         Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
-        IService a2 = com.bytedance.android.live.m.e.a(IInteractService.class);
+        IService a2 = com.bytedance.android.live.m.LinkDistributeSettingDialog.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…eractService::class.java)");
         int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
         TalkRoomLogUtils.a(map, Integer.valueOf(currentScene), (Integer) null, 4, (Object) null);
         TalkRoomLogUtils.a((Map<String, String>) map, currentScene);
         map.put("selection", a.b());
         map.put("request_page", this.h);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_distribution_popup_select", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_distribution_popup_select", map, new Object[]{Room.class, s.class});
     }
 
     private final void b(LinkmicAudienceSetting.LinkmicSettingStatus linkmicSettingStatus) {
@@ -485,6 +485,6 @@ public final class LinkDistributeSettingDialog extends com.bytedance.android.liv
         }
         map.put("selection", str);
         map.put("request_page", this.h);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_distribution_popup_select", map, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_distribution_popup_select", map, new Object[0]);
     }
 }

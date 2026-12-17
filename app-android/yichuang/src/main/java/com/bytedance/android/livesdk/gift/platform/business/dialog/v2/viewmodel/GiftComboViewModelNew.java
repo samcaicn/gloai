@@ -33,7 +33,7 @@ import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bb;
-import com.bytedance.android.livesdk.utils.bm;
+import com.bytedance.android.livesdk.utils.StateMachine;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.live.datacontext.IConstantNonNull;
 import com.bytedance.live.datacontext.IMutableNonNull;

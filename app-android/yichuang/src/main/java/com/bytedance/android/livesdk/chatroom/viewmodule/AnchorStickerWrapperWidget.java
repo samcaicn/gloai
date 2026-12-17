@@ -14,7 +14,7 @@ import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.broadcast.api.IBroadcastService;
-import com.bytedance.android.live.broadcast.api.model.q;
+import com.bytedance.android.live.broadcast.api.model.ScheduledSettingInfo;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.livesdk.chatroom.event.aq;

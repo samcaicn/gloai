@@ -6,7 +6,7 @@ import android.graphics.Matrix;
 import android.graphics.RectF;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.util.KotlinExtsKt;
-import com.ss.ugc.live.barrage.a.a;
+import com.ss.ugc.live.barrage.barrage.AbsBarrage;
 import com.ss.ugc.live.barrage.barrage.ImageBarrage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

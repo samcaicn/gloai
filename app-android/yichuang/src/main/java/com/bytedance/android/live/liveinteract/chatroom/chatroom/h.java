@@ -782,7 +782,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         }
     }
 
-    public com.bytedance.android.livesdk.h h() {
+    public com.bytedance.android.livesdk.LiveDialogFragment h() {
         this.N = new com.bytedance.android.live.liveinteract.pk.a.d();
         if (this.D == null) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_loading, "string", "ttlive_live_loading"));
@@ -797,7 +797,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         return this.N;
     }
 
-    public com.bytedance.android.livesdk.h i() {
+    public com.bytedance.android.livesdk.LiveDialogFragment i() {
         if (this.E == null) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_loading, "string", "ttlive_live_loading"));
             AnchorLinkRandomMatchDialog anchorLinkRandomMatchDialog = new AnchorLinkRandomMatchDialog();

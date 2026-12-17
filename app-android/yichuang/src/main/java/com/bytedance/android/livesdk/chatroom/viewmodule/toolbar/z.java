@@ -63,7 +63,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
     private PublishSubject<kotlin.ab> B;
     private List<ToolbarButton> a;
     private List<ExtendedToolbarButton.NetworkIcon> b;
-    private Map<ExtendedToolbarButton.NetworkIcon, com.bytedance.android.live.broadcast.api.model.k> c;
+    private Map<ExtendedToolbarButton.NetworkIcon, com.bytedance.android.live.broadcast.api.model.InteractItem> c;
     private Map<ExtendedToolbarButton.NetworkIcon, Integer> d;
     private List<ToolbarButton> e;
     private Map<ExtendedToolbarButton, View> f;
@@ -273,7 +273,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
         this.b = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
     }
 
-    public void a(Map<ExtendedToolbarButton.NetworkIcon, com.bytedance.android.live.broadcast.api.model.k> map) {
+    public void a(Map<ExtendedToolbarButton.NetworkIcon, com.bytedance.android.live.broadcast.api.model.InteractItem> map) {
         this.c = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
     }
 
@@ -693,7 +693,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
 
     private void a(ExtendedToolbarButton.NetworkIcon networkIcon) {
         String str;
-        com.bytedance.android.live.broadcast.api.model.k kVar = (com.bytedance.android.live.broadcast.api.model.k) ZeusTransformUtils.preCheckCast(this.c.get(networkIcon), com.bytedance.android.live.broadcast.api.model.k.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar = (com.bytedance.android.live.broadcast.api.model.InteractItem) ZeusTransformUtils.preCheckCast(this.c.get(networkIcon), com.bytedance.android.live.broadcast.api.model.InteractItem.class, "com.byted.broadcast.lite");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(this.d.get(networkIcon), Integer.class, "com.byted.broadcast.lite");
         if (this.u == null || kVar == null) {
             return;

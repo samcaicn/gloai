@@ -522,12 +522,12 @@ public final class VideoCameraRoomWindowAdapter extends RecyclerView.Adapter<Rec
                 java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
                 com.bytedance.android.live.liveinteract.api.IInteractService r0 = (com.bytedance.android.live.liveinteract.api.IInteractService) r0
                 com.bytedance.android.live.liveinteract.plantform.a.h r0 = r0.getLinkUserInfoCenter()
-                java.lang.Class<com.bytedance.android.live.liveinteract.plantform.d.v> r1 = com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.class
+                java.lang.Class<com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2> r1 = com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.class
                 boolean r1 = com.volcengine.zeus.transform.ZeusTransformUtils.instanceOf(r0, r1)
                 if (r1 == 0) goto L77
-                java.lang.Class<com.bytedance.android.live.liveinteract.plantform.d.v> r1 = com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.class
+                java.lang.Class<com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2> r1 = com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.class
                 java.lang.Object r1 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
-                com.bytedance.android.live.liveinteract.plantform.d.v r1 = (com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2) r1
+                com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2 r1 = (com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2) r1
                 com.bytedance.android.live.base.model.user.User r3 = r7.a()
                 java.lang.String r4 = "guestInfo.user"
                 kotlin.jvm.internal.l.b(r3, r4)
@@ -537,9 +537,9 @@ public final class VideoCameraRoomWindowAdapter extends RecyclerView.Adapter<Rec
                 boolean r1 = r1.k(r3)
                 if (r1 != 0) goto L77
                 r6.updateAnimationStates(r7)
-                java.lang.Class<com.bytedance.android.live.liveinteract.plantform.d.v> r1 = com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.class
+                java.lang.Class<com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2> r1 = com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.class
                 java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
-                com.bytedance.android.live.liveinteract.plantform.d.v r0 = (com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2) r0
+                com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2 r0 = (com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2) r0
                 com.bytedance.android.live.base.model.user.User r1 = r7.a()
                 kotlin.jvm.internal.l.b(r1, r4)
                 java.lang.String r1 = r1.getId()

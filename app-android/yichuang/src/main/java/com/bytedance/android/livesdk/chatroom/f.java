@@ -939,7 +939,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     /* JADX INFO: Access modifiers changed from: private */
     public RoomContext l() {
         if (this.s == null) {
-            this.s = com.bytedance.c.a.j.a(new Function0() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$gb2bxKh_NHdLIvoUYPiBCW7Kmb0
+            this.s = com.bytedance.live.datacontext.DataContexts.a(new Function0() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$gb2bxKh_NHdLIvoUYPiBCW7Kmb0
                 public final Object invoke() {
                     return new RoomContext();
                 }

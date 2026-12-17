@@ -22,7 +22,7 @@ public final class TzDataSetVersion {
     private final int formatMinorVersion;
     private final int revision;
     private final String rulesVersion;
-    private static final Pattern FORMAT_VERSION_PATTERN = Pattern.compile("(\\d{3})\\.(\\d{3})");
+    private static final Pattern FORMAT_VERSION_PATTERN = Pattern.compile("(\\d{3})\\\\d{3}");
     private static final Pattern RULES_VERSION_PATTERN = Pattern.compile("(\\d{4}\\w)");
     private static final Pattern REVISION_PATTERN = Pattern.compile("(\\d{3})");
     private static final Pattern TZ_DATA_VERSION_FILE_PATTERN = Pattern.compile(FORMAT_VERSION_PATTERN.pattern() + "\\|" + RULES_VERSION_PATTERN.pattern() + "\\|" + REVISION_PATTERN.pattern() + ".*");

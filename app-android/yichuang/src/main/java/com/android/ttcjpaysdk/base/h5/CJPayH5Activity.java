@@ -79,7 +79,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.api.push.ILivePushWrapper;
 import com.bytedance.android.live.base.api.push.model.PushUIConfigWrapper;
 import com.bytedance.sdk.bridge.model.IBridgeContext;
-import com.bytedance.sdk.bridge.js.b;
+import com.bytedance.sdk.bridge.js.JsBridgeManager;
 import com.bytedance.sdk.bridge.js.c.a;
 import com.bytedance.sdk.bridge.js.spec.JsbridgeEventHelper;
 import com.volcengine.zeus.activity.GeneratePluginActivity;

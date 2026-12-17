@@ -179,6 +179,6 @@ public class AVResolver {
         if (str.length() < 7 || str.length() > 15) {
             return str.charAt(0) == '[' && str.charAt(str.length() - 1) == ']';
         }
-        return Pattern.compile("([1-9]|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5])(\\.(\\d|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5])){3}").matcher(str).find();
+        return Pattern.compile("([1-9]|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5])(\\\\d|[1-9]\\d|1\\d{2}|2[0-4]\\d|25[0-5]){3}").matcher(str).find();
     }
 }

@@ -27,7 +27,7 @@ import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerUpdateLinkTypeApplyContent;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerUpdateLinkTypeReplyContent;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.SingleTransformer;

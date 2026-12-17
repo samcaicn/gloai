@@ -22,12 +22,12 @@ import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkTagsContainerView;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.i;
 import com.bytedance.android.live.liveinteract.plantform.a.j;
-import com.bytedance.android.live.liveinteract.plantform.d.e;
-import com.bytedance.android.live.liveinteract.plantform.d.t;
+import com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener;
+import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.chatroom.g.a.u;
 import com.bytedance.android.livesdk.chatroom.model.interact.PkCancelDialogInfo;
-import com.bytedance.android.livesdk.h;
+import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -146,7 +146,7 @@ public final class PkCancelMatchDialogV2 extends h {
         setStyle(1, ZeusTransformUtils.mapRes(R.style.ttlive_live_interact_dialog, "style", "ttlive_live_interact_dialog"));
         t tVar = this.f;
         if (tVar != null) {
-            tVar.a((com.bytedance.android.live.liveinteract.plantform.d.m) ZeusTransformUtils.preCheckCast(this.g, com.bytedance.android.live.liveinteract.plantform.d.m.class, "com.byted.broadcast.lite"));
+            tVar.a((com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener) ZeusTransformUtils.preCheckCast(this.g, com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -394,7 +394,7 @@ public final class PkCancelMatchDialogV2 extends h {
         super.onDestroy();
         t tVar = this.f;
         if (tVar != null) {
-            tVar.b((com.bytedance.android.live.liveinteract.plantform.d.m) ZeusTransformUtils.preCheckCast(this.g, com.bytedance.android.live.liveinteract.plantform.d.m.class, "com.byted.broadcast.lite"));
+            tVar.b((com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener) ZeusTransformUtils.preCheckCast(this.g, com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener.class, "com.byted.broadcast.lite"));
         }
     }
 }

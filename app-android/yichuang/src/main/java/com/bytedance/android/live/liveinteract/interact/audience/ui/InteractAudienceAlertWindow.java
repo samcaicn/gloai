@@ -19,7 +19,7 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.z;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog;
-import com.bytedance.android.live.liveinteract.plantform.g.j;
+import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;

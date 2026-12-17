@@ -44,7 +44,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
     public static final a a = new a(null);
     private final String b;
     private Surface c;
-    private com.bytedance.android.live.broadcast.api.model.k d;
+    private com.bytedance.android.live.broadcast.api.model.InteractItem d;
     private MediaPlayer e;
     private View.OnClickListener f;
     private String g;
@@ -84,8 +84,8 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.ui.GameIntroductionDialog.<init>(android.content.Context):void");
     }
 
-    public static final /* synthetic */ com.bytedance.android.live.broadcast.api.model.k b(GameIntroductionDialog gameIntroductionDialog) {
-        com.bytedance.android.live.broadcast.api.model.k kVar = gameIntroductionDialog.d;
+    public static final /* synthetic */ com.bytedance.android.live.broadcast.api.model.InteractItem b(GameIntroductionDialog gameIntroductionDialog) {
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar = gameIntroductionDialog.d;
         if (kVar == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
@@ -104,7 +104,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
             this();
         }
 
-        public static /* synthetic */ GameIntroductionDialog a(a aVar, Context context, com.bytedance.android.live.broadcast.api.model.k kVar, com.bytedance.ies.sdk.widgets.a aVar2, View.OnClickListener onClickListener, boolean z, int i, Object obj) {
+        public static /* synthetic */ GameIntroductionDialog a(a aVar, Context context, com.bytedance.android.live.broadcast.api.model.InteractItem kVar, com.bytedance.ies.sdk.widgets.a aVar2, View.OnClickListener onClickListener, boolean z, int i, Object obj) {
             Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
             View.OnClickListener onClickListener2 = (View.OnClickListener) ZeusTransformUtils.wrapperContextForParams(onClickListener, View.OnClickListener.class, "com.byted.broadcast.lite");
             if ((i & 8) != 0) {
@@ -113,7 +113,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
             return aVar.a(context2, kVar, aVar2, onClickListener2, (i & 16) != 0 ? false : z);
         }
 
-        public final GameIntroductionDialog a(Context context, com.bytedance.android.live.broadcast.api.model.k kVar, com.bytedance.ies.sdk.widgets.a aVar, View.OnClickListener onClickListener, boolean z) {
+        public final GameIntroductionDialog a(Context context, com.bytedance.android.live.broadcast.api.model.InteractItem kVar, com.bytedance.ies.sdk.widgets.a aVar, View.OnClickListener onClickListener, boolean z) {
             Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
             View.OnClickListener onClickListener2 = (View.OnClickListener) ZeusTransformUtils.wrapperContextForParams(onClickListener, View.OnClickListener.class, "com.byted.broadcast.lite");
             kotlin.jvm.internal.l.d(context2, "context");
@@ -130,7 +130,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void a(com.bytedance.android.live.broadcast.api.model.k kVar) {
+    public final void a(com.bytedance.android.live.broadcast.api.model.InteractItem kVar) {
         this.d = kVar;
     }
 
@@ -169,17 +169,17 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         if (findViewById != null) {
             findViewById.setVisibility(8);
         }
-        com.bytedance.android.live.broadcast.api.model.k kVar = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar = this.d;
         if (kVar == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
-        com.bytedance.android.live.broadcast.api.model.i a2 = kVar.a();
+        com.bytedance.android.live.broadcast.api.model.InteractGameExtra a2 = kVar.a();
         if (a2 != null && a2.e() == com.bytedance.android.live.broadcast.api.model.e.b.a()) {
             a();
         }
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.game_name, "id", "game_name")), TextView.class, "com.byted.broadcast.lite");
         if (textView != null) {
-            com.bytedance.android.live.broadcast.api.model.k kVar2 = this.d;
+            com.bytedance.android.live.broadcast.api.model.InteractItem kVar2 = this.d;
             if (kVar2 == null) {
                 kotlin.jvm.internal.l.c("gameItem");
             }
@@ -187,11 +187,11 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         }
         TextView textView2 = (TextView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.game_introduction, "id", "game_introduction")), TextView.class, "com.byted.broadcast.lite");
         if (textView2 != null) {
-            com.bytedance.android.live.broadcast.api.model.k kVar3 = this.d;
+            com.bytedance.android.live.broadcast.api.model.InteractItem kVar3 = this.d;
             if (kVar3 == null) {
                 kotlin.jvm.internal.l.c("gameItem");
             }
-            com.bytedance.android.live.broadcast.api.model.i a3 = kVar3.a();
+            com.bytedance.android.live.broadcast.api.model.InteractGameExtra a3 = kVar3.a();
             textView2.setText((CharSequence) ZeusTransformUtils.preCheckCast(a3 != null ? a3.g() : null, CharSequence.class, "com.byted.broadcast.lite"));
         }
         View findViewById2 = findViewById(ZeusTransformUtils.mapRes(R.id.ttlive_back, "id", "ttlive_back"));
@@ -214,11 +214,11 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         if (findViewById3 != null) {
             findViewById3.setVisibility(this.j ? 0 : 8);
         }
-        com.bytedance.android.live.broadcast.api.model.k kVar4 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar4 = this.d;
         if (kVar4 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
-        com.bytedance.android.live.broadcast.api.model.i a4 = kVar4.a();
+        com.bytedance.android.live.broadcast.api.model.InteractGameExtra a4 = kVar4.a();
         if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(a4 != null ? a4.c() : null, CharSequence.class, "com.byted.broadcast.lite"))) {
             HSImageView hSImageView = (HSImageView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.intro_image, "id", "intro_image")), HSImageView.class, "com.byted.broadcast.lite");
             if (hSImageView != null) {
@@ -242,11 +242,11 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                     textureView3.setOutlineProvider((ViewOutlineProvider) ZeusTransformUtils.preCheckCast(new e(), ViewOutlineProvider.class, "com.byted.broadcast.lite"));
                 }
             }
-            com.bytedance.android.live.broadcast.api.model.k kVar5 = this.d;
+            com.bytedance.android.live.broadcast.api.model.InteractItem kVar5 = this.d;
             if (kVar5 == null) {
                 kotlin.jvm.internal.l.c("gameItem");
             }
-            com.bytedance.android.live.broadcast.api.model.i a5 = kVar5.a();
+            com.bytedance.android.live.broadcast.api.model.InteractGameExtra a5 = kVar5.a();
             String c2 = a5 != null ? a5.c() : null;
             if (c2 == null) {
                 kotlin.jvm.internal.l.a();
@@ -270,11 +270,11 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 aVar.c(ZeusTransformUtils.mapRes(R.drawable.ttlive_game_intro_image_load_fail, "drawable", "ttlive_game_intro_image_load_fail"));
             }
             HSImageView hSImageView4 = (HSImageView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.intro_image, "id", "intro_image")), HSImageView.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.broadcast.api.model.k kVar6 = this.d;
+            com.bytedance.android.live.broadcast.api.model.InteractItem kVar6 = this.d;
             if (kVar6 == null) {
                 kotlin.jvm.internal.l.c("gameItem");
             }
-            com.bytedance.android.live.broadcast.api.model.i a6 = kVar6.a();
+            com.bytedance.android.live.broadcast.api.model.InteractGameExtra a6 = kVar6.a();
             com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView4, a6 != null ? a6.b() : null, ZeusTransformUtils.mapRes(R.drawable.ttlive_game_intro_media_bg, "drawable", "ttlive_game_intro_media_bg"));
         }
         HSImageView hSImageView5 = (HSImageView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.dialog_top_bg, "id", "dialog_top_bg")), HSImageView.class, "com.byted.broadcast.lite");
@@ -284,7 +284,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         b();
         this.i = System.currentTimeMillis();
         com.bytedance.android.live.broadcast.api.game.interactgame.r rVar = com.bytedance.android.live.broadcast.api.game.interactgame.r.a;
-        com.bytedance.android.live.broadcast.api.model.k kVar7 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar7 = this.d;
         if (kVar7 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
@@ -317,9 +317,9 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         @Override // android.content.DialogInterface.OnDismissListener
         public final void onDismiss(DialogInterface dialogInterface) {
             if (GameIntroductionDialog.this.k) {
-                ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logGameIntroClick(0, GameIntroductionDialog.b(GameIntroductionDialog.this));
+                ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logGameIntroClick(0, GameIntroductionDialog.b(GameIntroductionDialog.this));
             } else {
-                ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logGameIntroClick(1, GameIntroductionDialog.b(GameIntroductionDialog.this));
+                ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logGameIntroClick(1, GameIntroductionDialog.b(GameIntroductionDialog.this));
             }
         }
     }
@@ -521,20 +521,20 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
 
     private final void b() {
         com.bytedance.android.live.broadcast.api.game.interactgame.d dVar = com.bytedance.android.live.broadcast.api.game.interactgame.d.a;
-        com.bytedance.android.live.broadcast.api.model.k kVar = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar = this.d;
         if (kVar == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
-        com.bytedance.android.live.broadcast.api.model.i a2 = kVar.a();
+        com.bytedance.android.live.broadcast.api.model.InteractGameExtra a2 = kVar.a();
         long d2 = a2 != null ? a2.d() : 0L;
-        com.bytedance.android.live.broadcast.api.model.k kVar2 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar2 = this.d;
         if (kVar2 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
         String c2 = kVar2.c();
         WMiniGameUtil wMiniGameUtil = WMiniGameUtil.a;
         com.bytedance.ies.sdk.widgets.a aVar = this.h;
-        com.bytedance.android.live.broadcast.api.model.k kVar3 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar3 = this.d;
         if (kVar3 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
@@ -542,12 +542,12 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         IService a3 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a3, "ServiceManager.getServic…eractService::class.java)");
         dVar.a(d2, c2, z, ((IInteractService) ZeusTransformUtils.preCheckCast(a3, IInteractService.class, "com.byted.broadcast.lite")).getPkState() == 1);
-        com.bytedance.android.live.broadcast.api.model.k kVar4 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar4 = this.d;
         if (kVar4 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
         if (kVar4.b() == com.bytedance.android.live.broadcast.api.model.j.j.a()) {
-            com.bytedance.android.live.broadcast.api.model.k kVar5 = this.d;
+            com.bytedance.android.live.broadcast.api.model.InteractItem kVar5 = this.d;
             if (kVar5 == null) {
                 kotlin.jvm.internal.l.c("gameItem");
             }
@@ -555,27 +555,27 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 HashMap hashMap = new HashMap();
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("_param_for_special", "micro_game");
                 Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.broadcast.api.model.k kVar6 = this.d;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar6 = this.d;
                 if (kVar6 == null) {
                     kotlin.jvm.internal.l.c("gameItem");
                 }
-                com.bytedance.android.live.broadcast.api.model.i a4 = kVar6.a();
+                com.bytedance.android.live.broadcast.api.model.InteractGameExtra a4 = kVar6.a();
                 if (a4 == null) {
                     kotlin.jvm.internal.l.a();
                 }
                 map.put("mp_id", a4.p());
                 Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.broadcast.api.model.k kVar7 = this.d;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar7 = this.d;
                 if (kVar7 == null) {
                     kotlin.jvm.internal.l.c("gameItem");
                 }
-                com.bytedance.android.live.broadcast.api.model.i a5 = kVar7.a();
+                com.bytedance.android.live.broadcast.api.model.InteractGameExtra a5 = kVar7.a();
                 if (a5 == null) {
                     kotlin.jvm.internal.l.a();
                 }
                 map2.put("mp_gid", String.valueOf(a5.o()));
                 Map map3 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.broadcast.api.model.k kVar8 = this.d;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar8 = this.d;
                 if (kVar8 == null) {
                     kotlin.jvm.internal.l.c("gameItem");
                 }
@@ -585,11 +585,11 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("location", "com_component");
                 IWMiniGameService iWMiniGameService = this.l;
                 if (iWMiniGameService != null) {
-                    com.bytedance.android.live.broadcast.api.model.k kVar9 = this.d;
+                    com.bytedance.android.live.broadcast.api.model.InteractItem kVar9 = this.d;
                     if (kVar9 == null) {
                         kotlin.jvm.internal.l.c("gameItem");
                     }
-                    com.bytedance.android.live.broadcast.api.model.i a6 = kVar9.a();
+                    com.bytedance.android.live.broadcast.api.model.InteractGameExtra a6 = kVar9.a();
                     if (a6 == null) {
                         kotlin.jvm.internal.l.a();
                     }
@@ -605,20 +605,20 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
     public final void c() {
         long currentTimeMillis = System.currentTimeMillis() - this.i;
         com.bytedance.android.live.broadcast.api.game.interactgame.d dVar = com.bytedance.android.live.broadcast.api.game.interactgame.d.a;
-        com.bytedance.android.live.broadcast.api.model.k kVar = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar = this.d;
         if (kVar == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
-        com.bytedance.android.live.broadcast.api.model.i a2 = kVar.a();
+        com.bytedance.android.live.broadcast.api.model.InteractGameExtra a2 = kVar.a();
         long d2 = a2 != null ? a2.d() : 0L;
-        com.bytedance.android.live.broadcast.api.model.k kVar2 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar2 = this.d;
         if (kVar2 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
         String c2 = kVar2.c();
         WMiniGameUtil wMiniGameUtil = WMiniGameUtil.a;
         com.bytedance.ies.sdk.widgets.a aVar = this.h;
-        com.bytedance.android.live.broadcast.api.model.k kVar3 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar3 = this.d;
         if (kVar3 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
@@ -626,12 +626,12 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
         IService a3 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a3, "ServiceManager.getServic…eractService::class.java)");
         dVar.a(d2, c2, z, currentTimeMillis, ((IInteractService) ZeusTransformUtils.preCheckCast(a3, IInteractService.class, "com.byted.broadcast.lite")).getPkState() == 1);
-        com.bytedance.android.live.broadcast.api.model.k kVar4 = this.d;
+        com.bytedance.android.live.broadcast.api.model.InteractItem kVar4 = this.d;
         if (kVar4 == null) {
             kotlin.jvm.internal.l.c("gameItem");
         }
         if (kVar4.b() == com.bytedance.android.live.broadcast.api.model.j.j.a()) {
-            com.bytedance.android.live.broadcast.api.model.k kVar5 = this.d;
+            com.bytedance.android.live.broadcast.api.model.InteractItem kVar5 = this.d;
             if (kVar5 == null) {
                 kotlin.jvm.internal.l.c("gameItem");
             }
@@ -639,27 +639,27 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 HashMap hashMap = new HashMap();
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("_param_for_special", "micro_game");
                 Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.broadcast.api.model.k kVar6 = this.d;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar6 = this.d;
                 if (kVar6 == null) {
                     kotlin.jvm.internal.l.c("gameItem");
                 }
-                com.bytedance.android.live.broadcast.api.model.i a4 = kVar6.a();
+                com.bytedance.android.live.broadcast.api.model.InteractGameExtra a4 = kVar6.a();
                 if (a4 == null) {
                     kotlin.jvm.internal.l.a();
                 }
                 map.put("mp_id", a4.p());
                 Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.broadcast.api.model.k kVar7 = this.d;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar7 = this.d;
                 if (kVar7 == null) {
                     kotlin.jvm.internal.l.c("gameItem");
                 }
-                com.bytedance.android.live.broadcast.api.model.i a5 = kVar7.a();
+                com.bytedance.android.live.broadcast.api.model.InteractGameExtra a5 = kVar7.a();
                 if (a5 == null) {
                     kotlin.jvm.internal.l.a();
                 }
                 map2.put("mp_gid", String.valueOf(a5.o()));
                 Map map3 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.broadcast.api.model.k kVar8 = this.d;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar8 = this.d;
                 if (kVar8 == null) {
                     kotlin.jvm.internal.l.c("gameItem");
                 }
@@ -669,11 +669,11 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("location", "com_component");
                 IWMiniGameService iWMiniGameService = this.l;
                 if (iWMiniGameService != null) {
-                    com.bytedance.android.live.broadcast.api.model.k kVar9 = this.d;
+                    com.bytedance.android.live.broadcast.api.model.InteractItem kVar9 = this.d;
                     if (kVar9 == null) {
                         kotlin.jvm.internal.l.c("gameItem");
                     }
-                    com.bytedance.android.live.broadcast.api.model.i a6 = kVar9.a();
+                    com.bytedance.android.live.broadcast.api.model.InteractGameExtra a6 = kVar9.a();
                     if (a6 == null) {
                         kotlin.jvm.internal.l.a();
                     }

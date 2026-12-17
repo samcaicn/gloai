@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel
 
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.bm;
+import com.bytedance.android.livesdk.utils.StateMachine;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.ab;
@@ -81,7 +81,7 @@ public final class GiftTabViewModelNew extends AbsGiftViewModelNew {
             java.lang.Class<kotlin.jvm.functions.Function1> r2 = kotlin.jvm.functions.Function1.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r2, r1)
             kotlin.jvm.functions.Function1 r0 = (kotlin.jvm.functions.Function1) r0
-            com.bytedance.android.livesdk.utils.bm r4 = r4.c(r0)
+            com.bytedance.android.livesdk.utils.StateMachine r4 = r4.c(r0)
             r3.b = r4
             return
         */

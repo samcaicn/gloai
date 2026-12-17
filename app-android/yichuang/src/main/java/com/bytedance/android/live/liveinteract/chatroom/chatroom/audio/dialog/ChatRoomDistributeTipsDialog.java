@@ -25,13 +25,13 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkAudienceApi;
-import com.bytedance.android.live.liveinteract.widget.widget.e;
+import com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog;
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.model.LinkmicAudienceSetting;
 import com.bytedance.android.livesdk.chatroom.model.DelegateSetting;
-import com.bytedance.android.livesdk.h;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.LiveDialogFragment;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -49,7 +49,7 @@ import org.json.JSONObject;
 
 /* compiled from: ChatRoomDistributeTipsDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0002\u0018\u0000  2\u00020\u0001:\u0001 B\u0005¢\u0006\u0002\u0010\u0002J\b\u0010\u0005\u001a\u00020\u0006H\u0002J\b\u0010\u0007\u001a\u00020\u0006H\u0002J\b\u0010\b\u001a\u00020\u0006H\u0002J\b\u0010\t\u001a\u00020\u0006H\u0002J\b\u0010\n\u001a\u00020\u0006H\u0002J\b\u0010\u000b\u001a\u00020\u0006H\u0002J\b\u0010\f\u001a\u00020\u0006H\u0002J\u0012\u0010\r\u001a\u00020\u00062\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0016J\u0012\u0010\u0010\u001a\u00020\u00062\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0016J\u0012\u0010\u0011\u001a\u00020\u00122\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0016J&\u0010\u0013\u001a\u0004\u0018\u00010\u00142\u0006\u0010\u0015\u001a\u00020\u00162\b\u0010\u0017\u001a\u0004\u0018\u00010\u00182\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0016J\b\u0010\u0019\u001a\u00020\u0006H\u0016J\u001a\u0010\u001a\u001a\u00020\u00062\u0006\u0010\u001b\u001a\u00020\u00142\b\u0010\u000e\u001a\u0004\u0018\u00010\u000fH\u0016J\b\u0010\u001c\u001a\u00020\u0006H\u0002J\u0010\u0010\u001d\u001a\u00020\u00062\u0006\u0010\u001e\u001a\u00020\u001fH\u0002R\u0010\u0010\u0003\u001a\u0004\u0018\u00010\u0004X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/audio/dialog/ChatRoomDistributeTipsDialog;", "Lcom/bytedance/android/livesdk/LiveDialogFragment;", "()V", "mDelegateSetting", "Lcom/bytedance/android/livesdk/chatroom/model/DelegateSetting;", "initCustomView", "", "initLisenter", "initSwitchLisenter", "initView", "logConfirm", "logDismiss", "logShow", "onActivityCreated", "savedInstanceState", "Landroid/os/Bundle;", "onCreate", "onCreateDialog", "Landroid/app/Dialog;", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "onDestroy", "onViewCreated", "view", "showLinkmicDistributionDialog", "updateLinkDistributionStatus", NotificationCompat.CATEGORY_STATUS, "", "Companion", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.a.c.b, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.dialog.ChatRoomDistributeTipsDialog, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public final class ChatRoomDistributeTipsDialog extends h {
 
@@ -296,15 +296,15 @@ public final class ChatRoomDistributeTipsDialog extends h {
     private final void a() {
         String d;
         ImageModel c2;
-        com.bytedance.android.live.base.model.user.h a2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a();
+        com.bytedance.android.live.base.model.user.h a2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a();
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic….java).user().currentUser");
         ImageModel avatarMedium = a2.getAvatarMedium();
         if (avatarMedium != null) {
-            com.bytedance.android.livesdk.chatroom.n.l.b((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.avatar_iv, "id", "avatar_iv")), HSImageView.class, "com.byted.broadcast.lite"), avatarMedium, ZeusTransformUtils.mapRes(R.drawable.ttlive_img_avatar_empty, "drawable", "ttlive_img_avatar_empty"));
+            com.bytedance.android.livesdk.chatroom.utils.l.b((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.avatar_iv, "id", "avatar_iv")), HSImageView.class, "com.byted.broadcast.lite"), avatarMedium, ZeusTransformUtils.mapRes(R.drawable.ttlive_img_avatar_empty, "drawable", "ttlive_img_avatar_empty"));
         }
         l lVar = this.f4555b;
         if (lVar != null && (c2 = lVar.c()) != null) {
-            com.bytedance.android.livesdk.chatroom.n.l.a((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.iv_interact_status_tips, "id", "iv_interact_status_tips")), HSImageView.class, "com.byted.broadcast.lite"), c2);
+            com.bytedance.android.livesdk.chatroom.utils.l.a((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.iv_interact_status_tips, "id", "iv_interact_status_tips")), HSImageView.class, "com.byted.broadcast.lite"), c2);
         }
         l lVar2 = this.f4555b;
         if (lVar2 != null && (d = lVar2.d()) != null) {
@@ -369,9 +369,9 @@ public final class ChatRoomDistributeTipsDialog extends h {
         IService a2 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…eractService::class.java)");
         int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map, Integer.valueOf(currentScene), (Integer) null, 4, (Object) null);
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map, currentScene);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_link_distribute_panel_show", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map, Integer.valueOf(currentScene), (Integer) null, 4, (Object) null);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map, currentScene);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_link_distribute_panel_show", map, new Object[]{Room.class, s.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -380,8 +380,8 @@ public final class ChatRoomDistributeTipsDialog extends h {
         IService a2 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…eractService::class.java)");
         int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map, Integer.valueOf(currentScene), (Integer) null, 4, (Object) null);
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map, currentScene);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map, Integer.valueOf(currentScene), (Integer) null, 4, (Object) null);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map, currentScene);
         com.bytedance.android.livesdk.ao.c cVar = com.bytedance.android.livesdk.ao.b.gp;
         kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.CHATROOM_DISTRIBUTE_RANGE");
         int value = ((LinkmicAudienceSetting.LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(cVar.getValue(), LinkmicAudienceSetting.LinkmicSettingStatus.class, "com.byted.broadcast.lite")).getValue();
@@ -394,7 +394,7 @@ public final class ChatRoomDistributeTipsDialog extends h {
             LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OFF.getValue();
         }
         map.put("selection", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_distribution_popup_click", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_distribution_popup_click", map, new Object[]{Room.class, s.class});
     }
 
     private final void g() {
@@ -416,7 +416,7 @@ public final class ChatRoomDistributeTipsDialog extends h {
         Object value = cVar.getValue();
         kotlin.jvm.internal.l.b(value, "LivePluginProperties.ENA…ISTRIBUTE_TO_FRIEND.value");
         map.put("switch_status", ((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "on" : "off");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_link_distribute_panel_close", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_link_distribute_panel_close", map, new Object[]{Room.class, s.class});
     }
 
     public void onDestroy() {

@@ -18,9 +18,9 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.liveinteract.plantform.a.j;
-import com.bytedance.android.live.liveinteract.plantform.d.t;
+import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
 import com.bytedance.android.live.room.m;
-import com.bytedance.android.livesdk.h;
+import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -41,7 +41,7 @@ public final class PkCancelMatchDialog extends h {
 
     /* renamed from: c, reason: collision with root package name */
     private final t f4604c;
-    private final com.bytedance.android.live.liveinteract.plantform.d.e d;
+    private final com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener d;
     private HashMap e;
 
     public void _$_clearFindViewByIdCache() {
@@ -80,7 +80,7 @@ public final class PkCancelMatchDialog extends h {
         this.f4602a = ((m) ZeusTransformUtils.preCheckCast(a2, m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         j a3 = j.e.a();
         this.f4604c = a3 != null ? a3.h() : null;
-        this.d = (com.bytedance.android.live.liveinteract.plantform.d.e) ZeusTransformUtils.preCheckCast(new a(), com.bytedance.android.live.liveinteract.plantform.d.e.class, "com.byted.broadcast.lite");
+        this.d = (com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener) ZeusTransformUtils.preCheckCast(new a(), com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener.class, "com.byted.broadcast.lite");
     }
 
     /* renamed from: a, reason: from getter */
@@ -96,7 +96,7 @@ public final class PkCancelMatchDialog extends h {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000+\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u001a\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016J0\u0010\b\u001a\u00020\u00032\u0006\u0010\t\u001a\u00020\u00072\u0006\u0010\n\u001a\u00020\u00072\u0006\u0010\u000b\u001a\u00020\f2\u0006\u0010\r\u001a\u00020\u000e2\u0006\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\u000f"}, d2 = {"com/bytedance/android/live/liveinteract/chatroom/chatroom/dialog/PkCancelMatchDialog$baseLinkOutListener$1", "Lcom/bytedance/android/live/liveinteract/plantform/core/BaseLinkOutListener;", "onCancelInviteFailed", "", "throwable", "", "startTime", "", "onCancelInviteSuccess", "channelId", "toRoomId", "secToUserId", "", "cancelType", "", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.c.b$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    public static final class a extends com.bytedance.android.live.liveinteract.plantform.d.e {
+    public static final class a extends com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener {
         a() {
         }
 
@@ -121,7 +121,7 @@ public final class PkCancelMatchDialog extends h {
         setStyle(1, ZeusTransformUtils.mapRes(R.style.ttlive_live_interact_dialog, "style", "ttlive_live_interact_dialog"));
         t tVar = this.f4604c;
         if (tVar != null) {
-            tVar.a((com.bytedance.android.live.liveinteract.plantform.d.m) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.live.liveinteract.plantform.d.m.class, "com.byted.broadcast.lite"));
+            tVar.a((com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -287,7 +287,7 @@ public final class PkCancelMatchDialog extends h {
         super.onDestroy();
         t tVar = this.f4604c;
         if (tVar != null) {
-            tVar.b((com.bytedance.android.live.liveinteract.plantform.d.m) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.live.liveinteract.plantform.d.m.class, "com.byted.broadcast.lite"));
+            tVar.b((com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener.class, "com.byted.broadcast.lite"));
         }
     }
 }

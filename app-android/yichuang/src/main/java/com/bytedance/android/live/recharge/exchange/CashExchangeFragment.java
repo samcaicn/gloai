@@ -300,7 +300,7 @@ public final class CashExchangeFragment extends LiveDialogFragment implements On
         com.bytedance.live.datacontext.IMutableNonNull<Boolean> c2;
         Boolean bool;
         super.onCreate(savedInstanceState);
-        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.live.datacontext.DataContexts.a(RoomContext.class);
         if (!ZeusTransformUtils.instanceOf(a2, RoomContext.class)) {
             a2 = null;
         }

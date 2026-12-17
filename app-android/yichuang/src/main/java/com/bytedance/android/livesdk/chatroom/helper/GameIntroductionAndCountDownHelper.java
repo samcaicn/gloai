@@ -2,9 +2,9 @@ package com.bytedance.android.livesdk.chatroom.helper;
 
 import android.content.Context;
 import android.view.View;
-import com.bytedance.android.live.broadcast.api.game.interactgame.p;
-import com.bytedance.android.live.broadcast.api.model.i;
-import com.bytedance.android.live.broadcast.api.model.k;
+import com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener;
+import com.bytedance.android.live.broadcast.api.model.InteractGameExtra;
+import com.bytedance.android.live.broadcast.api.model.InteractItem;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.chatroom.ui.GameCountDownDialog;
 import com.bytedance.android.livesdk.chatroom.ui.GameIntroductionDialog;

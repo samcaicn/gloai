@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.wminigame;
 
-import com.bytedance.android.live.broadcast.api.model.i;
-import com.bytedance.android.live.broadcast.api.model.k;
+import com.bytedance.android.live.broadcast.api.model.InteractGameExtra;
+import com.bytedance.android.live.broadcast.api.model.InteractItem;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.ies.sdk.widgets.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

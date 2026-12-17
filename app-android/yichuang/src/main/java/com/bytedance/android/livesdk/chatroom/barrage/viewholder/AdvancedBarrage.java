@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.chatroom.barrage.viewholder;
 import android.view.View;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
-import com.ss.ugc.live.barrage.a.a;
+import com.ss.ugc.live.barrage.barrage.AbsBarrage;
 import com.ss.ugc.live.barrage.barrage.MultilineBarrage;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import kotlin.Metadata;

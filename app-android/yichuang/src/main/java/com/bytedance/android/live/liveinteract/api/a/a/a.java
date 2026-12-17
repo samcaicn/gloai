@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a;
 
 import android.os.Looper;
 import androidx.lifecycle.MutableLiveData;
-import com.bytedance.android.live.liveinteract.plantform.g.g;
+import com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.Sticker;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

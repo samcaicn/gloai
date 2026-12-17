@@ -23,7 +23,7 @@ import kotlin.jvm.internal.l;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0000\n\u0002\u0010\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\b\u0004\u0018\u0000 \u001d2\u00020\u0001:\u0001\u001dB\u001d\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007¢\u0006\u0002\u0010\bJ\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0014J\u001e\u0010\u0018\u001a\u00020\u00152\f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00170\u001a2\u0006\u0010\u001b\u001a\u00020\u0011H\u0014J\b\u0010\u001c\u001a\u00020\u0015H\u0016R\u0014\u0010\t\u001a\u00020\n8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00110\u0010X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001e"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/barrage/controller/DiggPathController;", "Lcom/ss/ugc/live/barrage/controller/AbsBarrageController;", "barrageView", "Lcom/ss/ugc/live/barrage/view/BarrageLayout;", "path", "Landroid/graphics/Path;", "duration", "", "(Lcom/ss/ugc/live/barrage/view/BarrageLayout;Landroid/graphics/Path;I)V", "diggAnimOptimization", "", "getDiggAnimOptimization", "()Z", "pathMeasure", "Landroid/graphics/PathMeasure;", "progressList", "Ljava/util/ArrayList;", "", "startPos", "", "onBarrageAdded", "", "barrage", "Lcom/ss/ugc/live/barrage/barrage/AbsBarrage;", "onPlayBarrage", "runningBarrageList", "", "deltaTime", "release", "Companion", "livebarrage-api_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.chatroom.barrage.b.b, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class DiggPathController extends com.ss.ugc.live.barrage.c.a {
+public final class DiggPathController extends com.ss.ugc.live.barrage.controller.AbsBarrageController {
     public static final a a = new a(null);
     private final float[] e;
     private final ArrayList<Float> f;
@@ -51,12 +51,12 @@ public final class DiggPathController extends com.ss.ugc.live.barrage.c.a {
         return 8 == (((Number) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Number.class, "com.byted.broadcast.lite")).intValue() & 8);
     }
 
-    public void a(com.ss.ugc.live.barrage.a.a aVar) {
+    public void a(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
         l.d(aVar, "barrage");
         i();
     }
 
-    public void a(List<com.ss.ugc.live.barrage.a.a> list, float f) {
+    public void a(List<com.ss.ugc.live.barrage.barrage.AbsBarrage> list, float f) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         l.d(list2, "runningBarrageList");
         float f2 = f / this.h;
@@ -64,7 +64,7 @@ public final class DiggPathController extends com.ss.ugc.live.barrage.c.a {
         ListIterator<Float> listIterator = this.f.listIterator();
         l.b(listIterator, "progressList.listIterator()");
         while (it.hasNext()) {
-            com.ss.ugc.live.barrage.a.a aVar = (com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite");
+            com.ss.ugc.live.barrage.barrage.AbsBarrage aVar = (com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite");
             Float next = listIterator.next();
             l.b(next, "progressIterator.next()");
             float floatValue = ((Number) ZeusTransformUtils.preCheckCast(next, Number.class, "com.byted.broadcast.lite")).floatValue();
@@ -110,7 +110,7 @@ public final class DiggPathController extends com.ss.ugc.live.barrage.c.a {
             }
         }
         while (true) {
-            com.ss.ugc.live.barrage.a.a k = k();
+            com.ss.ugc.live.barrage.barrage.AbsBarrage k = k();
             if (k == null) {
                 return;
             }

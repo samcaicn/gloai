@@ -19,7 +19,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.m;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAdminService;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService;
@@ -43,7 +43,7 @@ import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.bytedance.ies.sdk.widgets.a;
 import com.google.android.material.tabs.TabLayout;
@@ -742,12 +742,12 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
                     if (TalkRoomABSettingUtils.a(VideoTalkAdminInviteFragment.this.getMIsAnchor())) {
                         bVar = VideoTalkAdminInviteFragment.this.mDialog;
                         bVar.dismiss();
-                        com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e a4 = e.a.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e.b, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d(), VideoTalkAdminInviteFragment.this.getMIsAnchor(), VideoTalkAdminInviteFragment.this.getRequestPage(), (String) null, (com.bytedance.android.live.liveinteract.api.FeedbackDialogListener) null, 24, (Object) null);
+                        com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog a4 = e.a.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog.b, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d(), VideoTalkAdminInviteFragment.this.getMIsAnchor(), VideoTalkAdminInviteFragment.this.getRequestPage(), (String) null, (com.bytedance.android.live.liveinteract.api.FeedbackDialogListener) null, 24, (Object) null);
                         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(VideoTalkAdminInviteFragment.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
                         if (context == null) {
                             throw new u("null cannot be cast to non-null type android.support.v4.app.FragmentActivity");
                         }
-                        a4.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e.a);
+                        a4.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog.a);
                         return;
                     }
                     VideoTalkAdminInviteFragment.this.wannaDisconnect();
@@ -838,12 +838,12 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
     /* JADX INFO: Access modifiers changed from: private */
     public final void onEndLinkClick() {
         if (TalkRoomABSettingUtils.a(this.mIsAnchor)) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e a = e.a.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e.b, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d(), this.mIsAnchor, this.requestPage, (String) null, (com.bytedance.android.live.liveinteract.api.FeedbackDialogListener) null, 24, (Object) null);
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog a = e.a.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog.b, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d(), this.mIsAnchor, this.requestPage, (String) null, (com.bytedance.android.live.liveinteract.api.FeedbackDialogListener) null, 24, (Object) null);
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             if (context == null) {
                 throw new u("null cannot be cast to non-null type android.support.v4.app.FragmentActivity");
             }
-            a.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e.a);
+            a.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog.a);
             return;
         }
         new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(5).b(ZeusTransformUtils.mapRes(R.string.ttlive_video_talk_room_turn_off_confirm_title, "string", "ttlive_video_talk_room_turn_off_confirm_title")).c(ZeusTransformUtils.mapRes(R.string.ttlive_video_talk_room_turn_off_tips, "string", "ttlive_video_talk_room_turn_off_tips")).a(2.0f).b(0, ZeusTransformUtils.mapRes(R.string.ttlive_video_talk_room_off_confirm, "string", "ttlive_video_talk_room_off_confirm"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkAdminInviteFragment$onEndLinkClick$liveDialog$1

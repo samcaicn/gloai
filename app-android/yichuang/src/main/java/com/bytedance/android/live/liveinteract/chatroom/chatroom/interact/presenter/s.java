@@ -18,7 +18,7 @@ import com.bytedance.android.live.liveinteract.pk.PkEndAction;
 import com.bytedance.android.live.liveinteract.pk.PkEndOptimizeAction;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.chatroom.event.u;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.presenter.n;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;

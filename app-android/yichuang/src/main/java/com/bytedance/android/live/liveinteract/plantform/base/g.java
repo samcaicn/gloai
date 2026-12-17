@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.plantform.base;
 
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a;
 import com.bytedance.android.livesdk.LiveDialogFragment;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.ies.sdk.widgets.LiveWidget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import javax.annotation.Nullable;

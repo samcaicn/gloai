@@ -179,7 +179,7 @@ public final class LivePushImpl implements ILivePushWrapper {
                         if (this.a.a(this.e)) {
                             this.a.b++;
                             LivePushImpl livePushImpl = this.a;
-                            String b = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().b();
+                            String b = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().b();
                             l.b(b, "ServiceManager.getServic…ava).user().currentUserId");
                             livePushImpl.c = b;
                         }
@@ -283,14 +283,14 @@ public final class LivePushImpl implements ILivePushWrapper {
         if (!com.bytedance.android.live.uikit.a.a.a.j()) {
             throw ((Throwable) ZeusTransformUtils.preCheckCast(new kotlin.m("暂未支持"), Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
-        if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().d()) {
+        if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().d()) {
             if (pushCallbackWrapper != null) {
                 pushCallbackWrapper.onFailed((Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException("未登录或未授权"), Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 return;
             }
             return;
         }
-        if (a(pushType) && (!l.a(this.c, ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().b()))) {
+        if (a(pushType) && (!l.a(this.c, ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().b()))) {
             this.b = 1;
         }
         if (!a(pushType) || this.b <= 3) {

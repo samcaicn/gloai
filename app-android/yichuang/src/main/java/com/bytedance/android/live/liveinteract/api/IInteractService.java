@@ -69,7 +69,7 @@ public interface IInteractService extends d {
 
     com.bytedance.android.livesdk.widget.CommonBottomDialog getDynamicEmojiDialog(Context context, com.bytedance.ies.sdk.widgets.a aVar, String str);
 
-    com.bytedance.android.livesdk.h getFeedbackDialog(int i, boolean z, String str, String str2, FeedbackDialogListener feedbackDialogListener);
+    com.bytedance.android.livesdk.LiveDialogFragment getFeedbackDialog(int i, boolean z, String str, String str2, FeedbackDialogListener feedbackDialogListener);
 
     e getInteractAudienceService();
 

@@ -175,7 +175,7 @@ public class q extends n<a> implements Observer<d>, g {
             return;
         }
         String str = ((MvpListInfo.MvpExtra) ZeusTransformUtils.preCheckCast(list.get(0), MvpListInfo.MvpExtra.class, "com.byted.broadcast.lite")).nickname;
-        if (((MvpListInfo.MvpExtra) ZeusTransformUtils.preCheckCast(list.get(0), MvpListInfo.MvpExtra.class, "com.byted.broadcast.lite")).userId == ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()) {
+        if (((MvpListInfo.MvpExtra) ZeusTransformUtils.preCheckCast(list.get(0), MvpListInfo.MvpExtra.class, "com.byted.broadcast.lite")).userId == ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()) {
             a2 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_pk_mvp_self_message, "string", "ttlive_live_interact_pk_mvp_self_message"));
         } else {
             a2 = eVar == c.e.LEFT_WON ? an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_pk_mvp_others_message, "string", "ttlive_live_interact_pk_mvp_others_message"), str) : null;

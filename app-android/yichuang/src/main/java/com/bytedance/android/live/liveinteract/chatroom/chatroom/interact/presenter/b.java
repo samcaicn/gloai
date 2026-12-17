@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.prese
 
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.core.u;
-import com.bytedance.android.live.liveinteract.plantform.g.j;
+import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -55,7 +55,7 @@ public class b extends com.bytedance.ies.a.b<a> {
     }
 
     public boolean a(boolean z) {
-        d b2 = this.g.b(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b(), com.bytedance.android.live.linkpk.d.h().d);
+        d b2 = this.g.b(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b(), com.bytedance.android.live.linkpk.d.h().d);
         if (!this.f && z) {
             return (b2 == null || b2.d == 2) ? false : true;
         }
@@ -67,7 +67,7 @@ public class b extends com.bytedance.ies.a.b<a> {
     }
 
     public int b() {
-        d b2 = this.g.b(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b(), com.bytedance.android.live.linkpk.d.h().d);
+        d b2 = this.g.b(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b(), com.bytedance.android.live.linkpk.d.h().d);
         if (b2 != null) {
             return b2.d;
         }

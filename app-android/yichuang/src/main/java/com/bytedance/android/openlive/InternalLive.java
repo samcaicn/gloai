@@ -3,7 +3,7 @@ package com.bytedance.android.openlive;
 import android.app.Application;
 import android.content.Context;
 import android.util.Log;
-import com.bytedance.android.dy.saas.b.e;
+import com.bytedance.android.dy.saas.utuid.UtUidConfig;
 import com.bytedance.android.live.base.api.ILiveInitCallbackWrapper;
 import com.bytedance.android.live.base.api.MethodChannelServiceWrapper;
 import com.bytedance.android.live.base.api.PartnerExtra;

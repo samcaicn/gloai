@@ -19,7 +19,7 @@ public class a implements IWebViewActionHandler {
         return null;
     }
 
-    public boolean a(Context context, com.bytedance.android.livesdk.h hVar) {
+    public boolean a(Context context, com.bytedance.android.livesdk.LiveDialogFragment hVar) {
         return false;
     }
 
@@ -34,7 +34,7 @@ public class a implements IWebViewActionHandler {
     }
 
     public boolean a(Context context, Uri uri, Context context2) {
-        return a((Context) ZeusTransformUtils.wrapperContextForParams(context2, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (com.bytedance.android.livesdk.h) a(uri));
+        return a((Context) ZeusTransformUtils.wrapperContextForParams(context2, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (com.bytedance.android.livesdk.LiveDialogFragment) a(uri));
     }
 
     public static int a(Uri uri, String str, int i) {

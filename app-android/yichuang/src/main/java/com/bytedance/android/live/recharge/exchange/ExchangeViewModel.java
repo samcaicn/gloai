@@ -362,7 +362,7 @@ public final class ExchangeViewModel extends ViewModel {
         Observable take;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(context2, "context");
-        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.live.datacontext.DataContexts.a(RoomContext.class);
         if (!ZeusTransformUtils.instanceOf(a2, RoomContext.class)) {
             a2 = null;
         }

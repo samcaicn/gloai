@@ -28,9 +28,9 @@ import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;
 import com.bytedance.common.utility.UIUtils;
-import com.ss.ugc.live.barrage.a.a;
-import com.ss.ugc.live.barrage.c.a;
-import com.ss.ugc.live.barrage.c.d;
+import com.ss.ugc.live.barrage.barrage.AbsBarrage;
+import com.ss.ugc.live.barrage.controller.AbsBarrageController;
+import com.ss.ugc.live.barrage.controller.ScrollBarrageController;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -46,7 +46,7 @@ import kotlin.jvm.functions.Function1;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class BarrageWidget extends IBarrageWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, j, com.ss.ugc.live.b.a.c.g {
-    private com.ss.ugc.live.barrage.c.a l;
+    private com.ss.ugc.live.barrage.controller.AbsBarrageController l;
     private BarrageLayout m;
     private com.bytedance.android.livesdk.chatroom.barrage.viewholder.c n;
     private com.bytedance.android.livesdk.chatroom.barrage.viewholder.f o;
@@ -64,7 +64,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
     private final a.b k = new a.b(NormalGiftView.ALPHA_255, an.a(8.0f), 0, new com.ss.ugc.live.barrage.b.b(3), AsyncTask.THREAD_POOL_EXECUTOR);
     private CompositeDisposable r = new CompositeDisposable();
     private d.h s = new d.h() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$BarrageWidget$VlE_SmsbW8wWGqolMO-qhNBQM8Q
-        public final float getSpeed(com.ss.ugc.live.barrage.a.a aVar) {
+        public final float getSpeed(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
             float a;
             a = BarrageWidget.a(aVar);
             return a;
@@ -76,7 +76,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ float a(com.ss.ugc.live.barrage.a.a aVar) {
+    public static /* synthetic */ float a(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
         return (ZeusTransformUtils.instanceOf(aVar, d.e.class) && ((d.e) ZeusTransformUtils.preCheckCast(aVar, d.e.class, "com.byted.broadcast.lite")).a()) ? 1.4f : 1.0f;
     }
 
@@ -199,12 +199,12 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
         landscapeBarrageFactory.a(this.m);
         this.q = new AdminDanmakuSettingConfig(null, BarrageSettingFont.PORTRAIT, Float.valueOf(100.0f));
         if (((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_ADMIN_BARRAGE_WEAKEN.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || ((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PRIVILEGE_BARRAGE.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-            this.l = new com.ss.ugc.live.barrage.c.d(this.m, new d.b((int) UIUtils.dip2Px(this.context, 30.0f), 0, (int) UIUtils.dip2Px(this.context, 61.0f), 5000), false, this.s);
+            this.l = new com.ss.ugc.live.barrage.controller.ScrollBarrageController(this.m, new d.b((int) UIUtils.dip2Px(this.context, 30.0f), 0, (int) UIUtils.dip2Px(this.context, 61.0f), 5000), false, this.s);
         } else {
             this.l = new com.ss.ugc.live.barrage.c.c(this.m, an.d(ZeusTransformUtils.mapRes(R.dimen.ttlive_live_barrage_line_height, "dimen", "ttlive_live_barrage_line_height")), 2, 5000);
         }
         this.l.a(new a.a() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.BarrageWidget.1
-            public void a(com.ss.ugc.live.barrage.a.a aVar) {
+            public void a(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
                 if (com.bytedance.android.live.m.e.a(IPerformanceManager.class) == null) {
                     return;
                 }
@@ -215,7 +215,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                 com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "onBarrageShow");
             }
 
-            public void b(com.ss.ugc.live.barrage.a.a aVar) {
+            public void b(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
                 if (BarrageWidget.this.l.a() == 0 && com.bytedance.android.live.m.e.a(IPerformanceManager.class) != null) {
                     ((IPerformanceManager) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IPerformanceManager.class), IPerformanceManager.class, "com.byted.broadcast.lite")).onModuleStop("barrage");
                 }
@@ -290,7 +290,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
 
     /* JADX INFO: Access modifiers changed from: private */
     public void c() {
-        com.ss.ugc.live.barrage.c.a aVar;
+        com.ss.ugc.live.barrage.controller.AbsBarrageController aVar;
         if (!isViewValid() || this.m == null || (aVar = this.l) == null || aVar.a() >= 10 || this.j.isEmpty()) {
             com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "tryAddBarrage failed");
             return;
@@ -312,7 +312,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                 cVar = new com.bytedance.android.livesdk.chatroom.barrage.viewholder.c(ZeusTransformUtils.inflate(LayoutInflater.from(this.context), ZeusTransformUtils.mapRes(R.layout.ttlive_layout_barrage_normal, "layout", "ttlive_layout_barrage_normal"), (ViewGroup) null, "com.byted.broadcast.lite"), this);
             }
             cVar.a(egVar);
-            com.ss.ugc.live.barrage.a.g gVar = new com.ss.ugc.live.barrage.a.g(cVar.a, this.k);
+            com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage gVar = new com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage(cVar.a, this.k);
             cVar.a(egVar, gVar);
             gVar.b(egVar.e());
             final UserProfileEvent userProfileEvent = new UserProfileEvent(egVar.d());
@@ -324,10 +324,10 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                 userProfileEvent.mCommentReportModel = new com.bytedance.android.livesdk.chatroom.event.g(egVar.d() == null ? "" : egVar.d().getId(), egVar.g(), egVar.getMessageId(), 2);
             }
             gVar.a(new a.c() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.BarrageWidget.2
-                public void a(com.ss.ugc.live.barrage.a.a aVar, float f, float f2) {
+                public void a(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar, float f, float f2) {
                 }
 
-                public void b(com.ss.ugc.live.barrage.a.a aVar, float f, float f2) {
+                public void b(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar, float f, float f2) {
                     com.bytedance.android.livesdk.ak.a.a().a(userProfileEvent);
                 }
             });
@@ -341,16 +341,16 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
             this.o = new com.bytedance.android.livesdk.chatroom.barrage.viewholder.f(ZeusTransformUtils.inflate(LayoutInflater.from(this.context), ZeusTransformUtils.mapRes(R.layout.ttlive_layout_barrage_admin_new, "layout", "ttlive_layout_barrage_admin_new"), (ViewGroup) null, "com.byted.broadcast.lite"), this.q);
         }
         this.o.a(egVar, true, ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().equals(egVar.d().getId()));
-        com.ss.ugc.live.barrage.a.g a = this.o.a();
+        com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage a = this.o.a();
         com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "tryAddBarrage success, message id: " + egVar.getMessageId());
         this.l.a(a, false);
     }
 
     private void a(dc dcVar) {
-        com.ss.ugc.live.barrage.a.a a;
+        com.ss.ugc.live.barrage.barrage.AbsBarrage a;
         PrivilegeDanmakuSettingConfig privilegeDanmakuSettingConfig = new PrivilegeDanmakuSettingConfig(BarrageSettingArea.HALF, BarrageSettingFont.PORTRAIT, 100.0f);
         privilegeDanmakuSettingConfig.a(new int[]{0, 1});
-        if (!ZeusTransformUtils.instanceOf(this.l, com.ss.ugc.live.barrage.c.d.class) || (a = this.p.a(dcVar, (com.ss.ugc.live.barrage.c.d) ZeusTransformUtils.preCheckCast(this.l, com.ss.ugc.live.barrage.c.d.class, "com.byted.broadcast.lite"), this.s, true, privilegeDanmakuSettingConfig)) == null) {
+        if (!ZeusTransformUtils.instanceOf(this.l, com.ss.ugc.live.barrage.controller.ScrollBarrageController.class) || (a = this.p.a(dcVar, (com.ss.ugc.live.barrage.controller.ScrollBarrageController) ZeusTransformUtils.preCheckCast(this.l, com.ss.ugc.live.barrage.controller.ScrollBarrageController.class, "com.byted.broadcast.lite"), this.s, true, privilegeDanmakuSettingConfig)) == null) {
             return;
         }
         this.l.a(a, false);
@@ -458,10 +458,10 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
         }
         layoutParams.bottomMargin = i + a;
         this.m.setLayoutParams(layoutParams);
-        com.ss.ugc.live.barrage.c.a aVar = this.l;
-        if (aVar == null || !ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.barrage.c.d.class)) {
+        com.ss.ugc.live.barrage.controller.AbsBarrageController aVar = this.l;
+        if (aVar == null || !ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.barrage.controller.ScrollBarrageController.class)) {
             return;
         }
-        ((com.ss.ugc.live.barrage.c.d) ZeusTransformUtils.preCheckCast(this.l, com.ss.ugc.live.barrage.c.d.class, "com.byted.broadcast.lite")).a(new d.b((int) UIUtils.dip2Px(this.context, z ? 61.0f : 30.0f), 0, (int) UIUtils.dip2Px(this.context, 61.0f), 5000));
+        ((com.ss.ugc.live.barrage.controller.ScrollBarrageController) ZeusTransformUtils.preCheckCast(this.l, com.ss.ugc.live.barrage.controller.ScrollBarrageController.class, "com.byted.broadcast.lite")).a(new d.b((int) UIUtils.dip2Px(this.context, z ? 61.0f : 30.0f), 0, (int) UIUtils.dip2Px(this.context, 61.0f), 5000));
     }
 }

@@ -8,7 +8,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteListContract;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.h;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteListFragment;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.ListCallback;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.SearchCallback;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.SearchData;

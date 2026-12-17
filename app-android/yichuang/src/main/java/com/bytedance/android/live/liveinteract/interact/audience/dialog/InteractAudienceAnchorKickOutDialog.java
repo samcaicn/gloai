@@ -13,7 +13,7 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.PkFeedbackDialog;
 import com.bytedance.android.live.liveinteract.plantform.a.c;
 import com.bytedance.android.live.liveinteract.plantform.a.d;
-import com.bytedance.android.live.liveinteract.plantform.g.g;
+import com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor;
 import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomOperate;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.chatroom.event.UserProfileEvent;
@@ -101,7 +101,7 @@ public final class InteractAudienceAnchorKickOutDialog extends com.bytedance.and
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            if (!InteractAudienceAnchorKickOutDialog.this.getF5396a() && !((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
+            if (!InteractAudienceAnchorKickOutDialog.this.getF5396a() && !((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
                 InteractAudienceAnchorKickOutDialog.this.a(k.e);
                 return;
             }
@@ -140,7 +140,7 @@ public final class InteractAudienceAnchorKickOutDialog extends com.bytedance.and
                     }
                     return;
                 }
-                if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
+                if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
                     InteractAudienceAnchorKickOutDialog.this.a(k.e);
                     return;
                 }
@@ -190,7 +190,7 @@ public final class InteractAudienceAnchorKickOutDialog extends com.bytedance.and
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void a(k kVar) {
-        if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().g()) {
+        if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().g()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_admin_not_allow_operate_for_talk_room, "string", "ttlive_admin_not_allow_operate_for_talk_room"));
         } else {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_guest_not_allow_operate_for_talk_room, "string", "ttlive_guest_not_allow_operate_for_talk_room"));

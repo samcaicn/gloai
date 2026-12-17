@@ -234,7 +234,7 @@ public final class BroadcastPluginInitEntrance {
                         l.c(str3, "params.clientKey");
                         liveRequestManager2.b(str3);
                         LiveRequestManager.a.c(String.valueOf(aVar.b));
-                        com.bytedance.android.dy.saas.auth.b bVar = com.bytedance.android.dy.saas.auth.b.a;
+                        com.bytedance.android.dy.saas.auth.DouyinAuthManager bVar = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a;
                         Application application = context;
                         String str4 = aVar.d;
                         l.c(str4, "params.clientKey");

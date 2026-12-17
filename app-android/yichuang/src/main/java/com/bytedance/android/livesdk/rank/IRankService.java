@@ -32,7 +32,7 @@ public interface IRankService extends IService {
 
     DialogFragment getLynxRankDialog(com.bytedance.ies.sdk.widgets.a aVar, int i, Room room, long j, Function1<Integer, Void> function1);
 
-    com.bytedance.android.livesdk.h getLynxUserRankDialog(int i, Room room, String str, long j, Function1<Integer, Void> function1);
+    com.bytedance.android.livesdk.LiveDialogFragment getLynxUserRankDialog(int i, Room room, String str, long j, Function1<Integer, Void> function1);
 
     b getRankMonitor();
 

@@ -16,7 +16,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.i;
 import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAdminService;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkGuestService;
@@ -39,7 +39,7 @@ import com.bytedance.android.livesdk.config.link.b;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.bytedance.common.utility.UIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -367,13 +367,13 @@ public final class VideoTalkRoomManageDialog extends c implements View.OnClickLi
         if (id == ZeusTransformUtils.mapRes(R.id.disconnect, "id", "disconnect")) {
             if (TalkRoomABSettingUtils.a(this.mIsAnchor) && isSelf(this.mTargetUser)) {
                 dismiss();
-                com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e a = e.a.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e.b, 8, this.mIsAnchor, this.requestPage, (String) null, (a) null, 24, (Object) null);
+                com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog a = e.a.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog.b, 8, this.mIsAnchor, this.requestPage, (String) null, (a) null, 24, (Object) null);
                 FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
                 if (fragmentActivity == null) {
                     l.a();
                 }
                 l.b(fragmentActivity, "ContextUtil.contextToFragmentActivity(context)!!");
-                a.show(fragmentActivity.getSupportFragmentManager(), com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e.a);
+                a.show(fragmentActivity.getSupportFragmentManager(), com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog.a);
                 return;
             }
             wannaDisconnect();

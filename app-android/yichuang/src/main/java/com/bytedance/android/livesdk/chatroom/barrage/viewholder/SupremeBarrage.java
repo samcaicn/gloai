@@ -25,9 +25,9 @@ import com.bytedance.android.livesdk.chatroom.barrage.view.StrokeColorTextView;
 import com.bytedance.android.livesdk.gift.platform.business.normal.view.NormalGiftView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
-import com.ss.ugc.live.barrage.a.a;
+import com.ss.ugc.live.barrage.barrage.AbsBarrage;
 import com.ss.ugc.live.barrage.barrage.MultilineBarrage;
-import com.ss.ugc.live.barrage.c.d;
+import com.ss.ugc.live.barrage.controller.ScrollBarrageController;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
@@ -68,7 +68,7 @@ public final class SupremeBarrage extends d {
     private Bitmap u;
     private final String v;
     private final String w;
-    private final com.ss.ugc.live.barrage.c.d x;
+    private final com.ss.ugc.live.barrage.controller.ScrollBarrageController x;
     private final BarrageLayout y;
     private final boolean z;
 
@@ -98,7 +98,7 @@ public final class SupremeBarrage extends d {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public SupremeBarrage(String str, String str2, com.ss.ugc.live.barrage.c.d dVar, BarrageLayout barrageLayout, boolean z, View view, Context context, d.h hVar, PrivilegeDanmakuSettingConfig privilegeDanmakuSettingConfig) {
+    public SupremeBarrage(String str, String str2, com.ss.ugc.live.barrage.controller.ScrollBarrageController dVar, BarrageLayout barrageLayout, boolean z, View view, Context context, d.h hVar, PrivilegeDanmakuSettingConfig privilegeDanmakuSettingConfig) {
         super(view, z ? privilegeDanmakuSettingConfig.getH() : privilegeDanmakuSettingConfig.getG(), barrageLayout.getWidth(), privilegeDanmakuSettingConfig.getE(), (a.b) null, 16, (kotlin.jvm.internal.g) null);
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         d.h hVar2 = (d.h) ZeusTransformUtils.wrapperContextForParams(hVar, d.h.class, "com.byted.broadcast.lite");
@@ -252,7 +252,7 @@ public final class SupremeBarrage extends d {
     }
 
     public boolean c() {
-        return (this.c.right + q()) / this.C.getSpeed((com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite")) > ((float) this.y.getWidth());
+        return (this.c.right + q()) / this.C.getSpeed((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite")) > ((float) this.y.getWidth());
     }
 
     public void d() {

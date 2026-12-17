@@ -161,10 +161,10 @@ public final class RoomJsBridgeMethodFactory extends com.bytedance.android.live.
     /* renamed from: com.bytedance.android.livesdk.jsbridge.a$af */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class af implements e.b {
-        final /* synthetic */ com.bytedance.android.live.browser.jsbridge.d a;
+        final /* synthetic */ com.bytedance.android.live.browser.jsbridge.IJsBridgeManager a;
 
-        af(com.bytedance.android.live.browser.jsbridge.d dVar) {
-            this.a = (com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite");
+        af(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+            this.a = (com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite");
         }
 
         public /* synthetic */ com.bytedance.ies.web.jsbridge2.e provideMethod() {
@@ -504,10 +504,10 @@ public final class RoomJsBridgeMethodFactory extends com.bytedance.android.live.
     /* renamed from: com.bytedance.android.livesdk.jsbridge.a$ax */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class ax implements e.b {
-        final /* synthetic */ com.bytedance.android.live.browser.jsbridge.d a;
+        final /* synthetic */ com.bytedance.android.live.browser.jsbridge.IJsBridgeManager a;
 
-        ax(com.bytedance.android.live.browser.jsbridge.d dVar) {
-            this.a = (com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite");
+        ax(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+            this.a = (com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite");
         }
 
         public /* synthetic */ com.bytedance.ies.web.jsbridge2.e provideMethod() {
@@ -714,10 +714,10 @@ public final class RoomJsBridgeMethodFactory extends com.bytedance.android.live.
     /* renamed from: com.bytedance.android.livesdk.jsbridge.a$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class h implements e.b {
-        final /* synthetic */ com.bytedance.android.live.browser.jsbridge.d a;
+        final /* synthetic */ com.bytedance.android.live.browser.jsbridge.IJsBridgeManager a;
 
-        h(com.bytedance.android.live.browser.jsbridge.d dVar) {
-            this.a = (com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite");
+        h(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+            this.a = (com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite");
         }
 
         public /* synthetic */ com.bytedance.ies.web.jsbridge2.e provideMethod() {
@@ -1074,19 +1074,19 @@ public final class RoomJsBridgeMethodFactory extends com.bytedance.android.live.
     private RoomJsBridgeMethodFactory() {
     }
 
-    public Map<String, com.bytedance.ies.web.a.d> a(com.bytedance.android.live.browser.jsbridge.d dVar) {
-        com.bytedance.android.live.browser.jsbridge.d dVar2 = (com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite");
+    public Map<String, com.bytedance.ies.web.a.d> a(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+        com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar2 = (com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(dVar2, "manager");
         return kotlin.collections.ak.b(new kotlin.n[]{kotlin.t.a("userStatusChange", new com.bytedance.android.livesdk.jsbridge.methods.al()), kotlin.t.a("openBindPhone", new com.bytedance.android.livesdk.jsbridge.methods.w(new WeakReference((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(dVar2.getActivity(), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")))), kotlin.t.a("copyToClipboard", new com.bytedance.android.livesdk.jsbridge.methods.f((Context) ZeusTransformUtils.preCheckCast((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(dVar2.getActivity(), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")))});
     }
 
-    public Map<String, com.bytedance.ies.web.jsbridge2.f<?, ?>> b(com.bytedance.android.live.browser.jsbridge.d dVar) {
-        kotlin.jvm.internal.l.d((com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite"), "manager");
+    public Map<String, com.bytedance.ies.web.jsbridge2.f<?, ?>> b(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+        kotlin.jvm.internal.l.d((com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite"), "manager");
         return kotlin.collections.ak.a(new kotlin.n[]{kotlin.t.a("baseInfo", new com.bytedance.android.livesdk.jsbridge.methods.d()), kotlin.t.a("updateUnreadCount", new MessageBoxUpdateUnreadCountMethod()), kotlin.t.a("showDouPlusDialog", new com.bytedance.android.livesdk.jsbridge.methods.ae()), kotlin.t.a("apiParam", new com.bytedance.android.livesdk.jsbridge.methods.a()), kotlin.t.a("showProfileManageDialog", new ShowProfileManageDialogMethod()), kotlin.t.a("reportUser", new ReportUserMethod()), kotlin.t.a("showManagePoiDialog", new ShowManagePoiDialogMethod()), kotlin.t.a("showPoiInfoDialogForAudience", new ShowPoiInfoDialogForAudienceMethod()), kotlin.t.a("atUser", new com.bytedance.android.livesdk.jsbridge.methods.profile.a()), kotlin.t.a("ecDirectSplash", new com.bytedance.android.livesdk.jsbridge.methods.profile.b()), kotlin.t.a("destroyShortTouch", new com.bytedance.android.livesdk.jsbridge.methods.g(0)), kotlin.t.a("shakeShortTouch", new com.bytedance.android.livesdk.jsbridge.methods.g(1)), kotlin.t.a("activityMagicGestureStatusChange", new MagicGestureActivityMethod()), kotlin.t.a("moveTopShortTouch", new com.bytedance.android.livesdk.jsbridge.methods.g(2)), kotlin.t.a("setTopRightBannerWidth", new TopRightBannerMethod()), kotlin.t.a("getCSJLibraInfo", new GetCSJLibraInfoMethod()), kotlin.t.a("destroyRetainConsultBanner", new RetainConsultDestroyMethod()), kotlin.t.a("setRetainConsultBannerSize", new GetRetainConsultSizeMethod())});
     }
 
-    public Map<String, e.b> c(com.bytedance.android.live.browser.jsbridge.d dVar) {
-        com.bytedance.android.live.browser.jsbridge.d dVar2 = (com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite");
+    public Map<String, e.b> c(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+        com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar2 = (com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(dVar2, "manager");
         return kotlin.collections.ak.a(new kotlin.n[]{kotlin.t.a("fetchPb", a.a), kotlin.t.a("userInfo", l.a), kotlin.t.a("showToolTip", w.a), kotlin.t.a("finishLottieAnimation", ah.a), kotlin.t.a("vcdAuthorize", as.a), kotlin.t.a("lottieAnimation", ay.a), kotlin.t.a("login", az.a), kotlin.t.a("userAction", ba.a), kotlin.t.a("endLiveLocationModule", bb.a), kotlin.t.a("aweme_broadcast", b.a), kotlin.t.a("setNativeItem", c.a), kotlin.t.a("getNativeItem", d.a), kotlin.t.a("on", e.a), kotlin.t.a("accountLogout", f.a), kotlin.t.a("aweme_openH5", g.a), kotlin.t.a("publishVideo", new h(dVar2)), kotlin.t.a("syncReplayStatus", i.a), kotlin.t.a("openLiveCert", j.a), kotlin.t.a("vip_open_success", k.a), kotlin.t.a("showVIPNewModal", m.a), kotlin.t.a("ocrUploadPhoto", n.a), kotlin.t.a("fetchPb", o.a), kotlin.t.a("showToolTip", p.a), kotlin.t.a("finishLottieAnimation", q.a), kotlin.t.a("vcdAuthorize", r.a), kotlin.t.a("lottieAnimation", s.a), kotlin.t.a("login", t.a), kotlin.t.a("pangleTaskCenter", u.a), kotlin.t.a("imageToast", v.a), kotlin.t.a("userAction", x.a), kotlin.t.a("endLiveLocationModule", y.a), kotlin.t.a("aweme_broadcast", z.a), kotlin.t.a("setNativeItem", aa.a), kotlin.t.a("getNativeItem", ab.a), kotlin.t.a("on", ac.a), kotlin.t.a("accountLogout", ad.a), kotlin.t.a("aweme_openH5", ae.a), kotlin.t.a("publishVideo", new af(dVar2)), kotlin.t.a("syncReplayStatus", ag.a), kotlin.t.a("openLiveCert", ai.a), kotlin.t.a("vip_open_success", aj.a), kotlin.t.a("showVIPNewModal", ak.a), kotlin.t.a("ocrUploadPhoto", al.a), kotlin.t.a("switchFlashConfig", am.a), kotlin.t.a("fetchClipBoard", an.a), kotlin.t.a("refreshPromotions", ao.a), kotlin.t.a("createFansGroup", ap.a), kotlin.t.a("enterFansGroupChat", aq.a), kotlin.t.a("joinFansGroup", ar.a), kotlin.t.a("directFlashPurchaseCategories", at.a), kotlin.t.a("roomBannerAnimation", au.a), kotlin.t.a("activityNameBar", av.a), kotlin.t.a("openProductList", aw.a), kotlin.t.a("saveDraft", new ax(dVar2))});
     }

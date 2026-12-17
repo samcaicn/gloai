@@ -16,7 +16,7 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.customize.api.RelationSyncSwitch;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.user.j;
-import com.bytedance.android.livesdk.user.o;
+import com.bytedance.android.livesdk.user.XTFollowSyncUtils;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

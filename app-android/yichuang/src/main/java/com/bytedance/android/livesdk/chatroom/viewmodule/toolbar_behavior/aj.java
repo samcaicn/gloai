@@ -27,7 +27,7 @@ import com.bytedance.android.livesdkapi.depend.model.FirstChargeCheck;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.SwitchScreenAndOpenRechargeEvent;
 import com.bytedance.android.livesdkapi.view.IWebpAnimationView;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.ies.sdk.widgets.a;
 import com.facebook.imagepipeline.g.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

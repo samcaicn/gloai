@@ -105,7 +105,7 @@ public class w implements Observer<d>, n.b {
         boolean booleanValue = ((Boolean) ZeusTransformUtils.preCheckCast(this.e.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         if (this.a != null) {
             if (booleanValue) {
-                com.bytedance.android.livesdk.roommanage.d.a(true);
+                com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.a(true);
                 if (((Integer) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PROFILE_MANAGE_DIALOG_STYLE.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() == 0) {
                     Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
                     Room room = this.a;
@@ -114,15 +114,15 @@ public class w implements Observer<d>, n.b {
                     Context context2 = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
                     Room room2 = this.a;
                     new LiveProfileManageDialogV2(context2, room2, room2.getOwner(), true, this.b).show();
-                    com.bytedance.android.livesdk.roommanage.d.b(true);
+                    com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.b(true);
                 }
             } else {
-                com.bytedance.android.livesdk.roommanage.d.a(false);
+                com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.a(false);
                 h hVar = (h) ZeusTransformUtils.preCheckCast(this.e.e("data_user_in_room"), h.class, "com.byted.broadcast.lite");
                 if (ZeusTransformUtils.instanceOf(hVar, User.class)) {
                     if (hVar.getUserAttr() != null && hVar.getUserAttr().b()) {
                         new LiveProfileManageDialogV2((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.a, (User) ZeusTransformUtils.preCheckCast(hVar, User.class, "com.byted.broadcast.lite"), true, this.b).show();
-                        com.bytedance.android.livesdk.roommanage.d.b(false);
+                        com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.b(false);
                     } else {
                         au.a("你现在不是管理员");
                     }

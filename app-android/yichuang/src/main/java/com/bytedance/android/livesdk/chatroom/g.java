@@ -87,7 +87,7 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.pangle.PangleAdLogger;
 import com.bytedance.android.livesdk.player.aj;
 import com.bytedance.android.livesdk.player.l;
-import com.bytedance.android.livesdk.slideuptip.a;
+import com.bytedance.android.livesdk.slideuptip.SlideTaskManager;
 import com.bytedance.android.livesdk.slideuptip.b;
 import com.bytedance.android.livesdk.log.filter.ab;
 import com.bytedance.android.livesdk.log.filter.ac;
@@ -381,7 +381,7 @@ public /* synthetic */ void onChanged(Object obj) {
     }
 
     private static void a(Bundle bundle) {
-        if (com.bytedance.android.livesdk.utils.a.b.a()) {
+        if (com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.a()) {
             String b = h.b(bundle);
             if (!TextUtils.isEmpty(b)) {
                 bundle.remove("live.intent.extra.PULL_STREAM_DATA");
@@ -799,16 +799,16 @@ public /* synthetic */ void onChanged(Object obj) {
         if (this.y != null) {
             this.y.a(getArguments() != null ? getArguments().getLong("live.intent.extra.ROOM_ID") : 0L, getArguments() != null ? getArguments().getLong("live.intent.extra.FROM_PORTAL_ID") : 0L);
         }
-        com.bytedance.android.livesdk.slideuptip.a.a.a(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$Tzq-P2Lpg6clm0wk5jNg5Fngng8
+        com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.a(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$Tzq-P2Lpg6clm0wk5jNg5Fngng8
             public final boolean show(boolean z) {
                 boolean e;
                 e = g.this.e(z);
                 return e;
             }
         });
-        a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
+        a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
         if (f != null && f.a() && f.c()) {
-            com.bytedance.android.livesdk.slideuptip.a.a.b(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$IRv4s72g5zbmkIdu9u83NcVMQtU
+            com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b(new b.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$g$IRv4s72g5zbmkIdu9u83NcVMQtU
                 public final boolean show(boolean z) {
                     boolean d;
                     d = g.this.d(z);
@@ -835,7 +835,7 @@ public /* synthetic */ void onChanged(Object obj) {
     public /* synthetic */ boolean e(boolean z) {
         if (z) {
             boolean w = w();
-            long j = com.bytedance.android.livesdk.slideuptip.a.a.j();
+            long j = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.j();
             if ((j > 0) & w) {
                 this.am.postDelayed(new $$Lambda$g$ZFHrMeSh1WGrHYsR0vTnjQQJJGs(this), j);
             }
@@ -854,7 +854,7 @@ public /* synthetic */ void onChanged(Object obj) {
             }
             boolean x = x();
             if (x) {
-                com.bytedance.android.livesdk.slideuptip.a.a.b("tobsdk_livesdk_minus_time_guide_show");
+                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b("tobsdk_livesdk_minus_time_guide_show");
                 this.am.postDelayed(new $$Lambda$g$ZFHrMeSh1WGrHYsR0vTnjQQJJGs(this), 3000L);
             }
             return x;
@@ -1107,7 +1107,7 @@ public /* synthetic */ void onChanged(Object obj) {
             disposable2.dispose();
         }
         DrawerGuideUtils.a.k();
-        com.bytedance.android.livesdk.slideuptip.a.a.h();
+        com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.h();
         com.bytedance.android.livesdk.log.model.j.a().e();
         if (mVar != null && (enterConfigManager = mVar.getEnterConfigManager()) != null) {
             enterConfigManager.a(hashCode());
@@ -2555,7 +2555,7 @@ public void a() {
         });
         this.d.addView(this.w);
         com.bytedance.android.livesdk.b.a().b();
-        com.bytedance.android.livesdk.slideuptip.a.a.b(true);
+        com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b(true);
         b(true);
     }
 
@@ -2967,12 +2967,12 @@ public void a() {
                 g.this.J.a(this.j);
             }
             if (this.j) {
-                com.bytedance.android.livesdk.slideuptip.a.a.e();
+                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.e();
             }
             if (this.j && i == 1) {
-                com.bytedance.android.livesdk.slideuptip.a.a.c(true);
+                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.c(true);
             } else {
-                com.bytedance.android.livesdk.slideuptip.a.a.c(false);
+                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.c(false);
             }
             this.h = i;
             this.b = i;
@@ -3107,11 +3107,11 @@ public void a() {
                     }
                 }
                 if (g.this.ae && this.j) {
-                    com.bytedance.android.livesdk.slideuptip.a.a.a("tobsdk_livesdk_slide_task_guide_use");
+                    com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.a("tobsdk_livesdk_slide_task_guide_use");
                     g.this.ae = false;
                 }
                 if (g.this.af && this.j) {
-                    com.bytedance.android.livesdk.slideuptip.a.a.b("tobsdk_livesdk_minus_time_guide_use");
+                    com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.b("tobsdk_livesdk_minus_time_guide_use");
                     g.this.af = false;
                 }
             }

@@ -7,7 +7,7 @@ import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a;
 import com.bytedance.android.live.liveinteract.plantform.a.e;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
-import com.bytedance.android.live.liveinteract.plantform.g.j;
+import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
 import com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger;
 import com.bytedance.android.live.room.IMicRoomService;
 import com.bytedance.android.livesdk.chatroom.model.c;

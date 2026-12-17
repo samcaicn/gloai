@@ -67,11 +67,11 @@ public final class DiggCountFlipperLayoutControllerImpl extends DiggCountFlipper
         L36:
             r4 = 0
         L37:
-            java.lang.Class<com.bytedance.android.live.user.b> r0 = com.bytedance.android.live.user.IUserService.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r0 = com.bytedance.android.live.user.IUserService.class
             com.bytedance.android.live.base.IService r0 = com.bytedance.android.live.m.e.a(r0)
-            java.lang.Class<com.bytedance.android.live.user.b> r2 = com.bytedance.android.live.user.IUserService.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r2 = com.bytedance.android.live.user.IUserService.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r2, r1)
-            com.bytedance.android.live.user.b r0 = (com.bytedance.android.live.user.IUserService) r0
+            com.bytedance.android.live.user.IUserService r0 = (com.bytedance.android.live.user.IUserService) r0
             com.bytedance.android.livesdk.user.f r0 = r0.user()
             java.lang.String r0 = r0.b()
             boolean r4 = kotlin.jvm.internal.l.a(r4, r0)

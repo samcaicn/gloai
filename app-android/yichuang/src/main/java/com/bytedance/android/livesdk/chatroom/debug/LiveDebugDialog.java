@@ -494,7 +494,7 @@ public final class LiveDebugDialog extends DialogFragment {
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
             String b = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b();
-            com.bytedance.android.livesdk.user.o oVar = com.bytedance.android.livesdk.user.o.a;
+            com.bytedance.android.livesdk.user.XTFollowSyncUtils oVar = com.bytedance.android.livesdk.user.XTFollowSyncUtils.a;
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveDebugDialog.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             if (context == null) {
                 kotlin.jvm.internal.l.a();

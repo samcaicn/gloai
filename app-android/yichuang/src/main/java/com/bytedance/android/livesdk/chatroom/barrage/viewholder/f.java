@@ -16,7 +16,7 @@ import com.bytedance.android.livesdk.chatroom.ui.StrokeTextView;
 import com.bytedance.android.livesdk.message.model.eg;
 import com.bytedance.android.livesdk.setting.AdminDanmakuSettingConfig;
 import com.bytedance.android.livesdkapi.app.AppConstants;
-import com.ss.ugc.live.barrage.a.g;
+import com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: NewAdminBarrageViewHolder.java */

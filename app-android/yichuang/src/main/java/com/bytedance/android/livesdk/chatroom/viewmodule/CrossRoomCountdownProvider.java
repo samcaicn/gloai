@@ -5,7 +5,7 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.slideuptip.a;
+import com.bytedance.android.livesdk.slideuptip.SlideTaskManager;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -38,9 +38,9 @@ public final class CrossRoomCountdownProvider {
     public final Long a(String str) {
         Long d2;
         kotlin.jvm.internal.l.d(str, "roomId");
-        a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
+        a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
         if (f != null && f.a()) {
-            if (!com.bytedance.android.livesdk.slideuptip.a.a.c() || com.bytedance.android.livesdk.slideuptip.a.a.d()) {
+            if (!com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.c() || com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.d()) {
                 long j = b;
                 if (j > 0) {
                     return Long.valueOf(j);
@@ -48,12 +48,12 @@ public final class CrossRoomCountdownProvider {
                 return null;
             }
             if (b > 0) {
-                com.bytedance.android.livesdk.slideuptip.a.a.d(true);
+                com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.d(true);
                 if (b - System.currentTimeMillis() > 0) {
                     au.a("本次下滑直播间已减" + f.e() + "s时长哦");
                     Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
                     map.put("duration", String.valueOf(f.e()));
-                    com.bytedance.android.livesdk.slideuptip.a.a.a("tobsdk_livesdk_minus_time_result", map);
+                    com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.a("tobsdk_livesdk_minus_time_result", map);
                     b = b - (f.e() * ((long) 1000));
                 }
                 return Long.valueOf(b);
@@ -142,7 +142,7 @@ public final class CrossRoomCountdownProvider {
         }
 
         public final long c() {
-            a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
+            a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
             if (f == null || !f.b()) {
                 Long l = (Long) ZeusTransformUtils.preCheckCast(s.d((Iterable) ZeusTransformUtils.preCheckCast(CrossRoomCountdownProvider.c.values(), Iterable.class, "com.byted.broadcast.lite")), Long.class, "com.byted.broadcast.lite");
                 long longValue = l != null ? l.longValue() : 0L;

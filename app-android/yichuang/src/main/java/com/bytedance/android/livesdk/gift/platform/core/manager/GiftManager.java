@@ -1215,7 +1215,7 @@ public class GiftManager {
     }
 
     public boolean curRoomGiftListLoaded() {
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(RoomContext.class, RoomContext.class), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(RoomContext.class, RoomContext.class), RoomContext.class, "com.byted.broadcast.lite");
         return roomContext != null && this.mCacheRoomId == ((Room) ZeusTransformUtils.preCheckCast(roomContext.a().a(), Room.class, "com.byted.broadcast.lite")).getId() && isGiftListLoaded();
     }
 

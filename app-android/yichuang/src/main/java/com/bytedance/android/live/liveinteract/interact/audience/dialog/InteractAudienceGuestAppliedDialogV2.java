@@ -125,11 +125,11 @@ public final class InteractAudienceGuestAppliedDialogV2 extends com.bytedance.an
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
             com.bytedance.android.livesdkapi.depend.model.live.Room r3 = (com.bytedance.android.livesdkapi.depend.model.live.Room) r3
             r2.f5421a = r3
-            java.lang.Class<com.bytedance.android.live.user.b> r3 = com.bytedance.android.live.user.b.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r3 = com.bytedance.android.live.user.IUserService.class
             com.bytedance.android.live.base.IService r3 = com.bytedance.android.live.m.e.a(r3)
-            java.lang.Class<com.bytedance.android.live.user.b> r4 = com.bytedance.android.live.user.b.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r4 = com.bytedance.android.live.user.IUserService.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
-            com.bytedance.android.live.user.b r3 = (com.bytedance.android.live.user.b) r3
+            com.bytedance.android.live.user.IUserService r3 = (com.bytedance.android.live.user.IUserService) r3
             com.bytedance.android.livesdk.user.f r3 = r3.user()
             com.bytedance.android.live.base.model.user.h r3 = r3.a()
             java.lang.String r4 = "ServiceManager.getServic….java).user().currentUser"

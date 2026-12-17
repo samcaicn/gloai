@@ -22,7 +22,7 @@ import java.util.HashMap;
 
 /* compiled from: PkMuteCheckDialogFragment.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class d extends com.bytedance.android.livesdk.h {
+public class d extends com.bytedance.android.livesdk.LiveDialogFragment {
 
     /* renamed from: a, reason: collision with root package name */
     public String f4658a;

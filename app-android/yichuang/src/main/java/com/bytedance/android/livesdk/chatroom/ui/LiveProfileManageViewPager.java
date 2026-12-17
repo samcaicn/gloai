@@ -129,7 +129,7 @@ public final class LiveProfileManageViewPager extends SSViewPager {
             if (i != 1) {
                 return;
             }
-            com.bytedance.android.livesdk.roommanage.d.b();
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.b();
         }
     }
 
@@ -139,7 +139,7 @@ public final class LiveProfileManageViewPager extends SSViewPager {
             bVar.d();
             setCurrentItem(2, false);
             a(bVar.getI());
-            com.bytedance.android.livesdk.roommanage.d.b();
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.b();
         }
     }
 
@@ -155,7 +155,7 @@ public final class LiveProfileManageViewPager extends SSViewPager {
     public final void d() {
         if (this.d != null) {
             setCurrentItem(3, false);
-            com.bytedance.android.livesdk.roommanage.d.c();
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.c();
         }
     }
 

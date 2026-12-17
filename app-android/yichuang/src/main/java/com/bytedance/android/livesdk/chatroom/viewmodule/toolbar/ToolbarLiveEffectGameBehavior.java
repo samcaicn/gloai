@@ -27,7 +27,7 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
     private GameIntroductionAndCountDownHelper b;
     private final Context c;
     private final boolean d;
-    private final com.bytedance.android.live.broadcast.api.model.k e;
+    private final com.bytedance.android.live.broadcast.api.model.InteractItem e;
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n.b
     public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a aVar) {
@@ -44,7 +44,7 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
         n.b.CC.$default$b(this, z);
     }
 
-    public ToolbarLiveEffectGameBehavior(Context context, boolean z, com.bytedance.android.live.broadcast.api.model.k kVar) {
+    public ToolbarLiveEffectGameBehavior(Context context, boolean z, com.bytedance.android.live.broadcast.api.model.InteractItem kVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(context2, "context");
         this.c = ZeusTransformUtils.wrapperContext(context2, "com.byted.broadcast.lite");
@@ -70,21 +70,21 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
         Sticker sticker = (Sticker) ZeusTransformUtils.preCheckCast(kotlin.collections.s.h(com.bytedance.android.live.effect.b.k.a.b().b(com.bytedance.android.live.effect.b.l.c)), Sticker.class, "com.byted.broadcast.lite");
         if (sticker != null && sticker.getGame()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_game_penal_live_game_tip, "string", "ttlive_live_game_penal_live_game_tip"));
-            ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "104");
+            ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "104");
             return;
         }
         IService a2 = com.bytedance.android.live.m.e.a(IBroadcastService.class);
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…dcastService::class.java)");
         if (((IBroadcastService) ZeusTransformUtils.preCheckCast(a2, IBroadcastService.class, "com.byted.broadcast.lite")).isInDrawGuessGame()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_game_draw_quit_close, "string", "ttlive_game_draw_quit_close"));
-            ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "102");
+            ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "102");
             return;
         }
         IService a3 = com.bytedance.android.live.m.e.a(IKtvService.class);
         kotlin.jvm.internal.l.b(a3, "ServiceManager.getService(IKtvService::class.java)");
         if (((IKtvService) ZeusTransformUtils.preCheckCast(a3, IKtvService.class, "com.byted.broadcast.lite")).isInKtv()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_game_ktv_quit_close, "string", "ttlive_game_ktv_quit_close"));
-            ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "101");
+            ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "101");
             return;
         }
         if (this.e != null && com.bytedance.android.live.broadcast.api.game.interactgame.r.a.a(this.e)) {
@@ -99,7 +99,7 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
                 return;
             }
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_game_two_anchor_in_pk_only, "string", "ttlive_game_two_anchor_in_pk_only"));
-            ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "112");
+            ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.e, "112");
             return;
         }
         IInteractService iInteractService = (IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite");
@@ -124,12 +124,12 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
         public void a() {
             UIUtils.setViewVisibility(this.b.findViewById(ZeusTransformUtils.mapRes(R.id.view_red_dot, "id", "view_red_dot")), 8);
             if (ToolbarLiveEffectGameBehavior.this.d) {
-                com.bytedance.android.live.broadcast.api.model.k kVar = ToolbarLiveEffectGameBehavior.this.e;
+                com.bytedance.android.live.broadcast.api.model.InteractItem kVar = ToolbarLiveEffectGameBehavior.this.e;
                 if (kVar != null) {
                     GameIntroductionAndCountDownHelper gameIntroductionAndCountDownHelper = new GameIntroductionAndCountDownHelper((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(ToolbarLiveEffectGameBehavior.this.c, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ToolbarLiveEffectGameBehavior.this.e, ToolbarLiveEffectGameBehavior.d(ToolbarLiveEffectGameBehavior.this), null, null, null, (Runnable) ZeusTransformUtils.preCheckCast(new RunnableC0088a(kVar, this), Runnable.class, "com.byted.broadcast.lite"), 0, 128, null);
                     gameIntroductionAndCountDownHelper.a();
                     ToolbarLiveEffectGameBehavior.this.b = gameIntroductionAndCountDownHelper;
-                    ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(0, ToolbarLiveEffectGameBehavior.this.e, "");
+                    ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(0, ToolbarLiveEffectGameBehavior.this.e, "");
                     return;
                 }
                 return;
@@ -141,7 +141,7 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
             ToolbarLiveEffectGameBehavior.d(ToolbarLiveEffectGameBehavior.this).a("cmd_old_broadcast_game_click", 0);
             ToolbarLiveEffectGameBehavior.d(ToolbarLiveEffectGameBehavior.this).a("cmd_update_income_dot", 0);
             ToolbarLiveEffectGameBehavior.d(ToolbarLiveEffectGameBehavior.this).a("data_is_playing_network_game", false);
-            ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(0, ToolbarLiveEffectGameBehavior.this.e, "");
+            ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(0, ToolbarLiveEffectGameBehavior.this.e, "");
         }
 
         /* compiled from: ToolbarLiveEffectGameBehavior.kt */
@@ -149,10 +149,10 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
         /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ai$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         static final class RunnableC0088a implements Runnable {
-            final /* synthetic */ com.bytedance.android.live.broadcast.api.model.k a;
+            final /* synthetic */ com.bytedance.android.live.broadcast.api.model.InteractItem a;
             final /* synthetic */ a b;
 
-            RunnableC0088a(com.bytedance.android.live.broadcast.api.model.k kVar, a aVar) {
+            RunnableC0088a(com.bytedance.android.live.broadcast.api.model.InteractItem kVar, a aVar) {
                 this.a = kVar;
                 this.b = aVar;
             }
@@ -167,9 +167,9 @@ public final class ToolbarLiveEffectGameBehavior implements Observer<com.bytedan
         public void a(int i) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_game_pk_tips, "string", "ttlive_game_pk_tips"));
             if (i == 2) {
-                ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, ToolbarLiveEffectGameBehavior.this.e, "103");
+                ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, ToolbarLiveEffectGameBehavior.this.e, "103");
             } else if (i == 1) {
-                ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, ToolbarLiveEffectGameBehavior.this.e, "108");
+                ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, ToolbarLiveEffectGameBehavior.this.e, "108");
             }
         }
     }

@@ -213,7 +213,7 @@ public class c extends com.bytedance.android.live.core.monitor.a {
         map2.put("interact_id", aVar2.b());
         map2.put("rtc_info", aVar2.d());
         map2.put("vendor", Integer.valueOf(aVar2.c()));
-        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user();
+        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user();
         Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         if (currentRoom != null && user != null) {
             map2.put("room_id", currentRoom.getIdStr());
@@ -259,7 +259,7 @@ public class c extends com.bytedance.android.live.core.monitor.a {
         map2.put("channel_id", Long.valueOf(aVar2.e()));
         map2.put("interact_id", aVar2.b());
         map2.put("vendor", Integer.valueOf(aVar2.c()));
-        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user();
+        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user();
         Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         if (currentRoom != null && user != null) {
             map2.put("room_id", currentRoom.getIdStr());
@@ -285,7 +285,7 @@ public class c extends com.bytedance.android.live.core.monitor.a {
             map2.put("rtc_info", aVar2.d());
         }
         map2.put("vendor", Integer.valueOf(aVar2.c()));
-        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user();
+        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user();
         Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         boolean z2 = false;
         if (currentRoom != null && user != null) {
@@ -312,7 +312,7 @@ public class c extends com.bytedance.android.live.core.monitor.a {
         map2.put("channel_id", Long.valueOf(aVar2.e()));
         map2.put("interact_id", aVar2.b());
         map2.put("vendor", Integer.valueOf(aVar2.c()));
-        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user();
+        com.bytedance.android.livesdk.user.f user = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user();
         Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         boolean z = false;
         if (currentRoom != null && user != null) {

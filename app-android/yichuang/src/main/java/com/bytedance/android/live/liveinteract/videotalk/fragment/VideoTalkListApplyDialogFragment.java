@@ -8,7 +8,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListContract;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.b;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListFragment;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.ListCallback;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.b;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.m;

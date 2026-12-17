@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.chatroom.event.ToolbarClearScreenEvent;
 import com.bytedance.android.livesdk.chatroom.viewmodel.CommonPopupModel;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.utils.k;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.collection.WeakHandler;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;

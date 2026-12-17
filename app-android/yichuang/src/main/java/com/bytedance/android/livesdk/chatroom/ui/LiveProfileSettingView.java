@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.RoomPermissionContext;
 import com.bytedance.android.livesdk.chatroom.ui.LiveProfileManageDialogV2;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ToolbarButton;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ToolbarMoreSecondRedDotManager;
-import com.bytedance.android.livesdk.h.a.a;
+import com.bytedance.android.livesdk.LiveDialogFragment.a.a;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -44,15 +44,15 @@ import kotlin.jvm.functions.Function2;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000¤\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0003\n\u0002\b\u0007\u0018\u0000 \\2\u00020\u00012\u00020\u00022\u00020\u00032\u00020\u00042\u00020\u0005:\u0001\\B1\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\t\u0012\b\u0010\n\u001a\u0004\u0018\u00010\u000b\u0012\u0006\u0010\f\u001a\u00020\r\u0012\u0006\u0010\u000e\u001a\u00020\r¢\u0006\u0002\u0010\u000fJ\b\u00104\u001a\u000205H\u0002J \u00106\u001a\u0002052\u0006\u00107\u001a\u00020\r2\u0006\u00108\u001a\u00020\r2\u0006\u00109\u001a\u00020\rH\u0002J\u0014\u0010:\u001a\u000e\u0012\u0004\u0012\u00020<\u0012\u0004\u0012\u00020<0;H\u0002J\u0006\u0010=\u001a\u000205J\b\u0010>\u001a\u00020\rH\u0002J\b\u0010?\u001a\u00020\rH\u0002J\u001c\u0010@\u001a\u0002052\u0006\u0010A\u001a\u00020\r2\n\u0010B\u001a\u00060Cj\u0002`DH\u0016J\u001c\u0010E\u001a\u0002052\u0006\u0010F\u001a\u00020G2\n\u0010B\u001a\u00060Cj\u0002`DH\u0016J\u0018\u0010H\u001a\u0002052\u0006\u0010A\u001a\u00020\r2\u0006\u0010I\u001a\u00020\u000bH\u0016J\b\u0010J\u001a\u000205H\u0014J\u001c\u0010K\u001a\u0002052\u0006\u0010L\u001a\u00020\r2\n\u0010M\u001a\u00060Cj\u0002`DH\u0016J\u0010\u0010N\u001a\u0002052\u0006\u0010L\u001a\u00020\rH\u0016J\u0010\u0010O\u001a\u0002052\u0006\u0010P\u001a\u00020QH\u0016J\b\u0010R\u001a\u000205H\u0014J\u000e\u0010S\u001a\u0002052\u0006\u0010T\u001a\u00020\rJ\u0012\u0010U\u001a\u0002052\b\u0010M\u001a\u0004\u0018\u00010VH\u0016J\u0012\u0010W\u001a\u0002052\b\u0010M\u001a\u0004\u0018\u00010VH\u0016J\b\u0010X\u001a\u000205H\u0016J\b\u0010Y\u001a\u000205H\u0016J\u0010\u0010Z\u001a\u0002052\u0006\u0010[\u001a\u00020\rH\u0016R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000R(\u0010\u0016\u001a\u0004\u0018\u00010\u00152\b\u0010\u0014\u001a\u0004\u0018\u00010\u0015@GX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0018\"\u0004\b\u0019\u0010\u001aR\u001c\u0010\u001b\u001a\u0004\u0018\u00010\u001cX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u001e\"\u0004\b\u001f\u0010 R\u000e\u0010!\u001a\u00020\"X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010#\u001a\u00020$X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010(\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010)\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010*\u001a\u00020+8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b.\u0010/\u001a\u0004\b,\u0010-R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00101\u001a\u00020\r8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b2\u00103¨\u0006]"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/ui/LiveProfileSettingView;", "Landroid/widget/FrameLayout;", "Landroid/view/View$OnClickListener;", "Lcom/bytedance/android/livesdk/ban/BanTalkView;", "Lcom/bytedance/android/livesdk/admin/view/IAdminView;", "Lcom/bytedance/android/livesdk/ban/userprofile/BanUserCardPresenter$IView;", "context", "Landroid/content/Context;", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "mUser", "Lcom/bytedance/android/live/base/model/user/User;", "mShowManageList", "", "mShowAdminAction", "(Landroid/content/Context;Lcom/bytedance/android/livesdkapi/depend/model/live/Room;Lcom/bytedance/android/live/base/model/user/User;ZZ)V", "appleFloatWindowPermissionDisposable", "Lio/reactivex/disposables/Disposable;", "blockWordController", "Lcom/bytedance/android/livesdk/roommanage/blockword/IBlockWordController;", "<set-?>", "Lcom/bytedance/android/livesdk/roommanage/BlockControllerFactory;", "blockWordControllerFactory", "getBlockWordControllerFactory", "()Lcom/bytedance/android/livesdk/roommanage/BlockControllerFactory;", "setBlockWordControllerFactory", "(Lcom/bytedance/android/livesdk/roommanage/BlockControllerFactory;)V", "clickCallback", "Lcom/bytedance/android/livesdk/chatroom/ui/LiveProfileManageDialogV2$ManageClickCallback;", "getClickCallback", "()Lcom/bytedance/android/livesdk/chatroom/ui/LiveProfileManageDialogV2$ManageClickCallback;", "setClickCallback", "(Lcom/bytedance/android/livesdk/chatroom/ui/LiveProfileManageDialogV2$ManageClickCallback;)V", "mAdminPresenter", "Lcom/bytedance/android/livesdk/admin/presenter/AdminPresenter;", "mBanTalkPresenter", "Lcom/bytedance/android/livesdk/ban/BanTalkPresenter;", "mBanUserCardPresenter", "Lcom/bytedance/android/livesdk/ban/userprofile/BanUserCardPresenter;", "mFansGroup", "mIsViewValid", "mKeyboardShown", "mPermissionView", "Lcom/bytedance/android/livesdk/chatroom/ui/LiveSettingPermissionView;", "getMPermissionView", "()Lcom/bytedance/android/livesdk/chatroom/ui/LiveSettingPermissionView;", "mPermissionView$delegate", "Lkotlin/Lazy;", "preFloatWindowSwitch", "useNewRoomManageStyle", "getUseNewRoomManageStyle", "()Z", "bindPermissionView", "", "broadcastWindowLogSend", "isClick", "isCheck", "hasPermission", "getCommonLogPara", "", "", "initView", "isAnchor", "isPortrait", "onAdminFailed", "admin", "exception", "Ljava/lang/Exception;", "Lkotlin/Exception;", "onAdminListResponse", "userBean", "Lcom/bytedance/android/livesdk/admin/model/AdminUserBean;", "onAdminSuccess", "user", "onAttachedToWindow", "onBanFail", "ban", "e", "onBanSuccess", "onClick", v.a, "Landroid/view/View;", "onDetachedFromWindow", "onKeyBoardStateChange", "isShow", "onUpdateFail", "", "onUpdateReplayFail", "onUpdateReplaySuccess", "onUpdateSuccess", "onWindowFocusChanged", "hasWindowFocus", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.chatroom.ui.aa, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class LiveProfileSettingView extends FrameLayout implements View.OnClickListener, com.bytedance.android.livesdk.admin.e.a, a.InterfaceC0145a, com.bytedance.android.livesdk.h.b {
+public final class LiveProfileSettingView extends FrameLayout implements View.OnClickListener, com.bytedance.android.livesdk.admin.e.a, a.InterfaceC0145a, com.bytedance.android.livesdk.LiveDialogFragment.b {
     public static final a a = new a(null);
     private Disposable b;
     private final kotlin.g c;
     private boolean d;
     private boolean e;
-    private final com.bytedance.android.livesdk.h.a f;
+    private final com.bytedance.android.livesdk.LiveDialogFragment.a f;
     private final com.bytedance.android.livesdk.admin.c.a g;
-    private final com.bytedance.android.livesdk.h.a.a h;
+    private final com.bytedance.android.livesdk.LiveDialogFragment.a.a h;
     private LiveProfileManageDialogV2.b i;
     private boolean j;
     private boolean k;
@@ -276,17 +276,17 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             kotlin.jvm.functions.Function0 r3 = (kotlin.jvm.functions.Function0) r3
             kotlin.g r3 = kotlin.h.a(r3)
             r2.c = r3
-            com.bytedance.android.livesdk.h.a r3 = new com.bytedance.android.livesdk.h.a
+            com.bytedance.android.livesdk.LiveDialogFragment.a r3 = new com.bytedance.android.livesdk.LiveDialogFragment.a
             r3.<init>()
             r2.f = r3
-            com.bytedance.android.livesdk.h.a.a r4 = new com.bytedance.android.livesdk.h.a.a
+            com.bytedance.android.livesdk.LiveDialogFragment.a.a r4 = new com.bytedance.android.livesdk.LiveDialogFragment.a.a
             r4.<init>()
             r2.h = r4
             com.bytedance.android.livesdk.di.k r4 = com.bytedance.android.livesdk.di.b.a()
             r4.a(r2)
-            java.lang.Class<com.bytedance.android.livesdk.h.b> r4 = com.bytedance.android.livesdk.h.b.class
+            java.lang.Class<com.bytedance.android.livesdk.LiveDialogFragment.b> r4 = com.bytedance.android.livesdk.LiveDialogFragment.b.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r2, r4, r1)
-            com.bytedance.android.livesdk.h.b r4 = (com.bytedance.android.livesdk.h.b) r4
+            com.bytedance.android.livesdk.LiveDialogFragment.b r4 = (com.bytedance.android.livesdk.LiveDialogFragment.b) r4
             r3.a(r4)
             com.bytedance.android.livesdk.admin.c.a r3 = new com.bytedance.android.livesdk.admin.c.a
             java.lang.Class<com.bytedance.android.livesdk.admin.e.a> r4 = com.bytedance.android.livesdk.admin.e.a.class
@@ -500,7 +500,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             boolean c2 = c();
             String id3 = this.o.getId();
             kotlin.jvm.internal.l.b(id3, "mUser.id");
-            com.bytedance.android.livesdk.roommanage.d.c(c2, id3, z ? "set" : "cancel");
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.c(c2, id3, z ? "set" : "cancel");
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.kick_out, "id", "kick_out")) {
@@ -532,7 +532,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             boolean c3 = c();
             String id6 = this.o.getId();
             kotlin.jvm.internal.l.b(id6, "mUser.id");
-            com.bytedance.android.livesdk.roommanage.d.a(c3, id6);
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.a(c3, id6);
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.mute, "id", "mute")) {
@@ -547,7 +547,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
                     z = false;
                 }
             }
-            com.bytedance.android.livesdk.h.a aVar2 = this.f;
+            com.bytedance.android.livesdk.LiveDialogFragment.a aVar2 = this.f;
             Room room5 = this.n;
             if (room5 == null) {
                 kotlin.jvm.internal.l.a();
@@ -556,7 +556,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             boolean c4 = c();
             String id7 = this.o.getId();
             kotlin.jvm.internal.l.b(id7, "mUser.id");
-            com.bytedance.android.livesdk.roommanage.d.d(c4, id7, z ? "set" : "cancel");
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.d(c4, id7, z ? "set" : "cancel");
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.fans_group_list, "id", "fans_group_list")) {
@@ -572,7 +572,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.manager_list, "id", "manager_list")) {
-            com.bytedance.android.livesdk.roommanage.d.a();
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.a();
             if (getUseNewRoomManageStyle()) {
                 LiveProfileManageDialogV2.b bVar3 = this.i;
                 if (bVar3 != null) {
@@ -594,7 +594,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             }
         }
         if (id == ZeusTransformUtils.mapRes(R.id.live_room_manage, "id", "live_room_manage")) {
-            com.bytedance.android.livesdk.roommanage.d.c(c());
+            com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger.c(c());
             LiveProfileManageDialogV2.b bVar5 = this.i;
             if (bVar5 != null) {
                 bVar5.a(6);
@@ -695,12 +695,12 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
         com.bytedance.android.livesdk.log.h.a().a("livesdk_mini_window_live_switch", kotlin.collections.ak.a(nVarArr), new Object[0]);
     }
 
-    @Override // com.bytedance.android.livesdk.h.a.a.InterfaceC0145a
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.a.a.InterfaceC0145a
     public void a() {
         Logger.d("replay switch success");
     }
 
-    @Override // com.bytedance.android.livesdk.h.a.a.InterfaceC0145a
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.a.a.InterfaceC0145a
     public void a(Throwable th) {
         if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
             if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 10001 || ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 400001) {
@@ -710,7 +710,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.b
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.b
     public void a(boolean z) {
         int i;
         String str;
@@ -737,7 +737,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.b
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.b
     public void b(boolean z, Exception exc) {
         kotlin.jvm.internal.l.d(exc, "e");
         if (this.e) {
@@ -794,7 +794,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         this.e = false;
-        this.f.a((com.bytedance.android.livesdk.h.b) null);
+        this.f.a((com.bytedance.android.livesdk.LiveDialogFragment.b) null);
         super.onDetachedFromWindow();
         com.bytedance.android.livesdk.roommanage.a.a aVar = this.l;
         if (aVar != null) {

@@ -18,7 +18,7 @@ import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Lifecycle;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.broadcast.api.model.q;
+import com.bytedance.android.live.broadcast.api.model.ScheduledSettingInfo;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.as;
 import com.bytedance.android.live.core.utils.au;

@@ -256,9 +256,9 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
     private void initGiftContext(Context context, Fragment fragment, com.bytedance.ies.sdk.widgets.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         r rVar = (r) ZeusTransformUtils.preCheckCast(ViewModelProviders.of((FragmentActivity) ZeusTransformUtils.preCheckCast(context2, FragmentActivity.class, "com.byted.broadcast.lite")).get(r.class), r.class, "com.byted.broadcast.lite");
-        final GiftContext giftContext = (GiftContext) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(fragment).a(GiftContext.class), GiftContext.class, "com.byted.broadcast.lite");
+        final GiftContext giftContext = (GiftContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(fragment).a(GiftContext.class), GiftContext.class, "com.byted.broadcast.lite");
         giftContext.a().b(new GiftInternalServiceImpl(rVar, context2));
-        com.bytedance.c.a.j.a(giftContext, "IGiftInternalService");
+        com.bytedance.live.datacontext.DataContexts.a(giftContext, "IGiftInternalService");
         if (this.mGiftConfigFactory == null) {
             this.mGiftConfigFactory = new DefaultConfigFactory();
         }

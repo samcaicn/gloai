@@ -84,7 +84,7 @@ public class d extends com.bytedance.android.live.core.monitor.a {
         if (bundle == null || this.c) {
             return;
         }
-        Bundle b2 = com.bytedance.android.livesdk.utils.a.b.b(bundle, "live.intent.extra.ENTER_LIVE_EXTRA");
+        Bundle b2 = com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.b(bundle, "live.intent.extra.ENTER_LIVE_EXTRA");
         if (b2 == null || !b2.getBoolean("live.intent.extra.IS_BACK_PRE_ROOM_NOW", false)) {
             long j = bundle.getLong("live.intent.extra.EXTRA_USER_ACTION_ENTER_ROOM_START_TIME", -1L);
             String string = bundle.getString("live.intent.extra.EXTRA_USER_ACTION_ENTER_ROOM_TYPE", "");

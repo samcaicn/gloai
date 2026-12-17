@@ -15,7 +15,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.dc;
 import com.bytedance.android.livesdk.model.BarrageSettingFont;
 import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
-import com.ss.ugc.live.barrage.c.d;
+import com.ss.ugc.live.barrage.controller.ScrollBarrageController;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Iterator;

@@ -79,7 +79,7 @@ public final class MicRoomHostViewModel extends n implements g {
         if (bVar2 == null) {
             return;
         }
-        com.bytedance.android.live.user.b bVar3 = (com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.user.IUserService bVar3 = (com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite");
         String b2 = (bVar3 == null || (user = bVar3.user()) == null) ? null : user.b();
         if (!ZeusTransformUtils.instanceOf(bVar2, ce.class) || ((ce) ZeusTransformUtils.preCheckCast(bVar2, ce.class, "com.byted.broadcast.lite")).a != 4 || (aVar = ((ce) ZeusTransformUtils.preCheckCast(bVar2, ce.class, "com.byted.broadcast.lite")).e) == null || (list = aVar.a) == null) {
             return;

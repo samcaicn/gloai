@@ -18,7 +18,7 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.adapter.a;
-import com.bytedance.android.live.liveinteract.plantform.g.g;
+import com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.DiffCallBack;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.widget.DynamicEmojiCoreInfo;
@@ -232,7 +232,7 @@ public class a extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 break;
             }
             d dVar = (d) ZeusTransformUtils.preCheckCast(listIterator.next(), d.class, "com.byted.broadcast.lite");
-            if (!z2 && dVar != null && dVar.a() != null && TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b())) {
+            if (!z2 && dVar != null && dVar.a() != null && TextUtils.equals(dVar.a().getId(), ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b())) {
                 listIterator.set(new d());
                 if (z) {
                     g.b(dVar.a().getId(), ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue());
@@ -457,11 +457,11 @@ public class a extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 a.this.f4886b.a(this.f4893c, z);
                 return;
             }
-            String b2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+            String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
             Iterator it = a.this.f4885a.iterator();
             while (it.hasNext()) {
                 d dVar = (d) ZeusTransformUtils.preCheckCast(it.next(), d.class, "com.byted.broadcast.lite");
-                if (dVar.a() != null && TextUtils.equals(b2, dVar.a().getId()) && !((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
+                if (dVar.a() != null && TextUtils.equals(b2, dVar.a().getId()) && !((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
                     return;
                 }
             }

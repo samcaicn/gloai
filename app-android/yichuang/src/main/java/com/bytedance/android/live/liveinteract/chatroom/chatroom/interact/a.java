@@ -35,7 +35,7 @@ import com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkAdmin
 import com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkGuestInviteFragment;
 import com.bytedance.android.live.uikit.rtl.AutoRTLImageView;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.h;
+import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.bytedance.android.livesdk.message.model.bt;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.widget.g;

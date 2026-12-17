@@ -17,7 +17,7 @@ public interface OemConstant {
     public static final int EF_OPLMNwAcT = 28513;
     public static final int EF_PLMN = 28464;
     public static final int EF_UPLMNwAcT = 28512;
-    public static final boolean EXP_VERSION = !SystemProperties.get("ro.vendor.oplus.version", "cn").("true".("true".("true".("true".("true".("true".("true".("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))("cn");
+    public static final boolean EXP_VERSION = !SystemProperties.get("ro.vendor.oplus.version", "cn")("cn");
     public static final int IS_NEW_SIM_CARD = 1;
     public static final int IS_OLD_SIM_CARD = 0;
     public static final int MODULE_IMS = 0;
@@ -133,9 +133,9 @@ public interface OemConstant {
     public static final int SAR_WIFI_STATE_CELLULAR_WIFI_2p4G = 1;
     public static final int SAR_WIFI_STATE_CELLULAR_WIFI_2p4G_5G = 3;
     public static final int SAR_WIFI_STATE_CELLULAR_WIFI_5G = 2;
-    public static final boolean SDEBUG = ("true".("true".("true".("true".("true".("true".("true".("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false"))) && ("true".("true".("true".("true".("true".("true".("true".("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.radio.securitylog.debug", "false")));
-    public static final boolean SECURE_DBG = ("true".("true".("true".("true".("true".("true".("true".("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.radio.securitylog.debug", "false")));
-    public static final boolean SWITCH_LOG = ("true".("true".("true".("true".("true".("true".("true".("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")))(SystemProperties.get("persist.sys.assert.panic", "false")));
+    public static final boolean SDEBUG = ("true"(SystemProperties.get("persist.sys.assert.panic", "false"))) && ("true"(SystemProperties.get("persist.radio.securitylog.debug", "false")));
+    public static final boolean SECURE_DBG = ("true"(SystemProperties.get("persist.radio.securitylog.debug", "false")));
+    public static final boolean SWITCH_LOG = ("true"(SystemProperties.get("persist.sys.assert.panic", "false")));
     public static final Uri sRawUriStaticFinal = Uri.withAppendedPath(Telephony.Sms.CONTENT_URI, "raw");
 
 }

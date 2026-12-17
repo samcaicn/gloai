@@ -25,16 +25,16 @@ import com.bytedance.android.live.liveinteract.interact.audience.InteractAudienc
 import com.bytedance.android.live.liveinteract.plantform.api.LinkAnchorApi;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApis;
-import com.bytedance.android.live.liveinteract.plantform.d.e;
-import com.bytedance.android.live.liveinteract.plantform.d.t;
-import com.bytedance.android.live.liveinteract.widget.widget.k;
+import com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener;
+import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
+import com.bytedance.android.live.liveinteract.widget.widget.LinkUserFollowGuideDialog;
 import com.bytedance.android.live.network.b;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.livesdk.chatroom.event.bc;
 import com.bytedance.android.livesdk.chatroom.event.v;
 import com.bytedance.android.livesdk.chatroom.g.a.o;
 import com.bytedance.android.livesdk.chatroom.g.a.r;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeEvent;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
@@ -206,7 +206,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_server_error, "string", "ttlive_interact_server_error"));
             HashMap hashMap = new HashMap();
             hashMap.put("error", "rtcResponse.data is Empty");
-            com.bytedance.android.live.liveinteract.plantform.g.g.a(hashMap);
+            com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(hashMap);
             return;
         }
         ((com.bytedance.android.livesdk.chatroom.o.b) ZeusTransformUtils.preCheckCast(this.k.r().c(), com.bytedance.android.livesdk.chatroom.o.b.class, "com.byted.broadcast.lite")).a(new f(((com.bytedance.android.livesdk.message.linker.e) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.message.linker.e.class, "com.byted.broadcast.lite")).a, ((com.bytedance.android.livesdk.message.linker.e) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.message.linker.e.class, "com.byted.broadcast.lite")).h));
@@ -234,7 +234,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                     hashMap.put("rtcExtInfo", eVar.c.a);
                     hashMap.put("linkmicIdStr", eVar.c.b);
                 }
-                com.bytedance.android.live.liveinteract.plantform.g.g.a(hashMap);
+                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(hashMap);
                 return;
             }
             com.bytedance.android.livesdk.chatroom.model.interact.e eVar2 = new com.bytedance.android.livesdk.chatroom.model.interact.e();
@@ -397,7 +397,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
             com.bytedance.android.live.linkpk.d.h().s = true;
             a(false, "auto");
         }
-        com.bytedance.android.live.liveinteract.plantform.g.g.a(bVar.toString(), this.f);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(bVar.toString(), this.f);
         com.bytedance.android.livesdk.ao.b.et.setValue(Boolean.valueOf(bVar.b));
         com.bytedance.android.livesdk.ao.b.eu.setValue(Boolean.valueOf(bVar.c));
         com.bytedance.android.livesdk.ao.b.eH.setValue(Boolean.valueOf(bVar.g));
@@ -425,7 +425,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                 com.bytedance.android.livesdk.ao.b.ex.setValue(Boolean.valueOf(rVar.a()));
             }
         }
-        com.bytedance.android.live.liveinteract.plantform.g.g.d();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.d();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -521,7 +521,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
             return;
         }
         com.bytedance.android.livesdk.chatroom.model.interact.b bVar = (com.bytedance.android.livesdk.chatroom.model.interact.b) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.model.interact.b.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.liveinteract.plantform.g.g.a(bVar.toString(), this.f);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(bVar.toString(), this.f);
         com.bytedance.android.livesdk.ao.b.eE.setValue(Boolean.valueOf(bVar.i));
         com.bytedance.android.livesdk.ao.b.eD.setValue(Boolean.valueOf(bVar.h));
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a("data_voice_talk_apply_need_verify", bVar.h);
@@ -687,7 +687,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
         }
         if (ZeusTransformUtils.instanceOf(bVar2, cf.class)) {
             cf cfVar = (cf) ZeusTransformUtils.preCheckCast(bVar2, cf.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.liveinteract.plantform.g.g.i(cfVar.toString());
+            com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.i(cfVar.toString());
             Iterator it = cfVar.a.iterator();
             while (it.hasNext()) {
                 r rVar = (r) ZeusTransformUtils.preCheckCast(it.next(), r.class, "com.byted.broadcast.lite");
@@ -807,7 +807,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
     }
 
     private void a(boolean z) {
-        if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().g() || z) {
+        if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().g() || z) {
             return;
         }
         this.c.a("data_interact_number_dot_show", "");
@@ -845,7 +845,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
     private void b(boolean z) {
         int i;
         String str;
-        if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().g()) {
+        if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().g()) {
             if (z) {
                 i = R.string.ttlive_admin_operate_guest_switch_on;
                 str = "ttlive_admin_operate_guest_switch_on";
@@ -919,10 +919,10 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
         com.bytedance.android.live.liveinteract.plantform.g.d.a("init success" + GsonHelper.get().toJson(eVar));
         com.bytedance.android.live.linkpk.d.h().a(eVar.k);
         if (!TextUtils.isEmpty(eVar.a) && (eVar.b > 0 || !TextUtils.isEmpty(eVar.f))) {
-            com.bytedance.android.live.liveinteract.plantform.g.g.f(System.currentTimeMillis() - j);
+            com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.f(System.currentTimeMillis() - j);
             a(eVar, z, i, false, false, str);
         } else {
-            com.bytedance.android.live.liveinteract.plantform.g.g.d(new Exception("response invalid"), System.currentTimeMillis() - j);
+            com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.d(new Exception("response invalid"), System.currentTimeMillis() - j);
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a_(new Exception());
         }
         if (CollectionUtils.isEmpty(eVar.l)) {
@@ -943,7 +943,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
     public /* synthetic */ void a(long j, Throwable th) throws Exception {
         this.g = false;
         a(th);
-        com.bytedance.android.live.liveinteract.plantform.g.g.d(th, System.currentTimeMillis() - j);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.d(th, System.currentTimeMillis() - j);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a_(th);
     }
 
@@ -976,7 +976,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
             }
         }
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 2);
-        ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().j().subscribe(new com.bytedance.android.livesdk.user.g());
+        ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().j().subscribe(new com.bytedance.android.livesdk.user.g());
         if (z) {
             a(eVar, i, z3);
         } else if (i == 4) {
@@ -1003,15 +1003,15 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
     private void a(com.bytedance.android.livesdk.chatroom.model.interact.e eVar, int i, boolean z) {
         HashMap hashMap = new HashMap();
         if (this.e.linkInitResult != null) {
-            com.bytedance.android.live.liveinteract.plantform.g.j.c(hashMap);
+            com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.c(hashMap);
         }
         hashMap.put("live_type", "voice_live");
         hashMap.put("room_type", "radio");
         if (z) {
             hashMap.put("is_continue", "continue");
         }
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(hashMap, Integer.valueOf(i));
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(hashMap);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(hashMap, Integer.valueOf(i));
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(hashMap);
         h.a().a("anchor_audience_connection_open_success", hashMap, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click"), Room.class});
     }
 
@@ -1345,9 +1345,9 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
     private void a(LinkerFollowStrongGuideContent linkerFollowStrongGuideContent) {
         HashMap hashMap = new HashMap();
         int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(hashMap, currentScene);
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(hashMap, Integer.valueOf(currentScene));
-        com.bytedance.android.live.liveinteract.plantform.g.j.b(hashMap, linkerFollowStrongGuideContent.fromUserType);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(hashMap, currentScene);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(hashMap, Integer.valueOf(currentScene));
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.b(hashMap, linkerFollowStrongGuideContent.fromUserType);
         hashMap.put("action_type", "click");
         hashMap.put("to_user_id", String.valueOf(linkerFollowStrongGuideContent.user.getId()));
         h.a().a("livesdk_guest_connection_follow_popup_show", hashMap, new Object[]{new s(), Room.class});

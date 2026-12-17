@@ -227,7 +227,7 @@ public final class MagicGestureActivityAudienceWidget extends LiveRecyclableWidg
     private final void a(String str) {
         com.bytedance.android.live.base.model.user.h author;
         Map<String, String> map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        map.put(Api.KEY_USER_ID, ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().b().toString());
+        map.put(Api.KEY_USER_ID, ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().b().toString());
         Room room = this.d;
         map.put("anchor_id", String.valueOf((room == null || (author = room.author()) == null) ? null : author.getId()));
         Room room2 = this.d;

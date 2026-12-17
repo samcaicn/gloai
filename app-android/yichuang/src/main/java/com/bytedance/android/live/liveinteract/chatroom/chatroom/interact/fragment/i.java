@@ -1097,7 +1097,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             }
         });
         HashMap hashMap = new HashMap();
-        hashMap.put("user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
+        hashMap.put("user_id", String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()));
         com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_banner_show", hashMap, new Object[]{Room.class});
     }
 
@@ -1107,7 +1107,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             TTLiveService.getLiveService().handleSchema((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), Uri.parse(wVar.i.b));
         }
         HashMap hashMap = new HashMap();
-        hashMap.put("user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
+        hashMap.put("user_id", String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()));
         com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_banner_click", hashMap, new Object[]{Room.class});
     }
 

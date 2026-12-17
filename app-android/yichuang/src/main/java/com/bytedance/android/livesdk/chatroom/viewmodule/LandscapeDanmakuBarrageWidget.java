@@ -39,8 +39,8 @@ import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.ies.sdk.widgets.LiveWidget;
-import com.ss.ugc.live.barrage.c.a;
-import com.ss.ugc.live.barrage.c.d;
+import com.ss.ugc.live.barrage.controller.AbsBarrageController;
+import com.ss.ugc.live.barrage.controller.ScrollBarrageController;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -60,7 +60,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
     private static int f = 1;
     private com.ss.ugc.live.b.a.c.d h;
     private BarrageLayout i;
-    private com.ss.ugc.live.barrage.c.d j;
+    private com.ss.ugc.live.barrage.controller.ScrollBarrageController j;
     private BarrageLayout k;
     private com.ss.ugc.live.barrage.c.b l;
     private boolean m;
@@ -74,7 +74,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
     private Set<IGiftBarrage> n = new HashSet();
     private LiveDanmakuConfig o = (LiveDanmakuConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_DANMAKU_CONFIG.getValue(), LiveDanmakuConfig.class, "com.byted.broadcast.lite");
     private d.h v = new d.h() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$LandscapeDanmakuBarrageWidget$7KaXEP8BN6qucoJqHkhdDjX9MPk
-        public final float getSpeed(com.ss.ugc.live.barrage.a.a aVar) {
+        public final float getSpeed(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
             float a2;
             a2 = LandscapeDanmakuBarrageWidget.a(aVar);
             return a2;
@@ -141,13 +141,13 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
             com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", hashMap);
         }
 
-        public void a(com.ss.ugc.live.barrage.a.a aVar) {
+        public void a(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
             if (ZeusTransformUtils.instanceOf(aVar, IGiftBarrage.class)) {
                 LandscapeDanmakuBarrageWidget.this.n.add((IGiftBarrage) ZeusTransformUtils.preCheckCast(aVar, IGiftBarrage.class, "com.byted.broadcast.lite"));
             }
         }
 
-        public void b(com.ss.ugc.live.barrage.a.a aVar) {
+        public void b(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
             if (ZeusTransformUtils.instanceOf(aVar, IGiftBarrage.class)) {
                 LandscapeDanmakuBarrageWidget.this.n.remove((IGiftBarrage) ZeusTransformUtils.preCheckCast(aVar, IGiftBarrage.class, "com.byted.broadcast.lite"));
                 LandscapeDanmakuBarrageWidget.this.z.d();
@@ -178,7 +178,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ float a(com.ss.ugc.live.barrage.a.a aVar) {
+    public static /* synthetic */ float a(com.ss.ugc.live.barrage.barrage.AbsBarrage aVar) {
         return (ZeusTransformUtils.instanceOf(aVar, d.e.class) && ((d.e) ZeusTransformUtils.preCheckCast(aVar, d.e.class, "com.byted.broadcast.lite")).a()) ? 1.2f : 1.0f;
     }
 
@@ -296,7 +296,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
         this.r = c2;
         c2.a(bVar.a());
         this.u = d((com.bytedance.android.livesdk.model.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.aW.getValue(), com.bytedance.android.livesdk.model.a.class, "com.byted.broadcast.lite"));
-        com.ss.ugc.live.barrage.c.d dVar = new com.ss.ugc.live.barrage.c.d(this.i, bVar, true, this.v);
+        com.ss.ugc.live.barrage.controller.ScrollBarrageController dVar = new com.ss.ugc.live.barrage.controller.ScrollBarrageController(this.i, bVar, true, this.v);
         this.j = dVar;
         dVar.a(this.A);
         this.j.a(this.q.a());
@@ -391,14 +391,14 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
 
     /* JADX INFO: Access modifiers changed from: private */
     public void b(dc dcVar) {
-        com.ss.ugc.live.barrage.a.a a2 = this.p.a(dcVar, this.j, this.v, false, this.r);
+        com.ss.ugc.live.barrage.barrage.AbsBarrage a2 = this.p.a(dcVar, this.j, this.v, false, this.r);
         if (a2 != null) {
             this.j.c(a2);
         }
     }
 
     private void a(eg egVar) {
-        com.ss.ugc.live.barrage.a.a a2 = this.p.a(egVar, ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().equals(egVar.d().getId()), false, this.u);
+        com.ss.ugc.live.barrage.barrage.AbsBarrage a2 = this.p.a(egVar, ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().equals(egVar.d().getId()), false, this.u);
         if (a2 != null) {
             this.j.c(a2);
         }
@@ -406,7 +406,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(GiftDanmakuEvent giftDanmakuEvent) {
-        com.ss.ugc.live.barrage.a.g a2 = this.p.a(giftDanmakuEvent, this.context, this.q);
+        com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage a2 = this.p.a(giftDanmakuEvent, this.context, this.q);
         a2.c(true);
         this.j.c(a2);
     }

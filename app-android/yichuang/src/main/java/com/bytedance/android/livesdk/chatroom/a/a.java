@@ -11,7 +11,7 @@ import androidx.fragment.app.FragmentManager;
 import com.bytedance.android.live.m.c;
 import com.bytedance.android.livesdk.chatroom.f;
 import com.bytedance.android.livesdk.chatroom.h;
-import com.bytedance.android.livesdk.utils.a.b;
+import com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils;
 import com.bytedance.android.livesdk.widget.LiveVerticalViewPager;
 import com.bytedance.android.livesdk.widget.l;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRoomPlayFragment;

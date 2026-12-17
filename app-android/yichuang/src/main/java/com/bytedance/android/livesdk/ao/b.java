@@ -50,8 +50,8 @@ public interface b {
     public static final c<String> aX = new c<>("room_decoration_customize_text", "");
     public static final c<Integer> aY = new c<>("room_decoration_text_pass_level", 31);
     public static final c<String> aZ = new c<>("room_decoration_anchor_id", "");
-    public static final c<Float> am = new c<>("barrage_alpha", (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f)));
-    public static final c<Float> an = new c<>("barrage_size", (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f)));
+    public static final c<Float> am = new c<>("barrage_alpha", (Float.valueOf(1.0f)(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f)));
+    public static final c<Float> an = new c<>("barrage_size", (Float.valueOf(1.0f)(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f)));
     public static final c<Integer> ao = new c<>("barrage_local_type", 2);
     public static final c<Boolean> ap = new c<>("barrage_enable", true);
     public static final c<Boolean> aq = new c<>("room_auto_gift_thanks", false);
@@ -288,8 +288,8 @@ public interface b {
     public static final c<Set<String>> fL = new c<>("live_watched_room_ids", new LinkedHashSet());
     public static final c<List<String>> fM = new c<>("live_ktv_tuning_effect_list", new ArrayList());
     public static final c<String> fN = new c<>("live_ktv_last_selected_tuning_effect", "pop");
-    public static final c<Integer> fO = new c<>("live_ktv_last_voice_volume", Integer.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(((LiveKtvVolumeConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_KTV_VOLUME_CONFIG.getValue(), LiveKtvVolumeConfig.class, "com.byted.broadcast.lite")).getA()));
-    public static final c<Integer> fP = new c<>("live_ktv_last_music_volume", Integer.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(((LiveKtvVolumeConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_KTV_VOLUME_CONFIG.getValue(), LiveKtvVolumeConfig.class, "com.byted.broadcast.lite")).getB()));
+    public static final c<Integer> fO = new c<>("live_ktv_last_voice_volume", Float.valueOf(1.0f)(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(((LiveKtvVolumeConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_KTV_VOLUME_CONFIG.getValue(), LiveKtvVolumeConfig.class, "com.byted.broadcast.lite")).getA()));
+    public static final c<Integer> fP = new c<>("live_ktv_last_music_volume", Float.valueOf(1.0f)(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(1.0f))(((LiveKtvVolumeConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_KTV_VOLUME_CONFIG.getValue(), LiveKtvVolumeConfig.class, "com.byted.broadcast.lite")).getB()));
     public static final c<Boolean> fQ = new c<>("has_clicked_room_intro_setting", false);
     public static final c<Long> fR = new c<>("auth_success_tip_last_show", 0L);
     public static final c<String> fS = new c<>("last_enter_open_id", "");

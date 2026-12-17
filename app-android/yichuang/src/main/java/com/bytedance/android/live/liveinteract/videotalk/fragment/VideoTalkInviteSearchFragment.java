@@ -9,7 +9,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteSearchContract;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.e.l;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteSearchFragment;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.ListCallback;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.b;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.m;

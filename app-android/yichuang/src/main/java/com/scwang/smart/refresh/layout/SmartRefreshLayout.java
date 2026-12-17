@@ -995,7 +995,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                     }
                 } else {
                     this.U = false;
-                    new RuntimeException("Footer:" + this.w0 + " NoMoreData is not supported.(不支持NoMoreData，请使用[ClassicsFooter]或者[自定义Footer并实现setNoMoreData方法且返回true])").printStackTrace();
+                    new RuntimeException("Footer:" + this.w0 + " NoMoreData is not supported不支持NoMoreData，请使用[ClassicsFooter]或者[自定义Footer并实现setNoMoreData方法且返回true]").printStackTrace();
                 }
             }
         }

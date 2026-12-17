@@ -371,7 +371,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
     }
 
     private final void c(int i) {
-        if ((this.e || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) && this.f4675c != null) {
+        if ((this.e || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) && this.f4675c != null) {
             if (i <= 0 || i - this.m <= 0) {
                 this.m = i;
                 return;

@@ -16,7 +16,7 @@ import com.bytedance.android.live.liveinteract.plantform.ui.LinkNoScrollViewPage
 import com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkInviteContainerFragment;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import kotlin.Metadata;
