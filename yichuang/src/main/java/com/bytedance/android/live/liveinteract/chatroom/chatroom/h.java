@@ -37,11 +37,11 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.config.ap;
-import com.bytedance.android.livesdk.config.MultiAnchorAssetConfig;
+import com.bytedance.android.livesdk.config.ax;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bt;
 import com.bytedance.android.livesdk.message.model.cc;
-import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.u.c.s;
 import com.bytedance.android.livesdkapi.TTLiveService;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.BattlePrecisionMatcher;
@@ -299,7 +299,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
             this.s.setImageResource(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_live_pk_close_broadcast, "drawable", "ttlive_ic_live_pk_close_broadcast"));
             User user = com.bytedance.android.live.linkpk.c.h().av;
             if (user != null && user.getAvatarThumb() != null) {
-                com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, user.getAvatarThumb(), ZeusTransformUtils.mapRes(R.drawable.ttlive_pk_end_dialog_close, "drawable", "ttlive_pk_end_dialog_close"));
+                com.bytedance.android.livesdk.chatroom.n.l.b(this.q, user.getAvatarThumb(), ZeusTransformUtils.mapRes(R.drawable.ttlive_pk_end_dialog_close, "drawable", "ttlive_pk_end_dialog_close"));
             }
         } else if (i == 2) {
             this.k = false;
@@ -386,7 +386,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
             while (it.hasNext()) {
                 BattlePrecisionMatcher battlePrecisionMatcher = (BattlePrecisionMatcher) ZeusTransformUtils.preCheckCast(it.next(), BattlePrecisionMatcher.class, "com.byted.broadcast.lite");
                 if (this.h.getOwner().getId() != battlePrecisionMatcher.userId) {
-                    com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, battlePrecisionMatcher.room.getOwner().getAvatarThumb());
+                    com.bytedance.android.livesdk.chatroom.n.l.b(this.q, battlePrecisionMatcher.room.getOwner().getAvatarThumb());
                 }
             }
         }
@@ -475,7 +475,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         }
         if (this.I == null) {
             if (linkAutoMatchModel != null && !Lists.isEmpty(linkAutoMatchModel.getPreviewUserList())) {
-                com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(linkAutoMatchModel.getPreviewUserList().get(0), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
+                com.bytedance.android.livesdk.chatroom.n.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(linkAutoMatchModel.getPreviewUserList().get(0), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
             }
             this.I = com.bytedance.android.livesdk.utils.c.b.a(2300L, TimeUnit.MILLISECONDS).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$h$_NpE7zXMDn6PC2qT9HoPlXRE6p0
                 public final void accept(Object obj) {
@@ -530,7 +530,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
             return;
         }
         List<com.bytedance.android.live.liveinteract.api.data.a> previewUserList = linkAutoMatchModel.getPreviewUserList();
-        com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(previewUserList.get(this.d % previewUserList.size()), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
+        com.bytedance.android.livesdk.chatroom.n.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(previewUserList.get(this.d % previewUserList.size()), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
     }
 
     public void b(final LinkAutoMatchModel linkAutoMatchModel) {
@@ -563,7 +563,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         }
         if (this.J == null) {
             if (linkAutoMatchModel != null && !Lists.isEmpty(linkAutoMatchModel.getPreviewUserList())) {
-                com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(linkAutoMatchModel.getPreviewUserList().get(0), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
+                com.bytedance.android.livesdk.chatroom.n.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(linkAutoMatchModel.getPreviewUserList().get(0), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
             }
             this.d = 0;
             this.J = ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.c.b.a(2300L, TimeUnit.MILLISECONDS).compose(j.a()).as(n()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$h$OxDlR8eTtLfMpYaBdyv8fS3HI_0
@@ -600,7 +600,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
             return;
         }
         List<com.bytedance.android.live.liveinteract.api.data.a> previewUserList = linkAutoMatchModel.getPreviewUserList();
-        com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(previewUserList.get(this.d & previewUserList.size()), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
+        com.bytedance.android.livesdk.chatroom.n.l.b(this.q, ((com.bytedance.android.live.liveinteract.api.data.a) ZeusTransformUtils.preCheckCast(previewUserList.get(this.d & previewUserList.size()), com.bytedance.android.live.liveinteract.api.data.a.class, "com.byted.broadcast.lite")).f4443b);
     }
 
     public void a(final com.bytedance.android.live.liveinteract.multianchor.g.a aVar) {
@@ -635,7 +635,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         }
         if (this.K == null) {
             if (!Lists.isEmpty(aVar.f5651c)) {
-                com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, ((com.bytedance.android.live.liveinteract.multianchor.g.b) ZeusTransformUtils.preCheckCast(aVar.f5651c.get(0), com.bytedance.android.live.liveinteract.multianchor.g.b.class, "com.byted.broadcast.lite")).f5653b);
+                com.bytedance.android.livesdk.chatroom.n.l.b(this.q, ((com.bytedance.android.live.liveinteract.multianchor.g.b) ZeusTransformUtils.preCheckCast(aVar.f5651c.get(0), com.bytedance.android.live.liveinteract.multianchor.g.b.class, "com.byted.broadcast.lite")).f5653b);
             }
             this.K = com.bytedance.android.livesdk.utils.c.b.a(2300L, TimeUnit.MILLISECONDS).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$h$oYrYzGS81JR8iWudVFeqmdNbrH4
                 public final void accept(Object obj) {
@@ -676,7 +676,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
             return;
         }
         List<com.bytedance.android.live.liveinteract.multianchor.g.b> list = aVar.f5651c;
-        com.bytedance.android.livesdk.chatroom.utils.l.b(this.q, ((com.bytedance.android.live.liveinteract.multianchor.g.b) ZeusTransformUtils.preCheckCast(list.get(this.d % list.size()), com.bytedance.android.live.liveinteract.multianchor.g.b.class, "com.byted.broadcast.lite")).f5653b);
+        com.bytedance.android.livesdk.chatroom.n.l.b(this.q, ((com.bytedance.android.live.liveinteract.multianchor.g.b) ZeusTransformUtils.preCheckCast(list.get(this.d % list.size()), com.bytedance.android.live.liveinteract.multianchor.g.b.class, "com.byted.broadcast.lite")).f5653b);
     }
 
     public void d() {
@@ -782,7 +782,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         }
     }
 
-    public com.bytedance.android.livesdk.LiveDialogFragment h() {
+    public com.bytedance.android.livesdk.h h() {
         this.N = new com.bytedance.android.live.liveinteract.pk.a.d();
         if (this.D == null) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_loading, "string", "ttlive_live_loading"));
@@ -797,7 +797,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
         return this.N;
     }
 
-    public com.bytedance.android.livesdk.LiveDialogFragment i() {
+    public com.bytedance.android.livesdk.h i() {
         if (this.E == null) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_loading, "string", "ttlive_live_loading"));
             AnchorLinkRandomMatchDialog anchorLinkRandomMatchDialog = new AnchorLinkRandomMatchDialog();
@@ -985,7 +985,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
                         h.this.c((Long) obj);
                     }
                 });
-                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_mutual_online_pop_show", new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_mutual_online_pop_show", new Object[]{Room.class, s.class});
             }
         }
     }
@@ -1028,13 +1028,13 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
                 h.this.b((Long) obj);
             }
         });
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_level_month_bubble_show", new Object[]{Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_level_month_bubble_show", new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(PKIconBubble pKIconBubble, View view) {
         TTLiveService.getLiveService().handleSchema(this.e, Uri.parse(pKIconBubble.schema));
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_level_month_bubble_click", new Object[]{Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_level_month_bubble_click", new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1070,7 +1070,7 @@ public class h implements n.b, com.ss.ugc.live.b.a.c.g {
     }
 
     private void a(ImageModel imageModel) {
-        com.bytedance.android.livesdk.chatroom.utils.l.b(this.r, imageModel);
+        com.bytedance.android.livesdk.chatroom.n.l.b(this.r, imageModel);
         this.r.setVisibility(0);
         AnimatorSet animatorSet = new AnimatorSet();
         animatorSet.playTogether(ObjectAnimator.ofFloat(this.r, "scaleX", 0.5f, 1.0f), ObjectAnimator.ofFloat(this.r, "scaleY", 0.5f, 1.0f));

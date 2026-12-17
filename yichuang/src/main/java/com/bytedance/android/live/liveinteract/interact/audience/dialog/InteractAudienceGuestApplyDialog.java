@@ -19,22 +19,22 @@ import com.bytedance.android.live.liveinteract.interact.audience.InteractAudienc
 import com.bytedance.android.live.liveinteract.interact.audience.log.InteractAudienceGuestLog;
 import com.bytedance.android.live.liveinteract.plantform.a.e;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
-import com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager;
-import com.bytedance.android.livesdk.chatroom.RoomContext;
-import com.bytedance.android.livesdk.widget.LiveAlertDialog;
+import com.bytedance.android.live.liveinteract.plantform.b.c;
+import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.widget.f;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrlExtra;
-import com.bytedance.live.datacontext.IMutableNonNull;
+import com.bytedance.c.a.w;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.jvm.internal.l;
 
 /* compiled from: InteractAudienceGuestApplyDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006J\b\u0010\u000b\u001a\u00020\fH\u0016J\b\u0010\r\u001a\u00020\u000eH\u0016J\u0012\u0010\u000f\u001a\u00020\u000e2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0014R\u001c\u0010\u0004\u001a\u0004\u0018\u00010\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\n¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/live/liveinteract/interact/audience/dialog/InteractAudienceGuestApplyDialog;", "Lcom/bytedance/android/livesdk/widget/CommonBottomDialog;", "context", "Landroid/content/Context;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "(Landroid/content/Context;Lcom/bytedance/ies/sdk/widgets/DataCenter;)V", "getDataCenter", "()Lcom/bytedance/ies/sdk/widgets/DataCenter;", "setDataCenter", "(Lcom/bytedance/ies/sdk/widgets/DataCenter;)V", "getLayoutId", "", "onAttachedToWindow", "", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public final class InteractAudienceGuestApplyDialog extends com.bytedance.android.livesdk.widget.CommonBottomDialog {
+public final class InteractAudienceGuestApplyDialog extends com.bytedance.android.livesdk.widget.c {
 
     /* renamed from: a, reason: collision with root package name */
     private com.bytedance.ies.sdk.widgets.a f5429a;
@@ -42,22 +42,12 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public InteractAudienceGuestApplyDialog(android.content.Context r3, com.bytedance.ies.sdk.widgets.a r4) {
-        /*
-            r2 = this;
-            java.lang.Class<android.content.Context> r0 = android.content.Context.class
-            java.lang.String r1 = "com.byted.broadcast.lite"
-            java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            android.content.Context r3 = (android.content.Context) r3
-            java.lang.String r0 = "context"
-            kotlin.jvm.internal.l.d(r3, r0)
-            r2.<init>(r3)
-            r2.f5429a = r4
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.interact.audience.dialog.InteractAudienceGuestApplyDialog.<init>(android.content.Context, com.bytedance.ies.sdk.widgets.a):void");
+    public InteractAudienceGuestApplyDialog(Context context, com.bytedance.ies.sdk.widgets.a aVar) {
+        super(r3);
+        Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
+        l.d(context2, "context");
+        this.f5429a = aVar;
     }
 
     /* renamed from: a, reason: from getter */
@@ -71,7 +61,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
         com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
         l.b(h, "LinkInRoomDataHolder.inst()");
         String b2 = h.b();
-        Integer num = (Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite");
+        Integer num = (Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite");
         if (num != null && num.intValue() == 0) {
             if (InteractAudienceAbConfig.f5377a.a()) {
                 LinearLayout linearLayout = (LinearLayout) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.apply, "id", "apply")), LinearLayout.class, "com.byted.broadcast.lite");
@@ -114,7 +104,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
                 l.b(textView3, "tv_setting");
                 textView3.setVisibility(8);
             }
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+            com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
             l.b(a2, "LinkPlayerState.inst()");
             Integer num2 = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
             if (num2 != null && 2 == num2.intValue()) {
@@ -126,7 +116,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
                 l.b(linearLayout10, "camera_container");
                 linearLayout10.setVisibility(8);
             }
-            com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager a3 = com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager.a.a();
+            com.bytedance.android.live.liveinteract.plantform.b.c a3 = com.bytedance.android.live.liveinteract.plantform.b.c.a.a();
             if (a3 != null && a3.a(b2)) {
                 TextView textView4 = (TextView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.camera, "id", "camera")), TextView.class, "com.byted.broadcast.lite");
                 l.b(textView4, "camera");
@@ -138,7 +128,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
             }
         }
         ((LinearLayout) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.camera_container, "id", "camera_container")), LinearLayout.class, "com.byted.broadcast.lite")).setOnClickListener((View.OnClickListener) ZeusTransformUtils.preCheckCast(new b(b2), View.OnClickListener.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a4 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+        com.bytedance.android.live.liveinteract.api.a.a.a a4 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
         l.b(a4, "LinkPlayerState.inst()");
         Integer num3 = (Integer) ZeusTransformUtils.preCheckCast(a4.q(), Integer.class, "com.byted.broadcast.lite");
         String a5 = (num3 != null && num3.intValue() == 1) ? an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_cancel_apply, "string", "ttlive_interact_audience_cancel_apply")) : an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_disconnect, "string", "ttlive_live_interact_disconnect"));
@@ -159,7 +149,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$a */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class a implements View.OnClickListener {
         a() {
@@ -180,7 +170,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$b */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class b implements View.OnClickListener {
 
@@ -207,7 +197,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
                     return;
                 }
             }
-            com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager a4 = com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager.a.a();
+            com.bytedance.android.live.liveinteract.plantform.b.c a4 = com.bytedance.android.live.liveinteract.plantform.b.c.a.a();
             if (a4 != null) {
                 c.b.a(a4, !a4.a(this.f5432b), false, false, false, (com.bytedance.android.live.liveinteract.plantform.b.a) null, 28, (Object) null);
                 InteractAudienceGuestApplyDialog.this.dismiss();
@@ -217,7 +207,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$c */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class c implements View.OnClickListener {
         c() {
@@ -245,7 +235,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$d */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class d implements View.OnClickListener {
         d() {
@@ -271,7 +261,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$e */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class e implements View.OnClickListener {
         e() {
@@ -311,7 +301,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$f */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class f implements View.OnClickListener {
         f() {
@@ -319,7 +309,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
         /* compiled from: InteractAudienceGuestApplyDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "dialog", "Landroid/content/DialogInterface;", "kotlin.jvm.PlatformType", "<anonymous parameter 1>", "", "onClick"}, k = 3, mv = {1, 1, 16})
-        /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$f$b */
+        /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$f$b */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
         static final class b implements DialogInterface.OnClickListener {
 
@@ -351,7 +341,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
             DialogInterface.OnClickListener onClickListener2 = (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(a.f5437a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite");
             com.bytedance.ies.sdk.widgets.a f5429a = InteractAudienceGuestApplyDialog.this.getF5429a();
             User owner = (f5429a == null || (room = (Room) ZeusTransformUtils.preCheckCast(f5429a.e("data_room"), Room.class, "com.byted.broadcast.lite")) == null) ? null : room.getOwner();
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a3 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+            com.bytedance.android.live.liveinteract.api.a.a.a a3 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
             l.b(a3, "LinkPlayerState.inst()");
             Integer num = (Integer) ZeusTransformUtils.preCheckCast(a3.q(), Integer.class, "com.byted.broadcast.lite");
             if (num != null && num.intValue() == 1) {
@@ -376,7 +366,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
         /* compiled from: InteractAudienceGuestApplyDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "dialog", "Landroid/content/DialogInterface;", "kotlin.jvm.PlatformType", "<anonymous parameter 1>", "", "onClick"}, k = 3, mv = {1, 1, 16})
-        /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$f$a */
+        /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$f$a */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
         static final class a implements DialogInterface.OnClickListener {
 
@@ -395,7 +385,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
 
     /* compiled from: InteractAudienceGuestApplyDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.c$g */
+    /* renamed from: com.bytedance.android.live.liveinteract.interact.audience.b.c$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     static final class g implements View.OnClickListener {
         g() {

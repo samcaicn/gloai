@@ -10,6 +10,7 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.app.ActivityOptions;
 import android.app.IUriGrantsManager;
+import android.app.SharedElementCallback;
 import android.app.UriGrantsManager;
 import android.app.prediction.AppPredictionContext;
 import android.app.prediction.AppPredictionManager;
@@ -99,12 +100,14 @@ import com.android.internal.config.sysui.SystemUiDeviceConfigFlags;
 import com.android.internal.content.PackageMonitor;
 import com.android.internal.logging.MetricsLogger;
 import com.android.internal.widget.RecyclerView;
+import com.android.internal.widget.ResolverDrawerLayout;
 import com.android.internal.widget.ViewPager;
 import com.google.android.collect.Lists;
 import java.io.File;
 import java.io.IOException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.net.URISyntaxException;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -425,14 +428,270 @@ public class ChooserActivity extends ResolverActivity implements ChooserListAdap
     @Override // com.android.internal.app.ResolverActivity, android.app.Activity
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public void onCreate(android.os.Bundle r36) {
-        /*
-            Method dump skipped, instructions count: 893
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.android.internal.app.ChooserActivity.onCreate(android.os.Bundle):void");
+    public void onCreate(Bundle savedInstanceState) {
+        Parcelable targetParcelable;
+        Intent target;
+        CharSequence title;
+        int defaultTitleRes;
+        Parcelable[] pa;
+        Intent[] initialIntents;
+        Parcelable[] pa2;
+        Parcelable[] pa3;
+        Intent target2;
+        long intentReceivedTime = System.currentTimeMillis();
+        this.mLatencyTracker.onActionStart(16);
+        getChooserActivityLogger().logSharesheetTriggered();
+        this.mIsAppPredictorComponentAvailable = isAppPredictionServiceAvailable();
+        this.mIsSuccessfullySelected = false;
+        Intent intent = getIntent();
+        Parcelable targetParcelable2 = intent.getParcelableExtra("android.intent.extra.INTENT");
+        Parcelable bundle = intent.getParcelableExtra("android.app.extra.OPTIONS");
+        if (bundle != null && (bundle instanceof Bundle)) {
+            this.mBundle = (Bundle) bundle;
+        }
+        if (targetParcelable2 instanceof Uri) {
+            try {
+                targetParcelable = Intent.parseUri(targetParcelable2.toString(), 1);
+            } catch (URISyntaxException e) {
+            }
+            if (targetParcelable instanceof Intent) {
+                Log.w(TAG, "Target is not an intent: " + targetParcelable);
+                finish();
+                super.onCreate(null);
+                return;
+            }
+            Intent target3 = (Intent) targetParcelable;
+            if (target3 != null) {
+                modifyTargetIntent(target3);
+            }
+            Parcelable[] targetsParcelable = intent.getParcelableArrayExtra("android.intent.extra.ALTERNATE_INTENTS");
+            if (targetsParcelable == null) {
+                target = target3;
+            } else {
+                boolean offset = target3 == null;
+                int length = targetsParcelable.length;
+                if (offset) {
+                    length--;
+                }
+                Intent[] additionalTargets = new Intent[length];
+                for (int i = 0; i < targetsParcelable.length; i++) {
+                    if (!(targetsParcelable[i] instanceof Intent)) {
+                        Log.w(TAG, "EXTRA_ALTERNATE_INTENTS array entry #" + i + " is not an Intent: " + targetsParcelable[i]);
+                        finish();
+                        super.onCreate(null);
+                        return;
+                    }
+                    Intent additionalTarget = (Intent) targetsParcelable[i];
+                    if (i == 0 && target3 == null) {
+                        target3 = additionalTarget;
+                        modifyTargetIntent(target3);
+                    } else {
+                        additionalTargets[offset ? i - 1 : i] = additionalTarget;
+                        modifyTargetIntent(additionalTarget);
+                    }
+                }
+                setAdditionalTargets(additionalTargets);
+                target = target3;
+            }
+            this.mReplacementExtras = intent.getBundleExtra("android.intent.extra.REPLACEMENT_EXTRAS");
+            if (target != null) {
+                if (!isSendAction(target)) {
+                    CharSequence title2 = intent.getCharSequenceExtra("android.intent.extra.TITLE");
+                    title = title2;
+                    if (title == null) {
+                        defaultTitleRes = 0;
+                    } else {
+                        defaultTitleRes = 17039855;
+                    }
+                    pa = intent.getParcelableArrayExtra("android.intent.extra.INITIAL_INTENTS");
+                    if (pa == null) {
+                        int count = Math.min(pa.length, 2);
+                        Intent[] initialIntents2 = new Intent[count];
+                        for (int i2 = 0; i2 < count; i2++) {
+                            if (!(pa[i2] instanceof Intent)) {
+                                Log.w(TAG, "Initial intent #" + i2 + " not an Intent: " + pa[i2]);
+                                finish();
+                                super.onCreate(null);
+                                return;
+                            } else {
+                                Intent in = (Intent) pa[i2];
+                                modifyTargetIntent(in);
+                                initialIntents2[i2] = in;
+                            }
+                        }
+                        initialIntents = initialIntents2;
+                    } else {
+                        initialIntents = null;
+                    }
+                    this.mReferrerFillInIntent = new Intent().putExtra("android.intent.extra.REFERRER", getReferrer());
+                    this.mChosenComponentSender = (IntentSender) intent.getParcelableExtra("android.intent.extra.CHOSEN_COMPONENT_INTENT_SENDER", IntentSender.class);
+                    this.mRefinementIntentSender = (IntentSender) intent.getParcelableExtra("android.intent.extra.CHOOSER_REFINEMENT_INTENT_SENDER", IntentSender.class);
+                    setSafeForwardingMode(true);
+                    this.mPinnedSharedPrefs = getPinnedSharedPrefs(this);
+                    pa2 = intent.getParcelableArrayExtra("android.intent.extra.EXCLUDE_COMPONENTS");
+                    ComponentName nearbySharingComponent = getNearbySharingComponent();
+                    boolean shouldFilterNearby = shouldNearbyShareBeFirstInRankedRow() && nearbySharingComponent != null;
+                    if (pa2 == null) {
+                        ComponentName[] names = new ComponentName[pa2.length + (shouldFilterNearby ? 1 : 0)];
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 >= pa2.length) {
+                                break;
+                            }
+                            if (!(pa2[i3] instanceof ComponentName)) {
+                                Log.w(TAG, "Filtered component #" + i3 + " not a ComponentName: " + pa2[i3]);
+                                names = null;
+                                break;
+                            } else {
+                                names[i3] = (ComponentName) pa2[i3];
+                                i3++;
+                            }
+                        }
+                        if (shouldFilterNearby) {
+                            names[names.length - 1] = nearbySharingComponent;
+                        }
+                        this.mFilteredComponentNames = names;
+                    } else if (shouldFilterNearby) {
+                        this.mFilteredComponentNames = new ComponentName[1];
+                        this.mFilteredComponentNames[0] = nearbySharingComponent;
+                    }
+                    pa3 = intent.getParcelableArrayExtra("android.intent.extra.CHOOSER_TARGETS");
+                    if (pa3 != null) {
+                        int count2 = Math.min(pa3.length, 2);
+                        ChooserTarget[] targets = new ChooserTarget[count2];
+                        int i4 = 0;
+                        while (true) {
+                            if (i4 >= count2) {
+                                break;
+                            }
+                            if (!(pa3[i4] instanceof ChooserTarget)) {
+                                Log.w(TAG, "Chooser target #" + i4 + " not a ChooserTarget: " + pa3[i4]);
+                                targets = null;
+                                break;
+                            } else {
+                                ChooserTarget chooserTarget = (ChooserTarget) pa3[i4];
+                                if (!hasValidIcon(chooserTarget)) {
+                                    chooserTarget = removeIcon(chooserTarget);
+                                }
+                                targets[i4] = chooserTarget;
+                                i4++;
+                            }
+                        }
+                        this.mCallerChooserTargets = targets;
+                    }
+                    this.mMaxTargetsPerRow = getResources().getInteger(R.integer.config_defaultUiModeType);
+                    this.mShouldDisplayLandscape = shouldDisplayLandscape(getResources().getConfiguration().orientation);
+                    setRetainInOnStop(intent.getBooleanExtra(EXTRA_PRIVATE_RETAIN_IN_ON_STOP, false));
+                    Intent target4 = target;
+                    super.onCreate(savedInstanceState, target, title, defaultTitleRes, initialIntents, null, false);
+                    if (getResolverWrapper().getResolverActivityExt().getFileSharedDisabled()) {
+                        Log.w(TAG, "ResolverActivity stop self due to customize file shared disabled!");
+                        finish();
+                    }
+                    this.mChooserShownTime = System.currentTimeMillis();
+                    long systemCost = this.mChooserShownTime - intentReceivedTime;
+                    getMetricsLogger().write(new LogMaker(214).setSubtype(!isWorkProfile() ? 2 : 1).addTaggedData(1649, target4.getType()).addTaggedData(1653, Long.valueOf(systemCost)));
+                    if (this.mResolverDrawerLayout == null) {
+                        this.mResolverDrawerLayout.addOnLayoutChangeListener(new View.OnLayoutChangeListener() { // from class: com.android.internal.app.ChooserActivity$$ExternalSyntheticLambda5
+                            @Override // android.view.View.OnLayoutChangeListener
+                            public final void onLayoutChange(View view, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12) {
+                                ChooserActivity.this.handleLayoutChange(view, i5, i6, i7, i8, i9, i10, i11, i12);
+                            }
+                        });
+                        target2 = target4;
+                        if (isSendAction(target2)) {
+                            this.mResolverDrawerLayout.setOnScrollChangeListener(new View.OnScrollChangeListener() { // from class: com.android.internal.app.ChooserActivity$$ExternalSyntheticLambda6
+                                @Override // android.view.View.OnScrollChangeListener
+                                public final void onScrollChange(View view, int i5, int i6, int i7, int i8) {
+                                    ChooserActivity.this.handleScroll(view, i5, i6, i7, i8);
+                                }
+                            });
+                        }
+                        this.mResolverDrawerLayout.setOnCollapsedChangedListener(new ResolverDrawerLayout.OnCollapsedChangedListener() { // from class: com.android.internal.app.ChooserActivity.1
+                            private boolean mWrittenOnce = false;
+
+                            public void onCollapsedChanged(boolean isCollapsed) {
+                                if (!isCollapsed && !this.mWrittenOnce) {
+                                    ChooserActivity.this.incrementNumSheetExpansions();
+                                    this.mWrittenOnce = true;
+                                }
+                                ChooserActivity.this.getChooserActivityLogger().logSharesheetExpansionChanged(isCollapsed);
+                            }
+                        });
+                    } else {
+                        target2 = target4;
+                    }
+                    Log.d(TAG, "System Time Cost is " + systemCost);
+                    getChooserActivityLogger().logShareStarted(259, getReferrerPackageName(), target2.getType(), this.mCallerChooserTargets != null ? 0 : this.mCallerChooserTargets.length, initialIntents != null ? 0 : initialIntents.length, isWorkProfile(), findPreferredContentPreview(getTargetIntent(), getContentResolver()), target2.getAction());
+                    this.mDirectShareShortcutInfoCache = new HashMap();
+                    setEnterSharedElementCallback(new SharedElementCallback() { // from class: com.android.internal.app.ChooserActivity.2
+                        @Override // android.app.SharedElementCallback
+                        public void onMapSharedElements(List<String> names2, Map<String, View> sharedElements) {
+                            if (ChooserActivity.this.mRemoveSharedElements) {
+                                names2.remove("screenshot_preview_image");
+                                sharedElements.remove("screenshot_preview_image");
+                            }
+                            super.onMapSharedElements(names2, sharedElements);
+                            ChooserActivity.this.mRemoveSharedElements = false;
+                        }
+                    });
+                    this.mEnterTransitionAnimationDelegate.postponeTransition();
+                    return;
+                }
+                Log.w(TAG, "Ignoring intent's EXTRA_TITLE, deprecated in P. You may wish to set a preview title by using EXTRA_TITLE property of the wrapped EXTRA_INTENT.");
+            }
+            title = null;
+            if (title == null) {
+            }
+            pa = intent.getParcelableArrayExtra("android.intent.extra.INITIAL_INTENTS");
+            if (pa == null) {
+            }
+            this.mReferrerFillInIntent = new Intent().putExtra("android.intent.extra.REFERRER", getReferrer());
+            this.mChosenComponentSender = (IntentSender) intent.getParcelableExtra("android.intent.extra.CHOSEN_COMPONENT_INTENT_SENDER", IntentSender.class);
+            this.mRefinementIntentSender = (IntentSender) intent.getParcelableExtra("android.intent.extra.CHOOSER_REFINEMENT_INTENT_SENDER", IntentSender.class);
+            setSafeForwardingMode(true);
+            this.mPinnedSharedPrefs = getPinnedSharedPrefs(this);
+            pa2 = intent.getParcelableArrayExtra("android.intent.extra.EXCLUDE_COMPONENTS");
+            ComponentName nearbySharingComponent2 = getNearbySharingComponent();
+            boolean shouldFilterNearby2 = shouldNearbyShareBeFirstInRankedRow() && nearbySharingComponent2 != null;
+            if (pa2 == null) {
+            }
+            pa3 = intent.getParcelableArrayExtra("android.intent.extra.CHOOSER_TARGETS");
+            if (pa3 != null) {
+            }
+            this.mMaxTargetsPerRow = getResources().getInteger(R.integer.config_defaultUiModeType);
+            this.mShouldDisplayLandscape = shouldDisplayLandscape(getResources().getConfiguration().orientation);
+            setRetainInOnStop(intent.getBooleanExtra(EXTRA_PRIVATE_RETAIN_IN_ON_STOP, false));
+            Intent target42 = target;
+            super.onCreate(savedInstanceState, target, title, defaultTitleRes, initialIntents, null, false);
+            if (getResolverWrapper().getResolverActivityExt().getFileSharedDisabled()) {
+            }
+            this.mChooserShownTime = System.currentTimeMillis();
+            long systemCost2 = this.mChooserShownTime - intentReceivedTime;
+            getMetricsLogger().write(new LogMaker(214).setSubtype(!isWorkProfile() ? 2 : 1).addTaggedData(1649, target42.getType()).addTaggedData(1653, Long.valueOf(systemCost2)));
+            if (this.mResolverDrawerLayout == null) {
+            }
+            Log.d(TAG, "System Time Cost is " + systemCost2);
+            getChooserActivityLogger().logShareStarted(259, getReferrerPackageName(), target2.getType(), this.mCallerChooserTargets != null ? 0 : this.mCallerChooserTargets.length, initialIntents != null ? 0 : initialIntents.length, isWorkProfile(), findPreferredContentPreview(getTargetIntent(), getContentResolver()), target2.getAction());
+            this.mDirectShareShortcutInfoCache = new HashMap();
+            setEnterSharedElementCallback(new SharedElementCallback() { // from class: com.android.internal.app.ChooserActivity.2
+                @Override // android.app.SharedElementCallback
+                public void onMapSharedElements(List<String> names2, Map<String, View> sharedElements) {
+                    if (ChooserActivity.this.mRemoveSharedElements) {
+                        names2.remove("screenshot_preview_image");
+                        sharedElements.remove("screenshot_preview_image");
+                    }
+                    super.onMapSharedElements(names2, sharedElements);
+                    ChooserActivity.this.mRemoveSharedElements = false;
+                }
+            });
+            this.mEnterTransitionAnimationDelegate.postponeTransition();
+            return;
+        }
+        targetParcelable = targetParcelable2;
+        if (targetParcelable instanceof Intent) {
+        }
     }
 
     @Override // com.android.internal.app.ResolverActivity
@@ -1743,8 +2002,9 @@ public class ChooserActivity extends ResolverActivity implements ChooserListAdap
         return false;
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_31_039.dex */
-    static class AzInfoComparator implements Comparator<DisplayResolveInfo> {
+    public static class AzInfoComparator implements Comparator<DisplayResolveInfo> {
         Comparator<DisplayResolveInfo> mComparator;
 
         /* JADX INFO: Access modifiers changed from: package-private */

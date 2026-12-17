@@ -284,12 +284,12 @@ public class InteractService implements IInteractService {
     /* JADX WARN: Type inference failed for: r7v2, types: [android.content.Context, android.app.Activity, androidx.fragment.app.FragmentActivity] */
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void showPkFeedbackDialog(FragmentActivity fragmentActivity) {
-        var r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
+        ?? r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
         if (r7 == 0) {
             return;
         }
-        if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().d()) {
-            ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a((Context) r7, LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_feedback_login_tip, "string", "ttlive_live_interact_feedback_login_tip"))).setSource("feedback").setFromType(0).build()).compose(j.a((Activity) r7)).subscribe(new com.bytedance.android.livesdk.user.g());
+        if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().d()) {
+            ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a((Context) r7, LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_feedback_login_tip, "string", "ttlive_live_interact_feedback_login_tip"))).setSource("feedback").setFromType(0).build()).compose(j.a((Activity) r7)).subscribe(new com.bytedance.android.livesdk.user.g());
             return;
         }
         String str = com.bytedance.android.live.linkpk.c.h().j == 0 ? PkFeedbackDialog.f4618c : PkFeedbackDialog.f4617b;
@@ -426,7 +426,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public String changeMode2String(int i) {
-        com.bytedance.android.livesdk.chatroom.RoomContext iVar = (com.bytedance.android.livesdk.chatroom.RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(com.bytedance.android.livesdk.chatroom.RoomContext.class), com.bytedance.android.livesdk.chatroom.RoomContext.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.chatroom.i iVar = (com.bytedance.android.livesdk.chatroom.i) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(com.bytedance.android.livesdk.chatroom.i.class), com.bytedance.android.livesdk.chatroom.i.class, "com.byted.broadcast.lite");
         return l.b(i, 64) ? "video_anchor_connect" : l.b(i, 32) ? getCurrentScene() == 12 ? "video_friend_room" : "video_audience_multi" : l.b(i, 8) ? "voice_audience_multi" : l.b(i, 4) ? "video_anchor_pk" : l.b(i, 2) ? "video_audience_double" : (iVar == null || !((IMicRoomService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMicRoomService.class), IMicRoomService.class, "com.byted.broadcast.lite")).isMicRoom((Room) ZeusTransformUtils.preCheckCast(iVar.a().a(), Room.class, "com.byted.broadcast.lite"))) ? "" : "video_anchor_order";
     }
 
@@ -459,10 +459,10 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void kickOutLinkUserInChatRoom(String str, String str2, String str3) {
-        if (com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class) == null || com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class) == null || ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom() == null) {
+        if (com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class) == null || com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class) == null || ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom() == null) {
             return;
         }
-        String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
+        String b2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
         boolean equals = b2.equals(((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom().getOwnerUserId());
         b2.equals(str);
         int linkMode = getLinkMode();
@@ -474,7 +474,7 @@ public class InteractService implements IInteractService {
                 }
                 return;
             } else {
-                if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h() || com.bytedance.android.live.liveinteract.plantform.a.l.a.a() == null) {
+                if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h() || com.bytedance.android.live.liveinteract.plantform.a.l.a.a() == null) {
                     return;
                 }
                 com.bytedance.android.live.liveinteract.plantform.a.l.a.a().kickOut(str, str2);
@@ -488,7 +488,7 @@ public class InteractService implements IInteractService {
                     com.bytedance.android.live.liveinteract.plantform.a.d.a.a().a(str, str2, "anchor_stop_normal");
                 }
             } else {
-                if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h() || com.bytedance.android.live.liveinteract.plantform.a.c.a.a() == null) {
+                if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h() || com.bytedance.android.live.liveinteract.plantform.a.c.a.a() == null) {
                     return;
                 }
                 com.bytedance.android.live.liveinteract.plantform.a.c.a.a().kickOut(str, str2, "admin_stop_normal");
@@ -589,7 +589,7 @@ public class InteractService implements IInteractService {
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public com.bytedance.android.livesdk.widget.CommonBottomDialog getDynamicEmojiDialog(Context context, com.bytedance.ies.sdk.widgets.a aVar, String str) {
+    public com.bytedance.android.livesdk.widget.c getDynamicEmojiDialog(Context context, com.bytedance.ies.sdk.widgets.a aVar, String str) {
         return DynamicEmojiDialog.Companion.newInstance((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), aVar, false, str);
     }
 
@@ -602,7 +602,7 @@ public class InteractService implements IInteractService {
         }
         Room currentRoom = ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         String ownerUserId = currentRoom == null ? "" : currentRoom.getOwnerUserId();
-        String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
+        String b2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
         if (ownerUserId.equals(b2)) {
             booleanValue = ((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_INTERACT_AUDIO_CAPTURE_BACKGROUND_ANCHOR.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         } else {
@@ -637,7 +637,7 @@ public class InteractService implements IInteractService {
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public com.bytedance.android.livesdk.LiveDialogFragment getFeedbackDialog(int i, boolean z, String str, String str2, FeedbackDialogListener feedbackDialogListener) {
+    public com.bytedance.android.livesdk.h getFeedbackDialog(int i, boolean z, String str, String str2, FeedbackDialogListener feedbackDialogListener) {
         return TalkRoomFeedbackDialog.a(i, z, str, str2, (FeedbackDialogListener) ZeusTransformUtils.wrapperContextForParams(feedbackDialogListener, FeedbackDialogListener.class, "com.byted.broadcast.lite"));
     }
 
@@ -654,7 +654,7 @@ public class InteractService implements IInteractService {
         if (m.a.a() == null && n.b.a() == null) {
             return 0;
         }
-        com.bytedance.android.livesdk.chatroom.RoomContext iVar = (com.bytedance.android.livesdk.chatroom.RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(com.bytedance.android.livesdk.chatroom.RoomContext.class), com.bytedance.android.livesdk.chatroom.RoomContext.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.chatroom.i iVar = (com.bytedance.android.livesdk.chatroom.i) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(com.bytedance.android.livesdk.chatroom.i.class), com.bytedance.android.livesdk.chatroom.i.class, "com.byted.broadcast.lite");
         return (iVar == null || iVar.r().c() == null || ((com.bytedance.android.livesdk.chatroom.o.b) ZeusTransformUtils.preCheckCast(iVar.r().c(), com.bytedance.android.livesdk.chatroom.o.b.class, "com.byted.broadcast.lite")).a().a() != 12) ? 8 : 12;
     }
 
@@ -697,8 +697,8 @@ public class InteractService implements IInteractService {
     public com.bytedance.android.live.liveinteract.plantform.model.j tryGetCurrUserType() {
         Room currentRoom = ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         if (currentRoom != null) {
-            boolean equals = currentRoom.getOwnerUserId().equals(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b());
-            boolean z = ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2;
+            boolean equals = currentRoom.getOwnerUserId().equals(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b());
+            boolean z = ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2;
             if (equals) {
                 return com.bytedance.android.live.liveinteract.plantform.model.j.b;
             }
@@ -738,7 +738,7 @@ public class InteractService implements IInteractService {
         if (context2 == null) {
             return;
         }
-        com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog eVar = new com.bytedance.android.live.liveinteract.widget.widget.LinkDistributeSettingDialog(context2, i, str, iLinkDistributionSettingCallback2);
+        com.bytedance.android.live.liveinteract.widget.widget.e eVar = new com.bytedance.android.live.liveinteract.widget.widget.e(context2, i, str, iLinkDistributionSettingCallback2);
         eVar.a();
         eVar.show();
     }
@@ -765,7 +765,7 @@ public class InteractService implements IInteractService {
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public boolean isVideoFriendPlayMode() {
         List b2;
-        com.bytedance.android.livesdk.chatroom.RoomContext iVar = (com.bytedance.android.livesdk.chatroom.RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(com.bytedance.android.livesdk.chatroom.RoomContext.class), com.bytedance.android.livesdk.chatroom.RoomContext.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.chatroom.i iVar = (com.bytedance.android.livesdk.chatroom.i) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(com.bytedance.android.livesdk.chatroom.i.class), com.bytedance.android.livesdk.chatroom.i.class, "com.byted.broadcast.lite");
         if (iVar == null || iVar.r().c() == null || (b2 = ((com.bytedance.android.livesdk.chatroom.o.b) ZeusTransformUtils.preCheckCast(iVar.r().c(), com.bytedance.android.livesdk.chatroom.o.b.class, "com.byted.broadcast.lite")).a().b()) == null) {
             return false;
         }
@@ -781,7 +781,7 @@ public class InteractService implements IInteractService {
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void logAnchorFastMatchShow() {
         ChatMatchWidget.b.a("live_end");
-        new com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger((Room) null).a(LinkMatchType.MATCH.getH());
+        new com.bytedance.android.live.liveinteract.voicechat.match.b((Room) null).a(LinkMatchType.MATCH.getH());
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService

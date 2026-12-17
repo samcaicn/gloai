@@ -15,9 +15,9 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.InRoomPKAnim
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.i.a.a.b;
-import com.bytedance.android.livesdk.log.model.i;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.u.c.i;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

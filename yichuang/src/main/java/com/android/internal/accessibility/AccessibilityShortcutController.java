@@ -104,10 +104,6 @@ public class AccessibilityShortcutController {
         this.mUserId = initialUserId;
         this.mUserSetupCompleteObserver = new UserSetupCompleteObserver(handler, initialUserId);
         ContentObserver co = new ContentObserver(handler) { // from class: com.android.internal.accessibility.AccessibilityShortcutController.1
-            AnonymousClass1(Handler handler2) {
-                super(handler2);
-            }
-
             public void onChange(boolean selfChange, Collection<Uri> uris, int flags, int userId) {
                 if (userId == AccessibilityShortcutController.this.mUserId) {
                     AccessibilityShortcutController.this.onSettingsChanged();
@@ -118,20 +114,6 @@ public class AccessibilityShortcutController {
         this.mContext.getContentResolver().registerContentObserver(Settings.Secure.getUriFor("accessibility_shortcut_on_lock_screen"), false, co, -1);
         this.mContext.getContentResolver().registerContentObserver(Settings.Secure.getUriFor("accessibility_shortcut_dialog_shown"), false, co, -1);
         setCurrentUser(this.mUserId);
-    }
-
-    /* renamed from: com.android.internal.accessibility.AccessibilityShortcutController$1 */
-    /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_31_039.dex */
-    class AnonymousClass1 extends ContentObserver {
-        AnonymousClass1(Handler handler2) {
-            super(handler2);
-        }
-
-        public void onChange(boolean selfChange, Collection<Uri> uris, int flags, int userId) {
-            if (userId == AccessibilityShortcutController.this.mUserId) {
-                AccessibilityShortcutController.this.onSettingsChanged();
-            }
-        }
     }
 
     public void setCurrentUser(int currentUserId) {
@@ -251,10 +233,12 @@ public class AccessibilityShortcutController {
         return alertDialog;
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createShortcutWarningDialog$0(int userId, DialogInterface d, int which) {
         enableDefaultHardwareShortcut(userId);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createShortcutWarningDialog$1(int userId, AccessibilityManager am, DialogInterface d, int which) {
         Set<String> targetServices = ShortcutUtils.getShortcutTargetsFromSettings(this.mContext, 2, userId);
         if (Flags.migrateEnableShortcuts()) {
@@ -266,6 +250,7 @@ public class AccessibilityShortcutController {
         Settings.Secure.putIntForUser(this.mContext.getContentResolver(), "accessibility_shortcut_dialog_shown", 0, userId);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$createShortcutWarningDialog$2(int userId, DialogInterface d) {
         Settings.Secure.putIntForUser(this.mContext.getContentResolver(), "accessibility_shortcut_dialog_shown", 0, userId);
     }
@@ -324,10 +309,12 @@ public class AccessibilityShortcutController {
         return accessibilityManager.getEnabledAccessibilityServiceList(-1).contains(serviceInfo);
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public boolean hasFeatureLeanback() {
         return this.mContext.getPackageManager().hasSystemFeature("android.software.leanback");
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     public void playNotificationTone() {
         int audioAttributesUsage;
         if (hasFeatureLeanback()) {
@@ -396,6 +383,7 @@ public class AccessibilityShortcutController {
         return ComponentName.unflattenFromString(shortcutTargets.get(0));
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_31_039.dex */
     public class TtsPrompt implements TextToSpeech.OnInitListener {
         private static final int RETRY_MILLIS = 1000;
@@ -430,6 +418,7 @@ public class AccessibilityShortcutController {
             }
         }
 
+        /* JADX INFO: Access modifiers changed from: private */
         public void play() {
             if (this.mDismiss) {
                 return;
@@ -441,6 +430,7 @@ public class AccessibilityShortcutController {
             }
         }
 
+        /* JADX INFO: Access modifiers changed from: private */
         public void waitForTtsReady() {
             if (this.mDismiss) {
                 return;
@@ -475,6 +465,7 @@ public class AccessibilityShortcutController {
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_31_039.dex */
     public class UserSetupCompleteObserver extends ContentObserver {
         private boolean mIsRegistered;

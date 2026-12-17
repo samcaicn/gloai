@@ -1,5 +1,6 @@
 package com.bytedance.android.livesdkapi.depend.model;
 
+import android.text.TextUtils;
 import com.bytedance.android.live.base.model.i;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -24,7 +25,7 @@ import kotlin.jvm.internal.l;
 import kotlin.u;
 
 /* compiled from: Sticker.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b \n\u0002\u0018\u0002\n\u0002\b+\u0018\u0000 \u0082\u00012\u00020\u0001:\b\u0082\u0001\u0083\u0001\u0084\u0001\u0085\u0001B\u0007\b\u0016¢\u0006\u0002\u0010\u0002J\u0013\u0010~\u001a\u00020\u00132\b\u0010\u007f\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\t\u0010\u0080\u0001\u001a\u00020\u0005H\u0016J\u0007\u0010\u0081\u0001\u001a\u00020\u0013R*\u0010\u0003\u001a\u0012\u0012\u0004\u0012\u00020\u00050\u0004j\b\u0012\u0004\u0012\u00020\u0005`\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR \u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001c\u0010\u0012\u001a\u00020\u00138FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001c\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u001c\u0010\u001e\u001a\u00020\u001f8FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R \u0010$\u001a\u0004\u0018\u00010\u001f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010!\"\u0004\b&\u0010#R\u001a\u0010'\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010\u0015\"\u0004\b)\u0010\u0017R\u001a\u0010*\u001a\u00020+X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R\u001c\u00100\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b1\u0010!\"\u0004\b2\u0010#R \u00103\u001a\u0004\u0018\u0001048\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b5\u00106\"\u0004\b7\u00108R\u001e\u00109\u001a\u00020:8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u001a\u0010?\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u0010\u0015\"\u0004\b@\u0010\u0017R\u001a\u0010A\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bA\u0010\u0015\"\u0004\bB\u0010\u0017R\u001a\u0010C\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bC\u0010\u0015\"\u0004\bD\u0010\u0017R\u001a\u0010E\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u0010\u0015\"\u0004\bF\u0010\u0017R\u001a\u0010G\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bG\u0010\u0015\"\u0004\bH\u0010\u0017R\u001e\u0010I\u001a\u0004\u0018\u00010\u0013X\u0086\u000e¢\u0006\u0010\n\u0002\u0010M\u001a\u0004\bI\u0010J\"\u0004\bK\u0010LR \u0010N\u001a\u0004\u0018\u00010\u001f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bO\u0010!\"\u0004\bP\u0010#R\u001c\u0010Q\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bR\u0010!\"\u0004\bS\u0010#R\u001a\u0010T\u001a\u00020\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u0010!\"\u0004\bV\u0010#R\u001c\u0010W\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bX\u0010!\"\u0004\bY\u0010#R\u001c\u0010Z\u001a\u0004\u0018\u00010[X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\\u0010]\"\u0004\b^\u0010_R\u001c\u0010`\u001a\u0004\u0018\u00010\r8FX\u0087\u0004¢\u0006\f\u0012\u0004\ba\u0010\u0002\u001a\u0004\bb\u0010cR\u001a\u0010d\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\be\u0010f\"\u0004\bg\u0010hR\"\u0010i\u001a\n\u0012\u0004\u0012\u00020\u0000\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bj\u0010\u000f\"\u0004\bk\u0010\u0011R&\u0010l\u001a\n\u0012\u0004\u0012\u00020\u001f\u0018\u00010\f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bm\u0010\u000f\"\u0004\bn\u0010\u0011R\u001c\u0010o\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bp\u0010!\"\u0004\bq\u0010#R&\u0010r\u001a\n\u0012\u0004\u0012\u00020\u001f\u0018\u00010\f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bs\u0010\u000f\"\u0004\bt\u0010\u0011R\u001a\u0010u\u001a\u00020\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bv\u0010!\"\u0004\bw\u0010#R*\u0010x\u001a\u0012\u0012\u0004\u0012\u00020\u001f0\u0004j\b\u0012\u0004\u0012\u00020\u001f`\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\by\u0010\b\"\u0004\bz\u0010\nR\u001c\u0010{\u001a\u00020\u001f8FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b|\u0010!\"\u0004\b}\u0010#¨\u0006\u0086\u0001"}, d2 = {"Lcom/bytedance/android/livesdkapi/depend/model/Sticker;", "", "()V", "coexistGroup", "Ljava/util/ArrayList;", "", "Lkotlin/collections/ArrayList;", "getCoexistGroup", "()Ljava/util/ArrayList;", "setCoexistGroup", "(Ljava/util/ArrayList;)V", "composerConfigList", "", "Lcom/bytedance/android/livesdkapi/depend/model/Sticker$ComposerConfig;", "getComposerConfigList", "()Ljava/util/List;", "setComposerConfigList", "(Ljava/util/List;)V", Constants.DEFAULT_GROUP, "", "getDefault", "()Z", "setDefault", "(Z)V", "effect", "Lcom/ss/android/ugc/effectmanager/effect/model/Effect;", "getEffect", "()Lcom/ss/android/ugc/effectmanager/effect/model/Effect;", "setEffect", "(Lcom/ss/android/ugc/effectmanager/effect/model/Effect;)V", "effectId", "", "getEffectId", "()Ljava/lang/String;", "setEffectId", "(Ljava/lang/String;)V", "extra", "getExtra", "setExtra", LiveMode.SCENE_GAME, "getGame", "setGame", "gameInfo", "Lcom/bytedance/android/livesdkapi/depend/model/Sticker$EffectGameInfo;", "getGameInfo", "()Lcom/bytedance/android/livesdkapi/depend/model/Sticker$EffectGameInfo;", "setGameInfo", "(Lcom/bytedance/android/livesdkapi/depend/model/Sticker$EffectGameInfo;)V", "hint", "getHint", "setHint", "icon", "Lcom/bytedance/android/live/base/model/UrlModel;", "getIcon", "()Lcom/bytedance/android/live/base/model/UrlModel;", "setIcon", "(Lcom/bytedance/android/live/base/model/UrlModel;)V", "id", "", "getId", "()J", "setId", "(J)V", "isBlessing", "setBlessing", "isDownloaded", "setDownloaded", "isDownloading", "setDownloading", "isNew", "setNew", "isVideoUsedSticker", "setVideoUsedSticker", "isWithoutFace", "()Ljava/lang/Boolean;", "setWithoutFace", "(Ljava/lang/Boolean;)V", "Ljava/lang/Boolean;", "name", "getName", "setName", "parentResId", "getParentResId", "setParentResId", "realId", "getRealId", "setRealId", "sdkExtra", "getSdkExtra", "setSdkExtra", "sdkExtraModel", "Lcom/bytedance/android/livesdkapi/depend/model/Sticker$StickerSDKExtra;", "getSdkExtraModel", "()Lcom/bytedance/android/livesdkapi/depend/model/Sticker$StickerSDKExtra;", "setSdkExtraModel", "(Lcom/bytedance/android/livesdkapi/depend/model/Sticker$StickerSDKExtra;)V", "smallItemConfig", "smallItemConfig$annotations", "getSmallItemConfig", "()Lcom/bytedance/android/livesdkapi/depend/model/Sticker$ComposerConfig;", "stickerFeature", "getStickerFeature", "()I", "setStickerFeature", "(I)V", "subStickers", "getSubStickers", "setSubStickers", "tags", "getTags", "setTags", "tagsUpdatedAt", "getTagsUpdatedAt", "setTagsUpdatedAt", "types", "getTypes", "setTypes", "unzipPath", "getUnzipPath", "setUnzipPath", "updateKeys", "getUpdateKeys", "setUpdateKeys", "videoTag", "getVideoTag", "setVideoTag", "equals", "other", "hashCode", "isSubItem", "Companion", "ComposerConfig", "EffectGameInfo", "StickerSDKExtra", "livebase_release"}, k = 1, mv = {1, 1, 16})
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0002\b \n\u0002\u0018\u0002\n\u0002\b+\u0018\u0000 \u0082\u00012\u00020\u0001:\b\u0082\u0001\u0083\u0001\u0084\u0001\u0085\u0001B\u0007\b\u0016¢\u0006\u0002\u0010\u0002J\u0013\u0010~\u001a\u00020\u00132\b\u0010\u007f\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\t\u0010\u0080\u0001\u001a\u00020\u0005H\u0016J\u0007\u0010\u0081\u0001\u001a\u00020\u0013R*\u0010\u0003\u001a\u0012\u0012\u0004\u0012\u00020\u00050\u0004j\b\u0012\u0004\u0012\u00020\u0005`\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0007\u0010\b\"\u0004\b\t\u0010\nR \u0010\u000b\u001a\b\u0012\u0004\u0012\u00020\r0\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000e\u0010\u000f\"\u0004\b\u0010\u0010\u0011R\u001c\u0010\u0012\u001a\u00020\u00138FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u0015\"\u0004\b\u0016\u0010\u0017R\u001c\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001a\u0010\u001b\"\u0004\b\u001c\u0010\u001dR\u001c\u0010\u001e\u001a\u00020\u001f8FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b \u0010!\"\u0004\b\"\u0010#R \u0010$\u001a\u0004\u0018\u00010\u001f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b%\u0010!\"\u0004\b&\u0010#R\u001a\u0010'\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b(\u0010\u0015\"\u0004\b)\u0010\u0017R\u001a\u0010*\u001a\u00020+X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b,\u0010-\"\u0004\b.\u0010/R\u001c\u00100\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b1\u0010!\"\u0004\b2\u0010#R \u00103\u001a\u0004\u0018\u0001048\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b5\u00106\"\u0004\b7\u00108R\u001e\u00109\u001a\u00020:8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u001a\u0010?\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b?\u0010\u0015\"\u0004\b@\u0010\u0017R\u001a\u0010A\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bA\u0010\u0015\"\u0004\bB\u0010\u0017R\u001a\u0010C\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bC\u0010\u0015\"\u0004\bD\u0010\u0017R\u001a\u0010E\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bE\u0010\u0015\"\u0004\bF\u0010\u0017R\u001a\u0010G\u001a\u00020\u0013X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bG\u0010\u0015\"\u0004\bH\u0010\u0017R\u001e\u0010I\u001a\u0004\u0018\u00010\u0013X\u0086\u000e¢\u0006\u0010\n\u0002\u0010M\u001a\u0004\bI\u0010J\"\u0004\bK\u0010LR \u0010N\u001a\u0004\u0018\u00010\u001f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bO\u0010!\"\u0004\bP\u0010#R\u001c\u0010Q\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bR\u0010!\"\u0004\bS\u0010#R\u001a\u0010T\u001a\u00020\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bU\u0010!\"\u0004\bV\u0010#R\u001c\u0010W\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bX\u0010!\"\u0004\bY\u0010#R\u001c\u0010Z\u001a\u0004\u0018\u00010[X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\\\u0010]\"\u0004\b^\u0010_R\u001c\u0010`\u001a\u0004\u0018\u00010\r8FX\u0087\u0004¢\u0006\f\u0012\u0004\ba\u0010\u0002\u001a\u0004\bb\u0010cR\u001a\u0010d\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\be\u0010f\"\u0004\bg\u0010hR\"\u0010i\u001a\n\u0012\u0004\u0012\u00020\u0000\u0018\u00010\fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bj\u0010\u000f\"\u0004\bk\u0010\u0011R&\u0010l\u001a\n\u0012\u0004\u0012\u00020\u001f\u0018\u00010\f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bm\u0010\u000f\"\u0004\bn\u0010\u0011R\u001c\u0010o\u001a\u0004\u0018\u00010\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bp\u0010!\"\u0004\bq\u0010#R&\u0010r\u001a\n\u0012\u0004\u0012\u00020\u001f\u0018\u00010\f8\u0006@\u0006X\u0087\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bs\u0010\u000f\"\u0004\bt\u0010\u0011R\u001a\u0010u\u001a\u00020\u001fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bv\u0010!\"\u0004\bw\u0010#R*\u0010x\u001a\u0012\u0012\u0004\u0012\u00020\u001f0\u0004j\b\u0012\u0004\u0012\u00020\u001f`\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\by\u0010\b\"\u0004\bz\u0010\nR\u001c\u0010{\u001a\u00020\u001f8FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b|\u0010!\"\u0004\b}\u0010#¨\u0006\u0086\u0001"}, d2 = {"Lcom/bytedance/android/livesdkapi/depend/model/Sticker;", "", "()V", "coexistGroup", "Ljava/util/ArrayList;", "", "Lkotlin/collections/ArrayList;", "getCoexistGroup", "()Ljava/util/ArrayList;", "setCoexistGroup", "(Ljava/util/ArrayList;)V", "composerConfigList", "", "Lcom/bytedance/android/livesdkapi/depend/model/Sticker$ComposerConfig;", "getComposerConfigList", "()Ljava/util/List;", "setComposerConfigList", "(Ljava/util/List;)V", Constants.DEFAULT_GROUP, "", "getDefault", "()Z", "setDefault", "(Z)V", "effect", "Lcom/ss/android/ugc/effectmanager/effect/model/Effect;", "getEffect", "()Lcom/ss/android/ugc/effectmanager/effect/model/Effect;", "setEffect", "(Lcom/ss/android/ugc/effectmanager/effect/model/Effect;)V", "effectId", "", "getEffectId", "()Ljava/lang/String;", "setEffectId", "(Ljava/lang/String;)V", "extra", "getExtra", "setExtra", LiveMode.SCENE_GAME, "getGame", "setGame", "gameInfo", "Lcom/bytedance/android/livesdkapi/depend/model/Sticker$EffectGameInfo;", "getGameInfo", "()Lcom/bytedance/android/livesdkapi/depend/model/Sticker$EffectGameInfo;", "setGameInfo", "(Lcom/bytedance/android/livesdkapi/depend/model/Sticker$EffectGameInfo;)V", "hint", "getHint", "setHint", "icon", "Lcom/bytedance/android/live/base/model/UrlModel;", "getIcon", "()Lcom/bytedance/android/live/base/model/UrlModel;", "setIcon", "(Lcom/bytedance/android/live/base/model/UrlModel;)V", "id", "", "getId", "()J", "setId", "(J)V", "isBlessing", "setBlessing", "isDownloaded", "setDownloaded", "isDownloading", "setDownloading", "isNew", "setNew", "isVideoUsedSticker", "setVideoUsedSticker", "isWithoutFace", "()Ljava/lang/Boolean;", "setWithoutFace", "(Ljava/lang/Boolean;)V", "Ljava/lang/Boolean;", "name", "getName", "setName", "parentResId", "getParentResId", "setParentResId", "realId", "getRealId", "setRealId", "sdkExtra", "getSdkExtra", "setSdkExtra", "sdkExtraModel", "Lcom/bytedance/android/livesdkapi/depend/model/Sticker$StickerSDKExtra;", "getSdkExtraModel", "()Lcom/bytedance/android/livesdkapi/depend/model/Sticker$StickerSDKExtra;", "setSdkExtraModel", "(Lcom/bytedance/android/livesdkapi/depend/model/Sticker$StickerSDKExtra;)V", "smallItemConfig", "smallItemConfig$annotations", "getSmallItemConfig", "()Lcom/bytedance/android/livesdkapi/depend/model/Sticker$ComposerConfig;", "stickerFeature", "getStickerFeature", "()I", "setStickerFeature", "(I)V", "subStickers", "getSubStickers", "setSubStickers", "tags", "getTags", "setTags", "tagsUpdatedAt", "getTagsUpdatedAt", "setTagsUpdatedAt", "types", "getTypes", "setTypes", "unzipPath", "getUnzipPath", "setUnzipPath", "updateKeys", "getUpdateKeys", "setUpdateKeys", "videoTag", "getVideoTag", "setVideoTag", "equals", "other", "hashCode", "isSubItem", "Companion", "ComposerConfig", "EffectGameInfo", "StickerSDKExtra", "livebase_release"}, k = 1, mv = {1, 1, 16})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class Sticker {
 
@@ -339,61 +340,35 @@ public final class Sticker {
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public final java.lang.String getVideoTag() {
-        /*
-            r5 = this;
-            java.lang.String r0 = ""
-            java.lang.String r1 = r5.videoTag
-            java.lang.Class<java.lang.CharSequence> r2 = java.lang.CharSequence.class
-            java.lang.String r3 = "com.byted.broadcast.lite"
-            java.lang.Object r1 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r1, r2, r3)
-            java.lang.CharSequence r1 = (java.lang.CharSequence) r1
-            boolean r1 = android.text.TextUtils.isEmpty(r1)
-            if (r1 == 0) goto L60
-            java.lang.String r1 = r5.videoTag
-            java.lang.String r2 = r5.extra     // Catch: java.lang.Exception -> L3f
-            if (r2 == 0) goto L43
-            com.google.gson.JsonParser r2 = new com.google.gson.JsonParser     // Catch: java.lang.Exception -> L3f
-            r2.<init>()     // Catch: java.lang.Exception -> L3f
-            java.lang.String r4 = r5.extra     // Catch: java.lang.Exception -> L3f
-            com.google.gson.JsonElement r2 = r2.parse(r4)     // Catch: java.lang.Exception -> L3f
-            java.lang.String r4 = "JsonParser().parse(extra)"
-            kotlin.jvm.internal.l.b(r2, r4)     // Catch: java.lang.Exception -> L3f
-            com.google.gson.JsonObject r2 = r2.getAsJsonObject()     // Catch: java.lang.Exception -> L3f
-            java.lang.String r4 = "video_tag"
-            com.google.gson.JsonElement r2 = r2.get(r4)     // Catch: java.lang.Exception -> L3f
-            if (r2 == 0) goto L3d
-            java.lang.String r1 = r2.getAsString()     // Catch: java.lang.Exception -> L3f
-            if (r1 == 0) goto L3d
-            goto L43
-        L3d:
-            r1 = r0
-            goto L43
-        L3f:
-            r2 = move-exception
-            r2.printStackTrace()
-        L43:
-            java.lang.Class<java.lang.CharSequence> r2 = java.lang.CharSequence.class
-            java.lang.Object r2 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r1, r2, r3)
-            java.lang.CharSequence r2 = (java.lang.CharSequence) r2
-            boolean r2 = android.text.TextUtils.isEmpty(r2)
-            if (r2 == 0) goto L62
-            com.bytedance.android.livesdkapi.depend.model.Sticker$ComposerConfig r1 = r5.getSmallItemConfig()
-            if (r1 == 0) goto L5e
-            java.lang.String r1 = r1.getTag()
-            if (r1 == 0) goto L5e
-            r0 = r1
-        L5e:
-            r1 = r0
-            goto L62
-        L60:
-            java.lang.String r1 = r5.videoTag
-        L62:
-            return r1
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdkapi.depend.model.Sticker.getVideoTag():java.lang.String");
+    public final String getVideoTag() {
+        String tag;
+        String str = "";
+        if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(this.videoTag, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
+            String str2 = this.videoTag;
+            try {
+                if (this.extra != null) {
+                    JsonElement parse = new JsonParser().parse(this.extra);
+                    l.b(parse, "JsonParser().parse(extra)");
+                    JsonElement jsonElement = parse.getAsJsonObject().get("video_tag");
+                    if (jsonElement != null) {
+                        str2 = jsonElement.getAsString();
+                    }
+                    str2 = "";
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(str2, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
+                return str2;
+            }
+            ComposerConfig smallItemConfig = getSmallItemConfig();
+            if (smallItemConfig != null && (tag = smallItemConfig.getTag()) != null) {
+                str = tag;
+            }
+            return str;
+        }
+        return this.videoTag;
     }
 
     public final String getSdkExtra() {

@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ak;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.al;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.u.c.s;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
@@ -195,7 +195,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         this.f4674b = view3 != null ? (TextView) ZeusTransformUtils.preCheckCast(view3.findViewById(ZeusTransformUtils.mapRes(R.id.number_dot, "id", "number_dot")), TextView.class, "com.byted.broadcast.lite") : null;
         View view4 = this.f4675c;
         this.d = view4 != null ? (LottieAnimationView) ZeusTransformUtils.preCheckCast(view4.findViewById(ZeusTransformUtils.mapRes(R.id.image, "id", "image")), LottieAnimationView.class, "com.byted.broadcast.lite") : null;
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+        com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
         l.b(a2, "LinkPlayerState.inst()");
         a((Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite"));
         this.e = com.bytedance.android.live.core.utils.l.a(aVar).getIsAnchor();
@@ -203,7 +203,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         if (aVar != null) {
             aVar.b("data_audio_talk_dot_with_number_show", (androidx.lifecycle.Observer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new c((ToolbarAudioInteractBehavior) ZeusTransformUtils.preCheckCast(this, ToolbarAudioInteractBehavior.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), androidx.lifecycle.Observer.class, "com.byted.broadcast.lite"));
         }
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.g);
+        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.g);
     }
 
     public final void a(Integer num) {
@@ -217,12 +217,12 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         if (1 == num.intValue()) {
             SettingKey settingKey = LiveSettingKeys.ASSET_ANIM_ID_MAP;
             l.b(settingKey, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
-            com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(settingKey.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).e, this.d, this.q);
+            com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(settingKey.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).e, this.d, this.q);
         } else {
             if (2 == num.intValue()) {
                 SettingKey settingKey2 = LiveSettingKeys.ASSET_ANIM_ID_MAP;
                 l.b(settingKey2, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
-                com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).b, this.d, this.q);
+                com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).b, this.d, this.q);
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_intersct_guest_connect_hint, "string", "ttlive_live_intersct_guest_connect_hint"));
                 c();
                 return;
@@ -235,7 +235,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         if (z) {
             SettingKey settingKey = LiveSettingKeys.ASSET_ANIM_ID_MAP;
             l.b(settingKey, "LiveSettingKeys.ASSET_ANIM_ID_MAP");
-            com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.ITobTaskMgrProxy.b) ZeusTransformUtils.preCheckCast(settingKey.getValue(), com.bytedance.android.livesdk.ITobTaskMgrProxy.b.class, "com.byted.broadcast.lite")).b, this.d, this.q);
+            com.bytedance.android.live.liveinteract.plantform.g.h.a(((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(settingKey.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).b, this.d, this.q);
             return;
         }
         b(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_audience_interact_silence, "drawable", "ttlive_ic_audience_interact_silence"));
@@ -245,14 +245,14 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("live_type", "voice_live");
         map.put("room_type", "radio");
-        com.bytedance.android.livesdk.log.h.a().a("audience_connection_success", map, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE), Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("audience_connection_success", map, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE), Room.class});
     }
 
     public void onClick(View v) {
         l.d(v, "v");
         a aVar = this.f;
         if (aVar != null) {
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+            com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
             l.b(a2, "LinkPlayerState.inst()");
             Integer num = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
             l.b(num, "LinkPlayerState.inst().data");
@@ -282,7 +282,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         if (aVar2 != null) {
             aVar2.a((androidx.lifecycle.Observer) ZeusTransformUtils.preCheckCast(new f((Function1) ZeusTransformUtils.preCheckCast(new d((ToolbarAudioInteractBehavior) ZeusTransformUtils.preCheckCast(this, ToolbarAudioInteractBehavior.class, "com.byted.broadcast.lite")), Function1.class, "com.byted.broadcast.lite")), androidx.lifecycle.Observer.class, "com.byted.broadcast.lite"));
         }
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.g);
+        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.g);
     }
 
     public final void a(int i) {
@@ -371,7 +371,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
     }
 
     private final void c(int i) {
-        if ((this.e || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) && this.f4675c != null) {
+        if ((this.e || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) && this.f4675c != null) {
             if (i <= 0 || i - this.m <= 0) {
                 this.m = i;
                 return;

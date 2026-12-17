@@ -66,7 +66,7 @@ import com.bytedance.android.live.liveinteract.multianchor.manager.c;
 import com.bytedance.android.live.liveinteract.pk.PkControlWidget;
 import com.bytedance.android.live.liveinteract.plantform.a.o;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
-import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomOperate;
+import com.bytedance.android.live.liveinteract.plantform.g.k;
 import com.bytedance.android.live.liveinteract.plantform.widgt.RtcLinkerWidget;
 import com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget;
 import com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomGuestWidget;
@@ -83,7 +83,7 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bt;
 import com.bytedance.android.livesdk.message.model.ca;
-import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.u.c.s;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.livesdkapi.depend.model.live.BattlePrecisionMatcher;
@@ -157,8 +157,8 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
     private int r;
     private boolean s;
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a t;
-    private com.bytedance.android.livesdk.LiveDialogFragment u;
-    private com.bytedance.android.livesdk.LiveDialogFragment v;
+    private com.bytedance.android.livesdk.h u;
+    private com.bytedance.android.livesdk.h v;
     private j w;
     private LinkAutoMatchModel x;
     private com.bytedance.android.live.liveinteract.multianchor.g.a y;
@@ -280,7 +280,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 HashMap hashMap = new HashMap();
                 hashMap.put("page", "card");
                 hashMap.put("invite_type", this.o ? "anchor" : "administrator");
-                com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_anchor_invite", hashMap, new Object[]{Room.class});
+                com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_anchor_invite", hashMap, new Object[]{Room.class});
                 User user = (User) ZeusTransformUtils.preCheckCast(dVar.b(), User.class, "com.byted.broadcast.lite");
                 if (user == null) {
                     return;
@@ -294,7 +294,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                     }
                     return;
                 }
-                if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+                if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
                     if (com.bytedance.android.live.liveinteract.plantform.a.c.a.a() != null) {
                         Log.e("LinkControlWidget", "admin invite audience");
                         com.bytedance.android.live.liveinteract.plantform.a.c.a.a().invite(this.l.getId(), "", user.getSecUid(), 1);
@@ -302,12 +302,12 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                     }
                     return;
                 }
-                if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().g()) {
+                if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().g()) {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_admin_not_allow_operate_for_talk_room, "string", "ttlive_admin_not_allow_operate_for_talk_room"));
                 } else {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_guest_not_allow_operate_for_talk_room, "string", "ttlive_guest_not_allow_operate_for_talk_room"));
                 }
-                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(k.a);
+                com.bytedance.android.live.liveinteract.plantform.g.g.a(k.a);
                 return;
             case 4:
                 if (this.o) {
@@ -349,7 +349,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                     com.bytedance.android.live.liveinteract.plantform.a.d a3 = com.bytedance.android.live.liveinteract.plantform.a.d.a.a();
                     if (a3 != null) {
                         a3.d("mic_room_end");
-                        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
+                        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
                     }
                 }
                 if (intValue == 2) {
@@ -376,7 +376,10 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkControlWidget$2, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class AnonymousClass2 implements c.a {
-@Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.c.a
+        AnonymousClass2() {
+        }
+
+        @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.c.a
         public void a(bt btVar) {
             LinkControlWidget.this.B.a(btVar);
         }
@@ -595,7 +598,10 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkControlWidget$5, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class AnonymousClass5 extends BaseJsBridgeMethodFactory {
-@Override // com.bytedance.android.live.browser.jsbridge.BaseJsBridgeMethodFactory
+        AnonymousClass5() {
+        }
+
+        @Override // com.bytedance.android.live.browser.jsbridge.BaseJsBridgeMethodFactory
         public Map<String, com.bytedance.ies.web.jsbridge2.f<?, ?>> b(IJsBridgeManager iJsBridgeManager) {
             HashMap hashMap = new HashMap();
             hashMap.put("interactInvite", new com.bytedance.android.live.liveinteract.b.method.d(LinkControlWidget.this.dataCenter));
@@ -675,7 +681,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             com.bytedance.android.live.linkpk.c.h().a("data_pk_state", this);
             com.bytedance.android.live.linkpk.c.h().a("cmd_pk_start_random", this);
         }
-        kotlin.n a3 = com.bytedance.live.datacontext.DataContexts.a(new Function0() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkControlWidget$4M0pVKZH07WGxGHf3a9R2Y_iP-4
+        kotlin.n a3 = com.bytedance.c.a.j.a(new Function0() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkControlWidget$4M0pVKZH07WGxGHf3a9R2Y_iP-4
             public final Object invoke() {
                 o H;
                 H = LinkControlWidget.H();
@@ -683,7 +689,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             }
         });
         ((o) ZeusTransformUtils.preCheckCast(a3.a(), o.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "ILinkInternalService");
+        com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "ILinkInternalService");
         this.J = (Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite");
         enableSubWidgetManager();
         this.h = new MultiAnchorControlWidget();
@@ -750,7 +756,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
         hashMap.put("is_oncemore", "0");
         hashMap.put("connection_type", "random_pk");
         hashMap.put("request_id", com.bytedance.android.live.linkpk.c.h().i());
-        com.bytedance.android.livesdk.log.h.a().a("connection_invite", hashMap, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(300), com.bytedance.android.live.linkpk.c.h().l(), Room.class});
+        com.bytedance.android.livesdk.u.h.a().a("connection_invite", hashMap, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(300), com.bytedance.android.live.linkpk.c.h().l(), Room.class});
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.l.getId());
     }
 
@@ -828,7 +834,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 if (!l.b(this.q, 8) || this.o) {
                     return;
                 }
-                if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
+                if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_guest_close_hint, "string", "ttlive_live_interact_guest_close_hint"));
                 } else {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_audience_close_hint, "string", "ttlive_live_interact_audience_close_hint"));
@@ -848,12 +854,12 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                     i = ((com.bytedance.android.livesdk.chatroom.o.b) ZeusTransformUtils.preCheckCast(getRoomContext().r().c(), com.bytedance.android.livesdk.chatroom.o.b.class, "com.byted.broadcast.lite")).a().a();
                 }
                 if (i == 13) {
-                    if (!this.o && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
+                    if (!this.o && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_guest_ktv_close_hint, "string", "ttlive_live_interact_guest_ktv_close_hint"));
                     } else if (!this.o) {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_ktv_close_hint, "string", "ttlive_live_interact_ktv_close_hint"));
                     }
-                } else if (!this.o && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
+                } else if (!this.o && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() == 2) {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_guest_close_hint, "string", "ttlive_live_interact_guest_close_hint"));
                 } else if (!this.o) {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_audience_close_hint, "string", "ttlive_live_interact_audience_close_hint"));
@@ -980,7 +986,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             return;
         }
         if (this.f4469b % ((Integer) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_SEI_LOG_FREQUENCY.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() == 0) {
-            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", str);
+            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", str);
         }
         this.f4469b++;
         if (this.M != null && !this.l.isLiveTypeAudio()) {
@@ -1063,7 +1069,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                         this.D.a(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_interact_opened, "drawable", "ttlive_ic_interact_opened"), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_interact_opened, "drawable", "ttlive_ic_interact_opened"), 1.0f);
                         HashMap hashMap = new HashMap();
                         a(this.l, hashMap);
-                        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection", hashMap, new Object[]{Room.class});
+                        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection", hashMap, new Object[]{Room.class});
                     } else {
                         this.D.a(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_audience_guest, "drawable", "ttlive_ic_audience_guest"), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_audience_guest, "drawable", "ttlive_ic_audience_guest"), 1.0f);
                     }
@@ -1071,7 +1077,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).unloadChijiBanner();
                 al.a().a(ToolbarButton.INTERACTION.extended());
             } else if (i == 4) {
-                com.bytedance.android.livesdk.LiveDialogFragment hVar = this.u;
+                com.bytedance.android.livesdk.h hVar = this.u;
                 if (hVar != null && hVar.isShowing()) {
                     this.u.dismiss();
                 }
@@ -1109,7 +1115,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 j(this.q);
                 al.a().b(ToolbarButton.INTERACTION.extended());
             } else if (i == 64) {
-                com.bytedance.android.livesdk.LiveDialogFragment hVar2 = this.v;
+                com.bytedance.android.livesdk.h hVar2 = this.v;
                 if (hVar2 != null && hVar2.isShowing()) {
                     this.v.dismiss();
                     this.v = null;
@@ -1234,13 +1240,13 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 r();
                 if (this.o && ((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_INTIMATE_CHAT_USE_NEW_PANEL.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && this.dataCenter != null && ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_need_restore_video_interact", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
                     this.dataCenter.a("data_need_restore_video_interact", false);
-                    com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.f();
+                    com.bytedance.android.live.liveinteract.plantform.g.g.f();
                     b("auto");
                 }
             } else if (i == 4) {
                 if (this.o) {
                     HashMap hashMap = new HashMap();
-                    com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
+                    com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
                     hashMap.put("event_page", "live_detail");
                     hashMap.put("room_id", String.valueOf(this.l.getId()));
                     hashMap.put("anchor_id", String.valueOf(this.l.getOwnerUserId()));
@@ -1530,7 +1536,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             } else {
                 hashMap.put("anchor_action_type", ILivePushWrapper.ClickTypeWrapper.CLOSE);
             }
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_button_anchor", hashMap, new Object[]{Room.class});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_button_anchor", hashMap, new Object[]{Room.class});
         }
         r();
         com.bytedance.android.live.liveinteract.plantform.g.f fVar = this.L;
@@ -1629,7 +1635,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
         if (fVar != null) {
             hashMap.put("pk_state", fVar.toString());
         }
-        com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", hashMap);
+        com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", hashMap);
         View view = this.G;
         if (view != null && view.getParent() == this.H) {
             com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
@@ -1723,7 +1729,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             hashMap2.put("room_status", "2pk");
             hashMap2.put("channel_id", String.valueOf(com.bytedance.android.live.linkpk.c.h().f4368c));
             hashMap2.put("anchor_cnt", "2");
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_interact_icon_click", hashMap2, new Object[]{this.l});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_interact_icon_click", hashMap2, new Object[]{this.l});
             if (fVar != c.f.DISABLED) {
                 LinkCrossRoomWidget linkCrossRoomWidget = this.e;
                 if (linkCrossRoomWidget != null) {
@@ -1806,7 +1812,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             hashMap.put("anchor_connect_status", String.valueOf(com.bytedance.android.live.liveinteract.plantform.a.i.f.a().f().o()));
         }
         hashMap.put("room_status", ILivePushWrapper.ClickTypeWrapper.LIVE);
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_interact_icon_click", hashMap, new Object[]{this.l});
+        com.bytedance.android.livesdk.u.h.a().a("livesdk_interact_icon_click", hashMap, new Object[]{this.l});
         com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
         h.ah = false;
         if (h.aM) {
@@ -1863,7 +1869,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             }
         }
         if (this.l.isLiveTypeAudio()) {
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_icon_click", new Object[]{this.l});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_icon_click", new Object[]{this.l});
         }
         com.bytedance.android.live.liveinteract.pk.c.b.a.b();
         if (((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PK_CHECKPERMISSION_BACK.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
@@ -1967,7 +1973,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
         linkCrossRoomWidget.e();
     }
 
-    public com.bytedance.android.livesdk.LiveDialogFragment n() {
+    public com.bytedance.android.livesdk.h n() {
         return this.u;
     }
 
@@ -2048,7 +2054,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 return;
             }
             if (this.o) {
-                com.bytedance.android.livesdk.log.h.a().a("connection_icon_click", new Object[]{this.l});
+                com.bytedance.android.livesdk.u.h.a().a("connection_icon_click", new Object[]{this.l});
                 com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a c2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a.a(this.dataCenter, (LifecycleOwner) this).c();
                 this.t = c2;
                 c2.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(this.context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), "LinkDialog");
@@ -2087,7 +2093,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 hashMap.put("action_type", "click");
                 hashMap.put("is_carousel_room_host", p() ? "1" : "0");
                 hashMap.put("request_page", com.bytedance.android.live.linkpk.d.h().r);
-                com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection", hashMap, new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection", hashMap, new Object[]{Room.class, s.class});
                 InteractAudienceGuestWidget interactAudienceGuestWidget = this.d;
                 if (interactAudienceGuestWidget != null) {
                     interactAudienceGuestWidget.a(false);
@@ -2111,7 +2117,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                 this.t.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(this.context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), "LinkDialog");
                 return;
             }
-            if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+            if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
                 com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a b2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a.a(this.dataCenter, (LifecycleOwner) this).b();
                 this.t = b2;
                 b2.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(this.context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), "LinkDialog");
@@ -2121,7 +2127,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             hashMap2.put("action_type", "click");
             hashMap2.put("request_page", com.bytedance.android.live.linkpk.d.h().r);
             a(this.l, hashMap2);
-            com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection", hashMap2, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection", hashMap2, new Object[]{Room.class, s.class});
             InteractAudienceGuestWidget interactAudienceGuestWidget2 = this.d;
             if (interactAudienceGuestWidget2 != null) {
                 interactAudienceGuestWidget2.a(true);
@@ -2135,7 +2141,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
                     com.bytedance.android.live.liveinteract.plantform.a.m.a.a().showInviteAndPermitDialog(0, "bottom", -1);
                 }
             } else {
-                if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+                if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
                     if (com.bytedance.android.live.liveinteract.plantform.a.l.a.a() != null) {
                         com.bytedance.android.live.liveinteract.plantform.a.l.a.a().showInviteAndPermitDialog(0, "bottom", -1);
                         return;
@@ -2156,7 +2162,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
         return this.k != null && ((IMicRoomService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMicRoomService.class), IMicRoomService.class, "com.byted.broadcast.lite")).isMicRoom(this.l) && this.k.a(str);
     }
 
-    public com.bytedance.android.livesdk.LiveDialogFragment q() {
+    public com.bytedance.android.livesdk.h q() {
         return this.v;
     }
 
@@ -2169,7 +2175,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
         hashMap.put("mode", str);
         String str2 = "1";
         hashMap.put("stream_mix_on_client", z2 ? "1" : "0");
-        if (!z && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 2) {
+        if (!z && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 2) {
             str2 = "0";
         }
         hashMap.put("is_in", str2);
@@ -2206,7 +2212,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
             com.bytedance.android.live.linkpk.c.h().N = 2;
             com.bytedance.android.live.linkpk.c.h().j = 300;
             b.AbstractC0119b a3 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.c.a(this.t, this.dataCenter, true);
-            com.bytedance.android.livesdk.log.h.a().a("connection_invite", new Object[]{new com.bytedance.android.livesdk.log.model.i().a(false), com.bytedance.android.live.linkpk.c.h().l(), Room.class});
+            com.bytedance.android.livesdk.u.h.a().a("connection_invite", new Object[]{new com.bytedance.android.livesdk.u.c.i().a(false), com.bytedance.android.live.linkpk.c.h().l(), Room.class});
             a2 = a3;
         }
         if (a2 != null) {

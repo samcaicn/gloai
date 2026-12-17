@@ -14,6 +14,7 @@ import android.os.Message;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.TextureView;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -88,7 +89,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.w;
 
 /* compiled from: LivePlayerWidget.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u008c\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u00012\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010f\u001a\u00020gH\u0002J \u0010h\u001a\u00020g2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020j2\u0006\u0010l\u001a\u00020mH\u0002J\u0018\u0010n\u001a\u00020g2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jH\u0002J \u0010o\u001a\u00020g2\u0006\u0010p\u001a\u00020q2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jH\u0002J\u0006\u0010r\u001a\u00020gJ\u0006\u0010s\u001a\u00020gJ\b\u0010t\u001a\u00020gH\u0002J\u0019\u0010u\u001a\u00020\u00072\n\b\u0002\u0010v\u001a\u0004\u0018\u00010jH\u0002¢\u0006\u0002\u0010wJ\u0018\u0010x\u001a\u00020g2\u0006\u0010y\u001a\u00020\u00072\u0006\u0010\\u001a\u00020]H\u0002J\b\u0010z\u001a\u00020\u0007H\u0002J\b\u0010{\u001a\u00020\u0007H\u0002J\u0014\u0010|\u001a\u000e\u0012\u0004\u0012\u00020j\u0012\u0004\u0012\u00020j0}H\u0002J\u0017\u0010~\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]2\u0007\u0010\u0080\u0001\u001a\u00020\u0007J\u0011\u0010\u0081\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]H\u0002J\t\u0010\u0082\u0001\u001a\u00020gH\u0002J\t\u0010\u0083\u0001\u001a\u00020gH\u0002J#\u0010\u0084\u0001\u001a\u00020g2\b\u0010\u0085\u0001\u001a\u00030\u0086\u00012\u000e\u0010\u0087\u0001\u001a\t\u0012\u0004\u0012\u00020]0\u0088\u0001H\u0002J\t\u0010\u0089\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u008a\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u008b\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u008c\u0001\u001a\u00020gH\u0002J!\u0010\u008d\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jH\u0002J,\u0010\u008e\u0001\u001a\u00020g2\b\u0010\u008f\u0001\u001a\u00030\u0090\u00012\u0006\u0010k\u001a\u00020j2\u0006\u0010i\u001a\u00020j2\u0007\u0010\u0091\u0001\u001a\u00020jH\u0002J\u0011\u0010\u0092\u0001\u001a\u00020\u00072\u0006\u0010y\u001a\u00020\u0007H\u0002J\t\u0010\u0093\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u0094\u0001\u001a\u00020gH\u0002J\t\u0010\u0095\u0001\u001a\u00020gH\u0002J\u0014\u0010\u0096\u0001\u001a\u00020g2\t\u0010\u0097\u0001\u001a\u0004\u0018\u000100H\u0016J\t\u0010\u0098\u0001\u001a\u00020gH\u0016J$\u0010\u0099\u0001\u001a\u00020g2\u0013\u0010\u009a\u0001\u001a\u000e\u0012\u0007\b\u0001\u0012\u00030\u009c\u0001\u0018\u00010\u009b\u0001H\u0016¢\u0006\u0003\u0010\u009d\u0001J\u0007\u0010\u009e\u0001\u001a\u00020gJ$\u0010\u009f\u0001\u001a\u00020g2\u0013\u0010\u009a\u0001\u001a\u000e\u0012\u0007\b\u0001\u0012\u00030\u009c\u0001\u0018\u00010\u009b\u0001H\u0016¢\u0006\u0003\u0010\u009d\u0001J\t\u0010 \u0001\u001a\u00020gH\u0002J\t\u0010¡\u0001\u001a\u00020gH\u0016J\t\u0010¢\u0001\u001a\u00020gH\u0002J\t\u0010£\u0001\u001a\u00020gH\u0016J\u0010\u0010¤\u0001\u001a\u00020g2\u0007\u0010¥\u0001\u001a\u00020\u0007J\t\u0010¦\u0001\u001a\u00020gH\u0016J\t\u0010§\u0001\u001a\u00020gH\u0016J\u0007\u0010¨\u0001\u001a\u00020gJ\u0007\u0010©\u0001\u001a\u00020gJ\u001e\u0010ª\u0001\u001a\u00020g2\t\u0010«\u0001\u001a\u0004\u0018\u00010M2\b\u0010p\u001a\u0004\u0018\u00010qH\u0002J\u0015\u0010¬\u0001\u001a\u00020g2\n\u0010\u00ad\u0001\u001a\u0005\u0018\u00010®\u0001H\u0002J\t\u0010¯\u0001\u001a\u00020gH\u0002J\u0012\u0010°\u0001\u001a\u00020g2\u0007\u0010±\u0001\u001a\u00020\u0007H\u0002J\u0007\u0010²\u0001\u001a\u00020gJ\t\u0010³\u0001\u001a\u00020gH\u0016J\u0018\u0010³\u0001\u001a\u00020g2\u0007\u0010\u0091\u0001\u001a\u00020j2\u0006\u0010\u007f\u001a\u00020]J \u0010´\u0001\u001a\u00020g2\u0007\u0010µ\u0001\u001a\u00020\u00072\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jJ\u0014\u0010¶\u0001\u001a\u00020g2\t\b\u0002\u0010·\u0001\u001a\u00020\u0007H\u0007J\u001a\u0010¸\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]2\u0007\u0010¹\u0001\u001a\u00020\u0007H\u0002J\u001a\u0010º\u0001\u001a\u00020g2\u0007\u0010»\u0001\u001a\u00020\u00072\u0006\u0010\u007f\u001a\u00020]H\u0002J\t\u0010¼\u0001\u001a\u00020gH\u0002J\t\u0010½\u0001\u001a\u00020gH\u0002J\t\u0010¾\u0001\u001a\u00020\u0007H\u0002J\u000f\u0010¿\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]J\t\u0010À\u0001\u001a\u00020gH\u0002J\t\u0010Á\u0001\u001a\u00020gH\u0002J\u0007\u0010Â\u0001\u001a\u00020gJ\u0011\u0010Ã\u0001\u001a\u00020g2\b\u0010Ä\u0001\u001a\u00030Å\u0001R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u00020\tX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u001a\u0010\u000e\u001a\u00020\u000fX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0014\u001a\u00020\tX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u000b\"\u0004\b\u0016\u0010\rR\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R \u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001cX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u001a\u0010\"\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u001c\u0010'\u001a\u0004\u0018\u00010(X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R\u001a\u0010-\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b-\u0010$\"\u0004\b.\u0010&R\u0010\u0010/\u001a\u0004\u0018\u000100X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00103\u001a\u000204X\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b5\u00106\"\u0004\b7\u00108R\u001c\u00109\u001a\u0004\u0018\u00010:X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010A\u001a\n C*\u0004\u0018\u00010B0B8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bF\u0010G\u001a\u0004\bD\u0010ER\u000e\u0010H\u001a\u00020IX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010J\u001a\u0004\u0018\u00010KX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010L\u001a\u0004\u0018\u00010M8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bN\u0010OR\u001a\u0010P\u001a\u00020QX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\bR\u0010S\"\u0004\bT\u0010UR\u0014\u0010V\u001a\b\u0012\u0004\u0012\u00020\u00070WX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010X\u001a\b\u0012\u0004\u0012\u00020Y0\u001cX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\bZ\u0010\u001f\"\u0004\b[\u0010!R\u0010\u0010\\u001a\u0004\u0018\u00010]X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b^\u0010_R\u000e\u0010`\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010a\u001a\b\u0012\u0004\u0012\u00020\u00070WX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010d\u001a\u0004\u0018\u00010eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006Æ\u0001"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/ui/LivePlayerWidget;", "Lcom/bytedance/ies/sdk/widgets/LiveRecyclableWidget;", "Lcom/bytedance/android/livesdk/chatroom/ui/PkStreamManager$Callback;", "session", "Lcom/bytedance/android/livesdk/chatroom/room/RoomSession;", "(Lcom/bytedance/android/livesdk/chatroom/room/RoomSession;)V", "adapterMarginTop", "", "backgroundBelowVideoView", "Lcom/bytedance/android/live/core/widget/HSImageView;", "getBackgroundBelowVideoView", "()Lcom/bytedance/android/live/core/widget/HSImageView;", "setBackgroundBelowVideoView", "(Lcom/bytedance/android/live/core/widget/HSImageView;)V", "backgroundCover", "Landroid/view/View;", "getBackgroundCover", "()Landroid/view/View;", "setBackgroundCover", "(Landroid/view/View;)V", "backgroundView", "getBackgroundView", "setBackgroundView", "frameBitmap", "Landroid/graphics/Bitmap;", "frameView", "Landroid/widget/ImageView;", "getFragment", "Lkotlin/Function0;", "Landroidx/fragment/app/Fragment;", "getGetFragment", "()Lkotlin/jvm/functions/Function0;", "setGetFragment", "(Lkotlin/jvm/functions/Function0;)V", "inPkMode", "getInPkMode", "()Z", "setInPkMode", "(Z)V", "interactionFragment", "Lcom/bytedance/android/live/room/IInteractionFragment;", "getInteractionFragment", "()Lcom/bytedance/android/live/room/IInteractionFragment;", "setInteractionFragment", "(Lcom/bytedance/android/live/room/IInteractionFragment;)V", "isInteracting", "setInteracting", "latestConfig", "Landroid/content/res/Configuration;", "livePlayerSeiHelper", "Lcom/bytedance/android/livesdk/chatroom/utils/LivePlayerSeiHelper;", "loadingViewContainer", "Landroid/view/ViewGroup;", "getLoadingViewContainer", "()Landroid/view/ViewGroup;", "setLoadingViewContainer", "(Landroid/view/ViewGroup;)V", "mInteractPlayViewManager", "Lcom/bytedance/android/livesdk/chatroom/ui/InteractPlayViewManager;", "getMInteractPlayViewManager", "()Lcom/bytedance/android/livesdk/chatroom/ui/InteractPlayViewManager;", "setMInteractPlayViewManager", "(Lcom/bytedance/android/livesdk/chatroom/ui/InteractPlayViewManager;)V", "mPkStreamManager", "Lcom/bytedance/android/livesdk/chatroom/ui/PkStreamManager;", "multiHandler", "Lcom/bytedance/android/live/liveinteract/multianchor/IMultiPlayerProxy;", "kotlin.jvm.PlatformType", "getMultiHandler", "()Lcom/bytedance/android/live/liveinteract/multianchor/IMultiPlayerProxy;", "multiHandler$delegate", "Lkotlin/Lazy;", "networkToastHelper", "Lcom/bytedance/android/livesdk/chatroom/detail/RoomNetworkToastHelper;", "parentLoadingView", "Lcom/bytedance/android/livesdkapi/ILiveParentLoadingView;", "playerClient", "Lcom/bytedance/android/livesdkapi/roomplayer/ILivePlayerClient;", "getPlayerClient", "()Lcom/bytedance/android/livesdkapi/roomplayer/ILivePlayerClient;", "playerView", "Lcom/bytedance/android/livesdkapi/roomplayer/AbsLivePlayerView;", "getPlayerView", "()Lcom/bytedance/android/livesdkapi/roomplayer/AbsLivePlayerView;", "setPlayerView", "(Lcom/bytedance/android/livesdkapi/roomplayer/AbsLivePlayerView;)V", "resetPlayerObserver", "Landroidx/lifecycle/Observer;", "roomEngine", "Lcom/bytedance/android/livesdkapi/roomplayer/IRoomEngine;", "getRoomEngine", "setRoomEngine", "seiRaw", "", "getSession", "()Lcom/bytedance/android/livesdk/chatroom/room/RoomSession;", "showSwitchResolutionToast", "startPullObserver", "uiHandler", "Landroid/os/Handler;", "videoViewCropper", "Lcom/bytedance/android/livesdkapi/view/IVideoViewCropper;", "adaptSplitScreen", "", "adaptStatusBar", "width", "", "height", "layoutParams", "Landroid/widget/FrameLayout$LayoutParams;", "addFrameView", "addRenderViewToCurPlayerView", "renderView", "Lcom/bytedance/android/livesdkapi/view/IRenderView;", "cancelNetworkToast", "checkRoomAndPlayDecodeState", "configAfterSmooth", "curOrientationIsPortrait", "newOrientation", "(Ljava/lang/Integer;)Z", "dispatchToMultiTransfer", "isPortrait", "enableBackgroundStop", "getLocalBgStopSwitch", "getVideoSize", "Lkotlin/Pair;", "hideBackground", "reason", "needCheck", "hideBackgroundFailed", "hideParentBackground", "hideVideoBackground", "initBackground", "streamType", "Lcom/bytedance/android/livesdkapi/depend/model/live/LiveMode;", "bgUrls", "", "isCropStreamInteract", "isOpenVideoFloatWindowOrPipMode", "isSeiCropVideoEnable", "loadSharedPlayer", "logResizeVideoView", "movePlayerPosition", "params", "Landroid/view/ViewGroup$MarginLayoutParams;", "screenWidth", "needDispatchToMultiTransfer", "needToastQualityChange", "notifyVideoOrientationEventIfDiff", "observeRoomEvent", "onConfigurationChanged", "newConfig", "onDestroy", "onInit", "args", "", "", "([Ljava/lang/Object;)V", "onInvisible", "onLoad", "onMultiHandleExit", "onPause", "onPlaying", "onResume", "onScrollStateChange", "isScroll", "onStop", "onUnload", "onVisible", "pauseStream", "realLoadShareView", "previewClient", "registerPlayerEvent", "owner", "Landroidx/lifecycle/LifecycleOwner;", "removeFrameView", "resetPlayer", "needRelease", "resetSizeAndPositionFromPkMode", "resizeVideoView", "resizeViewWhenCrop", "useCrop", "resumeStream", "isBackground", "sendBackgroundCheckLog", "bgViewIsVisible", "sendBackgroundLog", "isShow", "setSmoothBackground", "setupVideoBackgroundShow", "shouldShowStallToast", "showBackground", "showVideoBackground", "startPlayStatusCheck", "stopRoomWithoutReleasePlayer", "switchQuality", "event", "Lcom/bytedance/android/livesdk/chatroom/event/LiveSwitchVideoQualityEvent;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u008c\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0016\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u00012\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\b\u0010f\u001a\u00020gH\u0002J \u0010h\u001a\u00020g2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020j2\u0006\u0010l\u001a\u00020mH\u0002J\u0018\u0010n\u001a\u00020g2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jH\u0002J \u0010o\u001a\u00020g2\u0006\u0010p\u001a\u00020q2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jH\u0002J\u0006\u0010r\u001a\u00020gJ\u0006\u0010s\u001a\u00020gJ\b\u0010t\u001a\u00020gH\u0002J\u0019\u0010u\u001a\u00020\u00072\n\b\u0002\u0010v\u001a\u0004\u0018\u00010jH\u0002¢\u0006\u0002\u0010wJ\u0018\u0010x\u001a\u00020g2\u0006\u0010y\u001a\u00020\u00072\u0006\u0010\\\u001a\u00020]H\u0002J\b\u0010z\u001a\u00020\u0007H\u0002J\b\u0010{\u001a\u00020\u0007H\u0002J\u0014\u0010|\u001a\u000e\u0012\u0004\u0012\u00020j\u0012\u0004\u0012\u00020j0}H\u0002J\u0017\u0010~\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]2\u0007\u0010\u0080\u0001\u001a\u00020\u0007J\u0011\u0010\u0081\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]H\u0002J\t\u0010\u0082\u0001\u001a\u00020gH\u0002J\t\u0010\u0083\u0001\u001a\u00020gH\u0002J#\u0010\u0084\u0001\u001a\u00020g2\b\u0010\u0085\u0001\u001a\u00030\u0086\u00012\u000e\u0010\u0087\u0001\u001a\t\u0012\u0004\u0012\u00020]0\u0088\u0001H\u0002J\t\u0010\u0089\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u008a\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u008b\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u008c\u0001\u001a\u00020gH\u0002J!\u0010\u008d\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]2\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jH\u0002J,\u0010\u008e\u0001\u001a\u00020g2\b\u0010\u008f\u0001\u001a\u00030\u0090\u00012\u0006\u0010k\u001a\u00020j2\u0006\u0010i\u001a\u00020j2\u0007\u0010\u0091\u0001\u001a\u00020jH\u0002J\u0011\u0010\u0092\u0001\u001a\u00020\u00072\u0006\u0010y\u001a\u00020\u0007H\u0002J\t\u0010\u0093\u0001\u001a\u00020\u0007H\u0002J\t\u0010\u0094\u0001\u001a\u00020gH\u0002J\t\u0010\u0095\u0001\u001a\u00020gH\u0002J\u0014\u0010\u0096\u0001\u001a\u00020g2\t\u0010\u0097\u0001\u001a\u0004\u0018\u000100H\u0016J\t\u0010\u0098\u0001\u001a\u00020gH\u0016J$\u0010\u0099\u0001\u001a\u00020g2\u0013\u0010\u009a\u0001\u001a\u000e\u0012\u0007\b\u0001\u0012\u00030\u009c\u0001\u0018\u00010\u009b\u0001H\u0016¢\u0006\u0003\u0010\u009d\u0001J\u0007\u0010\u009e\u0001\u001a\u00020gJ$\u0010\u009f\u0001\u001a\u00020g2\u0013\u0010\u009a\u0001\u001a\u000e\u0012\u0007\b\u0001\u0012\u00030\u009c\u0001\u0018\u00010\u009b\u0001H\u0016¢\u0006\u0003\u0010\u009d\u0001J\t\u0010 \u0001\u001a\u00020gH\u0002J\t\u0010¡\u0001\u001a\u00020gH\u0016J\t\u0010¢\u0001\u001a\u00020gH\u0002J\t\u0010£\u0001\u001a\u00020gH\u0016J\u0010\u0010¤\u0001\u001a\u00020g2\u0007\u0010¥\u0001\u001a\u00020\u0007J\t\u0010¦\u0001\u001a\u00020gH\u0016J\t\u0010§\u0001\u001a\u00020gH\u0016J\u0007\u0010¨\u0001\u001a\u00020gJ\u0007\u0010©\u0001\u001a\u00020gJ\u001e\u0010ª\u0001\u001a\u00020g2\t\u0010«\u0001\u001a\u0004\u0018\u00010M2\b\u0010p\u001a\u0004\u0018\u00010qH\u0002J\u0015\u0010¬\u0001\u001a\u00020g2\n\u0010\u00ad\u0001\u001a\u0005\u0018\u00010®\u0001H\u0002J\t\u0010¯\u0001\u001a\u00020gH\u0002J\u0012\u0010°\u0001\u001a\u00020g2\u0007\u0010±\u0001\u001a\u00020\u0007H\u0002J\u0007\u0010²\u0001\u001a\u00020gJ\t\u0010³\u0001\u001a\u00020gH\u0016J\u0018\u0010³\u0001\u001a\u00020g2\u0007\u0010\u0091\u0001\u001a\u00020j2\u0006\u0010\u007f\u001a\u00020]J \u0010´\u0001\u001a\u00020g2\u0007\u0010µ\u0001\u001a\u00020\u00072\u0006\u0010i\u001a\u00020j2\u0006\u0010k\u001a\u00020jJ\u0014\u0010¶\u0001\u001a\u00020g2\t\b\u0002\u0010·\u0001\u001a\u00020\u0007H\u0007J\u001a\u0010¸\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]2\u0007\u0010¹\u0001\u001a\u00020\u0007H\u0002J\u001a\u0010º\u0001\u001a\u00020g2\u0007\u0010»\u0001\u001a\u00020\u00072\u0006\u0010\u007f\u001a\u00020]H\u0002J\t\u0010¼\u0001\u001a\u00020gH\u0002J\t\u0010½\u0001\u001a\u00020gH\u0002J\t\u0010¾\u0001\u001a\u00020\u0007H\u0002J\u000f\u0010¿\u0001\u001a\u00020g2\u0006\u0010\u007f\u001a\u00020]J\t\u0010À\u0001\u001a\u00020gH\u0002J\t\u0010Á\u0001\u001a\u00020gH\u0002J\u0007\u0010Â\u0001\u001a\u00020gJ\u0011\u0010Ã\u0001\u001a\u00020g2\b\u0010Ä\u0001\u001a\u00030Å\u0001R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\b\u001a\u00020\tX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\rR\u001a\u0010\u000e\u001a\u00020\u000fX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u001a\u0010\u0014\u001a\u00020\tX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0015\u0010\u000b\"\u0004\b\u0016\u0010\rR\u0010\u0010\u0017\u001a\u0004\u0018\u00010\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R \u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u001d0\u001cX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u001e\u0010\u001f\"\u0004\b \u0010!R\u001a\u0010\"\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b#\u0010$\"\u0004\b%\u0010&R\u001c\u0010'\u001a\u0004\u0018\u00010(X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010*\"\u0004\b+\u0010,R\u001a\u0010-\u001a\u00020\u0007X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b-\u0010$\"\u0004\b.\u0010&R\u0010\u0010/\u001a\u0004\u0018\u000100X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u000202X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u00103\u001a\u000204X\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b5\u00106\"\u0004\b7\u00108R\u001c\u00109\u001a\u0004\u0018\u00010:X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b;\u0010<\"\u0004\b=\u0010>R\u000e\u0010?\u001a\u00020@X\u0082\u0004¢\u0006\u0002\n\u0000R#\u0010A\u001a\n C*\u0004\u0018\u00010B0B8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\bF\u0010G\u001a\u0004\bD\u0010ER\u000e\u0010H\u001a\u00020IX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010J\u001a\u0004\u0018\u00010KX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010L\u001a\u0004\u0018\u00010M8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bN\u0010OR\u001a\u0010P\u001a\u00020QX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\bR\u0010S\"\u0004\bT\u0010UR\u0014\u0010V\u001a\b\u0012\u0004\u0012\u00020\u00070WX\u0082\u0004¢\u0006\u0002\n\u0000R \u0010X\u001a\b\u0012\u0004\u0012\u00020Y0\u001cX\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\bZ\u0010\u001f\"\u0004\b[\u0010!R\u0010\u0010\\\u001a\u0004\u0018\u00010]X\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b^\u0010_R\u000e\u0010`\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010a\u001a\b\u0012\u0004\u0012\u00020\u00070WX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010b\u001a\u00020cX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010d\u001a\u0004\u0018\u00010eX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006Æ\u0001"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/ui/LivePlayerWidget;", "Lcom/bytedance/ies/sdk/widgets/LiveRecyclableWidget;", "Lcom/bytedance/android/livesdk/chatroom/ui/PkStreamManager$Callback;", "session", "Lcom/bytedance/android/livesdk/chatroom/room/RoomSession;", "(Lcom/bytedance/android/livesdk/chatroom/room/RoomSession;)V", "adapterMarginTop", "", "backgroundBelowVideoView", "Lcom/bytedance/android/live/core/widget/HSImageView;", "getBackgroundBelowVideoView", "()Lcom/bytedance/android/live/core/widget/HSImageView;", "setBackgroundBelowVideoView", "(Lcom/bytedance/android/live/core/widget/HSImageView;)V", "backgroundCover", "Landroid/view/View;", "getBackgroundCover", "()Landroid/view/View;", "setBackgroundCover", "(Landroid/view/View;)V", "backgroundView", "getBackgroundView", "setBackgroundView", "frameBitmap", "Landroid/graphics/Bitmap;", "frameView", "Landroid/widget/ImageView;", "getFragment", "Lkotlin/Function0;", "Landroidx/fragment/app/Fragment;", "getGetFragment", "()Lkotlin/jvm/functions/Function0;", "setGetFragment", "(Lkotlin/jvm/functions/Function0;)V", "inPkMode", "getInPkMode", "()Z", "setInPkMode", "(Z)V", "interactionFragment", "Lcom/bytedance/android/live/room/IInteractionFragment;", "getInteractionFragment", "()Lcom/bytedance/android/live/room/IInteractionFragment;", "setInteractionFragment", "(Lcom/bytedance/android/live/room/IInteractionFragment;)V", "isInteracting", "setInteracting", "latestConfig", "Landroid/content/res/Configuration;", "livePlayerSeiHelper", "Lcom/bytedance/android/livesdk/chatroom/utils/LivePlayerSeiHelper;", "loadingViewContainer", "Landroid/view/ViewGroup;", "getLoadingViewContainer", "()Landroid/view/ViewGroup;", "setLoadingViewContainer", "(Landroid/view/ViewGroup;)V", "mInteractPlayViewManager", "Lcom/bytedance/android/livesdk/chatroom/ui/InteractPlayViewManager;", "getMInteractPlayViewManager", "()Lcom/bytedance/android/livesdk/chatroom/ui/InteractPlayViewManager;", "setMInteractPlayViewManager", "(Lcom/bytedance/android/livesdk/chatroom/ui/InteractPlayViewManager;)V", "mPkStreamManager", "Lcom/bytedance/android/livesdk/chatroom/ui/PkStreamManager;", "multiHandler", "Lcom/bytedance/android/live/liveinteract/multianchor/IMultiPlayerProxy;", "kotlin.jvm.PlatformType", "getMultiHandler", "()Lcom/bytedance/android/live/liveinteract/multianchor/IMultiPlayerProxy;", "multiHandler$delegate", "Lkotlin/Lazy;", "networkToastHelper", "Lcom/bytedance/android/livesdk/chatroom/detail/RoomNetworkToastHelper;", "parentLoadingView", "Lcom/bytedance/android/livesdkapi/ILiveParentLoadingView;", "playerClient", "Lcom/bytedance/android/livesdkapi/roomplayer/ILivePlayerClient;", "getPlayerClient", "()Lcom/bytedance/android/livesdkapi/roomplayer/ILivePlayerClient;", "playerView", "Lcom/bytedance/android/livesdkapi/roomplayer/AbsLivePlayerView;", "getPlayerView", "()Lcom/bytedance/android/livesdkapi/roomplayer/AbsLivePlayerView;", "setPlayerView", "(Lcom/bytedance/android/livesdkapi/roomplayer/AbsLivePlayerView;)V", "resetPlayerObserver", "Landroidx/lifecycle/Observer;", "roomEngine", "Lcom/bytedance/android/livesdkapi/roomplayer/IRoomEngine;", "getRoomEngine", "setRoomEngine", "seiRaw", "", "getSession", "()Lcom/bytedance/android/livesdk/chatroom/room/RoomSession;", "showSwitchResolutionToast", "startPullObserver", "uiHandler", "Landroid/os/Handler;", "videoViewCropper", "Lcom/bytedance/android/livesdkapi/view/IVideoViewCropper;", "adaptSplitScreen", "", "adaptStatusBar", "width", "", "height", "layoutParams", "Landroid/widget/FrameLayout$LayoutParams;", "addFrameView", "addRenderViewToCurPlayerView", "renderView", "Lcom/bytedance/android/livesdkapi/view/IRenderView;", "cancelNetworkToast", "checkRoomAndPlayDecodeState", "configAfterSmooth", "curOrientationIsPortrait", "newOrientation", "(Ljava/lang/Integer;)Z", "dispatchToMultiTransfer", "isPortrait", "enableBackgroundStop", "getLocalBgStopSwitch", "getVideoSize", "Lkotlin/Pair;", "hideBackground", "reason", "needCheck", "hideBackgroundFailed", "hideParentBackground", "hideVideoBackground", "initBackground", "streamType", "Lcom/bytedance/android/livesdkapi/depend/model/live/LiveMode;", "bgUrls", "", "isCropStreamInteract", "isOpenVideoFloatWindowOrPipMode", "isSeiCropVideoEnable", "loadSharedPlayer", "logResizeVideoView", "movePlayerPosition", "params", "Landroid/view/ViewGroup$MarginLayoutParams;", "screenWidth", "needDispatchToMultiTransfer", "needToastQualityChange", "notifyVideoOrientationEventIfDiff", "observeRoomEvent", "onConfigurationChanged", "newConfig", "onDestroy", "onInit", "args", "", "", "([Ljava/lang/Object;)V", "onInvisible", "onLoad", "onMultiHandleExit", "onPause", "onPlaying", "onResume", "onScrollStateChange", "isScroll", "onStop", "onUnload", "onVisible", "pauseStream", "realLoadShareView", "previewClient", "registerPlayerEvent", "owner", "Landroidx/lifecycle/LifecycleOwner;", "removeFrameView", "resetPlayer", "needRelease", "resetSizeAndPositionFromPkMode", "resizeVideoView", "resizeViewWhenCrop", "useCrop", "resumeStream", "isBackground", "sendBackgroundCheckLog", "bgViewIsVisible", "sendBackgroundLog", "isShow", "setSmoothBackground", "setupVideoBackgroundShow", "shouldShowStallToast", "showBackground", "showVideoBackground", "startPlayStatusCheck", "stopRoomWithoutReleasePlayer", "switchQuality", "event", "Lcom/bytedance/android/livesdk/chatroom/event/LiveSwitchVideoQualityEvent;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class LivePlayerWidget extends LiveRecyclableWidget implements PkStreamManager.a {
     private final RoomSession A;
@@ -366,7 +367,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             LivePlayerWidget.this.getA().j(intValue > intValue2);
             if (!LivePlayerWidget.this.getA().getX() && LivePlayerWidget.this.getA().getW() == 0) {
                 if (LivePlayerWidget.this.getH() != null) {
-                    com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "onVideoSizeChanged cause to hide interaction; id" + LivePlayerWidget.this.getA().getAl());
+                    com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "onVideoSizeChanged cause to hide interaction; id" + LivePlayerWidget.this.getA().getAl());
                     com.bytedance.android.livesdk.ak.a.a().a(new HorizontalPlayEvent(1));
                     return;
                 }
@@ -717,17 +718,17 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
                 return;
             }
             ((IRoomEngine) ZeusTransformUtils.preCheckCast(LivePlayerWidget.this.d().invoke(), IRoomEngine.class, "com.byted.broadcast.lite")).endRoom((EndReason) ZeusTransformUtils.preCheckCast(EndReason.BACKGROUND_TIMEOUT.INSTANCE, EndReason.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
+            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
             HashMap hashMap = new HashMap();
-            hashMap.put("network_type", com.bytedance.android.livesdk.log.h.c());
+            hashMap.put("network_type", com.bytedance.android.livesdk.u.h.c());
             hashMap.put("timeout", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
             IService a2 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class);
             kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…IRoomService::class.java)");
             Room currentRoom = ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom();
             if (currentRoom != null) {
-                hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.LiveTypeUtils.a.a(currentRoom), Map.class, "com.byted.broadcast.lite"));
+                hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.ar.a.a(currentRoom), Map.class, "com.byted.broadcast.lite"));
             }
-            a.a("livesdk_backgroud_cut", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.log.model.s.class});
+            a.a("livesdk_backgroud_cut", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.u.c.s.class});
         }
     }
 
@@ -833,13 +834,13 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
                 if (aVar != null) {
                     aVar.a("cmd_video_orientation_changed", new bb(this.A.getX(), this.A.getY()));
                 }
-                com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "onConfigurationChanged cause show interaction; id" + this.A.getAl());
+                com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "onConfigurationChanged cause show interaction; id" + this.A.getAl());
                 if (this.A.getA()) {
                     if (z) {
                         this.A.k(false);
                         Room m2 = this.A.getM();
                         if (m2 != null) {
-                            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "onConfigurationChanged real cause show interaction; id$" + m2.getId());
+                            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "onConfigurationChanged real cause show interaction; id$" + m2.getId());
                             this.A.getJ().h().setValue(m2);
                         }
                     }
@@ -871,7 +872,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
     /* JADX INFO: Access modifiers changed from: private */
     public final boolean e(boolean z) {
         String str = this.t;
-        if (str == null || !kotlin.e.n.c((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("\\"ver\\":6", CharSequence.class, "com.byted.broadcast.lite"), false, 2, (Object) null)) {
+        if (str == null || !kotlin.e.n.c((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("\\\"ver\\\":6", CharSequence.class, "com.byted.broadcast.lite"), false, 2, (Object) null)) {
             return false;
         }
         com.bytedance.android.live.liveinteract.multianchor.b y2 = y();
@@ -1081,14 +1082,93 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
     private final void D() {
-        /*
-            Method dump skipped, instructions count: 337
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.ui.LivePlayerWidget.D():void");
+        Boolean bool;
+        if (this.r != null || this.q != null) {
+            A();
+        }
+        if (this.A.getB()) {
+            ILivePlayerClient curPlayer = LiveRoomPlayer.curPlayer(this.A.getAl(), this.A.getT());
+            if (curPlayer == null) {
+                return;
+            }
+            IRenderView renderView = curPlayer.getRenderView();
+            if (renderView != null) {
+                int width = renderView.getWidth();
+                int height = renderView.getHeight();
+                curPlayer.unmute();
+                Boolean bool2 = null;
+                if (this.A.getI() && this.A.getZ() != LiveMode.AUDIO) {
+                    View selfView = renderView != null ? renderView.getSelfView() : null;
+                    if (!ZeusTransformUtils.instanceOf(selfView, TextureView.class)) {
+                        selfView = null;
+                    }
+                    TextureView textureView = (TextureView) ZeusTransformUtils.preCheckCast(selfView, TextureView.class, "com.byted.broadcast.lite");
+                    if (textureView != null) {
+                        int width2 = textureView.getWidth();
+                        int height2 = textureView.getHeight();
+                        if (width2 > 0 && height2 > 0 && textureView.isAvailable()) {
+                            AbsLivePlayerView absLivePlayerView = this.a;
+                            if (absLivePlayerView == null) {
+                                kotlin.jvm.internal.l.c("playerView");
+                            }
+                            if (!ZeusTransformUtils.instanceOf(absLivePlayerView, LivePlayerView.class)) {
+                                absLivePlayerView = null;
+                            }
+                            LivePlayerView livePlayerView = (LivePlayerView) ZeusTransformUtils.preCheckCast(absLivePlayerView, LivePlayerView.class, "com.byted.broadcast.lite");
+                            Bitmap preSceneRenderBitmap = livePlayerView != null ? livePlayerView.getPreSceneRenderBitmap() : null;
+                            this.r = preSceneRenderBitmap;
+                            if (preSceneRenderBitmap == null) {
+                                if (Build.VERSION.SDK_INT > 17) {
+                                    Context context = this.context;
+                                    kotlin.jvm.internal.l.b(context, "context");
+                                    Resources resources = ZeusTransformUtils.getResources(context, "com.byted.broadcast.lite");
+                                    kotlin.jvm.internal.l.b(resources, "context.resources");
+                                    this.r = Bitmap.createBitmap(resources.getDisplayMetrics(), width2, height2, Bitmap.Config.RGB_565);
+                                } else {
+                                    this.r = Bitmap.createBitmap(width2, height2, Bitmap.Config.RGB_565);
+                                }
+                                this.r = textureView.getBitmap(this.r);
+                            }
+                        }
+                        a(width, height);
+                        ImageView imageView = this.q;
+                        if (imageView == null) {
+                            a(curPlayer, renderView);
+                            bool = kotlin.ab.a;
+                        } else if (imageView != null) {
+                            bool = Boolean.valueOf(imageView.post((Runnable) ZeusTransformUtils.preCheckCast(new a(width, height, renderView, this, curPlayer), Runnable.class, "com.byted.broadcast.lite")));
+                        }
+                        bool2 = bool;
+                    }
+                } else {
+                    a(curPlayer, renderView);
+                    bool2 = kotlin.ab.a;
+                }
+            }
+            LivePlayerWidget livePlayerWidget = (LivePlayerWidget) ZeusTransformUtils.preCheckCast(this, LivePlayerWidget.class, "com.byted.broadcast.lite");
+            livePlayerWidget.A.l(false);
+            AbsLivePlayerView absLivePlayerView2 = livePlayerWidget.a;
+            if (absLivePlayerView2 == null) {
+                kotlin.jvm.internal.l.c("playerView");
+            }
+            absLivePlayerView2.setScaleType(2);
+            kotlin.ab abVar = kotlin.ab.a;
+        } else {
+            AbsLivePlayerView absLivePlayerView3 = this.a;
+            if (absLivePlayerView3 == null) {
+                kotlin.jvm.internal.l.c("playerView");
+            }
+            absLivePlayerView3.setScaleType(2);
+        }
+        AbsLivePlayerView absLivePlayerView4 = this.a;
+        if (absLivePlayerView4 == null) {
+            kotlin.jvm.internal.l.c("playerView");
+        }
+        View selfView2 = absLivePlayerView4.getRenderView().getSelfView();
+        kotlin.jvm.internal.l.b(selfView2, "playerView.renderView.selfView");
+        selfView2.getViewTreeObserver().addOnGlobalLayoutListener((ViewTreeObserver.OnGlobalLayoutListener) ZeusTransformUtils.preCheckCast(new b(), ViewTreeObserver.OnGlobalLayoutListener.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -1593,14 +1673,68 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
     /* JADX WARN: Removed duplicated region for block: B:43:0x00e8  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
     private final void J() {
-        /*
-            Method dump skipped, instructions count: 255
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.ui.LivePlayerWidget.J():void");
+        AbsLivePlayerView absLivePlayerView;
+        String b2 = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b();
+        Room m2 = this.A.getM();
+        boolean a2 = kotlin.jvm.internal.l.a(b2, m2 != null ? m2.getOwnerUserId() : null);
+        Room m3 = this.A.getM();
+        if (com.bytedance.android.livesdk.utils.b.b.a(a2, m3 != null && m3.isMediaRoom())) {
+            if (this.A.getW() == 1) {
+                AbsLivePlayerView absLivePlayerView2 = this.a;
+                if (absLivePlayerView2 == null) {
+                    kotlin.jvm.internal.l.c("playerView");
+                }
+                ViewGroup.LayoutParams layoutParams = absLivePlayerView2.getLayoutParams();
+                ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf(layoutParams, ViewGroup.MarginLayoutParams.class) ? layoutParams : null, ViewGroup.MarginLayoutParams.class, "com.byted.broadcast.lite");
+                if (marginLayoutParams != null) {
+                    marginLayoutParams.rightMargin = 0;
+                    marginLayoutParams.leftMargin = 0;
+                    AbsLivePlayerView absLivePlayerView3 = this.a;
+                    if (absLivePlayerView3 == null) {
+                        kotlin.jvm.internal.l.c("playerView");
+                    }
+                    absLivePlayerView3.setLayoutParams((ViewGroup.LayoutParams) ZeusTransformUtils.preCheckCast(marginLayoutParams, ViewGroup.LayoutParams.class, "com.byted.broadcast.lite"));
+                    return;
+                }
+                return;
+            }
+            boolean a3 = com.bytedance.android.livesdk.utils.b.b.a(this.A.getM());
+            int statusBarHeight = UIUtils.getStatusBarHeight(this.context);
+            AbsLivePlayerView absLivePlayerView4 = this.a;
+            if (absLivePlayerView4 == null) {
+                kotlin.jvm.internal.l.c("playerView");
+            }
+            ViewGroup.LayoutParams layoutParams2 = absLivePlayerView4.getLayoutParams();
+            if (layoutParams2 == null) {
+                throw new kotlin.u("null cannot be cast to non-null type android.view.ViewGroup.MarginLayoutParams");
+            }
+            ViewGroup.MarginLayoutParams marginLayoutParams2 = (ViewGroup.MarginLayoutParams) ZeusTransformUtils.preCheckCast(layoutParams2, ViewGroup.MarginLayoutParams.class, "com.byted.broadcast.lite");
+            if (a3) {
+                com.bytedance.android.livesdk.ao.c<Boolean> cVar = com.bytedance.android.livesdk.ao.b.du;
+                kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.LANDSCAPE_BLOCK_ENABLE");
+                if (!((Boolean) ZeusTransformUtils.preCheckCast(cVar.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                    marginLayoutParams2.rightMargin = ay.b(174.0f);
+                    if (com.bytedance.android.live.core.utils.n.a(this.context)) {
+                        marginLayoutParams2.leftMargin = statusBarHeight;
+                    }
+                    absLivePlayerView = this.a;
+                    if (absLivePlayerView == null) {
+                        kotlin.jvm.internal.l.c("playerView");
+                    }
+                    absLivePlayerView.setLayoutParams((ViewGroup.LayoutParams) ZeusTransformUtils.preCheckCast(marginLayoutParams2, ViewGroup.LayoutParams.class, "com.byted.broadcast.lite"));
+                }
+            }
+            if (com.bytedance.android.live.core.utils.n.a(this.context)) {
+                marginLayoutParams2.leftMargin = statusBarHeight;
+                marginLayoutParams2.rightMargin = statusBarHeight;
+            }
+            absLivePlayerView = this.a;
+            if (absLivePlayerView == null) {
+            }
+            absLivePlayerView.setLayoutParams((ViewGroup.LayoutParams) ZeusTransformUtils.preCheckCast(marginLayoutParams2, ViewGroup.LayoutParams.class, "com.byted.broadcast.lite"));
+        }
     }
 
     private final kotlin.n<Integer, Integer> K() {
@@ -1775,7 +1909,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
         SettingKey<Integer> settingKey = LiveSettingKeys.LIVE_CHECK_PLAYER_STATUS_COUNT;
         kotlin.jvm.internal.l.b(settingKey, "LiveSettingKeys.LIVE_CHECK_PLAYER_STATUS_COUNT");
         if (kotlin.jvm.internal.l.a(((Number) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Number.class, "com.byted.broadcast.lite")).intValue(), 0) > 0) {
-            ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(1000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a((io.reactivex.Observer) ZeusTransformUtils.preCheckCast(new w(), io.reactivex.Observer.class, "com.byted.broadcast.lite"));
+            ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.g.a.a(1000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a((io.reactivex.Observer) ZeusTransformUtils.preCheckCast(new w(), io.reactivex.Observer.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -2015,7 +2149,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             nVarArr[0] = kotlin.t.a("event_name", "liveplay_background_status_check");
             nVarArr[1] = kotlin.t.a("view_bg_reason", str);
             nVarArr[2] = kotlin.t.a("view_bg_status", z ? "show" : "hide");
-            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
+            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
             if (z) {
                 com.bytedance.android.livesdk.chatroom.helper.f.a(str, true);
             }
@@ -2033,13 +2167,13 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             nVarArr[0] = kotlin.t.a("event_name", "liveplay_background_status");
             nVarArr[1] = kotlin.t.a("view_bg_reason", str);
             nVarArr[2] = kotlin.t.a("view_status", z ? "show" : "hide");
-            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
+            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
         }
         kotlin.n[] nVarArr2 = new kotlin.n[3];
         nVarArr2[0] = kotlin.t.a("bg_status", z ? "show" : "hide");
         nVarArr2[1] = kotlin.t.a("bg_reason", str);
         nVarArr2[2] = kotlin.t.a("bg_illegal", String.valueOf(this.A.getO()));
-        com.bytedance.android.livesdk.log.h.a().a("liveplay_background_monitor", kotlin.collections.ak.a(nVarArr2), new Object[0]);
+        com.bytedance.android.livesdk.u.h.a().a("liveplay_background_monitor", kotlin.collections.ak.a(nVarArr2), new Object[0]);
     }
 
     public final void a(boolean z, int i2, int i3) {
@@ -2156,103 +2290,52 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
     public void onPause() {
-        /*
-            r9 = this;
-            super.onPause()
-            com.bytedance.android.livesdk.chatroom.room.e r0 = r9.A
-            com.bytedance.android.livesdk.chatroom.room.b r0 = r0.getJ()
-            androidx.lifecycle.MutableLiveData r0 = r0.d()
-            java.lang.Object r0 = r0.getValue()
-            java.lang.Class<java.lang.Boolean> r1 = java.lang.Boolean.class
-            java.lang.String r2 = "com.byted.broadcast.lite"
-            java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
-            java.lang.Boolean r0 = (java.lang.Boolean) r0
-            r1 = 1
-            java.lang.Boolean r3 = java.lang.Boolean.valueOf(r1)
-            boolean r0 = kotlin.jvm.internal.l.a(r0, r3)
-            r0 = r0 ^ r1
-            if (r0 == 0) goto Ldb
-            com.bytedance.android.livesdk.chatroom.room.e r0 = r9.A
-            com.bytedance.android.livesdkapi.depend.model.live.LiveMode r0 = r0.getZ()
-            java.lang.String r3 = "session.streamType"
-            kotlin.jvm.internal.l.b(r0, r3)
-            boolean r0 = com.bytedance.android.livesdk.utils.a.a.b(r0)
-            r4 = 2
-            java.lang.String r5 = "LinkPlayerState.inst()"
-            if (r0 == 0) goto L86
-            boolean r0 = r9.U()
-            if (r0 != 0) goto L86
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a r0 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a()
-            kotlin.jvm.internal.l.b(r0, r5)
-            java.lang.Object r0 = r0.q()
-            java.lang.Class<java.lang.Integer> r6 = java.lang.Integer.class
-            java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r6, r2)
-            java.lang.Integer r0 = (java.lang.Integer) r0
-            if (r0 != 0) goto L57
-            goto L5d
-        L57:
-            int r0 = r0.intValue()
-            if (r0 == r4) goto L86
-        L5d:
-            com.bytedance.android.livesdkapi.roomplayer.ILivePlayerClient r0 = r9.x()
-            if (r0 == 0) goto L86
-            boolean r0 = r0.isPlaying()
-            if (r0 != r1) goto L86
-            android.os.Handler r0 = r9.x
-            r6 = 0
-            r0.removeCallbacksAndMessages(r6)
-            android.os.Handler r0 = r9.x
-            r6 = 38
-            android.os.Message r0 = r0.obtainMessage(r6)
-            java.lang.String r6 = "uiHandler.obtainMessage(…_BACKGROUND_STATUE_TIMER)"
-            kotlin.jvm.internal.l.b(r0, r6)
-            android.os.Handler r6 = r9.x
-            long r7 = com.bytedance.android.livesdk.utils.a.a.a()
-            r6.sendMessageDelayed(r0, r7)
-        L86:
-            boolean r0 = r9.S()
-            if (r0 == 0) goto L96
-            com.bytedance.android.livesdkapi.roomplayer.ILivePlayerClient r0 = r9.x()
-            if (r0 == 0) goto Ld2
-            r0.setEnableBackgroundStop(r1)
-            goto Ld2
-        L96:
-            com.bytedance.android.livesdkapi.roomplayer.ILivePlayerClient r0 = r9.x()
-            if (r0 == 0) goto Ld2
-            com.bytedance.android.livesdk.chatroom.room.e r6 = r9.A
-            com.bytedance.android.livesdkapi.depend.model.live.LiveMode r6 = r6.getZ()
-            kotlin.jvm.internal.l.b(r6, r3)
-            boolean r3 = com.bytedance.android.livesdk.utils.a.a.a(r6)
-            if (r3 == 0) goto Lce
-            boolean r3 = r9.U()
-            if (r3 != 0) goto Lce
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a r3 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a()
-            kotlin.jvm.internal.l.b(r3, r5)
-            java.lang.Object r3 = r3.q()
-            java.lang.Class<java.lang.Integer> r5 = java.lang.Integer.class
-            java.lang.Object r2 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r5, r2)
-            java.lang.Integer r2 = (java.lang.Integer) r2
-            if (r2 != 0) goto Lc7
-            goto Lcf
-        Lc7:
-            int r2 = r2.intValue()
-            if (r2 == r4) goto Lce
-            goto Lcf
-        Lce:
-            r1 = 0
-        Lcf:
-            r0.setEnableBackgroundStop(r1)
-        Ld2:
-            com.bytedance.android.livesdkapi.roomplayer.ILivePlayerClient r0 = r9.x()
-            if (r0 == 0) goto Ldb
-            r0.onBackground()
-        Ldb:
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.ui.LivePlayerWidget.onPause():void");
+        ILivePlayerClient x2;
+        super.onPause();
+        boolean z = true;
+        if (!kotlin.jvm.internal.l.a((Boolean) ZeusTransformUtils.preCheckCast(this.A.getJ().d().getValue(), Boolean.class, "com.byted.broadcast.lite"), true)) {
+            LiveMode z2 = this.A.getZ();
+            kotlin.jvm.internal.l.b(z2, "session.streamType");
+            if (com.bytedance.android.livesdk.utils.a.a.b(z2) && !U()) {
+                com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+                kotlin.jvm.internal.l.b(a2, "LinkPlayerState.inst()");
+                Integer num = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
+                if ((num == null || num.intValue() != 2) && (x2 = x()) != null && x2.isPlaying()) {
+                    this.x.removeCallbacksAndMessages(null);
+                    Message obtainMessage = this.x.obtainMessage(38);
+                    kotlin.jvm.internal.l.b(obtainMessage, "uiHandler.obtainMessage(…_BACKGROUND_STATUE_TIMER)");
+                    this.x.sendMessageDelayed(obtainMessage, com.bytedance.android.livesdk.utils.a.a.a());
+                }
+            }
+            if (S()) {
+                ILivePlayerClient x3 = x();
+                if (x3 != null) {
+                    x3.setEnableBackgroundStop(true);
+                }
+            } else {
+                ILivePlayerClient x4 = x();
+                if (x4 != null) {
+                    LiveMode z3 = this.A.getZ();
+                    kotlin.jvm.internal.l.b(z3, "session.streamType");
+                    if (com.bytedance.android.livesdk.utils.a.a.a(z3) && !U()) {
+                        com.bytedance.android.live.liveinteract.api.a.a.a a3 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+                        kotlin.jvm.internal.l.b(a3, "LinkPlayerState.inst()");
+                        Integer num2 = (Integer) ZeusTransformUtils.preCheckCast(a3.q(), Integer.class, "com.byted.broadcast.lite");
+                        if (num2 != null) {
+                        }
+                        x4.setEnableBackgroundStop(z);
+                    }
+                    z = false;
+                    x4.setEnableBackgroundStop(z);
+                }
+            }
+            ILivePlayerClient x5 = x();
+            if (x5 != null) {
+                x5.onBackground();
+            }
+        }
     }
 
     public void onStop() {
@@ -2344,7 +2427,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             kotlin.jvm.internal.l.c("playerView");
         }
         b2.put("scaleType", Integer.valueOf(absLivePlayerView.getScaleType()));
-        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", b2);
+        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", b2);
     }
 
     public void onDestroy() {

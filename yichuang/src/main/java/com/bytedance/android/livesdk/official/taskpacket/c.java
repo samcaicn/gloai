@@ -16,16 +16,16 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.config.ak;
-import com.bytedance.android.livesdk.log.model.j;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.log.model.u;
-import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.u.c.j;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.c.u;
+import com.bytedance.android.livesdk.u.h;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdk.user.e;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.user.g;
-import com.bytedance.android.livesdk.utils.LiveTypeUtils;
+import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
@@ -50,30 +50,17 @@ public class c extends com.bytedance.android.livesdk.common.c implements View.On
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public c(android.app.Activity r3, com.bytedance.android.livesdkapi.depend.model.live.Room r4, boolean r5) {
-        /*
-            r2 = this;
-            java.lang.Class<android.app.Activity> r0 = android.app.Activity.class
-            java.lang.String r1 = "com.byted.broadcast.lite"
-            java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            android.app.Activity r3 = (android.app.Activity) r3
-            r0 = 1
-            r2.<init>(r3, r0)
-            r0 = 0
-            r2.d = r0
-            r2.e = r0
-            r2.g = r0
-            android.app.Activity r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContext2Activity(r3, r1)
-            r2.f = r3
-            r2.b = r4
-            com.bytedance.android.live.base.model.user.User r3 = r4.getOwner()
-            r2.c = r3
-            r2.g = r5
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.official.taskpacket.c.<init>(android.app.Activity, com.bytedance.android.livesdkapi.depend.model.live.Room, boolean):void");
+    public c(Activity activity, Room room, boolean z) {
+        super(r3, true);
+        Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
+        this.d = false;
+        this.e = false;
+        this.g = false;
+        this.f = ZeusTransformUtils.wrapperContext2Activity(activity2, "com.byted.broadcast.lite");
+        this.b = room;
+        this.c = room.getOwner();
+        this.g = z;
     }
 
     @Override // android.view.View.OnClickListener

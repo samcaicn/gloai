@@ -21,19 +21,21 @@ import com.bytedance.android.live.room.IEnterConfigManager;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
+import com.bytedance.android.livesdk.feed.IFeedLiveParams;
 import com.bytedance.android.livesdk.feed.drawerfeed.event.DrawerItemLongPressEvent;
 import com.bytedance.android.livesdk.feed.drawerfeed.widget.FixedRatioRelativeLayout;
 import com.bytedance.android.livesdk.feed.openui.LiveCoverConfigExtend;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.log.filter.i;
-import com.bytedance.android.livesdk.log.model.j;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.u.b.i;
+import com.bytedance.android.livesdk.u.c.j;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.h;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.user.k;
 import com.bytedance.android.livesdk.widget.LiveCoverOptView;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
+import com.bytedance.android.livesdkapi.feed.ILiveRoomListDataSource;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.common.utility.UIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -41,6 +43,7 @@ import io.reactivex.Observer;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.Consumer;
+import io.reactivex.subjects.PublishSubject;
 import java.util.HashMap;
 import java.util.Map;
 import org.json.JSONObject;
@@ -84,14 +87,28 @@ public class d extends b {
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
-    public d(android.view.View r18, com.bytedance.android.livesdk.feed.dislike.a r19, com.bytedance.android.livesdk.feed.c.b r20, com.bytedance.android.livesdk.feed.k.c r21, com.bytedance.android.livesdk.feed.repository.a r22, com.bytedance.android.livesdkapi.feed.ILiveRoomListDataSource r23, io.reactivex.subjects.PublishSubject<com.bytedance.android.live.base.model.feed.FeedItem> r24, io.reactivex.subjects.PublishSubject<java.lang.Boolean> r25, io.reactivex.subjects.PublishSubject<java.lang.Object> r26, io.reactivex.subjects.PublishSubject<java.lang.Object> r27, android.view.ViewGroup r28, java.util.Map<java.lang.String, java.lang.String> r29, com.bytedance.android.livesdk.feed.IFeedLiveParams r30) {
-        /*
-            Method dump skipped, instructions count: 273
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.drawerfeed.b.d.<init>(android.view.View, com.bytedance.android.livesdk.feed.dislike.a, com.bytedance.android.livesdk.feed.c.b, com.bytedance.android.livesdk.feed.k.c, com.bytedance.android.livesdk.feed.repository.a, com.bytedance.android.livesdkapi.feed.ILiveRoomListDataSource, io.reactivex.subjects.PublishSubject, io.reactivex.subjects.PublishSubject, io.reactivex.subjects.PublishSubject, io.reactivex.subjects.PublishSubject, android.view.ViewGroup, java.util.Map, com.bytedance.android.livesdk.feed.j):void");
+    public d(View view, com.bytedance.android.livesdk.feed.dislike.a aVar, com.bytedance.android.livesdk.feed.c.b bVar, com.bytedance.android.livesdk.feed.k.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, ViewGroup viewGroup, Map<String, String> map, IFeedLiveParams iFeedLiveParams) {
+        super(view, aVar, r3, cVar, r5, r6, publishSubject, publishSubject2, publishSubject3, publishSubject4, r16);
+        com.bytedance.android.livesdk.feed.c.b bVar2 = (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.repository.a aVar3 = (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite");
+        ILiveRoomListDataSource iLiveRoomListDataSource2 = (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite");
+        Map<String, String> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
+        IFeedLiveParams iFeedLiveParams2 = (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite");
+        this.E = false;
+        this.G = null;
+        this.y = viewGroup;
+        this.z = (ViewGroup) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.dislike_layout, "id", "dislike_layout")), ViewGroup.class, "com.byted.broadcast.lite");
+        this.A = (ImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.iv_dislike, "id", "iv_dislike")), ImageView.class, "com.byted.broadcast.lite");
+        this.B = (TextView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.tv_dislike, "id", "tv_dislike")), TextView.class, "com.byted.broadcast.lite");
+        this.C = (ViewGroup) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.content_container, "id", "content_container")), ViewGroup.class, "com.byted.broadcast.lite");
+        this.H = (LiveCoverOptView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_cover_opt_view, "id", "live_cover_opt_view")), LiveCoverOptView.class, "com.byted.broadcast.lite");
+        this.D = (FixedRatioRelativeLayout) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.drawer_small_container, "id", "drawer_small_container")), FixedRatioRelativeLayout.class, "com.byted.broadcast.lite");
+        if (iFeedLiveParams2 != null && iFeedLiveParams2.h() != null && ZeusTransformUtils.instanceOf(iFeedLiveParams2.h(), LiveCoverConfigExtend.class)) {
+            this.G = (LiveCoverConfigExtend) ZeusTransformUtils.preCheckCast(iFeedLiveParams2.h(), LiveCoverConfigExtend.class, "com.byted.broadcast.lite");
+        }
+        this.j = map2;
+        this.D.setRatio(0.7619048f);
     }
 
     private void a(boolean z) {
@@ -522,11 +539,11 @@ public class d extends b {
     public String k() {
         IEnterConfigManager.a a2;
         IEnterConfigManager.a a3;
-        if (this.l == null || this.l.getQ() == null) {
+        if (this.l == null || this.l.d() == null) {
             return "homepage_follow".equals(super.k()) ? "drawer_follow" : (((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getEnterConfigManager() == null || (a2 = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getEnterConfigManager().a()) == null || !a2.getC()) ? "drawer_hot" : "drawer_hot_task";
         }
-        String g = this.l.getQ().g();
-        String f = this.l.getQ().f();
+        String g = this.l.d().g();
+        String f = this.l.d().f();
         if (TextUtils.isEmpty(g)) {
             g = !TextUtils.isEmpty(f) ? f : null;
         }

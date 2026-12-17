@@ -296,7 +296,7 @@ public class FalconRequestIntercept implements IRequestIntercept {
             @Override // java.lang.Runnable
             public void run() {
                 try {
-                    String replaceAll = str2.replaceAll("\\\\"", "\"");
+                    String replaceAll = str2.replaceAll("\\\\\"", "\"");
                     JSONObject jSONObject = (JSONObject) ZeusTransformUtils.preCheckCast(new JSONArray(replaceAll.substring(1, replaceAll.length() - 1)).get(0), JSONObject.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     long j = jSONObject.getLong("startTime");
                     long j2 = jSONObject.getLong("responseEnd");
