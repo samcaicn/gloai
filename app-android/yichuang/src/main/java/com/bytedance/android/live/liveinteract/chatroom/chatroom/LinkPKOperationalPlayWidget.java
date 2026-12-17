@@ -35,11 +35,11 @@ public class LinkPKOperationalPlayWidget extends LinkCrossRoomWidget.SubWidget i
     private com.bytedance.android.live.liveinteract.pk.a.a k;
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     public LinkPKOperationalPlayWidget(View view, ViewGroup viewGroup) {

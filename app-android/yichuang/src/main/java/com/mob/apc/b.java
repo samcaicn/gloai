@@ -31,9 +31,6 @@ public class b {
         void a(Bundle bundle);
     }
 
-    static {
-        f.a().b("APC : 2021.11.07", new Object[0]);
-    }
     public static void a(Context context) {
         b = context.getApplicationContext();
     }

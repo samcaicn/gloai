@@ -16,6 +16,7 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.broadcast.api.IBroadcastService;
 import com.bytedance.android.live.broadcast.api.c.c;
 import com.bytedance.android.live.browser.IBrowserService;
+import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.InteractService;
@@ -33,18 +34,19 @@ import com.bytedance.android.live.liveinteract.interact.audience.log.InteractAud
 import com.bytedance.android.live.liveinteract.multianchor.dialog.LinkAlertDialog;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
-import com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2;
-import com.bytedance.android.live.liveinteract.plantform.permission.model.BaseCheckException;
+import com.bytedance.android.live.liveinteract.plantform.d.v;
+import com.bytedance.android.live.liveinteract.plantform.f.b.a;
 import com.bytedance.android.live.liveinteract.plantform.widgt.BaseAdminLinkWidget;
 import com.bytedance.android.live.liveinteract.utils.LinkUserTalkDurationHelper;
 import com.bytedance.android.livesdk.chatroom.event.y;
+import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bz;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.dq;
-import com.bytedance.android.livesdk.log.filter.t;
-import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.u.b.t;
+import com.bytedance.android.livesdk.u.c.s;
 import com.bytedance.android.livesdk.user.LoginParams;
-import com.bytedance.android.livesdk.widget.LiveAlertDialog;
+import com.bytedance.android.livesdk.widget.f;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -68,7 +70,7 @@ import kotlin.jvm.internal.w;
 import kotlin.u;
 
 /* compiled from: InteractAudienceGuestWidget.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0097\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u0018\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000*\u0001\u0014\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u00032\u00020\u0004B\u0005¢\u0006\u0002\u0010\u0005J \u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020\t2\u0006\u00101\u001a\u00020\t2\u0006\u00102\u001a\u000203H\u0016J\b\u00104\u001a\u00020/H\u0002J\b\u00105\u001a\u00020/H\u0016J\u0014\u00106\u001a\u0004\u0018\u0001072\b\u00108\u001a\u0004\u0018\u000103H\u0016J\b\u00109\u001a\u00020/H\u0016J\n\u0010:\u001a\u0004\u0018\u00010;H\u0016J\n\u0010<\u001a\u0004\u0018\u00010=H\u0016J\b\u0010>\u001a\u00020\tH\u0016J\b\u0010?\u001a\u00020\tH\u0016J\n\u0010@\u001a\u0004\u0018\u00010AH\u0016J\b\u0010B\u001a\u00020\tH\u0016J\u000e\u0010C\u001a\b\u0012\u0004\u0012\u00020\u00020DH\u0016J\b\u0010E\u001a\u00020\tH\u0016J\b\u0010F\u001a\u00020\tH\u0016J\u0016\u0010G\u001a\u00020\u00102\u0006\u0010H\u001a\u00020\u001f2\u0006\u0010I\u001a\u00020\u0010J\b\u0010J\u001a\u00020\u0010H\u0016J\b\u0010K\u001a\u00020\u0010H\u0016J\u000f\u0010L\u001a\u0004\u0018\u00010\tH\u0002¢\u0006\u0002\u0010MJ \u0010N\u001a\u00020/2\u0006\u0010O\u001a\u0002032\u0006\u0010P\u001a\u0002032\u0006\u0010Q\u001a\u000203H\u0016J\u0010\u0010R\u001a\u00020/2\u0006\u0010Q\u001a\u000203H\u0016J\u0012\u0010S\u001a\u00020/2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J \u0010V\u001a\u00020/2\u0006\u0010W\u001a\u00020X2\u0006\u0010Y\u001a\u00020\t2\u0006\u0010Z\u001a\u00020\tH\u0016J\u001a\u0010[\u001a\u00020/2\u0006\u0010Q\u001a\u0002032\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\u0010\u0010\\u001a\u00020/2\u0006\u0010Q\u001a\u000203H\u0016J\b\u0010]\u001a\u00020/H\u0016J\b\u0010^\u001a\u00020/H\u0016J\b\u0010_\u001a\u00020/H\u0016J \u0010`\u001a\u00020/2\u0006\u0010a\u001a\u00020\u00072\u000e\u0010b\u001a\n\u0018\u00010cj\u0004\u0018\u0001`dH\u0016J,\u0010e\u001a\u00020/2\b\u0010f\u001a\u0004\u0018\u0001032\b\u0010g\u001a\u0004\u0018\u00010=2\u0006\u0010h\u001a\u00020\t2\u0006\u0010i\u001a\u00020\tH\u0016J\u000e\u0010j\u001a\u00020/2\u0006\u0010k\u001a\u00020\u0010J\u0016\u0010l\u001a\u00020/2\f\u0010m\u001a\b\u0012\u0004\u0012\u00020o0nH\u0016J\u0012\u0010p\u001a\u00020/2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\b\u0010q\u001a\u00020/H\u0016J\b\u0010r\u001a\u00020/H\u0016J\u0010\u0010s\u001a\u00020/2\u0006\u0010t\u001a\u00020uH\u0016J\u0010\u0010v\u001a\u00020/2\u0006\u0010t\u001a\u00020uH\u0016J\u0012\u0010w\u001a\u00020/2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\u0010\u0010x\u001a\u00020/2\u0006\u0010t\u001a\u00020yH\u0016J\u0018\u0010z\u001a\u00020/2\u0006\u0010{\u001a\u00020|2\u0006\u0010}\u001a\u00020\tH\u0016J\b\u0010~\u001a\u00020/H\u0016J\u000f\u0010\u007f\u001a\u00020/2\u0007\u0010\u0080\u0001\u001a\u000203J\u0012\u0010\u0081\u0001\u001a\u00020/2\u0007\u0010\u0082\u0001\u001a\u00020\u0010H\u0016J!\u0010\u0083\u0001\u001a\u00020/2\u0006\u0010a\u001a\u00020\u00072\u000e\u0010b\u001a\n\u0018\u00010cj\u0004\u0018\u0001`dH\u0016J\t\u0010\u0084\u0001\u001a\u00020/H\u0016J9\u0010\u0085\u0001\u001a\u00020/2\u0010\u0010\u0086\u0001\u001a\u000b\u0012\u0004\u0012\u000203\u0018\u00010\u0087\u00012\n\u0010\u0088\u0001\u001a\u0005\u0018\u00010\u0089\u00012\n\u0010\u008a\u0001\u001a\u0005\u0018\u00010\u008b\u0001H\u0016¢\u0006\u0003\u0010\u008c\u0001J\u0011\u0010\u008d\u0001\u001a\u00020/2\u0006\u0010f\u001a\u000203H\u0016J\u001c\u0010\u008e\u0001\u001a\u00020/2\b\u0010f\u001a\u0004\u0018\u0001032\u0007\u0010\u008f\u0001\u001a\u00020\u0007H\u0016J\u0012\u0010\u0090\u0001\u001a\u00020/2\u0007\u0010\u0091\u0001\u001a\u00020\u0002H\u0016J,\u0010\u0092\u0001\u001a\u00020/2\u0007\u0010\u0093\u0001\u001a\u00020\u00072\u0007\u0010\u0094\u0001\u001a\u0002032\u0007\u0010\u0095\u0001\u001a\u00020\t2\u0006\u00100\u001a\u00020\tH\u0016J\u0012\u0010\u0096\u0001\u001a\u00020/2\u0007\u0010\u0097\u0001\u001a\u00020=H\u0016J\t\u0010\u0098\u0001\u001a\u00020/H\u0016J\t\u0010\u0099\u0001\u001a\u00020/H\u0016J\t\u0010\u009a\u0001\u001a\u00020/H\u0016J9\u0010\u009b\u0001\u001a\u00020/2\u0007\u0010\u009c\u0001\u001a\u00020\u00102\u0007\u0010\u009d\u0001\u001a\u00020\u00102\u0007\u0010\u009e\u0001\u001a\u00020\u00102\u0007\u0010\u009f\u0001\u001a\u00020\u00102\n\u0010 \u0001\u001a\u0005\u0018\u00010¡\u0001H\u0016J\u0015\u0010¢\u0001\u001a\u00020/2\n\u0010£\u0001\u001a\u0005\u0018\u00010¤\u0001H\u0016R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082D¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00020\tX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010&X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010(\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u0004\u0018\u00010+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006¥\u0001"}, d2 = {"Lcom/bytedance/android/live/liveinteract/interact/audience/InteractAudienceGuestWidget;", "Lcom/bytedance/android/live/liveinteract/plantform/widgt/BaseAdminLinkWidget;", "Lcom/bytedance/android/live/liveinteract/plantform/model/LinkPlayerInfo;", "Lcom/bytedance/android/live/liveinteract/plantform/base/IInteractAdminService;", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCamera;", "()V", "DELAY_CLOSE_INTERACT", "", "ONE_DAY", "", "VOLUME_INTERVAL", "getVOLUME_INTERVAL", "()I", "dialogV2", "Lcom/bytedance/android/live/liveinteract/interact/audience/dialog/InteractAudienceGuestAppliedDialogV2;", "isLeaveRoom", "", "logParams", "Lcom/bytedance/android/live/liveinteract/interact/audience/log/AudienceLogParams;", "mCallback", "com/bytedance/android/live/liveinteract/interact/audience/InteractAudienceGuestWidget$mCallback$1", "Lcom/bytedance/android/live/liveinteract/interact/audience/InteractAudienceGuestWidget$mCallback$1;", "mCreateTs", "mCurrentSilenceStatus", "mDelayDisposable", "Lio/reactivex/disposables/Disposable;", "mDisposables", "Lio/reactivex/disposables/CompositeDisposable;", "mInfoCenter", "Lcom/bytedance/android/live/liveinteract/plantform/core/LinkUserInfoCenterV2;", "mInteractRoomCloseRunnable", "Ljava/lang/Runnable;", "mInteractVideoView", "Lcom/bytedance/android/live/broadcast/api/widget/IInteractVideoView;", "mInvitedDialg", "Lcom/bytedance/android/live/liveinteract/interact/audience/dialog/InteractAudienceGuestInviteDialog;", "mIsInBackground", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "mTurnOnTs", "mWindowManager", "Lcom/bytedance/android/live/liveinteract/interact/audience/InteractAudienceVideoWindowManager;", "switchCameraManager", "Lcom/bytedance/android/live/liveinteract/plantform/camera/SwitchCameraManager;", "talkDurationHelper", "Lcom/bytedance/android/live/liveinteract/utils/LinkUserTalkDurationHelper;", "apply", "", "linkType", "applySource", "fromSource", "", "autoApplyByRemind", "cancelApply", "createLiveClient", "Lcom/bytedance/android/livesdk/chatroom/interact/LiveVideoClientFactory;", "liveCoreString", "disconnect", "getAdminLinkManager", "Lcom/bytedance/android/live/liveinteract/plantform/core/AdminLinkManager;", "getAnchorSurfaceView", "Landroid/view/SurfaceView;", "getAudienceOnLineCount", "getCurrentSilenceState", "getGuestLinkManager", "Lcom/bytedance/android/live/liveinteract/plantform/core/GuestLinkManager;", "getLayoutId", "getLinkUserCenter", "Lcom/bytedance/android/live/liveinteract/plantform/base/ILinkUserInfoCenter;", "getReadWaitingListNum", "getSceneLayout", "interceptCloseRoom", "runnable", "skippingToOtherRoom", "isCameraOn", "isEngineOn", "isHostAutoApply", "()Ljava/lang/Integer;", "kickOut", "userId", "secUid", "reqFrom", "leaveChannel", "onApplyFailed", "throwable", "", "onApplySuccess", "applyResult", "Lcom/bytedance/android/livesdk/chatroom/model/ApplyResult;", "applyPosition", "applyType", "onCancelApplyFailed", "onCancelApplySuccess", "onCreate", "onDestroy", "onEndSuccess", "onError", "code", "exception", "Ljava/lang/Exception;", "Lkotlin/Exception;", "onFirstRemoteVideoFrame", "interactId", "surfaceView", "width", "height", "onInteractIconClick", "interceptOBS", "onJoinSuccess", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/livesdk/chatroom/model/JoinChannelResult;", "onLeaveFailed", "onLeaveSuccess", "onPause", "onReceiveInvite", "message", "Lcom/bytedance/android/livesdk/message/model/LinkMicMessage;", "onReceivePermit", "onReplyFailed", "onReplyGuide", "Lcom/bytedance/android/livesdk/message/model/LinkMicGuideMessage;", "onReplySuccess", "result", "Lcom/bytedance/android/livesdk/chatroom/model/interact/AudienceLinkReplyResult;", "replyStatus", "onResume", "onSei", "sei", "onSplitAreaShowChanged", "show", "onStartFailed", "onStartSuccess", "onTalkStateUpdated", "linkIds", "", "talkStates", "", "talkVolumes", "", "([Ljava/lang/String;[Z[I)V", "onUserJoined", "onUserLeaved", "reason", "permit", "linkPlayerInfo", "reply", "roomId", "secToUserId", "replyType", "resetAnchorSurfaceView", "view", "resetReadWaitingList", "resetStateToNormal", "showApplyDialog", "switchCamera", "openCamera", "switchCapture", "skipServer", "skipFrequncy", "callback", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCallback;", "updateConfig", "config", "Lcom/ss/avframework/livestreamv2/core/interact/model/InteractConfig;", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0097\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\t\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0010\n\u0002\u0010\u0003\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0010\u0011\n\u0000\n\u0002\u0010\u0018\n\u0000\n\u0002\u0010\u0015\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000*\u0001\u0014\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u00032\u00020\u0004B\u0005¢\u0006\u0002\u0010\u0005J \u0010.\u001a\u00020/2\u0006\u00100\u001a\u00020\t2\u0006\u00101\u001a\u00020\t2\u0006\u00102\u001a\u000203H\u0016J\b\u00104\u001a\u00020/H\u0002J\b\u00105\u001a\u00020/H\u0016J\u0014\u00106\u001a\u0004\u0018\u0001072\b\u00108\u001a\u0004\u0018\u000103H\u0016J\b\u00109\u001a\u00020/H\u0016J\n\u0010:\u001a\u0004\u0018\u00010;H\u0016J\n\u0010<\u001a\u0004\u0018\u00010=H\u0016J\b\u0010>\u001a\u00020\tH\u0016J\b\u0010?\u001a\u00020\tH\u0016J\n\u0010@\u001a\u0004\u0018\u00010AH\u0016J\b\u0010B\u001a\u00020\tH\u0016J\u000e\u0010C\u001a\b\u0012\u0004\u0012\u00020\u00020DH\u0016J\b\u0010E\u001a\u00020\tH\u0016J\b\u0010F\u001a\u00020\tH\u0016J\u0016\u0010G\u001a\u00020\u00102\u0006\u0010H\u001a\u00020\u001f2\u0006\u0010I\u001a\u00020\u0010J\b\u0010J\u001a\u00020\u0010H\u0016J\b\u0010K\u001a\u00020\u0010H\u0016J\u000f\u0010L\u001a\u0004\u0018\u00010\tH\u0002¢\u0006\u0002\u0010MJ \u0010N\u001a\u00020/2\u0006\u0010O\u001a\u0002032\u0006\u0010P\u001a\u0002032\u0006\u0010Q\u001a\u000203H\u0016J\u0010\u0010R\u001a\u00020/2\u0006\u0010Q\u001a\u000203H\u0016J\u0012\u0010S\u001a\u00020/2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J \u0010V\u001a\u00020/2\u0006\u0010W\u001a\u00020X2\u0006\u0010Y\u001a\u00020\t2\u0006\u0010Z\u001a\u00020\tH\u0016J\u001a\u0010[\u001a\u00020/2\u0006\u0010Q\u001a\u0002032\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\u0010\u0010\\\u001a\u00020/2\u0006\u0010Q\u001a\u000203H\u0016J\b\u0010]\u001a\u00020/H\u0016J\b\u0010^\u001a\u00020/H\u0016J\b\u0010_\u001a\u00020/H\u0016J \u0010`\u001a\u00020/2\u0006\u0010a\u001a\u00020\u00072\u000e\u0010b\u001a\n\u0018\u00010cj\u0004\u0018\u0001`dH\u0016J,\u0010e\u001a\u00020/2\b\u0010f\u001a\u0004\u0018\u0001032\b\u0010g\u001a\u0004\u0018\u00010=2\u0006\u0010h\u001a\u00020\t2\u0006\u0010i\u001a\u00020\tH\u0016J\u000e\u0010j\u001a\u00020/2\u0006\u0010k\u001a\u00020\u0010J\u0016\u0010l\u001a\u00020/2\f\u0010m\u001a\b\u0012\u0004\u0012\u00020o0nH\u0016J\u0012\u0010p\u001a\u00020/2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\b\u0010q\u001a\u00020/H\u0016J\b\u0010r\u001a\u00020/H\u0016J\u0010\u0010s\u001a\u00020/2\u0006\u0010t\u001a\u00020uH\u0016J\u0010\u0010v\u001a\u00020/2\u0006\u0010t\u001a\u00020uH\u0016J\u0012\u0010w\u001a\u00020/2\b\u0010T\u001a\u0004\u0018\u00010UH\u0016J\u0010\u0010x\u001a\u00020/2\u0006\u0010t\u001a\u00020yH\u0016J\u0018\u0010z\u001a\u00020/2\u0006\u0010{\u001a\u00020|2\u0006\u0010}\u001a\u00020\tH\u0016J\b\u0010~\u001a\u00020/H\u0016J\u000f\u0010\u007f\u001a\u00020/2\u0007\u0010\u0080\u0001\u001a\u000203J\u0012\u0010\u0081\u0001\u001a\u00020/2\u0007\u0010\u0082\u0001\u001a\u00020\u0010H\u0016J!\u0010\u0083\u0001\u001a\u00020/2\u0006\u0010a\u001a\u00020\u00072\u000e\u0010b\u001a\n\u0018\u00010cj\u0004\u0018\u0001`dH\u0016J\t\u0010\u0084\u0001\u001a\u00020/H\u0016J9\u0010\u0085\u0001\u001a\u00020/2\u0010\u0010\u0086\u0001\u001a\u000b\u0012\u0004\u0012\u000203\u0018\u00010\u0087\u00012\n\u0010\u0088\u0001\u001a\u0005\u0018\u00010\u0089\u00012\n\u0010\u008a\u0001\u001a\u0005\u0018\u00010\u008b\u0001H\u0016¢\u0006\u0003\u0010\u008c\u0001J\u0011\u0010\u008d\u0001\u001a\u00020/2\u0006\u0010f\u001a\u000203H\u0016J\u001c\u0010\u008e\u0001\u001a\u00020/2\b\u0010f\u001a\u0004\u0018\u0001032\u0007\u0010\u008f\u0001\u001a\u00020\u0007H\u0016J\u0012\u0010\u0090\u0001\u001a\u00020/2\u0007\u0010\u0091\u0001\u001a\u00020\u0002H\u0016J,\u0010\u0092\u0001\u001a\u00020/2\u0007\u0010\u0093\u0001\u001a\u00020\u00072\u0007\u0010\u0094\u0001\u001a\u0002032\u0007\u0010\u0095\u0001\u001a\u00020\t2\u0006\u00100\u001a\u00020\tH\u0016J\u0012\u0010\u0096\u0001\u001a\u00020/2\u0007\u0010\u0097\u0001\u001a\u00020=H\u0016J\t\u0010\u0098\u0001\u001a\u00020/H\u0016J\t\u0010\u0099\u0001\u001a\u00020/H\u0016J\t\u0010\u009a\u0001\u001a\u00020/H\u0016J9\u0010\u009b\u0001\u001a\u00020/2\u0007\u0010\u009c\u0001\u001a\u00020\u00102\u0007\u0010\u009d\u0001\u001a\u00020\u00102\u0007\u0010\u009e\u0001\u001a\u00020\u00102\u0007\u0010\u009f\u0001\u001a\u00020\u00102\n\u0010 \u0001\u001a\u0005\u0018\u00010¡\u0001H\u0016J\u0015\u0010¢\u0001\u001a\u00020/2\n\u0010£\u0001\u001a\u0005\u0018\u00010¤\u0001H\u0016R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082D¢\u0006\u0002\n\u0000R\u0014\u0010\n\u001a\u00020\tX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u000b\u0010\fR\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0015R\u000e\u0010\u0016\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001a\u001a\u00020\u001bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001e\u001a\u0004\u0018\u00010\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\"\u001a\u0004\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010$\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010%\u001a\u0004\u0018\u00010&X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010(\u001a\u0004\u0018\u00010)X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u0004\u0018\u00010+X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010,\u001a\u00020-X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006¥\u0001"}, d2 = {"Lcom/bytedance/android/live/liveinteract/interact/audience/InteractAudienceGuestWidget;", "Lcom/bytedance/android/live/liveinteract/plantform/widgt/BaseAdminLinkWidget;", "Lcom/bytedance/android/live/liveinteract/plantform/model/LinkPlayerInfo;", "Lcom/bytedance/android/live/liveinteract/plantform/base/IInteractAdminService;", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCamera;", "()V", "DELAY_CLOSE_INTERACT", "", "ONE_DAY", "", "VOLUME_INTERVAL", "getVOLUME_INTERVAL", "()I", "dialogV2", "Lcom/bytedance/android/live/liveinteract/interact/audience/dialog/InteractAudienceGuestAppliedDialogV2;", "isLeaveRoom", "", "logParams", "Lcom/bytedance/android/live/liveinteract/interact/audience/log/AudienceLogParams;", "mCallback", "com/bytedance/android/live/liveinteract/interact/audience/InteractAudienceGuestWidget$mCallback$1", "Lcom/bytedance/android/live/liveinteract/interact/audience/InteractAudienceGuestWidget$mCallback$1;", "mCreateTs", "mCurrentSilenceStatus", "mDelayDisposable", "Lio/reactivex/disposables/Disposable;", "mDisposables", "Lio/reactivex/disposables/CompositeDisposable;", "mInfoCenter", "Lcom/bytedance/android/live/liveinteract/plantform/core/LinkUserInfoCenterV2;", "mInteractRoomCloseRunnable", "Ljava/lang/Runnable;", "mInteractVideoView", "Lcom/bytedance/android/live/broadcast/api/widget/IInteractVideoView;", "mInvitedDialg", "Lcom/bytedance/android/live/liveinteract/interact/audience/dialog/InteractAudienceGuestInviteDialog;", "mIsInBackground", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "mTurnOnTs", "mWindowManager", "Lcom/bytedance/android/live/liveinteract/interact/audience/InteractAudienceVideoWindowManager;", "switchCameraManager", "Lcom/bytedance/android/live/liveinteract/plantform/camera/SwitchCameraManager;", "talkDurationHelper", "Lcom/bytedance/android/live/liveinteract/utils/LinkUserTalkDurationHelper;", "apply", "", "linkType", "applySource", "fromSource", "", "autoApplyByRemind", "cancelApply", "createLiveClient", "Lcom/bytedance/android/livesdk/chatroom/interact/LiveVideoClientFactory;", "liveCoreString", "disconnect", "getAdminLinkManager", "Lcom/bytedance/android/live/liveinteract/plantform/core/AdminLinkManager;", "getAnchorSurfaceView", "Landroid/view/SurfaceView;", "getAudienceOnLineCount", "getCurrentSilenceState", "getGuestLinkManager", "Lcom/bytedance/android/live/liveinteract/plantform/core/GuestLinkManager;", "getLayoutId", "getLinkUserCenter", "Lcom/bytedance/android/live/liveinteract/plantform/base/ILinkUserInfoCenter;", "getReadWaitingListNum", "getSceneLayout", "interceptCloseRoom", "runnable", "skippingToOtherRoom", "isCameraOn", "isEngineOn", "isHostAutoApply", "()Ljava/lang/Integer;", "kickOut", "userId", "secUid", "reqFrom", "leaveChannel", "onApplyFailed", "throwable", "", "onApplySuccess", "applyResult", "Lcom/bytedance/android/livesdk/chatroom/model/ApplyResult;", "applyPosition", "applyType", "onCancelApplyFailed", "onCancelApplySuccess", "onCreate", "onDestroy", "onEndSuccess", "onError", "code", "exception", "Ljava/lang/Exception;", "Lkotlin/Exception;", "onFirstRemoteVideoFrame", "interactId", "surfaceView", "width", "height", "onInteractIconClick", "interceptOBS", "onJoinSuccess", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/livesdk/chatroom/model/JoinChannelResult;", "onLeaveFailed", "onLeaveSuccess", "onPause", "onReceiveInvite", "message", "Lcom/bytedance/android/livesdk/message/model/LinkMicMessage;", "onReceivePermit", "onReplyFailed", "onReplyGuide", "Lcom/bytedance/android/livesdk/message/model/LinkMicGuideMessage;", "onReplySuccess", "result", "Lcom/bytedance/android/livesdk/chatroom/model/interact/AudienceLinkReplyResult;", "replyStatus", "onResume", "onSei", "sei", "onSplitAreaShowChanged", "show", "onStartFailed", "onStartSuccess", "onTalkStateUpdated", "linkIds", "", "talkStates", "", "talkVolumes", "", "([Ljava/lang/String;[Z[I)V", "onUserJoined", "onUserLeaved", "reason", "permit", "linkPlayerInfo", "reply", "roomId", "secToUserId", "replyType", "resetAnchorSurfaceView", "view", "resetReadWaitingList", "resetStateToNormal", "showApplyDialog", "switchCamera", "openCamera", "switchCapture", "skipServer", "skipFrequncy", "callback", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCallback;", "updateConfig", "config", "Lcom/ss/avframework/livestreamv2/core/interact/model/InteractConfig;", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.bytedance.android.live.liveinteract.plantform.model.d> implements com.bytedance.android.live.liveinteract.plantform.a.c, com.bytedance.android.live.liveinteract.plantform.b.b {
 
@@ -109,40 +111,18 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
     public InteractAudienceGuestWidget() {
-        /*
-            r3 = this;
-            com.bytedance.android.live.linkpk.d r0 = com.bytedance.android.live.linkpk.d.h()
-            java.lang.String r1 = "LinkInRoomDataHolder.inst()"
-            kotlin.jvm.internal.l.b(r0, r1)
-            java.lang.Class<com.bytedance.android.live.linkpk.a> r1 = com.bytedance.android.live.linkpk.a.class
-            java.lang.String r2 = "com.byted.broadcast.lite"
-            java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
-            com.bytedance.android.live.linkpk.a r0 = (com.bytedance.android.live.linkpk.a) r0
-            r3.<init>(r0)
-            io.reactivex.disposables.CompositeDisposable r0 = new io.reactivex.disposables.CompositeDisposable
-            r0.<init>()
-            r3.h = r0
-            r0 = 300(0x12c, float:4.2E-43)
-            r3.k = r0
-            r0 = 180000(0x2bf20, double:8.8932E-319)
-            r3.m = r0
-            r0 = 86400000(0x5265c00, float:7.82218E-36)
-            r3.n = r0
-            com.bytedance.android.live.liveinteract.interact.audience.d.a r0 = new com.bytedance.android.live.liveinteract.interact.audience.d.a
-            r0.<init>()
-            r3.u = r0
-            com.bytedance.android.live.liveinteract.c.a r0 = new com.bytedance.android.live.liveinteract.c.a
-            r0.<init>()
-            r3.v = r0
-            com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceGuestWidget$g r0 = new com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceGuestWidget$g
-            r0.<init>()
-            r3.w = r0
-            return
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceGuestWidget.<init>():void");
+        super((com.bytedance.android.live.linkpk.a) ZeusTransformUtils.preCheckCast(r0, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
+        kotlin.jvm.internal.l.b(h2, "LinkInRoomDataHolder.inst()");
+        this.h = new CompositeDisposable();
+        this.k = 300;
+        this.m = 180000L;
+        this.n = 86400000;
+        this.u = new AudienceLogParams();
+        this.v = new LinkUserTalkDurationHelper();
+        this.w = new g();
     }
 
     /* compiled from: InteractAudienceGuestWidget.kt */
@@ -167,17 +147,17 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             Integer num = (Integer) ZeusTransformUtils.preCheckCast(InteractAudienceGuestWidget.this.dataCenter.b("data_link_state", 0), Integer.class, "com.byted.broadcast.lite");
             kotlin.jvm.internal.l.b(num, "linkState");
             if (com.bytedance.android.live.liveinteract.api.l.b(num.intValue(), 2)) {
-                IService a2 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class);
+                IService a2 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class);
                 if (a2 == null) {
                     kotlin.jvm.internal.l.a();
                 }
-                String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
+                String b2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
                 Iterator it = list2.iterator();
                 while (it.hasNext()) {
                     User a3 = ((com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite")).a();
                     kotlin.jvm.internal.l.b(a3, "player.user");
                     if (kotlin.jvm.internal.l.a(a3.getId(), b2)) {
-                        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 1);
+                        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 1);
                         return;
                     }
                 }
@@ -229,21 +209,21 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             AudienceLogParams audienceLogParams2 = this.u;
             Room room3 = this.f;
             audienceLogParams2.a(room3 != null ? room3.getId() : 0L);
-            kotlin.n a2 = com.bytedance.live.datacontext.DataContexts.a((Function0) ZeusTransformUtils.preCheckCast(j.f5368a, Function0.class, "com.byted.broadcast.lite"));
-            com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "interact_guest_service");
+            kotlin.n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(j.f5368a, Function0.class, "com.byted.broadcast.lite"));
+            com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_guest_service");
             ((InteractGuestContext) ZeusTransformUtils.preCheckCast(a2.a(), InteractGuestContext.class, "com.byted.broadcast.lite")).a().b(this);
             this.h.add((Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite"));
-            kotlin.n a3 = com.bytedance.live.datacontext.DataContexts.a((Function0) ZeusTransformUtils.preCheckCast(k.f5369a, Function0.class, "com.byted.broadcast.lite"));
-            com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "interact_admin_service");
+            kotlin.n a3 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(k.f5369a, Function0.class, "com.byted.broadcast.lite"));
+            com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_admin_service");
             ((InteractAdminContext) ZeusTransformUtils.preCheckCast(a3.a(), InteractAdminContext.class, "com.byted.broadcast.lite")).a().b(this);
             this.h.add((Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite"));
             w.d dVar3 = new w.d();
             com.bytedance.ies.sdk.widgets.a aVar2 = this.dataCenter;
             dVar3.a = aVar2 != null ? (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar2.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite") : null;
             if (((com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(dVar3.a, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")) != null) {
-                this.h.add((Disposable) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a((Function0) ZeusTransformUtils.preCheckCast(new h(dVar3), Function0.class, "com.byted.broadcast.lite")).b(), Disposable.class, "com.byted.broadcast.lite"));
+                this.h.add((Disposable) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(new h(dVar3), Function0.class, "com.byted.broadcast.lite")).b(), Disposable.class, "com.byted.broadcast.lite"));
             }
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
+            com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
             com.bytedance.android.livesdk.ao.c cVar = com.bytedance.android.livesdk.ao.b.dE;
             kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.INTERACT_AUDIENCE_TIPS_SHOW");
             if (!((Boolean) ZeusTransformUtils.preCheckCast(cVar.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
@@ -385,13 +365,13 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         if (disposable != null) {
             disposable.dispose();
         }
-        com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager = getRtcManager();
+        com.bytedance.android.live.liveinteract.plantform.d.w rtcManager = getRtcManager();
         if (rtcManager == null || !rtcManager.g()) {
             return;
         }
         getLinkUserCenter().h();
         if (getP() == 3) {
-            com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager2 = getRtcManager();
+            com.bytedance.android.live.liveinteract.plantform.d.w rtcManager2 = getRtcManager();
             if (rtcManager2 != null) {
                 rtcManager2.b();
             }
@@ -409,12 +389,12 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         com.ss.avframework.livestreamv2.c.j d2;
         super.onPause();
         this.f5357c = true;
-        com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager = getRtcManager();
+        com.bytedance.android.live.liveinteract.plantform.d.w rtcManager = getRtcManager();
         if (rtcManager == null || !rtcManager.g()) {
             return;
         }
         if (getP() == 0) {
-            com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager2 = getRtcManager();
+            com.bytedance.android.live.liveinteract.plantform.d.w rtcManager2 = getRtcManager();
             if (rtcManager2 != null) {
                 rtcManager2.c();
             }
@@ -447,7 +427,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     public void onDestroy() {
-        com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager = getRtcManager();
+        com.bytedance.android.live.liveinteract.plantform.d.w rtcManager = getRtcManager();
         if (rtcManager != null && rtcManager.g()) {
             this.u.b(this.v.getF4464b());
             InteractAudienceGuestLog interactAudienceGuestLog = InteractAudienceGuestLog.f5494a;
@@ -473,7 +453,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         if (cVar2 != null) {
             cVar2.f();
         }
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+        com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
         kotlin.jvm.internal.l.b(a2, "LinkPlayerState.inst()");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
         if (num == null || num.intValue() != 0) {
@@ -497,7 +477,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         com.ss.avframework.livestreamv2.c.b.e.a a3;
         com.ss.avframework.livestreamv2.c.b.e.a a4;
         com.ss.avframework.livestreamv2.c.b.e.a a5;
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().f4411a = SystemClock.currentThreadTimeMillis();
+        com.bytedance.android.live.liveinteract.api.a.a.a.a().f4411a = SystemClock.currentThreadTimeMillis();
         int i2 = this.k;
         a.l lVar = new a.l(IBrowserService.DEFAULT_HALF_SCREEN_WIDTH_DP_LANDSCAPE, IBrowserService.DEFAULT_HALF_SCREEN_WIDTH_DP_LANDSCAPE, 15, 360);
         if (bVar == null || (a2 = bVar.a(lVar)) == null || (a3 = a2.a(a.e.b)) == null || (a4 = a3.a(a.d.b)) == null || (a5 = a4.a(i2)) == null) {
@@ -508,9 +488,9 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
     public com.bytedance.android.livesdk.chatroom.g.e createLiveClient(String str) {
         if (this.i == null) {
-            this.u.b(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g);
+            this.u.b(com.bytedance.android.live.liveinteract.api.a.a.a.a().g);
             c.a aVar = new c.a();
-            aVar.a(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g == 1);
+            aVar.a(com.bytedance.android.live.liveinteract.api.a.a.a.a().g == 1);
             this.i = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createLinkVideoView(this.context, aVar, str);
         }
         com.bytedance.android.live.broadcast.api.c.c cVar = this.i;
@@ -524,14 +504,86 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     /* JADX WARN: Removed duplicated region for block: B:46:0x012e  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
     */
     public void onStartSuccess() {
-        /*
-            Method dump skipped, instructions count: 308
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceGuestWidget.onStartSuccess():void");
+        CharSequence charSequence;
+        Boolean bool;
+        a.i i2;
+        com.bytedance.android.live.liveinteract.plantform.d.w rtcManager;
+        super.onStartSuccess();
+        com.bytedance.android.livesdk.ao.c cVar = com.bytedance.android.livesdk.ao.b.ge;
+        kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.INTERACT_FIRST_APPLY");
+        boolean z = true;
+        cVar.setValue(1);
+        if (this.f5357c && (rtcManager = getRtcManager()) != null && rtcManager.g()) {
+            if (getP() == 0) {
+                com.bytedance.android.live.liveinteract.plantform.d.w rtcManager2 = getRtcManager();
+                if (rtcManager2 != null) {
+                    rtcManager2.c();
+                }
+                this.p = 3;
+            }
+        } else {
+            com.bytedance.android.live.liveinteract.plantform.d.w rtcManager3 = getRtcManager();
+            if (rtcManager3 != null) {
+                rtcManager3.b(true);
+            }
+        }
+        this.l = System.currentTimeMillis();
+        InteractAudienceGuestLog.f5494a.a(this.f, this.u);
+        com.bytedance.android.live.liveinteract.interact.audience.d dVar = this.e;
+        if (dVar != null) {
+            dVar.b(false);
+        }
+        com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
+        if (aVar != null) {
+            com.bytedance.android.live.liveinteract.plantform.d.w rtcManager4 = getRtcManager();
+            aVar.a("data_interact_debug_info", new com.bytedance.android.live.liveinteract.api.b.event.b(true, (rtcManager4 == null || (i2 = rtcManager4.i()) == null) ? null : i2.name()));
+        }
+        com.bytedance.ies.sdk.widgets.a aVar2 = this.dataCenter;
+        LinkControlWidget.b("normal", (aVar2 == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(aVar2.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")) == null) ? false : bool.booleanValue());
+        if (com.bytedance.android.live.liveinteract.api.a.a.a.a().g != 2) {
+            SettingKey settingKey = LiveSettingKeys.ENABLE_LINK_BEAUTY;
+            kotlin.jvm.internal.l.b(settingKey, "LiveSettingKeys.ENABLE_LINK_BEAUTY");
+            Object value = settingKey.getValue();
+            kotlin.jvm.internal.l.b(value, "LiveSettingKeys.ENABLE_LINK_BEAUTY.value");
+            if (((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                com.bytedance.android.livesdk.ao.c cVar2 = com.bytedance.android.livesdk.ao.b.gj;
+                kotlin.jvm.internal.l.b(cVar2, "LivePluginProperties.LINK_BEAUTY_TIP");
+                Object value2 = cVar2.getValue();
+                kotlin.jvm.internal.l.b(value2, "LivePluginProperties.LINK_BEAUTY_TIP.value");
+                if (((Boolean) ZeusTransformUtils.preCheckCast(value2, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
+                    com.bytedance.android.livesdk.ao.c cVar3 = com.bytedance.android.livesdk.ao.b.gj;
+                    kotlin.jvm.internal.l.b(cVar3, "LivePluginProperties.LINK_BEAUTY_TIP");
+                    cVar3.setValue(false);
+                    au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_beauty_tip, "string", "ttlive_interact_beauty_tip"));
+                    com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
+                    kotlin.jvm.internal.l.b(h2, "LinkInRoomDataHolder.inst()");
+                    String b2 = h2.b();
+                    charSequence = (CharSequence) ZeusTransformUtils.preCheckCast(b2, CharSequence.class, "com.byted.broadcast.lite");
+                    if (charSequence != null && charSequence.length() != 0) {
+                        z = false;
+                    }
+                    if (z) {
+                        this.v.a(b2);
+                        return;
+                    } else {
+                        this.v.a();
+                        return;
+                    }
+                }
+            }
+        }
+        au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_accepted, "string", "ttlive_interact_audience_accepted"));
+        com.bytedance.android.live.linkpk.d h22 = com.bytedance.android.live.linkpk.d.h();
+        kotlin.jvm.internal.l.b(h22, "LinkInRoomDataHolder.inst()");
+        String b22 = h22.b();
+        charSequence = (CharSequence) ZeusTransformUtils.preCheckCast(b22, CharSequence.class, "com.byted.broadcast.lite");
+        if (charSequence != null) {
+            z = false;
+        }
+        if (z) {
+        }
     }
 
     public void onStartFailed(long code, Exception exception) {
@@ -540,16 +592,16 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     public void onFirstRemoteVideoFrame(String interactId, SurfaceView surfaceView, int width, int height) {
-        com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager;
+        com.bytedance.android.live.liveinteract.plantform.d.w rtcManager;
         com.ss.avframework.livestreamv2.c.j d2;
         com.bytedance.android.live.liveinteract.interact.audience.d dVar;
         super.onFirstRemoteVideoFrame(interactId, surfaceView, width, height);
-        long j2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().f4411a;
+        long j2 = com.bytedance.android.live.liveinteract.api.a.a.a.a().f4411a;
         CharSequence charSequence = (CharSequence) ZeusTransformUtils.preCheckCast(interactId, CharSequence.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
         kotlin.jvm.internal.l.b(h2, "LinkInRoomDataHolder.inst()");
         if (TextUtils.equals(charSequence, (CharSequence) ZeusTransformUtils.preCheckCast(h2.i(), CharSequence.class, "com.byted.broadcast.lite")) && j2 > 0) {
-            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().f4411a = 0L;
+            com.bytedance.android.live.liveinteract.api.a.a.a.a().f4411a = 0L;
         }
         com.bytedance.android.live.liveinteract.interact.audience.d dVar2 = this.e;
         if (dVar2 != null) {
@@ -566,7 +618,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         }
         if (this.f5357c && (rtcManager = getRtcManager()) != null && rtcManager.g()) {
             if (getP() == 0) {
-                com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager2 = getRtcManager();
+                com.bytedance.android.live.liveinteract.plantform.d.w rtcManager2 = getRtcManager();
                 if (rtcManager2 != null) {
                     rtcManager2.c();
                 }
@@ -650,7 +702,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
     public void onCancelApplySuccess(String reqFrom) {
         kotlin.jvm.internal.l.d(reqFrom, "reqFrom");
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
+        com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
         com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
         kotlin.jvm.internal.l.b(h2, "LinkInRoomDataHolder.inst()");
         h2.e("");
@@ -699,7 +751,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
     public void onReplySuccess(com.bytedance.android.livesdk.chatroom.model.interact.a aVar, int i2) {
         kotlin.jvm.internal.l.d(aVar, "result");
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = 2;
+        com.bytedance.android.live.liveinteract.api.a.a.a.a().g = 2;
         super.onReplySuccess(aVar, i2);
         if (i2 == dq.b.ordinal()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_start_link, "string", "ttlive_interact_start_link"));
@@ -715,7 +767,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
     public void onReceivePermit(ca caVar) {
         kotlin.jvm.internal.l.d(caVar, "message");
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = caVar.T;
+        com.bytedance.android.live.liveinteract.api.a.a.a.a().g = caVar.T;
         super.onReceivePermit(caVar);
     }
 
@@ -944,14 +996,14 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     public final boolean a(Runnable runnable, boolean z) {
         Runnable runnable2 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(runnable2, "runnable");
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+        com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
         kotlin.jvm.internal.l.b(a2, "LinkPlayerState.inst()");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
         if (num == null || 2 != num.intValue()) {
             return false;
         }
-        if (g.-CC.s() != null) {
-            com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        if (g.s() != null) {
+            com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
             kotlin.jvm.internal.l.b(s, "ILinkInternalService.getInstance()");
             if (s.p()) {
                 this.q = true;
@@ -970,10 +1022,11 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         return true;
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: InteractAudienceGuestWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "dialog", "Landroid/content/DialogInterface;", "kotlin.jvm.PlatformType", "which", "", "onClick"}, k = 3, mv = {1, 1, 16})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    static final class e implements DialogInterface.OnClickListener {
+    public static final class e implements DialogInterface.OnClickListener {
 
         /* renamed from: a, reason: collision with root package name */
         final /* synthetic */ InteractAudienceGuestWidget f5362a;
@@ -996,10 +1049,11 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         }
     }
 
+    /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: InteractAudienceGuestWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "dialog", "Landroid/content/DialogInterface;", "kotlin.jvm.PlatformType", "which", "", "onClick"}, k = 3, mv = {1, 1, 16})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    static final class f implements DialogInterface.OnClickListener {
+    public static final class f implements DialogInterface.OnClickListener {
 
         /* renamed from: a, reason: collision with root package name */
         public static final f f5364a = new f();
@@ -1014,7 +1068,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     public boolean f() {
-        com.bytedance.android.live.liveinteract.plantform.core.RtcManager rtcManager = getRtcManager();
+        com.bytedance.android.live.liveinteract.plantform.d.w rtcManager = getRtcManager();
         return rtcManager != null && rtcManager.g();
     }
 
@@ -1027,19 +1081,19 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     public final void a(boolean z) {
-        IService a2 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class);
+        IService a2 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class);
         if (a2 == null) {
             kotlin.jvm.internal.l.a();
         }
-        if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().d()) {
-            IService a3 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class);
+        if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().d()) {
+            IService a3 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class);
             if (a3 == null) {
                 kotlin.jvm.internal.l.a();
             }
-            ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(a3, com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a(this.context, LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_login_tip, "string", "ttlive_live_interact_login_tip"))).setSource("interact").setFromType(0).build()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(getAutoUnbindTransformer(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Observer) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.user.g(), Observer.class, "com.byted.broadcast.lite"));
+            ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(a3, com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a(this.context, LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_login_tip, "string", "ttlive_live_interact_login_tip"))).setSource("interact").setFromType(0).build()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(getAutoUnbindTransformer(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Observer) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.user.g(), Observer.class, "com.byted.broadcast.lite"));
             return;
         }
-        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a4 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
+        com.bytedance.android.live.liveinteract.api.a.a.a a4 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
         kotlin.jvm.internal.l.b(a4, "LinkPlayerState.inst()");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(a4.q(), Integer.class, "com.byted.broadcast.lite");
         if (z) {
@@ -1065,7 +1119,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
                 a();
                 return;
             } else {
-                com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+                com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
                 a((s == null || !s.p()) ? 2 : 1, com.bytedance.android.live.liveinteract.plantform.c.a.c, "interact_icon_click");
                 return;
             }
@@ -1152,7 +1206,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             kotlin.jvm.internal.l.b(context, "ResUtil.getContext()");
         }
         com.bytedance.android.live.liveinteract.plantform.f.b.b bVar = new com.bytedance.android.live.liveinteract.plantform.f.b.b(context, 1, com.bytedance.android.live.liveinteract.plantform.f.b.d.a, i2, getRoom(), (String) null, 32, (kotlin.jvm.internal.g) null);
-        String b3 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
+        String b3 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
         kotlin.jvm.internal.l.b(b3, "ServiceManager.getServic…ava).user().currentUserId");
         bVar.a(b3);
         if (z3) {
@@ -1184,7 +1238,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             this.f5376c = z;
         }
 
-        public void onFailure(com.bytedance.android.live.liveinteract.plantform.permission.model.BaseCheckException aVar) {
+        public void onFailure(com.bytedance.android.live.liveinteract.plantform.f.b.a aVar) {
             kotlin.jvm.internal.l.d(aVar, "exception");
             com.bytedance.android.live.liveinteract.plantform.b.a aVar2 = this.f5375b;
             if (aVar2 != null) {
@@ -1219,7 +1273,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     private final Integer h() {
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         boolean p2 = s != null ? s.p() : false;
         HashMap<String, Integer> hashMap = InteractService.micRoomHostStateMap;
         if (hashMap != null && hashMap.containsKey("is_host_auto_apply") && p2) {
@@ -1231,11 +1285,11 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     private final void i() {
-        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a2, t.class) && TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).h(), CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("true", CharSequence.class, "com.byted.broadcast.lite"))) {
             this.u.a(TTCJPayResult.TT_CJ_PAY_H5_TRIGGER_FAILED);
             this.u.a("invite_mutual");
-            com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+            com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
             checkAndApply((s == null || !s.p()) ? 2 : 1, -1, 16, LinkApplyType.NORMAL, "auto_apply_remind");
         }
     }

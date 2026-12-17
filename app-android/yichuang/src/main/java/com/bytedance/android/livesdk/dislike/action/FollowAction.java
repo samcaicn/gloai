@@ -69,7 +69,7 @@ public final class FollowAction extends OptionAction {
         ar arVar = ar.a;
         Room a4 = getB();
         map3.put("live_type", arVar.a(a4 != null ? a4.getStreamType() : null));
-        ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.-CC.a("from_room_id", h.a().a(s.class)));
+        ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.a("from_room_id", h.a().a(s.class)));
         hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(getB()), Map.class, "com.byted.broadcast.lite"));
         h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
     }

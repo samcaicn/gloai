@@ -35,13 +35,6 @@ public class UceDeviceState {
     public @interface DeviceStateType {
     }
 
-    static {
-        DEVICE_STATE_DESCRIPTION.put(0, "DEVICE_STATE_OK");
-        DEVICE_STATE_DESCRIPTION.put(1, "DEVICE_STATE_FORBIDDEN");
-        DEVICE_STATE_DESCRIPTION.put(2, "DEVICE_STATE_PROVISION_ERROR");
-        DEVICE_STATE_DESCRIPTION.put(3, "DEVICE_STATE_BAD_EVENT");
-        DEVICE_STATE_DESCRIPTION.put(4, "DEVICE_STATE_NO_RETRY");
-    }
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_27_039.dex */
     public static class DeviceStateResult {
         final int mDeviceState;

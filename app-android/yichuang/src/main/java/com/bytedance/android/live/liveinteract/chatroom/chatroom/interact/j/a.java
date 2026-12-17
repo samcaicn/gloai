@@ -592,15 +592,15 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         private com.bytedance.ies.sdk.widgets.a i;
 
         public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a aVar) {
-            n.b.-CC.$default$a(this, aVar);
+            n.b.a(aVar);
         }
 
         public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.d dVar) {
-            n.b.-CC.$default$a(this, dVar);
+            n.b.a(dVar);
         }
 
         public /* synthetic */ void b(boolean z) {
-            n.b.-CC.$default$b(this, z);
+            n.b.b(z);
         }
 
         private C0121a() {

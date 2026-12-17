@@ -36,7 +36,7 @@ public final class Sticker {
     public static final int STICKER_FEATURE_FILTER = 1;
     public static final int STICKER_FEATURE_GESTURE = 8;
     public static final int STICKER_FEATURE_MAKEUPS = 2;
-    private boolean default;
+    private boolean _default;
     private Effect effect;
 
     @SerializedName("extra")
@@ -309,7 +309,7 @@ public final class Sticker {
     }
 
     public final void setDefault(boolean z) {
-        this.default = z;
+        this._default = z;
     }
 
     public final boolean getDefault() {

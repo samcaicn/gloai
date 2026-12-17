@@ -601,22 +601,22 @@ public final class RtcManager implements IRtcManager {
                 case DailyRankMessage.TYPE_CUSTOMIZED_HOUR_RANK /* 9 */:
                     IRtcListener iRtcListener10 = RtcManager.this.d;
                     if (iRtcListener10 != null) {
-                        ?? r1 = this.d;
-                        ?? r2 = r1[0];
+                        r1 = this.d;
+                        r2 = r1[0];
                         boolean z = r2 instanceof String[];
                         String[] strArr = r2;
                         if (!z) {
                             strArr = null;
                         }
                         String[] strArr2 = strArr;
-                        ?? r3 = r1[1];
+                        r3 = r1[1];
                         boolean z2 = r3 instanceof boolean[];
                         boolean[] zArr = r3;
                         if (!z2) {
                             zArr = null;
                         }
                         boolean[] zArr2 = zArr;
-                        ?? r12 = r1[2];
+                        r12 = r1[2];
                         iRtcListener10.onTalkStateUpdated(strArr2, zArr2, r12 instanceof int[] ? r12 : null);
                         return;
                     }

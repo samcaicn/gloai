@@ -17,7 +17,7 @@ public interface OemConstant {
     public static final int EF_OPLMNwAcT = 28513;
     public static final int EF_PLMN = 28464;
     public static final int EF_UPLMNwAcT = 28512;
-    public static final boolean EXP_VERSION;
+    public static final boolean EXP_VERSION = "cn".equalsIgnoreCase(SystemProperties.get("ro.vendor.oplus.version", "cn"));
     public static final int IS_NEW_SIM_CARD = 1;
     public static final int IS_OLD_SIM_CARD = 0;
     public static final int MODULE_IMS = 0;
@@ -118,7 +118,7 @@ public interface OemConstant {
     public static final String MT_FAIL_SALEMODE_EXCEPTION = "MT_FAIL_SALEMODE_EXCEPTION";
     public static final String MT_FAIL_VOICE_NOT_CAPABLE = "MT_FAIL_VOICE_NOT_CAPABLE";
     public static final int NW_INFO_TYPE_SEARCH_COUNT = 0;
-    public static final boolean PRINT_TEST;
+    public static final boolean PRINT_TEST = SystemProperties.get("persist.sys.oem_print", "0").equals("1");
     public static final String RESULT_KEY = "result";
     public static final int SAR_RF_STATE_DEFAULT = 0;
     public static final int SAR_RF_STATE_PROXIMITY_ACQUIRED = 1;
@@ -133,19 +133,9 @@ public interface OemConstant {
     public static final int SAR_WIFI_STATE_CELLULAR_WIFI_2p4G = 1;
     public static final int SAR_WIFI_STATE_CELLULAR_WIFI_2p4G_5G = 3;
     public static final int SAR_WIFI_STATE_CELLULAR_WIFI_5G = 2;
-    public static final boolean SDEBUG;
-    public static final boolean SECURE_DBG;
-    public static final boolean SWITCH_LOG;
-    public static final Uri sRawUriStaticFinal;
+    public static final boolean SDEBUG = ("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false"))) && ("true".equalsIgnoreCase(SystemProperties.get("persist.radio.securitylog.debug", "false")));
+    public static final boolean SECURE_DBG = ("true".equalsIgnoreCase(SystemProperties.get("persist.radio.securitylog.debug", "false")));
+    public static final boolean SWITCH_LOG = ("true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false")));
+    public static final Uri sRawUriStaticFinal = Uri.withAppendedPath(Telephony.Sms.CONTENT_URI, "raw");
 
-    static {
-        boolean equalsIgnoreCase = "true".equalsIgnoreCase(SystemProperties.get("persist.sys.assert.panic", "false"));
-        SWITCH_LOG = equalsIgnoreCase;
-        boolean equalsIgnoreCase2 = "true".equalsIgnoreCase(SystemProperties.get("persist.radio.securitylog.debug", "false"));
-        SECURE_DBG = equalsIgnoreCase2;
-        SDEBUG = equalsIgnoreCase && equalsIgnoreCase2;
-        PRINT_TEST = SystemProperties.get("persist.sys.oem_print", "0").equals("1");
-        EXP_VERSION = !SystemProperties.get("ro.vendor.oplus.version", "cn").equalsIgnoreCase("cn");
-        sRawUriStaticFinal = Uri.withAppendedPath(Telephony.Sms.CONTENT_URI, "raw");
-    }
 }

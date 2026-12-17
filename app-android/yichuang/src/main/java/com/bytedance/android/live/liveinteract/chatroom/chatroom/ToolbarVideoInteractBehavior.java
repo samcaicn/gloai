@@ -103,11 +103,11 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
     }
 
     public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.d dVar) {
-        n.b.-CC.$default$a(this, dVar);
+        n.b.a(dVar);
     }
 
     public /* synthetic */ void b(boolean z) {
-        n.b.-CC.$default$b(this, z);
+        n.b.b(z);
     }
 
     /* compiled from: ToolbarVideoInteractBehavior.kt */
@@ -138,7 +138,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
                 ToolbarVideoInteractBehavior.this.g();
                 return;
             }
-            com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+            com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
             if (s != null) {
                 if (s.p()) {
                     ToolbarVideoInteractBehavior.this.a(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_interact_opened, "drawable", "ttlive_ic_interact_opened"), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_interact_opened, "drawable", "ttlive_ic_interact_opened"), 1.0f);
@@ -409,7 +409,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
     public void b(View view, com.bytedance.ies.sdk.widgets.a aVar) {
         l.d(view, "view");
         l.d(aVar, "dataCenter");
-        n.b.-CC.$default$b(this, view, aVar);
+        n.b.b(view, aVar);
         com.bytedance.ies.sdk.widgets.a aVar2 = this.f;
         if (aVar2 != null) {
             aVar2.a((Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));

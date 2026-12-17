@@ -82,9 +82,6 @@ public class a implements e {
         return i;
     }
 
-    static {
-        g.a(false);
-    }
     /* JADX INFO: Access modifiers changed from: private */
     public void d() {
         Set<String> set = this.k;

@@ -46,18 +46,6 @@ public abstract class UceRequestCoordinator {
 
     public abstract void onRequestUpdated(long j, int i);
 
-    static {
-        REQUEST_EVENT_DESC.put(0, "REQUEST_ERROR");
-        REQUEST_EVENT_DESC.put(1, "RETRIEVE_COMMAND_ERROR");
-        REQUEST_EVENT_DESC.put(2, "REQUEST_NETWORK_RESPONSE");
-        REQUEST_EVENT_DESC.put(6, "REQUEST_TERMINATED");
-        REQUEST_EVENT_DESC.put(4, "REQUEST_RESOURCE_TERMINATED");
-        REQUEST_EVENT_DESC.put(3, "REQUEST_CAPABILITY_UPDATE");
-        REQUEST_EVENT_DESC.put(5, "REQUEST_CACHE_CAP_UPDATE");
-        REQUEST_EVENT_DESC.put(7, "NO_NEED_REQUEST");
-        REQUEST_EVENT_DESC.put(8, "REMOTE_REQUEST_DONE");
-        REQUEST_EVENT_DESC.put(9, "REQUEST_TIMEOUT");
-    }
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_27_039.dex */
     public static class RequestResult {

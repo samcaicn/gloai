@@ -57,11 +57,11 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
     private b.a m;
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer

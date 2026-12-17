@@ -66,7 +66,7 @@ public final class AirdropGiftDialogFragment extends LiveDialogFragment implemen
         }
 
         public /* synthetic */ boolean a(int i) {
-            return g.c.-CC.$default$a(this, i);
+            return g.c.a(i);
         }
 
         public final boolean disableDragDown() {

@@ -119,7 +119,7 @@ public class c {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ com.bytedance.android.livesdk.user.b a(String str, Room room, Boolean bool) {
-        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.-CC.n().a(str), b.a.class, "com.byted.broadcast.lite")).c(room.getRequestId()), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e("live_over"), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).a(0L), b.b.class, "com.byted.broadcast.lite")).c();
+        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.n().a(str), b.a.class, "com.byted.broadcast.lite")).c(room.getRequestId()), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e("live_over"), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).a(0L), b.b.class, "com.byted.broadcast.lite")).c();
     }
 
     public void a() {

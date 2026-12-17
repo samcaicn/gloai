@@ -181,7 +181,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
     }
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public void c() {
@@ -195,7 +195,7 @@ public class LinkControlWidget extends BaseLinkControlWidget implements Observer
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer

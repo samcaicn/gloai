@@ -11,7 +11,4 @@ public interface ECConstants {
     public static final BigInteger THREE = BigInteger.valueOf(3);
     public static final BigInteger FOUR = BigInteger.valueOf(4);
 
-    static {
-        BigInteger.valueOf(8L);
-    }
 }

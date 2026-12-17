@@ -275,7 +275,7 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
         TalkRoomLogUtils.b((Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), this.e.fromUserType);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "link_user_popup");
         Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-        String a3 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class));
+        String a3 = l.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class));
         kotlin.jvm.internal.l.b(a3, "Mob.getValue(Mob.KEY.INN…geSourceLog::class.java))");
         map.put("from_room_id", a3);
         com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});

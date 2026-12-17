@@ -36,7 +36,7 @@ public class n {
     }
 
     public static String a(String str) {
-        return l.-CC.a(str, h.a().a(j.class));
+        return l.a(str, h.a().a(j.class));
     }
 
     public static String d() {
@@ -48,7 +48,7 @@ public class n {
     }
 
     public static String b(String str) {
-        return l.-CC.a(str, h.a().a(s.class));
+        return l.a(str, h.a().a(s.class));
     }
 
     public static String f() {

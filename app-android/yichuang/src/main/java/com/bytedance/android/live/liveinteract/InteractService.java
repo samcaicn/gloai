@@ -284,7 +284,7 @@ public class InteractService implements IInteractService {
     /* JADX WARN: Type inference failed for: r7v2, types: [android.content.Context, android.app.Activity, androidx.fragment.app.FragmentActivity] */
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void showPkFeedbackDialog(FragmentActivity fragmentActivity) {
-        ?? r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
+        r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
         if (r7 == 0) {
             return;
         }
@@ -432,7 +432,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public int getPkState() {
-        int k = g.-CC.s() != null ? g.-CC.s().k() : 0;
+        int k = g.s() != null ? g.s().k() : 0;
         if (l.b(k, 4)) {
             return 1;
         }
@@ -498,8 +498,8 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public boolean isMicRoomHost(String str) {
-        if (g.-CC.s() != null) {
-            return g.-CC.s().c(str);
+        if (g.s() != null) {
+            return g.s().c(str);
         }
         return false;
     }
@@ -558,7 +558,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public int getLinkMode() {
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             return s.k();
         }
@@ -631,8 +631,8 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void handleInteractClick() {
-        if (g.-CC.s() != null) {
-            g.-CC.s().o();
+        if (g.s() != null) {
+            g.s().o();
         }
     }
 

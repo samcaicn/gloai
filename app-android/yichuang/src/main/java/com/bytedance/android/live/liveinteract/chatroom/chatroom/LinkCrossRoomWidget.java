@@ -116,7 +116,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
     }
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.BaseLinkWidget
@@ -125,7 +125,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer

@@ -142,7 +142,7 @@ public class a extends LiveDialogFragment {
         }
         setBottomSheetSlideProcessor(new g.c() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.-$$Lambda$a$nOq0O4orWke1B69uICGV0Jh3Rv8
             public /* synthetic */ boolean a(int i) {
-                return g.c.-CC.$default$a(this, i);
+                return g.c.a(i);
             }
 
             public final boolean disableDragDown() {

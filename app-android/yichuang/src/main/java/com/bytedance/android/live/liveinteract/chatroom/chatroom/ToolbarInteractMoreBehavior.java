@@ -16,23 +16,23 @@ public final class ToolbarInteractMoreBehavior implements n.b {
     private final n.b f4773a;
 
     public /* synthetic */ void a(View view, com.bytedance.ies.sdk.widgets.a aVar) {
-        n.b.-CC.$default$a(this, view, aVar);
+        n.b.a(view, aVar);
     }
 
     public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a aVar) {
-        n.b.-CC.$default$a(this, aVar);
+        n.b.a(aVar);
     }
 
     public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.d dVar) {
-        n.b.-CC.$default$a(this, dVar);
+        n.b.a(dVar);
     }
 
     public /* synthetic */ void b(View view, com.bytedance.ies.sdk.widgets.a aVar) {
-        n.b.-CC.$default$b(this, view, aVar);
+        n.b.b(view, aVar);
     }
 
     public /* synthetic */ void b(boolean z) {
-        n.b.-CC.$default$b(this, z);
+        n.b.b(z);
     }
 
     public ToolbarInteractMoreBehavior(n.b bVar) {

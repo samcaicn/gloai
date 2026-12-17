@@ -166,7 +166,7 @@ public class a extends h implements m.b {
         com.bytedance.android.livesdk.ao.b.bp.setValue(getString(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_title_pk, "string", "ttlive_live_interact_title_pk")));
         setBottomSheetSlideProcessor(new g.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.-$$Lambda$a$VallF23frPP10Rwb50CWyagfOd4
             public /* synthetic */ boolean a(int i) {
-                return g.c.-CC.$default$a(this, i);
+                return g.c.a(i);
             }
 
             public final boolean disableDragDown() {
@@ -315,7 +315,7 @@ public class a extends h implements m.b {
         setCancelable(z);
         setBottomSheetSlideProcessor(new g.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.-$$Lambda$a$7BfQX_OLC5YIMN_h6vUxZcpXqrE
             public /* synthetic */ boolean a(int i) {
-                return g.c.-CC.$default$a(this, i);
+                return g.c.a(i);
             }
 
             public final boolean disableDragDown() {

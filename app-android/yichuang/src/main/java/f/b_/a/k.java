@@ -1,0 +1,48 @@
+package f.b.a;
+
+import android.graphics.ColorFilter;
+import android.graphics.PointF;
+
+/* compiled from: LottieProperty.java */
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
+public interface k {
+    public static final Float A = Float.valueOf(13.0f);
+    public static final Float B = Float.valueOf(14.0f);
+    public static final ColorFilter C = new ColorFilter();
+    public static final Integer[] D = new Integer[0];
+    public static final Integer a = 1;
+    public static final Integer b = 2;
+
+    /* renamed from: c, reason: collision with root package name */
+    public static final Integer f654c = 3;
+
+    /* renamed from: d, reason: collision with root package name */
+    public static final Integer f655d = 4;
+
+    /* renamed from: e, reason: collision with root package name */
+    public static final PointF f656e = new PointF();
+
+    /* renamed from: f, reason: collision with root package name */
+    public static final PointF f657f = new PointF();
+    public static final PointF g = new PointF();
+    public static final PointF h = new PointF();
+    public static final Float i = (Float.valueOf(0.0f));
+    public static final PointF j = new PointF();
+    public static final f.b.a.w.d k = new f.b.a.w.d();
+    public static final Float l = Float.valueOf(1.0f);
+    public static final Float m = (Float.valueOf(0.0f));
+    public static final Float n = (Float.valueOf(0.0f));
+    public static final Float o = Float.valueOf(2.0f);
+    public static final Float p = Float.valueOf(3.0f);
+    public static final Float q = Float.valueOf(4.0f);
+    public static final Float r = Float.valueOf(5.0f);
+    public static final Float s = Float.valueOf(6.0f);
+    public static final Float t = Float.valueOf(7.0f);
+    public static final Float u = Float.valueOf(8.0f);
+    public static final Float v = Float.valueOf(9.0f);
+    public static final Float w = Float.valueOf(10.0f);
+    public static final Float x = Float.valueOf(11.0f);
+    public static final Float y = (Float.valueOf(12.0f));
+    public static final Float z = (Float.valueOf(12.0f));
+
+}

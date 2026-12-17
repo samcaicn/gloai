@@ -286,7 +286,7 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "invite_connection_panel");
             }
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-            String a2 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(s.class));
+            String a2 = l.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(s.class));
             kotlin.jvm.internal.l.b(a2, "Mob.getValue(\n          …                        )");
             map.put("from_room_id", a2);
             com.bytedance.android.livesdk.log.h.a().a("livesdk_share", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{j.a()});

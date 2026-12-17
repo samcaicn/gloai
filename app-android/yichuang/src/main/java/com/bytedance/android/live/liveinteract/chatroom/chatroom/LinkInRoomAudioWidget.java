@@ -137,7 +137,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     }
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.BaseLinkWidget
@@ -146,7 +146,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer

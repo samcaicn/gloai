@@ -58,9 +58,6 @@ public class TXLivePusher implements b {
         void onTextureDestoryed();
     }
 
-    static {
-        o.a();
-    }
     public TXLivePusher(Context context) {
         this.mImpl = new TXLivePusherJni(context);
         LiteavLog.i(TAG, "Create instance:" + this.mImpl.toString());

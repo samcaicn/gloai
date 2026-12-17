@@ -89,9 +89,6 @@ public class LynxEnv {
         return "2.4.0-rc.2.5-bugfix";
     }
 
-    static {
-        com.lynx.tasm.behavior.utils.c.a();
-    }
     private LynxEnv() {
     }
 

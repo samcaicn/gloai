@@ -37,11 +37,11 @@ public final class LinkChijiWidget extends InRoomControlWidget.SubWidget impleme
     }
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     public LinkChijiWidget(View view, ViewGroup viewGroup) {

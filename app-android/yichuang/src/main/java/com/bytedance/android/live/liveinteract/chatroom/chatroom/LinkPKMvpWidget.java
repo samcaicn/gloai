@@ -91,11 +91,11 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     private boolean z;
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer
@@ -714,7 +714,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
         hashMap.put("channel_id", String.valueOf(this.f4483a.f4368c));
         hashMap.put("is_anchor", this.f4485c ? "1" : "0");
         hashMap.put("click_user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             String str2 = null;
             if (s.f(64)) {

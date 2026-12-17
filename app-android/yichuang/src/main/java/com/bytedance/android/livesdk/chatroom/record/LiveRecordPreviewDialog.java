@@ -98,7 +98,7 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
         }
 
         public /* synthetic */ boolean a(int i) {
-            return g.c.-CC.$default$a(this, i);
+            return g.c.a(i);
         }
 
         public final boolean disableDragDown() {

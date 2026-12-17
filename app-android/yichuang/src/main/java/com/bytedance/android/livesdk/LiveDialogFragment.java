@@ -46,15 +46,15 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         }
 
         public /* synthetic */ boolean a() {
-            return g.b.-CC.$default$a(this);
+            return g.b.a();
         }
 
         public /* synthetic */ boolean b() {
-            return g.b.-CC.$default$b(this);
+            return g.b.b();
         }
 
         public /* synthetic */ boolean c() {
-            return g.b.-CC.$default$c(this);
+            return g.b.c();
         }
 
         public final boolean enablePullUp() {
@@ -142,7 +142,7 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         }
 
         public /* synthetic */ boolean a(int i) {
-            return g.c.-CC.$default$a(this, i);
+            return g.c.a(i);
         }
 
         public final boolean disableDragDown() {

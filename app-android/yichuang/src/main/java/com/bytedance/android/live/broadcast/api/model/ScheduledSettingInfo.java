@@ -69,7 +69,7 @@ public final /* data */ class ScheduledSettingInfo implements Serializable {
     /* JADX WARN: Type inference failed for: r0v15 */
     public int hashCode() {
         boolean z = this.masterSwitch;
-        ?? r0 = z;
+        r0 = z;
         if (z) {
             r0 = 1;
         }

@@ -4,15 +4,15 @@ import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.linkpk.d;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a;
+import com.bytedance.android.live.liveinteract.api.a.a.a;
 import com.bytedance.android.live.liveinteract.plantform.a.e;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
-import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
-import com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger;
+import com.bytedance.android.live.liveinteract.plantform.g.j;
+import com.bytedance.android.live.liveinteract.voicechat.match.b;
 import com.bytedance.android.live.room.IMicRoomService;
 import com.bytedance.android.livesdk.chatroom.model.c;
-import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.u.h;
 import com.bytedance.android.livesdkapi.depend.model.live.OfficialChannelInfo;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -311,7 +311,7 @@ public final class InteractAudienceGuestLog {
         IMicRoomService iMicRoomService = (IMicRoomService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMicRoomService.class), IMicRoomService.class, "com.byted.broadcast.lite");
         if (iMicRoomService != null) {
             if (iMicRoomService.isMicRoom(room)) {
-                g s = g.-CC.s();
+                g s = g.s();
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_carousel_room_host", s != null && s.p() ? "1" : "0");
                 String str = null;
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("carousel_room_id", String.valueOf((room == null || (officialChannelInfo2 = room.officialChannelInfo) == null) ? null : Long.valueOf(officialChannelInfo2.backupRoomId)));

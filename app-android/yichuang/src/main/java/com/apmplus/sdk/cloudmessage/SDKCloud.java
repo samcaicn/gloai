@@ -33,7 +33,7 @@ public class SDKCloud {
 
     public void fetchCloud() {
         a aVar = this.f896b;
-        aVar.b.execute(new a.3(aVar));
+        aVar.b.execute(null);
     }
 
     public void uploadVlog(long j, long j2) {

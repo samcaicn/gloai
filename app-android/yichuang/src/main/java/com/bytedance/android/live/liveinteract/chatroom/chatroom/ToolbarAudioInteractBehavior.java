@@ -79,11 +79,11 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
     }
 
     public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.d dVar) {
-        n.b.-CC.$default$a(this, dVar);
+        n.b.a(dVar);
     }
 
     public /* synthetic */ void b(boolean z) {
-        n.b.-CC.$default$b(this, z);
+        n.b.b(z);
     }
 
     /* compiled from: ToolbarAudioInteractBehavior.kt */

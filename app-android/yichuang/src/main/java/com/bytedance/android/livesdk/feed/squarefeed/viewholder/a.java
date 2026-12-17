@@ -288,7 +288,7 @@ public class a extends b {
         if (room == null || room.getOwner() == null) {
             return;
         }
-        ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(f.-CC.q().a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(d.a(this.itemView), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")), k.b.class, "com.byted.broadcast.lite")).a((int) room.getOwner().getFollowInfo().getFollowStatus()), k.b.class, "com.byted.broadcast.lite")).a(room.getId()), k.b.class, "com.byted.broadcast.lite")).a(room.getOwnerUserId()), k.b.class, "com.byted.broadcast.lite")).e()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<FollowPair>() { // from class: com.bytedance.android.livesdk.feed.squarefeed.c.a.2
+        ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(f.q().a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(d.a(this.itemView), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")), k.b.class, "com.byted.broadcast.lite")).a((int) room.getOwner().getFollowInfo().getFollowStatus()), k.b.class, "com.byted.broadcast.lite")).a(room.getId()), k.b.class, "com.byted.broadcast.lite")).a(room.getOwnerUserId()), k.b.class, "com.byted.broadcast.lite")).e()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<FollowPair>() { // from class: com.bytedance.android.livesdk.feed.squarefeed.c.a.2
             public void onComplete() {
             }
 
@@ -329,7 +329,7 @@ public class a extends b {
         hashMap.put("request_page", "long_press");
         hashMap.put("to_user_id", m().getOwnerUserId());
         hashMap.put("event_page", "live_cover");
-        hashMap.put("from_room_id", l.-CC.a("from_room_id", a));
+        hashMap.put("from_room_id", l.a("from_room_id", a));
         h.a().a("livesdk_unfollow", hashMap, new Object[]{Room.class, j.a()});
     }
 

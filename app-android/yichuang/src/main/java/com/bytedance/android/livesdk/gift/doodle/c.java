@@ -237,7 +237,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         }
         setBottomSheetSlideProcessor(new g.c() { // from class: com.bytedance.android.livesdk.gift.doodle.-$$Lambda$c$9eVQ6Cg-k1HGwqSvylchn30QxUs
             public /* synthetic */ boolean a(int i) {
-                return g.c.-CC.$default$a(this, i);
+                return g.c.a(i);
             }
 
             public final boolean disableDragDown() {

@@ -203,15 +203,6 @@ public final class VMRuntime {
 
     public native String vmVersion();
 
-    static {
-        ABI_TO_INSTRUCTION_SET_MAP.put("armeabi", "arm");
-        ABI_TO_INSTRUCTION_SET_MAP.put("armeabi-v7a", "arm");
-        ABI_TO_INSTRUCTION_SET_MAP.put("x86", "x86");
-        ABI_TO_INSTRUCTION_SET_MAP.put("x86_64", "x86_64");
-        ABI_TO_INSTRUCTION_SET_MAP.put("arm64-v8a", "arm64");
-        ABI_TO_INSTRUCTION_SET_MAP.put("arm64-v8a-hwasan", "arm64");
-        ABI_TO_INSTRUCTION_SET_MAP.put("riscv64", "riscv64");
-    }
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static void setHiddenApiUsageLogger(HiddenApiUsageLogger hiddenApiUsageLogger2) {
         hiddenApiUsageLogger = hiddenApiUsageLogger2;
