@@ -257,6 +257,20 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                         webView = this
                                         CookieVault.restore(settings.platformCookies(platform.name), platform.loginUrl)
                                         var retryCount = 0
+                                        var retryClicked = false
+                                        // 诊断桥：容器页/顶层页都可用 AndroidDiag.log(...) 把内部状态打到 Logcat
+                                        addJavascriptInterface(object {
+                                            @android.webkit.JavascriptInterface
+                                            fun log(s: String) {
+                                                android.util.Log.d("IframeDiag", s)
+                                            }
+                                        }, "AndroidDiag")
+                                        webChromeClient = object : android.webkit.WebChromeClient() {
+                                            override fun onConsoleMessage(m: android.webkit.ConsoleMessage?): Boolean {
+                                                android.util.Log.d("IframeDiag", "console " + m?.message())
+                                                return true
+                                            }
+                                        }
                                         webViewClient = object : android.webkit.WebViewClient() {
                                             override fun onPageStarted(
                                                 view: WebView?, u: String?,
@@ -269,7 +283,28 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                             override fun shouldOverrideUrlLoading(
                                                 view: WebView?, request: WebResourceRequest?
                                             ): Boolean {
-                                                android.util.Log.d("PanWebViewDiag", "URL跳转 ${request?.url}")
+                                                val u = request?.url?.toString() ?: ""
+                                                android.util.Log.d("PanWebViewDiag", "URL跳转 $u")
+                                                // 视频号：qrconnect 扫码确认后 302 到 oauth-callback.html?code=…，
+                                                // 这里拦下 code（顶层没有宿主页面消费它），改在 channels 同源上下文里换登录态。
+                                                if (platform.interceptOauth && u.contains("oauth-callback.html")) {
+                                                    val code = Regex("[?&]code=([^&]+)").find(u)?.groupValues?.get(1)
+                                                    if (!code.isNullOrBlank()) {
+                                                        android.util.Log.d("IframeDiag", "OAUTH_CODE $code")
+                                                        toast = "已收到授权码，正在换取登录态…"
+                                                        // 先到 channels 同源页（会跳 login.html，但 origin 正确），再同源自调 auth_with_oauth
+                                                        view?.loadUrl(platform.liveUrl)
+                                                        view?.postDelayed({
+                                                            view.evaluateJavascript(
+                                                                "(function(){fetch('/cgi-bin/mmfinderassistant-bin/auth/auth_with_oauth'," +
+                                                                    "{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'}," +
+                                                                    "body:JSON.stringify({oauthCode:'" + code + "'})})" +
+                                                                    ".then(function(r){return r.text()}).then(function(t){AndroidDiag.log('OAUTH '+t.slice(0,400))})" +
+                                                                    ".catch(function(x){AndroidDiag.log('OAUTH_ERR '+x.message)})})()", null)
+                                                        }, 1500L)
+                                                        return true
+                                                    }
+                                                }
                                                 return false
                                             }
 
@@ -282,6 +317,25 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                                 (view as? PanWebView)?.apply {
                                                     dumpScrollMetrics(selected ?: "webview")
                                                     autoFitContent()
+                                                }
+                                                if (platform.autoClickRetry && !retryClicked) {
+                                                    // 只点一次：反复点会让 login.html 不停重载，二维码刚出来就被冲掉
+                                                    retryClicked = true
+                                                    // login.html 探测 PC 微信端口失败会显示「加载失败，点击重试」，
+                                                    // 点它才会切到内嵌 qrconnect 出码；同时挂上 auth_with_oauth 的观测钩子。
+                                                    view?.evaluateJavascript(
+                                                        "(function(){" +
+                                                            "window.addEventListener('message',function(e){var m=e.data||{};" +
+                                                            "if(m.type==='wx-oauth-code')AndroidDiag.log('OAUTH_CODE_MSG '+String(m.code).slice(0,40))},!0);" +
+                                                            "var of=window.fetch;window.fetch=function(){var a=arguments;return of.apply(this,a).then(function(r){" +
+                                                            "try{if((''+a[0]).indexOf('auth_with_oauth')>=0)r.clone().text().then(function(t){AndroidDiag.log('AUTH_RESP '+t.slice(0,300))})}catch(x){}return r})};" +
+                                                            "var os=XMLHttpRequest.prototype.send,oo=XMLHttpRequest.prototype.open;" +
+                                                            "XMLHttpRequest.prototype.open=function(m,u){this.__u=u;return oo.apply(this,arguments)};" +
+                                                            "XMLHttpRequest.prototype.send=function(){var x=this;x.addEventListener('load',function(){" +
+                                                            "try{if((''+x.__u).indexOf('auth_with_oauth')>=0)AndroidDiag.log('AUTH_RESP '+String(x.responseText).slice(0,300))}catch(y){}});return os.apply(this,arguments)};" +
+                                                            "var els=document.querySelectorAll('div,span,button,a');for(var i=0;i<els.length;i++){" +
+                                                            "var t=(els[i].innerText||'').trim();if(t.indexOf('重试')>=0&&t.length<12){try{els[i].click()}catch(e){};break;}}" +
+                                                            "})()", null)
                                                 }
                                                 // 探测登录态并自动保存
                                                 view?.evaluateJavascript(CookieVault.loginProbeJs()) { r ->
@@ -345,11 +399,25 @@ fun LoginSheet(settings: Settings, onClose: () -> Unit) {
                                         if (platform.embedIframe) {
                                             // 同源容器 + iframe 嵌入：让必须在 iframe 环境里才能完成登录的站点（视频号助手）
                                             // 自己跑完「取 token→展示二维码→轮询→换登录态」，全程真实网页，Cookie 落在本域可直接导出。
+                                            val diagJs =
+                                                "function d(s){try{if(window.AndroidDiag)window.AndroidDiag.log(s);else console.log(s)}catch(e){}}" +
+                                                "window.addEventListener('message',function(e){" +
+                                                "var m=e.data||{};d('MSG '+e.origin+' '+JSON.stringify(m).slice(0,200));" +
+                                                "if(m.type==='wx-oauth-code'&&m.code){" +
+                                                "fetch('/cgi-bin/mmfinderassistant-bin/auth/auth_with_oauth',{" +
+                                                "method:'POST',credentials:'include',headers:{'Content-Type':'application/json'}," +
+                                                "body:JSON.stringify({oauthCode:m.code})}).then(function(r){return r.text()}).then(function(t){d('OAUTH '+t.slice(0,300))}).catch(function(x){d('OAUTH_ERR '+x.message)})}}" +
+                                                ",!0);" +
+                                                "setInterval(function(){try{var f=document.querySelector('iframe');if(!f)return;" +
+                                                "var h='';try{h=f.contentWindow.location.href}catch(x){};" +
+                                                "var t='';try{var b=f.contentDocument&&f.contentDocument.body;if(b)t=(b.innerText||'').slice(0,160)}catch(x){};" +
+                                                "d('IFRAME '+h+' | '+t)}catch(e){}},2000);"
                                             val html = ("<!doctype html><html><head>" +
                                                 "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,maximum-scale=1\">" +
-                                                "<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#fff}" +
-                                                "iframe{width:100%;height:100%;border:0;display:block}</style></head>" +
-                                                "<body><iframe src=\"" + platform.loginUrl + "\"></iframe></body></html>")
+                                                "<style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#ffe0e0}" +
+                                                "iframe{width:100%;height:100%;border:0;display:block;background:#e0f0ff}</style></head>" +
+                                                "<body><iframe src=\"" + platform.loginUrl + "\"></iframe>" +
+                                                "<script>" + diagJs + "</script></body></html>")
                                             loadDataWithBaseURL(
                                                 "https://channels.weixin.qq.com/", html,
                                                 "text/html", "utf-8", null
