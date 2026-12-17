@@ -6,7 +6,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.broadcast.api.model.b;
+import com.bytedance.android.live.broadcast.api.model.AnchorVideoResolutionManager;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.m.e;

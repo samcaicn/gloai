@@ -46,7 +46,7 @@ public class b implements b.g {
     public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
         List<com.ss.avframework.livestreamv2.c.b.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         String str = com.bytedance.android.live.linkpk.c.h().o;
-        ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+        ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         boolean z = com.bytedance.android.live.linkpk.c.h().aA;
         String str2 = com.bytedance.android.live.linkpk.c.h().e;
         com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();

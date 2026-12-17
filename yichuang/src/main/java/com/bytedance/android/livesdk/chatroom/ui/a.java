@@ -881,7 +881,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
         if (arguments == null) {
             return;
         }
-        Bundle b2 = com.bytedance.android.livesdk.utils.a.b.b(arguments, "live.intent.extra.ENTER_LIVE_EXTRA");
+        Bundle b2 = com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.b(arguments, "live.intent.extra.ENTER_LIVE_EXTRA");
         if (b2 != null) {
             this.bw = b2.getLong("live.intent.extra.ENTER_LIVE_TIME", 0L);
         }
@@ -4830,7 +4830,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
     }
 
     public void a(com.bytedance.android.livesdk.chatroom.event.an anVar) {
-        if (!this.f || ((com.bytedance.android.live.broadcast.api.game.interactgame.q) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.q.class), com.bytedance.android.live.broadcast.api.game.interactgame.q.class, "com.byted.broadcast.lite")).isPlayingGame(com.bytedance.android.live.broadcast.api.model.j.j)) {
+        if (!this.f || ((com.bytedance.android.live.broadcast.api.game.interactgame.IInteractGameService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.IInteractGameService.class), com.bytedance.android.live.broadcast.api.game.interactgame.IInteractGameService.class, "com.byted.broadcast.lite")).isPlayingGame(com.bytedance.android.live.broadcast.api.model.j.j)) {
             return;
         }
         b(anVar.a, true);

@@ -82,7 +82,7 @@ public class i extends com.bytedance.android.livesdk.common.c {
             r2.j = r6
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.widget.widget.i.<init>(android.content.Context, com.bytedance.android.livesdk.chatroom.i, androidx.lifecycle.LifecycleOwner, boolean, com.bytedance.android.live.liveinteract.api.j):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.widget.widget.i.<init>(android.content.Context, com.bytedance.android.livesdk.chatroom.RoomContext, androidx.lifecycle.LifecycleOwner, boolean, com.bytedance.android.live.liveinteract.api.j):void");
     }
 
     @Override // android.app.Dialog

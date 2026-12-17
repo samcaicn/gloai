@@ -9,5 +9,5 @@ import kotlin.Metadata;
 public interface FeedbackDialogListener {
     void FeedbackDialogListener();
 
-    void FeedbackDialogListener(com.bytedance.android.livesdk.h hVar);
+    void FeedbackDialogListener(com.bytedance.android.livesdk.LiveDialogFragment hVar);
 }

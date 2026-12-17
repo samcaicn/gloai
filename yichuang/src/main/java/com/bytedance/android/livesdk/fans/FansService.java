@@ -12,7 +12,7 @@ import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment;
-import com.bytedance.android.live.browser.webview.b.i;
+import com.bytedance.android.live.browser.webview.fragment.IWebDialogBuilder;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.room.m;

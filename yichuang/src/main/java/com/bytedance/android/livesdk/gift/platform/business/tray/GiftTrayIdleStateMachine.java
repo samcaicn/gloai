@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.gift.platform.business.tray;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.bm;
+import com.bytedance.android.livesdk.utils.StateMachine;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.ab;

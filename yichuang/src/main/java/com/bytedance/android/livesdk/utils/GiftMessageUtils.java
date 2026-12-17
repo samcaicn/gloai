@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.text.Spannable;
 import android.widget.TextView;
-import com.bytedance.android.livesdk.chatroom.l.b;
+import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import com.bytedance.android.livesdkapi.depend.live.MessageSceneType;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.common.utility.UIUtils;
@@ -21,7 +21,7 @@ public final class GiftMessageUtils {
     private GiftMessageUtils() {
     }
 
-    public final void a(com.bytedance.android.livesdk.chatroom.l.b<?> bVar, TextView textView) {
+    public final void a(com.bytedance.android.livesdk.chatroom.textmessage.b<?> bVar, TextView textView) {
         kotlin.jvm.internal.l.d(bVar, "textMessage");
         kotlin.jvm.internal.l.d(textView, "textView");
         Spannable f = bVar.f();
@@ -34,11 +34,11 @@ public final class GiftMessageUtils {
     /* renamed from: com.bytedance.android.livesdk.utils.GiftMessageUtils$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class a implements b.a {
-        final /* synthetic */ com.bytedance.android.livesdk.chatroom.l.b a;
+        final /* synthetic */ com.bytedance.android.livesdk.chatroom.textmessage.b a;
         final /* synthetic */ TextView b;
         final /* synthetic */ Spannable c;
 
-        a(com.bytedance.android.livesdk.chatroom.l.b bVar, TextView textView, Spannable spannable) {
+        a(com.bytedance.android.livesdk.chatroom.textmessage.b bVar, TextView textView, Spannable spannable) {
             Spannable spannable2 = (Spannable) ZeusTransformUtils.wrapperContextForParams(spannable, Spannable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             this.a = bVar;
             this.b = textView;
@@ -50,7 +50,7 @@ public final class GiftMessageUtils {
         }
     }
 
-    public final void a(com.bytedance.android.livesdk.chatroom.l.b<?> bVar, TextView textView, Bitmap bitmap, Spannable spannable) {
+    public final void a(com.bytedance.android.livesdk.chatroom.textmessage.b<?> bVar, TextView textView, Bitmap bitmap, Spannable spannable) {
         float dip2Px;
         String obj;
         Spannable spannable2 = (Spannable) ZeusTransformUtils.wrapperContextForParams(spannable, Spannable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);

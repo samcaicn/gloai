@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.chatroom.viewmodule.hybird;
 
 import android.app.Activity;
 import android.view.View;
-import com.bytedance.android.annie.a.b.b;
+import com.bytedance.android.annie.api.card.IHybridComponent;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.bytedance.android.live.browser.LynxCallback;
 import com.bytedance.android.live.browser.LynxThreadStrategy;

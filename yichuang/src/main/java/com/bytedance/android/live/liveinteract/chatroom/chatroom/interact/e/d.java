@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.plantform.a.m;
 import com.bytedance.android.live.m.e;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.ss.avframework.livestreamv2.c.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -62,7 +62,7 @@ public class d implements b.g {
 
     public String a(int i2, int i3, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+        ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         this.f5030a.clear();
         int i4 = 0;
         double d2 = 0.0d;

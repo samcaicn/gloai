@@ -7,8 +7,8 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contra
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d;
 import com.bytedance.android.live.liveinteract.plantform.a.j;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
-import com.bytedance.android.live.liveinteract.plantform.d.e;
-import com.bytedance.android.live.liveinteract.plantform.d.t;
+import com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener;
+import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
 import com.bytedance.android.live.network.b;
 import com.bytedance.android.livesdk.chatroom.g.a.o;
 import com.bytedance.android.livesdk.chatroom.g.a.u;
@@ -176,7 +176,7 @@ public class i extends h.b {
     public void a(long j, long j2, Room room) {
         String secUid = room.getOwner() != null ? room.getOwner().getSecUid() : null;
         if (TextUtils.isEmpty(secUid)) {
-            secUid = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a(room.getOwnerUserId());
+            secUid = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a(room.getOwnerUserId());
         }
         String str = secUid;
         if (j.e.a() == null || j.e.a().h() == null) {

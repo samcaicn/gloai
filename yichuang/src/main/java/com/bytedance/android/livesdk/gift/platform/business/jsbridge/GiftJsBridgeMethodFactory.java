@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.gift.platform.business.jsbridge;
 
-import com.bytedance.android.live.browser.jsbridge.d;
+import com.bytedance.android.live.browser.jsbridge.IJsBridgeManager;
 import com.bytedance.android.livesdk.gift.platform.business.jsbridge.methods.DismissGiftPanelMethod;
 import com.bytedance.android.livesdk.gift.platform.business.jsbridge.methods.SaveGiftExtraDataToNativeMethod;
 import com.bytedance.android.livesdk.gift.platform.business.jsbridge.methods.SendPropsMethod;

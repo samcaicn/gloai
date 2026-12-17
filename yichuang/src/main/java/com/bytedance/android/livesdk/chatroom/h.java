@@ -15,23 +15,23 @@ import kotlin.jvm.internal.l;
 public final class h {
     public static final Bundle a(Bundle bundle) {
         l.d(bundle, "$this$getEnterLiveExtra");
-        return com.bytedance.android.livesdk.utils.a.b.b(bundle, "live.intent.extra.ENTER_LIVE_EXTRA");
+        return com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.b(bundle, "live.intent.extra.ENTER_LIVE_EXTRA");
     }
 
     public static final void a(Bundle bundle, Bundle bundle2) {
         l.d(bundle, "$this$putEnterLiveExtra");
         l.d(bundle2, "bundle");
-        com.bytedance.android.livesdk.utils.a.b.a(bundle, "live.intent.extra.ENTER_LIVE_EXTRA", bundle2);
+        com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.a(bundle, "live.intent.extra.ENTER_LIVE_EXTRA", bundle2);
     }
 
     public static final String b(Bundle bundle) {
         l.d(bundle, "$this$getPullStreamData");
-        return com.bytedance.android.livesdk.utils.a.b.a(bundle, "live.intent.extra.PULL_STREAM_DATA");
+        return com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.a(bundle, "live.intent.extra.PULL_STREAM_DATA");
     }
 
     public static final StreamUrl c(Bundle bundle) {
         l.d(bundle, "$this$getPullOriginStreamUrl");
-        Serializable c = com.bytedance.android.livesdk.utils.a.b.c(bundle, "live.intent.extra.PULL_ORIGIN_STREAM_URL");
+        Serializable c = com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.c(bundle, "live.intent.extra.PULL_ORIGIN_STREAM_URL");
         if (!ZeusTransformUtils.instanceOf(c, StreamUrl.class)) {
             c = null;
         }
@@ -40,6 +40,6 @@ public final class h {
 
     public static final SparseArray<Bundle> d(Bundle bundle) {
         l.d(bundle, "$this$getMoreBundle");
-        return com.bytedance.android.livesdk.utils.a.b.d(bundle, "live.intent.extra.MORE_BUNDLE");
+        return com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.d(bundle, "live.intent.extra.MORE_BUNDLE");
     }
 }

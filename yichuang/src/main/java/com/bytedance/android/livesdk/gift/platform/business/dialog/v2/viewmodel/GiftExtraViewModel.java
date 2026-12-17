@@ -14,9 +14,9 @@ import com.bytedance.android.livesdk.gift.platform.core.api.GiftRetrofitApi;
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.utils.bg;
-import com.bytedance.android.livesdk.utils.bm;
+import com.bytedance.android.livesdk.utils.StateMachine;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNonNull;
 import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -206,7 +206,7 @@ public final class GiftExtraViewModel extends AbsGiftViewModelNew {
             kotlin.jvm.functions.Function1 r3 = (kotlin.jvm.functions.Function1) r3
             r2.b = r3
             com.bytedance.android.livesdk.gift.platform.business.dialog.v2.a.o r4 = com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig.a
-            com.bytedance.android.livesdk.utils.bm r3 = r4.d(r3)
+            com.bytedance.android.livesdk.utils.StateMachine r3 = r4.d(r3)
             r2.c = r3
             return
         */

@@ -25,7 +25,7 @@ public class JsonWriter implements Closeable, Flushable {
             REPLACEMENT_CHARS[i] = String.format("\\u%04x", Integer.valueOf(i));
         }
         String[] strArr = REPLACEMENT_CHARS;
-        strArr[34] = "\\\"";
+        strArr[34] = "\\"";
         strArr[92] = "\\\\";
         strArr[9] = "\\t";
         strArr[8] = "\\b";

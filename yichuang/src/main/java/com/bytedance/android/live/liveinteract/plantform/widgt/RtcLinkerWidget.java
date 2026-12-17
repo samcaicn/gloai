@@ -11,7 +11,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.live.datacontext.h;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.CompositeDisposable;

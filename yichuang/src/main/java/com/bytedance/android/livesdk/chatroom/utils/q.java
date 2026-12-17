@@ -18,7 +18,7 @@ import com.bytedance.android.livesdk.TTLiveSDKContext;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.pangle.PangleAdLogger;
-import com.bytedance.android.livesdk.preview.d;
+import com.bytedance.android.livesdk.preview.LiveAdHelper;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

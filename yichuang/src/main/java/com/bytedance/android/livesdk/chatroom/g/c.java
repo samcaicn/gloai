@@ -63,7 +63,7 @@ import com.bytedance.android.livesdk.drawsomething.LiveGuessDrawPlayWidget;
 import com.bytedance.android.livesdk.message.model.bj;
 import com.bytedance.android.livesdk.room.placeholder.widget.RightCardPlaceHolder;
 import com.bytedance.android.livesdk.slideuptip.SlideTaskWidget;
-import com.bytedance.android.livesdk.slideuptip.a;
+import com.bytedance.android.livesdk.slideuptip.SlideTaskManager;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.MessageTextUtils;
 import com.bytedance.android.livesdk.widget.MagicGestureActivityAudienceWidget;
@@ -308,7 +308,7 @@ public class c extends a implements e.b {
         }
         this.c = new MagicGestureActivityAudienceWidget();
         this.C.a(this.c);
-        Bundle b = com.bytedance.android.livesdk.utils.a.b.b(arguments, "live.intent.extra.ENTER_LIVE_EXTRA");
+        Bundle b = com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils.b(arguments, "live.intent.extra.ENTER_LIVE_EXTRA");
         String string = b.getString("series_id");
         String string2 = b.getString("city_name");
         this.y.a("series_id", string);
@@ -851,7 +851,7 @@ public class c extends a implements e.b {
         if (this.e.getId() <= 0 || com.bytedance.android.livesdk.provider.a.b.a.a().b()) {
             return false;
         }
-        a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
+        a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
         if (!(f != null && f.a()) && !TextUtils.equals(String.valueOf(this.e.getId()), CrossRoomCountdownProvider.a.b())) {
             return false;
         }

@@ -200,7 +200,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
         this.l = new JSONObject();
         this.i = com.bytedance.android.live.linkpk.c.h();
         this.g = (Room) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_room", (Object) null), Room.class, "com.byted.broadcast.lite");
-        this.f = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+        this.f = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         this.f4514b = (ViewGroup) ZeusTransformUtils.preCheckCast(this.contentView, ViewGroup.class, "com.byted.broadcast.lite");
         this.dataCenter.a("data_pre_show_keyboard", this).a("data_keyboard_status", this);
         if (!this.f4513a) {
@@ -447,7 +447,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
                 Uri parse = Uri.parse("https://webcast.huoshan.com/falcon/webcast_huoshan/page/chiji_pk/banner/index.html");
                 Room room = this.g;
                 if (room != null && room.getOwner() != null && this.g.getOwner().getAvatarThumb() != null && this.g.getOwner().getAvatarThumb().getUrls() != null && this.g.getOwner().getAvatarThumb().getUrls().size() > 0) {
-                    ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a();
+                    ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a();
                     this.i.aw = parse.buildUpon().appendQueryParameter("is_auto_match", String.valueOf(1)).appendQueryParameter("avatar_url", (String) ZeusTransformUtils.preCheckCast(this.g.getOwner().getAvatarThumb().getUrls().get(0), String.class, "com.byted.broadcast.lite")).appendQueryParameter("nickname", this.g.getOwner().getNickName()).toString();
                 }
             } catch (Exception unused) {

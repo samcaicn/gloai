@@ -28,7 +28,7 @@ import com.bytedance.android.live.liveinteract.api.b.b.a.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.widget.TalkRoomFeedbackView;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.rank.model.TalkRoomFeedbackIssues;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.ss.avframework.livestreamv2.c.b.e.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -49,9 +49,9 @@ import org.json.JSONObject;
 
 /* compiled from: TalkRoomFeedbackDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u0000 82\u00020\u0001:\u00018B\u0005¢\u0006\u0002\u0010\u0002J\b\u0010\u0011\u001a\u00020\nH\u0002J\u0010\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\nH\u0002J\b\u0010\u0015\u001a\u00020\nH\u0002J\b\u0010\u0016\u001a\u00020\fH\u0002J\b\u0010\u0017\u001a\u00020\u0004H\u0002J\b\u0010\u0018\u001a\u00020\u0013H\u0002J\b\u0010\u0019\u001a\u00020\u0013H\u0002J\b\u0010\u001a\u001a\u00020\u0013H\u0002J\b\u0010\u001b\u001a\u00020\nH\u0002J\b\u0010\u001c\u001a\u00020\nH\u0002J\u0010\u0010\u001d\u001a\u00020\u00132\u0006\u0010\u001e\u001a\u00020\nH\u0002J\b\u0010\u001f\u001a\u00020\u0013H\u0002J\u001a\u0010 \u001a\u00020\u00132\b\u0010!\u001a\u0004\u0018\u00010\f2\u0006\u0010\"\u001a\u00020\fH\u0002J\u0012\u0010#\u001a\u00020\u00132\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J\u0012\u0010&\u001a\u00020\u00132\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J\u0012\u0010'\u001a\u00020(2\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J&\u0010)\u001a\u0004\u0018\u00010*2\u0006\u0010+\u001a\u00020,2\b\u0010-\u001a\u0004\u0018\u00010.2\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J\b\u0010/\u001a\u00020\u0013H\u0016J\u0012\u00100\u001a\u00020\u00132\b\u00101\u001a\u0004\u0018\u000102H\u0016J\u001a\u00103\u001a\u00020\u00132\u0006\u00104\u001a\u00020*2\b\u0010$\u001a\u0004\u0018\u00010%H\u0016J\b\u00105\u001a\u00020\u0013H\u0002J\b\u00106\u001a\u00020\u0013H\u0002J\b\u00107\u001a\u00020\u0013H\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082D¢\u0006\u0002\n\u0000R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00069"}, d2 = {"Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/dialog/TalkRoomFeedbackDialog;", "Lcom/bytedance/android/livesdk/LiveDialogFragment;", "()V", "FEEDBACK_MAX_SIZE", "", "dialogListener", "Lcom/bytedance/android/live/liveinteract/api/FeedbackDialogListener;", "feedbackIssues", "Lcom/bytedance/android/livesdk/rank/model/TalkRoomFeedbackIssues;", "isAnchor", "", "requestPage", "", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "scene", "thirdPartyScene", "checkSubmitInfo", "finishTalkRoom", "", "containFeedback", "fromScenePanel", "getFunctionType", "getOnlineGuestCount", "hideKeyBoard", "initData", "initView", "isEqualOn", "isShortVideo", "logFinishClick", "hasFeedback", "logShowFeedbackDialog", "logSubmitFeedbackSuccess", "issues", "content", "onActivityCreated", "savedInstanceState", "Landroid/os/Bundle;", "onCreate", "onCreateDialog", "Landroid/app/Dialog;", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "onDestroy", "onDismiss", "dialog", "Landroid/content/DialogInterface;", "onViewCreated", "view", "showNetError", "submitFeedback", "updateTagUI", "Companion", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.c.e, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.TalkRoomFeedbackDialog, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.h {
+public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.LiveDialogFragment {
     private Room d;
     private boolean e;
     private int f;
@@ -395,7 +395,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
                 TalkRoomFeedbackDialog.this.g();
                 FeedbackDialogListener feedbackDialogListener = TalkRoomFeedbackDialog.this.j;
                 if (feedbackDialogListener != null) {
-                    feedbackDialogListener.a((com.bytedance.android.livesdk.h) ZeusTransformUtils.preCheckCast(TalkRoomFeedbackDialog.this, com.bytedance.android.livesdk.h.class, "com.byted.broadcast.lite"));
+                    feedbackDialogListener.a((com.bytedance.android.livesdk.LiveDialogFragment) ZeusTransformUtils.preCheckCast(TalkRoomFeedbackDialog.this, com.bytedance.android.livesdk.LiveDialogFragment.class, "com.byted.broadcast.lite"));
                 }
                 if (z) {
                     TalkRoomFeedbackDialog.this.f();
@@ -546,7 +546,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
         map.put("user_type", this.e ? "anchor" : "guest");
         map.put("function_type", l());
         map.put("has_feedback", z ? "1" : "0");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_chat_feedback_confirm_click", map, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_chat_feedback_confirm_click", map, new Object[]{s.class, Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -572,7 +572,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
             obj = ownerUserId;
         }
         map.put("anchor_id", obj);
-        String b2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+        String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         kotlin.jvm.internal.l.b(b2, "ServiceManager.getServic…ava).user().currentUserId");
         map.put("self_id", b2);
         if (((CharSequence) ZeusTransformUtils.preCheckCast(this.g, CharSequence.class, "com.byted.broadcast.lite")).length() > 0) {
@@ -639,8 +639,8 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
         map.put("user_type", this.e ? "anchor" : "guest");
         IService a2 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…eractService::class.java)");
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()), (Integer) null, 4, (Object) null);
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()), (Integer) null, 4, (Object) null);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map);
         map.put("is_ksong", "0");
         if (this.e) {
             map.put("request_page", m() > 0 ? "end_ahead" : "normal");
@@ -648,7 +648,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
         if (j()) {
             map.put("function_type", "party");
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_chat_feedback_show", map, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_chat_feedback_show", map, new Object[]{s.class, Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -657,8 +657,8 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
         map.put("user_type", this.e ? "anchor" : "guest");
         IService a2 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…eractService::class.java)");
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()), (Integer) null, 4, (Object) null);
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(map);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()), (Integer) null, 4, (Object) null);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(map);
         map.put("is_ksong", "0");
         if (str == null) {
             str = "";
@@ -671,7 +671,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
         if (j()) {
             map.put("function_type", "party");
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_chat_feedback_success", map, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_chat_feedback_success", map, new Object[]{s.class, Room.class});
     }
 
     private final String l() {

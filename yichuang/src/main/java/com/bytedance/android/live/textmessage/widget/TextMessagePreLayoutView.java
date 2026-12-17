@@ -6,7 +6,7 @@ import android.text.Layout;
 import android.util.AttributeSet;
 import android.view.View;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.ss.android.ugc.a.a.c.b;
+import com.ss.android.ugc.live.async_pre_layout_view.widget.PreLayoutView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.jvm.internal.g;

@@ -1,11 +1,11 @@
 package com.bytedance.android.live.liveinteract.plantform.base;
 
 import com.bytedance.android.live.liveinteract.multianchor.MultiAnchorServiceContext;
-import com.bytedance.android.live.liveinteract.multianchor.f.b;
+import com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter;
 import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.live.datacontext.DataContext;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

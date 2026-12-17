@@ -13,9 +13,9 @@ import com.bytedance.android.livehostapi.business.depend.share.IShareCallback;
 import com.bytedance.android.livehostapi.business.depend.share.ShareParams;
 import com.bytedance.android.livehostapi.business.depend.share.ShareScene;
 import com.bytedance.android.livesdk.chatroom.g.a.o;
-import com.bytedance.android.livesdk.u.c.j;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.log.model.j;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.l;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;
@@ -30,7 +30,7 @@ import kotlin.jvm.internal.l;
 
 /* compiled from: BaseTalkInviteListPresenter.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000D\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\b&\u0018\u00002\u00020\u0001B\u0017\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\b\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\b\u0010\f\u001a\u00020\bH\u0016J\b\u0010\r\u001a\u00020\bH\u0016J\u0010\u0010\u000e\u001a\u00020\u000f2\u0006\u0010\u0010\u001a\u00020\u0011H\u0002J\u0018\u0010\u0012\u001a\u00020\b2\u0006\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\u0011H\u0016J\u0010\u0010\u0016\u001a\u00020\b2\u0006\u0010\u0013\u001a\u00020\u0014H\u0016J\u0018\u0010\u0017\u001a\u00020\b2\u0006\u0010\u0018\u001a\u00020\u00112\u0006\u0010\u0019\u001a\u00020\u001aH\u0016R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001b"}, d2 = {"Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/list/BaseTalkInviteListPresenter;", "Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/list/BaseTalkInviteListContract$Presenter;", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "view", "Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/list/BaseTalkInviteListContract$View;", "(Lcom/bytedance/android/livesdkapi/depend/model/live/Room;Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/list/BaseTalkInviteListContract$View;)V", "fetchHotSoonInviteList", "", "fetchInviteList", "isAnchorOrAdmin", "", "fetchList", "fetchOnlineFriends", "getInviteeTypeString", "", "inviteeType", "", "inviteAudience", "userInfo", "Lcom/bytedance/android/live/liveinteract/plantform/model/LinkPlayerInfo;", "layout", "inviteFriend", "showShareDialog", "type", "activity", "Landroid/app/Activity;", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.e.j, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteListPresenter, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListContract.a {
     private final Room room;
@@ -238,7 +238,7 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
         Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
         l.d(activity2, "activity");
         ShareParams.Builder buildUponRoom = ShareParams.buildUponRoom(this.room);
-        com.bytedance.android.live.user.b bVar = (com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.user.IUserService bVar = (com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite");
         if (bVar == null || (user = bVar.user()) == null || (a2 = user.a()) == null) {
             return;
         }
@@ -286,10 +286,10 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "invite_connection_panel");
             }
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-            String a2 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class));
+            String a2 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(s.class));
             kotlin.jvm.internal.l.b(a2, "Mob.getValue(\n          …                        )");
             map.put("from_room_id", a2);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_share", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{j.a()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_share", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{j.a()});
         }
     }
 

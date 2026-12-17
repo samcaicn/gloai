@@ -579,7 +579,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
         com.bytedance.android.live.linkpk.c cVar2 = this.h;
         kotlin.jvm.internal.l.b(cVar2, "mDataHolder");
         this.j = new LinkRtcManager(room2, cVar2, this.dataCenter, true);
-        kotlin.n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(c.a, Function0.class, "com.byted.broadcast.lite"));
+        kotlin.n a2 = com.bytedance.live.datacontext.DataContexts.a((Function0) ZeusTransformUtils.preCheckCast(c.a, Function0.class, "com.byted.broadcast.lite"));
         ((PKServiceContext) ZeusTransformUtils.preCheckCast(a2.a(), PKServiceContext.class, "com.byted.broadcast.lite")).a().b(this);
         com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), "IPKService");
         this.b = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
@@ -685,7 +685,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             com.bytedance.android.live.liveinteract.plantform.a.g r0 = com.bytedance.android.live.liveinteract.plantform.base.g.CC.s()
             java.lang.String r1 = "ILinkInternalService.getInstance()"
             kotlin.jvm.internal.l.b(r0, r1)
-            com.bytedance.android.livesdk.h r0 = r0.n()
+            com.bytedance.android.livesdk.LiveDialogFragment r0 = r0.n()
             if (r0 == 0) goto L22
             boolean r1 = r0.isShowing()
             if (r1 == 0) goto L22

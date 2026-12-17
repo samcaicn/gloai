@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.chatroom.presenter;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.broadcast.api.model.q;
+import com.bytedance.android.live.broadcast.api.model.ScheduledSettingInfo;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomDecoration;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

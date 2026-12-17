@@ -206,7 +206,7 @@ public class p extends n<a> implements g {
                 } else {
                     com.bytedance.android.live.linkpk.d.h().d(caVar.K);
                 }
-                com.bytedance.android.live.liveinteract.plantform.g.g.b(messageId);
+                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b(messageId);
                 u();
                 return;
             }
@@ -214,7 +214,7 @@ public class p extends n<a> implements g {
                 if (getViewInterface() != null && this.j && !this.f5092a) {
                     ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).j();
                 }
-                com.bytedance.android.live.liveinteract.plantform.g.g.c(messageId);
+                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c(messageId);
                 if (this.n) {
                     return;
                 }
@@ -225,13 +225,13 @@ public class p extends n<a> implements g {
             if (type != 15) {
                 switch (type) {
                     case 10:
-                        if (TextUtils.equals(caVar.v, ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b())) {
+                        if (TextUtils.equals(caVar.v, ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b())) {
                             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).b(false);
                             return;
                         }
                         return;
                     case 11:
-                        if (TextUtils.equals(caVar.v, ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b())) {
+                        if (TextUtils.equals(caVar.v, ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b())) {
                             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).b(true);
                             return;
                         }
@@ -245,11 +245,11 @@ public class p extends n<a> implements g {
                         } else {
                             com.bytedance.android.live.linkpk.d.h().a(caVar.K);
                         }
-                        com.bytedance.android.live.liveinteract.plantform.g.g.a(messageId, caVar.d);
+                        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(messageId, caVar.d);
                         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(caVar);
                         return;
                     case 13:
-                        com.bytedance.android.live.liveinteract.plantform.g.g.a(messageId, caVar.n);
+                        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(messageId, caVar.n);
                         if (this.t) {
                             if (caVar.n == 1) {
                                 if (o_()) {
@@ -265,7 +265,7 @@ public class p extends n<a> implements g {
                                 return;
                             }
                         }
-                        if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h() || caVar.n == 1) {
+                        if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h() || caVar.n == 1) {
                             return;
                         }
                         if (!TextUtils.isEmpty(caVar.o)) {
@@ -283,7 +283,7 @@ public class p extends n<a> implements g {
                 if (!o_()) {
                     n();
                 }
-                com.bytedance.android.live.liveinteract.plantform.g.g.a(messageId);
+                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(messageId);
                 return;
             }
             return;
@@ -364,7 +364,7 @@ public class p extends n<a> implements g {
         }
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 2);
         this.m = true;
-        com.bytedance.android.live.liveinteract.plantform.g.g.b();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b();
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).h();
     }
 
@@ -380,7 +380,7 @@ public class p extends n<a> implements g {
         } else {
             com.bytedance.android.live.core.b.a.e("ttlive_link", "join channel failed when turning on engine");
         }
-        com.bytedance.android.live.liveinteract.plantform.g.g.b(th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b(th);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).f(th);
     }
 
@@ -389,7 +389,7 @@ public class p extends n<a> implements g {
     }
 
     public String c() {
-        return ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+        return ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
     }
 
     public a.i d() {
@@ -497,7 +497,7 @@ public class p extends n<a> implements g {
     public /* synthetic */ void e(com.bytedance.android.live.network.response.d dVar) throws Exception {
         this.i = false;
         t();
-        com.bytedance.android.live.liveinteract.plantform.g.g.c();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c();
         if (getViewInterface() != null) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).f();
         }
@@ -507,7 +507,7 @@ public class p extends n<a> implements g {
     public /* synthetic */ void g(Throwable th) throws Exception {
         a(th);
         this.i = false;
-        com.bytedance.android.live.liveinteract.plantform.g.g.c(th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c(th);
         if (this.k) {
             t();
             if (getViewInterface() != null) {
@@ -530,10 +530,10 @@ public class p extends n<a> implements g {
     public void a(int i) {
         this.u = i;
         if (!this.t) {
-            if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().d()) {
-                ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_login_tip, "string", "ttlive_live_interact_login_tip"))).setSource("guest_connection").setFromType(0).build()).subscribe(new com.bytedance.android.livesdk.user.g());
+            if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().d()) {
+                ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_login_tip, "string", "ttlive_live_interact_login_tip"))).setSource("guest_connection").setFromType(0).build()).subscribe(new com.bytedance.android.livesdk.user.g());
                 return;
-            } else if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().a(h.c)) {
+            } else if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().a(h.c)) {
                 return;
             }
         }
@@ -755,7 +755,7 @@ public void onSuccess(String str) {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void d(com.bytedance.android.live.network.response.d dVar) throws Exception {
         this.g = false;
-        com.bytedance.android.live.liveinteract.plantform.g.g.c();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c();
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).g();
     }
@@ -764,7 +764,7 @@ public void onSuccess(String str) {
     public /* synthetic */ void e(Throwable th) throws Exception {
         a(th);
         this.g = false;
-        com.bytedance.android.live.liveinteract.plantform.g.g.c(th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c(th);
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 0);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).e(th);
     }
@@ -802,14 +802,14 @@ public void onSuccess(String str) {
     public /* synthetic */ void c(com.bytedance.android.live.network.response.d dVar) throws Exception {
         this.h = false;
         this.p = true;
-        com.bytedance.android.live.liveinteract.plantform.g.g.b();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b();
         n();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void d(Throwable th) throws Exception {
         a(th);
-        com.bytedance.android.live.liveinteract.plantform.g.g.b(th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b(th);
         this.h = false;
     }
 
@@ -840,14 +840,14 @@ public void onSuccess(String str) {
     public /* synthetic */ void b(com.bytedance.android.live.network.response.d dVar) throws Exception {
         this.i = false;
         this.p = false;
-        com.bytedance.android.live.liveinteract.plantform.g.g.c();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c();
         o();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void c(Throwable th) throws Exception {
         a(th);
-        com.bytedance.android.live.liveinteract.plantform.g.g.c(th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.c(th);
         this.i = false;
     }
 
@@ -890,7 +890,7 @@ public void onSuccess(String str) {
             com.bytedance.android.live.linkpk.d.h().k.put(eVar.h, Long.valueOf(eVar.g));
         }
         this.y.remove(str);
-        com.bytedance.android.live.liveinteract.plantform.g.g.b(str);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b(str);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(str, str2);
     }
 
@@ -898,7 +898,7 @@ public void onSuccess(String str) {
     public /* synthetic */ void a(String str, Throwable th) throws Exception {
         this.y.remove(str);
         a(th);
-        com.bytedance.android.live.liveinteract.plantform.g.g.b(str, th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b(str, th);
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(str, th);
     }
 
@@ -917,7 +917,7 @@ public void onSuccess(String str) {
             return;
         }
         this.q = true;
-        com.bytedance.android.live.liveinteract.plantform.g.j.a(str, this.t ? "anchor" : "administrator", false, (List) null);
+        com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils.a(str, this.t ? "anchor" : "administrator", false, (List) null);
     }
 
     public void p() {
@@ -959,14 +959,14 @@ public void onSuccess(String str) {
         com.bytedance.android.live.linkpk.d.h().h = cVar.c;
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Integer) 1);
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = 1;
-        com.bytedance.android.live.liveinteract.plantform.g.g.a();
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a();
         ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(cVar, this.u);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void b(Throwable th) throws Exception {
         this.f = false;
-        com.bytedance.android.live.liveinteract.plantform.g.g.a(th);
+        com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(th);
         if (getViewInterface() != null && ZeusTransformUtils.instanceOf(th, Exception.class)) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).c(th);
         }
@@ -1006,7 +1006,7 @@ public void onSuccess(String str) {
                     h.o = aVar.d;
                     p.this.u();
                 }
-                com.bytedance.android.live.liveinteract.plantform.g.g.a(str, i);
+                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(str, i);
                 ((a) ZeusTransformUtils.preCheckCast(p.this.getViewInterface(), a.class, "com.byted.broadcast.lite")).a(aVar, i);
             }
         }, new Consumer<Throwable>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.5
@@ -1017,7 +1017,7 @@ public void onSuccess(String str) {
             public void a(Throwable th) throws Exception {
                 p.this.r = false;
                 com.bytedance.android.live.core.b.a.b("ttlive_link", th);
-                com.bytedance.android.live.liveinteract.plantform.g.g.a(str, i, th);
+                com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(str, i, th);
                 if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
                     p.this.a((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite"));
                 } else {

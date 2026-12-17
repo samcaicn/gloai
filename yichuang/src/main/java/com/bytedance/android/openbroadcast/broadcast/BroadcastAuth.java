@@ -72,7 +72,7 @@ public final class BroadcastAuth implements IBroadcastAuthWrapper {
             AccountAuthCallbackWrapper accountAuthCallbackWrapper = this.a;
             if (com.bytedance.android.openbroadcast.broadcast.util.e.a()) {
                 accountAuthCallbackWrapper.onSuccess();
-                com.bytedance.android.dy.saas.auth.Token a2 = com.bytedance.android.dy.saas.auth.b.a.a();
+                com.bytedance.android.dy.saas.auth.Token a2 = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a();
                 if (a2 != null && (b2 = a2.b()) != null) {
                     String str2 = b2.length() > 0 ? b2 : null;
                     if (str2 != null) {
@@ -82,7 +82,7 @@ public final class BroadcastAuth implements IBroadcastAuthWrapper {
             } else {
                 com.bytedance.android.openbroadcast.broadcast.util.e.b(new a(accountAuthCallbackWrapper));
             }
-            com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class).user().j().subscribe(new com.bytedance.android.livesdk.user.g());
+            com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class).user().j().subscribe(new com.bytedance.android.livesdk.user.g());
         }
 
         public void onCancel(String reason) {
@@ -111,7 +111,7 @@ public final class BroadcastAuth implements IBroadcastAuthWrapper {
             public final void run() {
                 String b;
                 this.a.onSuccess();
-                com.bytedance.android.dy.saas.auth.Token a = com.bytedance.android.dy.saas.auth.b.a.a();
+                com.bytedance.android.dy.saas.auth.Token a = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a();
                 if (a == null || (b = a.b()) == null) {
                     return;
                 }
@@ -177,7 +177,7 @@ public final class BroadcastAuth implements IBroadcastAuthWrapper {
             str3 = "user_info,webcast.lightweight.room";
             bundle = null;
         }
-        com.bytedance.android.dy.saas.auth.b.a.a(activity, fVar, str3, str, str2, "com.bytedance.android.openlive.broadcast.stub.activity.DouyinAuthorizeActivityProxy", bundle);
+        com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a(activity, fVar, str3, str, str2, "com.bytedance.android.openlive.broadcast.stub.activity.DouyinAuthorizeActivityProxy", bundle);
     }
 
     /* compiled from: BroadcastAuth.kt */
@@ -439,17 +439,17 @@ public final class BroadcastAuth implements IBroadcastAuthWrapper {
 
     @Override // com.bytedance.android.openbroadcast.wrapper.IBroadcastAuthWrapper
     public void quitLogin() {
-        com.bytedance.android.dy.saas.auth.b.a.a((com.bytedance.android.dy.saas.auth.Token) null);
+        com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a((com.bytedance.android.dy.saas.auth.Token) null);
     }
 
     @Override // com.bytedance.android.openbroadcast.wrapper.IBroadcastAuthWrapper
     public boolean isAuthorized() {
-        return com.bytedance.android.dy.saas.auth.b.a.a() != null;
+        return com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a() != null;
     }
 
     @Override // com.bytedance.android.openbroadcast.wrapper.IBroadcastAuthWrapper
     public TokenWrapper getAccessToken() {
-        com.bytedance.android.dy.saas.auth.Token a2 = com.bytedance.android.dy.saas.auth.b.a.a();
+        com.bytedance.android.dy.saas.auth.Token a2 = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a();
         if (a2 != null) {
             return new TokenWrapper(a2.b(), a2.a(), a2.c(), a2.e(), a2.d());
         }
@@ -457,17 +457,17 @@ public final class BroadcastAuth implements IBroadcastAuthWrapper {
     }
 
     public final void a(TokenWrapper tokenWrapper) {
-        com.bytedance.android.dy.saas.auth.b.a.a(tokenWrapper != null ? new com.bytedance.android.dy.saas.auth.Token(tokenWrapper.getAccessToken(), tokenWrapper.getOpenId(), tokenWrapper.getExpireAt(), tokenWrapper.getRefreshTokenExpireAt(), tokenWrapper.getRefreshToken()) : null);
+        com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a(tokenWrapper != null ? new com.bytedance.android.dy.saas.auth.Token(tokenWrapper.getAccessToken(), tokenWrapper.getOpenId(), tokenWrapper.getExpireAt(), tokenWrapper.getRefreshTokenExpireAt(), tokenWrapper.getRefreshToken()) : null);
     }
 
     @Override // com.bytedance.android.openbroadcast.wrapper.IBroadcastAuthWrapper
     public void refreshToken(AccountAuthCallbackWrapper accountAuthCallback) {
         l.e(accountAuthCallback, "accountAuthCallback");
-        com.bytedance.android.dy.saas.auth.Token a2 = com.bytedance.android.dy.saas.auth.b.a.a();
+        com.bytedance.android.dy.saas.auth.Token a2 = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a();
         String e2 = a2 != null ? a2.e() : null;
         String str = e2;
         if (!(str == null || str.length() == 0)) {
-            com.bytedance.android.dy.saas.auth.b.a.a(e2, new h(accountAuthCallback));
+            com.bytedance.android.dy.saas.auth.DouyinAuthManager.a.a(e2, new h(accountAuthCallback));
         } else if (com.bytedance.android.openbroadcast.broadcast.util.e.a()) {
             accountAuthCallback.onFailed(1, "no refresh token");
         } else {

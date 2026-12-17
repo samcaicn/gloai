@@ -2,10 +2,10 @@ package com.bytedance.android.live.liveinteract.api.c;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.room.m;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.common.utility.Lists;
 import com.ss.avframework.livestreamv2.c.b.e.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

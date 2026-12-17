@@ -16,11 +16,11 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: LiveProfileManageDialog.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class w extends Dialog implements View.OnClickListener, com.bytedance.android.livesdk.admin.e.a, com.bytedance.android.livesdk.h.b {
+public class w extends Dialog implements View.OnClickListener, com.bytedance.android.livesdk.admin.e.a, com.bytedance.android.livesdk.LiveDialogFragment.b {
     private Room a;
     private User b;
     private boolean c;
-    private com.bytedance.android.livesdk.h.a d;
+    private com.bytedance.android.livesdk.LiveDialogFragment.a d;
     private com.bytedance.android.livesdk.admin.c.a e;
     private TextView f;
     private TextView g;
@@ -37,7 +37,7 @@ public class w extends Dialog implements View.OnClickListener, com.bytedance.and
         this.b = user;
         this.h = z;
         this.i = z2;
-        com.bytedance.android.livesdk.h.a aVar = new com.bytedance.android.livesdk.h.a();
+        com.bytedance.android.livesdk.LiveDialogFragment.a aVar = new com.bytedance.android.livesdk.LiveDialogFragment.a();
         this.d = aVar;
         aVar.a(this);
         this.e = new com.bytedance.android.livesdk.admin.c.a(this);
@@ -138,7 +138,7 @@ public class w extends Dialog implements View.OnClickListener, com.bytedance.and
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.b
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.b
     public void a(boolean z) {
         int i;
         String str;
@@ -159,7 +159,7 @@ public class w extends Dialog implements View.OnClickListener, com.bytedance.and
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.b
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.b
     public void b(boolean z, Exception exc) {
         if (this.c) {
             com.bytedance.android.live.core.utils.o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), exc, ZeusTransformUtils.mapRes(R.string.ttlive_live_profile_action_error, "string", "ttlive_live_profile_action_error"));
@@ -203,7 +203,7 @@ public class w extends Dialog implements View.OnClickListener, com.bytedance.and
     @Override // android.app.Dialog, android.view.Window.Callback
     public void onDetachedFromWindow() {
         this.c = false;
-        this.d.a((com.bytedance.android.livesdk.h.b) null);
+        this.d.a((com.bytedance.android.livesdk.LiveDialogFragment.b) null);
         super.onDetachedFromWindow();
     }
 }

@@ -28,14 +28,14 @@ import com.bytedance.android.live.liveinteract.interact.audience.InteractAudienc
 import com.bytedance.android.live.liveinteract.interact.audience.ui.InteractAudienceAlertWindow;
 import com.bytedance.android.live.liveinteract.plantform.a.e;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -283,7 +283,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
 
     public void onWaitingListChanged(List<com.bytedance.android.live.liveinteract.plantform.model.d> list, int i) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        if (this.v || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
+        if (this.v || ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
             if (Lists.isEmpty(list2)) {
                 this.z.a("data_interact_number_dot_show", "");
                 return;

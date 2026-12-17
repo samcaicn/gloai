@@ -28,7 +28,7 @@ import kotlin.random.d;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0007\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u0000 $2\u00020\u0001:\u0001$B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0019\u001a\u00020\u001aH\u0002J\u000e\u0010\u001b\u001a\u00020\u00182\u0006\u0010\u001c\u001a\u00020\u001dJ\u001e\u0010\u001e\u001a\u00020\u00182\f\u0010\u001f\u001a\b\u0012\u0004\u0012\u00020!0 2\u0006\u0010\"\u001a\u00020\u0011H\u0014J\b\u0010#\u001a\u00020\u0018H\u0016R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0002\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\t\u001a\u00020\n8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u000b\u0010\fR\u0014\u0010\r\u001a\b\u0012\u0004\u0012\u00020\u000f0\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0014\u001a\u00020\u00058VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\u0015\u0010\u0016¨\u0006%"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/barrage/controller/DiggController;", "Lcom/ss/ugc/live/barrage/controller/AbsBarrageController;", "barrageView", "Lcom/ss/ugc/live/barrage/view/BarrageLayout;", "duration", "", "(Lcom/ss/ugc/live/barrage/view/BarrageLayout;I)V", "addNextBarrageDisposable", "Lio/reactivex/disposables/Disposable;", "diggAnimOptimization", "", "getDiggAnimOptimization", "()Z", "diggPathControllers", "Ljava/util/ArrayList;", "Lcom/bytedance/android/livesdk/chatroom/barrage/controller/DiggPathController;", "progress", "", "random", "Ljava/util/Random;", "size", "getSize", "()I", "addNextBarrage", "", "delay", "", "addPath", "path", "Landroid/graphics/Path;", "onPlayBarrage", "runningBarrageList", "", "Lcom/ss/ugc/live/barrage/barrage/AbsBarrage;", "deltaTime", "release", "Companion", "livebarrage-api_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.chatroom.barrage.b.a, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class DiggController extends com.ss.ugc.live.barrage.c.a {
+public final class DiggController extends com.ss.ugc.live.barrage.controller.AbsBarrageController {
     public static final a a = new a(null);
     private final ArrayList<DiggPathController> e;
     private final Random f;
@@ -93,7 +93,7 @@ public final class DiggController extends com.ss.ugc.live.barrage.c.a {
         l.d(path, "path");
         DiggPathController diggPathController = new DiggPathController(this.i, path, this.j);
         this.e.add(diggPathController);
-        this.i.a((com.ss.ugc.live.barrage.c.a) ZeusTransformUtils.preCheckCast(diggPathController, com.ss.ugc.live.barrage.c.a.class, "com.byted.broadcast.lite"));
+        this.i.a((com.ss.ugc.live.barrage.controller.AbsBarrageController) ZeusTransformUtils.preCheckCast(diggPathController, com.ss.ugc.live.barrage.controller.AbsBarrageController.class, "com.byted.broadcast.lite"));
     }
 
     public int a() {
@@ -109,7 +109,7 @@ public final class DiggController extends com.ss.ugc.live.barrage.c.a {
         return a2 + ((Number) ZeusTransformUtils.preCheckCast(next, Number.class, "com.byted.broadcast.lite")).intValue();
     }
 
-    public void a(List<com.ss.ugc.live.barrage.a.a> list, float f) {
+    public void a(List<com.ss.ugc.live.barrage.barrage.AbsBarrage> list, float f) {
         l.d((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"), "runningBarrageList");
         this.g += f / this.j;
         if (this.g > (l() ? 0.2f : 0.32f)) {
@@ -135,7 +135,7 @@ public final class DiggController extends com.ss.ugc.live.barrage.c.a {
 
     private final void a(long j) {
         if (j <= 0) {
-            com.ss.ugc.live.barrage.a.a k = k();
+            com.ss.ugc.live.barrage.barrage.AbsBarrage k = k();
             if (k != null) {
                 ((DiggPathController) ZeusTransformUtils.preCheckCast(this.e.get(this.f.nextInt(this.e.size())), DiggPathController.class, "com.byted.broadcast.lite")).a(k, false);
                 return;
@@ -156,7 +156,7 @@ public final class DiggController extends com.ss.ugc.live.barrage.c.a {
 
         @Override // java.lang.Runnable
         public final void run() {
-            com.ss.ugc.live.barrage.a.a k = DiggController.this.k();
+            com.ss.ugc.live.barrage.barrage.AbsBarrage k = DiggController.this.k();
             if (k != null) {
                 ((DiggPathController) ZeusTransformUtils.preCheckCast(DiggController.this.e.get(DiggController.this.f.nextInt(DiggController.this.e.size())), DiggPathController.class, "com.byted.broadcast.lite")).a(k, false);
             }

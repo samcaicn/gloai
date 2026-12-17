@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.core.view.animation.PathInterpolatorCompat;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.ay;
+import com.bytedance.android.livesdk.utils.ManyAnimator;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashSet;
 import kotlin.Metadata;
@@ -92,7 +92,7 @@ public final class DiggTabCountView extends FrameLayout {
                         l.d(aVar, "$receiver");
                         aVar.a(s.a(DiggTabCountView.this.b));
                         aVar.a(150L);
-                        com.bytedance.android.livesdk.utils.a.b(aVar, new float[]{0.4f, 1.5f}, (Function1) null, 2, (Object) null);
+                        com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils(aVar, new float[]{0.4f, 1.5f}, (Function1) null, 2, (Object) null);
                     }
                 }
 
@@ -116,7 +116,7 @@ public final class DiggTabCountView extends FrameLayout {
                         aVar.a(s.a(DiggTabCountView.this.b));
                         aVar.a(200L);
                         aVar.a((TimeInterpolator) ZeusTransformUtils.preCheckCast(PathInterpolatorCompat.create(0.66f, 0.0f, 0.34f, 1.0f), TimeInterpolator.class, "com.byted.broadcast.lite"));
-                        com.bytedance.android.livesdk.utils.a.b(aVar, new float[]{1.5f, 0.8f}, (Function1) null, 2, (Object) null);
+                        com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils(aVar, new float[]{1.5f, 0.8f}, (Function1) null, 2, (Object) null);
                     }
                 }
 

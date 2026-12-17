@@ -55,7 +55,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.linker.CityEffect;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.android.livesdkapi.model.SeiCanvas;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.common.utility.Lists;
 import com.ss.ugc.live.b.a.c.d;
 import com.ss.ugc.live.b.a.c.g;

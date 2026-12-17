@@ -76,7 +76,7 @@ public class a implements b.g {
         Iterator<com.ss.avframework.livestreamv2.c.b.e.c> it;
         List<com.ss.avframework.livestreamv2.c.b.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         String str3 = com.bytedance.android.live.linkpk.d.h().d;
-        String b2 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
+        String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         HashMap hashMap = new HashMap();
         hashMap.put(NotificationCompat.CATEGORY_EVENT, "mixStream");
         hashMap.put("selfInteractId", String.valueOf(str3));

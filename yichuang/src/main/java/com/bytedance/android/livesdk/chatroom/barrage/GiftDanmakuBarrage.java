@@ -2,8 +2,8 @@ package com.bytedance.android.livesdk.chatroom.barrage;
 
 import android.view.View;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.ss.ugc.live.barrage.a.a;
-import com.ss.ugc.live.barrage.a.g;
+import com.ss.ugc.live.barrage.barrage.AbsBarrage;
+import com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage;
 import kotlin.Metadata;
 import kotlin.jvm.internal.l;
 

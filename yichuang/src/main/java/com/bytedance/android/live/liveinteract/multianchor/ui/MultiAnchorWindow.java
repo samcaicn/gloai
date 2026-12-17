@@ -37,7 +37,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.padutils.PadConfigUtils;
 import com.bytedance.android.livesdk.log.model.LiveShareLog;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
@@ -63,8 +63,8 @@ import kotlin.Metadata;
 import kotlin.u;
 
 /* compiled from: MultiAnchorWindow.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000Â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\f\n\u0002\u0010\t\n\u0002\b\u0011\u0018\u0000 \u0089\u00012\u00020\u0001:\u0004\u0089\u0001\u008a\u0001B+\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\nJ\u0010\u0010W\u001a\u00020X2\b\u0010Y\u001a\u0004\u0018\u00010OJ\u0018\u0010Z\u001a\u00020X2\u0006\u0010[\u001a\u00020\\2\u0006\u0010]\u001a\u00020*H\u0002J\b\u0010^\u001a\u0004\u0018\u00010\u0007J\b\u0010_\u001a\u0004\u0018\u00010\u0007J\b\u0010`\u001a\u00020*H\u0002J\b\u0010a\u001a\u00020*H\u0002J\b\u0010b\u001a\u00020XH\u0002J\b\u0010c\u001a\u00020XH\u0014J\u001e\u0010d\u001a\u00020X2\u0006\u0010e\u001a\u00020*2\u0006\u0010f\u001a\u00020>2\u0006\u0010g\u001a\u00020>J<\u0010h\u001a\u00020X2\b\u0010i\u001a\u0004\u0018\u00010\t2\u0006\u0010j\u001a\u00020\u00072\"\u0010k\u001a\u001e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*0lj\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*`mJ\u000e\u0010n\u001a\u00020X2\u0006\u0010o\u001a\u00020>J>\u0010p\u001a\u00020X2\u0006\u0010[\u001a\u00020\\2\b\u0010i\u001a\u0004\u0018\u00010\t2\"\u0010k\u001a\u001e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*0lj\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*`mH\u0002J\u000e\u0010q\u001a\u00020X2\u0006\u0010o\u001a\u00020*J\u0015\u0010r\u001a\u00020X2\b\u0010s\u001a\u0004\u0018\u00010>¢\u0006\u0002\u0010CJ\b\u0010t\u001a\u00020XH\u0002J\u000e\u0010u\u001a\u00020X2\u0006\u0010v\u001a\u00020>J\u0010\u0010w\u001a\u00020X2\u0006\u0010Z\u001a\u00020*H\u0002J\u000e\u0010x\u001a\u00020X2\u0006\u0010y\u001a\u00020zJ\u000e\u0010{\u001a\u00020X2\u0006\u0010|\u001a\u00020*J\u001e\u0010}\u001a\u00020X2\u0006\u0010~\u001a\u00020>2\b\u0010\u007f\u001a\u0004\u0018\u00010>¢\u0006\u0003\u0010\u0080\u0001J\u0019\u0010\u0081\u0001\u001a\u00020X2\u0007\u0010\u0082\u0001\u001a\u00020\u00072\u0007\u0010\u0083\u0001\u001a\u00020>J\u000f\u0010\u0084\u0001\u001a\u00020X2\u0006\u0010v\u001a\u00020>J\u0018\u0010\u0085\u0001\u001a\u00020X2\u0007\u0010\u0086\u0001\u001a\u00020*2\u0006\u0010v\u001a\u00020>J>\u0010\u0087\u0001\u001a\u00020X2\b\u0010i\u001a\u0004\u0018\u00010\t2\u0007\u0010\u0088\u0001\u001a\u00020>2\"\u0010k\u001a\u001e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*0lj\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*`mR\u001c\u0010\u000b\u001a\u0004\u0018\u00010\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\f\u0010\r\"\u0004\b\u000e\u0010\u000fR\u001a\u0010\u0010\u001a\u00020\u0011X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\u00020\u0017X\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\"\u001a\u0004\u0018\u00010#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R\u0010\u0010(\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010)\u001a\u00020*X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b+\u0010,\"\u0004\b-\u0010.R\u000e\u0010/\u001a\u00020*X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u000201X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00102\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00107\u001a\u0004\u0018\u000108X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020<X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020>X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010?\u001a\u0004\u0018\u00010>X\u0086\u000e¢\u0006\u0010\n\u0002\u0010D\u001a\u0004\b@\u0010A\"\u0004\bB\u0010CR\u000e\u0010E\u001a\u00020FX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010G\u001a\u0004\u0018\u00010HX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bI\u0010J\"\u0004\bK\u0010LR\u000e\u0010M\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010N\u001a\u0004\u0018\u00010OX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010Q\u001a\u0004\u0018\u00010RX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bS\u0010T\"\u0004\bU\u0010V¨\u0006\u008b\u0001"}, d2 = {"Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "interactId", "", "linkUserInfo", "Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;", "(Landroid/content/Context;Lcom/bytedance/ies/sdk/widgets/DataCenter;Ljava/lang/String;Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;)V", "anchorLinkUser", "getAnchorLinkUser", "()Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;", "setAnchorLinkUser", "(Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;)V", "compositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "getCompositeDisposable", "()Lio/reactivex/disposables/CompositeDisposable;", "setCompositeDisposable", "(Lio/reactivex/disposables/CompositeDisposable;)V", "listener", "Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;", "getListener", "()Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;", "setListener", "(Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;)V", "mAvatar", "Lcom/bytedance/android/live/core/widget/HSImageView;", "mBackground", "Landroid/view/View;", "mCover", "mDataCenter", "mDisposable", "Lio/reactivex/disposables/Disposable;", "getMDisposable", "()Lio/reactivex/disposables/Disposable;", "setMDisposable", "(Lio/reactivex/disposables/Disposable;)V", "mInteractId", "mIsAnchor", "", "getMIsAnchor", "()Z", "setMIsAnchor", "(Z)V", "mIsMuted", "mIvFollow", "Landroid/widget/ImageView;", "mLastResultLayout", "Lcom/bytedance/android/live/liveinteract/widget/widget/PKLastBattleResultLayout;", "mLayout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "mMute", "mMuteCheckDialog", "Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/PkMuteCheckDialogFragment;", "mNickName", "Landroid/widget/TextView;", "mPauseView", "Lcom/bytedance/android/livesdk/common/AnchorPauseTipsView;", "mPkRole", "", "mPosition", "getMPosition", "()Ljava/lang/Integer;", "setMPosition", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "mScoreView", "Lcom/bytedance/android/live/liveinteract/multianchor/pk/ui/MultiPkScoreView;", "mSeiRegion", "Lcom/bytedance/android/livesdkapi/model/SeiRegion;", "getMSeiRegion", "()Lcom/bytedance/android/livesdkapi/model/SeiRegion;", "setMSeiRegion", "(Lcom/bytedance/android/livesdkapi/model/SeiRegion;)V", "mSpaceMute", "mSurfaceView", "Landroid/view/SurfaceView;", "mViewFollow", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "getRoom", "()Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "setRoom", "(Lcom/bytedance/android/livesdkapi/depend/model/live/Room;)V", "addSurfaceView", "", "surfaceView", "follow", "user", "Lcom/bytedance/android/live/base/model/user/User;", "isAnchor", "getInteractId", "getUid", "isAnchorOrAdmin", "isPadOptimizeV2", "logClick", "onDetachedFromWindow", "onLayoutEvent", "portrait", "index", "windowSize", "queryUserFollowStatus", "info", "userId", "userFollowStatusMap", "Ljava/util/HashMap;", "Lkotlin/collections/HashMap;", "setCoverVisible", "visible", "setFollowStatus", "setLastBattleVisible", "setRole", "pkRole", "showRankPanel", "updateAvatar", "size", "updateFollow", "updateLeftTime", "leftTime", "", "updateMuteStates", "isMute", "updatePkState", "pkState", "pkResult", "(ILjava/lang/Integer;)V", "updateScore", "scoreText", "rank", "updateSize", "updateState", "isForeGround", "updateUserInfo", "anchorSize", "Companion", "MultiAnchorMuteListener", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f, reason: from Kotlin metadata */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000Â\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\\MultiAnchorWindow\n\u0002\u0010\t\n\u0002\b\u0011\u0018\u0000 \u0089\u00012\u00020\u0001:\u0004\u0089\u0001\u008a\u0001B+\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0007\u0012\b\u0010\b\u001a\u0004\u0018\u00010\t¢\u0006\u0002\u0010\nJ\u0010\u0010W\u001a\u00020X2\b\u0010Y\u001a\u0004\u0018\u00010OJ\u0018\u0010Z\u001a\u00020X2\u0006\u0010[\u001a\u00020\\2\u0006\u0010]\u001a\u00020*H\u0002J\b\u0010^\u001a\u0004\u0018\u00010\u0007J\b\u0010_\u001a\u0004\u0018\u00010\u0007J\b\u0010`\u001a\u00020*H\u0002J\b\u0010a\u001a\u00020*H\u0002J\b\u0010b\u001a\u00020XH\u0002J\b\u0010c\u001a\u00020XH\u0014J\u001e\u0010d\u001a\u00020X2\u0006\u0010e\u001a\u00020*2\u0006\u0010f\u001a\u00020>2\u0006\u0010g\u001a\u00020>J<\u0010h\u001a\u00020X2\b\u0010i\u001a\u0004\u0018\u00010\t2\u0006\u0010j\u001a\u00020\u00072\"\u0010k\u001a\u001e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*0lj\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*`mJ\u000e\u0010n\u001a\u00020X2\u0006\u0010o\u001a\u00020>J>\u0010p\u001a\u00020X2\u0006\u0010[\u001a\u00020\\2\b\u0010i\u001a\u0004\u0018\u00010\t2\"\u0010k\u001a\u001e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*0lj\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*`mH\u0002J\u000e\u0010q\u001a\u00020X2\u0006\u0010o\u001a\u00020*J\u0015\u0010r\u001a\u00020X2\b\u0010s\u001a\u0004\u0018\u00010>¢\u0006\u0002\u0010CJ\b\u0010t\u001a\u00020XH\u0002J\u000e\u0010u\u001a\u00020X2\u0006\u0010v\u001a\u00020>J\u0010\u0010w\u001a\u00020X2\u0006\u0010Z\u001a\u00020*H\u0002J\u000e\u0010x\u001a\u00020X2\u0006\u0010y\u001a\u00020zJ\u000e\u0010{\u001a\u00020X2\u0006\u0010|\u001a\u00020*J\u001e\u0010}\u001a\u00020X2\u0006\u0010~\u001a\u00020>2\b\u0010\u007f\u001a\u0004\u0018\u00010>¢\u0006\u0003\u0010\u0080\u0001J\u0019\u0010\u0081\u0001\u001a\u00020X2\u0007\u0010\u0082\u0001\u001a\u00020\u00072\u0007\u0010\u0083\u0001\u001a\u00020>J\u000f\u0010\u0084\u0001\u001a\u00020X2\u0006\u0010v\u001a\u00020>J\u0018\u0010\u0085\u0001\u001a\u00020X2\u0007\u0010\u0086\u0001\u001a\u00020*2\u0006\u0010v\u001a\u00020>J>\u0010\u0087\u0001\u001a\u00020X2\b\u0010i\u001a\u0004\u0018\u00010\t2\u0007\u0010\u0088\u0001\u001a\u00020>2\"\u0010k\u001a\u001e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*0lj\u000e\u0012\u0004\u0012\u00020\u0007\u0012\u0004\u0012\u00020*`mR\u001c\u0010\u000b\u001a\u0004\u0018\u00010\tX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\\MultiAnchorWindow\u0010\r\"\u0004\b\u000e\u0010\u000fR\u001a\u0010\u0010\u001a\u00020\u0011X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u0013\"\u0004\b\u0014\u0010\u0015R\u001a\u0010\u0016\u001a\u00020\u0017X\u0086.¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u001bR\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010 \u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\"\u001a\u0004\u0018\u00010#X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b$\u0010%\"\u0004\b&\u0010'R\u0010\u0010(\u001a\u0004\u0018\u00010\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010)\u001a\u00020*X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b+\u0010,\"\u0004\b-\u0010.R\u000e\u0010/\u001a\u00020*X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u000201X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00102\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00104\u001a\u000205X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00107\u001a\u0004\u0018\u000108X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00109\u001a\u00020:X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010;\u001a\u00020<X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010=\u001a\u00020>X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010?\u001a\u0004\u0018\u00010>X\u0086\u000e¢\u0006\u0010\n\u0002\u0010D\u001a\u0004\b@\u0010A\"\u0004\bB\u0010CR\u000e\u0010E\u001a\u00020FX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010G\u001a\u0004\u0018\u00010HX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bI\u0010J\"\u0004\bK\u0010LR\u000e\u0010M\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010N\u001a\u0004\u0018\u00010OX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010P\u001a\u00020\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010Q\u001a\u0004\u0018\u00010RX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\bS\u0010T\"\u0004\bU\u0010V¨\u0006\u008b\u0001"}, d2 = {"Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow;", "Landroid/widget/FrameLayout;", "context", "Landroid/content/Context;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "interactId", "", "linkUserInfo", "Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;", "(Landroid/content/Context;Lcom/bytedance/ies/sdk/widgets/DataCenter;Ljava/lang/String;Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;)V", "anchorLinkUser", "getAnchorLinkUser", "()Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;", "setAnchorLinkUser", "(Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;)V", "compositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "getCompositeDisposable", "()Lio/reactivex/disposables/CompositeDisposable;", "setCompositeDisposable", "(Lio/reactivex/disposables/CompositeDisposable;)V", "listener", "Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;", "getListener", "()Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;", "setListener", "(Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;)V", "mAvatar", "Lcom/bytedance/android/live/core/widget/HSImageView;", "mBackground", "Landroid/view/View;", "mCover", "mDataCenter", "mDisposable", "Lio/reactivex/disposables/Disposable;", "getMDisposable", "()Lio/reactivex/disposables/Disposable;", "setMDisposable", "(Lio/reactivex/disposables/Disposable;)V", "mInteractId", "mIsAnchor", "", "getMIsAnchor", "()Z", "setMIsAnchor", "(Z)V", "mIsMuted", "mIvFollow", "Landroid/widget/ImageView;", "mLastResultLayout", "Lcom/bytedance/android/live/liveinteract/widget/widget/PKLastBattleResultLayout;", "mLayout", "Landroidx/constraintlayout/widget/ConstraintLayout;", "mMute", "mMuteCheckDialog", "Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/PkMuteCheckDialogFragment;", "mNickName", "Landroid/widget/TextView;", "mPauseView", "Lcom/bytedance/android/livesdk/common/AnchorPauseTipsView;", "mPkRole", "", "mPosition", "getMPosition", "()Ljava/lang/Integer;", "setMPosition", "(Ljava/lang/Integer;)V", "Ljava/lang/Integer;", "mScoreView", "Lcom/bytedance/android/live/liveinteract/multianchor/pk/ui/MultiPkScoreView;", "mSeiRegion", "Lcom/bytedance/android/livesdkapi/model/SeiRegion;", "getMSeiRegion", "()Lcom/bytedance/android/livesdkapi/model/SeiRegion;", "setMSeiRegion", "(Lcom/bytedance/android/livesdkapi/model/SeiRegion;)V", "mSpaceMute", "mSurfaceView", "Landroid/view/SurfaceView;", "mViewFollow", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "getRoom", "()Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "setRoom", "(Lcom/bytedance/android/livesdkapi/depend/model/live/Room;)V", "addSurfaceView", "", "surfaceView", "follow", "user", "Lcom/bytedance/android/live/base/model/user/User;", "isAnchor", "getInteractId", "getUid", "isAnchorOrAdmin", "isPadOptimizeV2", "logClick", "onDetachedFromWindow", "onLayoutEvent", "portrait", "index", "windowSize", "queryUserFollowStatus", "info", "userId", "userFollowStatusMap", "Ljava/util/HashMap;", "Lkotlin/collections/HashMap;", "setCoverVisible", "visible", "setFollowStatus", "setLastBattleVisible", "setRole", "pkRole", "showRankPanel", "updateAvatar", "size", "updateFollow", "updateLeftTime", "leftTime", "", "updateMuteStates", "isMute", "updatePkState", "pkState", "pkResult", "(ILjava/lang/Integer;)V", "updateScore", "scoreText", "rank", "updateSize", "updateState", "isForeGround", "updateUserInfo", "anchorSize", "Companion", "MultiAnchorMuteListener", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
+/* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class MultiAnchorWindow extends FrameLayout {
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.d A;
@@ -73,7 +73,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     private SurfaceView c;
     private com.bytedance.android.live.liveinteract.multianchor.g.e d;
     private String e;
-    private Disposable f;
+    private Disposable MultiAnchorWindow;
     private CompositeDisposable g;
     private boolean h;
     private TextView i;
@@ -100,7 +100,7 @@ public final class MultiAnchorWindow extends FrameLayout {
 
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\"\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u00072\b\u0010\b\u001a\u0004\u0018\u00010\u0005H&¨\u0006\t"}, d2 = {"Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$MultiAnchorMuteListener;", "", "onMuteStateChanged", "", "interactId", "", "isMute", "", "toUserId", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$b */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public interface b {
         void a(String str, boolean z, String str2);
@@ -122,7 +122,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "followPair", "Lcom/bytedance/android/livesdkapi/depend/model/follow/FollowPair;", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$c */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class c<T> implements Consumer<FollowPair> {
         public static final c a = new c();
@@ -141,7 +141,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$d */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class d<T> implements Consumer<Throwable> {
         d() {
@@ -168,7 +168,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u00012\u0016\u0010\u0002\u001a\u0012\u0012\u0006\u0012\u0004\u0018\u00010\u0001\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "Lcom/bytedance/android/live/base/model/user/User;", "response", "Lcom/bytedance/android/live/network/response/BaseResponse;", "Lcom/bytedance/android/live/base/model/user/User$UserExtra;", "apply"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$e */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class e<T, R> implements Function<T, R> {
         public static final e a = new e();
@@ -189,13 +189,13 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "iUser", "Lcom/bytedance/android/live/base/model/user/User;", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$f */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$MultiAnchorWindow */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class f<T> implements Consumer<User> {
+    public static final class MultiAnchorWindow<T> implements Consumer<User> {
         final /* synthetic */ com.bytedance.android.live.liveinteract.multianchor.g.e b;
         final /* synthetic */ HashMap c;
 
-        f(com.bytedance.android.live.liveinteract.multianchor.g.e eVar, HashMap hashMap) {
+        MultiAnchorWindow(com.bytedance.android.live.liveinteract.multianchor.g.e eVar, HashMap hashMap) {
             this.b = eVar;
             this.c = hashMap;
         }
@@ -215,7 +215,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$g */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class g<T> implements Consumer<Throwable> {
         public static final g a = new g();
@@ -234,7 +234,7 @@ public final class MultiAnchorWindow extends FrameLayout {
 
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$h */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class h<T> implements Consumer<Long> {
         h() {
@@ -254,7 +254,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "followPair", "Lcom/bytedance/android/livesdkapi/depend/model/follow/FollowPair;", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$k */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$k */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class k<T> implements Consumer<FollowPair> {
         final /* synthetic */ HashMap b;
@@ -282,7 +282,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$l */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$l */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class l<T> implements Consumer<Throwable> {
         public static final l a = new l();
@@ -310,11 +310,11 @@ public final class MultiAnchorWindow extends FrameLayout {
 
     /* renamed from: getMDisposable, reason: from getter */
     public final Disposable getF() {
-        return this.f;
+        return this.MultiAnchorWindow;
     }
 
     public final void setMDisposable(Disposable disposable) {
-        this.f = (Disposable) ZeusTransformUtils.wrapperContextForParams(disposable, Disposable.class, "com.byted.broadcast.lite");
+        this.MultiAnchorWindow = (Disposable) ZeusTransformUtils.wrapperContextForParams(disposable, Disposable.class, "com.byted.broadcast.lite");
     }
 
     /* renamed from: getCompositeDisposable, reason: from getter */
@@ -379,7 +379,7 @@ public final class MultiAnchorWindow extends FrameLayout {
 
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0006"}, d2 = {"Lcom/bytedance/android/live/liveinteract/multianchor/ui/MultiAnchorWindow$Companion;", "", "()V", "MUTE_DRAWABLE", "", "NO_MUTE_DRAWABLE", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$a */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {
@@ -463,7 +463,7 @@ public final class MultiAnchorWindow extends FrameLayout {
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("pk_id", String.valueOf(com.bytedance.android.live.linkpk.c.h().d));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_anchor", this.h ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().toString());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_gift_list_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{this.x, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_gift_list_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{this.x, s.class});
     }
 
     private final boolean e() {
@@ -619,7 +619,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     public final void a(com.bytedance.android.live.liveinteract.multianchor.g.e eVar, String str, HashMap<String, Boolean> hashMap) {
         kotlin.jvm.internal.l.d(str, "userId");
         kotlin.jvm.internal.l.d(hashMap, "userFollowStatusMap");
-        ((ac) ZeusTransformUtils.preCheckCast(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b(str).map((Function) ZeusTransformUtils.preCheckCast(e.a, Function.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((SingleConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new f(eVar, hashMap), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite"));
+        ((ac) ZeusTransformUtils.preCheckCast(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b(str).map((Function) ZeusTransformUtils.preCheckCast(e.a, Function.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((SingleConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new MultiAnchorWindow(eVar, hashMap), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public final void a(boolean z) {
@@ -662,7 +662,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$i */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$i */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class i implements View.OnClickListener {
         final /* synthetic */ User b;
@@ -681,7 +681,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: MultiAnchorWindow.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.f$j */
+    /* renamed from: com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow$j */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class j implements View.OnClickListener {
         final /* synthetic */ User b;
@@ -724,13 +724,13 @@ public final class MultiAnchorWindow extends FrameLayout {
         String linkAnchorCount = ((IInteractService) ZeusTransformUtils.preCheckCast(a3, IInteractService.class, "com.byted.broadcast.lite")).getLinkAnchorCount();
         kotlin.jvm.internal.l.b(linkAnchorCount, "ServiceManager.getServic…ass.java).linkAnchorCount");
         map2.put("anchor_cnt", linkAnchorCount);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class, p.class, com.bytedance.android.livesdk.u.c.u.class, com.bytedance.android.livesdk.u.c.j.a(), com.bytedance.android.livesdk.u.c.m.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class, p.class, com.bytedance.android.livesdk.log.model.u.class, com.bytedance.android.livesdk.log.model.j.a(), com.bytedance.android.livesdk.u.c.m.class});
         HashMap hashMap2 = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("follow_anchor_id", user.getId().toString());
         ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("follow_identity", z ? "anchor" : "audience");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("pk_time", String.valueOf(com.bytedance.android.live.linkpk.c.h().j));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("pk_id", String.valueOf(com.bytedance.android.live.linkpk.c.h().d));
-        com.bytedance.android.livesdk.u.h a4 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a4 = com.bytedance.android.livesdk.log.h.a();
         Map map3 = (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.linkpk.c h2 = com.bytedance.android.live.linkpk.c.h();
         kotlin.jvm.internal.l.b(h2, "LinkCrossRoomDataHolder.inst()");
@@ -856,15 +856,15 @@ public final class MultiAnchorWindow extends FrameLayout {
 
     public final void setCoverVisible(int visible) {
         if (visible == 0) {
-            if (this.f == null) {
+            if (this.MultiAnchorWindow == null) {
                 this.m.setVisibility(visible);
-                this.f = Observable.timer(5L, TimeUnit.SECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new h(), Consumer.class, "com.byted.broadcast.lite"));
+                this.MultiAnchorWindow = Observable.timer(5L, TimeUnit.SECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new h(), Consumer.class, "com.byted.broadcast.lite"));
                 return;
             }
             return;
         }
         this.m.setVisibility(visible);
-        Disposable disposable = this.f;
+        Disposable disposable = this.MultiAnchorWindow;
         if (disposable != null) {
             disposable.dispose();
         }
@@ -873,7 +873,7 @@ public final class MultiAnchorWindow extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        Disposable disposable = this.f;
+        Disposable disposable = this.MultiAnchorWindow;
         if (disposable != null && !disposable.isDisposed()) {
             disposable.dispose();
         }
@@ -895,10 +895,10 @@ public final class MultiAnchorWindow extends FrameLayout {
     }
 
     public final void a(boolean z, int i2, int i3) {
-        f();
+        MultiAnchorWindow();
     }
 
-    private final boolean f() {
+    private final boolean MultiAnchorWindow() {
         return PadConfigUtils.b() && !this.h;
     }
 

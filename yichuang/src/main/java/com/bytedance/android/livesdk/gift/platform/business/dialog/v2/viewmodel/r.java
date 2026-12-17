@@ -37,7 +37,7 @@ import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.g;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.SwitchScreenAndOpenRechargeEvent;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;

@@ -6,7 +6,7 @@ import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.VideoTalkAnchorContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.live.datacontext.DataContext;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.ss.avframework.livestreamv2.c.b.e.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

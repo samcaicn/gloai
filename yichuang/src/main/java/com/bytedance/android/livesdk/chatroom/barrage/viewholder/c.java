@@ -32,7 +32,7 @@ import com.bytedance.android.livesdk.message.model.eg;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.livesdkapi.depend.model.TextImageModel;
-import com.ss.ugc.live.barrage.a.g;
+import com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;

@@ -28,8 +28,8 @@ import com.bytedance.android.livesdk.message.model.eg;
 import com.bytedance.android.livesdk.message.model.s;
 import com.bytedance.android.livesdk.setting.AdminDanmakuSettingConfig;
 import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
-import com.ss.ugc.live.barrage.a.a;
-import com.ss.ugc.live.barrage.c.d;
+import com.ss.ugc.live.barrage.barrage.AbsBarrage;
+import com.ss.ugc.live.barrage.controller.ScrollBarrageController;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Collection;
@@ -82,7 +82,7 @@ public final class LandscapeBarrageFactory {
         }
     }
 
-    public final com.ss.ugc.live.barrage.a.g a(GiftDanmakuEvent giftDanmakuEvent, Context context, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
+    public final com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage a(GiftDanmakuEvent giftDanmakuEvent, Context context, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         l.d(giftDanmakuEvent, "event");
         l.d(context2, "context");
@@ -91,11 +91,11 @@ public final class LandscapeBarrageFactory {
         l.b(inflate, "LayoutInflater.from(cont…ull\n                    )");
         GiftDanmakuViewHolder a2 = new GiftDanmakuViewHolder(inflate, a()).a(giftDanmakuEvent, aVar);
         GiftDanmakuBarrage giftDanmakuBarrage = new GiftDanmakuBarrage(a2.getJ(), a2.getK());
-        GiftDanmakuViewHolder.a(a2, giftDanmakuEvent, (com.ss.ugc.live.barrage.a.g) ZeusTransformUtils.preCheckCast(giftDanmakuBarrage, com.ss.ugc.live.barrage.a.g.class, "com.byted.broadcast.lite"), null, 4, null);
-        return (com.ss.ugc.live.barrage.a.g) ZeusTransformUtils.preCheckCast(giftDanmakuBarrage, com.ss.ugc.live.barrage.a.g.class, "com.byted.broadcast.lite");
+        GiftDanmakuViewHolder.a(a2, giftDanmakuEvent, (com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage) ZeusTransformUtils.preCheckCast(giftDanmakuBarrage, com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage.class, "com.byted.broadcast.lite"), null, 4, null);
+        return (com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage) ZeusTransformUtils.preCheckCast(giftDanmakuBarrage, com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage.class, "com.byted.broadcast.lite");
     }
 
-    public final com.ss.ugc.live.barrage.a.a a(s sVar, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
+    public final com.ss.ugc.live.barrage.barrage.AbsBarrage a(s sVar, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
         l.d(sVar, "message");
         l.d(aVar, "danmakuSettingConfig");
         String b = ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b();
@@ -110,7 +110,7 @@ public final class LandscapeBarrageFactory {
         return b(sVar, aVar);
     }
 
-    private final com.ss.ugc.live.barrage.a.a a(s sVar, boolean z, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
+    private final com.ss.ugc.live.barrage.barrage.AbsBarrage a(s sVar, boolean z, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
         View inflate = ZeusTransformUtils.inflate(LayoutInflater.from(this.f), ZeusTransformUtils.mapRes(R.layout.ttlive_layout_barrage_landscape_text, "layout", "ttlive_layout_barrage_landscape_text"), (ViewGroup) null, "com.byted.broadcast.lite");
         View findViewById = inflate.findViewById(ZeusTransformUtils.mapRes(R.id.tv_danmaku_text, "id", "tv_danmaku_text"));
         l.b(findViewById, "view.findViewById(R.id.tv_danmaku_text)");
@@ -136,10 +136,10 @@ public final class LandscapeBarrageFactory {
         strokeTextView.setTextSize(0, r8.i());
         strokeTextView.setAlpha(aVar.e() / 100.0f);
         l.b(inflate, "view");
-        return (com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(new com.ss.ugc.live.barrage.a.g(inflate, a()), com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite");
+        return (com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new com.ss.ugc.live.barrage.barrage.ViewWrapperBarrage(inflate, a()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite");
     }
 
-    private final com.ss.ugc.live.barrage.a.a b(s sVar, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
+    private final com.ss.ugc.live.barrage.barrage.AbsBarrage b(s sVar, com.bytedance.android.livesdk.chatroom.barrage.setting.a aVar) {
         int b = an.b(ZeusTransformUtils.mapRes(R.color.ttlive_obs_barrage_text_border_color, "color", "ttlive_obs_barrage_text_border_color"));
         String a2 = sVar.a();
         l.b(a2, "message.content");
@@ -147,10 +147,10 @@ public final class LandscapeBarrageFactory {
         l.b(b2, "danmakuSettingConfig.curBarrageAttrs");
         float i = b2.i();
         float f = NormalGiftView.ALPHA_255;
-        return (com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(new com.ss.ugc.live.barrage.a.e(a2, i, Color.argb((int) ((aVar.e() / 100.0f) * f), Color.red(-1), Color.green(-1), Color.blue(-1)), Typeface.DEFAULT_BOLD, an.a(100.0f), a(), 3.0f, Color.argb((int) ((aVar.e() / 100.0f) * f), Color.red(b), Color.green(b), Color.blue(b)), 0), com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite");
+        return (com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new com.ss.ugc.live.barrage.a.e(a2, i, Color.argb((int) ((aVar.e() / 100.0f) * f), Color.red(-1), Color.green(-1), Color.blue(-1)), Typeface.DEFAULT_BOLD, an.a(100.0f), a(), 3.0f, Color.argb((int) ((aVar.e() / 100.0f) * f), Color.red(b), Color.green(b), Color.blue(b)), 0), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite");
     }
 
-    public final com.ss.ugc.live.barrage.a.a a(dc dcVar, com.ss.ugc.live.barrage.c.d dVar, d.h hVar, boolean z, PrivilegeDanmakuSettingConfig privilegeDanmakuSettingConfig) {
+    public final com.ss.ugc.live.barrage.barrage.AbsBarrage a(dc dcVar, com.ss.ugc.live.barrage.controller.ScrollBarrageController dVar, d.h hVar, boolean z, PrivilegeDanmakuSettingConfig privilegeDanmakuSettingConfig) {
         d.h hVar2 = (d.h) ZeusTransformUtils.wrapperContextForParams(hVar, d.h.class, "com.byted.broadcast.lite");
         l.d(dcVar, "privilegeScreenChatMessage");
         l.d(dVar, "scrollBarrageController");
@@ -184,7 +184,7 @@ public final class LandscapeBarrageFactory {
                 advancedBarrageViewHolder.a(dcVar, z, privilegeDanmakuSettingConfig);
             }
             AdvancedBarrageViewHolder advancedBarrageViewHolder2 = this.c;
-            return (com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(advancedBarrageViewHolder2 != null ? advancedBarrageViewHolder2.getB() : null, com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite");
+            return (com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(advancedBarrageViewHolder2 != null ? advancedBarrageViewHolder2.getB() : null, com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite");
         }
         if (j != dc.g) {
             return null;
@@ -215,10 +215,10 @@ public final class LandscapeBarrageFactory {
             supremeDanmakuViewHolder.a(dcVar, z, privilegeDanmakuSettingConfig);
         }
         SupremeDanmakuViewHolder supremeDanmakuViewHolder2 = this.d;
-        return (com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(supremeDanmakuViewHolder2 != null ? supremeDanmakuViewHolder2.getA() : null, com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite");
+        return (com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(supremeDanmakuViewHolder2 != null ? supremeDanmakuViewHolder2.getA() : null, com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite");
     }
 
-    public final com.ss.ugc.live.barrage.a.a a(eg egVar, boolean z, boolean z2, AdminDanmakuSettingConfig adminDanmakuSettingConfig) {
+    public final com.ss.ugc.live.barrage.barrage.AbsBarrage a(eg egVar, boolean z, boolean z2, AdminDanmakuSettingConfig adminDanmakuSettingConfig) {
         l.d(egVar, "message");
         l.d(adminDanmakuSettingConfig, "danmakuSettingConfig");
         SettingKey<Boolean> settingKey = LiveConfigSettingKeys.ENABLE_BARRAGE_VIEWHOLDER_RECREATED;
@@ -239,7 +239,7 @@ public final class LandscapeBarrageFactory {
             fVar2.a(egVar, z2, z);
         }
         f fVar3 = this.b;
-        return (com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(fVar3 != null ? fVar3.a() : null, com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite");
+        return (com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(fVar3 != null ? fVar3.a() : null, com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite");
     }
 
     public final void a(BarrageLayout barrageLayout) {

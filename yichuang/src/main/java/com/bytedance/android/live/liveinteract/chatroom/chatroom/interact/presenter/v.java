@@ -5,7 +5,7 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.n;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
-import com.bytedance.android.live.user.b;
+import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.common.e;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

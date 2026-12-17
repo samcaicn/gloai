@@ -2,8 +2,8 @@ package com.bytedance.android.live.saas.middleware.utuid;
 
 import com.bytedance.android.dy.saas.utuid.EmptyUtUidStoreImpl;
 import com.bytedance.android.dy.saas.utuid.IUtUidStore;
-import com.bytedance.android.dy.saas.b.e;
-import com.bytedance.android.dy.saas.b.f;
+import com.bytedance.android.dy.saas.utuid.UtUidConfig;
+import com.bytedance.android.dy.saas.utuid.UtUidStoreImpl;
 import com.bytedance.android.live.saas.middleware.base.BaseFunction;
 import com.bytedance.android.live.saas.middleware.base.IConfiguration;
 import com.bytedance.android.live.saas.middleware.base.ISdkInitTask;

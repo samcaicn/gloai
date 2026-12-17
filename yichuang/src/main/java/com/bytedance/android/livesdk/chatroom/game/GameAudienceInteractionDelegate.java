@@ -40,7 +40,7 @@ public abstract class GameAudienceInteractionDelegate extends GameAbsInteraction
             r2.<init>(r3, r4, r5)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.game.GameAudienceInteractionDelegate.<init>(com.bytedance.android.livesdk.chatroom.i, com.bytedance.ies.sdk.widgets.a, com.bytedance.android.livesdk.chatroom.e.a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.chatroom.game.GameAudienceInteractionDelegate.<init>(com.bytedance.android.livesdk.chatroom.RoomContext, com.bytedance.ies.sdk.widgets.a, com.bytedance.android.livesdk.chatroom.e.a):void");
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.game.GameAbsInteractionDelegate

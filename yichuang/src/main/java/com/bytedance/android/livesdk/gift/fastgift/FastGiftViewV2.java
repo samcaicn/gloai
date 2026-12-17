@@ -588,7 +588,7 @@ public final class FastGiftViewV2 extends FrameLayout implements LifecycleOwner,
         com.bytedance.live.datacontext.IConstantNullable<IAnimatedButtonController> q2;
         if (this.f && this.o.p() && !this.o.getO()) {
             FastGiftLoggerHelper.a(this.g);
-            com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
+            com.bytedance.live.datacontext.DataContext a2 = com.bytedance.live.datacontext.DataContexts.a(RoomContext.class);
             IAnimatedButtonController iAnimatedButtonController = null;
             if (!ZeusTransformUtils.instanceOf(a2, RoomContext.class)) {
                 a2 = null;

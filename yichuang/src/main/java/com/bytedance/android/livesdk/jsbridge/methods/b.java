@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.text.TextUtils;
 import android.webkit.WebView;
-import com.bytedance.android.live.browser.jsbridge.b.h;
+import com.bytedance.android.live.browser.jsbridge.base.AppInfoResultModel;
 import com.bytedance.android.live.network.api.INetworkService;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
 import com.bytedance.android.live.user.IUserService;
@@ -19,7 +19,7 @@ import org.json.JSONObject;
 
 /* compiled from: AppInfoMethod.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObject, com.bytedance.android.live.browser.jsbridge.b.h> {
+public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObject, com.bytedance.android.live.browser.jsbridge.base.AppInfoResultModel> {
     private WebView a;
 
     private boolean a() {
@@ -38,7 +38,7 @@ public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObjec
         String str;
         String str2;
         Map<String, String> commonParams;
-        com.bytedance.android.live.browser.jsbridge.b.h hVar = new com.bytedance.android.live.browser.jsbridge.b.h();
+        com.bytedance.android.live.browser.jsbridge.base.AppInfoResultModel hVar = new com.bytedance.android.live.browser.jsbridge.base.AppInfoResultModel();
         IHostContext iHostContext = (IHostContext) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostContext.class), IHostContext.class, "com.byted.broadcast.lite");
         hVar.b(iHostContext.appName());
         hVar.a(String.valueOf(iHostContext.appId()));
@@ -102,7 +102,7 @@ public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObjec
         finishWithResult(hVar);
     }
 
-    private void a(com.bytedance.android.live.browser.jsbridge.b.h hVar) {
+    private void a(com.bytedance.android.live.browser.jsbridge.base.AppInfoResultModel hVar) {
         HashMap hashMap = new HashMap();
         hashMap.put("orientation", hVar == null ? "null" : hVar.a());
         hashMap.put("black_list", String.valueOf(a()));

@@ -47,7 +47,7 @@ public final class LiveGiftComboWidget extends LiveRecyclableWidget {
     }
 
     public LiveGiftComboWidget() {
-        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.c.a.j.a(RoomContext.class);
+        com.bytedance.live.datacontext.DataContext a2 = com.bytedance.live.datacontext.DataContexts.a(RoomContext.class);
         this.c = (RoomContext) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf(a2, RoomContext.class) ? a2 : null, RoomContext.class, "com.byted.broadcast.lite");
     }
 

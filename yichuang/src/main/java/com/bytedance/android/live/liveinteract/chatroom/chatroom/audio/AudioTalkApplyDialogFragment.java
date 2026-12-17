@@ -14,7 +14,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contra
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListContract;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListFragment;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.ListCallback;
-import com.bytedance.android.live.liveinteract.plantform.g.j;
+import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomLogUtils;
 import com.bytedance.android.live.liveinteract.plantform.utils.TalkRoomOperate;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -122,13 +122,13 @@ public final class AudioTalkApplyDialogFragment extends BaseTalkApplyListFragmen
                 if (mAdapter != null) {
                     mAdapter.notifyDataSetChanged();
                 }
-                if (!this.f4537a.getIsAnchor() && !((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
-                    if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().g()) {
+                if (!this.f4537a.getIsAnchor() && !((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
+                    if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().g()) {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_admin_not_allow_operate_for_talk_room, "string", "ttlive_admin_not_allow_operate_for_talk_room"));
                     } else {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_guest_not_allow_operate_for_talk_room, "string", "ttlive_guest_not_allow_operate_for_talk_room"));
                     }
-                    com.bytedance.android.live.liveinteract.plantform.g.g.a(k.b);
+                    com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.a(k.b);
                     return;
                 }
                 IAudioTalkService a3 = IAudioTalkService.f4577a.a();

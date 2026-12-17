@@ -1,7 +1,7 @@
 package com.bytedance.android.openbroadcast.plugin.auth;
 
 import android.app.Application;
-import com.bytedance.android.dy.saas.auth.b;
+import com.bytedance.android.dy.saas.auth.DouyinAuthManager;
 import com.bytedance.android.dy.saas.auth.Token;
 import com.bytedance.android.livehostapi.platform.IHostTokenInjectionAuthWrapper;
 import com.bytedance.android.livehostapi.platform.IHostTokenRevokeHandler;
@@ -119,7 +119,7 @@ public final class IntegratedLiveAuth implements IHostTokenInjectionAuthWrapper,
             if (r11 == 0) goto L4f
             boolean r10 = r9.shouldRefresh(r10)
             if (r10 == 0) goto L4f
-            com.bytedance.android.dy.saas.auth.b r10 = com.bytedance.android.dy.saas.auth.b.a
+            com.bytedance.android.dy.saas.auth.DouyinAuthManager r10 = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a
             com.bytedance.android.dy.saas.auth.Token r10 = r10.a()
             if (r10 == 0) goto L42
             java.lang.String r10 = r10.e()
@@ -128,7 +128,7 @@ public final class IntegratedLiveAuth implements IHostTokenInjectionAuthWrapper,
             java.lang.String r10 = ""
         L44:
             r9.revokeToken(r0)
-            com.bytedance.android.dy.saas.auth.b r11 = com.bytedance.android.dy.saas.auth.b.a
+            com.bytedance.android.dy.saas.auth.DouyinAuthManager r11 = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a
             com.bytedance.android.dy.saas.auth.a r12 = (com.bytedance.android.dy.saas.auth.a) r12
             r11.a(r10, r12)
             goto L96
@@ -150,7 +150,7 @@ public final class IntegratedLiveAuth implements IHostTokenInjectionAuthWrapper,
         L69:
             if (r2 == 0) goto L96
             kotlin.o$a r10 = kotlin.o.a     // Catch: java.lang.Throwable -> L88
-            com.bytedance.android.dy.saas.auth.b r1 = com.bytedance.android.dy.saas.auth.b.a     // Catch: java.lang.Throwable -> L88
+            com.bytedance.android.dy.saas.auth.DouyinAuthManager r1 = com.bytedance.android.dy.saas.auth.DouyinAuthManager.a     // Catch: java.lang.Throwable -> L88
             r3 = r12
             com.bytedance.android.dy.saas.auth.a r3 = (com.bytedance.android.dy.saas.auth.a) r3     // Catch: java.lang.Throwable -> L88
             com.bytedance.android.openbroadcast.plugin.auth.IntegratedLiveAuth r10 = com.bytedance.android.openbroadcast.plugin.auth.IntegratedLiveAuth.INSTANCE     // Catch: java.lang.Throwable -> L88
@@ -159,7 +159,7 @@ public final class IntegratedLiveAuth implements IHostTokenInjectionAuthWrapper,
             r6 = 0
             r7 = 16
             r8 = 0
-            com.bytedance.android.dy.saas.auth.b.a(r1, r2, r3, r4, r5, r6, r7, r8)     // Catch: java.lang.Throwable -> L88
+            com.bytedance.android.dy.saas.auth.DouyinAuthManager.a(r1, r2, r3, r4, r5, r6, r7, r8)     // Catch: java.lang.Throwable -> L88
             kotlin.ab r10 = kotlin.ab.a     // Catch: java.lang.Throwable -> L88
             java.lang.Object r10 = kotlin.o.f(r10)     // Catch: java.lang.Throwable -> L88
             goto L93

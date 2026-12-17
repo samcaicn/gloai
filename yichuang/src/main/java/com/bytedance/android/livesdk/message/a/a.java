@@ -18,7 +18,7 @@ import com.bytedance.android.livesdk.message.model.ex;
 import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.j;
-import com.bytedance.android.livesdk.utils.an;
+import com.bytedance.android.livesdk.utils.LiveMessageTracer;
 import com.bytedance.android.livesdk.utils.at;
 import com.bytedance.android.livesdk.utils.LiveWsUtils;
 import com.bytedance.android.livesdk.utils.bb;

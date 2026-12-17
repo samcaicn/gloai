@@ -30,7 +30,7 @@ import kotlin.jvm.functions.Function0;
 
 /* compiled from: XTFollowSyncUtils.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000B\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0006\u0010\u000b\u001a\u00020\fJ\b\u0010\r\u001a\u00020\fH\u0002J\u0006\u0010\u000e\u001a\u00020\u000fJ\u001c\u0010\u0010\u001a\b\u0012\u0004\u0012\u00020\f0\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u0004J\u001c\u0010\u0015\u001a\u0010\u0012\f\u0012\n\u0012\u0006\u0012\u0004\u0018\u00010\u00170\u00160\u00112\u0006\u0010\u0014\u001a\u00020\u0004J$\u0010\u0018\u001a\b\u0012\u0004\u0012\u00020\f0\u00112\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0019\u001a\u00020\u00042\u0006\u0010\u001a\u001a\u00020\u0004J\b\u0010\u001b\u001a\u00020\fH\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0004X\u0086T¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000R\u0010\u0010\t\u001a\u0004\u0018\u00010\nX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u001c"}, d2 = {"Lcom/bytedance/android/livesdk/user/XTFollowSyncUtils;", "", "()V", "AUTH_API", "", "AUTH_SCOPE", "SCENE_CREATE", "SCENE_WATCH", "TAG", "jsEventDisposable", "Lio/reactivex/disposables/Disposable;", "canShowAnchorDialog", "", "canShowFollowDialog", "checkShowFollowToast", "", "checkXTFollowSync", "Lio/reactivex/Observable;", "context", "Landroid/content/Context;", "userOpenId", "getFollowSyncSwitch", "Lcom/bytedance/android/live/core/utils/functional/Optional;", "Lcom/bytedance/android/livesdk/customize/api/RelationSyncSwitch;", "openFollowSyncDialog", "scene", "authType", "skipFreq", "livesdk_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.livesdk.user.o, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.user.XTFollowSyncUtils, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class XTFollowSyncUtils {
     public static final XTFollowSyncUtils a = new XTFollowSyncUtils();
@@ -38,7 +38,7 @@ public final class XTFollowSyncUtils {
 
     /* compiled from: XTFollowSyncUtils.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a*\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002 \u0003*\u0014\u0012\u000e\b\u0001\u0012\n \u0003*\u0004\u0018\u00010\u00020\u0002\u0018\u00010\u00010\u00012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00060\u0005H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "Lio/reactivex/ObservableSource;", "", "kotlin.jvm.PlatformType", "it", "Lcom/bytedance/android/live/core/utils/functional/Optional;", "Lcom/bytedance/android/livesdk/customize/api/RelationSyncSwitch;", "apply"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.user.o$a */
+    /* renamed from: com.bytedance.android.livesdk.user.XTFollowSyncUtils$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class a<T, R> implements Function<T, ObservableSource<? extends R>> {
         final /* synthetic */ Context a;
@@ -75,7 +75,7 @@ public final class XTFollowSyncUtils {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: XTFollowSyncUtils.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u001a\u0012\u0006\u0012\u0004\u0018\u00010\u0002 \u0003*\f\u0012\u0006\u0012\u0004\u0018\u00010\u0002\u0018\u00010\u00010\u00012\u000e\u0010\u0004\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00020\u0005H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "Lcom/bytedance/android/live/core/utils/functional/Optional;", "Lcom/bytedance/android/livesdk/customize/api/RelationSyncSwitch;", "kotlin.jvm.PlatformType", "it", "Lcom/bytedance/android/live/network/response/Response;", "apply"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.user.o$b */
+    /* renamed from: com.bytedance.android.livesdk.user.XTFollowSyncUtils$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class b<T, R> implements Function<T, R> {
         public static final b a = new b();
@@ -99,7 +99,7 @@ public final class XTFollowSyncUtils {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: XTFollowSyncUtils.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", Api.KEY_V1, "Lcom/bytedance/android/livesdkapi/model/SubscriberJsEvent;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.user.o$c */
+    /* renamed from: com.bytedance.android.livesdk.user.XTFollowSyncUtils$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class c<T> implements Consumer<SubscriberJsEvent> {
         final /* synthetic */ PublishSubject a;
@@ -130,7 +130,7 @@ public final class XTFollowSyncUtils {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: XTFollowSyncUtils.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.user.o$d */
+    /* renamed from: com.bytedance.android.livesdk.user.XTFollowSyncUtils$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class d extends kotlin.jvm.internal.m implements Function0<ab> {
         public static final d a = new d();

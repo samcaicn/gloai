@@ -18,7 +18,7 @@ import kotlin.Metadata;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class ToolbarDrawAndGuessBehavior implements n.b {
     public com.bytedance.ies.sdk.widgets.a a;
-    private com.bytedance.android.live.broadcast.api.model.k b;
+    private com.bytedance.android.live.broadcast.api.model.InteractItem b;
 
     /* JADX WARN: Illegal instructions before constructor call */
     /*
@@ -56,16 +56,16 @@ public final class ToolbarDrawAndGuessBehavior implements n.b {
         n.b.CC.$default$b(this, z);
     }
 
-    public ToolbarDrawAndGuessBehavior(com.bytedance.android.live.broadcast.api.model.k kVar) {
+    public ToolbarDrawAndGuessBehavior(com.bytedance.android.live.broadcast.api.model.InteractItem kVar) {
         this.b = kVar;
     }
 
-    public /* synthetic */ ToolbarDrawAndGuessBehavior(com.bytedance.android.live.broadcast.api.model.k kVar, int i, kotlin.jvm.internal.g gVar) {
-        this((i & 1) != 0 ? (com.bytedance.android.live.broadcast.api.model.k) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.broadcast.api.model.k.class, "com.byted.broadcast.lite") : kVar);
+    public /* synthetic */ ToolbarDrawAndGuessBehavior(com.bytedance.android.live.broadcast.api.model.InteractItem kVar, int i, kotlin.jvm.internal.g gVar) {
+        this((i & 1) != 0 ? (com.bytedance.android.live.broadcast.api.model.InteractItem) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.broadcast.api.model.InteractItem.class, "com.byted.broadcast.lite") : kVar);
     }
 
     /* renamed from: a, reason: from getter */
-    public final com.bytedance.android.live.broadcast.api.model.k getB() {
+    public final com.bytedance.android.live.broadcast.api.model.InteractItem getB() {
         return this.b;
     }
 
@@ -76,7 +76,7 @@ public final class ToolbarDrawAndGuessBehavior implements n.b {
         kotlin.jvm.internal.l.b(a, "ServiceManager.getService(IKtvService::class.java)");
         if (((IKtvService) ZeusTransformUtils.preCheckCast(a, IKtvService.class, "com.byted.broadcast.lite")).isInKtv()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_start_draw_in_ktv_hint, "string", "ttlive_start_draw_in_ktv_hint"));
-            ((com.bytedance.android.live.broadcast.api.game.interactgame.p) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.broadcast.api.game.interactgame.p.class), com.bytedance.android.live.broadcast.api.game.interactgame.p.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.b, "101");
+            ((com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class), com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener.class, "com.byted.broadcast.lite")).logInteractGamePreCheck(1, this.b, "101");
         } else {
             com.bytedance.ies.sdk.widgets.a aVar = this.a;
             if (aVar == null) {

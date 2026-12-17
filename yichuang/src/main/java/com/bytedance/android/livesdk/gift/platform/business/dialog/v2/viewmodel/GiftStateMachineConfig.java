@@ -6,7 +6,7 @@ import com.bytedance.android.livesdk.gift.model.GiftExtraInfo;
 import com.bytedance.android.livesdk.gift.model.GiftPage;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.bm;
+import com.bytedance.android.livesdk.utils.StateMachine;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Collection;

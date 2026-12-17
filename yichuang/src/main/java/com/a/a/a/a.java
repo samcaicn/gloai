@@ -1537,7 +1537,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                     }
                 } else {
                     this.T = false;
-                    new RuntimeException("Footer:" + this.au + " NoMoreData is not supported.(不支持NoMoreData，请使用[ClassicsFooter]或者[自定义Footer并实现setNoMoreData方法且返回true])").printStackTrace();
+                    new RuntimeException("Footer:" + this.au + " NoMoreData is not supported不支持NoMoreData，请使用[ClassicsFooter]或者[自定义Footer并实现setNoMoreData方法且返回true]").printStackTrace();
                 }
             }
         }

@@ -1125,7 +1125,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             public final void a(Bitmap bitmap) {
                 DiggController a = c.a(c.this);
                 kotlin.jvm.internal.l.b(bitmap, "bitmap");
-                a.a((com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(new DiggBarrage(bitmap, kotlin.random.d.a.d()), com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite"), false);
+                a.a((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new DiggBarrage(bitmap, kotlin.random.d.a.d()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite"), false);
             }
         }
 
@@ -1194,7 +1194,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             if (diggController == null) {
                 kotlin.jvm.internal.l.c("diggController");
             }
-            g2.a((com.ss.ugc.live.barrage.c.a) ZeusTransformUtils.preCheckCast(diggController, com.ss.ugc.live.barrage.c.a.class, "com.byted.broadcast.lite"));
+            g2.a((com.ss.ugc.live.barrage.controller.AbsBarrageController) ZeusTransformUtils.preCheckCast(diggController, com.ss.ugc.live.barrage.controller.AbsBarrageController.class, "com.byted.broadcast.lite"));
             if (DiggABHelper.a.d()) {
                 UIUtils.updateLayout((View) ZeusTransformUtils.preCheckCast(DiggWidget.g(DiggWidget.this), View.class, "com.byted.broadcast.lite"), ay.b(68.0f), ay.b(220.0f));
                 UIUtils.updateLayout((View) ZeusTransformUtils.preCheckCast(DiggWidget.h(DiggWidget.this), View.class, "com.byted.broadcast.lite"), ay.b(68.0f), ay.b(220.0f));
@@ -1284,7 +1284,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
                 if (diggController2 == null) {
                     kotlin.jvm.internal.l.c("diggController");
                 }
-                diggController2.a((com.ss.ugc.live.barrage.a.a) ZeusTransformUtils.preCheckCast(new DiggBarrage(n, kotlin.random.d.a.d()), com.ss.ugc.live.barrage.a.a.class, "com.byted.broadcast.lite"), false);
+                diggController2.a((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new DiggBarrage(n, kotlin.random.d.a.d()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite"), false);
             }
         }
     }

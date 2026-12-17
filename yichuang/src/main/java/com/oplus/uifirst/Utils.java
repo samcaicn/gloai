@@ -72,7 +72,7 @@ public class Utils {
             }
             if (lines != null && lines.size() > 0) {
                 String versionStr = lines.get(0).trim();
-                Pattern p = Pattern.compile("Linux version ([0-9]+)\\.([0-9]+)");
+                Pattern p = Pattern.compile("Linux version ([0-9]+)\\[0-9]+");
                 Matcher m = p.matcher(versionStr);
                 if (m.find()) {
                     mLinuxVersion[0] = Integer.parseInt(m.group(1));

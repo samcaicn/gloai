@@ -3,7 +3,7 @@ package com.bytedance.android.live.browser.webview.fragment;
 import android.view.View;
 import com.bytedance.android.live.browser.LynxCallback;
 import com.bytedance.android.live.browser.n;
-import com.bytedance.android.livesdk.h;
+import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import kotlin.Metadata;

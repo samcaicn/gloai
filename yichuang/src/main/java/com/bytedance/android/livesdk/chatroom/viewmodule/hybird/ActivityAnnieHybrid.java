@@ -5,7 +5,7 @@ import android.content.Context;
 import android.net.Uri;
 import android.view.View;
 import android.webkit.WebView;
-import com.bytedance.android.annie.a.b.b;
+import com.bytedance.android.annie.api.card.IHybridComponent;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.bytedance.android.live.browser.LynxCallback;
 import com.bytedance.android.live.browser.LynxThreadStrategy;

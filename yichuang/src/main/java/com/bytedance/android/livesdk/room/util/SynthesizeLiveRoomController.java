@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.Log;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.config.be;
+import com.bytedance.android.livesdk.config.RoomContentFilterConfig;
 import com.bytedance.android.livesdkapi.room.controller.ILiveRoomController;
 import com.bytedance.android.livesdkapi.room.controller.ILiveRoomControllerProvider;
 import com.bytedance.android.livesdkapi.room.handler.ILiveRoomFunctionHandler;

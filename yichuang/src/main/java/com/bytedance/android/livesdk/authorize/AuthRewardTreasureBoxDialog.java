@@ -10,7 +10,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.chatroom.viewmodule.CrossRoomCountdownProvider;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.slideuptip.a;
+import com.bytedance.android.livesdk.slideuptip.SlideTaskManager;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.functions.Consumer;
@@ -137,7 +137,7 @@ public final class AuthRewardTreasureBoxDialog extends Dialog {
             return;
         }
         if (i == 4) {
-            a.a f = com.bytedance.android.livesdk.slideuptip.a.a.f();
+            a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
             if (f != null && f.a()) {
                 TextView textView2 = this.e;
                 kotlin.jvm.internal.l.b(textView2, "mainActionBtn");

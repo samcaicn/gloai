@@ -276,7 +276,7 @@ public class h extends com.bytedance.ies.a.b<b> implements WeakHandler.IHandler 
 
     public com.bytedance.android.livesdk.wgamex.gameinvite.b a(com.bytedance.ies.sdk.widgets.a aVar) {
         IWGameXInviteManager iWGameXInviteManager;
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(Integer.valueOf(aVar.hashCode()), RoomContext.class), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(Integer.valueOf(aVar.hashCode()), RoomContext.class), RoomContext.class, "com.byted.broadcast.lite");
         if (roomContext == null || !((Boolean) ZeusTransformUtils.preCheckCast(roomContext.h().c(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || (iWGameXInviteManager = (IWGameXInviteManager) ZeusTransformUtils.preCheckCast(roomContext.p().c(), IWGameXInviteManager.class, "com.byted.broadcast.lite")) == null) {
             return null;
         }

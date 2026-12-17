@@ -22,7 +22,7 @@ import com.bytedance.android.live.liveinteract.interact.audience.dialog.Interact
 import com.bytedance.android.live.liveinteract.interact.audience.log.InteractAudienceGuestLog;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.chatroom.event.UserProfileEvent;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.common.e;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -210,7 +210,7 @@ public final class InteractAudienceGuestWindow extends FrameLayout implements n.
                     new InteractAudienceGuestApplyDialog(context2, InteractAudienceGuestWindow.this.g).show();
                     return;
                 }
-                if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
+                if (!((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().h()) {
                     com.bytedance.ies.sdk.widgets.a aVar3 = InteractAudienceGuestWindow.this.g;
                     if (aVar3 != null) {
                         aVar3.a("cmd_show_user_profile", new UserProfileEvent(a2.getId()).setReportSource(PkFeedbackDialog.f4618c).setReportType("data_card_linked_audience").setClickUserPosition("pk_linked_audience").setShowSendGift(true));

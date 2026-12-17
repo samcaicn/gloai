@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.h;
+package com.bytedance.android.livesdk.LiveDialogFragment;
 
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.android.live.network.response.d;
@@ -24,21 +24,21 @@ public class a {
     public void a(final boolean z, long j, String str) {
         BanTalkApi banTalkApi = (BanTalkApi) ZeusTransformUtils.preCheckCast(h.k().b().a(BanTalkApi.class), BanTalkApi.class, "com.byted.broadcast.lite");
         if (z) {
-            banTalkApi.silence(j, str).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.h.-$$Lambda$a$j69IxrzexlckidzwUWgokiFOADs
+            banTalkApi.silence(j, str).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.-$$Lambda$a$j69IxrzexlckidzwUWgokiFOADs
                 public final void accept(Object obj) {
                     a.this.c(z, (d) obj);
                 }
-            }, new Consumer() { // from class: com.bytedance.android.livesdk.h.-$$Lambda$a$bSauDZBadhHmY2CtiELyaic5-zE
+            }, new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.-$$Lambda$a$bSauDZBadhHmY2CtiELyaic5-zE
                 public final void accept(Object obj) {
                     a.this.c(z, (Throwable) obj);
                 }
             });
         } else {
-            banTalkApi.unsilence(j, str).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.h.-$$Lambda$a$Wv8Rx8dLtrjjxyreecbfJi0h8yo
+            banTalkApi.unsilence(j, str).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.-$$Lambda$a$Wv8Rx8dLtrjjxyreecbfJi0h8yo
                 public final void accept(Object obj) {
                     a.this.b(z, (d) obj);
                 }
-            }, new Consumer() { // from class: com.bytedance.android.livesdk.h.-$$Lambda$a$s5BSTJx6bYSsgl8nJYQj-OUGjgU
+            }, new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.-$$Lambda$a$s5BSTJx6bYSsgl8nJYQj-OUGjgU
                 public final void accept(Object obj) {
                     a.this.b(z, (Throwable) obj);
                 }
@@ -67,11 +67,11 @@ public class a {
     }
 
     public void a(final boolean z, long j) {
-        ((BanTalkApi) ZeusTransformUtils.preCheckCast(h.k().b().a(BanTalkApi.class), BanTalkApi.class, "com.byted.broadcast.lite")).silenceAnonymousUser(j, z).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.h.-$$Lambda$a$kh9UsFUiwXffIy-9pOhfUOSHmz8
+        ((BanTalkApi) ZeusTransformUtils.preCheckCast(h.k().b().a(BanTalkApi.class), BanTalkApi.class, "com.byted.broadcast.lite")).silenceAnonymousUser(j, z).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.-$$Lambda$a$kh9UsFUiwXffIy-9pOhfUOSHmz8
             public final void accept(Object obj) {
                 a.this.a(z, (d) obj);
             }
-        }, new Consumer() { // from class: com.bytedance.android.livesdk.h.-$$Lambda$a$hSGMxZ3aiQojyvErUDiPAN2p_sg
+        }, new Consumer() { // from class: com.bytedance.android.livesdk.LiveDialogFragment.-$$Lambda$a$hSGMxZ3aiQojyvErUDiPAN2p_sg
             public final void accept(Object obj) {
                 a.this.a(z, (Throwable) obj);
             }

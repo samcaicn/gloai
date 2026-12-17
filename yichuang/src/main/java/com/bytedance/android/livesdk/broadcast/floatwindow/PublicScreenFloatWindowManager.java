@@ -33,7 +33,7 @@ import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.log.filter.y;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.Disposable;

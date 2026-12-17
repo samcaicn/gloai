@@ -12,7 +12,7 @@ import android.widget.TextView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
-import com.bytedance.android.livesdk.roommanage.d;
+import com.bytedance.android.livesdk.roommanage.LiveRoomManageAppLogger;
 import com.ss.android.common.util.NetworkUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 

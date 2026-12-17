@@ -68,7 +68,7 @@ import org.json.JSONObject;
 
 /* compiled from: LiveProfileDialogV2.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class v extends LiveDialogFragment implements View.OnClickListener, h.b, com.bytedance.android.livesdk.h.b, com.bytedance.android.livesdk.h.c {
+public class v extends LiveDialogFragment implements View.OnClickListener, h.b, com.bytedance.android.livesdk.LiveDialogFragment.b, com.bytedance.android.livesdk.LiveDialogFragment.c {
     public static final String a = "v";
     private TextView A;
     private View B;
@@ -100,7 +100,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
     private String ad;
     private int b;
     private com.bytedance.android.livesdk.chatroom.presenter.h c;
-    private com.bytedance.android.livesdk.h.a d;
+    private com.bytedance.android.livesdk.LiveDialogFragment.a d;
     private String e;
     private String f;
     private User g;
@@ -143,7 +143,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         vVar.h = room;
         vVar.i = user;
         vVar.c = new com.bytedance.android.livesdk.chatroom.presenter.h();
-        vVar.d = new com.bytedance.android.livesdk.h.a();
+        vVar.d = new com.bytedance.android.livesdk.LiveDialogFragment.a();
         vVar.b = i;
         vVar.t = userProfileEvent.mSource;
         vVar.O = new WeakReference<>((Activity) ZeusTransformUtils.preCheckCast(context2, Activity.class, "com.byted.broadcast.lite"));
@@ -205,10 +205,10 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         if (hVar != null) {
             hVar.attachView(this);
         }
-        com.bytedance.android.livesdk.h.a aVar = this.d;
+        com.bytedance.android.livesdk.LiveDialogFragment.a aVar = this.d;
         if (aVar != null) {
-            aVar.a((com.bytedance.android.livesdk.h.b) this);
-            this.d.a((com.bytedance.android.livesdk.h.c) this);
+            aVar.a((com.bytedance.android.livesdk.LiveDialogFragment.b) this);
+            this.d.a((com.bytedance.android.livesdk.LiveDialogFragment.c) this);
         }
     }
 
@@ -913,7 +913,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
             if (this.g.getUserAttr() != null && this.g.getUserAttr().a()) {
                 z = false;
             }
-            com.bytedance.android.livesdk.h.a aVar = this.d;
+            com.bytedance.android.livesdk.LiveDialogFragment.a aVar = this.d;
             if (aVar != null) {
                 aVar.a(z, this.h.getId(), this.e);
             }
@@ -1023,7 +1023,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         dismiss();
     }
 
-    @Override // com.bytedance.android.livesdk.h.b
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.b
     public void a(boolean z) {
         int i;
         String str;
@@ -1044,14 +1044,14 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.b
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.b
     public void b(boolean z, Exception exc) {
         if (this.j) {
             com.bytedance.android.live.core.utils.o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), exc, ZeusTransformUtils.mapRes(R.string.ttlive_live_profile_action_error, "string", "ttlive_live_profile_action_error"));
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.c
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.c
     public void b(boolean z) {
         int i;
         String str;
@@ -1079,7 +1079,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         }
     }
 
-    @Override // com.bytedance.android.livesdk.h.c
+    @Override // com.bytedance.android.livesdk.LiveDialogFragment.c
     public void a(boolean z, Exception exc) {
         if (this.j) {
             com.bytedance.android.live.core.utils.o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), exc, ZeusTransformUtils.mapRes(R.string.ttlive_live_profile_action_error, "string", "ttlive_live_profile_action_error"));
@@ -1091,9 +1091,9 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         if (hVar != null) {
             hVar.detachView();
         }
-        com.bytedance.android.livesdk.h.a aVar = this.d;
+        com.bytedance.android.livesdk.LiveDialogFragment.a aVar = this.d;
         if (aVar != null) {
-            aVar.a((com.bytedance.android.livesdk.h.b) null);
+            aVar.a((com.bytedance.android.livesdk.LiveDialogFragment.b) null);
         }
         this.j = false;
         this.Z.clear();

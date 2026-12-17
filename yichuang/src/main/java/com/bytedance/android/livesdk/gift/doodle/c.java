@@ -1177,7 +1177,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     }
 
     public void a(long j) {
-        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a(Integer.valueOf(this.f.hashCode())), RoomContext.class, "com.byted.broadcast.lite");
+        RoomContext roomContext = (RoomContext) ZeusTransformUtils.preCheckCast(com.bytedance.live.datacontext.DataContexts.a(Integer.valueOf(this.f.hashCode())), RoomContext.class, "com.byted.broadcast.lite");
         if (roomContext != null) {
             roomContext.f().a(Long.valueOf(j));
         }

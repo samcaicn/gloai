@@ -293,7 +293,7 @@ public final class LiveTobTaskManager implements e {
                 }
                 TobTask tobTask2 = (TobTask) ZeusTransformUtils.preCheckCast(obj, TobTask.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 if (tobTask2 != null) {
-                    if (((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().d()) {
+                    if (((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).user().d()) {
                         List<TobTask> list5 = this.b;
                         if (list5 != null) {
                             list5.remove(tobTask2);

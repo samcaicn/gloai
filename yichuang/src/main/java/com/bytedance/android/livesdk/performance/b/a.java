@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.performance.b;
 
 import com.bytedance.android.live.core.utils.t;
-import com.bytedance.android.livesdk.chatroom.i;
+import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.performance.LivePerformanceManager;

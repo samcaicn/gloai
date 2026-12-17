@@ -48,10 +48,10 @@ public final class SaveDraftServiceImpl implements SaveDraftService {
     public /* synthetic */ SaveDraftServiceImpl(com.bytedance.android.livesdk.jsbridge.methods.draft.RxDownloadApi r2, com.bytedance.android.livesdk.jsbridge.methods.draft.RxSaveDraftApi r3, com.bytedance.android.live.user.IUserService r4, int r5, kotlin.jvm.internal.g r6) {
         /*
             r1 = this;
-            java.lang.Class<com.bytedance.android.live.user.b> r6 = com.bytedance.android.live.user.IUserService.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r6 = com.bytedance.android.live.user.IUserService.class
             java.lang.String r0 = "com.byted.broadcast.lite"
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r6, r0)
-            com.bytedance.android.live.user.b r4 = (com.bytedance.android.live.user.IUserService) r4
+            com.bytedance.android.live.user.IUserService r4 = (com.bytedance.android.live.user.IUserService) r4
             r6 = r5 & 1
             if (r6 == 0) goto L13
             com.bytedance.android.livesdk.jsbridge.methods.a.i r2 = new com.bytedance.android.livesdk.jsbridge.methods.a.i
@@ -64,18 +64,18 @@ public final class SaveDraftServiceImpl implements SaveDraftService {
         L1c:
             r5 = r5 & 4
             if (r5 == 0) goto L33
-            java.lang.Class<com.bytedance.android.live.user.b> r4 = com.bytedance.android.live.user.IUserService.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r4 = com.bytedance.android.live.user.IUserService.class
             com.bytedance.android.live.base.IService r4 = com.bytedance.android.live.m.e.a(r4)
             java.lang.String r5 = "ServiceManager.getServic…IUserService::class.java)"
             kotlin.jvm.internal.l.b(r4, r5)
-            java.lang.Class<com.bytedance.android.live.user.b> r5 = com.bytedance.android.live.user.IUserService.class
+            java.lang.Class<com.bytedance.android.live.user.IUserService> r5 = com.bytedance.android.live.user.IUserService.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r4, r5, r0)
-            com.bytedance.android.live.user.b r4 = (com.bytedance.android.live.user.IUserService) r4
+            com.bytedance.android.live.user.IUserService r4 = (com.bytedance.android.live.user.IUserService) r4
         L33:
             r1.<init>(r2, r3, r4)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.jsbridge.methods.draft.SaveDraftServiceImpl.<init>(com.bytedance.android.livesdk.jsbridge.methods.a.i, com.bytedance.android.livesdk.jsbridge.methods.a.j, com.bytedance.android.live.user.b, int, kotlin.jvm.internal.g):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.jsbridge.methods.draft.SaveDraftServiceImpl.<init>(com.bytedance.android.livesdk.jsbridge.methods.a.i, com.bytedance.android.livesdk.jsbridge.methods.a.j, com.bytedance.android.live.user.IUserService, int, kotlin.jvm.internal.g):void");
     }
 
     @Override // com.bytedance.android.livesdk.jsbridge.methods.draft.SaveDraftService

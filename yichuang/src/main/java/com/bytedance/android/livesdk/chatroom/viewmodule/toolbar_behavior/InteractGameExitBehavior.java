@@ -2,8 +2,8 @@ package com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior;
 
 import android.content.Context;
 import android.view.View;
-import com.bytedance.android.live.broadcast.api.game.interactgame.q;
-import com.bytedance.android.live.broadcast.api.model.k;
+import com.bytedance.android.live.broadcast.api.game.interactgame.IInteractGameService;
+import com.bytedance.android.live.broadcast.api.model.InteractItem;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.chatroom.ui.v;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.NewToolbarModel;

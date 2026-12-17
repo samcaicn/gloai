@@ -79,13 +79,13 @@ public class o extends a implements com.bytedance.android.livesdk.schema.interfa
     }
 
     @Override // com.bytedance.android.livesdk.schema.a
-    public boolean a(Context context, com.bytedance.android.livesdk.h hVar) {
+    public boolean a(Context context, com.bytedance.android.livesdk.LiveDialogFragment hVar) {
         return b((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), hVar);
     }
 
     @Override // com.bytedance.android.livesdk.schema.a
     public boolean a(Context context, Uri uri, Context context2) {
-        return b((Context) ZeusTransformUtils.wrapperContextForParams(context2, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (com.bytedance.android.livesdk.h) a(uri));
+        return b((Context) ZeusTransformUtils.wrapperContextForParams(context2, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (com.bytedance.android.livesdk.LiveDialogFragment) a(uri));
     }
 
     private boolean d(Uri uri) {
@@ -93,7 +93,7 @@ public class o extends a implements com.bytedance.android.livesdk.schema.interfa
         return true;
     }
 
-    public static boolean b(Context context, com.bytedance.android.livesdk.h hVar) {
+    public static boolean b(Context context, com.bytedance.android.livesdk.LiveDialogFragment hVar) {
         return com.bytedance.android.livesdk.i.a(hVar, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
@@ -151,7 +151,7 @@ public class o extends a implements com.bytedance.android.livesdk.schema.interfa
         return true;
     }
 
-    private com.bytedance.android.live.browser.webview.b.i c(String str, Uri uri) {
+    private com.bytedance.android.live.browser.webview.fragment.IWebDialogBuilder c(String str, Uri uri) {
         if (a(uri, "use_host", 0) == 1) {
             return ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).buildHostWebDialog(str);
         }

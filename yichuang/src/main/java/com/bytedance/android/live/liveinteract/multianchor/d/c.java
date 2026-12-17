@@ -23,8 +23,8 @@ import com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUse
 import com.bytedance.android.live.liveinteract.multianchor.ui.AnchorLinkInfoInviteView;
 import com.bytedance.android.live.liveinteract.plantform.a.b;
 import com.bytedance.android.live.liveinteract.plantform.a.i;
-import com.bytedance.android.live.liveinteract.plantform.d.e;
-import com.bytedance.android.live.liveinteract.plantform.d.t;
+import com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener;
+import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
 import com.bytedance.android.livesdk.chatroom.model.interact.g;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.message.model.ch;

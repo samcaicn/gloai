@@ -5,7 +5,7 @@ import com.bytedance.android.live.profit.privilege.IPrivilegeContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.live.datacontext.h;
-import com.bytedance.c.a.j;
+import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

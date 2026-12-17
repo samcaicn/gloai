@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.launch.AbsTask;
 import com.bytedance.android.livesdk.p;
 import com.bytedance.android.livesdk.pangle.PangleAdLogger;
 import com.bytedance.android.livesdk.provideservices.c;
-import com.bytedance.android.livesdk.provideservices.e;
+import com.bytedance.android.livesdk.provideservices.SaaSInternalServiceImpl;
 import com.bytedance.android.livesdk.utils.k;
 import com.bytedance.android.livesdkapi.LiveSaaSInternalService;
 import com.bytedance.android.livesdkapi.TTInternalBusinessService;

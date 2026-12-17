@@ -8,7 +8,7 @@ import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.api.c.f;
 import com.bytedance.android.live.liveinteract.api.data.a.a.a;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
-import com.bytedance.android.live.liveinteract.plantform.d.v;
+import com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.plantform.widgt.BaseAdminLinkWidget;
 import com.bytedance.android.livesdk.chatroom.event.bc;

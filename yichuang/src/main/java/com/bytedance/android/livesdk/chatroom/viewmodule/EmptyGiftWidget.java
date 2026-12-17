@@ -74,13 +74,13 @@ public final class EmptyGiftWidget extends LiveRecyclableWidget {
         private a() {
         }
 
-        public Map<String, e.b> c(com.bytedance.android.live.browser.jsbridge.d dVar) {
-            kotlin.jvm.internal.l.d((com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite"), "manager");
+        public Map<String, e.b> c(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+            kotlin.jvm.internal.l.d((com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite"), "manager");
             return ak.a(new kotlin.n[]{t.a("sendProps", C0077a.a), t.a("sendGift", b.a)});
         }
 
-        public Map<String, com.bytedance.ies.web.jsbridge2.f<?, ?>> b(com.bytedance.android.live.browser.jsbridge.d dVar) {
-            kotlin.jvm.internal.l.d((com.bytedance.android.live.browser.jsbridge.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.d.class, "com.byted.broadcast.lite"), "manager");
+        public Map<String, com.bytedance.ies.web.jsbridge2.f<?, ?>> b(com.bytedance.android.live.browser.jsbridge.IJsBridgeManager dVar) {
+            kotlin.jvm.internal.l.d((com.bytedance.android.live.browser.jsbridge.IJsBridgeManager) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.browser.jsbridge.IJsBridgeManager.class, "com.byted.broadcast.lite"), "manager");
             return ak.a();
         }
     }

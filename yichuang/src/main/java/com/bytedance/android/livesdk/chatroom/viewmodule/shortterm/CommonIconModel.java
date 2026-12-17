@@ -12,7 +12,7 @@ import android.view.ViewParent;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import com.bytedance.android.annie.a.b.b;
+import com.bytedance.android.annie.api.card.IHybridComponent;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.bytedance.android.live.browser.LynxCallback;

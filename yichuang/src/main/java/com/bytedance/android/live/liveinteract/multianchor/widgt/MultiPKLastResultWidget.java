@@ -31,7 +31,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
     private final a c;
     private final Observer<Boolean> d;
     private final MultiAnchorPkDataContext e;
-    private final com.bytedance.android.live.liveinteract.multianchor.f.b f;
+    private final com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter f;
     private final MultiAnchorWindowManger g;
 
     /* compiled from: MultiPKLastResultWidget.kt */
@@ -56,7 +56,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
                     MultiPKLastResultWidget.this.g.b(true);
                     MultiPKLastResultWidget.this.a.clear();
                     List list = MultiPKLastResultWidget.this.a;
-                    com.bytedance.android.live.liveinteract.multianchor.f.b bVar = MultiPKLastResultWidget.this.f;
+                    com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar = MultiPKLastResultWidget.this.f;
                     if (bVar == null || (a = bVar.f()) == null) {
                         a = s.a();
                     }
@@ -89,7 +89,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
                 MultiPKLastResultWidget.this.g.b(true);
                 MultiPKLastResultWidget.this.a.clear();
                 List list = MultiPKLastResultWidget.this.a;
-                com.bytedance.android.live.liveinteract.multianchor.f.b bVar = MultiPKLastResultWidget.this.f;
+                com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar = MultiPKLastResultWidget.this.f;
                 if (bVar == null || (a = bVar.f()) == null) {
                     a = s.a();
                 }
@@ -106,7 +106,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
         return multiPKLastResultWidget.a((Map<String, Integer>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"));
     }
 
-    public MultiPKLastResultWidget(MultiAnchorPkDataContext multiAnchorPkDataContext, com.bytedance.android.live.liveinteract.multianchor.f.b bVar, MultiAnchorWindowManger multiAnchorWindowManger) {
+    public MultiPKLastResultWidget(MultiAnchorPkDataContext multiAnchorPkDataContext, com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar, MultiAnchorWindowManger multiAnchorWindowManger) {
         l.d(multiAnchorPkDataContext, "multiPkDataContext");
         l.d(multiAnchorWindowManger, "windowManager");
         this.e = multiAnchorPkDataContext;
@@ -139,14 +139,14 @@ public final class MultiPKLastResultWidget extends RoomWidget {
 
     public void onCreate() {
         q<Boolean> h;
-        com.bytedance.android.live.liveinteract.multianchor.f.b bVar;
+        com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar;
         com.bytedance.ies.sdk.widgets.e b2;
         super.onCreate();
         com.bytedance.ies.sdk.widgets.e<Integer> b3 = this.e.b();
         if (b3 != null) {
             b3.observeForever(this.b);
         }
-        com.bytedance.android.live.liveinteract.multianchor.f.b bVar2 = this.f;
+        com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar2 = this.f;
         if (bVar2 != null) {
             bVar2.a((b.InterfaceC0003b) ZeusTransformUtils.preCheckCast(this.c, b.InterfaceC0003b.class, "com.byted.broadcast.lite"));
         }
@@ -164,11 +164,11 @@ public final class MultiPKLastResultWidget extends RoomWidget {
         if (b3 != null) {
             b3.removeObserver(this.b);
         }
-        com.bytedance.android.live.liveinteract.multianchor.f.b bVar = this.f;
+        com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar = this.f;
         if (bVar != null) {
             bVar.b((b.InterfaceC0003b) ZeusTransformUtils.preCheckCast(this.c, b.InterfaceC0003b.class, "com.byted.broadcast.lite"));
         }
-        com.bytedance.android.live.liveinteract.multianchor.f.b bVar2 = this.f;
+        com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar2 = this.f;
         if (bVar2 == null || (b2 = bVar2.b()) == null) {
             return;
         }

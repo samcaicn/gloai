@@ -236,7 +236,7 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
 
     public com.bytedance.android.livesdk.u.c.b k() {
         int i2 = this.O;
-        return new com.bytedance.android.livesdk.u.c.b().a(i2 == 0 ? "anchor" : i2 == 1 ? "random_connection" : "").a(this.f4368c).b(this.aD).c(this.aE).d(this.bv).e(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()).a(this.aC).b(this.ai ? 1 : 0).b((this.aW - this.aV) / 1000);
+        return new com.bytedance.android.livesdk.u.c.b().a(i2 == 0 ? "anchor" : i2 == 1 ? "random_connection" : "").a(this.f4368c).b(this.aD).c(this.aE).d(this.bv).e(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b()).a(this.aC).b(this.ai ? 1 : 0).b((this.aW - this.aV) / 1000);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:21:0x003d, code lost:

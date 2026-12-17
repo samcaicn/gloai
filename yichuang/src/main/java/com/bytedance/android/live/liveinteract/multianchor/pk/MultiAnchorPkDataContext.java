@@ -71,7 +71,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.live.dataconte
     private Disposable j;
     private BattleSetting k;
     private HashMap<String, Integer> l;
-    private final com.bytedance.android.live.liveinteract.multianchor.f.b m;
+    private final com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter m;
     private int n;
     private boolean o;
     private boolean p;
@@ -393,7 +393,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.live.dataconte
         this.h = new com.bytedance.ies.sdk.widgets.e<>();
         this.l = new HashMap<>();
         IMultiAnchorService a3 = IMultiAnchorService.f.a();
-        com.bytedance.android.live.liveinteract.multianchor.f.b f2 = a3 != null ? a3.f() : null;
+        com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter f2 = a3 != null ? a3.f() : null;
         this.m = f2;
         this.q = aa.a(this, (Function1) ZeusTransformUtils.preCheckCast(f.a, Function1.class, "com.byted.broadcast.lite"));
         c cVar = new c();
@@ -406,7 +406,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.live.dataconte
                 if (dVar != null) {
                     dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(MultiAnchorPkDataContext.this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
                 }
-                com.bytedance.android.live.liveinteract.multianchor.f.b bVar = MultiAnchorPkDataContext.this.m;
+                com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter bVar = MultiAnchorPkDataContext.this.m;
                 if (bVar != null) {
                     bVar.b((b.InterfaceC0003b) ZeusTransformUtils.preCheckCast(MultiAnchorPkDataContext.this.r, b.InterfaceC0003b.class, "com.byted.broadcast.lite"));
                 }
@@ -511,7 +511,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.live.dataconte
         }
 
         public final MultiAnchorPkDataContext getContext() {
-            com.bytedance.live.datacontext.DataContext a = com.bytedance.c.a.j.a(((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a());
+            com.bytedance.live.datacontext.DataContext a = com.bytedance.live.datacontext.DataContexts.a(((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a());
             if (!ZeusTransformUtils.instanceOf(a, MultiAnchorPkDataContext.class)) {
                 a = null;
             }
@@ -640,7 +640,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.live.dataconte
     public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
         TeamTask teamTask;
         TeamTaskConfig teamTaskConfig;
-        com.bytedance.android.live.liveinteract.multianchor.f.b f2;
+        com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter f2;
         List f3;
         CharSequence subSequence;
         com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
