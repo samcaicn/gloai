@@ -1,8 +1,0 @@
-package android.providers.settings;
-
-/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_33_039.dex */
-public final class GenerationRegistryProto {
-    public static final long BACKING_STORES = 2246267895811L;
-    public static final long NUM_BACKING_STORES = 1120986464257L;
-    public static final long NUM_MAX_BACKING_STORES = 1120986464258L;
-}

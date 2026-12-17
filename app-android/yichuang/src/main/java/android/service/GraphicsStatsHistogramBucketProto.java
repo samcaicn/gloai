@@ -1,7 +1,0 @@
-package android.service;
-
-/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_33_039.dex */
-public final class GraphicsStatsHistogramBucketProto {
-    public static final long FRAME_COUNT = 1120986464258L;
-    public static final long RENDER_MILLIS = 1120986464257L;
-}

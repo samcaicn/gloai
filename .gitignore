@@ -21,3 +21,6 @@ app-android/.idea/
 
 # ZipVoice 模型缓存（约 180MB，本地保留不入库）
 tools/zipvoice-model/
+
+# 本地工作辅助目录(临时分析/CI 副本)
+.workbuddy/

@@ -1,7 +1,0 @@
-package com.android.server.powerstats;
-
-/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_30_039.dex */
-public final class PowerStatsServiceResidencyProto {
-    public static final long POWER_ENTITY = 2246267895809L;
-    public static final long STATE_RESIDENCY_RESULT = 2246267895810L;
-}
