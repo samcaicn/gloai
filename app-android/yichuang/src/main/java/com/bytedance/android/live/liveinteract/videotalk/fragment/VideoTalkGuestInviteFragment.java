@@ -208,11 +208,11 @@ public final class VideoTalkGuestInviteFragment extends a.a {
             VideoTalkGuestInviteFragment.access$setMDialog$p(videoTalkGuestInviteFragment, bVar2);
             videoTalkGuestInviteFragment.setDataCenter(aVar);
             videoTalkGuestInviteFragment.setRequestPage(str);
-            com.bytedance.c.a.g a = j.a(RoomContext.class);
+            com.bytedance.live.datacontext.DataContext a = j.a(RoomContext.class);
             if (!ZeusTransformUtils.instanceOf(a, RoomContext.class)) {
                 a = null;
             }
-            videoTalkGuestInviteFragment.setRoomContext((RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite"));
+            videoTalkGuestInviteFragment.setRoomContext((RoomContext) ZeusTransformUtils.preCheckCast((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast((RoomContext) ZeusTransformUtils.preCheckCast(a, RoomContext.class, "com.byted.broadcast.lite"), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), RoomContext.class, "com.byted.broadcast.lite"));
             return videoTalkGuestInviteFragment;
         }
     }

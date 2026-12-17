@@ -13,7 +13,7 @@ import com.bytedance.android.livesdk.action.BaseActionMethod;
 import com.bytedance.android.livesdk.gift.model.c;
 import com.bytedance.android.livesdk.gift.model.g;
 import com.bytedance.android.livesdk.log.model.a;
-import com.bytedance.android.livesdk.u.c.p;
+import com.bytedance.android.livesdk.log.model.LiveShareLog;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.log.model.y;

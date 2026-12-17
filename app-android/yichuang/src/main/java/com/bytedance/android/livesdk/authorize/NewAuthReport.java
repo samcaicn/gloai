@@ -9,7 +9,7 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.q;
+import com.bytedance.live.datacontext.IConstantNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

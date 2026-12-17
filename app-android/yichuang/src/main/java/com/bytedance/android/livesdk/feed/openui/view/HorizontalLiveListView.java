@@ -341,7 +341,7 @@ public final class HorizontalLiveListView extends FrameLayout implements Lifecyc
             getFeedViewModel().f();
             return;
         }
-        String a2 = com.bytedance.android.live.core.feed.f.a(this.e, this.f, (FeedType) null, 4, (Object) null);
+        String a2 = com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a(this.e, this.f, (FeedType) null, 4, (Object) null);
         String str = this.e + '-' + this.f;
         Map<String, Object> map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("content_type", 1);

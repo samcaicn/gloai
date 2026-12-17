@@ -8,7 +8,7 @@ import kotlin.jvm.functions.Function0;
 
 /* compiled from: TypeDelegationPrefs.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\n\b&\u0018\u00002\u00020\u0001:\u0006\u000e\u000f\u0010\u0011\u0012\u0013B#\u0012\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0010\b\u0002\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0005¢\u0006\u0002\u0010\u0006R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0016\u0010\t\u001a\n \u000b*\u0004\u0018\u00010\n0\nX\u0082\u0004¢\u0006\u0002\n\u0000R\u0019\u0010\u0004\u001a\n\u0012\u0004\u0012\u00020\u0003\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\r¨\u0006\u0014"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;", "", "prefName", "", "userId", "Lkotlin/Function0;", "(Ljava/lang/String;Lkotlin/jvm/functions/Function0;)V", "getPrefName", "()Ljava/lang/String;", "prefs", "Lcom/bytedance/ies/utility/SharedPrefHelper;", "kotlin.jvm.PlatformType", "getUserId", "()Lkotlin/jvm/functions/Function0;", "PrefDailyKey", "PrefKey", "PrefUserDailyKey", "PrefUserKey", "PrefUserWeekKey", "PrefWeekKey", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.core.utils.av, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public abstract class TypeDelegationPrefs {
 
@@ -44,7 +44,7 @@ public abstract class TypeDelegationPrefs {
 
     /* compiled from: TypeDelegationPrefs.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000$\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0096\u0004\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\u00020\u0002B\u0015\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00028\u0000¢\u0006\u0002\u0010\u0006J$\u0010\f\u001a\u00028\u00002\b\u0010\r\u001a\u0004\u0018\u00010\u00022\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u000fH\u0096\u0002¢\u0006\u0002\u0010\u0010J,\u0010\u0011\u001a\u00020\u00122\b\u0010\r\u001a\u0004\u0018\u00010\u00022\n\u0010\u000e\u001a\u0006\u0012\u0002\b\u00030\u000f2\u0006\u0010\u0013\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0014R\u0016\u0010\u0005\u001a\u00028\u0000X\u0084\u0004¢\u0006\n\n\u0002\u0010\t\u001a\u0004\b\u0007\u0010\bR\u0014\u0010\u0003\u001a\u00020\u0004X\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000b¨\u0006\u0015"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefKey;", "T", "", "key", "", "default", "(Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;Ljava/lang/String;Ljava/lang/Object;)V", "getDefault", "()Ljava/lang/Object;", "Ljava/lang/Object;", "getKey", "()Ljava/lang/String;", "getValue", "thisRef", "property", "Lkotlin/reflect/KProperty;", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;", "setValue", "", "value", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.core.utils.av$b */
+    /* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class b<T> {
 
@@ -121,7 +121,7 @@ public abstract class TypeDelegationPrefs {
 
     /* compiled from: TypeDelegationPrefs.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0004\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\f\u0012\u0004\u0012\u0002H\u00010\u0003R\u00020\u0004B\u0015\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00028\u0000¢\u0006\u0002\u0010\bR\u0016\u0010\u0005\u001a\u00020\u00068TX\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u000b"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefUserKey;", "T", "", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefKey;", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;", "key", "", "default", "(Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;Ljava/lang/String;Ljava/lang/Object;)V", "getKey", "()Ljava/lang/String;", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.core.utils.av$d */
+    /* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public final class d<T> extends b<T> {
 
@@ -156,7 +156,7 @@ public abstract class TypeDelegationPrefs {
 
     /* compiled from: TypeDelegationPrefs.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0096\u0004\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\f\u0012\u0004\u0012\u0002H\u00010\u0003R\u00020\u0004B\u0015\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00028\u0000¢\u0006\u0002\u0010\bJ$\u0010\t\u001a\u00028\u00002\b\u0010\n\u001a\u0004\u0018\u00010\u00022\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\fH\u0096\u0002¢\u0006\u0002\u0010\rJ,\u0010\u000e\u001a\u00020\u000f2\b\u0010\n\u001a\u0004\u0018\u00010\u00022\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\f2\u0006\u0010\u0010\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefDailyKey;", "T", "", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefKey;", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;", "key", "", "default", "(Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;Ljava/lang/String;Ljava/lang/Object;)V", "getValue", "thisRef", "property", "Lkotlin/reflect/KProperty;", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;", "setValue", "", "value", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.core.utils.av$a */
+    /* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class a<T> extends b<T> {
 
@@ -216,7 +216,7 @@ public abstract class TypeDelegationPrefs {
 
     /* compiled from: TypeDelegationPrefs.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0004\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\f\u0012\u0004\u0012\u0002H\u00010\u0003R\u00020\u0004B\u0015\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00028\u0000¢\u0006\u0002\u0010\bR\u0016\u0010\u0005\u001a\u00020\u00068TX\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u000b"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefUserDailyKey;", "T", "", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefDailyKey;", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;", "key", "", "default", "(Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;Ljava/lang/String;Ljava/lang/Object;)V", "getKey", "()Ljava/lang/String;", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.core.utils.av$c */
+    /* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public final class c<T> extends a<T> {
 
@@ -249,7 +249,7 @@ public abstract class TypeDelegationPrefs {
 
     /* compiled from: TypeDelegationPrefs.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000,\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\b\u0096\u0004\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\f\u0012\u0004\u0012\u0002H\u00010\u0003R\u00020\u0004B\u0015\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00028\u0000¢\u0006\u0002\u0010\bJ$\u0010\t\u001a\u00028\u00002\b\u0010\n\u001a\u0004\u0018\u00010\u00022\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\fH\u0096\u0002¢\u0006\u0002\u0010\rJ,\u0010\u000e\u001a\u00020\u000f2\b\u0010\n\u001a\u0004\u0018\u00010\u00022\n\u0010\u000b\u001a\u0006\u0012\u0002\b\u00030\f2\u0006\u0010\u0010\u001a\u00028\u0000H\u0096\u0002¢\u0006\u0002\u0010\u0011¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefWeekKey;", "T", "", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefKey;", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;", "key", "", "default", "(Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;Ljava/lang/String;Ljava/lang/Object;)V", "getValue", "thisRef", "property", "Lkotlin/reflect/KProperty;", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;)Ljava/lang/Object;", "setValue", "", "value", "(Ljava/lang/Object;Lkotlin/reflect/KProperty;Ljava/lang/Object;)V", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.core.utils.av$f */
+    /* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class f<T> extends b<T> {
 
@@ -309,7 +309,7 @@ public abstract class TypeDelegationPrefs {
 
     /* compiled from: TypeDelegationPrefs.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001c\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\b\u0086\u0004\u0018\u0000*\b\b\u0000\u0010\u0001*\u00020\u00022\f\u0012\u0004\u0012\u0002H\u00010\u0003R\u00020\u0004B\u0015\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00028\u0000¢\u0006\u0002\u0010\bR\u0016\u0010\u0005\u001a\u00020\u00068TX\u0094\u0004¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\n¨\u0006\u000b"}, d2 = {"Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefUserWeekKey;", "T", "", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs$PrefWeekKey;", "Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;", "key", "", "default", "(Lcom/bytedance/android/live/core/utils/TypeDelegationPrefs;Ljava/lang/String;Ljava/lang/Object;)V", "getKey", "()Ljava/lang/String;", "liveutility_release"}, k = 1, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.live.core.utils.av$e */
+    /* renamed from: com.bytedance.android.live.core.utils.TypeDelegationPrefs$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public final class e<T> extends f<T> {
 

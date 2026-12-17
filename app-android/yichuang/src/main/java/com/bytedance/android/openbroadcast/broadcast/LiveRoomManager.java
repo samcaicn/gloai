@@ -361,7 +361,7 @@ public final class LiveRoomManager {
             jSONObject.put("extraParams", this.b.getExtraParams());
             this.e.a = String.valueOf(this.b.getRoomId());
             this.f.a = this.b.getOpenRoomId();
-            com.bytedance.android.dy.saas.auth.c a = com.bytedance.android.dy.saas.auth.b.a.a();
+            com.bytedance.android.dy.saas.auth.Token a = com.bytedance.android.dy.saas.auth.b.a.a();
             if (a != null) {
                 jSONObject.put("openid", a.b());
             }
@@ -423,7 +423,7 @@ public final class LiveRoomManager {
             jSONObject.put("extraParams", a2.getExtraParams());
             dVar.a = String.valueOf(a2.getRoomId());
             dVar2.a = a2.getOpenRoomId();
-            com.bytedance.android.dy.saas.auth.c a3 = com.bytedance.android.dy.saas.auth.b.a.a();
+            com.bytedance.android.dy.saas.auth.Token a3 = com.bytedance.android.dy.saas.auth.b.a.a();
             if (a3 != null) {
                 jSONObject.put("openid", a3.b());
             }

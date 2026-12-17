@@ -68,7 +68,7 @@ public final class CommerceWebActionHandler extends o {
         if (uri == null) {
             return false;
         }
-        com.bytedance.android.live.browser.webview.b.d a2 = a(uri);
+        com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a2 = a(uri);
         if (a2 != null && (dialog = a2.getDialog()) != null) {
             dialog.setOnDismissListener((DialogInterface.OnDismissListener) ZeusTransformUtils.preCheckCast(a.a, DialogInterface.OnDismissListener.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
@@ -95,7 +95,7 @@ public final class CommerceWebActionHandler extends o {
     }
 
     @Override // com.bytedance.android.livesdk.schema.o, com.bytedance.android.livesdk.schema.a, com.bytedance.android.livesdk.schema.interfaces.IWebViewActionHandler
-    public com.bytedance.android.live.browser.webview.b.d a(Uri uri) {
+    public com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a(Uri uri) {
         String str;
         if (uri == null || (str = uri.getQueryParameter("type")) == null) {
             str = "";

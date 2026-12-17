@@ -13,7 +13,7 @@ import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.core.utils.k;
+import com.bytedance.android.live.core.utils.DataCenterCommonFields;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.bytedance.android.livesdk.chatroom.event.aq;

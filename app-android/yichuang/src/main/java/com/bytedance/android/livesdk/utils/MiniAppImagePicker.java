@@ -11,7 +11,7 @@ import kotlin.Metadata;
 
 /* compiled from: MiniAppImagePicker.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000:\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001BE\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t\u0012\u0006\u0010\n\u001a\u00020\t\u0012\u0006\u0010\u000b\u001a\u00020\t\u0012\u0006\u0010\f\u001a\u00020\t\u0012\u0006\u0010\r\u001a\u00020\u000e¢\u0006\u0002\u0010\u000fJ\u0010\u0010\u0015\u001a\u00020\u00162\u0006\u0010\u0017\u001a\u00020\u0014H\u0016J\b\u0010\u0018\u001a\u00020\u0016H\u0016R\u0014\u0010\u0010\u001a\u00020\tX\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0011\u0010\u0012R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0019"}, d2 = {"Lcom/bytedance/android/livesdk/utils/MiniAppImagePicker;", "Lcom/bytedance/android/livesdk/utils/ImagePicker;", "activity", "Landroid/app/Activity;", "fragment", "Landroidx/fragment/app/Fragment;", "tag", "", "aspectWidth", "", "aspectHeight", "minWidth", "minHeight", "listener", "Lcom/bytedance/android/live/room/IImagePicker$PickListener;", "(Landroid/app/Activity;Landroid/support/v4/app/Fragment;Ljava/lang/String;IIIILcom/bytedance/android/live/room/IImagePicker$PickListener;)V", "INDEX_USE_MINIAPP_COVER", "getINDEX_USE_MINIAPP_COVER", "()I", "isCanModify", "", "setCanModify", "", "canModify", "showChooserDialog", "livesdk_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.livesdk.utils.be, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.utils.MiniAppImagePicker, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class MiniAppImagePicker extends ac {
     private final int h;
@@ -81,7 +81,7 @@ public final class MiniAppImagePicker extends ac {
 
     /* compiled from: MiniAppImagePicker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "dialog", "Landroid/content/DialogInterface;", "which", "", "onClick"}, k = 3, mv = {1, 1, 16})
-    /* renamed from: com.bytedance.android.livesdk.utils.be$a */
+    /* renamed from: com.bytedance.android.livesdk.utils.MiniAppImagePicker$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class a implements DialogInterface.OnClickListener {
         a() {

@@ -4,7 +4,7 @@ import android.content.Context;
 import android.net.Uri;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.monitor.a;
-import com.bytedance.android.live.core.c.g;
+import com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.livesdk.schema.interfaces.BaseSchemaModel;
 import com.bytedance.android.livesdkapi.app.AppConstants;
@@ -27,7 +27,7 @@ public final class BroadcastActionHandler implements com.bytedance.android.lives
         if (uri == null) {
             return false;
         }
-        com.bytedance.android.live.core.c.g.a(a.a.c, g.b.j, "开播未打入", uri.toString(), "BroadcastActionHandler", (JSONObject) null, 32, (Object) null);
+        com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor.a(a.a.c, g.b.j, "开播未打入", uri.toString(), "BroadcastActionHandler", (JSONObject) null, 32, (Object) null);
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_broadcast_disable, "string", "ttlive_broadcast_disable"));
         return true;
     }

@@ -61,7 +61,7 @@ public class FullVideoButtonWidget extends LiveWidget implements Observer<com.by
                 FullVideoButtonWidget.this.a((Integer) obj);
             }
         };
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.i);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.i);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -97,7 +97,7 @@ public class FullVideoButtonWidget extends LiveWidget implements Observer<com.by
 
     public void onDestroy() {
         this.dataCenter.a(this);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.i);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.i);
         super.onDestroy();
     }
 

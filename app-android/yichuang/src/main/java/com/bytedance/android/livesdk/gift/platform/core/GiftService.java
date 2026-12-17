@@ -199,8 +199,8 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
         return com.bytedance.android.livesdk.gift.platform.business.effect.assets.d.a(str).c(j);
     }
 
-    public void registerMonkeyGameEngine(com.bytedance.android.live.gift.a.a.a aVar) {
-        com.bytedance.android.livesdk.gift.platform.core.manager.e.a().a((com.bytedance.android.live.gift.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.gift.a.a.a.class, "com.byted.broadcast.lite"));
+    public void registerMonkeyGameEngine(com.bytedance.android.live.gift.BaseCommentGiftGuideView.a.a aVar) {
+        com.bytedance.android.livesdk.gift.platform.core.manager.e.a().a((com.bytedance.android.live.gift.BaseCommentGiftGuideView.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.gift.BaseCommentGiftGuideView.a.a.class, "com.byted.broadcast.lite"));
     }
 
     public void removeMonkeyGameEngine() {
@@ -359,7 +359,7 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
         };
     }
 
-    public com.bytedance.android.live.gift.a getCommentGiftGuideView(Context context) {
+    public com.bytedance.android.live.gift.BaseCommentGiftGuideView getCommentGiftGuideView(Context context) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         CommentGiftGuideViewFactory commentGiftGuideViewFactory = this.mCommentGiftGuideViewFactory;
         if (commentGiftGuideViewFactory != null) {

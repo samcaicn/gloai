@@ -626,7 +626,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                     }
                 }
                 if ((i == 25 || i == 24) && !a.this.k()) {
-                    com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.a(0, i, keyEvent));
+                    com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.a(0, i, keyEvent));
                     return false;
                 }
                 if (keyEvent.getAction() == 0) {
@@ -705,7 +705,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                 hashMap.put("anchor_id", a.this.e.getOwner().getId());
                 hashMap.put("gift_id", String.valueOf(jVar.d()));
                 if (a.this.e != null) {
-                    hashMap.put("live_type", com.bytedance.android.livesdk.utils.ar.a.a(a.this.e.getStreamType()));
+                    hashMap.put("live_type", com.bytedance.android.livesdk.utils.LiveTypeUtils.a.a(a.this.e.getStreamType()));
                 }
                 hashMap.put("gift_type", "convenient_gift");
                 hashMap.put("source", str2);
@@ -733,9 +733,9 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                 hashMap.put("to_user_type", "anchor");
                 hashMap.put("send_gift_scene", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).changeMode2String(((Integer) ZeusTransformUtils.preCheckCast(a.this.y.b("data_link_state", 0), Integer.class, "com.byted.broadcast.lite")).intValue()));
                 hashMap.put("from_room_id", l.-CC.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class)));
-                hashMap.putAll(com.bytedance.android.livesdk.utils.ar.a.a(a.this.e));
+                hashMap.putAll(com.bytedance.android.livesdk.utils.LiveTypeUtils.a.a(a.this.e));
                 LiveAccessibilityHelper.a(hashMap, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(a.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
-                com.bytedance.android.livesdk.log.h.a().a("livesdk_send_gift", hashMap, new Object[]{com.bytedance.android.livesdk.u.c.p.class, com.bytedance.android.livesdk.log.model.u.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_send_gift", hashMap, new Object[]{com.bytedance.android.livesdk.log.model.LiveShareLog.class, com.bytedance.android.livesdk.log.model.u.class});
             }
 
             public void b() {
@@ -892,9 +892,9 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
         super.onCreate((Bundle) null);
         setStyle(1, ZeusTransformUtils.mapRes(R.style.ttlive_full_screen_dialog, "style", "ttlive_full_screen_dialog"));
         setCancelable(false);
-        com.bytedance.android.livesdk.utils.ag.a.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.utils.LiveActivityHelper.a.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
         i();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         if (this.x == null) {
             this.x = LiveMode.VIDEO;
         }
@@ -1049,9 +1049,9 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                 a.this.a((com.bytedance.android.livesdk.event.i) obj);
             }
         });
-        a(com.bytedance.android.livesdk.q.k.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.ui.-$$Lambda$iacC43JQ2qxL3DCYHLQJk_QJPl0
+        a(com.bytedance.android.livesdk.TobGoldBoxHelper.k.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.ui.-$$Lambda$iacC43JQ2qxL3DCYHLQJk_QJPl0
             public final void accept(Object obj) {
-                a.this.a((com.bytedance.android.livesdk.q.k) obj);
+                a.this.a((com.bytedance.android.livesdk.TobGoldBoxHelper.k) obj);
             }
         });
         a(com.bytedance.android.livesdk.kickout.a.b.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.ui.-$$Lambda$NPKlS8vt1d8R8_Y8xYKJ5aRQwFM
@@ -1119,9 +1119,9 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                 a.this.a((com.bytedance.android.livesdk.chatroom.event.l) obj);
             }
         });
-        a(com.bytedance.android.livesdk.q.d.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.ui.-$$Lambda$AlduLuFjCrjT06I8vWR7UBFBApE
+        a(com.bytedance.android.livesdk.TobGoldBoxHelper.d.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.ui.-$$Lambda$AlduLuFjCrjT06I8vWR7UBFBApE
             public final void accept(Object obj) {
-                a.this.a((com.bytedance.android.livesdk.q.d) obj);
+                a.this.a((com.bytedance.android.livesdk.TobGoldBoxHelper.d) obj);
             }
         });
         a(RoomTopRightBannerEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.ui.-$$Lambda$OV3Al3xB5mEtpoGxgrtCgQHhCVk
@@ -1840,7 +1840,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
             aVar2.f(com.bytedance.android.livesdk.chatroom.utils.n.e());
             aVar2.g(com.bytedance.android.livesdk.chatroom.utils.n.f());
             aVar2.d(com.bytedance.android.livesdk.chatroom.utils.n.g());
-            aVar2.b(com.bytedance.android.livesdk.utils.ag.a.a());
+            aVar2.b(com.bytedance.android.livesdk.utils.LiveActivityHelper.a.a());
             aVar2.h(ac());
             com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
             if (a2 != null) {
@@ -3122,7 +3122,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
     }
 
     public void a(long j) {
-        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.k(false, 2));
+        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.k(false, 2));
         if (this.w.hasMessages(200)) {
             this.w.removeMessages(200);
         }
@@ -4251,7 +4251,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                             hashMap.put("order", String.valueOf(userProfileEvent.order));
                         }
                         hashMap.put("from_room_id", l.-CC.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class)));
-                        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_click_user", hashMap, new Object[]{com.bytedance.android.livesdk.u.c.p.class, Room.class, new com.bytedance.android.livesdk.log.model.s().a("live_detail").b("live_interact"), new com.bytedance.android.livesdk.u.c.c().a(userProfileEvent.mClickUserPosition), new com.bytedance.android.livesdk.log.model.v(), com.bytedance.android.livesdk.log.model.j.a()});
+                        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_click_user", hashMap, new Object[]{com.bytedance.android.livesdk.log.model.LiveShareLog.class, Room.class, new com.bytedance.android.livesdk.log.model.s().a("live_detail").b("live_interact"), new com.bytedance.android.livesdk.u.c.c().a(userProfileEvent.mClickUserPosition), new com.bytedance.android.livesdk.log.model.v(), com.bytedance.android.livesdk.log.model.j.a()});
                         JSONObject jSONObject = new JSONObject();
                         try {
                             LiveLynxProfileScheme liveLynxProfileScheme = (LiveLynxProfileScheme) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.PROFILE_DIALOG_LYNX_SCHEME.getValue(), LiveLynxProfileScheme.class, "com.byted.broadcast.lite");
@@ -4287,7 +4287,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
         this.y.a("data_login_event", abVar);
     }
 
-    public void a(com.bytedance.android.livesdk.q.d dVar) {
+    public void a(com.bytedance.android.livesdk.TobGoldBoxHelper.d dVar) {
         b(dVar.a(), false);
     }
 
@@ -4299,7 +4299,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
         a(userProfileEvent);
     }
 
-    public void a(com.bytedance.android.livesdk.q.k kVar) {
+    public void a(com.bytedance.android.livesdk.TobGoldBoxHelper.k kVar) {
         if (this.aD != null) {
             if (kVar.getType() == 2 || SystemClock.elapsedRealtime() - this.aD.b() <= ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.config.ak.C.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() * 1000) {
                 this.aB = kVar.a();
@@ -4350,7 +4350,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
                 a((Sticker) ZeusTransformUtils.preCheckCast(message.obj, Sticker.class, "com.byted.broadcast.lite"));
                 this.y.a("data_has_sticker_effective", true);
             } else if (message.what == 200) {
-                com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.k(true, 2));
+                com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.k(true, 2));
             }
         }
     }
@@ -5957,7 +5957,7 @@ public abstract class a extends DialogFragment implements Observer<com.bytedance
         aVar.d(com.bytedance.android.livesdk.chatroom.utils.n.b());
         aVar.c(com.bytedance.android.livesdk.chatroom.utils.n.c());
         aVar.d(com.bytedance.android.livesdk.chatroom.utils.n.g());
-        aVar.b(com.bytedance.android.livesdk.utils.ag.a.a());
+        aVar.b(com.bytedance.android.livesdk.utils.LiveActivityHelper.a.a());
         aVar.h(ac());
         com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (a2 != null) {

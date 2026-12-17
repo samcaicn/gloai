@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.widget.c;
+package com.bytedance.android.livesdk.widget.CommonBottomDialog;
 
 import android.content.Context;
 import android.graphics.PointF;
@@ -37,7 +37,7 @@ public class a extends c {
         return this;
     }
 
-    @Override // com.bytedance.android.livesdk.widget.c.c
+    @Override // com.bytedance.android.livesdk.widget.CommonBottomDialog.c
     public int[] calculateDistanceToFinalSnap(RecyclerView.LayoutManager layoutManager, View view) {
         int[] iArr = new int[2];
         if (layoutManager.canScrollHorizontally()) {
@@ -85,7 +85,7 @@ public class a extends c {
         return 0;
     }
 
-    @Override // com.bytedance.android.livesdk.widget.c.c
+    @Override // com.bytedance.android.livesdk.widget.CommonBottomDialog.c
     public View findSnapView(RecyclerView.LayoutManager layoutManager) {
         if (layoutManager.canScrollVertically()) {
             return findCenterView(layoutManager, getVerticalHelper(layoutManager));
@@ -128,7 +128,7 @@ public class a extends c {
         return view;
     }
 
-    @Override // com.bytedance.android.livesdk.widget.c.c
+    @Override // com.bytedance.android.livesdk.widget.CommonBottomDialog.c
     public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int i, int i2) {
         int position;
         PointF computeScrollVectorForPosition;
@@ -172,10 +172,10 @@ public class a extends c {
         return view;
     }
 
-    @Override // com.bytedance.android.livesdk.widget.c.c
+    @Override // com.bytedance.android.livesdk.widget.CommonBottomDialog.c
     public LinearSmoothScroller createSnapScroller(RecyclerView.LayoutManager layoutManager) {
         if (ZeusTransformUtils.instanceOf(layoutManager, RecyclerView.SmoothScroller.ScrollVectorProvider.class)) {
-            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.mRecyclerView.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.bytedance.android.livesdk.widget.c.a.1
+            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.mRecyclerView.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.bytedance.android.livesdk.widget.CommonBottomDialog.a.1
                 final /* synthetic */ a a;
 
                 public PointF computeScrollVectorForPosition(int i) {
@@ -194,7 +194,7 @@ public class a extends c {
                         r2.<init>(r4)
                         return
                     */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.widget.c.a.AnonymousClass1.<init>(com.bytedance.android.livesdk.widget.c.a, android.content.Context):void");
+                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.widget.CommonBottomDialog.a.AnonymousClass1.<init>(com.bytedance.android.livesdk.widget.CommonBottomDialog.a, android.content.Context):void");
                 }
 
                 public void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {

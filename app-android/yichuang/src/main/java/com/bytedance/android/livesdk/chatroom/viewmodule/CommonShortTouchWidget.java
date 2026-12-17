@@ -27,7 +27,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.ShortTermIndicatorConf
 import com.bytedance.android.livesdkapi.sti.IShortTermIndicatorManager;
 import com.bytedance.android.livesdkapi.sti.framework.IIconModel;
 import com.bytedance.android.livesdkapi.sti.framework.IShortTermIconFramework;
-import com.bytedance.c.a.r;
+import com.bytedance.live.datacontext.IConstantNullable;
 import com.bytedance.common.utility.collection.CollectionUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;
@@ -466,7 +466,7 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
     /* JADX INFO: Access modifiers changed from: private */
     public final String a(String str) {
         String str2;
-        com.bytedance.c.a.w<Room> a2;
+        com.bytedance.live.datacontext.IMutableNonNull<Room> a2;
         Room room;
         Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
         String c2 = com.bytedance.android.livesdk.chatroom.utils.n.c();

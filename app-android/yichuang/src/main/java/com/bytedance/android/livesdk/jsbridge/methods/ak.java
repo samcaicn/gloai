@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.jsbridge.methods;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.browser.jsbridge.b.r;
+import com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -13,8 +13,8 @@ import org.json.JSONObject;
 
 /* compiled from: UserInfoMethod.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class ak extends com.bytedance.android.live.browser.jsbridge.b.g<JSONObject, com.bytedance.android.live.browser.jsbridge.b.r> {
-    static /* synthetic */ void a(ak akVar, com.bytedance.android.live.browser.jsbridge.b.r rVar, com.bytedance.android.livesdk.user.f fVar, com.bytedance.android.live.base.model.user.k kVar, com.bytedance.android.live.base.model.user.h hVar) {
+public class ak extends com.bytedance.android.live.browser.jsbridge.b.g<JSONObject, com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel> {
+    static /* synthetic */ void a(ak akVar, com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel rVar, com.bytedance.android.livesdk.user.f fVar, com.bytedance.android.live.base.model.user.k kVar, com.bytedance.android.live.base.model.user.h hVar) {
         akVar.a(rVar, (com.bytedance.android.livesdk.user.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.user.f.class, "com.byted.broadcast.lite"), kVar, (com.bytedance.android.live.base.model.user.h) ZeusTransformUtils.wrapperContextForParams(hVar, com.bytedance.android.live.base.model.user.h.class, "com.byted.broadcast.lite"));
     }
 
@@ -31,7 +31,7 @@ public class ak extends com.bytedance.android.live.browser.jsbridge.b.g<JSONObje
     }
 
     private void a() {
-        com.bytedance.android.live.browser.jsbridge.b.r rVar = new com.bytedance.android.live.browser.jsbridge.b.r();
+        com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel rVar = new com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel();
         long hostUserId = TTLiveSDK.hostService().user().hostUserId();
         if (hostUserId != 0) {
             rVar.a(1);
@@ -49,7 +49,7 @@ public class ak extends com.bytedance.android.live.browser.jsbridge.b.g<JSONObje
         com.bytedance.android.livesdk.user.f user = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user();
         com.bytedance.android.live.base.model.user.k userAttr = user.a().getUserAttr();
         com.bytedance.android.live.base.model.user.h a = user.a();
-        com.bytedance.android.live.browser.jsbridge.b.r rVar = new com.bytedance.android.live.browser.jsbridge.b.r();
+        com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel rVar = new com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel();
         if (user.d()) {
             rVar.a(1);
         } else {
@@ -57,7 +57,7 @@ public class ak extends com.bytedance.android.live.browser.jsbridge.b.g<JSONObje
         }
         if (user.d() && TextUtils.isEmpty(a.getId())) {
             user.k().subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new SingleObserver<com.bytedance.android.live.base.model.user.h>(this, rVar, user, userAttr, a) { // from class: com.bytedance.android.livesdk.jsbridge.methods.ak.1
-                final /* synthetic */ com.bytedance.android.live.browser.jsbridge.b.r a;
+                final /* synthetic */ com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel a;
                 final /* synthetic */ com.bytedance.android.livesdk.user.f b;
                 final /* synthetic */ com.bytedance.android.live.base.model.user.k c;
                 final /* synthetic */ com.bytedance.android.live.base.model.user.h d;
@@ -92,7 +92,7 @@ public class ak extends com.bytedance.android.live.browser.jsbridge.b.g<JSONObje
         }
     }
 
-    private void a(com.bytedance.android.live.browser.jsbridge.b.r rVar, com.bytedance.android.livesdk.user.f fVar, com.bytedance.android.live.base.model.user.k kVar, com.bytedance.android.live.base.model.user.h hVar) {
+    private void a(com.bytedance.android.live.browser.jsbridge.base.UserInfoResultModel rVar, com.bytedance.android.livesdk.user.f fVar, com.bytedance.android.live.base.model.user.k kVar, com.bytedance.android.live.base.model.user.h hVar) {
         com.bytedance.android.livesdk.user.f fVar2 = (com.bytedance.android.livesdk.user.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.user.f.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.base.model.user.h hVar2 = (com.bytedance.android.live.base.model.user.h) ZeusTransformUtils.wrapperContextForParams(hVar, com.bytedance.android.live.base.model.user.h.class, "com.byted.broadcast.lite");
         if (fVar2.d()) {

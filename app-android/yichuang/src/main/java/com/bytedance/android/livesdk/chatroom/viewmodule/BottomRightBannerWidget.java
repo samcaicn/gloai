@@ -152,7 +152,7 @@ public class BottomRightBannerWidget extends LiveRecyclableWidget implements Obs
             });
         }
         this.dataCenter.a("data_pre_show_keyboard", this).a("data_xt_landscape_tab_change", this).a("data_keyboard_status", this);
-        a(com.bytedance.android.livesdk.q.b.class);
+        a(com.bytedance.android.livesdk.TobGoldBoxHelper.b.class);
         ((v) ZeusTransformUtils.preCheckCast(TTLiveSDKContext.getHostService().g().i().onBackpressureLatest().filter(new Predicate() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$BottomRightBannerWidget$8oxNiOhq_HM7-_rsGAFkAXTlIm4
             public final boolean test(Object obj) {
                 boolean b;
@@ -497,12 +497,12 @@ public class BottomRightBannerWidget extends LiveRecyclableWidget implements Obs
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(Object obj) throws Exception {
-        if (ZeusTransformUtils.instanceOf(obj, com.bytedance.android.livesdk.q.b.class)) {
-            a((com.bytedance.android.livesdk.q.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.b.class, "com.byted.broadcast.lite"));
+        if (ZeusTransformUtils.instanceOf(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.b.class)) {
+            a((com.bytedance.android.livesdk.TobGoldBoxHelper.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.b.class, "com.byted.broadcast.lite"));
         }
     }
 
-    private void a(com.bytedance.android.livesdk.q.b bVar) {
+    private void a(com.bytedance.android.livesdk.TobGoldBoxHelper.b bVar) {
         if (bVar != null && bVar.a() == 1) {
             try {
                 JSONObject jSONObject = new JSONObject();

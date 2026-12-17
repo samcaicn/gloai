@@ -39,7 +39,7 @@ public class ai {
     }
 
     private void c() {
-        if (((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).h() != 2) {
+        if (((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).h() != 2) {
             return;
         }
         try {
@@ -57,13 +57,13 @@ public class ai {
     }
 
     private void d() {
-        if (((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b()) {
+        if (((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b()) {
             f();
         }
     }
 
     private void e() {
-        if (((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g()) {
+        if (((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g()) {
             try {
                 if (this.b) {
                     MSManagerUtils.pause();
@@ -107,8 +107,8 @@ public class ai {
             }
         });
         AppLifeCycleMonitor.INSTANCE.getAppOnResumeOb().observeForever(new $$Lambda$ai$NRnXIU3QB16hA_hux4elaL7yM(this));
-        AppLifeCycleMonitor.INSTANCE.setFixFirstActCheckEnable(((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).i());
-        if (((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b() && ((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c()) {
+        AppLifeCycleMonitor.INSTANCE.setFixFirstActCheckEnable(((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).i());
+        if (((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b() && ((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c()) {
             return;
         }
         TTOpenLiveSettingUtil.settingUpdateFinish.subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.utils.-$$Lambda$ai$PFjq5LVZfvGkM_wvjSfAExE4oCM
@@ -119,14 +119,14 @@ public class ai {
     }
 
     public /* synthetic */ void c(Boolean bool) throws Exception {
-        AppLifeCycleMonitor.INSTANCE.setFixFirstActCheckEnable(((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).i());
-        if (!((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c()) {
+        AppLifeCycleMonitor.INSTANCE.setFixFirstActCheckEnable(((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).i());
+        if (!((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c()) {
             AppLifeCycleMonitor.INSTANCE.getAppOnResumeOb().removeObserver(new $$Lambda$ai$NRnXIU3QB16hA_hux4elaL7yM(this));
         }
-        com.bytedance.android.livesdk.ao.b.gS.setValue(Boolean.valueOf(((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d()));
-        com.bytedance.android.livesdk.ao.b.gT.setValue(Boolean.valueOf(((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).e()));
+        com.bytedance.android.livesdk.ao.b.gS.setValue(Boolean.valueOf(((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d()));
+        com.bytedance.android.livesdk.ao.b.gT.setValue(Boolean.valueOf(((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).e()));
         if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.gU.getValue(), Integer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).intValue() != -1) {
-            com.bytedance.android.livesdk.ao.b.gU.setValue(Integer.valueOf(((com.bytedance.android.livesdk.config.as) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.as.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).f() ? 1 : 0));
+            com.bytedance.android.livesdk.ao.b.gU.setValue(Integer.valueOf(((com.bytedance.android.livesdk.config.LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), com.bytedance.android.livesdk.config.LiveToBFeatureConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).f() ? 1 : 0));
         }
     }
 

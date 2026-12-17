@@ -9,8 +9,8 @@ import kotlin.jvm.JvmStatic;
 import kotlin.jvm.internal.l;
 
 /* compiled from: LiveFeedDrawerHelper.kt */
-@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u001c\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u00062\b\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0007J\u0012\u0010\b\u001a\u00020\u00062\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006H\u0007¨\u0006\t"}, d2 = {"Lcom/bytedance/android/live/core/feed/LiveFeedDrawerHelper;", "", "()V", "canShowMoreEntrance", "", "enterFromMerge", "", "enterMethod", "getLiveFeedUrlDrawer", "livecore_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.live.core.feed.b, reason: from Kotlin metadata */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\LiveFeedDrawerHelper\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0002\LiveFeedDrawerHelper\u0003\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\LiveFeedDrawerHelper\u0002¢\u0006\u0002\u0010\u0002J\u001c\u0010\u0003\u001a\u00020\u00042\LiveFeedDrawerHelper\u0010\u0005\u001a\u0004\u0018\u00010\u00062\LiveFeedDrawerHelper\u0010\u0007\u001a\u0004\u0018\u00010\u0006H\u0007J\u0012\u0010\LiveFeedDrawerHelper\u001a\u00020\u00062\LiveFeedDrawerHelper\u0010\u0005\u001a\u0004\u0018\u00010\u0006H\u0007¨\u0006\t"}, d2 = {"Lcom/bytedance/android/live/core/feed/LiveFeedDrawerHelper;", "", "()V", "canShowMoreEntrance", "", "enterFromMerge", "", "enterMethod", "getLiveFeedUrlDrawer", "livecore_release"}, k = 1, mv = {1, 1, 16})
+/* renamed from: com.bytedance.android.live.core.feed.LiveFeedDrawerHelper, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public final class LiveFeedDrawerHelper {
 
@@ -32,14 +32,14 @@ public final class LiveFeedDrawerHelper {
         }
         if (l.a(str, "live_merge_task")) {
             SettingKey settingKey = LiveConfigSettingKeys.LIVE_FEED_DRAWER;
-            l.b(settingKey, "LiveConfigSettingKeys.LIVE_FEED_DRAWER");
+            l.LiveFeedDrawerHelper(settingKey, "LiveConfigSettingKeys.LIVE_FEED_DRAWER");
             LiveFeedUrlDrawerConfig liveFeedUrlDrawerConfig = (LiveFeedUrlDrawerConfig) ZeusTransformUtils.preCheckCast(settingKey.getValue(), LiveFeedUrlDrawerConfig.class, "com.byted.broadcast.lite");
             if (liveFeedUrlDrawerConfig != null) {
                 liveFeedUrlDrawerConfig.getDrawerHotTask();
             }
         }
         SettingKey settingKey2 = LiveConfigSettingKeys.LIVE_FEED_DRAWER;
-        l.b(settingKey2, "LiveConfigSettingKeys.LIVE_FEED_DRAWER");
+        l.LiveFeedDrawerHelper(settingKey2, "LiveConfigSettingKeys.LIVE_FEED_DRAWER");
         LiveFeedUrlDrawerConfig liveFeedUrlDrawerConfig2 = (LiveFeedUrlDrawerConfig) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), LiveFeedUrlDrawerConfig.class, "com.byted.broadcast.lite");
         if (liveFeedUrlDrawerConfig2 == null || (str2 = liveFeedUrlDrawerConfig2.getDrawerHot()) == null) {
             str2 = "https://webcast-open.douyin.com/webcast/openapi/feed/?channel_id=161001";

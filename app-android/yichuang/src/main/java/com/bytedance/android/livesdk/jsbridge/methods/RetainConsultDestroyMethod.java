@@ -11,7 +11,7 @@ public final class RetainConsultDestroyMethod extends com.bytedance.ies.web.jsbr
     public Object invoke(Object obj, com.bytedance.ies.web.jsbridge2.g gVar) {
         kotlin.jvm.internal.l.d(obj, "p0");
         kotlin.jvm.internal.l.d(gVar, "p1");
-        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.q.j());
+        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.TobGoldBoxHelper.j());
         return null;
     }
 }

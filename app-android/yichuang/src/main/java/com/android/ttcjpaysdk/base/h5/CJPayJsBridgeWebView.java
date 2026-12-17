@@ -14,7 +14,7 @@ import android.widget.FrameLayout;
 import com.android.ttcjpaysdk.base.CJPayHostInfo;
 import com.android.ttcjpaysdk.base.statusbar.CJPayImmersedStatusBarUtils;
 import com.android.ttcjpaysdk.base.utils.CJPayBasicUtils;
-import com.bytedance.sdk.bridge.js.spec.e;
+import com.bytedance.sdk.bridge.js.spec.JsbridgeEventHelper;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;

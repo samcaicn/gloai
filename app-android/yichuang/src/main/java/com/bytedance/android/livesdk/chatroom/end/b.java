@@ -344,7 +344,7 @@ public class b extends d implements com.bytedance.android.live.room.g, OnBackPre
         this.z.setText(ZeusTransformUtils.mapRes(R.string.ttlive_live_end_video, "string", "ttlive_live_end_video"));
         this.y.setText(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_record_btn_hint_v2, "string", "ttlive_record_btn_hint_v2"), new Object[]{((IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite")).getHostWalletSetting().get("vcd_point_mark")}));
         this.y.setVisibility((this.I || AppConstants.IS_I18N) ? 4 : 0);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         long j = 0;
         if (this.a.getId() > 0 && this.a.getId() == ((Long) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.v.getValue(), Long.class, "com.byted.broadcast.lite")).longValue()) {
             j = Math.max(0L, SystemClock.elapsedRealtime() - ((Long) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.w.getValue(), Long.class, "com.byted.broadcast.lite")).longValue());

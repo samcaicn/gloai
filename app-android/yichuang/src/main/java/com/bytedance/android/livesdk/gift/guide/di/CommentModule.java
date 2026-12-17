@@ -26,10 +26,10 @@ public final class CommentModule {
         }
 
         @Override // com.bytedance.android.livesdk.gift.platform.core.providers.CommentGiftGuideViewFactory
-        public com.bytedance.android.live.gift.a a(Context context) {
+        public com.bytedance.android.live.gift.BaseCommentGiftGuideView a(Context context) {
             Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
             l.d(context2, "context");
-            return (com.bytedance.android.live.gift.a) ZeusTransformUtils.preCheckCast(new CommentGiftGuideView(context2, null, 0, 6, null), com.bytedance.android.live.gift.a.class, "com.byted.broadcast.lite");
+            return (com.bytedance.android.live.gift.BaseCommentGiftGuideView) ZeusTransformUtils.preCheckCast(new CommentGiftGuideView(context2, null, 0, 6, null), com.bytedance.android.live.gift.BaseCommentGiftGuideView.class, "com.byted.broadcast.lite");
         }
     }
 

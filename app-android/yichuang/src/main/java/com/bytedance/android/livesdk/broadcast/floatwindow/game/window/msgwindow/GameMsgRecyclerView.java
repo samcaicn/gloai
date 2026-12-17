@@ -9,7 +9,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.utils.y;
+import com.bytedance.android.livesdk.utils.GiftMessageUtils;
 import com.bytedance.android.livesdk.widget.LiveOuterMessageRecyclerView;
 import com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

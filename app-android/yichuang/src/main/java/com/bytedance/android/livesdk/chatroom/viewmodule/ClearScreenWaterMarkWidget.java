@@ -197,7 +197,7 @@ public final class ClearScreenWaterMarkWidget extends LiveRecyclableWidget {
     /* JADX INFO: Access modifiers changed from: private */
     public final void b() {
         if (this.c == null) {
-            Disposable subscribe = com.bytedance.android.live.core.rxutils.g.a.a(60L, 60L, TimeUnit.SECONDS).map((Function) ZeusTransformUtils.preCheckCast(b.a, Function.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.a, Consumer.class, "com.byted.broadcast.lite"));
+            Disposable subscribe = com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(60L, 60L, TimeUnit.SECONDS).map((Function) ZeusTransformUtils.preCheckCast(b.a, Function.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.a, Consumer.class, "com.byted.broadcast.lite"));
             this.c = subscribe;
             this.a.add(subscribe);
         }

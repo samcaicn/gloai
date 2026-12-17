@@ -15,7 +15,7 @@ import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.log.l;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

@@ -725,7 +725,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…IRoomService::class.java)");
             Room currentRoom = ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom();
             if (currentRoom != null) {
-                hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.ar.a.a(currentRoom), Map.class, "com.byted.broadcast.lite"));
+                hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.LiveTypeUtils.a.a(currentRoom), Map.class, "com.byted.broadcast.lite"));
             }
             a.a("livesdk_backgroud_cut", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.log.model.s.class});
         }
@@ -1775,7 +1775,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
         SettingKey<Integer> settingKey = LiveSettingKeys.LIVE_CHECK_PLAYER_STATUS_COUNT;
         kotlin.jvm.internal.l.b(settingKey, "LiveSettingKeys.LIVE_CHECK_PLAYER_STATUS_COUNT");
         if (kotlin.jvm.internal.l.a(((Number) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Number.class, "com.byted.broadcast.lite")).intValue(), 0) > 0) {
-            ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.g.a.a(1000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a((io.reactivex.Observer) ZeusTransformUtils.preCheckCast(new w(), io.reactivex.Observer.class, "com.byted.broadcast.lite"));
+            ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(1000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a((io.reactivex.Observer) ZeusTransformUtils.preCheckCast(new w(), io.reactivex.Observer.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -2185,7 +2185,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             if (r0 == 0) goto L86
             boolean r0 = r9.U()
             if (r0 != 0) goto L86
-            com.bytedance.android.live.liveinteract.api.a.a.a r0 = com.bytedance.android.live.liveinteract.api.a.a.a.a()
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a r0 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a()
             kotlin.jvm.internal.l.b(r0, r5)
             java.lang.Object r0 = r0.q()
             java.lang.Class<java.lang.Integer> r6 = java.lang.Integer.class
@@ -2229,7 +2229,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             if (r3 == 0) goto Lce
             boolean r3 = r9.U()
             if (r3 != 0) goto Lce
-            com.bytedance.android.live.liveinteract.api.a.a.a r3 = com.bytedance.android.live.liveinteract.api.a.a.a.a()
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a r3 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a()
             kotlin.jvm.internal.l.b(r3, r5)
             java.lang.Object r3 = r3.q()
             java.lang.Class<java.lang.Integer> r5 = java.lang.Integer.class

@@ -74,15 +74,15 @@ public final class LiveGiftTopTabStyleWidget extends Widget implements View.OnCl
     /* compiled from: LiveGiftTopTabStyleWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/android/livesdk/event/FirstRechargeSuccessEvent;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class b<T> implements Consumer<com.bytedance.android.livesdk.q.c> {
+    static final class b<T> implements Consumer<com.bytedance.android.livesdk.TobGoldBoxHelper.c> {
         b() {
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.android.livesdk.q.c) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.c.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.livesdk.TobGoldBoxHelper.c) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.c.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.livesdk.q.c cVar) {
+        public final void a(com.bytedance.android.livesdk.TobGoldBoxHelper.c cVar) {
             GiftPage giftPage = (GiftPage) ZeusTransformUtils.preCheckCast((Object) null, GiftPage.class, "com.byted.broadcast.lite");
             Iterator it = LiveGiftTopTabStyleWidget.this.a.iterator();
             while (it.hasNext()) {
@@ -156,7 +156,7 @@ public final class LiveGiftTopTabStyleWidget extends Widget implements View.OnCl
         if (disposable2 != null && !disposable2.isDisposed() && (disposable = this.n) != null) {
             disposable.dispose();
         }
-        this.n = com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.c.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
+        this.n = com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.c.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
         this.o.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite"), (Observer<com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.e>) ZeusTransformUtils.preCheckCast(new c(), Observer.class, "com.byted.broadcast.lite"));
         com.bytedance.android.livesdk.gift.util.a.a("GifDialogViewModel", (LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite"), (Observer) ZeusTransformUtils.preCheckCast(new d(), Observer.class, "com.byted.broadcast.lite"), false, 8, null);
         b();

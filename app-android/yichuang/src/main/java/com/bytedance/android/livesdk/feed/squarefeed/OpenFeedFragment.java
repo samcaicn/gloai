@@ -974,7 +974,7 @@ public final class OpenFeedFragment extends BaseOpenFeedFragment implements IFee
                 if (openFeedParams == null) {
                     kotlin.jvm.internal.l.a();
                 }
-                a2 = com.bytedance.android.live.core.feed.f.a(i2, j3, openFeedParams.getFeedType());
+                a2 = com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a(i2, j3, openFeedParams.getFeedType());
             } else {
                 OpenFeedParams openFeedParams2 = this.b;
                 if (openFeedParams2 == null) {
@@ -1004,7 +1004,7 @@ public final class OpenFeedFragment extends BaseOpenFeedFragment implements IFee
                         }
                     }
                 }
-                a2 = com.bytedance.android.live.core.utils.p.a.a(i3);
+                a2 = com.bytedance.android.live.core.utils.FeedUrl.a.a(i3);
             }
             a(a2);
         } else {

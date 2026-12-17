@@ -477,7 +477,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
             return;
         }
         if (dVar == null || dVar.z != g.a.b.ordinal()) {
-            com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
             l.b(a2, "LinkPlayerState.inst()");
             Integer num = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
             if (num != null && num.intValue() == 0) {
@@ -798,7 +798,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         if (cityEffect == null) {
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a, "LinkPlayerState.inst()");
         if (a.f()) {
             this.mCityEffectList.add(cityEffect);
@@ -812,7 +812,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         int i = this.mCityEffectNum - 1;
         this.mCityEffectNum = i;
         if (i == 0) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a(false);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(false);
             if (this.mCityEffectList.size() > 0) {
                 realStartCityAnimation((CityEffect) ZeusTransformUtils.preCheckCast(this.mCityEffectList.remove(0), CityEffect.class, "com.byted.broadcast.lite"));
             }
@@ -821,7 +821,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
 
     private final void realStartCityAnimation(CityEffect cityEffect) {
         Integer num;
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(true);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(true);
         this.mCityEffectNum = 0;
         List list = cityEffect.showEffectUserIdList;
         if (list != null) {

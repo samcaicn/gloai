@@ -100,7 +100,7 @@ public final class EndMicRoomTask extends IRoomTask {
         if (iInteractService != null && (interactAudienceService = iInteractService.getInteractAudienceService()) != null) {
             User user2 = (User) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf(a2, User.class) ? a2 : null, User.class, "com.byted.broadcast.lite");
             if (user2 != null && iInteractService.isMicRoomHost(user2.getId()) && interactAudienceService.a(false, user2)) {
-                IInteractService.micRoomHostStateMap.put("is_host_auto_apply", Integer.valueOf(com.bytedance.android.live.liveinteract.api.a.a.a.a().g));
+                IInteractService.micRoomHostStateMap.put("is_host_auto_apply", Integer.valueOf(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g));
             }
         }
         com.bytedance.android.livesdk.ak.a.a().a(jumpToOtherRoomEvent);

@@ -2,7 +2,7 @@ package com.bytedance.android.openbroadcast.plugin.auth;
 
 import android.app.Application;
 import com.bytedance.android.dy.saas.auth.b;
-import com.bytedance.android.dy.saas.auth.c;
+import com.bytedance.android.dy.saas.auth.Token;
 import com.bytedance.android.livehostapi.platform.IHostTokenInjectionAuthWrapper;
 import com.bytedance.android.livehostapi.platform.IHostTokenRevokeHandler;
 import com.bytedance.android.livehostapi.platform.TokenInfoWrapper;
@@ -120,7 +120,7 @@ public final class IntegratedLiveAuth implements IHostTokenInjectionAuthWrapper,
             boolean r10 = r9.shouldRefresh(r10)
             if (r10 == 0) goto L4f
             com.bytedance.android.dy.saas.auth.b r10 = com.bytedance.android.dy.saas.auth.b.a
-            com.bytedance.android.dy.saas.auth.c r10 = r10.a()
+            com.bytedance.android.dy.saas.auth.Token r10 = r10.a()
             if (r10 == 0) goto L42
             java.lang.String r10 = r10.e()
             if (r10 != 0) goto L44

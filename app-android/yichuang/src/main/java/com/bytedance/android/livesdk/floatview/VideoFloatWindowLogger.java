@@ -8,7 +8,7 @@ import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.model.s;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.InnerContextEntity;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

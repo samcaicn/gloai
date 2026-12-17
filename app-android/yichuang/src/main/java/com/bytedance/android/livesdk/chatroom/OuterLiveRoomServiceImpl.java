@@ -300,7 +300,7 @@ public class OuterLiveRoomServiceImpl implements IOuterLiveServiceWrapper {
             java.lang.String r7 = (java.lang.String) r7
             java.lang.String r8 = "live_page_name"
             r6.put(r8, r7)
-            com.bytedance.android.dy.saas.b.d r7 = com.bytedance.android.live.saas.middleware.BDLiveSdk.getUtUid()
+            com.bytedance.android.dy.saas.utuid.IUtUidStore r7 = com.bytedance.android.live.saas.middleware.BDLiveSdk.getUtUid()
             if (r7 == 0) goto Ld8
             java.lang.String r8 = r7.b()
             java.lang.String r9 = "c_ut"

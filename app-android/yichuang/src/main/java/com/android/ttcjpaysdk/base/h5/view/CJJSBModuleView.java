@@ -3,7 +3,7 @@ package com.android.ttcjpaysdk.base.h5.view;
 import android.content.Intent;
 import com.android.ttcjpaysdk.base.CJPayHostInfo;
 import com.android.ttcjpaysdk.base.h5.bean.CJWebviewInfoBean;
-import com.bytedance.sdk.bridge.a.d;
+import com.bytedance.sdk.bridge.model.IBridgeContext;
 import java.util.List;
 import java.util.Map;
 

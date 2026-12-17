@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdk.user.f;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -71,7 +71,7 @@ public class i extends com.bytedance.android.livesdk.common.c {
             r3 = 0
             r2.i = r3
             r2.e = r4
-            com.bytedance.c.a.w r3 = r4.a()
+            com.bytedance.live.datacontext.IMutableNonNull r3 = r4.a()
             java.lang.Object r3 = r3.a()
             java.lang.Class<com.bytedance.android.livesdkapi.depend.model.live.Room> r4 = com.bytedance.android.livesdkapi.depend.model.live.Room.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
@@ -225,7 +225,7 @@ public class i extends com.bytedance.android.livesdk.common.c {
         hashMap.put("is_gaming", ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).isPlayingGame() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         hashMap.put("popup_reason", "");
         hashMap.put("connection_type", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getLinkConnectionType());
-        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", hashMap, new Object[]{Room.class, s.class, com.bytedance.android.livesdk.u.c.p.class, u.class, com.bytedance.android.livesdk.log.model.j.a(), com.bytedance.android.livesdk.u.c.m.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", hashMap, new Object[]{Room.class, s.class, com.bytedance.android.livesdk.log.model.LiveShareLog.class, u.class, com.bytedance.android.livesdk.log.model.j.a(), com.bytedance.android.livesdk.u.c.m.class});
     }
 
     private void a(Map<String, String> map, String... strArr) {

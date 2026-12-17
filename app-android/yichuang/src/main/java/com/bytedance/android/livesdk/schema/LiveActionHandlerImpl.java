@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.bytedance.android.live.core.monitor.a;
-import com.bytedance.android.live.core.c.g;
+import com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
 import com.bytedance.android.livehostapi.platform.IHostAction;
@@ -125,9 +125,9 @@ public class LiveActionHandlerImpl implements com.bytedance.android.livesdk.sche
         Exception e;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         DialogInterface.OnDismissListener onDismissListener2 = (DialogInterface.OnDismissListener) ZeusTransformUtils.wrapperContextForParams(onDismissListener, DialogInterface.OnDismissListener.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.bytedance.android.live.core.c.g.a();
+        com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor.a();
         if (uri.isOpaque()) {
-            com.bytedance.android.live.core.c.g.a(a.a.a, g.b.c, "非法URI", uri.toString(), TAG);
+            com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor.a(a.a.a, g.b.c, "非法URI", uri.toString(), TAG);
             return false;
         }
         if (SchemaInterceptHandler.a(uri)) {

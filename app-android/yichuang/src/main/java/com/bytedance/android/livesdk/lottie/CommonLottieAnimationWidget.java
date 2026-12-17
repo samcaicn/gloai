@@ -13,7 +13,7 @@ import com.bytedance.android.live.core.rxutils.autodispose.ac;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.utils.ah;
-import com.bytedance.android.livesdk.utils.aw;
+import com.bytedance.android.livesdk.utils.LottieResourceModel;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;

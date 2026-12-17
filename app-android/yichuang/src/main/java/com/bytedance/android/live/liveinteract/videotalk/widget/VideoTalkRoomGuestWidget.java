@@ -21,8 +21,8 @@ import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.api.b.c.b;
-import com.bytedance.android.live.liveinteract.api.b.c.c;
+import com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType;
+import com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType;
 import com.bytedance.android.live.liveinteract.api.data.a.a.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.a.c.b;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAdminService;
@@ -89,10 +89,10 @@ import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.LinkAudioInviteGuideConfig;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
-import com.bytedance.c.a.g;
+import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.c.a.j;
-import com.bytedance.c.a.r;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IConstantNullable;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.ss.avframework.livestreamv2.c.b.e.a;
@@ -201,9 +201,9 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             r4.<init>(r0)
             int r0 = com.bytedance.android.live.liveinteract.plantform.c.a.a
             r4.mApplySource = r0
-            com.bytedance.android.live.liveinteract.api.b.c.b r0 = com.bytedance.android.live.liveinteract.api.b.c.b.a
+            com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType r0 = com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType.a
             r4.mApplyType = r0
-            com.bytedance.android.live.liveinteract.api.b.c.c r0 = com.bytedance.android.live.liveinteract.api.b.c.c.a
+            com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType r0 = com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType.a
             r4.mMatchType = r0
             int r0 = com.bytedance.android.live.liveinteract.plantform.c.a.h
             r4.mDisconnectSource = r0
@@ -404,7 +404,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         AudioManagerPresenter audioManagerPresenter = new AudioManagerPresenter(getRoom(), false, this.dataCenter);
         this.mAudioManagerPresenter = audioManagerPresenter;
         audioManagerPresenter.attachView((AudioManagerPresenter.IView) ZeusTransformUtils.preCheckCast(this, AudioManagerPresenter.IView.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         this.mTalkRoomBeginTime = System.currentTimeMillis();
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("live_type", "video_live");
@@ -477,7 +477,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget
     public com.bytedance.android.livesdk.chatroom.g.e createLiveClient(String str) {
-        f createVideoTalkView = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createVideoTalkView(this.context, str, com.bytedance.android.live.liveinteract.api.a.a.a.a().g == 1);
+        f createVideoTalkView = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createVideoTalkView(this.context, str, com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g == 1);
         this.mLinkView = createVideoTalkView;
         return (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.preCheckCast(createVideoTalkView, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
     }
@@ -776,7 +776,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget, com.bytedance.android.live.liveinteract.plantform.base.ILinkInListener
     public void onLeaveSuccess() {
         super.onLeaveSuccess();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         becomeNormalAudience();
         com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
         l.b(h, "LinkInRoomDataHolder.inst()");
@@ -809,7 +809,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IGuestLinkListener
     public void onCancelApplySuccess(String reqFrom) {
         l.d(reqFrom, "reqFrom");
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(0);
         com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
         l.b(h, "LinkInRoomDataHolder.inst()");
         h.e("");
@@ -831,9 +831,9 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         ChatMatchWidget chatMatchWidget;
         String valueOf;
         l.d(cVar, "applyResult");
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().g = cVar.j;
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(1);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b = System.currentTimeMillis();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = cVar.j;
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(1);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b = System.currentTimeMillis();
         com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
         l.b(h, "LinkInRoomDataHolder.inst()");
         h.e("");
@@ -1126,10 +1126,10 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     }
 
     public final boolean interceptCloseRoom(Runnable runnable, boolean skippingToOtherRoom) {
-        MutableLiveData<com.bytedance.android.live.liveinteract.voicechat.match.b.a> a;
+        MutableLiveData<com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a> a;
         final Runnable runnable2 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite");
         ChatMatchViewModel chatMatchViewModel = (ChatMatchViewModel) ZeusTransformUtils.preCheckCast(j.a(ChatMatchWidget.a, ChatMatchViewModel.class), ChatMatchViewModel.class, "com.byted.broadcast.lite");
-        if (((chatMatchViewModel == null || (a = chatMatchViewModel.a()) == null) ? null : (com.bytedance.android.live.liveinteract.voicechat.match.b.a) ZeusTransformUtils.preCheckCast(a.getValue(), com.bytedance.android.live.liveinteract.voicechat.match.b.a.class, "com.byted.broadcast.lite")) != null) {
+        if (((chatMatchViewModel == null || (a = chatMatchViewModel.a()) == null) ? null : (com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a) ZeusTransformUtils.preCheckCast(a.getValue(), com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchLogger.a.class, "com.byted.broadcast.lite")) != null) {
             return false;
         }
         com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
@@ -1143,13 +1143,13 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                 return false;
             }
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a3 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a3 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a3, "LinkPlayerState.inst()");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(a3.q(), Integer.class, "com.byted.broadcast.lite");
         if (num != null && num.intValue() == 0) {
             return false;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a4 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a4 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a4, "LinkPlayerState.inst()");
         Integer num2 = (Integer) ZeusTransformUtils.preCheckCast(a4.q(), Integer.class, "com.byted.broadcast.lite");
         if (num2 == null || 2 != num2.intValue()) {
@@ -1348,7 +1348,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                     ((EqualTalkRoomWindowManager) ZeusTransformUtils.preCheckCast(iWindowManager3, EqualTalkRoomWindowManager.class, "com.byted.broadcast.lite")).setNeedCountDown();
                 }
             }
-            if (com.bytedance.android.live.liveinteract.api.a.a.a.a().g == 1) {
+            if (com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g == 1) {
                 com.bytedance.android.livesdk.ao.c<Boolean> cVar = com.bytedance.android.livesdk.ao.b.gj;
                 l.b(cVar, "LivePluginProperties.LINK_BEAUTY_TIP");
                 Boolean value = cVar.getValue();
@@ -1818,7 +1818,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         SwitchSceneWithPlayModeEvent a;
         l.d(caVar, "message");
         if (caVar.T != 0) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().g = caVar.T;
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = caVar.T;
         }
         RoomContext roomContext = getDataContext();
         if (roomContext != null && (r = roomContext.r()) != null && (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) != null && (a = iVideoTalkRoomSubScene.a()) != null) {
@@ -1828,10 +1828,10 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             }
             if (valueOf != null) {
                 ((Number) ZeusTransformUtils.preCheckCast(valueOf, Number.class, "com.byted.broadcast.lite")).intValue();
-                com.bytedance.android.live.liveinteract.api.a.a.a.a().g = caVar.T;
+                com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = caVar.T;
             }
         }
-        if (com.bytedance.android.live.liveinteract.api.a.a.a.a().g == 2) {
+        if (com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g == 2) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_auto_audio, "string", "ttlive_interact_auto_audio"), 1);
         } else {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_auto_video, "string", "ttlive_interact_auto_video"), 1);
@@ -1871,7 +1871,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a;
         RoomContext roomContext = getDataContext();
-        return (roomContext == null || (r = roomContext.r()) == null || (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null || (a = iVideoTalkRoomSubScene.a()) == null || a.getA() != 12 || com.bytedance.android.live.liveinteract.api.a.a.a.a().g != 1) ? false : true;
+        return (roomContext == null || (r = roomContext.r()) == null || (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null || (a = iVideoTalkRoomSubScene.a()) == null || a.getA() != 12 || com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g != 1) ? false : true;
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget, com.bytedance.android.live.liveinteract.plantform.base.ILinkInListener
@@ -1936,7 +1936,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(this.context, LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_login_tip, "string", "ttlive_live_interact_login_tip"))).setSource(IHostPlugin.ENTER_FROM_LINKMIC_TYPE).setFromType(0).build()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(getAutoUnbindTransformer(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((io.reactivex.Observer) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.user.g(), io.reactivex.Observer.class, "com.byted.broadcast.lite"));
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a, "LinkPlayerState.inst()");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(a.q(), Integer.class, "com.byted.broadcast.lite");
         if (num != null && num.intValue() == 0) {
@@ -1946,7 +1946,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             apply(-1, com.bytedance.android.live.liveinteract.plantform.c.a.c, "video_interact_icon_click");
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a2, "LinkPlayerState.inst()");
         Integer num2 = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
         if (num2 != null && 1 == num2.intValue()) {
@@ -1966,7 +1966,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             new com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.d(context, this.dataCenter, -1, false).show();
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a3 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a3 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a3, "LinkPlayerState.inst()");
         Integer num3 = (Integer) ZeusTransformUtils.preCheckCast(a3.q(), Integer.class, "com.byted.broadcast.lite");
         if (num3 != null && 2 == num3.intValue()) {

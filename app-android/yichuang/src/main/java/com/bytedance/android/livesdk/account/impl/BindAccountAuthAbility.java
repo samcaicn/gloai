@@ -19,8 +19,8 @@ import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.android.uicomponent.a.a;
-import com.bytedance.android.uicomponent.a.b;
+import com.bytedance.android.uicomponent.modaldialog.Action;
+import com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -206,15 +206,15 @@ public final class BindAccountAuthAbility implements IAuthAbility {
         a2.b(format).a(b(context2, iLoginCallback2, aVar2, map2)).b(false).k();
     }
 
-    private final List<com.bytedance.android.uicomponent.a.a> b(Context context, ILoginCallback iLoginCallback, AccountAuthHelper.a aVar, Map<String, String> map) {
+    private final List<com.bytedance.android.uicomponent.modaldialog.Action> b(Context context, ILoginCallback iLoginCallback, AccountAuthHelper.a aVar, Map<String, String> map) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         ILoginCallback iLoginCallback2 = (ILoginCallback) ZeusTransformUtils.wrapperContextForParams(iLoginCallback, ILoginCallback.class, "com.byted.broadcast.lite");
         AccountAuthHelper.a aVar2 = (AccountAuthHelper.a) ZeusTransformUtils.wrapperContextForParams(aVar, AccountAuthHelper.a.class, "com.byted.broadcast.lite");
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        com.bytedance.android.uicomponent.a.a aVar3 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar3 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar3.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_account_auth_cancel, "string", "ttlive_account_auth_cancel")));
         aVar3.a((a.a) ZeusTransformUtils.preCheckCast(new b(aVar2), a.a.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.uicomponent.a.a aVar4 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar4 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar4.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_account_auth_confirm, "string", "ttlive_account_auth_confirm")));
         aVar4.a((a.a) ZeusTransformUtils.preCheckCast(new c(this, aVar2, iLoginCallback2, map2), a.a.class, "com.byted.broadcast.lite"));
         ArrayList arrayList = new ArrayList(2);
@@ -234,7 +234,7 @@ public final class BindAccountAuthAbility implements IAuthAbility {
             this.a = (AccountAuthHelper.a) ZeusTransformUtils.wrapperContextForParams(aVar, AccountAuthHelper.a.class, "com.byted.broadcast.lite");
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             l.d(bVar, "dialog");
             bVar.dismiss();
             this.a.b();
@@ -261,7 +261,7 @@ public final class BindAccountAuthAbility implements IAuthAbility {
             this.d = map2;
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             l.d(bVar, "dialog");
             bVar.dismiss();
             this.b.a();

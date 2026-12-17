@@ -57,7 +57,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
         }
 
         public final boolean a() {
-            com.bytedance.android.live.core.utils.k a;
+            com.bytedance.android.live.core.utils.DataCenterCommonFields a;
             com.bytedance.ies.sdk.widgets.a aVar = PkControlPresenter.this.c;
             if (aVar == null || (a = com.bytedance.android.live.core.utils.l.a(aVar)) == null) {
                 return false;

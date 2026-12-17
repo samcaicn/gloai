@@ -84,7 +84,7 @@ public final class ToolbarScreenOrientationBehavior implements n.b {
         l.d(aVar, "dataCenter");
         n.b.CC.$default$a(this, view, aVar);
         this.a = (Observer) ZeusTransformUtils.preCheckCast(new a(view), Observer.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.a);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.a);
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n.b
@@ -93,7 +93,7 @@ public final class ToolbarScreenOrientationBehavior implements n.b {
         l.d(aVar, "dataCenter");
         n.b.CC.$default$b(this, view, aVar);
         if (this.a != null) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.a);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.a);
         }
     }
 

@@ -35,7 +35,7 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.filter.t;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
-import com.bytedance.android.livesdk.utils.bu;
+import com.bytedance.android.livesdk.utils.UserProfileUtil;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.OfficialChannelInfo;
@@ -848,7 +848,7 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
     }
 
     public void b(Object[] objArr) {
-        com.bytedance.android.live.core.utils.k a2;
+        com.bytedance.android.live.core.utils.DataCenterCommonFields a2;
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
         this.i = (aVar == null || (a2 = com.bytedance.android.live.core.utils.l.a(aVar)) == null) ? null : Boolean.valueOf(a2.c());
         if (TTLiveSDKContext.getHostService() != null) {

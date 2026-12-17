@@ -89,15 +89,15 @@ public class RoomService implements m {
     private HashMap<String, Class<? extends LiveRecyclableWidget>> mWidgetPool = new HashMap<>();
     private final InteractStateMonitor mStateMonitor = new InteractStateMonitor() { // from class: com.bytedance.android.livesdk.module.RoomService.1
         public void addObserver(Observer<Integer> observer) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().b((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, "com.byted.broadcast.lite"));
         }
 
         public void removeObserver(Observer<Integer> observer) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, "com.byted.broadcast.lite"));
         }
 
         public int getState() {
-            return ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue();
+            return ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue();
         }
     };
     IEnterConfigManager mEnterConfigManager = null;
@@ -317,7 +317,7 @@ public class RoomService implements m {
     }
 
     public <T> T getHostSettingValue(HostSettingKey hostSettingKey, T t) {
-        return (T) com.bytedance.android.live.core.setting.d.a(hostSettingKey, t);
+        return (T) com.bytedance.android.live.core.setting.HostSettingCache.a(hostSettingKey, t);
     }
 
     @Override // com.bytedance.android.live.room.m

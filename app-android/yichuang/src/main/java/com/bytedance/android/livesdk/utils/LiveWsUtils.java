@@ -12,7 +12,7 @@ import kotlin.jvm.JvmStatic;
 
 /* compiled from: LiveWsUtils.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000>\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u0012\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\bÆ\u0002\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002J\u0012\u0010\u0003\u001a\u00020\u00042\b\u0010\u0005\u001a\u0004\u0018\u00010\u0006H\u0007J\b\u0010\u0007\u001a\u00020\bH\u0007J\u0014\u0010\t\u001a\u0004\u0018\u00010\b2\b\u0010\n\u001a\u0004\u0018\u00010\u000bH\u0007J\u0012\u0010\f\u001a\u00020\r2\b\u0010\n\u001a\u0004\u0018\u00010\u000bH\u0007J\b\u0010\u000e\u001a\u00020\u000fH\u0007J\u0010\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u0013H\u0007¨\u0006\u0014"}, d2 = {"Lcom/bytedance/android/livesdk/utils/LiveWsUtils;", "", "()V", "decompressWithGzipIfNecessary", "", "payloadItem", "Lcom/ss/ugc/live/sdk/message/data/PayloadItem;", "getBaseWsUrl", "", "getCompressType", "liveWsMessage", "Lcom/bytedance/android/livesdkapi/ws/LiveWsMessage;", "getServerTime", "", "supportWs", "", "uploadWsDecodePacket", "", "packet", "Lcom/ss/ugc/live/sdk/message/data/ProtoApiResult;", "livemessage-api_release"}, k = 1, mv = {1, 1, 16})
-/* renamed from: com.bytedance.android.livesdk.utils.au, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.utils.LiveWsUtils, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class LiveWsUtils {
     public static final LiveWsUtils a = new LiveWsUtils();

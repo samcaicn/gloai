@@ -196,7 +196,7 @@ public final class GameCountDownDialog extends Dialog {
             kotlin.jvm.internal.l.c("countdownTextView");
         }
         textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(String.valueOf(this.d), CharSequence.class, "com.byted.broadcast.lite"));
-        this.c = com.bytedance.android.live.core.rxutils.g.a.a(500L, 1000L, TimeUnit.MILLISECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
+        this.c = com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(500L, 1000L, TimeUnit.MILLISECONDS).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
     }
 
     @Override // android.app.Dialog, android.view.Window.Callback

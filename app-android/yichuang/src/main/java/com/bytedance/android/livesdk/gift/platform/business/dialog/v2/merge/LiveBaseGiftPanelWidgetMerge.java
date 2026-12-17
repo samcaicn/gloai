@@ -42,7 +42,7 @@ import com.bytedance.android.livesdk.gift.platform.core.ui.honor.LiveGiftHonorLe
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdkapi.model.LiveHonorLevelSettings;
-import com.bytedance.c.a.q;
+import com.bytedance.live.datacontext.IConstantNonNull;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.bytedance.ies.sdk.widgets.h;

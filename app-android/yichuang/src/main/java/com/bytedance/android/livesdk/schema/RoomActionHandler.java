@@ -11,7 +11,7 @@ import android.text.TextUtils;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.monitor.a;
-import com.bytedance.android.live.core.c.g;
+import com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
 import com.bytedance.android.livesdk.chatroom.utils.q;
 import com.bytedance.android.livesdk.log.l;
@@ -134,7 +134,7 @@ public class RoomActionHandler implements com.bytedance.android.livesdk.schema.i
             q.a(getUrlParams(uri.getQuery()));
             return true;
         }
-        com.bytedance.android.live.core.c.g.a(a.a.b, g.b.e, "进房schema参数传递不规范", this.schema, "RoomActionHandler");
+        com.bytedance.android.live.core.monitor.LiveTraceSchemaMonitor.a(a.a.b, g.b.e, "进房schema参数传递不规范", this.schema, "RoomActionHandler");
         return false;
     }
 
@@ -291,7 +291,7 @@ public class RoomActionHandler implements com.bytedance.android.livesdk.schema.i
             }
             return true;
         }
-        if (2 == ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).intValue()) {
+        if (2 == ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).intValue()) {
             new j.a(context2, 0).d(false).d(ZeusTransformUtils.mapRes(R.string.ttlive_live_schema_interact_can_not_jump, "string", "ttlive_live_schema_interact_can_not_jump")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_live_schema_i_know, "string", "ttlive_live_schema_i_know"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.livesdk.schema.-$$Lambda$RoomActionHandler$FL_X-gYpLULvrLwCeCQwXNIgJrM
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i) {

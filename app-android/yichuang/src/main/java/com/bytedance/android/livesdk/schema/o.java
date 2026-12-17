@@ -51,7 +51,7 @@ public class o extends a implements com.bytedance.android.livesdk.schema.interfa
     }
 
     @Override // com.bytedance.android.livesdk.schema.a, com.bytedance.android.livesdk.schema.interfaces.IWebViewActionHandler
-    public com.bytedance.android.live.browser.webview.b.d a(Uri uri) {
+    public com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a(Uri uri) {
         String c = c(uri);
         if (uri == null || StringUtils.isEmpty(c)) {
             return null;
@@ -124,13 +124,13 @@ public class o extends a implements com.bytedance.android.livesdk.schema.interfa
         return Uri.parse(queryParameter);
     }
 
-    public com.bytedance.android.live.browser.webview.b.d a(String str, Uri uri) {
-        com.bytedance.android.live.browser.webview.b.d a = c(str, uri).a(com.bytedance.android.live.i.b.a.c(str, uri, (Bundle) null));
+    public com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a(String str, Uri uri) {
+        com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a = c(str, uri).a(com.bytedance.android.live.i.b.a.c(str, uri, (Bundle) null));
         a.setOnDismissListener(this.a);
         return a;
     }
 
-    public com.bytedance.android.live.browser.webview.b.d b(String str, Uri uri) {
+    public com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment b(String str, Uri uri) {
         return c(str, uri).a(com.bytedance.android.live.i.b.a.a(str, uri, (Bundle) null));
     }
 

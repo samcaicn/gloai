@@ -213,7 +213,7 @@ public final class AnimatedButtonController implements IAnimatedButtonController
     }
 
     private final void h() {
-        Disposable subscribe = com.bytedance.android.live.core.rxutils.g.a.a(this.i, this.j, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"));
+        Disposable subscribe = com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(this.i, this.j, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"));
         kotlin.jvm.internal.l.b(subscribe, "ObservableCompat.interva…be { tryPlayAnimation() }");
         a(subscribe);
     }

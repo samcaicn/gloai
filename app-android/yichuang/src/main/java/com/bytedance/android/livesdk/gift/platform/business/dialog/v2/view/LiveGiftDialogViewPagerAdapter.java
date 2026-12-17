@@ -22,7 +22,7 @@ import com.bytedance.android.livesdk.gift.platform.core.GiftContext;
 import com.bytedance.android.livesdk.gift.platform.core.RowLocation;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.w;
+import com.bytedance.live.datacontext.IMutableNonNull;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -447,7 +447,7 @@ public final class LiveGiftDialogViewPagerAdapter extends PagerAdapter {
         if (z) {
             this.g = new IntRange(-1, -1);
             this.f = new IntRange(-1, -1);
-            this.k = com.bytedance.android.live.core.rxutils.g.a.a(200L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(recyclerView, i, z), Consumer.class, "com.byted.broadcast.lite"));
+            this.k = com.bytedance.android.live.core.rxutils.ObservableCompat.a.a(200L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(recyclerView, i, z), Consumer.class, "com.byted.broadcast.lite"));
         } else {
             a(recyclerView, i, z);
             a(recyclerView, i);

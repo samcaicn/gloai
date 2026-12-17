@@ -78,10 +78,10 @@ import com.android.ttcjpaysdk.ttcjpayapi.TTCJPayResult;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.api.push.ILivePushWrapper;
 import com.bytedance.android.live.base.api.push.model.PushUIConfigWrapper;
-import com.bytedance.sdk.bridge.a.d;
+import com.bytedance.sdk.bridge.model.IBridgeContext;
 import com.bytedance.sdk.bridge.js.b;
 import com.bytedance.sdk.bridge.js.c.a;
-import com.bytedance.sdk.bridge.js.spec.e;
+import com.bytedance.sdk.bridge.js.spec.JsbridgeEventHelper;
 import com.volcengine.zeus.activity.GeneratePluginActivity;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
@@ -1104,7 +1104,7 @@ public class CJPayH5Activity extends MvpBaseActivity implements CJJSBModuleView,
                             JSONObject jSONObject = new JSONObject();
                             try {
                                 jSONObject.put("code", 1);
-                                this.this$0.mReqWxPayCallbackContext.a(com.bytedance.sdk.bridge.a.b.a.a(jSONObject));
+                                this.this$0.mReqWxPayCallbackContext.a(com.bytedance.sdk.bridge.model.BridgeResult.a.a(jSONObject));
                                 this.this$0.finish();
                             } catch (JSONException e) {
                                 e.printStackTrace();
@@ -1924,7 +1924,7 @@ public class CJPayH5Activity extends MvpBaseActivity implements CJJSBModuleView,
                     JSONObject jSONObject = new JSONObject();
                     try {
                         jSONObject.put("code", status);
-                        this.mLoginStatusCallbackContext.a(com.bytedance.sdk.bridge.a.b.a.a(jSONObject));
+                        this.mLoginStatusCallbackContext.a(com.bytedance.sdk.bridge.model.BridgeResult.a.a(jSONObject));
                         return;
                     } catch (JSONException e) {
                         e.printStackTrace();
@@ -1957,7 +1957,7 @@ public class CJPayH5Activity extends MvpBaseActivity implements CJJSBModuleView,
                     Map.Entry entry = (Map.Entry) ZeusTransformUtils.preCheckCast(it.next(), Map.Entry.class, "com.byted.broadcast.lite");
                     jSONObject2.put((String) ZeusTransformUtils.preCheckCast(entry.getKey(), String.class, "com.byted.broadcast.lite"), entry.getValue());
                 }
-                this.mHostAppCallbackContext.a(com.bytedance.sdk.bridge.a.b.a.a(jSONObject2));
+                this.mHostAppCallbackContext.a(com.bytedance.sdk.bridge.model.BridgeResult.a.a(jSONObject2));
             } catch (JSONException e2) {
                 e2.printStackTrace();
             }

@@ -21,7 +21,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.c.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.LinkCommonBottomDialog;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkGuestService;
 import com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCallback;
@@ -50,7 +50,7 @@ import com.bytedance.android.livesdk.chatroom.ui.RtlViewPagerShower;
 import com.bytedance.android.livesdk.chatroom.ui.SSGridLayoutManager;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.by;
-import com.bytedance.android.livesdk.widget.f;
+import com.bytedance.android.livesdk.widget.LiveAlertDialog;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -293,7 +293,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
     public void show() {
         super.show();
         TalkRoomLogUtils.a(this.mIsAnchor, this.requestPage, isKtvOn(), true);
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().b(this.mLinkStateObserver);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b(this.mLinkStateObserver);
         if (this.showPreOnlineApplyBtn) {
             ((TextView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.title, "id", IHostAction.BUNDLE_TITLE)), TextView.class, "com.byted.broadcast.lite")).setText(ZeusTransformUtils.mapRes(R.string.ttlive_talk_room_emoji_dialog_title, "string", "ttlive_talk_room_emoji_dialog_title"));
         }
@@ -334,7 +334,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
             l.c("mPresenter");
         }
         dynamicEmojiPresenter.detachView();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(this.mLinkStateObserver);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.mLinkStateObserver);
         com.bytedance.android.live.core.b.a.d("ttlive_link", "self panel dismissed");
         super.dismiss();
     }
@@ -546,7 +546,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v0, types: [com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$attachSnapHelper$snapHelper$1] */
     private final void attachSnapHelper() {
-        var r0 = new com.bytedance.android.livesdk.widget.c.a() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$attachSnapHelper$snapHelper$1
+        var r0 = new com.bytedance.android.livesdk.widget.CommonBottomDialog.a() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$attachSnapHelper$snapHelper$1
             public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int velocityX, int velocityY) {
                 int i;
                 int i2;
@@ -719,7 +719,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
             au.a(this.sendEmojiLimitDesc);
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a, "LinkPlayerState.inst()");
         if (a.e()) {
             return;

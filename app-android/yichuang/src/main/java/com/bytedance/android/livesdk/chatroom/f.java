@@ -119,7 +119,7 @@ import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.aj;
 import com.bytedance.android.livesdk.utils.am;
 import com.bytedance.android.livesdk.utils.ap;
-import com.bytedance.android.livesdk.utils.ar;
+import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdk.utils.r;
 import com.bytedance.android.livesdkapi.ILiveParentLoadingView;
@@ -147,8 +147,8 @@ import com.bytedance.android.livesdkapi.roomplayer.IRoomLifecycleObserver;
 import com.bytedance.android.livesdkapi.roomplayer.RoomError;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;
 import com.bytedance.android.livesdkapi.util.url.UrlBuilder;
-import com.bytedance.android.uicomponent.a.a;
-import com.bytedance.android.uicomponent.a.b;
+import com.bytedance.android.uicomponent.modaldialog.Action;
+import com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.common.utility.UIUtils;
@@ -1062,7 +1062,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             iRoomEngine.endRoom(EndReason.FINAL_CLEANUP.INSTANCE);
         }
         com.bytedance.android.live.linkpk.d.h().g();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().i();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().i();
         RoomSession roomSession = this.X;
         if (roomSession != null) {
             ba.a(roomSession.getAl());
@@ -1086,7 +1086,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             livePlayerWidget.m();
         }
         com.bytedance.android.live.linkpk.d.h().g();
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().i();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().i();
         this.u.a(false);
         m();
     }
@@ -1534,7 +1534,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                         return;
                     }
                 }
-                if (this.X.getZ() == LiveMode.THIRD_PARTY && this.X.getW() == 0 && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0) {
+                if (this.X.getZ() == LiveMode.THIRD_PARTY && this.X.getW() == 0 && ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0) {
                     return;
                 }
                 if (this.X.getW() == 1) {
@@ -2206,36 +2206,36 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             return;
         }
         ArrayList arrayList = new ArrayList();
-        com.bytedance.android.uicomponent.a.a aVar = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar.a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_cancel, "string", "ttlive_toutiao_float_window_cancel")));
         aVar.a(new a.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$LGbfPq1eDBbl4MpTOYnDxOKW42I
-            public final void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+            public final void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
                 f.this.b(bVar);
             }
         });
         arrayList.add(aVar);
-        com.bytedance.android.uicomponent.a.a aVar2 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar2 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar2.a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_open_now, "string", "ttlive_toutiao_float_window_open_now")));
         aVar2.a(new a.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$dFHi4gVmmtW4Ufc7LWpMRbJvQ2Y
-            public final void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+            public final void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
                 f.this.a(bVar);
             }
         });
         arrayList.add(aVar2);
-        com.bytedance.android.uicomponent.a.b k = new b.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_title, "string", "ttlive_toutiao_float_window_title"))).b(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_content, "string", "ttlive_toutiao_float_window_content"))).a(arrayList).k();
+        com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog k = new b.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_title, "string", "ttlive_toutiao_float_window_title"))).b(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_content, "string", "ttlive_toutiao_float_window_content"))).a(arrayList).k();
         com.bytedance.android.livesdk.log.h.a().a("livesdk_small_window_popup_show", new HashMap(), new Object[]{s.class, Room.class});
         k.setCanceledOnTouchOutside(true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void b(com.bytedance.android.uicomponent.a.b bVar) {
+    public /* synthetic */ void b(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
         com.bytedance.android.livesdk.ao.b.gA.setValue(Integer.valueOf(((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.gA.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() + 1));
         bVar.dismiss();
         this.W.endRoom(EndReason.USER_CLOSE.INSTANCE);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void a(com.bytedance.android.uicomponent.a.b bVar) {
+    public /* synthetic */ void a(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
         if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) != null) {
             new PlaySettingDialog((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).show();
             bVar.dismiss();

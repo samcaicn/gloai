@@ -22,8 +22,8 @@ import com.bytedance.android.livesdk.user.d;
 import com.bytedance.android.livesdk.user.j;
 import com.bytedance.android.livesdkapi.depend.model.follow.FollowPair;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.android.uicomponent.a.a;
-import com.bytedance.android.uicomponent.a.b;
+import com.bytedance.android.uicomponent.modaldialog.Action;
+import com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
@@ -105,13 +105,13 @@ public final class InternalFollowTool implements IInternalFollowTool {
         return just;
     }
 
-    private final List<com.bytedance.android.uicomponent.a.a> getActionList(Context context, PublishSubject<Boolean> ob, Map<String, String> logExtra) {
+    private final List<com.bytedance.android.uicomponent.modaldialog.Action> getActionList(Context context, PublishSubject<Boolean> ob, Map<String, String> logExtra) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         Map map = (Map) ZeusTransformUtils.wrapperContextForParams(logExtra, Map.class, "com.byted.broadcast.lite");
-        com.bytedance.android.uicomponent.a.a aVar = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_confirm_not_close, "string", "ttlive_confirm_not_close")));
         aVar.a((a.a) ZeusTransformUtils.preCheckCast(new a(this, map, ob), a.a.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.uicomponent.a.a aVar2 = new com.bytedance.android.uicomponent.a.a();
+        com.bytedance.android.uicomponent.modaldialog.Action aVar2 = new com.bytedance.android.uicomponent.modaldialog.Action();
         aVar2.a(context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_confirm_close, "string", "ttlive_confirm_close")));
         aVar2.a((a.a) ZeusTransformUtils.preCheckCast(new b(this, map, ob), a.a.class, "com.byted.broadcast.lite"));
         ArrayList arrayList = new ArrayList(2);
@@ -135,7 +135,7 @@ public final class InternalFollowTool implements IInternalFollowTool {
             this.c = publishSubject;
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             l.d(bVar, "dialog");
             bVar.dismiss();
             HashMap hashMap = new HashMap(this.b);
@@ -160,7 +160,7 @@ public final class InternalFollowTool implements IInternalFollowTool {
             this.c = publishSubject;
         }
 
-        public void onAction(com.bytedance.android.uicomponent.a.b bVar) {
+        public void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
             l.d(bVar, "dialog");
             bVar.dismiss();
             HashMap hashMap = new HashMap(this.b);

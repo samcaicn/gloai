@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.chatroom.viewmodule;
 
-import com.bytedance.android.live.core.utils.av;
+import com.bytedance.android.live.core.utils.TypeDelegationPrefs;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

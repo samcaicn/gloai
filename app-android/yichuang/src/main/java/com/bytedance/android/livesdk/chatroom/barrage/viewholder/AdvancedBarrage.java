@@ -4,7 +4,7 @@ import android.view.View;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.setting.PrivilegeDanmakuSettingConfig;
 import com.ss.ugc.live.barrage.a.a;
-import com.ss.ugc.live.barrage.a.d;
+import com.ss.ugc.live.barrage.barrage.MultilineBarrage;
 import com.ss.ugc.live.barrage.view.BarrageLayout;
 import kotlin.Metadata;
 import kotlin.jvm.internal.g;

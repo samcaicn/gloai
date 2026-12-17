@@ -92,17 +92,17 @@ public class c implements ILiveService {
     private final InteractStateMonitor e = new InteractStateMonitor() { // from class: com.bytedance.android.livesdk.provideservices.c.1
         @Override // com.bytedance.android.livesdkapi.service.InteractStateMonitor
         public void addObserver(Observer<Integer> observer) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().b((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
 
         @Override // com.bytedance.android.livesdkapi.service.InteractStateMonitor
         public void removeObserver(Observer<Integer> observer) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a((Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
 
         @Override // com.bytedance.android.livesdkapi.service.InteractStateMonitor
         public int getState() {
-            return ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.a.a.a.a().q(), Integer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).intValue();
+            return ((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().q(), Integer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).intValue();
         }
     };
 
@@ -118,7 +118,7 @@ public class c implements ILiveService {
 
     @Override // com.bytedance.android.livesdkapi.service.ILiveService
     public void updateSetting(HostSettingKey hostSettingKey, Object obj) {
-        com.bytedance.android.live.core.setting.d.b(hostSettingKey, obj);
+        com.bytedance.android.live.core.setting.HostSettingCache.b(hostSettingKey, obj);
     }
 
     @Override // com.bytedance.android.livesdkapi.service.ILiveService

@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.gift.platform.core.providers;
 
 import android.content.Context;
-import com.bytedance.android.live.gift.a;
+import com.bytedance.android.live.gift.BaseCommentGiftGuideView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import kotlin.Metadata;
 

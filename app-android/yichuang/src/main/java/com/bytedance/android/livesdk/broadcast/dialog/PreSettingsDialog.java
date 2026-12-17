@@ -99,7 +99,7 @@ public final class PreSettingsDialog extends BaseGameBroadcastDialog {
         public final void a(com.bytedance.android.live.base.model.user.f fVar) {
             List b;
             String str;
-            com.bytedance.c.a.r<PreSettingModel> a;
+            com.bytedance.live.datacontext.IConstantNullable<PreSettingModel> a;
             PreSettingModel preSettingModel;
             MutableLiveData<Boolean> b2;
             PreSettingsContext a2 = PreSettingsContext.b.a();
@@ -317,7 +317,7 @@ public final class PreSettingsDialog extends BaseGameBroadcastDialog {
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final PreSettingModel invoke() {
-            com.bytedance.c.a.r<PreSettingModel> a2;
+            com.bytedance.live.datacontext.IConstantNullable<PreSettingModel> a2;
             PreSettingsContext a3 = PreSettingsContext.b.a();
             if (a3 == null || (a2 = a3.a()) == null) {
                 return null;
@@ -351,10 +351,10 @@ public final class PreSettingsDialog extends BaseGameBroadcastDialog {
 
     @Override // com.bytedance.android.livesdk.broadcast.dialog.BaseGameBroadcastDialog, android.app.Dialog
     public void onCreate(Bundle savedInstanceState) {
-        com.bytedance.c.a.r<PreSettingModel> a2;
+        com.bytedance.live.datacontext.IConstantNullable<PreSettingModel> a2;
         PreSettingModel preSettingModel;
         MutableLiveData<Boolean> d2;
-        com.bytedance.c.a.r<PreSettingModel> a3;
+        com.bytedance.live.datacontext.IConstantNullable<PreSettingModel> a3;
         PreSettingModel preSettingModel2;
         MutableLiveData<Boolean> b2;
         super.onCreate(savedInstanceState);
@@ -362,7 +362,7 @@ public final class PreSettingsDialog extends BaseGameBroadcastDialog {
         e();
         b("开始直播");
         kotlin.n a4 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(d.a, Function0.class, "com.byted.broadcast.lite"));
-        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a4.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), PreSettingsContext.class);
+        com.bytedance.live.datacontext.h.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(a4.a(), com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), PreSettingsContext.class);
         ((PreSettingsContext) ZeusTransformUtils.preCheckCast(a4.a(), PreSettingsContext.class, "com.byted.broadcast.lite")).a().b(new PreSettingModel());
         if (this.h) {
             com.bytedance.android.livesdk.broadcast.game.a.a((Function1<? super Boolean, ab>) ZeusTransformUtils.preCheckCast(new e(), Function1.class, "com.byted.broadcast.lite"), (Function2<? super Integer, ? super String, ab>) ZeusTransformUtils.preCheckCast(new f(), Function2.class, "com.byted.broadcast.lite"));
@@ -701,10 +701,10 @@ public final class PreSettingsDialog extends BaseGameBroadcastDialog {
 
     @Override // com.bytedance.android.livesdk.broadcast.dialog.BaseGameBroadcastDialog
     public void f() {
-        com.bytedance.c.a.r<PreSettingModel> a2;
+        com.bytedance.live.datacontext.IConstantNullable<PreSettingModel> a2;
         PreSettingModel preSettingModel;
         MutableLiveData<Boolean> d2;
-        com.bytedance.c.a.r<PreSettingModel> a3;
+        com.bytedance.live.datacontext.IConstantNullable<PreSettingModel> a3;
         PreSettingModel preSettingModel2;
         MutableLiveData<Boolean> e2;
         MutableLiveData<com.bytedance.android.live.base.model.user.f> a4;

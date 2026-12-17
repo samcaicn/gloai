@@ -498,7 +498,7 @@ public final class VideoCameraRoomWindowManager implements LifecycleOwner, a.a, 
             }
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a2 = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a2 = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a2, "LinkPlayerState.inst()");
         Integer num = (Integer) ZeusTransformUtils.preCheckCast(a2.q(), Integer.class, "com.byted.broadcast.lite");
         if (num != null && num.intValue() == 0) {
@@ -859,7 +859,7 @@ public final class VideoCameraRoomWindowManager implements LifecycleOwner, a.a, 
         if (cityEffect == null) {
             return;
         }
-        com.bytedance.android.live.liveinteract.api.a.a.a a = com.bytedance.android.live.liveinteract.api.a.a.a.a();
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a a = com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a();
         l.b(a, "LinkPlayerState.inst()");
         if (a.f()) {
             this.cityEffectList.add(cityEffect);
@@ -873,7 +873,7 @@ public final class VideoCameraRoomWindowManager implements LifecycleOwner, a.a, 
         int i = this.cityEffectNum - 1;
         this.cityEffectNum = i;
         if (i == 0) {
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().a(false);
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(false);
             if (this.cityEffectList.size() > 0) {
                 realStartCityAnimation((CityEffect) ZeusTransformUtils.preCheckCast(this.cityEffectList.remove(0), CityEffect.class, "com.byted.broadcast.lite"));
             }
@@ -882,7 +882,7 @@ public final class VideoCameraRoomWindowManager implements LifecycleOwner, a.a, 
 
     private final void realStartCityAnimation(CityEffect cityEffect) {
         Integer num;
-        com.bytedance.android.live.liveinteract.api.a.a.a.a().a(true);
+        com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(true);
         this.cityEffectNum = 0;
         List list = cityEffect.showEffectUserIdList;
         if (list != null) {
@@ -1049,7 +1049,7 @@ public final class VideoCameraRoomWindowManager implements LifecycleOwner, a.a, 
 
     @Override // com.bytedance.android.live.liveinteract.videotalk.ui.IWindowManager
     public void startInviteGuideEffect() {
-        if (this.mIsAnchor || !com.bytedance.android.live.liveinteract.api.a.a.a.a().g()) {
+        if (this.mIsAnchor || !com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g()) {
             l.b(LiveConfigSettingKeys.LIVE_INVITE_GUIDE_ANIM_REPEAT_COUNT, "LiveConfigSettingKeys.LI…E_GUIDE_ANIM_REPEAT_COUNT");
             ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(Observable.timer(((Number) ZeusTransformUtils.preCheckCast(r0.getValue(), Number.class, "com.byted.broadcast.lite")).intValue(), TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.lifecycleOwner), ObservableConverter.class, "com.byted.broadcast.lite")), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Long>() { // from class: com.bytedance.android.live.liveinteract.videotalk.ui.VideoCameraRoomWindowManager$startInviteGuideEffect$1
                 public /* synthetic */ void accept(Object obj) {

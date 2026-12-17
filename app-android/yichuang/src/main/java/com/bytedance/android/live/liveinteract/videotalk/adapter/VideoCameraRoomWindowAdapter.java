@@ -26,7 +26,7 @@ import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.b.c.b;
+import com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.b.a;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.DiffCallBack;
@@ -1183,7 +1183,7 @@ public final class VideoCameraRoomWindowAdapter extends RecyclerView.Adapter<Rec
             } else {
                 this.mEmptyTv.setText(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_invite_friend, "string", "ttlive_live_radio_interact_invite_friend"));
             }
-            com.bytedance.android.live.liveinteract.api.a.a.a.a().b();
+            com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().b();
         }
 
         public final void stopInviteGuideEffect() {

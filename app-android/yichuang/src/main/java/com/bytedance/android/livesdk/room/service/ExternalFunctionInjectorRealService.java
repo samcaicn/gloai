@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.room.service;
 
 import android.util.Base64;
-import com.bytedance.android.livesdk.chatroom.n.y;
+import com.bytedance.android.livesdk.chatroom.utils.SynthesizeStartLivePreviewController;
 import com.bytedance.android.livesdk.config.LiveInitSettingKeys;
 import com.bytedance.android.livesdk.room.util.DebugRoomControllerProvider;
 import com.bytedance.android.livesdk.room.util.LogRoomControllerProvider;

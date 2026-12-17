@@ -7,7 +7,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.Toolbar
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.ToolbarComponentConfig;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.room.placeholder.a.b;
+import com.bytedance.android.livesdk.room.placeholder.behavior.AudienceCommerceWrapper;
 import com.bytedance.android.livesdkapi.room.handler.toolbar.NewToolbarButtonConstants;
 import com.bytedance.android.livesdkapi.room.handler.viewinterface.IExternalButton;
 import com.bytedance.ies.sdk.widgets.a;

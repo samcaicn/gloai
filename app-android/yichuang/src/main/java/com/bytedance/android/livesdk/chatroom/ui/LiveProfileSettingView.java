@@ -397,7 +397,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
     }
 
     private final boolean c() {
-        com.bytedance.c.a.q<Boolean> h;
+        com.bytedance.live.datacontext.IConstantNonNull<Boolean> h;
         Boolean bool;
         RoomContext a2 = RoomContext.a.a(RoomContext.b, null, 0L, 3, null);
         if (a2 == null || (h = a2.h()) == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(h.c(), Boolean.class, "com.byted.broadcast.lite")) == null) {
@@ -680,7 +680,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
         nVarArr[0] = kotlin.t.a(DefaultLivePlayerActivity.ROOM_ID, room != null ? room.getIdStr() : null);
         Room room2 = this.n;
         nVarArr[1] = kotlin.t.a("anchor_id", room2 != null ? room2.getOwnerUserId() : null);
-        com.bytedance.android.livesdk.utils.ar arVar = com.bytedance.android.livesdk.utils.ar.a;
+        com.bytedance.android.livesdk.utils.LiveTypeUtils arVar = com.bytedance.android.livesdk.utils.LiveTypeUtils.a;
         Room room3 = this.n;
         nVarArr[2] = kotlin.t.a("live_type", arVar.a(room3 != null ? room3.getStreamType() : null));
         Room room4 = this.n;
