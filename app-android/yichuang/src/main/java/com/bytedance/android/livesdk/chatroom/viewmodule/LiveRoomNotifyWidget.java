@@ -39,7 +39,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.dz;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.JumpToOtherRoomEvent;
@@ -248,10 +248,7 @@ public class LiveRoomNotifyWidget extends LiveRecyclableWidget implements Observ
     /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.LiveRoomNotifyWidget$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass1 extends AnimatorListenerAdapter {
-        AnonymousClass1() {
-        }
-
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationStart(Animator animator) {
             LiveRoomNotifyWidget.this.a.setVisibility(0);
         }
@@ -428,10 +425,7 @@ public class LiveRoomNotifyWidget extends LiveRecyclableWidget implements Observ
     /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.LiveRoomNotifyWidget$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass3 implements l.a {
-        AnonymousClass3() {
-        }
-
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+@Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Bitmap bitmap) {
             if (LiveRoomNotifyWidget.this.isViewValid()) {
                 an.a(LiveRoomNotifyWidget.this.b, com.bytedance.android.livesdk.chatroom.utils.l.a(bitmap, an.getResources() != null ? an.getResources().getDisplayMetrics().density / 3.0f : 1.0f));
@@ -453,7 +447,7 @@ public class LiveRoomNotifyWidget extends LiveRecyclableWidget implements Observ
             liveRoomNotifyWidget.b((dz) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.utils.fresco.d.a(liveRoomNotifyWidget.b, String.valueOf(ZeusTransformUtils.mapRes(R.id.background, "id", "background"))), dz.class, "com.byted.broadcast.lite"));
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Exception exc) {
             LiveRoomNotifyWidget.this.s = true;
             AutoRTLImageView autoRTLImageView = LiveRoomNotifyWidget.this.b;
@@ -520,7 +514,7 @@ public class LiveRoomNotifyWidget extends LiveRecyclableWidget implements Observ
         if (!StringUtils.isEmpty(queryParameter2)) {
             hashMap.put("anchor_id", queryParameter2);
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail").c("top_message").g("click").f("core"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail").c("top_message").g("click").f("core"), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -670,7 +664,7 @@ public class LiveRoomNotifyWidget extends LiveRecyclableWidget implements Observ
                 e.printStackTrace();
             }
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_top_message", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_top_message", hashMap, new Object[0]);
     }
 
     public void a(com.bytedance.ies.sdk.widgets.d dVar) {

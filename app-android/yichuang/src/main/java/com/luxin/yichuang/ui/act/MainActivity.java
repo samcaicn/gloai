@@ -178,11 +178,11 @@ public class MainActivity extends MyActivity {
                 }
             }
             if (this.a) {
-                ?? r0 = MainActivity.this;
+                var r0 = MainActivity.this;
                 r0.l();
                 LmZbActivity.n6(r0);
             } else {
-                ?? r02 = MainActivity.this;
+                var r02 = MainActivity.this;
                 r02.l();
                 LmZbActivity.m6(r02);
             }
@@ -204,7 +204,7 @@ public class MainActivity extends MyActivity {
             if (activity == null || activity.isFinishing()) {
                 return;
             }
-            ?? r0 = MainActivity.this;
+            var r0 = MainActivity.this;
             r0.l();
             String b = f.w.a.m.g.b(r0);
             f.w.a.m.a.b("aaat", "onResume_strMsg:" + b);
@@ -262,7 +262,7 @@ public class MainActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<KeFuConfigInfoBean> baseObjectResponse) {
             KeFuConfigInfoBean data = baseObjectResponse.getData();
-            ?? r5 = MainActivity.this;
+            var r5 = MainActivity.this;
             r5.l();
             IWXAPI createWXAPI = WXAPIFactory.createWXAPI((Context) r5, f.w.a.b.a.k);
             if (!createWXAPI.isWXAppInstalled()) {
@@ -354,7 +354,7 @@ public class MainActivity extends MyActivity {
                 }
                 return;
             }
-            ?? r0 = MainActivity.this;
+            var r0 = MainActivity.this;
             r0.l();
             EwmPop ewmPop = new EwmPop(r0);
             ewmPop.f0(data, false);
@@ -516,12 +516,12 @@ public class MainActivity extends MyActivity {
                 }
                 if (TextUtils.isEmpty(invitationInfoBean.getStr())) {
                     q.a.a.c.c().l(new f.w.a.d.e(1));
-                    ?? r0 = MainActivity.this;
+                    var r0 = MainActivity.this;
                     r0.l();
                     new YqPtVipTipPop(r0).a0();
                     return;
                 }
-                ?? r2 = MainActivity.this;
+                var r2 = MainActivity.this;
                 r2.l();
                 TipPop tipPop = new TipPop(r2);
                 tipPop.q0("操作成功");
@@ -549,7 +549,7 @@ public class MainActivity extends MyActivity {
             f.w.a.m.a.b("aaat", "是需要弹邀请码的窗口：" + baseObjectResponse.getData());
             boolean z = true;
             if (booleanValue && TextUtils.isEmpty(f.w.a.b.b.j().getUpUserId()) && !f.w.a.m.i.b("is_show_invitation_code_fill_pop", false)) {
-                ?? r2 = MainActivity.this;
+                var r2 = MainActivity.this;
                 r2.l();
                 InvitationCodeFillPop invitationCodeFillPop = new InvitationCodeFillPop(r2);
                 invitationCodeFillPop.g0(new a());
@@ -627,7 +627,7 @@ public class MainActivity extends MyActivity {
             String phone = data.getPhone();
             String U0 = MainActivity.this.U0(data);
             if (!TextUtils.isEmpty(U0) && TextUtils.equals(U0, "普通VIP")) {
-                ?? r8 = MainActivity.this;
+                var r8 = MainActivity.this;
                 r8.l();
                 new YqPtVipTipPop(r8).a0();
                 f.w.a.b.b.L(0);
@@ -651,7 +651,7 @@ public class MainActivity extends MyActivity {
             spannableString.setSpan(new ForegroundColorSpan(Color.parseColor("#FF7777")), str2.indexOf(U0), str2.indexOf(U0) + U0.length(), 18);
             if (MainActivity.this.r == null) {
                 MainActivity mainActivity = MainActivity.this;
-                ?? r0 = MainActivity.this;
+                var r0 = MainActivity.this;
                 r0.l();
                 mainActivity.r = new TipPop(r0);
                 TipPop tipPop = MainActivity.this.r;
@@ -852,7 +852,7 @@ public class MainActivity extends MyActivity {
             public void run() {
                 f.w.a.m.a.b("aaat", "Thread_run:");
                 for (BgBean bgBean : this.a) {
-                    ?? r2 = MainActivity.this;
+                    var r2 = MainActivity.this;
                     r2.l();
                     f.r.a.p.z.b(r2, bgBean.getBgPath(), new C0052a(bgBean));
                 }

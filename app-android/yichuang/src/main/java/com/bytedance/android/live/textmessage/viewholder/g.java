@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import com.bytedance.android.livesdk.chatroom.util.MessageStyleFormatter;
 import com.bytedance.android.livesdk.message.model.eg;
 import com.bytedance.android.livesdk.message.model.ex;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.common.utility.Lists;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.multianchor;
 
 import android.text.TextUtils;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.common.utility.Lists;
 import com.ss.avframework.livestreamv2.c.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -53,7 +53,7 @@ public class d implements b.g {
         hashMap.put("regions", sb.toString());
         j.b().a("ttlive_anchor", hashMap);
         double d = 0.0d;
-        ?? r10 = 1;
+        var r10 = 1;
         if (list2.size() == 1) {
             com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(list2.get(0), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
             cVar.a(1).a(0.0d, 0.0d).b(1.0d, 1.0d).b(true);

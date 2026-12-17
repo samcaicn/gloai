@@ -24,10 +24,10 @@ import com.bytedance.android.livesdk.config.FansClubLynxUrlConfig;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.eb;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.j;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.j;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdk.utils.bg;
 import com.bytedance.android.livesdk.utils.bs;
@@ -429,7 +429,7 @@ public class FansService implements com.bytedance.android.live.c.a {
         String str3 = "";
         String str4 = (avatarThumb == null || (urls = avatarThumb.getUrls()) == null || urls.size() <= 0) ? "" : (String) ZeusTransformUtils.preCheckCast(urls.get(0), String.class, "com.byted.broadcast.lite");
         String nickName = room != null ? room.getOwner().getNickName() : "";
-        com.bytedance.android.livesdk.u.b.i a2 = h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = h.a().a(Room.class);
         if (ZeusTransformUtils.instanceOf(a2, t.class)) {
             t tVar = (t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite");
             if (tVar.a().containsKey(DefaultLivePlayerActivity.LOG_PB)) {
@@ -460,7 +460,7 @@ public class FansService implements com.bytedance.android.live.c.a {
         if (urlBuilder == null) {
             return;
         }
-        com.bytedance.android.livesdk.u.b.i a2 = h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = h.a().a(s.class);
         String str3 = a2.a().containsKey("enter_from_merge") ? (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite") : "";
         String str4 = a2.a().containsKey("enter_method") ? (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_method"), String.class, "com.byted.broadcast.lite") : "";
         if (map2 != null) {
@@ -472,7 +472,7 @@ public class FansService implements com.bytedance.android.live.c.a {
                 }
             }
         }
-        com.bytedance.android.livesdk.u.b.i a3 = h.a().a(j.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = h.a().a(j.class);
         if (a3.a().containsKey("IESLiveEffectAdTrackExtraServiceKey")) {
             String str5 = (String) ZeusTransformUtils.preCheckCast(a3.a().get("IESLiveEffectAdTrackExtraServiceKey"), String.class, "com.byted.broadcast.lite");
             if (!TextUtils.isEmpty(str5)) {
@@ -504,7 +504,7 @@ public class FansService implements com.bytedance.android.live.c.a {
     }
 
     private String getVideoId() {
-        com.bytedance.android.livesdk.u.b.i a2 = h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = h.a().a(s.class);
         return (a2 == null || a2.a().get("video_id") == null) ? "" : (String) ZeusTransformUtils.preCheckCast(a2.a().get("video_id"), String.class, "com.byted.broadcast.lite");
     }
 

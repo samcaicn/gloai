@@ -617,13 +617,13 @@ public final class NewVideoInnerFloatManager implements IVideoFloatManager {
             str = i.getRequestPage();
         }
         if (s.a(iterable, str)) {
-            com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.n.class);
+            com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.n.class);
             kotlin.jvm.internal.l.b(a2, "logFilter");
             Map a3 = a2.a();
             kotlin.jvm.internal.l.b(a3, "logFilter.map");
             a3.put("data_type", "commerce_data");
         } else {
-            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.n.class);
+            com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.n.class);
             kotlin.jvm.internal.l.b(a4, "logFilter");
             a4.a().remove("data_type");
         }

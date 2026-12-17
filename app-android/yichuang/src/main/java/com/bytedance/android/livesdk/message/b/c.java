@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.message.b;
 
 import com.bytedance.android.livesdk.message.model.i;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableEmitter;

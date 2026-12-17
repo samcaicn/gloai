@@ -53,9 +53,9 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ca;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrl;
@@ -282,7 +282,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         getDataHolder().c(8);
         n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(VideoTalkRoomAnchorWidget$onCreate$pair$1.INSTANCE, Function0.class, "com.byted.broadcast.lite"));
         ((VideoTalkAnchorContext) ZeusTransformUtils.preCheckCast(a2.a(), VideoTalkAnchorContext.class, "com.byted.broadcast.lite")).getService().b(this);
-        com.bytedance.c.a.h.a((g) ZeusTransformUtils.preCheckCast(a2.a(), g.class, "com.byted.broadcast.lite"), "anchor_video_talk");
+        com.bytedance.live.datacontext.h.a((g) ZeusTransformUtils.preCheckCast(a2.a(), g.class, "com.byted.broadcast.lite"), "anchor_video_talk");
         this.mDiposable = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
         Context context = this.context;
         l.b(context, "context");
@@ -427,7 +427,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
                         Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
                         map.put("connect_acu", String.valueOf(size));
                         map.put("room_type", FileUtils.VIDEO);
-                        com.bytedance.android.livesdk.u.h.a().a("anchor_audience_connection_onemin", map, new Object[]{Room.class});
+                        com.bytedance.android.livesdk.log.h.a().a("anchor_audience_connection_onemin", map, new Object[]{Room.class});
                         return;
                     }
                 }
@@ -835,7 +835,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
             RoomContext roomContext2 = getRoomContext();
             map.put("function_type", (roomContext2 == null || (r = roomContext2.r()) == null || (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null || (a = iVideoTalkRoomSubScene.a()) == null || a.getA() != 12) ? "radio" : "party");
             TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_layout_change_toast_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_layout_change_toast_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
             return;
         }
         if (this.switching) {
@@ -1047,7 +1047,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite")).put("send_gift_scene", "video_audience_multi");
                 TalkRoomLogUtils.a((Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite"), true);
                 VideoTalkRoomAnchorWidget.this.logAdminAllowedStatus();
-                i a4 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+                i a4 = com.bytedance.android.livesdk.log.h.a().a(s.class);
                 if (ZeusTransformUtils.instanceOf(a4, t.class) && ((t) ZeusTransformUtils.preCheckCast(a4, t.class, "com.byted.broadcast.lite")).g()) {
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite")).put("is_continue", "continue");
                 }
@@ -1060,7 +1060,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
                     str = (String) ZeusTransformUtils.preCheckCast(b2, String.class, "com.byted.broadcast.lite");
                 }
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite")).put("shoot_way", str);
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_over", (Map) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_over", (Map) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
                 TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), Integer.valueOf(bVar.a), (Integer) null, 4, (Object) null);
                 TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"));
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("live_type", "video_live");
@@ -1071,7 +1071,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
                 l.b(value2, "LivePluginProperties.LINK_MIC_SUPPORT_CAMERA.value");
                 map4.put("is_camera_allow", ((Boolean) ZeusTransformUtils.preCheckCast(value2, Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "on" : "off");
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("shoot_way", "null");
-                com.bytedance.android.livesdk.u.h.a().a("anchor_audience_connection_open_success", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("anchor_audience_connection_open_success", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
                 TalkRoomLogUtils.a(bVar.a, toScene);
             }
         }, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Throwable>() { // from class: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget$switchScene$3
@@ -1415,7 +1415,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         map.put("send_gift_scene", "video_audience_multi");
         TalkRoomLogUtils.a((Map<String, String>) map, true);
         logAdminAllowedStatus();
-        i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a2, t.class) && ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).g()) {
             map.put("is_continue", "continue");
         }
@@ -1427,7 +1427,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         }
         map.put("shoot_way", str);
         TalkRoomLogUtils.b((Map<String, String>) map, Integer.valueOf(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d()));
-        com.bytedance.android.livesdk.u.h.a().a("anchor_audience_connection_over", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("anchor_audience_connection_over", map, new Object[]{Room.class, s.class});
         com.bytedance.android.live.liveinteract.api.a.a.a.a().a(0);
         this.compositeDisposable.dispose();
         RoomContext roomContext2 = getRoomContext();

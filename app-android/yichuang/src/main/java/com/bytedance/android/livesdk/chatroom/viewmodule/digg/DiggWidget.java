@@ -302,7 +302,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             }
             map2.put("to_user_id", str);
             hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(DiggWidget.this.q), Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_like", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.u.c.s(), Room.class, com.bytedance.android.livesdk.u.c.j.a()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_like", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.log.model.s(), Room.class, com.bytedance.android.livesdk.log.model.j.a()});
             return ((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).digg(DiggWidget.this.p, list2.size());
         }
     }
@@ -1165,7 +1165,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             }
 
             public final void a(Throwable th) {
-                com.bytedance.android.livesdk.u.j.b().a("DiggWidget", th);
+                com.bytedance.android.livesdk.log.j.b().a("DiggWidget", th);
             }
         }
 

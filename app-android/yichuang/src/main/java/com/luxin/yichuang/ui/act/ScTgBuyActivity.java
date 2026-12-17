@@ -295,7 +295,7 @@ public class ScTgBuyActivity extends BaseActivity {
             super.onError(th);
             ScTgBuyActivity.this.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = ScTgBuyActivity.this;
+            var r3 = ScTgBuyActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -336,7 +336,7 @@ public class ScTgBuyActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
             @Override // f.w.a.g.d
             public void c() {
-                ?? r0 = ScTgBuyActivity.this;
+                var r0 = ScTgBuyActivity.this;
                 r0.l();
                 LmZbActivity.q6(r0);
             }
@@ -361,7 +361,7 @@ public class ScTgBuyActivity extends BaseActivity {
                     templateEntity.setTemplateIsSel(false);
                     f.r.a.n.g.s.i().H(templateEntity);
                 }
-                ?? r10 = ScTgBuyActivity.this;
+                var r10 = ScTgBuyActivity.this;
                 r10.l();
                 String absolutePath = r10.getExternalFilesDir("sh").getAbsolutePath();
                 StringBuilder sb = new StringBuilder();
@@ -372,12 +372,12 @@ public class ScTgBuyActivity extends BaseActivity {
                 String sb2 = sb.toString();
                 String str2 = absolutePath + str + "sh_hei_bg.png";
                 if (!f.w.a.m.e.q(sb2)) {
-                    ?? r2 = ScTgBuyActivity.this;
+                    var r2 = ScTgBuyActivity.this;
                     r2.l();
                     f.w.a.m.e.b(r2, sb2, "bg_sh_bai.png");
                 }
                 if (!f.w.a.m.e.q(str2)) {
-                    ?? r22 = ScTgBuyActivity.this;
+                    var r22 = ScTgBuyActivity.this;
                     r22.l();
                     f.w.a.m.e.b(r22, str2, "bg_sh_hei.png");
                 }
@@ -524,7 +524,7 @@ public class ScTgBuyActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = ScTgBuyActivity.this;
+            var r1 = ScTgBuyActivity.this;
             r1.l();
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(r1);
             downloadThemeScenePop.z0(this.a);
@@ -575,7 +575,7 @@ public class ScTgBuyActivity extends BaseActivity {
                         ScTgBuyActivity.this.E.add(f.r.a.n.c.l(n.this.a));
                         n nVar = n.this;
                         ScTgBuyActivity.this.m0(nVar.a.getName(), ScTgBuyActivity.this.E);
-                        ?? r0 = ScTgBuyActivity.this;
+                        var r0 = ScTgBuyActivity.this;
                         r0.l();
                         MaterialThemeActivity.U0(r0, n.this.a);
                     }
@@ -600,12 +600,12 @@ public class ScTgBuyActivity extends BaseActivity {
                         ScTgBuyActivity.this.E.add(f.r.a.n.c.l(n.this.a));
                         n nVar = n.this;
                         ScTgBuyActivity.this.m0(nVar.a.getName(), ScTgBuyActivity.this.E);
-                        ?? r0 = ScTgBuyActivity.this;
+                        var r0 = ScTgBuyActivity.this;
                         r0.l();
                         MaterialThemeActivity.U0(r0, n.this.a);
                         return;
                     }
-                    ?? r2 = ScTgBuyActivity.this;
+                    var r2 = ScTgBuyActivity.this;
                     r2.l();
                     TipPop tipPop = new TipPop(r2);
                     String str = "此场景组名称本地已存在，将改名为：" + m;
@@ -696,7 +696,7 @@ public class ScTgBuyActivity extends BaseActivity {
             ScTgBuyActivity scTgBuyActivity = ScTgBuyActivity.this;
             scTgBuyActivity.m0(scTgBuyActivity.v.getName(), ScTgBuyActivity.this.E);
             ScTgBuyActivity.this.m().post(new a());
-            ?? r0 = ScTgBuyActivity.this;
+            var r0 = ScTgBuyActivity.this;
             r0.l();
             MaterialDetailsActivity.o0(r0, f.w.a.m.f.a(ScTgBuyActivity.this.v));
         }
@@ -708,7 +708,7 @@ public class ScTgBuyActivity extends BaseActivity {
             f.w.a.m.e.e(this.c);
             ScTgBuyActivity.this.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = ScTgBuyActivity.this;
+            var r3 = ScTgBuyActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -864,7 +864,7 @@ public class ScTgBuyActivity extends BaseActivity {
                 String sb2 = sb.toString();
                 String str4 = str2 + str3 + "foreground" + str3;
                 StringBuilder sb3 = new StringBuilder();
-                ?? r3 = ScTgBuyActivity.this;
+                var r3 = ScTgBuyActivity.this;
                 r3.l();
                 sb3.append(r3.getExternalFilesDir("pendant").getAbsolutePath());
                 sb3.append(str3);
@@ -973,7 +973,7 @@ public class ScTgBuyActivity extends BaseActivity {
                 ScTgBuyActivity.this.tvBuy.setText("加入我的挂件素材库");
                 PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(ScTgBuyActivity.this.u.getPendantJson(), PendantCustomEntity.class);
                 StringBuilder sb = new StringBuilder();
-                ?? r0 = ScTgBuyActivity.this;
+                var r0 = ScTgBuyActivity.this;
                 r0.l();
                 sb.append(r0.getExternalFilesDir("pendant").getAbsolutePath());
                 sb.append(File.separator);

@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import com.bytedance.android.livesdk.chatroom.util.MessageStyleFormatter;
 import com.bytedance.android.livesdk.chatroom.utils.i;
 import com.bytedance.android.livesdk.chatroom.utils.l;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.g;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.CollectionUtils;

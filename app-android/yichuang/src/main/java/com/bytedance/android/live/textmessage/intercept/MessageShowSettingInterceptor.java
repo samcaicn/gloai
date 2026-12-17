@@ -6,7 +6,7 @@ import com.bytedance.android.live.textmessage.model.w;
 import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.dy;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.message.CommonMessageData;
 import com.bytedance.common.utility.Logger;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

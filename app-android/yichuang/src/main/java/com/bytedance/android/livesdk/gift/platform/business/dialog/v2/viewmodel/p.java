@@ -4,7 +4,7 @@ import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.wallet.IWalletService;
 import com.bytedance.android.livesdk.ak.a;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b;
-import com.bytedance.android.livesdk.q.i;
+import com.bytedance.android.livesdk.event.i;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.functions.Consumer;
 

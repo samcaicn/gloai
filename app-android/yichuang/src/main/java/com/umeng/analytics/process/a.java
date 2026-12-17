@@ -7,9 +7,9 @@ import com.umeng.analytics.pro.au;
 public interface a {
     public static final String a = au.b().b(au.v);
     public static final String b = "id";
-    public static final String c;
+    public static final String c = (au.b().b(au.w));
     public static final String d = ".db";
-    public static final String e;
+    public static final String e = (au.b().b(au.w)) + "%s" + d;
     public static final int f = 1;
     public static final int g = 1;
     public static final String h = "_main_";
@@ -28,9 +28,4 @@ public interface a {
         public static final String h = "__vc";
     }
 
-    static {
-        String b2 = au.b().b(au.w);
-        c = b2;
-        e = b2 + "%s" + d;
-    }
 }

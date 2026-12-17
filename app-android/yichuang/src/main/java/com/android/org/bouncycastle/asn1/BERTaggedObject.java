@@ -28,10 +28,7 @@ public final class BERTaggedObject extends ASN1TaggedObject {
                 anonymousClass1 = new Enumeration() { // from class: com.android.org.bouncycastle.asn1.ASN1Set.1
                     public int pos = 0;
 
-                    public AnonymousClass1() {
-                    }
-
-                    @Override // java.util.Enumeration
+@Override // java.util.Enumeration
                     public final boolean hasMoreElements() {
                         if (this.pos < ASN1Set.this.elements.length) {
                             return true;

@@ -259,7 +259,7 @@ public final class ToolbarFastGiftBehavior implements n.b {
         String b = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b();
         l.b(b, "ServiceManager.getServic…ava).user().currentUserId");
         map3.put("user_id", b);
-        com.bytedance.android.livesdk.u.h.a().a("commonguide_popup_show", map3, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("commonguide_popup_show", map3, new Object[]{Room.class});
     }
 
     private final boolean a(SpannableStringBuilder spannableStringBuilder, int i, boolean z, int i2) {

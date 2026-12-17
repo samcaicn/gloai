@@ -142,7 +142,7 @@ public class a implements ILiveWindow {
         this.h = this.i.findViewById(ZeusTransformUtils.mapRes(R.id.microapp_m_live_window_end, "id", "microapp_m_live_window_end"));
         this.e = this.i.findViewById(ZeusTransformUtils.mapRes(R.id.microapp_m_out_box, "id", "microapp_m_out_box"));
         this.l = (LivePlayerView) ZeusTransformUtils.preCheckCast(this.i.findViewById(ZeusTransformUtils.mapRes(R.id.live_window_player_view, "id", "live_window_player_view")), LivePlayerView.class, "com.byted.broadcast.lite");
-        ?? r1 = (LiveMiniAppRoundedImageView) ZeusTransformUtils.preCheckCast(this.i.findViewById(ZeusTransformUtils.mapRes(R.id.microapp_m_live_avatar, "id", "microapp_m_live_avatar")), LiveMiniAppRoundedImageView.class, "com.byted.broadcast.lite");
+        var r1 = (LiveMiniAppRoundedImageView) ZeusTransformUtils.preCheckCast(this.i.findViewById(ZeusTransformUtils.mapRes(R.id.microapp_m_live_avatar, "id", "microapp_m_live_avatar")), LiveMiniAppRoundedImageView.class, "com.byted.broadcast.lite");
         if (this.d) {
             a(this.e, an.a(160.0f), an.a(90.0f));
         }

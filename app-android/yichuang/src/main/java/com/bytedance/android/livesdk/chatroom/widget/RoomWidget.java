@@ -43,7 +43,7 @@ public abstract class RoomWidget extends LiveWidget implements HasRoomContext {
     /* compiled from: RoomWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u001a\u0010\u0002\u001a\u0016\u0012\u0004\u0012\u00020\u0004 \u0005*\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/live/datacontext/util/Optional;", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class b<T> implements Consumer<com.bytedance.c.a.a.b<? extends Room>> {
+    public static final class b<T> implements Consumer<com.bytedance.live.datacontext.a.b<? extends Room>> {
         final /* synthetic */ com.bytedance.android.live.core.utils.a.a a;
 
         b(com.bytedance.android.live.core.utils.a.a aVar) {
@@ -51,13 +51,13 @@ public abstract class RoomWidget extends LiveWidget implements HasRoomContext {
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.c.a.a.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.c.a.a.b.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.live.datacontext.a.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.live.datacontext.a.b.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.c.a.a.b<? extends Room> bVar) {
+        public final void a(com.bytedance.live.datacontext.a.b<? extends Room> bVar) {
             com.bytedance.android.live.core.utils.a.a aVar = this.a;
             kotlin.jvm.internal.l.b(bVar, "it");
-            aVar.accept(com.bytedance.c.a.a.c.a(bVar));
+            aVar.accept(com.bytedance.live.datacontext.util.c.a(bVar));
         }
     }
 

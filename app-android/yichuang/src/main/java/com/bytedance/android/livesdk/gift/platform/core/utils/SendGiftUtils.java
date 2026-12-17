@@ -35,9 +35,9 @@ import com.bytedance.android.livesdk.message.model.eb;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.u.c.o;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.widget.j;
@@ -133,7 +133,7 @@ public final class SendGiftUtils {
             objArr[3] = Room.class;
             objArr[4] = com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar);
             objArr[5] = u.class;
-            objArr[6] = com.bytedance.android.livesdk.u.c.j.a();
+            objArr[6] = com.bytedance.android.livesdk.log.model.j.a();
             a3.a("livesdk_send_gift", map4, objArr);
         }
     }

@@ -93,7 +93,7 @@ public class b extends n<a> implements g {
     public void a(String str) {
         HashMap hashMap = new HashMap();
         hashMap.put("message", str);
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", hashMap);
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", hashMap);
         List list = (List) ZeusTransformUtils.preCheckCast(this.f4818a.e("data_inroom_banner_pending_data"), List.class, "com.byted.broadcast.lite");
         if (list == null) {
             list = new ArrayList();

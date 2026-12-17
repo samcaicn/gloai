@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.al.h;
 import com.bytedance.android.livesdk.chatroom.OuterBroadcastServiceImpl;
 import com.bytedance.android.livesdk.chatroom.OuterLiveRoomServiceImpl;
 import com.bytedance.android.livesdk.chatroom.api.RoomRetrofitApi;
-import com.bytedance.android.livesdk.chatroom.n.q;
+import com.bytedance.android.livesdk.chatroom.utils.q;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.j;
 import com.bytedance.android.livesdk.log.AuthLogHelper;

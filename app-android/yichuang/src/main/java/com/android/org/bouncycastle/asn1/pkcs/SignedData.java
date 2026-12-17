@@ -27,7 +27,7 @@ public final class SignedData extends ASN1Object implements PKCSObjectIdentifier
         }
         if (aSN1Sequence != 0) {
             ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(aSN1Sequence);
-            ?? obj = new Object();
+            var obj = new Object();
             Enumeration objects = aSN1Sequence2.getObjects();
             obj.version = (ASN1Integer) objects.nextElement();
             obj.digestAlgorithms = (ASN1Set) objects.nextElement();

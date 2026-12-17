@@ -52,11 +52,6 @@ public class MaterialProgressDrawable extends Drawable implements Animatable {
         return -3;
     }
 
-    static {
-        c = new a();
-        d = new c();
-    }
-
     public MaterialProgressDrawable(Context context, View view) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         int[] iArr = {-16777216};

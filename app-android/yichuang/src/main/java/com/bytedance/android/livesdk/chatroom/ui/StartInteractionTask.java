@@ -93,7 +93,7 @@ public final class StartInteractionTask extends IRoomTask {
 
     public void process(Map<String, ? extends Object> extra) {
         kotlin.jvm.internal.l.d((Map) ZeusTransformUtils.wrapperContextForParams(extra, Map.class, "com.byted.broadcast.lite"), "extra");
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "start interaction task " + this.a.getAl());
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "start interaction task " + this.a.getAl());
         a();
     }
 

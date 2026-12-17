@@ -452,8 +452,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="多机位已经开启关联场景\10每个场景的多机位属性 需在场景的多机位图层中设置"
-                android:layout_alignTop="@+id/ll_center"
-                android:layout_alignBottom="@+id/ll_center"
+                android:layout_alignTop="@+id/ll_center_2"
+                android:layout_alignBottom="@+id/ll_center_3"
                 android:lineSpacingExtra="4dp"/>
         </RelativeLayout>
         <LinearLayout

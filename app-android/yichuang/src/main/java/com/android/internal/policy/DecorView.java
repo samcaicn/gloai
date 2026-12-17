@@ -1386,7 +1386,7 @@ public class DecorView extends FrameLayout implements RootViewSurfaceTaker, Wind
                     actionBarContext = this.mContext;
                 }
                 this.mPrimaryActionModeView = new ActionBarContextView(actionBarContext);
-                this.mPrimaryActionModePopup = new PopupWindow(actionBarContext, (AttributeSet) null, R.^attr-private.actionModePopupWindowStyle);
+                this.mPrimaryActionModePopup = new PopupWindow(actionBarContext, (AttributeSet) null, R.attr.actionModePopupWindowStyle);
                 this.mPrimaryActionModePopup.setWindowLayoutType(2);
                 this.mPrimaryActionModePopup.setContentView(this.mPrimaryActionModeView);
                 this.mPrimaryActionModePopup.setWidth(-1);

@@ -32,8 +32,8 @@ import com.bytedance.android.livesdk.chatroom.model.RecommendedRooms;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.bu;
 import com.bytedance.android.livesdkapi.base.Observer;
@@ -477,12 +477,12 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
         LiveEndInfo liveEndInfo = this.v;
         Object obj = null;
         if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast((liveEndInfo == null || (endingReplayInfo = liveEndInfo.getEndingReplayInfo()) == null) ? null : endingReplayInfo.getReplaySchema(), CharSequence.class, "com.byted.broadcast.lite")) && kotlin.jvm.internal.l.a(bool, true) && kotlin.jvm.internal.l.a(this.j, true)) {
-            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             if (a3 == null) {
                 throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.log.filter.PageSourceFilter");
             }
             t tVar = (t) ZeusTransformUtils.preCheckCast(a3, t.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+            com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("enter_from_merge", "live_end");
             map.put("enter_method", "live_end");
@@ -498,7 +498,7 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
                 throw new u("null cannot be cast to non-null type kotlin.String");
             }
             map.put("request_id", (String) ZeusTransformUtils.preCheckCast(obj, String.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_media_live_replay_button_show", map, new Object[]{s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_media_live_replay_button_show", map, new Object[]{s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
         }
     }
 
@@ -623,12 +623,12 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
                 kotlin.jvm.internal.l.c("seeReplayButton");
             }
             textView.setVisibility(0);
-            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             if (a4 == null) {
                 throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.log.filter.PageSourceFilter");
             }
             t tVar = (t) ZeusTransformUtils.preCheckCast(a4, t.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.u.b.i a5 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+            com.bytedance.android.livesdk.log.filter.i a5 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map2.put("enter_from_merge", "live_end");
             map2.put("enter_method", "live_end");
@@ -642,7 +642,7 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
                 throw new u("null cannot be cast to non-null type kotlin.String");
             }
             map2.put("request_id", (String) ZeusTransformUtils.preCheckCast(obj, String.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_media_live_replay_button_show", map2, new Object[]{s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_media_live_replay_button_show", map2, new Object[]{s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
             this.j = true;
         } else {
             TextView textView2 = this.u;
@@ -844,7 +844,7 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_contribution_show", String.valueOf(this.y));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_ranklist_show", String.valueOf(this.z));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_finish_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s().b("live_interact").a("live_detail"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_finish_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s().b("live_interact").a("live_detail"), Room.class});
     }
 
     public void b(Object[] objArr) {
@@ -1180,12 +1180,12 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
         Context context = this.context;
         LiveEndInfo liveEndInfo2 = this.v;
         i2.handle(context, (liveEndInfo2 == null || (endingReplayInfo = liveEndInfo2.getEndingReplayInfo()) == null) ? null : endingReplayInfo.getReplaySchema());
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a3 == null) {
             throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.log.filter.PageSourceFilter");
         }
         t tVar = (t) ZeusTransformUtils.preCheckCast(a3, t.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("enter_from_merge", "live_end");
         map.put("enter_method", "live_end");
@@ -1201,7 +1201,7 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
             throw new u("null cannot be cast to non-null type kotlin.String");
         }
         map.put("request_id", (String) ZeusTransformUtils.preCheckCast(obj, String.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a("tobsdk_livesdk_media_live_replay_button_click", map, new Object[]{s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("tobsdk_livesdk_media_live_replay_button_click", map, new Object[]{s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
     }
 
     private final void a(Room room) {
@@ -1218,7 +1218,7 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_live_end", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("enter_from_merge", "live_end");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("enter_method", "live_end");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_enter_personal_detail", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_enter_personal_detail", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1330,14 +1330,14 @@ public final class LiveEndTitleWidget extends LiveRecyclableWidget implements c.
             java.lang.String r1 = java.lang.String.valueOf(r1)
             java.lang.String r3 = "is_ranklist_show"
             r10.put(r3, r1)
-            com.bytedance.android.livesdk.u.h r10 = com.bytedance.android.livesdk.u.h.a()
+            com.bytedance.android.livesdk.log.h r10 = com.bytedance.android.livesdk.log.h.a()
             java.lang.Class<java.util.Map> r1 = java.util.Map.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
             java.util.Map r0 = (java.util.Map) r0
             r1 = 1
             java.lang.Object[] r1 = new java.lang.Object[r1]
             r2 = 0
-            java.lang.Class<com.bytedance.android.livesdk.u.c.s> r3 = com.bytedance.android.livesdk.u.c.s.class
+            java.lang.Class<com.bytedance.android.livesdk.log.model.s> r3 = com.bytedance.android.livesdk.log.model.s.class
             r1[r2] = r3
             java.lang.String r2 = "livesdk_finish_exit"
             r10.a(r2, r0, r1)

@@ -58,14 +58,6 @@ public final class a {
     }
 
     static {
-        SparseIntArray sparseIntArray = new SparseIntArray();
-        a = sparseIntArray;
-        SparseArray<String> sparseArray = new SparseArray<>();
-        b = sparseArray;
-        SparseArray<String> sparseArray2 = new SparseArray<>();
-        c = sparseArray2;
-        SparseArray<String> sparseArray3 = new SparseArray<>();
-        f1301d = sparseArray3;
         sparseIntArray.put(-100002, 3);
         sparseIntArray.put(-100006, 3);
         sparseIntArray.put(-100007, 3);
@@ -102,7 +94,6 @@ public final class a {
         sparseArray3.put(1, "try next url from live info");
         sparseArray3.put(2, "reset player");
     }
-
     public a(InterfaceC0057a interfaceC0057a, int i, long j, b bVar) {
         InterfaceC0057a interfaceC0057a2 = (InterfaceC0057a) ZeusTransformUtils.wrapperContextForParams(interfaceC0057a, InterfaceC0057a.class, "com.byted.broadcast.lite");
         this.h = 10000L;

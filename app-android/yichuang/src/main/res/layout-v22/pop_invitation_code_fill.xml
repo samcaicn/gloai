@@ -20,7 +20,7 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignBottom="@+id/iv_bg">
+            android:layout_alignBottom="@+id/iv_bg_2">
             <FrameLayout
                 android:background="@color/white"
                 android:layout_width="match_parent"

@@ -34,9 +34,9 @@ import com.bytedance.android.livesdk.message.model.ah;
 import com.bytedance.android.livesdk.message.model.bb;
 import com.bytedance.android.livesdk.message.model.bh;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.v;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.v;
 import com.bytedance.android.livesdkapi.depend.model.live.BannerInRoom;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -204,13 +204,13 @@ public final class TopRightBannerWidget extends LiveRecyclableWidget implements 
             jSONObject.put("type", "refresh");
             jSONObject.put("data", json);
             JSONObject jSONObject2 = new JSONObject();
-            com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             str = "";
             if (ZeusTransformUtils.instanceOf(a2, t.class)) {
                 String str3 = ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).a().containsKey("enter_from") ? (String) ZeusTransformUtils.preCheckCast(((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).a().get("enter_from"), String.class, "com.byted.broadcast.lite") : "";
                 str = ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).a().containsKey("source") ? (String) ZeusTransformUtils.preCheckCast(((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).a().get("source"), String.class, "com.byted.broadcast.lite") : "";
                 HashMap hashMap = new HashMap();
-                com.bytedance.android.livesdk.u.k.a(str3, str, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.livesdk.log.k.a(str3, str, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
                 str = (String) ZeusTransformUtils.preCheckCast(hashMap.get("enter_from_merge"), String.class, "com.byted.broadcast.lite");
                 str2 = (String) ZeusTransformUtils.preCheckCast(hashMap.get("enter_method"), String.class, "com.byted.broadcast.lite");
             } else {
@@ -578,7 +578,7 @@ public final class TopRightBannerWidget extends LiveRecyclableWidget implements 
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("banner_id", str);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "topright");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("room_orientation", w() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         Object[] objArr = new Object[3];
         objArr[0] = Room.class;

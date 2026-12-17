@@ -58,7 +58,6 @@ public abstract class UceRequestCoordinator {
         REQUEST_EVENT_DESC.put(8, "REMOTE_REQUEST_DONE");
         REQUEST_EVENT_DESC.put(9, "REQUEST_TIMEOUT");
     }
-
     /* JADX INFO: Access modifiers changed from: package-private */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_27_039.dex */
     public static class RequestResult {

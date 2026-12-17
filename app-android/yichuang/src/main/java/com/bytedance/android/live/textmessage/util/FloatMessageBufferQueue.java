@@ -110,7 +110,7 @@ public final class FloatMessageBufferQueue {
     /* JADX WARN: Type inference failed for: r2v0, types: [com.bytedance.android.livesdk.message.model.i, java.lang.Object] */
     private final boolean b(b<?> bVar, boolean z) {
         int intType = bVar.t().getIntType();
-        ?? t = bVar.t();
+        var t = bVar.t();
         if (intType == MessageType.ENTER.getIntType()) {
             if (ZeusTransformUtils.instanceOf((Object) t, ex.class) && b(2)) {
                 return true;

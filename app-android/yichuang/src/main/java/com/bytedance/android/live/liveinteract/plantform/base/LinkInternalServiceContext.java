@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.plantform.base;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.a;
+import com.bytedance.live.datacontext.a;
 import com.bytedance.c.a.g;
 import com.bytedance.c.a.r;
 import com.bytedance.c.a.z;

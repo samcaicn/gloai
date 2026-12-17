@@ -43,7 +43,7 @@
                         android:id="@+id/fl_top"
                         android:layout_width="match_parent"
                         android:layout_height="49dp"
-                        android:layout_below="@+id/view_state_bar_bg">
+                        android:layout_below="@+id/view_state_bar_bg_2">
                         <ImageView
                             android:layout_gravity="end|center_vertical"
                             android:orientation="vertical"
@@ -65,11 +65,11 @@
                     <LinearLayout
                         android:gravity="center"
                         android:orientation="vertical"
-                        android:id="@+id/ll_vip_qy_btn"
+                        android:id="@+id/ll_vip_qy_btn_2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="30dp"
-                        android:layout_alignBottom="@+id/viewPager2"
+                        android:layout_alignBottom="@+id/viewPager2_2"
                         android:layout_centerHorizontal="true">
                         <TextView
                             android:textSize="20sp"
@@ -105,7 +105,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:layout_below="@+id/fl_top">
+                        android:layout_below="@+id/fl_top_2">
                         <com.six.common.view.NiceImageView
                             android:id="@+id/iv_user_head"
                             android:layout_width="60dp"
@@ -245,7 +245,7 @@
                         android:layout_marginBottom="19dp"
                         android:text="68"
                         android:includeFontPadding="false"
-                        android:layout_alignBottom="@+id/iv_pt_vip_item"
+                        android:layout_alignBottom="@+id/iv_pt_vip_item_2"
                         android:layout_marginStart="22dp"/>
                     <TextView
                         android:textSize="14sp"
@@ -256,8 +256,8 @@
                         android:layout_marginBottom="4dp"
                         android:text="元/终身"
                         android:includeFontPadding="false"
-                        android:layout_alignBottom="@+id/tv_pt_yhj"
-                        android:layout_toEndOf="@+id/tv_pt_yhj"/>
+                        android:layout_alignBottom="@+id/tv_pt_yhj_2"
+                        android:layout_toEndOf="@+id/tv_pt_yhj_3"/>
                 </RelativeLayout>
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/member_grad_view"
@@ -540,7 +540,7 @@
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
     <LinearLayout
         android:orientation="vertical"
-        android:id="@+id/ll_bottom_pay"
+        android:id="@+id/ll_bottom_pay_2"
         android:background="@drawable/bg_vip_bottom_shadow"
         android:layout_width="match_parent"
         android:layout_height="100dp"

@@ -381,10 +381,10 @@ public class X509Name extends ASN1Object {
             ASN1EncodableVector aSN1EncodableVector2 = new ASN1EncodableVector();
             boolean z = true;
             if (this.ordering.size() == 0) {
-                ?? aSN1Set = new ASN1Set(aSN1EncodableVector2, true);
+                var aSN1Set = new ASN1Set(aSN1EncodableVector2, true);
                 aSN1Set.bodyLength = -1;
                 aSN1EncodableVector.add(aSN1Set);
-                ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+                var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
                 aSN1Sequence.bodyLength = -1;
                 this.seq = aSN1Sequence;
             } else {

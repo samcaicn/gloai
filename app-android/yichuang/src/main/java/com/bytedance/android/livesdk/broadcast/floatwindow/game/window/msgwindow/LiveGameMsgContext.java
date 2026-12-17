@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.broadcast.floatwindow.game.window.msgwindow;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.aa;
+import com.bytedance.live.datacontext.aa;
 import com.bytedance.c.a.w;
 import com.bytedance.c.a.z;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

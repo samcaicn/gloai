@@ -943,7 +943,7 @@ public class CJPayBasicUtils {
         if (isJailBroken != -1) {
             return isJailBroken == 1;
         }
-        ?? r1 = (checkAccessRootData() || checkSuperuserApk() || checkRootPathSU()) ? 1 : 0;
+        var r1 = (checkAccessRootData() || checkSuperuserApk() || checkRootPathSU()) ? 1 : 0;
         isJailBroken = r1;
         return r1;
     }

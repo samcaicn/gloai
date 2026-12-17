@@ -423,7 +423,7 @@ public final class LiveGuessDrawPlayWidget extends LiveRecyclableWidget implemen
             }
             nVarArr[1] = t.a("anchor_id", str);
             nVarArr[2] = t.a("seiData", drawingSEIData.toString());
-            com.bytedance.android.livesdk.u.j.b().a("ttvlive_gameplay", (Map) ZeusTransformUtils.preCheckCast(ak.c(nVarArr), Map.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.log.j.b().a("ttvlive_gameplay", (Map) ZeusTransformUtils.preCheckCast(ak.c(nVarArr), Map.class, "com.byted.broadcast.lite"));
         }
     }
 

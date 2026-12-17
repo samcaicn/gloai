@@ -63,10 +63,10 @@ public final class SafeInterceptTouchLayout extends FrameLayout {
             super.restoreHierarchyState(container);
         } catch (Exception e) {
             JSONObject jSONObject = new JSONObject();
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_msg", e.toString());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", e.toString());
             JSONObject a = bw.a((ViewGroup) ZeusTransformUtils.preCheckCast(this, ViewGroup.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            com.bytedance.android.live.core.c.a.a(jSONObject, "dump", a);
-            com.bytedance.android.live.core.c.f.a("ttlive_xg_restore_dump", a.optJSONObject("repeat_id") != null ? 1 : 0, jSONObject);
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "dump", a);
+            com.bytedance.android.live.core.monitor.f.a("ttlive_xg_restore_dump", a.optJSONObject("repeat_id") != null ? 1 : 0, jSONObject);
         }
     }
 }

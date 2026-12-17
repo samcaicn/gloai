@@ -38,7 +38,7 @@ import com.bytedance.android.livesdk.chatroom.event.y;
 import com.bytedance.android.livesdk.chatroom.ui.ac;
 import com.bytedance.android.livesdk.chatroom.widget.i;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ak;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.widget.g;
@@ -558,14 +558,14 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
         if (!((IHostBusiness) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostBusiness.class), IHostBusiness.class, "com.byted.broadcast.lite")).videoIsPublishable()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_record_not_publishable_toast, "string", "ttlive_record_not_publishable_toast"));
         } else {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_record_publish", kotlin.collections.ak.a(t.a("room_orientation", k() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE)), new Object[]{Room.class, new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_record_publish", kotlin.collections.ak.a(t.a("room_orientation", k() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE)), new Object[]{Room.class, new s()});
             a((Function0<ab>) ZeusTransformUtils.preCheckCast(new l(), Function0.class, "com.byted.broadcast.lite"));
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void g() {
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         boolean z = this.h;
         String str = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;

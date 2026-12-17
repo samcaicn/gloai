@@ -38,7 +38,7 @@ public final class TBSCertificate extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.seq = aSN1Sequence;
             if (aSN1Sequence.getObjectAt(0) instanceof ASN1TaggedObject) {
                 obj2.version = ASN1Integer.getInstance((ASN1TaggedObject) aSN1Sequence.getObjectAt(0), true);
@@ -123,14 +123,14 @@ public final class TBSCertificate extends ASN1Object {
             ASN1EncodableVector aSN1EncodableVector2 = new ASN1EncodableVector(2);
             aSN1EncodableVector2.add(this.startDate);
             aSN1EncodableVector2.add(this.endDate);
-            ?? aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector2);
+            var aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector2);
             aSN1Sequence2.bodyLength = -1;
             aSN1EncodableVector.add(aSN1Sequence2);
             X500Name x500Name = this.subject;
             if (x500Name != null) {
                 aSN1EncodableVector.add(x500Name);
             } else {
-                ?? aSN1Sequence3 = new ASN1Sequence();
+                var aSN1Sequence3 = new ASN1Sequence();
                 aSN1Sequence3.bodyLength = -1;
                 aSN1EncodableVector.add(aSN1Sequence3);
             }
@@ -147,7 +147,7 @@ public final class TBSCertificate extends ASN1Object {
             if (extensions != null) {
                 aSN1EncodableVector.add(new ASN1TaggedObject(true, 3, extensions));
             }
-            ?? aSN1Sequence4 = new ASN1Sequence(aSN1EncodableVector);
+            var aSN1Sequence4 = new ASN1Sequence(aSN1EncodableVector);
             aSN1Sequence4.bodyLength = -1;
             return aSN1Sequence4;
         }

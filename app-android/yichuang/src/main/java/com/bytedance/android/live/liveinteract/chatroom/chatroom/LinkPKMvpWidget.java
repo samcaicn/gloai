@@ -43,7 +43,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bj;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.bc;
 import com.bytedance.android.livesdk.widget.GestureDetectLayout;
 import com.bytedance.android.livesdk.widget.VHeadView;
@@ -612,7 +612,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(User user, SpannableStringBuilder spannableStringBuilder) throws Exception {
         int b2 = an.b();
-        com.bytedance.android.livesdk.chatroom.n.l.a(this.g, user.getAvatarThumb());
+        com.bytedance.android.livesdk.chatroom.utils.l.a(this.g, user.getAvatarThumb());
         this.h.setText(spannableStringBuilder);
         if (this.q == null || this.r == null) {
             ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.f, "translationX", b2, 0.0f);
@@ -636,10 +636,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkPKMvpWidget$4, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public class AnonymousClass4 extends AnimatorListenerAdapter {
-        AnonymousClass4() {
-        }
-
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationStart(Animator animator) {
             LinkPKMvpWidget.this.f.setVisibility(0);
             ((ac) ZeusTransformUtils.preCheckCast(Single.timer(10L, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).as(LinkPKMvpWidget.this.autoDispose()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$4$xKkSC7hWKAg-KtSA72rhv449n2I
@@ -663,7 +660,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             hashMap.put("click_identity", this.f4485c ? "anchor" : "audience");
             hashMap.put("click_from", "seat");
             hashMap.put("show_object", this.f4485c ? "anchor" : "audience");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_mvpseats_click", hashMap, new Object[]{com.bytedance.android.live.linkpk.c.h().l(), Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_mvpseats_click", hashMap, new Object[]{com.bytedance.android.live.linkpk.c.h().l(), Room.class, s.class});
             String m = m();
             if (TextUtils.isEmpty(m)) {
                 return;
@@ -732,7 +729,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
                 hashMap.put("connection_type", str2);
             }
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_list_click", hashMap, new Object[]{room});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_list_click", hashMap, new Object[]{room});
     }
 
     private boolean l() {
@@ -776,7 +773,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            com.bytedance.android.livesdk.chatroom.n.l.b(this.f4508c, mvpExtra.avatar);
+            com.bytedance.android.livesdk.chatroom.utils.l.b(this.f4508c, mvpExtra.avatar);
             if (i == 0) {
                 this.f4507b.setBackgroundResource(ZeusTransformUtils.mapRes(R.drawable.ttlive_bg_mvp_ring1, "drawable", "ttlive_bg_mvp_ring1"));
                 this.d.setTextColor(Color.parseColor("#FFF1B1"));

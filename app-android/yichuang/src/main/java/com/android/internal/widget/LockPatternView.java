@@ -218,7 +218,7 @@ public class LockPatternView extends View {
         this.mCurrentPath = new Path();
         this.mInvalidate = new Rect();
         this.mTmpInvalidateRect = new Rect();
-        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.LockPatternView, android.R.^attr-private.pointerIconAllScroll, android.R.style.Widget.Material.Light.QuickContactBadge.WindowLarge);
+        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.LockPatternView, android.R.attr.pointerIconAllScroll, android.R.style.Widget.Material.Light.QuickContactBadge.WindowLarge);
         String aspect = a.getString(0);
         if ("square".equals(aspect)) {
             this.mAspect = 0;

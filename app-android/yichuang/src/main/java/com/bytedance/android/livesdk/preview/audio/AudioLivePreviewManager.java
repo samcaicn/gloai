@@ -259,7 +259,7 @@ public final class AudioLivePreviewManager extends BaseAudioLivePreviewManager {
         if (smartImageView != null) {
             ImageView imageView = (ImageView) ZeusTransformUtils.preCheckCast(smartImageView, ImageView.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             Room room = this.s;
-            com.bytedance.android.livesdk.chatroom.n.l.b(imageView, (room == null || (owner2 = room.getOwner()) == null) ? null : owner2.getAvatarLarge());
+            com.bytedance.android.livesdk.chatroom.utils.l.b(imageView, (room == null || (owner2 = room.getOwner()) == null) ? null : owner2.getAvatarLarge());
         }
         TextView textView = this.p;
         if (textView != null) {
@@ -326,7 +326,7 @@ public final class AudioLivePreviewManager extends BaseAudioLivePreviewManager {
         if (hSImageView != null) {
             ImageView imageView = (ImageView) ZeusTransformUtils.preCheckCast(hSImageView, ImageView.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             Room room = this.s;
-            com.bytedance.android.livesdk.chatroom.n.l.b(imageView, (room == null || (owner = room.getOwner()) == null) ? null : owner.getAvatarLarge());
+            com.bytedance.android.livesdk.chatroom.utils.l.b(imageView, (room == null || (owner = room.getOwner()) == null) ? null : owner.getAvatarLarge());
         }
         m();
         this.f = true;

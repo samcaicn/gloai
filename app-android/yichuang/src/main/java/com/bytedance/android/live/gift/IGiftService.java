@@ -10,7 +10,7 @@ import com.bytedance.android.live.core.resources.AssetsModel;
 import com.bytedance.android.livesdk.gift.model.GiftExtraInfo;
 import com.bytedance.android.livesdk.gift.model.j;
 import com.bytedance.android.livesdk.message.model.bb;
-import com.bytedance.android.livesdk.u.c.y;
+import com.bytedance.android.livesdk.log.model.y;
 import com.bytedance.android.livesdkapi.depend.live.ILiveGiftService;
 import com.bytedance.android.livesdkapi.depend.live.gift.ILiveGiftPlayControllerManager;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

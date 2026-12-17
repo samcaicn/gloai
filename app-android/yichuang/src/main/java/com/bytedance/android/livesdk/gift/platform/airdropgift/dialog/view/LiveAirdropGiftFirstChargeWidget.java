@@ -142,7 +142,7 @@ public class LiveAirdropGiftFirstChargeWidget extends LiveRecyclableWidget imple
             this.a = firstChargeCheck;
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Bitmap bitmap) {
             if (bitmap == null) {
                 return;
@@ -188,7 +188,7 @@ public class LiveAirdropGiftFirstChargeWidget extends LiveRecyclableWidget imple
             LiveAirdropGiftFirstChargeWidget.this.c.start();
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Exception exc) {
             LiveAirdropGiftFirstChargeWidget.this.a(true);
         }

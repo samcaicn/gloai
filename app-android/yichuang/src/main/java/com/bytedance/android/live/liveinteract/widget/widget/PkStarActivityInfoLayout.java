@@ -249,7 +249,7 @@ public final class PkStarActivityInfoLayout extends ConstraintLayout implements 
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().toString());
             map.put("is_anchor", this.c ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_level_month_bar_click", map, new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_level_month_bar_click", map, new Object[]{Room.class});
         }
     }
 

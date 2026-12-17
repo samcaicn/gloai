@@ -22,7 +22,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contra
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.b;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.m;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.InteractDialogPkPrecisionMatchPresenter;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -628,7 +628,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
         e();
         VHeadView vHeadView = (VHeadView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.view_avatar, "id", "view_avatar")), VHeadView.class, "com.byted.broadcast.lite");
         Room room = this.d;
-        com.bytedance.android.livesdk.chatroom.n.l.b(vHeadView, (room == null || (owner = room.getOwner()) == null) ? null : owner.getAvatarThumb());
+        com.bytedance.android.livesdk.chatroom.utils.l.b(vHeadView, (room == null || (owner = room.getOwner()) == null) ? null : owner.getAvatarThumb());
         Room room2 = this.d;
         if (room2 != null && (aVar = (InteractDialogPkPrecisionMatchContract.a) ZeusTransformUtils.preCheckCast(this.mPresenter, InteractDialogPkPrecisionMatchContract.a.class, "com.byted.broadcast.lite")) != null) {
             aVar.a(room2);
@@ -648,7 +648,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
         hashMap.put("is_on", ((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "on" : "off");
         hashMap.put("sex", b());
         hashMap.put("frequency", c());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_banner_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_banner_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.InteractDialogPkPrecisionMatchContract.b
@@ -726,7 +726,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_close_click", new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_close_click", new Object[]{Room.class, s.class});
             InteractPkPrecisionMatchFragment interactPkPrecisionMatchFragment = InteractPkPrecisionMatchFragment.this;
             com.bytedance.android.livesdk.widget.j a2 = new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(interactPkPrecisionMatchFragment.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(7).b(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_precision_match_close_bells_dialog_title, "string", "ttlive_interact_pk_precision_match_close_bells_dialog_title")).c(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_precision_match_close_bells_dialog_message, "string", "ttlive_interact_pk_precision_match_close_bells_dialog_message")).a(false).b(true).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_precision_match_close_bells_dialog_cancel, "string", "ttlive_interact_pk_precision_match_close_bells_dialog_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.j.c.1
                 @Override // android.content.DialogInterface.OnClickListener
@@ -734,7 +734,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                     DialogInterface dialogInterface2 = (DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite");
                     HashMap hashMap = new HashMap();
                     hashMap.put("click_content", "0");
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_close_window_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_close_window_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
                     dialogInterface2.dismiss();
                 }
             }, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_precision_match_close_bells_dialog_confirm, "string", "ttlive_interact_pk_precision_match_close_bells_dialog_confirm"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.j.c.2
@@ -800,7 +800,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                     DialogInterface dialogInterface2 = (DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite");
                     HashMap hashMap = new HashMap();
                     hashMap.put("click_content", "1");
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_close_window_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_close_window_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
                     dialogInterface2.dismiss();
                     com.bytedance.android.livesdk.ao.c cVar = com.bytedance.android.livesdk.ao.b.eP;
                     kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.ANCHOR_ACCEPT_PRECISION_MATCH");
@@ -824,7 +824,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 return;
             }
             InteractPkPrecisionMatchFragment.b(InteractPkPrecisionMatchFragment.this).show();
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_close_window", new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_close_window", new Object[]{Room.class, s.class});
         }
     }
 
@@ -973,7 +973,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                     kotlin.jvm.internal.l.b(owner, "it.owner");
                     ((ac) ZeusTransformUtils.preCheckCast(linkPKApi.updateAnchorBattleSetting(id, owner.getSecUid(), 6, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new d(hashMap, this), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new j(hashMap, this), Consumer.class, "com.byted.broadcast.lite"));
                 }
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_restart", new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_restart", new Object[]{Room.class, s.class});
             } else if (kotlin.jvm.internal.l.a(view, (TextView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.tv_gender_both, "id", "tv_gender_both")), TextView.class, "com.byted.broadcast.lite"))) {
                 com.bytedance.android.livesdk.ao.c cVar2 = com.bytedance.android.livesdk.ao.b.eQ;
                 kotlin.jvm.internal.l.b(cVar2, "LivePluginProperties.ANC…ISION_MATCH_PREFER_GENDER");
@@ -1123,7 +1123,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 HashMap hashMap8 = new HashMap();
                 hashMap8.put("sex", b());
                 hashMap8.put("frequency", c());
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_banner_click", (Map) ZeusTransformUtils.preCheckCast(hashMap8, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_banner_click", (Map) ZeusTransformUtils.preCheckCast(hashMap8, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
             }
         }
     }

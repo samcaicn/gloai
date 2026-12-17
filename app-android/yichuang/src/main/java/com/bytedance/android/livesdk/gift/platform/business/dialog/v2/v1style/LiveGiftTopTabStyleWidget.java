@@ -28,8 +28,8 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.ui.GiftTabTex
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.r;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.Widget;

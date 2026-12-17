@@ -27,7 +27,7 @@ import com.bytedance.android.livesdk.chatroom.event.be;
 import com.bytedance.android.livesdk.chatroom.model.i;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
@@ -417,7 +417,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
             kotlin.jvm.internal.l.c("mRoom");
         }
         Uri.Builder appendQueryParameter3 = appendQueryParameter2.appendQueryParameter("request_id", room3.getRequestId());
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         kotlin.jvm.internal.l.b(a2, "LiveLogger.inst().getFil…ageSourceLog::class.java)");
         appendQueryParameter3.appendQueryParameter("enter_from_method", (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_method"), String.class, "com.byted.broadcast.lite"));
         com.bytedance.android.live.browser.webview.e eVar = this.a;

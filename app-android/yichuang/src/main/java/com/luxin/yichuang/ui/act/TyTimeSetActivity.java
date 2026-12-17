@@ -314,7 +314,7 @@ public class TyTimeSetActivity extends BaseActivity {
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
-            ?? r4 = TyTimeSetActivity.this;
+            var r4 = TyTimeSetActivity.this;
             r4.l();
             WebViewActivity.d0(r4, "会员权益对比", value123, false);
         }

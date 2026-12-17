@@ -40,7 +40,7 @@ import com.bytedance.android.livesdk.gift.platform.core.model.LightInfo;
 import com.bytedance.android.livesdk.gift.platform.core.model.PrivilegeEntranceInfo;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.popup.c;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.Text;
 import com.bytedance.android.livesdkapi.model.LiveHonorLevelSettings;
@@ -89,7 +89,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
     /* compiled from: LiveGiftTopDetailWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000$\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\b\u0003\n\u0002\b\u0004\u0010\u0000\u001a\u00020\u00012\u001a\u0010\u0002\u001a\u0016\u0012\u0004\u0012\u00020\u0004 \u0005*\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006¨\u0006\b"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/live/datacontext/util/Optional;", "Lcom/bytedance/android/livesdk/gift/platform/core/model/PrivilegeEntranceInfo;", "kotlin.jvm.PlatformType", "accept", "com/bytedance/android/livesdk/gift/platform/business/dialog/v2/view/LiveGiftTopDetailWidget$onLoad$1$2$1", "com/bytedance/android/livesdk/gift/platform/business/dialog/v2/view/LiveGiftTopDetailWidget$$special$$inlined$run$lambda$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class f<T> implements Consumer<com.bytedance.c.a.a.b<? extends PrivilegeEntranceInfo>> {
+    static final class f<T> implements Consumer<com.bytedance.live.datacontext.a.b<? extends PrivilegeEntranceInfo>> {
         final /* synthetic */ x a;
         final /* synthetic */ LiveGiftTopDetailWidget b;
 
@@ -99,10 +99,10 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.c.a.a.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.c.a.a.b.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.live.datacontext.a.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.live.datacontext.a.b.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.c.a.a.b<PrivilegeEntranceInfo> bVar) {
+        public final void a(com.bytedance.live.datacontext.a.b<PrivilegeEntranceInfo> bVar) {
             PrivilegeEntranceInfo privilegeEntranceInfo = (PrivilegeEntranceInfo) ZeusTransformUtils.preCheckCast(this.a.a(), PrivilegeEntranceInfo.class, "com.byted.broadcast.lite");
             if (privilegeEntranceInfo != null) {
                 this.b.a(privilegeEntranceInfo);
@@ -386,7 +386,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
         String str4 = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().toString();
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("user_id", str4);
-        com.bytedance.android.livesdk.u.h.a().a("privilege_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("privilege_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s(), Room.class});
         String str5 = "";
         if (i2 != 0) {
             str = i2 != 1 ? "" : "";
@@ -395,7 +395,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
             if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(privilegeEntranceInfo != null ? privilegeEntranceInfo.getUrl() : null, CharSequence.class, "com.byted.broadcast.lite"))) {
             }
         }
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         Uri.Builder buildUpon = Uri.parse(str).buildUpon();
         kotlin.jvm.internal.l.b(buildUpon, "Uri.parse(url).buildUpon()");
         Room room = this.j;
@@ -791,7 +791,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
             this.c = view;
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Exception exc) {
             if (!LiveGiftTopDetailWidget.this.isViewValid() || ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveGiftTopDetailWidget.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) == null) {
                 return;
@@ -799,7 +799,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
             LiveGiftTopDetailWidget.this.a(this.b);
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Bitmap bitmap) {
             DisplayMetrics displayMetrics;
             if (!LiveGiftTopDetailWidget.this.isViewValid() || ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveGiftTopDetailWidget.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) == null) {
@@ -877,7 +877,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("privilege_from", String.valueOf(privilegeEntranceInfo.getEntranceType()));
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("content", String.valueOf(privilegeEntranceInfo.getTaskId()));
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_top_bubble", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_top_bubble", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
     }
 
     private final void b(int i2) {
@@ -890,7 +890,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
         nVarArr[1] = t.a("privilege_from", String.valueOf(privilegeEntranceInfo != null ? Integer.valueOf(privilegeEntranceInfo.getEntranceType()) : null));
         PrivilegeEntranceInfo privilegeEntranceInfo2 = this.o;
         nVarArr[2] = t.a("mission_id", String.valueOf(privilegeEntranceInfo2 != null ? Integer.valueOf(privilegeEntranceInfo2.getTaskId()) : null));
-        com.bytedance.android.livesdk.u.h.a().a(str, ak.a(nVarArr), new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a(str, ak.a(nVarArr), new Object[]{Room.class, s.class});
     }
 
     /* compiled from: LiveGiftTopDetailWidget.kt */

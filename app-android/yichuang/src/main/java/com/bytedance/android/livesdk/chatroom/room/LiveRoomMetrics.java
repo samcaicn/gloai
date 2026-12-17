@@ -19,10 +19,10 @@ import com.bytedance.android.livesdk.chatroom.resolution.AudienceVideoResolution
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.player.aj;
-import com.bytedance.android.livesdk.u.b.v;
-import com.bytedance.android.livesdk.u.b.y;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.log.filter.v;
+import com.bytedance.android.livesdk.log.filter.y;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.l;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.business.ILiveDouPlusService;
 import com.bytedance.android.livesdkapi.depend.model.live.EnterExtra;
@@ -117,7 +117,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
                 nVarArr[1] = kotlin.t.a("hardware", kotlin.jvm.internal.l.a(statsLog.optString("Codec_Name:"), "hardware_codec") ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
                 ((IPerformanceManager) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IPerformanceManager.class), IPerformanceManager.class, "com.byted.broadcast.lite")).onModuleStart("stream", ak.a(nVarArr));
             }
-            com.bytedance.android.livesdk.u.h.a().a("live_first_play", LiveRoomMetrics.a(LiveRoomMetrics.this, false, 1, (Object) null), new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("live_first_play", LiveRoomMetrics.a(LiveRoomMetrics.this, false, 1, (Object) null), new Object[]{Room.class});
             LiveRoomMetrics.this.getE().a(d.b.first_frame);
             com.bytedance.android.livesdk.chatroom.helper.c c = LiveRoomMetrics.this.getC();
             c.b();
@@ -229,7 +229,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
                     kotlin.jvm.internal.l.b(valueOf, "Integer.valueOf(it)");
                     b.b(valueOf.intValue(), str, LiveRoomMetrics.this.k.getAl(), ar.a.a(LiveRoomMetrics.this.k.getZ()), LiveRoomMetrics.this.k.getR());
                 }
-                com.bytedance.android.livesdk.u.h.a().a("live_first_play", LiveRoomMetrics.this.a(false), new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("live_first_play", LiveRoomMetrics.this.a(false), new Object[]{Room.class});
             }
         }
 
@@ -256,7 +256,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         }
 
         public final void a(Boolean bool) {
-            com.bytedance.android.livesdk.u.h.a().a("live_block_start", LiveRoomMetrics.a(LiveRoomMetrics.this, false, 1, (Object) null), new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("live_block_start", LiveRoomMetrics.a(LiveRoomMetrics.this, false, 1, (Object) null), new Object[]{Room.class});
         }
     }
 
@@ -273,7 +273,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         }
 
         public final void a(Boolean bool) {
-            com.bytedance.android.livesdk.u.h.a().a("live_block_end", LiveRoomMetrics.a(LiveRoomMetrics.this, false, 1, (Object) null), new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("live_block_end", LiveRoomMetrics.a(LiveRoomMetrics.this, false, 1, (Object) null), new Object[]{Room.class});
         }
     }
 
@@ -698,7 +698,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         this.c.c("apiDuration");
         this.b.a(room.getId(), room.buildPullUrl());
         this.d.a(room);
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(u.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(u.class);
         if (!ZeusTransformUtils.instanceOf(a2, v.class)) {
             a2 = null;
         }
@@ -706,7 +706,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         if (vVar != null) {
             vVar.a(new u(this.d.f()));
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_room_enter_success", new Object[]{new com.bytedance.android.livesdk.u.c.s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_room_enter_success", new Object[]{new com.bytedance.android.livesdk.log.model.s(), Room.class});
         IMicRoomService iMicRoomService = (IMicRoomService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMicRoomService.class), IMicRoomService.class, "com.byted.broadcast.lite");
         if (iMicRoomService != null) {
             iMicRoomService.setLoyalAudience(!enterExtra.isOfficialChannel());
@@ -721,7 +721,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         kotlin.jvm.internal.l.d(userId, "userId");
         kotlin.jvm.internal.l.d(error, "error");
         EndReason reason = error.getReason();
-        com.bytedance.android.livesdk.u.j b2 = com.bytedance.android.livesdk.u.j.b();
+        com.bytedance.android.livesdk.log.j b2 = com.bytedance.android.livesdk.log.j.b();
         StringBuilder sb = new StringBuilder();
         sb.append(reason != null ? reason.toString() : null);
         sb.append(" cause to room exit; id");
@@ -755,7 +755,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
             int roomErrorCode = error.getRoomErrorCode();
             String str = roomErrorCode != 203 ? roomErrorCode != 205 ? null : "rd_enter_room_failed" : "rd_info_by_user_failed";
             if (str != null) {
-                com.bytedance.android.livesdk.u.h.a().a(str, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a(str, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             }
             int errorCode = error.getErrorCode() != 0 ? error.getErrorCode() : 103;
             this.d.a(false, errorCode, error.getErrMsg());
@@ -768,7 +768,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
             if (fromNotification) {
                 this.b.a(new aj(126, "leave for profile", roomId));
             } else {
-                com.bytedance.android.livesdk.u.h.a().a("rd_enter_room_live_end", new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("rd_enter_room_live_end", new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
                 this.b.a(new aj(107, "frame_fail", roomId));
                 com.bytedance.android.livesdk.u.f.a("room finish", 201, "frame_fail");
             }
@@ -887,7 +887,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
                 str2 = "";
             }
             map.put("anchor_id", str2);
-            com.bytedance.android.live.core.c.f.a(str3, 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.monitor.f.a(str3, 0, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -898,8 +898,8 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
     }
 
     public final void a(Bundle bundle) {
-        com.bytedance.android.livesdk.u.b.i a2;
-        if (bundle == null || (a2 = com.bytedance.android.livesdk.u.h.a().a(Room.class)) == null) {
+        com.bytedance.android.livesdk.log.filter.i a2;
+        if (bundle == null || (a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class)) == null) {
             return;
         }
         String str = this.h;
@@ -961,7 +961,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
     /* JADX INFO: Access modifiers changed from: private */
     public final void a(String str, long j2) {
         if (this.a.getInt("slide_to_room_source") == 1) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_show_next_room", ak.a(new kotlin.n[]{kotlin.t.a("enter_from_merge", "live_merge"), kotlin.t.a("enter_method", "common_area"), kotlin.t.a("action_type", "draw"), kotlin.t.a("anchor_id", str), kotlin.t.a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j2))}), new Object[]{new com.bytedance.android.livesdk.u.b.t()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_show_next_room", ak.a(new kotlin.n[]{kotlin.t.a("enter_from_merge", "live_merge"), kotlin.t.a("enter_method", "common_area"), kotlin.t.a("action_type", "draw"), kotlin.t.a("anchor_id", str), kotlin.t.a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j2))}), new Object[]{new com.bytedance.android.livesdk.log.filter.t()});
         }
     }
 
@@ -987,7 +987,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         this.e.a(this.a);
         this.d.t();
         this.b.a(this.d.u());
-        com.bytedance.android.live.core.c.b.b();
+        com.bytedance.android.live.core.monitor.b.b();
         a(this.k, false);
         long j2 = this.a.getLong("live.intent.extra.EXTRA_PREVIEW_ENTER_ROOM_STAR_TIME", 0L);
         String string = this.a.getString("previous_page", null);
@@ -1004,7 +1004,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         dVar.a(z);
         dVar.l();
         dVar.d(this.k.getF().getC());
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
         if (a2 != null) {
             a2.a("live_reason");
         }
@@ -1049,9 +1049,9 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         if (fragment != null && (parentFragment = fragment.getParentFragment()) != null && (arguments = parentFragment.getArguments()) != null && (string = arguments.getString("livesdk_live_push_status", "")) != null) {
             str2 = string;
         }
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
         if (kotlin.jvm.internal.l.a((a3 == null || (a2 = a3.a()) == null) ? null : (String) ZeusTransformUtils.preCheckCast(a2.get("enter_method"), String.class, "com.byted.broadcast.lite"), "push")) {
-            com.bytedance.android.livesdk.u.h a4 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a4 = com.bytedance.android.livesdk.log.h.a();
             l.a a5 = l.a.a();
             Room m2 = this.k.getM();
             a4.a("livesdk_push_error", a5.a("anchor_id", m2 != null ? m2.getOwnerUserId() : null).a("anchor_status", str).a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.k.getAl())).a("push_lookup_status", str2).b(), new Object[0]);
@@ -1065,10 +1065,10 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         OfficialChannelInfo officialChannelInfo2;
         User user;
         OfficialChannelInfo officialChannelInfo3;
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (ZeusTransformUtils.instanceOf(a2, y.class)) {
             ((y) ZeusTransformUtils.preCheckCast(a2, y.class, "com.byted.broadcast.lite")).a(room);
-            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.o.class);
+            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.o.class);
             if (!ZeusTransformUtils.instanceOf(a3, com.bytedance.android.livesdk.u.b.q.class)) {
                 a3 = null;
             }
@@ -1078,7 +1078,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
                 kotlin.jvm.internal.l.b(a4, "filter.map");
                 qVar.a(a4, room.getId());
             }
-            com.bytedance.android.livesdk.u.b.i a5 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.k.class);
+            com.bytedance.android.livesdk.log.filter.i a5 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.k.class);
             if (!ZeusTransformUtils.instanceOf(a5, com.bytedance.android.livesdk.u.b.m.class)) {
                 a5 = null;
             }
@@ -1210,9 +1210,9 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite");
             Room m2 = this.k.getM();
             map.put("anchor_id", String.valueOf(m2 != null ? m2.getOwnerUserId() : null));
-            com.bytedance.android.livesdk.u.c.a(this.a, "live_ad", "exit", hashMap2);
+            com.bytedance.android.livesdk.log.model.a(this.a, "live_ad", "exit", hashMap2);
             if (com.bytedance.android.live.core.feed.a.a.a().a(Long.valueOf(this.k.getAl()))) {
-                com.bytedance.android.livesdk.u.c.a(this.a, "draw_ad", "show_over", hashMap2);
+                com.bytedance.android.livesdk.log.model.a(this.a, "draw_ad", "show_over", hashMap2);
             }
             com.bytedance.android.livesdk.utils.r.b(this.k.getAn(), this.a);
         }

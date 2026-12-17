@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.chatroom.chatroom.audio;
 
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

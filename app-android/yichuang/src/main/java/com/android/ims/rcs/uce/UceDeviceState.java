@@ -42,7 +42,6 @@ public class UceDeviceState {
         DEVICE_STATE_DESCRIPTION.put(3, "DEVICE_STATE_BAD_EVENT");
         DEVICE_STATE_DESCRIPTION.put(4, "DEVICE_STATE_NO_RETRY");
     }
-
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_27_039.dex */
     public static class DeviceStateResult {
         final int mDeviceState;

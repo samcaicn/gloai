@@ -396,7 +396,7 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
                     n b = com.bytedance.android.live.liveinteract.chatroom.chatroom.g.a.a.b(false, false, (roomContext == null || (r2 = roomContext.r()) == null || (iVideoTalkRoomSubScene2 = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r2.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null || (a3 = iVideoTalkRoomSubScene2.a()) == null || a3.getA() != 12) ? false : true);
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put(b.a(), b.b());
                     TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_invite_user_button_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_invite_user_button_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
                 }
                 if (p0 == 1) {
                     HashMap hashMap2 = new HashMap();
@@ -409,7 +409,7 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
                     RoomContext roomContext2 = (RoomContext) ZeusTransformUtils.preCheckCast(j.a(RoomContext.class), RoomContext.class, "com.byted.broadcast.lite");
                     n b2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.g.a.a.b(false, false, (roomContext2 == null || (r = roomContext2.r()) == null || (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) == null || (a2 = iVideoTalkRoomSubScene.a()) == null || a2.getA() != 12) ? false : true);
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put(b2.a(), b2.b());
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_invite_user_button_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_invite_user_button_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[0]);
                 }
                 if (p0 == 0 && (inviteDialogFragment = VideoTalkAdminInviteFragment.this.getInviteDialogFragment()) != null && (searchDialog = inviteDialogFragment.getSearchDialog()) != null && (mEditText = searchDialog.getMEditText()) != null) {
                     ae.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(VideoTalkAdminInviteFragment.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), mEditText);
@@ -583,7 +583,7 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
                 }
                 TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("seat_num", String.valueOf(VideoTalkAdminInviteFragment.this.getPosition() + 1));
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_seat_setting_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_seat_setting_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
             }
         }, View.OnClickListener.class, "com.byted.broadcast.lite"));
         if (this.mIsAnchor) {

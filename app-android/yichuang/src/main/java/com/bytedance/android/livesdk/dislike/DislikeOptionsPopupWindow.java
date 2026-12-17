@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.View;
 import android.widget.PopupWindow;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -49,6 +49,6 @@ public final class DislikeOptionsPopupWindow extends PopupWindow implements IOpt
     private final void a() {
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "long_press");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_click_trans_layer", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_click_trans_layer", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
     }
 }

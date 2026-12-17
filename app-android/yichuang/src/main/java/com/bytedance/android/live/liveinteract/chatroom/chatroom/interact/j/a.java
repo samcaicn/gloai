@@ -29,7 +29,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.j.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
-import com.bytedance.android.live.liveinteract.plantform.d.u;
+import com.bytedance.android.live.liveinteract.plantform.core.u;
 import com.bytedance.android.live.liveinteract.plantform.g.j;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog;

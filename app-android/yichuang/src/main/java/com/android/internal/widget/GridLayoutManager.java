@@ -426,7 +426,7 @@ public class GridLayoutManager extends LinearLayoutManager {
         int hSpec;
         View view;
         int otherDirSpecMode2 = this.mOrientationHelper.getModeInOther();
-        ?? r12 = 0;
+        var r12 = 0;
         boolean flexibleInOtherDir = otherDirSpecMode2 != 1073741824;
         if (getChildCount() > 0) {
             i = this.mCachedBorders[this.mSpanCount];

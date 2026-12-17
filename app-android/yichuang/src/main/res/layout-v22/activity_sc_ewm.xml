@@ -20,7 +20,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/title_bar_content_h"
             android:text="查看案例"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_marginEnd="13dp"
             android:layout_alignParentEnd="true"/>
     </RelativeLayout>
@@ -271,7 +271,7 @@
                             android:layout_height="36dp"
                             android:src="@drawable/icon_ewm_del"
                             android:layout_marginEnd="-18dp"
-                            android:layout_alignEnd="@+id/fl_frame"/>
+                            android:layout_alignEnd="@+id/fl_frame_2"/>
                     </RelativeLayout>
                     <TextView
                         android:textSize="12sp"

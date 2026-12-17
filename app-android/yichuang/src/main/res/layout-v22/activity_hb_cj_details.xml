@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="-32dp"
-        android:layout_below="@+id/iv_top_bg"
+        android:layout_below="@+id/iv_top_bg_2"
         app:bl_corners_topLeftRadius="16dp"
         app:bl_corners_topRightRadius="16dp"
         app:bl_solid_color="#f8fcff">

@@ -47,6 +47,6 @@ public class a {
             exc2 = ((InvocationTargetException) ZeusTransformUtils.preCheckCast(exc, InvocationTargetException.class, "com.byted.broadcast.lite")).getTargetException();
         }
         com.bytedance.android.live.core.b.a.b("TTLiveSDKContext", str, exc2);
-        com.bytedance.android.live.core.c.f.a(exc2, "TTLiveSDKContext" + str);
+        com.bytedance.android.live.core.monitor.f.a(exc2, "TTLiveSDKContext" + str);
     }
 }

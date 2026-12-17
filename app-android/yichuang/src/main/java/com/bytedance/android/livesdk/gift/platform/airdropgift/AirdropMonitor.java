@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.gift.platform.airdropgift;
 
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.live.core.utils.af;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.gift.model.GiftPage;
@@ -28,26 +28,26 @@ public final class AirdropMonitor {
     public final void a(boolean z, long j, long j2, Long l) {
         int i = !z ? 1 : 0;
         JSONObject jSONObject = new JSONObject();
-        com.bytedance.android.live.core.c.a.a(jSONObject, "game_id", j);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "play_kind", l != null ? l.longValue() : 0L);
-        com.bytedance.android.live.core.c.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, j2);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "game_id", j);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", l != null ? l.longValue() : 0L);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, j2);
         f.a("ttlive_wgamex_airdrop_gift_authorize_all", i, jSONObject);
     }
 
     public final void a(long j, long j2, Long l, Throwable th) {
         JSONObject jSONObject = new JSONObject();
-        com.bytedance.android.live.core.c.a.a(jSONObject, "game_id", j);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "play_kind", l != null ? l.longValue() : 0L);
-        com.bytedance.android.live.core.c.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, j2);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "game_id", j);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", l != null ? l.longValue() : 0L);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, j2);
         if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
         } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a.b.class)) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
         } else {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", 0);
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 0);
         }
         if (th != null) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_msg", th.getMessage());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.getMessage());
         }
         f.a("ttlive_wgamex_airdrop_gift_authorize_error", 1, jSONObject);
     }
@@ -61,7 +61,7 @@ public final class AirdropMonitor {
             i = (af.a(((com.bytedance.android.livesdk.gift.platform.core.model.c) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.gift.platform.core.model.c.class, "com.byted.broadcast.lite")).c) || (((com.bytedance.android.livesdk.gift.platform.core.model.c) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.gift.platform.core.model.c.class, "com.byted.broadcast.lite")).c.size() == 1 && af.a(((GiftPage) ZeusTransformUtils.preCheckCast(((com.bytedance.android.livesdk.gift.platform.core.model.c) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.gift.platform.core.model.c.class, "com.byted.broadcast.lite")).c.get(0), GiftPage.class, "com.byted.broadcast.lite")).gifts))) ? 4 : 0;
         }
         JSONObject jSONObject = new JSONObject();
-        com.bytedance.android.live.core.c.a.a(jSONObject, "game_id", aVar.a);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "game_id", aVar.a);
         g a3 = j.a(RoomContext.class);
         if (!ZeusTransformUtils.instanceOf(a3, RoomContext.class)) {
             a3 = null;
@@ -70,19 +70,19 @@ public final class AirdropMonitor {
         if (roomContext != null && (a2 = roomContext.a()) != null) {
             room = (Room) ZeusTransformUtils.preCheckCast(a2.a(), Room.class, "com.byted.broadcast.lite");
         }
-        com.bytedance.android.live.core.c.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, room != null ? room.getId() : 0L);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "play_kind", aVar.c);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "switch_id", aVar.e);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "round_id", aVar.b);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, room != null ? room.getId() : 0L);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", aVar.c);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "switch_id", aVar.e);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "round_id", aVar.b);
         if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
         } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a.b.class)) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
         } else {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", 0);
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 0);
         }
         if (th != null) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_msg", th.getMessage());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.getMessage());
         }
         f.a("ttlive_wgamex_airdrop_gift_sync_list_all", i, jSONObject);
     }
@@ -91,7 +91,7 @@ public final class AirdropMonitor {
         w<Room> a2;
         l.d(aVar, "airdropGiftConfig");
         JSONObject jSONObject = new JSONObject();
-        com.bytedance.android.live.core.c.a.a(jSONObject, "game_id", aVar.a);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "game_id", aVar.a);
         g a3 = j.a(RoomContext.class);
         Room room = null;
         if (!ZeusTransformUtils.instanceOf(a3, RoomContext.class)) {
@@ -101,19 +101,19 @@ public final class AirdropMonitor {
         if (roomContext != null && (a2 = roomContext.a()) != null) {
             room = (Room) ZeusTransformUtils.preCheckCast(a2.a(), Room.class, "com.byted.broadcast.lite");
         }
-        com.bytedance.android.live.core.c.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, room != null ? room.getId() : 0L);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "play_kind", aVar.c);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "switch_id", aVar.e);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "round_id", aVar.b);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, room != null ? room.getId() : 0L);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", aVar.c);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "switch_id", aVar.e);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "round_id", aVar.b);
         if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
         } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a.b.class)) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
         } else {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", 0);
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 0);
         }
         if (th != null) {
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_msg", th.getMessage());
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.getMessage());
         }
         f.a("ttlive_wgamex_airdrop_gift_sync_list_error", 1, jSONObject);
     }

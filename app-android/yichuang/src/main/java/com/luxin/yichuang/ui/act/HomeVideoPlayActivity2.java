@@ -300,7 +300,7 @@ public class HomeVideoPlayActivity2 extends BaseActivity {
             String value123 = baseObjectResponse.getData().getValue123();
             f.w.a.m.a.b("getConfigNew", "弹幕txt_内容：" + value123);
             StringBuilder sb = new StringBuilder();
-            ?? r0 = HomeVideoPlayActivity2.this;
+            var r0 = HomeVideoPlayActivity2.this;
             r0.l();
             sb.append(r0.getExternalFilesDir("zbhs").getAbsolutePath());
             String str2 = File.separator;
@@ -346,7 +346,7 @@ public class HomeVideoPlayActivity2 extends BaseActivity {
             XnZbUserBean data = baseObjectResponse.getData();
             HomeVideoPlayActivity2.this.v.addAll(data.getUser());
             HomeVideoPlayActivity2.this.w.addAll(data.getName());
-            ?? r2 = HomeVideoPlayActivity2.this;
+            var r2 = HomeVideoPlayActivity2.this;
             r2.l();
             String absolutePath = r2.getExternalFilesDir("zbhs").getAbsolutePath();
             if (!TextUtils.isEmpty(HomeVideoPlayActivity2.this.j)) {
@@ -563,7 +563,7 @@ public class HomeVideoPlayActivity2 extends BaseActivity {
                     f.w.a.m.b.f("查看失败");
                     return;
                 }
-                ?? r0 = HomeVideoPlayActivity2.this;
+                var r0 = HomeVideoPlayActivity2.this;
                 r0.l();
                 TipPop tipPop = new TipPop(r0);
                 tipPop.q0("我的老师");
@@ -983,7 +983,7 @@ public class HomeVideoPlayActivity2 extends BaseActivity {
             }
             String str = "老师正在讲课\n请复制此消息  打开[易创相机APP] \n现在参与学习#YiChuang#" + HomeVideoPlayActivity2.this.i;
             f.w.a.b.a.d = str;
-            ?? r2 = HomeVideoPlayActivity2.this;
+            var r2 = HomeVideoPlayActivity2.this;
             r2.l();
             c0.f(r2, str, "com.tencent.mm");
             f.w.a.m.c.b(str);

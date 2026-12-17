@@ -102,7 +102,7 @@ public final class PKLastBattleResultLayout extends LinearLayout {
         String linkConnectionType = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getLinkConnectionType();
         kotlin.jvm.internal.l.b(linkConnectionType, "ServiceManager.getServic….java).linkConnectionType");
         map2.put("connection_type", linkConnectionType);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_result_icon_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_result_icon_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */

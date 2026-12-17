@@ -30,8 +30,8 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contra
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.m;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.InteractDialogPkPrecisionMatchInvitePresenter;
 import com.bytedance.android.livesdk.message.model.bt;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.BattlePrecisionMatch;
@@ -264,7 +264,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
         if (room != null && (owner = room.getOwner()) != null) {
             imageModel = owner.getAvatarThumb();
         }
-        com.bytedance.android.livesdk.chatroom.n.l.b(vHeadView, imageModel);
+        com.bytedance.android.livesdk.chatroom.utils.l.b(vHeadView, imageModel);
         BattlePrecisionMatcher battlePrecisionMatcher = this.m;
         if (battlePrecisionMatcher != null) {
             a(battlePrecisionMatcher);
@@ -308,7 +308,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
         if (i == BattlePrecisionMatcher.Status.StatusReady.ordinal()) {
             HSImageView hSImageView = (HSImageView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.oppo_anim, "id", "oppo_anim")), HSImageView.class, "com.byted.broadcast.lite");
             if (hSImageView != null) {
-                com.bytedance.android.live.liveinteract.plantform.g.m.a((SimpleDraweeView) ZeusTransformUtils.preCheckCast(hSImageView, SimpleDraweeView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_waiting_wave_fast.webp");
+                com.bytedance.android.live.liveinteract.plantform.utils.m.a((SimpleDraweeView) ZeusTransformUtils.preCheckCast(hSImageView, SimpleDraweeView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_waiting_wave_fast.webp");
             }
             TextView textView = (TextView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.tv_status, "id", "tv_status")), TextView.class, "com.byted.broadcast.lite");
             if (textView != null) {
@@ -331,7 +331,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
         }
         HSImageView hSImageView2 = (HSImageView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.oppo_anim, "id", "oppo_anim")), HSImageView.class, "com.byted.broadcast.lite");
         if (hSImageView2 != null) {
-            com.bytedance.android.live.liveinteract.plantform.g.m.a((SimpleDraweeView) ZeusTransformUtils.preCheckCast(hSImageView2, SimpleDraweeView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_waiting_wave_slow.webp");
+            com.bytedance.android.live.liveinteract.plantform.utils.m.a((SimpleDraweeView) ZeusTransformUtils.preCheckCast(hSImageView2, SimpleDraweeView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_waiting_wave_slow.webp");
         }
         TextView textView4 = (TextView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.tv_status, "id", "tv_status")), TextView.class, "com.byted.broadcast.lite");
         if (textView4 != null) {
@@ -354,7 +354,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
         l.b(room, "matcher.room");
         User owner = room.getOwner();
         l.b(owner, "matcher.room.owner");
-        com.bytedance.android.livesdk.chatroom.n.l.b(vHeadView, owner.getAvatarThumb());
+        com.bytedance.android.livesdk.chatroom.utils.l.b(vHeadView, owner.getAvatarThumb());
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.tv_oppo_nick_name, "id", "tv_oppo_nick_name")), TextView.class, "com.byted.broadcast.lite");
         l.b(textView, "tv_oppo_nick_name");
         Room room2 = battlePrecisionMatcher.room;
@@ -657,7 +657,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
     }
 
     private final void a(View view, ImageModel imageModel) {
-        ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.n.l.a(imageModel).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(view), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f5005a, Consumer.class, "com.byted.broadcast.lite"));
+        ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.utils.l.a(imageModel).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(view), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f5005a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     private final void a(bt btVar) {

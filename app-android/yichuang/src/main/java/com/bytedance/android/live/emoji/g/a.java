@@ -5,7 +5,7 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 

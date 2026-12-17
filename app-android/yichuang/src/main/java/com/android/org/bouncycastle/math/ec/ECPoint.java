@@ -1188,7 +1188,7 @@ public abstract class ECPoint {
             /* JADX WARN: Type inference failed for: r4v6 */
             @Override // com.android.org.bouncycastle.math.ec.PreCompCallback
             public final PreCompInfo precompute(PreCompInfo preCompInfo) {
-                ?? r4;
+                Object r4;
                 if (preCompInfo instanceof ValidityPrecompInfo) {
                     r4 = (ValidityPrecompInfo) preCompInfo;
                 } else {

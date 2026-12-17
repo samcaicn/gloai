@@ -6,10 +6,10 @@ import android.graphics.PointF;
 /* compiled from: LottieProperty.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
 public interface k {
-    public static final Float A;
-    public static final Float B;
-    public static final ColorFilter C;
-    public static final Integer[] D;
+    public static final Float A = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(13.0f);
+    public static final Float B = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(14.0f);
+    public static final ColorFilter C = new ColorFilter();
+    public static final Integer[] D = new Integer[0];
     public static final Integer a = 1;
     public static final Integer b = 2;
 
@@ -26,49 +26,23 @@ public interface k {
     public static final PointF f657f = new PointF();
     public static final PointF g = new PointF();
     public static final PointF h = new PointF();
-    public static final Float i;
-    public static final PointF j;
-    public static final f.b.a.w.d k;
-    public static final Float l;
-    public static final Float m;
-    public static final Float n;
-    public static final Float o;
-    public static final Float p;
-    public static final Float q;
-    public static final Float r;
-    public static final Float s;
-    public static final Float t;
-    public static final Float u;
-    public static final Float v;
-    public static final Float w;
-    public static final Float x;
-    public static final Float y;
-    public static final Float z;
+    public static final Float i = (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f));
+    public static final PointF j = new PointF();
+    public static final f.b.a.w.d k = new f.b.a.w.d();
+    public static final Float l = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(1.0f);
+    public static final Float m = (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f));
+    public static final Float n = (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f));
+    public static final Float o = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(2.0f);
+    public static final Float p = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(3.0f);
+    public static final Float q = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(4.0f);
+    public static final Float r = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(5.0f);
+    public static final Float s = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(6.0f);
+    public static final Float t = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(7.0f);
+    public static final Float u = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(8.0f);
+    public static final Float v = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(9.0f);
+    public static final Float w = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(10.0f);
+    public static final Float x = Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(11.0f);
+    public static final Float y = (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(12.0f));
+    public static final Float z = (Float.(Float.(Float.(Float.(Float.(Float.(Float.(Float.valueOf(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(0.0f))(12.0f));
 
-    static {
-        Float valueOf = Float.valueOf(0.0f);
-        i = valueOf;
-        j = new PointF();
-        k = new f.b.a.w.d();
-        l = Float.valueOf(1.0f);
-        m = valueOf;
-        n = valueOf;
-        o = Float.valueOf(2.0f);
-        p = Float.valueOf(3.0f);
-        q = Float.valueOf(4.0f);
-        r = Float.valueOf(5.0f);
-        s = Float.valueOf(6.0f);
-        t = Float.valueOf(7.0f);
-        u = Float.valueOf(8.0f);
-        v = Float.valueOf(9.0f);
-        w = Float.valueOf(10.0f);
-        x = Float.valueOf(11.0f);
-        Float valueOf2 = Float.valueOf(12.0f);
-        y = valueOf2;
-        z = valueOf2;
-        A = Float.valueOf(13.0f);
-        B = Float.valueOf(14.0f);
-        C = new ColorFilter();
-        D = new Integer[0];
-    }
 }

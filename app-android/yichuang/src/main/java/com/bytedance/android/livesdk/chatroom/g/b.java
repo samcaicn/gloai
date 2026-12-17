@@ -61,7 +61,7 @@ import com.bytedance.android.livesdk.chatroom.widget.landscape.LandscapeVisibili
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.bj;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.gesture.BrightnessView;
 import com.bytedance.android.livesdk.widget.gesture.VolumeView;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRecordService;
@@ -280,7 +280,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         hashMap.put("time", String.valueOf(System.currentTimeMillis() - this.ay));
         hashMap.put("duration", String.valueOf(System.currentTimeMillis() - this.ay));
         hashMap.put("room_orientation", B() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        com.bytedance.android.livesdk.u.h.a().a("transverse_screen_duration", hashMap, new Object[]{new s().b("live").f("other").a("live_detail"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("transverse_screen_duration", hashMap, new Object[]{new s().b("live").f("other").a("live_detail"), Room.class});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
@@ -629,7 +629,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         HashMap hashMap = new HashMap();
         hashMap.put("lock_type", z ? "lock" : "unlock");
         hashMap.put("room_orientation", B() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        com.bytedance.android.livesdk.u.h.a().a("landscape_screen_lock_click", hashMap, new Object[]{new s().b("live").f("other").a("live_detail"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("landscape_screen_lock_click", hashMap, new Object[]{new s().b("live").f("other").a("live_detail"), Room.class});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.ui.a

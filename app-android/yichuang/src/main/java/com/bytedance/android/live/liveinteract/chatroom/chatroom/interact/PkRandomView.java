@@ -14,7 +14,7 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.widget.PKListItemShadowView;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

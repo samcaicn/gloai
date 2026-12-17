@@ -372,7 +372,7 @@ public abstract class RFC3280CertPathUtilities {
                                 aSN1EncodableVector.add((ASN1Encodable) objects.nextElement());
                             }
                             aSN1EncodableVector.add(aSN1Encodable);
-                            ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+                            var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
                             aSN1Sequence.bodyLength = -1;
                             arrayList.add(new GeneralName(X500Name.getInstance(aSN1Sequence)));
                         } catch (Exception e) {
@@ -408,7 +408,7 @@ public abstract class RFC3280CertPathUtilities {
                                     aSN1EncodableVector2.add((ASN1Encodable) objects2.nextElement());
                                 }
                                 aSN1EncodableVector2.add(aSN1Encodable2);
-                                ?? aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector2);
+                                var aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector2);
                                 aSN1Sequence2.bodyLength = -1;
                                 generalNameArr[i4] = new GeneralName(X500Name.getInstance(aSN1Sequence2));
                             }

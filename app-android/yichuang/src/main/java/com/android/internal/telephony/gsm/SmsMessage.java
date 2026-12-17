@@ -428,7 +428,7 @@ public class SmsMessage extends SmsMessageBase {
         }
         byte[] scts = new byte[7];
         ZonedDateTime zoneDateTime = Instant.ofEpochMilli(date).atZone(ZoneId.systemDefault());
-        ?? localDateTime = zoneDateTime.toLocalDateTime();
+        var localDateTime = zoneDateTime.toLocalDateTime();
         int timezoneOffset = (zoneDateTime.getOffset().getTotalSeconds() / 60) / 15;
         boolean negativeOffset = timezoneOffset < 0;
         if (negativeOffset) {

@@ -34,7 +34,7 @@ public final class CertificateList extends ASN1Object {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-        ?? obj2 = new Object();
+        var obj2 = new Object();
         int i = 0;
         obj2.isHashCodeSet = false;
         if (aSN1Sequence.size() == 3) {
@@ -43,7 +43,7 @@ public final class CertificateList extends ASN1Object {
                 tBSCertList = (TBSCertList) objectAt;
             } else if (objectAt != null) {
                 ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(objectAt);
-                ?? obj3 = new Object();
+                var obj3 = new Object();
                 if (aSN1Sequence2.size() >= 3 && aSN1Sequence2.size() <= 7) {
                     if (aSN1Sequence2.getObjectAt(0) instanceof ASN1Integer) {
                         obj3.version = ASN1Integer.getInstance(aSN1Sequence2.getObjectAt(0));
@@ -104,7 +104,7 @@ public final class CertificateList extends ASN1Object {
         aSN1EncodableVector.add(this.tbsCertList);
         aSN1EncodableVector.add(this.sigAlgId);
         aSN1EncodableVector.add(this.sig);
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

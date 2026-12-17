@@ -61,7 +61,6 @@ public class TXLivePusher implements b {
     static {
         o.a();
     }
-
     public TXLivePusher(Context context) {
         this.mImpl = new TXLivePusherJni(context);
         LiteavLog.i(TAG, "Create instance:" + this.mImpl.toString());

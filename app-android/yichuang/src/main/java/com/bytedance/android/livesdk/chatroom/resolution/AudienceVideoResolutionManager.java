@@ -630,7 +630,7 @@ public final class AudienceVideoResolutionManager {
         if ((weakReference != null ? (Room) ZeusTransformUtils.preCheckCast(weakReference.get(), Room.class, "com.byted.broadcast.lite") : null) == null) {
             return;
         }
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("show_type", "icon");
         ar arVar = ar.a;
@@ -644,7 +644,7 @@ public final class AudienceVideoResolutionManager {
             str = "";
         }
         hashMap.put(DefaultLivePlayerActivity.LOG_PB, str);
-        a2.a("livesdk_definition_setting_button_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.u.c.s.class});
+        a2.a("livesdk_definition_setting_button_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.log.model.s.class});
     }
 
     public final void b(String str) {
@@ -655,7 +655,7 @@ public final class AudienceVideoResolutionManager {
         if ((weakReference != null ? (com.bytedance.ies.sdk.widgets.a) ZeusTransformUtils.preCheckCast(weakReference.get(), com.bytedance.ies.sdk.widgets.a.class, "com.byted.broadcast.lite") : null) == null) {
             return;
         }
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("show_type", "icon");
         hashMap.put("definition", str);
@@ -665,7 +665,7 @@ public final class AudienceVideoResolutionManager {
             liveMode = (LiveMode) ZeusTransformUtils.preCheckCast(aVar.b("data_live_mode", LiveMode.VIDEO), LiveMode.class, "com.byted.broadcast.lite");
         }
         hashMap.put("live_type", arVar.a(liveMode));
-        a2.a("livesdk_definition_setting", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new com.bytedance.android.livesdk.u.c.s().a("live_detail").b("live").f("other")});
+        a2.a("livesdk_definition_setting", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new com.bytedance.android.livesdk.log.model.s().a("live_detail").b("live").f("other")});
     }
 
     @JvmStatic
@@ -686,7 +686,7 @@ public final class AudienceVideoResolutionManager {
             if ((weakReference2 != null ? (Room) ZeusTransformUtils.preCheckCast(weakReference2.get(), Room.class, "com.byted.broadcast.lite") : null) == null || d == null) {
                 return;
             }
-            com.bytedance.android.livesdk.u.h a4 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a4 = com.bytedance.android.livesdk.log.h.a();
             HashMap hashMap = new HashMap();
             LiveCoreSDKData.Quality quality = d;
             if (quality == null || (str2 = quality.name) == null) {
@@ -713,7 +713,7 @@ public final class AudienceVideoResolutionManager {
             hashMap.put("live_type", arVar.a(liveMode));
             WeakReference<com.bytedance.ies.sdk.widgets.a> weakReference4 = f;
             hashMap.put("is_anchor", (weakReference4 == null || (aVar = (com.bytedance.ies.sdk.widgets.a) ZeusTransformUtils.preCheckCast(weakReference4.get(), com.bytedance.ies.sdk.widgets.a.class, "com.byted.broadcast.lite")) == null || (a2 = com.bytedance.android.live.core.utils.l.a(aVar)) == null || !a2.c()) ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            a4.a("livesdk_performance_definition_monitor", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.u.c.s.class});
+            a4.a("livesdk_performance_definition_monitor", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.log.model.s.class});
         }
     }
 
@@ -722,7 +722,7 @@ public final class AudienceVideoResolutionManager {
         String str;
         Room room;
         com.bytedance.ies.sdk.widgets.a aVar;
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("show_type", "icon");
         ar arVar = ar.a;
@@ -733,7 +733,7 @@ public final class AudienceVideoResolutionManager {
             str = "";
         }
         hashMap.put(DefaultLivePlayerActivity.LOG_PB, str);
-        a2.a("livesdk_definition_setting_button", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new com.bytedance.android.livesdk.u.c.s().b("live").f("click")});
+        a2.a("livesdk_definition_setting_button", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new com.bytedance.android.livesdk.log.model.s().b("live").f("click")});
     }
 
     public final void g() {

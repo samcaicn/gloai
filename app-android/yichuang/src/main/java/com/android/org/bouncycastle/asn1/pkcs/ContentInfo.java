@@ -29,7 +29,7 @@ public final class ContentInfo extends ASN1Object implements PKCSObjectIdentifie
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.isBer = true;
             Enumeration objects = aSN1Sequence.getObjects();
             obj2.contentType = (ASN1ObjectIdentifier) objects.nextElement();
@@ -54,7 +54,7 @@ public final class ContentInfo extends ASN1Object implements PKCSObjectIdentifie
         if (this.isBer) {
             return new ASN1Sequence(aSN1EncodableVector);
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

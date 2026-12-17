@@ -120,7 +120,7 @@ public final class FriendsItemBinder extends c<FriendsData, a> {
         d f4742a = friendsData.getF4742a();
         ImageView imageView = (ImageView) ZeusTransformUtils.preCheckCast(aVar.getF4754a(), ImageView.class, "com.byted.broadcast.lite");
         User a2 = f4742a.a();
-        com.bytedance.android.livesdk.chatroom.n.l.b(imageView, a2 != null ? a2.getAvatarThumb() : null);
+        com.bytedance.android.livesdk.chatroom.utils.l.b(imageView, a2 != null ? a2.getAvatarThumb() : null);
         aVar.getF4755b().setVisibility(f4742a.j ? 0 : 8);
         TextView f4756c = aVar.getF4756c();
         User a3 = f4742a.a();

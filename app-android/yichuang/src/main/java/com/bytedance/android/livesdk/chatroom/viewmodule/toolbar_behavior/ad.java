@@ -8,8 +8,8 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.event.ap;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.NewToolbarModel;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
-import com.bytedance.android.livesdk.u.c.j;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.j;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.a;
@@ -82,7 +82,7 @@ public class ad implements n.b {
         hashMap.put("room_layout", ((long) room.getRoomLayout()) == 1 ? "media" : "normal");
         int i = AnonymousClass1.a[room.getStreamType().ordinal()];
         hashMap.put("live_type", i != 1 ? i != 2 ? "video_live" : "third_party" : "voice_live");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_report_icon_show", hashMap, new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_report_icon_show", hashMap, new Object[]{Room.class, new s()});
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -130,6 +130,6 @@ public class ad implements n.b {
         hashMap.put("room_layout", ((long) room.getRoomLayout()) == 1 ? "media" : "normal");
         int i = AnonymousClass1.a[room.getStreamType().ordinal()];
         hashMap.put("live_type", i != 1 ? i != 2 ? "video_live" : "third_party" : "voice_live");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_user_report", hashMap, new Object[]{s.class, Room.class, j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_user_report", hashMap, new Object[]{s.class, Room.class, j.a()});
     }
 }

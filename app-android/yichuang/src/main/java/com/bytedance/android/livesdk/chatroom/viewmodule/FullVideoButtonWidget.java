@@ -8,7 +8,7 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.event.bb;
 import com.bytedance.android.livesdk.chatroom.event.u;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.HorizontalPlayEvent;
 import com.bytedance.common.utility.UIUtils;
@@ -73,12 +73,12 @@ public class FullVideoButtonWidget extends LiveWidget implements Observer<com.by
         if (this.g) {
             return;
         }
-        com.bytedance.android.livesdk.u.h.a = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;
+        com.bytedance.android.livesdk.log.h.a = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;
         com.bytedance.android.livesdk.ak.a.a().a(new HorizontalPlayEvent(2));
         HashMap hashMap = new HashMap();
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.a));
         hashMap.put("type", "portrait_to_landscape");
-        com.bytedance.android.livesdk.u.h.a().a("screen_rotate", hashMap, new Object[]{new s().f("click").b("live").a("live_detail"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("screen_rotate", hashMap, new Object[]{new s().f("click").b("live").a("live_detail"), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -44,8 +44,8 @@ import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.cb;
 import com.bytedance.android.livesdk.message.model.cf;
 import com.bytedance.android.livesdk.message.model.ch;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.widget.f;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
@@ -648,7 +648,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                 hashMap.put("room_id", this.e.getIdStr());
                 hashMap.put(NotificationCompat.CATEGORY_EVENT, "LinkControlPresenter LinkMicMessageExtra.TYPE_TURN_ON");
                 hashMap.put("anchor_id", String.valueOf(this.e.getOwnerUserId()));
-                com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", hashMap);
+                com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", hashMap);
                 return;
             }
             if (type == 4) {
@@ -1147,7 +1147,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
             hashMap.put(NotificationCompat.CATEGORY_EVENT, "LinkControlPresenter syncRoomStats");
             hashMap.put("anchor_id", String.valueOf(this.e.getOwnerUserId()));
             hashMap.put("link_mic", GsonHelper.get().toJson(this.e.getLinkMicInfo()));
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", hashMap);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", hashMap);
             c h2 = c.h();
             RoomLinkInfo linkMicInfo2 = this.e.getLinkMicInfo();
             h2.e = linkMicInfo2.guestId;
@@ -1307,7 +1307,7 @@ public class n extends com.bytedance.android.livesdk.chatroom.presenter.n<a> imp
                 hashMap.put("is_oncemore", "0");
                 hashMap.put("connection_type", "match_bell");
                 hashMap.put("request_id", this.f5085b.i());
-                h.a().a("connection_invite", hashMap, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(300), c.h().l(), Room.class});
+                h.a().a("connection_invite", hashMap, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(300), c.h().l(), Room.class});
             }
             this.f5085b.m();
         }

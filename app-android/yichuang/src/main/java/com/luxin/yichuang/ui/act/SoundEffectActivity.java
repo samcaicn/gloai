@@ -195,7 +195,7 @@ public class SoundEffectActivity extends BaseActivity {
                 case R.id.tv_set /* 2131365339 */:
                     if (SoundEffectActivity.this.i == null) {
                         SoundEffectActivity soundEffectActivity = SoundEffectActivity.this;
-                        ?? r1 = SoundEffectActivity.this;
+                        var r1 = SoundEffectActivity.this;
                         r1.l();
                         soundEffectActivity.i = new SoundEffectSetPop(r1, SoundEffectActivity.this.l);
                     }
@@ -224,7 +224,7 @@ public class SoundEffectActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity] */
             @Override // com.luxin.yichuang.pop.SelSoundEffectLyricPop.a
             public void a(int i) {
-                ?? r0 = SoundEffectActivity.this;
+                var r0 = SoundEffectActivity.this;
                 r0.l();
                 SetGcActivity.N(r0, i, c.this.a);
             }
@@ -237,7 +237,7 @@ public class SoundEffectActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity] */
         @Override // f.w.a.i.b.a
         public void affirm() {
-            ?? r0 = SoundEffectActivity.this;
+            var r0 = SoundEffectActivity.this;
             r0.l();
             SetGcActivity.J(r0, 2, this.a);
         }
@@ -245,7 +245,7 @@ public class SoundEffectActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity] */
         @Override // f.w.a.i.b.a
         public void cancel() {
-            ?? r1 = SoundEffectActivity.this;
+            var r1 = SoundEffectActivity.this;
             r1.l();
             SelSoundEffectLyricPop selSoundEffectLyricPop = new SelSoundEffectLyricPop(r1);
             selSoundEffectLyricPop.e0(new a());
@@ -264,7 +264,7 @@ public class SoundEffectActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity] */
         @Override // com.luxin.yichuang.pop.SelSoundEffectLyricPop.a
         public void a(int i) {
-            ?? r0 = SoundEffectActivity.this;
+            var r0 = SoundEffectActivity.this;
             r0.l();
             SetGcActivity.N(r0, i, this.a);
         }
@@ -326,7 +326,7 @@ public class SoundEffectActivity extends BaseActivity {
         @Override // f.w.a.i.b.a
         public void affirm() {
             SoundEffectEntity soundEffectEntity = (SoundEffectEntity) SoundEffectActivity.this.h.get(this.a);
-            ?? r1 = SoundEffectActivity.this;
+            var r1 = SoundEffectActivity.this;
             r1.l();
             if (!TextUtils.equals(r1.getExternalFilesDir("gc").getAbsolutePath() + File.separator + "slgc.lrc", soundEffectEntity.getSoundEffectLyricPath())) {
                 f.w.a.m.e.e(soundEffectEntity.getSoundEffectLyricPath());
@@ -416,7 +416,7 @@ public class SoundEffectActivity extends BaseActivity {
                 if (i != 3) {
                     return;
                 }
-                ?? r3 = SoundEffectActivity.this;
+                var r3 = SoundEffectActivity.this;
                 LocationSoundEffectActivity.Q(r3, r3.l);
                 return;
             }

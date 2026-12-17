@@ -109,6 +109,6 @@ public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObjec
         hashMap.put("width", String.valueOf(com.bytedance.android.live.core.utils.an.b()));
         hashMap.put("height", String.valueOf(com.bytedance.android.live.core.utils.an.a()));
         com.bytedance.android.live.core.b.a.b("AppInfoMethod", "monitorAppInfo: " + hashMap.toString());
-        com.bytedance.android.live.core.c.f.a("ttlive_app_info_status", 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_app_info_status", 0, hashMap);
     }
 }

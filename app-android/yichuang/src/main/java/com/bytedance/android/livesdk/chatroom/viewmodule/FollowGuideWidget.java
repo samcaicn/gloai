@@ -20,11 +20,11 @@ import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.widget.RoomWidget;
 import com.bytedance.android.livesdk.message.model.ap;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
+import com.bytedance.android.livesdk.log.filter.t;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.l;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdk.user.f;
@@ -220,7 +220,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
             hashMap.put("anchor_aid", String.valueOf(this.b.appId));
         }
         a(hashMap, "enter_from_merge", "enter_method");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow_card_show", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow_card_show", hashMap, new Object[0]);
     }
 
     private void d() {
@@ -238,19 +238,19 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
         a(hashMap, "enter_from_merge", "enter_method", "action_type");
         hashMap.put("is_gaming", ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).isPlayingGame() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         hashMap.put("popup_reason", this.j);
-        hashMap.put("from_room_id", l.-CC.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class)));
+        hashMap.put("from_room_id", l.-CC.a("from_room_id", com.bytedance.android.livesdk.log.h.a().a(s.class)));
         if (this.b.extra != null && this.b.extra.xiguaUid != 0) {
             hashMap.put("xg_uid", String.valueOf(this.b.extra.xiguaUid));
         }
         if (this.b.appId != 0) {
             hashMap.put("anchor_aid", String.valueOf(this.b.appId));
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", hashMap, new Object[]{p.class, u.class, com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", hashMap, new Object[]{p.class, u.class, com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private void a(Map<String, String> map, String... strArr) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        t tVar = (t) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(s.class), t.class, "com.byted.broadcast.lite");
+        t tVar = (t) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(s.class), t.class, "com.byted.broadcast.lite");
         if (tVar == null || strArr == null || strArr.length < 1) {
             return;
         }

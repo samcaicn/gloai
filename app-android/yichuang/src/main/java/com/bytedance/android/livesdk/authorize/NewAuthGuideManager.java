@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.chatroom.ui.al;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.s;
+import com.bytedance.android.livesdk.log.filter.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.auth.IAuthDialogCallback;
 import com.bytedance.android.livesdkapi.auth.IAuthGuideService;
@@ -446,7 +446,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.core.b.a.c("NewAuthGuide", "showDefaultAuthDialog");
         LoginParams build = LoginParams.a().setSource("guide").build();
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(LoginParams.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(LoginParams.class);
         if (!ZeusTransformUtils.instanceOf(a2, s.class)) {
             a2 = null;
         }
@@ -537,7 +537,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
                 Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
                 map.put("show_reason", str);
                 map.put("action_type", "show");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_goto_aweme_popup_show", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_goto_aweme_popup_show", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             }
         }
     }
@@ -561,7 +561,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("button_type", "direct_buy");
             map.put("action_type", "click");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_goto_aweme_popup_click", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_goto_aweme_popup_click", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             dialogInterface2.dismiss();
         }
     }
@@ -587,7 +587,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("button_type", "goto_aweme");
             map.put("action_type", "click");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_goto_aweme_popup_click", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_goto_aweme_popup_click", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             dialogInterface2.dismiss();
         }
     }

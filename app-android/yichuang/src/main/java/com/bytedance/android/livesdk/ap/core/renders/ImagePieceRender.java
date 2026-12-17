@@ -24,7 +24,7 @@ import com.bytedance.android.livesdk.ap.utils.ImageParamUtils;
 import com.bytedance.android.livesdk.ap.utils.RenderMonitor;
 import com.bytedance.android.livesdk.ap.utils.c;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.av;
 import com.bytedance.android.livesdk.widget.b;
 import com.bytedance.android.livesdkapi.message.PieceType;

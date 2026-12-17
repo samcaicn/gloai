@@ -2039,7 +2039,7 @@ public class PhoneWindow extends Window implements MenuBuilder.Callback {
         if ((features & 24) != 0) {
             if (this.mIsFloating) {
                 TypedValue res = new TypedValue();
-                getContext().getTheme().resolveAttribute(R.^attr-private.hasRoundedCorners, res, true);
+                getContext().getTheme().resolveAttribute(R.attr.hasRoundedCorners, res, true);
                 layoutResource = res.resourceId;
             } else {
                 layoutResource = R.layout.tab_indicator;
@@ -2052,7 +2052,7 @@ public class PhoneWindow extends Window implements MenuBuilder.Callback {
             if (layoutResource2 != 0) {
                 if (this.mIsFloating) {
                     TypedValue res2 = new TypedValue();
-                    getContext().getTheme().resolveAttribute(R.^attr-private.fromTop, res2, true);
+                    getContext().getTheme().resolveAttribute(R.attr.fromTop, res2, true);
                     layoutResource = res2.resourceId;
                 } else {
                     layoutResource = R.layout.ssl_certificate;
@@ -2063,7 +2063,7 @@ public class PhoneWindow extends Window implements MenuBuilder.Callback {
                 if (layoutResource3 == 0) {
                     if (this.mIsFloating) {
                         TypedValue res3 = new TypedValue();
-                        getContext().getTheme().resolveAttribute(R.^attr-private.glowDot, res3, true);
+                        getContext().getTheme().resolveAttribute(R.attr.glowDot, res3, true);
                         layoutResource = res3.resourceId;
                     } else {
                         int layoutResource4 = features & 256;

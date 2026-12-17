@@ -176,7 +176,7 @@ public final class MultiAnchorControlPresenter extends n<IMultiAnchorControlView
             HashMap hashMap = new HashMap();
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("connection_type", "anchor");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("anchor_connect_status", String.valueOf(valueOf));
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h, "LinkCrossRoomDataHolder.inst()");

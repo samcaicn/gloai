@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.drawsomething;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -37,7 +37,7 @@ public final class LiveGuessDrawMonitor {
         }
         map2.put("anchor_id", str);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error", th);
-        com.bytedance.android.live.core.c.f.a("ttlive_draw_something_error", 14, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.live.core.monitor.f.a("ttlive_draw_something_error", 14, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttvlive_gameplay", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -58,7 +58,7 @@ public final class LiveGuessDrawMonitor {
         }
         map2.put("anchor_id", str);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("error", th);
-        com.bytedance.android.live.core.c.f.a("ttlive_draw_something_error", 15, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.live.core.monitor.f.a("ttlive_draw_something_error", 15, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttvlive_gameplay", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 
@@ -82,7 +82,7 @@ public final class LiveGuessDrawMonitor {
             obj = "";
         }
         map3.put("error", obj);
-        com.bytedance.android.live.core.c.f.a("ttlive_draw_something_error", 16, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.live.core.monitor.f.a("ttlive_draw_something_error", 16, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         j.b().c("ttvlive_gameplay", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
     }
 }

@@ -50,7 +50,7 @@ import com.bytedance.android.livesdk.message.model.eq;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.popup.b;
 import com.bytedance.android.livesdk.popup.c;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.utils.ab;
 import com.bytedance.android.livesdk.utils.bf;
@@ -651,7 +651,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
         HashMap hashMap = new HashMap();
         if (this.k) {
             hashMap.put("notice_type", this.e.getVisibility() == 0 ? "red_dot" : "");
-            com.bytedance.android.livesdk.u.h.a().a("anchor_more_function_click", hashMap, new Object[]{new s().a("live_take_detail").b("live_take"), new com.bytedance.android.livesdk.u.c.v(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("anchor_more_function_click", hashMap, new Object[]{new s().a("live_take_detail").b("live_take"), new com.bytedance.android.livesdk.log.model.v(), Room.class});
         } else {
             ICommerceEntranceData iCommerceEntranceData = (ICommerceEntranceData) ZeusTransformUtils.preCheckCast(this.c.e("cmd_douyin_commerce_ready"), ICommerceEntranceData.class, "com.byted.broadcast.lite");
             String str = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;
@@ -664,7 +664,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
                 str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
             }
             hashMap.put("is_connection_button", str);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_click_more_function_button", hashMap, new Object[]{new s(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_click_more_function_button", hashMap, new Object[]{new s(), Room.class});
         }
         if (this.k && !Lists.isEmpty(this.a) && this.a.contains(ToolbarButton.MINI_APP)) {
             HashMap hashMap2 = new HashMap();
@@ -675,7 +675,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
             }
             hashMap2.put("_param_live_platform", "live");
             hashMap2.put("live_status_type", "live_on");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_anchor_show", hashMap2, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_anchor_show", hashMap2, new Object[0]);
         }
     }
 

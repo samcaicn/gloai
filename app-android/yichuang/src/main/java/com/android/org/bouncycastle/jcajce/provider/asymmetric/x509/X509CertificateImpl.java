@@ -167,7 +167,7 @@ abstract class X509CertificateImpl extends X509Certificate {
                         BCStyle bCStyle = X500Name.defaultStyle;
                         if (aSN1Encodable instanceof X500Name) {
                             X500Name x500Name2 = (X500Name) aSN1Encodable;
-                            ?? obj = new Object();
+                            var obj = new Object();
                             obj.style = rFC4519Style;
                             obj.rdns = x500Name2.rdns;
                             obj.rdnSeq = x500Name2.rdnSeq;
@@ -657,7 +657,7 @@ abstract class X509CertificateImpl extends X509Certificate {
                                 keyUsage = (KeyUsage) readObject;
                             } else if (readObject != null) {
                                 DERBitString dERBitString = DERBitString.getInstance(readObject);
-                                ?? obj = new Object();
+                                var obj = new Object();
                                 obj.bitString = dERBitString;
                                 keyUsage = obj;
                             } else {

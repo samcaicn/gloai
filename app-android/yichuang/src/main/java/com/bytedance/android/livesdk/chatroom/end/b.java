@@ -47,9 +47,9 @@ import com.bytedance.android.livesdk.chatroom.model.z;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.chatroom.utils.x;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.v;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.v;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.aj;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.app.AppConstants;
@@ -249,11 +249,7 @@ public class b extends d implements com.bytedance.android.live.room.g, OnBackPre
             @Override // com.bytedance.android.livehostapi.foundation.IHostPlugin.Callback
             public void onCancel(String str) {
             }
-
-            AnonymousClass1() {
-            }
-
-            @Override // com.bytedance.android.livehostapi.foundation.IHostPlugin.Callback
+@Override // com.bytedance.android.livehostapi.foundation.IHostPlugin.Callback
             public void onSuccess(String str) {
                 b.this.R.add(((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).loadShortVideoRes().subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.end.-$$Lambda$b$2$1$8CnxCCsri0aq8fwPuNGeHrycAxc
                     public final void accept(Object obj) {

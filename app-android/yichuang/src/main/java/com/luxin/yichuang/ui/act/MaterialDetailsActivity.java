@@ -168,7 +168,7 @@ public class MaterialDetailsActivity extends BaseActivity {
         @Override // f.w.a.f.h.l
         public void onError(Throwable th) {
             super.onError(th);
-            ?? r0 = MaterialDetailsActivity.this;
+            var r0 = MaterialDetailsActivity.this;
             if (r0.tvDownloadTitle == null) {
                 return;
             }
@@ -271,11 +271,11 @@ public class MaterialDetailsActivity extends BaseActivity {
             MaterialDetailsActivity.this.Z(templateEntity);
             if (f.w.a.b.c.i().h(LmZbActivity.class) == null) {
                 if (!f.w.a.b.b.n()) {
-                    ?? r2 = MaterialDetailsActivity.this;
+                    var r2 = MaterialDetailsActivity.this;
                     r2.l();
                     LoginActivity.i0(r2, 3);
                 } else {
-                    ?? r22 = MaterialDetailsActivity.this;
+                    var r22 = MaterialDetailsActivity.this;
                     r22.l();
                     LmZbActivity.m6(r22);
                     f.w.a.b.c.i().e(MaterialSearchActivity.class);

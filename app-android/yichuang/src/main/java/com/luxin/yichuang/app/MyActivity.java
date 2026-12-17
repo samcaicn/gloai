@@ -295,7 +295,7 @@ public class MyActivity extends BaseActivity {
                 f.w.a.m.b.f(str);
                 return;
             }
-            ?? r1 = MyActivity.this;
+            var r1 = MyActivity.this;
             r1.l();
             TipPop tipPop = new TipPop(r1);
             tipPop.l0("该手机号未注册，第一次请用验证码登录");

@@ -761,7 +761,7 @@ public class d extends b<com.bytedance.android.live.textmessage.widget.a> implem
     private void h(com.bytedance.android.livesdk.chatroom.textmessage.b<?> bVar) {
         if (bVar != null && TextUtils.equals(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b(), bVar.w())) {
             if (ZeusTransformUtils.instanceOf(bVar.t(), i.class)) {
-                ?? t = bVar.t();
+                var t = bVar.t();
                 if (t.getMessageType() != MessageType.CHAT && t.getMessageType() != MessageType.GIFT && t.getMessageType() != MessageType.DOODLE_GIFT && t.getMessageType() != MessageType.GIFT_GROUP && t.getMessageType() != MessageType.DIGG && t.getMessageType() != MessageType.MEMBER && t.getMessageType() != MessageType.SCREEN) {
                     return;
                 }

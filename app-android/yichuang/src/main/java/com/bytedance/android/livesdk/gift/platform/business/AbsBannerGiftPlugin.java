@@ -11,7 +11,7 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.topview.IPane
 import com.bytedance.android.livesdk.gift.platform.business.dialog.topview.PanelTopViewController;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.TTLiveService;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.service.ILiveService;
@@ -207,12 +207,12 @@ public abstract class AbsBannerGiftPlugin extends SimpleGiftPlugin {
             str = "";
         }
         nVarArr[1] = t.a("user_id", str.toString());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_bubble_banner_show", ak.a(nVarArr), new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_bubble_banner_show", ak.a(nVarArr), new Object[]{Room.class, s.class});
     }
 
     public void a(String str, String str2) {
         Map a2 = ak.a(t.a("uri", String.valueOf(str)));
-        com.bytedance.android.live.core.c.f.a("ttlive_default_gift_banner_click", 0, a2);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_default_gift_banner_click", 0, a2);
         com.bytedance.android.live.core.b.a.b("ttlive_default_banner", "ttlive_default_gift_banner_click " + a2);
         n[] nVarArr = new n[2];
         Object obj = this.c;
@@ -225,11 +225,11 @@ public abstract class AbsBannerGiftPlugin extends SimpleGiftPlugin {
         }
         nVarArr[1] = t.a("user_id", str2.toString());
         Map a3 = ak.a(nVarArr);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_bubble_banner_click", a3, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_bubble_banner_click", a3, new Object[]{Room.class, s.class});
         Long l = this.c;
         long j = f;
         if (l != null && l.longValue() == j) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_monkey_game_rank_click", a3, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_monkey_game_rank_click", a3, new Object[]{Room.class, s.class});
         }
     }
 

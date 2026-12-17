@@ -18,8 +18,8 @@ import com.bytedance.android.livesdk.message.model.dt;
 import com.bytedance.android.livesdk.message.model.dz;
 import com.bytedance.android.livesdk.message.model.ea;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomBorderInfo;
@@ -364,8 +364,8 @@ public final class CeremonyViewModel extends ViewModel implements g {
         Boolean bool;
         l.d(str2, "effectId");
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
-        i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
-        i a3 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
+        i a3 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (a2 != null) {
             a2.a(map);
         }
@@ -383,6 +383,6 @@ public final class CeremonyViewModel extends ViewModel implements g {
             map.put("gift_id", str);
         }
         map.put("effect_id", str2);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_effect_show", map, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_effect_show", map, new Object[0]);
     }
 }

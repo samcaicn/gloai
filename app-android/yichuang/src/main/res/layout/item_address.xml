@@ -9,10 +9,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignTop="@+id/ll_address_root"
-        android:layout_alignBottom="@+id/ll_address_root"/>
+        android:layout_alignBottom="@+id/ll_address_root_2"/>
     <LinearLayout
         android:orientation="vertical"
-        android:id="@+id/ll_address_root"
+        android:id="@+id/ll_address_root_3"
         android:paddingBottom="12dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

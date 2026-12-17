@@ -122,7 +122,7 @@ public class CjSelActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CjSelActivity] */
             @Override // f.w.a.g.d
             public void c() {
-                ?? r0 = CjSelActivity.this;
+                var r0 = CjSelActivity.this;
                 r0.l();
                 LmZbActivity.s6(r0);
             }
@@ -136,7 +136,7 @@ public class CjSelActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CjSelActivity] */
             @Override // f.w.a.g.d
             public void c() {
-                ?? r0 = CjSelActivity.this;
+                var r0 = CjSelActivity.this;
                 r0.l();
                 LmZbActivity.m6(r0);
             }
@@ -182,7 +182,7 @@ public class CjSelActivity extends BaseActivity {
                 if (bgBean == null) {
                     return;
                 }
-                ?? r0 = CjSelActivity.this;
+                var r0 = CjSelActivity.this;
                 r0.l();
                 InputMarqueeDialog inputMarqueeDialog = new InputMarqueeDialog(r0);
                 inputMarqueeDialog.h(new ViewOnClickListenerC0033a(inputMarqueeDialog, bgBean, i));
@@ -268,7 +268,7 @@ public class CjSelActivity extends BaseActivity {
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void c(RecyclerView.ViewHolder viewHolder) {
             if (viewHolder != null) {
-                ?? r0 = CjSelActivity.this;
+                var r0 = CjSelActivity.this;
                 r0.l();
                 e0.a(r0, 90);
                 viewHolder.itemView.setScaleX(1.05f);

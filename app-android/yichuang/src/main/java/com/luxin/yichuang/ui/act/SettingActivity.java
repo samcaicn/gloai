@@ -146,7 +146,7 @@ public class SettingActivity extends BaseActivity {
                     }
                     return;
                 case R.id.tv_address_del /* 2131364294 */:
-                    ?? r3 = SettingActivity.this;
+                    var r3 = SettingActivity.this;
                     r3.l();
                     TipPop tipPop = new TipPop(r3);
                     tipPop.l0("是否删除该收获地址？");
@@ -397,7 +397,7 @@ public class SettingActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r0v0, types: [com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SettingActivity, android.app.Activity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r0 = SettingActivity.this;
+            var r0 = SettingActivity.this;
             r0.l();
             ZtBfMainActivity.F(r0);
         }

@@ -81,7 +81,7 @@
         android:background="@color/white"
         android:layout_width="match_parent"
         android:layout_height="72dp"
-        android:layout_below="@+id/fl_top"
+        android:layout_below="@+id/fl_top_2"
         app:bl_corners_bottomLeftRadius="6dp"
         app:bl_corners_bottomRightRadius="6dp"
         app:bl_solid_color="@color/white">
@@ -155,7 +155,7 @@
         android:src="@drawable/icon_vip_mark"
         android:adjustViewBounds="true"
         android:layout_marginStart="4dp"
-        android:layout_toEndOf="@+id/iv_mark"/>
+        android:layout_toEndOf="@+id/iv_mark_2"/>
     <com.luxin.yichuang.view.RingProgressBar
         android:id="@+id/ringProgressBar"
         android:visibility="gone"
@@ -170,8 +170,8 @@
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@+id/fl_top"
-        android:layout_alignBottom="@+id/fl_bottom"
+        android:layout_alignTop="@+id/fl_top_3"
+        android:layout_alignBottom="@+id/fl_bottom_2"
         app:bl_corners_radius="4dp"
         app:bl_solid_color="#99000000"
         app:bl_stroke_color="#7241ff"

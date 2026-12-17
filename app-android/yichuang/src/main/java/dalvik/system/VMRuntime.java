@@ -211,9 +211,7 @@ public final class VMRuntime {
         ABI_TO_INSTRUCTION_SET_MAP.put("arm64-v8a", "arm64");
         ABI_TO_INSTRUCTION_SET_MAP.put("arm64-v8a-hwasan", "arm64");
         ABI_TO_INSTRUCTION_SET_MAP.put("riscv64", "riscv64");
-        nonSdkApiUsageConsumer = null;
     }
-
     @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
     public static void setHiddenApiUsageLogger(HiddenApiUsageLogger hiddenApiUsageLogger2) {
         hiddenApiUsageLogger = hiddenApiUsageLogger2;

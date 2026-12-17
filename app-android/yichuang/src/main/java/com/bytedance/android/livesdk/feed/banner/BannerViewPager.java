@@ -86,7 +86,7 @@ public class BannerViewPager extends RtlViewPager {
     /* JADX WARN: Type inference failed for: r0v1, types: [android.view.ViewParent, java.lang.Object] */
     /* JADX WARN: Type inference failed for: r0v5 */
     private ISupportNestedScrollViewPager getParentViewPager() {
-        ?? r0 = this;
+        var r0 = this;
         while (r0 != 0 && !ZeusTransformUtils.instanceOf((Object) r0, ISupportNestedScrollViewPager.class)) {
             r0 = r0.getParent();
         }

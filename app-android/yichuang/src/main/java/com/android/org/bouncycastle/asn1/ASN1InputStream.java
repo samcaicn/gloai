@@ -78,7 +78,7 @@ public final class ASN1InputStream extends FilterInputStream {
                                     return new DERPrintableString(definiteLengthInputStream.toByteArray());
                                 case 20:
                                     byte[] byteArray = definiteLengthInputStream.toByteArray();
-                                    ?? obj = new Object();
+                                    var obj = new Object();
                                     obj.string = Arrays.clone(byteArray);
                                     return obj;
                                 case 21:
@@ -87,7 +87,7 @@ public final class ASN1InputStream extends FilterInputStream {
                                     return new DERIA5String(definiteLengthInputStream.toByteArray());
                                 case 23:
                                     byte[] byteArray2 = definiteLengthInputStream.toByteArray();
-                                    ?? obj2 = new Object();
+                                    var obj2 = new Object();
                                     if (byteArray2.length >= 2) {
                                         obj2.time = byteArray2;
                                         if (byteArray2.length > 0 && (b = byteArray2[0]) >= 48 && b <= 57 && byteArray2.length > 1 && (b2 = byteArray2[1]) >= 48 && b2 <= 57) {
@@ -299,7 +299,7 @@ public final class ASN1InputStream extends FilterInputStream {
                             if (readVector.elementCount < 1) {
                                 return DLFactory.EMPTY_SET;
                             }
-                            ?? aSN1Set = new ASN1Set(readVector, false);
+                            var aSN1Set = new ASN1Set(readVector, false);
                             aSN1Set.bodyLength = -1;
                             return aSN1Set;
                         }
@@ -307,7 +307,7 @@ public final class ASN1InputStream extends FilterInputStream {
                     }
                     if (this.lazyEvaluate) {
                         byte[] byteArray = definiteLengthInputStream.toByteArray();
-                        ?? aSN1Sequence = new ASN1Sequence();
+                        var aSN1Sequence = new ASN1Sequence();
                         aSN1Sequence.encoded = byteArray;
                         return aSN1Sequence;
                     }
@@ -316,7 +316,7 @@ public final class ASN1InputStream extends FilterInputStream {
                     if (readVector2.elementCount < 1) {
                         return DLFactory.EMPTY_SEQUENCE;
                     }
-                    ?? aSN1Sequence2 = new ASN1Sequence(readVector2);
+                    var aSN1Sequence2 = new ASN1Sequence(readVector2);
                     aSN1Sequence2.bodyLength = -1;
                     return aSN1Sequence2;
                 }

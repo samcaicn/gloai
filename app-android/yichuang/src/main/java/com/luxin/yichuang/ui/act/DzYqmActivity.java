@@ -317,7 +317,7 @@ public class DzYqmActivity extends BaseActivity {
                 f.w.a.m.b.f(str);
                 return;
             }
-            ?? r2 = DzYqmActivity.this;
+            var r2 = DzYqmActivity.this;
             r2.l();
             TipPop tipPop = new TipPop(r2);
             tipPop.l0("支付成功，但是修改邀请码失败，请点击重试，或者联系客服处理");

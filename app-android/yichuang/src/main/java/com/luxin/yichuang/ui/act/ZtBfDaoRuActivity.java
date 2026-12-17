@@ -141,7 +141,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
         @Override // com.luxin.yichuang.pop.ZtDaoRuTypeSelPop.a
         public void a(int i) {
             if (i == 1) {
-                ?? r1 = ZtBfDaoRuActivity.this;
+                var r1 = ZtBfDaoRuActivity.this;
                 r1.l();
                 TipPop tipPop = new TipPop(r1);
                 tipPop.l0("选择此方式会删除历史场景，您确认要继续此操作吗？");
@@ -205,7 +205,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r1v1, types: [com.luxin.yichuang.ui.act.ZtBfDaoRuActivity, android.content.Context, com.six.common.base.BaseActivity] */
             @Override // java.lang.Runnable
             public void run() {
-                ?? r1 = ZtBfDaoRuActivity.this;
+                var r1 = ZtBfDaoRuActivity.this;
                 r1.l();
                 TipPop tipPop = new TipPop(r1);
                 tipPop.l0("导出数据的账号跟导入数据的账号不是同一个，导入失败");

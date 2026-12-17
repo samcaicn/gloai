@@ -138,20 +138,6 @@ public class DownloadComponentManager {
         return null;
     }
 
-    static {
-        int availableProcessors = Runtime.getRuntime().availableProcessors() + 1;
-        fixedCPUPoolSize = availableProcessors;
-        fixedIOPoolSize = (Runtime.getRuntime().availableProcessors() * 2) + 1;
-        fixedMIXPoolSize = availableProcessors;
-        fixedDBPoolSize = availableProcessors;
-        writeBufferSize = 8192;
-        downloadCacheSyncStatusListeners = new ArrayList();
-        downloadTaskExecuteListeners = new ArrayList();
-        needAutoRefreshUnSuccessTask = true;
-        notAutoRebootService = false;
-        hasInit = false;
-    }
-
     private DownloadComponentManager() {
     }
 

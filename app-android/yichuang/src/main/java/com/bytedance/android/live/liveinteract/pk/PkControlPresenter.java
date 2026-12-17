@@ -119,7 +119,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
             if (type == 205 && ((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).B != bo.a.BattleEndReason_MultipleMatches3.ordinal()) {
                 if (!c()) {
                     Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
-                    com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+                    com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
                     if (this.a.j > 0 && this.a.N == 0) {
                         iVar.a(com.bytedance.android.live.linkpk.c.h().g);
                     }
@@ -134,7 +134,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
                     String linkAnchorCount = ((IInteractService) ZeusTransformUtils.preCheckCast(a3, IInteractService.class, "com.byted.broadcast.lite")).getLinkAnchorCount();
                     kotlin.jvm.internal.l.b(linkAnchorCount, "ServiceManager.getServic…ass.java).linkAnchorCount");
                     map.put("anchor_cnt", linkAnchorCount);
-                    com.bytedance.android.livesdk.u.h.a().a("connection_watch_duration", map, new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_detail").b("live").f("other"), iVar, this.a.l(), Room.class});
+                    com.bytedance.android.livesdk.log.h.a().a("connection_watch_duration", map, new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_detail").b("live").f("other"), iVar, this.a.l(), Room.class});
                 }
                 if (c() && this.a.aJ) {
                     this.a.a("cmd_pk_open_another_pk", 0);
@@ -146,7 +146,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
                     return;
                 }
                 if (c() && !this.a.Y) {
-                    com.bytedance.android.livesdk.u.c.i iVar2 = new com.bytedance.android.livesdk.u.c.i();
+                    com.bytedance.android.livesdk.log.model.i iVar2 = new com.bytedance.android.livesdk.log.model.i();
                     Map map2 = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
                     if (((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).B == c.a.g.ordinal()) {
                         map2.put("end_type", "seckill");
@@ -181,7 +181,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
                     map2.put("pk_anchor_cnt", IHostAction.IBeautyValueChangeService.GENDER_ALL);
                     map2.put("connection_anchor_cnt", IHostAction.IBeautyValueChangeService.GENDER_ALL);
                     map2.put("guest_in", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_end", map2, new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_detail").b("live").f("other"), iVar2.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.a.U) / 1000)), this.a.l(), Room.class});
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_end", map2, new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_detail").b("live").f("other"), iVar2.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.a.U) / 1000)), this.a.l(), Room.class});
                     this.a.a("data_pk_state", c.f.a);
                 }
                 if (c()) {
@@ -219,11 +219,11 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
             if (((br) ZeusTransformUtils.preCheckCast(bVar2, br.class, "com.byted.broadcast.lite")).a != null) {
                 com.bytedance.android.live.linkpk.c.h().N = (int) ((br) ZeusTransformUtils.preCheckCast(bVar2, br.class, "com.byted.broadcast.lite")).a.matchType;
             }
-            com.bytedance.android.livesdk.u.c.i iVar4 = new com.bytedance.android.livesdk.u.c.i();
-            com.bytedance.android.livesdk.u.h a5 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.model.i iVar4 = new com.bytedance.android.livesdk.log.model.i();
+            com.bytedance.android.livesdk.log.h a5 = com.bytedance.android.livesdk.log.h.a();
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h, "LinkCrossRoomDataHolder.inst()");
-            a5.a("connection_transform", new Object[]{new com.bytedance.android.livesdk.u.c.s().b("live").f("other").a("live_detail"), iVar4, h.l(), Room.class});
+            a5.a("connection_transform", new Object[]{new com.bytedance.android.livesdk.log.model.s().b("live").f("other").a("live_detail"), iVar4, h.l(), Room.class});
         }
     }
 

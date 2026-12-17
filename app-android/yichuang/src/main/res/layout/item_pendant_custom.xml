@@ -143,5 +143,5 @@
         android:text="名字1"
         android:singleLine="true"
         android:includeFontPadding="false"
-        android:layout_below="@+id/fl_top"/>
+        android:layout_below="@+id/fl_top_2"/>
 </RelativeLayout>

@@ -308,7 +308,7 @@ public final class VideoTalkSettingDialog extends c {
         }
         TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("selection", toScene == 12 ? "party" : "radio");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_layout_change", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_layout_change", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
         if (roomContext != null && (r2 = roomContext.r()) != null && (iVideoTalkRoomSubScene2 = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r2.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) != null && (a2 = iVideoTalkRoomSubScene2.a()) != null) {
             Integer valueOf = Integer.valueOf(a2.getA());
             if (!(((Number) ZeusTransformUtils.preCheckCast(valueOf, Number.class, "com.byted.broadcast.lite")).intValue() == toScene)) {
@@ -355,7 +355,7 @@ public final class VideoTalkSettingDialog extends c {
             TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), Integer.valueOf(a.getA()), (Integer) null, 4, (Object) null);
         }
         TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_layout_change_popup_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_layout_change_popup_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -370,7 +370,7 @@ public final class VideoTalkSettingDialog extends c {
         }
         TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("selection", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_layout_change_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_layout_change_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */

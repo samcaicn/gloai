@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.message.a.a;
 import com.bytedance.android.livesdk.message.model.ex;
 import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.an;
 import com.bytedance.android.livesdk.utils.at;
 import com.bytedance.android.livesdk.utils.au;
@@ -501,11 +501,7 @@ public class a implements com.ss.ugc.live.b.a.c.b {
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass1 implements OnLiveWsMessageReceiveListener {
         private boolean b = false;
-
-        AnonymousClass1() {
-        }
-
-        public void onReceiveConnectEvent(LiveWsConnectState liveWsConnectState, JSONObject jSONObject) {
+public void onReceiveConnectEvent(LiveWsConnectState liveWsConnectState, JSONObject jSONObject) {
             String str;
             int i;
             int i2 = AnonymousClass2.a[liveWsConnectState.ordinal()];

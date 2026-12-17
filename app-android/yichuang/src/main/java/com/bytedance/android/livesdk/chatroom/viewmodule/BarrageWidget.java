@@ -212,14 +212,14 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                     ((IPerformanceManager) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IPerformanceManager.class), IPerformanceManager.class, "com.byted.broadcast.lite")).onModuleStart("barrage", (Map) null);
                 }
                 ((IPerformanceManager) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IPerformanceManager.class), IPerformanceManager.class, "com.byted.broadcast.lite")).monitorPerformance("show_barrage");
-                com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", "onBarrageShow");
+                com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "onBarrageShow");
             }
 
             public void b(com.ss.ugc.live.barrage.a.a aVar) {
                 if (BarrageWidget.this.l.a() == 0 && com.bytedance.android.live.m.e.a(IPerformanceManager.class) != null) {
                     ((IPerformanceManager) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IPerformanceManager.class), IPerformanceManager.class, "com.byted.broadcast.lite")).onModuleStop("barrage");
                 }
-                com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", "onBarrageHide,  tryAddBarrage");
+                com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "onBarrageHide,  tryAddBarrage");
                 BarrageWidget.this.c();
             }
 
@@ -228,7 +228,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                 hashMap.put("event_name", "on_barrage_print_info");
                 hashMap.put("tag", str);
                 hashMap.put("msg", str2);
-                com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", hashMap);
+                com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", hashMap);
             }
         });
         this.m.a(this.l);
@@ -292,7 +292,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
     public void c() {
         com.ss.ugc.live.barrage.c.a aVar;
         if (!isViewValid() || this.m == null || (aVar = this.l) == null || aVar.a() >= 10 || this.j.isEmpty()) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", "tryAddBarrage failed");
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "tryAddBarrage failed");
             return;
         }
         com.bytedance.android.livesdk.message.model.i iVar = (com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(this.j.removeFirst(), com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite");
@@ -331,7 +331,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                     com.bytedance.android.livesdk.ak.a.a().a(userProfileEvent);
                 }
             });
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", "tryAddBarrage success, message id: " + egVar.getMessageId());
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "tryAddBarrage success, message id: " + egVar.getMessageId());
             this.l.a(gVar, egVar.e());
             return;
         }
@@ -342,7 +342,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
         }
         this.o.a(egVar, true, ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().equals(egVar.d().getId()));
         com.ss.ugc.live.barrage.a.g a = this.o.a();
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", "tryAddBarrage success, message id: " + egVar.getMessageId());
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "tryAddBarrage success, message id: " + egVar.getMessageId());
         this.l.a(a, false);
     }
 
@@ -405,7 +405,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                     return;
                 }
                 a((com.bytedance.android.livesdk.message.model.i) egVar);
-                com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", "onScreenMessage, message id: " + egVar.getMessageId() + ", wait list size: " + this.j.size());
+                com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", "onScreenMessage, message id: " + egVar.getMessageId() + ", wait list size: " + this.j.size());
                 c();
             }
         }

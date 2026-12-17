@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter;
 
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
-import com.bytedance.android.live.liveinteract.plantform.d.u;
+import com.bytedance.android.live.liveinteract.plantform.core.u;
 import com.bytedance.android.live.liveinteract.plantform.g.j;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.m.e;

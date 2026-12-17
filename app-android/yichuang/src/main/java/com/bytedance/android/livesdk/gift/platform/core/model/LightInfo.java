@@ -56,7 +56,7 @@ public final /* data */ class LightInfo {
     /* JADX WARN: Type inference failed for: r0v5 */
     public int hashCode() {
         boolean z = this.isOn;
-        ?? r0 = z;
+        var r0 = z;
         if (z) {
             r0 = 1;
         }

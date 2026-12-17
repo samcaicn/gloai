@@ -36,10 +36,8 @@ public class VelocityTrackerCompat {
 
     static {
         if (Build.VERSION.SDK_INT >= 11) {
-            IMPL = new HoneycombVelocityTrackerVersionImpl();
         } else {
-            IMPL = new BaseVelocityTrackerVersionImpl();
-        }
+    }
     }
 
     public static float getXVelocity(VelocityTracker velocityTracker, int i) {

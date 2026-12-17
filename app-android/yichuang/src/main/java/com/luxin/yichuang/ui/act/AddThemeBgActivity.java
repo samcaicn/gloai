@@ -709,7 +709,7 @@ public class AddThemeBgActivity extends BaseActivity {
             }
             addThemeBgActivity.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = AddThemeBgActivity.this;
+            var r3 = AddThemeBgActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -768,7 +768,7 @@ public class AddThemeBgActivity extends BaseActivity {
             }
             addThemeBgActivity.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = AddThemeBgActivity.this;
+            var r3 = AddThemeBgActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;

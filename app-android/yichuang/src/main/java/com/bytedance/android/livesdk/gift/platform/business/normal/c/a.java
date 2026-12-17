@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.gift.platform.business.normal.view.v2.Norma
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.strategy.c;
 import com.bytedance.android.livesdk.message.model.bb;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Collections;

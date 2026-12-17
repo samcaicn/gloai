@@ -39,7 +39,7 @@ import com.bytedance.android.livesdk.chatroom.model.interact.GetUserWaitingRankR
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bz;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.utils.bn;
 import com.bytedance.android.livesdk.widget.CountDownWithDescTextView;
@@ -883,7 +883,7 @@ public final class ChatMatchDialog extends LiveDialogFragment {
         ar arVar = ar.a;
         Room room = this.d;
         map2.put("live_type", arVar.a(room != null ? room.getStreamType() : null));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class});
     }
 
     private final void a(com.bytedance.android.live.liveinteract.voicechat.match.b.a aVar, Function0<ab> function0) {

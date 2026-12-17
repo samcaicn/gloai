@@ -77,13 +77,13 @@
         android:divider="#f1f1f1"
         android:dividerHeight="0.5dp"
         android:layout_above="@+id/btn_pay"
-        android:layout_below="@+id/payTopLL"/>
+        android:layout_below="@+id/payTopLL_2"/>
     <TextView
         android:textSize="18dp"
         android:textStyle="bold"
         android:textColor="@color/white"
         android:gravity="center"
-        android:id="@+id/btn_pay"
+        android:id="@+id/btn_pay_2"
         android:background="@drawable/bg_btn_pay"
         android:layout_width="match_parent"
         android:layout_height="45dp"

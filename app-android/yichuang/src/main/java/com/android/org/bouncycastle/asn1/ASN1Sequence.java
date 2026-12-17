@@ -17,10 +17,7 @@ public abstract class ASN1Sequence extends ASN1Primitive implements Iterable {
     public final class AnonymousClass1 implements Enumeration {
         public int pos = 0;
 
-        public AnonymousClass1() {
-        }
-
-        @Override // java.util.Enumeration
+@Override // java.util.Enumeration
         public final boolean hasMoreElements() {
             if (this.pos < ASN1Sequence.this.elements.length) {
                 return true;
@@ -130,7 +127,7 @@ public abstract class ASN1Sequence extends ASN1Primitive implements Iterable {
     /* JADX WARN: Type inference failed for: r0v0, types: [com.android.org.bouncycastle.asn1.ASN1Sequence, com.android.org.bouncycastle.asn1.DERSequence, com.android.org.bouncycastle.asn1.ASN1Primitive] */
     @Override // com.android.org.bouncycastle.asn1.ASN1Primitive
     public ASN1Primitive toDERObject() {
-        ?? aSN1Sequence = new ASN1Sequence(this.elements, 0);
+        var aSN1Sequence = new ASN1Sequence(this.elements, 0);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }
@@ -138,7 +135,7 @@ public abstract class ASN1Sequence extends ASN1Primitive implements Iterable {
     /* JADX WARN: Type inference failed for: r0v0, types: [com.android.org.bouncycastle.asn1.ASN1Sequence, com.android.org.bouncycastle.asn1.ASN1Primitive, com.android.org.bouncycastle.asn1.DLSequence] */
     @Override // com.android.org.bouncycastle.asn1.ASN1Primitive
     public ASN1Primitive toDLObject() {
-        ?? aSN1Sequence = new ASN1Sequence(this.elements, 0);
+        var aSN1Sequence = new ASN1Sequence(this.elements, 0);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }
@@ -204,7 +201,7 @@ public abstract class ASN1Sequence extends ASN1Primitive implements Iterable {
             if (aSN1TaggedObject instanceof BERTaggedObject) {
                 return new ASN1Sequence(aSN1Primitive);
             }
-            ?? aSN1Sequence = new ASN1Sequence(aSN1Primitive);
+            var aSN1Sequence = new ASN1Sequence(aSN1Primitive);
             aSN1Sequence.bodyLength = -1;
             return aSN1Sequence;
         }

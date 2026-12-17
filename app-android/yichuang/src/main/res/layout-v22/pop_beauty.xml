@@ -13,7 +13,7 @@
         android:id="@+id/fl_root"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/iv_help"/>
+        android:layout_below="@+id/iv_help_2"/>
     <TextView
         android:textColor="@color/white"
         android:gravity="center"
@@ -23,7 +23,7 @@
         android:layout_width="wrap_content"
         android:layout_height="41dp"
         android:text="关闭"
-        android:layout_below="@+id/iv_help"
+        android:layout_below="@+id/iv_help_3"
         android:layout_alignParentEnd="true"
         android:paddingHorizontal="12dp"/>
 </RelativeLayout>

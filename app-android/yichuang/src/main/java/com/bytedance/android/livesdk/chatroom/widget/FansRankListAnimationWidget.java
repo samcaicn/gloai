@@ -218,7 +218,7 @@ public final class FansRankListAnimationWidget extends LiveRecyclableWidget impl
 
             public void onAnimationStart(com.facebook.fresco.animation.b.a aVar) {
                 FansRankListAnimationWidget.this.e();
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_fansranklist_endanimation_show", new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_fansranklist_endanimation_show", new Object[0]);
             }
         }
 

@@ -110,7 +110,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
-        android:layout_below="@+id/view_state_bar_bg">
+        android:layout_below="@+id/view_state_bar_bg_2">
         <ImageView
             android:id="@+id/iv_finish"
             android:padding="10dp"

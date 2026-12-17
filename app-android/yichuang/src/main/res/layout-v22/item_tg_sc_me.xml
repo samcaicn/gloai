@@ -64,7 +64,7 @@
         android:background="@color/white"
         android:layout_width="120dp"
         android:layout_height="36dp"
-        android:layout_below="@+id/fl_top"
+        android:layout_below="@+id/fl_top_2"
         app:bl_corners_bottomLeftRadius="10dp"
         app:bl_corners_bottomRightRadius="10dp"
         app:bl_solid_color="@color/white">

@@ -316,7 +316,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
             if (this.F.contains(e.a().getId())) {
                 this.F.clear();
             } else {
-                ?? r0 = this.f5487c;
+                var r0 = this.f5487c;
                 com.bytedance.android.live.uikit.c.a.a((Context) r0, r0.getString(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_leave_interact, "string", "ttlive_live_interact_leave_interact"), new Object[]{e.a().getNickName()}));
             }
         }

@@ -19,7 +19,7 @@ import kotlin.jvm.internal.x;
 public final class PreSettingsContext extends g {
     static final /* synthetic */ h[] a = {(h) ZeusTransformUtils.preCheckCast(x.a(new v(x.b(PreSettingsContext.class), "preSettingModel", "getPreSettingModel()Lcom/bytedance/live/datacontext/IConstantNullable;")), h.class, "com.byted.broadcast.lite")};
     public static final a b = new a(null);
-    private final z c = com.bytedance.c.a.a.a(this, (Function1) null, 1, (Object) null);
+    private final z c = com.bytedance.live.datacontext.a.a(this, (Function1) null, 1, (Object) null);
 
     public final r<PreSettingModel> a() {
         return (r) ZeusTransformUtils.preCheckCast(this.c.a((g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"), a[0]), r.class, "com.byted.broadcast.lite");

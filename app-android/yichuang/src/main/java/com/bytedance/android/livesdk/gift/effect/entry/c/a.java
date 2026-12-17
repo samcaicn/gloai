@@ -32,8 +32,8 @@ import com.bytedance.android.livesdk.gift.effect.entry.view.UserEnterLevelView;
 import com.bytedance.android.livesdk.gift.effect.entry.view.UserSpecialEntryView;
 import com.bytedance.android.livesdk.gift.platform.business.effect.assets.g;
 import com.bytedance.android.livesdk.message.model.ex;
-import com.bytedance.android.livesdk.u.h;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdk.utils.e;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -316,7 +316,7 @@ public class a implements View.OnClickListener, b {
         if (aVar.k() == null) {
             return;
         }
-        final ?? aVar2 = new com.bytedance.android.livesdk.gift.effect.entry.view.a(this.d);
+        final var aVar2 = new com.bytedance.android.livesdk.gift.effect.entry.view.a(this.d);
         aVar2.a(aVar, i());
         aVar2.setOnClickListener(this);
         aVar2.setX(750.0f);
@@ -363,7 +363,7 @@ public class a implements View.OnClickListener, b {
         if (aVar.k() == null) {
             return;
         }
-        final ?? aVar2 = new com.bytedance.android.livesdk.gift.effect.entry.view.a(this.d);
+        final var aVar2 = new com.bytedance.android.livesdk.gift.effect.entry.view.a(this.d);
         aVar2.a(aVar, i());
         aVar2.setOnClickListener(this);
         aVar2.setX(750.0f);

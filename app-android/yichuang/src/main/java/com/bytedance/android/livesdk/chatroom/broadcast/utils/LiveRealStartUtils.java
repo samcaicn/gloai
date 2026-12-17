@@ -117,7 +117,7 @@ public final class LiveRealStartUtils {
             aVar.a(dialog, th, (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.livesdk.q.g gVar, Activity activity, Room room, HSImageView hSImageView, Drawable drawable, InterfaceC0056a interfaceC0056a) {
+        public final void a(com.bytedance.android.livesdk.event.g gVar, Activity activity, Room room, HSImageView hSImageView, Drawable drawable, InterfaceC0056a interfaceC0056a) {
             Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
             InterfaceC0056a interfaceC0056a2 = (InterfaceC0056a) ZeusTransformUtils.wrapperContextForParams(interfaceC0056a, InterfaceC0056a.class, "com.byted.broadcast.lite");
             l.d(interfaceC0056a2, "callBack");
@@ -151,7 +151,7 @@ public final class LiveRealStartUtils {
         private final void a() {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("is_pre_trial", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_take_fail", map, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_take_fail", map, new Object[0]);
         }
 
         private final void a(Room room) {
@@ -168,7 +168,7 @@ public final class LiveRealStartUtils {
                 String d2 = a2.d();
                 l.b(d2, "TrialBroadcastHelper.get…ce().trialTimeInSecondStr");
                 map.put("duration", d2);
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_live_take_trial_duration", map, new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_live_take_trial_duration", map, new Object[0]);
             }
         }
 
@@ -188,7 +188,7 @@ public final class LiveRealStartUtils {
             Map<String, String> h = a.h();
             if (h != null) {
                 h.put("is_pre_trial", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_live_take", h, new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_live_take", h, new Object[0]);
             }
         }
 

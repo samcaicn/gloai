@@ -66,7 +66,7 @@ public class ScTgUserActivity extends BaseActivity {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }
                 TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-                ?? r0 = ScTgUserActivity.this;
+                var r0 = ScTgUserActivity.this;
                 r0.l();
                 textView.setTextAppearance(r0, R.style.TabSel2);
             }
@@ -79,7 +79,7 @@ public class ScTgUserActivity extends BaseActivity {
                 tab.setCustomView(R.layout.tab_text_layout);
             }
             TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-            ?? r0 = ScTgUserActivity.this;
+            var r0 = ScTgUserActivity.this;
             r0.l();
             textView.setTextAppearance(r0, R.style.TabSelUn2);
         }

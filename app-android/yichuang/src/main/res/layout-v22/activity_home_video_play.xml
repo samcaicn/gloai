@@ -370,7 +370,7 @@
             android:paddingRight="12dp"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/title_bar_content_h"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_alignParentEnd="true"
             android:paddingHorizontal="12dp">
             <ImageView

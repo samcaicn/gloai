@@ -78,7 +78,7 @@ public abstract class ASN1External extends ASN1Primitive {
         ASN1Primitive aSN1Primitive = this.dataValueDescriptor;
         int i = this.encoding;
         ASN1Primitive aSN1Primitive2 = this.externalContent;
-        ?? obj = new Object();
+        var obj = new Object();
         obj.directReference = aSN1ObjectIdentifier;
         obj.indirectReference = aSN1Integer;
         obj.dataValueDescriptor = aSN1Primitive;

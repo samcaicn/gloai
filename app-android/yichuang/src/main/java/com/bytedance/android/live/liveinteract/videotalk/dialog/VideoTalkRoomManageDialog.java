@@ -320,7 +320,7 @@ public final class VideoTalkRoomManageDialog extends c implements View.OnClickLi
                                 str4 = "";
                             }
                             map2.put("button_type", iSwitchCameraManager.a(str4) ? "on" : "off");
-                            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_user_camera_open_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+                            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_user_camera_open_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
                             this.this$0.dismiss();
                             ISwitchCameraManager iSwitchCameraManager2 = this.$manager;
                             d targetUser3 = this.this$0.getTargetUser();

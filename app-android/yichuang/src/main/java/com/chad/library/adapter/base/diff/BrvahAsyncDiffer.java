@@ -63,7 +63,7 @@ public final class BrvahAsyncDiffer<T> {
         this.f46907a = new BrvahListUpdateCallback(baseQuickAdapter);
         a aVar2 = new a();
         this.f46909c = aVar2;
-        ?? c2 = aVar.c();
+        var c2 = aVar.c();
         this.f46908b = c2 != 0 ? c2 : aVar2;
         this.f46910d = new CopyOnWriteArrayList();
     }

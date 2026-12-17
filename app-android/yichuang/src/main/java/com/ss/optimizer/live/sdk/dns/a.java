@@ -84,9 +84,7 @@ public class a implements e {
 
     static {
         g.a(false);
-        f1055g = new ArrayMap();
     }
-
     /* JADX INFO: Access modifiers changed from: private */
     public void d() {
         Set<String> set = this.k;

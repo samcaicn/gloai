@@ -205,7 +205,7 @@ public abstract class ECCurve {
             ECFieldElement eCFieldElement2 = this.b;
             BigInteger bigInteger3 = this.order;
             BigInteger bigInteger4 = this.cofactor;
-            ?? abstractFp = new AbstractFp(bigInteger);
+            var abstractFp = new AbstractFp(bigInteger);
             abstractFp.q = bigInteger;
             abstractFp.r = bigInteger2;
             abstractFp.infinity = new ECPoint(abstractFp, null, null);
@@ -790,7 +790,7 @@ public abstract class ECCurve {
         @Override // com.android.org.bouncycastle.math.ec.ECCurve
         public final ECFieldElement fromBigInteger(BigInteger bigInteger) {
             int i;
-            ?? obj = new Object();
+            var obj = new Object();
             if (bigInteger != null && bigInteger.signum() >= 0) {
                 int bitLength = bigInteger.bitLength();
                 int i2 = this.m;
@@ -812,7 +812,7 @@ public abstract class ECCurve {
                         throw new IllegalArgumentException("k2 must be smaller than k3");
                     }
                     obj.m = i2;
-                    ?? obj2 = new Object();
+                    var obj2 = new Object();
                     if (bigInteger.signum() >= 0) {
                         if (bigInteger.signum() == 0) {
                             obj2.m_ints = new long[]{0};

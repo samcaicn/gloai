@@ -12,7 +12,7 @@
     <LinearLayout
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:id="@+id/ll_content"
+        android:id="@+id/ll_content_2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="60dp"
@@ -76,6 +76,6 @@
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:src="@drawable/icon_pop_close"
-        android:layout_below="@+id/ll_content"
+        android:layout_below="@+id/ll_content_3"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

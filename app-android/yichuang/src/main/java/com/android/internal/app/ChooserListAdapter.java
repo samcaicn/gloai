@@ -89,10 +89,7 @@ public class ChooserListAdapter extends ResolverListAdapter {
     /* renamed from: com.android.internal.app.ChooserListAdapter$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_31_039.dex */
     class AnonymousClass1 implements View.OnLayoutChangeListener {
-        AnonymousClass1() {
-        }
-
-        @Override // android.view.View.OnLayoutChangeListener
+@Override // android.view.View.OnLayoutChangeListener
         public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
             final TextView textView = (TextView) v;
             Layout layout = textView.getLayout();

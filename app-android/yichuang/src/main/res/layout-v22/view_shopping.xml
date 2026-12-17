@@ -342,7 +342,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="1dp"
                                 android:layout_centerVertical="true"
-                                android:layout_alignEnd="@+id/tv_price_kd"/>
+                                android:layout_alignEnd="@+id/tv_price_kd_2"/>
                         </RelativeLayout>
                     </LinearLayout>
                     <LinearLayout
@@ -512,7 +512,7 @@
                             android:layout_marginStart="90dp"
                             android:layout_toStartOf="@+id/view_pay_type_line"/>
                         <View
-                            android:id="@+id/view_pay_type_line"
+                            android:id="@+id/view_pay_type_line_2"
                             android:background="#01222f"
                             android:layout_width="2dp"
                             android:layout_height="12dp"
@@ -526,7 +526,7 @@
                             android:textStyle="bold"
                             android:textColor="@color/font_main"
                             android:gravity="center"
-                            android:id="@+id/tv_pay_type_transaction_number_copy"
+                            android:id="@+id/tv_pay_type_transaction_number_copy_2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="复制"

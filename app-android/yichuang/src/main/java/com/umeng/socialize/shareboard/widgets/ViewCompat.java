@@ -193,11 +193,9 @@ public class ViewCompat {
     }
 
     static {
-        int i = Build.VERSION.SDK_INT;
         if (i >= 24) {
-            IMPL = new Api24ViewCompatImpl();
-            return;
-        }
+        return;
+    }
         if (i >= 23) {
             IMPL = new MarshmallowViewCompatImpl();
             return;

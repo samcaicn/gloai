@@ -4,7 +4,7 @@ import androidx.lifecycle.Observer;
 import com.bytedance.android.live.linkpk.b;
 import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.live.m.e;
-import com.bytedance.android.livesdk.u.c.h;
+import com.bytedance.android.livesdk.log.model.h;
 import com.bytedance.ies.sdk.widgets.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;

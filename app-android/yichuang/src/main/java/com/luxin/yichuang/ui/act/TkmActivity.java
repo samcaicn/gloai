@@ -120,7 +120,7 @@ public class TkmActivity extends BaseActivity {
             sb.append(System.currentTimeMillis());
             sb.append(".jpg");
             String sb2 = sb.toString();
-            ?? r2 = TkmActivity.this;
+            var r2 = TkmActivity.this;
             r2.l();
             m.c(r2, str, sb2, new a(this));
         }

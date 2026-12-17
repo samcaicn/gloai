@@ -4,7 +4,7 @@ import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Environment;
 import com.bytedance.android.live.base.model.ImageModel;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.common.utility.StringUtils;
 import com.bytedance.common.utility.concurrent.SimpleThreadFactory;
 import com.facebook.b.c;

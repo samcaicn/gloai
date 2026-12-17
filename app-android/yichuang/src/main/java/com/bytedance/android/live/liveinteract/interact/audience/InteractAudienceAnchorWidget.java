@@ -142,7 +142,7 @@ public final class InteractAudienceAnchorWidget extends BaseAnchorLinkWidget<com
         n a2 = j.a((Function0) ZeusTransformUtils.preCheckCast(b.f5356a, Function0.class, "com.byted.broadcast.lite"));
         InteractAnchorContext interactAnchorContext = (InteractAnchorContext) ZeusTransformUtils.preCheckCast(a2.c(), InteractAnchorContext.class, "com.byted.broadcast.lite");
         Disposable disposable = (Disposable) ZeusTransformUtils.preCheckCast(a2.d(), Disposable.class, "com.byted.broadcast.lite");
-        com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(interactAnchorContext, com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_anchor_service");
+        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(interactAnchorContext, com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_anchor_service");
         interactAnchorContext.a().b(this);
         this.d.add(disposable);
         this.dataCenter.a("cmd_force_close_linkin", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));

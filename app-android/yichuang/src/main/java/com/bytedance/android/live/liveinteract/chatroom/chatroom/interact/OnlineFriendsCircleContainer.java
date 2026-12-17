@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.z;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.utils.bs;
 import com.facebook.drawee.view.SimpleDraweeView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -68,7 +68,7 @@ public class OnlineFriendsCircleContainer extends RelativeLayout {
             relativeLayout.addView((View) hSImageView, (ViewGroup.LayoutParams) new RelativeLayout.LayoutParams(i4, i4));
             l.a(hSImageView, aVar.f4769a.getAvatarThumb(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_withdraw_default_avatar, "drawable", "ttlive_ic_withdraw_default_avatar"), ContextCompat.getColor((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.color.white, "color", "white")), bs.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 4.0f), (z.a) null);
             if (aVar.f4770b) {
-                ?? hSImageView2 = new HSImageView((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
+                var hSImageView2 = new HSImageView((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
                 int i5 = this.f4839a;
                 RelativeLayout.LayoutParams layoutParams2 = new RelativeLayout.LayoutParams(i5, i5);
                 layoutParams2.addRule(12);

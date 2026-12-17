@@ -1365,12 +1365,12 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
                 ImageModel imageModel = new ImageModel();
                 imageModel.mUrls = this.a.getUrls();
                 imageModel.mUri = this.a.getUri();
-                com.bytedance.android.livesdk.chatroom.n.l.a(this.c.p, imageModel, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, 0.0f, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.livesdk.chatroom.utils.l.a(this.c.p, imageModel, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, 0.0f, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 return;
             }
             float b = an.b() / an.a();
             if (this.b != null) {
-                com.bytedance.android.livesdk.chatroom.n.l.a(this.c.p, this.b, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(2, b, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.livesdk.chatroom.utils.l.a(this.c.p, this.b, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(2, b, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 return;
             }
             StringBuilder sb = new StringBuilder();
@@ -1380,7 +1380,7 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
             sb.append(context.getPackageName());
             sb.append("/");
             sb.append(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_live_default_bg, "drawable", "ttlive_ic_live_default_bg"));
-            com.bytedance.android.livesdk.chatroom.n.l.a(this.c.p, sb.toString(), (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, b, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            com.bytedance.android.livesdk.chatroom.utils.l.a(this.c.p, sb.toString(), (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, b, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
     }
 

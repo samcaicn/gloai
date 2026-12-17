@@ -189,7 +189,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_pre_record_start, "string", "ttlive_live_pre_record_start"));
                 }
             }
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             HashMap hashMap = new HashMap();
             hashMap.put("is_open", z ? "open" : "close");
             hashMap.put("request_page", "live_room");
@@ -568,7 +568,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             if (bVar2 != null) {
                 bVar2.a(4);
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_fan_group_item_click", getCommonLogPara(), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_fan_group_item_click", getCommonLogPara(), new Object[0]);
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.manager_list, "id", "manager_list")) {
@@ -603,7 +603,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.mute_list, "id", "mute_list")) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_mute_list_click", getCommonLogPara(), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_mute_list_click", getCommonLogPara(), new Object[0]);
             LiveProfileManageDialogV2.b bVar6 = this.i;
             if (bVar6 != null) {
                 bVar6.a(1);
@@ -612,7 +612,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.kick_out_list, "id", "kick_out_list")) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_blacklist_click", getCommonLogPara(), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_blacklist_click", getCommonLogPara(), new Object[0]);
             LiveProfileManageDialogV2.b bVar7 = this.i;
             if (bVar7 != null) {
                 bVar7.a(2);
@@ -692,7 +692,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         }
         nVarArr[6] = kotlin.t.a("live_mini_window_status_os", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mini_window_live_switch", kotlin.collections.ak.a(nVarArr), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mini_window_live_switch", kotlin.collections.ak.a(nVarArr), new Object[0]);
     }
 
     @Override // com.bytedance.android.livesdk.h.a.a.InterfaceC0145a

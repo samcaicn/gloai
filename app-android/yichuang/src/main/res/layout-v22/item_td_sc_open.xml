@@ -35,14 +35,14 @@
             android:text="金牌会员可免费领取"
             android:includeFontPadding="false"
             android:layout_marginStart="13dp"
-            android:layout_toEndOf="@+id/tv_type_name"
+            android:layout_toEndOf="@+id/tv_type_name_2"
             android:autoSizeMaxTextSize="10dp"/>
         <LinearLayout
             android:gravity="center_vertical"
             android:layout_width="match_parent"
             android:layout_height="22dp"
             android:layout_marginTop="3dp"
-            android:layout_below="@+id/tv_type_name"
+            android:layout_below="@+id/tv_type_name_3"
             android:layout_marginStart="13dp">
             <TextView
                 android:textSize="12sp"

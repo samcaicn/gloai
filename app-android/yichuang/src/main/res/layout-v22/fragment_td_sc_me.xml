@@ -142,7 +142,7 @@
                                 android:layout_centerVertical="true"
                                 android:layout_marginStart="11dp"
                                 android:layout_marginEnd="80dp"
-                                android:layout_toEndOf="@+id/iv_tdz_tx"/>
+                                android:layout_toEndOf="@+id/iv_tdz_tx_2"/>
                             <LinearLayout
                                 android:visibility="gone"
                                 android:layout_width="match_parent"
@@ -150,7 +150,7 @@
                                 android:layout_marginTop="28dp"
                                 android:layout_marginStart="11dp"
                                 android:layout_marginEnd="80dp"
-                                android:layout_toEndOf="@+id/iv_tdz_tx">
+                                android:layout_toEndOf="@+id/iv_tdz_tx_3">
                                 <TextView
                                     android:textSize="12sp"
                                     android:textColor="#7d8bc2"

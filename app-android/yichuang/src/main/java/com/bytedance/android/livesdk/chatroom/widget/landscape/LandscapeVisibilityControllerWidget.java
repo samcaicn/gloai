@@ -1412,18 +1412,18 @@ public final class LandscapeVisibilityControllerWidget extends LiveRecyclableWid
         /* JADX WARN: Type inference failed for: r2v2, types: [boolean] */
         public int hashCode() {
             boolean z = this.keepGift;
-            ?? r0 = z;
+            var r0 = z;
             if (z) {
                 r0 = 1;
             }
             int i = r0 * 31;
-            ?? r2 = this.keepLock;
+            var r2 = this.keepLock;
             int i2 = r2;
             if (r2 != 0) {
                 i2 = 1;
             }
             int i3 = (i + i2) * 31;
-            ?? r22 = this.triggerDueToKeyboard;
+            var r22 = this.triggerDueToKeyboard;
             int i4 = r22;
             if (r22 != 0) {
                 i4 = 1;

@@ -259,7 +259,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             map.put("event_name", "INVITE_BATTLE_SUCCEED");
             map.put("vendor", Integer.valueOf(oVar.b));
             map.put("channel_id", Long.valueOf(oVar.a));
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", map);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", map);
             com.bytedance.android.livesdk.ao.c<String> cVar3 = com.bytedance.android.livesdk.ao.b.bp;
             kotlin.jvm.internal.l.b(cVar3, "LivePluginProperties.LIVE_INTERACT_PK_THEME");
             String str = (String) ZeusTransformUtils.preCheckCast(cVar3.getValue(), String.class, "com.byted.broadcast.lite");
@@ -293,7 +293,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 map.put("event_name", "INVITE_BATTLE_FAILED");
                 Room room = this.a.getH().am;
                 map.put("target_room_id", room != null ? Long.valueOf(room.getId()) : "");
-                com.bytedance.android.livesdk.u.j.b().b("ttlive_pk", map);
+                com.bytedance.android.livesdk.log.j.b().b("ttlive_pk", map);
                 this.a.getH().g();
             }
         }
@@ -385,10 +385,10 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 map.put("selection", "accept");
                 LinkerInviteContent linkerInviteContent2 = chVar.d;
                 map.put("right_user_id", String.valueOf(linkerInviteContent2 != null ? linkerInviteContent2.fromUserId : null));
-                com.bytedance.android.livesdk.u.h a6 = com.bytedance.android.livesdk.u.h.a();
+                com.bytedance.android.livesdk.log.h a6 = com.bytedance.android.livesdk.log.h.a();
                 com.bytedance.android.live.linkpk.c h3 = com.bytedance.android.live.linkpk.c.h();
                 kotlin.jvm.internal.l.b(h3, "LinkCrossRoomDataHolder.inst()");
-                a6.a("connection_invited", map, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(300), h3.l(), Room.class});
+                a6.a("connection_invited", map, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(300), h3.l(), Room.class});
                 return;
             }
             BattleLinkerInviteMessageExtra a7 = chVar.a();
@@ -409,7 +409,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             map.put("link_mic_id", Integer.valueOf(gVar.b));
             map.put("channel_id", Long.valueOf(this.a.getH().c));
             map.put("rtc_ext_info", gVar.f);
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", map);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", map);
             com.bytedance.android.live.liveinteract.api.c.d.a(this.a.getH().l, String.valueOf(1), gVar.toString());
             boolean z = this.a.getH().bf;
             this.a.getH().bg = gVar.j;
@@ -581,7 +581,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
         this.j = new LinkRtcManager(room2, cVar2, this.dataCenter, true);
         kotlin.n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(c.a, Function0.class, "com.byted.broadcast.lite"));
         ((PKServiceContext) ZeusTransformUtils.preCheckCast(a2.a(), PKServiceContext.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "IPKService");
+        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "IPKService");
         this.b = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
     }
 

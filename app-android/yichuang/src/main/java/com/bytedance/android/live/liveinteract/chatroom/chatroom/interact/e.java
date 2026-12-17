@@ -1,9 +1,9 @@
 package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact;
 
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.PkFeedbackDialog;
-import com.bytedance.android.livesdk.u.c.i;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.i;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import java.util.HashMap;
 

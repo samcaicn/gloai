@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import com.bytedance.android.livesdk.message.model.bh;
 import com.bytedance.android.livesdk.message.model.de;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.b.y;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.filter.y;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.ss.android.common.util.UrlBuilder;
@@ -81,7 +81,7 @@ public class d extends n<a> implements com.ss.ugc.live.b.a.c.g {
         String str4;
         String str5;
         String str6;
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         str2 = "";
         if (ZeusTransformUtils.instanceOf(a2, t.class)) {
             t tVar = (t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite");
@@ -91,7 +91,7 @@ public class d extends n<a> implements com.ss.ugc.live.b.a.c.g {
             str3 = "";
             str4 = str3;
         }
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (ZeusTransformUtils.instanceOf(a3, y.class)) {
             y yVar = (y) ZeusTransformUtils.preCheckCast(a3, y.class, "com.byted.broadcast.lite");
             String str7 = yVar.a().containsKey("anchor_id") ? (String) ZeusTransformUtils.preCheckCast(yVar.a().get("anchor_id"), String.class, "com.byted.broadcast.lite") : "";

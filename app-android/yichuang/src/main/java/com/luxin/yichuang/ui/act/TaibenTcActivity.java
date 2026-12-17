@@ -532,7 +532,7 @@ public class TaibenTcActivity extends BaseActivity {
                 /* JADX WARN: Type inference failed for: r0v2, types: [com.luxin.yichuang.ui.act.TaibenTcActivity, android.content.Context, com.six.common.base.BaseActivity] */
                 @Override // f.w.a.g.d
                 public void c() {
-                    ?? r0 = TaibenTcActivity.this;
+                    var r0 = TaibenTcActivity.this;
                     r0.l();
                     LmZbActivity.p6(r0, TaibenTcActivity.this.i.getId());
                 }
@@ -594,7 +594,7 @@ public class TaibenTcActivity extends BaseActivity {
                 }
                 f0 c2 = f0.c();
                 c2.e(new c());
-                ?? r0 = TaibenTcActivity.this;
+                var r0 = TaibenTcActivity.this;
                 r0.l();
                 c2.g(r0);
                 return;
@@ -608,7 +608,7 @@ public class TaibenTcActivity extends BaseActivity {
                 taibenTcActivity2.l();
                 new f.w.a.g.c(taibenTcActivity2).b(new b(), "android.permission.RECORD_AUDIO");
             } else {
-                ?? r02 = TaibenTcActivity.this;
+                var r02 = TaibenTcActivity.this;
                 r02.l();
                 VoiceTextModeDownPop voiceTextModeDownPop = new VoiceTextModeDownPop(r02);
                 voiceTextModeDownPop.q0(new a());

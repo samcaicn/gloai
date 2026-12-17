@@ -26,7 +26,7 @@ import com.bytedance.android.live.room.m;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.broadcast.utils.LiveRealStartUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.q.g;
+import com.bytedance.android.livesdk.event.g;
 import com.bytedance.android.livesdkapi.depend.chat.OnBackPressedListener;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;

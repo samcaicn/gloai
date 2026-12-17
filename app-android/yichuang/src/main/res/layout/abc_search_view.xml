@@ -58,7 +58,7 @@
                 android:singleLine="true"
                 android:layout_weight="1"
                 android:inputType="textNoSuggestions"
-                android:dropDownAnchor="@+id/search_edit_frame"
+                android:dropDownAnchor="@+id/search_edit_frame_2"
                 android:imeOptions="actionSearch"
                 android:dropDownHeight="wrap_content"
                 android:dropDownHorizontalOffset="0dp"

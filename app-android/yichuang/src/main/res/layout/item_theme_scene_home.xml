@@ -85,7 +85,7 @@
         android:layout_width="match_parent"
         android:layout_height="20dp"
         android:text="素材名称01"
-        android:layout_alignBottom="@+id/card_content"
+        android:layout_alignBottom="@+id/card_content_2"
         app:bl_corners_bottomLeftRadius="5dp"
         app:bl_corners_bottomRightRadius="5dp"
         app:bl_solid_color="#a6322b4e"/>
@@ -96,7 +96,7 @@
         android:layout_height="26dp"
         android:src="@drawable/icon_vip_mark"
         android:adjustViewBounds="true"
-        android:layout_above="@+id/tv_bg_num"
+        android:layout_above="@+id/tv_bg_num_2"
         android:layout_marginStart="8dp"/>
     <TextView
         android:textSize="9sp"
@@ -107,7 +107,7 @@
         android:layout_height="14dp"
         android:text="已下载"
         android:includeFontPadding="false"
-        android:layout_above="@+id/tv_bg_num"
+        android:layout_above="@+id/tv_bg_num_3"
         android:layout_alignParentEnd="true"
         app:bl_corners_topLeftRadius="3dp"
         app:bl_solid_color="#99000000"/>
@@ -141,7 +141,7 @@
         android:text="场景组名字1"
         android:singleLine="true"
         android:includeFontPadding="false"
-        android:layout_below="@+id/card_content"
-        android:layout_alignStart="@+id/card_content"
-        android:layout_alignEnd="@+id/card_content"/>
+        android:layout_below="@+id/card_content_3"
+        android:layout_alignStart="@+id/card_content_4"
+        android:layout_alignEnd="@+id/card_content_5"/>
 </RelativeLayout>

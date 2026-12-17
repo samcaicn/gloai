@@ -9,10 +9,10 @@ import com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchViewMode
 import com.bytedance.android.live.liveinteract.voicechat.match.ChatMatchWidget;
 import com.bytedance.android.livesdk.chatroom.ui.AnchorFastMatchGuideDialog;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.v;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.v;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.JumpToOtherRoomEvent;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

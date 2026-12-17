@@ -274,8 +274,8 @@ public final class PkCancelMatchDialogV2 extends h {
                 int width = hSImageView.getWidth();
                 HSImageView hSImageView2 = (HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head_view, "id", "head_view")), HSImageView.class, "com.byted.broadcast.lite");
                 l.b(hSImageView2, "head_view");
-                com.bytedance.android.livesdk.chatroom.n.l.b(simpleDraweeView, avatarThumb, width, hSImageView2.getHeight(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"));
-                com.bytedance.android.live.liveinteract.plantform.g.m.a((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head_view_anim, "id", "head_view_anim")), HSImageView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_inviting_circle_anim.webp");
+                com.bytedance.android.livesdk.chatroom.utils.l.b(simpleDraweeView, avatarThumb, width, hSImageView2.getHeight(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"));
+                com.bytedance.android.live.liveinteract.plantform.utils.m.a((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head_view_anim, "id", "head_view_anim")), HSImageView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_inviting_circle_anim.webp");
                 TextView textView = (TextView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.tv_nick_name, "id", "tv_nick_name")), TextView.class, "com.byted.broadcast.lite");
                 l.b(textView, "tv_nick_name");
                 textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(owner.getNickName(), CharSequence.class, "com.byted.broadcast.lite"));
@@ -288,8 +288,8 @@ public final class PkCancelMatchDialogV2 extends h {
                 int width2 = hSImageView3.getWidth();
                 HSImageView hSImageView4 = (HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head_view, "id", "head_view")), HSImageView.class, "com.byted.broadcast.lite");
                 l.b(hSImageView4, "head_view");
-                com.bytedance.android.livesdk.chatroom.n.l.b(simpleDraweeView2, d, width2, hSImageView4.getHeight(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"));
-                com.bytedance.android.live.liveinteract.plantform.g.m.a((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head_view_anim, "id", "head_view_anim")), HSImageView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_inviting_circle_anim.webp");
+                com.bytedance.android.livesdk.chatroom.utils.l.b(simpleDraweeView2, d, width2, hSImageView4.getHeight(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"));
+                com.bytedance.android.live.liveinteract.plantform.utils.m.a((HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head_view_anim, "id", "head_view_anim")), HSImageView.class, "com.byted.broadcast.lite"), "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_inviting_circle_anim.webp");
                 TextView textView2 = (TextView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.tv_nick_name, "id", "tv_nick_name")), TextView.class, "com.byted.broadcast.lite");
                 l.b(textView2, "tv_nick_name");
                 textView2.setText((CharSequence) ZeusTransformUtils.preCheckCast(kVar.e(), CharSequence.class, "com.byted.broadcast.lite"));
@@ -341,7 +341,7 @@ public final class PkCancelMatchDialogV2 extends h {
                 }
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("content", c2);
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("show_from", "invite_window");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_recommend_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_recommend_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
             } else {
                 TextView textView5 = (TextView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.tv_recommend_reason, "id", "tv_recommend_reason")), TextView.class, "com.byted.broadcast.lite");
                 l.b(textView5, "tv_recommend_reason");

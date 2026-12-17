@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.config.OneKeyAuthDialogTitleConfig;
 import com.bytedance.android.livesdk.config.Passive;
 import com.bytedance.android.livesdk.config.Title;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.b.s;
+import com.bytedance.android.livesdk.log.filter.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.auth.IAuthDialogCallback;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -259,7 +259,7 @@ public final class NewAuthConfirmDialog extends com.bytedance.android.livesdk.wi
     }
 
     private final String c() {
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(LoginParams.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(LoginParams.class);
         if (!ZeusTransformUtils.instanceOf(a2, s.class)) {
             a2 = null;
         }

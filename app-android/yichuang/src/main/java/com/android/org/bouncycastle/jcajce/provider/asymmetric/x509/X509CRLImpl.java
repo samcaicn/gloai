@@ -108,7 +108,7 @@ public abstract class X509CRLImpl extends X509CRL {
         }
         signature.initVerify(publicKey);
         try {
-            ?? outputStream = new OutputStream();
+            var outputStream = new OutputStream();
             outputStream.sig = signature;
             BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(outputStream, 512);
             this.c.tbsCertList.encodeTo(bufferedOutputStream, "DER");

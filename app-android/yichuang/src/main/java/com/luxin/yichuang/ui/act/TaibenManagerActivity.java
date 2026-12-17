@@ -55,7 +55,7 @@ public class TaibenManagerActivity extends MyActivity {
             int id = view.getId();
             if (id != 2131362771) {
                 if (id == 2131364599 || id == 2131364633) {
-                    ?? r3 = TaibenManagerActivity.this;
+                    var r3 = TaibenManagerActivity.this;
                     r3.M();
                     TaibenDetailsActivity.a0(r3, 1, (LiveTaibenBean) TaibenManagerActivity.this.j.get(i));
                     return;

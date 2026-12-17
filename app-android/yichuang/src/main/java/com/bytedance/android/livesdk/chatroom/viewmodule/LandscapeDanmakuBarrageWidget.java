@@ -138,7 +138,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
             hashMap.put("event_name", "on_barrage_print_info");
             hashMap.put("tag", str);
             hashMap.put("msg", str2);
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_barrage", hashMap);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_barrage", hashMap);
         }
 
         public void a(com.ss.ugc.live.barrage.a.a aVar) {
@@ -669,7 +669,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
             }
             HashMap hashMap = new HashMap();
             hashMap.put("room_orientation", LandscapeDanmakuBarrageWidget.this.d().booleanValue() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h.a().a("landscape_barrage_settings_click", hashMap, new Object[]{new com.bytedance.android.livesdk.u.c.s().b("live").f("click").a("live_detail"), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("landscape_barrage_settings_click", hashMap, new Object[]{new com.bytedance.android.livesdk.log.model.s().b("live").f("click").a("live_detail"), Room.class});
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -748,7 +748,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
         }
 
         private void a() {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_landscape_barrage_settings_click", (Map) null, new Object[]{new com.bytedance.android.livesdk.u.c.s(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_landscape_barrage_settings_click", (Map) null, new Object[]{new com.bytedance.android.livesdk.log.model.s(), Room.class});
         }
 
         @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n.b

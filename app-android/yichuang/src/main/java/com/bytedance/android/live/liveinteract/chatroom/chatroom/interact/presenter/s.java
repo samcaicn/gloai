@@ -30,7 +30,7 @@ import com.bytedance.android.livesdk.message.model.bx;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.message.model.dy;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleOperationalPlay;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleScorePair;
@@ -333,7 +333,7 @@ public class s extends n<a> implements Observer<d>, g {
                     this.j.a(boVar.c.multipleMatches3.end, false, true);
                 } else if (!this.g.Y) {
                     HashMap hashMap = new HashMap();
-                    com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+                    com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
                     if (this.g.j > 0 && this.g.N == 0) {
                         iVar.a(this.g.g);
                     }
@@ -353,7 +353,7 @@ public class s extends n<a> implements Observer<d>, g {
                     hashMap.put("pk_anchor_cnt", "2");
                     hashMap.put("connection_anchor_cnt", "2");
                     hashMap.put("guest_in", "0");
-                    h.a().a("livesdk_pk_end", hashMap, new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("other"), iVar.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.g.U) / 1000)), this.g.l(), Room.class});
+                    h.a().a("livesdk_pk_end", hashMap, new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("other"), iVar.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.g.U) / 1000)), this.g.l(), Room.class});
                 }
             }
             if (z) {

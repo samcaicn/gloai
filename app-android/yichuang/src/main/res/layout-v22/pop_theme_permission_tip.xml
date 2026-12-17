@@ -74,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:layout_below="@+id/ll_rq_code"
+            android:layout_below="@+id/ll_rq_code_2"
             android:layout_centerHorizontal="true"/>
         <ImageView
             android:background="@drawable/icon_login_logo"

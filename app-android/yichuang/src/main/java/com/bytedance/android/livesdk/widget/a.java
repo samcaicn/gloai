@@ -55,11 +55,11 @@ public class a extends LinearLayout {
         return ZeusTransformUtils.mapRes(R.layout.ttlive_room_action_message, "layout", "ttlive_room_action_message");
     }
 
-    public void setAbsActionMessage(com.bytedance.android.livesdk.chatroom.l.b<?> bVar) {
+    public void setAbsActionMessage(com.bytedance.android.livesdk.chatroom.textmessage.b<?> bVar) {
         if (ZeusTransformUtils.instanceOf(bVar, com.bytedance.android.livesdk.chatroom.l.a.class)) {
             com.bytedance.android.livesdk.chatroom.l.a aVar = (com.bytedance.android.livesdk.chatroom.l.a) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.livesdk.chatroom.l.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (aVar.k() != null) {
-                com.bytedance.android.livesdk.chatroom.n.l.a(this.b, aVar.k(), this.b.getWidth(), this.b.getHeight());
+                com.bytedance.android.livesdk.chatroom.utils.l.a(this.b, aVar.k(), this.b.getWidth(), this.b.getHeight());
             } else if (aVar.l() > 0) {
                 this.b.setImageResource(aVar.l());
             } else {

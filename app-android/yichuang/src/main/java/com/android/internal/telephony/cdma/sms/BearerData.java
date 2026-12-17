@@ -191,7 +191,7 @@ public final class BearerData {
         /* JADX WARN: Type inference failed for: r1v2, types: [java.time.LocalDateTime] */
         public static TimeStamp fromMillis(long timeInMillis) {
             TimeStamp ts = new TimeStamp();
-            ?? localDateTime = Instant.ofEpochMilli(timeInMillis).atZone(ts.mZoneId).toLocalDateTime();
+            var localDateTime = Instant.ofEpochMilli(timeInMillis).atZone(ts.mZoneId).toLocalDateTime();
             int year = localDateTime.getYear();
             if (year < 1996 || year > 2095) {
                 return null;

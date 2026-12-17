@@ -247,7 +247,7 @@ public final class AuthorizeGuideViewModel implements LifecycleObserver {
                 behaviorSubject.onNext(Boolean.valueOf(AuthorizeGuideViewModel.a(authorizeGuideViewModel, false, z, 1, null)));
             }
         }, Consumer.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a("authorize_page_show", ak.a(new kotlin.n[]{t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b()), t.a("scene_type", str2)}), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("authorize_page_show", ak.a(new kotlin.n[]{t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b()), t.a("scene_type", str2)}), new Object[0]);
     }
 
     /* compiled from: AuthorizeGuideViewModel.kt */
@@ -381,7 +381,7 @@ public final class AuthorizeGuideViewModel implements LifecycleObserver {
     }
 
     public final void p() {
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         kotlin.n[] nVarArr = new kotlin.n[3];
         nVarArr[0] = t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
         nVarArr[1] = t.a("scene_type", this.q);
@@ -431,7 +431,7 @@ public final class AuthorizeGuideViewModel implements LifecycleObserver {
     }
 
     private final void a(String str) {
-        com.bytedance.android.livesdk.u.h.a().a("authorize_icon_click", ak.a(new kotlin.n[]{t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b()), t.a("scene_type", this.q), t.a("icon_type", str)}), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("authorize_icon_click", ak.a(new kotlin.n[]{t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b()), t.a("scene_type", this.q), t.a("icon_type", str)}), new Object[0]);
     }
 
     /* compiled from: AuthorizeGuideViewModel.kt */

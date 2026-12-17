@@ -78,41 +78,10 @@ public final class LiveRoomPermission {
     }
 
     static {
-        String str = null;
-        String str2 = null;
-        int i2 = 0;
-        int i3 = 28;
-        kotlin.jvm.internal.g gVar = null;
-        LiveRoomPermission liveRoomPermission = new LiveRoomPermission(5, "禁言", str, str2, i2, i3, gVar);
-        g = liveRoomPermission;
-        String str3 = null;
-        LiveRoomPermission liveRoomPermission2 = new LiveRoomPermission(6, "拉黑", null, str3, 0, 28, null);
-        h = liveRoomPermission2;
-        LiveRoomPermission liveRoomPermission3 = new LiveRoomPermission(11, "发弹幕", str, str2, i2, i3, gVar);
-        i = liveRoomPermission3;
-        String str4 = null;
-        kotlin.jvm.internal.g gVar2 = null;
-        LiveRoomPermission liveRoomPermission4 = new LiveRoomPermission(4, "设置屏蔽词", str3, str4, 0, 28, gVar2);
-        j = liveRoomPermission4;
-        LiveRoomPermission liveRoomPermission5 = new LiveRoomPermission(7, "操作连线嘉宾", null, null, 0, 28, null);
-        k = liveRoomPermission5;
-        LiveRoomPermission liveRoomPermission6 = new LiveRoomPermission(2, "提词", "直播中能向你发送消息，仅你可见", str4, 1, 8, gVar2);
-        l = liveRoomPermission6;
-        LiveRoomPermission liveRoomPermission7 = new LiveRoomPermission(9, "心愿单控制", "直播中能帮你创建、修改心愿单内容", "心愿单", 1);
-        m = liveRoomPermission7;
-        LiveRoomPermission liveRoomPermission8 = new LiveRoomPermission(8, "礼物投票控制", "直播中能帮你创建、结束礼物投票", "礼物投票", 1);
-        n = liveRoomPermission8;
-        LiveRoomPermission liveRoomPermission9 = new LiveRoomPermission(10, "小插件控制", "直播中能帮你开启、关闭小插件", "小插件", 1);
-        o = liveRoomPermission9;
-        LiveRoomPermission liveRoomPermission10 = new LiveRoomPermission(13, "发弹幕", "可通过管理员弹幕进行直播控场", "发弹幕", 1);
-        p = liveRoomPermission10;
-        List<LiveRoomPermission> c = s.c(new LiveRoomPermission[]{liveRoomPermission, liveRoomPermission2, liveRoomPermission3, liveRoomPermission4, liveRoomPermission5, liveRoomPermission10, liveRoomPermission6, liveRoomPermission7, liveRoomPermission8, liveRoomPermission9});
-        q = c;
-        List<LiveRoomPermission> d = s.d((Collection) ZeusTransformUtils.preCheckCast(c, Collection.class, "com.byted.broadcast.lite"));
         l.b(LiveSettingKeys.LIVE_TELEPROMPTER_ENABLED, "LiveSettingKeys.LIVE_TELEPROMPTER_ENABLED");
         if (!l.a((Boolean) ZeusTransformUtils.preCheckCast(r2.getValue(), Boolean.class, "com.byted.broadcast.lite"), true)) {
-            d.remove(liveRoomPermission6);
-        }
+        d.remove(liveRoomPermission6);
+    }
         SettingKey<Boolean> settingKey = LiveSettingKeys.LIVE_ADMIN_BARRAGE_WEAKEN;
         l.b(settingKey, "LiveSettingKeys.LIVE_ADMIN_BARRAGE_WEAKEN");
         if (true ^ l.a((Boolean) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Boolean.class, "com.byted.broadcast.lite"), true)) {

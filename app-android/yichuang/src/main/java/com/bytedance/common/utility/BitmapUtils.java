@@ -361,7 +361,7 @@ public final class BitmapUtils {
             matrix.postRotate(i);
             Bitmap createBitmap = Bitmap.createBitmap(decodeFile, 0, 0, decodeFile.getWidth(), decodeFile.getHeight(), matrix, true);
             decodeFile.recycle();
-            ?? r1 = 0;
+            var r1 = 0;
             FileOutputStream fileOutputStream2 = null;
             FileOutputStream fileOutputStream3 = null;
             try {

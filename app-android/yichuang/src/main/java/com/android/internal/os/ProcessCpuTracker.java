@@ -307,7 +307,7 @@ public class ProcessCpuTracker {
         if (this.mProcessCpuTrackerExt != null) {
             this.mProcessCpuTrackerExt.initMaxCpuInfo();
         }
-        ?? r15 = 0;
+        var r15 = 0;
         try {
             int NS2 = allProcs.size();
             int curStatsIndex = 0;

@@ -124,7 +124,7 @@ public final class AudienceStickerWrapperWidget extends StickerWrapperWidget imp
             ((ViewGroup) ZeusTransformUtils.preCheckCast(view, ViewGroup.class, "com.byted.broadcast.lite")).addView((View) ZeusTransformUtils.preCheckCast(decorationView, View.class, "com.byted.broadcast.lite"));
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("sticker_id", String.valueOf(roomDecoration.getId()));
-            com.bytedance.android.livesdk.u.h.a().a("audience_sticker_show", map, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("audience_sticker_show", map, new Object[0]);
             return;
         }
         throw new u("null cannot be cast to non-null type android.view.ViewGroup");

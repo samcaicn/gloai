@@ -134,7 +134,7 @@
                             android:layout_marginLeft="16dp"
                             android:layout_marginTop="8dp"
                             android:layout_marginRight="16dp"
-                            android:layout_alignTop="@+id/view_frame1">
+                            android:layout_alignTop="@+id/view_frame1_2">
                             <LinearLayout
                                 android:gravity="center"
                                 android:orientation="horizontal"
@@ -199,7 +199,7 @@
                             android:layout_marginLeft="16dp"
                             android:layout_marginTop="8dp"
                             android:layout_marginRight="16dp"
-                            android:layout_below="@+id/ll_last_next_zt1"
+                            android:layout_below="@+id/ll_last_next_zt1_2"
                             android:paddingStart="100dp"
                             android:paddingEnd="100dp"/>
                         <View
@@ -208,7 +208,7 @@
                             android:layout_height="142dp"
                             android:layout_marginLeft="8dp"
                             android:layout_marginRight="8dp"
-                            android:layout_below="@+id/rv_theme"
+                            android:layout_below="@+id/rv_theme_2"
                             app:bl_corners_radius="8dp"
                             app:bl_stroke_color="#2dc798"
                             app:bl_stroke_width="1dp"/>
@@ -221,7 +221,7 @@
                             android:layout_marginLeft="16dp"
                             android:layout_marginTop="8dp"
                             android:layout_marginRight="16dp"
-                            android:layout_alignTop="@+id/view_frame2">
+                            android:layout_alignTop="@+id/view_frame2_2">
                             <LinearLayout
                                 android:gravity="center"
                                 android:orientation="horizontal"
@@ -282,7 +282,7 @@
                             android:layout_marginLeft="16dp"
                             android:layout_marginTop="8dp"
                             android:layout_marginRight="16dp"
-                            android:layout_below="@+id/ll_last_next_bg1"
+                            android:layout_below="@+id/ll_last_next_bg1_2"
                             android:paddingStart="100dp"
                             android:paddingEnd="100dp"/>
                         <LinearLayout
@@ -295,7 +295,7 @@
                             android:layout_height="44dp"
                             android:layout_marginLeft="12dp"
                             android:layout_marginRight="12dp"
-                            android:layout_below="@+id/rv_bg"
+                            android:layout_below="@+id/rv_bg_2"
                             app:bl_corners_radius="8dp"
                             app:bl_stroke_color="#f151ff"
                             app:bl_stroke_width="1dp">
@@ -1018,21 +1018,21 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text=""
-                                    android:layout_toRightOf="@+id/tv_video_time1"
+                                    android:layout_toRightOf="@+id/tv_video_time1_2"
                                     android:layout_marginStart="8dp"/>
                             </LinearLayout>
                             <TextView
                                 android:textSize="11sp"
                                 android:textColor="@color/bg_ff4e4e"
                                 android:ellipsize="end"
-                                android:id="@+id/tv_next_bg_name1"
+                                android:id="@+id/tv_next_bg_name1_2"
                                 android:visibility="visible"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="14dp"
                                 android:text="下一个场景：背景名称"
                                 android:maxLines="1"
-                                android:layout_toLeftOf="@+id/ll_bg_info1"/>
+                                android:layout_toLeftOf="@+id/ll_bg_info1_2"/>
                             <TextView
                                 android:textSize="14sp"
                                 android:textColor="@color/font_958CFE"

@@ -93,7 +93,7 @@ public class LoginSetMmActivity extends BaseActivity {
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
             f.w.a.m.b.f(baseObjectResponse.getData());
             f.w.a.b.b.K(LoginSetMmActivity.this.h);
-            ?? r1 = LoginSetMmActivity.this;
+            var r1 = LoginSetMmActivity.this;
             r1.l();
             LoginSetMmOkActivity.F(r1);
             LoginSetMmActivity.this.finish();
@@ -114,7 +114,7 @@ public class LoginSetMmActivity extends BaseActivity {
         public void affirm() {
             i.j("is_show_set_mm", true);
             if (!f.w.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
-                ?? r0 = LoginSetMmActivity.this;
+                var r0 = LoginSetMmActivity.this;
                 r0.l();
                 MainActivity.C1(r0);
             }
@@ -137,7 +137,7 @@ public class LoginSetMmActivity extends BaseActivity {
         public void affirm() {
             i.j("is_show_set_mm", true);
             if (!f.w.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
-                ?? r0 = LoginSetMmActivity.this;
+                var r0 = LoginSetMmActivity.this;
                 r0.l();
                 MainActivity.C1(r0);
             }

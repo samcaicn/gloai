@@ -192,7 +192,7 @@ public class au {
             } else {
                 View inflate = ZeusTransformUtils.inflate(LayoutInflater.from(context2), ZeusTransformUtils.mapRes(R.layout.ttlive_two_rows_text_img_toast, "layout", "ttlive_two_rows_text_img_toast"), (ViewGroup) null, "com.byted.broadcast.lite");
                 if (inflate != null) {
-                    com.bytedance.android.livesdk.chatroom.n.l.a((HSImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.toast_img, "id", "toast_img")), HSImageView.class, "com.byted.broadcast.lite"), new ImageModel(null, Arrays.asList(str)));
+                    com.bytedance.android.livesdk.chatroom.utils.l.a((HSImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.toast_img, "id", "toast_img")), HSImageView.class, "com.byted.broadcast.lite"), new ImageModel(null, Arrays.asList(str)));
                 }
                 view = inflate;
             }

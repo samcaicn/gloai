@@ -12,7 +12,7 @@ import com.bytedance.android.livesdk.gift.platform.business.config.GiftConfigKey
 import com.bytedance.android.livesdk.gift.platform.business.config.IGiftDialogStrategy;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.g;
 import com.bytedance.android.livesdk.gift.platform.core.manager.f;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.widget.CountDownTextView;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

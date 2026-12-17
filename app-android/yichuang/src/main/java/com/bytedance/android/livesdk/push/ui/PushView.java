@@ -144,7 +144,7 @@ public final class PushView {
                 try {
                     ImageModel fromJson = ImageModel.fromJson(avatar);
                     if (fromJson != null) {
-                        com.bytedance.android.livesdk.chatroom.n.l.b(imageView, fromJson);
+                        com.bytedance.android.livesdk.chatroom.utils.l.b(imageView, fromJson);
                     }
                 } catch (JsonSyntaxException unused) {
                 }

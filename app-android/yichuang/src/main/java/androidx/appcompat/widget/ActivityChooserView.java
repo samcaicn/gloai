@@ -447,7 +447,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
     public void showPopupUnchecked(int i) {
         if (this.mAdapter.getDataModel() != null) {
             getViewTreeObserver().addOnGlobalLayoutListener(this.mOnGlobalLayoutListener);
-            ?? r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
+            var r0 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
             int activityCount = this.mAdapter.getActivityCount();
             if (i != Integer.MAX_VALUE && activityCount > i + r0) {
                 this.mAdapter.setShowFooterView(true);

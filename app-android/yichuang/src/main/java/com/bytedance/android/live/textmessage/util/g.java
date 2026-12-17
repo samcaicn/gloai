@@ -8,7 +8,7 @@ import android.widget.RelativeLayout;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.CollectionUtils;
 import com.bytedance.ies.sdk.widgets.Widget;

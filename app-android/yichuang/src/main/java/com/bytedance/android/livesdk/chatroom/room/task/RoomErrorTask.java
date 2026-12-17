@@ -160,6 +160,6 @@ public final class RoomErrorTask extends IRoomTask {
             taskGraph3.start(EndRoomTask.class, ak.a(t.a("key_error", roomError)));
             str = "enter failed";
         }
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", ak.a(new kotlin.n[]{t.a("error_msg", roomError.getErrMsg()), t.a("error_code", String.valueOf(roomError.getErrorCode())), t.a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j)), t.a("event_name", "processEnterFailed"), t.a("event_type", str)}));
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", ak.a(new kotlin.n[]{t.a("error_msg", roomError.getErrMsg()), t.a("error_code", String.valueOf(roomError.getErrorCode())), t.a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j)), t.a("event_name", "processEnterFailed"), t.a("event_type", str)}));
     }
 }

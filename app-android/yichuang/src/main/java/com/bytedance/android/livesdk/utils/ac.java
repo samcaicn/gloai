@@ -429,11 +429,11 @@ public class ac implements com.bytedance.android.live.room.d {
         a(ZeusTransformUtils.mapRes(R.string.ttlive_picture_too_small, "string", "ttlive_picture_too_small"));
         com.bytedance.android.live.core.b.a.d("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: too small --- minWidth = %d,minHeight = %d,outWidth = %d,outHeight = %d,cropSizeSmallFailCount = %d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(options.outWidth), Integer.valueOf(options.outHeight), Integer.valueOf(h)));
         JSONObject jSONObject = new JSONObject();
-        com.bytedance.android.live.core.c.a.a(jSONObject, "minWidth", i);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "minHeight", i2);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "outWidth", options.outWidth);
-        com.bytedance.android.live.core.c.a.a(jSONObject, "outHeight", options.outHeight);
-        com.bytedance.android.live.core.c.f.a("ttlive_upload_cover_small_toast", 0, jSONObject);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "minWidth", i);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "minHeight", i2);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "outWidth", options.outWidth);
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "outHeight", options.outHeight);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_upload_cover_small_toast", 0, jSONObject);
         try {
             fileInputStream.close();
         } catch (IOException unused4) {

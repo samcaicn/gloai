@@ -123,7 +123,7 @@ public class PreviewActivity2 extends BaseActivity {
                 return;
             }
             f.w.a.m.e.A(this.a, this.b);
-            ?? r0 = PreviewActivity2.this;
+            var r0 = PreviewActivity2.this;
             r0.l();
             f.w.a.m.e.B(r0, this.b);
             PreviewActivity2.this.o();
@@ -141,7 +141,7 @@ public class PreviewActivity2 extends BaseActivity {
             }
             previewActivity2.o();
             f.b("onFail:" + th);
-            ?? r3 = PreviewActivity2.this;
+            var r3 = PreviewActivity2.this;
             r3.l();
             if (a0.a(r3)) {
                 return;

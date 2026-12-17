@@ -198,7 +198,7 @@ public final class DrawerGuideUtils {
                 }
                 map.put("anchor_id", str3);
                 map.put("duration", String.valueOf(System.currentTimeMillis() - h));
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_after_draw", map, new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_after_draw", map, new Object[0]);
             }
             Runnable runnable = i;
             if (runnable != null) {

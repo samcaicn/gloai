@@ -26,7 +26,7 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.api.AppointmentApi;
 import com.bytedance.android.livesdk.chatroom.ui.v;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.depend.model.live.Reservation;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -558,14 +558,14 @@ public final class DecorationView extends FrameLayout {
         map.put("status", z ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         map.put("request_page", "live_detail");
         map.put("subscription_source", "ad");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_subscription_show", map, new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_subscription_show", map, new Object[]{Room.class, new s()});
     }
 
     private final void c() {
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("request_page", "live_detail");
         map.put("subscription_source", "ad");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_subscription_click", map, new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_subscription_click", map, new Object[]{Room.class, new s()});
     }
 
     private final void d() {

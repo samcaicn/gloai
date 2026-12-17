@@ -29,8 +29,8 @@ import com.bytedance.android.livesdk.broadcast.lottery.LotteryService;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.b.y;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.filter.y;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.c.a.j;
@@ -289,7 +289,7 @@ public final class PublicScreenFloatWindowManager implements LifecycleOwner, Obs
         roomContext.a().a(this.f);
         aVar.a("data_room", this.f).a("data_room_id", Long.valueOf(this.f.getId())).a("data_is_anchor", true).a("data_live_anchor_game_promote_float_window_show", Boolean.valueOf(optBoolean)).a("data_live_anchor_game_promote_float_window_status", Boolean.valueOf(optBoolean2));
         roomContext.h().b(true);
-        i a5 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        i a5 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         l.b(a5, "LiveLogger.inst().getFilter(Room::class.java)");
         if (!ZeusTransformUtils.instanceOf(a5, y.class)) {
             a5 = null;

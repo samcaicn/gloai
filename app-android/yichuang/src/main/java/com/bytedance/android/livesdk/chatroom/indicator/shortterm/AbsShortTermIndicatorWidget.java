@@ -360,7 +360,7 @@ public abstract class AbsShortTermIndicatorWidget extends RoomRecyclableWidget i
     public void a2(List<ShortTermIcon> list) {
         List<ShortTermIcon> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(list2, "data");
-        com.bytedance.android.livesdk.u.j.b().b(b(), "render: data=" + list2);
+        com.bytedance.android.livesdk.log.j.b().b(b(), "render: data=" + list2);
         k();
         a(this.e, list2);
         this.e = list2;

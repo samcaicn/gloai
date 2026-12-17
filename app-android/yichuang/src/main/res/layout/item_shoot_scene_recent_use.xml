@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:text="素材名称01"
-        android:layout_alignBottom="@+id/iv_theme_scene_cover"
+        android:layout_alignBottom="@+id/iv_theme_scene_cover_2"
         android:paddingStart="9dp"
         app:bl_corners_bottomLeftRadius="6dp"
         app:bl_corners_bottomRightRadius="6dp"
@@ -46,5 +46,5 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="14dp"
-        android:layout_below="@+id/iv_theme_scene_cover"/>
+        android:layout_below="@+id/iv_theme_scene_cover_3"/>
 </RelativeLayout>

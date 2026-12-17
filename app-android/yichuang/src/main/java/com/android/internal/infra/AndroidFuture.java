@@ -525,7 +525,7 @@ public class AndroidFuture<T> extends CompletableFuture<T> implements Parcelable
     /* JADX WARN: Type inference failed for: r0v9 */
     /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.StringBuilder] */
     private static Throwable readThrowable(Parcel parcel) {
-        ?? r0 = ": ";
+        var r0 = ": ";
         boolean hasThrowable = parcel.readBoolean();
         if (!hasThrowable) {
             return null;

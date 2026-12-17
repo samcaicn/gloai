@@ -32,7 +32,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginStart="12dp"
-            android:layout_toEndOf="@+id/iv_tg_user_tx">
+            android:layout_toEndOf="@+id/iv_tg_user_tx_2">
             <TextView
                 android:textSize="16sp"
                 android:textStyle="bold"

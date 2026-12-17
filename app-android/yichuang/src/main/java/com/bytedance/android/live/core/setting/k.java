@@ -189,11 +189,7 @@ public class k extends com.bytedance.android.live.core.f.a {
         @Override // android.text.TextWatcher
         public void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         }
-
-        AnonymousClass2() {
-        }
-
-        @Override // android.text.TextWatcher
+@Override // android.text.TextWatcher
         public void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
             final CharSequence charSequence2 = (CharSequence) ZeusTransformUtils.wrapperContextForParams(charSequence, CharSequence.class, "com.byted.broadcast.lite");
             Observable.fromIterable(k.this.d).filter(new Predicate() { // from class: com.bytedance.android.live.core.setting.-$$Lambda$k$2$t0q-yZBoBiCPah3RAVIiNW_cuRY

@@ -26,7 +26,7 @@ public final class AudioTalkDataContext extends g {
     static final /* synthetic */ h[] f4540a = {(h) ZeusTransformUtils.preCheckCast(x.a(new v(x.b(AudioTalkDataContext.class), NotificationCompat.CATEGORY_SERVICE, "getService()Lcom/bytedance/live/datacontext/IConstantNullable;")), h.class, "com.byted.broadcast.lite")};
 
     /* renamed from: b, reason: collision with root package name */
-    private final z f4541b = com.bytedance.c.a.a.a(this, (Function1) ZeusTransformUtils.preCheckCast(a.f4545a, Function1.class, "com.byted.broadcast.lite"));
+    private final z f4541b = com.bytedance.live.datacontext.a.a(this, (Function1) ZeusTransformUtils.preCheckCast(a.f4545a, Function1.class, "com.byted.broadcast.lite"));
 
     public final r<IAudioTalkService> a() {
         return (r) ZeusTransformUtils.preCheckCast(this.f4541b.a((g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"), f4540a[0]), r.class, "com.byted.broadcast.lite");

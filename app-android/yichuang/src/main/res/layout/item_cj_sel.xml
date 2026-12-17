@@ -90,7 +90,7 @@
         android:layout_height="30dp"
         android:text="素材名称"
         android:singleLine="true"
-        android:layout_alignBottom="@+id/card_content"
+        android:layout_alignBottom="@+id/card_content_2"
         android:paddingStart="4dp"
         android:paddingEnd="27dp"
         app:bl_corners_bottomLeftRadius="5dp"
@@ -103,7 +103,7 @@
         android:layout_height="22dp"
         android:layout_marginBottom="4dp"
         android:src="@drawable/icon_zt_edit"
-        android:layout_alignBottom="@+id/card_content"
+        android:layout_alignBottom="@+id/card_content_3"
         android:layout_alignParentEnd="true"/>
     <FrameLayout
         android:id="@+id/fl_add_bg_sel"

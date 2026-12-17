@@ -177,7 +177,7 @@ public class LocationSoundEffectActivity extends BaseActivity {
             LocationSoundEffectActivity.this.o();
             Collections.sort(LocationSoundEffectActivity.this.h, new a(this));
             if (LocationSoundEffectActivity.this.g.getEmptyLayout() == null) {
-                ?? r1 = LocationSoundEffectActivity.this;
+                var r1 = LocationSoundEffectActivity.this;
                 r1.l();
                 LocationSoundEffectActivity.this.g.setEmptyView(new NoDataView(r1));
             }

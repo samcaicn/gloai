@@ -508,7 +508,7 @@ public abstract class LiveContext {
             if (str13 == null) {
                 l.c("partnerSecret");
             }
-            final ?? r0 = new AbsHostWallet() { // from class: com.bytedance.android.openlive.LiveContext$Builder$build$wallet$1
+            final var r0 = new AbsHostWallet() { // from class: com.bytedance.android.openlive.LiveContext$Builder$build$wallet$1
                 /* renamed from: getCJAppId, reason: from getter */
                 public String get$localCjAppId() {
                     return str5;

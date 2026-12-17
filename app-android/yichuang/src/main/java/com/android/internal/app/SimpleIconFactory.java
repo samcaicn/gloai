@@ -95,11 +95,11 @@ public class SimpleIconFactory {
     }
 
     private static int getIconSizeFromContext(Context ctx) {
-        return getAttrDimFromContext(ctx, R.^attr-private.majorWeightMax, "Expected theme to define iconfactoryIconSize.");
+        return getAttrDimFromContext(ctx, R.attr.majorWeightMax, "Expected theme to define iconfactoryIconSize.");
     }
 
     private static int getBadgeSizeFromContext(Context ctx) {
-        return getAttrDimFromContext(ctx, R.^attr-private.magnifierZoom, "Expected theme to define iconfactoryBadgeSize.");
+        return getAttrDimFromContext(ctx, R.attr.magnifierZoom, "Expected theme to define iconfactoryBadgeSize.");
     }
 
     @Deprecated

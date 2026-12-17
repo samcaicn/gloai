@@ -2423,7 +2423,7 @@ public class ImsManager implements FeatureUpdates {
     /* JADX WARN: Type inference failed for: r0v2 */
     /* JADX WARN: Type inference failed for: r1v3, types: [java.lang.StringBuilder] */
     protected int getLocalImsConfigKeyInt(int key) {
-        ?? r0 = -1;
+        var r0 = -1;
         switch (key) {
             case 68:
                 r0 = isVoImsOptInEnabled();

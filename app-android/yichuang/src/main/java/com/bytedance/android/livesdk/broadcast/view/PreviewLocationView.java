@@ -404,7 +404,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.livesdk.u.h.a().a("location_mode_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "open")}), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("location_mode_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "open")}), new Object[0]);
             PreviewLocationView.a(this.a, this.b);
         }
     }
@@ -544,21 +544,21 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
     }
 
     public void a() {
-        com.bytedance.android.livesdk.u.h.a().a("location_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "show")}), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("location_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "show")}), new Object[0]);
         a(true);
     }
 
     public void b() {
-        com.bytedance.android.livesdk.u.h.a().a("location_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "hidden")}), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("location_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "hidden")}), new Object[0]);
         a(false);
     }
 
     public void c() {
-        com.bytedance.android.livesdk.u.h.a().a("location_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "cancel")}), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("location_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "cancel")}), new Object[0]);
     }
 
     public void d() {
-        com.bytedance.android.livesdk.u.h.a().a("location_show", ak.a(t.a("live_type", "video_live")), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("location_show", ak.a(t.a("live_type", "video_live")), new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -742,7 +742,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
 
     private final void k() {
         new b.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(ZeusTransformUtils.mapRes(R.string.open_broadcast_preview_close_location_hint, "string", "open_broadcast_preview_close_location_hint")).b(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(m.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(ZeusTransformUtils.mapRes(R.string.ttlive_confirm, "string", "ttlive_confirm"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new n(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).b();
-        com.bytedance.android.livesdk.u.h.a().a("location_cancel_page_show", ak.a(t.a("live_type", "video_live")), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("location_cancel_page_show", ak.a(t.a("live_type", "video_live")), new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -759,7 +759,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
         @Override // android.content.DialogInterface.OnClickListener
         public final void onClick(DialogInterface dialogInterface, int i) {
             ((DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite")).dismiss();
-            com.bytedance.android.livesdk.u.h.a().a("location_cancel_page_button_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "keep_on")}), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("location_cancel_page_button_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "keep_on")}), new Object[0]);
         }
     }
 
@@ -777,7 +777,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
             ((DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite")).dismiss();
             PreviewLocationView.this.f = false;
             PreviewLocationView.this.b(false);
-            com.bytedance.android.livesdk.u.h.a().a("location_cancel_page_button_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "off")}), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("location_cancel_page_button_click", ak.a(new kotlin.n[]{t.a("live_type", "video_live"), t.a("button", "off")}), new Object[0]);
             com.bytedance.android.livesdk.ao.c<Integer> cVar = com.bytedance.android.livesdk.ao.b.Z;
             kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.LIV…E_LOCATION_EXPOSURE_COUNT");
             cVar.setValue(0);

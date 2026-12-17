@@ -1,15 +1,15 @@
 package com.bytedance.android.livesdk.chatroom.helper;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livehostapi.platform.IHostLog;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.roomplayer.EndReason;
 import com.bytedance.android.livesdkapi.roomplayer.RoomError;

@@ -57,7 +57,7 @@
         android:text="挂件名4"
         android:maxLines="1"
         android:includeFontPadding="false"
-        android:layout_below="@+id/fl_content"
-        android:layout_alignStart="@+id/fl_content"
-        android:layout_alignEnd="@+id/fl_content"/>
+        android:layout_below="@+id/fl_content_2"
+        android:layout_alignStart="@+id/fl_content_3"
+        android:layout_alignEnd="@+id/fl_content_4"/>
 </RelativeLayout>

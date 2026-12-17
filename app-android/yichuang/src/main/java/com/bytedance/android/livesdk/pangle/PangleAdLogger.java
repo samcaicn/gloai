@@ -15,7 +15,7 @@ import com.bytedance.android.live.saas.middleware.monitor.MonitorContext2B;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.feed.LiveFeedAdParams;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.j;
+import com.bytedance.android.livesdk.log.model.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.openbroadcast.plugin.SystemHookUtils;
 import com.bytedance.common.utility.NetworkUtils;

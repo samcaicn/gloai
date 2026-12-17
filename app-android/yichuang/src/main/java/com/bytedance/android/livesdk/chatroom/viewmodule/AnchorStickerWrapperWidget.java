@@ -32,7 +32,7 @@ import com.bytedance.android.livesdk.chatroom.widget.DecorationView;
 import com.bytedance.android.livesdk.config.ak;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.v;
+import com.bytedance.android.livesdk.log.model.v;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomDecoration;
 import com.bytedance.common.utility.UIUtils;
@@ -452,7 +452,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
                 return;
             }
         }
-        com.bytedance.android.livesdk.u.h.a().a(z ? "live_character_prop_show" : "live_picture_prop_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_take_detail").f("other").b("live_take"), new v()});
+        com.bytedance.android.livesdk.log.h.a().a(z ? "live_character_prop_show" : "live_picture_prop_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_take_detail").f("other").b("live_take"), new v()});
         c(roomDecoration);
     }
 
@@ -492,7 +492,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
                 kotlin.jvm.internal.l.b(id2, "mRoom.owner.id");
                 map.put("anchor_id", id2);
             }
-            com.bytedance.android.livesdk.u.h.a().a(z ? "live_character_prop_effective_use" : "live_picture_prop_effective_use", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_take_detail").f("other").b("live_take"), new v()});
+            com.bytedance.android.livesdk.log.h.a().a(z ? "live_character_prop_effective_use" : "live_picture_prop_effective_use", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_take_detail").f("other").b("live_take"), new v()});
             if (z) {
                 this.e = true;
             } else {
@@ -642,9 +642,9 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
         }
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(id));
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("use_status", str2);
-        com.bytedance.android.livesdk.u.h.a().a("live_picture_prop_use", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_take_detail").f("other").b("live_take"), new v()});
+        com.bytedance.android.livesdk.log.h.a().a("live_picture_prop_use", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_take_detail").f("other").b("live_take"), new v()});
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("use_status", str);
-        com.bytedance.android.livesdk.u.h.a().a("live_character_prop_use", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.u.c.s().a("live_take_detail").f("other").b("live_take"), new v()});
+        com.bytedance.android.livesdk.log.h.a().a("live_character_prop_use", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.log.model.s().a("live_take_detail").f("other").b("live_take"), new v()});
     }
 
     public com.bytedance.android.livesdk.chatroom.presenter.b f() {
@@ -786,7 +786,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
             int i;
             String str;
             if (com.bytedance.android.live.core.utils.l.c(AnchorStickerWrapperWidget.this.dataCenter) || com.bytedance.android.live.core.utils.l.d(AnchorStickerWrapperWidget.this.dataCenter)) {
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_prop_click", new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_prop_click", new Object[]{Room.class});
             }
             RoomDecorationList roomDecorationList = AnchorStickerWrapperWidget.this.h;
             Collection collection = (Collection) ZeusTransformUtils.preCheckCast(roomDecorationList != null ? roomDecorationList.c() : null, Collection.class, "com.byted.broadcast.lite");

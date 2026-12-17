@@ -194,7 +194,7 @@ public class GlobalParam {
     /* JADX WARN: Type inference failed for: r1v5 */
     public void setApmFlag(boolean z, boolean z2, boolean z3, boolean z4) {
         ensureInit();
-        ?? r1 = z;
+        var r1 = z;
         if (z2) {
             r1 = (z ? 1 : 0) | 2;
         }

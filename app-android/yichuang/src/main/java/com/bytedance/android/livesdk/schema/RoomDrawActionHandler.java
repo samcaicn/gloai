@@ -2,9 +2,9 @@ package com.bytedance.android.livesdk.schema;
 
 import android.content.Context;
 import android.net.Uri;
-import com.bytedance.android.live.core.c.a;
+import com.bytedance.android.live.core.monitor.a;
 import com.bytedance.android.live.core.c.g;
-import com.bytedance.android.livesdk.chatroom.n.q;
+import com.bytedance.android.livesdk.chatroom.utils.q;
 import com.bytedance.android.livesdk.schema.model.RoomDrawSchemaModel;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.livesdkapi.coin.CoinTaskStatus;

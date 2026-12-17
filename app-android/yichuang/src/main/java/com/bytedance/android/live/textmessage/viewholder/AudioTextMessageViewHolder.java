@@ -729,7 +729,7 @@ public final class AudioTextMessageViewHolder extends com.bytedance.android.live
                         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
                         map.put("event_name", "message gif badge load error");
                         map.put("error_msg", e2.getMessage());
-                        com.bytedance.android.livesdk.u.j.b().b("ttlive_msg", map);
+                        com.bytedance.android.livesdk.log.j.b().b("ttlive_msg", map);
                     }
                 } else {
                     i2 = i4;
@@ -838,7 +838,7 @@ public final class AudioTextMessageViewHolder extends com.bytedance.android.live
                 Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
                 map.put("event_name", "add text to badge error!");
                 map.put("error_msg", e.getMessage());
-                com.bytedance.android.livesdk.u.j.b().b("ttlive_msg", map);
+                com.bytedance.android.livesdk.log.j.b().b("ttlive_msg", map);
             }
         }
 
@@ -860,7 +860,7 @@ public final class AudioTextMessageViewHolder extends com.bytedance.android.live
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("event_name", "message badges load error");
             map.put("error_msg", (failObject != null ? failObject.error : null) != null ? failObject.error.getMessage() : "");
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_msg", map);
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_msg", map);
         }
     }
 

@@ -29,6 +29,11 @@ android {
     }
 }
 
+// 反编译源码量大：取消 javac 默认 100 条错误上限，便于一次性收集全部编译错误
+tasks.withType<JavaCompile> {
+    options.compilerArgs.addAll(listOf("-Xmaxerrs", "10000"))
+}
+
 dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.13.1")
@@ -46,7 +51,7 @@ dependencies {
     implementation("com.jakewharton:butterknife:10.2.3")
     implementation("io.reactivex.rxjava2:rxjava:2.2.21")
     implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
-    implementation("tv.danmaku.ijk.media:ijkplayer-java:0.8.8")
+    // ijkplayer / bugly 已从 APK 反编译进本模块，无需外部依赖（原坐标在公共仓库不存在/版本不全）
     implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
     implementation("androidx.documentfile:documentfile:1.0.1")
@@ -57,5 +62,10 @@ dependencies {
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("org.jsoup:jsoup:1.17.2")
-    implementation("com.tencent.bugly:crashreport:3.6.5")
+
+    // dex 中缺失、由调用方按原始包名引用的第三方库（公共仓库坐标）
+    implementation("com.jcraft:jzlib:1.1.3")
+    implementation("log4j:log4j:1.2.17")
+    implementation("org.apache.logging.log4j:log4j-api:2.23.1")
+    implementation("io.netty:netty-tcnative-classes:2.0.65.Final")
 }

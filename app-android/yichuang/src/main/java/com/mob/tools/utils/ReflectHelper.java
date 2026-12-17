@@ -34,15 +34,12 @@ public class ReflectHelper implements PublicMemberKeeper {
     }
 
     static {
-        HashSet<String> hashSet = new HashSet<>();
-        a = hashSet;
         hashSet.add(m.a("009ZfeUb)bb1b2bjQebcJch"));
         a.add(m.a("007Wfe7b(bb+b$bjbgbi"));
         a.add(m.a("0084feEbZbbSb3bjUc*bgbi"));
         a.add("java.net");
         a.add(m.a("009Bfe5b!bbSb=bjbe+gXbg^e"));
         HashMap<String, Class<?>> hashMap = new HashMap<>();
-        b = hashMap;
         hashMap.put(m.a("006Mbabibedd=ed"), Double.TYPE);
         b.put(m.a("005]cd8eObi.bg"), Float.TYPE);
         b.put("long", Long.TYPE);
@@ -64,10 +61,9 @@ public class ReflectHelper implements PublicMemberKeeper {
         b.put("Byte", Byte.class);
         b.put(m.a("009Wcb>fb3bh5bagdYbh"), Character.class);
         b.put("Boolean", Boolean.class);
-        c = new HashMap<>();
         for (Map.Entry<String, Class<?>> entry : b.entrySet()) {
-            c.put(entry.getValue(), entry.getKey());
-        }
+        c.put(entry.getValue(), entry.getKey());
+    }
         d = new LinkedHashMap<String, Method>() { // from class: com.mob.tools.utils.ReflectHelper.1
             @Override // java.util.LinkedHashMap
             public boolean removeEldestEntry(Map.Entry<String, Method> entry2) {

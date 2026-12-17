@@ -83,7 +83,7 @@ public class SyncQueueRequestManager {
 
     /* JADX WARN: Type inference failed for: r5v2, types: [java.util.List, T] */
     private void sendMessage(long j, List<GlobalConfigSettings.SyncItem> list) {
-        ?? r5 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        var r5 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         V4TimerTask v4TimerTask = new V4TimerTask();
         v4TimerTask.data = r5;
         HandlerTimerTaskManager.inst().schedule(v4TimerTask, j);

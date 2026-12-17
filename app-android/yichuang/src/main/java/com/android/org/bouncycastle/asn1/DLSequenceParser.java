@@ -10,7 +10,7 @@ public final class DLSequenceParser implements ASN1SequenceParser {
     /* JADX WARN: Type inference failed for: r0v0, types: [com.android.org.bouncycastle.asn1.ASN1Sequence, com.android.org.bouncycastle.asn1.ASN1Primitive, com.android.org.bouncycastle.asn1.DLSequence] */
     @Override // com.android.org.bouncycastle.asn1.InMemoryRepresentable
     public final ASN1Primitive getLoadedObject() {
-        ?? aSN1Sequence = new ASN1Sequence(this._parser.readVector());
+        var aSN1Sequence = new ASN1Sequence(this._parser.readVector());
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

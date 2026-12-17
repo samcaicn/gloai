@@ -952,10 +952,7 @@ public final class LocalFloatingToolbarPopup implements FloatingToolbarPopup {
     /* renamed from: com.android.internal.widget.floatingtoolbar.LocalFloatingToolbarPopup$13, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_30_039.dex */
     public class AnonymousClass13 implements Animation.AnimationListener {
-        AnonymousClass13() {
-        }
-
-        @Override // android.view.animation.Animation.AnimationListener
+@Override // android.view.animation.Animation.AnimationListener
         public void onAnimationStart(Animation animation) {
             LocalFloatingToolbarPopup.this.mOverflowButton.setEnabled(false);
             LocalFloatingToolbarPopup.this.mMainPanel.setVisibility(0);

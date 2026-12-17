@@ -57,7 +57,7 @@ import com.bytedance.android.livesdk.chatroom.g.a.z;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.model.f;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdkapi.TTLiveService;
@@ -353,20 +353,20 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void g(View view) {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pksearch_click", new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pksearch_click", new Object[]{Room.class});
         this.mDialog.a(f.a(this.mDialog, this.f4944c, this.p.getText().toString(), this.G));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void f(View view) {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_start_feedback_icon_click", new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_start_feedback_icon_click", new Object[]{Room.class, new s()});
         PkFeedbackDialog.a(false, ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom(), PkFeedbackDialog.f4617b, this.f4944c, null).show(((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), PkFeedbackDialog.f4616a);
         this.mDialog.dismiss();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void e(View view) {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_record_click", new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_record_click", new Object[]{Room.class});
         this.mDialog.a(InteractPKRecordFragment.f4924a.a(this.mDialog, this.f4944c, this.H));
     }
 
@@ -422,7 +422,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 this.f4942a.setPadding(0, 0, 0, an.a(57.0f));
                 HashMap hashMap = new HashMap();
                 hashMap.put("action_from", "banner");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_rule_show", hashMap, new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_rule_show", hashMap, new Object[]{Room.class});
                 return;
             }
             return;
@@ -564,7 +564,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void c(View view) {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_match_bell_click", new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_match_bell_click", new Object[]{Room.class, s.class});
         if (!this.K) {
             com.bytedance.android.livesdk.ao.b.eP.setValue(true);
             this.K = true;
@@ -608,7 +608,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void b(View view) {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_start_feedback_icon_click", new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_start_feedback_icon_click", new Object[]{Room.class, new s()});
         PkFeedbackDialog.a(false, ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom(), PkFeedbackDialog.f4617b, this.f4944c, null).show(((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), PkFeedbackDialog.f4616a);
         this.mDialog.dismiss();
     }
@@ -636,7 +636,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 com.bytedance.android.live.liveinteract.pk.c.b.a.a(0L);
                 HashMap hashMap = new HashMap();
                 hashMap.put("pk_load_duration", String.valueOf(currentTimeMillis));
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_panel_time", hashMap, new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_panel_time", hashMap, new Object[]{Room.class});
             }
             List list = null;
             this.F = null;
@@ -646,7 +646,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 this.m.setVisibility(0);
             }
             if (!z2 && d()) {
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_invite_pk_filtrate_show", new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_invite_pk_filtrate_show", new Object[]{Room.class, s.class});
             }
             if (!z && !z2) {
                 this.Z.clear();
@@ -705,7 +705,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                     }
                 }
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_tab_show", hashMap2, new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_tab_show", hashMap2, new Object[]{Room.class});
             this.o.setVisibility(0);
             this.r.setVisibility(8);
             com.bytedance.android.livesdk.ao.b.eP.setValue(Boolean.valueOf(wVar.h));
@@ -748,7 +748,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             if (wVar.b == null || wVar.b.c == null || wVar.b.c.get(Integer.valueOf(n.a.e.ordinal())) == null || ((n) ZeusTransformUtils.preCheckCast(wVar.b.c.get(Integer.valueOf(n.a.e.ordinal())), n.class, "com.byted.broadcast.lite")).b == null || ((n) ZeusTransformUtils.preCheckCast(wVar.b.c.get(Integer.valueOf(n.a.e.ordinal())), n.class, "com.byted.broadcast.lite")).b.size() <= 0 || !this.W) {
                 return;
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_campaign_banner_show", new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_campaign_banner_show", new Object[]{Room.class, s.class});
             this.W = false;
         }
     }
@@ -787,11 +787,11 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void j() {
-        com.bytedance.android.live.liveinteract.plantform.g.m.a(this.t, "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_bells_off_swing.webp");
+        com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.t, "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_bells_off_swing.webp");
     }
 
     private void a(final View view, ImageModel imageModel) {
-        ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.n.l.a(imageModel).compose(j.a()).as(autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$i$TrvDamayLqFYIxyVi4KgYdjpJyY
+        ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.utils.l.a(imageModel).compose(j.a()).as(autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$i$TrvDamayLqFYIxyVi4KgYdjpJyY
             public final void accept(Object obj) {
                 i.a(view, (Bitmap) obj);
             }
@@ -1087,9 +1087,9 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
     private void b(final w wVar) {
         this.Y.setVisibility(0);
         this.Y.removeAllViews();
-        ?? hSImageView = new HSImageView((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
+        var hSImageView = new HSImageView((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         this.Y.addView((View) hSImageView, new ViewGroup.LayoutParams(-1, -1));
-        com.bytedance.android.livesdk.chatroom.n.l.a((ImageView) hSImageView, wVar.i.a);
+        com.bytedance.android.livesdk.chatroom.utils.l.a((ImageView) hSImageView, wVar.i.a);
         hSImageView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$i$vMhOgNBb99i36cxRAC2bR3SBb-s
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
@@ -1098,7 +1098,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         });
         HashMap hashMap = new HashMap();
         hashMap.put("user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_banner_show", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_banner_show", hashMap, new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1108,7 +1108,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         }
         HashMap hashMap = new HashMap();
         hashMap.put("user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_banner_click", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_banner_click", hashMap, new Object[]{Room.class});
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.h.c
@@ -1195,7 +1195,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
     public void a() {
         if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().c()) {
             com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
-            com.bytedance.android.livesdk.u.h.a().a("match_cancel_click", new Object[]{c.h().l(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("match_cancel_click", new Object[]{c.h().l(), Room.class});
             return;
         }
         if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.b.a(2, -1, "", 1)) {
@@ -1208,7 +1208,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             hashMap.put("is_oncemore", "0");
             hashMap.put("connection_type", "random_pk");
             hashMap.put("request_id", this.mDataHolder.i());
-            com.bytedance.android.livesdk.u.h.a().a("connection_invite", hashMap, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(300), c.h().l(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("connection_invite", hashMap, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(300), c.h().l(), Room.class});
         }
         if (this.mDialog != null) {
             this.mDialog.dismiss();
@@ -1226,7 +1226,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             HashMap hashMap = new HashMap();
             hashMap.put("request_id", this.J);
             hashMap.put("show_time", String.valueOf(System.currentTimeMillis() - this.U));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_page_close", hashMap, new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_page_close", hashMap, new Object[]{Room.class});
         }
     }
 
@@ -1291,7 +1291,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         HashMap hashMap = new HashMap();
         hashMap.put("request_id", this.J);
         hashMap.put("show_time", String.valueOf(System.currentTimeMillis() - this.U));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_page_close", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_page_close", hashMap, new Object[]{Room.class});
         this.V = false;
     }
 
@@ -1320,7 +1320,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).actionHandler().handle((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PK_RULE_URL.getValue(), String.class, "com.byted.broadcast.lite"));
             HashMap hashMap = new HashMap();
             hashMap.put("action_from", "banner");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_rule_click", hashMap, new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_rule_click", hashMap, new Object[]{Room.class});
             return;
         }
         if (view.getId() == ZeusTransformUtils.mapRes(R.id.tv_recommend_filter_default, "id", "tv_recommend_filter_default")) {
@@ -1342,7 +1342,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         }
         HashMap hashMap = new HashMap();
         hashMap.put("click_tab", i == 0 ? "default" : i == 1 ? "near" : i == 2 ? "accept" : "");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_invite_pk_filtrate_click", hashMap, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_invite_pk_filtrate_click", hashMap, new Object[]{Room.class, s.class});
         if (this.O == i) {
             return;
         }

@@ -11,7 +11,7 @@ import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.base.model.user.h;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.multianchor.g.e;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.common.utility.Lists;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
@@ -45,7 +45,7 @@ public class AudienceInteractWaitingView extends FrameLayout {
             }
         }
         if (Lists.isEmpty(arrayList)) {
-            ?? r7 = (HSImageView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.one, "id", "one")), HSImageView.class, "com.byted.broadcast.lite");
+            var r7 = (HSImageView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.one, "id", "one")), HSImageView.class, "com.byted.broadcast.lite");
             r7.setVisibility(0);
             l.b((ImageView) r7, avatarThumb);
         } else if (arrayList.size() == 1) {

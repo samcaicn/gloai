@@ -38,10 +38,10 @@ import com.bytedance.android.livesdk.gift.platform.core.manager.f;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.u.c.o;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.r;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.c.v;
+import com.bytedance.android.livesdk.log.model.r;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.model.v;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.g;
 import com.bytedance.android.livesdk.utils.ar;
@@ -139,10 +139,10 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
             r4.h = r9
             r4.i = r10
             if (r7 != 0) goto L62
-            int r5 = com.bytedance.android.livesdk.u.c.r.a
+            int r5 = com.bytedance.android.livesdk.log.model.r.a
             goto L64
         L62:
-            int r5 = com.bytedance.android.livesdk.u.c.r.b
+            int r5 = com.bytedance.android.livesdk.log.model.r.b
         L64:
             r4.j = r5
             r4.l = r11
@@ -461,7 +461,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         hashMap.put("send_gift_scene", ((IInteractService) ZeusTransformUtils.preCheckCast(e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).changeMode2String(((Integer) ZeusTransformUtils.preCheckCast(this.m.b("data_link_state", 0), Integer.class, "com.byted.broadcast.lite")).intValue()));
         hashMap.put("live_type", ar.a.a(this.f.getStreamType()));
         hashMap.putAll(ar.a.a(this.f));
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         String str = jVar.m > 0 ? "send_prop" : "send_gift";
         Object[] objArr = new Object[6];
         objArr[0] = p.class;
@@ -469,7 +469,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         objArr[2] = Room.class;
         objArr[3] = com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar);
         objArr[4] = ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.linkpk.b.class), com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog();
-        objArr[5] = com.bytedance.android.livesdk.u.c.j.a();
+        objArr[5] = com.bytedance.android.livesdk.log.model.j.a();
         a2.a(str, hashMap, objArr);
     }
 
@@ -506,7 +506,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         if (jVar.m > 0) {
             hashMap2.put(Long.valueOf(jVar.m), 1);
             hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Object[] objArr = new Object[7];
             objArr[0] = p.class;
             objArr[1] = new s().a(this.g ? "live_take_detail" : "live_detail").c("bottom_tab").b("live_interact").f("other");
@@ -514,7 +514,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
             objArr[3] = com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar);
             objArr[4] = ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.linkpk.b.class), com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog();
             objArr[5] = new v();
-            objArr[6] = com.bytedance.android.livesdk.u.c.j.a();
+            objArr[6] = com.bytedance.android.livesdk.log.model.j.a();
             a2.a("send_prop", hashMap, objArr);
             return;
         }
@@ -529,7 +529,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         hashMap.put("live_type", ar.a.a(this.f.getStreamType()));
         hashMap.putAll(ar.a.a(this.f));
         LiveAccessibilityHelper.a(hashMap, (Application) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.m.b.a(), "com.byted.broadcast.lite"), Application.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h a3 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a3 = com.bytedance.android.livesdk.log.h.a();
         Object[] objArr2 = new Object[8];
         objArr2[0] = p.class;
         objArr2[1] = new s().a(this.g ? "live_take_detail" : "live_detail").c("bottom_tab").b("live_interact").f("other");
@@ -538,7 +538,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         objArr2[4] = com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar);
         objArr2[5] = ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.linkpk.b.class), com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog();
         objArr2[6] = u.class;
-        objArr2[7] = com.bytedance.android.livesdk.u.c.j.a();
+        objArr2[7] = com.bytedance.android.livesdk.log.model.j.a();
         a3.a("livesdk_send_gift", hashMap, objArr2);
     }
 

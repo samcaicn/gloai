@@ -11,7 +11,7 @@ import org.json.JSONObject;
 
 /* compiled from: LivePlayerMonitor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class l extends com.bytedance.android.live.core.c.a {
+public class l extends com.bytedance.android.live.core.monitor.a {
     private com.bytedance.android.livesdk.live.b.a a;
     private volatile boolean c;
     private ai f;
@@ -53,7 +53,7 @@ public class l extends com.bytedance.android.live.core.c.a {
         a(jSONObject, IPerformanceManager.Params.room_id, j);
         a(jSONObject, "pull_url", str);
         a(jSONObject, "enable_pb", ((Boolean) ZeusTransformUtils.preCheckCast(NetworkSettingKeys.ENABLE_PB_REQUESTS.getValue(), Boolean.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).booleanValue() ? "1" : Room.USER_FROM_TIMELINE);
-        com.bytedance.android.live.core.c.f.a("ttlive_audience_enter_room_all", 0, a, jSONObject);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_audience_enter_room_all", 0, a, jSONObject);
     }
 
     public void a(int i, String str, long j, String str2, String str3) {
@@ -71,8 +71,8 @@ public class l extends com.bytedance.android.live.core.c.a {
         a(jSONObject, "error_msg", str);
         a(jSONObject, IPerformanceManager.Params.room_id, j);
         a(jSONObject, "pull_url", str3);
-        com.bytedance.android.live.core.c.f.b("ttlive_audience_enter_room_all", 1, jSONObject);
-        com.bytedance.android.live.core.c.f.a("ttlive_audience_enter_room_error", 1, jSONObject);
+        com.bytedance.android.live.core.monitor.f.b("ttlive_audience_enter_room_all", 1, jSONObject);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_audience_enter_room_error", 1, jSONObject);
         com.bytedance.android.livesdk.log.a.a.a().a(com.bytedance.android.livesdk.log.a.b.Room.n, "ttlive_audience_enter_room", 1, jSONObject);
     }
 
@@ -87,8 +87,8 @@ public class l extends com.bytedance.android.live.core.c.a {
         JSONObject jSONObject = new JSONObject();
         a(jSONObject, "enter_room_type", str);
         a(jSONObject, IPerformanceManager.Params.room_id, j);
-        com.bytedance.android.live.core.c.f.a("ttlive_audience_enter_room_all", 2, a, jSONObject);
-        com.bytedance.android.live.core.c.f.a("ttlive_audience_enter_room_error", 2, jSONObject);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_audience_enter_room_all", 2, a, jSONObject);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_audience_enter_room_error", 2, jSONObject);
         com.bytedance.android.livesdk.log.a.a.a().a(com.bytedance.android.livesdk.log.a.b.Room.n, "ttlive_audience_enter_room", 2, jSONObject);
     }
 
@@ -110,9 +110,9 @@ public class l extends com.bytedance.android.live.core.c.a {
             a(jSONObject, "room_info", ajVar.c);
         }
         if (ajVar.a()) {
-            com.bytedance.android.live.core.c.f.a("ttlive_audience_leave_room_error", ajVar.a, jSONObject);
+            com.bytedance.android.live.core.monitor.f.a("ttlive_audience_leave_room_error", ajVar.a, jSONObject);
         } else {
-            com.bytedance.android.live.core.c.f.a("ttlive_audience_leave_room", ajVar.a, jSONObject);
+            com.bytedance.android.live.core.monitor.f.a("ttlive_audience_leave_room", ajVar.a, jSONObject);
         }
         HashMap hashMap = new HashMap();
         hashMap.put("service_name", "ttlive_audience_leave_room");

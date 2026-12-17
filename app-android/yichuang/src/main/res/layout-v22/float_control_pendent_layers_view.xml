@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_above="@+id/ll_bg_tier"
-                android:layout_below="@+id/ll_top">
+                android:layout_below="@+id/ll_top_2">
                 <LinearLayout
                     android:gravity="center"
                     android:orientation="horizontal"
@@ -123,7 +123,7 @@
                 android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_above="@+id/ll_bg_tier">
+                android:layout_above="@+id/ll_bg_tier_2">
                 <RelativeLayout
                     android:background="#0b081a"
                     android:layout_width="match_parent"
@@ -147,7 +147,7 @@
                         android:layout_marginLeft="16dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginRight="16dp"
-                        android:layout_alignTop="@+id/view_frame1"
+                        android:layout_alignTop="@+id/view_frame1_2"
                         android:layout_marginHorizontal="16dp">
                         <LinearLayout
                             android:gravity="center"
@@ -213,7 +213,7 @@
                         android:layout_marginLeft="16dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginRight="16dp"
-                        android:layout_below="@+id/ll_last_next_zt"
+                        android:layout_below="@+id/ll_last_next_zt_2"
                         android:paddingStart="100dp"
                         android:paddingEnd="100dp"
                         android:layout_marginHorizontal="16dp"/>
@@ -223,7 +223,7 @@
                         android:layout_height="142dp"
                         android:layout_marginLeft="8dp"
                         android:layout_marginRight="8dp"
-                        android:layout_below="@+id/rv_zt"
+                        android:layout_below="@+id/rv_zt_2"
                         android:layout_marginHorizontal="8dp"
                         app:bl_corners_radius="8dp"
                         app:bl_stroke_color="#2dc798"
@@ -237,7 +237,7 @@
                         android:layout_marginLeft="16dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginRight="16dp"
-                        android:layout_alignTop="@+id/view_frame2"
+                        android:layout_alignTop="@+id/view_frame2_2"
                         android:layout_marginHorizontal="16dp">
                         <LinearLayout
                             android:gravity="center"
@@ -300,7 +300,7 @@
                         android:layout_marginLeft="16dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginRight="16dp"
-                        android:layout_below="@+id/ll_last_next_bg"
+                        android:layout_below="@+id/ll_last_next_bg_2"
                         android:paddingStart="100dp"
                         android:paddingEnd="100dp"
                         android:layout_marginHorizontal="16dp"/>
@@ -314,7 +314,7 @@
                         android:layout_height="40dp"
                         android:layout_marginLeft="12dp"
                         android:layout_marginRight="12dp"
-                        android:layout_below="@+id/rv_zt_bg"
+                        android:layout_below="@+id/rv_zt_bg_2"
                         android:layout_marginHorizontal="12dp"
                         android:paddingHorizontal="5dp"
                         app:bl_corners_radius="8dp"
@@ -408,7 +408,7 @@
             <LinearLayout
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:id="@+id/ll_bg_tier"
+                android:id="@+id/ll_bg_tier_3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true">

@@ -189,7 +189,7 @@ public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c.
 
     public void b(String str) {
         com.bytedance.android.live.core.b.a.e(a, "setDecoration to server decorations : " + str + ", mIsAnchor: true");
-        com.bytedance.android.live.core.c.f.a("ttlive_anchor_decoration_send_all", 0, new JSONObject());
+        com.bytedance.android.live.core.monitor.f.a("ttlive_anchor_decoration_send_all", 0, new JSONObject());
         HashMap<String, String> a2 = new x().a("deco_list", String.valueOf(str)).a();
         Disposable disposable = this.q;
         if (disposable != null) {

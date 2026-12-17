@@ -26,9 +26,9 @@ import com.bytedance.android.livesdk.message.e;
 import com.bytedance.android.livesdk.message.i;
 import com.bytedance.android.livesdk.message.model.bb;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.bd;
 import com.bytedance.android.livesdkapi.depend.live.gift.IPlayerActionListener;
 import com.bytedance.android.livesdkapi.depend.live.gift.IResultMonitor;
@@ -364,8 +364,8 @@ public class VideoGiftWidget extends LiveRecyclableWidget implements Observer<d>
             return;
         }
         HashMap hashMap = new HashMap();
-        com.bytedance.android.livesdk.u.b.i a2 = h.a().a(s.class);
-        com.bytedance.android.livesdk.u.b.i a3 = h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = h.a().a(Room.class);
         if (a2 != null) {
             a2.a(hashMap);
         }
@@ -637,21 +637,21 @@ public class VideoGiftWidget extends LiveRecyclableWidget implements Observer<d>
             L42:
                 r5 = r2
             L43:
-                com.bytedance.android.livesdk.u.m r1 = new com.bytedance.android.livesdk.u.m
+                com.bytedance.android.livesdk.log.m r1 = new com.bytedance.android.livesdk.log.m
                 r1.<init>()
                 java.lang.Long r7 = java.lang.Long.valueOf(r3)
                 java.lang.String r8 = "gift_id"
-                com.bytedance.android.livesdk.u.m r1 = r1.a(r8, r7)
+                com.bytedance.android.livesdk.log.m r1 = r1.a(r8, r7)
                 java.lang.String r7 = "gift_resource"
-                com.bytedance.android.livesdk.u.m r1 = r1.a(r7, r5)
+                com.bytedance.android.livesdk.log.m r1 = r1.a(r7, r5)
                 java.lang.Integer r9 = java.lang.Integer.valueOf(r18)
                 java.lang.String r10 = "extra"
-                com.bytedance.android.livesdk.u.m r1 = r1.a(r10, r9)
+                com.bytedance.android.livesdk.log.m r1 = r1.a(r10, r9)
                 java.lang.Integer r9 = java.lang.Integer.valueOf(r17)
                 java.lang.String r11 = "code"
-                com.bytedance.android.livesdk.u.m r1 = r1.a(r11, r9)
+                com.bytedance.android.livesdk.log.m r1 = r1.a(r11, r9)
                 java.lang.String r9 = "error_info"
-                com.bytedance.android.livesdk.u.m r1 = r1.a(r9, r6)
+                com.bytedance.android.livesdk.log.m r1 = r1.a(r9, r6)
                 r12 = r15 ^ 1
                 java.lang.String r13 = "hotsoon_live_video_gift_play_success_rate"
                 r1.a(r13, r12)
@@ -680,7 +680,7 @@ public class VideoGiftWidget extends LiveRecyclableWidget implements Observer<d>
                 java.lang.String r9 = "log_id"
                 r1.put(r9, r7)
             Lbe:
-                com.bytedance.android.livesdk.u.j r7 = com.bytedance.android.livesdk.u.j.b()
+                com.bytedance.android.livesdk.log.j r7 = com.bytedance.android.livesdk.log.j.b()
                 java.lang.String r9 = "ttlive_gift"
                 r7.a(r9, r1)
                 com.bytedance.android.livesdk.gift.platform.business.effect.VideoGiftWidget r1 = com.bytedance.android.livesdk.gift.platform.business.effect.VideoGiftWidget.this

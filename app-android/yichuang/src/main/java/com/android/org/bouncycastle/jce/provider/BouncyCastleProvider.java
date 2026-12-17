@@ -48,7 +48,7 @@ public final class BouncyCastleProvider extends Provider implements Configurable
 
     /* JADX WARN: Type inference failed for: r0v0, types: [com.android.org.bouncycastle.jce.provider.BouncyCastleProviderConfiguration, com.android.org.bouncycastle.jcajce.provider.config.ProviderConfiguration, java.lang.Object] */
     static {
-        ?? obj = new Object();
+        var obj = new Object();
         obj.ecThreadSpec = new ThreadLocal();
         obj.dhThreadSpec = new ThreadLocal();
         new HashSet();

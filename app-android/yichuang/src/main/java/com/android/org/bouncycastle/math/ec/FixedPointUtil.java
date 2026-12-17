@@ -58,7 +58,7 @@ public abstract class FixedPointUtil {
                 }
             }
             eCCurve.normalizeAll(eCPointArr2);
-            ?? obj = new Object();
+            var obj = new Object();
             obj.offset = null;
             obj.lookupTable = null;
             obj.width = -1;

@@ -21,7 +21,7 @@
             android:layout_height="@dimen/title_bar_content_h"
             android:text="管理"
             android:drawablePadding="5dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:drawableStart="@drawable/icon_cj_gl"
             android:layout_marginEnd="13dp"
             android:layout_alignParentEnd="true"/>
@@ -35,7 +35,7 @@
             android:layout_height="@dimen/title_bar_content_h"
             android:text="删除"
             android:drawablePadding="5dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_3"
             android:drawableStart="@drawable/icon_cj_gl_del"
             android:layout_marginEnd="13dp"
             android:layout_alignParentEnd="true"/>

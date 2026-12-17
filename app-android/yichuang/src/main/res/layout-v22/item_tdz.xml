@@ -31,7 +31,7 @@
             android:layout_height="12dp"
             android:text="已购买"
             android:includeFontPadding="false"
-            android:layout_alignBottom="@+id/iv_tdz_tx"
+            android:layout_alignBottom="@+id/iv_tdz_tx_2"
             android:layout_marginStart="4dp"
             app:bl_corners_radius="5dp"
             app:bl_solid_color="#ff4a6b"/>
@@ -46,7 +46,7 @@
             android:layout_height="12dp"
             android:text="老师"
             android:includeFontPadding="false"
-            android:layout_alignBottom="@+id/iv_tdz_tx"
+            android:layout_alignBottom="@+id/iv_tdz_tx_3"
             android:layout_marginStart="4dp"
             app:bl_corners_radius="5dp"
             app:bl_solid_color="@color/font_main"/>
@@ -64,14 +64,14 @@
             android:includeFontPadding="false"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="40dp"
-            android:layout_toEndOf="@+id/iv_tdz_tx"/>
+            android:layout_toEndOf="@+id/iv_tdz_tx_4"/>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="23dp"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="40dp"
-            android:layout_toEndOf="@+id/iv_tdz_tx">
+            android:layout_toEndOf="@+id/iv_tdz_tx_5">
             <TextView
                 android:textSize="12sp"
                 android:textColor="#7a7a7a"
@@ -119,7 +119,7 @@
         android:layout_width="match_parent"
         android:layout_height="76dp"
         android:layout_marginTop="9dp"
-        android:layout_below="@+id/rl_top">
+        android:layout_below="@+id/rl_top_2">
         <FrameLayout
             android:layout_width="0dp"
             android:layout_height="76dp"
@@ -165,7 +165,7 @@
         android:layout_width="match_parent"
         android:layout_height="76dp"
         android:layout_marginTop="9dp"
-        android:layout_below="@+id/rl_top">
+        android:layout_below="@+id/rl_top_3">
         <ImageView
             android:layout_width="36dp"
             android:layout_height="36dp"

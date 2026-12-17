@@ -72,12 +72,12 @@ public class ZtBfMyBfActivity extends BaseActivity {
                 if (id != 2131365359) {
                     return;
                 }
-                ?? r2 = ZtBfMyBfActivity.this;
+                var r2 = ZtBfMyBfActivity.this;
                 r2.l();
                 c0.d(r2, filePathBean.getFilePath());
                 return;
             }
-            ?? r3 = ZtBfMyBfActivity.this;
+            var r3 = ZtBfMyBfActivity.this;
             r3.l();
             TipPop tipPop = new TipPop(r3);
             tipPop.l0("备份压缩包删除后将不能恢复，是否需要删除？");

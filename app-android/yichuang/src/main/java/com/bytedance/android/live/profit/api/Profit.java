@@ -4,7 +4,7 @@ import com.bytedance.android.live.profit.lottery.ILotteryContext;
 import com.bytedance.android.live.profit.privilege.IPrivilegeContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.c.a.g;
-import com.bytedance.c.a.h;
+import com.bytedance.live.datacontext.h;
 import com.bytedance.c.a.j;
 import com.bytedance.c.a.r;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

@@ -105,7 +105,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
                 @Override // f.w.a.i.b.a
                 public void affirm() {
                     if (RunnableC0075b.this.a.contains("成功")) {
-                        ?? r0 = ShareZtDaoRuActivity.this;
+                        var r0 = ShareZtDaoRuActivity.this;
                         r0.l();
                         CjSelActivity.W(r0, RunnableC0075b.this.b.getId().longValue());
                     }
@@ -125,7 +125,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r1v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ShareZtDaoRuActivity] */
             @Override // java.lang.Runnable
             public void run() {
-                ?? r1 = ShareZtDaoRuActivity.this;
+                var r1 = ShareZtDaoRuActivity.this;
                 r1.l();
                 TipPop tipPop = new TipPop(r1);
                 tipPop.l0(this.a);

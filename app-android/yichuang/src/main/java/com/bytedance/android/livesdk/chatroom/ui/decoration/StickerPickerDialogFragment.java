@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.event.y;
 import com.bytedance.android.livesdk.chatroom.model.RoomDecorationList;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.ak;
 import com.bytedance.android.livesdk.widget.g;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

@@ -191,7 +191,7 @@ public class UseCjDetailsActivity extends BaseActivity {
             public void a(HashMap<Object, String> hashMap) {
                 s.i().H(this.a);
                 f.w.a.m.b.f("已将该场景组添加到我的场景组");
-                ?? r2 = UseCjDetailsActivity.this;
+                var r2 = UseCjDetailsActivity.this;
                 r2.l();
                 MaterialThemeActivity.U0(r2, a.this.a);
             }
@@ -206,7 +206,7 @@ public class UseCjDetailsActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 q.a.a.c.c().l(new s0());
-                ?? r0 = UseCjDetailsActivity.this;
+                var r0 = UseCjDetailsActivity.this;
                 r0.l();
                 MaterialThemeActivity.U0(r0, a.this.a);
             }
@@ -241,7 +241,7 @@ public class UseCjDetailsActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.luxin.yichuang.ui.act.UseCjDetailsActivity, com.six.common.base.BaseActivity] */
             @Override // java.lang.Runnable
             public void run() {
-                ?? r0 = UseCjDetailsActivity.this;
+                var r0 = UseCjDetailsActivity.this;
                 r0.l();
                 MaterialThemeActivity.U0(r0, b.this.b);
             }
@@ -277,7 +277,7 @@ public class UseCjDetailsActivity extends BaseActivity {
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
-            ?? r4 = UseCjDetailsActivity.this;
+            var r4 = UseCjDetailsActivity.this;
             r4.l();
             WebViewActivity.d0(r4, "会员权益对比", value123, false);
         }
@@ -347,7 +347,7 @@ public class UseCjDetailsActivity extends BaseActivity {
 
         /* JADX WARN: Type inference failed for: r1v1, types: [com.luxin.yichuang.ui.act.UseCjDetailsActivity, com.six.common.base.BaseActivity, android.app.Activity] */
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            ?? r1 = UseCjDetailsActivity.this;
+            var r1 = UseCjDetailsActivity.this;
             r1.l();
             PreviewActivity2.O(r1, i, UseCjDetailsActivity.this.h.getTitle());
         }
@@ -363,7 +363,7 @@ public class UseCjDetailsActivity extends BaseActivity {
             if (view.getId() != 2131362415) {
                 return;
             }
-            ?? r1 = UseCjDetailsActivity.this;
+            var r1 = UseCjDetailsActivity.this;
             r1.l();
             VideoPlayActivity.b0(r1, ((UseCjDetailBean.Course) UseCjDetailsActivity.this.k.getItem(i)).getCourseUrl());
         }
@@ -406,7 +406,7 @@ public class UseCjDetailsActivity extends BaseActivity {
                 useCjDetailsActivity.l();
                 new f.w.a.g.c(useCjDetailsActivity).b(new a(i), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
             } else {
-                ?? r2 = UseCjDetailsActivity.this;
+                var r2 = UseCjDetailsActivity.this;
                 r2.l();
                 LoginActivity.i0(r2, 3);
             }
@@ -532,7 +532,7 @@ public class UseCjDetailsActivity extends BaseActivity {
             public void run() {
                 UseCjDetailsActivity.this.fl_top_video_root.setVisibility(0);
                 UseCjDetailsActivity useCjDetailsActivity = UseCjDetailsActivity.this;
-                ?? r2 = UseCjDetailsActivity.this;
+                var r2 = UseCjDetailsActivity.this;
                 r2.l();
                 useCjDetailsActivity.n = new VideoView4(r2);
                 UseCjDetailsActivity.this.n.setOnPlayCallback(new a());
@@ -720,7 +720,7 @@ public class UseCjDetailsActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.luxin.yichuang.ui.act.UseCjDetailsActivity, com.six.common.base.BaseActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = UseCjDetailsActivity.this;
+            var r1 = UseCjDetailsActivity.this;
             r1.l();
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(r1);
             downloadThemeScenePop.z0(this.a);

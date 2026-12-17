@@ -18,7 +18,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.liveinteract.plantform.a.i;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.h;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -143,7 +143,7 @@ public final class AnchorLinkRandomFinishDialog extends h {
             str = "";
         }
         map.put("to_user_id", str);
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
         l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -178,7 +178,7 @@ public final class AnchorLinkRandomFinishDialog extends h {
             }
             map.put("to_user_id", str);
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("action_type", "continue");
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -207,7 +207,7 @@ public final class AnchorLinkRandomFinishDialog extends h {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("user_id", ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b().toString());
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("to_user_id", com.bytedance.android.live.linkpk.c.h().aZ.toString());
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("action_type", "quit");
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             l.b(h, "LinkCrossRoomDataHolder.inst()");

@@ -323,7 +323,7 @@ public final class be {
         if (context != null && str != null && nativeExceptionHandler != null) {
             File file = new File(str, "rqd_record.eup");
             if (file.exists()) {
-                ?? canRead = file.canRead();
+                var canRead = file.canRead();
                 try {
                     if (canRead != 0) {
                         try {

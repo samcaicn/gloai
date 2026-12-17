@@ -74,10 +74,7 @@ public class ImsSmsDispatcher extends SMSDispatcher {
     /* renamed from: com.android.internal.telephony.ImsSmsDispatcher$4, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_29_039.dex */
     public class AnonymousClass4 extends IImsSmsListener.Stub {
-        AnonymousClass4() {
-        }
-
-        public void onMemoryAvailableResult(int i, int i2, int i3) {
+public void onMemoryAvailableResult(int i, int i2, int i3) {
             long clearCallingIdentity = Binder.clearCallingIdentity();
             try {
                 ImsSmsDispatcher.this.logd("onMemoryAvailableResult token=" + i + " status=" + i2 + " networkReasonCode=" + i3);

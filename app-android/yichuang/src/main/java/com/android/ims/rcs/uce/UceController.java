@@ -125,7 +125,6 @@ public class UceController {
         REQUEST_TYPE_DESCRIPTION.put(1, "REQUEST_TYPE_PUBLISH");
         REQUEST_TYPE_DESCRIPTION.put(2, "REQUEST_TYPE_CAPABILITY");
     }
-
     /* JADX INFO: Access modifiers changed from: package-private */
     public static /* synthetic */ UceRequestManager lambda$new$0(Context context, int subId, Looper looper, UceControllerCallback callback, FeatureFlags featureFlags) {
         return new UceRequestManager(context, subId, looper, callback, featureFlags);

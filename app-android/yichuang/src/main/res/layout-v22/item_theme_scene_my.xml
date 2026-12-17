@@ -144,9 +144,9 @@
         android:text="场景组名字1"
         android:singleLine="true"
         android:includeFontPadding="false"
-        android:layout_below="@+id/card_content"
-        android:layout_alignStart="@+id/card_content"
-        android:layout_alignEnd="@+id/card_content"/>
+        android:layout_below="@+id/card_content_2"
+        android:layout_alignStart="@+id/card_content_3"
+        android:layout_alignEnd="@+id/card_content_4"/>
     <ImageView
         android:visibility="gone"
         android:layout_width="wrap_content"

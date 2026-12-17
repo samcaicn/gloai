@@ -162,10 +162,7 @@ public final class a {
     /* renamed from: com.monitor.cloudmessage.a$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public class AnonymousClass3 implements Runnable {
-        public AnonymousClass3() {
-        }
-
-        /* JADX WARN: Code restructure failed: missing block: B:68:0x0288, code lost:
+/* JADX WARN: Code restructure failed: missing block: B:68:0x0288, code lost:
         
             r4 = (java.lang.String) com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r8.getValue(), java.lang.String.class, "com.byted.broadcast.lite");
          */

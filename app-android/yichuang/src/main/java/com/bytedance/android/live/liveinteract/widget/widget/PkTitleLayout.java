@@ -19,7 +19,7 @@ import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.bg;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdk.widget.GradientTextView;
@@ -213,13 +213,13 @@ public final class PkTitleLayout extends LinearLayout {
         public final void onClick(View view) {
             ILiveService liveService;
             HashMap hashMap = new HashMap();
-            com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 iVar.a(com.bytedance.android.live.linkpk.c.h().g);
             }
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("game_name", "");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("click_time", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -297,13 +297,13 @@ public final class PkTitleLayout extends LinearLayout {
         public final void onClick(View view) {
             ILiveService liveService;
             HashMap hashMap = new HashMap();
-            com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 iVar.a(com.bytedance.android.live.linkpk.c.h().g);
             }
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("game_name", "best_three");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("click_time", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -413,13 +413,13 @@ public final class PkTitleLayout extends LinearLayout {
         public final void onClick(View view) {
             ILiveService liveService;
             HashMap hashMap = new HashMap();
-            com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 iVar.a(com.bytedance.android.live.linkpk.c.h().g);
             }
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("game_name", "");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("click_time", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h, "LinkCrossRoomDataHolder.inst()");

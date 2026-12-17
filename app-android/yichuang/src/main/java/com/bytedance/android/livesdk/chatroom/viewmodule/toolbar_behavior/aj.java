@@ -22,7 +22,7 @@ import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.IAnimatedButtonController;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.NewToolbarModel;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.FirstChargeCheck;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.SwitchScreenAndOpenRechargeEvent;

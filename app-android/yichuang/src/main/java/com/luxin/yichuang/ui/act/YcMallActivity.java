@@ -293,7 +293,7 @@ public class YcMallActivity extends BaseActivity {
             } else if (id == 2131365015 && !TextUtils.isEmpty(YcMallActivity.this.i.getOrderJson())) {
                 OrderBean orderBean = (OrderBean) f.w.a.m.f.c().fromJson(YcMallActivity.this.i.getOrderJson(), OrderBean.class);
                 YcMallActivity.this.v = true;
-                ?? r3 = YcMallActivity.this;
+                var r3 = YcMallActivity.this;
                 r3.l();
                 OrderActivity.O(r3, orderBean.getOrder_no());
             }
@@ -386,7 +386,7 @@ public class YcMallActivity extends BaseActivity {
                     f.v.a.e.a.p.equals(YcMallActivity.this.m);
                     return;
                 }
-                ?? r1 = YcMallActivity.this;
+                var r1 = YcMallActivity.this;
                 r1.l();
                 Intent intent = new Intent((Context) r1, (Class<?>) LibH5PayActivity.class);
                 intent.putExtra(f.v.a.e.a.c, str);
@@ -586,7 +586,7 @@ public class YcMallActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.YcMallActivity, android.app.Activity] */
         @Override // java.lang.Runnable
         public void run() {
-            ?? r1 = YcMallActivity.this;
+            var r1 = YcMallActivity.this;
             r1.l();
             YcMallActivity.this.m().post(new a(new PayTask((Activity) r1).payV2(this.a, true)));
         }

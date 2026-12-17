@@ -379,7 +379,7 @@ public final class LiveRoomUserInfoFansWidget extends LiveRecyclableWidget {
         Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         Room room2 = this.o;
         map2.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(room2 != null ? Long.valueOf(room2.getId()) : null));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_fans_club_icon_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_fans_club_icon_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     private final String p() {
@@ -433,7 +433,7 @@ public final class LiveRoomUserInfoFansWidget extends LiveRecyclableWidget {
         Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         Room room2 = this.o;
         map2.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(room2 != null ? Long.valueOf(room2.getId()) : null));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_fans_club_anima_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_fans_club_anima_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
         ArrayList<Animator> arrayList = this.p;
         if (arrayList != null) {
             arrayList.add(animatorSet);

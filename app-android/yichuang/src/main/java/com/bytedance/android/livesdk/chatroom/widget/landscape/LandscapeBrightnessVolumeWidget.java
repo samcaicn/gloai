@@ -5,7 +5,7 @@ import androidx.lifecycle.ViewModel;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.bl;
 import com.bytedance.android.livesdk.widget.gesture.c;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

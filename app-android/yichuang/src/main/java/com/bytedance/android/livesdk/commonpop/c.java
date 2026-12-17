@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.commonpop;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.livesdk.chatroom.presenter.n;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.message.model.x;

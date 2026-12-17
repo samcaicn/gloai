@@ -15,7 +15,7 @@ import com.bytedance.android.livesdk.chatroom.ui.v;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.r;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.utils.bt;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -93,7 +93,7 @@ public final class LiveGiftFusionWidget extends LiveRecyclableWidget implements 
             View view = this.contentView;
             l.b(view, "contentView");
             view.setVisibility(0);
-            com.bytedance.android.livesdk.u.h.a().a("tobsdk_livesdk_rights_upgrade_authorization_guide_show", ak.a(new n[]{t.a("source", "gift_panel_guide"), t.a("user_label", b())}), new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("tobsdk_livesdk_rights_upgrade_authorization_guide_show", ak.a(new n[]{t.a("source", "gift_panel_guide"), t.a("user_label", b())}), new Object[]{Room.class, s.class});
         }
         this.contentView.setOnClickListener((View.OnClickListener) ZeusTransformUtils.preCheckCast(this, View.OnClickListener.class, "com.byted.broadcast.lite"));
     }
@@ -110,7 +110,7 @@ public final class LiveGiftFusionWidget extends LiveRecyclableWidget implements 
             bt btVar = new bt(parse);
             btVar.b(IHostAction.BUNDLE_URL).a("source", "gift_panel_guide");
             ((com.bytedance.android.livesdk.schema.interfaces.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.livesdk.schema.interfaces.b.class), com.bytedance.android.livesdk.schema.interfaces.b.class, "com.byted.broadcast.lite")).handle(this.context, btVar.toString());
-            com.bytedance.android.livesdk.u.h.a().a("tobsdk_livesdk_rights_upgrade_authorization_guide_click", ak.a(new n[]{t.a("source", "gift_panel_guide"), t.a("user_label", b()), t.a("button_type", "authorization")}), new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("tobsdk_livesdk_rights_upgrade_authorization_guide_click", ak.a(new n[]{t.a("source", "gift_panel_guide"), t.a("user_label", b()), t.a("button_type", "authorization")}), new Object[]{Room.class, s.class});
         }
         com.bytedance.android.livesdk.gift.util.a.a((GiftStateMachineConfig.b) ZeusTransformUtils.preCheckCast(new GiftStateMachineConfig.b.d(), GiftStateMachineConfig.b.class, "com.byted.broadcast.lite"));
     }

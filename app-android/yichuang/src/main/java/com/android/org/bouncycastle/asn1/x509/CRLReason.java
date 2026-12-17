@@ -31,7 +31,7 @@ public final class CRLReason extends ASN1Object {
                 Integer valueOf = Integers.valueOf(intValue);
                 Hashtable hashtable = table;
                 if (!hashtable.containsKey(valueOf)) {
-                    ?? obj = new Object();
+                    var obj = new Object();
                     obj.value = new ASN1Enumerated(intValue);
                     hashtable.put(valueOf, obj);
                 }

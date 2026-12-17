@@ -183,7 +183,7 @@ public final class FastGiftViewModel extends ViewModel {
 
     public FastGiftViewModel() {
         a(m.class);
-        a(com.bytedance.android.livesdk.q.i.class);
+        a(com.bytedance.android.livesdk.event.i.class);
     }
 
     public static final /* synthetic */ void a(FastGiftViewModel fastGiftViewModel, Context context) {
@@ -285,17 +285,17 @@ public final class FastGiftViewModel extends ViewModel {
                 fastGiftViewModel.a((m) ZeusTransformUtils.preCheckCast(t, m.class, "com.byted.broadcast.lite"));
                 return;
             }
-            if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.q.i.class)) {
+            if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.event.i.class)) {
                 FastGiftViewModel fastGiftViewModel2 = FastGiftViewModel.this;
                 if (t == null) {
                     throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.event.RechargeDialogPaySuccessEvent");
                 }
-                fastGiftViewModel2.a((com.bytedance.android.livesdk.q.i) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.q.i.class, "com.byted.broadcast.lite"));
+                fastGiftViewModel2.a((com.bytedance.android.livesdk.event.i) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.event.i.class, "com.byted.broadcast.lite"));
             }
         }
     }
 
-    public final void a(com.bytedance.android.livesdk.q.i iVar) {
+    public final void a(com.bytedance.android.livesdk.event.i iVar) {
         if (iVar == null || iVar.getType() != 2) {
             return;
         }

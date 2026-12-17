@@ -23,7 +23,7 @@
             android:layout_height="@dimen/title_bar_content_h"
             android:text="联系客服"
             android:drawablePadding="5dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:drawableStart="@drawable/icon_jh_vip_kf"
             android:layout_marginEnd="19dp"
             android:layout_alignParentEnd="true"/>
@@ -53,16 +53,16 @@
             android:singleLine="true"
             android:includeFontPadding="false"
             android:layout_marginStart="10dp"
-            android:layout_toEndOf="@+id/iv_user_head"/>
+            android:layout_toEndOf="@+id/iv_user_head_2"/>
         <LinearLayout
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/tv_user_name"
-            android:layout_alignBottom="@+id/iv_user_head"
+            android:layout_below="@+id/tv_user_name_2"
+            android:layout_alignBottom="@+id/iv_user_head_3"
             android:layout_marginStart="10dp"
-            android:layout_toEndOf="@+id/iv_user_head">
+            android:layout_toEndOf="@+id/iv_user_head_4">
             <TextView
                 android:textSize="14sp"
                 android:textColor="#29325a"

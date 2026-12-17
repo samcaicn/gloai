@@ -111,7 +111,7 @@ public final class CommonGuideDialog extends com.bytedance.android.livesdk.commo
                 map.put("anchor_id", str);
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(currentRoom != null ? Long.valueOf(currentRoom.getId()) : null));
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "popup");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_apply_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_apply_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
             }
             String str4 = wVar.f;
             kotlin.jvm.internal.l.b(str4, "this.buttonActionSchema");
@@ -130,7 +130,7 @@ public final class CommonGuideDialog extends com.bytedance.android.livesdk.commo
                 map2.put("anchor_id", str3);
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(currentRoom2 != null ? Long.valueOf(currentRoom2.getId()) : null));
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("request_page", "popup");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_apply_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_apply_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[0]);
             }
         }
     }

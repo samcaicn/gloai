@@ -50,7 +50,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.al;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.jsbridge.RoomJsBridgeMethodFactory;
 import com.bytedance.android.livesdk.schema.interfaces.b;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdkapi.ILiveOntologyInfoManager;
 import com.bytedance.android.livesdkapi.base.Observer;
@@ -355,9 +355,9 @@ public class RoomService implements m {
     public void liveLog(String str, Map<String, String> map, boolean z) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         if (z) {
-            com.bytedance.android.livesdk.u.h.a().a(str, map2, new Object[]{new s()});
+            com.bytedance.android.livesdk.log.h.a().a(str, map2, new Object[]{new s()});
         } else {
-            com.bytedance.android.livesdk.u.h.a().a(str, map2, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a(str, map2, new Object[0]);
         }
     }
 

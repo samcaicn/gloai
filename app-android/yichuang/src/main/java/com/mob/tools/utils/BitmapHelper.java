@@ -165,7 +165,7 @@ public class BitmapHelper implements PublicMemberKeeper {
                         file2.delete();
                     }
                     try {
-                        ?? r5 = new FilterInputStream(httpConnection.getInputStream()) { // from class: com.mob.tools.utils.BitmapHelper.1.1
+                        var r5 = new FilterInputStream(httpConnection.getInputStream()) { // from class: com.mob.tools.utils.BitmapHelper.1.1
                             @Override // java.io.FilterInputStream, java.io.InputStream
                             public long skip(long j) {
                                 long j2 = 0;
@@ -180,12 +180,12 @@ public class BitmapHelper implements PublicMemberKeeper {
                             }
                         };
                         try {
-                            ?? bitmap = BitmapHelper.getBitmap((InputStream) r5, 1);
+                            var bitmap = BitmapHelper.getBitmap((InputStream) r5, 1);
                             if (bitmap == 0 || bitmap.isRecycled()) {
                                 return;
                             }
                             try {
-                                ?? fileOutputStream = new FileOutputStream(file2);
+                                var fileOutputStream = new FileOutputStream(file2);
                                 try {
                                     if (!b2.toLowerCase().endsWith(".gif") && !b2.toLowerCase().endsWith(".png")) {
                                         bitmap.compress(Bitmap.CompressFormat.JPEG, 80, fileOutputStream);

@@ -5,7 +5,7 @@ import androidx.core.app.NotificationCompat;
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.common.utility.Lists;
@@ -176,7 +176,7 @@ public class c extends com.bytedance.android.live.core.monitor.a {
         long currentTimeMillis = System.currentTimeMillis() - com.bytedance.android.live.linkpk.c.h().au;
         HashMap hashMap = new HashMap();
         hashMap.put("load_duration", String.valueOf(currentTimeMillis));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_load_duration", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_load_duration", hashMap, new Object[]{Room.class});
         com.bytedance.android.live.linkpk.c.h().au = 0L;
     }
 

@@ -94,12 +94,12 @@ public final /* data */ class NpthConfig {
     /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
     public int hashCode() {
         boolean z = this.standalone;
-        ?? r0 = z;
+        var r0 = z;
         if (z) {
             r0 = 1;
         }
         int i = r0 * 31;
-        ?? r2 = this.isToBVersion;
+        var r2 = this.isToBVersion;
         int i2 = r2;
         if (r2 != 0) {
             i2 = 1;

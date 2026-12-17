@@ -64,7 +64,7 @@ import com.bytedance.android.livesdk.message.model.bj;
 import com.bytedance.android.livesdk.room.placeholder.widget.RightCardPlaceHolder;
 import com.bytedance.android.livesdk.slideuptip.SlideTaskWidget;
 import com.bytedance.android.livesdk.slideuptip.a;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.bc;
 import com.bytedance.android.livesdk.widget.MagicGestureActivityAudienceWidget;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;

@@ -119,7 +119,7 @@ public class ShareZtActivity extends BaseActivity {
                 FrameLayout frameLayout = (FrameLayout) ShareZtActivity.this.h.getViewByPosition(findFirstVisibleItemPosition, R.id.fl_videoPlayView);
                 ShareZtActivity.this.i = frameLayout;
                 if (frameLayout != null) {
-                    ?? r1 = ShareZtActivity.this;
+                    var r1 = ShareZtActivity.this;
                     r1.l();
                     VideoView4 videoView4 = new VideoView4(r1);
                     videoView4.setVoiceNum(1.0f);
@@ -190,7 +190,7 @@ public class ShareZtActivity extends BaseActivity {
         public void run() {
             if (!TextUtils.isEmpty(ShareZtActivity.this.l)) {
                 if (!TextUtils.isEmpty(this.a)) {
-                    ?? r0 = ShareZtActivity.this;
+                    var r0 = ShareZtActivity.this;
                     r0.l();
                     c0.e(r0, ShareZtActivity.this.l, this.a);
                 } else {
@@ -209,7 +209,7 @@ public class ShareZtActivity extends BaseActivity {
             List<BgBean> list = (List) new Gson().fromJson(this.c.getBgBeanJson(), new a(this).getType());
             float x = f.w.a.m.c.x();
             if (list.size() > 0) {
-                ?? r6 = ShareZtActivity.this;
+                var r6 = ShareZtActivity.this;
                 r6.l();
                 String absolutePath = r6.getExternalFilesDir("bg_file").getAbsolutePath();
                 String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
@@ -299,7 +299,7 @@ public class ShareZtActivity extends BaseActivity {
                 this.b.o();
                 f.w.a.m.e.e(T);
                 if (!TextUtils.isEmpty(this.a)) {
-                    ?? r02 = ShareZtActivity.this;
+                    var r02 = ShareZtActivity.this;
                     r02.l();
                     c0.e(r02, ShareZtActivity.this.l, this.a);
                 } else {

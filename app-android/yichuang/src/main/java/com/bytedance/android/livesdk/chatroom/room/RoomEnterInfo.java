@@ -6,10 +6,10 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.h;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.k;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.k;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
 import kotlin.Metadata;
@@ -189,7 +189,7 @@ public final class RoomEnterInfo {
                 str = this.e + '-' + this.f;
             }
         } else {
-            i a = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            i a = com.bytedance.android.livesdk.log.h.a().a(s.class);
             if (ZeusTransformUtils.instanceOf(a, t.class)) {
                 String str3 = (String) ZeusTransformUtils.preCheckCast(((t) ZeusTransformUtils.preCheckCast(a, t.class, "com.byted.broadcast.lite")).a().get("enter_from"), String.class, "com.byted.broadcast.lite");
                 if (str3 == null) {
@@ -210,7 +210,7 @@ public final class RoomEnterInfo {
 
     public final String q() {
         Map a;
-        i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a2 == null || (a = a2.a()) == null) {
             return null;
         }

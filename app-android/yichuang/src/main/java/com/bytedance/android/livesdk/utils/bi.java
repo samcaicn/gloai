@@ -28,7 +28,7 @@ public class bi {
                 if (TextUtils.equals(richTextModel.getType(), FirstChargeCheck.FirstChargeCheckExtra.RichTextModel.IMG_MODEL)) {
                     final ImageView a = a();
                     viewGroup.addView(a);
-                    com.bytedance.android.livesdk.chatroom.n.l.a(a, richTextModel.getImg(), new z.a() { // from class: com.bytedance.android.livesdk.utils.bi.1
+                    com.bytedance.android.livesdk.chatroom.utils.l.a(a, richTextModel.getImg(), new z.a() { // from class: com.bytedance.android.livesdk.utils.bi.1
                         public void a(ImageModel imageModel) {
                         }
 

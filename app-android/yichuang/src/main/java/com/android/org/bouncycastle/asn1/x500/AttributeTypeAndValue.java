@@ -20,7 +20,7 @@ public final class AttributeTypeAndValue extends ASN1Object {
         }
         if (aSN1Encodable != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(aSN1Encodable);
-            ?? obj = new Object();
+            var obj = new Object();
             obj.type = (ASN1ObjectIdentifier) aSN1Sequence.getObjectAt(0);
             obj.value = aSN1Sequence.getObjectAt(1);
             return obj;
@@ -34,7 +34,7 @@ public final class AttributeTypeAndValue extends ASN1Object {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
         aSN1EncodableVector.add(this.type);
         aSN1EncodableVector.add(this.value);
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

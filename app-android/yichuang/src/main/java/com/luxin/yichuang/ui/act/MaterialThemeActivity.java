@@ -206,7 +206,7 @@ public class MaterialThemeActivity extends MyActivity {
                 return;
             }
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = MaterialThemeActivity.this;
+            var r3 = MaterialThemeActivity.this;
             r3.l();
             if (!a0.a(r3)) {
                 f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
@@ -395,7 +395,7 @@ public class MaterialThemeActivity extends MyActivity {
                 f.w.a.m.a.c("null");
                 return;
             }
-            ?? r0 = MaterialThemeActivity.this;
+            var r0 = MaterialThemeActivity.this;
             r0.l();
             SupportingTaibenPop supportingTaibenPop = new SupportingTaibenPop(r0);
             for (LiveTaibenBean.WordsBean wordsBean : baseObjectResponse.getData().getScriptList()) {

@@ -19,10 +19,10 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.NewTool
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.popup.c;
-import com.bytedance.android.livesdk.q.i;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.v;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.event.i;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.v;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.g;
 import com.bytedance.android.livesdkapi.commerce.ICommerceEntranceData;

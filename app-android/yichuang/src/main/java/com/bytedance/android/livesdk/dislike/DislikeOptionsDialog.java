@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.dislike.layout.IMContactLayout;
 import com.bytedance.android.livesdk.dislike.layout.NormalOptionLayout;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomAuthStatus;
 import com.bytedance.android.livesdkapi.model.ReportConfig;
@@ -153,7 +153,7 @@ public final class DislikeOptionsDialog extends Dialog implements IOptionsDialog
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("layer_show_page", "live_detail");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "live_detail");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_click_trans_layer", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_click_trans_layer", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
     }
 
     private final void b() {

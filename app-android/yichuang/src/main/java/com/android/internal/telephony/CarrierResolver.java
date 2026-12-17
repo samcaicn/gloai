@@ -726,7 +726,7 @@ public class CarrierResolver extends Handler {
         if (str4 != null && !isPreferApnUserEdited(str4)) {
             carrierMatchingRuleIA = subscriptionMatchingRule.apn;
         }
-        ?? r19 = carrierMatchingRuleIA;
+        var r19 = carrierMatchingRuleIA;
         String str5 = subscriptionMatchingRule.iccidPrefix;
         String substring = (str5 == null || str5.length() < 7) ? subscriptionMatchingRule.iccidPrefix : subscriptionMatchingRule.iccidPrefix.substring(0, 7);
         String str6 = subscriptionMatchingRule.imsiPrefixPattern;

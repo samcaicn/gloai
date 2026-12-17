@@ -23,8 +23,8 @@ import com.bytedance.android.livesdk.chatroom.presenter.d;
 import com.bytedance.android.livesdk.message.model.bh;
 import com.bytedance.android.livesdk.message.model.de;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.BannerInRoom;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.Lists;
@@ -352,7 +352,7 @@ public class BottomRightBannerWidget extends LiveRecyclableWidget implements Obs
             hashMap.put("banner_id", String.valueOf(((BannerInRoom) ZeusTransformUtils.preCheckCast(it.next(), BannerInRoom.class, "com.byted.broadcast.lite")).getId()));
             hashMap.put("request_page", "bottomright");
             hashMap.put("room_orientation", w() ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             Object[] objArr = new Object[2];
             objArr[0] = new s().a(this.e ? "live_take_detail" : "live_detail");
             objArr[1] = Room.class;
@@ -401,14 +401,14 @@ public class BottomRightBannerWidget extends LiveRecyclableWidget implements Obs
         jSONObject.put("type", "refresh");
         jSONObject.put("data", str);
         JSONObject jSONObject2 = new JSONObject();
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(s.class);
         str2 = "";
         if (ZeusTransformUtils.instanceOf(a, t.class)) {
             t tVar = (t) ZeusTransformUtils.preCheckCast(a, t.class, "com.byted.broadcast.lite");
             String str4 = tVar.a().containsKey("enter_from") ? (String) ZeusTransformUtils.preCheckCast(tVar.a().get("enter_from"), String.class, "com.byted.broadcast.lite") : "";
             str2 = tVar.a().containsKey("source") ? (String) ZeusTransformUtils.preCheckCast(tVar.a().get("source"), String.class, "com.byted.broadcast.lite") : "";
             HashMap hashMap = new HashMap();
-            com.bytedance.android.livesdk.u.k.a(str4, str2, hashMap);
+            com.bytedance.android.livesdk.log.k.a(str4, str2, hashMap);
             str2 = (String) ZeusTransformUtils.preCheckCast(hashMap.get("enter_from_merge"), String.class, "com.byted.broadcast.lite");
             str3 = (String) ZeusTransformUtils.preCheckCast(hashMap.get("enter_method"), String.class, "com.byted.broadcast.lite");
         } else {

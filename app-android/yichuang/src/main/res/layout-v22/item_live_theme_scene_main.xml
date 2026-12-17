@@ -38,6 +38,6 @@
         android:layout_marginLeft="6dp"
         android:layout_marginTop="14dp"
         android:layout_marginRight="6dp"
-        android:layout_below="@+id/fl_name"
+        android:layout_below="@+id/fl_name_2"
         android:layout_marginHorizontal="6dp"/>
 </RelativeLayout>

@@ -15,7 +15,7 @@ import com.bytedance.android.livesdk.gift.effect.entry.view.EnterAnimationView;
 import com.bytedance.android.livesdk.message.model.ci;
 import com.bytedance.android.livesdk.message.model.ex;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
@@ -252,6 +252,6 @@ public class EnterAnimWidget extends LiveRecyclableWidget implements Observer<co
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, Long.toString(id));
         hashMap.put("anchor_id", ownerUserId);
         hashMap.put("request_id", requestId);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_enter_effect_show", hashMap, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_enter_effect_show", hashMap, new Object[]{s.class, Room.class});
     }
 }

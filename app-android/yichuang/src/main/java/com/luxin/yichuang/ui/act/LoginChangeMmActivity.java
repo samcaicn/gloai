@@ -194,7 +194,7 @@ public class LoginChangeMmActivity extends MyActivity {
                 } else {
                     f.w.a.m.b.f("登录成功");
                 }
-                ?? r1 = LoginChangeMmActivity.this;
+                var r1 = LoginChangeMmActivity.this;
                 r1.l();
                 LoginSetMmOkActivity.F(r1);
                 LoginChangeMmActivity.this.finish();

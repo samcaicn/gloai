@@ -34,7 +34,7 @@ import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.chatroom.utils.r;
 import com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.LiveDrawerEntranceWidget;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.g;
 import com.bytedance.android.livesdk.utils.bs;
@@ -458,10 +458,7 @@ public class LiveDrawerEntranceWidget extends LiveRecyclableWidget implements Ob
     /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.LiveDrawerEntranceWidget$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass3 extends AnimatorListenerAdapter {
-        AnonymousClass3() {
-        }
-
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationEnd(Animator animator) {
             super.onAnimationEnd(animator);
             ((y) ZeusTransformUtils.preCheckCast(Observable.just(LiveDrawerEntranceWidget.this).delay(3000L, TimeUnit.MILLISECONDS).compose(j.a()).as(LiveDrawerEntranceWidget.this.autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.-$$Lambda$LiveDrawerEntranceWidget$3$1pzJdgxA-g0-uu3GzAfnrNNa13k
@@ -507,10 +504,7 @@ public class LiveDrawerEntranceWidget extends LiveRecyclableWidget implements Ob
     /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.LiveDrawerEntranceWidget$4, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass4 extends AnimatorListenerAdapter {
-        AnonymousClass4() {
-        }
-
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationEnd(Animator animator) {
             super.onAnimationEnd(animator);
             ((y) ZeusTransformUtils.preCheckCast(Observable.just(LiveDrawerEntranceWidget.this).delay(7000L, TimeUnit.MILLISECONDS).compose(j.a()).as(LiveDrawerEntranceWidget.this.autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.-$$Lambda$LiveDrawerEntranceWidget$4$ICqUJTDDOpTRE2AsLRSWEHqFQec

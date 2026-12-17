@@ -152,7 +152,7 @@
             android:scrollbars="none"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/iv_more_function"
+            android:layout_below="@+id/iv_more_function_2"
             android:layout_alignParentEnd="true">
             <LinearLayout
                 android:orientation="vertical"
@@ -474,7 +474,7 @@
             android:layout_marginTop="3dp"
             android:src="@drawable/icon_sh_more"
             android:adjustViewBounds="true"
-            android:layout_below="@+id/s_toolbar"
+            android:layout_below="@+id/s_toolbar_2"
             android:layout_marginEnd="10dp"
             android:layout_alignParentEnd="true"/>
         <ImageView
@@ -579,7 +579,7 @@
             <LinearLayout
                 android:gravity="center"
                 android:orientation="vertical"
-                android:id="@+id/ll_start_zb"
+                android:id="@+id/ll_start_zb_2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerInParent="true">
@@ -605,7 +605,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="60dp"
-                android:layout_toEndOf="@+id/ll_start_zb">
+                android:layout_toEndOf="@+id/ll_start_zb_3">
                 <ImageView
                     android:layout_width="34dp"
                     android:layout_height="34dp"
@@ -649,7 +649,7 @@
                     android:text="场景组"/>
             </LinearLayout>
             <FrameLayout
-                android:id="@+id/fl_startShoot_view"
+                android:id="@+id/fl_startShoot_view_2"
                 android:layout_width="66dp"
                 android:layout_height="66dp"
                 android:layout_marginBottom="12dp"
@@ -678,7 +678,7 @@
                 android:layout_marginBottom="12dp"
                 android:layout_alignParentBottom="true"
                 android:layout_marginStart="60dp"
-                android:layout_toEndOf="@+id/fl_startShoot_view">
+                android:layout_toEndOf="@+id/fl_startShoot_view_3">
                 <ImageView
                     android:id="@+id/iv_mp_lz_or_lp"
                     android:layout_width="34dp"
@@ -714,7 +714,7 @@
             android:id="@+id/ll_left_tool"
             android:layout_width="42dp"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/iv_more_function">
+            android:layout_below="@+id/iv_more_function_3">
             <ImageView
                 android:id="@+id/iv_tool_beauty2"
                 android:layout_width="32dp"
@@ -868,7 +868,7 @@
             android:id="@+id/ll_right_tool"
             android:layout_width="42dp"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/iv_more_function"
+            android:layout_below="@+id/iv_more_function_4"
             android:layout_alignParentEnd="true">
             <ImageView
                 android:id="@+id/iv_tool_setting2"

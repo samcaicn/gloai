@@ -148,7 +148,7 @@ public class TdzTdScActivity extends BaseActivity {
                     /* JADX WARN: Type inference failed for: r0v3, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.TdzTdScActivity] */
                     @Override // f.w.a.i.b.a
                     public void affirm() {
-                        ?? r0 = TdzTdScActivity.this;
+                        var r0 = TdzTdScActivity.this;
                         r0.l();
                         MaterialThemeActivity.U0(r0, b.this.a);
                     }
@@ -168,12 +168,12 @@ public class TdzTdScActivity extends BaseActivity {
                     String m = a.this.b.m();
                     if (TextUtils.isEmpty(m)) {
                         f.w.a.m.b.f("已将该场景组添加到我的场景组");
-                        ?? r0 = TdzTdScActivity.this;
+                        var r0 = TdzTdScActivity.this;
                         r0.l();
                         MaterialThemeActivity.U0(r0, b.this.a);
                         return;
                     }
-                    ?? r2 = TdzTdScActivity.this;
+                    var r2 = TdzTdScActivity.this;
                     r2.l();
                     TipPop tipPop = new TipPop(r2);
                     String str = "此场景组名称本地已存在，将改名为：" + m;
@@ -233,7 +233,7 @@ public class TdzTdScActivity extends BaseActivity {
                 /* JADX WARN: Type inference failed for: r0v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.TdzTdScActivity] */
                 @Override // f.w.a.i.b.a
                 public void affirm() {
-                    ?? r0 = TdzTdScActivity.this;
+                    var r0 = TdzTdScActivity.this;
                     r0.l();
                     MaterialThemeActivity.U0(r0, c.this.c);
                 }
@@ -253,12 +253,12 @@ public class TdzTdScActivity extends BaseActivity {
                 String m = c.this.b.m();
                 if (TextUtils.isEmpty(m)) {
                     f.w.a.m.b.f("已将该场景组添加到我的场景组");
-                    ?? r0 = TdzTdScActivity.this;
+                    var r0 = TdzTdScActivity.this;
                     r0.l();
                     MaterialThemeActivity.U0(r0, c.this.c);
                     return;
                 }
-                ?? r2 = TdzTdScActivity.this;
+                var r2 = TdzTdScActivity.this;
                 r2.l();
                 TipPop tipPop = new TipPop(r2);
                 String str = "此场景组名称本地已存在，将改名为：" + m;
@@ -585,7 +585,7 @@ public class TdzTdScActivity extends BaseActivity {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }
                 TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-                ?? r0 = TdzTdScActivity.this;
+                var r0 = TdzTdScActivity.this;
                 r0.l();
                 textView.setTextAppearance(r0, R.style.TabSel2);
             }
@@ -598,7 +598,7 @@ public class TdzTdScActivity extends BaseActivity {
                 tab.setCustomView(R.layout.tab_text_layout);
             }
             TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-            ?? r0 = TdzTdScActivity.this;
+            var r0 = TdzTdScActivity.this;
             r0.l();
             textView.setTextAppearance(r0, R.style.TabSelUn2);
         }
@@ -627,7 +627,7 @@ public class TdzTdScActivity extends BaseActivity {
 
         /* JADX WARN: Type inference failed for: r1v1, types: [com.six.common.base.BaseActivity, android.app.Activity, com.luxin.yichuang.ui.act.TdzTdScActivity] */
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            ?? r1 = TdzTdScActivity.this;
+            var r1 = TdzTdScActivity.this;
             r1.l();
             PreviewActivity.L(r1, i);
         }
@@ -726,7 +726,7 @@ public class TdzTdScActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.TdzTdScActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = TdzTdScActivity.this;
+            var r1 = TdzTdScActivity.this;
             r1.l();
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(r1);
             downloadThemeScenePop.z0(this.a);

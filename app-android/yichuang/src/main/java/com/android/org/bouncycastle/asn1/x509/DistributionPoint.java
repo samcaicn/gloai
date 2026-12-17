@@ -41,7 +41,7 @@ public final class DistributionPoint extends ASN1Object {
         if (generalNames != null) {
             aSN1EncodableVector.add(new ASN1TaggedObject(false, 2, generalNames));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

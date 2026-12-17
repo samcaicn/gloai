@@ -12,7 +12,7 @@ import com.bytedance.android.live.textmessage.viewholder.c;
 import com.bytedance.android.live.textmessage.viewholder.config.TextConfig;
 import com.bytedance.android.live.textmessage.viewholder.f;
 import com.bytedance.android.live.textmessage.viewholder.g;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;

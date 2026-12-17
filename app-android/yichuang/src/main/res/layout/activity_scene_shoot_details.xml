@@ -94,7 +94,7 @@
             android:text="搭建直播场景"
             android:includeFontPadding="false"
             android:drawablePadding="5dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:drawableEnd="@drawable/icon_skip"
             android:layout_marginEnd="19dp"
             android:layout_alignParentEnd="true"/>

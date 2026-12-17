@@ -24,7 +24,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/title_bar_content_h"
             android:text="我的订单"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_alignParentEnd="true"
             android:paddingHorizontal="12dp"/>
         <TextView
@@ -41,7 +41,7 @@
             android:layout_height="@dimen/title_bar_content_h"
             android:text="分享商品"
             android:drawablePadding="4dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_3"
             android:drawableStart="@drawable/icon_share_goods"
             android:layout_alignParentEnd="true"
             android:paddingHorizontal="12dp"/>

@@ -546,7 +546,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v0, types: [com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$attachSnapHelper$snapHelper$1] */
     private final void attachSnapHelper() {
-        ?? r0 = new com.bytedance.android.livesdk.widget.c.a() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$attachSnapHelper$snapHelper$1
+        var r0 = new com.bytedance.android.livesdk.widget.c.a() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiDialog$attachSnapHelper$snapHelper$1
             public int findTargetSnapPosition(RecyclerView.LayoutManager layoutManager, int velocityX, int velocityY) {
                 int i;
                 int i2;

@@ -75,7 +75,7 @@ public class WebViewActivity extends BaseActivity {
             if (WebViewActivity.this.m == null) {
                 return;
             }
-            ?? r0 = WebViewActivity.this;
+            var r0 = WebViewActivity.this;
             r0.l();
             ((FrameLayout) r0.getWindow().getDecorView()).removeView(WebViewActivity.this.n);
             WebViewActivity.this.n = null;
@@ -114,11 +114,11 @@ public class WebViewActivity extends BaseActivity {
                 customViewCallback.onCustomViewHidden();
                 return;
             }
-            ?? r0 = WebViewActivity.this;
+            var r0 = WebViewActivity.this;
             r0.l();
             FrameLayout frameLayout = (FrameLayout) r0.getWindow().getDecorView();
             WebViewActivity webViewActivity = WebViewActivity.this;
-            ?? r3 = WebViewActivity.this;
+            var r3 = WebViewActivity.this;
             r3.l();
             webViewActivity.n = new j(r3);
             j jVar = WebViewActivity.this.n;
@@ -220,7 +220,7 @@ public class WebViewActivity extends BaseActivity {
                 public boolean b(File file, Object obj, f.g.a.n.h.j<File> jVar, DataSource dataSource, boolean z) {
                     String str = f.w.a.m.e.o() + File.separator + System.currentTimeMillis() + ".jpg";
                     f.w.a.m.e.d(file, str);
-                    ?? r1 = WebViewActivity.this;
+                    var r1 = WebViewActivity.this;
                     r1.l();
                     f.w.a.m.e.B(r1, str);
                     f.w.a.m.b.f("图片保存成功");
@@ -256,7 +256,7 @@ public class WebViewActivity extends BaseActivity {
             if (hitTestResult.getType() != 5 && hitTestResult.getType() != 8) {
                 return false;
             }
-            ?? r1 = WebViewActivity.this;
+            var r1 = WebViewActivity.this;
             r1.l();
             new AlertDialog.Builder(r1).setItems(new String[]{"保存图片"}, new a(hitTestResult)).show();
             return true;
@@ -410,7 +410,7 @@ public class WebViewActivity extends BaseActivity {
         @JavascriptInterface
         public void skipWebView(String str, String str2) {
             f.w.a.m.a.b("aaat", "url:" + str + ",title:" + str2);
-            ?? r0 = WebViewActivity.this;
+            var r0 = WebViewActivity.this;
             r0.l();
             WebViewActivity.d0(r0, str2, str, false);
         }

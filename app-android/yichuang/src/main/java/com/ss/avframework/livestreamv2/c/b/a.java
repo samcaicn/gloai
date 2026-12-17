@@ -896,10 +896,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     /* renamed from: com.ss.avframework.livestreamv2.c.b.a$8, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     class AnonymousClass8 implements b.e {
-        AnonymousClass8() {
-        }
-
-        @Override // com.ss.avframework.livestreamv2.c.b.e
+@Override // com.ss.avframework.livestreamv2.c.b.e
         public void a(com.ss.avframework.livestreamv2.c.b bVar, int i, long j, Object... objArr) {
             com.ss.avframework.livestreamv2.c.b bVar2 = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
             Handler b = com.ss.avframework.livestreamv2.c.b.g.a.b();

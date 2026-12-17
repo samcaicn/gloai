@@ -75,7 +75,7 @@ public class RecordSavePhotoActivity extends BaseActivity {
                     f.w.a.m.b.f("保存失败");
                     return;
                 }
-                ?? r1 = RecordSavePhotoActivity.this;
+                var r1 = RecordSavePhotoActivity.this;
                 r1.l();
                 e.B(r1, str);
                 f.w.a.m.b.f("保存成功");
@@ -83,7 +83,7 @@ public class RecordSavePhotoActivity extends BaseActivity {
                     RecordWorksFragment.l = str;
                 }
                 this.a.f();
-                ?? r0 = RecordSavePhotoActivity.this;
+                var r0 = RecordSavePhotoActivity.this;
                 r0.l();
                 RecordWorksActivity.G(r0);
                 c.i().e(LmZbActivity.class);

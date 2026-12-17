@@ -13,7 +13,7 @@ import com.bytedance.android.live.media.api.IMediaReplayService;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.bytedance.c.a.a.c;
+import com.bytedance.live.datacontext.util.c;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.bytedance.ies.sdk.widgets.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -37,7 +37,7 @@ public abstract class AbsMediaView extends ConstraintLayout {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u001a\u0010\u0002\u001a\u0016\u0012\u0004\u0012\u00020\u0004 \u0005*\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/live/datacontext/util/Optional;", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.live.media.impl.a$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class a<T> implements Consumer<com.bytedance.c.a.a.b<? extends Room>> {
+    static final class a<T> implements Consumer<com.bytedance.live.datacontext.a.b<? extends Room>> {
         final /* synthetic */ com.bytedance.android.live.core.utils.a.a a;
 
         a(com.bytedance.android.live.core.utils.a.a aVar) {
@@ -45,10 +45,10 @@ public abstract class AbsMediaView extends ConstraintLayout {
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.c.a.a.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.c.a.a.b.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.live.datacontext.a.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.live.datacontext.a.b.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.c.a.a.b<? extends Room> bVar) {
+        public final void a(com.bytedance.live.datacontext.a.b<? extends Room> bVar) {
             com.bytedance.android.live.core.utils.a.a aVar = this.a;
             l.b(bVar, "it");
             aVar.accept(c.a(bVar));
