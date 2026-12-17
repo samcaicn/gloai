@@ -6,7 +6,7 @@ import com.bytedance.android.livesdk.account.api.IAuthAbility;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.c.a.q;
@@ -86,7 +86,7 @@ public final class NewAuthReport {
         }
         RoomContext a5 = RoomContext.a.a(RoomContext.b, null, 0L, 3, null);
         map2.put("user_type", (a5 == null || (h = a5.h()) == null || !((Boolean) ZeusTransformUtils.preCheckCast(h.c(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) ? "audience" : "anchor");
-        com.bytedance.android.livesdk.u.b.i a6 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a6 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a6 == null || (a3 = a6.a()) == null || (str2 = (String) ZeusTransformUtils.preCheckCast(a3.get("enter_from_merge"), String.class, "com.byted.broadcast.lite")) == null) {
             str2 = "";
         }
@@ -97,7 +97,7 @@ public final class NewAuthReport {
         map2.put("enter_method", str4);
         map2.put("is_h5", "no_h5");
         map2.put("is_skip_confirm", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-        com.bytedance.android.livesdk.u.h.a().a(str, map2, new Object[]{LoginParams.class});
+        com.bytedance.android.livesdk.log.h.a().a(str, map2, new Object[]{LoginParams.class});
     }
 
     public final void a(boolean z) {
@@ -131,14 +131,14 @@ public final class NewAuthReport {
     public final void e() {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_coupon_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_coupon_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     public final void c(boolean z) {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("button_type", z ? "confirm" : b);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_coupon_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_coupon_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     public static /* synthetic */ void a(NewAuthReport newAuthReport, boolean z, String str, boolean z2, boolean z3, int i, Object obj) {
@@ -162,7 +162,7 @@ public final class NewAuthReport {
             str2 = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         }
         map2.put("is_coin", str2);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_aweme_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_aweme_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     public final void a(boolean z, boolean z2, boolean z3, String str, boolean z4, boolean z5) {
@@ -181,20 +181,20 @@ public final class NewAuthReport {
             str2 = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         }
         map2.put("is_coin", str2);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_aweme_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_aweme_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     public final void f() {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
-        com.bytedance.android.livesdk.u.h.a().a("tobsdk_livesdk_chest_keep_popup_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("tobsdk_livesdk_chest_keep_popup_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     public final void d(boolean z) {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("button_type", z ? "confirm" : "reject");
-        com.bytedance.android.livesdk.u.h.a().a("tobsdk_livesdk_chest_keep_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("tobsdk_livesdk_chest_keep_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     private final void a(HashMap<String, String> hashMap) {
@@ -219,7 +219,7 @@ public final class NewAuthReport {
             kotlin.jvm.internal.l.b(log_pb, "it.log_pb");
             map4.put(DefaultLivePlayerActivity.LOG_PB, log_pb);
         }
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a3 != null) {
             Map map5 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             String str = (String) ZeusTransformUtils.preCheckCast(a3.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite");

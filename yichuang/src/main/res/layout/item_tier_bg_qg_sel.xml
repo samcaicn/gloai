@@ -120,9 +120,9 @@
         android:text="场景名1"
         android:singleLine="true"
         android:includeFontPadding="false"
-        android:layout_below="@+id/card_content"
-        android:layout_alignStart="@+id/card_content"
-        android:layout_alignEnd="@+id/card_content"/>
+        android:layout_below="@+id/card_content_2"
+        android:layout_alignStart="@+id/card_content_3"
+        android:layout_alignEnd="@+id/card_content_4"/>
     <ImageView
         android:layout_gravity="center_horizontal"
         android:id="@+id/iv_sjx_sel"
@@ -132,11 +132,11 @@
         android:src="@drawable/ic_sjx_top"
         android:adjustViewBounds="true"
         android:tint="@color/white"
-        android:layout_below="@+id/tv_name"
+        android:layout_below="@+id/tv_name_2"
         android:layout_centerHorizontal="true"/>
     <View
         android:id="@+id/view_line"
         android:layout_width="6dp"
         android:layout_height="1dp"
-        android:layout_toEndOf="@+id/card_content"/>
+        android:layout_toEndOf="@+id/card_content_5"/>
 </RelativeLayout>

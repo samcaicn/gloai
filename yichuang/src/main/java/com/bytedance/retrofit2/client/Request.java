@@ -321,7 +321,7 @@ public final class Request {
         /* JADX WARN: Type inference failed for: r4v4, types: [com.bytedance.retrofit2.mime.TypedOutput] */
         /* JADX WARN: Type inference failed for: r4v5, types: [com.bytedance.retrofit2.mime.FormUrlEncodedTypedOutput] */
         public Builder method(String str, TypedOutput typedOutput) {
-            ?? r4 = (TypedOutput) ZeusTransformUtils.wrapperContextForParams(typedOutput, TypedOutput.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            var r4 = (TypedOutput) ZeusTransformUtils.wrapperContextForParams(typedOutput, TypedOutput.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             Objects.requireNonNull(str, "method == null");
             if (str.length() == 0) {
                 throw new IllegalArgumentException("method.length() == 0");

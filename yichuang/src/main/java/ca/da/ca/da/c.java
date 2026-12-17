@@ -205,7 +205,7 @@ public class c implements Handler.Callback, Comparator<ca.da.ca.ia.b> {
         Set set;
         Set set2;
         boolean z = false;
-        ?? r6 = 0;
+        var r6 = 0;
         String[] strArr = null;
         r6 = 0;
         r6 = 0;

@@ -49,7 +49,7 @@ public abstract class l extends n<a> {
         if (roomDecoration.isTimeDecoration()) {
             HashMap hashMap = new HashMap();
             hashMap.put("enter_from_merge", "live_sticker");
-            com.bytedance.android.livesdk.u.h.a().a("live_timetable_show", hashMap, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("live_timetable_show", hashMap, new Object[0]);
         }
     }
 

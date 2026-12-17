@@ -235,7 +235,7 @@ public final class ObservableFlatMap<T, U> extends AbstractObservableWithUpstrea
                     }
                 } else {
                     SimplePlainQueue<U> simplePlainQueue2 = this.queue;
-                    ?? r1 = simplePlainQueue2;
+                    var r1 = simplePlainQueue2;
                     if (simplePlainQueue2 == false) {
                         if (this.maxConcurrency == Integer.MAX_VALUE) {
                             simplePlainQueue = new SpscLinkedArrayQueue(this.bufferSize);

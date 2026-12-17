@@ -32,7 +32,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.al;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.config.bm;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.StringUtils;
@@ -255,7 +255,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
             Map map = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("function_type", "audience");
             map.put("live_type", "video_live");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_audience_call_up_show", map, new Object[]{s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_audience_call_up_show", map, new Object[]{s.class});
         }
     }
 
@@ -402,7 +402,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
             l.b(a2, "ServiceManager.getServic…eractService::class.java)");
             j.a(map, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()), (Integer) null, 4, (Object) null);
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("live_type", ((LiveMode) ZeusTransformUtils.preCheckCast(this.f4796a.a, LiveMode.class, "com.byted.broadcast.lite")) == LiveMode.VIDEO ? "video_live" : "voice_live");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_anchor", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_anchor", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
         }
     }
 
@@ -429,7 +429,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
             l.b(a2, "ServiceManager.getServic…eractService::class.java)");
             j.a(map, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()), (Integer) null, 4, (Object) null);
             hashMap.put("live_type", liveMode == LiveMode.VIDEO ? "video_live" : "voice_live");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_anchor", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_anchor", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
         }
         if (this.r) {
             com.bytedance.android.live.linkpk.d.h().r = "more_panel_show";

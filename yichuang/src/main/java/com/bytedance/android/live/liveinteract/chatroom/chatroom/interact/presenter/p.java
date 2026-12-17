@@ -31,7 +31,7 @@ import com.bytedance.android.livesdk.message.model.bz;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.message.model.dq;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.h;
 import com.bytedance.android.livesdkapi.app.AppConstants;
@@ -551,7 +551,7 @@ public class p extends n<a> implements g {
             hashMap.put("room_type", room.getStreamType() == LiveMode.AUDIO ? "radio" : "video");
         }
         hashMap.put("audience_connection_type", "voice");
-        com.bytedance.android.livesdk.u.h.a().a("audience_connection_apply", hashMap, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click"), s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("audience_connection_apply", hashMap, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click"), s.class, Room.class});
     }
 
     private void x() {
@@ -605,11 +605,7 @@ public class p extends n<a> implements g {
     public class AnonymousClass3 implements IHostPlugin.Callback {
         public void onCancel(String str) {
         }
-
-        AnonymousClass3() {
-        }
-
-        public void onSuccess(String str) {
+public void onSuccess(String str) {
             ((y) ZeusTransformUtils.preCheckCast(((IBroadcastService) ZeusTransformUtils.preCheckCast(e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).loadShortVideoRes().as(p.this.q()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$p$3$WwPkQ8-Vi9u6W97b4X6dMxwMKvA
                 public final void accept(Object obj) {
                     p.AnonymousClass3.this.a((Integer) obj);
@@ -913,7 +909,7 @@ public class p extends n<a> implements g {
             hashMap.put("room_type", room.getStreamType() == LiveMode.AUDIO ? "radio" : "video");
         }
         hashMap.put("audience_connection_type", "video");
-        com.bytedance.android.livesdk.u.h.a().a("audience_connection_success", hashMap, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click"), s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("audience_connection_success", hashMap, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click"), s.class, Room.class});
     }
 
     public void c(String str, String str2) {

@@ -25,10 +25,10 @@ import com.bytedance.android.livesdk.feed.drawerfeed.event.DrawerItemLongPressEv
 import com.bytedance.android.livesdk.feed.drawerfeed.widget.FixedRatioRelativeLayout;
 import com.bytedance.android.livesdk.feed.openui.LiveCoverConfigExtend;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.c.j;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.model.j;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.user.f;
 import com.bytedance.android.livesdk.user.k;
 import com.bytedance.android.livesdk.widget.LiveCoverOptView;

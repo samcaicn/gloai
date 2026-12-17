@@ -87,6 +87,6 @@ public class f {
     public static void a(int i) {
         HashMap hashMap = new HashMap();
         hashMap.put("error_type", String.valueOf(i));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_client_network_error", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_client_network_error", hashMap, new Object[0]);
     }
 }

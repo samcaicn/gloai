@@ -138,7 +138,7 @@ public final class PkGradeChangeResultView extends ConstraintLayout {
                         SettingKey settingKey3 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                         l.b(settingKey3, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                         com.bytedance.android.livesdk.config.an anVar2 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), Map.class, "com.byted.broadcast.lite")).get(5L), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView, anVar2 != null ? anVar2.Y : null);
+                        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView, anVar2 != null ? anVar2.Y : null);
                         return;
                     }
                 }
@@ -160,7 +160,7 @@ public final class PkGradeChangeResultView extends ConstraintLayout {
                         SettingKey settingKey6 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                         l.b(settingKey6, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                         com.bytedance.android.livesdk.config.an anVar4 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey6.getValue(), Map.class, "com.byted.broadcast.lite")).get(5L), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView2, anVar4 != null ? anVar4.W : null);
+                        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView2, anVar4 != null ? anVar4.W : null);
                         return;
                     }
                 }
@@ -182,7 +182,7 @@ public final class PkGradeChangeResultView extends ConstraintLayout {
                 SettingKey settingKey9 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                 l.b(settingKey9, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                 com.bytedance.android.livesdk.config.an anVar6 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey9.getValue(), Map.class, "com.byted.broadcast.lite")).get(5L), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView3, anVar6 != null ? anVar6.Z : null);
+                com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView3, anVar6 != null ? anVar6.Z : null);
                 return;
             }
         }

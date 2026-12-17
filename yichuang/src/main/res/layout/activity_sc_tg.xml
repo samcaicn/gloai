@@ -21,7 +21,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/title_bar_content_h"
             android:text="规则说明"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_marginEnd="12dp"
             android:layout_alignParentEnd="true"/>
     </RelativeLayout>
@@ -118,7 +118,7 @@
                         android:layout_height="20dp"
                         android:src="@drawable/icon_tdz_fc_del"
                         android:layout_marginStart="-10dp"
-                        android:layout_toEndOf="@+id/card_sc_root"/>
+                        android:layout_toEndOf="@+id/card_sc_root_2"/>
                     <TextView
                         android:textSize="14sp"
                         android:textColor="#29325a"
@@ -129,7 +129,7 @@
                         android:layout_marginTop="6dp"
                         android:layout_marginRight="10dp"
                         android:text="投稿名称"
-                        android:layout_below="@+id/card_sc_root"
+                        android:layout_below="@+id/card_sc_root_3"
                         android:layout_centerHorizontal="true"/>
                 </RelativeLayout>
             </FrameLayout>

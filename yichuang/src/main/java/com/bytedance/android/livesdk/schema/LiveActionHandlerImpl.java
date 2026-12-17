@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.browser.IBrowserService;
-import com.bytedance.android.live.core.c.a;
+import com.bytedance.android.live.core.monitor.a;
 import com.bytedance.android.live.core.c.g;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;

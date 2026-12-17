@@ -378,7 +378,7 @@ public class StaggeredGridLayoutManager extends RecyclerView.LayoutManager imple
         int i4;
         int decoratedMeasurement2;
         boolean areAllStartsEqual;
-        ?? r9 = 0;
+        var r9 = 0;
         this.mRemainingSpans.set(0, this.mSpanCount, true);
         if (this.mLayoutState.mInfinite) {
             i2 = layoutState.mLayoutDirection == 1 ? ActivityChooserView.ActivityChooserViewAdapter.MAX_ACTIVITY_COUNT_UNLIMITED : Integer.MIN_VALUE;

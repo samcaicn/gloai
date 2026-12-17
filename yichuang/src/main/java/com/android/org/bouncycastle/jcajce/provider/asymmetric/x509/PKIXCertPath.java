@@ -198,7 +198,7 @@ public class PKIXCertPath extends CertPath {
             while (listIterator.hasPrevious()) {
                 aSN1EncodableVector.add(toASN1Object((X509Certificate) listIterator.previous()));
             }
-            ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+            var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
             aSN1Sequence.bodyLength = -1;
             return toDEREncoded(aSN1Sequence);
         }
@@ -210,10 +210,10 @@ public class PKIXCertPath extends CertPath {
             }
             ASN1Integer aSN1Integer = new ASN1Integer(1L);
             DERSet dERSet = new DERSet();
-            ?? aSN1Set = new ASN1Set(aSN1EncodableVector2, true);
+            var aSN1Set = new ASN1Set(aSN1EncodableVector2, true);
             aSN1Set.bodyLength = -1;
             DERSet dERSet2 = new DERSet();
-            ?? obj = new Object();
+            var obj = new Object();
             obj.version = aSN1Integer;
             obj.digestAlgorithms = dERSet;
             obj.contentInfo = contentInfo;

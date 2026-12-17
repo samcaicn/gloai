@@ -275,7 +275,7 @@ public class ScDetailsActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
-            ?? r1 = ScDetailsActivity.this;
+            var r1 = ScDetailsActivity.this;
             r1.l();
             f.q.b.i.b bVar = new f.q.b.i.b(r1, ScDetailsActivity.this.t);
             bVar.w(true);
@@ -544,7 +544,7 @@ public class ScDetailsActivity extends BaseActivity {
             public void a(HashMap<Object, String> hashMap) {
                 f.r.a.n.g.s.i().H(this.a);
                 f.w.a.m.b.f("已将该场景组添加到我的场景组");
-                ?? r2 = ScDetailsActivity.this;
+                var r2 = ScDetailsActivity.this;
                 r2.l();
                 MaterialThemeActivity.U0(r2, m.this.a);
             }
@@ -559,7 +559,7 @@ public class ScDetailsActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 q.a.a.c.c().l(new s0());
-                ?? r0 = ScDetailsActivity.this;
+                var r0 = ScDetailsActivity.this;
                 r0.l();
                 MaterialThemeActivity.U0(r0, m.this.a);
             }
@@ -594,7 +594,7 @@ public class ScDetailsActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
             @Override // java.lang.Runnable
             public void run() {
-                ?? r0 = ScDetailsActivity.this;
+                var r0 = ScDetailsActivity.this;
                 r0.l();
                 MaterialThemeActivity.U0(r0, n.this.b);
             }
@@ -656,7 +656,7 @@ public class ScDetailsActivity extends BaseActivity {
         public void onError(Throwable th) {
             super.onError(th);
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = ScDetailsActivity.this;
+            var r3 = ScDetailsActivity.this;
             r3.l();
             if (f.r.a.p.a0.a(r3)) {
                 return;
@@ -759,7 +759,7 @@ public class ScDetailsActivity extends BaseActivity {
             f.w.a.m.e.e(this.e);
             ScDetailsActivity.this.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = ScDetailsActivity.this;
+            var r3 = ScDetailsActivity.this;
             r3.l();
             if (f.r.a.p.a0.a(r3)) {
                 return;
@@ -835,7 +835,7 @@ public class ScDetailsActivity extends BaseActivity {
         public void onError(Throwable th) {
             super.onError(th);
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = ScDetailsActivity.this;
+            var r3 = ScDetailsActivity.this;
             r3.l();
             if (f.r.a.p.a0.a(r3)) {
                 return;
@@ -891,7 +891,7 @@ public class ScDetailsActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
             @Override // f.w.a.g.d
             public void c() {
-                ?? r0 = ScDetailsActivity.this;
+                var r0 = ScDetailsActivity.this;
                 r0.l();
                 LmZbActivity.q6(r0);
             }

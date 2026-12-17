@@ -83,7 +83,7 @@ public class YpOpenActivity extends BaseActivity {
                 if (id != 2131364795) {
                     return;
                 }
-                ?? r3 = YpOpenActivity.this;
+                var r3 = YpOpenActivity.this;
                 r3.l();
                 new TdScFreeGetPop(r3).a0();
                 return;
@@ -203,7 +203,7 @@ public class YpOpenActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r0v0, types: [com.six.common.base.BaseActivity, android.app.Activity, com.luxin.yichuang.ui.act.YpOpenActivity] */
         @Override // com.luxin.yichuang.pop.TdScNoJpOpenTipPop.a
         public void a() {
-            ?? r0 = YpOpenActivity.this;
+            var r0 = YpOpenActivity.this;
             r0.l();
             VipActivity.W0(r0);
         }
@@ -226,7 +226,7 @@ public class YpOpenActivity extends BaseActivity {
                 return;
             }
             f.w.a.m.b.f("领取成功");
-            ?? r1 = YpOpenActivity.this;
+            var r1 = YpOpenActivity.this;
             r1.l();
             CloudDiskActivity.e0(r1);
             YpOpenActivity.this.finish();
@@ -265,7 +265,7 @@ public class YpOpenActivity extends BaseActivity {
         public void d(String str, BaseObjectResponse<PayVipBean> baseObjectResponse) {
             if (YpOpenActivity.this.k == null) {
                 YpOpenActivity ypOpenActivity = YpOpenActivity.this;
-                ?? r1 = YpOpenActivity.this;
+                var r1 = YpOpenActivity.this;
                 r1.l();
                 ypOpenActivity.k = new PlayPop(r1);
                 YpOpenActivity.this.k.I0(new a());
@@ -342,7 +342,7 @@ public class YpOpenActivity extends BaseActivity {
             if (YpOpenActivity.this.tvOpen == null) {
                 return;
             }
-            ?? r3 = YpOpenActivity.this;
+            var r3 = YpOpenActivity.this;
             r3.l();
             JhTipPop jhTipPop = new JhTipPop(r3);
             jhTipPop.g0("购买成功");

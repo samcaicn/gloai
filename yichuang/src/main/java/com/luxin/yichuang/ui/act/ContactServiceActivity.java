@@ -110,7 +110,7 @@ public class ContactServiceActivity extends MyActivity {
             if (TextUtils.isEmpty(ContactServiceActivity.this.j)) {
                 return;
             }
-            ?? r0 = ContactServiceActivity.this;
+            var r0 = ContactServiceActivity.this;
             r0.M();
             m.c(r0, ContactServiceActivity.this.j, m.a() + "客服二维码.png", new a(this));
         }

@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeE
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.message.model.dq;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.f;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -175,7 +175,7 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
         }
         n a2 = j.a((Function0) ZeusTransformUtils.preCheckCast(e.a, Function0.class, "com.byted.broadcast.lite"));
         ((SwitchCameraContext) ZeusTransformUtils.preCheckCast(a2.a(), SwitchCameraContext.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "ISwitchCameraManager");
+        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "ISwitchCameraManager");
         this.b.add((Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite"));
     }
 
@@ -327,7 +327,7 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
                                     ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("play_type", "video_friend");
                                 }
                             }
-                            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_open_popup_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_open_popup_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
                             return;
                         }
                         return;
@@ -425,7 +425,7 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("play_type", "video_friend");
             }
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_audience_connection_open_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_audience_connection_open_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCameraManager

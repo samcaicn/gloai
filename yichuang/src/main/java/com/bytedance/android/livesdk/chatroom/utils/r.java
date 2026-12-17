@@ -7,7 +7,7 @@ import com.bytedance.android.livehostapi.business.IHostFeed;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.h;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.u.b.i;
+import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.RankInfoList;
 import com.bytedance.common.utility.StringUtils;
@@ -155,7 +155,7 @@ public class r {
     }
 
     public static void a(boolean z, Bundle bundle) {
-        i a = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        i a = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (!d(bundle) || a == null) {
             return;
         }

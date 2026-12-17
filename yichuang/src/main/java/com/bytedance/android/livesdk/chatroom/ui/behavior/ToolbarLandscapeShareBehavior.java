@@ -10,7 +10,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.NewTool
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.HorizontalPlayEvent;
 import com.bytedance.ies.sdk.widgets.a;
@@ -61,10 +61,10 @@ public final class ToolbarLandscapeShareBehavior implements n.b {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_record_recording_horizontal_change_tip, "string", "ttlive_record_recording_horizontal_change_tip"));
             return;
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_click_share_button", ak.a(), new Object[]{new s().b("live").f("click").a("live_detail"), Room.class});
-        com.bytedance.android.livesdk.u.h.a = IHostAction.IBeautyValueChangeService.GENDER_MALE;
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_click_share_button", ak.a(), new Object[]{new s().b("live").f("click").a("live_detail"), Room.class});
+        com.bytedance.android.livesdk.log.h.a = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         com.bytedance.android.livesdk.ak.a.a().a(new HorizontalPlayEvent(1, "source_for_share_request_landscape"));
-        com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
         kotlin.n[] nVarArr = new kotlin.n[2];
         Room room = this.a;
         nVarArr[0] = t.a(DefaultLivePlayerActivity.ROOM_ID, room != null ? String.valueOf(room.getId()) : null);

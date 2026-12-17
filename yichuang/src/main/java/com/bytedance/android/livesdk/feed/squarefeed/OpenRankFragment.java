@@ -1031,7 +1031,7 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
         map.put("to_user_id", ownerUserId2 != null ? ownerUserId2 : "");
         map.put("room_in_or_out", "out");
         map.put("is_ad", "no_ad");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_dislike", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_dislike", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     @Override // com.bytedance.android.livesdk.feed.IFeedLiveParams

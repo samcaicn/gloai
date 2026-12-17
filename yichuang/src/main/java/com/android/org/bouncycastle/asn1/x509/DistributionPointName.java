@@ -31,7 +31,7 @@ public final class DistributionPointName extends ASN1Object implements ASN1Choic
     public static DistributionPointName getInstance(ASN1TaggedObject aSN1TaggedObject) {
         ASN1TaggedObject aSN1TaggedObject2 = ASN1TaggedObject.getInstance(aSN1TaggedObject.obj.toASN1Primitive());
         if (aSN1TaggedObject2 != 0 && !(aSN1TaggedObject2 instanceof DistributionPointName)) {
-            ?? obj = new Object();
+            var obj = new Object();
             int i = aSN1TaggedObject2.tagNo;
             obj.type = i;
             if (i == 0) {

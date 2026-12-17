@@ -1128,7 +1128,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
     @LynxProp(name = "accessibility-element")
     public void setAccessibilityElement(com.lynx.react.bridge.a aVar) {
         com.lynx.react.bridge.a aVar2 = (com.lynx.react.bridge.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.react.bridge.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        ?? r0 = 1;
+        var r0 = 1;
         r0 = 1;
         r0 = 1;
         if (aVar2 != null) {

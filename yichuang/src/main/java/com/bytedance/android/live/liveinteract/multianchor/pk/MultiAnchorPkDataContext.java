@@ -18,7 +18,7 @@ import com.bytedance.android.livesdk.message.model.bo;
 import com.bytedance.android.livesdk.message.model.bx;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.ch;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdkapi.AppLifeCycleMonitor;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
@@ -29,7 +29,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.TeamTask;
 import com.bytedance.android.livesdkapi.depend.model.live.TeamTaskConfig;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.BattleStatsMeta;
-import com.bytedance.c.a.aa;
+import com.bytedance.live.datacontext.aa;
 import com.bytedance.c.a.ac;
 import com.bytedance.c.a.z;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -840,7 +840,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.c.a.g implemen
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("connection_type", "npk");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_transform", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_status", "connection");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_success", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_success", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
     }
 
     private final void a(int i2, int i3) {
@@ -899,7 +899,7 @@ public final class MultiAnchorPkDataContext extends com.bytedance.c.a.g implemen
             str2 = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;
         }
         map4.put("guest_in", str2);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_end", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_end", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});
     }
 
     /* renamed from: j, reason: from getter */

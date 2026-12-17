@@ -29,7 +29,7 @@ public final class GeneralSubtree extends ASN1Object {
         if (aSN1Integer2 != null) {
             aSN1EncodableVector.add(new ASN1TaggedObject(false, 1, aSN1Integer2));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

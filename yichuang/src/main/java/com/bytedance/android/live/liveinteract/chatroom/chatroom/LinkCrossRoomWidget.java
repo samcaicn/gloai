@@ -37,13 +37,13 @@ import com.bytedance.android.live.liveinteract.widget.widget.PkTitleLayout;
 import com.bytedance.android.live.room.e;
 import com.bytedance.android.livesdk.chatroom.event.UserProfileEvent;
 import com.bytedance.android.livesdk.chatroom.event.u;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.common.AnchorPauseTipsView;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.br;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.aj;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
@@ -424,11 +424,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
         /* JADX INFO: Access modifiers changed from: private */
         public static /* synthetic */ void a(Throwable th) throws Exception {
         }
-
-        AnonymousClass1() {
-        }
-
-        @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.LinkInRoomMuteView.b
+@Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.LinkInRoomMuteView.b
         public void a(boolean z) {
             if (LinkCrossRoomWidget.this.j == null || !LinkCrossRoomWidget.this.d) {
                 return;
@@ -939,7 +935,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
             hashMap.put("connection_type", PkFeedbackDialog.f4617b);
         }
         hashMap.put("click_anchor_id", String.valueOf(this.k.e));
-        com.bytedance.android.livesdk.u.h.a().a("right_anchor_click", hashMap, new Object[]{new s().b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click").a("live_detail").e("live_detail"), com.bytedance.android.live.linkpk.c.h().l(), Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("right_anchor_click", hashMap, new Object[]{new s().b(ILivePushWrapper.ClickTypeWrapper.LIVE).f("click").a("live_detail").e("live_detail"), com.bytedance.android.live.linkpk.c.h().l(), Room.class, s.class});
     }
 
     private void u() {
@@ -1038,7 +1034,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
         hashMap.put("guest_link_mic_id", this.k.h);
         hashMap.put("vendor", a.CC.a());
         hashMap.put("extra", str2);
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", hashMap);
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", hashMap);
     }
 
     public void a(com.bytedance.android.livesdk.chatroom.event.y yVar) {
@@ -1049,7 +1045,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
             HashMap hashMap = new HashMap();
             hashMap.put("interact_function", PkFeedbackDialog.f4617b);
             hashMap.put("anchor_status", "background");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_suspend_reminder_show", hashMap, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_suspend_reminder_show", hashMap, new Object[]{s.class, Room.class});
             UIUtils.setViewVisibility(this.s, 0);
             return;
         }
@@ -1057,7 +1053,7 @@ public class LinkCrossRoomWidget extends BaseLinkWidget implements Observer<com.
             HashMap hashMap2 = new HashMap();
             hashMap2.put("interact_function", PkFeedbackDialog.f4617b);
             hashMap2.put("anchor_status", "suspend");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_suspend_reminder_show", hashMap2, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_suspend_reminder_show", hashMap2, new Object[]{s.class, Room.class});
             UIUtils.setViewVisibility(this.s, 4);
         }
     }

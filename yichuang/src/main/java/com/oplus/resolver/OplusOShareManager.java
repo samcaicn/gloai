@@ -37,10 +37,7 @@ public class OplusOShareManager {
     /* renamed from: com.oplus.resolver.OplusOShareManager$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_26_039.dex */
     public class AnonymousClass1 extends IOplusOshareInitListener.Stub {
-        AnonymousClass1() {
-        }
-
-        @Override // com.oplus.oshare.IOplusOshareInitListener
+@Override // com.oplus.oshare.IOplusOshareInitListener
         public void onShareUninit() throws RemoteException {
             Log.d(OplusOShareManager.TAG, "onShareUninit");
             if (OplusOShareManager.this.mOShareServiceUtil != null) {

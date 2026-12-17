@@ -11,7 +11,7 @@ import com.bytedance.android.livesdk.action.BaseActionMethod;
 import com.bytedance.android.livesdk.chatroom.api.RoomRetrofitApi;
 import com.bytedance.android.livesdk.chatroom.model.ShareReportResult;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdk.utils.x;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
@@ -202,7 +202,7 @@ public final class ShareAction extends BaseActionMethod<Void> {
             }
         } catch (Exception unused) {
         }
-        com.bytedance.android.livesdk.u.h.a().a("share", b, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("share", b, new Object[]{new s(), Room.class});
     }
 
     private final boolean isBroadcastVideo(boolean isAnchor, Room room) {

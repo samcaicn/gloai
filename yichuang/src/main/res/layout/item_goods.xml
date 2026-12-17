@@ -94,7 +94,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="1dp"
                     android:layout_centerVertical="true"
-                    android:layout_alignEnd="@+id/tv_price_line"/>
+                    android:layout_alignEnd="@+id/tv_price_line_2"/>
             </RelativeLayout>
             <View
                 android:layout_width="0dp"

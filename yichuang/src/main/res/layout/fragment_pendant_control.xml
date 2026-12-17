@@ -29,7 +29,7 @@
         android:layout_height="329dp"
         android:src="@drawable/icon_arrows_indicate"
         android:adjustViewBounds="true"
-        android:layout_alignTop="@+id/ll_current_bg_name"
+        android:layout_alignTop="@+id/ll_current_bg_name_2"
         android:rotation="180"
         android:layout_marginStart="3dp"/>
     <androidx.recyclerview.widget.RecyclerView
@@ -37,7 +37,7 @@
         android:layout_width="match_parent"
         android:layout_height="306dp"
         android:layout_marginTop="10dp"
-        android:layout_below="@+id/ll_current_bg_name"
+        android:layout_below="@+id/ll_current_bg_name_3"
         android:layout_marginStart="18dp"/>
     <LinearLayout
         android:gravity="center_vertical"
@@ -47,7 +47,7 @@
         android:layout_marginLeft="5dp"
         android:layout_marginTop="2dp"
         android:layout_marginRight="5dp"
-        android:layout_below="@+id/recyclerView">
+        android:layout_below="@+id/recyclerView_2">
         <ImageView
             android:layout_width="wrap_content"
             android:layout_height="10dp"

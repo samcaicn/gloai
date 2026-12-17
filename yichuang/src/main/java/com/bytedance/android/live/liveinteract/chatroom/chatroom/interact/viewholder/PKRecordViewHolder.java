@@ -18,8 +18,8 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contra
 import com.bytedance.android.livesdk.chatroom.event.UserProfileEvent;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.live.BaseUserInfo;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRecord;
@@ -100,7 +100,7 @@ public final class PKRecordViewHolder extends RecyclerView.ViewHolder {
         l.b(view3, "itemView");
         VHeadView vHeadView3 = (VHeadView) ZeusTransformUtils.preCheckCast(view3.findViewById(ZeusTransformUtils.mapRes(R.id.head_view, "id", "head_view")), VHeadView.class, "com.byted.broadcast.lite");
         l.b(vHeadView3, "itemView.head_view");
-        com.bytedance.android.livesdk.chatroom.n.l.b(vHeadView, imageModel, width, vHeadView3.getHeight(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"));
+        com.bytedance.android.livesdk.chatroom.utils.l.b(vHeadView, imageModel, width, vHeadView3.getHeight(), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"));
         View view4 = this.itemView;
         l.b(view4, "itemView");
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(view4.findViewById(ZeusTransformUtils.mapRes(R.id.tv_nick_name, "id", "tv_nick_name")), TextView.class, "com.byted.broadcast.lite");
@@ -184,7 +184,7 @@ public final class PKRecordViewHolder extends RecyclerView.ViewHolder {
                     SettingKey settingKey4 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                     l.b(settingKey4, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                     com.bytedance.android.livesdk.config.an anVar2 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey4.getValue(), Map.class, "com.byted.broadcast.lite")).get(Long.valueOf(j2)), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                    com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView3, anVar2 != null ? anVar2.P : null);
+                    com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView3, anVar2 != null ? anVar2.P : null);
                     View view16 = this.itemView;
                     l.b(view16, "itemView");
                     HSImageView hSImageView4 = (HSImageView) ZeusTransformUtils.preCheckCast(view16.findViewById(ZeusTransformUtils.mapRes(R.id.iv_invite_another, "id", "iv_invite_another")), HSImageView.class, "com.byted.broadcast.lite");
@@ -288,7 +288,7 @@ public final class PKRecordViewHolder extends RecyclerView.ViewHolder {
                     SettingKey settingKey9 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                     l.b(settingKey9, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                     com.bytedance.android.livesdk.config.an anVar6 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey9.getValue(), Map.class, "com.byted.broadcast.lite")).get(Long.valueOf(j3)), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                    com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView7, anVar6 != null ? anVar6.K : null);
+                    com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView7, anVar6 != null ? anVar6.K : null);
                 }
             }
             View view29 = this.itemView;
@@ -314,7 +314,7 @@ public final class PKRecordViewHolder extends RecyclerView.ViewHolder {
                         SettingKey settingKey12 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                         l.b(settingKey12, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                         com.bytedance.android.livesdk.config.an anVar8 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey12.getValue(), Map.class, "com.byted.broadcast.lite")).get(Long.valueOf(j4)), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView8, anVar8 != null ? anVar8.M : null);
+                        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView8, anVar8 != null ? anVar8.M : null);
                     }
                 }
                 View view31 = this.itemView;
@@ -337,7 +337,7 @@ public final class PKRecordViewHolder extends RecyclerView.ViewHolder {
                         SettingKey settingKey15 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                         l.b(settingKey15, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                         com.bytedance.android.livesdk.config.an anVar10 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey15.getValue(), Map.class, "com.byted.broadcast.lite")).get(Long.valueOf(j5)), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView9, anVar10 != null ? anVar10.L : null);
+                        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView9, anVar10 != null ? anVar10.L : null);
                     }
                 }
                 View view33 = this.itemView;
@@ -377,7 +377,7 @@ public final class PKRecordViewHolder extends RecyclerView.ViewHolder {
                         SettingKey settingKey18 = LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE;
                         l.b(settingKey18, "LiveConfigSettingKeys.LIVE_PK_SKIN_PACKAGE");
                         com.bytedance.android.livesdk.config.an anVar12 = (com.bytedance.android.livesdk.config.an) ZeusTransformUtils.preCheckCast(((Map) ZeusTransformUtils.preCheckCast(settingKey18.getValue(), Map.class, "com.byted.broadcast.lite")).get(Long.valueOf(j6)), com.bytedance.android.livesdk.config.an.class, "com.byted.broadcast.lite");
-                        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView10, anVar12 != null ? anVar12.R : null);
+                        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView10, anVar12 != null ? anVar12.R : null);
                         View view37 = this.itemView;
                         l.b(view37, "itemView");
                         HSImageView hSImageView11 = (HSImageView) ZeusTransformUtils.preCheckCast(view37.findViewById(ZeusTransformUtils.mapRes(R.id.iv_consecutive_victory, "id", "iv_consecutive_victory")), HSImageView.class, "com.byted.broadcast.lite");

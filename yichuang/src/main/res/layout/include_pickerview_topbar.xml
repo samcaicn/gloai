@@ -23,13 +23,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_toLeftOf="@+id/btnSubmit"
-        android:layout_toRightOf="@+id/btnCancel"
+        android:layout_toRightOf="@+id/btnCancel_2"
         android:layout_centerVertical="true"/>
     <Button
         android:textSize="@dimen/pickerview_topbar_btn_textsize"
         android:textColor="@drawable/selector_pickerview_btn"
         android:gravity="center"
-        android:id="@+id/btnSubmit"
+        android:id="@+id/btnSubmit_2"
         android:background="@android:color/transparent"
         android:paddingRight="@dimen/pickerview_topbar_padding"
         android:layout_width="wrap_content"

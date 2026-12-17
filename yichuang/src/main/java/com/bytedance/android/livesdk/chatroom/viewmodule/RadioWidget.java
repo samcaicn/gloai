@@ -37,7 +37,7 @@ import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.by;
 import com.bytedance.android.livesdk.message.model.bz;
 import com.bytedance.android.livesdk.rank.IRankService;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ac;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
@@ -612,7 +612,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
             HashMap hashMap = new HashMap();
             hashMap.put("user_id", user.getId());
             hashMap.put("user_type", str);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_seat_head_click", hashMap, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_seat_head_click", hashMap, new Object[]{s.class, Room.class});
         }
     }
 
@@ -629,7 +629,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_cover_wait_for_review, "string", "ttlive_live_radio_cover_wait_for_review"));
         HashMap hashMap = new HashMap();
         hashMap.put("is_success", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        com.bytedance.android.livesdk.u.h.a().a("background_pic_upload", hashMap, new Object[]{new s().a("live_take_detail").b("live_take"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("background_pic_upload", hashMap, new Object[]{new s().a("live_take_detail").b("live_take"), Room.class});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.presenter.RadioViewPresenter.a
@@ -638,7 +638,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_cover_upload_failed, "string", "ttlive_live_radio_cover_upload_failed"));
         HashMap hashMap = new HashMap();
         hashMap.put("is_success", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-        com.bytedance.android.livesdk.u.h.a().a("background_pic_upload", hashMap, new Object[]{new s().a("live_take_detail").b("live_take"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("background_pic_upload", hashMap, new Object[]{new s().a("live_take_detail").b("live_take"), Room.class});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.presenter.RadioViewPresenter.a

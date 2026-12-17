@@ -13,7 +13,7 @@
         android:background="#a7d5fd"
         android:layout_width="match_parent"
         android:layout_height="211dp"
-        android:layout_below="@+id/title_bar">
+        android:layout_below="@+id/title_bar_2">
         <RelativeLayout
             android:gravity="center"
             android:layout_gravity="center_horizontal"
@@ -48,12 +48,12 @@
         android:layout_height="120dp"
         android:src="@drawable/img_zb_yy_bg"
         android:scaleType="centerCrop"
-        android:layout_below="@+id/fl_surface_root"/>
+        android:layout_below="@+id/fl_surface_root_2"/>
     <FrameLayout
         android:layout_width="100dp"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@+id/iv_bg1"
-        android:layout_alignBottom="@+id/iv_bg1">
+        android:layout_alignTop="@+id/iv_bg1_2"
+        android:layout_alignBottom="@+id/iv_bg1_3">
         <com.six.common.view.NiceImageView
             android:layout_gravity="center_horizontal"
             android:id="@+id/iv_user_head2"
@@ -80,13 +80,13 @@
         android:layout_marginBottom="-1dp"
         android:src="@drawable/img_zb_yy_bg3"
         android:adjustViewBounds="true"
-        android:layout_alignBottom="@+id/iv_bg1"/>
+        android:layout_alignBottom="@+id/iv_bg1_4"/>
     <LinearLayout
         android:orientation="vertical"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="25dp"
-        android:layout_alignTop="@+id/iv_bg1"
+        android:layout_alignTop="@+id/iv_bg1_5"
         android:layout_marginStart="100dp">
         <TextView
             android:textSize="22sp"
@@ -112,7 +112,7 @@
         android:background="@color/white"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/iv_bg1">
+        android:layout_below="@+id/iv_bg1_6">
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="0dp"

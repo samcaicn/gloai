@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.jsbridge.methods.draft;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
 import kotlin.Metadata;

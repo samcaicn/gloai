@@ -102,11 +102,11 @@ public class d extends com.bytedance.android.livesdk.h {
         hashMap.put("connection_type", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getLinkConnectionType());
         hashMap.put("anchor_cnt", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getLinkAnchorCount());
         hashMap.put("is_mention_again", "0");
-        com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+        com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
         if (com.bytedance.android.live.linkpk.c.h().N == 0) {
             iVar.a(com.bytedance.android.live.linkpk.c.h().g);
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_mute_window", hashMap, new Object[]{iVar, com.bytedance.android.live.linkpk.c.h().l(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_mute_window", hashMap, new Object[]{iVar, com.bytedance.android.live.linkpk.c.h().l(), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -118,11 +118,11 @@ public class d extends com.bytedance.android.livesdk.h {
         hashMap.put("connection_type", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getLinkConnectionType());
         hashMap.put("anchor_cnt", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getLinkAnchorCount());
         hashMap.put("is_mention_again", ((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.bF.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "0" : "1");
-        com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+        com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
         if (com.bytedance.android.live.linkpk.c.h().N == 0) {
             iVar.a(com.bytedance.android.live.linkpk.c.h().g);
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_mute_window", hashMap, new Object[]{iVar, com.bytedance.android.live.linkpk.c.h().l(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_mute_window", hashMap, new Object[]{iVar, com.bytedance.android.live.linkpk.c.h().l(), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -417,7 +417,7 @@ public class HashonHelper implements PublicMemberKeeper {
                 return t;
             }
             if (Collection.class.isAssignableFrom(cls)) {
-                ?? r9 = (T) ((Collection) cls.newInstance());
+                var r9 = (T) ((Collection) cls.newInstance());
                 Type type3 = (typeArr == null || typeArr.length <= 0) ? null : typeArr[0];
                 ArrayList arrayList2 = (ArrayList) obj;
                 int size2 = arrayList2.size();
@@ -435,7 +435,7 @@ public class HashonHelper implements PublicMemberKeeper {
                 return r9;
             }
             if (Map.class.isAssignableFrom(cls)) {
-                ?? r92 = (T) ((Map) cls.newInstance());
+                var r92 = (T) ((Map) cls.newInstance());
                 if (typeArr == null || typeArr.length <= 1) {
                     type = null;
                     type2 = null;

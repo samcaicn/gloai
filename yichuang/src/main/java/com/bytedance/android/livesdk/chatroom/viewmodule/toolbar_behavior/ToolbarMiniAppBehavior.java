@@ -279,9 +279,9 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
 
         public final void a(Throwable th) {
             JSONObject jSONObject = new JSONObject();
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_code", 1);
-            com.bytedance.android.live.core.c.a.a(jSONObject, "error_msg", th.toString());
-            com.bytedance.android.live.core.c.f.a("ttlive_mini_app_behavior", 1, jSONObject);
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 1);
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.toString());
+            com.bytedance.android.live.core.monitor.f.a("ttlive_mini_app_behavior", 1, jSONObject);
         }
     }
 
@@ -441,7 +441,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
                     map.put("position", "live");
                     map.put("_param_for_special", "micro_app");
                     map.put("scene", "023010");
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_show", false, map, new Object[0]);
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_show", false, map, new Object[0]);
                 }
             }
         }
@@ -476,7 +476,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
             }
             hashMap.put("_param_live_platform", "live");
             hashMap.put("live_status_type", (room != null ? room.getId() : 0L) > 0 ? "live_on" : "live_before");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_anchor_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_anchor_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
         }
     }
 
@@ -553,7 +553,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         hashMap.put("position", "live");
         hashMap.put("_param_for_special", "micro_app");
         hashMap.put("scene", "023010");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_click", false, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_click", false, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     private final void c() {
@@ -630,7 +630,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
                     hashMap.put("_param_live_platform", "live");
                     Room room3 = this.b;
                     hashMap.put("live_status_type", (room3 != null ? room3.getId() : 0L) <= 0 ? "live_before" : "live_on");
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_remind_toast_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_remind_toast_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
                     return;
                 }
                 IBroadcastMiniAppService iBroadcastMiniAppService = (IBroadcastMiniAppService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastMiniAppService.class), IBroadcastMiniAppService.class, "com.byted.broadcast.lite");
@@ -648,7 +648,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
                 hashMap2.put("_param_live_platform", "live");
                 Room room7 = this.b;
                 hashMap2.put("live_status_type", (room7 != null ? room7.getId() : 0L) <= 0 ? "live_before" : "live_on");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_anchor_click", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_anchor_click", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[0]);
                 return;
             }
             SettingKey<String> settingKey = LiveConfigSettingKeys.LIVE_MINI_APP_TIPS;
@@ -747,7 +747,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
                             hashMap.put("mp_id", str3);
                             hashMap.put("_param_live_platform", "live");
                             hashMap.put("audit_status", i2 == 1 ? "success" : "fail");
-                            com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_card_cover_change_audit_inform", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                            com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_card_cover_change_audit_inform", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
                         }
                         if (stampMessageInfo.status == StampInfo.Companion.getSTATUS_OVER()) {
                             Context context = this.l;
@@ -958,7 +958,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
             str3 = title;
         }
         map.put("mp_name", str3);
-        com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (a4 != null && (a3 = a4.a()) != null && (str2 = (String) ZeusTransformUtils.preCheckCast(a3.get("request_id"), String.class, "com.byted.broadcast.lite")) != null) {
         }
         Room room3 = this.b;
@@ -1248,12 +1248,12 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
                 str2 = "";
             }
             map.put("mp_name", str2);
-            com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+            com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
             if (a2 != null && (a = a2.a()) != null && (str3 = (String) ZeusTransformUtils.preCheckCast(a.get("request_id"), String.class, "com.byted.broadcast.lite")) != null) {
             }
             Room room3 = this.a.b;
             map.put("follow_status", (room3 == null || (owner = room3.getOwner()) == null || !owner.isFollowing()) ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
+            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
             kotlin.jvm.internal.l.b(a3, FileUtils.FILTER);
             if (a3.a().containsKey("enter_from_merge")) {
                 String str4 = (String) ZeusTransformUtils.preCheckCast(a3.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite");
@@ -1266,7 +1266,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
                 String str5 = (String) ZeusTransformUtils.preCheckCast(a3.a().get("enter_method"), String.class, "com.byted.broadcast.lite");
                 map.put("enter_method", str5 != null ? str5 : "");
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_mp_explain_card_click", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_mp_explain_card_click", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class});
         }
     }
 

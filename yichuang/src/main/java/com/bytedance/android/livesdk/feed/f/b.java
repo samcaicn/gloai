@@ -101,13 +101,13 @@ public abstract class b extends a {
                     com.bytedance.android.live.core.b.a.e("BaseTabFeedFragment", "Success");
                     b.this.i();
                     if (z) {
-                        com.bytedance.android.livesdk.u.h.a().a(0);
+                        com.bytedance.android.livesdk.log.h.a().a(0);
                     }
                 }
             });
         } else if (!TTLiveSDK.hostService().user().isLogin()) {
             com.bytedance.android.livesdk.ao.b.fo.setValue(true);
-            com.bytedance.android.livesdk.u.h.a().a(0);
+            com.bytedance.android.livesdk.log.h.a().a(0);
         }
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.bt_start_live, "id", "bt_start_live")), TextView.class, "com.byted.broadcast.lite");
         this.s = textView;
@@ -161,7 +161,7 @@ public abstract class b extends a {
         HashMap hashMap = new HashMap();
         hashMap.put("enter_from", "live_tab");
         hashMap.put("is_login", LiveFeedContext.hostService().user().isLogin() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_tab_take_button_click", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_tab_take_button_click", hashMap, new Object[0]);
         LiveFeedContext.hostService().hostApp().enterRecorderActivity((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
     }
 
@@ -179,7 +179,7 @@ public abstract class b extends a {
         if (System.currentTimeMillis() - this.e <= 3000) {
             return;
         }
-        com.bytedance.android.livesdk.u.h.a().a(1);
+        com.bytedance.android.livesdk.log.h.a().a(1);
         this.e = System.currentTimeMillis();
         if (!TTLiveSDK.hostService().user().isLogin()) {
             TTLiveSDK.hostService().user().login((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), new ILoginCallback() { // from class: com.bytedance.android.livesdk.feed.f.b.3

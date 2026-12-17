@@ -124,7 +124,7 @@ public class LiveCoverOptView extends FrameLayout {
         UIUtils.setViewVisibility(this.f, 0);
         UIUtils.setViewVisibility(this.g, 8);
         if (owner != null) {
-            com.bytedance.android.livesdk.chatroom.n.l.b(this.e, owner.getAvatarThumbByRoomAuth(room.mRoomAuthStatus));
+            com.bytedance.android.livesdk.chatroom.utils.l.b(this.e, owner.getAvatarThumbByRoomAuth(room.mRoomAuthStatus));
             this.d.setText(owner.getRealNickNameByRoomAuth(room.mRoomAuthStatus));
         } else {
             UIUtils.setViewVisibility(this.f, 8);

@@ -294,7 +294,7 @@ public final class NewLiveDrawerEntranceWidget extends LiveRecyclableWidget impl
                 }
                 map2.put("anchor_id", str3);
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("duration", String.valueOf(System.currentTimeMillis() - NewLiveDrawerEntranceWidget.this.v));
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_bubble_after_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_bubble_after_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
             }
             NewLiveDrawerEntranceWidget.this.b();
         }
@@ -611,7 +611,7 @@ public final class NewLiveDrawerEntranceWidget extends LiveRecyclableWidget impl
                 str3 = str2;
             }
             map2.put("anchor_id", str3);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_bubble_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_bubble_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
             this.v = System.currentTimeMillis();
             DrawerGuideUtils.a.e();
         }

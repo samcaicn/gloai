@@ -12,7 +12,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.NewTool
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.z;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -136,7 +136,7 @@ public final class ToolbarBroadcastEffectBehavior implements n.b {
 
     @Override // android.view.View.OnClickListener
     public void onClick(View v) {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_decorate_click", new Object[]{Room.class, new s().a("live_take_detail")});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_decorate_click", new Object[]{Room.class, new s().a("live_take_detail")});
         if (!((Collection) ZeusTransformUtils.preCheckCast(this.b, Collection.class, "com.byted.broadcast.lite")).isEmpty()) {
             a().show();
         }

@@ -10,12 +10,12 @@ import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkGuestSer
 import com.bytedance.android.live.liveinteract.voicechat.match.utils.ShakeUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bz;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.message.Text;
-import com.bytedance.c.a.h;
+import com.bytedance.live.datacontext.h;
 import com.bytedance.c.a.j;
 import com.bytedance.ies.sdk.widgets.LiveWidget;
 import com.ss.ugc.live.b.a.c.d;
@@ -195,7 +195,7 @@ public final class ChatMatchWidget extends LiveWidget implements g {
 
     public final void a() {
         IVideoTalkGuestService a2;
-        i a3 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        i a3 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (!ZeusTransformUtils.instanceOf(a3, t.class)) {
             a3 = null;
         }

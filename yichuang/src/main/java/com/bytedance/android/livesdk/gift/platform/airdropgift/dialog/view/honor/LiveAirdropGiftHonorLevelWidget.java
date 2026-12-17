@@ -38,7 +38,7 @@ import com.bytedance.android.livesdk.gift.platform.business.config.IGiftCoreStra
 import com.bytedance.android.livesdk.gift.platform.core.api.GradeApi;
 import com.bytedance.android.livesdk.gift.platform.core.model.PrivilegeEntranceInfo;
 import com.bytedance.android.livesdk.popup.c;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.g;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.Text;
@@ -408,14 +408,14 @@ public class LiveAirdropGiftHonorLevelWidget extends LiveWidget {
         String b = ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user() != null ? ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b() : "";
         HashMap hashMap = new HashMap();
         hashMap.put("user_id", b);
-        com.bytedance.android.livesdk.u.h.a().a("privilege_click", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("privilege_click", hashMap, new Object[]{new s(), Room.class});
         HashMap hashMap2 = new HashMap();
         PrivilegeEntranceInfo privilegeEntranceInfo = this.t;
         if (privilegeEntranceInfo != null) {
             hashMap2.put("privilege_from", String.valueOf(privilegeEntranceInfo.getEntranceType()));
         }
         String uri = Uri.parse("").buildUpon().appendQueryParameter("com.ss.android.ugc.live.intent.extra.ROOM_ID", String.valueOf(this.s.getId())).appendQueryParameter("com.ss.android.ugc.live.intent.extra.REQUEST_ID", this.s.getRequestId()).appendQueryParameter("com.ss.android.ugc.live.intent.extra.LOG_PB", this.s.getLog_pb()).appendQueryParameter("user_id", b).appendQueryParameter("request_page", "privilege_click").appendQueryParameter("privilege_from", (String) ZeusTransformUtils.preCheckCast(hashMap2.get("privilege_from"), String.class, "com.byted.broadcast.lite")).build().toString();
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_limitedprivilege_entrance_click", hashMap2, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_limitedprivilege_entrance_click", hashMap2, new Object[0]);
         ((com.bytedance.android.livesdk.schema.interfaces.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.livesdk.schema.interfaces.b.class), com.bytedance.android.livesdk.schema.interfaces.b.class, "com.byted.broadcast.lite")).handle(this.context, uri);
     }
 
@@ -704,10 +704,7 @@ public class LiveAirdropGiftHonorLevelWidget extends LiveWidget {
     /* renamed from: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.honor.LiveAirdropGiftHonorLevelWidget$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass1 extends AnimatorListenerAdapter {
-        AnonymousClass1() {
-        }
-
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationEnd(Animator animator) {
             ((y) ZeusTransformUtils.preCheckCast(Observable.just(1).delay(1500L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as(LiveAirdropGiftHonorLevelWidget.this.autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.honor.-$$Lambda$LiveAirdropGiftHonorLevelWidget$1$dbFH0x93Omet697HwY5lZGp9RdM
                 public final void accept(Object obj) {

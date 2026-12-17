@@ -6,7 +6,7 @@ import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.sti.IShortTermIndicatorManager;
 import com.bytedance.android.livesdkapi.sti.ShortTermIcon;
@@ -181,7 +181,7 @@ public final class ShortTermIndicatorUtils {
         String str;
         Map a2;
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (a3 == null || (a2 = a3.a()) == null || (str = (String) ZeusTransformUtils.preCheckCast(a2.get("anchor_id"), String.class, "com.byted.broadcast.lite")) == null) {
             str = "";
         }
@@ -193,7 +193,7 @@ public final class ShortTermIndicatorUtils {
         l.d(shortTermIcon, "icon");
         Map<String, String> b2 = ak.b(new n[]{t.a("icon_name", String.valueOf(shortTermIcon.getTypeId())), t.a("icon_order", String.valueOf(i)), t.a("icon_description", shortTermIcon.getIconDesc())});
         b.a(b2, shortTermIcon);
-        com.bytedance.android.livesdk.u.h.a().a("icon_show", b2, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("icon_show", b2, new Object[]{Room.class, s.class});
     }
 
     @JvmStatic
@@ -204,12 +204,12 @@ public final class ShortTermIndicatorUtils {
         }
         Map<String, String> b2 = ak.b(new n[]{t.a("icon_name", String.valueOf(shortTermIcon.getTypeId())), t.a("icon_order", String.valueOf(i)), t.a("icon_description", shortTermIcon.getIconDesc())});
         b.a(b2, shortTermIcon);
-        com.bytedance.android.livesdk.u.h.a().a("icon_click", b2, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("icon_click", b2, new Object[]{Room.class, s.class});
     }
 
     @JvmStatic
     public static final void a() {
-        com.bytedance.android.livesdk.u.h.a().a("icon_draw", (Map) null, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("icon_draw", (Map) null, new Object[]{Room.class, s.class});
     }
 
     public final boolean a(long j, String str, boolean z) {

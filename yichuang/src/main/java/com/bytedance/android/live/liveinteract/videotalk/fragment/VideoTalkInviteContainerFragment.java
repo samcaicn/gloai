@@ -12,7 +12,7 @@ import androidx.lifecycle.Observer;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.ay;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.a.b.b;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.b.b;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.m;
 import com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkInviteSearchFragment;
 import com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkListInviteDialogFragment;

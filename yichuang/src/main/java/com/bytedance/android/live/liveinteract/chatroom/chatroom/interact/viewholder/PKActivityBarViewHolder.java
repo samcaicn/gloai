@@ -14,7 +14,7 @@ import com.bytedance.android.livesdk.chatroom.g.a.t;
 import com.bytedance.android.livesdk.chatroom.g.a.z;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.an;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.TTLiveService;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.service.ILiveService;
@@ -69,7 +69,7 @@ public final class PKActivityBarViewHolder extends RecyclerView.ViewHolder {
                 UIUtils.setViewVisibility((HSImageView) ZeusTransformUtils.preCheckCast(view4.findViewById(ZeusTransformUtils.mapRes(R.id.arrow, "id", "arrow")), HSImageView.class, "com.byted.broadcast.lite"), 0);
                 View view5 = this.itemView;
                 l.b(view5, "itemView");
-                com.bytedance.android.livesdk.chatroom.n.l.a((HSImageView) ZeusTransformUtils.preCheckCast(view5.findViewById(ZeusTransformUtils.mapRes(R.id.arrow, "id", "arrow")), HSImageView.class, "com.byted.broadcast.lite"), zVar.c.b);
+                com.bytedance.android.livesdk.chatroom.utils.l.a((HSImageView) ZeusTransformUtils.preCheckCast(view5.findViewById(ZeusTransformUtils.mapRes(R.id.arrow, "id", "arrow")), HSImageView.class, "com.byted.broadcast.lite"), zVar.c.b);
             }
             if ((tVar != null ? tVar.a : null) == null) {
                 View view6 = this.itemView;
@@ -134,7 +134,7 @@ public final class PKActivityBarViewHolder extends RecyclerView.ViewHolder {
             }
             View view14 = this.itemView;
             l.b(view14, "itemView");
-            com.bytedance.android.livesdk.chatroom.n.l.a((HSImageView) ZeusTransformUtils.preCheckCast(view14.findViewById(ZeusTransformUtils.mapRes(R.id.ivBg, "id", "ivBg")), HSImageView.class, "com.byted.broadcast.lite"), str4);
+            com.bytedance.android.livesdk.chatroom.utils.l.a((HSImageView) ZeusTransformUtils.preCheckCast(view14.findViewById(ZeusTransformUtils.mapRes(R.id.ivBg, "id", "ivBg")), HSImageView.class, "com.byted.broadcast.lite"), str4);
         }
     }
 

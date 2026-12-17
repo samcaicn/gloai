@@ -111,14 +111,14 @@ public final class AccountAuthorizationNotifyWidget extends LiveWidget implement
     private final void b() {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_aweme_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_aweme_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private final void b(boolean z) {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("button_type", z ? "authorization" : "cancel");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_aweme_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_aweme_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private final void a(HashMap<String, String> hashMap) {
@@ -141,7 +141,7 @@ public final class AccountAuthorizationNotifyWidget extends LiveWidget implement
             kotlin.jvm.internal.l.b(log_pb, "it.log_pb");
             map4.put(DefaultLivePlayerActivity.LOG_PB, log_pb);
         }
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
         if (a2 != null) {
             Map map5 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             String str = (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite");

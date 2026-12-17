@@ -101,25 +101,25 @@ public final class CommonTalkRoomGuestWidget extends BaseAdminLinkWidget<d> impl
         HSImageView hSImageView = (HSImageView) ZeusTransformUtils.preCheckCast(view2.findViewById(ZeusTransformUtils.mapRes(R.id.iv_top_bg, "id", "iv_top_bg")), HSImageView.class, "com.byted.broadcast.lite");
         SettingKey settingKey = LiveSettingKeys.LIVE_EQUALROOM_TOP_BG_URL;
         l.b(settingKey, "LiveSettingKeys.LIVE_EQUALROOM_TOP_BG_URL");
-        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView, (String) ZeusTransformUtils.preCheckCast(settingKey.getValue(), String.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView, (String) ZeusTransformUtils.preCheckCast(settingKey.getValue(), String.class, "com.byted.broadcast.lite"));
         View view3 = this.contentView;
         l.b(view3, "contentView");
         HSImageView hSImageView2 = (HSImageView) ZeusTransformUtils.preCheckCast(view3.findViewById(ZeusTransformUtils.mapRes(R.id.iv_bottom_bg, "id", "iv_bottom_bg")), HSImageView.class, "com.byted.broadcast.lite");
         SettingKey settingKey2 = LiveSettingKeys.LIVE_EQUALROOM_BOTTOM_BG_URL;
         l.b(settingKey2, "LiveSettingKeys.LIVE_EQUALROOM_BOTTOM_BG_URL");
-        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView2, (String) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), String.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView2, (String) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), String.class, "com.byted.broadcast.lite"));
         View view4 = this.contentView;
         l.b(view4, "contentView");
         HSImageView hSImageView3 = (HSImageView) ZeusTransformUtils.preCheckCast(view4.findViewById(ZeusTransformUtils.mapRes(R.id.iv_left_bg, "id", "iv_left_bg")), HSImageView.class, "com.byted.broadcast.lite");
         SettingKey settingKey3 = LiveSettingKeys.LIVE_EQUALROOM_TOP_BG_URL;
         l.b(settingKey3, "LiveSettingKeys.LIVE_EQUALROOM_TOP_BG_URL");
-        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView3, (String) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), String.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView3, (String) ZeusTransformUtils.preCheckCast(settingKey3.getValue(), String.class, "com.byted.broadcast.lite"));
         View view5 = this.contentView;
         l.b(view5, "contentView");
         HSImageView hSImageView4 = (HSImageView) ZeusTransformUtils.preCheckCast(view5.findViewById(ZeusTransformUtils.mapRes(R.id.iv_right_bg, "id", "iv_right_bg")), HSImageView.class, "com.byted.broadcast.lite");
         SettingKey settingKey4 = LiveSettingKeys.LIVE_EQUALROOM_TOP_BG_URL;
         l.b(settingKey4, "LiveSettingKeys.LIVE_EQUALROOM_TOP_BG_URL");
-        com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView4, (String) ZeusTransformUtils.preCheckCast(settingKey4.getValue(), String.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView4, (String) ZeusTransformUtils.preCheckCast(settingKey4.getValue(), String.class, "com.byted.broadcast.lite"));
     }
 
     public final void a() {

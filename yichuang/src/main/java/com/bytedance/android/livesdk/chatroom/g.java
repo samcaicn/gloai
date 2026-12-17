@@ -89,16 +89,16 @@ import com.bytedance.android.livesdk.player.aj;
 import com.bytedance.android.livesdk.player.l;
 import com.bytedance.android.livesdk.slideuptip.a;
 import com.bytedance.android.livesdk.slideuptip.b;
-import com.bytedance.android.livesdk.u.b.ab;
-import com.bytedance.android.livesdk.u.b.ac;
-import com.bytedance.android.livesdk.u.b.u;
-import com.bytedance.android.livesdk.u.c.aa;
+import com.bytedance.android.livesdk.log.filter.ab;
+import com.bytedance.android.livesdk.log.filter.ac;
+import com.bytedance.android.livesdk.log.filter.u;
+import com.bytedance.android.livesdk.log.model.aa;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.t;
-import com.bytedance.android.livesdk.u.c.v;
-import com.bytedance.android.livesdk.u.c.z;
-import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.t;
+import com.bytedance.android.livesdk.log.model.v;
+import com.bytedance.android.livesdk.log.model.z;
+import com.bytedance.android.livesdk.log.l;
 import com.bytedance.android.livesdk.utils.ag;
 import com.bytedance.android.livesdk.utils.ai;
 import com.bytedance.android.livesdk.utils.ao;
@@ -218,10 +218,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private PublishSubject<Boolean> S = PublishSubject.create();
     private PublishSubject<Boolean> T = PublishSubject.create();
     private ao.a U = new ao.a() { // from class: com.bytedance.android.livesdk.chatroom.g.1
-        AnonymousClass1() {
-        }
-
-        public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
+public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
             if (networkType == NetworkUtils.NetworkType.NONE) {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_toast_network_exception, "string", "ttlive_toast_network_exception"));
                 com.bytedance.android.livesdk.chatroom.detail.f.a(1);
@@ -238,10 +235,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         }
     };
     private final Observer<Boolean> W = new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.g.6
-        AnonymousClass6() {
-        }
-
-        public /* synthetic */ void onChanged(Object obj) {
+public /* synthetic */ void onChanged(Object obj) {
             a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
         }
 
@@ -263,10 +257,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private int ag = 0;
     private long aj = 0;
     private final Observer<Boolean> ak = new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.g.7
-        AnonymousClass7() {
-        }
-
-        public /* synthetic */ void onChanged(Object obj) {
+public /* synthetic */ void onChanged(Object obj) {
             a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
         }
 
@@ -279,10 +270,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         }
     };
     private final Runnable al = new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.11
-        AnonymousClass11() {
-        }
-
-        @Override // java.lang.Runnable
+@Override // java.lang.Runnable
         public void run() {
             ArrayList arrayList = new ArrayList(100);
             List roomList = g.this.z != null ? g.this.z.getRoomList() : null;
@@ -607,10 +595,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* renamed from: com.bytedance.android.livesdk.chatroom.g$1 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass1 implements ao.a {
-        AnonymousClass1() {
-        }
-
-        public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
+public void onNetworkTypeChange(NetworkUtils.NetworkType networkType) {
             if (networkType == NetworkUtils.NetworkType.NONE) {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_toast_network_exception, "string", "ttlive_toast_network_exception"));
                 com.bytedance.android.livesdk.chatroom.detail.f.a(1);
@@ -634,10 +619,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* renamed from: com.bytedance.android.livesdk.chatroom.g$6 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass6 implements Observer<Boolean> {
-        AnonymousClass6() {
-        }
-
-        public /* synthetic */ void onChanged(Object obj) {
+public /* synthetic */ void onChanged(Object obj) {
             a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
         }
 
@@ -721,8 +703,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             EnterConfig a3 = EnterConfig.a.a(a2);
             enterConfigManager.a(a3, hashCode());
             if (a3.getD() != CoinTaskStatus.UNKNOWN) {
-                com.bytedance.android.livesdk.u.h.a().a(z.class, new ab());
-                com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(z.class);
+                com.bytedance.android.livesdk.log.h.a().a(z.class, new ab());
+                com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(z.class);
                 a4.a("task_source", a3.getD().getLogName());
                 a4.a("pop_type", "task_area");
             }
@@ -781,7 +763,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private void a(String str) {
         HashMap hashMap = new HashMap();
         hashMap.put("page_name", g.class.getName());
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_page", hashMap);
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_page", hashMap);
     }
 
     public <T> void a(Class<T> cls, Consumer<T> consumer) {
@@ -957,7 +939,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             goto Laa
         La0:
             r7 = move-exception
-            com.bytedance.android.livesdk.u.j r1 = com.bytedance.android.livesdk.u.j.b()
+            com.bytedance.android.livesdk.log.j r1 = com.bytedance.android.livesdk.log.j.b()
             java.lang.String r2 = "LiveRoomFragment"
             r1.a(r2, r7)
         Laa:
@@ -971,10 +953,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* renamed from: com.bytedance.android.livesdk.chatroom.g$7 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass7 implements Observer<Boolean> {
-        AnonymousClass7() {
-        }
-
-        public /* synthetic */ void onChanged(Object obj) {
+public /* synthetic */ void onChanged(Object obj) {
             a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
         }
 
@@ -999,7 +978,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             fragmentActivity.finish();
             com.bytedance.android.livesdk.provider.a.a().a(1000, false);
         } catch (Throwable th) {
-            com.bytedance.android.livesdk.u.j.b().a("LiveRoomFragment", th);
+            com.bytedance.android.livesdk.log.j.b().a("LiveRoomFragment", th);
         }
     }
 
@@ -1048,7 +1027,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         if (((LiveToBFeatureConfig) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_TOB_FEATURE_SWITCH.getValue(), LiveToBFeatureConfig.class, "com.byted.broadcast.lite")).getC()) {
             AppLifeCycleMonitor.INSTANCE.getAppEnterBackgroundOb().removeObserver(this.ak);
         }
-        com.bytedance.android.livesdk.u.h.a().b();
+        com.bytedance.android.livesdk.log.h.a().b();
         ILiveRoomPlayFragment currentFragment = getCurrentFragment();
         Room curRoom = currentFragment != null ? currentFragment.getCurRoom() : null;
         com.bytedance.android.livesdk.al.h.k().j().addRecordStatsChangeListener(this.V);
@@ -1096,7 +1075,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             HashMap hashMap = new HashMap();
             hashMap.put("is_null", true);
             hashMap.put("from", "LiveRoomFragment");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_set_current_room", new Object[]{hashMap});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_set_current_room", new Object[]{hashMap});
         }
         com.bytedance.android.livesdk.m.a().b();
         if (!TextUtils.isEmpty(this.D)) {
@@ -1129,13 +1108,13 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         }
         DrawerGuideUtils.a.k();
         com.bytedance.android.livesdk.slideuptip.a.a.h();
-        com.bytedance.android.livesdk.u.c.j.a().e();
+        com.bytedance.android.livesdk.log.model.j.a().e();
         if (mVar != null && (enterConfigManager = mVar.getEnterConfigManager()) != null) {
             enterConfigManager.a(hashCode());
         }
         BottomGuideManager.a(true);
         IndividualTaskManager.a(true);
-        com.bytedance.android.livesdk.u.h.a().b(z.class);
+        com.bytedance.android.livesdk.log.h.a().b(z.class);
         g();
     }
 
@@ -1220,7 +1199,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             Bundle arguments = getArguments();
             if (arguments != null) {
                 c(arguments.getString("live.intent.extra.ENTER_LIVE_SOURCE"), h.a(arguments));
-                com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+                com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
                 if (a2 != null) {
                     a2.a("action_type", str);
                 }
@@ -1236,7 +1215,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         }
         Bundle arguments2 = currentFragment.getFragment().getArguments();
         if (arguments2 != null && arguments2.getBoolean("enter_from_detail_live")) {
-            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             Bundle a4 = h.a(arguments2);
             if (a4 != null) {
                 String string = a4.getString("enter_method");
@@ -1273,7 +1252,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private void h() {
         ILiveRoomPlayFragment currentFragment = getCurrentFragment();
         if (currentFragment != null) {
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "resetViews cause to hide interaction");
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "resetViews cause to hide interaction");
             currentFragment.stopRoom();
         }
         try {
@@ -1438,10 +1417,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             /* renamed from: com.bytedance.android.livesdk.chatroom.g$8$1 */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
             class AnonymousClass1 implements Runnable {
-                AnonymousClass1() {
-                }
-
-                @Override // java.lang.Runnable
+@Override // java.lang.Runnable
                 public void run() {
                     if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
                         return;
@@ -1456,10 +1432,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             public void notifyDataSetChanged() {
                 super.notifyDataSetChanged();
                 this.g.b.post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.8.1
-                    AnonymousClass1() {
-                    }
-
-                    @Override // java.lang.Runnable
+@Override // java.lang.Runnable
                     public void run() {
                         if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
                             return;
@@ -1509,7 +1482,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
 
                     @Override // com.bytedance.android.livesdk.aa.c
                     public void a() {
-                        com.bytedance.android.livesdk.u.h.a().a("end", new Object[]{new s(), Room.class});
+                        com.bytedance.android.livesdk.log.h.a().a("end", new Object[]{new s(), Room.class});
                     }
                 });
                 this.I.a(true);
@@ -1530,12 +1503,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         B();
         this.b.setOverScrollListener(new LiveVerticalViewPager.f() { // from class: com.bytedance.android.livesdk.chatroom.g.10
             private long b = 0;
-
-            AnonymousClass10() {
-            }
-
-            public void a() {
-                com.bytedance.android.livesdk.u.h.a().a("top", new Object[]{new s(), Room.class});
+public void a() {
+                com.bytedance.android.livesdk.log.h.a().a("top", new Object[]{new s(), Room.class});
             }
 
             public void b() {
@@ -1641,10 +1610,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         /* renamed from: com.bytedance.android.livesdk.chatroom.g$8$1 */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         class AnonymousClass1 implements Runnable {
-            AnonymousClass1() {
-            }
-
-            @Override // java.lang.Runnable
+@Override // java.lang.Runnable
             public void run() {
                 if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
                     return;
@@ -1659,10 +1625,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         public void notifyDataSetChanged() {
             super.notifyDataSetChanged();
             this.g.b.post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.8.1
-                AnonymousClass1() {
-                }
-
-                @Override // java.lang.Runnable
+@Override // java.lang.Runnable
                 public void run() {
                     if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnonymousClass8.this.g.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).isFinishing()) {
                         return;
@@ -1697,7 +1660,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
 
         @Override // com.bytedance.android.livesdk.aa.c
         public void a() {
-            com.bytedance.android.livesdk.u.h.a().a("end", new Object[]{new s(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("end", new Object[]{new s(), Room.class});
         }
     }
 
@@ -1714,7 +1677,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             this.E = null;
             a aVar = this.H;
             if (aVar == null) {
-                com.bytedance.android.livesdk.u.j.b().c("LiveRoomFragment", "mPageChangeListener is null !");
+                com.bytedance.android.livesdk.log.j.b().c("LiveRoomFragment", "mPageChangeListener is null !");
                 return;
             }
             a.a(aVar, currentFragment);
@@ -1778,7 +1741,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 a(str3, string2, currentFragment, currentFragment.getFragment().getArguments(), 0);
                 z2 = true;
             } else {
-                com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(t.class);
+                com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(t.class);
                 if (ZeusTransformUtils.instanceOf(a3, u.class)) {
                     ((u) ZeusTransformUtils.preCheckCast(a3, u.class, "com.byted.broadcast.lite")).a(new t(0, this.r));
                 }
@@ -1788,7 +1751,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 z2 = false;
             }
             if ("live_treasure_box_task".equals(str2)) {
-                com.bytedance.android.livesdk.u.j.b().a("tqh_coin_task", "setup: needLogShow=" + z4 + "; firstEnterType=" + str4 + "; isFromBack=" + z3 + "; enterMerge=" + str2 + "; realEnterLog=" + z2 + "; enterFromLiteCoinTask=" + z);
+                com.bytedance.android.livesdk.log.j.b().a("tqh_coin_task", "setup: needLogShow=" + z4 + "; firstEnterType=" + str4 + "; isFromBack=" + z3 + "; enterMerge=" + str2 + "; realEnterLog=" + z2 + "; enterFromLiteCoinTask=" + z);
             }
             if (currentFragment.getCurState() == null || currentFragment.getCurState() == LiveRoomState.IDLE) {
                 Toast.makeText((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), str5), Context.class, str5), ZeusTransformUtils.mapRes(R.string.ttlive_live_enter_failed, "string", "ttlive_live_enter_failed"), 0).show();
@@ -1823,7 +1786,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 str6 = str3;
                 bundle2 = null;
             }
-            com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             if (a4 != null) {
                 a4.a("action_type", str4);
             }
@@ -1847,12 +1810,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass10 implements LiveVerticalViewPager.f {
         private long b = 0;
-
-        AnonymousClass10() {
-        }
-
-        public void a() {
-            com.bytedance.android.livesdk.u.h.a().a("top", new Object[]{new s(), Room.class});
+public void a() {
+            com.bytedance.android.livesdk.log.h.a().a("top", new Object[]{new s(), Room.class});
         }
 
         public void b() {
@@ -1868,7 +1827,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     }
 
     private void a(String str, String str2, boolean z) {
-        com.bytedance.android.livesdk.u.j.b().a("LiveRoomFragment", String.format("pullToRefresh disabled. enterMerge: %s, enterMethod: %s, isDraw: %s", str, str2, String.valueOf(z)));
+        com.bytedance.android.livesdk.log.j.b().a("LiveRoomFragment", String.format("pullToRefresh disabled. enterMerge: %s, enterMethod: %s, isDraw: %s", str, str2, String.valueOf(z)));
         this.ah.setEnabled(this.ai);
     }
 
@@ -1890,7 +1849,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     }
 
     public void i() {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_draw_load_to_bottom", new Object[]{new s(), new v(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_draw_load_to_bottom", new Object[]{new s(), new v(), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -1898,10 +1857,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* renamed from: com.bytedance.android.livesdk.chatroom.g$11 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass11 implements Runnable {
-        AnonymousClass11() {
-        }
-
-        @Override // java.lang.Runnable
+@Override // java.lang.Runnable
         public void run() {
             ArrayList arrayList = new ArrayList(100);
             List roomList = g.this.z != null ? g.this.z.getRoomList() : null;
@@ -2195,7 +2151,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private void q() {
         HashMap hashMap = new HashMap();
         hashMap.put("layer_show_page", "live_detail");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_click_trans_layer", hashMap, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_click_trans_layer", hashMap, new Object[]{s.class, Room.class});
     }
 
     private void b(Room room) {
@@ -2218,12 +2174,12 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         hashMap.put(DefaultLivePlayerActivity.LOG_PB, room.getLog_pb());
         hashMap.put("room_in_or_out", "out");
         boolean z = !(room == null || TextUtils.isEmpty(room.adRawString)) || "ad_link_goldcoin".equals(K());
-        if (!TextUtils.isEmpty(com.bytedance.android.livesdk.u.c.j.a().c())) {
+        if (!TextUtils.isEmpty(com.bytedance.android.livesdk.log.model.j.a().c())) {
             z = true;
         }
         hashMap.put("is_ad", z ? "yes_ad" : "no_ad");
         hashMap.put("to_user_id", room.getOwnerUserId());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_dislike", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_dislike", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private void c(Room room) {
@@ -2231,13 +2187,13 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         hashMap.put("request_page", "long_press");
         hashMap.put("live_type", ar.a.a(room.getStreamType()));
         hashMap.putAll(ar.a.a(room));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private void r() {
         HashMap hashMap = new HashMap();
         hashMap.put("request_page", "long_press");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_unfollow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_unfollow", hashMap, new Object[]{s.class, Room.class, com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private void a(final Room room, String str) {
@@ -2386,7 +2342,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         this.x.dismiss();
         HashMap hashMap = new HashMap();
         hashMap.put("clear_type", "long_press_button");
-        com.bytedance.android.livesdk.u.h.a().a(z ? "livesdk_screen_clear_cancel" : "livesdk_screen_clear", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a(z ? "livesdk_screen_clear_cancel" : "livesdk_screen_clear", hashMap, new Object[]{new s(), Room.class});
     }
 
     /* renamed from: s */
@@ -2402,10 +2358,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             lVar.setClickable(false);
             this.w.b();
             this.d.postDelayed(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.g.12
-                AnonymousClass12() {
-                }
-
-                @Override // java.lang.Runnable
+@Override // java.lang.Runnable
                 public void run() {
                     if (!g.this.isViewValid() || g.this.w == null) {
                         return;
@@ -2424,10 +2377,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* renamed from: com.bytedance.android.livesdk.chatroom.g$12 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass12 implements Runnable {
-        AnonymousClass12() {
-        }
-
-        @Override // java.lang.Runnable
+@Override // java.lang.Runnable
         public void run() {
             if (!g.this.isViewValid() || g.this.w == null) {
                 return;
@@ -2463,7 +2413,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 HashMap hashMap = new HashMap();
                 hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(currentRoom.getId()));
                 hashMap.put("anchor_id", currentRoom.author().getId());
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
             }
             DrawerGuideUtils.a.a(new $$Lambda$g$twsdiuTNomXxozqiiIecjutfgU(this));
         }
@@ -2512,7 +2462,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             HashMap hashMap = new HashMap();
             hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(curRoom.getId()));
             hashMap.put("anchor_id", curRoom.author().getId());
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_guide_draw_show", hashMap, new Object[0]);
         }
     }
 
@@ -2683,18 +2633,18 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         Serializable serializable = bundle.getSerializable("live_effect_ad_log_extra_map");
         if (ZeusTransformUtils.instanceOf(serializable, HashMap.class)) {
             HashMap hashMap = (HashMap) ZeusTransformUtils.preCheckCast(serializable, HashMap.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.u.c.j.a().a(LiveAdUtils.a((String) ZeusTransformUtils.preCheckCast(hashMap.get("log_extra"), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(hashMap.get("value"), String.class, "com.byted.broadcast.lite")));
-            com.bytedance.android.livesdk.u.c.j.a().b((String) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), String.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.log.model.j.a().a(LiveAdUtils.a((String) ZeusTransformUtils.preCheckCast(hashMap.get("log_extra"), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(hashMap.get("value"), String.class, "com.byted.broadcast.lite")));
+            com.bytedance.android.livesdk.log.model.j.a().b((String) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), String.class, "com.byted.broadcast.lite"));
         }
         String string = bundle.getString("IESLiveEffectAdTrackExtraServiceKey");
         if (!TextUtils.isEmpty(string)) {
-            com.bytedance.android.livesdk.u.c.j.a().a(string);
+            com.bytedance.android.livesdk.log.model.j.a().a(string);
         }
         String string2 = bundle.getString("is_other_channel");
         if (TextUtils.isEmpty(string2)) {
             return;
         }
-        com.bytedance.android.livesdk.u.c.j.a().b(string2);
+        com.bytedance.android.livesdk.log.model.j.a().b(string2);
     }
 
     private void a(String str, String str2, ILiveRoomPlayFragment iLiveRoomPlayFragment, Bundle bundle, int i2) {
@@ -2702,7 +2652,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         int i3;
         ILiveRoomListProvider iLiveRoomListProvider;
         int i4;
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         String string = bundle.getString("live.intent.extra.REQUEST_ID");
         Bundle a3 = h.a(bundle);
         if (TextUtils.isEmpty(string)) {
@@ -2719,10 +2669,10 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         HashMap hashMap = new HashMap();
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j2));
         hashMap.put("anchor_id", string3);
-        com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
-        if (ZeusTransformUtils.instanceOf(a4, com.bytedance.android.livesdk.u.b.y.class)) {
-            ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).b(String.valueOf(j2));
-            ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).c(TTLiveSDKContext.getHostService().g().b());
+        com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
+        if (ZeusTransformUtils.instanceOf(a4, com.bytedance.android.livesdk.log.filter.y.class)) {
+            ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).b(String.valueOf(j2));
+            ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).c(TTLiveSDKContext.getHostService().g().b());
         }
         String string6 = bundle.getString("enter_from_merge", "");
         String string7 = bundle.getString("enter_method", "");
@@ -2738,8 +2688,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         if (!TextUtils.isEmpty(string4)) {
             hashMap.put("moment_room_source", string4);
         }
-        if (TextUtils.isEmpty(string2) && ZeusTransformUtils.instanceOf(com.bytedance.android.livesdk.u.h.a().a(Room.class), com.bytedance.android.livesdk.u.b.y.class)) {
-            hashMap.put(DefaultLivePlayerActivity.LOG_PB, ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(Room.class), com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).d(String.valueOf(j2)));
+        if (TextUtils.isEmpty(string2) && ZeusTransformUtils.instanceOf(com.bytedance.android.livesdk.log.h.a().a(Room.class), com.bytedance.android.livesdk.log.filter.y.class)) {
+            hashMap.put(DefaultLivePlayerActivity.LOG_PB, ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(Room.class), com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).d(String.valueOf(j2)));
         }
         if (!TextUtils.isEmpty(string5) && "draw".equals(str2)) {
             hashMap.put("scene_id", string5);
@@ -2778,8 +2728,8 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         hashMap.put("is_auto_pass", String.valueOf(i5));
         hashMap.put("trending_topic", string9);
         Room room = null;
-        if (com.bytedance.android.livesdk.u.h.a().a(Room.class) != null) {
-            room = ((com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(Room.class), com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite")).a(j2);
+        if (com.bytedance.android.livesdk.log.h.a().a(Room.class) != null) {
+            room = ((com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(Room.class), com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite")).a(j2);
             if (room != null || (iLiveRoomListProvider = this.z) == null || iLiveRoomListProvider.getRoomList() == null) {
                 i3 = i2;
             } else {
@@ -2804,19 +2754,19 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         if (i3 > this.r) {
             this.r = i3;
         }
-        com.bytedance.android.livesdk.u.b.i a6 = com.bytedance.android.livesdk.u.h.a().a(t.class);
+        com.bytedance.android.livesdk.log.filter.i a6 = com.bytedance.android.livesdk.log.h.a().a(t.class);
         if (ZeusTransformUtils.instanceOf(a6, u.class)) {
             ((u) ZeusTransformUtils.preCheckCast(a6, u.class, "com.byted.broadcast.lite")).a(new t(i3, this.r));
         }
         if (!z2) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", hashMap, new Object[]{p.class, t.class, new s().a(str3).b("live_view").f("core").c(str4), com.bytedance.android.livesdk.u.c.j.a()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", hashMap, new Object[]{p.class, t.class, new s().a(str3).b("live_view").f("core").c(str4), com.bytedance.android.livesdk.log.model.j.a()});
             if (room != null && PangleAdLogger.a.a().a(room.getId())) {
                 PangleAdLogger.a.a().a(room, "draw_ad", Integer.valueOf(i2));
                 PangleAdLogger.a.a().b(room, "draw_ad", Integer.valueOf(i2));
             }
         }
         if ("live_treasure_box_task".equals(string6)) {
-            com.bytedance.android.livesdk.u.j.b().a("tqh_coin_task", "logShow: micRoomRefresh=" + z2 + "; enterType=" + str2);
+            com.bytedance.android.livesdk.log.j.b().a("tqh_coin_task", "logShow: micRoomRefresh=" + z2 + "; enterType=" + str2);
         }
     }
 
@@ -2882,7 +2832,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 hashMap.put("enter_from_merge", g.this.K());
                 hashMap.put("enter_method", g.this.L());
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_draw_room_bottom", hashMap, new Object[]{new com.bytedance.android.livesdk.u.b.t()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_draw_room_bottom", hashMap, new Object[]{new com.bytedance.android.livesdk.log.filter.t()});
             this.n = true;
         }
 
@@ -3005,7 +2955,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 return;
             }
             if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) == null) {
-                com.bytedance.android.livesdk.u.j.b().c("LiveRoomFragment", "onPageSelected getContext==null");
+                com.bytedance.android.livesdk.log.j.b().c("LiveRoomFragment", "onPageSelected getContext==null");
                 return;
             }
             if (b.getFragment().getArguments() != null) {
@@ -3108,7 +3058,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
             }
             Bundle arguments = fragment.getArguments();
             if (arguments == null || !arguments.getBoolean("live.intent.extra.EXTRA_PENETRATE_PARAMS_EFFECT_DRAW", false)) {
-                com.bytedance.android.livesdk.u.h.a().b();
+                com.bytedance.android.livesdk.log.h.a().b();
             }
         }
 
@@ -3131,7 +3081,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 if (iLiveRoomPlayFragment3.getFragment() != null) {
                     this.c.getFragment().getArguments().putString("live.intent.extra.EXTRA_ENTER_ROOM_STOP_KEY_TYPE", com.bytedance.android.livesdk.chatroom.helper.c.a(iLiveRoomPlayFragment2));
                 }
-                com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "change page cause to hide interaction");
+                com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "change page cause to hide interaction");
                 this.c.stopRoomWithoutReleasePlayer();
                 if (this.c.getFragment() != null) {
                     this.c.getFragment().getArguments().remove("live.intent.extra.ENTER_TYPE");
@@ -3205,7 +3155,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
                 iLiveRoomPlayFragment2.updateCurrentController();
                 iLiveRoomPlayFragment2.startRoom();
                 if (this.c != null) {
-                    com.bytedance.android.livesdk.u.b.i a5 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+                    com.bytedance.android.livesdk.log.filter.i a5 = com.bytedance.android.livesdk.log.h.a().a(s.class);
                     if (a5 != null) {
                         a5.a("action_type", "draw");
                         Bundle arguments = iLiveRoomPlayFragment2.getFragment().getArguments();
@@ -3274,7 +3224,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         if (enterConfigManager != null && enterConfigManager.a() != null) {
             i2 = enterConfigManager.a().getI();
         }
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(aa.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(aa.class);
         if (ZeusTransformUtils.instanceOf(a2, ac.class)) {
             aa aaVar = new aa(string);
             aaVar.a(i2);
@@ -3301,11 +3251,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     public class AnonymousClass3 implements TicketCallback {
         public static /* synthetic */ void a(Throwable th) throws Exception {
         }
-
-        AnonymousClass3() {
-        }
-
-        @Override // com.bytedance.android.livehostapi.foundation.callback.TicketCallback
+@Override // com.bytedance.android.livehostapi.foundation.callback.TicketCallback
         public void onGetValidTicketInfo(String str, boolean z) {
             if (TextUtils.isEmpty(str)) {
                 return;
@@ -3386,7 +3332,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     }
 
     public void H() {
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a2 != null) {
             a2.a("is_other_channel");
         }
@@ -3397,16 +3343,16 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     }
 
     private void I() {
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a2 != null) {
             a2.a("is_other_channel");
         }
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.j.class);
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.j.class);
         if (a3 != null) {
             a3.a("is_other_channel");
             a3.a("IESLiveEffectAdTrackExtraServiceKey");
         }
-        com.bytedance.android.livesdk.u.c.j.a().e();
+        com.bytedance.android.livesdk.log.model.j.a().e();
     }
 
     public void onConfigurationChanged(Configuration configuration) {
@@ -3493,10 +3439,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     /* renamed from: com.bytedance.android.livesdk.chatroom.g$4 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass4 implements IRoomAction {
-        AnonymousClass4() {
-        }
-
-        public void exitRoom() {
+public void exitRoom() {
             FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
             if (fragmentActivity != null) {
                 CrossRoomCountdownProvider.a.a().a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
@@ -3516,10 +3459,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     private void N() {
         if (this.f == null) {
             this.f = new IRoomAction() { // from class: com.bytedance.android.livesdk.chatroom.g.4
-                AnonymousClass4() {
-                }
-
-                public void exitRoom() {
+public void exitRoom() {
                     FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
                     if (fragmentActivity != null) {
                         CrossRoomCountdownProvider.a.a().a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(g.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"));
@@ -3543,11 +3483,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
 
                 public void onEnterRoom() {
                 }
-
-                AnonymousClass5() {
-                }
-
-                public void onFirsFrame() {
+public void onFirsFrame() {
                     g.this.O();
                 }
 
@@ -3583,11 +3519,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
 
         public void onEnterRoom() {
         }
-
-        AnonymousClass5() {
-        }
-
-        public void onFirsFrame() {
+public void onFirsFrame() {
             g.this.O();
         }
 
@@ -3623,11 +3555,11 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
     }
 
     public void P() {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_no_wifi_toast", new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_no_wifi_toast", new Object[]{new s(), Room.class});
     }
 
     private void a(String str, long j, String str2) {
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a2 == null || a2.a() == null || a2.a().get("enter_method") == null || getArguments() == null) {
             return;
         }
@@ -3642,7 +3574,7 @@ public class g extends com.bytedance.android.live.core.f.a implements ILiveRoomP
         if (a2.a().get("enter_method") == null || !TextUtils.equals(a2.a().get("enter_method").toString(), "push")) {
             return;
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_push_error", l.a.a().a("anchor_id", str).a("anchor_status", str2).a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j)).a("push_lookup_status", string).b(), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_push_error", l.a.a().a("anchor_id", str).a("anchor_status", str2).a(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j)).a("push_lookup_status", string).b(), new Object[0]);
     }
 
     private void a(long j) {

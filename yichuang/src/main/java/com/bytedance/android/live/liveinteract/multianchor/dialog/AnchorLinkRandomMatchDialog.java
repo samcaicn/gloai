@@ -22,7 +22,7 @@ import com.bytedance.android.live.liveinteract.multianchor.ui.RandomAnchorLinkVi
 import com.bytedance.android.livesdk.chatroom.event.af;
 import com.bytedance.android.livesdk.chatroom.i;
 import com.bytedance.android.livesdk.h;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.g;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -293,7 +293,7 @@ public final class AnchorLinkRandomMatchDialog extends h {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("enter_from", (String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite"));
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("user_id", ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b().toString());
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("action_type", "quit");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_random_connection_matching_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_random_connection_matching_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
             AnchorLinkRandomMatchDialog anchorLinkRandomMatchDialog = AnchorLinkRandomMatchDialog.this;
             anchorLinkRandomMatchDialog.a(new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(anchorLinkRandomMatchDialog.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(4).b(false).b((CharSequence) ZeusTransformUtils.preCheckCast(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_link_cancel_random_match_message, "string", "ttlive_interact_anchor_link_cancel_random_match_message"), Integer.valueOf(AnchorLinkRandomMatchDialog.this.getF5545c())), CharSequence.class, "com.byted.broadcast.lite")).a(0, (CharSequence) ZeusTransformUtils.preCheckCast(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_link_cancel_random_match_wait, "string", "ttlive_interact_anchor_link_cancel_random_match_wait")), CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.c.b.e.1
                 @Override // android.content.DialogInterface.OnClickListener
@@ -303,7 +303,7 @@ public final class AnchorLinkRandomMatchDialog extends h {
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("enter_from", (String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite"));
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("user_id", ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b().toString());
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("action_type", "continue");
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_random_connection_matching_quit_pop_click", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_random_connection_matching_quit_pop_click", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
                     dialogInterface2.dismiss();
                 }
             }, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(1, (CharSequence) ZeusTransformUtils.preCheckCast(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_link_cancel_random_match_quit, "string", "ttlive_interact_anchor_link_cancel_random_match_quit")), CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.c.b.e.2
@@ -314,7 +314,7 @@ public final class AnchorLinkRandomMatchDialog extends h {
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("enter_from", (String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite"));
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("user_id", ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b().toString());
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("action_type", "quit");
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_random_connection_matching_quit_pop_click", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_random_connection_matching_quit_pop_click", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
                     com.bytedance.android.live.liveinteract.multianchor.manager.a.a().b();
                     if (com.bytedance.android.live.linkpk.c.h().ai) {
                         com.bytedance.android.live.linkpk.c.h().ai = false;

@@ -76,10 +76,7 @@ public class RcsFeatureManager implements FeatureUpdates {
     /* renamed from: com.android.ims.RcsFeatureManager$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_27_039.dex */
     class AnonymousClass1 extends ICapabilityExchangeEventListener.Stub {
-        AnonymousClass1() {
-        }
-
-        public void onRequestPublishCapabilities(final int type) {
+public void onRequestPublishCapabilities(final int type) {
             RcsFeatureManager.this.mCapabilityEventCallback.forEach(new Consumer() { // from class: com.android.ims.RcsFeatureManager$1$$ExternalSyntheticLambda1
                 @Override // java.util.function.Consumer
                 public final void accept(Object obj) {

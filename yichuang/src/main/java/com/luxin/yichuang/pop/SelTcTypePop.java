@@ -228,7 +228,7 @@ public class SelTcTypePop extends BasePopupWindow {
         if (this.k.getStatus() != 3 && !f.w.a.b.b.s()) {
             this.l = false;
         }
-        ?? r0 = (BaseActivity) i();
+        var r0 = (BaseActivity) i();
         if (!this.l) {
             k0(i, r0);
             return;

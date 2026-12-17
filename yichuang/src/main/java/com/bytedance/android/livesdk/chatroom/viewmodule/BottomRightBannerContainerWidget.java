@@ -413,7 +413,7 @@ public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget
         if (str2 != null) {
             map.put("adjust_param", str2);
         }
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_room", map);
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_room", map);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

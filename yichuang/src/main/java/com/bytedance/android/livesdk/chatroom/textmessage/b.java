@@ -318,7 +318,7 @@ public abstract class b<T extends i> {
         if (imageModel == null || af.a(imageModel.mUrls) || aVar2 == null) {
             return;
         }
-        ((IHostFrescoHelper) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostFrescoHelper.class), IHostFrescoHelper.class, "com.byted.broadcast.lite")).loadFirstAvailableImageBitmap(imageModel, new IHostFrescoHelper.GetBitmapCallBack(this, aVar2) { // from class: com.bytedance.android.livesdk.chatroom.l.b.1
+        ((IHostFrescoHelper) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostFrescoHelper.class), IHostFrescoHelper.class, "com.byted.broadcast.lite")).loadFirstAvailableImageBitmap(imageModel, new IHostFrescoHelper.GetBitmapCallBack(this, aVar2) { // from class: com.bytedance.android.livesdk.chatroom.textmessage.b.1
             final /* synthetic */ a a;
             final /* synthetic */ b b;
 

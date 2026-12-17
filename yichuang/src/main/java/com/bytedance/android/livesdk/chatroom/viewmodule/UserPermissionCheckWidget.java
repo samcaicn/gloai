@@ -81,7 +81,7 @@ public class UserPermissionCheckWidget extends LiveRecyclableWidget {
                 return;
             }
         }
-        com.bytedance.android.livesdk.u.j.b().a(6, th.getStackTrace());
+        com.bytedance.android.livesdk.log.j.b().a(6, th.getStackTrace());
     }
 
     public void a_() {

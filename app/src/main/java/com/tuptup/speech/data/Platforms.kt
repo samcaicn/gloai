@@ -5,7 +5,13 @@ data class LivePlatform(
     val name: String,
     val loginUrl: String,
     val liveUrl: String,
-    val selector: String
+    val selector: String,
+    /** true = 用同源容器页把 loginUrl 以 iframe 嵌入（给「必须在 iframe 里才能完成登录」的站点用，如视频号助手）。 */
+    val embedIframe: Boolean = false,
+    /** true = 拦截 loginUrl 的 OAuth 回调（含 code 的 oauth-callback URL）并在页面内换登录态（见 LoginSheet）。 */
+    val interceptOauth: Boolean = false,
+    /** true = 页面出现「加载失败，点击重试」时自动点击重试（视频号 login.html 靠它切换到扫码模式）。 */
+    val autoClickRetry: Boolean = false
 )
 
 object Platforms {
@@ -29,18 +35,17 @@ object Platforms {
             "[class*=comment-item], [class*=comment], [class*=danmu]"),
         LivePlatform("B站", "https://passport.bilibili.com/login", "https://live.bilibili.com/",
             ".chat-item, [class*=danmaku], [class*=comment]"),
-        // 视频号：用视频号助手自己的登录路由 /platform/login（SPA 渲染官方 OAuthQrcode 扫码组件，
-        // 网页内完成「展示二维码→轮询扫描→确认→换登录态」，App 只需兜住 WebView 并导出 Cookie）。
-        // 踩坑记录：
-        //   - login.html：登录组件先探测 localhost.weixin.qq.com:130xx-140xx（PC 微信桥接端口），手机上必然 refused → 「加载失败」；
-        //   - /platform/login-for-iframe：带 beforeRouteEnter 守卫会 replace 到 /login.html，顶层打开只会白屏；
-        //   - 直开 open.weixin.qq.com/connect/qrconnect：能出码能拿到 code，但 oauth-callback 靠 postMessage 找父页面，
-        //     顶层没有宿主消费 code，Cookie 一样落不下来。
+        // 视频号：直接用官方 login.html（实测这是手机上唯一能走通的真实网页入口）。
+        // 它的登录组件先探测 PC 微信本机端口（localhost.weixin.qq.com:130xx-140xx）→ 手机必然 refused →
+        // 显示「登录失败，点击重试」；点击重试后它会内嵌 qrconnect 二维码（真机日志 connect.qrconnect_longpull_success），
+        // 用户扫码确认后由 login.html 内的 SPA 自己消费 code（auth_with_oauth）并种下登录 Cookie。
+        // App 要做的只有：兜住 WebView + 自动点一次「重试」（autoClickRetry）+ 导出 Cookie。
         LivePlatform(
             "视频号",
-            "https://channels.weixin.qq.com/platform/login",
+            "https://channels.weixin.qq.com/login.html",
             "https://channels.weixin.qq.com/",
-            "[class*=comment], [class*=danmu], .chat-item"
+            "[class*=comment], [class*=danmu], .chat-item",
+            autoClickRetry = true
         ),
         LivePlatform("淘宝直播", "https://live.taobao.com/", "https://live.taobao.com/",
             "[class*=comment], [class*=danmu], .chat-item"),

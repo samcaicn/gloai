@@ -10,7 +10,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.PagerAdapter;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.a.b.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.b.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.m;
 import com.bytedance.android.live.liveinteract.plantform.ui.LinkNoScrollViewPager;
 import com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkInviteContainerFragment;

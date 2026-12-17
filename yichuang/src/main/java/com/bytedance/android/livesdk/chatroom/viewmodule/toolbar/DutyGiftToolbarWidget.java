@@ -56,7 +56,7 @@ public class DutyGiftToolbarWidget extends LiveRecyclableWidget implements View.
             findViewById.setBackgroundResource(toolbarButton.getDrawableUnfolded());
         }
         inflate.setVisibility(8);
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_gift", "Gift icon status changed, visiable:false, reason:DutyGiftToolbarWidget#configToolbarViews");
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_gift", "Gift icon status changed, visiable:false, reason:DutyGiftToolbarWidget#configToolbarViews");
         ViewParent parent = inflate.getParent();
         if (ZeusTransformUtils.instanceOf(parent, ViewGroup.class)) {
             ((ViewGroup) ZeusTransformUtils.preCheckCast(parent, ViewGroup.class, "com.byted.broadcast.lite")).removeView(inflate);

@@ -26,7 +26,7 @@ public final class InteractAdminContext extends g {
     static final /* synthetic */ h[] f5380a = {(h) ZeusTransformUtils.preCheckCast(x.a(new v(x.b(InteractAdminContext.class), NotificationCompat.CATEGORY_SERVICE, "getService()Lcom/bytedance/live/datacontext/IConstantNullable;")), h.class, "com.byted.broadcast.lite")};
 
     /* renamed from: b, reason: collision with root package name */
-    private final z f5381b = com.bytedance.c.a.a.a(this, (Function1) ZeusTransformUtils.preCheckCast(a.f5382a, Function1.class, "com.byted.broadcast.lite"));
+    private final z f5381b = com.bytedance.live.datacontext.a.a(this, (Function1) ZeusTransformUtils.preCheckCast(a.f5382a, Function1.class, "com.byted.broadcast.lite"));
 
     public final r<c> a() {
         return (r) ZeusTransformUtils.preCheckCast(this.f5381b.a((g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"), f5380a[0]), r.class, "com.byted.broadcast.lite");

@@ -23,7 +23,7 @@ import com.bytedance.android.livesdk.broadcast.presettings.PreSettingModel;
 import com.bytedance.android.livesdk.broadcast.presettings.PreSettingsContext;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.c.a.r;
 import com.bytedance.retrofit2.mime.MultipartTypedOutput;
 import com.bytedance.retrofit2.mime.TypedFile;
@@ -141,7 +141,7 @@ public final class CoverPickerActivity extends AppCompatActivity {
             public void onError(Throwable e) {
                 l.d(e, "e");
                 CoverPickerActivity.a(b.this.a, e);
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_upload_cover_fail", new Object[0]);
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_upload_cover_fail", new Object[0]);
             }
 
             public void a(com.bytedance.android.live.network.response.d<f> dVar) {
@@ -219,7 +219,7 @@ public final class CoverPickerActivity extends AppCompatActivity {
             }
             map2.put("cover_url", str3);
         }
-        com.bytedance.android.livesdk.u.h.a().a("cover_modify_over", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s().f("click").b("live").a("cover_edit")});
+        com.bytedance.android.livesdk.log.h.a().a("cover_modify_over", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s().f("click").b("live").a("cover_edit")});
         finish();
     }
 

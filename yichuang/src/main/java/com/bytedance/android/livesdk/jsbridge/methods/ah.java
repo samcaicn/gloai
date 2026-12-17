@@ -23,7 +23,7 @@ public class ah extends com.bytedance.ies.web.jsbridge2.e<a, Object> {
         hashMap.put("request_page", "live_end");
         hashMap.put("room_orientation", a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
         hashMap.put("live_type", com.bytedance.android.livesdk.utils.b.a(com.bytedance.android.livesdk.utils.b.a()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_record_status", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_record_status", hashMap, new Object[0]);
     }
 
     public boolean a(Context context) {

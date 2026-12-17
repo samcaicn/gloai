@@ -1178,12 +1178,12 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
                 ImageModel imageModel = new ImageModel();
                 imageModel.mUrls = this.a.getUrls();
                 imageModel.mUri = this.a.getUri();
-                com.bytedance.android.livesdk.chatroom.n.l.a(this.c.o, imageModel, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, 0.0f, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.livesdk.chatroom.utils.l.a(this.c.o, imageModel, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, 0.0f, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 return;
             }
             float screenWidth = UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.c.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) / UIUtils.getScreenHeight((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.c.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             if (this.b != null) {
-                com.bytedance.android.livesdk.chatroom.n.l.a(this.c.o, this.b, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(2, screenWidth, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.livesdk.chatroom.utils.l.a(this.c.o, this.b, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(2, screenWidth, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 return;
             }
             StringBuilder sb = new StringBuilder();
@@ -1193,7 +1193,7 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
             sb.append(context.getPackageName());
             sb.append("/");
             sb.append(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_live_default_bg, "drawable", "ttlive_ic_live_default_bg"));
-            com.bytedance.android.livesdk.chatroom.n.l.a(this.c.o, sb.toString(), (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, screenWidth, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            com.bytedance.android.livesdk.chatroom.utils.l.a(this.c.o, sb.toString(), (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(5, screenWidth, null), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
     }
 

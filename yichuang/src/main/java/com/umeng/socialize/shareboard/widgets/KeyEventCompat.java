@@ -84,10 +84,8 @@ public class KeyEventCompat {
 
     static {
         if (Build.VERSION.SDK_INT >= 11) {
-            IMPL = new HoneycombKeyEventVersionImpl();
         } else {
-            IMPL = new BaseKeyEventVersionImpl();
-        }
+    }
     }
 
     public static boolean hasModifiers(KeyEvent keyEvent, int i) {

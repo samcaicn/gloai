@@ -29,7 +29,7 @@ import com.bytedance.android.livehostapi.foundation.IHostFrescoHelper;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.chatroom.viewmodule.BarrageWidget;
 import com.bytedance.android.livesdk.message.model.eg;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.livesdkapi.depend.model.TextImageModel;
 import com.ss.ugc.live.barrage.a.g;

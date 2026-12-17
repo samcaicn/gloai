@@ -58,7 +58,7 @@ public class UnZipUtils {
                             File file2 = new File(canonicalPath2);
                             file2.getParentFile().mkdirs();
                             try {
-                                ?? fileOutputStream = new FileOutputStream(file2);
+                                var fileOutputStream = new FileOutputStream(file2);
                                 try {
                                     FileUtils.copyStream(zipInputStream2, fileOutputStream);
                                     CloseableUtils.close((Closeable) fileOutputStream);

@@ -250,8 +250,8 @@ public class FileUtil {
     public static byte[] readFileFromAssets(Context context, String str) {
         Object obj;
         IOException e;
-        ?? open;
-        ?? r0 = 0;
+        Object open;
+        var r0 = 0;
         r0 = 0;
         InputStream inputStream = null;
         try {

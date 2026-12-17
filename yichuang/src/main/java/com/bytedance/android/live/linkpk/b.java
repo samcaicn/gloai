@@ -2,7 +2,7 @@ package com.bytedance.android.live.linkpk;
 
 import com.bytedance.android.live.base.IService;
 import com.bytedance.android.live.linkpk.c;
-import com.bytedance.android.livesdk.u.c.h;
+import com.bytedance.android.livesdk.log.model.h;
 import io.reactivex.Observable;
 
 /* compiled from: ILinkPkService.java */

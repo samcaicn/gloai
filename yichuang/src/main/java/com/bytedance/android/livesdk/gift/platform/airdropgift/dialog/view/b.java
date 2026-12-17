@@ -168,11 +168,7 @@ public class b extends f {
             x.a(this.k, this.h.t(), new z.a() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b.1
                 public void a(ImageModel imageModel) {
                 }
-
-                AnonymousClass1() {
-                }
-
-                public void a(ImageModel imageModel, int i, int i2, boolean z) {
+public void a(ImageModel imageModel, int i, int i2, boolean z) {
                     ViewGroup.LayoutParams layoutParams = b.this.k.getLayoutParams();
                     layoutParams.width = (int) (layoutParams.height * (i / i2));
                     b.this.k.setLayoutParams(layoutParams);
@@ -194,11 +190,7 @@ public class b extends f {
     public class AnonymousClass1 implements z.a {
         public void a(ImageModel imageModel) {
         }
-
-        AnonymousClass1() {
-        }
-
-        public void a(ImageModel imageModel, int i, int i2, boolean z) {
+public void a(ImageModel imageModel, int i, int i2, boolean z) {
             ViewGroup.LayoutParams layoutParams = b.this.k.getLayoutParams();
             layoutParams.width = (int) (layoutParams.height * (i / i2));
             b.this.k.setLayoutParams(layoutParams);
@@ -267,11 +259,7 @@ public class b extends f {
 
                 public void a(ImageModel imageModel, Exception exc) {
                 }
-
-                AnonymousClass2() {
-                }
-
-                public void a(ImageModel imageModel, int i, int i2, boolean z2) {
+public void a(ImageModel imageModel, int i, int i2, boolean z2) {
                     if (i == 0 || i2 == 0) {
                         return;
                     }
@@ -298,11 +286,7 @@ public class b extends f {
 
         public void a(ImageModel imageModel, Exception exc) {
         }
-
-        AnonymousClass2() {
-        }
-
-        public void a(ImageModel imageModel, int i, int i2, boolean z2) {
+public void a(ImageModel imageModel, int i, int i2, boolean z2) {
             if (i == 0 || i2 == 0) {
                 return;
             }
@@ -523,10 +507,7 @@ public class b extends f {
     private void o() {
         p();
         Observable.timer(4000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<Long>() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b.4
-            AnonymousClass4() {
-            }
-
-            public /* synthetic */ void onNext(Object obj) {
+public /* synthetic */ void onNext(Object obj) {
                 a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
             }
 
@@ -556,10 +537,7 @@ public class b extends f {
     /* renamed from: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.b$4 */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass4 implements Observer<Long> {
-        AnonymousClass4() {
-        }
-
-        public /* synthetic */ void onNext(Object obj) {
+public /* synthetic */ void onNext(Object obj) {
             a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
         }
 

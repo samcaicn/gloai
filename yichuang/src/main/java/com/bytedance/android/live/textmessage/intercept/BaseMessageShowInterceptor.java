@@ -34,7 +34,7 @@ public final class BaseMessageShowInterceptor implements IMessageShowInterceptor
     public boolean a(b<?> bVar) {
         c findGiftById;
         l.d(bVar, "textMessage");
-        ?? t = bVar.t();
+        var t = bVar.t();
         if (t == 0 || !t.isCurrentRoom(this.a.getId()) || !t.canText()) {
             return true;
         }

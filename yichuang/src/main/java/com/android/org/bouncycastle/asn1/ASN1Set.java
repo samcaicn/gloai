@@ -178,7 +178,7 @@ public abstract class ASN1Set extends ASN1Primitive implements Iterable {
             aSN1EncodableArr = (ASN1Encodable[]) this.elements.clone();
             sort(aSN1EncodableArr);
         }
-        ?? aSN1Set = new ASN1Set(true, aSN1EncodableArr);
+        var aSN1Set = new ASN1Set(true, aSN1EncodableArr);
         aSN1Set.bodyLength = -1;
         return aSN1Set;
     }
@@ -256,7 +256,7 @@ public abstract class ASN1Set extends ASN1Primitive implements Iterable {
             if (aSN1TaggedObject instanceof BERTaggedObject) {
                 return new ASN1Set(aSN1Primitive);
             }
-            ?? aSN1Set = new ASN1Set(aSN1Primitive);
+            var aSN1Set = new ASN1Set(aSN1Primitive);
             aSN1Set.bodyLength = -1;
             return aSN1Set;
         }

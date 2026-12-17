@@ -8,7 +8,7 @@ import com.bytedance.android.live.saas.middleware.store.FileUtils;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.chatroom.room.RoomSession;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.OfficialChannelInfo;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.JumpToOtherRoomEvent;
@@ -83,7 +83,7 @@ public final class EndMicRoomTask extends IRoomTask {
         if (j == 0) {
             return;
         }
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(s.class);
         kotlin.jvm.internal.l.b(a, FileUtils.FILTER);
         String str = a.a().containsKey("enter_from_merge") ? (String) ZeusTransformUtils.preCheckCast(a.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite") : "";
         String str2 = a.a().containsKey("enter_method") ? (String) ZeusTransformUtils.preCheckCast(a.a().get("enter_method"), String.class, "com.byted.broadcast.lite") : "";

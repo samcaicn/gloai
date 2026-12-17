@@ -32,11 +32,6 @@ public class h {
     public ca.da.ca.ja.k g;
     public int h;
     public boolean i;
-
-    static {
-        new String[]{"channel", "package", "app_version"};
-    }
-
     public h(Context context, g gVar) {
         JSONObject jSONObject;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");

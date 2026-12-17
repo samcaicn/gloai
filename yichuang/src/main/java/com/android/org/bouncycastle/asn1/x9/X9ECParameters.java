@@ -36,7 +36,7 @@ public class X9ECParameters extends ASN1Object implements X9ObjectIdentifiers {
         this.seed = Arrays.clone(bArr);
         if (ECAlgorithms.isFpCurve(eCCurve)) {
             BigInteger characteristic = eCCurve.getField().getCharacteristic();
-            ?? obj = new Object();
+            var obj = new Object();
             obj.id = X9ObjectIdentifiers.prime_field;
             obj.parameters = new ASN1Integer(characteristic);
             this.fieldID = obj;
@@ -74,7 +74,7 @@ public class X9ECParameters extends ASN1Object implements X9ObjectIdentifiers {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-        ?? obj2 = new Object();
+        var obj2 = new Object();
         if ((aSN1Sequence.getObjectAt(0) instanceof ASN1Integer) && ((ASN1Integer) aSN1Sequence.getObjectAt(0)).hasValue(ONE)) {
             BigInteger value = ((ASN1Integer) aSN1Sequence.getObjectAt(4)).getValue();
             obj2.n = value;
@@ -86,7 +86,7 @@ public class X9ECParameters extends ASN1Object implements X9ObjectIdentifiers {
                 x9FieldID = (X9FieldID) objectAt;
             } else if (objectAt != null) {
                 ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(objectAt);
-                ?? obj3 = new Object();
+                var obj3 = new Object();
                 obj3.id = ASN1ObjectIdentifier.getInstance(aSN1Sequence2.getObjectAt(0));
                 obj3.parameters = aSN1Sequence2.getObjectAt(1).toASN1Primitive();
                 x9FieldID = obj3;
@@ -188,7 +188,7 @@ public class X9ECParameters extends ASN1Object implements X9ObjectIdentifiers {
         if (bigInteger != null) {
             aSN1EncodableVector.add(new ASN1Integer(bigInteger));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

@@ -648,12 +648,6 @@ public class FURenderer implements OnFUControlListener {
         void onTrackStatusChanged(int i, int i2);
     }
 
-    static {
-        String[] strArr = {"anim_idle.bundle", "anim_eight.bundle", "anim_fist.bundle", "anim_greet.bundle", "anim_gun.bundle", "anim_heart.bundle", "anim_hold.bundle", "anim_korheart.bundle", "anim_merge.bundle", "anim_ok.bundle", "anim_one.bundle", "anim_palm.bundle", "anim_rock.bundle", "anim_six.bundle", "anim_thumb.bundle", "anim_two.bundle"};
-        GESTURE_BIND_BUNDLES = strArr;
-        PTA_ALWAYS_BIND_ITEM_COUNT = strArr.length + 2;
-    }
-
     private void benchmarkFPS() {
         if (this.mNeedBenchmark) {
             int i = this.mCurrentFrameCnt + 1;

@@ -14,7 +14,7 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="49dp"
-            android:layout_alignBottom="@+id/title_bar">
+            android:layout_alignBottom="@+id/title_bar_2">
             <TextView
                 android:enabled="false"
                 android:textSize="14sp"

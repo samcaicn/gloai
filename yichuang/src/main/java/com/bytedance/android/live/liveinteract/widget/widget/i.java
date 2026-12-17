@@ -19,9 +19,9 @@ import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.user.b;
 import com.bytedance.android.livesdk.user.f;
@@ -198,13 +198,13 @@ public class i extends com.bytedance.android.livesdk.common.c {
     private void a() {
         HashMap hashMap = new HashMap();
         TalkRoomLogUtils.a(hashMap, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_fans_link_guide_show", hashMap, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_fans_link_guide_show", hashMap, new Object[]{Room.class, s.class});
     }
 
     private void b() {
         HashMap hashMap = new HashMap();
         TalkRoomLogUtils.a(hashMap, Integer.valueOf(((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_fans_link_guide_click", hashMap, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_fans_link_guide_click", hashMap, new Object[]{Room.class, s.class});
     }
 
     private void c() {
@@ -225,12 +225,12 @@ public class i extends com.bytedance.android.livesdk.common.c {
         hashMap.put("is_gaming", ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).isPlayingGame() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         hashMap.put("popup_reason", "");
         hashMap.put("connection_type", ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getLinkConnectionType());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", hashMap, new Object[]{Room.class, s.class, com.bytedance.android.livesdk.u.c.p.class, u.class, com.bytedance.android.livesdk.u.c.j.a(), com.bytedance.android.livesdk.u.c.m.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_follow", hashMap, new Object[]{Room.class, s.class, com.bytedance.android.livesdk.u.c.p.class, u.class, com.bytedance.android.livesdk.log.model.j.a(), com.bytedance.android.livesdk.u.c.m.class});
     }
 
     private void a(Map<String, String> map, String... strArr) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        t tVar = (t) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(s.class), t.class, "com.byted.broadcast.lite");
+        t tVar = (t) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(s.class), t.class, "com.byted.broadcast.lite");
         if (tVar == null || strArr == null || strArr.length < 1) {
             return;
         }

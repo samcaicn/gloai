@@ -1,8 +1,8 @@
 package com.bytedance.android.live.recharge.exchange.util;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

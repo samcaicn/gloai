@@ -284,7 +284,7 @@ public class InteractService implements IInteractService {
     /* JADX WARN: Type inference failed for: r7v2, types: [android.content.Context, android.app.Activity, androidx.fragment.app.FragmentActivity] */
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void showPkFeedbackDialog(FragmentActivity fragmentActivity) {
-        ?? r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
+        var r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
         if (r7 == 0) {
             return;
         }

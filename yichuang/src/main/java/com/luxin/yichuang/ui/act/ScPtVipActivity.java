@@ -107,12 +107,12 @@ public class ScPtVipActivity extends BaseActivity {
                     f.w.a.m.c.b(scPtVipJhmBean.getCdk());
                     return;
                 case R.id.tv_jh_info_skip /* 2131364913 */:
-                    ?? r5 = ScPtVipActivity.this;
+                    var r5 = ScPtVipActivity.this;
                     r5.l();
                     ScPtVipMoreInfoActivity.M(r5, scPtVipJhmBean.getCdk(), scPtVipJhmBean.getRemark(), scPtVipJhmBean.getCreateDate());
                     return;
                 case R.id.tv_use_or_stop /* 2131365578 */:
-                    ?? r1 = ScPtVipActivity.this;
+                    var r1 = ScPtVipActivity.this;
                     r1.l();
                     TipPop tipPop = new TipPop(r1);
                     if (scPtVipJhmBean.getStatus() == 1) {
@@ -168,7 +168,7 @@ public class ScPtVipActivity extends BaseActivity {
             public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
                 ScPtVipActivity.this.R();
                 String data = baseObjectResponse.getData();
-                ?? r0 = ScPtVipActivity.this;
+                var r0 = ScPtVipActivity.this;
                 r0.l();
                 ScPtVipJhmTipPop scPtVipJhmTipPop = new ScPtVipJhmTipPop(r0);
                 scPtVipJhmTipPop.g0(data);
@@ -468,7 +468,7 @@ public class ScPtVipActivity extends BaseActivity {
                 spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, str3.length() + indexOf, 17);
                 int indexOf2 = str2.indexOf("用户登录将自动");
                 spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099696)), indexOf2, indexOf2 + 7, 17);
-                ?? r6 = ScPtVipActivity.this;
+                var r6 = ScPtVipActivity.this;
                 r6.l();
                 TipPop tipPop = new TipPop(r6);
                 tipPop.l0(spannableString);
@@ -570,7 +570,7 @@ public class ScPtVipActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScPtVipActivity] */
         @Override // f.w.a.i.b.a
         public void affirm() {
-            ?? r1 = ScPtVipActivity.this;
+            var r1 = ScPtVipActivity.this;
             r1.l();
             ScPtVipJhmMoreTipPop scPtVipJhmMoreTipPop = new ScPtVipJhmMoreTipPop(r1);
             scPtVipJhmMoreTipPop.j0(false);

@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.star;
 
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.base.model.ImageModel;
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.livesdk.event.BannerH5RoomStatusChangeEvent;
 import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.log.h;

@@ -20,7 +20,7 @@ public final class CRLDistPoint extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.seq = aSN1Sequence;
             return obj2;
         }
@@ -33,9 +33,9 @@ public final class CRLDistPoint extends ASN1Object {
     /* JADX WARN: Type inference failed for: r4v2 */
     /* JADX WARN: Type inference failed for: r4v5, types: [com.android.org.bouncycastle.asn1.x509.DistributionPoint, java.lang.Object] */
     public final DistributionPoint[] getDistributionPoints() {
-        ?? r4;
+        Object r4;
         ASN1Sequence aSN1Sequence = this.seq;
-        ?? r0 = new DistributionPoint[aSN1Sequence.size()];
+        var r0 = new DistributionPoint[aSN1Sequence.size()];
         for (int i = 0; i != aSN1Sequence.size(); i++) {
             ASN1Encodable objectAt = aSN1Sequence.getObjectAt(i);
             if (objectAt != null && !(objectAt instanceof DistributionPoint)) {

@@ -53,13 +53,13 @@ public abstract class LiveRecyclableWidget extends LiveWidget implements b {
             JSONObject jSONObject = new JSONObject();
             try {
                 jSONObject.put("stacktrace", Log.getStackTraceString(e));
-                com.bytedance.android.live.core.c.f.a("widget_unload_data_center_null", -3, jSONObject);
+                com.bytedance.android.live.core.monitor.f.a("widget_unload_data_center_null", -3, jSONObject);
             } catch (Exception e2) {
                 try {
                     jSONObject.put("stacktrace", Log.getStackTraceString(e2));
                 } catch (JSONException unused) {
                 }
-                com.bytedance.android.live.core.c.f.a("widget_unload_data_center_null", -4, jSONObject);
+                com.bytedance.android.live.core.monitor.f.a("widget_unload_data_center_null", -4, jSONObject);
             }
         }
         super.onDestroy();

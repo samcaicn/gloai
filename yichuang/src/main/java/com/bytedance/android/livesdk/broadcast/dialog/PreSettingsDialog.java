@@ -362,7 +362,7 @@ public final class PreSettingsDialog extends BaseGameBroadcastDialog {
         e();
         b("开始直播");
         kotlin.n a4 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(d.a, Function0.class, "com.byted.broadcast.lite"));
-        com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a4.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), PreSettingsContext.class);
+        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a4.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), PreSettingsContext.class);
         ((PreSettingsContext) ZeusTransformUtils.preCheckCast(a4.a(), PreSettingsContext.class, "com.byted.broadcast.lite")).a().b(new PreSettingModel());
         if (this.h) {
             com.bytedance.android.livesdk.broadcast.game.a.a((Function1<? super Boolean, ab>) ZeusTransformUtils.preCheckCast(new e(), Function1.class, "com.byted.broadcast.lite"), (Function2<? super Integer, ? super String, ab>) ZeusTransformUtils.preCheckCast(new f(), Function2.class, "com.byted.broadcast.lite"));

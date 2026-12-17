@@ -35,9 +35,9 @@
                 android:id="@+id/ll_user_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_alignBottom="@+id/iv_user_head"
+                android:layout_alignBottom="@+id/iv_user_head_2"
                 android:layout_marginStart="13dp"
-                android:layout_toEndOf="@+id/iv_user_head">
+                android:layout_toEndOf="@+id/iv_user_head_3">
                 <LinearLayout
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -99,7 +99,7 @@
                 android:layout_width="80dp"
                 android:layout_height="24dp"
                 android:src="@drawable/icon_dz_yqm"
-                android:layout_alignBottom="@+id/ll_user_info"
+                android:layout_alignBottom="@+id/ll_user_info_2"
                 android:layout_marginEnd="16dp"
                 android:layout_alignParentEnd="true"/>
             <LinearLayout
@@ -107,7 +107,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:layout_below="@+id/iv_user_head">
+                android:layout_below="@+id/iv_user_head_4">
                 <LinearLayout
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
@@ -931,7 +931,7 @@
     <TextView
         android:textSize="13sp"
         android:textColor="#29325a"
-        android:id="@+id/tv_app_info"
+        android:id="@+id/tv_app_info_2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="10dp"
@@ -970,7 +970,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
             android:text="在线客服"
-            android:layout_below="@+id/lottie_view"
+            android:layout_below="@+id/lottie_view_2"
             android:paddingHorizontal="5dp"
             android:paddingVertical="4dp"
             app:bl_corners_radius="9dp"

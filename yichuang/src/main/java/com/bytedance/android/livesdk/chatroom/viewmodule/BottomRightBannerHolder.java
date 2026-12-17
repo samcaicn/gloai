@@ -18,7 +18,7 @@ import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.chatroom.model.i;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.Text;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -156,7 +156,7 @@ public final class BottomRightBannerHolder extends BannerHolder<BottomRightBanne
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             kotlin.n[] nVarArr = new kotlin.n[2];
             nVarArr[0] = t.a("click_type", BottomRightBannerHolder.this.getG() ? "open" : "retract");
             nVarArr[1] = t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());

@@ -135,14 +135,14 @@ public class f extends c {
         }
         if (ZeusTransformUtils.instanceOf(bVar, m.class)) {
             ((m) ZeusTransformUtils.preCheckCast(bVar, m.class, "com.byted.broadcast.lite")).a(new b.a() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$R1Jz9owlJUYF3yHIOoH4LwgU1ns
-                @Override // com.bytedance.android.livesdk.chatroom.l.b.a
+                @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.a
                 public final void updateBitmap(Bitmap bitmap) {
                     f.this.b(bVar, bitmap);
                 }
             });
         } else if (ZeusTransformUtils.instanceOf(bVar, l.class)) {
             ((l) ZeusTransformUtils.preCheckCast(bVar, l.class, "com.byted.broadcast.lite")).a(new b.a() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$3lOGfgSdakBy6FSXwp6t_pQyF14
-                @Override // com.bytedance.android.livesdk.chatroom.l.b.a
+                @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.a
                 public final void updateBitmap(Bitmap bitmap) {
                     f.this.a(bVar, bitmap);
                 }
@@ -153,7 +153,7 @@ public class f extends c {
         }
         final ImageModel x_ = bVar.x_();
         bVar.a(x_, new b.a() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$T9ZOjyFb7Jn0H4KQrsLc-I5Ig9g
-            @Override // com.bytedance.android.livesdk.chatroom.l.b.a
+            @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.a
             public final void updateBitmap(Bitmap bitmap) {
                 f.this.a(x_, bitmap);
             }

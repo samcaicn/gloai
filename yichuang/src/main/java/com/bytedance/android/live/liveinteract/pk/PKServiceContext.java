@@ -13,7 +13,7 @@ import kotlin.jvm.functions.Function1;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class PKServiceContext extends com.bytedance.c.a.g {
     static final /* synthetic */ kotlin.c.h[] a = {(kotlin.c.h) ZeusTransformUtils.preCheckCast(kotlin.jvm.internal.x.a(new kotlin.jvm.internal.v(kotlin.jvm.internal.x.b(PKServiceContext.class), "service", "getService()Lcom/bytedance/live/datacontext/IConstantNullable;")), kotlin.c.h.class, "com.byted.broadcast.lite")};
-    private final z b = com.bytedance.c.a.a.a(this, (Function1) null, 1, (Object) null);
+    private final z b = com.bytedance.live.datacontext.a.a(this, (Function1) null, 1, (Object) null);
 
     public final com.bytedance.c.a.r<IPKService> a() {
         return (com.bytedance.c.a.r) ZeusTransformUtils.preCheckCast(this.b.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(this, com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), a[0]), com.bytedance.c.a.r.class, "com.byted.broadcast.lite");

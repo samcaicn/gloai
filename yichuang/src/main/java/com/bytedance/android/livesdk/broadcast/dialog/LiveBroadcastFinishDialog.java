@@ -12,7 +12,7 @@ import com.bytedance.android.live.saas.middleware.login.imp.LoginStatusStub;
 import com.bytedance.android.livesdk.broadcast.api.OpenRoomRetrofitApi;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.functions.Consumer;

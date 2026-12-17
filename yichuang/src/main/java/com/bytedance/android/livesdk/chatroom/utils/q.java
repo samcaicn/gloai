@@ -9,7 +9,7 @@ import android.util.Pair;
 import android.util.SparseArray;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.feed.FeedItem;
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.room.EnterConfig;
@@ -19,8 +19,8 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.pangle.PangleAdLogger;
 import com.bytedance.android.livesdk.preview.d;
-import com.bytedance.android.livesdk.u.h;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.h;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.open.OpenRoom;
 import com.bytedance.android.livesdkapi.feed.ArgumentsBuilder;
@@ -184,7 +184,7 @@ public class q {
         if (iLiveCallback2 != null) {
             iLiveCallback2.onFailed(a.d);
         }
-        com.bytedance.android.live.core.c.a.a(jSONObject, "error_msg", th.toString());
+        com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.toString());
         f.a("ttlive_feed_enter_all", 1, jSONObject);
         f.a("ttlive_feed_enter_error", 1, jSONObject);
         com.bytedance.android.live.core.b.a.b("NewFeedStyleEntranceUtils", th);

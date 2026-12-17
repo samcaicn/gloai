@@ -371,7 +371,7 @@ public class PlayPop extends BasePopupWindow {
         super(context);
         this.q = new ArrayList();
         this.y = "member";
-        ?? r0 = (BaseActivity) i();
+        var r0 = (BaseActivity) i();
         this.k = r0;
         Q(context.getResources().getColor(2131099698));
         W(80);

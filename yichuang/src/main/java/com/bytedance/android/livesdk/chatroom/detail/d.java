@@ -14,13 +14,13 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.LiveAccessibilityHelper;
 import com.bytedance.android.livesdk.floatview.VideoFloatWindowLogger;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.j;
-import com.bytedance.android.livesdk.u.c.l;
+import com.bytedance.android.livesdk.log.model.j;
+import com.bytedance.android.livesdk.log.model.l;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.t;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.m;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.t;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.m;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.utils.k;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -134,7 +134,7 @@ public class d implements i {
                 if (d.this.n != null && d.this.n.getLong("xg_uid") != 0) {
                     hashMap.put("xg_uid", String.valueOf(d.this.n.getLong("xg_uid")));
                 }
-                com.bytedance.android.livesdk.u.h.a().a("watch_onemin", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail"), Room.class, j.a()});
+                com.bytedance.android.livesdk.log.h.a().a("watch_onemin", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail"), Room.class, j.a()});
             }
         };
         this.g = new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.detail.d.2
@@ -143,7 +143,7 @@ public class d implements i {
                 HashMap hashMap = new HashMap();
                 hashMap.put("backstage_type", "other");
                 hashMap.put("duration", String.valueOf(60000L));
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_backstage_watch_onemin", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail"), Room.class, j.a()});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_backstage_watch_onemin", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail"), Room.class, j.a()});
                 d.this.h.postDelayed(this, 60000L);
             }
         };
@@ -367,7 +367,7 @@ public class d implements i {
                 }
                 e.put("duration", String.valueOf(300000));
                 e.put("trigger", "heartbeat");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_video_over", e, new Object[]{new s().g(d.this.E), Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_video_over", e, new Object[]{new s().g(d.this.E), Room.class});
             }
         });
     }
@@ -403,7 +403,7 @@ public class d implements i {
     private void b(long j) {
         HashMap hashMap = new HashMap();
         hashMap.put("backstage_type", "other");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_backstage_duration", hashMap, new Object[]{new s().b("live_view").a("live_detail"), new l(j), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_backstage_duration", hashMap, new Object[]{new s().b("live_view").a("live_detail"), new l(j), Room.class});
     }
 
     public void a(boolean z, int i, String str) {
@@ -492,13 +492,13 @@ public class d implements i {
             iMicRoomService.setMicRoomJumpType("");
         }
         LiveAccessibilityHelper.a(hashMap, (Context) ZeusTransformUtils.preCheckCast(this.i.get(), Context.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a("live_duration", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail"), new l(elapsedRealtime), Room.class, u.class, com.bytedance.android.livesdk.u.c.m.class, j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("live_duration", hashMap, new Object[]{p.class, new s().b("live_view").a("live_detail"), new l(elapsedRealtime), Room.class, u.class, com.bytedance.android.livesdk.u.c.m.class, j.a()});
         if (this.y > 0) {
             long elapsedRealtime2 = (SystemClock.elapsedRealtime() - this.y) - this.C;
             HashMap hashMap2 = new HashMap();
             hashMap2.put("streaming_type", this.L ? "thirdparty" : "general");
             hashMap2.put("duration", String.valueOf(elapsedRealtime2));
-            com.bytedance.android.livesdk.u.h.a().a("live_duration_v2", hashMap2, new Object[]{new s().b("live_view").a("live_detail").d(""), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("live_duration_v2", hashMap2, new Object[]{new s().b("live_view").a("live_detail").d(""), Room.class});
         }
         this.w = true;
         if (this.Y == -1 || (e = e(this.U)) == null) {
@@ -509,12 +509,12 @@ public class d implements i {
             try {
                 this.X.dispose();
             } catch (Exception e2) {
-                com.bytedance.android.livesdk.u.j.b().a(6, e2.getStackTrace());
+                com.bytedance.android.livesdk.log.j.b().a(6, e2.getStackTrace());
             }
         }
         e.put("duration", String.valueOf(SystemClock.elapsedRealtime() - this.Y));
         e.put("trigger", "close");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_video_over", e, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_video_over", e, new Object[]{s.class, Room.class});
         this.Y = -1L;
     }
 
@@ -609,7 +609,7 @@ public class d implements i {
         if (TextUtils.isEmpty(string)) {
             return;
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_carousel_room_change", hashMap, new Object[]{p.class, new s().b("live_view").f("core").a("live_detail").c("live"), Room.class, com.bytedance.android.live.linkpk.c.h().l(), u.class, com.bytedance.android.livesdk.u.c.m.class, j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_carousel_room_change", hashMap, new Object[]{p.class, new s().b("live_view").f("core").a("live_detail").c("live"), Room.class, com.bytedance.android.live.linkpk.c.h().l(), u.class, com.bytedance.android.livesdk.u.c.m.class, j.a()});
     }
 
     public void w() {
@@ -724,13 +724,13 @@ public class d implements i {
         }
         hashMap.put("is_auto", this.ai ? "10" : "-1");
         LiveAccessibilityHelper.a(hashMap, (Context) ZeusTransformUtils.preCheckCast(this.i.get(), Context.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_play", hashMap, new Object[]{p.class, t.class, new s().b("live_view").f("core").a("live_detail").c("live"), Room.class, com.bytedance.android.live.linkpk.c.h().l(), u.class, com.bytedance.android.livesdk.u.c.m.class, j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_play", hashMap, new Object[]{p.class, t.class, new s().b("live_view").f("core").a("live_detail").c("live"), Room.class, com.bytedance.android.live.linkpk.c.h().l(), u.class, com.bytedance.android.livesdk.u.c.m.class, j.a()});
         HashMap hashMap2 = new HashMap();
         if (this.ag > 0) {
             long currentTimeMillis = System.currentTimeMillis() - this.ag;
             if (currentTimeMillis > 0) {
                 hashMap2.put("duration", String.valueOf(currentTimeMillis));
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_enter_room_from_window_duration", hashMap2, new Object[]{s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_enter_room_from_window_duration", hashMap2, new Object[]{s.class, Room.class});
             }
         }
         if (TextUtils.isEmpty(this.M) || !this.d) {
@@ -742,11 +742,11 @@ public class d implements i {
     public void x() {
         this.d = false;
         if (com.bytedance.android.live.core.feed.a.d().a(Long.valueOf(this.q))) {
-            com.bytedance.android.livesdk.u.c.a(this.n, "enter", this.M, String.valueOf(this.q));
-            com.bytedance.android.livesdk.u.c.a(this.n, "draw_ad", "show", this.M, String.valueOf(this.q));
+            com.bytedance.android.livesdk.log.model.a(this.n, "enter", this.M, String.valueOf(this.q));
+            com.bytedance.android.livesdk.log.model.a(this.n, "draw_ad", "show", this.M, String.valueOf(this.q));
         } else if (this.e) {
             this.e = false;
-            com.bytedance.android.livesdk.u.c.a(this.n, "enter", this.M, String.valueOf(this.q));
+            com.bytedance.android.livesdk.log.model.a(this.n, "enter", this.M, String.valueOf(this.q));
         }
     }
 
@@ -759,7 +759,7 @@ public class d implements i {
         hashMap.put("live_type", this.K);
         hashMap.put("request_id", this.j);
         hashMap.put(DefaultLivePlayerActivity.LOG_PB, this.k);
-        com.bytedance.android.livesdk.u.h.a().a("crash_popup_show", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("crash_popup_show", hashMap, new Object[0]);
     }
 
     public void z() {
@@ -771,7 +771,7 @@ public class d implements i {
         hashMap.put("live_type", this.K);
         hashMap.put("request_id", this.j);
         hashMap.put(DefaultLivePlayerActivity.LOG_PB, this.k);
-        com.bytedance.android.livesdk.u.h.a().a("crash_popup_click_over", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("crash_popup_click_over", hashMap, new Object[0]);
     }
 
     public void A() {
@@ -788,7 +788,7 @@ public class d implements i {
             return;
         }
         e.put("duration", String.valueOf(elapsedRealtime));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_stay_page", e, new Object[]{new s(), Room.class, j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_stay_page", e, new Object[]{new s(), Room.class, j.a()});
     }
 
     public void d(com.bytedance.ies.sdk.widgets.a aVar) {
@@ -802,7 +802,7 @@ public class d implements i {
             return;
         }
         e.put("duration", elapsedRealtime <= 30000 ? String.valueOf(elapsedRealtime) : "30000");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_video_play_auto_live", e, new Object[]{s.class, Room.class, j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_video_play_auto_live", e, new Object[]{s.class, Room.class, j.a()});
         Disposable disposable = this.V;
         if (disposable == null || disposable.isDisposed()) {
             return;
@@ -835,7 +835,7 @@ public class d implements i {
         if (bundle != null) {
             hashMap.put("starlight_rank", bundle.getString("starlight_rank", ""));
         }
-        hashMap.put("video_id", com.bytedance.android.livesdk.u.h.a().a(s.class).a().containsKey("video_id") ? (String) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.u.h.a().a(s.class).a().get("video_id"), String.class, "com.byted.broadcast.lite") : "");
+        hashMap.put("video_id", com.bytedance.android.livesdk.log.h.a().a(s.class).a().containsKey("video_id") ? (String) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.log.h.a().a(s.class).a().get("video_id"), String.class, "com.byted.broadcast.lite") : "");
         if (aVar != null) {
             boolean isEmpty = StringUtils.isEmpty((String) ZeusTransformUtils.preCheckCast(aVar.b("data_xt_media_replay", ""), String.class, "com.byted.broadcast.lite"));
             String str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
@@ -862,7 +862,7 @@ public class d implements i {
         HashMap hashMap = new HashMap();
         hashMap.put("pull_type", str);
         this.D = SystemClock.elapsedRealtime();
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_more_anchor_show", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_more_anchor_show", hashMap, new Object[]{new s(), Room.class});
     }
 
     public void f(String str) {
@@ -875,7 +875,7 @@ public class d implements i {
         HashMap hashMap = new HashMap();
         hashMap.put("duration", String.valueOf(SystemClock.elapsedRealtime() - this.D));
         hashMap.put("pull_type", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_more_anchor_duration", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_more_anchor_duration", hashMap, new Object[]{new s(), Room.class});
     }
 
     public void B() {
@@ -895,16 +895,16 @@ public class d implements i {
         this.o.remove("live.intent.extra.LOAD_DURATION");
         hashMap.put("duration", String.valueOf(SystemClock.elapsedRealtime() - j));
         hashMap.put("scene", "first_live");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_stream_load_duration", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_stream_load_duration", hashMap, new Object[]{new s(), Room.class});
         if (this.ae > 0) {
             hashMap.put("duration", String.valueOf(SystemClock.elapsedRealtime() - this.ae));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_new_style_pull_stream_duration", hashMap, new Object[]{new s(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_new_style_pull_stream_duration", hashMap, new Object[]{new s(), Room.class});
         }
     }
 
     @Override // com.bytedance.android.live.room.i
     public void a() {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_toast", new HashMap(), new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_toast", new HashMap(), new Object[]{new s(), Room.class});
     }
 
     public void D() {
@@ -919,6 +919,6 @@ public class d implements i {
         }
         this.o.remove("live.intent.extra.LOADING_SHOW");
         hashMap.put("duration", String.valueOf(SystemClock.elapsedRealtime() - j));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pre_loading_duration", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pre_loading_duration", hashMap, new Object[]{new s(), Room.class});
     }
 }

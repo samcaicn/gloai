@@ -20,8 +20,8 @@ import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.livesdk.chatroom.backroom.LiveBackRoomManager;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.l;
 import com.bytedance.android.livesdk.widget.CircleProgressView;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.JumpToOtherRoomEvent;
@@ -172,8 +172,8 @@ public class l {
             return false;
         }
         long j = bundle.getLong("live.intent.extra.ROOM_ID", 0L);
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(Room.class);
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         l.a a3 = l.a.a().a("return_type", str);
         ObjectAnimator objectAnimator = this.g;
         l.a a4 = a3.a("process_duration", String.valueOf(objectAnimator == null ? 0L : objectAnimator.getCurrentPlayTime())).a(a, new String[]{DefaultLivePlayerActivity.ROOM_ID, "anchor_id"}).a("to_room_id", String.valueOf(j)).a("to_anchor_id", String.valueOf(this.j.getLong("anchor_id"))).a("layer_level", String.valueOf(this.j.getInt("live.intent.extra.LAYER_LEVEL"))).a("orientation", String.valueOf(this.j.getInt("orientation", 0)));
@@ -182,7 +182,7 @@ public class l {
         if (j2 > 0) {
             a4.a("portal_id", String.valueOf(j2));
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_return_last_click", a4.b(), new Object[]{new com.bytedance.android.livesdk.u.c.k().a(this.i.longValue())});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_return_last_click", a4.b(), new Object[]{new com.bytedance.android.livesdk.u.c.k().a(this.i.longValue())});
         com.bytedance.android.livesdk.ak.a.a().a(new JumpToOtherRoomEvent(j, com.bytedance.android.livesdk.chatroom.helper.a.b(this.j), true, true));
         return true;
     }
@@ -201,13 +201,13 @@ public class l {
             return;
         }
         long j3 = bundle.getLong("live.intent.extra.ROOM_ID", 0L);
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(Room.class);
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         l.a a3 = l.a.a().a(a, new String[]{DefaultLivePlayerActivity.ROOM_ID, "anchor_id"}).a("to_room_id", String.valueOf(j3)).a("to_anchor_id", String.valueOf(this.j.getString("anchor_id"))).a("layer_level", String.valueOf(this.j.getInt("live.intent.extra.LAYER_LEVEL"))).a("orientation", String.valueOf(this.j.getInt("orientation", 0)));
         a3.a(a2, new String[]{"enter_from_merge", "enter_method", "action_type"});
         if (j2 > 0) {
             a3.a("portal_id", String.valueOf(j2));
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_return_show", a3.b(), new Object[]{new com.bytedance.android.livesdk.u.c.k().a(j)});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_return_show", a3.b(), new Object[]{new com.bytedance.android.livesdk.u.c.k().a(j)});
     }
 }

@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import androidx.core.app.NotificationCompat;
 import com.bytedance.android.live.liveinteract.api.c.e;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.bg;
 import com.ss.avframework.livestreamv2.c.b;
 import com.ss.avframework.livestreamv2.c.b.e.a;
@@ -82,7 +82,7 @@ public class a implements b.g {
         hashMap.put("selfInteractId", String.valueOf(str3));
         j.b().a("ttlive_pk", hashMap);
         Iterator<com.ss.avframework.livestreamv2.c.b.e.c> it2 = list2.iterator();
-        ?? r6 = 0;
+        var r6 = 0;
         int i3 = 0;
         while (it2.hasNext()) {
             com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");

@@ -325,11 +325,10 @@ public class LottieValueAnimator extends BaseLottieAnimator implements Choreogra
 
     static {
         AnimationFrameCallbackProvider animationFrameCallbackProvider = new AnimationFrameCallbackProvider() { // from class: com.airbnb.lottie.utils.LottieValueAnimator.1
-            @Override // com.airbnb.lottie.utils.LottieValueAnimator.AnimationFrameCallbackProvider
-            public void postFrameCallback(Choreographer.FrameCallback frameCallback) {
-                Choreographer.getInstance().postFrameCallback((Choreographer.FrameCallback) ZeusTransformUtils.wrapperContextForParams(frameCallback, Choreographer.FrameCallback.class, "com.byted.broadcast.lite"));
-            }
-
+        @Override // com.airbnb.lottie.utils.LottieValueAnimator.AnimationFrameCallbackProvider
+        public void postFrameCallback(Choreographer.FrameCallback frameCallback) {
+        Choreographer.getInstance().postFrameCallback((Choreographer.FrameCallback) ZeusTransformUtils.wrapperContextForParams(frameCallback, Choreographer.FrameCallback.class, "com.byted.broadcast.lite"));
+    }
             @Override // com.airbnb.lottie.utils.LottieValueAnimator.AnimationFrameCallbackProvider
             public void removeFrameCallback(Choreographer.FrameCallback frameCallback) {
                 Choreographer.getInstance().removeFrameCallback((Choreographer.FrameCallback) ZeusTransformUtils.wrapperContextForParams(frameCallback, Choreographer.FrameCallback.class, "com.byted.broadcast.lite"));

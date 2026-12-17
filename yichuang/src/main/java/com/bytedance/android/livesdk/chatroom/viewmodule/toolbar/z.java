@@ -217,7 +217,7 @@ public class z extends com.bytedance.android.livesdk.widget.c implements View.On
             str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         }
         hashMap.put("is_connection_button", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_more_page_show", hashMap, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_more_page_show", hashMap, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
     }
 
     public void onAttachedToWindow() {
@@ -716,7 +716,7 @@ public class z extends com.bytedance.android.livesdk.widget.c implements View.On
         hashMap.put("game_id", str);
         hashMap.put("position", String.valueOf(num));
         hashMap.put("section", String.valueOf(networkIcon.getC()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_game_icon_show", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_game_icon_show", hashMap, new Object[0]);
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.InteractGameIconListener

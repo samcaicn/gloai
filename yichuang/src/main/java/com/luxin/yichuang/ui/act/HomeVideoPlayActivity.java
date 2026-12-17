@@ -148,7 +148,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
         public void d(String str, BaseObjectResponse<PayVipBean> baseObjectResponse) {
             if (HomeVideoPlayActivity.this.q == null) {
                 HomeVideoPlayActivity homeVideoPlayActivity = HomeVideoPlayActivity.this;
-                ?? r1 = HomeVideoPlayActivity.this;
+                var r1 = HomeVideoPlayActivity.this;
                 r1.l();
                 homeVideoPlayActivity.q = new PlayPop(r1);
                 HomeVideoPlayActivity.this.q.I0(new C0038a());
@@ -449,7 +449,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
                     f.w.a.m.b.f("查看失败");
                     return;
                 }
-                ?? r0 = HomeVideoPlayActivity.this;
+                var r0 = HomeVideoPlayActivity.this;
                 r0.l();
                 TipPop tipPop = new TipPop(r0);
                 tipPop.q0("我的老师");
@@ -637,7 +637,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r0v0, types: [com.luxin.yichuang.ui.act.HomeVideoPlayActivity, android.content.Context, com.six.common.base.BaseActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r0 = HomeVideoPlayActivity.this;
+            var r0 = HomeVideoPlayActivity.this;
             r0.l();
             f.r.a.p.m.c(r0, HomeVideoPlayActivity.this.j, f.r.a.p.m.a() + "客服二维码.png", new a(this));
         }

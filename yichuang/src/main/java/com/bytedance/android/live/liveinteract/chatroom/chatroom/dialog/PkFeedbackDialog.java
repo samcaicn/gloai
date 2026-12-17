@@ -28,7 +28,7 @@ import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.api.PkFeedbackApi;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.widget.PkFeedbackView;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRecord;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -200,7 +200,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("action_from", PkFeedbackDialog.this.getH() ? "page" : PkFeedbackDialog.this.getJ() ? "record" : "press");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_anchor", PkFeedbackDialog.this.getJ() ? "1" : "0");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("toast_content", this.f4641b.a ? "1" : "2");
-            com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 iVar.a(com.bytedance.android.live.linkpk.c.h().g);
             }
@@ -217,7 +217,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("invitee_list", "");
                 }
             }
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -397,7 +397,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
         kotlin.jvm.internal.l.d(view, "view");
         super.onViewCreated(view, savedInstanceState);
         if (this.h) {
-            com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 obj = "1";
                 obj2 = "0";
@@ -411,7 +411,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("anchor_type", com.bytedance.android.live.linkpk.c.h().i ? "inviter" : "invitee");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("action_from", "page");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_anchor", this.j ? obj : obj2);
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h2 = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h2, "LinkCrossRoomDataHolder.inst()");
@@ -434,7 +434,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
             kotlin.jvm.internal.l.b(button3, "view?.ttlive_submit");
             button3.setVisibility(8);
         } else {
-            com.bytedance.android.livesdk.u.c.i iVar2 = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar2 = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 iVar2.a(com.bytedance.android.live.linkpk.c.h().g);
             }
@@ -454,7 +454,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.h {
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("invitee_list", "");
                 }
             }
-            com.bytedance.android.livesdk.u.h a3 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a3 = com.bytedance.android.livesdk.log.h.a();
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h3 = com.bytedance.android.live.linkpk.c.h();
             kotlin.jvm.internal.l.b(h3, "LinkCrossRoomDataHolder.inst()");

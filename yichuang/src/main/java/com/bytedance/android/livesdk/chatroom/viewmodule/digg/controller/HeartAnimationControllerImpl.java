@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.service.BarrageInternalService;
 import com.bytedance.android.livesdk.chatroom.viewmodule.digg.view.HeartScaleView;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
@@ -801,7 +801,7 @@ public final class HeartAnimationControllerImpl extends HeartAnimationController
         j().start();
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("bonus_type", "big");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_like_bonus_effect_show", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_like_bonus_effect_show", map, new Object[]{Room.class, s.class});
     }
 
     public final void b(int i2) {
@@ -829,7 +829,7 @@ public final class HeartAnimationControllerImpl extends HeartAnimationController
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("bonus_type", z ? "big" : "small");
         map.put("like_cnt", String.valueOf(i2));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_like_bonus_effect_disappear", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_like_bonus_effect_disappear", map, new Object[]{Room.class, s.class});
     }
 
     private final void l() {

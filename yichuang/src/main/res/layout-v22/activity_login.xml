@@ -318,9 +318,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="1dp"
                 android:layout_marginTop="1dp"
-                android:layout_below="@+id/tv_go_set_mm"
-                android:layout_alignStart="@+id/tv_go_set_mm"
-                android:layout_alignEnd="@+id/tv_go_set_mm"/>
+                android:layout_below="@+id/tv_go_set_mm_2"
+                android:layout_alignStart="@+id/tv_go_set_mm_3"
+                android:layout_alignEnd="@+id/tv_go_set_mm_4"/>
         </RelativeLayout>
     </LinearLayout>
 </LinearLayout>

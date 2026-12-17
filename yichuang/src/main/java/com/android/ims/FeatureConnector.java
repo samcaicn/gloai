@@ -56,10 +56,7 @@ public class FeatureConnector<U extends FeatureUpdates> {
     /* renamed from: com.android.ims.FeatureConnector$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_27_039.dex */
     public class AnonymousClass1 extends IImsServiceFeatureCallback.Stub {
-        AnonymousClass1() {
-        }
-
-        public void imsFeatureCreated(ImsFeatureContainer c, int subId) {
+public void imsFeatureCreated(ImsFeatureContainer c, int subId) {
             FeatureConnector.this.log("imsFeatureCreated: " + c + ", subId: " + subId);
             synchronized (FeatureConnector.this.mLock) {
                 FeatureConnector.this.mManager.associate(c, subId);

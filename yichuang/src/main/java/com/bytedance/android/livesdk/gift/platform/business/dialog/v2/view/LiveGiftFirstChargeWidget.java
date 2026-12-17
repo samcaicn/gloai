@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.gift.platform.business.config.GiftConfigKey;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.GiftStateMachineConfig;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.r;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.bi;
 import com.bytedance.android.livesdkapi.depend.model.FirstChargeCheck;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -145,7 +145,7 @@ public class LiveGiftFirstChargeWidget extends LiveRecyclableWidget implements V
             this.a = firstChargeCheck;
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Bitmap bitmap) {
             if (bitmap == null) {
                 return;
@@ -192,10 +192,10 @@ public class LiveGiftFirstChargeWidget extends LiveRecyclableWidget implements V
             HashMap hashMap = new HashMap();
             hashMap.put("location_from", "recharge");
             hashMap.put("content", "supercard");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_bubble_show", hashMap, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_bubble_show", hashMap, new Object[]{Room.class, s.class});
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Exception exc) {
             LiveGiftFirstChargeWidget.this.a(true);
         }
@@ -269,7 +269,7 @@ public class LiveGiftFirstChargeWidget extends LiveRecyclableWidget implements V
                 ((com.bytedance.android.livesdk.schema.interfaces.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.livesdk.schema.interfaces.b.class), com.bytedance.android.livesdk.schema.interfaces.b.class, "com.byted.broadcast.lite")).handle(this.context, panelBottomSchemeUrl);
                 HashMap hashMap = new HashMap();
                 hashMap.put("location_from", "recharge");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_bubble_click", hashMap, new Object[]{Room.class, s.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_bubble_click", hashMap, new Object[]{Room.class, s.class});
                 return;
             }
         }

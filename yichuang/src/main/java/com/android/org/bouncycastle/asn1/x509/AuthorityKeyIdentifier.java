@@ -26,7 +26,7 @@ public final class AuthorityKeyIdentifier extends ASN1Object {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-        ?? obj2 = new Object();
+        var obj2 = new Object();
         obj2.keyidentifier = null;
         obj2.certissuer = null;
         obj2.certserno = null;
@@ -67,7 +67,7 @@ public final class AuthorityKeyIdentifier extends ASN1Object {
         if (aSN1Integer != null) {
             aSN1EncodableVector.add(new ASN1TaggedObject(false, 2, aSN1Integer));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

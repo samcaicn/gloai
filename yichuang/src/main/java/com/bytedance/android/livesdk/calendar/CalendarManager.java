@@ -11,7 +11,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.calendar.ICalendarManager;
 import com.volcengine.zeus.transform.ZeusProviderTransform;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

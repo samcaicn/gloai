@@ -276,7 +276,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
                         f.w.a.m.b.f("保存失败");
                         return;
                     }
-                    ?? r1 = RecordSaveVideoActivity.this;
+                    var r1 = RecordSaveVideoActivity.this;
                     r1.l();
                     f.w.a.m.e.B(r1, str);
                     f.w.a.m.b.f("保存成功");
@@ -287,7 +287,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
                     kVar.a.f();
                     f.w.a.m.e.e(RecordSaveVideoActivity.this.m);
                     RecordSaveVideoActivity.this.o();
-                    ?? r0 = RecordSaveVideoActivity.this;
+                    var r0 = RecordSaveVideoActivity.this;
                     r0.l();
                     RecordWorksActivity.G(r0);
                     f.w.a.b.c.i().e(LmZbActivity.class);

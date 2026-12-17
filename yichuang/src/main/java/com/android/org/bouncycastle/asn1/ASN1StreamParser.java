@@ -80,14 +80,14 @@ public final class ASN1StreamParser {
                     if (readTagNumber != 16) {
                         if (readTagNumber == 17) {
                             ASN1StreamParser aSN1StreamParser2 = new ASN1StreamParser(definiteLengthInputStream);
-                            ?? obj = new Object();
+                            var obj = new Object();
                             obj._parser = aSN1StreamParser2;
                             return obj;
                         }
                         throw new IOException("unknown tag " + readTagNumber + " encountered");
                     }
                     ASN1StreamParser aSN1StreamParser3 = new ASN1StreamParser(definiteLengthInputStream);
-                    ?? obj2 = new Object();
+                    var obj2 = new Object();
                     obj2._parser = aSN1StreamParser3;
                     return obj2;
                 }
@@ -102,7 +102,7 @@ public final class ASN1StreamParser {
                 throw new ASN1Exception("corrupted stream detected", e);
             }
         }
-        ?? obj3 = new Object();
+        var obj3 = new Object();
         obj3.stream = definiteLengthInputStream;
         return obj3;
     }
@@ -136,7 +136,7 @@ public final class ASN1StreamParser {
         if (i3 < 1) {
             dLSequence = DLFactory.EMPTY_SEQUENCE;
         } else {
-            ?? aSN1Sequence2 = new ASN1Sequence(readVector);
+            var aSN1Sequence2 = new ASN1Sequence(readVector);
             aSN1Sequence2.bodyLength = -1;
             dLSequence = aSN1Sequence2;
         }

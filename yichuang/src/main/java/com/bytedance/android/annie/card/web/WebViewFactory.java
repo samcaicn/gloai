@@ -23,7 +23,7 @@ import kotlin.k;
 public final class WebViewFactory {
 
     /* renamed from: a, reason: collision with root package name */
-    public static final WebViewFactory f1414a;
+    public static final WebViewFactory f1414a = (new WebViewFactory());
 
     /* renamed from: b, reason: collision with root package name */
     private static final g f1415b;
@@ -41,19 +41,14 @@ public final class WebViewFactory {
     }
 
     static {
-        WebViewFactory webViewFactory = new WebViewFactory();
-        f1414a = webViewFactory;
-        f1415b = h.a(k.c, (Function0) ZeusTransformUtils.preCheckCast(c.f1420a, Function0.class, "com.byted.broadcast.lite"));
         webViewFactory.a(b.ANNIE, (a) ZeusTransformUtils.preCheckCast(new a() { // from class: com.bytedance.android.annie.card.web.d.1
-            @Override // com.bytedance.android.annie.card.web.WebViewFactory.a
-            public WebView a(Context context, WebHybridParamVo webHybridParamVo, List<? extends WebLifecycleCallback> list) {
-                Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-                List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-                l.d(context2, "context");
-                l.d(webHybridParamVo, "webParams");
-                l.d(list2, "lifecycleCallbacks");
-                return (WebView) ZeusTransformUtils.preCheckCast(new AnnieWebView(context2, webHybridParamVo, list2), WebView.class, "com.byted.broadcast.lite");
-            }
+        @Override // com.bytedance.android.annie.card.web.WebViewFactory.a
+        public WebView a(Context context, WebHybridParamVo webHybridParamVo, List<? extends WebLifecycleCallback> list) {
+        l.d(context2, "context");
+        l.d(webHybridParamVo, "webParams");
+        l.d(list2, "lifecycleCallbacks");
+        return (WebView) ZeusTransformUtils.preCheckCast(new AnnieWebView(context2, webHybridParamVo, list2), WebView.class, "com.byted.broadcast.lite");
+    }
         }, a.class, "com.byted.broadcast.lite"));
     }
 

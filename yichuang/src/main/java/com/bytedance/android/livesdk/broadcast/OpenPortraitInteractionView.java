@@ -40,7 +40,7 @@ import com.bytedance.android.livesdk.chatroom.ui.AnchorFastMatchGuideDialog;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.y;
+import com.bytedance.android.livesdk.log.filter.y;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdkapi.TTLiveService;
@@ -457,7 +457,7 @@ public final class OpenPortraitInteractionView extends FrameLayout implements Li
                 str = "";
             }
             map.put("open_room_id", str);
-            com.bytedance.android.livesdk.u.h.a().a("tobsdk_livesdk_tob_live_view_change", map, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("tobsdk_livesdk_tob_live_view_change", map, new Object[0]);
         }
     }
 
@@ -543,7 +543,7 @@ public final class OpenPortraitInteractionView extends FrameLayout implements Li
             aVar5.a("data_is_anchor", true);
         }
         dataContext.h().b(true);
-        com.bytedance.android.livesdk.u.b.i a6 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a6 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         l.b(a6, "LiveLogger.inst().getFilter(Room::class.java)");
         y yVar = (y) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf(a6, y.class) ? a6 : null, y.class, "com.byted.broadcast.lite");
         if (yVar != null) {

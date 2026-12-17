@@ -9,10 +9,10 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.LiveAccessibilityHelper;
 import com.bytedance.android.livesdk.gift.model.j;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.c.y;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.model.y;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.web.jsbridge2.e;
 import com.bytedance.ies.web.jsbridge2.g;
@@ -93,7 +93,7 @@ public class c extends e<a, JSONObject> {
             hashMap.put("is_gaming", ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).isPlayingGame() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
             y sendGiftResultLog = ((IGiftService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IGiftService.class), IGiftService.class, "com.byted.broadcast.lite")).getSendGiftResultLog(jVar);
             LiveAccessibilityHelper.a(hashMap, (Application) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(b.a(), "com.byted.broadcast.lite"), Application.class, "com.byted.broadcast.lite"));
-            h.a().a("livesdk_send_gift", hashMap, new Object[]{p.class, Room.class, s.class, com.bytedance.android.livesdk.u.c.a.class, sendGiftResultLog, u.class, com.bytedance.android.livesdk.u.c.j.a()});
+            h.a().a("livesdk_send_gift", hashMap, new Object[]{p.class, Room.class, s.class, com.bytedance.android.livesdk.log.model.a.class, sendGiftResultLog, u.class, com.bytedance.android.livesdk.log.model.j.a()});
             finishWithResult(jSONObject);
         } catch (JSONException e) {
             a(e);

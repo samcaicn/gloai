@@ -33,7 +33,7 @@ import com.bytedance.android.livesdk.message.model.cm;
 import com.bytedance.android.livesdk.message.model.eb;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.open.utils.ImmersedStatusBarUtils;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.r;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.Text;
@@ -137,7 +137,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
                         ((GradientDrawable) ZeusTransformUtils.preCheckCast(this.f.getBackground(), GradientDrawable.class, "com.byted.broadcast.lite")).setColor(Color.parseColor(ebVar.b()));
                     } catch (Exception e) {
                         e.printStackTrace();
-                        com.bytedance.android.livesdk.u.j.b().c("ttlive_msg", "RoomPushWidget load bg color error, color is " + ebVar.b() + "/n error is " + e.getMessage());
+                        com.bytedance.android.livesdk.log.j.b().c("ttlive_msg", "RoomPushWidget load bg color error, color is " + ebVar.b() + "/n error is " + e.getMessage());
                     }
                 } else {
                     GradientDrawable gradientDrawable = new GradientDrawable();
@@ -147,7 +147,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
                         gradientDrawable.setColor(Color.parseColor(ebVar.b()));
                         this.f.setBackground(gradientDrawable);
                     } catch (Exception e2) {
-                        com.bytedance.android.livesdk.u.j.b().c("ttlive_msg", "RoomPushWidget load bg color error, color is " + ebVar.b() + "/n error is " + e2.getMessage());
+                        com.bytedance.android.livesdk.log.j.b().c("ttlive_msg", "RoomPushWidget load bg color error, color is " + ebVar.b() + "/n error is " + e2.getMessage());
                     }
                 }
             } else {
@@ -157,7 +157,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
                 try {
                     this.c.setTextColor(Color.parseColor(ebVar.j()));
                 } catch (Exception e3) {
-                    com.bytedance.android.livesdk.u.j.b().c("ttlive_msg", "RoomPushWidget load text color error, color is " + ebVar.j() + "/n error is " + e3.getMessage());
+                    com.bytedance.android.livesdk.log.j.b().c("ttlive_msg", "RoomPushWidget load text color error, color is " + ebVar.j() + "/n error is " + e3.getMessage());
                     this.c.setTextColor(an.b(ZeusTransformUtils.mapRes(R.color.ttlive_core_hs_s5, "color", "ttlive_core_hs_s5")));
                 }
             }
@@ -278,7 +278,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.d.getId()));
         hashMap.put("message_type", str);
         hashMap.put("action_type", str2);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_bottom_message_show", new Object[]{Room.class, s.class, hashMap});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_bottom_message_show", new Object[]{Room.class, s.class, hashMap});
     }
 
     private void a(String str) {
@@ -286,7 +286,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
         hashMap.put("anchor_id", this.d.getOwnerUserId());
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.d.getId()));
         hashMap.put("message_type", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_bottom_message_click", hashMap, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_bottom_message_click", hashMap, new Object[0]);
     }
 
     public void a(String str, String str2) {
@@ -450,7 +450,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
                     hashMap.put("anchor_id", room != null ? room.getOwnerUserId() : "");
                     Room room2 = this.d;
                     hashMap.put(DefaultLivePlayerActivity.ROOM_ID, room2 != null ? String.valueOf(room2.getId()) : IHostAction.IBeautyValueChangeService.GENDER_MALE);
-                    com.bytedance.android.livesdk.u.h.a().a("livesdk_fans_club_metoo_show", hashMap, new Object[0]);
+                    com.bytedance.android.livesdk.log.h.a().a("livesdk_fans_club_metoo_show", hashMap, new Object[0]);
                     return;
                 }
                 return;

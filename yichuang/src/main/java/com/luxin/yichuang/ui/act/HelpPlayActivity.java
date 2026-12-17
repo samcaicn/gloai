@@ -169,7 +169,7 @@ public class HelpPlayActivity extends BaseActivity {
             HelpPlayActivity.this.seekBarTime.setProgress(0);
             HelpPlayActivity.this.g.seekTo(0L);
             if (HelpPlayActivity.this.p) {
-                ?? r0 = HelpPlayActivity.this;
+                var r0 = HelpPlayActivity.this;
                 r0.l();
                 TipPop tipPop = new TipPop(r0);
                 tipPop.q0("温馨提示");

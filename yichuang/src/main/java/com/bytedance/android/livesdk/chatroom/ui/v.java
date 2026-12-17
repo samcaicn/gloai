@@ -190,7 +190,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         } catch (JSONException e) {
             e.printStackTrace();
         }
-        com.bytedance.android.live.core.c.f.a("ttlive_profile_create", 0, jSONObject);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_profile_create", 0, jSONObject);
         this.ab = SystemClock.uptimeMillis();
         if (getIsVertical()) {
             i = R.style.ttlive_CommonBottomDialogFast;
@@ -251,7 +251,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         if (this.Q == null && this.R == null && !this.aa) {
             HashMap hashMap = new HashMap();
             hashMap.put("type", "native");
-            com.bytedance.android.live.core.c.f.a("ttlive_profile_dismiss_while_loading", 0, SystemClock.uptimeMillis() - this.ab, hashMap);
+            com.bytedance.android.live.core.monitor.f.a("ttlive_profile_dismiss_while_loading", 0, SystemClock.uptimeMillis() - this.ab, hashMap);
         }
         a aVar = this.X;
         if (aVar != null) {
@@ -561,8 +561,8 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
             hVar.a(this.Q);
             this.Q.b(this.c.a());
         }
-        if (com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.c.class) != null && com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.c.class).a() != null) {
-            com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.c.class).a("click_user_position", this.t);
+        if (com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.c.class) != null && com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.c.class).a() != null) {
+            com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.u.c.c.class).a("click_user_position", this.t);
         }
         a((Fragment) this.Q);
     }
@@ -607,7 +607,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
             f();
             HashMap hashMap = new HashMap();
             hashMap.put("type", "native");
-            com.bytedance.android.live.core.c.f.a("ttlive_profile_error_retry", 0, hashMap);
+            com.bytedance.android.live.core.monitor.f.a("ttlive_profile_error_retry", 0, hashMap);
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.manage, "id", "manage")) {
@@ -803,9 +803,9 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         urlBuilder.addParam(DefaultLivePlayerActivity.ROOM_ID, this.h.getId());
         urlBuilder.addParam("comment_ab_type", ((Integer) ZeusTransformUtils.preCheckCast(LiveSettingKeys.REPORT_COMMENT_TYPE.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue());
         urlBuilder.addParam("show_type", this.U);
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
-        if (ZeusTransformUtils.instanceOf(a2, com.bytedance.android.livesdk.u.b.t.class)) {
-            com.bytedance.android.livesdk.u.b.t tVar = (com.bytedance.android.livesdk.u.b.t) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.livesdk.u.b.t.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
+        if (ZeusTransformUtils.instanceOf(a2, com.bytedance.android.livesdk.log.filter.t.class)) {
+            com.bytedance.android.livesdk.log.filter.t tVar = (com.bytedance.android.livesdk.log.filter.t) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.livesdk.log.filter.t.class, "com.byted.broadcast.lite");
             if (tVar.a().containsKey("enter_from_merge")) {
                 urlBuilder.addParam("enter_from_merge", (String) ZeusTransformUtils.preCheckCast(tVar.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite"));
             }
@@ -816,9 +816,9 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
                 urlBuilder.addParam("action_type", (String) ZeusTransformUtils.preCheckCast(tVar.a().get("action_type"), String.class, "com.byted.broadcast.lite"));
             }
         }
-        com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
-        if (ZeusTransformUtils.instanceOf(a3, com.bytedance.android.livesdk.u.b.y.class)) {
-            com.bytedance.android.livesdk.u.b.y yVar = (com.bytedance.android.livesdk.u.b.y) ZeusTransformUtils.preCheckCast(a3, com.bytedance.android.livesdk.u.b.y.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
+        if (ZeusTransformUtils.instanceOf(a3, com.bytedance.android.livesdk.log.filter.y.class)) {
+            com.bytedance.android.livesdk.log.filter.y yVar = (com.bytedance.android.livesdk.log.filter.y) ZeusTransformUtils.preCheckCast(a3, com.bytedance.android.livesdk.log.filter.y.class, "com.byted.broadcast.lite");
             if (yVar.a().containsKey("anchor_id")) {
                 urlBuilder.addParam("anchor_id", (String) ZeusTransformUtils.preCheckCast(yVar.a().get("anchor_id"), String.class, "com.byted.broadcast.lite"));
             }
@@ -864,7 +864,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         HashMap hashMap = new HashMap();
         hashMap.put("report_type", z ? "report_message" : "report_user");
         hashMap.put("to_user_id", String.valueOf(str2));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_user_report", hashMap, new Object[]{Room.class, new com.bytedance.android.livesdk.u.c.s(), com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_user_report", hashMap, new Object[]{Room.class, new com.bytedance.android.livesdk.log.model.s(), com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private void b(String str, String str2) {
@@ -884,7 +884,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         hashMap.put("room_layout", ((long) currentRoom.getRoomLayout()) == 1 ? "media" : "normal");
         int i = AnonymousClass8.a[currentRoom.getStreamType().ordinal()];
         hashMap.put("live_type", i != 1 ? i != 2 ? "video_live" : "third_party" : "voice_live");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_report_icon_show", hashMap, new Object[]{Room.class, new com.bytedance.android.livesdk.u.c.s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_report_icon_show", hashMap, new Object[]{Room.class, new com.bytedance.android.livesdk.log.model.s()});
     }
 
     private void j() {
@@ -923,7 +923,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
     private void k() {
         HashMap hashMap = new HashMap();
         hashMap.put("mute_type", this.S ? "unmute" : "mute");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mute_click", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mute_click", hashMap, new Object[]{Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -931,7 +931,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         HashMap hashMap = new HashMap();
         hashMap.put("mute_type", this.S ? "unmute" : "mute");
         hashMap.put("click_type", str);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mute_toast_click", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mute_toast_click", hashMap, new Object[]{Room.class});
     }
 
     private void l() {
@@ -967,7 +967,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         }).a().show();
         HashMap hashMap = new HashMap();
         hashMap.put("mute_type", this.S ? "unmute" : "mute");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mute_toast_show", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mute_toast_show", hashMap, new Object[]{Room.class});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.presenter.h.b
@@ -1000,7 +1000,7 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
                 this.aa = true;
                 HashMap hashMap = new HashMap();
                 hashMap.put("type", "native");
-                com.bytedance.android.live.core.c.f.a("ttlive_profile_first_screen_fail", 0, hashMap);
+                com.bytedance.android.live.core.monitor.f.a("ttlive_profile_first_screen_fail", 0, hashMap);
             }
             if (this.w.getVisibility() == 8) {
                 if (ZeusTransformUtils.instanceOf(this.w, TextView.class) && ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && !StringUtils.isEmpty(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c())) {
@@ -1105,6 +1105,6 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
         hashMap.put("to_user_id", str);
         hashMap.put("is_anchor", z ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         hashMap.put("enter_position", "personal_profile_head");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_enter_personal_detail", hashMap, new Object[]{com.bytedance.android.livesdk.u.c.s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_enter_personal_detail", hashMap, new Object[]{com.bytedance.android.livesdk.log.model.s.class, com.bytedance.android.livesdk.u.c.c.class, Room.class});
     }
 }

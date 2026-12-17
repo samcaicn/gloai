@@ -18,7 +18,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 public class m {
     public static void a(final SimpleDraweeView simpleDraweeView, long j) {
         f assetsManager;
-        g gVar = new g() { // from class: com.bytedance.android.live.liveinteract.plantform.g.m.1
+        g gVar = new g() { // from class: com.bytedance.android.live.liveinteract.plantform.utils.m.1
             @Override // com.bytedance.android.livesdk.gift.platform.business.effect.assets.g, com.bytedance.android.livesdk.gift.platform.business.effect.assets.e
             public void a(Throwable th) {
             }

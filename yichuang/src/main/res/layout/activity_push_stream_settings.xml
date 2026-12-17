@@ -21,21 +21,21 @@
             android:layout_width="wrap_content"
             android:layout_height="49dp"
             android:text="拼多多直播教程"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_alignParentRight="true"
             android:layout_marginEnd="16dp"/>
         <View
             android:background="#1affffff"
             android:layout_width="match_parent"
             android:layout_height="1px"
-            android:layout_below="@+id/tv_help_desc"/>
+            android:layout_below="@+id/tv_help_desc_2"/>
     </RelativeLayout>
     <ScrollView
         android:id="@+id/scrollView_container"
         android:visibility="visible"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/rl_title">
+        android:layout_below="@+id/rl_title_2">
         <LinearLayout
             android:orientation="vertical"
             android:layout_width="match_parent"
@@ -209,7 +209,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="10dp"
                                     android:text="点击添加封面"
-                                    android:layout_below="@+id/iv_add"
+                                    android:layout_below="@+id/iv_add_2"
                                     android:layout_centerHorizontal="true"/>
                             </LinearLayout>
                             <ImageView
@@ -629,7 +629,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="68dp"
-        android:layout_below="@+id/rl_title">
+        android:layout_below="@+id/rl_title_3">
         <RelativeLayout
             android:gravity="center"
             android:layout_gravity="center"

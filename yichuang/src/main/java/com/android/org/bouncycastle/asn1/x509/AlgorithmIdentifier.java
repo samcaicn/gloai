@@ -27,7 +27,7 @@ public final class AlgorithmIdentifier extends ASN1Object {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-        ?? obj2 = new Object();
+        var obj2 = new Object();
         if (aSN1Sequence.size() >= 1 && aSN1Sequence.size() <= 2) {
             obj2.algorithm = ASN1ObjectIdentifier.getInstance(aSN1Sequence.getObjectAt(0));
             if (aSN1Sequence.size() == 2) {
@@ -49,7 +49,7 @@ public final class AlgorithmIdentifier extends ASN1Object {
         if (aSN1Encodable != null) {
             aSN1EncodableVector.add(aSN1Encodable);
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

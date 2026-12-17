@@ -138,7 +138,7 @@ public class ScTgSelActivity extends BaseActivity {
             if (view.getId() != 2131362248) {
                 return;
             }
-            ?? r3 = ScTgSelActivity.this;
+            var r3 = ScTgSelActivity.this;
             r3.l();
             ScTgBhTipPop scTgBhTipPop = new ScTgBhTipPop(r3);
             scTgBhTipPop.g0(ScTgSelActivity.this.o);
@@ -250,7 +250,7 @@ public class ScTgSelActivity extends BaseActivity {
             if (view.getId() != 2131362248) {
                 return;
             }
-            ?? r2 = ScTgSelActivity.this;
+            var r2 = ScTgSelActivity.this;
             r2.l();
             ScTgBhTipPop scTgBhTipPop = new ScTgBhTipPop(r2);
             scTgBhTipPop.e0((BgBean) ScTgSelActivity.this.n.getItem(i));
@@ -309,7 +309,7 @@ public class ScTgSelActivity extends BaseActivity {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }
                 TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-                ?? r0 = ScTgSelActivity.this;
+                var r0 = ScTgSelActivity.this;
                 r0.l();
                 textView.setTextAppearance(r0, R.style.TabSel2);
             }
@@ -322,7 +322,7 @@ public class ScTgSelActivity extends BaseActivity {
                 tab.setCustomView(R.layout.tab_text_layout);
             }
             TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-            ?? r0 = ScTgSelActivity.this;
+            var r0 = ScTgSelActivity.this;
             r0.l();
             textView.setTextAppearance(r0, R.style.TabSelUn2);
         }

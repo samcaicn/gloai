@@ -142,16 +142,16 @@ public class TTLiveSDKContext {
 
             public void a(int i, String str, Throwable th) {
                 b(i, str);
-                com.bytedance.android.livesdk.u.j.b().a(6, th.getStackTrace());
+                com.bytedance.android.livesdk.log.j.b().a(6, th.getStackTrace());
             }
 
             private void b(int i, String str) {
                 if (i == 1) {
-                    com.bytedance.android.livesdk.u.j.b().a("SuperKV", str);
+                    com.bytedance.android.livesdk.log.j.b().a("SuperKV", str);
                 } else if (i == 2) {
-                    com.bytedance.android.livesdk.u.j.b().d("SuperKV", str);
+                    com.bytedance.android.livesdk.log.j.b().d("SuperKV", str);
                 } else {
-                    com.bytedance.android.livesdk.u.j.b().c("SuperKV", str);
+                    com.bytedance.android.livesdk.log.j.b().c("SuperKV", str);
                 }
             }
         }).a();

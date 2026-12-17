@@ -42,7 +42,7 @@ import com.bytedance.android.livesdk.gift.platform.core.providers.GuidePresenter
 import com.bytedance.android.livesdk.gift.platform.core.providers.ViewFactory;
 import com.bytedance.android.livesdk.gift.platform.core.strategy.c;
 import com.bytedance.android.livesdk.message.model.bb;
-import com.bytedance.android.livesdk.u.c.y;
+import com.bytedance.android.livesdk.log.model.y;
 import com.bytedance.android.livesdkapi.depend.live.gift.ILiveGiftPlayControllerManager;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.Widget;

@@ -15,8 +15,8 @@ import com.bytedance.android.livesdk.account.api.IAuthAbility;
 import com.bytedance.android.livesdk.auth.AccountAuthHelper;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.i;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.uicomponent.a.a;
@@ -320,13 +320,13 @@ public final class BindAccountAuthAbility implements IAuthAbility {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put(DefaultLivePlayerActivity.LOG_PB, currentRoom.getLog_pb());
         }
         a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a(str, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a(str, (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     private final void a(Map<String, String> map) {
         String str;
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         String str2 = "";
         if (a2 != null) {
             str2 = (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite");

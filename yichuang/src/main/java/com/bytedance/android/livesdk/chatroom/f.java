@@ -114,7 +114,7 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.performance.LivePerformanceManager;
 import com.bytedance.android.livesdk.player.room.IRoomPlayer;
 import com.bytedance.android.livesdk.player.room.LiveRoomPlayer;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.aj;
 import com.bytedance.android.livesdk.utils.am;
@@ -295,7 +295,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         long j = arguments.getLong("live.intent.extra.FROM_PORTAL_ID");
         if (j > 0) {
             this.r.a("data_from_portal_id", Long.valueOf(j));
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_portal", "entering target room, portalId=" + j);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_portal", "entering target room, portalId=" + j);
         }
         Bundle a2 = h.a(arguments);
         int i = arguments.getInt("live.intent.extra.EXTRA_INTERACTION_LAYER_MARGIN_TOP", 0);
@@ -569,7 +569,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     private void f() {
         this.ab.put("time", String.valueOf(System.currentTimeMillis() - this.ad));
         this.ab.put("location", " after onPlayDisplayed");
-        com.bytedance.android.livesdk.u.h.a().a("feed_enter_room", this.ab, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("feed_enter_room", this.ab, new Object[0]);
         if (H().roomEventListener() != null) {
             H().roomEventListener().onFirsFrame();
         }
@@ -906,15 +906,15 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         EndReason.FINAL_CLEANUP reason = roomError.getReason();
         String obj = reason == null ? "" : reason.toString();
         if (room != null && reason != EndReason.FINAL_CLEANUP.INSTANCE) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_room_controller", "call onPostExitRoom,reason:" + obj);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_room_controller", "call onPostExitRoom,reason:" + obj);
             iExternalFunctionInjector.getLiveRoomController(room.getRoomTag()).onPostExitRoom();
             return;
         }
         if (reason == EndReason.FINAL_CLEANUP.INSTANCE) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_room_controller", "call FINAL_CLEANUP on roomId:" + j);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_room_controller", "call FINAL_CLEANUP on roomId:" + j);
             return;
         }
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_room_controller", "call onPostExitRoom,reason:" + obj);
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_room_controller", "call onPostExitRoom,reason:" + obj);
         iExternalFunctionInjector.getLiveRoomController(j + "").onPostExitRoom();
     }
 
@@ -1048,7 +1048,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             if (a.booleanValue()) {
                 Log.d("LivePlayFragment", "stopRoom, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
             }
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "LivePlayFragment call stop room, roomId = " + this.X.getAl() + ", userId = " + this.X.getAm() + ", currPlayFragment[" + this + "]");
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "LivePlayFragment call stop room, roomId = " + this.X.getAl() + ", userId = " + this.X.getAm() + ", currPlayFragment[" + this + "]");
         }
         this.ao.clear();
         if (com.bytedance.android.live.m.e.a(IBroadcastService.class) != null && ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).startLiveManager() != null) {
@@ -1363,7 +1363,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             try {
                 getChildFragmentManager().beginTransaction().remove(this.G.d()).commitNowAllowingStateLoss();
             } catch (Exception e) {
-                com.bytedance.android.livesdk.u.j.b().a(6, e.getStackTrace());
+                com.bytedance.android.livesdk.log.j.b().a(6, e.getStackTrace());
             }
         }
         this.G = null;
@@ -1538,11 +1538,11 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                     return;
                 }
                 if (this.X.getW() == 1) {
-                    com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "try user close by LiveEvent, action = " + yVar.b());
+                    com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "try user close by LiveEvent, action = " + yVar.b());
                     Bundle c = yVar.c();
                     a(yVar.b(), c != null && c.getBoolean("DATA_BOOLEAN_SKIP_INTERCEPTOR"));
                 } else {
-                    com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "close action cause to hide interaction; id" + this.X.getAl());
+                    com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "close action cause to hide interaction; id" + this.X.getAl());
                     a(new HorizontalPlayEvent(1));
                 }
             } else if (b2 == 49) {
@@ -1676,11 +1676,11 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_record_recording_jump_other_room_tip, "string", "ttlive_record_recording_jump_other_room_tip"));
                 return;
             }
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_room", "received JumpToOtherRoomEvent");
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_room", "received JumpToOtherRoomEvent");
             if (jumpToOtherRoomEvent.roomId != this.X.getAl() || jumpToOtherRoomEvent.sameRoomRefresh) {
                 long j = jumpToOtherRoomEvent.enterExtra.getLong("live.intent.extra.FROM_PORTAL_ID");
                 if (j > 0) {
-                    com.bytedance.android.livesdk.u.j.b().a("ttlive_portal", "preparing jump bundle, portalId=" + j + " originatingRoomId=" + this.X.getAl());
+                    com.bytedance.android.livesdk.log.j.b().a("ttlive_portal", "preparing jump bundle, portalId=" + j + " originatingRoomId=" + this.X.getAl());
                     jumpToOtherRoomEvent.enterExtra.putInt("back_source", 4);
                     com.bytedance.android.livesdk.chatroom.helper.a.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), this.r, jumpToOtherRoomEvent.enterExtra);
                     jumpToOtherRoomEvent.enterExtra.putLong("live.intent.extra.ORIGINATING_ROOM_ID", this.X.getAl());
@@ -1897,7 +1897,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             if (this.G != null && fragmentActivity != null && fragmentActivity.getWindow() != null && H().roomEventListener() != null) {
                 H().roomEventListener().onInteractionViewsAdapt(false, this.G.d().getView(), (View) null, (View) null, this.G.f());
             }
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "WHAT_SWITCH_TO_HORIZONTAL event to hide interaction; id" + this.X.getAl());
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "WHAT_SWITCH_TO_HORIZONTAL event to hide interaction; id" + this.X.getAl());
             this.r.a("data_screen_orientation", 0);
             r();
             if (fragmentActivity != null) {
@@ -1927,7 +1927,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             if (!isViewValid() || this.X.getW() == 1) {
                 return;
             }
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "WHAT_SWITCH_TO_PORTRAIT event to hide interaction; id" + this.X.getAl());
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "WHAT_SWITCH_TO_PORTRAIT event to hide interaction; id" + this.X.getAl());
             this.r.a("data_screen_orientation", 1);
             r();
             if (fragmentActivity2 != null) {
@@ -2005,7 +2005,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             urlBuilder.addParam("report_type", TextUtils.equals(apVar.a(), apVar.c()) ? "report_anchor" : "report_user");
             urlBuilder.addParam("is_reported_user_authorized", apVar.h() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
             urlBuilder.addParam("anchor_ab_type", ((Integer) ZeusTransformUtils.preCheckCast(LiveSettingKeys.REPORT_ANCHOR_TYPE.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue());
-            com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             if (a2 != null) {
                 urlBuilder.addParam("enter_from_merge", (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite"));
                 urlBuilder.addParam("enter_method", (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_method"), String.class, "com.byted.broadcast.lite"));
@@ -2014,7 +2014,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                     urlBuilder.addParam("video_id", (String) ZeusTransformUtils.preCheckCast(a2.a().get("video_id"), String.class, "com.byted.broadcast.lite"));
                 }
             }
-            com.bytedance.android.livesdk.u.b.i a3 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+            com.bytedance.android.livesdk.log.filter.i a3 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
             if (a2 != null) {
                 urlBuilder.addParam("request_id", (String) ZeusTransformUtils.preCheckCast(a3.a().get("request_id"), String.class, "com.byted.broadcast.lite"));
                 urlBuilder.addParam(DefaultLivePlayerActivity.LOG_PB, (String) ZeusTransformUtils.preCheckCast(a3.a().get(DefaultLivePlayerActivity.LOG_PB), String.class, "com.byted.broadcast.lite"));
@@ -2026,7 +2026,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             String build = urlBuilder.build();
             if (this.X.getW() == 0) {
                 this.p = build;
-                com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "ReportAnchorEvent cause to hide interaction; id" + this.X.getAl());
+                com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "ReportAnchorEvent cause to hide interaction; id" + this.X.getAl());
                 a(new HorizontalPlayEvent(1, "report"));
                 return;
             }
@@ -2110,7 +2110,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     public boolean onBackPressed() {
         HashMap hashMap = new HashMap();
         hashMap.put("leave_type", "draw");
-        com.bytedance.android.livesdk.u.h.a().a("live_leave", hashMap, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("live_leave", hashMap, new Object[]{s.class, Room.class});
         if (!isAdded()) {
             return false;
         }
@@ -2223,7 +2223,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         });
         arrayList.add(aVar2);
         com.bytedance.android.uicomponent.a.b k = new b.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_title, "string", "ttlive_toutiao_float_window_title"))).b(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_content, "string", "ttlive_toutiao_float_window_content"))).a(arrayList).k();
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_small_window_popup_show", new HashMap(), new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_small_window_popup_show", new HashMap(), new Object[]{s.class, Room.class});
         k.setCanceledOnTouchOutside(true);
     }
 
@@ -2270,8 +2270,8 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         }
         if (getCurRoom() != null && getArguments() != null) {
             HashMap hashMap = new HashMap();
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_small_window_open", hashMap, new Object[]{s.class, Room.class});
-            com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_small_window_open", hashMap, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
             String str = a2.a().containsKey("enter_from_merge") ? (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite") : "";
             String str2 = a2.a().containsKey("enter_method") ? (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_method"), String.class, "com.byted.broadcast.lite") : "";
             String str3 = a2.a().containsKey("action_type") ? (String) ZeusTransformUtils.preCheckCast(a2.a().get("action_type"), String.class, "com.byted.broadcast.lite") : "";
@@ -2325,7 +2325,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     }
 
     private void B() {
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (a2 != null && a2.a() != null && a2.a().containsKey("previous_enter_method")) {
             a2.a().remove("previous_enter_method");
         }
@@ -2425,7 +2425,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                         this.L.a((iMicRoomService == null || !iMicRoomService.isMicRoom(m) || iMicRoomService.isLoyalAudience()) ? false : true);
                         this.L.a(m, new OnBackPressedListener() { // from class: com.bytedance.android.livesdk.chatroom.f.6
                             public boolean onBackPressed() {
-                                com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "user close on end fragment");
+                                com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "user close on end fragment");
                                 f.this.c(8);
                                 return true;
                             }
@@ -2706,7 +2706,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         hashMap.put("gift_effect_live_ratio", String.valueOf((j * 1.0d) / currentTimeMillis));
         hashMap.put("is_anchor", ((Boolean) ZeusTransformUtils.preCheckCast(this.r.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         hashMap.put("room_type", LivePerformanceManager.convertRoomType(LiveMode.valueOf(getArguments().getInt("live.intent.extra.STREAM_TYPE", 0))));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_effect_show_summary", hashMap, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_effect_show_summary", hashMap, new Object[]{Room.class, s.class});
     }
 
     public void a(int i) {

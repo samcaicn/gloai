@@ -849,10 +849,7 @@ public class ItemTouchHelper extends RecyclerView.ItemDecoration implements Recy
     /* renamed from: com.android.internal.widget.helper.ItemTouchHelper$5, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_30_039.dex */
     class AnonymousClass5 implements RecyclerView.ChildDrawingOrderCallback {
-        AnonymousClass5() {
-        }
-
-        @Override // com.android.internal.widget.RecyclerView.ChildDrawingOrderCallback
+@Override // com.android.internal.widget.RecyclerView.ChildDrawingOrderCallback
         public int onGetChildDrawingOrder(int childCount, int i) {
             if (ItemTouchHelper.this.mOverdrawChild == null) {
                 return i;

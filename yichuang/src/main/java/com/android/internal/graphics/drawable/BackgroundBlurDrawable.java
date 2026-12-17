@@ -74,10 +74,7 @@ public final class BackgroundBlurDrawable extends Drawable {
     /* renamed from: com.android.internal.graphics.drawable.BackgroundBlurDrawable$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_31_039.dex */
     public class AnonymousClass1 implements RenderNode.PositionUpdateListener {
-        AnonymousClass1() {
-        }
-
-        public void positionChanged(long frameNumber, final int left, final int top, final int right, final int bottom) {
+public void positionChanged(long frameNumber, final int left, final int top, final int right, final int bottom) {
             BackgroundBlurDrawable.this.mAggregator.onRenderNodePositionChanged(frameNumber, new Runnable() { // from class: com.android.internal.graphics.drawable.BackgroundBlurDrawable$1$$ExternalSyntheticLambda1
                 @Override // java.lang.Runnable
                 public final void run() {

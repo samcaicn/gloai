@@ -319,7 +319,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
             str2 = "";
         }
         map.put("scene_type", str2);
-        com.bytedance.android.livesdk.u.h.a().a("vcd_auth_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("vcd_auth_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     private final void a(String str, boolean z, com.bytedance.android.livesdk.message.model.f fVar) {
@@ -332,7 +332,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
         }
         map.put("scene_type", str2);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_agree", z ? "yes" : "no");
-        com.bytedance.android.livesdk.u.h.a().a("vcd_auth_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("vcd_auth_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -284,7 +284,7 @@ public class f implements Interceptor {
             Logger.e(e.getMessage());
         }
         b(jSONObject2, "message", a2);
-        com.bytedance.android.live.core.c.f.b("ttlive_network_request_error", 1, jSONObject2);
+        com.bytedance.android.live.core.monitor.f.b("ttlive_network_request_error", 1, jSONObject2);
     }
 
     private String a(String str, JSONObject jSONObject, JSONObject jSONObject2) {

@@ -69,7 +69,7 @@ public class QsyActivity extends BaseActivity {
             i.l("qsy_time", System.currentTimeMillis());
             i.k("cur_qsy_cunt", d);
             QsyActivity.this.J();
-            ?? r5 = QsyActivity.this;
+            var r5 = QsyActivity.this;
             r5.l();
             QsySaveVideoActivity.d0(r5, QsyActivity.this.g);
         }

@@ -184,7 +184,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             CameraActivity.this.K = true;
             if (CameraActivity.this.q == 1) {
                 CameraActivity.this.K = false;
-                ?? r0 = CameraActivity.this;
+                var r0 = CameraActivity.this;
                 r0.l();
                 MainActivity.C1(r0);
             }
@@ -388,7 +388,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             f.w.a.m.a.c("never:" + z);
             f.w.a.m.b.f("请先开启悬浮窗权限");
             if (z) {
-                ?? r4 = CameraActivity.this;
+                var r4 = CameraActivity.this;
                 r4.l();
                 f.o.a.e.e(r4, list);
             }
@@ -448,7 +448,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                     break;
                 }
             }
-            ?? r0 = CameraActivity.this;
+            var r0 = CameraActivity.this;
             r0.l();
             MainActivity.C1(r0);
         }
@@ -527,7 +527,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             }
             CameraActivity.this.u.s(CameraActivity.this.w);
             if (CameraActivity.this.K) {
-                ?? r0 = CameraActivity.this;
+                var r0 = CameraActivity.this;
                 r0.l();
                 MainActivity.C1(r0);
                 CameraActivity.this.K = false;
@@ -891,14 +891,14 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                         CameraActivity.this.f1();
                         return;
                     }
-                    ?? r0 = CameraActivity.this;
+                    var r0 = CameraActivity.this;
                     r0.l();
                     CameraActivity.y1(r0);
                     CameraActivity.this.f1();
                     return;
                 case 2:
                     if ((CameraActivity.this.s == null || CameraActivity.this.u == null) && !CameraActivity.this.o) {
-                        ?? r02 = CameraActivity.this;
+                        var r02 = CameraActivity.this;
                         r02.l();
                         CameraActivity.y1(r02);
                     }
@@ -1086,13 +1086,13 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                     if (CameraActivity.this.o) {
                         return;
                     }
-                    ?? r03 = CameraActivity.this;
+                    var r03 = CameraActivity.this;
                     r03.l();
                     CameraActivity.y1(r03);
                     return;
                 case 28:
                     if (f.w.a.b.c.i().h(MainActivity.class) != null) {
-                        ?? r04 = CameraActivity.this;
+                        var r04 = CameraActivity.this;
                         r04.l();
                         MainActivity.C1(r04);
                         return;
@@ -1150,7 +1150,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                 /* JADX WARN: Type inference failed for: r1v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CameraActivity] */
                 @Override // java.lang.Runnable
                 public void run() {
-                    ?? r1 = CameraActivity.this;
+                    var r1 = CameraActivity.this;
                     r1.l();
                     TipPop tipPop = new TipPop(r1);
                     tipPop.q0("录屏启动失败");
@@ -1185,7 +1185,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
             CameraActivity.this.u = ((CaptureScreenService.b) iBinder).a();
             CameraActivity.this.u.s(CameraActivity.this.w);
             if (CameraActivity.this.K) {
-                ?? r1 = CameraActivity.this;
+                var r1 = CameraActivity.this;
                 r1.l();
                 MainActivity.C1(r1);
                 CameraActivity.this.K = false;
@@ -1247,7 +1247,7 @@ public class CameraActivity extends BaseActivity implements View.OnTouchListener
                         return;
                     }
                     if (!textView.isEnabled() && CameraActivity.this.tvConnectState.getText().toString().contains("正在尝试重连")) {
-                        ?? r1 = CameraActivity.this;
+                        var r1 = CameraActivity.this;
                         r1.l();
                         TipPop tipPop = new TipPop(r1);
                         tipPop.q0("重连失败，按下方操作可成功");

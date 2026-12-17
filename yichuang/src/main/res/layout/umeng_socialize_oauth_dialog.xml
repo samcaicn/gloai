@@ -65,7 +65,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="15dp"
             android:text="关注官方微博"
-            android:layout_toRightOf="@+id/umeng_socialize_follow_check"
+            android:layout_toRightOf="@+id/umeng_socialize_follow_check_2"
             android:layout_centerVertical="true"/>
     </RelativeLayout>
     <WebView
@@ -74,14 +74,14 @@
         android:visibility="visible"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/umeng_socialize_follow"
-        android:layout_below="@+id/umeng_socialize_titlebar"/>
+        android:layout_above="@+id/umeng_socialize_follow_2"
+        android:layout_below="@+id/umeng_socialize_titlebar_2"/>
     <RelativeLayout
         android:id="@+id/progress_bar_parent"
         android:background="#f2f5f6"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/umeng_socialize_titlebar">
+        android:layout_below="@+id/umeng_socialize_titlebar_3">
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="80dp"

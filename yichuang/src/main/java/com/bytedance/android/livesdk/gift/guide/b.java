@@ -21,11 +21,11 @@ import com.bytedance.android.livesdk.chatroom.event.av;
 import com.bytedance.android.livesdk.gift.model.j;
 import com.bytedance.android.livesdk.message.model.bf;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
+import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.ss.ugc.live.b.a.c.d;
@@ -125,7 +125,7 @@ public class b extends com.bytedance.android.live.gift.b.a {
                     hashMap.put("send_gift_scene", ((IInteractService) ZeusTransformUtils.preCheckCast(e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).changeMode2String(((Integer) ZeusTransformUtils.preCheckCast(b.this.a.b("data_link_state", 0), Integer.class, "com.byted.broadcast.lite")).intValue()));
                 }
                 LiveAccessibilityHelper.a(hashMap, (Application) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.m.b.a(), "com.byted.broadcast.lite"), Application.class, "com.byted.broadcast.lite"));
-                h.a().a("livesdk_send_gift", hashMap, new Object[]{p.class, new s(), u.class, com.bytedance.android.livesdk.u.c.j.a()});
+                h.a().a("livesdk_send_gift", hashMap, new Object[]{p.class, new s(), u.class, com.bytedance.android.livesdk.log.model.j.a()});
             }
 
             public void b() {

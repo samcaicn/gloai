@@ -22,7 +22,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.af;
 import com.bytedance.android.livesdk.message.model.ar;
 import com.bytedance.android.livesdk.message.model.bb;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.eventbus.HorizontalPlayEvent;
 import com.bytedance.android.livesdkapi.message.CommonMessageData;
@@ -362,7 +362,7 @@ public final class GiftEffectManager {
             if (weakReference2 != null && (alertDialog = (AlertDialog) ZeusTransformUtils.preCheckCast(weakReference2.get(), AlertDialog.class, "com.byted.broadcast.lite")) != null) {
                 alertDialog.show();
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_effect_popup_show", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_effect_popup_show", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
         }
     }
 
@@ -385,7 +385,7 @@ public final class GiftEffectManager {
             if (dialogInterface2 != null) {
                 dialogInterface2.dismiss();
             }
-            com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             HashMap hashMap = new HashMap();
             hashMap.put("button_type", "cancel");
             a2.a("livesdk_gift_effect_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
@@ -421,7 +421,7 @@ public final class GiftEffectManager {
                 WeakReference b = GiftEffectManager.b(GiftEffectManager.a);
                 c.onClick(new View(b != null ? (Context) ZeusTransformUtils.preCheckCast(b.get(), Context.class, "com.byted.broadcast.lite") : null));
             }
-            com.bytedance.android.livesdk.u.h a4 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a4 = com.bytedance.android.livesdk.log.h.a();
             HashMap hashMap = new HashMap();
             hashMap.put("button_type", "close");
             a4.a("livesdk_gift_effect_popup_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});

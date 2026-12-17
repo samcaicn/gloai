@@ -65,9 +65,9 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b;
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.c.x;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.model.x;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.ak;
 import com.bytedance.android.livesdk.utils.ar;
@@ -1220,7 +1220,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     private void z() {
         HashMap hashMap = new HashMap();
         hashMap.put("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_doodling_gift_canvas_opend_show", hashMap, new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_doodling_gift_canvas_opend_show", hashMap, new Object[]{Room.class, new s()});
     }
 
     public void a(String str, int i, long j, b bVar, long j2) {
@@ -1294,11 +1294,11 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
                 hashMap.put("cover_type", this.g.getAutoCover() == 1 ? "autocover" : "other");
             }
             LiveAccessibilityHelper.a(hashMap, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             Object[] objArr = new Object[7];
             objArr[0] = p.class;
             String obj = hashSet.toString();
-            int i3 = this.M == c.a.GUEST ? com.bytedance.android.livesdk.u.c.r.b : com.bytedance.android.livesdk.u.c.r.a;
+            int i3 = this.M == c.a.GUEST ? com.bytedance.android.livesdk.log.model.r.b : com.bytedance.android.livesdk.log.model.r.a;
             User user3 = this.h;
             if (user3 != null) {
                 str4 = user3.getId();
@@ -1312,7 +1312,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
             objArr[3] = Room.class;
             objArr[4] = ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.linkpk.b.class), com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog();
             objArr[5] = u.class;
-            objArr[6] = com.bytedance.android.livesdk.u.c.j.a();
+            objArr[6] = com.bytedance.android.livesdk.log.model.j.a();
             a.a("livesdk_send_gift", hashMap, objArr);
         } catch (Exception e) {
             com.bytedance.android.live.core.b.a.e("DoodleGiftDialogFragment", e.toString());

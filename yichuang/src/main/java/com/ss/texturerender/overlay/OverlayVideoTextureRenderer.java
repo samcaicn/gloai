@@ -270,7 +270,7 @@ public class OverlayVideoTextureRenderer extends TextureRenderer {
         ITexture iTexture;
         _initFBOComponents();
         Iterator<SurfaceTextureStatus> it = this.mReadySurfaceTextureVector.iterator();
-        ?? r2 = 0;
+        var r2 = 0;
         int i = 0;
         while (it.hasNext()) {
             SurfaceTextureStatus surfaceTextureStatus = (SurfaceTextureStatus) ZeusTransformUtils.preCheckCast(it.next(), SurfaceTextureStatus.class, "com.byted.broadcast.lite");

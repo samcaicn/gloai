@@ -139,7 +139,7 @@ public final class LivePlayerBuilder {
             a2.f();
         }
         ILivePlayerHostService hostService = LivePlayerService.INSTANCE.hostService();
-        ?? isFreeFlow = hostService != null ? hostService.isFreeFlow() : 0;
+        var isFreeFlow = hostService != null ? hostService.isFreeFlow() : 0;
         PlayerDnsOptimizeConfig playerDnsOptimizeConfig = (PlayerDnsOptimizeConfig) ZeusTransformUtils.preCheckCast(LivePlayerService.INSTANCE.getConfig(PlayerDnsOptimizeConfig.class), PlayerDnsOptimizeConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (playerDnsOptimizeConfig.getEnable() && (isFreeFlow == 0 || playerDnsOptimizeConfig.getFreeFlowEnable() || com.bytedance.android.livesdk.player.utils.g.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.j.getW(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)))) {
             a2.a(LivePlayerService.INSTANCE.dnsOptimizer().getIDns());

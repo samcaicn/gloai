@@ -33,7 +33,7 @@ import com.bytedance.android.livesdk.chatroom.event.y;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleScorePair;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -505,7 +505,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
                 HashMap hashMap = new HashMap();
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("interact_function", "anchor_connect");
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("anchor_status", "background");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_suspend_reminder_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_suspend_reminder_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
                 return;
             }
             if (yVar.b() == 31) {
@@ -515,7 +515,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
                 HashMap hashMap2 = new HashMap();
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("interact_function", "anchor_connect");
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("anchor_status", "suspend");
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_suspend_reminder_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_suspend_reminder_show", (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
             }
         }
     }

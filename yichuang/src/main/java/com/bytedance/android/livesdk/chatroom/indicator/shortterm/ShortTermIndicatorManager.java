@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.chatroom.indicator.shortterm;
 
 import com.bytedance.android.livesdk.d.mvvm.StatefulViewModel;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.ShortTermIndicatorConfig;
 import com.bytedance.android.livesdkapi.sti.IShortTermIndicatorManager;
 import com.bytedance.android.livesdkapi.sti.ShortTermIcon;

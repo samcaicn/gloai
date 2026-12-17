@@ -23,7 +23,7 @@ public final class BasicConstraints extends ASN1Object {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(aSN1Primitive);
-        ?? obj = new Object();
+        var obj = new Object();
         obj.cA = ASN1Boolean.FALSE;
         obj.pathLenConstraint = null;
         if (aSN1Sequence.size() == 0) {
@@ -67,7 +67,7 @@ public final class BasicConstraints extends ASN1Object {
         if (aSN1Integer != null) {
             aSN1EncodableVector.add(aSN1Integer);
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

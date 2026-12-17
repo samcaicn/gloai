@@ -297,7 +297,7 @@ public class VipActivity extends MyActivity {
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
-            ?? r4 = VipActivity.this;
+            var r4 = VipActivity.this;
             r4.l();
             WebViewActivity.d0(r4, "会员权益对比", value123, false);
         }
@@ -337,7 +337,7 @@ public class VipActivity extends MyActivity {
         public void d(String str, BaseObjectResponse<PayVipBean> baseObjectResponse) {
             if (VipActivity.this.x == null) {
                 VipActivity vipActivity = VipActivity.this;
-                ?? r1 = VipActivity.this;
+                var r1 = VipActivity.this;
                 r1.l();
                 vipActivity.x = new PlayPop(r1);
                 VipActivity.this.x.I0(new a());
@@ -457,7 +457,7 @@ public class VipActivity extends MyActivity {
             if (data == null) {
                 return;
             }
-            ?? r0 = VipActivity.this;
+            var r0 = VipActivity.this;
             r0.l();
             SpecialOfferPop specialOfferPop = new SpecialOfferPop(r0);
             specialOfferPop.f0(data);

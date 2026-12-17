@@ -136,7 +136,7 @@ public class TieZhiLoopActivity extends BaseActivity {
             BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) TieZhiLoopActivity.this.i.getItem(i);
             int id = view.getId();
             if (id == 2131364592) {
-                ?? r0 = TieZhiLoopActivity.this;
+                var r0 = TieZhiLoopActivity.this;
                 r0.l();
                 LocusSetTimeDialog locusSetTimeDialog = new LocusSetTimeDialog(r0);
                 locusSetTimeDialog.h(1);
@@ -150,7 +150,7 @@ public class TieZhiLoopActivity extends BaseActivity {
             if (id != 2131364595) {
                 return;
             }
-            ?? r02 = TieZhiLoopActivity.this;
+            var r02 = TieZhiLoopActivity.this;
             r02.l();
             InputMarqueeDialog inputMarqueeDialog = new InputMarqueeDialog(r02);
             inputMarqueeDialog.h(new a(inputMarqueeDialog, relevancePendantBean, i));

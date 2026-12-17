@@ -528,7 +528,7 @@ public class b extends i {
         d dVar = this.f586h;
         q.b.d.e eVar = ((Token.i) hVar).n;
         dVar.c(eVar);
-        ?? kVar = new k(p2, null, eVar);
+        var kVar = new k(p2, null, eVar);
         if (z2) {
             if (!t0("template")) {
                 S0(kVar);

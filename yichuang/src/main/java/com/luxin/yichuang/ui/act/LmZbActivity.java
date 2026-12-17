@@ -1778,7 +1778,7 @@ public class LmZbActivity extends BaseActivity {
             if (i == 2) {
                 LmZbActivity.this.h5();
                 LmZbActivity.this.guidePageView.setVisibility(8);
-                ?? r1 = LmZbActivity.this;
+                var r1 = LmZbActivity.this;
                 r1.l();
                 new SsTipPop(r1).a0();
                 this.a.k(true);
@@ -2017,7 +2017,7 @@ public class LmZbActivity extends BaseActivity {
             String str = f.w.a.m.e.p() + File.separator + f.w.a.m.j.f(System.currentTimeMillis()) + "录屏.mp4";
             String f2 = LmZbActivity.this.o0.f();
             if (f.w.a.m.e.A(f2, str)) {
-                ?? r2 = LmZbActivity.this;
+                var r2 = LmZbActivity.this;
                 r2.l();
                 f.w.a.m.e.B(r2, str);
                 f.w.a.m.e.e(f2);
@@ -2027,7 +2027,7 @@ public class LmZbActivity extends BaseActivity {
             if (Build.VERSION.SDK_INT <= 33 || LmZbActivity.this.m0 == null || LmZbActivity.this.o0 == null) {
                 return;
             }
-            ?? r0 = LmZbActivity.this;
+            var r0 = LmZbActivity.this;
             r0.unbindService(r0.m0);
             LmZbActivity.this.m0 = null;
             LmZbActivity.this.n0 = null;
@@ -2286,7 +2286,7 @@ public class LmZbActivity extends BaseActivity {
             if (TextUtils.isEmpty(this.a)) {
                 f.w.a.m.b.f("拍照失败");
             } else {
-                ?? r0 = LmZbActivity.this;
+                var r0 = LmZbActivity.this;
                 r0.l();
                 RecordSavePhotoActivity.K(r0, this.a, true);
             }
@@ -2681,7 +2681,7 @@ public class LmZbActivity extends BaseActivity {
             if (!file.exists() || file.length() <= 0 || duration <= 0) {
                 return;
             }
-            ?? r0 = LmZbActivity.this;
+            var r0 = LmZbActivity.this;
             r0.l();
             RecordSaveVideoActivity.g0(r0, LmZbActivity.this.T0.a(), true);
         }
@@ -2762,13 +2762,13 @@ public class LmZbActivity extends BaseActivity {
         @Override // java.lang.Runnable
         public void run() {
             LmZbActivity.this.o();
-            ?? r0 = LmZbActivity.this;
+            var r0 = LmZbActivity.this;
             r0.l();
             RecordSaveVideoActivity.g0(r0, LmZbActivity.this.o0.f(), true);
             if (Build.VERSION.SDK_INT <= 33 || LmZbActivity.this.m0 == null || LmZbActivity.this.o0 == null) {
                 return;
             }
-            ?? r02 = LmZbActivity.this;
+            var r02 = LmZbActivity.this;
             r02.unbindService(r02.m0);
             LmZbActivity.this.m0 = null;
             LmZbActivity.this.n0 = null;
@@ -3083,7 +3083,7 @@ public class LmZbActivity extends BaseActivity {
             }
             f.r.a.p.f0 c = f.r.a.p.f0.c();
             c.e(new a(this));
-            ?? r1 = LmZbActivity.this;
+            var r1 = LmZbActivity.this;
             r1.l();
             c.h(r1);
         }
@@ -3318,7 +3318,7 @@ public class LmZbActivity extends BaseActivity {
                     return;
                 }
             }
-            ?? r0 = LmZbActivity.this;
+            var r0 = LmZbActivity.this;
             r0.l();
             TipPop tipPop = new TipPop(r0);
             tipPop.l0("检测到有新版本，为了确保软件稳定性，建议您升级到最新版本再使用哦。");
@@ -3600,7 +3600,7 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.R.R0(935);
                 if (LmZbActivity.this.M && LmZbActivity.this.x != null) {
                     if (f.w.a.m.i.a("djw_is_cut")) {
-                        ?? r0 = LmZbActivity.this;
+                        var r0 = LmZbActivity.this;
                         r0.l();
                         String str = r0.getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png";
                         if (f.w.a.m.e.r(str)) {
@@ -3662,7 +3662,7 @@ public class LmZbActivity extends BaseActivity {
                 }
                 return;
             }
-            ?? r4 = LmZbActivity.this;
+            var r4 = LmZbActivity.this;
             r4.l();
             String str = r4.getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png";
             if (f.w.a.m.e.r(str)) {
@@ -4987,7 +4987,7 @@ public class LmZbActivity extends BaseActivity {
             if (size > 400) {
                 if (LmZbActivity.this.D1 == null) {
                     LmZbActivity lmZbActivity = LmZbActivity.this;
-                    ?? r4 = LmZbActivity.this;
+                    var r4 = LmZbActivity.this;
                     r4.l();
                     lmZbActivity.D1 = new TipPop(r4);
                     LmZbActivity.this.D1.q0("画面不流畅提示");
@@ -5388,7 +5388,7 @@ public class LmZbActivity extends BaseActivity {
             public void run() {
                 LmZbActivity.this.o();
                 MyApp.q().x();
-                ?? r1 = LmZbActivity.this;
+                var r1 = LmZbActivity.this;
                 r1.l();
                 new RemoteControlConnectPop(r1, 0, 0).a0();
             }
@@ -5997,7 +5997,7 @@ public class LmZbActivity extends BaseActivity {
                             LmZbActivity.this.theThemeSelectedView.k();
                             return;
                         }
-                        ?? r0 = LmZbActivity.this;
+                        var r0 = LmZbActivity.this;
                         r0.l();
                         f.r.a.p.z.b(r0, a.this.c, new C0048a());
                     }
@@ -6029,7 +6029,7 @@ public class LmZbActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 if (f.w.a.m.e.r(this.a)) {
-                    ?? r0 = LmZbActivity.this;
+                    var r0 = LmZbActivity.this;
                     r0.l();
                     f.w.a.m.e.B(r0, this.a);
                 }

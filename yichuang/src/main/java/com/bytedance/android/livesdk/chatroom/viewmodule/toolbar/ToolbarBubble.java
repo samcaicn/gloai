@@ -395,12 +395,12 @@ public final class ToolbarBubble implements IToolbarBubble<IconBubbleCommand> {
             this.c = function02;
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Exception exc) {
             this.a.a();
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.n.l.a
+        @Override // com.bytedance.android.livesdk.chatroom.utils.l.a
         public void a(Bitmap bitmap) {
             DisplayMetrics displayMetrics;
             kotlin.jvm.internal.l.d(bitmap, "bitmap");
@@ -477,7 +477,7 @@ public final class ToolbarBubble implements IToolbarBubble<IconBubbleCommand> {
             str3 = "livesdk_room_bubble_click";
         }
         if (str3 != null) {
-            com.bytedance.android.livesdk.u.h.a().a(str3, b3, new Object[]{Room.class, com.bytedance.android.livesdk.u.c.s.class});
+            com.bytedance.android.livesdk.log.h.a().a(str3, b3, new Object[]{Room.class, com.bytedance.android.livesdk.log.model.s.class});
         }
     }
 

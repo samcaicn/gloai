@@ -34,12 +34,12 @@ public final class k {
     /* renamed from: f, reason: collision with root package name */
     public static final f.g.a.j.e<DecodeFormat> f1225f = f.g.a.j.e.f("com.bumptech.glide.load.resource.bitmap.Downsampler.DecodeFormat", DecodeFormat.DEFAULT);
     public static final f.g.a.j.e<PreferredColorSpace> g = f.g.a.j.e.f("com.bumptech.glide.load.resource.bitmap.Downsampler.PreferredColorSpace", PreferredColorSpace.SRGB);
-    public static final f.g.a.j.e<Boolean> h;
-    public static final f.g.a.j.e<Boolean> i;
-    public static final Set<String> j;
-    public static final b k;
-    public static final Set<ImageHeaderParser.ImageType> l;
-    public static final Queue<BitmapFactory.Options> m;
+    public static final f.g.a.j.e<Boolean> h = f.g.a.j.e.f("com.bumptech.glide.load.resource.bitmap.Downsampler.FixBitmapSize", (Boolean.FALSE));
+    public static final f.g.a.j.e<Boolean> i = f.g.a.j.e.f("com.bumptech.glide.load.resource.bitmap.Downsampler.AllowHardwareDecode", (Boolean.FALSE));
+    public static final Set<String> j = Collections.unmodifiableSet(new HashSet(Arrays.asList("image/vnd.wap.wbmp", "image/x-ico")));
+    public static final b k = new a();
+    public static final Set<ImageHeaderParser.ImageType> l = Collections.unmodifiableSet(EnumSet.of(ImageHeaderParser.ImageType.JPEG, ImageHeaderParser.ImageType.PNG_A, ImageHeaderParser.ImageType.PNG));
+    public static final Queue<BitmapFactory.Options> m = f.g.a.p.j.e(0);
     public final f.g.a.j.k.x.e a;
     public final DisplayMetrics b;
 
@@ -70,17 +70,6 @@ public final class k {
         void a(f.g.a.j.k.x.e eVar, Bitmap bitmap);
 
         void b();
-    }
-
-    static {
-        f.g.a.j.e eVar = DownsampleStrategy.f;
-        Boolean bool = Boolean.FALSE;
-        h = f.g.a.j.e.f("com.bumptech.glide.load.resource.bitmap.Downsampler.FixBitmapSize", bool);
-        i = f.g.a.j.e.f("com.bumptech.glide.load.resource.bitmap.Downsampler.AllowHardwareDecode", bool);
-        j = Collections.unmodifiableSet(new HashSet(Arrays.asList("image/vnd.wap.wbmp", "image/x-ico")));
-        k = new a();
-        l = Collections.unmodifiableSet(EnumSet.of(ImageHeaderParser.ImageType.JPEG, ImageHeaderParser.ImageType.PNG_A, ImageHeaderParser.ImageType.PNG));
-        m = f.g.a.p.j.e(0);
     }
 
     public k(List<ImageHeaderParser> list, DisplayMetrics displayMetrics, f.g.a.j.k.x.e eVar, f.g.a.j.k.x.b bVar) {

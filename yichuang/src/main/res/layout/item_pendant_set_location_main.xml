@@ -50,7 +50,7 @@
         <TextView
             android:gravity="center"
             android:orientation="horizontal"
-            android:id="@+id/tv_portrait_forward"
+            android:id="@+id/tv_portrait_forward_2"
             android:background="@drawable/sel_click_bg1"
             android:paddingLeft="6dp"
             android:paddingRight="6dp"

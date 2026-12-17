@@ -255,7 +255,7 @@ public final class InteractAudienceGuestInviteDialog extends com.bytedance.andro
             }
             SimpleDraweeView simpleDraweeView = (HSImageView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.head, "id", "head")), HSImageView.class, "com.byted.broadcast.lite");
             ca.a aVar = caVar.S;
-            com.bytedance.android.livesdk.chatroom.n.l.b(simpleDraweeView, aVar != null ? aVar.b : null, ZeusTransformUtils.mapRes(R.drawable.ttlive_img_avatar_empty, "drawable", "ttlive_img_avatar_empty"));
+            com.bytedance.android.livesdk.chatroom.utils.l.b(simpleDraweeView, aVar != null ? aVar.b : null, ZeusTransformUtils.mapRes(R.drawable.ttlive_img_avatar_empty, "drawable", "ttlive_img_avatar_empty"));
             TextView textView = (TextView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.name, "id", "name")), TextView.class, "com.byted.broadcast.lite");
             l.b(textView, "name");
             ca.a aVar2 = caVar.S;

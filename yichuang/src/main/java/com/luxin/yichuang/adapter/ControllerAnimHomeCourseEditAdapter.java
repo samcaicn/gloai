@@ -130,7 +130,7 @@ public class ControllerAnimHomeCourseEditAdapter extends BaseRecyclerAdapter<Pen
     /* JADX WARN: Type inference failed for: r11v9, types: [boolean, int] */
     /* renamed from: c, reason: merged with bridge method [inline-methods] */
     public void convert(BaseViewHolder baseViewHolder, PendantTierBean pendantTierBean) {
-        ?? r11;
+        Object r11;
         int i;
         int i2;
         boolean z;

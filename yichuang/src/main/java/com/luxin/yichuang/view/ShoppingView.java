@@ -896,7 +896,7 @@ public class ShoppingView extends LinearLayout {
         this.v = new ArrayList();
         this.B = "member";
         ButterKnife.bind(this, LayoutInflater.from(context).inflate(R.layout.view_shopping, (ViewGroup) this, true));
-        ?? r5 = (BaseActivity) getContext();
+        var r5 = (BaseActivity) getContext();
         this.d = r5;
         P();
         this.rvGods.setLayoutManager(new LinearLayoutManager(getContext()));

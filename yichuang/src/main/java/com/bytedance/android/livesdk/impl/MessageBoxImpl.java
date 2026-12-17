@@ -16,7 +16,7 @@ import com.bytedance.android.livesdk.impl.api.MessageBoxApi;
 import com.bytedance.android.livesdk.impl.api.NoticeCount;
 import com.bytedance.android.livesdk.impl.api.NoticeCountResponse;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.user.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableTransformer;

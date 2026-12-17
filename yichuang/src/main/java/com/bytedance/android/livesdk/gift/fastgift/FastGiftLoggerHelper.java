@@ -13,8 +13,8 @@ import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -36,14 +36,14 @@ public final class FastGiftLoggerHelper {
 
     @JvmStatic
     public static final void a() {
-        com.bytedance.android.livesdk.u.h.a().a("shortcut_gift_show", new Object[]{Room.class, new s().a("live_detail").c("bottom_tab").b("live").f("other")});
+        com.bytedance.android.livesdk.log.h.a().a("shortcut_gift_show", new Object[]{Room.class, new s().a("live_detail").c("bottom_tab").b("live").f("other")});
     }
 
     @JvmStatic
     public static final void a(boolean z) {
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("room_orientation", z ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        com.bytedance.android.livesdk.u.h.a().a("shortcut_gift_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new s().b("live").f("click").a("live_detail").c("bottom_tab")});
+        com.bytedance.android.livesdk.log.h.a().a("shortcut_gift_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new s().b("live").f("click").a("live_detail").c("bottom_tab")});
     }
 
     @JvmStatic
@@ -100,16 +100,16 @@ public final class FastGiftLoggerHelper {
         }
         LiveAccessibilityHelper.a((Map<String, String>) map, context2);
         if (jVar == null) {
-            com.bytedance.android.livesdk.u.h a4 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a4 = com.bytedance.android.livesdk.log.h.a();
             IService a5 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.linkpk.b.class);
             l.b(a5, "ServiceManager.getServic…inkPkService::class.java)");
-            a4.a("livesdk_send_gift", map, new Object[]{p.class, new s().a("live_detail").c("bottom_tab").b("live_interact").f("other"), Room.class, ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(a5, com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog(), u.class, com.bytedance.android.livesdk.u.c.j.a()});
+            a4.a("livesdk_send_gift", map, new Object[]{p.class, new s().a("live_detail").c("bottom_tab").b("live_interact").f("other"), Room.class, ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(a5, com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog(), u.class, com.bytedance.android.livesdk.log.model.j.a()});
             return;
         }
-        com.bytedance.android.livesdk.u.h a6 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a6 = com.bytedance.android.livesdk.log.h.a();
         IService a7 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.linkpk.b.class);
         l.b(a7, "ServiceManager.getServic…inkPkService::class.java)");
-        a6.a("livesdk_send_gift", map, new Object[]{p.class, new s().a("live_detail").c("bottom_tab").b("live_interact").f("other"), Room.class, com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar), ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(a7, com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog(), u.class, com.bytedance.android.livesdk.u.c.j.a()});
+        a6.a("livesdk_send_gift", map, new Object[]{p.class, new s().a("live_detail").c("bottom_tab").b("live_interact").f("other"), Room.class, com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar), ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(a7, com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog(), u.class, com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     @JvmStatic
@@ -126,6 +126,6 @@ public final class FastGiftLoggerHelper {
 
     @JvmStatic
     public static final void b() {
-        com.bytedance.android.livesdk.u.h.a().a("shortcut_popup_show", new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("shortcut_popup_show", new Object[]{Room.class, s.class});
     }
 }

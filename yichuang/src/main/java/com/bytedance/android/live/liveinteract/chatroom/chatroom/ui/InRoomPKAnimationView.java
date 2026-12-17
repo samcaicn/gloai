@@ -16,7 +16,7 @@ import com.bytedance.android.live.core.resources.AssetsModel;
 import com.bytedance.android.live.core.utils.z;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.gift.IGiftService;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.gift.platform.business.effect.assets.f;
 import com.bytedance.android.livesdk.gift.platform.business.effect.assets.g;

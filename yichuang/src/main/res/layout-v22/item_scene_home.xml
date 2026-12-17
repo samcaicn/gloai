@@ -36,7 +36,7 @@
         android:layout_height="26dp"
         android:text="素材名称"
         android:singleLine="true"
-        android:layout_alignBottom="@+id/card_content"
+        android:layout_alignBottom="@+id/card_content_2"
         android:paddingHorizontal="5dp"
         app:bl_corners_bottomLeftRadius="5dp"
         app:bl_corners_bottomRightRadius="5dp"
@@ -48,7 +48,7 @@
         android:layout_height="26dp"
         android:src="@drawable/icon_vip_mark"
         android:adjustViewBounds="true"
-        android:layout_above="@+id/tv_theme_scene_name"/>
+        android:layout_above="@+id/tv_theme_scene_name_2"/>
     <TextView
         android:textSize="9sp"
         android:gravity="center"
@@ -58,7 +58,7 @@
         android:layout_height="14dp"
         android:text="已下载"
         android:includeFontPadding="false"
-        android:layout_above="@+id/tv_theme_scene_name"
+        android:layout_above="@+id/tv_theme_scene_name_3"
         android:layout_alignParentEnd="true"
         app:bl_corners_topLeftRadius="3dp"
         app:bl_solid_color="#99000000"/>

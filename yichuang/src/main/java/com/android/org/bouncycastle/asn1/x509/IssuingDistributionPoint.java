@@ -37,7 +37,7 @@ public final class IssuingDistributionPoint extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.seq = aSN1Sequence;
             for (int i = 0; i != aSN1Sequence.size(); i++) {
                 ASN1TaggedObject aSN1TaggedObject = ASN1TaggedObject.getInstance(aSN1Sequence.getObjectAt(i));

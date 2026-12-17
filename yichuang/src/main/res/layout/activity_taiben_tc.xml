@@ -109,7 +109,7 @@
             android:id="@+id/rl_set_view"
             android:layout_width="match_parent"
             android:layout_height="49dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_alignParentEnd="true">
             <RelativeLayout
                 android:id="@+id/rl_sel_mode"
@@ -157,14 +157,14 @@
                     android:layout_marginTop="-3dp"
                     android:src="@drawable/icon_menu_s_vip_tag"
                     android:adjustViewBounds="true"
-                    android:layout_alignTop="@+id/ll_sel_mode"
+                    android:layout_alignTop="@+id/ll_sel_mode_2"
                     android:layout_marginStart="-6dp"
-                    android:layout_alignStart="@+id/ll_sel_mode"/>
+                    android:layout_alignStart="@+id/ll_sel_mode_3"/>
             </RelativeLayout>
             <LinearLayout
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:id="@+id/ll_left_btn"
+                android:id="@+id/ll_left_btn_2"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:paddingEnd="12dp"

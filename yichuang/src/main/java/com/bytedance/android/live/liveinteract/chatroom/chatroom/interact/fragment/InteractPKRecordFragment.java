@@ -30,7 +30,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewbi
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.livesdk.chatroom.g.a.i;
 import com.bytedance.android.livesdk.chatroom.ui.SSLinearLayoutManager;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleConsecutiveRecordInfo;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRecord;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -387,7 +387,7 @@ public final class InteractPKRecordFragment extends InteractDialogPkRecordContra
                 h a2 = h.a();
                 com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
                 l.b(h, "LinkCrossRoomDataHolder.inst()");
-                a2.a("connection_invite", map, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(300), h.l(), Room.class});
+                a2.a("connection_invite", map, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(300), h.l(), Room.class});
             }
         }
     }
@@ -428,7 +428,7 @@ public final class InteractPKRecordFragment extends InteractDialogPkRecordContra
             h a5 = h.a();
             com.bytedance.android.live.linkpk.c h2 = com.bytedance.android.live.linkpk.c.h();
             l.b(h2, "LinkCrossRoomDataHolder.inst()");
-            a5.a("connection_invite", map, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(300), h2.l(), Room.class});
+            a5.a("connection_invite", map, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(300), h2.l(), Room.class});
         }
         if (this.mDialog != null) {
             this.mDialog.dismiss();

@@ -36,7 +36,7 @@ import com.bytedance.android.livesdk.gift.platform.business.res.ILiveGiftBottomR
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.ui.SpecialCombView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdkapi.depend.model.FirstChargeCheck;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -115,15 +115,15 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
     /* compiled from: LiveGiftBottomWidgetV1.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "rechargeDialogPaySuccessEvent", "Lcom/bytedance/android/livesdk/event/RechargeDialogPaySuccessEvent;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class g<T> implements Consumer<com.bytedance.android.livesdk.q.i> {
+    static final class g<T> implements Consumer<com.bytedance.android.livesdk.event.i> {
         g() {
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.android.livesdk.q.i) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.q.i.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.livesdk.event.i) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.event.i.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.livesdk.q.i iVar) {
+        public final void a(com.bytedance.android.livesdk.event.i iVar) {
             LiveGiftBottomWidgetV1 liveGiftBottomWidgetV1 = LiveGiftBottomWidgetV1.this;
             l.b(iVar, "rechargeDialogPaySuccessEvent");
             liveGiftBottomWidgetV1.a(iVar);
@@ -226,7 +226,7 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
         d();
         e();
         this.v.clear();
-        this.v.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.i.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite")));
+        this.v.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.event.i.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite")));
         TextView textView = this.e;
         if (textView != null) {
             textView.setText(ZeusTransformUtils.mapRes(R.string.ttlive_title_charge, "string", "ttlive_title_charge"));
@@ -385,7 +385,7 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
             }
             HashMap hashMap = new HashMap();
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("discount_type", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h.a().a("discount_recharge_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new s().a("live_detail").c("enableGift").b("live_function"), new com.bytedance.android.livesdk.u.c.v()});
+            com.bytedance.android.livesdk.log.h.a().a("discount_recharge_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new s().a("live_detail").c("enableGift").b("live_function"), new com.bytedance.android.livesdk.log.model.v()});
         }
     }
 
@@ -401,7 +401,7 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
         public final void onClick(View view) {
             HashMap hashMap = new HashMap();
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("discount_type", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h.a().a("discount_recharge_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new s().a("live_detail").c("enableGift").b("live_function"), new com.bytedance.android.livesdk.u.c.v()});
+            com.bytedance.android.livesdk.log.h.a().a("discount_recharge_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, new s().a("live_detail").c("enableGift").b("live_function"), new com.bytedance.android.livesdk.log.model.v()});
             LiveGiftBottomWidgetV1.this.j();
         }
     }
@@ -846,7 +846,7 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
         }
     }
 
-    public final void a(com.bytedance.android.livesdk.q.i iVar) {
+    public final void a(com.bytedance.android.livesdk.event.i iVar) {
         com.bytedance.android.live.wallet.b walletCenter;
         l.d(iVar, "event");
         IWalletService iWalletService = (IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite");

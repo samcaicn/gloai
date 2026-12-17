@@ -34,8 +34,8 @@ import com.bytedance.android.livesdk.chatroom.ui.BannerFrameLayout;
 import com.bytedance.android.livesdk.chatroom.utils.u;
 import com.bytedance.android.livesdk.message.model.bh;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;
@@ -546,7 +546,7 @@ public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implement
         String str;
         String str2;
         JSONObject jSONObject = new JSONObject();
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(s.class);
         String str3 = "";
         if (ZeusTransformUtils.instanceOf(a, t.class)) {
             t tVar = (t) ZeusTransformUtils.preCheckCast(a, t.class, "com.byted.broadcast.lite");

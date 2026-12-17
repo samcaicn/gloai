@@ -45,11 +45,7 @@ public class a {
         @Override // com.bytedance.android.livesdkapi.performance.IStallCallback
         public void onBlockReady(long j, int i, long j2) {
         }
-
-        AnonymousClass2() {
-        }
-
-        @Override // com.bytedance.android.livesdkapi.performance.IStallCallback
+@Override // com.bytedance.android.livesdkapi.performance.IStallCallback
         public void onFpsReady(double d, JSONObject jSONObject) {
             final long currentTimeMillis = System.currentTimeMillis() - a.this.d;
             a.this.e.a(d, jSONObject);

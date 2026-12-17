@@ -26,7 +26,7 @@
         android:background="#99161824"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignBottom="@+id/iv_theme_scene_cover"
+        android:layout_alignBottom="@+id/iv_theme_scene_cover_2"
         app:bl_corners_bottomLeftRadius="6dp"
         app:bl_corners_bottomRightRadius="6dp"
         app:bl_solid_color="#99161824">
@@ -81,8 +81,8 @@
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@+id/iv_theme_scene_cover"
-        android:layout_alignBottom="@+id/iv_theme_scene_cover"
+        android:layout_alignTop="@+id/iv_theme_scene_cover_3"
+        android:layout_alignBottom="@+id/iv_theme_scene_cover_4"
         app:bl_corners_radius="4dp"
         app:bl_solid_color="@color/black_40"
         app:bl_stroke_color="#329bfe"
@@ -110,5 +110,5 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="14dp"
-        android:layout_below="@+id/iv_theme_scene_cover"/>
+        android:layout_below="@+id/iv_theme_scene_cover_5"/>
 </RelativeLayout>

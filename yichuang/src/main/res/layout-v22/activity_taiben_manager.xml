@@ -19,7 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/title_bar_content_h"
             android:text=""
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:layout_marginStart="16dp"/>
         <TextView
             android:textSize="15sp"
@@ -29,7 +29,7 @@
             android:layout_width="wrap_content"
             android:layout_height="@dimen/title_bar_content_h"
             android:text="取消"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_3"
             android:layout_alignParentRight="true"
             android:layout_marginEnd="15dp"/>
     </RelativeLayout>

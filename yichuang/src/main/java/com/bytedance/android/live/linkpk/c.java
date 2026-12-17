@@ -216,7 +216,7 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
 
     public void d(String str) {
         this.bv = str;
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (a2 != null) {
             a2.a("request_id", str);
         }
@@ -255,7 +255,7 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public com.bytedance.android.livesdk.u.c.h l() {
+    public com.bytedance.android.livesdk.log.model.h l() {
         /*
             r6 = this;
             int r0 = r6.j
@@ -311,25 +311,25 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
         L4e:
             java.lang.String r1 = "non_connection_screen"
         L50:
-            com.bytedance.android.livesdk.u.c.h r0 = new com.bytedance.android.livesdk.u.c.h
+            com.bytedance.android.livesdk.log.model.h r0 = new com.bytedance.android.livesdk.log.model.h
             r0.<init>()
             long r2 = r6.f4368c
-            com.bytedance.android.livesdk.u.c.h r0 = r0.a(r2)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.a(r2)
             java.lang.String r2 = r6.e
-            com.bytedance.android.livesdk.u.c.h r0 = r0.a(r2)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.a(r2)
             int r2 = r6.j
-            com.bytedance.android.livesdk.u.c.h r0 = r0.a(r2)
-            com.bytedance.android.livesdk.u.c.h r0 = r0.b(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.a(r2)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.b(r1)
             long r1 = r6.d
-            com.bytedance.android.livesdk.u.c.h r0 = r0.b(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.b(r1)
             boolean r1 = r6.ah
-            com.bytedance.android.livesdk.u.c.h r0 = r0.c(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.c(r1)
             java.lang.String r1 = r6.l
-            com.bytedance.android.livesdk.u.c.h r0 = r0.c(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.c(r1)
             java.lang.String r1 = r6.az
-            com.bytedance.android.livesdk.u.c.h r0 = r0.d(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.d(r1)
             java.lang.String r1 = r6.bv
-            com.bytedance.android.livesdk.u.c.h r0 = r0.e(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.e(r1)
             com.bytedance.android.live.linkpk.c$i r1 = r6.bq
             if (r1 == 0) goto L90
             int r1 = r1.f4395c
@@ -337,13 +337,13 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
         L90:
             r1 = 0
         L91:
-            com.bytedance.android.livesdk.u.c.h r0 = r0.b(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.b(r1)
             boolean r1 = r6.S
             java.lang.Boolean r1 = java.lang.Boolean.valueOf(r1)
-            com.bytedance.android.livesdk.u.c.h r0 = r0.a(r1)
+            com.bytedance.android.livesdk.log.model.h r0 = r0.a(r1)
             return r0
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.linkpk.c.l():com.bytedance.android.livesdk.u.c.h");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.linkpk.c.l():com.bytedance.android.livesdk.log.model.h");
     }
 
     @Override // com.bytedance.android.live.linkpk.a

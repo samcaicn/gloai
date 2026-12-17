@@ -62,7 +62,7 @@ public class WidgetContainer extends ConstraintWidget {
         while (i < size) {
             ConstraintWidget constraintWidget = this.mChildren.get(i);
             if (constraintWidget instanceof WidgetContainer) {
-                ?? findWidget = ((WidgetContainer) constraintWidget).findWidget(f, f2);
+                var findWidget = ((WidgetContainer) constraintWidget).findWidget(f, f2);
                 widgetContainer = findWidget;
                 i = findWidget == 0 ? i + 1 : 0;
                 widgetContainer2 = widgetContainer;

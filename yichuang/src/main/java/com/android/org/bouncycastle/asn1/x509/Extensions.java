@@ -29,7 +29,7 @@ public final class Extensions extends ASN1Object {
             return null;
         }
         ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(aSN1Encodable);
-        ?? obj = new Object();
+        var obj = new Object();
         obj.extensions = new Hashtable();
         obj.ordering = new Vector();
         Enumeration objects = aSN1Sequence.getObjects();
@@ -40,7 +40,7 @@ public final class Extensions extends ASN1Object {
                 extension = (Extension) nextElement;
             } else if (nextElement != null) {
                 ASN1Sequence aSN1Sequence2 = ASN1Sequence.getInstance(nextElement);
-                ?? obj2 = new Object();
+                var obj2 = new Object();
                 if (aSN1Sequence2.size() == 2) {
                     obj2.extnId = ASN1ObjectIdentifier.getInstance(aSN1Sequence2.getObjectAt(0));
                     obj2.critical = false;
@@ -80,7 +80,7 @@ public final class Extensions extends ASN1Object {
         while (elements.hasMoreElements()) {
             aSN1EncodableVector.add((Extension) this.extensions.get((ASN1ObjectIdentifier) elements.nextElement()));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

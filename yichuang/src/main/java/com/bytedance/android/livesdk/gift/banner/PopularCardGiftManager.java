@@ -197,7 +197,7 @@ public final class PopularCardGiftManager extends SimpleGiftPlugin {
         map.put("cards_left", String.valueOf(i));
         map.put("cards_time", str);
         map.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(j));
-        com.bytedance.android.livesdk.u.h.a().a("popular_card_click", map, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("popular_card_click", map, new Object[0]);
     }
 
     @Override // com.bytedance.android.livesdk.gift.platform.business.SimpleGiftPlugin, com.bytedance.android.livesdk.gift.platform.business.IGiftPlugin

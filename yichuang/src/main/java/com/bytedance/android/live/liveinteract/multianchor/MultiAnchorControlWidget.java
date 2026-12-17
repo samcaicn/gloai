@@ -246,7 +246,7 @@ public final class MultiAnchorControlWidget extends LiveWidget implements IMulti
         multiAnchorControlPresenter.a((IMultiAnchorControlView) ZeusTransformUtils.preCheckCast(this, IMultiAnchorControlView.class, "com.byted.broadcast.lite"));
         n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(b.f5509a, Function0.class, "com.byted.broadcast.lite"));
         ((MultiAnchorServiceContext) ZeusTransformUtils.preCheckCast(a2.a(), MultiAnchorServiceContext.class, "com.byted.broadcast.lite")).a().b(this);
-        com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "IMultiAnchorService");
+        com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "IMultiAnchorService");
         this.f5506b = (Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite");
     }
 

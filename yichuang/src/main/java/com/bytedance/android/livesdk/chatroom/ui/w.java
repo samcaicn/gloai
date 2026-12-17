@@ -115,7 +115,7 @@ public class w extends Dialog implements View.OnClickListener, com.bytedance.and
         if (id == ZeusTransformUtils.mapRes(R.id.kick_out, "id", "kick_out")) {
             dismiss();
             new com.bytedance.android.livesdk.ag.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.a.getId(), this.a.getOwnerUserId(), this.b.getId(), this.b.getUnionId()).show();
-            com.bytedance.android.livesdk.u.h.a().a("blacklist_click", new Object[]{new com.bytedance.android.livesdk.u.c.s().b("relation").f("click").a("live_detail")});
+            com.bytedance.android.livesdk.log.h.a().a("blacklist_click", new Object[]{new com.bytedance.android.livesdk.log.model.s().b("relation").f("click").a("live_detail")});
             return;
         }
         if (id == ZeusTransformUtils.mapRes(R.id.mute, "id", "mute")) {

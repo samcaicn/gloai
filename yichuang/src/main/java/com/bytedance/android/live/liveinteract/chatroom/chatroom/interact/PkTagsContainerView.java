@@ -16,7 +16,7 @@ import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -211,12 +211,12 @@ public final class PkTagsContainerView extends LinearLayout {
 
     private final View b(BattleRivalTag battleRivalTag) {
         View inflate = ZeusTransformUtils.inflate(LayoutInflater.from((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), ZeusTransformUtils.mapRes(R.layout.ttlive_item_interact_pk_user_tag, "layout", "ttlive_item_interact_pk_user_tag"), (LinearLayout) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.tags_container, "id", "tags_container")), LinearLayout.class, "com.byted.broadcast.lite"), false, "com.byted.broadcast.lite");
-        if (com.bytedance.android.livesdk.chatroom.n.l.d(battleRivalTag.iconImage)) {
+        if (com.bytedance.android.livesdk.chatroom.utils.l.d(battleRivalTag.iconImage)) {
             l.b(inflate, "tagView");
             ImageView imageView = (ImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.ic_tag, "id", "ic_tag")), ImageView.class, "com.byted.broadcast.lite");
             l.b(imageView, "tagView.ic_tag");
             imageView.setVisibility(0);
-            com.bytedance.android.livesdk.chatroom.n.l.a((ImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.ic_tag, "id", "ic_tag")), ImageView.class, "com.byted.broadcast.lite"), battleRivalTag.iconImage);
+            com.bytedance.android.livesdk.chatroom.utils.l.a((ImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.ic_tag, "id", "ic_tag")), ImageView.class, "com.byted.broadcast.lite"), battleRivalTag.iconImage);
             if (this.g) {
                 ImageView imageView2 = (ImageView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.ic_tag, "id", "ic_tag")), ImageView.class, "com.byted.broadcast.lite");
                 l.b(imageView2, "tagView.ic_tag");
@@ -243,14 +243,14 @@ public final class PkTagsContainerView extends LinearLayout {
             ((TextView) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.tv_tag, "id", "tv_tag")), TextView.class, "com.byted.broadcast.lite")).setTextColor(Color.parseColor(battleRivalTag.fontColor));
         } catch (Throwable unused) {
         }
-        if (com.bytedance.android.livesdk.chatroom.n.l.d(battleRivalTag.backgroundImage)) {
+        if (com.bytedance.android.livesdk.chatroom.utils.l.d(battleRivalTag.backgroundImage)) {
             LinearLayout linearLayout = (LinearLayout) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.tag_container, "id", "tag_container")), LinearLayout.class, "com.byted.broadcast.lite");
             l.b(linearLayout, "tagView.tag_container");
             View view = (View) ZeusTransformUtils.preCheckCast(linearLayout, View.class, "com.byted.broadcast.lite");
             ImageModel imageModel = battleRivalTag.backgroundImage;
             l.b(imageModel, "tag.backgroundImage");
             a(view, imageModel);
-            if (com.bytedance.android.livesdk.chatroom.n.l.d(battleRivalTag.iconImage)) {
+            if (com.bytedance.android.livesdk.chatroom.utils.l.d(battleRivalTag.iconImage)) {
                 ((LinearLayout) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.tag_container, "id", "tag_container")), LinearLayout.class, "com.byted.broadcast.lite")).setPadding(0, 0, an.a(4.0f), 0);
                 if (this.g) {
                     ((LinearLayout) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.tag_container, "id", "tag_container")), LinearLayout.class, "com.byted.broadcast.lite")).setPadding(an.a(4.0f), 0, an.a(4.0f), 0);
@@ -283,7 +283,7 @@ public final class PkTagsContainerView extends LinearLayout {
 
         @Override // java.lang.Runnable
         public final void run() {
-            ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.n.l.a(this.f4866a).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.f4867b), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Bitmap>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkTagsContainerView.b.1
+            ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.utils.l.a(this.f4866a).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.f4867b), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Bitmap>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkTagsContainerView.b.1
                 public /* synthetic */ void accept(Object obj) {
                     a((Bitmap) ZeusTransformUtils.preCheckCast(obj, Bitmap.class, "com.byted.broadcast.lite"));
                 }

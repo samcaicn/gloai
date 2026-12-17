@@ -241,14 +241,10 @@ public class WindowInsetsCompat {
     }
 
     static {
-        int i = Build.VERSION.SDK_INT;
         if (i >= 21) {
-            IMPL = new WindowInsetsCompatApi21Impl();
         } else if (i >= 20) {
-            IMPL = new WindowInsetsCompatApi20Impl();
         } else {
-            IMPL = new WindowInsetsCompatBaseImpl();
-        }
+    }
     }
 
     public WindowInsetsCompat(Object obj) {

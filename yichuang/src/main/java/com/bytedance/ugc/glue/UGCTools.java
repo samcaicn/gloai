@@ -226,7 +226,7 @@ public class UGCTools {
         if (bundle == null || (obj = bundle.get(str)) == null) {
             return t;
         }
-        ?? r1 = (T) String.valueOf(obj);
+        var r1 = (T) String.valueOf(obj);
         if (ZeusTransformUtils.instanceOf(t, String.class)) {
             return r1;
         }

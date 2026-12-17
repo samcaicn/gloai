@@ -94,7 +94,7 @@ public class SetGcActivity extends BaseActivity {
             SearchGcBean searchGcBean = (SearchGcBean) SetGcActivity.this.h.getItem(i);
             int id = view.getId();
             if (id == 2131362243 || id == 2131362449) {
-                ?? r4 = SetGcActivity.this;
+                var r4 = SetGcActivity.this;
                 r4.l();
                 SetGcActivity.this.I(r4.getExternalFilesDir("gc").getAbsolutePath() + "/" + (System.currentTimeMillis() + ".lrc"), searchGcBean.getGcDownloadUrl());
             }
@@ -130,7 +130,7 @@ public class SetGcActivity extends BaseActivity {
             public void run() {
                 SetGcActivity.this.o();
                 f.w.a.m.b.f("歌词下载成功");
-                ?? r0 = SetGcActivity.this;
+                var r0 = SetGcActivity.this;
                 r0.l();
                 if (!TextUtils.equals(r0.getExternalFilesDir("gc").getAbsolutePath() + File.separator + "slgc.lrc", SetGcActivity.this.j.getSoundEffectLyricPath())) {
                     e.e(SetGcActivity.this.j.getSoundEffectLyricPath());
@@ -182,7 +182,7 @@ public class SetGcActivity extends BaseActivity {
             }
             setGcActivity.m().post(new c());
             f.b("onFail:" + th);
-            ?? r3 = SetGcActivity.this;
+            var r3 = SetGcActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;

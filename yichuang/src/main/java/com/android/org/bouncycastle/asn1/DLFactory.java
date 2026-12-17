@@ -9,10 +9,10 @@ public abstract class DLFactory {
     /* JADX WARN: Type inference failed for: r0v0, types: [com.android.org.bouncycastle.asn1.ASN1Sequence, com.android.org.bouncycastle.asn1.DLSequence] */
     /* JADX WARN: Type inference failed for: r0v1, types: [com.android.org.bouncycastle.asn1.ASN1Set, com.android.org.bouncycastle.asn1.DLSet] */
     static {
-        ?? aSN1Sequence = new ASN1Sequence();
+        var aSN1Sequence = new ASN1Sequence();
         aSN1Sequence.bodyLength = -1;
         EMPTY_SEQUENCE = aSN1Sequence;
-        ?? aSN1Set = new ASN1Set();
+        var aSN1Set = new ASN1Set();
         aSN1Set.bodyLength = -1;
         EMPTY_SET = aSN1Set;
     }

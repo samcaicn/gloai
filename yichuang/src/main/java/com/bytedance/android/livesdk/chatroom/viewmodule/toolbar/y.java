@@ -19,6 +19,6 @@ public class y {
             hashMap.put(DefaultLivePlayerActivity.ROOM_ID, Long.valueOf(currentRoom.getId()));
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        com.bytedance.android.live.core.c.f.a(a("ttlive_entertainment_center"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(a("ttlive_entertainment_center"), 1, hashMap);
     }
 }

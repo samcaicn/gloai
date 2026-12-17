@@ -41,12 +41,12 @@ public class VisualVoicemailSmsFilter {
 
     static {
         PhoneAccountHandleConverter phoneAccountHandleConverter = new PhoneAccountHandleConverter() { // from class: com.android.internal.telephony.VisualVoicemailSmsFilter.1
-            @Override // com.android.internal.telephony.VisualVoicemailSmsFilter.PhoneAccountHandleConverter
-            public PhoneAccountHandle fromSubId(int i, Context context) {
-                int phoneId;
-                if (!SubscriptionManager.isValidSubscriptionId(i) || (phoneId = SubscriptionManager.getPhoneId(i)) == -1) {
-                    return null;
-                }
+        @Override // com.android.internal.telephony.VisualVoicemailSmsFilter.PhoneAccountHandleConverter
+        public PhoneAccountHandle fromSubId(int i, Context context) {
+        int phoneId;
+        if (!SubscriptionManager.isValidSubscriptionId(i) || (phoneId = SubscriptionManager.getPhoneId(i)) == -1) {
+        return null;
+    }
                 UserHandle subscriptionUserHandle = ((SubscriptionManager) context.getSystemService("telephony_subscription_service")).getSubscriptionUserHandle(i);
                 if (subscriptionUserHandle != null) {
                     return new PhoneAccountHandle(VisualVoicemailSmsFilter.PSTN_CONNECTION_SERVICE_COMPONENT, Integer.toString(PhoneFactory.getPhone(phoneId).getSubId()), subscriptionUserHandle);

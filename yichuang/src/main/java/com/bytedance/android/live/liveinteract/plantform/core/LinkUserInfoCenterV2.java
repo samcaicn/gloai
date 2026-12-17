@@ -590,32 +590,32 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         String str;
         LinkMicAudienceEnterMessageExtra.UserInfo userInfo;
         LinkMicAudienceEnterMessageExtra.UserInfo userInfo2;
-        if (chVar.h == null) {
-            LinkSlardarMonitor.a(chVar.getMessageId(), null, null, null, 0L, "enterContent is null", null, false, 222, null);
+        if (chVar.h != null) {
+            LinkerEnterContent linkerEnterContent = chVar.h;
+            kotlin.jvm.internal.l.b(linkerEnterContent, "message.mEnter");
+            LinkMicAudienceEnterMessageExtra b2 = chVar.b();
+            List<? extends com.bytedance.android.live.liveinteract.multianchor.g.e> list = linkerEnterContent.mLinkUsers;
+            d(linkerEnterContent.preOnlineUsers);
+            Collection collection = (Collection) ZeusTransformUtils.preCheckCast(list, Collection.class, "com.byted.broadcast.lite");
+            if (!(collection == null || collection.isEmpty())) {
+                a(linkerEnterContent, list);
+                b(list);
+                e(list);
+                long messageId = chVar.getMessageId();
+                if (b2 == null || (userInfo2 = b2.enterUser) == null || (str = userInfo2.userId) == null) {
+                    str = "";
+                }
+                LinkSlardarMonitor.a(messageId, (r20 & 2) != 0 ? "" : str, (r20 & 4) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : linkerEnterContent.toString(), (r20 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : null, (r20 & 16) != 0 ? 0L : (b2 == null || (userInfo = b2.enterUser) == null) ? -1L : userInfo.fanTicket, (r20 & 32) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : null, (r20 & 64) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : Integer.valueOf(list.size()), (r20 & 128) != 0 ? false : kotlin.jvm.internal.l.a(linkerEnterContent.mUserOpenId, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.a()));
+                return true;
+            }
+            if ((b2 != null ? b2.enterUser : null) != null) {
+                LinkSlardarMonitor.a(chVar.getMessageId(), (r20 & 2) != 0 ? "" : null, (r20 & 4) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : linkerEnterContent.toString(), (r20 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : b2.enterUser.toString(), (r20 & 16) != 0 ? 0L : 0L, (r20 & 32) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : "enter linkerUsers invalid", (r20 & 64) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : null, (r20 & 128) != 0 ? false : false);
+            } else {
+                LinkSlardarMonitor.a(chVar.getMessageId(), (r20 & 2) != 0 ? "" : null, (r20 & 4) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : linkerEnterContent.toString(), (r20 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : null, (r20 & 16) != 0 ? 0L : 0L, (r20 & 32) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : "enter linkerUsers and extra invalid", (r20 & 64) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : null, (r20 & 128) != 0 ? false : false);
+            }
             return false;
         }
-        LinkerEnterContent linkerEnterContent = chVar.h;
-        kotlin.jvm.internal.l.b(linkerEnterContent, "message.mEnter");
-        LinkMicAudienceEnterMessageExtra b2 = chVar.b();
-        List<? extends com.bytedance.android.live.liveinteract.multianchor.g.e> list = linkerEnterContent.mLinkUsers;
-        d(linkerEnterContent.preOnlineUsers);
-        Collection collection = (Collection) ZeusTransformUtils.preCheckCast(list, Collection.class, "com.byted.broadcast.lite");
-        if (!(collection == null || collection.isEmpty())) {
-            a(linkerEnterContent, list);
-            b(list);
-            e(list);
-            long messageId = chVar.getMessageId();
-            if (b2 == null || (userInfo2 = b2.enterUser) == null || (str = userInfo2.userId) == null) {
-                str = "";
-            }
-            LinkSlardarMonitor.a(messageId, str, linkerEnterContent.toString(), null, (b2 == null || (userInfo = b2.enterUser) == null) ? -1L : userInfo.fanTicket, null, Integer.valueOf(list.size()), kotlin.jvm.internal.l.a(linkerEnterContent.mUserOpenId, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.a()), 40, null);
-            return true;
-        }
-        if ((b2 != null ? b2.enterUser : null) != null) {
-            LinkSlardarMonitor.a(chVar.getMessageId(), null, linkerEnterContent.toString(), b2.enterUser.toString(), 0L, "enter linkerUsers invalid", null, false, 210, null);
-        } else {
-            LinkSlardarMonitor.a(chVar.getMessageId(), null, linkerEnterContent.toString(), null, 0L, "enter linkerUsers and extra invalid", null, false, 218, null);
-        }
+        LinkSlardarMonitor.a(chVar.getMessageId(), (r20 & 2) != 0 ? "" : null, (r20 & 4) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : null, (r20 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : null, (r20 & 16) != 0 ? 0L : 0L, (r20 & 32) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : "enterContent is null", (r20 & 64) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : null, (r20 & 128) != 0 ? false : false);
         return false;
     }
 
@@ -637,85 +637,85 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         User a;
         int mcStatus;
         User a2;
-        if (chVar.n == null) {
-            LinkSlardarMonitor.a(chVar.getMessageId(), null, "update content is null", null, 0, null, false, 122, null);
-            return false;
-        }
-        LinkerUpdateUserContent linkerUpdateUserContent = chVar.n;
-        kotlin.jvm.internal.l.b(linkerUpdateUserContent, "updateContent");
-        if (linkerUpdateUserContent.isBackgroundStatusUpdate()) {
-            return false;
-        }
-        List<? extends com.bytedance.android.live.liveinteract.multianchor.g.e> list = linkerUpdateUserContent.mLinkUsers;
-        Collection collection = (Collection) ZeusTransformUtils.preCheckCast(list, Collection.class, "com.byted.broadcast.lite");
-        Object obj = null;
-        if (!(collection == null || collection.isEmpty())) {
-            b(list);
-            e(list);
-            Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(this.c, Iterable.class, "com.byted.broadcast.lite")).iterator();
+        if (chVar.n != null) {
+            LinkerUpdateUserContent linkerUpdateUserContent = chVar.n;
+            kotlin.jvm.internal.l.b(linkerUpdateUserContent, "updateContent");
+            if (linkerUpdateUserContent.isBackgroundStatusUpdate()) {
+                return false;
+            }
+            List<? extends com.bytedance.android.live.liveinteract.multianchor.g.e> list = linkerUpdateUserContent.mLinkUsers;
+            Collection collection = (Collection) ZeusTransformUtils.preCheckCast(list, Collection.class, "com.byted.broadcast.lite");
+            Object obj = null;
+            if (!(collection == null || collection.isEmpty())) {
+                b(list);
+                e(list);
+                Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(this.c, Iterable.class, "com.byted.broadcast.lite")).iterator();
+                while (true) {
+                    if (!it.hasNext()) {
+                        break;
+                    }
+                    Object next = it.next();
+                    com.bytedance.android.live.liveinteract.plantform.model.d dVar = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(next, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
+                    if (kotlin.jvm.internal.l.a((dVar == null || (a2 = dVar.a()) == null) ? null : a2.getId(), linkerUpdateUserContent.toUserId)) {
+                        obj = next;
+                        break;
+                    }
+                }
+                com.bytedance.android.live.liveinteract.plantform.model.d dVar2 = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
+                if (linkerUpdateUserContent.isSilenceStatusUpdate() && dVar2 != null && dVar2.d != linkerUpdateUserContent.getSilenceStatus()) {
+                    dVar2.d = linkerUpdateUserContent.getSilenceStatus();
+                    long messageId = chVar.getMessageId();
+                    String str = linkerUpdateUserContent.toUserId;
+                    kotlin.jvm.internal.l.b(str, "updateContent.toUserId");
+                    LinkSlardarMonitor.a(messageId, (r17 & 2) != 0 ? "" : str, "silence status is different", (r17 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : linkerUpdateUserContent.toString(), (r17 & 16) != 0 ? -1 : 0, (r17 & 32) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : Integer.valueOf(list.size()), (r17 & 64) != 0 ? false : false);
+                } else {
+                    long messageId2 = chVar.getMessageId();
+                    String str2 = linkerUpdateUserContent.toUserId;
+                    kotlin.jvm.internal.l.b(str2, "updateContent.toUserId");
+                    LinkSlardarMonitor.a(messageId2, str2, linkerUpdateUserContent.getSilenceStatus(), linkerUpdateUserContent.toString(), Integer.valueOf(list.size()));
+                }
+                if (dVar2 != null && linkerUpdateUserContent.isMcStatusUpdate() && (mcStatus = linkerUpdateUserContent.getMcStatus()) >= 0) {
+                    dVar2.e(mcStatus);
+                }
+                return true;
+            }
+            Iterator it2 = ((Iterable) ZeusTransformUtils.preCheckCast(this.c, Iterable.class, "com.byted.broadcast.lite")).iterator();
             while (true) {
-                if (!it.hasNext()) {
+                if (!it2.hasNext()) {
                     break;
                 }
-                Object next = it.next();
-                com.bytedance.android.live.liveinteract.plantform.model.d dVar = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(next, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
-                if (kotlin.jvm.internal.l.a((dVar == null || (a2 = dVar.a()) == null) ? null : a2.getId(), linkerUpdateUserContent.toUserId)) {
-                    obj = next;
+                Object next2 = it2.next();
+                com.bytedance.android.live.liveinteract.plantform.model.d dVar3 = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(next2, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
+                if (kotlin.jvm.internal.l.a((dVar3 == null || (a = dVar3.a()) == null) ? null : a.getId(), linkerUpdateUserContent.toUserId)) {
+                    obj = next2;
                     break;
                 }
             }
-            com.bytedance.android.live.liveinteract.plantform.model.d dVar2 = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
-            if (linkerUpdateUserContent.isSilenceStatusUpdate() && dVar2 != null && dVar2.d != linkerUpdateUserContent.getSilenceStatus()) {
-                dVar2.d = linkerUpdateUserContent.getSilenceStatus();
-                long messageId = chVar.getMessageId();
-                String str = linkerUpdateUserContent.toUserId;
-                kotlin.jvm.internal.l.b(str, "updateContent.toUserId");
-                LinkSlardarMonitor.a(messageId, str, "silence status is different", linkerUpdateUserContent.toString(), 0, Integer.valueOf(list.size()), false, 80, null);
-            } else {
-                long messageId2 = chVar.getMessageId();
-                String str2 = linkerUpdateUserContent.toUserId;
-                kotlin.jvm.internal.l.b(str2, "updateContent.toUserId");
-                LinkSlardarMonitor.a(messageId2, str2, linkerUpdateUserContent.getSilenceStatus(), linkerUpdateUserContent.toString(), Integer.valueOf(list.size()));
+            com.bytedance.android.live.liveinteract.plantform.model.d dVar4 = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
+            if (dVar4 == null) {
+                long messageId3 = chVar.getMessageId();
+                String str3 = linkerUpdateUserContent.toUserId;
+                kotlin.jvm.internal.l.b(str3, "updateContent.toUserId");
+                String linkerUpdateUserContent2 = linkerUpdateUserContent.toString();
+                String str4 = linkerUpdateUserContent.toUserId;
+                kotlin.jvm.internal.l.b(str4, "updateContent.toUserId");
+                LinkSlardarMonitor.a(messageId3, (r17 & 2) != 0 ? "" : str3, "update user not found", (r17 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : linkerUpdateUserContent2, (r17 & 16) != 0 ? -1 : 0, (r17 & 32) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : null, (r17 & 64) != 0 ? false : ((CharSequence) ZeusTransformUtils.preCheckCast(str4, CharSequence.class, "com.byted.broadcast.lite")).length() > 0);
+                return false;
             }
-            if (dVar2 != null && linkerUpdateUserContent.isMcStatusUpdate() && (mcStatus = linkerUpdateUserContent.getMcStatus()) >= 0) {
-                dVar2.e(mcStatus);
+            if (linkerUpdateUserContent.isSilenceStatusUpdate()) {
+                int indexOf = this.c.indexOf(dVar4);
+                com.bytedance.android.live.liveinteract.plantform.model.d j2 = dVar4.j();
+                j2.d = linkerUpdateUserContent.getSilenceStatus();
+                this.c.set(indexOf, j2);
+                long messageId4 = chVar.getMessageId();
+                String str5 = linkerUpdateUserContent.toUserId;
+                kotlin.jvm.internal.l.b(str5, "updateContent.toUserId");
+                LinkSlardarMonitor.a(messageId4, str5, linkerUpdateUserContent.getSilenceStatus(), linkerUpdateUserContent.toString(), (Integer) 0);
             }
             return true;
         }
-        Iterator it2 = ((Iterable) ZeusTransformUtils.preCheckCast(this.c, Iterable.class, "com.byted.broadcast.lite")).iterator();
-        while (true) {
-            if (!it2.hasNext()) {
-                break;
-            }
-            Object next2 = it2.next();
-            com.bytedance.android.live.liveinteract.plantform.model.d dVar3 = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(next2, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
-            if (kotlin.jvm.internal.l.a((dVar3 == null || (a = dVar3.a()) == null) ? null : a.getId(), linkerUpdateUserContent.toUserId)) {
-                obj = next2;
-                break;
-            }
-        }
-        com.bytedance.android.live.liveinteract.plantform.model.d dVar4 = (com.bytedance.android.live.liveinteract.plantform.model.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.liveinteract.plantform.model.d.class, "com.byted.broadcast.lite");
-        if (dVar4 == null) {
-            long messageId3 = chVar.getMessageId();
-            String str3 = linkerUpdateUserContent.toUserId;
-            kotlin.jvm.internal.l.b(str3, "updateContent.toUserId");
-            String linkerUpdateUserContent2 = linkerUpdateUserContent.toString();
-            String str4 = linkerUpdateUserContent.toUserId;
-            kotlin.jvm.internal.l.b(str4, "updateContent.toUserId");
-            LinkSlardarMonitor.a(messageId3, str3, "update user not found", linkerUpdateUserContent2, 0, null, ((CharSequence) ZeusTransformUtils.preCheckCast(str4, CharSequence.class, "com.byted.broadcast.lite")).length() > 0, 48, null);
-            return false;
-        }
-        if (linkerUpdateUserContent.isSilenceStatusUpdate()) {
-            int indexOf = this.c.indexOf(dVar4);
-            com.bytedance.android.live.liveinteract.plantform.model.d j2 = dVar4.j();
-            j2.d = linkerUpdateUserContent.getSilenceStatus();
-            this.c.set(indexOf, j2);
-            long messageId4 = chVar.getMessageId();
-            String str5 = linkerUpdateUserContent.toUserId;
-            kotlin.jvm.internal.l.b(str5, "updateContent.toUserId");
-            LinkSlardarMonitor.a(messageId4, str5, linkerUpdateUserContent.getSilenceStatus(), linkerUpdateUserContent.toString(), (Integer) 0);
-        }
-        return true;
+        LinkSlardarMonitor.a(chVar.getMessageId(), (r17 & 2) != 0 ? "" : null, "update content is null", (r17 & 8) != 0 ? (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite") : null, (r17 & 16) != 0 ? -1 : 0, (r17 & 32) != 0 ? (Integer) ZeusTransformUtils.preCheckCast((Object) null, Integer.class, "com.byted.broadcast.lite") : null, (r17 & 64) != 0 ? false : false);
+        return false;
     }
 
     private final boolean e(ch chVar) {

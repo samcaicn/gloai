@@ -366,7 +366,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             LivePlayerWidget.this.getA().j(intValue > intValue2);
             if (!LivePlayerWidget.this.getA().getX() && LivePlayerWidget.this.getA().getW() == 0) {
                 if (LivePlayerWidget.this.getH() != null) {
-                    com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "onVideoSizeChanged cause to hide interaction; id" + LivePlayerWidget.this.getA().getAl());
+                    com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "onVideoSizeChanged cause to hide interaction; id" + LivePlayerWidget.this.getA().getAl());
                     com.bytedance.android.livesdk.ak.a.a().a(new HorizontalPlayEvent(1));
                     return;
                 }
@@ -717,9 +717,9 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
                 return;
             }
             ((IRoomEngine) ZeusTransformUtils.preCheckCast(LivePlayerWidget.this.d().invoke(), IRoomEngine.class, "com.byted.broadcast.lite")).endRoom((EndReason) ZeusTransformUtils.preCheckCast(EndReason.BACKGROUND_TIMEOUT.INSTANCE, EndReason.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h a = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a = com.bytedance.android.livesdk.log.h.a();
             HashMap hashMap = new HashMap();
-            hashMap.put("network_type", com.bytedance.android.livesdk.u.h.c());
+            hashMap.put("network_type", com.bytedance.android.livesdk.log.h.c());
             hashMap.put("timeout", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
             IService a2 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class);
             kotlin.jvm.internal.l.b(a2, "ServiceManager.getServic…IRoomService::class.java)");
@@ -727,7 +727,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             if (currentRoom != null) {
                 hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.ar.a.a(currentRoom), Map.class, "com.byted.broadcast.lite"));
             }
-            a.a("livesdk_backgroud_cut", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.u.c.s.class});
+            a.a("livesdk_backgroud_cut", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, com.bytedance.android.livesdk.log.model.s.class});
         }
     }
 
@@ -833,13 +833,13 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
                 if (aVar != null) {
                     aVar.a("cmd_video_orientation_changed", new bb(this.A.getX(), this.A.getY()));
                 }
-                com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "onConfigurationChanged cause show interaction; id" + this.A.getAl());
+                com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "onConfigurationChanged cause show interaction; id" + this.A.getAl());
                 if (this.A.getA()) {
                     if (z) {
                         this.A.k(false);
                         Room m2 = this.A.getM();
                         if (m2 != null) {
-                            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "onConfigurationChanged real cause show interaction; id$" + m2.getId());
+                            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "onConfigurationChanged real cause show interaction; id$" + m2.getId());
                             this.A.getJ().h().setValue(m2);
                         }
                     }
@@ -2015,7 +2015,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             nVarArr[0] = kotlin.t.a("event_name", "liveplay_background_status_check");
             nVarArr[1] = kotlin.t.a("view_bg_reason", str);
             nVarArr[2] = kotlin.t.a("view_bg_status", z ? "show" : "hide");
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
             if (z) {
                 com.bytedance.android.livesdk.chatroom.helper.f.a(str, true);
             }
@@ -2033,13 +2033,13 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             nVarArr[0] = kotlin.t.a("event_name", "liveplay_background_status");
             nVarArr[1] = kotlin.t.a("view_bg_reason", str);
             nVarArr[2] = kotlin.t.a("view_status", z ? "show" : "hide");
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", kotlin.collections.ak.a(nVarArr));
         }
         kotlin.n[] nVarArr2 = new kotlin.n[3];
         nVarArr2[0] = kotlin.t.a("bg_status", z ? "show" : "hide");
         nVarArr2[1] = kotlin.t.a("bg_reason", str);
         nVarArr2[2] = kotlin.t.a("bg_illegal", String.valueOf(this.A.getO()));
-        com.bytedance.android.livesdk.u.h.a().a("liveplay_background_monitor", kotlin.collections.ak.a(nVarArr2), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("liveplay_background_monitor", kotlin.collections.ak.a(nVarArr2), new Object[0]);
     }
 
     public final void a(boolean z, int i2, int i3) {
@@ -2344,7 +2344,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             kotlin.jvm.internal.l.c("playerView");
         }
         b2.put("scaleType", Integer.valueOf(absLivePlayerView.getScaleType()));
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", b2);
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", b2);
     }
 
     public void onDestroy() {

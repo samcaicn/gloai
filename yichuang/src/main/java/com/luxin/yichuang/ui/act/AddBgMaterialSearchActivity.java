@@ -104,7 +104,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             boolean z2 = true;
             if (id == 2131362668) {
                 if (!f.w.a.b.b.n()) {
-                    ?? r8 = AddBgMaterialSearchActivity.this;
+                    var r8 = AddBgMaterialSearchActivity.this;
                     r8.l();
                     LoginActivity.i0(r8, 3);
                     return;
@@ -126,7 +126,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 return;
             }
             if (!f.w.a.b.b.n()) {
-                ?? r82 = AddBgMaterialSearchActivity.this;
+                var r82 = AddBgMaterialSearchActivity.this;
                 r82.l();
                 LoginActivity.i0(r82, 3);
                 return;
@@ -193,7 +193,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             int id = view.getId();
             if (id == 2131362668) {
                 if (!f.w.a.b.b.n()) {
-                    ?? r3 = AddBgMaterialSearchActivity.this;
+                    var r3 = AddBgMaterialSearchActivity.this;
                     r3.l();
                     LoginActivity.i0(r3, 3);
                     return;
@@ -209,7 +209,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                 return;
             }
             if (!f.w.a.b.b.n()) {
-                ?? r32 = AddBgMaterialSearchActivity.this;
+                var r32 = AddBgMaterialSearchActivity.this;
                 r32.l();
                 LoginActivity.i0(r32, 3);
             } else if (foresDTO.getVip() == 1) {
@@ -262,7 +262,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
-                    ?? r0 = AddBgMaterialSearchActivity.this;
+                    var r0 = AddBgMaterialSearchActivity.this;
                     r0.l();
                     e eVar = e.this;
                     PreviewSceneActivity.L(r0, eVar.c, eVar.a.getForePic());
@@ -310,7 +310,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             }
             addBgMaterialSearchActivity.m().post(new c());
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = AddBgMaterialSearchActivity.this;
+            var r3 = AddBgMaterialSearchActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -369,7 +369,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
-                    ?? r0 = AddBgMaterialSearchActivity.this;
+                    var r0 = AddBgMaterialSearchActivity.this;
                     r0.l();
                     String fore_url = f.this.a.getFore_url();
                     f fVar = f.this;
@@ -420,7 +420,7 @@ public class AddBgMaterialSearchActivity extends BaseActivity {
             }
             addBgMaterialSearchActivity.m().post(new c());
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = AddBgMaterialSearchActivity.this;
+            var r3 = AddBgMaterialSearchActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;

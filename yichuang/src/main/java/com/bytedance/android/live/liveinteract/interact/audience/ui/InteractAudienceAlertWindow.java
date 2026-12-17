@@ -135,7 +135,7 @@ public final class InteractAudienceAlertWindow extends FrameLayout {
         String str;
         this.f5495a = user;
         ((LottieAnimationView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.apply_lottie, "id", "apply_lottie")), LottieAnimationView.class, "com.byted.broadcast.lite")).setAnimation("connect_loading.json");
-        com.bytedance.android.livesdk.chatroom.n.l.b((HSImageView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.avatar, "id", CJOuterPayManager.KEY_AVATAR)), HSImageView.class, "com.byted.broadcast.lite"), user != null ? user.getAvatarThumb() : null);
+        com.bytedance.android.livesdk.chatroom.utils.l.b((HSImageView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.avatar, "id", CJOuterPayManager.KEY_AVATAR)), HSImageView.class, "com.byted.broadcast.lite"), user != null ? user.getAvatarThumb() : null);
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(b(ZeusTransformUtils.mapRes(R.id.nickname, "id", "nickname")), TextView.class, "com.byted.broadcast.lite");
         l.b(textView, "nickname");
         textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(user != null ? user.getNickName() : null, CharSequence.class, "com.byted.broadcast.lite"));

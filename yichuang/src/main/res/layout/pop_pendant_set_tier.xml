@@ -35,7 +35,7 @@
             app:bl_stroke_dashWidth="2dp"
             app:bl_stroke_width="0.5dp"/>
         <com.six.common.view.NiceImageView
-            android:id="@+id/iv_ready_pendant"
+            android:id="@+id/iv_ready_pendant_2"
             android:layout_width="78dp"
             android:layout_height="72dp"
             android:src="@drawable/img_placeholder"
@@ -53,8 +53,8 @@
             android:layout_height="19dp"
             android:text="挂件名字"
             android:includeFontPadding="false"
-            android:layout_alignBottom="@+id/iv_ready_pendant"
-            android:layout_alignStart="@+id/iv_ready_pendant"
+            android:layout_alignBottom="@+id/iv_ready_pendant_3"
+            android:layout_alignStart="@+id/iv_ready_pendant_4"
             app:bl_corners_bottomLeftRadius="3dp"
             app:bl_corners_bottomRightRadius="3dp"
             app:bl_solid_color="#66000000"/>
@@ -64,7 +64,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="9dp"
-        android:layout_below="@+id/rl_ready_use"
+        android:layout_below="@+id/rl_ready_use_2"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="5dp">
         <TextView
@@ -87,7 +87,7 @@
         android:layout_height="287dp"
         android:src="@drawable/icon_arrows_indicate"
         android:adjustViewBounds="true"
-        android:layout_alignTop="@+id/ll_current_bg_name"
+        android:layout_alignTop="@+id/ll_current_bg_name_2"
         android:rotation="180"
         android:layout_marginStart="3dp"/>
     <androidx.recyclerview.widget.RecyclerView
@@ -95,7 +95,7 @@
         android:layout_width="match_parent"
         android:layout_height="254dp"
         android:layout_marginTop="10dp"
-        android:layout_below="@+id/ll_current_bg_name"
+        android:layout_below="@+id/ll_current_bg_name_3"
         android:layout_marginStart="18dp"
         android:layout_marginEnd="16dp"/>
     <LinearLayout
@@ -105,7 +105,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:layout_marginBottom="12dp"
-        android:layout_below="@+id/rv_pendant_tier"
+        android:layout_below="@+id/rv_pendant_tier_2"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="4dp">
         <ImageView

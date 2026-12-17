@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.ak;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.al;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.n;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
@@ -245,7 +245,7 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("live_type", "voice_live");
         map.put("room_type", "radio");
-        com.bytedance.android.livesdk.u.h.a().a("audience_connection_success", map, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("audience_connection_success", map, new Object[]{new s().a("live_detail").b(ILivePushWrapper.ClickTypeWrapper.LIVE), Room.class});
     }
 
     public void onClick(View v) {

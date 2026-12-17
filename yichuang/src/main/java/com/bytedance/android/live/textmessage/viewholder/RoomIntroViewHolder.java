@@ -22,8 +22,8 @@ import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.dx;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.facebook.drawee.view.SimpleDraweeView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -236,7 +236,7 @@ public final class RoomIntroViewHolder extends c {
         /* JADX WARN: Type inference failed for: r0v5 */
         public int hashCode() {
             boolean z = this.needPinned;
-            ?? r0 = z;
+            var r0 = z;
             if (z) {
                 r0 = 1;
             }

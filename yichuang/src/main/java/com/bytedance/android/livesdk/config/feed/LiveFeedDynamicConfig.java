@@ -86,7 +86,7 @@ public final /* data */ class LiveFeedDynamicConfig {
     /* JADX WARN: Type inference failed for: r0v9 */
     public int hashCode() {
         boolean z = this.enable;
-        ?? r0 = z;
+        var r0 = z;
         if (z) {
             r0 = 1;
         }

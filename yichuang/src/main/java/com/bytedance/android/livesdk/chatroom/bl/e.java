@@ -100,9 +100,9 @@ public class e implements l {
             r0 = r14
             r1 = r15
             r12 = r16
-            com.bytedance.android.livesdk.u.h r2 = com.bytedance.android.livesdk.u.h.a()
-            java.lang.Class<com.bytedance.android.livesdk.u.c.s> r3 = com.bytedance.android.livesdk.u.c.s.class
-            com.bytedance.android.livesdk.u.b.i r2 = r2.a(r3)
+            com.bytedance.android.livesdk.log.h r2 = com.bytedance.android.livesdk.log.h.a()
+            java.lang.Class<com.bytedance.android.livesdk.log.model.s> r3 = com.bytedance.android.livesdk.log.model.s.class
+            com.bytedance.android.livesdk.log.filter.i r2 = r2.a(r3)
             java.lang.String r3 = "com.byted.broadcast.lite"
             if (r2 == 0) goto L30
             java.util.Map r2 = r2.a()

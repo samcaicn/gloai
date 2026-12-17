@@ -107,7 +107,7 @@ public final class VideoFriendPairDialog extends com.bytedance.android.livesdk.w
             }
             map3.put("second_user_id", String.valueOf(str));
             TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_date_pairing_success_icon_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_date_pairing_success_icon_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
             this.b.dismiss();
         }
     }
@@ -249,7 +249,7 @@ public final class VideoFriendPairDialog extends com.bytedance.android.livesdk.w
             }
             map2.put("pair_cnt", String.valueOf(num));
             TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_date_pairing_panel_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_date_pairing_panel_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
         }
     }
 
@@ -478,7 +478,7 @@ public final class VideoFriendPairDialog extends com.bytedance.android.livesdk.w
         }
         map2.put("second_user_id", String.valueOf(str));
         TalkRoomLogUtils.a((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_date_pairing_replace_icon_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_date_pairing_replace_icon_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

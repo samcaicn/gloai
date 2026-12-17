@@ -870,8 +870,8 @@
                 android:layout_marginLeft="4dp"
                 android:layout_marginTop="4dp"
                 android:layout_marginRight="4dp"
-                android:layout_alignTop="@+id/ll_locus_design"
-                android:layout_alignBottom="@+id/ll_locus_design">
+                android:layout_alignTop="@+id/ll_locus_design_2"
+                android:layout_alignBottom="@+id/ll_locus_design_3">
                 <ImageView
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
@@ -916,10 +916,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignTop="@+id/ll_content"
-            android:layout_alignBottom="@+id/ll_content"/>
+            android:layout_alignBottom="@+id/ll_content_2"/>
         <LinearLayout
             android:orientation="vertical"
-            android:id="@+id/ll_content"
+            android:id="@+id/ll_content_3"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
             <TextView

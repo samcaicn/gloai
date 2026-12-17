@@ -66,12 +66,12 @@ public final /* data */ class LiveAnchorOneOffKeys {
     /* JADX WARN: Type inference failed for: r2v0, types: [boolean] */
     public int hashCode() {
         boolean z = this.dot_preview_used;
-        ?? r0 = z;
+        var r0 = z;
         if (z) {
             r0 = 1;
         }
         int i = r0 * 31;
-        ?? r2 = this.dot_in_room_used;
+        var r2 = this.dot_in_room_used;
         int i2 = r2;
         if (r2 != 0) {
             i2 = 1;

@@ -789,7 +789,7 @@ public class CommonIconModel extends IconModel<Integer> {
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("event_name", str);
         map.put("event_info", str2);
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_short_touch", map);
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_short_touch", map);
     }
 
     public void onResume() {

@@ -61,7 +61,7 @@
             android:layout_width="match_parent"
             android:layout_height="20dp"
             android:layout_marginStart="4dp"
-            android:layout_toEndOf="@+id/tv_current_theme"
+            android:layout_toEndOf="@+id/tv_current_theme_2"
             app:bl_corners_bottomLeftRadius="4dp"
             app:bl_corners_topRightRadius="4dp"
             app:bl_solid_color="@color/black_60">

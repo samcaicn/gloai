@@ -235,7 +235,7 @@ public class QsySaveVideoActivity extends BaseActivity {
                 public void b() {
                     QsySaveVideoActivity.this.o();
                     f.w.a.m.b.f("保存成功");
-                    ?? r0 = QsySaveVideoActivity.this;
+                    var r0 = QsySaveVideoActivity.this;
                     r0.l();
                     f.w.a.m.e.B(r0, this.a);
                 }
@@ -290,7 +290,7 @@ public class QsySaveVideoActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.QsySaveVideoActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = QsySaveVideoActivity.this;
+            var r1 = QsySaveVideoActivity.this;
             r1.l();
             SaveTemplatePop saveTemplatePop = new SaveTemplatePop(r1);
             String f2 = f.w.a.m.j.f(System.currentTimeMillis());

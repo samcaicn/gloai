@@ -13,7 +13,7 @@
         android:layout_centerHorizontal="true"
         style="?android:attr/progressBarStyleHorizontal"/>
     <RelativeLayout
-        android:id="@+id/webview_area"
+        android:id="@+id/webview_area_2"
         android:background="@drawable/kwai_login_bg"
         android:padding="4dp"
         android:layout_width="291dp"

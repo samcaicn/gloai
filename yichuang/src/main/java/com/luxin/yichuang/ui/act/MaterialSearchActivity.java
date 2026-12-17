@@ -109,7 +109,7 @@ public class MaterialSearchActivity extends BaseActivity {
                 @Override // f.r.a.p.z.f
                 public void a(HashMap<Object, String> hashMap) {
                     s.i().H(this.a);
-                    ?? r2 = MaterialSearchActivity.this;
+                    var r2 = MaterialSearchActivity.this;
                     r2.l();
                     MaterialThemeActivity.U0(r2, b.this.a);
                 }
@@ -123,7 +123,7 @@ public class MaterialSearchActivity extends BaseActivity {
             public void a(boolean z) {
                 if (!z && !f.w.a.b.b.o()) {
                     q.a.a.c.c().l(new s0());
-                    ?? r3 = MaterialSearchActivity.this;
+                    var r3 = MaterialSearchActivity.this;
                     r3.l();
                     MaterialThemeActivity.U0(r3, b.this.a);
                     return;
@@ -147,7 +147,7 @@ public class MaterialSearchActivity extends BaseActivity {
             @Override // f.r.a.p.z.f
             public void a(HashMap<Object, String> hashMap) {
                 s.i().H(this.a);
-                ?? r2 = MaterialSearchActivity.this;
+                var r2 = MaterialSearchActivity.this;
                 r2.l();
                 MaterialThemeActivity.U0(r2, b.this.a);
                 f.w.a.m.b.f("已将该场景组添加到我的场景组");
@@ -333,7 +333,7 @@ public class MaterialSearchActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r2v3, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MaterialSearchActivity] */
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
             if (!f.w.a.b.b.n()) {
-                ?? r2 = MaterialSearchActivity.this;
+                var r2 = MaterialSearchActivity.this;
                 r2.l();
                 LoginActivity.i0(r2, 3);
             } else {
@@ -377,7 +377,7 @@ public class MaterialSearchActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r2v3, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MaterialSearchActivity] */
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
             if (!f.w.a.b.b.n()) {
-                ?? r2 = MaterialSearchActivity.this;
+                var r2 = MaterialSearchActivity.this;
                 r2.l();
                 LoginActivity.i0(r2, 3);
             } else {
@@ -466,7 +466,7 @@ public class MaterialSearchActivity extends BaseActivity {
             }
             q.a.a.c.c().l(new s0());
             f.w.a.m.b.f("场景下载成功!");
-            ?? r0 = MaterialSearchActivity.this;
+            var r0 = MaterialSearchActivity.this;
             r0.l();
             MaterialDetailsActivity.n0(r0, this.c.getId(), this.c.getName(), -12);
         }
@@ -478,7 +478,7 @@ public class MaterialSearchActivity extends BaseActivity {
             f.w.a.m.e.e(this.e);
             MaterialSearchActivity.this.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = MaterialSearchActivity.this;
+            var r3 = MaterialSearchActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -578,7 +578,7 @@ public class MaterialSearchActivity extends BaseActivity {
             }
             materialSearchActivity.m().post(new c());
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = MaterialSearchActivity.this;
+            var r3 = MaterialSearchActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -667,7 +667,7 @@ public class MaterialSearchActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.MaterialSearchActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = MaterialSearchActivity.this;
+            var r1 = MaterialSearchActivity.this;
             r1.l();
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(r1);
             downloadThemeScenePop.z0(this.a);

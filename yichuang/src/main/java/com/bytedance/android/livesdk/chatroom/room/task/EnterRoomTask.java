@@ -94,10 +94,10 @@ public final class EnterRoomTask extends IRoomTask {
         }
         this.b.getJ().d().setValue(false);
         if (this.b.getD() == LiveRoomState.LIVE_STARTED) {
-            com.bytedance.android.livesdk.u.j.b().c("ttlive_room", "enterroom error, room started " + this.b.getAl());
+            com.bytedance.android.livesdk.log.j.b().c("ttlive_room", "enterroom error, room started " + this.b.getAl());
             return;
         }
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "enterroom task id " + this.b.getAl());
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "enterroom task id " + this.b.getAl());
         a();
         IExternalFunctionInjector iExternalFunctionInjector = (IExternalFunctionInjector) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IExternalFunctionInjector.class), IExternalFunctionInjector.class, "com.byted.broadcast.lite");
         if (iExternalFunctionInjector != null) {
@@ -163,12 +163,12 @@ public final class EnterRoomTask extends IRoomTask {
                 return;
             }
             if (oVar.a == null) {
-                com.bytedance.android.livesdk.u.j.b().c("ttlive_room", "enterroom error, room null " + EnterRoomTask.this.b.getAl());
+                com.bytedance.android.livesdk.log.j.b().c("ttlive_room", "enterroom error, room null " + EnterRoomTask.this.b.getAl());
             }
             Room room = oVar.a;
             if (room != null) {
                 EnterRoomTask.this.b.a(room);
-                com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "enterroom succeed " + EnterRoomTask.this.b.getAl());
+                com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "enterroom succeed " + EnterRoomTask.this.b.getAl());
                 com.bytedance.android.livesdk.widget.j ag = EnterRoomTask.this.b.getAg();
                 if (ag != null) {
                     if (!ag.isShowing()) {
@@ -208,7 +208,7 @@ public final class EnterRoomTask extends IRoomTask {
                     EnterRoomTask.this.b(room);
                     EnterRoomTask.this.a(oVar);
                     if (!PaidLiveUtils.a(room, null, 2, null) && !room.isPullUrlValid()) {
-                        com.bytedance.android.livesdk.u.j.b().c("ttlive_room", "enterroom error, room invalid " + EnterRoomTask.this.b.getAl());
+                        com.bytedance.android.livesdk.log.j.b().c("ttlive_room", "enterroom error, room invalid " + EnterRoomTask.this.b.getAl());
                         return;
                     }
                     if (room.getStatus() != 4 || room.isMediaRoom()) {
@@ -244,7 +244,7 @@ public final class EnterRoomTask extends IRoomTask {
                         ((RoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.al.h.k().b().a(RoomRetrofitApi.class), RoomRetrofitApi.class, "com.byted.broadcast.lite")).enterRoomACK(room.getOwnerUserId(), EnterRoomTask.this.b.getAp().getInt("extra_enter_from_live_push", 1)).subscribe((Consumer) ZeusTransformUtils.preCheckCast(C0067a.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.a, Consumer.class, "com.byted.broadcast.lite"));
                         return;
                     }
-                    com.bytedance.android.livesdk.u.j.b().c("ttlive_room", "enterroom error(live end but not media), room invalid " + EnterRoomTask.this.b.getAl());
+                    com.bytedance.android.livesdk.log.j.b().c("ttlive_room", "enterroom error(live end but not media), room invalid " + EnterRoomTask.this.b.getAl());
                     return;
                 }
                 IRoomTaskGraph taskGraph2 = EnterRoomTask.this.getTaskGraph();
@@ -263,7 +263,7 @@ public final class EnterRoomTask extends IRoomTask {
             if (EnterRoomTask.this.getTaskGraph().isDestroyed()) {
                 return;
             }
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "enterroom failed " + EnterRoomTask.this.b.getAl() + " error code " + i + ", error msg " + str);
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "enterroom failed " + EnterRoomTask.this.b.getAl() + " error code " + i + ", error msg " + str);
             EnterRoomTask.this.b.getJ().c().setValue(true);
             IRoomTaskGraph taskGraph = EnterRoomTask.this.getTaskGraph();
             RoomError roomError = new RoomError(i);

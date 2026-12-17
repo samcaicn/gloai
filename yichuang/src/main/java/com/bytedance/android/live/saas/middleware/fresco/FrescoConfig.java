@@ -68,7 +68,7 @@ public final /* data */ class FrescoConfig {
     /* JADX WARN: Type inference failed for: r0v7 */
     public int hashCode() {
         boolean z = this.standalone;
-        ?? r0 = z;
+        var r0 = z;
         if (z) {
             r0 = 1;
         }

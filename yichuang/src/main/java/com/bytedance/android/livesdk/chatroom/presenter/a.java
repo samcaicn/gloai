@@ -3,9 +3,9 @@ package com.bytedance.android.livesdk.chatroom.presenter;
 import android.text.TextUtils;
 import com.bytedance.android.livesdk.message.model.bh;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.b.y;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.filter.y;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.ss.android.common.util.UrlBuilder;
@@ -64,7 +64,7 @@ public class a extends n<InterfaceC0065a> implements com.ss.ugc.live.b.a.c.g {
         if (TextUtils.isEmpty(str)) {
             return "";
         }
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a, t.class)) {
             t tVar = (t) ZeusTransformUtils.preCheckCast(a, t.class, "com.byted.broadcast.lite");
             str4 = tVar.a().containsKey("enter_from") ? (String) ZeusTransformUtils.preCheckCast(tVar.a().get("enter_from"), String.class, "com.byted.broadcast.lite") : "";
@@ -73,7 +73,7 @@ public class a extends n<InterfaceC0065a> implements com.ss.ugc.live.b.a.c.g {
             str3 = "";
             str4 = str3;
         }
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(Room.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(Room.class);
         if (ZeusTransformUtils.instanceOf(a2, y.class)) {
             y yVar = (y) ZeusTransformUtils.preCheckCast(a2, y.class, "com.byted.broadcast.lite");
             String str7 = yVar.a().containsKey("anchor_id") ? (String) ZeusTransformUtils.preCheckCast(yVar.a().get("anchor_id"), String.class, "com.byted.broadcast.lite") : "";

@@ -266,16 +266,16 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
                 return;
             }
             f.w.a.m.e.A(this.a, this.b);
-            ?? r0 = SceneShootDetailsActivity.this;
+            var r0 = SceneShootDetailsActivity.this;
             r0.l();
             f.w.a.m.e.B(r0, this.b);
             SceneShootDetailsActivity.this.o();
             if (TextUtils.isEmpty(SceneShootDetailsActivity.this.g.getDescribe())) {
-                ?? r1 = SceneShootDetailsActivity.this;
+                var r1 = SceneShootDetailsActivity.this;
                 r1.l();
                 new CopyLinkPop(r1, this.c).a0();
             } else {
-                ?? r12 = SceneShootDetailsActivity.this;
+                var r12 = SceneShootDetailsActivity.this;
                 r12.l();
                 new CopyLinkPop(r12, SceneShootDetailsActivity.this.g.getDescribe() + "\n\n" + this.c).a0();
             }
@@ -293,7 +293,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
             }
             sceneShootDetailsActivity.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = SceneShootDetailsActivity.this;
+            var r3 = SceneShootDetailsActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -358,7 +358,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SceneShootDetailsActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = SceneShootDetailsActivity.this;
+            var r1 = SceneShootDetailsActivity.this;
             r1.l();
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(r1);
             downloadThemeScenePop.z0(this.a);
@@ -432,7 +432,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
                     this.a.setTemplateIsSel(true);
                     f.r.a.n.g.s.i().H(this.a);
                     SceneShootDetailsActivity.this.o0();
-                    ?? r3 = SceneShootDetailsActivity.this;
+                    var r3 = SceneShootDetailsActivity.this;
                     r3.l();
                     LmZbActivity.o6(r3);
                 }
@@ -471,7 +471,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
                 this.a.setTemplateIsSel(true);
                 f.r.a.n.g.s.i().H(this.a);
                 SceneShootDetailsActivity.this.o0();
-                ?? r3 = SceneShootDetailsActivity.this;
+                var r3 = SceneShootDetailsActivity.this;
                 r3.l();
                 LmZbActivity.o6(r3);
             }
@@ -553,7 +553,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
             f.w.a.m.e.e(this.e);
             SceneShootDetailsActivity.this.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = SceneShootDetailsActivity.this;
+            var r3 = SceneShootDetailsActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -587,7 +587,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SceneShootDetailsActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r0 = SceneShootDetailsActivity.this;
+            var r0 = SceneShootDetailsActivity.this;
             r0.l();
             LmZbActivity.o6(r0);
             SceneShootDetailsActivity.this.finish();
@@ -602,7 +602,7 @@ public class SceneShootDetailsActivity extends BaseActivity implements TextureVi
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SceneShootDetailsActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r0 = SceneShootDetailsActivity.this;
+            var r0 = SceneShootDetailsActivity.this;
             r0.l();
             LmZbActivity.m6(r0);
             SceneShootDetailsActivity.this.finish();

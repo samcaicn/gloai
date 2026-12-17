@@ -44,7 +44,7 @@ public final class MultiFeedUtils {
             absLivePlayerView.addView((View) ZeusTransformUtils.preCheckCast(hSImageView2, View.class, "com.byted.broadcast.lite"), (ViewGroup.LayoutParams) ZeusTransformUtils.preCheckCast(new FrameLayout.LayoutParams(-1, topMargin), ViewGroup.LayoutParams.class, "com.byted.broadcast.lite"));
             SettingKey settingKey = LiveSettingKeys.LIVE_PK_TOP_BG_URL;
             l.b(settingKey, "LiveSettingKeys.LIVE_PK_TOP_BG_URL");
-            com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView2, (String) ZeusTransformUtils.preCheckCast(settingKey.getValue(), String.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView2, (String) ZeusTransformUtils.preCheckCast(settingKey.getValue(), String.class, "com.byted.broadcast.lite"));
         } else {
             hSImageView.getLayoutParams().height = topMargin;
         }
@@ -60,7 +60,7 @@ public final class MultiFeedUtils {
             absLivePlayerView.addView((View) ZeusTransformUtils.preCheckCast(hSImageView4, View.class, "com.byted.broadcast.lite"), (ViewGroup.LayoutParams) ZeusTransformUtils.preCheckCast(layoutParams, ViewGroup.LayoutParams.class, "com.byted.broadcast.lite"));
             SettingKey settingKey2 = LiveSettingKeys.LIVE_PK_BOTTOM_BG_URL;
             l.b(settingKey2, "LiveSettingKeys.LIVE_PK_BOTTOM_BG_URL");
-            com.bytedance.android.livesdk.chatroom.n.l.a(hSImageView4, (String) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), String.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.chatroom.utils.l.a(hSImageView4, (String) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), String.class, "com.byted.broadcast.lite"));
             return;
         }
         ViewGroup.LayoutParams layoutParams2 = hSImageView3.getLayoutParams();

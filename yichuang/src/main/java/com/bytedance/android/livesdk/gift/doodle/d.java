@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.gift.platform.business.dialog.topview.IPane
 import com.bytedance.android.livesdk.gift.platform.business.dialog.topview.PanelTopView;
 import com.bytedance.android.livesdk.gift.platform.business.dialog.topview.PanelTopViewController;
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.subjects.BehaviorSubject;
@@ -252,13 +252,13 @@ public class d extends SimpleGiftPlugin {
     private void j() {
         HashMap hashMap = new HashMap();
         hashMap.put("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_doodling_gift_canvas_show", hashMap, new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_doodling_gift_canvas_show", hashMap, new Object[]{Room.class, new s()});
     }
 
     private void k() {
         HashMap hashMap = new HashMap();
         hashMap.put("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_doodling_gift_click", hashMap, new Object[]{Room.class, new s()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_doodling_gift_click", hashMap, new Object[]{Room.class, new s()});
     }
 
     public static boolean e() {

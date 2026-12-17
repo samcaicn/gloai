@@ -18,8 +18,8 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.eh;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.ShortTouchResponseData;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -172,7 +172,7 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
         Object b2 = this.dataCenter.b("data_room_id", 0L);
         kotlin.jvm.internal.l.b(b2, "dataCenter.get(WidgetConstant.DATA_ROOM_ID, 0L)");
         this.f = ((Number) ZeusTransformUtils.preCheckCast(b2, Number.class, "com.byted.broadcast.lite")).longValue();
-        com.bytedance.android.livesdk.u.b.i a4 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a4 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (!ZeusTransformUtils.instanceOf(a4, t.class)) {
             a4 = null;
         }
@@ -437,7 +437,7 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("event_name", str);
         map.put("event_info", str2);
-        com.bytedance.android.livesdk.u.j.b().a("ttlive_short_touch", map);
+        com.bytedance.android.livesdk.log.j.b().a("ttlive_short_touch", map);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

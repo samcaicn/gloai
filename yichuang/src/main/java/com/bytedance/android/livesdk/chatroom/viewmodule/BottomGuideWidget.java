@@ -431,7 +431,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             }
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("action_type", "show");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_trust_popup_show", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_trust_popup_show", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             NewAuthGuideManager.b.b();
             return;
         }
@@ -514,7 +514,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("button_type", "cancel");
             map.put("action_type", "click");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_trust_popup_click", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_trust_popup_click", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
         }
     }
 
@@ -534,7 +534,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("button_type", "later");
             map.put("action_type", "click");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_trust_popup_click", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_trust_popup_click", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             dialogInterface2.dismiss();
         }
     }
@@ -564,7 +564,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("button_type", "auth_now");
             map.put("action_type", "click");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_trust_popup_click", map, new Object[]{com.bytedance.android.livesdk.u.c.s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_trust_popup_click", map, new Object[]{com.bytedance.android.livesdk.log.model.s.class, Room.class});
             this.b.a((String) null, "trust_popup");
             dialogInterface2.dismiss();
         }
@@ -726,7 +726,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
     private final void f() {
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_aweme_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_aweme_authorization_guide_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -734,7 +734,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
         HashMap<String, String> hashMap = new HashMap<>();
         a(hashMap);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("button_type", z ? "authorization" : "cancel");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_aweme_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.u.c.j.a()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_aweme_authorization_guide_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{com.bytedance.android.livesdk.log.model.j.a()});
     }
 
     private final void a(HashMap<String, String> hashMap) {
@@ -757,7 +757,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             kotlin.jvm.internal.l.b(log_pb, "it.log_pb");
             map4.put(DefaultLivePlayerActivity.LOG_PB, log_pb);
         }
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
         if (a2 != null) {
             Map map5 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             String str = (String) ZeusTransformUtils.preCheckCast(a2.a().get("enter_from_merge"), String.class, "com.byted.broadcast.lite");

@@ -137,7 +137,7 @@
             android:tint="#818181"
             android:layout_alignParentEnd="true"/>
         <ImageView
-            android:id="@+id/iv_top_bg"
+            android:id="@+id/iv_top_bg_2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:src="@drawable/bg_version_update_top"

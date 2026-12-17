@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.gift.platform.business.effect.c;
 
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import org.json.JSONObject;
 

@@ -96,7 +96,7 @@ public final class LinkChijiPresenter extends n<a> implements Observer<com.byted
             map.put("event_name", "INVITE_BATTLE_SUCCEED");
             map.put("vendor", Integer.valueOf(((o) ZeusTransformUtils.preCheckCast(dVar.data, o.class, "com.byted.broadcast.lite")).b));
             map.put("channel_id", Long.valueOf(((o) ZeusTransformUtils.preCheckCast(dVar.data, o.class, "com.byted.broadcast.lite")).a));
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", map);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", map);
         }
     }
 
@@ -129,7 +129,7 @@ public final class LinkChijiPresenter extends n<a> implements Observer<com.byted
             Room rivalRoom = this.f4814b.getRivalRoom();
             l.b(rivalRoom, "autoMatchModel.rivalRoom");
             map.put("target_room_id", Long.valueOf(rivalRoom.getId()));
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", map);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", map);
         }
     }
 

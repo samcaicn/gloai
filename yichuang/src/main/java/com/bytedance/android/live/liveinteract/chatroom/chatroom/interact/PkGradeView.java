@@ -105,7 +105,7 @@ public final class PkGradeView extends ConstraintLayout {
         l.d(battleRivalTag, "battleRivalTag");
         ImageModel imageModel = battleRivalTag.iconImage;
         if (imageModel != null) {
-            com.bytedance.android.livesdk.chatroom.n.l.a((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.iv_grade_icon, "id", "iv_grade_icon")), HSImageView.class, "com.byted.broadcast.lite"), imageModel);
+            com.bytedance.android.livesdk.chatroom.utils.l.a((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.iv_grade_icon, "id", "iv_grade_icon")), HSImageView.class, "com.byted.broadcast.lite"), imageModel);
         }
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.tv_grade, "id", "tv_grade")), TextView.class, "com.byted.broadcast.lite");
         l.b(textView, "tv_grade");
@@ -165,7 +165,7 @@ public final class PkGradeView extends ConstraintLayout {
 
         @Override // java.lang.Runnable
         public final void run() {
-            ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.n.l.a(this.f4846a).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.f4847b), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Bitmap>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkGradeView.b.1
+            ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.chatroom.utils.l.a(this.f4846a).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.f4847b), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Bitmap>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkGradeView.b.1
                 public /* synthetic */ void accept(Object obj) {
                     a((Bitmap) ZeusTransformUtils.preCheckCast(obj, Bitmap.class, "com.byted.broadcast.lite"));
                 }

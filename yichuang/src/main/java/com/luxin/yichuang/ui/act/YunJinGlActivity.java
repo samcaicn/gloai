@@ -151,7 +151,7 @@ public class YunJinGlActivity extends BaseActivity {
             public void a(int i) {
                 YunJinEntity yunJinEntity = (YunJinEntity) YunJinGlActivity.this.g.getItem(this.a);
                 if (i == 1) {
-                    ?? r1 = YunJinGlActivity.this;
+                    var r1 = YunJinGlActivity.this;
                     r1.l();
                     InputMarqueeDialog inputMarqueeDialog = new InputMarqueeDialog(r1);
                     inputMarqueeDialog.h(new ViewOnClickListenerC0093a(inputMarqueeDialog, yunJinEntity));
@@ -163,7 +163,7 @@ public class YunJinGlActivity extends BaseActivity {
                     return;
                 }
                 if (i == 2) {
-                    ?? r12 = YunJinGlActivity.this;
+                    var r12 = YunJinGlActivity.this;
                     r12.l();
                     InputMarqueeDialog inputMarqueeDialog2 = new InputMarqueeDialog(r12);
                     inputMarqueeDialog2.h(new b(inputMarqueeDialog2, yunJinEntity));
@@ -175,7 +175,7 @@ public class YunJinGlActivity extends BaseActivity {
                     return;
                 }
                 if (i == 3) {
-                    ?? r13 = YunJinGlActivity.this;
+                    var r13 = YunJinGlActivity.this;
                     r13.l();
                     TipPop tipPop = new TipPop(r13);
                     tipPop.l0("是否删除该运镜？");
@@ -195,7 +195,7 @@ public class YunJinGlActivity extends BaseActivity {
             if (view.getId() != 2131363116) {
                 return;
             }
-            ?? r2 = YunJinGlActivity.this;
+            var r2 = YunJinGlActivity.this;
             r2.l();
             YunJinEditPop yunJinEditPop = new YunJinEditPop(r2);
             yunJinEditPop.e0(new C0092a(i, yunJinEditPop));

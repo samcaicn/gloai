@@ -228,7 +228,7 @@ public final class AudioTalkGuestViewHolder extends RecyclerView.ViewHolder {
         TextView textView = this.f4527b;
         l.b(textView, "tvName");
         textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(a2.getNickName(), CharSequence.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.livesdk.chatroom.n.l.b((ImageView) ZeusTransformUtils.preCheckCast(this.f4526a, ImageView.class, "com.byted.broadcast.lite"), a2.getAvatarThumb());
+        com.bytedance.android.livesdk.chatroom.utils.l.b((ImageView) ZeusTransformUtils.preCheckCast(this.f4526a, ImageView.class, "com.byted.broadcast.lite"), a2.getAvatarThumb());
         this.f4526a.setOnClickListener((View.OnClickListener) ZeusTransformUtils.preCheckCast(o.a(0L, (Function1) ZeusTransformUtils.preCheckCast(new c(a2), Function1.class, "com.byted.broadcast.lite"), 1, (Object) null), View.OnClickListener.class, "com.byted.broadcast.lite"));
         int gender = a2.getGender();
         if (gender == 1) {
@@ -260,7 +260,7 @@ public final class AudioTalkGuestViewHolder extends RecyclerView.ViewHolder {
             HSImageView hSImageView2 = this.f;
             l.b(hSImageView2, "ivHonor");
             hSImageView2.setVisibility(0);
-            com.bytedance.android.livesdk.chatroom.n.l.a((ImageView) ZeusTransformUtils.preCheckCast(this.f, ImageView.class, "com.byted.broadcast.lite"), e);
+            com.bytedance.android.livesdk.chatroom.utils.l.a((ImageView) ZeusTransformUtils.preCheckCast(this.f, ImageView.class, "com.byted.broadcast.lite"), e);
         }
         TextView textView2 = this.f4528c;
         l.b(textView2, "tvTime");
@@ -369,7 +369,7 @@ public final class AudioTalkGuestViewHolder extends RecyclerView.ViewHolder {
             RelativeLayout relativeLayout2 = this.j;
             l.b(relativeLayout2, "friendLayout");
             relativeLayout2.setVisibility(8);
-            com.bytedance.android.livesdk.chatroom.n.l.a((ImageView) ZeusTransformUtils.preCheckCast(this.g, ImageView.class, "com.byted.broadcast.lite"), b2);
+            com.bytedance.android.livesdk.chatroom.utils.l.a((ImageView) ZeusTransformUtils.preCheckCast(this.g, ImageView.class, "com.byted.broadcast.lite"), b2);
             TextView textView2 = this.i;
             l.b(textView2, "tvFans");
             FansClubMember fansClub = user.getFansClub();

@@ -88,7 +88,7 @@ public final class ObservableScan<T> extends AbstractObservableWithUpstream<T, T
                 return;
             }
             try {
-                ?? r4 = (T) ObjectHelper.requireNonNull(this.accumulator.apply(t2, t), "The value returned by the accumulator is null");
+                var r4 = (T) ObjectHelper.requireNonNull(this.accumulator.apply(t2, t), "The value returned by the accumulator is null");
                 this.value = r4;
                 observer.onNext(r4);
             } catch (Throwable th) {

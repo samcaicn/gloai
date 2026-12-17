@@ -41,8 +41,8 @@ import com.bytedance.android.livesdk.chatroom.event.y;
 import com.bytedance.android.livesdk.message.model.bz;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.dq;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.widget.f;
 import com.bytedance.android.livesdk.widget.j;
@@ -230,11 +230,11 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             Room room3 = this.f;
             audienceLogParams2.a(room3 != null ? room3.getId() : 0L);
             kotlin.n a2 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(j.f5368a, Function0.class, "com.byted.broadcast.lite"));
-            com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_guest_service");
+            com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a2.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_guest_service");
             ((InteractGuestContext) ZeusTransformUtils.preCheckCast(a2.a(), InteractGuestContext.class, "com.byted.broadcast.lite")).a().b(this);
             this.h.add((Disposable) ZeusTransformUtils.preCheckCast(a2.b(), Disposable.class, "com.byted.broadcast.lite"));
             kotlin.n a3 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(k.f5369a, Function0.class, "com.byted.broadcast.lite"));
-            com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_admin_service");
+            com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), "interact_admin_service");
             ((InteractAdminContext) ZeusTransformUtils.preCheckCast(a3.a(), InteractAdminContext.class, "com.byted.broadcast.lite")).a().b(this);
             this.h.add((Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite"));
             w.d dVar3 = new w.d();
@@ -1231,7 +1231,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     private final void i() {
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a2, t.class) && TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).h(), CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("true", CharSequence.class, "com.byted.broadcast.lite"))) {
             this.u.a(TTCJPayResult.TT_CJ_PAY_H5_TRIGGER_FAILED);
             this.u.a("invite_mutual");

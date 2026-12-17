@@ -51,7 +51,7 @@ public final class UpdateRoomTask extends IRoomTask {
         kotlin.jvm.internal.l.d(map, "extra");
         Room m = this.a.getM();
         if (m != null) {
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "update room task " + this.a.getAl());
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "update room task " + this.a.getAl());
             Fragment fragment = (Fragment) ZeusTransformUtils.preCheckCast(this.a.ac().invoke(), Fragment.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c a = fragment != null ? com.bytedance.android.live.linkpk.c.a(m.getId(), ViewModelProviders.of(fragment), (LifecycleOwner) ZeusTransformUtils.preCheckCast(fragment, LifecycleOwner.class, "com.byted.broadcast.lite")) : null;
             if (m.getLinkMicInfo() != null) {

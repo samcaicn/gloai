@@ -36,7 +36,7 @@
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@+id/iv_close_pop"
+            android:layout_below="@+id/iv_close_pop_2"
             android:overScrollMode="never">
             <RelativeLayout
                 android:gravity="center_horizontal"
@@ -83,9 +83,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
-                    android:layout_alignBottom="@+id/ll_tc_xf"
+                    android:layout_alignBottom="@+id/ll_tc_xf_2"
                     android:layout_marginEnd="5dp"
-                    android:layout_alignEnd="@+id/ll_tc_xf">
+                    android:layout_alignEnd="@+id/ll_tc_xf_3">
                     <ImageView
                         android:layout_gravity="center_vertical"
                         android:layout_width="16dp"
@@ -124,7 +124,7 @@
                     android:layout_marginLeft="16dp"
                     android:layout_marginTop="24dp"
                     android:layout_marginRight="16dp"
-                    android:layout_below="@+id/ll_tc_xf"
+                    android:layout_below="@+id/ll_tc_xf_4"
                     android:paddingStart="89dp"
                     app:bl_corners_radius="8dp"
                     app:bl_solid_color="#d8fff4"
@@ -160,7 +160,7 @@
                         android:layout_marginEnd="9dp"
                         android:layout_alignParentEnd="true"/>
                     <ImageView
-                        android:id="@+id/iv_qp2"
+                        android:id="@+id/iv_qp2_2"
                         android:layout_width="61dp"
                         android:layout_height="61dp"
                         android:src="@drawable/img_tc_qp2"
@@ -173,7 +173,7 @@
                     android:layout_width="57dp"
                     android:layout_height="85dp"
                     android:src="@drawable/img_tc_qp"
-                    android:layout_alignBottom="@+id/ll_tc_qp"
+                    android:layout_alignBottom="@+id/ll_tc_qp_2"
                     android:layout_marginStart="34dp"/>
                 <LinearLayout
                     android:gravity="center_vertical"
@@ -186,7 +186,7 @@
                     android:layout_marginTop="24dp"
                     android:layout_marginRight="16dp"
                     android:layout_marginBottom="21dp"
-                    android:layout_below="@+id/ll_tc_qp"
+                    android:layout_below="@+id/ll_tc_qp_3"
                     android:paddingStart="89dp"
                     android:paddingEnd="36dp"
                     app:bl_corners_radius="8dp"
@@ -216,7 +216,7 @@
                     android:layout_width="49dp"
                     android:layout_height="88dp"
                     android:src="@drawable/img_tc_ps"
-                    android:layout_alignBottom="@+id/ll_tc_ps"
+                    android:layout_alignBottom="@+id/ll_tc_ps_2"
                     android:layout_marginStart="37dp"/>
             </RelativeLayout>
         </androidx.core.widget.NestedScrollView>

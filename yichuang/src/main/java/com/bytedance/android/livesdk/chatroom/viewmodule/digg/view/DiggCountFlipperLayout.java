@@ -15,7 +15,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.j;
 import com.bytedance.android.livesdk.chatroom.utils.FollowMoveDownStyleUtils;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;

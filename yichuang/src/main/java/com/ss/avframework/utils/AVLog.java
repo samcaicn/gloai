@@ -43,15 +43,12 @@ public class AVLog {
 
     static {
         MediaEngineFactory.b();
-        b.a a2 = com.ss.avframework.utils.b.a();
         if (a2 != null) {
-            b = new a(a2) { // from class: com.ss.avframework.utils.AVLog.1
-                final /* synthetic */ b.a a;
-
-                {
-                    this.a = (b.a) ZeusTransformUtils.wrapperContextForParams(a2, b.a.class, "com.byted.broadcast.lite");
-                }
-
+        b = new a(a2) { // from class: com.ss.avframework.utils.AVLog.1
+        final /* synthetic */ b.a a;
+        {
+        this.a = (b.a) ZeusTransformUtils.wrapperContextForParams(a2, b.a.class, "com.byted.broadcast.lite");
+    }
                 @Override // com.ss.avframework.utils.AVLog.a
                 public void a(int i, String str, String str2, Throwable th) {
                     this.a.a(i, str, str2, th);

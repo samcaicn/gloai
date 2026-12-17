@@ -6,9 +6,9 @@ import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.handler.WeakHandler;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -143,7 +143,7 @@ public final class AutoStatisticsMessageTypeHelper {
     private final boolean c(com.bytedance.android.livesdk.chatroom.textmessage.b<?> bVar) {
         if (l.a(bVar.w(), ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b())) {
             MessageType messageType = MessageType.CHAT;
-            ?? t = bVar.t();
+            var t = bVar.t();
             l.b((Object) t, "absTextMessage.message");
             if (messageType == t.getMessageType()) {
                 return true;
@@ -155,14 +155,14 @@ public final class AutoStatisticsMessageTypeHelper {
     /* JADX WARN: Type inference failed for: r3v1, types: [com.bytedance.android.livesdk.message.model.i, java.lang.Object] */
     private final boolean d(com.bytedance.android.livesdk.chatroom.textmessage.b<?> bVar) {
         MessageType messageType = MessageType.SCREEN;
-        ?? t = bVar.t();
+        var t = bVar.t();
         l.b((Object) t, "absTextMessage.message");
         return messageType == t.getMessageType();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void a(HashMap<String, String> hashMap) {
-        com.bytedance.android.livesdk.u.b.i a2 = h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a2, t.class)) {
             Map<String, String> a3 = ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).a();
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("enter_from_merge", a(a3, "enter_from_merge"));

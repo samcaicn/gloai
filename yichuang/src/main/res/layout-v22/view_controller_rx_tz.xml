@@ -1803,11 +1803,11 @@
                 android:layout_marginLeft="40dp"
                 android:layout_marginRight="40dp"
                 android:layout_alignTop="@+id/ll_content"
-                android:layout_alignBottom="@+id/ll_content"
+                android:layout_alignBottom="@+id/ll_content_2"
                 android:layout_marginHorizontal="40dp"/>
             <LinearLayout
                 android:orientation="vertical"
-                android:id="@+id/ll_content"
+                android:id="@+id/ll_content_3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="40dp"

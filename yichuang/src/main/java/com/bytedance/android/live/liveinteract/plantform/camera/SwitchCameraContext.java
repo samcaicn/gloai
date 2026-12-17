@@ -22,7 +22,7 @@ import kotlin.jvm.internal.x;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class SwitchCameraContext extends g {
     static final /* synthetic */ h[] a = {(h) ZeusTransformUtils.preCheckCast(x.a(new v(x.b(SwitchCameraContext.class), "service", "getService()Lcom/bytedance/live/datacontext/IConstantNullable;")), h.class, "com.byted.broadcast.lite")};
-    private final z b = com.bytedance.c.a.a.a(this, (Function1) ZeusTransformUtils.preCheckCast(a.a, Function1.class, "com.byted.broadcast.lite"));
+    private final z b = com.bytedance.live.datacontext.a.a(this, (Function1) ZeusTransformUtils.preCheckCast(a.a, Function1.class, "com.byted.broadcast.lite"));
 
     public final r<ISwitchCameraManager> a() {
         return (r) ZeusTransformUtils.preCheckCast(this.b.a((g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"), a[0]), r.class, "com.byted.broadcast.lite");

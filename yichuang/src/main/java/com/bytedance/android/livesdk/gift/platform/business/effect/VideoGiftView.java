@@ -25,7 +25,7 @@ import com.bytedance.android.livesdk.gift.platform.business.effect.player.a;
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.ui.GiftUserInfoView;
 import com.bytedance.android.livesdk.message.model.el;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.b.b;
 import com.bytedance.android.livesdkapi.depend.live.gift.IPlayerActionListener;
 import com.bytedance.android.livesdkapi.depend.live.gift.IResultMonitor;

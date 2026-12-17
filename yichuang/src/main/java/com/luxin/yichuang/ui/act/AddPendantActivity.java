@@ -260,7 +260,7 @@ public class AddPendantActivity extends BaseActivity {
             super.onError(th);
             AddPendantActivity.this.o();
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = AddPendantActivity.this;
+            var r3 = AddPendantActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
@@ -309,7 +309,7 @@ public class AddPendantActivity extends BaseActivity {
                 return;
             }
             f.t.a.f.b("onFail:" + th);
-            ?? r3 = AddPendantActivity.this;
+            var r3 = AddPendantActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;

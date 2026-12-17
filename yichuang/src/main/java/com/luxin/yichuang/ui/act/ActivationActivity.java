@@ -126,14 +126,14 @@ public class ActivationActivity extends MyActivity {
                     }
                 }
                 if (data.getVipType2() == 6) {
-                    ?? r5 = ActivationActivity.this;
+                    var r5 = ActivationActivity.this;
                     r5.l();
                     YqPtVipTipPop yqPtVipTipPop = new YqPtVipTipPop(r5);
                     yqPtVipTipPop.e0(new C0031a());
                     yqPtVipTipPop.a0();
                     return;
                 }
-                ?? r0 = ActivationActivity.this;
+                var r0 = ActivationActivity.this;
                 r0.l();
                 JhTipPop jhTipPop = new JhTipPop(r0);
                 jhTipPop.e0("恭喜您，手机号:" + f.w.a.b.b.j().getPhone() + "\n" + str2);
@@ -189,7 +189,7 @@ public class ActivationActivity extends MyActivity {
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
-            ?? r4 = ActivationActivity.this;
+            var r4 = ActivationActivity.this;
             r4.l();
             WebViewActivity.e0(r4, "智能客服", value123, false, false);
         }

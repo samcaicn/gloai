@@ -91,5 +91,5 @@
         android:layout_height="34dp"
         android:text="夜晚山顶手电筒"
         android:singleLine="true"
-        android:layout_below="@+id/fl_top"/>
+        android:layout_below="@+id/fl_top_2"/>
 </RelativeLayout>

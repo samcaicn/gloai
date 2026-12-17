@@ -95,7 +95,7 @@
         android:textStyle="bold"
         android:textColor="@color/white"
         android:gravity="center"
-        android:id="@+id/tv_save"
+        android:id="@+id/tv_save_2"
         android:background="@drawable/sel_main_click_bg2"
         android:visibility="visible"
         android:layout_width="match_parent"
@@ -112,6 +112,6 @@
         android:layout_height="52dp"
         android:layout_marginTop="25dp"
         android:src="@drawable/icon_zb_preview_close"
-        android:layout_below="@+id/view_state_bar_bg"
+        android:layout_below="@+id/view_state_bar_bg_2"
         android:layout_marginStart="10dp"/>
 </RelativeLayout>

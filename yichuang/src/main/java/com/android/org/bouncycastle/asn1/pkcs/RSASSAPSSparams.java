@@ -37,7 +37,7 @@ public final class RSASSAPSSparams extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.hashAlgorithm = DEFAULT_HASH_ALGORITHM;
             obj2.maskGenAlgorithm = DEFAULT_MASK_GEN_FUNCTION;
             obj2.saltLength = DEFAULT_SALT_LENGTH;
@@ -92,7 +92,7 @@ public final class RSASSAPSSparams extends ASN1Object {
         if (!aSN1Integer4.equals((ASN1Primitive) aSN1Integer3)) {
             aSN1EncodableVector.add(new ASN1TaggedObject(true, 3, aSN1Integer4));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

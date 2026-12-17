@@ -12,7 +12,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.livesdk.chatroom.g.a.aa;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -88,7 +88,7 @@ public final class PkTopTipView extends ConstraintLayout {
     }
 
     public final void setData(aa aaVar) {
-        com.bytedance.android.livesdk.chatroom.n.l.a((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.iv_top_tip, "id", "iv_top_tip")), HSImageView.class, "com.byted.broadcast.lite"), aaVar != null ? aaVar.b : null);
+        com.bytedance.android.livesdk.chatroom.utils.l.a((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.iv_top_tip, "id", "iv_top_tip")), HSImageView.class, "com.byted.broadcast.lite"), aaVar != null ? aaVar.b : null);
         String str = aaVar != null ? aaVar.a : null;
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.tv_top_tip, "id", "tv_top_tip")), TextView.class, "com.byted.broadcast.lite");
         l.b(textView, "tv_top_tip");

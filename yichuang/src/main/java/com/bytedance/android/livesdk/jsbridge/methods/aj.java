@@ -81,7 +81,7 @@ public class aj extends com.bytedance.ies.web.jsbridge2.e<JSONObject, Object> {
         try {
             j = Long.parseLong(jSONObject.getString(DefaultLivePlayerActivity.ROOM_ID));
         } catch (Exception e) {
-            com.bytedance.android.livesdk.u.j.b().a(5, e.getStackTrace());
+            com.bytedance.android.livesdk.log.j.b().a(5, e.getStackTrace());
             j = 0;
         }
         String optString = jSONObject.optString("enter_from", "search_result");

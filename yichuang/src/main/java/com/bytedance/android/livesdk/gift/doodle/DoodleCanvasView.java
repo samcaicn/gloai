@@ -19,7 +19,7 @@ import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.foundation.IHostFrescoHelper;
 import com.bytedance.android.livesdk.config.ak;
 import com.bytedance.android.livesdk.gift.doodle.view.DoodleGiftView;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;
@@ -233,7 +233,7 @@ public class DoodleCanvasView extends View {
         if (d.e()) {
             HashMap hashMap = new HashMap();
             hashMap.put("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_graffitistatus_click", hashMap, new Object[]{Room.class, new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_graffitistatus_click", hashMap, new Object[]{Room.class, new s()});
         }
     }
 

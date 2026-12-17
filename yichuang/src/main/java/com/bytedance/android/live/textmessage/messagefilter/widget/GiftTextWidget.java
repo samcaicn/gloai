@@ -27,7 +27,7 @@ import com.bytedance.android.livesdk.chatroom.ui.v;
 import com.bytedance.android.livesdk.chatroom.widget.LiveMessageRecyclerView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.az;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.ies.sdk.widgets.d;

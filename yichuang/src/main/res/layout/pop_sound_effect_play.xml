@@ -193,7 +193,7 @@
                 android:drawablePadding="5dp"
                 android:drawableStart="@drawable/icon_yy_add2"
                 android:layout_marginEnd="30dp"
-                android:layout_toStartOf="@+id/tv_manage"/>
+                android:layout_toStartOf="@+id/tv_manage_2"/>
         </RelativeLayout>
         <FrameLayout
             android:layout_width="match_parent"
@@ -232,8 +232,8 @@
         android:background="@color/black_50"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignTop="@+id/ll_root"
-        android:layout_alignBottom="@+id/ll_root"
+        android:layout_alignTop="@+id/ll_root_2"
+        android:layout_alignBottom="@+id/ll_root_3"
         app:bl_corners_topLeftRadius="10dp"
         app:bl_corners_topRightRadius="10dp"
         app:bl_solid_color="@color/black_50"/>
@@ -259,7 +259,7 @@
         android:layout_margin="2dp"
         android:text="限时体验"
         android:includeFontPadding="false"
-        android:layout_alignTop="@+id/ll_root"/>
+        android:layout_alignTop="@+id/ll_root_4"/>
     <ImageView
         android:id="@+id/iv_help"
         android:layout_width="88dp"

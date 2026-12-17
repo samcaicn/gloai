@@ -17,7 +17,7 @@ public final class RDN extends ASN1Object {
         }
         if (obj != null) {
             ASN1Set aSN1Set = ASN1Set.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.values = aSN1Set;
             return obj2;
         }

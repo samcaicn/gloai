@@ -351,7 +351,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         this.rvSaiHong.setLayoutManager(new LinearLayoutManager(getContext(), 0, false));
         this.rvKouHong.setLayoutManager(new LinearLayoutManager(getContext(), 0, false));
         this.rvTx.setLayoutManager(new LinearLayoutManager(getContext(), 0, false));
-        final ?? mzTxAdapter = new MzTxAdapter(mzTxMode.getMeiMaoList());
+        final var mzTxAdapter = new MzTxAdapter(mzTxMode.getMeiMaoList());
         mzTxAdapter.setSelMzTxName(this.beautyConfig.getSelMeiMaoName());
         mzTxAdapter.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.1
             @Override // f.i.a.a.a.g.d
@@ -388,7 +388,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             }
         });
         this.rvMeiMao.setAdapter((RecyclerView.Adapter) mzTxAdapter);
-        final ?? mzTxAdapter2 = new MzTxAdapter(mzTxMode.getJieMaoList());
+        final var mzTxAdapter2 = new MzTxAdapter(mzTxMode.getJieMaoList());
         mzTxAdapter2.setSelMzTxName(this.beautyConfig.getSelJieMaoName());
         mzTxAdapter2.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.2
             @Override // f.i.a.a.a.g.d
@@ -421,7 +421,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             }
         });
         this.rvJeiMao.setAdapter((RecyclerView.Adapter) mzTxAdapter2);
-        final ?? mzTxAdapter3 = new MzTxAdapter(mzTxMode.getYanYingList());
+        final var mzTxAdapter3 = new MzTxAdapter(mzTxMode.getYanYingList());
         mzTxAdapter3.setSelMzTxName(this.beautyConfig.getSelYanYingName());
         mzTxAdapter3.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.3
             @Override // f.i.a.a.a.g.d
@@ -454,7 +454,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             }
         });
         this.rvYanYing.setAdapter((RecyclerView.Adapter) mzTxAdapter3);
-        final ?? mzTxAdapter4 = new MzTxAdapter(mzTxMode.getYanXianList());
+        final var mzTxAdapter4 = new MzTxAdapter(mzTxMode.getYanXianList());
         mzTxAdapter4.setSelMzTxName(this.beautyConfig.getSelYanXianName());
         mzTxAdapter4.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.4
             @Override // f.i.a.a.a.g.d
@@ -487,7 +487,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             }
         });
         this.rvYanXian.setAdapter((RecyclerView.Adapter) mzTxAdapter4);
-        final ?? mzTxAdapter5 = new MzTxAdapter(mzTxMode.getSaiHongList());
+        final var mzTxAdapter5 = new MzTxAdapter(mzTxMode.getSaiHongList());
         mzTxAdapter5.setSelMzTxName(this.beautyConfig.getSelSaiHongName());
         mzTxAdapter5.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.5
             @Override // f.i.a.a.a.g.d
@@ -520,7 +520,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             }
         });
         this.rvSaiHong.setAdapter((RecyclerView.Adapter) mzTxAdapter5);
-        final ?? mzTxAdapter6 = new MzTxAdapter(mzTxMode.getKouHongList());
+        final var mzTxAdapter6 = new MzTxAdapter(mzTxMode.getKouHongList());
         mzTxAdapter6.setSelMzTxName(this.beautyConfig.getSelKouHongName());
         mzTxAdapter6.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.6
             @Override // f.i.a.a.a.g.d

@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.message.model.az;
 import com.bytedance.android.livesdk.message.model.dr;
 import com.bytedance.android.livesdk.message.model.e;
 import com.bytedance.android.livesdk.message.model.eg;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.live.MessageSceneType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.BaseMessage;

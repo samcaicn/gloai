@@ -81,8 +81,8 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdk.message.model.ch;
 import com.bytedance.android.livesdk.message.model.dq;
-import com.bytedance.android.livesdk.u.b.t;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.filter.t;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
@@ -287,11 +287,11 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         getDataHolder().c(8);
         n a3 = j.a((Function0) ZeusTransformUtils.preCheckCast(VideoTalkRoomGuestWidget$onCreate$pair$1.INSTANCE, Function0.class, "com.byted.broadcast.lite"));
         ((VideoTalkGuestContext) ZeusTransformUtils.preCheckCast(a3.a(), VideoTalkGuestContext.class, "com.byted.broadcast.lite")).getService().b(this);
-        com.bytedance.c.a.h.a((g) ZeusTransformUtils.preCheckCast(a3.a(), g.class, "com.byted.broadcast.lite"), "guest_video_talk");
+        com.bytedance.live.datacontext.h.a((g) ZeusTransformUtils.preCheckCast(a3.a(), g.class, "com.byted.broadcast.lite"), "guest_video_talk");
         this.mComposedDisposable.add((Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite"));
         n a4 = j.a((Function0) ZeusTransformUtils.preCheckCast(VideoTalkRoomGuestWidget$onCreate$pair2$1.INSTANCE, Function0.class, "com.byted.broadcast.lite"));
         ((VideoTalkAdminContext) ZeusTransformUtils.preCheckCast(a4.a(), VideoTalkAdminContext.class, "com.byted.broadcast.lite")).getService().b(this);
-        com.bytedance.c.a.h.a((g) ZeusTransformUtils.preCheckCast(a4.a(), g.class, "com.byted.broadcast.lite"), "admin_video_talk");
+        com.bytedance.live.datacontext.h.a((g) ZeusTransformUtils.preCheckCast(a4.a(), g.class, "com.byted.broadcast.lite"), "admin_video_talk");
         this.mComposedDisposable.add((Disposable) ZeusTransformUtils.preCheckCast(a4.b(), Disposable.class, "com.byted.broadcast.lite"));
         Context context = this.context;
         l.b(context, "context");
@@ -415,7 +415,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         com.bytedance.android.livesdk.ao.c<LinkmicAudienceSetting.LinkmicSettingStatus> cVar = com.bytedance.android.livesdk.ao.b.gp;
         l.b(cVar, "LivePluginProperties.CHATROOM_DISTRIBUTE_RANGE");
         map.put("link_distribute_switch_type", ((LinkmicAudienceSetting.LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(cVar.getValue(), LinkmicAudienceSetting.LinkmicSettingStatus.class, "com.byted.broadcast.lite")).getValue() != LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OFF.getValue() ? "on" : "off");
-        com.bytedance.android.livesdk.u.h.a().a("audience_voice_room_show", map, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("audience_voice_room_show", map, new Object[]{Room.class, s.class});
         com.bytedance.android.live.linkpk.d.h().b = System.currentTimeMillis();
         this.dataCenter.a("cmd_open_interact_manage_dialog_by_anchor", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         this.dataCenter.a("cmd_video_talk_invite", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
@@ -432,7 +432,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     }
 
     private final void autoApply() {
-        com.bytedance.android.livesdk.u.b.i a = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a, t.class)) {
             if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(((t) ZeusTransformUtils.preCheckCast(a, t.class, "com.byted.broadcast.lite")).c(), CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("true", CharSequence.class, "com.byted.broadcast.lite"))) {
                 checkAndApply(2, -1, 16, b.d, "video_city_auto_apply");
@@ -678,7 +678,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("room_type", getRoom().getStreamType() == LiveMode.AUDIO ? "radio" : FileUtils.VIDEO);
         map.put("audience_connection_type", "voice");
-        com.bytedance.android.livesdk.u.h.a().a("audience_connection_apply", map, new Object[]{new s().a("live_detail").b("live").f("click"), s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("audience_connection_apply", map, new Object[]{new s().a("live_detail").b("live").f("click"), s.class, Room.class});
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkGuestService
@@ -899,7 +899,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             com.bytedance.android.livesdk.ao.c<LinkmicAudienceSetting.LinkmicSettingStatus> cVar2 = com.bytedance.android.livesdk.ao.b.gp;
             l.b(cVar2, "LivePluginProperties.CHATROOM_DISTRIBUTE_RANGE");
             map.put("link_distribute_switch_type", ((LinkmicAudienceSetting.LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(cVar2.getValue(), LinkmicAudienceSetting.LinkmicSettingStatus.class, "com.byted.broadcast.lite")).getValue() != LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OFF.getValue() ? "on" : "off");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_apply", map, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_apply", map, new Object[]{Room.class, s.class});
         }
     }
 
@@ -1067,7 +1067,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                     map.put("from_user_type", "admin");
                 }
             }
-            com.bytedance.android.livesdk.u.h.a().a("guest_connection_over", map, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("guest_connection_over", map, new Object[]{Room.class, s.class});
         }
         this.onlineList.clear();
         this.surfaceViewMap.clear();
@@ -1111,7 +1111,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         com.bytedance.android.livesdk.ao.c<LinkmicAudienceSetting.LinkmicSettingStatus> cVar2 = com.bytedance.android.livesdk.ao.b.gp;
         l.b(cVar2, "LivePluginProperties.CHATROOM_DISTRIBUTE_RANGE");
         map2.put("link_distribute_switch_type", ((LinkmicAudienceSetting.LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(cVar2.getValue(), LinkmicAudienceSetting.LinkmicSettingStatus.class, "com.byted.broadcast.lite")).getValue() != LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OFF.getValue() ? obj : obj2);
-        com.bytedance.android.livesdk.u.h.a().a("voice_room_watch_duration", map2, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("voice_room_watch_duration", map2, new Object[]{Room.class, s.class});
         RoomContext roomContext = getDataContext();
         if (roomContext != null && (r = roomContext.r()) != null && (iVideoTalkRoomSubScene = (IVideoTalkRoomSubScene) ZeusTransformUtils.preCheckCast(r.c(), IVideoTalkRoomSubScene.class, "com.byted.broadcast.lite")) != null) {
             iVideoTalkRoomSubScene.c();
@@ -1132,7 +1132,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
         if (((chatMatchViewModel == null || (a = chatMatchViewModel.a()) == null) ? null : (com.bytedance.android.live.liveinteract.voicechat.match.b.a) ZeusTransformUtils.preCheckCast(a.getValue(), com.bytedance.android.live.liveinteract.voicechat.match.b.a.class, "com.byted.broadcast.lite")) != null) {
             return false;
         }
-        com.bytedance.android.livesdk.u.b.i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
+        com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(s.class);
         if (ZeusTransformUtils.instanceOf(a2, t.class)) {
             String c = ((t) ZeusTransformUtils.preCheckCast(a2, t.class, "com.byted.broadcast.lite")).c();
             if (c != null && TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(c, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("true", CharSequence.class, "com.byted.broadcast.lite"))) {
@@ -1453,7 +1453,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                 map2.put("from_user_type", "admin");
             }
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_success", map2, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_guest_connection_success", map2, new Object[]{Room.class, s.class});
         this.isFollowApply = false;
     }
 
@@ -1552,7 +1552,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                     map.put("from_user_type", "admin");
                 }
             }
-            com.bytedance.android.livesdk.u.h.a().a("guest_connection_over", map, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("guest_connection_over", map, new Object[]{Room.class, s.class});
         }
     }
 
@@ -2151,7 +2151,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_approve_needed", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
             }
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_audience_connection_user_camera_open_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_audience_connection_user_camera_open_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.camera.ISwitchCamera
@@ -2296,7 +2296,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             com.bytedance.android.livesdk.ao.c<LinkmicAudienceSetting.LinkmicSettingStatus> cVar = com.bytedance.android.livesdk.ao.b.gp;
             l.b(cVar, "LivePluginProperties.CHATROOM_DISTRIBUTE_RANGE");
             map.put("link_distribute_switch_type", ((LinkmicAudienceSetting.LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(cVar.getValue(), LinkmicAudienceSetting.LinkmicSettingStatus.class, "com.byted.broadcast.lite")).getValue() != LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OFF.getValue() ? "on" : "off");
-            com.bytedance.android.livesdk.u.h.a().a("voice_room_watch_duration", map, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("voice_room_watch_duration", map, new Object[]{Room.class, s.class});
             this.mTalkRoomBeginTime = System.currentTimeMillis();
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map2.put("live_type", "video_live");
@@ -2307,7 +2307,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             com.bytedance.android.livesdk.ao.c<LinkmicAudienceSetting.LinkmicSettingStatus> cVar2 = com.bytedance.android.livesdk.ao.b.gp;
             l.b(cVar2, "LivePluginProperties.CHATROOM_DISTRIBUTE_RANGE");
             map.put("link_distribute_switch_type", ((LinkmicAudienceSetting.LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(cVar2.getValue(), LinkmicAudienceSetting.LinkmicSettingStatus.class, "com.byted.broadcast.lite")).getValue() == LinkmicAudienceSetting.LinkmicSettingStatus.SETTING_OFF.getValue() ? "off" : "on");
-            com.bytedance.android.livesdk.u.h.a().a("audience_voice_room_show", map2, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("audience_voice_room_show", map2, new Object[]{Room.class, s.class});
             this.mCurrentScene = toScene;
             if (toScene != 8) {
                 if (toScene != 12) {

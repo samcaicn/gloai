@@ -477,11 +477,11 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
             } else if (fVar == c.f.FINISHED) {
                 hashMap.put("oncemore_click_from", "post_pk_interaction");
                 z = true;
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_oncemore_click", hashMap, new Object[]{Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_oncemore_click", hashMap, new Object[]{Room.class});
                 this.A.a(z);
             }
             z = false;
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_oncemore_click", hashMap, new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_oncemore_click", hashMap, new Object[]{Room.class});
             this.A.a(z);
         }
     }
@@ -872,7 +872,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
         }
         HashMap hashMap = new HashMap();
         hashMap.put("connection_type", "anchor");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_transform", hashMap, new Object[]{com.bytedance.android.live.linkpk.c.h().l(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_transform", hashMap, new Object[]{com.bytedance.android.live.linkpk.c.h().l(), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -889,11 +889,11 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
             return;
         }
         if (this.f4485c && fVar == c.f.PENAL) {
-            com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+            com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
             if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                 iVar.a(com.bytedance.android.live.linkpk.c.h().g);
             }
-            com.bytedance.android.livesdk.u.h.a().a("punish_end", new Object[]{iVar.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.f4483a.W) / 1000)), this.f4483a.l(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("punish_end", new Object[]{iVar.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.f4483a.W) / 1000)), this.f4483a.l(), Room.class});
         }
         this.f4483a.a("data_pk_result", c.e.RIGHT_WON).a("cmd_stop_interact", false);
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_close_interact, "string", "ttlive_interact_close_interact"));
@@ -1131,7 +1131,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
             java.lang.String r0 = java.lang.String.valueOf(r0)
             java.lang.String r4 = "inviter_id"
             r1.put(r4, r0)
-            com.bytedance.android.livesdk.u.c.i r0 = new com.bytedance.android.livesdk.u.c.i
+            com.bytedance.android.livesdk.log.model.i r0 = new com.bytedance.android.livesdk.log.model.i
             r0.<init>()
             com.bytedance.android.live.linkpk.c r4 = com.bytedance.android.live.linkpk.c.h()
             int r4 = r4.N
@@ -1140,7 +1140,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
             long r6 = r4.g
             r0.a(r6)
         La7:
-            com.bytedance.android.livesdk.u.h r4 = com.bytedance.android.livesdk.u.h.a()
+            com.bytedance.android.livesdk.log.h r4 = com.bytedance.android.livesdk.log.h.a()
             r6 = 3
             java.lang.Object[] r6 = new java.lang.Object[r6]
             r6[r5] = r0
@@ -1148,7 +1148,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
             r6[r3] = r0
             r0 = 2
             com.bytedance.android.live.linkpk.c r3 = r8.f4483a
-            com.bytedance.android.livesdk.u.c.h r3 = r3.l()
+            com.bytedance.android.livesdk.log.model.h r3 = r3.l()
             r6[r0] = r3
             java.lang.String r0 = "livesdk_pk_oncemore_click"
             r4.a(r0, r1, r6)
@@ -1177,11 +1177,11 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
         }
         hashMap.put("invitee_id", String.valueOf(this.f4483a.i ? this.f4483a.e : this.f4484b.getOwner().getId()));
         hashMap.put("inviter_id", String.valueOf(this.f4483a.i ? this.f4484b.getOwner().getId() : this.f4483a.e));
-        com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+        com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
         if (com.bytedance.android.live.linkpk.c.h().N == 0) {
             iVar.a(com.bytedance.android.live.linkpk.c.h().g);
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_oncemore_click", hashMap, new Object[]{iVar, Room.class, this.f4483a.l()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_oncemore_click", hashMap, new Object[]{iVar, Room.class, this.f4483a.l()});
         if (((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).inOperationalPlayBeInvited()) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_operational_play_no_support_being_invited, "string", "ttlive_interact_pk_operational_play_no_support_being_invited"));
             return;
@@ -1208,11 +1208,11 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
                 }
             } else {
                 if (this.f4485c && fVar == c.f.PENAL) {
-                    com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+                    com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
                     if (com.bytedance.android.live.linkpk.c.h().N == 0) {
                         iVar.a(com.bytedance.android.live.linkpk.c.h().g);
                     }
-                    com.bytedance.android.livesdk.u.h.a().a("punish_end", new HashMap(), new Object[]{iVar.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.f4483a.W) / 1000)), this.f4483a.l(), Room.class});
+                    com.bytedance.android.livesdk.log.h.a().a("punish_end", new HashMap(), new Object[]{iVar.e("disconnect").a(String.valueOf((System.currentTimeMillis() - this.f4483a.W) / 1000)), this.f4483a.l(), Room.class});
                 }
                 this.f4483a.a("data_pk_result", c.e.RIGHT_WON).a("cmd_stop_interact", false);
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_close_interact, "string", "ttlive_interact_close_interact"));
@@ -1281,14 +1281,14 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
                         layoutParams.height = an.a(248.0f);
                     }
                     this.g.setLayoutParams(layoutParams);
-                    com.bytedance.android.live.liveinteract.plantform.g.m.a(this.g, anVar.q);
+                    com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.g, anVar.q);
                 }
             } else {
                 ViewGroup.LayoutParams layoutParams2 = this.g.getLayoutParams();
                 layoutParams2.width = an.a(100.0f);
                 layoutParams2.height = an.a(100.0f);
                 this.g.setLayoutParams(layoutParams2);
-                com.bytedance.android.live.liveinteract.plantform.g.m.a(this.g, LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue() == null ? 0L : ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).a());
+                com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.g, LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue() == null ? 0L : ((com.bytedance.android.livesdk.e.b) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ASSET_ANIM_ID_MAP.getValue(), com.bytedance.android.livesdk.e.b.class, "com.byted.broadcast.lite")).a());
             }
             this.g.setVisibility(0);
             this.dataCenter.a("cmd_pk_start_animation_showing", true);
@@ -1445,7 +1445,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
             if (this.M.getVisibility() == 0) {
                 this.M.setVisibility(8);
             }
-            com.bytedance.android.live.liveinteract.plantform.g.m.a(this.L, ((com.bytedance.android.livesdk.model.j) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PK_ATMOSPHERE_ANIMATION_URLS.getValue(), com.bytedance.android.livesdk.model.j.class, "com.byted.broadcast.lite")).h());
+            com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.L, ((com.bytedance.android.livesdk.model.j) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PK_ATMOSPHERE_ANIMATION_URLS.getValue(), com.bytedance.android.livesdk.model.j.class, "com.byted.broadcast.lite")).h());
             this.L.setVisibility(0);
             ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(Observable.timer(3000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as(autoDispose()), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$quBKYCZd_dObhSkgDUWobeKn0jg
                 public final void accept(Object obj) {
@@ -1460,7 +1460,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
         if (this.L.getVisibility() == 0) {
             this.L.setVisibility(8);
         }
-        com.bytedance.android.live.liveinteract.plantform.g.m.a(this.M, ((com.bytedance.android.livesdk.model.j) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PK_ATMOSPHERE_ANIMATION_URLS.getValue(), com.bytedance.android.livesdk.model.j.class, "com.byted.broadcast.lite")).i());
+        com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.M, ((com.bytedance.android.livesdk.model.j) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_PK_ATMOSPHERE_ANIMATION_URLS.getValue(), com.bytedance.android.livesdk.model.j.class, "com.byted.broadcast.lite")).i());
         this.M.setVisibility(0);
         ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(Observable.timer(3000L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as(autoDispose()), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$wzrXSGZRU8KjfIcbe5CtVY2mE5U
             public final void accept(Object obj) {

@@ -24,7 +24,7 @@
             android:text="管理"
             android:includeFontPadding="false"
             android:drawablePadding="4dp"
-            android:layout_alignBottom="@+id/title_bar"
+            android:layout_alignBottom="@+id/title_bar_2"
             android:drawableStart="@drawable/ic_manager"
             android:layout_alignParentEnd="true"
             android:paddingHorizontal="13dp"/>

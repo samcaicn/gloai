@@ -160,7 +160,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
             if (AVLog.c() != null) {
                 return;
             }
-            AVLog.b((AVLog.a) ZeusTransformUtils.preCheckCast(new C0004a(com.bytedance.android.livesdk.u.j.b(), com.bytedance.android.livesdk.u.a.b.c.n), AVLog.a.class, "com.byted.broadcast.lite"));
+            AVLog.b((AVLog.a) ZeusTransformUtils.preCheckCast(new C0004a(com.bytedance.android.livesdk.log.j.b(), com.bytedance.android.livesdk.u.a.b.c.n), AVLog.a.class, "com.byted.broadcast.lite"));
         }
 
         /* compiled from: AnchorRtcManager.kt */
@@ -168,10 +168,10 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         /* renamed from: com.bytedance.android.live.liveinteract.plantform.d.d$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class C0004a implements AVLog.a {
-            final /* synthetic */ com.bytedance.android.livesdk.u.j a;
+            final /* synthetic */ com.bytedance.android.livesdk.log.j a;
             final /* synthetic */ String b;
 
-            C0004a(com.bytedance.android.livesdk.u.j jVar, String str) {
+            C0004a(com.bytedance.android.livesdk.log.j jVar, String str) {
                 this.a = jVar;
                 this.b = str;
             }

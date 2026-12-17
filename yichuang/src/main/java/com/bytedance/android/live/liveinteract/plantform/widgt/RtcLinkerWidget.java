@@ -10,7 +10,7 @@ import com.bytedance.android.livesdk.chatroom.widget.RoomWidget;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.c.a.g;
-import com.bytedance.c.a.h;
+import com.bytedance.live.datacontext.h;
 import com.bytedance.c.a.j;
 import com.bytedance.c.a.w;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

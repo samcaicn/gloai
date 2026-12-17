@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.config.BroadcastPauseConfig;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.aj;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -129,12 +129,12 @@ public class BroadcastPauseStateWidget extends LiveRecyclableWidget implements O
             BroadcastPauseStateWidget.this.dataCenter.a("data_broadcast_pause_state", broadcastPauseEvent);
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("is_anchor", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_recover_button_click", map, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_recover_button_click", map, new Object[]{s.class, Room.class});
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map2.put("is_anchor", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
             map2.put("over_type", "recover");
             map2.put("duration", String.valueOf(BroadcastPauseStateWidget.this.d));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_suspend_over", map2, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_suspend_over", map2, new Object[]{s.class, Room.class});
         }
     }
 
@@ -316,7 +316,7 @@ public class BroadcastPauseStateWidget extends LiveRecyclableWidget implements O
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("interact_function", "anchor_connect");
         }
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("anchor_status", "suspend");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_suspend_reminder_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_suspend_reminder_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{s.class, Room.class});
     }
 
     private final void d() {
@@ -409,6 +409,6 @@ public class BroadcastPauseStateWidget extends LiveRecyclableWidget implements O
     private final void e() {
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("is_anchor", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_live_recover_button_show", map, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_live_recover_button_show", map, new Object[]{s.class, Room.class});
     }
 }

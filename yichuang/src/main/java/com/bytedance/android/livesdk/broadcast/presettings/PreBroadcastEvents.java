@@ -7,7 +7,7 @@ import com.bytedance.android.live.room.m;
 import com.bytedance.android.live.saas.middleware.login.imp.LoginStatusStub;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.c.a.r;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

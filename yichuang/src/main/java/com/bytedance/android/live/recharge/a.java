@@ -17,10 +17,8 @@ public class a {
 
     static {
         ConcurrentHashMap<Class, InterfaceC0020a> concurrentHashMap = new ConcurrentHashMap<>();
-        a = concurrentHashMap;
         new b().a(concurrentHashMap);
     }
-
     public static <T> T a(Class<T> cls) {
         InterfaceC0020a interfaceC0020a = (InterfaceC0020a) ZeusTransformUtils.preCheckCast(a.get(cls), InterfaceC0020a.class, "com.byted.broadcast.lite");
         if (interfaceC0020a != null) {

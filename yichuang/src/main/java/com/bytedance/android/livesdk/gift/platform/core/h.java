@@ -25,7 +25,7 @@ public class h {
         HashMap hashMap = new HashMap();
         hashMap.put("gift_id", Long.valueOf(j));
         hashMap.put("gift_icon_url", str);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_icon_load_status"), 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_icon_load_status"), 0, hashMap);
     }
 
     public static void a(long j, String str, String str2) {
@@ -33,8 +33,8 @@ public class h {
         hashMap.put("gift_id", Long.valueOf(j));
         hashMap.put("gift_icon_url", str);
         hashMap.put("error_msg", str2);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_icon_load_status"), 1, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_icon_load_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_icon_load_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_icon_load_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_icon_load_status", 1, hashMap);
     }
 
@@ -43,7 +43,7 @@ public class h {
         hashMap.put("asset_id", Long.valueOf(j));
         hashMap.put("asset_type", Integer.valueOf(i));
         hashMap.put("download_assets_from", Long.valueOf(j2));
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_download_status"), 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_download_status"), 0, hashMap);
     }
 
     public static void a(long j, int i, long j2, int i2, String str) {
@@ -53,8 +53,8 @@ public class h {
         hashMap.put("download_assets_from", Long.valueOf(j2));
         hashMap.put("error_code", Integer.valueOf(i2));
         hashMap.put("error_msg", str);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_download_status"), 1, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_asset_download_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_download_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_asset_download_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_asset_download_status", 1, hashMap);
     }
 
@@ -62,52 +62,52 @@ public class h {
         HashMap hashMap = new HashMap();
         hashMap.put("link_mode", str);
         hashMap.put("is_interact_empty", str2);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_guest_list_is_empty"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_guest_list_is_empty"), 1, hashMap);
     }
 
     public static void a(long j, int i) {
         HashMap hashMap = new HashMap();
         hashMap.put("asset_id", Long.valueOf(j));
         hashMap.put("source_type", Integer.valueOf(i));
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_download_source"), 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_download_source"), 0, hashMap);
     }
 
     public static void a(int i) {
         HashMap hashMap = new HashMap();
         hashMap.put("source_type", Integer.valueOf(i));
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_download_list_status"), 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_download_list_status"), 0, hashMap);
     }
 
     public static void a(String str, int i) {
         HashMap hashMap = new HashMap();
         hashMap.put("error_msg", str);
         hashMap.put("source_type", Integer.valueOf(i));
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_download_list_status"), 1, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_asset_download_list_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_download_list_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_asset_download_list_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_asset_download_list_status", 1, hashMap);
     }
 
     public static void a(long j) {
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_list_status"), 0, j);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_list_status"), 0, j);
     }
 
     public static void a(String str) {
         HashMap hashMap = new HashMap();
         hashMap.put("error_msg", str);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_list_status"), 1, 0L, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_list_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_list_status"), 1, 0L, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_list_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_list_status", 1, hashMap);
     }
 
     public static void b(long j) {
-        com.bytedance.android.live.core.c.f.a(c("ttlive_prop_list_status"), 0, j);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_prop_list_status"), 0, j);
     }
 
     public static void b(String str) {
         HashMap hashMap = new HashMap();
         hashMap.put("error_msg", str);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_prop_list_status"), 1, 0L, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_prop_list_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_prop_list_status"), 1, 0L, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_prop_list_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_prop_list_status", 1, hashMap);
     }
 
@@ -119,7 +119,7 @@ public class h {
             hashMap.put(DefaultLivePlayerActivity.ROOM_ID, Long.valueOf(currentRoom.getId()));
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_id_not_found"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_id_not_found"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_id_not_found", 1, hashMap);
     }
 
@@ -132,7 +132,7 @@ public class h {
         if (currentRoom != null) {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_send_status"), 0, j3, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_send_status"), 0, j3, hashMap);
     }
 
     public static void a(long j, long j2, Throwable th) {
@@ -153,8 +153,8 @@ public class h {
         if (th != null) {
             hashMap.put("error_msg", th.getMessage());
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_send_status"), 1, 0L, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_send_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_send_status"), 1, 0L, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_send_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_send_status", 1, hashMap);
     }
 
@@ -167,7 +167,7 @@ public class h {
         if (currentRoom != null) {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_xg_gift_send"), 0, j3, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_xg_gift_send"), 0, j3, hashMap);
     }
 
     public static void b(long j, long j2, Throwable th) {
@@ -184,8 +184,8 @@ public class h {
             hashMap.put("error_code", 0);
         }
         hashMap.put("error_msg", th.getMessage());
-        com.bytedance.android.live.core.c.f.a(c("ttlive_xg_gift_send"), 1, 0L, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_xg_gift_send"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_xg_gift_send"), 1, 0L, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_xg_gift_send"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_xg_gift_send", 1, hashMap);
     }
 
@@ -194,7 +194,7 @@ public class h {
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, Long.valueOf(j2));
         hashMap.put("prop_id", Long.valueOf(j));
         hashMap.put("log_id", str);
-        com.bytedance.android.live.core.c.f.a(c("ttlive_prop_send_status"), 0, j3, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_prop_send_status"), 0, j3, hashMap);
     }
 
     public static void c(long j, long j2, Throwable th) {
@@ -209,8 +209,8 @@ public class h {
             hashMap.put("error_code", 0);
         }
         hashMap.put("error_msg", th.getMessage());
-        com.bytedance.android.live.core.c.f.a(c("ttlive_prop_send_status"), 1, 0L, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_prop_send_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_prop_send_status"), 1, 0L, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_prop_send_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_prop_send_status", 1, hashMap);
     }
 
@@ -227,11 +227,11 @@ public class h {
         }
         hashMap.put("log_id", str4);
         if (z) {
-            com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_show_status"), 0, hashMap);
+            com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_show_status"), 0, hashMap);
             return;
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_show_status"), 1, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_gift_asset_show_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_show_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_gift_asset_show_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_asset_show_status", 1, hashMap);
     }
 
@@ -243,7 +243,7 @@ public class h {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
             hashMap.put(DefaultLivePlayerActivity.ROOM_ID, Long.valueOf(currentRoom.getId()));
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_panel_red_dot_show"), 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_panel_red_dot_show"), 0, hashMap);
     }
 
     public static void a(long j, long j2, String str, int i, String str2, long j3) {
@@ -257,7 +257,7 @@ public class h {
         if (currentRoom != null) {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_cny_gift_send_status"), 0, j3, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_cny_gift_send_status"), 0, j3, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_cny_gift_send_status", 0, hashMap);
     }
 
@@ -279,8 +279,8 @@ public class h {
         if (th != null) {
             hashMap.put("error_msg", th.getMessage());
         }
-        com.bytedance.android.live.core.c.f.a(c("ttlive_cny_gift_send_status"), 1, 0L, hashMap);
-        com.bytedance.android.live.core.c.f.a(d("ttlive_cny_gift_send_status"), 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_cny_gift_send_status"), 1, 0L, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(d("ttlive_cny_gift_send_status"), 1, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_cny_gift_send_status", 1, hashMap);
     }
 
@@ -291,7 +291,7 @@ public class h {
         hashMap.put("total_time", Long.valueOf(j2));
         hashMap.put("download_speed", Float.valueOf(f));
         hashMap.put("average_time", Float.valueOf(f2));
-        com.bytedance.android.live.core.c.f.a(c("ttlive_gift_asset_download_duration_status"), 0, hashMap);
+        com.bytedance.android.live.core.monitor.f.a(c("ttlive_gift_asset_download_duration_status"), 0, hashMap);
         com.bytedance.android.livesdk.u.a.a.a().a(com.bytedance.android.livesdk.u.a.b.b.n, "ttlive_gift_asset_download_duration_status", 0, hashMap);
     }
 }

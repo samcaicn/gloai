@@ -182,7 +182,7 @@ public class b {
                                     ResHelper.deleteFileAndFolder(file);
                                     file.mkdirs();
                                     try {
-                                        ?? fileOutputStream = new FileOutputStream(file3);
+                                        var fileOutputStream = new FileOutputStream(file3);
                                         try {
                                             new NetworkHelper().download(checkHttpRequestUrl, fileOutputStream, null);
                                             h.a().a(7);
@@ -203,7 +203,7 @@ public class b {
                                 final byte[][] bArr = new byte[1];
                                 final int[] iArr = new int[1];
                                 try {
-                                    ?? r7 = new ByteArrayOutputStream() { // from class: com.mob.commons.b.6
+                                    var r7 = new ByteArrayOutputStream() { // from class: com.mob.commons.b.6
                                         @Override // java.io.ByteArrayOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
                                         public void close() {
                                             super.close();

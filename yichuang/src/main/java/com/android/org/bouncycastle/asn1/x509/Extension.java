@@ -110,7 +110,7 @@ public final class Extension extends ASN1Object {
             aSN1EncodableVector.add(ASN1Boolean.TRUE);
         }
         aSN1EncodableVector.add(this.value);
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

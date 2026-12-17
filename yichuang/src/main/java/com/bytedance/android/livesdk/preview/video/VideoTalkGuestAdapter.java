@@ -149,8 +149,8 @@ public final class VideoTalkGuestAdapter extends BasePreviewAdapter {
             User a3;
             this.f = dVar;
             String str = null;
-            com.bytedance.android.livesdk.chatroom.n.l.a(this.a, (dVar == null || (a3 = dVar.a()) == null) ? null : a3.getAvatarMedium(), 90, 90, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(15), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            com.bytedance.android.livesdk.chatroom.n.l.a(this.b, (dVar == null || (a2 = dVar.a()) == null) ? null : a2.getAvatarMedium());
+            com.bytedance.android.livesdk.chatroom.utils.l.a(this.a, (dVar == null || (a3 = dVar.a()) == null) ? null : a3.getAvatarMedium(), 90, 90, (com.facebook.imagepipeline.k.d) ZeusTransformUtils.preCheckCast(new aj(15), com.facebook.imagepipeline.k.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            com.bytedance.android.livesdk.chatroom.utils.l.a(this.b, (dVar == null || (a2 = dVar.a()) == null) ? null : a2.getAvatarMedium());
             TextView textView = this.c;
             if (dVar != null && (a = dVar.a()) != null) {
                 str = a.getNickName();

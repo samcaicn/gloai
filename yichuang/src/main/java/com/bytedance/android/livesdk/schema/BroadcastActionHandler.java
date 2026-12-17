@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.schema;
 import android.content.Context;
 import android.net.Uri;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.core.c.a;
+import com.bytedance.android.live.core.monitor.a;
 import com.bytedance.android.live.core.c.g;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.livesdk.schema.interfaces.BaseSchemaModel;

@@ -227,7 +227,7 @@ public class CallWaitingController extends Handler {
     private synchronized void onGetCallWaitingDone(AsyncResult asyncResult) {
         try {
             Object obj = asyncResult.userObj;
-            ?? r2 = 1;
+            var r2 = 1;
             if (obj == null) {
                 if (asyncResult.exception == null) {
                     int[] iArr = (int[]) asyncResult.result;

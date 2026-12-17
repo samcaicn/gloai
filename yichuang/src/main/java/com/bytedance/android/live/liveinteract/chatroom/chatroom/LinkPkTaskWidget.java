@@ -426,7 +426,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
         } else if (com.bytedance.android.live.linkpk.c.h().N == 2) {
             HashMap hashMap = new HashMap();
             hashMap.put("gift_guest_switch_type", ((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.eC.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "on" : "off");
-            com.bytedance.android.livesdk.u.h.a().a("connection_over", hashMap, new Object[]{new com.bytedance.android.livesdk.u.c.i().a(String.valueOf((System.currentTimeMillis() - com.bytedance.android.live.linkpk.c.h().U) / 1000)), com.bytedance.android.live.linkpk.c.h().l(), Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("connection_over", hashMap, new Object[]{new com.bytedance.android.livesdk.log.model.i().a(String.valueOf((System.currentTimeMillis() - com.bytedance.android.live.linkpk.c.h().U) / 1000)), com.bytedance.android.live.linkpk.c.h().l(), Room.class});
         }
         if (aVar.a == 1) {
             this.dataCenter.a("cmd_inroompk_state_change", new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b(2));
@@ -508,7 +508,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
             }
             HashMap hashMap = new HashMap();
             hashMap.put("content", str);
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", hashMap);
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", hashMap);
             LinkPkTaskWidget.this.f4515c.a("H5_commonMessage", (String) jSONObject);
         }
 

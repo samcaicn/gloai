@@ -115,7 +115,7 @@ public class QrCodeSaveActivity extends BaseActivity {
             sb.append(".jpg");
             String sb2 = sb.toString();
             boolean M = f.w.a.m.c.M(drawingCache, sb2);
-            ?? r2 = QrCodeSaveActivity.this;
+            var r2 = QrCodeSaveActivity.this;
             r2.l();
             f.w.a.m.e.B(r2, sb2);
             if (M) {

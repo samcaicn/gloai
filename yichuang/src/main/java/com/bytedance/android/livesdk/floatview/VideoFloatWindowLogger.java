@@ -7,7 +7,7 @@ import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.InnerContextEntity;
@@ -73,24 +73,24 @@ public final class VideoFloatWindowLogger {
     }
 
     public final void a() {
-        com.bytedance.android.livesdk.u.h.a().a("mini_window_setting_show", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("mini_window_setting_show", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
     }
 
     public final void b() {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mini_window_setting_click", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mini_window_setting_click", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
     }
 
     public final void c() {
-        com.bytedance.android.livesdk.u.h.a().a("mini_window_guide_show", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("mini_window_guide_show", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
     }
 
     public final void d() {
-        com.bytedance.android.livesdk.u.h.a().a("mini_window_guide_cancel", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("mini_window_guide_cancel", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
     }
 
     public final void a(String str) {
         kotlin.jvm.internal.l.d(str, "requestPage");
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("request_page", str);
         a2.a("mini_window_setting_open", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
@@ -108,7 +108,7 @@ public final class VideoFloatWindowLogger {
                 str = "app";
             }
         }
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("status", z ? "open" : "close");
         hashMap.put("reason", str);
@@ -117,14 +117,14 @@ public final class VideoFloatWindowLogger {
 
     public final void b(String str) {
         kotlin.jvm.internal.l.d(str, "requestPage");
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("request_page", str);
         a2.a("mini_window_setting_close", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
     }
 
     public final void f() {
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         if (VideoFloatWindowHelper.a.a((Context) ZeusTransformUtils.preCheckCast((Application) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.m.b.a(), "com.byted.broadcast.lite"), Application.class, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) || VideoFloatWindowHelper.a.j()) {
             hashMap.put("switch_type", "mini_window");
@@ -161,7 +161,7 @@ public final class VideoFloatWindowLogger {
         if (currentRoom != null) {
             hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(currentRoom), Map.class, "com.byted.broadcast.lite"));
         }
-        hashMap.put("network_type", com.bytedance.android.livesdk.u.h.c());
+        hashMap.put("network_type", com.bytedance.android.livesdk.log.h.c());
         IService a5 = com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class);
         kotlin.jvm.internal.l.b(a5, "ServiceManager.getServic…IRoomService::class.java)");
         Room currentRoom2 = ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(a5, com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom();
@@ -172,7 +172,7 @@ public final class VideoFloatWindowLogger {
     }
 
     public final void g() {
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_mini_window_move", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_mini_window_move", (Map) null, new Object[]{new s().b("live_view").a("live_detail"), new com.bytedance.android.livesdk.u.c.n("out", ""), Room.class});
     }
 
     public static /* synthetic */ void a(VideoFloatWindowLogger videoFloatWindowLogger, String str, String str2, InnerContextEntity innerContextEntity, Room room, int i, Object obj) {
@@ -191,7 +191,7 @@ public final class VideoFloatWindowLogger {
             a("mini_window_return_full", innerContextEntity, room, new com.bytedance.android.livesdk.u.c.n(str, str2));
             return;
         }
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         IService a3 = com.bytedance.android.live.m.e.a(IInteractService.class);
         kotlin.jvm.internal.l.b(a3, "ServiceManager.getServic…eractService::class.java)");
@@ -222,7 +222,7 @@ public final class VideoFloatWindowLogger {
 
     private final void a(String str, InnerContextEntity innerContextEntity, Room room, Object obj) {
         HashMap mobParams;
-        com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
         HashMap hashMap = new HashMap();
         hashMap.put("enter_from_merge", "order_center");
         hashMap.put("enter_method", "live_product_card");

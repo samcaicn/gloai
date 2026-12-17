@@ -10,7 +10,7 @@ public final class DLSetParser implements ASN1SetParser {
     /* JADX WARN: Type inference failed for: r0v0, types: [com.android.org.bouncycastle.asn1.ASN1Set, com.android.org.bouncycastle.asn1.DLSet, com.android.org.bouncycastle.asn1.ASN1Primitive] */
     @Override // com.android.org.bouncycastle.asn1.InMemoryRepresentable
     public final ASN1Primitive getLoadedObject() {
-        ?? aSN1Set = new ASN1Set(this._parser.readVector(), false);
+        var aSN1Set = new ASN1Set(this._parser.readVector(), false);
         aSN1Set.bodyLength = -1;
         return aSN1Set;
     }

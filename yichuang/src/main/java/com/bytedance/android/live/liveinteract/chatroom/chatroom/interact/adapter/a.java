@@ -26,7 +26,7 @@ import com.bytedance.android.live.liveinteract.videotalk.emoji.widget.DynamicEmo
 import com.bytedance.android.live.liveinteract.videotalk.emoji.widget.EmojiAnimationListener;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.ui.LinkGuestSendGiftView;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.by;
 import com.bytedance.common.utility.UIUtils;

@@ -2,9 +2,9 @@ package com.bytedance.android.live.liveinteract.pk.b;
 
 import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.livehostapi.platform.IHostAction;
-import com.bytedance.android.livesdk.u.c.i;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.i;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

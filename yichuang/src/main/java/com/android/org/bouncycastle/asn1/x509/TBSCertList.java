@@ -34,7 +34,7 @@ public final class TBSCertList extends ASN1Object {
             }
             if (obj != null) {
                 ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-                ?? obj2 = new Object();
+                var obj2 = new Object();
                 if (aSN1Sequence.size() >= 2 && aSN1Sequence.size() <= 3) {
                     obj2.seq = aSN1Sequence;
                     return obj2;
@@ -117,7 +117,7 @@ public final class TBSCertList extends ASN1Object {
         if (extensions != null) {
             aSN1EncodableVector.add(new ASN1TaggedObject(true, 0, extensions));
         }
-        ?? aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence2.bodyLength = -1;
         return aSN1Sequence2;
     }

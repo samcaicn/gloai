@@ -248,7 +248,7 @@ public class MaterialTgShenHeSonFragment extends BaseFragment {
             }
             try {
                 fileOutputStream.write(this.b.getBytes());
-                ?? r1 = "写入txt成功";
+                var r1 = "写入txt成功";
                 f.w.a.m.a.b("aaat", "写入txt成功");
                 MaterialTgShenHeSonFragment.this.f();
                 fileOutputStream.close();

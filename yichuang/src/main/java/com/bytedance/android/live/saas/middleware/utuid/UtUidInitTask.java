@@ -54,7 +54,7 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
     /* JADX WARN: Type inference failed for: r0v1, types: [com.bytedance.android.live.saas.middleware.utuid.UtUidInitTask$fetchFromNet$callback$1, java.lang.Object] */
     private final void fetchFromNet(Application application, final e eVar, String str, PublishSubject<kotlin.n<String, String>> publishSubject) {
         final Application application2 = (Application) ZeusTransformUtils.wrapperContextForParams(application, Application.class, "com.byted.broadcast.lite");
-        final ?? r0 = new com.bytedance.android.dy.saas.b.a<Boolean, Throwable>(this, application2, eVar) { // from class: com.bytedance.android.live.saas.middleware.utuid.UtUidInitTask$fetchFromNet$callback$1
+        final var r0 = new com.bytedance.android.dy.saas.b.a<Boolean, Throwable>(this, application2, eVar) { // from class: com.bytedance.android.live.saas.middleware.utuid.UtUidInitTask$fetchFromNet$callback$1
             final /* synthetic */ Application $app;
             final /* synthetic */ e $params;
             final /* synthetic */ UtUidInitTask this$0;

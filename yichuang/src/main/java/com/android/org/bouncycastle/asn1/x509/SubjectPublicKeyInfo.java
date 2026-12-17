@@ -20,7 +20,7 @@ public final class SubjectPublicKeyInfo extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             if (aSN1Sequence.size() == 2) {
                 Enumeration objects = aSN1Sequence.getObjects();
                 obj2.algId = AlgorithmIdentifier.getInstance(objects.nextElement());
@@ -38,7 +38,7 @@ public final class SubjectPublicKeyInfo extends ASN1Object {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
         aSN1EncodableVector.add(this.algId);
         aSN1EncodableVector.add(this.keyData);
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

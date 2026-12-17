@@ -41,7 +41,7 @@ public final class InitRoomTask extends IRoomTask {
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "host intercept cause end room; id " + InitRoomTask.this.b.getAl() + ";err: " + th.getMessage());
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "host intercept cause end room; id " + InitRoomTask.this.b.getAl() + ";err: " + th.getMessage());
             InitRoomTask.this.getTaskGraph().start(EndRoomTask.class, ak.a(t.a("key_end_reason", EndReason.HOST_INTERCEPTED.INSTANCE)));
         }
     }
@@ -54,7 +54,7 @@ public final class InitRoomTask extends IRoomTask {
     public void process(Map<String, ? extends Object> extra) {
         kotlin.jvm.internal.l.d((Map) ZeusTransformUtils.wrapperContextForParams(extra, Map.class, "com.byted.broadcast.lite"), "extra");
         this.a = this.b.getAp();
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "initroom task id " + this.b.getAl());
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "initroom task id " + this.b.getAl());
         this.b.ag();
         LiveRoomPlayer.curRoomPlayer(this.b.getAl(), this.b.getT()).bindActivityContext((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.b.getAj(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         a();
@@ -131,6 +131,6 @@ public final class InitRoomTask extends IRoomTask {
         if (ah != null) {
             ah.unmute();
         }
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "prepareNextStep cause show interaction; id " + this.b.getAl());
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "prepareNextStep cause show interaction; id " + this.b.getAl());
     }
 }

@@ -44,11 +44,11 @@ public class HomeVideoAllActivity extends BaseActivity {
             String title = homeVideoBean.getTitle();
             String video = homeVideoBean.getVideo();
             if (TextUtils.isEmpty(homeVideoBean.getTxt()) || f.r.a.n.d.t) {
-                ?? r0 = HomeVideoAllActivity.this;
+                var r0 = HomeVideoAllActivity.this;
                 r0.l();
                 HomeVideoPlayActivity.j0(r0, title, video, homeVideoBean.getId());
             } else {
-                ?? r02 = HomeVideoAllActivity.this;
+                var r02 = HomeVideoAllActivity.this;
                 r02.l();
                 HomeVideoPlayActivity2.R0(r02, title, video, homeVideoBean.getId(), homeVideoBean.getTxt());
             }
@@ -67,11 +67,11 @@ public class HomeVideoAllActivity extends BaseActivity {
             String title = homeVideoBean.getTitle();
             String video = homeVideoBean.getVideo();
             if (TextUtils.isEmpty(homeVideoBean.getTxt()) || f.r.a.n.d.t) {
-                ?? r0 = HomeVideoAllActivity.this;
+                var r0 = HomeVideoAllActivity.this;
                 r0.l();
                 HomeVideoPlayActivity.j0(r0, title, video, homeVideoBean.getId());
             } else {
-                ?? r02 = HomeVideoAllActivity.this;
+                var r02 = HomeVideoAllActivity.this;
                 r02.l();
                 HomeVideoPlayActivity2.R0(r02, title, video, homeVideoBean.getId(), homeVideoBean.getTxt());
             }

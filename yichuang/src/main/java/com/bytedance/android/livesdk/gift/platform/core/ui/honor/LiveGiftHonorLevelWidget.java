@@ -34,7 +34,7 @@ import com.bytedance.android.livesdk.gift.platform.business.res.ILiveGiftHonorLe
 import com.bytedance.android.livesdk.gift.platform.core.ui.honor.LiveGiftHonorLevelWidget;
 import com.bytedance.android.livesdk.gift.platform.core.ui.honor.LiveGiftHonorProgressView;
 import com.bytedance.android.livesdk.gift.util.a;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.g;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.TextPiece;
@@ -479,7 +479,7 @@ public class LiveGiftHonorLevelWidget extends LiveWidget {
         hashMap.put("user_id", str);
         hashMap.put("privilege_level", String.valueOf(i));
         hashMap.put("notice_text", str2);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_gift_bar_show", hashMap, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_gift_bar_show", hashMap, new Object[]{s.class, Room.class});
     }
 
     private void a(m mVar, boolean z) {
@@ -603,10 +603,7 @@ public class LiveGiftHonorLevelWidget extends LiveWidget {
     /* renamed from: com.bytedance.android.livesdk.gift.platform.core.ui.honor.LiveGiftHonorLevelWidget$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass1 extends AnimatorListenerAdapter {
-        AnonymousClass1() {
-        }
-
-        @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+@Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationEnd(Animator animator) {
             ((y) ZeusTransformUtils.preCheckCast(Observable.just(1).delay(1500L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).as(LiveGiftHonorLevelWidget.this.autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.honor.-$$Lambda$LiveGiftHonorLevelWidget$1$8SloSaOmGC4C99RDU2AtmwH4kJA
                 public final void accept(Object obj) {

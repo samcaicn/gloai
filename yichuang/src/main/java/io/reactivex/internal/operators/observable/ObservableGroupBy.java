@@ -106,7 +106,7 @@ public final class ObservableGroupBy<T, K, V> extends AbstractObservableWithUpst
                 K apply = this.keySelector.apply(t);
                 Object obj = apply != null ? apply : NULL_KEY;
                 GroupedUnicast groupedUnicast = (GroupedUnicast) ZeusTransformUtils.preCheckCast(this.groups.get(obj), GroupedUnicast.class, "com.byted.broadcast.lite");
-                ?? r2 = groupedUnicast;
+                var r2 = groupedUnicast;
                 if (groupedUnicast == false) {
                     if (this.cancelled.get()) {
                         return;

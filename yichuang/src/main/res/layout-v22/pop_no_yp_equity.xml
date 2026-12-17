@@ -13,7 +13,7 @@
     <LinearLayout
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:id="@+id/rl_content"
+        android:id="@+id/rl_content_2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="40dp"
@@ -39,7 +39,7 @@
             android:layout_marginTop="18dp"
             android:layout_marginRight="20dp"
             android:text="您当前会员的级别被限制了场景组数量， SVIP会员可以解除场景组数量不受限制，添加更多场景组。"
-            android:layout_below="@+id/tv_tip_title"
+            android:layout_below="@+id/tv_tip_title_2"
             android:lineSpacingExtra="4dp"
             android:layout_marginHorizontal="20dp"/>
         <LinearLayout
@@ -96,6 +96,6 @@
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:src="@drawable/icon_pop_close"
-        android:layout_below="@+id/rl_content"
+        android:layout_below="@+id/rl_content_3"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

@@ -34,7 +34,7 @@ import com.bytedance.android.livesdk.config.au;
 import com.bytedance.android.livesdk.d.mvvm.ISubscriberHelper;
 import com.bytedance.android.livesdk.d.mvvm.SubscriberHelper;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.facebook.drawee.backends.pipeline.e;

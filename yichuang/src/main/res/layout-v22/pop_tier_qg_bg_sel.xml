@@ -477,7 +477,7 @@
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignBottom="@+id/ll_root"
+        android:layout_alignBottom="@+id/ll_root_2"
         app:bl_corners_topLeftRadius="10dp"
         app:bl_corners_topRightRadius="10dp"
         app:bl_solid_color="@color/black_50"/>

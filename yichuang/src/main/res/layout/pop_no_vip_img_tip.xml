@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="13dp"
             android:text="限制只有2个场景组"
-            android:layout_below="@+id/iv_img_tip"
+            android:layout_below="@+id/iv_img_tip_2"
             android:layout_centerHorizontal="true"/>
         <TextView
             android:textSize="14sp"
@@ -38,14 +38,14 @@
             android:layout_marginTop="12dp"
             android:layout_marginRight="16dp"
             android:text="您当前会员的级别被限制了场景组数量， SVIP会员可以解除场景组数量不受限制，添加更多场景组。"
-            android:layout_below="@+id/tv_tip_title"
+            android:layout_below="@+id/tv_tip_title_2"
             android:lineSpacingExtra="4dp"/>
         <LinearLayout
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:layout_below="@+id/tv_tip_content">
+            android:layout_below="@+id/tv_tip_content_2">
             <TextView
                 android:textSize="14sp"
                 android:textColor="#a46735"
@@ -81,6 +81,6 @@
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:src="@drawable/icon_pop_close"
-        android:layout_below="@+id/rl_content"
+        android:layout_below="@+id/rl_content_2"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

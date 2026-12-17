@@ -293,7 +293,7 @@
                     android:layout_height="50dp"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="5dp"
-                    android:layout_toEndOf="@+id/ll_pendant_qp">
+                    android:layout_toEndOf="@+id/ll_pendant_qp_2">
                     <TextView
                         android:textSize="13sp"
                         android:textColor="@color/white"
@@ -310,7 +310,7 @@
                 <LinearLayout
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:id="@+id/ll_pendant_qp"
+                    android:id="@+id/ll_pendant_qp_3"
                     android:background="@drawable/sel_flaot_release"
                     android:layout_width="47dp"
                     android:layout_height="47dp"

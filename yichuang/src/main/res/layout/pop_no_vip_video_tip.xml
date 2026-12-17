@@ -94,6 +94,6 @@
         android:text="关闭"
         android:drawableTop="@drawable/icon_no_vip_pop_close"
         android:drawablePadding="4dp"
-        android:layout_below="@+id/rl_content"
+        android:layout_below="@+id/rl_content_2"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

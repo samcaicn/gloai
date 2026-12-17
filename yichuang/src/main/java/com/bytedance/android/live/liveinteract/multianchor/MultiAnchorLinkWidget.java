@@ -27,7 +27,7 @@ import com.bytedance.android.live.liveinteract.plantform.widgt.BaseEqualLinkWidg
 import com.bytedance.android.livesdk.chatroom.i;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleSetting;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -243,7 +243,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         if (roomContext != null) {
             n a3 = com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(new b(roomContext), Function0.class, "com.byted.broadcast.lite"));
             this.s = (com.bytedance.android.live.liveinteract.multianchor.pk.b) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.android.live.liveinteract.multianchor.pk.b.class, "com.byted.broadcast.lite");
-            com.bytedance.c.a.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), com.bytedance.android.live.liveinteract.multianchor.pk.b.b.a());
+            com.bytedance.live.datacontext.h.a((com.bytedance.c.a.g) ZeusTransformUtils.preCheckCast(a3.a(), com.bytedance.c.a.g.class, "com.byted.broadcast.lite"), com.bytedance.android.live.liveinteract.multianchor.pk.b.b.a());
             this.t = (Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite");
         }
         MultiAnchorLinkPresenter multiAnchorLinkPresenter = new MultiAnchorLinkPresenter();
@@ -331,7 +331,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
                 map.put("to_user_id", str);
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_transform", "0");
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_status", ILivePushWrapper.ClickTypeWrapper.LIVE);
-                com.bytedance.android.livesdk.u.h a6 = com.bytedance.android.livesdk.u.h.a();
+                com.bytedance.android.livesdk.log.h a6 = com.bytedance.android.livesdk.log.h.a();
                 Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
                 com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
                 l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -431,7 +431,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         AnchorLinkUserCenter anchorLinkUserCenter = this.d;
         map2.put("anchor_cnt", String.valueOf((anchorLinkUserCenter == null || (f2 = anchorLinkUserCenter.f()) == null) ? 0 : f2.size()));
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_interact_icon_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{i()});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_interact_icon_click", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{i()});
     }
 
     public void onPause() {
@@ -495,7 +495,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
             }
             map2.put("to_user_id", str);
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("connection_anchor_cnt", String.valueOf(this.m));
-            com.bytedance.android.livesdk.u.h a3 = com.bytedance.android.livesdk.u.h.a();
+            com.bytedance.android.livesdk.log.h a3 = com.bytedance.android.livesdk.log.h.a();
             Map map3 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -513,7 +513,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("connection_type", "anchor");
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("anchor_cnt", String.valueOf(this.m));
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("anchor_connect_status", String.valueOf(this.m));
-                com.bytedance.android.livesdk.u.h a4 = com.bytedance.android.livesdk.u.h.a();
+                com.bytedance.android.livesdk.log.h a4 = com.bytedance.android.livesdk.log.h.a();
                 Map map4 = (Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite");
                 com.bytedance.android.live.linkpk.c h2 = com.bytedance.android.live.linkpk.c.h();
                 l.b(h2, "LinkCrossRoomDataHolder.inst()");
@@ -642,7 +642,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
                 e2.a(e3, id, a5.getSecUid(), str);
             }
         } catch (Exception e4) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_anchor", (Throwable) ZeusTransformUtils.preCheckCast(e4, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_anchor", (Throwable) ZeusTransformUtils.preCheckCast(e4, Throwable.class, "com.byted.broadcast.lite"));
         }
         com.bytedance.android.livesdk.widget.c cVar2 = this.o;
         if (cVar2 == null || !cVar2.isShowing() || (cVar = this.o) == null) {
@@ -833,7 +833,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         com.bytedance.android.live.liveinteract.multianchor.pk.b bVar2 = this.s;
         Integer num = (bVar2 == null || (b2 = bVar2.b()) == null) ? null : (Integer) ZeusTransformUtils.preCheckCast(b2.getValue(), Integer.class, "com.byted.broadcast.lite");
         map4.put("room_status", (num != null && num.intValue() == com.bytedance.android.live.liveinteract.multianchor.pk.j.a()) ? "connection" : "npk");
-        com.bytedance.android.livesdk.u.h a3 = com.bytedance.android.livesdk.u.h.a();
+        com.bytedance.android.livesdk.log.h a3 = com.bytedance.android.livesdk.log.h.a();
         Map map5 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
         l.b(h, "LinkCrossRoomDataHolder.inst()");

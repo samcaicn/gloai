@@ -41,7 +41,7 @@ import com.bytedance.android.livesdk.chatroom.widget.i;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.record.a;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.utils.bv;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRecordService;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
@@ -136,7 +136,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                 str2 = IHostAction.IBeautyValueChangeService.GENDER_MALE;
             }
             hashMap.put("room_orientation", str2);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_finish_save", hashMap, new Object[]{new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_finish_save", hashMap, new Object[]{new s()});
         }
 
         @Override // com.bytedance.android.livesdk.chatroom.widget.i.a
@@ -303,7 +303,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                 str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
             }
             hashMap.put("room_orientation", str);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_cancel_click", hashMap, new Object[]{new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_cancel_click", hashMap, new Object[]{new s()});
             return;
         }
         if (ZeusTransformUtils.mapRes(R.id.tv_clear_screen, "id", "tv_clear_screen") == view.getId()) {
@@ -320,7 +320,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                 str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
             }
             hashMap2.put("room_orientation", str);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_button_click", hashMap2, new Object[]{new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_button_click", hashMap2, new Object[]{new s()});
             return;
         }
         if (ZeusTransformUtils.mapRes(R.id.ll_record_watch, "id", "ll_record_watch") == view.getId()) {
@@ -338,7 +338,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                 str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
             }
             hashMap3.put("room_orientation", str);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_finish", hashMap3, new Object[]{new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_finish", hashMap3, new Object[]{new s()});
         }
     }
 
@@ -373,7 +373,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                 str2 = IHostAction.IBeautyValueChangeService.GENDER_FEMALE;
             }
             hashMap.put("room_orientation", str2);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_clear_button_click", hashMap, new Object[]{new s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_clear_button_click", hashMap, new Object[]{new s()});
         }
     }
 
@@ -448,10 +448,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
     /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.LiveRecordWidget$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public class AnonymousClass3 implements a.b {
-        AnonymousClass3() {
-        }
-
-        @Override // com.bytedance.android.livesdk.ai.a.b
+@Override // com.bytedance.android.livesdk.ai.a.b
         public void a() {
             com.bytedance.android.live.core.b.a.b("LiveRecordWidget", "start record");
             if (LiveRecordWidget.this.q != null) {
@@ -476,7 +473,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void c() {
             if (LiveRecordWidget.this.isViewValid()) {
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_live_record", new Object[]{Room.class, new s()});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_live_record", new Object[]{Room.class, new s()});
                 com.bytedance.android.livesdk.al.h.k().j().setRecordStatus(ILiveRecordService.RecordStatus.RECORDING);
                 LiveRecordWidget.this.p = true;
                 LiveRecordWidget.this.P = System.currentTimeMillis();
@@ -678,7 +675,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                     str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
                 }
                 hashMap.put("room_orientation", str);
-                com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_time", hashMap, new Object[]{new s()});
+                com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_time", hashMap, new Object[]{new s()});
                 IRecordDialog iRecordDialog = this.l;
                 if (iRecordDialog != null && iRecordDialog.a()) {
                     return;
@@ -830,7 +827,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
             sVar.g(str3);
         }
         hashMap.put("popup_type", str4);
-        com.bytedance.android.livesdk.u.h.a().a("system_popup", hashMap, new Object[]{sVar.b(FileUtils.VIDEO).f(aVar.getType())});
+        com.bytedance.android.livesdk.log.h.a().a("system_popup", hashMap, new Object[]{sVar.b(FileUtils.VIDEO).f(aVar.getType())});
     }
 
     private void p() {

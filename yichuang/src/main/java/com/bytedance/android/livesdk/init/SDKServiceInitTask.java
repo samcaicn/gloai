@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.init;
 import android.content.Context;
 import android.util.Log;
 import com.bytedance.android.live.browser.IBrowserService;
-import com.bytedance.android.live.core.c.b;
+import com.bytedance.android.live.core.monitor.b;
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.android.live.core.setting.n;
 import com.bytedance.android.live.network.response.d;

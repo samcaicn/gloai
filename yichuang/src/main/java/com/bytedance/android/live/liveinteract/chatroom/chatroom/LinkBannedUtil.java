@@ -116,7 +116,7 @@ public final class LinkBannedUtil {
         gVar.show();
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("ban_type", str);
-        com.bytedance.android.livesdk.u.h.a().a("audience_ban_feature_disable_popup_show", map, new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("audience_ban_feature_disable_popup_show", map, new Object[0]);
     }
 
     /* compiled from: LinkBannedUtil.kt */
@@ -159,7 +159,7 @@ public final class LinkBannedUtil {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("ban_type", this.f);
             map.put("click_position", "ban_detail");
-            com.bytedance.android.livesdk.u.h.a().a("audience_ban_feature_disable_popup_click", map, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("audience_ban_feature_disable_popup_click", map, new Object[0]);
         }
     }
 
@@ -197,7 +197,7 @@ public final class LinkBannedUtil {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("ban_type", this.f);
             map.put("click_position", "ok");
-            com.bytedance.android.livesdk.u.h.a().a("audience_ban_feature_disable_popup_click", map, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("audience_ban_feature_disable_popup_click", map, new Object[0]);
         }
     }
 
@@ -240,7 +240,7 @@ public final class LinkBannedUtil {
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put("ban_type", this.g);
             map.put("click_position", "appeal");
-            com.bytedance.android.livesdk.u.h.a().a("audience_ban_feature_disable_popup_click", map, new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("audience_ban_feature_disable_popup_click", map, new Object[0]);
         }
     }
 

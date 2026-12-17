@@ -8,7 +8,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkCrossRoomWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.r;
-import com.bytedance.android.live.liveinteract.plantform.g.m;
+import com.bytedance.android.live.liveinteract.plantform.utils.m;
 import com.bytedance.android.live.liveinteract.widget.widget.PkOperationalPlayBo3InfoLayout;
 import com.bytedance.android.live.liveinteract.widget.widget.PkOperationalPlayBo3ReadyLayout;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;

@@ -242,7 +242,7 @@ public class a extends Converter.Factory {
     private d a(Class cls, g gVar, com.bytedance.android.live.network.response.a.a aVar) throws Exception {
         d dVar = new d();
         dVar.statusCode = aVar.a;
-        ?? extra = new Extra();
+        var extra = new Extra();
         a((Extra) extra, aVar);
         dVar.extra = extra;
         if (aVar.a != 0) {
@@ -274,7 +274,7 @@ public class a extends Converter.Factory {
     private c b(Class cls, g gVar, com.bytedance.android.live.network.response.a.a aVar) throws Exception {
         c cVar = new c();
         cVar.a = aVar.a;
-        ?? extra = new Extra();
+        var extra = new Extra();
         a((Extra) extra, aVar);
         cVar.c = extra;
         if (aVar.a == 0) {

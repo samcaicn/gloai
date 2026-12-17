@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.chatroom.chatroom.audio;
 
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.AudioTalkApplyDialogFragment;
-import com.bytedance.android.live.liveinteract.plantform.d.u;
+import com.bytedance.android.live.liveinteract.plantform.core.u;
 import com.bytedance.c.a.g;
 import com.bytedance.c.a.j;
 import com.bytedance.c.a.r;

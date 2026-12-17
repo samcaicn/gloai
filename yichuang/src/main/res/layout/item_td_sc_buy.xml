@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="22dp"
             android:layout_marginTop="3dp"
-            android:layout_below="@+id/tv_type_name"
+            android:layout_below="@+id/tv_type_name_2"
             android:layout_marginStart="13dp">
             <TextView
                 android:textSize="12sp"

@@ -91,7 +91,7 @@ public final class EndRoomTask extends IRoomTask {
     }
 
     private final void a(RoomError roomError, EndReason endReason) {
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", end reason " + endReason);
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", end reason " + endReason);
         IRoomLifecycleObserver iRoomLifecycleObserver = this.f;
         long al = this.e.getAl();
         String am = this.e.getAm();
@@ -108,7 +108,7 @@ public final class EndRoomTask extends IRoomTask {
         com.ss.ugc.live.b.a.c.d dVar;
         this.e.getJ().d().setValue(true);
         if (kotlin.jvm.internal.l.a(endReason, EndReason.ENTER_FAILED.INSTANCE) || kotlin.jvm.internal.l.a(endReason, EndReason.PLAYER_ERROR.INSTANCE) || kotlin.jvm.internal.l.a(endReason, EndReason.AUDIENCE_BAN.INSTANCE)) {
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", exit room");
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", exit room");
             if (this.d) {
                 Context context = this.a;
                 if (context == null) {
@@ -207,7 +207,7 @@ public final class EndRoomTask extends IRoomTask {
             return;
         }
         if (kotlin.jvm.internal.l.a(endReason, EndReason.USER_KICK_OUT.INSTANCE)) {
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", exit room, end reason " + endReason);
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", exit room, end reason " + endReason);
             Context context6 = this.a;
             if (context6 == null) {
                 kotlin.jvm.internal.l.c("context");

@@ -9,7 +9,7 @@ import com.bytedance.android.livesdk.chatroom.widget.CommonGuideDialog;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.w;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.viewmodel.CommonGuideViewModel;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.LiveWidget;
@@ -78,13 +78,13 @@ public final class CommonGuideWidget extends LiveWidget implements ViewModelProv
             if (commonGuideDialog2 != null) {
                 commonGuideDialog2.setOnDismissListener((DialogInterface.OnDismissListener) ZeusTransformUtils.preCheckCast(b.a, DialogInterface.OnDismissListener.class, "com.byted.broadcast.lite"));
             }
-            com.bytedance.android.livesdk.u.h.a().a("commonguide_show", b(), new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("commonguide_show", b(), new Object[]{Room.class, s.class});
             return;
         }
         if (ZeusTransformUtils.instanceOf(iVar3, CommonGuideViewModel.CommonGuideStateHandleSchema.class)) {
             a();
             ActionManager.getInstance().action(((CommonGuideViewModel.CommonGuideStateHandleSchema) ZeusTransformUtils.preCheckCast(iVar3, CommonGuideViewModel.CommonGuideStateHandleSchema.class, "com.byted.broadcast.lite")).getSchema());
-            com.bytedance.android.livesdk.u.h.a().a("commonguide_click", b(), new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("commonguide_click", b(), new Object[]{Room.class, s.class});
         } else if (ZeusTransformUtils.instanceOf(iVar3, CommonGuideViewModel.e.class)) {
             a();
         }

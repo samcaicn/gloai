@@ -250,7 +250,7 @@ public final class VerifyCodeWidget extends LiveRecyclableWidget implements com.
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("type", "shutdown");
                     break;
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_verification_code_close", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_verification_code_close", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
         }
     }
 
@@ -263,7 +263,7 @@ public final class VerifyCodeWidget extends LiveRecyclableWidget implements com.
             String ownerUserId = room.getOwnerUserId();
             kotlin.jvm.internal.l.b(ownerUserId, "room.ownerUserId");
             map.put("anchor_id", ownerUserId);
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_verification_code_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_verification_code_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
         }
     }
 

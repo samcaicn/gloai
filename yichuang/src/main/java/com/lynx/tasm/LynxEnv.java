@@ -92,7 +92,6 @@ public class LynxEnv {
     static {
         com.lynx.tasm.behavior.utils.c.a();
     }
-
     private LynxEnv() {
     }
 

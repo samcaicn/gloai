@@ -20,7 +20,7 @@ public final class Certificate extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             obj2.seq = aSN1Sequence;
             if (aSN1Sequence.size() == 3) {
                 obj2.tbsCert = TBSCertificate.getInstance(aSN1Sequence.getObjectAt(0));

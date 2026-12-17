@@ -8,9 +8,9 @@ import io.reactivex.functions.Consumer;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class h extends a {
     public h() {
-        this.c.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.q.i.class).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$h$lA-4lB2oQZbcfP1JkqaWMc49au4
+        this.c.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.event.i.class).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$h$lA-4lB2oQZbcfP1JkqaWMc49au4
             public final void accept(Object obj) {
-                h.a((com.bytedance.android.livesdk.q.i) obj);
+                h.a((com.bytedance.android.livesdk.event.i) obj);
             }
         }));
         IWalletService iWalletService = (IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite");
@@ -28,7 +28,7 @@ public class h extends a {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void a(com.bytedance.android.livesdk.q.i iVar) throws Exception {
+    public static /* synthetic */ void a(com.bytedance.android.livesdk.event.i iVar) throws Exception {
         IWalletService iWalletService = (IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite");
         if (iWalletService != null) {
             iWalletService.walletCenter().c();

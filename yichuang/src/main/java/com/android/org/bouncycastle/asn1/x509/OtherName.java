@@ -34,7 +34,7 @@ public final class OtherName extends ASN1Object {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
         aSN1EncodableVector.add(this.typeID);
         aSN1EncodableVector.add(new ASN1TaggedObject(true, 0, this.value));
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

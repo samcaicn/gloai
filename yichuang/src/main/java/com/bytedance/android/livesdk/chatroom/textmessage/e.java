@@ -13,7 +13,7 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.ImageModel;
-import com.bytedance.android.live.core.c.f;
+import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.live.core.gift.IGiftCoreService;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.livehostapi.foundation.IHostFrescoHelper;

@@ -451,7 +451,7 @@ public final class LiveGameControlFloatWindow extends IFloatStateListenerAdapter
             }
             FloatWindowStateMachine.b u3 = command.getU();
             if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(u3 != null ? u3.getC() : null, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast("snappedState", CharSequence.class, "com.byted.broadcast.lite"))) {
-                ?? r0 = this.j.e().get("tray_view");
+                var r0 = this.j.e().get("tray_view");
                 ITrayWindow iTrayWindow = (ITrayWindow) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf((Object) r0, ITrayWindow.class) ? r0 : null, ITrayWindow.class, "com.byted.broadcast.lite");
                 if (iTrayWindow != null) {
                     iTrayWindow.b(command);

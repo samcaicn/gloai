@@ -27,7 +27,7 @@ import java.util.Locale;
 @Deprecated
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class UIUtils {
-    public static final boolean API_ET_20;
+    public static final boolean API_ET_20 = Build.VERSION.SDK_INT > 19;
     private static final int BURY_WIDTH_DP = 20;
     public static final char ELLIPSIS_CHAR = 8230;
     private static final float FLOAT_BIAS = 0.5f;
@@ -76,13 +76,6 @@ public final class UIUtils {
     }
 
     private UIUtils() {
-    }
-
-    static {
-        API_ET_20 = Build.VERSION.SDK_INT > 19;
-        sScreenResolution = "";
-        mDpi = -1;
-        sTempEllipsisResult = new EllipsisMeasureResult();
     }
 
     public static void setToastHook(ToastHook toastHook) {

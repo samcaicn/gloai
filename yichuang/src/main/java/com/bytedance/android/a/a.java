@@ -1,6 +1,6 @@
 package com.bytedance.android.a;
 
-import com.bytedance.android.livesdk.chatroom.l.b;
+import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import io.reactivex.Observable;
 import java.util.List;
 

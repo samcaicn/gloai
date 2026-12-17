@@ -836,7 +836,7 @@ public class DownloadUtils {
         ContentResolver contentResolver = ((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite")).getContentResolver();
         OutputStream outputStream3 = null;
         try {
-            ?? fileInputStream = new FileInputStream(new File(str));
+            var fileInputStream = new FileInputStream(new File(str));
             if (uri != null) {
                 try {
                     outputStream3 = contentResolver.openOutputStream(uri);

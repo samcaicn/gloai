@@ -691,7 +691,7 @@ public class LiveStrategyManager extends NativeObject {
             if (i2 != 13) {
                 return t;
             }
-            ?? r6 = (T) new JSONObject();
+            var r6 = (T) new JSONObject();
             try {
                 r6.put("StartStrategySDKCost", -1);
             } catch (Exception e2) {

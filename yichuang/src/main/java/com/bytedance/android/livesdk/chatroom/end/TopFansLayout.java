@@ -23,7 +23,7 @@ import com.bytedance.android.live.wallet.IWalletService;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
 import com.bytedance.android.livesdk.chatroom.end.c;
 import com.bytedance.android.livesdk.chatroom.utils.l;
-import com.bytedance.android.livesdk.u.c.v;
+import com.bytedance.android.livesdk.log.model.v;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.bu;
 import com.bytedance.android.livesdk.widget.VHeadView;
@@ -350,7 +350,7 @@ public class TopFansLayout extends LinearLayout implements LifecycleObserver, c.
         hashMap.put("event_type", "click");
         hashMap.put("event_page", "anchor_live_ending");
         hashMap.put("people", str2);
-        com.bytedance.android.livesdk.u.h.a().a(str, hashMap, new Object[]{new v()});
+        com.bytedance.android.livesdk.log.h.a().a(str, hashMap, new Object[]{new v()});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.end.c.a

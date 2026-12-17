@@ -36,7 +36,7 @@ public abstract class EndoUtil {
                 return endoPreCompInfo;
             }
             ECPoint scaleX = this.val$p.scaleX(((GLVTypeBEndomorphism) eCEndomorphism).pointMap.scale);
-            ?? obj = new Object();
+            var obj = new Object();
             obj.endomorphism = eCEndomorphism;
             obj.mappedPoint = scaleX;
             return obj;

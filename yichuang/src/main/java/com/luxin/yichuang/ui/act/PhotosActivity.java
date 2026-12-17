@@ -40,7 +40,7 @@ public class PhotosActivity extends BaseActivity {
                     if (f.w.a.h.c.f418f && e.v(d.a.get(0).b)) {
                         PhotosActivity.this.setResult(-1, new Intent());
                     } else {
-                        ?? r0 = PhotosActivity.this;
+                        var r0 = PhotosActivity.this;
                         r0.l();
                         Intent intent = new Intent((Context) r0, Class.forName(PhotosActivity.this.h));
                         intent.putExtra("is_prospect", PhotosActivity.this.i);

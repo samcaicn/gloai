@@ -33,7 +33,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:layout_toEndOf="@+id/fl_tag">
+        android:layout_toEndOf="@+id/fl_tag_2">
         <View
             android:layout_gravity="center_vertical"
             android:id="@+id/view_time_end"
@@ -60,13 +60,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="起点"
-        android:layout_alignEnd="@+id/fl_tag"/>
+        android:layout_alignEnd="@+id/fl_tag_3"/>
     <FrameLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
-        android:layout_alignStart="@+id/fl_tag"
-        android:layout_alignEnd="@+id/fl_tag">
+        android:layout_alignStart="@+id/fl_tag_4"
+        android:layout_alignEnd="@+id/fl_tag_5">
         <TextView
             android:textSize="10sp"
             android:textColor="@color/white"
@@ -84,8 +84,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="20dp"
-        android:layout_alignStart="@+id/fl_tag_end"
-        android:layout_alignEnd="@+id/fl_tag_end">
+        android:layout_alignStart="@+id/fl_tag_end_2"
+        android:layout_alignEnd="@+id/fl_tag_end_3">
         <TextView
             android:textSize="10sp"
             android:textColor="@color/white"

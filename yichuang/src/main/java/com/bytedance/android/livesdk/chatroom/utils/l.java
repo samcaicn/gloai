@@ -160,7 +160,7 @@ public class l {
             observableEmitter2.onError(new IllegalArgumentException(sb.toString()));
             return;
         }
-        b.a(new b(observableEmitter2, imageModel) { // from class: com.bytedance.android.livesdk.chatroom.n.l.1
+        b.a(new b(observableEmitter2, imageModel) { // from class: com.bytedance.android.livesdk.chatroom.utils.l.1
             final /* synthetic */ ObservableEmitter a;
             final /* synthetic */ ImageModel b;
 
@@ -274,7 +274,7 @@ public class l {
         com.bytedance.android.live.core.utils.fresco.c cVar = new com.bytedance.android.live.core.utils.fresco.c();
         com.facebook.imagepipeline.k.c a2 = com.facebook.imagepipeline.k.c.a(parse);
         cVar.a(a2);
-        com.facebook.drawee.backends.pipeline.c.c().b(a2.s(), (Object) null).a(new com.facebook.b.b<com.facebook.common.g.a<h>>(view, z, aVar2) { // from class: com.bytedance.android.livesdk.chatroom.n.l.2
+        com.facebook.drawee.backends.pipeline.c.c().b(a2.s(), (Object) null).a(new com.facebook.b.b<com.facebook.common.g.a<h>>(view, z, aVar2) { // from class: com.bytedance.android.livesdk.chatroom.utils.l.2
             final /* synthetic */ View a;
             final /* synthetic */ boolean b;
             final /* synthetic */ a c;
@@ -288,7 +288,7 @@ public class l {
                 if (cVar3 == null || !cVar3.b() || cVar3.d() == null || ((com.facebook.common.g.a) ZeusTransformUtils.preCheckCast(cVar3.d(), com.facebook.common.g.a.class, "com.byted.broadcast.lite")).a() == null) {
                     return;
                 }
-                Observable.just(((com.facebook.common.g.a) ZeusTransformUtils.preCheckCast(cVar3.d(), com.facebook.common.g.a.class, "com.byted.broadcast.lite")).a()).subscribeOn(Schedulers.io()).map(new Function<h, Bitmap>() { // from class: com.bytedance.android.livesdk.chatroom.n.l.2.2
+                Observable.just(((com.facebook.common.g.a) ZeusTransformUtils.preCheckCast(cVar3.d(), com.facebook.common.g.a.class, "com.byted.broadcast.lite")).a()).subscribeOn(Schedulers.io()).map(new Function<h, Bitmap>() { // from class: com.bytedance.android.livesdk.chatroom.utils.l.2.2
                     public /* synthetic */ Object apply(Object obj) throws Exception {
                         return a((h) ZeusTransformUtils.preCheckCast(obj, h.class, "com.byted.broadcast.lite"));
                     }
@@ -296,7 +296,7 @@ public class l {
                     public Bitmap a(h hVar) throws Exception {
                         return BitmapFactory.decodeStream(new j((h) ZeusTransformUtils.wrapperContextForParams(hVar, h.class, "com.byted.broadcast.lite")));
                     }
-                }).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer<Bitmap>() { // from class: com.bytedance.android.livesdk.chatroom.n.l.2.1
+                }).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer<Bitmap>() { // from class: com.bytedance.android.livesdk.chatroom.utils.l.2.1
                     public /* synthetic */ void accept(Object obj) throws Exception {
                         a((Bitmap) ZeusTransformUtils.preCheckCast(obj, Bitmap.class, "com.byted.broadcast.lite"));
                     }

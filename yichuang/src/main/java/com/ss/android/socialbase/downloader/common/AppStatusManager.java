@@ -136,7 +136,7 @@ public class AppStatusManager {
         int i = this.mAppStatus;
         int i2 = i;
         if (i == -1) {
-            ?? checkAppForeground = checkAppForeground();
+            var checkAppForeground = checkAppForeground();
             this.mAppStatus = checkAppForeground;
             i2 = checkAppForeground;
         }

@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.chatroom;
 
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.c.a.aa;
+import com.bytedance.live.datacontext.aa;
 import com.bytedance.c.a.q;
 import com.bytedance.c.a.w;
 import com.bytedance.c.a.z;
@@ -22,7 +22,7 @@ import kotlin.jvm.internal.x;
 public final class RoomPermissionContext extends com.bytedance.c.a.g {
     static final /* synthetic */ kotlin.c.h[] a = {(kotlin.c.h) ZeusTransformUtils.preCheckCast(x.a(new v(x.b(RoomPermissionContext.class), "shouldRefinePermission", "getShouldRefinePermission()Lcom/bytedance/live/datacontext/IConstantNonNull;")), kotlin.c.h.class, "com.byted.broadcast.lite"), (kotlin.c.h) ZeusTransformUtils.preCheckCast(x.a(new v(x.b(RoomPermissionContext.class), "currentPermissions", "getCurrentPermissions()Lcom/bytedance/live/datacontext/IMutableNonNull;")), kotlin.c.h.class, "com.byted.broadcast.lite")};
     public static final a b = new a(null);
-    private final z c = com.bytedance.c.a.a.a(this, false, (Function1) null, 2, (Object) null);
+    private final z c = com.bytedance.live.datacontext.a.a(this, false, (Function1) null, 2, (Object) null);
     private final z d = aa.a(this, s.a(), (Function1) null, 2, (Object) null);
 
     public final q<Boolean> a() {

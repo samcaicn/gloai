@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.TTLiveSDKContext;
 import com.bytedance.android.livesdk.banner.InRoomBannerManager;
 import com.bytedance.android.livesdk.chatroom.model.i;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.BannerInRoom;
@@ -317,7 +317,7 @@ public final class LiveSceneWidget extends LiveRecyclableWidget implements Obser
         }
         map.put("anchor_id", str3);
         map.put("entrance_type", str2);
-        com.bytedance.android.livesdk.u.h.a().a(str, map, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a(str, map, new Object[]{new s(), Room.class});
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -331,7 +331,7 @@ public final class LiveSceneWidget extends LiveRecyclableWidget implements Obser
         map.put("anchor_id", str2);
         map.put("button_type", str);
         map.put("page_type", "live");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_activity_entrance_page_show", map, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_activity_entrance_page_show", map, new Object[]{new s(), Room.class});
     }
 
     public void a(com.bytedance.ies.sdk.widgets.d dVar) {

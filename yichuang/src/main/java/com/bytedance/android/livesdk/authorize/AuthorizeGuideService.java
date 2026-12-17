@@ -177,8 +177,8 @@ public final class AuthorizeGuideService {
             return false;
         }
         a(vcdAuthorizationSource);
-        com.bytedance.android.livesdk.u.h.a = IHostAction.IBeautyValueChangeService.GENDER_MALE;
-        com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "showAuthorizeGuide cause to hide interaction");
+        com.bytedance.android.livesdk.log.h.a = IHostAction.IBeautyValueChangeService.GENDER_MALE;
+        com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "showAuthorizeGuide cause to hide interaction");
         com.bytedance.android.livesdk.ak.a.a().a(new HorizontalPlayEvent(1));
         return true;
     }

@@ -269,7 +269,7 @@ public class CloudDiskActivity extends BaseActivity {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }
                 TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-                ?? r0 = CloudDiskActivity.this;
+                var r0 = CloudDiskActivity.this;
                 r0.l();
                 textView.setTextAppearance(r0, R.style.TabSel2);
             }
@@ -282,7 +282,7 @@ public class CloudDiskActivity extends BaseActivity {
                 tab.setCustomView(R.layout.tab_text_layout);
             }
             TextView textView = (TextView) tab.getCustomView().findViewById(android.R.id.text1);
-            ?? r0 = CloudDiskActivity.this;
+            var r0 = CloudDiskActivity.this;
             r0.l();
             textView.setTextAppearance(r0, R.style.TabSelUn2);
         }
@@ -319,13 +319,13 @@ public class CloudDiskActivity extends BaseActivity {
             TdzInfoBean.FilesDTO filesDTO = (TdzInfoBean.FilesDTO) CloudDiskActivity.this.g.getItem(i);
             int id = view.getId();
             if (id == 2131362171) {
-                ?? r2 = CloudDiskActivity.this;
+                var r2 = CloudDiskActivity.this;
                 r2.l();
                 PreviewActivity.L(r2, i);
                 return;
             }
             if (id == 2131362427) {
-                ?? r4 = CloudDiskActivity.this;
+                var r4 = CloudDiskActivity.this;
                 r4.l();
                 TipPop tipPop = new TipPop(r4);
                 tipPop.l0("是否确认删除该风采？");
@@ -336,7 +336,7 @@ public class CloudDiskActivity extends BaseActivity {
             if (id != 2131365086) {
                 return;
             }
-            ?? r42 = CloudDiskActivity.this;
+            var r42 = CloudDiskActivity.this;
             r42.l();
             TipPop tipPop2 = new TipPop(r42);
             tipPop2.g0();

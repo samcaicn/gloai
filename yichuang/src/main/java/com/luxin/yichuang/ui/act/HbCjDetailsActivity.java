@@ -64,7 +64,7 @@ public class HbCjDetailsActivity extends BaseActivity {
 
         /* JADX WARN: Type inference failed for: r1v1, types: [com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.HbCjDetailsActivity, android.app.Activity] */
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            ?? r1 = HbCjDetailsActivity.this;
+            var r1 = HbCjDetailsActivity.this;
             r1.l();
             PreviewActivity.L(r1, i);
         }
@@ -212,7 +212,7 @@ public class HbCjDetailsActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.HbCjDetailsActivity] */
         @Override // f.w.a.g.d
         public void c() {
-            ?? r1 = HbCjDetailsActivity.this;
+            var r1 = HbCjDetailsActivity.this;
             r1.l();
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(r1);
             downloadThemeScenePop.z0(this.a);
@@ -254,7 +254,7 @@ public class HbCjDetailsActivity extends BaseActivity {
             public void a(HashMap<Object, String> hashMap) {
                 s.i().H(this.a);
                 f.w.a.m.b.f("已将该场景组添加到我的场景组");
-                ?? r2 = HbCjDetailsActivity.this;
+                var r2 = HbCjDetailsActivity.this;
                 r2.l();
                 MaterialThemeActivity.U0(r2, f.this.a);
             }
@@ -269,7 +269,7 @@ public class HbCjDetailsActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 q.a.a.c.c().l(new s0());
-                ?? r0 = HbCjDetailsActivity.this;
+                var r0 = HbCjDetailsActivity.this;
                 r0.l();
                 MaterialThemeActivity.U0(r0, f.this.a);
             }
@@ -304,7 +304,7 @@ public class HbCjDetailsActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.HbCjDetailsActivity] */
             @Override // java.lang.Runnable
             public void run() {
-                ?? r0 = HbCjDetailsActivity.this;
+                var r0 = HbCjDetailsActivity.this;
                 r0.l();
                 MaterialThemeActivity.U0(r0, g.this.b);
             }

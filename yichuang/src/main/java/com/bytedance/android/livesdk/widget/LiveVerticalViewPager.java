@@ -163,12 +163,10 @@ public class LiveVerticalViewPager extends ViewGroup implements com.bytedance.an
 
     static {
         try {
-            Field declaredField = PagerAdapter.class.getDeclaredField("mViewPagerObserver");
-            e = declaredField;
-            declaredField.setAccessible(true);
+        declaredField.setAccessible(true);
         } catch (NoSuchFieldException e2) {
-            throw new RuntimeException(e2);
-        }
+        throw new RuntimeException(e2);
+    }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

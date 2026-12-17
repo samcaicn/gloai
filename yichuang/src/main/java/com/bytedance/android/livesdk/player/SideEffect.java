@@ -81,30 +81,30 @@ public abstract class SideEffect {
         /* JADX WARN: Type inference failed for: r2v6, types: [boolean] */
         public int hashCode() {
             boolean z = this.renderViewBound;
-            ?? r0 = z;
+            var r0 = z;
             if (z) {
                 r0 = 1;
             }
             int i = r0 * 31;
-            ?? r2 = this.surfaceReady;
+            var r2 = this.surfaceReady;
             int i2 = r2;
             if (r2 != 0) {
                 i2 = 1;
             }
             int i3 = (i + i2) * 31;
-            ?? r22 = this.playerPrepared;
+            var r22 = this.playerPrepared;
             int i4 = r22;
             if (r22 != 0) {
                 i4 = 1;
             }
             int i5 = (i3 + i4) * 31;
-            ?? r23 = this.firstFrame;
+            var r23 = this.firstFrame;
             int i6 = r23;
             if (r23 != 0) {
                 i6 = 1;
             }
             int i7 = (i5 + i6) * 31;
-            ?? r24 = this.reset;
+            var r24 = this.reset;
             int i8 = r24;
             if (r24 != 0) {
                 i8 = 1;

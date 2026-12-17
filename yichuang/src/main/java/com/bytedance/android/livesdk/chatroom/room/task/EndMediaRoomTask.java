@@ -33,7 +33,7 @@ public final class EndMediaRoomTask extends IRoomTask {
     private final void a() {
         IMediaReplayService iMediaReplayService = (IMediaReplayService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMediaReplayService.class), IMediaReplayService.class, "com.byted.broadcast.lite");
         if (iMediaReplayService == null) {
-            com.bytedance.android.livesdk.u.j.b().b("ttlive_room_exit", "endMediaRoom cause to hide interaction; id" + this.a.getAl());
+            com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "endMediaRoom cause to hide interaction; id" + this.a.getAl());
             getTaskGraph().start(EndRoomTask.class, ak.a(t.a("key_end_reason", EndReason.MEDIA_END.INSTANCE)));
             return;
         }

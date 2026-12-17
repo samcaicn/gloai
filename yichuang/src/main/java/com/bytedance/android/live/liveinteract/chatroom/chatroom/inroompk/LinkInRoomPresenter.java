@@ -13,7 +13,7 @@ import com.bytedance.android.livesdk.chatroom.model.w;
 import com.bytedance.android.livesdk.chatroom.presenter.n;
 import com.bytedance.android.livesdk.message.model.br;
 import com.bytedance.android.livesdk.message.model.ca;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleSettingInRoom;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -420,31 +420,31 @@ public final class LinkInRoomPresenter extends n<a> implements Observer<com.byte
                 a(this.f4819a.f4368c);
                 this.f4819a.U = System.currentTimeMillis();
                 if (d()) {
-                    com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+                    com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
                     Room c2 = c();
                     if (c2 != null && c2.getId() == this.f4819a.f4368c) {
                         Room c3 = c();
                         if (c3 == null || (owner2 = c3.getOwner()) == null || (str = owner2.getId()) == null) {
                             str = "";
                         }
-                        com.bytedance.android.livesdk.u.c.i c4 = iVar.c(str);
+                        com.bytedance.android.livesdk.log.model.i c4 = iVar.c(str);
                         l.b(c4, "linkInfoLog.setInviterId…                   ?: \"\")");
                         c4.d(this.f4819a.e);
                     } else {
-                        com.bytedance.android.livesdk.u.c.i c5 = iVar.c(this.f4819a.e);
+                        com.bytedance.android.livesdk.log.model.i c5 = iVar.c(this.f4819a.e);
                         l.b(c5, "linkInfoLog.setInviterId…omDataHolder.guestUserId)");
                         Room c6 = c();
                         c5.d((c6 == null || (owner = c6.getOwner()) == null) ? null : owner.getId());
                     }
                     iVar.a(Boolean.valueOf(this.f4819a.V));
                     this.f4819a.U = System.currentTimeMillis();
-                    com.bytedance.android.livesdk.u.h a2 = com.bytedance.android.livesdk.u.h.a();
+                    com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
                     com.bytedance.android.live.linkpk.c h2 = com.bytedance.android.live.linkpk.c.h();
                     l.b(h2, "LinkCrossRoomDataHolder.inst()");
                     a2.a("connection_success", new Object[]{iVar, h2.l(), Room.class});
                     return;
                 }
-                com.bytedance.android.livesdk.u.h.a().a("pk_transform", new Object[]{new s().b("live_function").a("live_detail"), this.f4819a.l(), Room.class});
+                com.bytedance.android.livesdk.log.h.a().a("pk_transform", new Object[]{new s().b("live_function").a("live_detail"), this.f4819a.l(), Room.class});
                 return;
             }
             return;

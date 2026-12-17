@@ -37,7 +37,7 @@ public final class PrivateKeyInfo extends ASN1Object {
         }
         if (obj != null) {
             ASN1Sequence aSN1Sequence = ASN1Sequence.getInstance(obj);
-            ?? obj2 = new Object();
+            var obj2 = new Object();
             Enumeration objects = aSN1Sequence.getObjects();
             ASN1Integer aSN1Integer = ASN1Integer.getInstance(objects.nextElement());
             obj2.version = aSN1Integer;
@@ -90,7 +90,7 @@ public final class PrivateKeyInfo extends ASN1Object {
         if (dERBitString != null) {
             aSN1EncodableVector.add(new ASN1TaggedObject(false, 1, dERBitString));
         }
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

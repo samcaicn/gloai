@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:src="@mipmap/ic_recommend"
-            android:layout_toRightOf="@+id/tv_name"/>
+            android:layout_toRightOf="@+id/tv_name_2"/>
         <TextView
             android:textSize="15dp"
             android:textColor="#f93636"
@@ -43,7 +43,7 @@
             android:layout_marginLeft="8dp"
             android:layout_marginTop="16dp"
             android:text="9.5折"
-            android:layout_toRightOf="@+id/iv_tuijian"/>
+            android:layout_toRightOf="@+id/iv_tuijian_2"/>
         <ImageView
             android:id="@+id/iv_select"
             android:layout_width="20dp"

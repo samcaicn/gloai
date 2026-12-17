@@ -46,7 +46,7 @@
         <TextView
             android:gravity="center"
             android:orientation="horizontal"
-            android:id="@+id/tv_portrait_forward"
+            android:id="@+id/tv_portrait_forward_2"
             android:background="@drawable/sel_click_bg1"
             android:paddingLeft="6dp"
             android:paddingRight="6dp"
@@ -105,7 +105,7 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="5dp"
-                android:layout_toEndOf="@+id/ll_qh">
+                android:layout_toEndOf="@+id/ll_qh_2">
                 <TextView
                     android:textSize="14sp"
                     android:textColor="#e1e0e4"
@@ -133,7 +133,7 @@
                 android:layout_height="61dp"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="9.5dp"
-                android:layout_toEndOf="@+id/ll_tier_name">
+                android:layout_toEndOf="@+id/ll_tier_name_2">
                 <com.six.common.view.NiceImageView
                     android:id="@+id/iv_pendant_img"
                     android:layout_width="match_parent"
@@ -200,7 +200,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="13dp"
                 android:layout_marginStart="7dp"
-                android:layout_toEndOf="@+id/fl_pendant">
+                android:layout_toEndOf="@+id/fl_pendant_2">
                 <TextView
                     android:textSize="13sp"
                     android:textColor="#ad7eff"
@@ -235,7 +235,7 @@
                 android:layout_marginBottom="10dp"
                 android:layout_alignParentBottom="true"
                 android:layout_marginStart="7dp"
-                android:layout_toEndOf="@+id/fl_pendant">
+                android:layout_toEndOf="@+id/fl_pendant_3">
                 <TextView
                     android:textSize="12sp"
                     android:textColor="@color/white"
@@ -281,7 +281,7 @@
                 android:layout_marginTop="10dp"
                 android:text="设置"
                 android:layout_marginStart="5dp"
-                android:layout_alignEnd="@+id/ll_pendant_show_hide"/>
+                android:layout_alignEnd="@+id/ll_pendant_show_hide_2"/>
             <TextView
                 android:textSize="13sp"
                 android:textColor="@color/white"

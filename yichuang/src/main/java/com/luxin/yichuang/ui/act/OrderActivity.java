@@ -140,7 +140,7 @@ public class OrderActivity extends BaseActivity {
                 return;
             }
             if (id == 2131364302) {
-                ?? r2 = OrderActivity.this;
+                var r2 = OrderActivity.this;
                 r2.l();
                 ContactServiceActivity.e0(r2, true);
             } else {
@@ -174,7 +174,7 @@ public class OrderActivity extends BaseActivity {
             }
             orderActivity.g.setList(baseObjectResponse.getData());
             if (OrderActivity.this.g.getEmptyLayout() == null) {
-                ?? r3 = OrderActivity.this;
+                var r3 = OrderActivity.this;
                 r3.l();
                 NoDataView noDataView = new NoDataView(r3);
                 noDataView.setHint("暂未发现订单~");

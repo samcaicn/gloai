@@ -28,9 +28,9 @@ import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.chatroom.g.a.j;
 import com.bytedance.android.livesdk.chatroom.g.a.k;
 import com.bytedance.android.livesdk.chatroom.g.a.u;
-import com.bytedance.android.livesdk.chatroom.n.l;
+import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.widget.VHeadView;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -318,7 +318,7 @@ public class d extends RecyclerView.ViewHolder {
 
     private void a(u uVar, Room room, int i, int i2) {
         String str;
-        com.bytedance.android.livesdk.u.c.i iVar = new com.bytedance.android.livesdk.u.c.i();
+        com.bytedance.android.livesdk.log.model.i iVar = new com.bytedance.android.livesdk.log.model.i();
         if (uVar != null) {
             this.G.put("connection_type", "manual_pk");
             if (room.getOwner() != null) {
@@ -334,7 +334,7 @@ public class d extends RecyclerView.ViewHolder {
             HashMap hashMap = new HashMap();
             hashMap.put(str, uVar.a);
             this.G.put("anchor_info", new Gson().toJson(hashMap));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_connection_invite_show", this.G, new Object[]{iVar, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_connection_invite_show", this.G, new Object[]{iVar, Room.class});
         }
     }
 
@@ -362,7 +362,7 @@ public class d extends RecyclerView.ViewHolder {
         }
         hashMap.put("content", str);
         hashMap.put("show_from", "banner");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_recommend_show", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_recommend_show", hashMap, new Object[]{Room.class});
     }
 
     private void a(Room room, String str, k kVar, u uVar) {
@@ -378,7 +378,7 @@ public class d extends RecyclerView.ViewHolder {
             } else {
                 hashMap.put("right_user_status", "2");
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_connectioninvite_anchoricon_show", hashMap, new Object[]{Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_connectioninvite_anchoricon_show", hashMap, new Object[]{Room.class});
         }
     }
 
@@ -398,7 +398,7 @@ public class d extends RecyclerView.ViewHolder {
         } else {
             hashMap.put("right_user_status", "2");
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_invitee_banner_click", hashMap, new Object[]{Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_invitee_banner_click", hashMap, new Object[]{Room.class});
         if (kVar != null && kVar.b) {
             if (kVar.a != null && !kVar.a.isEmpty()) {
                 au.a(kVar.a, 0);
@@ -413,12 +413,12 @@ public class d extends RecyclerView.ViewHolder {
             return;
         }
         if (room.getLinkMicInfo() != null || b(room) || c(room)) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickReturnInLink");
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickReturnInLink");
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_rivals_in_link_can_not_invite, "string", "ttlive_interact_pk_rivals_in_link_can_not_invite"), 0);
             return;
         }
         if (uVar == null || uVar.g == null || !uVar.g.a) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickReturnSettingOff");
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickReturnSettingOff");
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_rivals_unaccept_invite, "string", "ttlive_interact_pk_rivals_unaccept_invite"), 0);
             return;
         }
@@ -429,9 +429,9 @@ public class d extends RecyclerView.ViewHolder {
         }
         com.bytedance.android.live.linkpk.c.h().d(str);
         if (com.bytedance.android.live.linkpk.c.h().e == room.getOwnerUserId()) {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickCancel");
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickCancel");
         } else {
-            com.bytedance.android.livesdk.u.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickInvite");
+            com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", "PKUserViewHolderBtnClickInvite");
             this.u.a(room, this.f5165a, uVar, i, jVar, this.K);
         }
     }
@@ -627,7 +627,7 @@ public class d extends RecyclerView.ViewHolder {
         hashMap.put("play_from", this.H ? "click" : "auto");
         hashMap.put("play_type", this.f5165a == 1 ? "mutual" : "recommend");
         hashMap.put("request_id", this.I);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pk_user_video_play", hashMap, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pk_user_video_play", hashMap, new Object[]{Room.class, s.class});
     }
 
     private boolean d(Room room) {

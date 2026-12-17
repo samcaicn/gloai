@@ -74,8 +74,8 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.performance.LivePerformanceManager;
 import com.bytedance.android.livesdk.popup.c;
 import com.bytedance.android.livesdk.record.LiveScreenRecordEvent;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.j;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdk.utils.bc;
@@ -186,7 +186,7 @@ public abstract class a extends com.bytedance.android.livesdk.chatroom.ui.a {
             if (R() != null) {
                 hashMap.put("live_type", ar.a.a(R().getStreamType()));
             }
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_audience_live_record_get", hashMap, new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_audience_live_record_get", hashMap, new Object[]{Room.class, s.class});
         }
         this.C.a(ZeusTransformUtils.mapRes(R.id.task_reward_toast, "id", "task_reward_toast"), new RapidLiveTaskWidget());
     }
@@ -490,7 +490,7 @@ public abstract class a extends com.bytedance.android.livesdk.chatroom.ui.a {
         } else {
             hashMap.put("anchor_status", "background");
         }
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_anchor_suspend_reminder_show", hashMap, new Object[]{s.class, Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_anchor_suspend_reminder_show", hashMap, new Object[]{s.class, Room.class});
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.ui.a
@@ -644,7 +644,7 @@ public abstract class a extends com.bytedance.android.livesdk.chatroom.ui.a {
                 }
             });
             this.aj = cVar2;
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_fraternity_guide_popup_show", new Object[]{Room.class, s.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_fraternity_guide_popup_show", new Object[]{Room.class, s.class});
         }
     }
 
@@ -768,7 +768,7 @@ public abstract class a extends com.bytedance.android.livesdk.chatroom.ui.a {
         hashMap.put("duration", String.valueOf(currentTimeMillis));
         hashMap.put("room_type", LivePerformanceManager.convertRoomType(LiveMode.valueOf(getArguments().getInt("live.intent.extra.STREAM_TYPE", 0))));
         hashMap.put("is_anchor", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_interaction_load_duration", hashMap, new Object[]{Room.class, s.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_interaction_load_duration", hashMap, new Object[]{Room.class, s.class});
     }
 
     public void a(LiveScreenRecordEvent liveScreenRecordEvent) {
@@ -836,7 +836,7 @@ public abstract class a extends com.bytedance.android.livesdk.chatroom.ui.a {
         }
         hashMap.put("room_orientation", str);
         hashMap.put("enter_way", "long_press");
-        com.bytedance.android.livesdk.u.h.a().a("livesdk_pm_live_record_screen_click", hashMap, new Object[]{new s(), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("livesdk_pm_live_record_screen_click", hashMap, new Object[]{new s(), Room.class});
     }
 
     private void Z() {

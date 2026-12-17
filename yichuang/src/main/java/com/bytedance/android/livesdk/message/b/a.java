@@ -5,7 +5,7 @@ import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.message.model.eg;
 import com.bytedance.android.livesdk.message.model.s;
-import com.bytedance.android.livesdk.u.m;
+import com.bytedance.android.livesdk.log.m;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: ChatInterceptor.java */

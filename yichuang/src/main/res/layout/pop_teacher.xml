@@ -128,6 +128,6 @@
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:src="@drawable/icon_pop_close"
-        android:layout_below="@+id/rl_content"
+        android:layout_below="@+id/rl_content_2"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

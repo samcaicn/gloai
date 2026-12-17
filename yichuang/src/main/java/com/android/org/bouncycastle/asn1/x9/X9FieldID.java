@@ -32,13 +32,13 @@ public final class X9FieldID extends ASN1Object implements X9ObjectIdentifiers {
             aSN1EncodableVector2.add(new ASN1Integer(i2));
             aSN1EncodableVector2.add(new ASN1Integer(i3));
             aSN1EncodableVector2.add(new ASN1Integer(i4));
-            ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector2);
+            var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector2);
             aSN1Sequence.bodyLength = -1;
             aSN1EncodableVector.add(aSN1Sequence);
         } else {
             throw new IllegalArgumentException("inconsistent k values");
         }
-        ?? aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence2 = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence2.bodyLength = -1;
         this.parameters = aSN1Sequence2;
     }
@@ -49,7 +49,7 @@ public final class X9FieldID extends ASN1Object implements X9ObjectIdentifiers {
         ASN1EncodableVector aSN1EncodableVector = new ASN1EncodableVector(2);
         aSN1EncodableVector.add(this.id);
         aSN1EncodableVector.add(this.parameters);
-        ?? aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
+        var aSN1Sequence = new ASN1Sequence(aSN1EncodableVector);
         aSN1Sequence.bodyLength = -1;
         return aSN1Sequence;
     }

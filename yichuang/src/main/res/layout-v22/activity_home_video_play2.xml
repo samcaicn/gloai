@@ -30,7 +30,7 @@
         android:layout_height="48dp"
         android:layout_marginTop="77dp"
         android:src="@drawable/icon_home_video_kf_btn"
-        android:layout_below="@+id/ll_top_title"
+        android:layout_below="@+id/ll_top_title_2"
         android:layout_marginEnd="10dp"
         android:layout_alignParentEnd="true"/>
     <LinearLayout
@@ -259,7 +259,7 @@
         android:layout_width="140dp"
         android:layout_height="28dp"
         android:layout_marginTop="19dp"
-        android:layout_below="@+id/ll_top_title"
+        android:layout_below="@+id/ll_top_title_3"
         android:layout_marginStart="12dp"
         app:bl_corners_radius="10dp"
         app:bl_solid_color="@color/white_80">
@@ -307,7 +307,7 @@
         android:layout_width="200dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="19dp"
-        android:layout_below="@+id/ll_top_title"
+        android:layout_below="@+id/ll_top_title_4"
         android:layout_marginStart="12dp"
         app:bl_corners_radius="10dp"
         app:bl_solid_color="@color/white_80">
@@ -537,7 +537,7 @@
     <LinearLayout
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:id="@+id/ll_top_title"
+        android:id="@+id/ll_top_title_5"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="65dp">

@@ -34,7 +34,7 @@ public class e implements com.ss.ugc.live.b.a.c.g {
         }
         HashMap hashMap = new HashMap();
         hashMap.put("action", Integer.valueOf(((aa) ZeusTransformUtils.preCheckCast(bVar2, aa.class, "com.byted.broadcast.lite")).a()));
-        com.bytedance.android.live.core.c.f.a("ttlive_control_message_status", 1, hashMap);
+        com.bytedance.android.live.core.monitor.f.a("ttlive_control_message_status", 1, hashMap);
     }
 
     public void a() {

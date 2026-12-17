@@ -27,7 +27,7 @@
             android:layout_marginRight="20dp"
             android:layout_marginBottom="22dp"
             android:text="知道了 我再去练习一下"
-            android:layout_alignBottom="@+id/iv_bg"
+            android:layout_alignBottom="@+id/iv_bg_2"
             app:bl_corners_radius="22dp"
             app:bl_solid_color="#349dfd"/>
     </RelativeLayout>
@@ -37,6 +37,6 @@
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:src="@drawable/icon_pop_close"
-        android:layout_below="@+id/rl_content"
+        android:layout_below="@+id/rl_content_2"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

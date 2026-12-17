@@ -36,7 +36,7 @@ import com.bytedance.android.livesdk.gift.platform.core.api.GiftRetrofitApi;
 import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.c.s;
+import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.user.LoginParams;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.android.livesdk.utils.k;
@@ -189,7 +189,7 @@ public class a extends c implements View.OnClickListener {
             HashMap hashMap = new HashMap();
             hashMap.put("request_page", "live_detail");
             hashMap.put("panel_position", "room_detail");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_convenient_gift_panel_show", hashMap, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_convenient_gift_panel_show", hashMap, new Object[]{s.class, Room.class});
         }
     }
 
@@ -213,7 +213,7 @@ public class a extends c implements View.OnClickListener {
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.d.getId()));
         hashMap.put("anchor_id", this.d.getOwnerUserId());
         hashMap.put("guide_style", this.h == 3 ? "charge" : "convenient_gift");
-        com.bytedance.android.livesdk.u.h.a().a("gift_guide_popup_click", hashMap, new Object[]{new s().b("live_function").f("click").a("live_detail").c("gift_guide_popup"), Room.class});
+        com.bytedance.android.livesdk.log.h.a().a("gift_guide_popup_click", hashMap, new Object[]{new s().b("live_function").f("click").a("live_detail").c("gift_guide_popup"), Room.class});
         if (!((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().d()) {
             ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), LoginParams.a().setMsg(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_login_dialog_2_1_live_gift, "string", "ttlive_login_dialog_2_1_live_gift"))).setSource("gift").setFromType(-1).build()).subscribe();
             return;
@@ -226,7 +226,7 @@ public class a extends c implements View.OnClickListener {
             HashMap hashMap2 = new HashMap();
             hashMap2.put("request_page", "live_detail");
             hashMap2.put("panel_position", "room_detail");
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_convenient_gift_panel_click", hashMap2, new Object[]{s.class, Room.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_convenient_gift_panel_click", hashMap2, new Object[]{s.class, Room.class});
             dismiss();
             return;
         }

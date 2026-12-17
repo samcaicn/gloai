@@ -15,12 +15,12 @@ import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.gift.platform.core.utils.GiftLogUtils;
 import com.bytedance.android.livesdk.gift.util.f;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
+import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.c.u;
-import com.bytedance.android.livesdk.u.c.v;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.model.u;
+import com.bytedance.android.livesdk.log.model.v;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -127,7 +127,7 @@ public class c {
             objArr[3] = com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar);
             objArr[4] = ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.linkpk.b.class), com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog();
             objArr[5] = new v();
-            objArr[6] = com.bytedance.android.livesdk.u.c.j.a();
+            objArr[6] = com.bytedance.android.livesdk.log.model.j.a();
             a.a("send_prop", hashMap, objArr);
             return;
         }
@@ -190,7 +190,7 @@ public class c {
         objArr2[3] = com.bytedance.android.livesdk.gift.platform.core.utils.d.a(jVar);
         objArr2[4] = ((com.bytedance.android.live.linkpk.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.linkpk.b.class), com.bytedance.android.live.linkpk.b.class, "com.byted.broadcast.lite")).getLinkCrossRoomLog();
         objArr2[5] = u.class;
-        objArr2[6] = com.bytedance.android.livesdk.u.c.j.a();
+        objArr2[6] = com.bytedance.android.livesdk.log.model.j.a();
         a3.a("livesdk_send_gift", hashMap, objArr2);
         GiftLogUtils.a(GiftManager.inst().findGiftById(jVar.g), room, aVar);
     }

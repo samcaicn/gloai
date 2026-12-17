@@ -21,9 +21,9 @@ import com.bytedance.android.livesdk.chatroom.model.RecommendedRooms;
 import com.bytedance.android.livesdk.chatroom.ui.v;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
-import com.bytedance.android.livesdk.u.b.i;
+import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.u.c.p;
-import com.bytedance.android.livesdk.u.l;
+import com.bytedance.android.livesdk.log.l;
 import com.bytedance.android.livesdk.utils.ar;
 import com.bytedance.android.livesdk.widget.LiveCoverOptView;
 import com.bytedance.android.livesdkapi.base.Observer;
@@ -124,7 +124,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
 
         public final void a(Map<String, String> map) {
             this.a.putAll((Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(this.a, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(this.a, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class});
         }
     }
 
@@ -585,7 +585,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
             map2.put("sub_info", String.valueOf(imageModel2.getImageType()));
         }
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("basic_info", jSONObject.toString());
-        com.bytedance.android.livesdk.u.h.a().a("live_cover_info", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
+        com.bytedance.android.livesdk.log.h.a().a("live_cover_info", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[0]);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -608,7 +608,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("enter_method", "live_cover");
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("order", String.valueOf(i + 1));
         hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(room), Map.class, "com.byted.broadcast.lite"));
-        i a2 = com.bytedance.android.livesdk.u.h.a().a(com.bytedance.android.livesdk.u.c.s.class);
+        i a2 = com.bytedance.android.livesdk.log.h.a().a(com.bytedance.android.livesdk.log.model.s.class);
         String a3 = l.-CC.a("enter_from_merge", a2);
         String a4 = l.-CC.a("enter_method", a2);
         if (kotlin.jvm.internal.l.a("live_merge", a3)) {
@@ -620,7 +620,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         }
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.-CC.a("from_room_id", a2));
         if (room.getLinkMicInfo() == null) {
-            com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class, new com.bytedance.android.livesdk.u.c.s()});
+            com.bytedance.android.livesdk.log.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class, new com.bytedance.android.livesdk.log.model.s()});
         } else {
             ((y) ZeusTransformUtils.preCheckCast(Observable.just(room.getLinkMicInfo()).map((Function) ZeusTransformUtils.preCheckCast(a.a, Function.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.io()).observeOn(Schedulers.io()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new b(hashMap), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(c.a, Consumer.class, "com.byted.broadcast.lite"));
         }

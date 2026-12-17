@@ -398,8 +398,8 @@
                     android:text="wx"
                     android:singleLine="true"
                     android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/tv_skip_bind"
-                    android:layout_toEndOf="@+id/tv_bind_wx"
+                    android:layout_toStartOf="@+id/tv_skip_bind_2"
+                    android:layout_toEndOf="@+id/tv_bind_wx_2"
                     android:layout_marginHorizontal="20dp"/>
                 <View
                     android:background="#edf3ff"
@@ -447,7 +447,7 @@
                     android:scaleType="centerCrop"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="27dp"
-                    android:layout_toStartOf="@+id/tv_skip_change_yc_head"
+                    android:layout_toStartOf="@+id/tv_skip_change_yc_head_2"
                     app:border_color="@color/font_main"
                     app:border_width="1dp"
                     app:is_circle="true"/>
@@ -504,8 +504,8 @@
                     android:text="易创昵称"
                     android:singleLine="true"
                     android:layout_centerVertical="true"
-                    android:layout_toStartOf="@+id/tv_skip_change_yc_name"
-                    android:layout_toEndOf="@+id/tv_yc_nc_txt"
+                    android:layout_toStartOf="@+id/tv_skip_change_yc_name_2"
+                    android:layout_toEndOf="@+id/tv_yc_nc_txt_2"
                     android:layout_marginHorizontal="20dp"/>
                 <View
                     android:background="#edf3ff"

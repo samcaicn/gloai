@@ -32,8 +32,8 @@ import com.bytedance.android.live.liveinteract.plantform.ui.LinkNoScrollViewPage
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.f;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.util.JavaCalls;
@@ -386,6 +386,6 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void g() {
-        com.bytedance.android.live.liveinteract.plantform.g.m.a(this.g, "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_bells_off_swing.webp");
+        com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.g, "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_bells_off_swing.webp");
     }
 }
