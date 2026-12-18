@@ -59,6 +59,14 @@ if sample_names:
         import re as _re
         hits = _re.findall(r'<attr[^>]*name="' + _re.escape(name) + r'"[^>]*/?>', raw)
         print(f"  raw_hits_for_{name}={len(hits)} sample={hits[:3]}")
+        # 打印第一个 android:alpha 在文件里的上下文（前后各 3 行），看是否在 declare-styleable 内
+        idx = raw.find('name="' + name + '"')
+        if idx >= 0:
+            start = max(0, raw.rfind("\n", 0, idx - 200))
+            end = raw.find("\n", idx + 50)
+            ctx = raw[start:end]
+            print(f"  --- context for {name} ---")
+            print(ctx[:600])
 
 for (t, n, c), v in sorted(dup)[:80]:
     print(f"{v}x {t} {n}")
