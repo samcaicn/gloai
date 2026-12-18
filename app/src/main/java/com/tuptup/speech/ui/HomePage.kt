@@ -179,6 +179,10 @@ fun AssistantPage(vm: MainViewModel, mod: Modifier, onLive: () -> Unit,
     val ctx = LocalContext.current
     val settings = remember { Settings(ctx) }
     val loggedCount = Platforms.ALL.count { settings.isPlatformLoggedIn(it.name) }
+    // 局域网中继开启时，评论来自 PC 服务，登录计数不再有意义，界面展示中继状态
+    val relayOn = settings.relayEnabled
+    val relay = remember { com.tuptup.speech.live.RelayCommentClient.get(ctx) }
+    val relayStatus by relay.status.collectAsState()
     val history by vm.history.collectAsState()
     val ui by vm.ui.collectAsState()
     val client = remember { LiveCommentClient.get(ctx) }
@@ -193,7 +197,13 @@ fun AssistantPage(vm: MainViewModel, mod: Modifier, onLive: () -> Unit,
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             MetricCard("评论历史", history.size.toString(), Success, Modifier.weight(1f), onComments)
             MetricCard("话术池", ui.scriptCount.toString(), AiPurple, Modifier.weight(1f)) { onTab(2) }
-            MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f)) { onLive() }
+            if (relayOn) {
+                // 中继模式：第三张卡改为中继状态，一眼看出采集来源是否在线
+                MetricCard("评论来源", if (relayStatus.startsWith("已连接")) "中继" else "未连接",
+                    Accent, Modifier.weight(1f)) { onTab(2) }
+            } else {
+                MetricCard("已接平台", loggedCount.toString(), Accent, Modifier.weight(1f)) { onLive() }
+            }
         }
         HomeSectionTitle("快捷入口", "QUICK")
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -204,13 +214,24 @@ fun AssistantPage(vm: MainViewModel, mod: Modifier, onLive: () -> Unit,
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 QuickItem(Icons.Default.Mic, "AI 陪播", AccentSoft, AccentDeep, Modifier.weight(1f)) { onCompanion() }
-                QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
+                // 局域网模式：折叠平台登录入口，改为「中继设置」直达设置页
+                if (relayOn) {
+                    QuickItem(Icons.Default.Lan, "中继设置", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onTab(2) }
+                } else {
+                    QuickItem(Icons.Default.LiveTv, "平台登录", Gold.copy(alpha = 0.14f), Color(0xFFB45309), Modifier.weight(1f)) { onLive() }
+                }
                 Spacer(Modifier.weight(1f))
             }
         }
         HomeSectionTitle("运行状态", "STATUS")
         HomeCardBox {
-            StatusLine("评论采集", liveStatus, liveStatus.contains("已"))
+            if (relayOn) {
+                // 中继模式：展示服务地址与连接态，代替 WebView 采集状态
+                StatusLine("局域网中继", "$relayStatus ${if (settings.relayHost.isNotBlank()) settings.relayHost else ""}".trim(),
+                    relayStatus.startsWith("已连接"))
+            } else {
+                StatusLine("评论采集", liveStatus, liveStatus.contains("已"))
+            }
             StatusLine("评论历史", "${history.size} 条", history.isNotEmpty())
             StatusLine("当前音色", engine.take(28), engine != "未初始化")
         }

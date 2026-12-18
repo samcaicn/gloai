@@ -97,6 +97,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 onNewComment(user, text, ts)
             }
         }
+        // 局域网评论中继：PC 采集器推评论进来，App 不登录任何平台直接消费（SSE/拉取二选一）。
+        // 复用同一条链路：注入 LiveCommentClient + onNewComment（播讲 / AI 回复 / 落库全一致）。
+        syncRelay()
         // 暂停/继续联动：暂停会杀掉播放器，onDone 不再回调，必须手动复位 speakingNow，
         // 否则点「继续」后 pump() 被 speakingNow 卡死；继续时立即恢复随机续播（循环播放）。
         // 注意：pump 依赖的 _queue/mainHandler 等属性在 init 之后才初始化，且 Main.immediate
@@ -561,6 +564,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 android.util.Log.w("LlmApi", "回复为空/失败：mode=${result.mode} lines=${result.lines} note=${result.note}")
             }
         }
+    }
+
+    /**
+     * 局域网中继开关同步：设置页切换后调用；开启即启动，关闭即停止。
+     * 评论一律走 onNewComment（与网页登录采集同一链路）。
+     */
+    fun syncRelay() {
+        val relay = com.tuptup.speech.live.RelayCommentClient.get(getApplication())
+        if (!settings.relayEnabled) { relay.stop(); return }
+        relay.onComment = { user, text, ts ->
+            com.tuptup.speech.live.LiveCommentClient.get(getApplication())
+                .injectComment(user, text)
+            onNewComment(user, text, ts)
+        }
+        relay.start()
     }
 
     /** 当前采集平台标记：视频号走 RPA，其余由 LiveSheet 设置 */
