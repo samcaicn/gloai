@@ -21,6 +21,4 @@ public abstract class LongIterator implements Iterator<Long>, KMappedMarker {
         return Long.valueOf(nextLong());
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.Iterator
 }

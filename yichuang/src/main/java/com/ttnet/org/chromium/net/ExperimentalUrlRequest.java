@@ -50,7 +50,5 @@ public abstract class ExperimentalUrlRequest extends UrlRequest {
 
         @Override // com.ttnet.org.chromium.net.UrlRequest.Builder
         public abstract Builder setUploadDataProvider(UploadDataProvider uploadDataProvider, Executor executor);
-
-        @Override // com.ttnet.org.chromium.net.UrlRequest.Builder
     }
 }

@@ -21,6 +21,4 @@ public abstract class CharIterator implements Iterator<Character>, KMappedMarker
         return Character.valueOf(nextChar());
     }
 
-    /* JADX WARN: Can't rename method to resolve collision */
-    @Override // java.util.Iterator
 }

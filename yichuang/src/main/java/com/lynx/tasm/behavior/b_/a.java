@@ -23,7 +23,7 @@ public class a {
     private com.lynx.tasm.animation.a g;
     private com.lynx.tasm.animation.a h;
     private String i;
-    private int com.lynx.tasm.behavior.b_.b = 0;
+    private int b = 0;
     private ViewGroup c = null;
     private UIGroup d = null;
     private volatile boolean j = false;
@@ -111,7 +111,7 @@ public class a {
         this.e = aVar;
     }
 
-    public void com.lynx.tasm.behavior.b_.b(com.lynx.tasm.animation.a aVar) {
+    public void b(com.lynx.tasm.animation.a aVar) {
         this.f = aVar;
     }
 
@@ -134,7 +134,7 @@ public class a {
         }
     }
 
-    public void com.lynx.tasm.behavior.b_.b() {
+    public void b() {
         com.lynx.tasm.animation.a aVar;
         if (!com.lynx.tasm.behavior.b_.b.b().a() || e() || (aVar = this.h) == null) {
             return;
@@ -183,7 +183,7 @@ public class a {
         }
         this.l.put(aVar.a(), new com.lynx.tasm.behavior.b_.b.c(this, cVar2) { // from class: com.lynx.tasm.behavior.b_.a.3
             final /* synthetic */ com.lynx.tasm.behavior.b_.b.c a;
-            final /* synthetic */ a com.lynx.tasm.behavior.b_.b;
+            final /* synthetic */ a b;
 
             {
                 com.lynx.tasm.behavior.b_.b.c cVar3 = (com.lynx.tasm.behavior.b_.b.c) ZeusTransformUtils.wrapperContextForParams(cVar2, com.lynx.tasm.behavior.b_.b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -228,7 +228,7 @@ public class a {
             c(this.i);
             this.l.put(this.e.a(), new com.lynx.tasm.behavior.b_.b.c(this, interfaceC0154b2) { // from class: com.lynx.tasm.behavior.b_.a.4
                 final /* synthetic */ com.lynx.tasm.behavior.b_.b.InterfaceC0154b a;
-                final /* synthetic */ a com.lynx.tasm.behavior.b_.b;
+                final /* synthetic */ a b;
 
                 {
                     com.lynx.tasm.behavior.b_.b.InterfaceC0154b interfaceC0154b3 = (com.lynx.tasm.behavior.b_.b.InterfaceC0154b) ZeusTransformUtils.wrapperContextForParams(interfaceC0154b2, com.lynx.tasm.behavior.b_.b.InterfaceC0154b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -259,7 +259,7 @@ public class a {
         return this.j || this.k;
     }
 
-    public void com.lynx.tasm.behavior.b_.b(String str) {
+    public void b(String str) {
         this.i = str;
         com.lynx.tasm.behavior.b_.b.b().a(this.a, str);
     }
