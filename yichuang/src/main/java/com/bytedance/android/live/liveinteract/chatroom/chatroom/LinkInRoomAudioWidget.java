@@ -35,7 +35,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.AudioTalk
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.AudioTalkInviteDialogFragment;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.IAudioTalkService;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.dialog.AudioTalkBeInvitedDialog;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.c;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.c;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.p;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkAnchorApi;
@@ -64,8 +64,8 @@ import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.common.utility.collection.WeakHandler;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -88,7 +88,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     private int A;
     private boolean B;
     private boolean C;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.c D;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.c D;
     private AudioTalkAppLogger E;
     private AudioTalkInviteDialogFragment.b F;
     private AudioTalkApplyDialogFragment.b G;
@@ -109,16 +109,16 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.b f;
     private u g;
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.j.a h;
-    private com.ss.avframework.livestreamv2.c.b i;
+    private com.ss.avframework.livestreamv2.c_.b i;
     private WeakHandler j;
     private com.bytedance.android.live.pushstream.b k;
-    private com.bytedance.android.livesdk.chatroom.g.d l;
+    private com.bytedance.android.livesdk.chatroom.g_.d l;
     private Runnable m;
-    private com.bytedance.android.livesdk.chatroom.g.f n;
+    private com.bytedance.android.livesdk.chatroom.g_.f n;
     private boolean o;
     private e.b p;
     private ToolbarAudioInteractBehavior q;
-    private com.bytedance.android.live.liveinteract.api.c.b r;
+    private com.bytedance.android.live.liveinteract.api.c_.b r;
     private Room s;
     private long t;
     private boolean u;
@@ -137,7 +137,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     }
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.BaseLinkWidget
@@ -146,7 +146,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer
@@ -161,14 +161,14 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         AnonymousClass1() {
         }
 
-        public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long j, final Object... objArr) {
+        public void a(com.ss.avframework.livestreamv2.c_.b bVar, final int i, final long j, final Object... objArr) {
             LinkInRoomAudioWidget.this.H.add(Observable.just(1).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$1$5UCbXogAdp5c2wQWF7PQkfBHi1k
                 public final void accept(Object obj) {
                     LinkInRoomAudioWidget.AnonymousClass1.this.a(i, j, objArr, (Integer) obj);
                 }
             }, new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$1$lNZrxMBVhMP16P7kIGbCiWEZlUQ
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.liveinteract.api.c.c.a("rtc_info", (Throwable) obj);
+                    com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_info", (Throwable) obj);
                 }
             }));
         }
@@ -206,14 +206,14 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
             }
         }
 
-        public void a(com.ss.avframework.livestreamv2.c.b bVar, final int i, final long j, final Exception exc) {
+        public void a(com.ss.avframework.livestreamv2.c_.b bVar, final int i, final long j, final Exception exc) {
             LinkInRoomAudioWidget.this.H.add(Observable.just(1).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$1$kMqy4DyQ9PHU5vhFFRJZdVTHNFw
                 public final void accept(Object obj) {
                     LinkInRoomAudioWidget.AnonymousClass1.this.a(i, j, exc, (Integer) obj);
                 }
             }, new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$1$NnSAxIswIaEEAYd7fyQUcJq4K2o
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.liveinteract.api.c.c.a("rtc_error", (Throwable) obj);
+                    com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_error", (Throwable) obj);
                 }
             }));
         }
@@ -233,9 +233,9 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         }
     }
 
-    public LinkInRoomAudioWidget(com.bytedance.android.live.pushstream.b bVar, com.bytedance.android.livesdk.chatroom.g.f fVar) {
+    public LinkInRoomAudioWidget(com.bytedance.android.live.pushstream.b bVar, com.bytedance.android.livesdk.chatroom.g_.f fVar) {
         com.bytedance.android.live.pushstream.b bVar2 = (com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.chatroom.g.f fVar2 = (com.bytedance.android.livesdk.chatroom.g.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.chatroom.g.f.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.chatroom.g_.f fVar2 = (com.bytedance.android.livesdk.chatroom.g_.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.chatroom.g_.f.class, "com.byted.broadcast.lite");
         this.w = com.bytedance.android.live.liveinteract.plantform.c.a.h;
         this.A = 0;
         this.H = new CompositeDisposable();
@@ -348,7 +348,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
             p();
         }
         if (this.o) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.c cVar = this.D;
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.c cVar = this.D;
             if (cVar != null) {
                 cVar.a();
             }
@@ -384,11 +384,11 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         if (audioTalkBeInvitedDialog != null) {
             audioTalkBeInvitedDialog.dismiss();
         }
-        com.bytedance.android.livesdk.chatroom.g.d dVar = this.l;
+        com.bytedance.android.livesdk.chatroom.g_.d dVar = this.l;
         if (dVar != null) {
             dVar.d();
         }
-        com.ss.avframework.livestreamv2.c.b bVar = this.i;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.i;
         if (bVar != null) {
             bVar.e();
             this.i.f();
@@ -445,7 +445,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         if (!this.e.o_() || this.i == null) {
             return;
         }
-        com.bytedance.android.livesdk.chatroom.g.d dVar = this.l;
+        com.bytedance.android.livesdk.chatroom.g_.d dVar = this.l;
         if (dVar != null) {
             dVar.b();
         }
@@ -454,7 +454,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
             this.i.a(true);
             HashMap hashMap = new HashMap();
             hashMap.put("switch", true);
-            com.bytedance.android.live.liveinteract.api.c.c.a("rtc_switch_audio", hashMap, com.bytedance.android.live.linkpk.d.h());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_switch_audio", hashMap, com.bytedance.android.live.linkpk.d.h());
             this.f.b(this.e.c());
         }
         this.i.c(false);
@@ -476,11 +476,11 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
             this.i.a(false);
             HashMap hashMap = new HashMap();
             hashMap.put("switch", false);
-            com.bytedance.android.live.liveinteract.api.c.c.a("rtc_switch_audio", hashMap, com.bytedance.android.live.linkpk.d.h());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_switch_audio", hashMap, com.bytedance.android.live.linkpk.d.h());
             if (this.f.b() == 0) {
                 this.f.a(this.e.c());
             }
-            com.bytedance.android.livesdk.chatroom.g.d dVar = this.l;
+            com.bytedance.android.livesdk.chatroom.g_.d dVar = this.l;
             if (dVar != null) {
                 dVar.a();
             }
@@ -619,9 +619,9 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.a
     public void b_(Throwable th) {
         if (isViewValid()) {
-            com.bytedance.android.live.liveinteract.api.c.c.a("reply_fail", th);
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("reply_fail", th);
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
             }
         }
     }
@@ -654,13 +654,13 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     public void b(Throwable th) {
         if (isViewValid()) {
             c(false);
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                int b2 = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b();
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                int b2 = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b();
                 if (30010 == b2) {
-                    a((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite"));
+                    a((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite"));
                     return;
                 } else if (b2 == 31011) {
-                    ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLatestBanRecord(13L).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$ptpxv4IC-t-jFr8gEKgTQFeb6so
+                    ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLatestBanRecord(13L).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkInRoomAudioWidget$ptpxv4IC-t-jFr8gEKgTQFeb6so
                         public final void accept(Object obj) {
                             LinkInRoomAudioWidget.this.a((com.bytedance.android.live.network.response.d) obj);
                         }
@@ -767,16 +767,16 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         this.e.k();
     }
 
-    private void a(com.bytedance.android.live.base.c.b bVar) {
-        com.bytedance.android.live.base.model.f.a aVar;
+    private void a(com.bytedance.android.live.base.c_.b bVar) {
+        com.bytedance.android.live.base.model.f_.a aVar;
         HashMap hashMap = new HashMap();
         hashMap.put("verify_type", "realname");
         com.bytedance.android.livesdk.u.h.a().a("livesdk_guest_connection_verify_popup_show", hashMap, new Object[]{Room.class, s.class});
         try {
-            aVar = (com.bytedance.android.live.base.model.f.a) ZeusTransformUtils.preCheckCast(GsonHelper.get().fromJson(bVar.e(), com.bytedance.android.live.base.model.f.a.class), com.bytedance.android.live.base.model.f.a.class, "com.byted.broadcast.lite");
+            aVar = (com.bytedance.android.live.base.model.f_.a) ZeusTransformUtils.preCheckCast(GsonHelper.get().fromJson(bVar.e(), com.bytedance.android.live.base.model.f_.a.class), com.bytedance.android.live.base.model.f_.a.class, "com.byted.broadcast.lite");
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b("audio_talk_context", e);
-            com.bytedance.android.live.core.b.a.b("audio_talk_context", bVar.e());
+            com.bytedance.android.live.core.b_.a.b("audio_talk_context", e);
+            com.bytedance.android.live.core.b_.a.b("audio_talk_context", bVar.e());
             aVar = null;
         }
         Activity activity = (Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.a(this.context), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite");
@@ -846,8 +846,8 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     public void c(Throwable th) {
         if (isViewValid()) {
             c(false);
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
             } else {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_apply_failed, "string", "ttlive_live_interact_apply_failed"));
             }
@@ -918,16 +918,16 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
                 this.s.getStreamUrl().getExtra().isEnableH265();
             }
             com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
-            com.bytedance.android.live.liveinteract.api.c.c.a("rtc_turn_on", new HashMap(), com.bytedance.android.live.linkpk.d.h());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_turn_on", new HashMap(), com.bytedance.android.live.linkpk.d.h());
             this.e.d();
-            this.D = new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.c(this);
-            com.ss.avframework.livestreamv2.c.b.e.a i = new com.ss.avframework.livestreamv2.c.b.e.b().a(this.D).i("#1F212C");
+            this.D = new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.c(this);
+            com.ss.avframework.livestreamv2.c_.b_.e_.a i = new com.ss.avframework.livestreamv2.c_.b_.e_.b().a(this.D).i("#1F212C");
             i.a(this.context).g(h.i).c(5).a(a.l.b).e(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_stream_project_key, "string", "ttlive_stream_project_key"))).a(a.e.c).a(300).a(this.o ? a.d.a : a.d.b).d(3).a(true).b(((Long) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_SEI_UPDATE_INTERVAL.getValue(), Long.class, "com.byted.broadcast.lite")).intValue());
             this.D.a(i);
             if (this.o) {
                 ((com.bytedance.android.live.broadcast.api.c.d) ZeusTransformUtils.preCheckCast(this.l, com.bytedance.android.live.broadcast.api.c.d.class, "com.byted.broadcast.lite")).a(3553);
                 i.h(this.e.e()).e(true).a(a.h.b);
-                this.i = ((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.preCheckCast(this.l, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite")).a(i);
+                this.i = ((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.preCheckCast(this.l, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite")).a(i);
                 this.D.a(i);
             } else {
                 i.a(a.h.b);
@@ -939,7 +939,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
             }
             this.i.a(this.L);
             this.i.a();
-            com.bytedance.android.live.liveinteract.api.c.b bVar = new com.bytedance.android.live.liveinteract.api.c.b();
+            com.bytedance.android.live.liveinteract.api.c_.b bVar = new com.bytedance.android.live.liveinteract.api.c_.b();
             this.r = bVar;
             bVar.a(this.i);
         }
@@ -948,15 +948,15 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.a
     public void i() {
         if (isViewValid()) {
-            com.bytedance.android.livesdk.chatroom.g.d dVar = this.l;
+            com.bytedance.android.livesdk.chatroom.g_.d dVar = this.l;
             if (dVar != null) {
                 dVar.d();
             }
             if (this.i != null) {
-                com.bytedance.android.live.liveinteract.api.c.c.a("rtc_turn_off", new HashMap(), com.bytedance.android.live.linkpk.d.h());
+                com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_turn_off", new HashMap(), com.bytedance.android.live.linkpk.d.h());
                 this.i.e();
                 this.i.f();
-                com.bytedance.android.live.liveinteract.api.c.b bVar = this.r;
+                com.bytedance.android.live.liveinteract.api.c_.b bVar = this.r;
                 if (bVar != null) {
                     bVar.a();
                     return;
@@ -975,19 +975,19 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.a
     public void f(Throwable th) {
         if (isViewValid()) {
-            com.bytedance.android.live.liveinteract.api.c.c.a("join_fail", th);
+            com.bytedance.android.live.liveinteract.api.c_.c.a("join_fail", th);
             o.a(this.context, th);
         }
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.a
     public void b(boolean z) {
-        com.ss.avframework.livestreamv2.c.b bVar;
+        com.ss.avframework.livestreamv2.c_.b bVar;
         if (isViewValid() && (bVar = this.i) != null) {
             bVar.a(z);
             HashMap hashMap = new HashMap();
             hashMap.put("switch", Boolean.valueOf(z));
-            com.bytedance.android.live.liveinteract.api.c.c.a("rtc_switch_audio", hashMap, com.bytedance.android.live.linkpk.d.h());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_switch_audio", hashMap, com.bytedance.android.live.linkpk.d.h());
             ToolbarAudioInteractBehavior toolbarAudioInteractBehavior = this.q;
             if (toolbarAudioInteractBehavior != null) {
                 toolbarAudioInteractBehavior.a(z);
@@ -1003,7 +1003,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     /* JADX INFO: Access modifiers changed from: private */
     public void t() {
         if (isViewValid()) {
-            com.bytedance.android.live.liveinteract.api.c.c.a("rtc_turn_on_success", new HashMap(), com.bytedance.android.live.linkpk.d.h());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_turn_on_success", new HashMap(), com.bytedance.android.live.linkpk.d.h());
             LinkControlWidget.b("fm", ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue());
             if (!this.o) {
                 this.t = System.currentTimeMillis();
@@ -1027,7 +1027,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         if (str != null) {
             hashMap.put("error_msg", str);
         }
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_turn_on_failed", hashMap, com.bytedance.android.live.linkpk.d.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_turn_on_failed", hashMap, com.bytedance.android.live.linkpk.d.h());
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.a(this.e.d().toString(), 1, i);
         this.e.g();
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_turn_on_failed_common, "string", "ttlive_live_interact_turn_on_failed_common"));
@@ -1036,11 +1036,11 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
 
     /* JADX INFO: Access modifiers changed from: private */
     public void u() {
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.c cVar = this.D;
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.c cVar = this.D;
         if (cVar != null) {
             cVar.a();
         }
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_turn_off_success", new HashMap(), com.bytedance.android.live.linkpk.d.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_turn_off_success", new HashMap(), com.bytedance.android.live.linkpk.d.h());
         LinkControlWidget.r();
         if (this.o) {
             this.dataCenter.a("cmd_interact_state_change", new v(11));
@@ -1052,7 +1052,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
 
     /* JADX INFO: Access modifiers changed from: private */
     public void b(int i, String str) {
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.c cVar = this.D;
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.c cVar = this.D;
         if (cVar != null) {
             cVar.a();
         }
@@ -1061,7 +1061,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         if (str != null) {
             hashMap.put("error_msg", str);
         }
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_turn_off_failed", hashMap, com.bytedance.android.live.linkpk.d.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_turn_off_failed", hashMap, com.bytedance.android.live.linkpk.d.h());
         this.e.i();
     }
 
@@ -1076,7 +1076,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         Disposable disposable;
         HashMap hashMap = new HashMap();
         hashMap.put("guest_linkmic_id", str);
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_user_join", hashMap, com.bytedance.android.live.linkpk.d.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_user_join", hashMap, com.bytedance.android.live.linkpk.d.h());
         u uVar = this.g;
         if (uVar == null || (a2 = uVar.a(uVar.b(str), str)) == null || a2.a() == null || (disposable = (Disposable) ZeusTransformUtils.preCheckCast(this.J.remove(a2.a().getId()), Disposable.class, "com.byted.broadcast.lite")) == null) {
             return;
@@ -1090,7 +1090,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         if (str != null) {
             hashMap.put("error_msg", str);
         }
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_on_error", hashMap, com.bytedance.android.live.linkpk.d.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_on_error", hashMap, com.bytedance.android.live.linkpk.d.h());
         Logger.e("audio_talk_context", "onError: " + str);
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_unrecoverable_error_happened, "string", "ttlive_live_interact_unrecoverable_error_happened"));
         this.e.l();
@@ -1103,7 +1103,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         p pVar;
         HashMap hashMap = new HashMap();
         hashMap.put("guest_linkmic_id", str);
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_user_leave", hashMap, com.bytedance.android.live.linkpk.d.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_user_leave", hashMap, com.bytedance.android.live.linkpk.d.h());
         if (this.o && (uVar = this.g) != null && (d = uVar.d(str)) != null && (pVar = this.e) != null) {
             pVar.c(d.getId(), d.getId());
         }
@@ -1200,7 +1200,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.p.a
     public boolean a(int i, bz.a aVar) {
         if (this.g.f() >= i) {
-            com.bytedance.android.live.core.b.a.b("ttlive_link", "intercept guide since online count hits limit");
+            com.bytedance.android.live.core.b_.a.b("ttlive_link", "intercept guide since online count hits limit");
             return false;
         }
         if (this.o) {
@@ -1212,7 +1212,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
         }
         AudioTalkBeInvitedDialog audioTalkBeInvitedDialog = this.f4487c;
         if (audioTalkBeInvitedDialog != null && audioTalkBeInvitedDialog.isShowing()) {
-            com.bytedance.android.live.core.b.a.b("ttlive_link", "intercept guide since guest is being invited");
+            com.bytedance.android.live.core.b_.a.b("ttlive_link", "intercept guide since guest is being invited");
             return false;
         }
         if (!a(aVar) && this.h != null) {
@@ -1261,24 +1261,24 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
     public void a(long j, final User user) {
         final String id = user.getId();
         if (this.K.contains(id)) {
-            com.bytedance.android.live.core.b.a.e("ttlive_link", "invite request already sent for " + user.getId());
+            com.bytedance.android.live.core.b_.a.e("ttlive_link", "invite request already sent for " + user.getId());
             return;
         }
         this.K.add(id);
-        this.H.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).invite(4, j, 8, user.getId()).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.chatroom.g.a.o>>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkInRoomAudioWidget.3
+        this.H.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).invite(4, j, 8, user.getId()).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.chatroom.g_.a_.o>>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkInRoomAudioWidget.3
             public /* synthetic */ void accept(Object obj) throws Exception {
                 a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
 
-            public void a(com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.chatroom.g.a.o> dVar) throws Exception {
+            public void a(com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.chatroom.g_.a_.o> dVar) throws Exception {
                 LinkInRoomAudioWidget.this.K.remove(id);
                 if (dVar == null || dVar.data == null) {
                     return;
                 }
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_video_talk_invite_toast, "string", "ttlive_interact_video_talk_invite_toast"));
-                com.bytedance.android.live.linkpk.d.h().a(((com.bytedance.android.livesdk.chatroom.g.a.o) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.g.a.o.class, "com.byted.broadcast.lite")).b);
+                com.bytedance.android.live.linkpk.d.h().a(((com.bytedance.android.livesdk.chatroom.g_.a_.o) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.g_.a_.o.class, "com.byted.broadcast.lite")).b);
                 if (LinkInRoomAudioWidget.this.F != null) {
-                    LinkInRoomAudioWidget.this.F.a((com.bytedance.android.livesdk.chatroom.g.a.o) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.g.a.o.class, "com.byted.broadcast.lite"));
+                    LinkInRoomAudioWidget.this.F.a((com.bytedance.android.livesdk.chatroom.g_.a_.o) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.g_.a_.o.class, "com.byted.broadcast.lite"));
                 }
                 com.bytedance.android.live.liveinteract.plantform.g.g.a(user.getId());
             }
@@ -1291,11 +1291,11 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
                 LinkInRoomAudioWidget.this.K.remove(id);
                 if (LinkInRoomAudioWidget.this.F != null) {
                     LinkInRoomAudioWidget.this.F.a(th);
-                } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                    au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+                } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                    au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
                 }
                 com.bytedance.android.live.liveinteract.plantform.g.g.a(user.getId(), th);
-                com.bytedance.android.live.core.b.a.b("ttlive_link", th);
+                com.bytedance.android.live.core.b_.a.b("ttlive_link", th);
             }
         }));
     }
@@ -1319,7 +1319,7 @@ public class LinkInRoomAudioWidget extends BaseLinkWidget implements Observer<co
                 public final void run() {
                     LinkInRoomAudioWidget.a(activity);
                 }
-            }).a(new com.bytedance.android.livesdk.ad.b.f() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkInRoomAudioWidget.5
+            }).a(new com.bytedance.android.livesdk.ad.b_.f() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkInRoomAudioWidget.5
                 public void b(String... strArr) {
                 }
 

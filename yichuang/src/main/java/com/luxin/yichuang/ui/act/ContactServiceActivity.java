@@ -18,9 +18,9 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
-import f.r.a.p.m;
-import f.w.a.f.f;
-import f.w.a.g.e;
+import f.r_.a.p.m;
+import f.w_.a.f.f_;
+import f.w_.a.g.e;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class ContactServiceActivity extends MyActivity {
@@ -46,11 +46,11 @@ public class ContactServiceActivity extends MyActivity {
                 return;
             }
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "客服_内容：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "客服_内容：" + value123);
             ContactServiceActivity.this.j = value123;
             ContactServiceActivity contactServiceActivity = ContactServiceActivity.this;
             contactServiceActivity.l();
-            f.g.a.b.w(contactServiceActivity).t(ContactServiceActivity.this.j).A0(ContactServiceActivity.this.ivServiceQRcode);
+            f.g_.a.b.w(contactServiceActivity).t(ContactServiceActivity.this.j).A0(ContactServiceActivity.this.ivServiceQRcode);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -66,7 +66,7 @@ public class ContactServiceActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             ContactServiceActivity.this.o();
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -91,12 +91,12 @@ public class ContactServiceActivity extends MyActivity {
             public a(c cVar) {
             }
 
-            @Override // f.r.a.p.m.b
+            @Override // f.r_.a.p.m.b
             public void a(boolean z) {
                 if (z) {
-                    f.w.a.m.b.f("二维码保存成功！");
+                    f.w_.a.m.b.f("二维码保存成功！");
                 } else {
-                    f.w.a.m.b.f("二维码保存失败！");
+                    f.w_.a.m.b.f("二维码保存失败！");
                 }
             }
         }
@@ -105,7 +105,7 @@ public class ContactServiceActivity extends MyActivity {
         }
 
         /* JADX WARN: Type inference failed for: r0v3, types: [com.luxin.yichuang.ui.act.ContactServiceActivity, android.content.Context, com.luxin.yichuang.app.MyActivity] */
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             if (TextUtils.isEmpty(ContactServiceActivity.this.j)) {
                 return;
@@ -133,12 +133,12 @@ public class ContactServiceActivity extends MyActivity {
             return;
         }
         this.j = serviceQRBean.getKfUrl();
-        f.g.a.b.w(this).t(this.j).A0(this.ivServiceQRcode);
+        f.g_.a.b.w(this).t(this.j).A0(this.ivServiceQRcode);
     }
 
     public void c0() {
         B();
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).P2(), new b());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).P2(), new b());
     }
 
     @Override // com.luxin.yichuang.app.MyActivity, com.six.common.base.BaseActivity
@@ -149,7 +149,7 @@ public class ContactServiceActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
     }
 
     @OnClick({R.id.tv_skip_wx, R.id.tv_save})
@@ -157,16 +157,16 @@ public class ContactServiceActivity extends MyActivity {
         int id = view.getId();
         if (id == 2131365280) {
             l();
-            new f.w.a.g.c(this).b(new c(), "android.permission.WRITE_EXTERNAL_STORAGE");
+            new f.w_.a.g.c(this).b(new c(), "android.permission.WRITE_EXTERNAL_STORAGE");
             return;
         }
         if (id != 2131365401) {
             return;
         }
         SkipWxBean skipWxBean = new SkipWxBean();
-        skipWxBean.setPhone(f.w.a.b.b.g());
+        skipWxBean.setPhone(f.w_.a.b.b.g());
         skipWxBean.setToWhere("../kefu/kefu");
-        f.w.a.m.c.d(f.w.a.m.f.a(skipWxBean));
+        f.w_.a.m.c.d(f.w_.a.m.f.a(skipWxBean));
         IWXAPI g = CommonApp.g();
         WXLaunchMiniProgram.Req req = new WXLaunchMiniProgram.Req();
         req.userName = "gh_4a745bd43255";
@@ -183,12 +183,12 @@ public class ContactServiceActivity extends MyActivity {
         }
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("vip_kf");
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean).f(j()), new a(false));
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean).f(j()), new a(false));
     }
 
     @Override // com.luxin.yichuang.app.MyActivity, com.six.common.base.BaseActivity
     public void q() {
-        f.w.a.m.a.a("initView");
+        f.w_.a.m.a.a("initView");
         this.e.setTitle("联系客服");
     }
 

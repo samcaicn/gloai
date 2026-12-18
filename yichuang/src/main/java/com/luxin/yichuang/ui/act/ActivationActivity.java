@@ -22,10 +22,10 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NiceImageView;
-import f.r.a.p.h;
-import f.w.a.b.c;
-import f.w.a.f.e;
-import f.w.a.f.f;
+import f.r_.a.p.h;
+import f.w_.a.b.c;
+import f.w_.a.f.e_;
+import f.w_.a.f.f_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class ActivationActivity extends MyActivity {
@@ -69,15 +69,15 @@ public class ActivationActivity extends MyActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.ActivationActivity$a$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0031a implements f.w.a.i.b.a {
+            public class C0031a implements f.w_.a.i.b.a {
                 public C0031a() {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                     ActivationActivity.this.finish();
                 }
@@ -101,7 +101,7 @@ public class ActivationActivity extends MyActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f("激活成功");
+                f.w_.a.m.b.f("激活成功");
             }
 
             /* JADX WARN: Type inference failed for: r0v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ActivationActivity] */
@@ -113,7 +113,7 @@ public class ActivationActivity extends MyActivity {
                     return;
                 }
                 UserBean data = baseObjectResponse.getData().getData();
-                f.w.a.b.b.N(data);
+                f.w_.a.b.b.N(data);
                 if (data.getVipStatus() == 1) {
                     str2 = data.getVipType2() == 4 ? "已激活为金牌会员" : (data.getVipId() == 138 || data.getVipId() == 141) ? "已激活为SVIP终身会员" : (data.getVipId() == 139 || data.getVipId() == 142) ? "已激活为SVIP年卡会员" : data.getVipId() == 1000 ? "已激活为SVIP体验会员" : "已激活为SVIP月卡会员";
                 } else {
@@ -136,14 +136,14 @@ public class ActivationActivity extends MyActivity {
                 var r0 = ActivationActivity.this;
                 r0.l();
                 JhTipPop jhTipPop = new JhTipPop(r0);
-                jhTipPop.e0("恭喜您，手机号:" + f.w.a.b.b.j().getPhone() + "\n" + str2);
+                jhTipPop.e0("恭喜您，手机号:" + f.w_.a.b.b.j().getPhone() + "\n" + str2);
                 jhTipPop.f0(new b());
                 jhTipPop.a0();
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                f.w.a.m.b.f("激活成功");
+                f.w_.a.m.b.f("激活成功");
             }
         }
 
@@ -168,7 +168,7 @@ public class ActivationActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).i2().f(ActivationActivity.this.j()), new C0030a(false));
+            f.a(((f.r_.a.h.d.a) e.a().b(f.r_.a.h.d.a_.class)).i2().f(ActivationActivity.this.j()), new C0030a(false));
         }
     }
 
@@ -185,7 +185,7 @@ public class ActivationActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "53客服_链接：" + value123);
+            f.w_.a.m.a.b("getConfigNew", "53客服_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -224,27 +224,27 @@ public class ActivationActivity extends MyActivity {
         if (id == 2131364870) {
             PtVipBean ptVipBean = new PtVipBean();
             ptVipBean.setKey123("53kf_url");
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new b());
+            f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new b());
             return;
         }
         if (id == 2131365092) {
             String upperCase = this.etInvitation.getText().toString().trim().toUpperCase();
             if (TextUtils.isEmpty(upperCase)) {
-                f.w.a.m.b.f("请输入激活码或者订单编号！");
+                f.w_.a.m.b.f("请输入激活码或者订单编号！");
                 return;
             }
             B();
             UseCdkRequest useCdkRequest = new UseCdkRequest();
             useCdkRequest.setCdk(upperCase);
-            useCdkRequest.setUserId(f.w.a.b.b.i());
-            f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).r2(useCdkRequest).f(k()), new a());
+            useCdkRequest.setUserId(f.w_.a.b.b.i());
+            f.a(((f.r_.a.h.d.a) e.a().b(f.r_.a.h.d.a_.class)).r2(useCdkRequest).f(k()), new a());
             return;
         }
         if (id != 2131365125) {
             return;
         }
         l();
-        String o = f.w.a.m.c.o(this);
+        String o = f.w_.a.m.c.o(this);
         if (TextUtils.isEmpty(o)) {
             D("剪切板内容为空!");
             return;
@@ -263,7 +263,7 @@ public class ActivationActivity extends MyActivity {
         this.e.setTitle("用激活码/订单编号开通会员");
         this.tvJhPhoneTip.setText("填写激活码/订单编号开通当前手机号为会员");
         this.etInvitation.setHint("请输入激活码/订单编号");
-        UserBean j = f.w.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         if (TextUtils.isEmpty(j.getName())) {
             this.tvUserName.setText("尾号：" + a0(j.getPhone()));
         } else {
@@ -271,7 +271,7 @@ public class ActivationActivity extends MyActivity {
         }
         if (!TextUtils.isEmpty(j.getHeadImage())) {
             l();
-            f.g.a.e i = f.g.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+            f.g_.a.e i = f.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
             i.G0(j.getHeadImage());
             i.A0(this.ivUserHead);
         }
@@ -305,7 +305,7 @@ public class ActivationActivity extends MyActivity {
                 this.ivVipType.setImageResource(R.drawable.icon_vip_nd);
             }
         }
-        String phone = f.w.a.b.b.j().getPhone();
+        String phone = f.w_.a.b.b.j().getPhone();
         if (!TextUtils.isEmpty(phone) && phone.length() == 11) {
             phone = phone.substring(0, 3) + "  " + phone.substring(3, 7) + "  " + phone.substring(7, 11);
         }

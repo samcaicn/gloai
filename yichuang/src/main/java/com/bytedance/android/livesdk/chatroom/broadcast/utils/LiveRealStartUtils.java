@@ -197,10 +197,10 @@ public final class LiveRealStartUtils {
             f.a().i();
             ((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a();
             ((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a(dialog);
-            if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) || activity2 == null) {
+            if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) || activity2 == null) {
                 return;
             }
-            new al.a((Context) ZeusTransformUtils.preCheckCast(activity2, Context.class, "com.byted.broadcast.lite"), 1).a((CharSequence) ZeusTransformUtils.preCheckCast("提示", CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c(), CharSequence.class, "com.byted.broadcast.lite")).a(false).b(false).a((CharSequence) ZeusTransformUtils.preCheckCast("结束试播", CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new d(activity2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a().show();
+            new al.a((Context) ZeusTransformUtils.preCheckCast(activity2, Context.class, "com.byted.broadcast.lite"), 1).a((CharSequence) ZeusTransformUtils.preCheckCast("提示", CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c(), CharSequence.class, "com.byted.broadcast.lite")).a(false).b(false).a((CharSequence) ZeusTransformUtils.preCheckCast("结束试播", CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new d(activity2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a().show();
         }
 
         /* JADX INFO: Access modifiers changed from: package-private */

@@ -71,7 +71,7 @@ public class YpSetPop extends BasePopupWindow {
     public TextView tvXzType;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.w.a.i.b.a {
+    public class a implements f.w_.a.i.b.a {
         public final /* synthetic */ TdScBhSetPop a;
         public final /* synthetic */ LiveThemeBean b;
 
@@ -96,7 +96,7 @@ public class YpSetPop extends BasePopupWindow {
                 if (YpSetPop.this.ivImg1 == null) {
                     return;
                 }
-                f.w.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -110,15 +110,15 @@ public class YpSetPop extends BasePopupWindow {
                     return;
                 }
                 if (!TextUtils.isEmpty(aVar.b.getThemejson())) {
-                    TemplateEntity templateEntity = (TemplateEntity) f.w.a.m.f.b(a.this.b.getThemejson(), TemplateEntity.class);
-                    List list = (List) f.w.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new C0029a(this).getType());
+                    TemplateEntity templateEntity = (TemplateEntity) f.w_.a.m.f.b(a.this.b.getThemejson(), TemplateEntity.class);
+                    List list = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new C0029a(this).getType());
                     if (list != null && list.size() > 0) {
                         Iterator it = list.iterator();
                         while (it.hasNext()) {
                             ((BgBean) it.next()).setProtect(this.d);
                         }
-                        templateEntity.setBgBeanJson(f.w.a.m.f.a(list));
-                        a.this.b.setThemejson(f.w.a.m.f.a(templateEntity));
+                        templateEntity.setBgBeanJson(f.w_.a.m.f.a(list));
+                        a.this.b.setThemejson(f.w_.a.m.f.a(templateEntity));
                     }
                 }
                 if (YpSetPop.this.p != null) {
@@ -132,16 +132,16 @@ public class YpSetPop extends BasePopupWindow {
             this.b = liveThemeBean;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             boolean e0 = this.a.e0();
             CommonRequest commonRequest = new CommonRequest();
             commonRequest.setId(this.b.getId());
             commonRequest.setProtect(e0);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).G0(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new C0028a(e0));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).G0(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new C0028a(e0));
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -162,7 +162,7 @@ public class YpSetPop extends BasePopupWindow {
                 if (YpSetPop.this.ivImg1 == null) {
                     return;
                 }
-                f.w.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -178,7 +178,7 @@ public class YpSetPop extends BasePopupWindow {
                 ypSetPop.k.setStatus(this.d);
                 YpSetPop ypSetPop2 = YpSetPop.this;
                 ypSetPop2.l0(ypSetPop2.k);
-                f.w.a.m.b.f("操作成功");
+                f.w_.a.m.b.f("操作成功");
                 if (YpSetPop.this.p != null) {
                     YpSetPop.this.p.d(2);
                 }
@@ -195,7 +195,7 @@ public class YpSetPop extends BasePopupWindow {
                 commonRequest.setId(YpSetPop.this.k.getId());
                 int i = YpSetPop.this.k.getStatus() == 1 ? 0 : 1;
                 commonRequest.setStatus(i);
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).S(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new a(i));
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).S(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new a(i));
             }
         }
     }
@@ -213,7 +213,7 @@ public class YpSetPop extends BasePopupWindow {
                 if (YpSetPop.this.ivImg1 == null) {
                     return;
                 }
-                f.w.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -225,7 +225,7 @@ public class YpSetPop extends BasePopupWindow {
                 if (YpSetPop.this.ivImg1 == null) {
                     return;
                 }
-                f.w.a.m.b.f("移除成功");
+                f.w_.a.m.b.f("移除成功");
                 if (YpSetPop.this.p != null) {
                     YpSetPop.this.p.d(1);
                 }
@@ -240,7 +240,7 @@ public class YpSetPop extends BasePopupWindow {
             if (z) {
                 CommonRequest commonRequest = new CommonRequest();
                 commonRequest.setId(YpSetPop.this.k.getId());
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).l(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new a());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).l(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new a());
             }
         }
     }
@@ -277,7 +277,7 @@ public class YpSetPop extends BasePopupWindow {
                 if (YpSetPop.this.ivImg1 == null) {
                     return;
                 }
-                f.w.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -289,7 +289,7 @@ public class YpSetPop extends BasePopupWindow {
                 if (YpSetPop.this.ivImg1 == null) {
                     return;
                 }
-                f.w.a.m.b.f("位置调整成功");
+                f.w_.a.m.b.f("位置调整成功");
                 if (YpSetPop.this.p != null) {
                     YpSetPop.this.p.a(this.d - 1);
                 }
@@ -309,13 +309,13 @@ public class YpSetPop extends BasePopupWindow {
                 return;
             }
             if (b <= 0 || b > YpSetPop.this.m) {
-                f.w.a.m.b.f("请输入1~" + YpSetPop.this.m + "的排序");
+                f.w_.a.m.b.f("请输入1~" + YpSetPop.this.m + "的排序");
                 return;
             }
             CommonRequest commonRequest = new CommonRequest();
             commonRequest.setId(YpSetPop.this.k.getId());
             commonRequest.setSort(b);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new a(b));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).U(commonRequest).f(((BaseActivity) YpSetPop.this.i()).k()), new a(b));
         }
     }
 
@@ -375,16 +375,16 @@ public class YpSetPop extends BasePopupWindow {
         this.tvBgCountsDesc.setText(liveThemeBean.getList().size() + "个场景");
         for (int i3 = 0; i3 < liveThemeBean.getList().size(); i3++) {
             if (i3 == 0) {
-                f.g.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg1);
+                f.g_.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg1);
             }
             if (i3 == 1) {
-                f.g.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg2);
+                f.g_.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg2);
             }
             if (i3 == 2) {
-                f.g.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg3);
+                f.g_.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg3);
             }
             if (i3 == 3) {
-                f.g.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg4);
+                f.g_.a.b.w(this.n).t(liveThemeBean.getList().get(i3).getPicUrl()).A0(this.ivImg4);
             }
         }
         l0(liveThemeBean);
@@ -418,7 +418,7 @@ public class YpSetPop extends BasePopupWindow {
                 return;
             case R.id.tv_change_index /* 2131364591 */:
                 if (this.o != 0) {
-                    f.w.a.m.b.f("修改位置只能在全部场景组分类里修改");
+                    f.w_.a.m.b.f("修改位置只能在全部场景组分类里修改");
                     return;
                 }
                 InputMarqueeDialog inputMarqueeDialog = new InputMarqueeDialog(i());

@@ -34,12 +34,12 @@ import com.luxin.yichuang.zb.ZbSettingConfig;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.d.f0;
-import f.r.a.d.p;
-import f.r.a.d.q0;
-import f.r.a.n.g.s;
-import f.r.a.p.e0;
-import f.r.a.p.z;
+import f.r_.a.d.f0;
+import f.r_.a.d.p;
+import f.r_.a.d.q0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.e0;
+import f.r_.a.p.z;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -171,19 +171,19 @@ public class TierQgBgSelPop extends BasePopupWindow {
         public void onClick(View view) {
             String a = this.a.a();
             if (TextUtils.isEmpty(a)) {
-                f.w.a.m.b.f("场景名不能为空");
+                f.w_.a.m.b.f("场景名不能为空");
                 return;
             }
             if (!(!a.equals(this.b.getBgName()))) {
-                f.w.a.m.b.f("场景名未修改");
+                f.w_.a.m.b.f("场景名未修改");
                 return;
             }
             if (TierQgBgSelPop.this.H0(a)) {
-                f.w.a.m.b.f("该场景名已经存在");
+                f.w_.a.m.b.f("该场景名已经存在");
                 return;
             }
             TemplateEntity B = s.i().B(TierQgBgSelPop.this.r.getId());
-            List<BgBean> list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new C0026a(this).getType());
+            List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new C0026a(this).getType());
             BgBean bgBean = null;
             int i = 0;
             Iterator<BgBean> it = list.iterator();
@@ -199,7 +199,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 }
                 i++;
             }
-            B.setBgBeanJson(f.w.a.m.f.a(list));
+            B.setBgBeanJson(f.w_.a.m.f.a(list));
             TierQgBgSelPop.this.r = B;
             s.i().H(B);
             TierQgBgSelPop.this.m.clear();
@@ -245,7 +245,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
 
         @Override // java.lang.Runnable
         public void run() {
-            q.a.a.c.c().l(new f.r.a.d.k(111));
+            q.a.a.c.c().l(new f.r_.a.d.k(111));
         }
     }
 
@@ -257,7 +257,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
-                q.a.a.c.c().l(new f.r.a.d.k(111));
+                q.a.a.c.c().l(new f.r_.a.d.k(111));
             }
         }
     }
@@ -270,12 +270,12 @@ public class TierQgBgSelPop extends BasePopupWindow {
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
-                if (!f.w.a.b.b.x() && !f.w.a.b.b.o()) {
-                    f.r.a.g.e.b();
+                if (!f.w_.a.b.b.x() && !f.w_.a.b.b.o()) {
+                    f.r_.a.g.e.b();
                     TierQgBgSelPop.this.switchPortraitLoop.setChecked(false);
                     return;
                 }
-                if (f.w.a.b.c.i().h(LmZbActivity.class) == null) {
+                if (f.w_.a.b.c.i().h(LmZbActivity.class) == null) {
                     TierQgBgSelPop.this.r.setTemplateCarouselSwitch(z);
                     s.i().H(TierQgBgSelPop.this.r);
                 }
@@ -284,7 +284,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 q0Var.h(TierQgBgSelPop.this.r);
                 q0Var.e(5);
                 q.a.a.c.c().l(q0Var);
-                q.a.a.c.c().l(new f.r.a.d.k(320));
+                q.a.a.c.c().l(new f.r_.a.d.k(320));
             }
         }
     }
@@ -311,7 +311,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.i.a.a.a.g.b {
+    public class g implements f.i_.a.a.a.g.b {
         public g() {
         }
 
@@ -328,7 +328,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
             if (TierQgBgSelPop.this.k.c() != i) {
                 BgBean bgBean2 = (BgBean) TierQgBgSelPop.this.k.getItem(i);
                 if (bgBean2.isProtect()) {
-                    f.w.a.m.b.e(z.c(bgBean2));
+                    f.w_.a.m.b.e(z.c(bgBean2));
                     return;
                 }
                 if (TextUtils.isEmpty(TierQgBgSelPop.this.o)) {
@@ -337,20 +337,20 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 TierQgBgSelPop.this.p = "属于：" + TierQgBgSelPop.this.o;
                 TierQgBgSelPop tierQgBgSelPop = TierQgBgSelPop.this;
                 tierQgBgSelPop.tvTierName.setText(tierQgBgSelPop.p);
-                f.r.a.d.k kVar = new f.r.a.d.k(-1);
+                f.r_.a.d.k kVar = new f.r_.a.d.k(-1);
                 kVar.f(8);
                 kVar.g(true);
-                kVar.e(f.w.a.m.f.c().toJson(bgBean2));
+                kVar.e(f.w_.a.m.f.c().toJson(bgBean2));
                 q.a.a.c.c().l(kVar);
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.i.a.a.a.g.b {
+    public class h implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public final /* synthetic */ BgBean.ProductBean a;
 
             /* renamed from: com.luxin.yichuang.pop.TierQgBgSelPop$h$a$a, reason: collision with other inner class name */
@@ -364,10 +364,10 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 this.a = productBean;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 TemplateEntity B = s.i().B(TierQgBgSelPop.this.r.getId());
-                List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new C0027a(this).getType());
+                List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new C0027a(this).getType());
                 BgBean bgBean = (BgBean) list.get(TierQgBgSelPop.this.k.c());
                 TierQgBgSelPop.this.n.remove(this.a);
                 TierQgBgSelPop.this.l.notifyDataSetChanged();
@@ -375,7 +375,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 f0Var.f(this.a.getProductPath());
                 q.a.a.c.c().l(f0Var);
                 bgBean.setProductBeanList(TierQgBgSelPop.this.n);
-                B.setBgBeanJson(f.w.a.m.f.a(list));
+                B.setBgBeanJson(f.w_.a.m.f.a(list));
                 TierQgBgSelPop.this.m.clear();
                 TierQgBgSelPop.this.m.addAll(list);
                 TierQgBgSelPop.this.r = B;
@@ -395,7 +395,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -423,9 +423,9 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 TierQgBgSelPop.this.q = "前景层";
                 TierQgBgSelPop tierQgBgSelPop = TierQgBgSelPop.this;
                 tierQgBgSelPop.tvTierName.setText(tierQgBgSelPop.q);
-                f.r.a.d.k kVar = new f.r.a.d.k(-1);
+                f.r_.a.d.k kVar = new f.r_.a.d.k(-1);
                 kVar.f(9);
-                kVar.e(f.w.a.m.f.c().toJson(productBean2));
+                kVar.e(f.w_.a.m.f.c().toJson(productBean2));
                 q.a.a.c.c().l(kVar);
                 return;
             }
@@ -435,9 +435,9 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 TierQgBgSelPop.this.q = "前景层";
                 TierQgBgSelPop tierQgBgSelPop2 = TierQgBgSelPop.this;
                 tierQgBgSelPop2.tvTierName.setText(tierQgBgSelPop2.q);
-                f.r.a.d.k kVar2 = new f.r.a.d.k(-1);
+                f.r_.a.d.k kVar2 = new f.r_.a.d.k(-1);
                 kVar2.f(9);
-                kVar2.e(f.w.a.m.f.c().toJson(productBean3));
+                kVar2.e(f.w_.a.m.f.c().toJson(productBean3));
                 q.a.a.c.c().l(kVar2);
             }
         }
@@ -457,21 +457,21 @@ public class TierQgBgSelPop extends BasePopupWindow {
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void a(int i, int i2) {
-            f.w.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
+            f.w_.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
             TierQgBgSelPop.this.w = i2;
             TierQgBgSelPop.this.k.notifyItemMoved(i, i2);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void b(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + TierQgBgSelPop.this.v + ",mRvToPosition:" + TierQgBgSelPop.this.w);
+            f.w_.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + TierQgBgSelPop.this.v + ",mRvToPosition:" + TierQgBgSelPop.this.w);
             if (TierQgBgSelPop.this.v != TierQgBgSelPop.this.w) {
                 BgBean bgBean = (BgBean) TierQgBgSelPop.this.k.getItem(TierQgBgSelPop.this.v);
                 if (bgBean == null) {
                     return;
                 }
                 TemplateEntity B = s.i().B(TierQgBgSelPop.this.r.getId());
-                List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
+                List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
                 Iterator it = new ArrayList(list).iterator();
                 while (true) {
                     if (!it.hasNext()) {
@@ -484,7 +484,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                         break;
                     }
                 }
-                B.setBgBeanJson(f.w.a.m.f.a(list));
+                B.setBgBeanJson(f.w_.a.m.f.a(list));
                 TierQgBgSelPop.this.r = B;
                 s.i().H(B);
                 TierQgBgSelPop.this.m.clear();
@@ -523,18 +523,18 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 TierQgBgSelPop tierQgBgSelPop2 = TierQgBgSelPop.this;
                 tierQgBgSelPop2.x = tierQgBgSelPop2.k.c();
             }
-            f.w.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + TierQgBgSelPop.this.v + ",mRvToPosition:" + TierQgBgSelPop.this.w);
+            f.w_.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + TierQgBgSelPop.this.v + ",mRvToPosition:" + TierQgBgSelPop.this.w);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public int d(RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "MyMovementFlags");
+            f.w_.a.m.a.b("aaat", "MyMovementFlags");
             return ItemTouchHelper.Callback.makeMovementFlags(15, 0);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.w.a.i.b.a {
+    public class j implements f.w_.a.i.b.a {
         public final /* synthetic */ BgBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -547,13 +547,13 @@ public class TierQgBgSelPop extends BasePopupWindow {
             this.a = bgBean;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TemplateEntity B = s.i().B(TierQgBgSelPop.this.r.getId());
             if (B == null) {
                 return;
             }
-            List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
             Iterator it = new ArrayList(list).iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -562,20 +562,20 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 BgBean bgBean = (BgBean) it.next();
                 if (bgBean.getBgPath().equals(this.a.getBgPath()) && bgBean.getCreteTime() == this.a.getCreteTime()) {
                     list.remove(bgBean);
-                    if (f.r.a.n.c.m(bgBean.getBgPath())) {
-                        f.w.a.m.e.e(bgBean.getBgPath());
+                    if (f.r_.a.n.c.m(bgBean.getBgPath())) {
+                        f.w_.a.m.e.e(bgBean.getBgPath());
                     }
                     for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                        if (f.r.a.n.c.m(productBean.getProductPath())) {
-                            f.w.a.m.e.e(productBean.getProductPath());
+                        if (f.r_.a.n.c.m(productBean.getProductPath())) {
+                            f.w_.a.m.e.e(productBean.getProductPath());
                         }
                     }
                 }
             }
-            f.w.a.m.a.b("aatt", "mBgBeanList.size():" + TierQgBgSelPop.this.m.size());
+            f.w_.a.m.a.b("aatt", "mBgBeanList.size():" + TierQgBgSelPop.this.m.size());
             TierQgBgSelPop.this.m.remove(this.a);
             TierQgBgSelPop.this.k.d();
-            f.w.a.m.a.b("aatt", "mBgBeanList.size():" + TierQgBgSelPop.this.m.size());
+            f.w_.a.m.a.b("aatt", "mBgBeanList.size():" + TierQgBgSelPop.this.m.size());
             if (TierQgBgSelPop.this.k.b().getCreteTime() == this.a.getCreteTime()) {
                 int c = TierQgBgSelPop.this.k.c();
                 if (TierQgBgSelPop.this.m.size() == c) {
@@ -585,7 +585,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
             }
             B.setTemplateCoverPath(((BgBean) list.get(0)).getBgPath());
             B.setTemplateThumbnailUrl("");
-            B.setBgBeanJson(f.w.a.m.f.a(list));
+            B.setBgBeanJson(f.w_.a.m.f.a(list));
             TierQgBgSelPop.this.r = B;
             s.i().H(B);
             q0 q0Var = new q0();
@@ -596,22 +596,22 @@ public class TierQgBgSelPop extends BasePopupWindow {
             q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.r.a.f.b {
+    public class k implements f.r_.a.f.b {
         public k() {
         }
 
-        @Override // f.r.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
-            if (z || f.w.a.b.b.o()) {
+            if (z || f.w_.a.b.b.o()) {
                 TierQgBgSelPop.this.A0(true);
             } else {
-                f.r.a.g.e.i();
+                f.r_.a.g.e.i();
             }
         }
     }
@@ -642,7 +642,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 return;
             }
             TemplateEntity B = s.i().B(TierQgBgSelPop.this.r.getId());
-            List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
             Iterator it = new ArrayList(list).iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -655,7 +655,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                     break;
                 }
             }
-            B.setBgBeanJson(f.w.a.m.f.a(list));
+            B.setBgBeanJson(f.w_.a.m.f.a(list));
             TierQgBgSelPop.this.r = B;
             s.i().H(B);
             TierQgBgSelPop.this.m.clear();
@@ -670,7 +670,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
             q0Var.f(TierQgBgSelPop.this.k.c());
             q.a.a.c.c().l(q0Var);
             q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
-            f.w.a.m.b.f("位置调整成功");
+            f.w_.a.m.b.f("位置调整成功");
             this.a.dismiss();
         }
     }
@@ -711,12 +711,12 @@ public class TierQgBgSelPop extends BasePopupWindow {
         tierQgSelAdapter.addChildClickViewIds(new int[]{R.id.card_content, R.id.tv_bg_edit, R.id.tv_bg_delete});
         tierQgSelAdapter.setOnItemChildClickListener(new h());
         this.rvQg.setAdapter(tierQgSelAdapter);
-        if (f.w.a.m.i.b("is_zk_bg_edit", true)) {
+        if (f.w_.a.m.i.b("is_zk_bg_edit", true)) {
             this.llEditContent.setVisibility(0);
-            f.w.a.m.i.j("is_zk_bg_edit", true);
+            f.w_.a.m.i.j("is_zk_bg_edit", true);
         } else {
             this.llEditContent.setVisibility(8);
-            f.w.a.m.i.j("is_zk_bg_edit", false);
+            f.w_.a.m.i.j("is_zk_bg_edit", false);
         }
     }
 
@@ -726,14 +726,14 @@ public class TierQgBgSelPop extends BasePopupWindow {
 
     public final void A0(boolean z) {
         if (this.m.size() >= 100) {
-            f.w.a.m.b.e("当前场景组的场景已经超过100个，请创建新的场景组添加");
+            f.w_.a.m.b.e("当前场景组的场景已经超过100个，请创建新的场景组添加");
             return;
         }
-        f.w.a.h.c.c(true, false, true);
-        f.w.a.h.c.d = 100;
-        f.r.a.n.c.n(1);
-        f.r.a.n.c.s(this.k.c());
-        f.r.a.n.c.j = z;
+        f.w_.a.h.c.c(true, false, true);
+        f.w_.a.h.c.d = 100;
+        f.r_.a.n.c.n(1);
+        f.r_.a.n.c.s(this.k.c());
+        f.r_.a.n.c.j = z;
         AddThemeBgActivity.n0(i(), this.r);
     }
 
@@ -759,14 +759,14 @@ public class TierQgBgSelPop extends BasePopupWindow {
                     sb.append(c2);
                 }
                 String sb2 = sb.toString();
-                f.w.a.m.a.b("aaae", "number:" + sb2);
+                f.w_.a.m.a.b("aaae", "number:" + sb2);
                 if (TextUtils.isEmpty(sb2)) {
                     bgBean.setBgName(bgName + "1");
                 } else {
                     String sb3 = sb.reverse().toString();
                     String replace = bgName.replace(sb3, "");
-                    f.w.a.m.a.b("aaae", "number:" + sb3);
-                    f.w.a.m.a.b("aaae", "startName:" + replace);
+                    f.w_.a.m.a.b("aaae", "number:" + sb3);
+                    f.w_.a.m.a.b("aaae", "startName:" + replace);
                     bgBean.setBgName(replace + (Integer.parseInt(sb3) + 1));
                 }
                 C0(bgBean);
@@ -780,7 +780,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
             return;
         }
         if (this.m.size() <= 1) {
-            f.w.a.m.b.e("请最少保留一个场景");
+            f.w_.a.m.b.e("请最少保留一个场景");
             return;
         }
         TipPop tipPop = new TipPop(i());
@@ -802,9 +802,9 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 arrayList.add(it.next().getProductPath());
             }
         }
-        for (String str : f.r.a.n.c.g) {
+        for (String str : f.r_.a.n.c.g) {
             if (!arrayList.contains(str)) {
-                f.w.a.m.e.e(str);
+                f.w_.a.m.e.e(str);
             }
         }
     }
@@ -844,11 +844,11 @@ public class TierQgBgSelPop extends BasePopupWindow {
         }
         this.viewNoPermission.setVisibility(8);
         this.tvTy.setVisibility(8);
-        if (this.llQg.getVisibility() != 0 || f.w.a.b.b.y()) {
+        if (this.llQg.getVisibility() != 0 || f.w_.a.b.b.y()) {
             return;
         }
         this.tvTy.setVisibility(0);
-        if (f.w.a.b.b.f416f) {
+        if (f.w_.a.b.b.f416f) {
             this.tvTy.setText("SVIP功能，限时体验中");
         } else {
             this.viewNoPermission.setVisibility(0);
@@ -857,17 +857,17 @@ public class TierQgBgSelPop extends BasePopupWindow {
     }
 
     public void K0() {
-        if (f.w.a.b.b.x() || f.w.a.b.b.f416f) {
+        if (f.w_.a.b.b.x() || f.w_.a.b.b.f416f) {
             this.ivVipMarkTcq.setVisibility(0);
         } else {
             this.ivVipMarkTcq.setVisibility(0);
         }
-        if (f.w.a.b.b.s()) {
+        if (f.w_.a.b.b.s()) {
             this.ivVipMarkFz.setVisibility(0);
         } else {
             this.ivVipMarkFz.setVisibility(0);
         }
-        if (f.w.a.b.b.x()) {
+        if (f.w_.a.b.b.x()) {
             this.ivVipMarkTh.setVisibility(0);
         } else {
             this.ivVipMarkTh.setVisibility(0);
@@ -878,8 +878,8 @@ public class TierQgBgSelPop extends BasePopupWindow {
         if (list.size() <= i2) {
             return;
         }
-        f.w.a.m.a.b("aabb", "setBgData_selPosition:" + i2);
-        f.w.a.m.a.b("aabb", "bgData.get(selPosition).getrXtransitionsSel():" + list.get(i2).getrXtransitionsSel());
+        f.w_.a.m.a.b("aabb", "setBgData_selPosition:" + i2);
+        f.w_.a.m.a.b("aabb", "bgData.get(selPosition).getrXtransitionsSel():" + list.get(i2).getrXtransitionsSel());
         this.r = templateEntity;
         this.switchYanBo.setChecked(templateEntity.getFinalIsYanBo());
         this.o = templateEntity.getTemplateName();
@@ -895,7 +895,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
             this.tvBgName.setText(this.p);
         }
         if (this.u != null) {
-            f.w.a.m.a.b("aaat", "setOpenKtGlCj");
+            f.w_.a.m.a.b("aaat", "setOpenKtGlCj");
             this.k.f(this.u.isOpenKtGlCj());
         }
         this.switchPortraitLoop.setChecked(this.r.getTemplateCarouselSwitch());
@@ -903,7 +903,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
         this.rvBg.scrollToPosition(i2);
         this.tvAddBgIndex.setText("在[" + (i2 + 1) + "]前添加");
         this.tvEditBgTcq.setText(TextUtils.isEmpty(bgBean.getPromptContent()) ? "无提词" : "有提词");
-        if (f.w.a.m.e.v(bgBean.getBgPath())) {
+        if (f.w_.a.m.e.v(bgBean.getBgPath())) {
             this.tvBtnBgVoiceSetting.setText(bgBean.isBgVoiceOpen() ? "有声音" : "无声音");
         } else {
             this.tvBtnBgVoiceSetting.setText("无声音");
@@ -932,23 +932,23 @@ public class TierQgBgSelPop extends BasePopupWindow {
         if (!q.a.a.c.c().j(this)) {
             q.a.a.c.c().p(this);
         }
-        if (f.w.a.b.b.x() || f.w.a.b.b.f416f) {
+        if (f.w_.a.b.b.x() || f.w_.a.b.b.f416f) {
             this.ivVipMarkTcq.setVisibility(0);
         } else {
             this.ivVipMarkTcq.setVisibility(0);
         }
-        if (f.w.a.b.b.s()) {
+        if (f.w_.a.b.b.s()) {
             this.ivVipMarkFz.setVisibility(0);
         } else {
             this.ivVipMarkFz.setVisibility(0);
         }
-        if (f.w.a.b.b.x()) {
+        if (f.w_.a.b.b.x()) {
             this.ivVipMarkTh.setVisibility(0);
         } else {
             this.ivVipMarkTh.setVisibility(0);
         }
         this.ivLoopVipTag.setVisibility(0);
-        if (!f.w.a.b.b.w()) {
+        if (!f.w_.a.b.b.w()) {
             this.ivLoopVipTag.setVisibility(0);
         }
         this.llAddDel.setVisibility(0);
@@ -956,16 +956,16 @@ public class TierQgBgSelPop extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void addImgRefreshEvent(f.r.a.d.c cVar) {
-        if (f.r.a.n.c.d != null) {
+    public void addImgRefreshEvent(f.r_.a.d.c cVar) {
+        if (f.r_.a.n.c.d != null) {
             this.m.clear();
-            this.m.addAll(f.r.a.n.c.d);
+            this.m.addAll(f.r_.a.n.c.d);
             this.k.d();
             TemplateEntity B = s.i().B(this.r.getId());
-            B.setBgBeanJson(f.w.a.m.f.c().toJson(this.m));
+            B.setBgBeanJson(f.w_.a.m.f.c().toJson(this.m));
             int c2 = this.k.c();
             BgBean bgBean = this.m.get(c2);
-            int i2 = f.r.a.n.c.a;
+            int i2 = f.r_.a.n.c.a;
             if (i2 == 1 || i2 == 3) {
                 if (!TextUtils.isEmpty(B.getTemplateCoverPath()) && !B.getTemplateCoverPath().equals(this.m.get(0).getBgPath())) {
                     B.setTemplateThumbnailUrl("");
@@ -974,7 +974,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 q0 q0Var = new q0();
                 q0Var.h(B);
                 q0Var.e(1);
-                if (f.r.a.n.c.a == 3) {
+                if (f.r_.a.n.c.a == 3) {
                     E0(this.m);
                     this.k.g(c2, bgBean);
                     q0Var.f(c2);
@@ -984,7 +984,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                     if (mVar != null) {
                         mVar.a(this.k.c());
                     }
-                    if (f.r.a.n.c.j) {
+                    if (f.r_.a.n.c.j) {
                         q0Var.f(c2 - 1);
                     } else {
                         q0Var.f(this.m.size() - 1);
@@ -994,7 +994,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
             }
             s.i().H(B);
             q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
-            if (f.r.a.n.c.a == 2) {
+            if (f.r_.a.n.c.a == 2) {
                 ArrayList arrayList = new ArrayList(bgBean.getProductBeanList());
                 this.n.clear();
                 this.n.addAll(arrayList);
@@ -1012,13 +1012,13 @@ public class TierQgBgSelPop extends BasePopupWindow {
                     this.tvFold.postDelayed(new c(this), 300L);
                 }
             }
-            if (f.r.a.n.c.a == 4) {
+            if (f.r_.a.n.c.a == 4) {
                 E0(this.m);
             }
             this.r = B;
         }
-        f.w.a.m.a.b("aatt", "背景前景数据改变完成，清理配置数据");
-        f.r.a.n.c.c();
+        f.w_.a.m.a.b("aatt", "背景前景数据改变完成，清理配置数据");
+        f.r_.a.n.c.c();
     }
 
     public View b() {
@@ -1028,7 +1028,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void controllerCmdEvent(f.r.a.d.k kVar) {
+    public void controllerCmdEvent(f.r_.a.d.k kVar) {
         TemplateEntity B;
         if (kVar.a() != 351 || (B = s.i().B(this.r.getId())) == null) {
             return;
@@ -1036,7 +1036,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
         this.r = B;
         this.switchPortraitLoop.setChecked(B.getTemplateCarouselSwitch());
         if (this.r.getTemplateCarouselSwitch()) {
-            f.w.a.m.b.f("退出图层编辑模式后场景自动换场景生效~");
+            f.w_.a.m.b.f("退出图层编辑模式后场景自动换场景生效~");
         }
         q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
     }
@@ -1045,30 +1045,30 @@ public class TierQgBgSelPop extends BasePopupWindow {
         super.f();
         P0();
         q.a.a.c.c().r(this);
-        f.w.a.h.c.a();
-        f.r.a.n.c.c();
+        f.w_.a.h.c.a();
+        f.r_.a.n.c.c();
     }
 
     @OnClick({R.id.tv_change_bg_fz, R.id.tv_btn_bg_voice_setting, R.id.tv_fold, R.id.ll_add_bg, R.id.tv_add_bg_index, R.id.ll_add_qg, R.id.tv_change_bg_path, R.id.tv_change_bg_position, R.id.tv_change_bg_name, R.id.tv_edit_bg_tcq, R.id.tv_bg_help, R.id.view_no_permission, R.id.tv_setting, R.id.tv_bg_del})
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.ll_add_bg /* 2131362938 */:
-                if (s.i().p("") < f.w.a.b.b.k) {
+                if (s.i().p("") < f.w_.a.b.b.k) {
                     A0(false);
                     return;
-                } else if (f.w.a.b.b.s() || f.w.a.b.b.o()) {
+                } else if (f.w_.a.b.b.s() || f.w_.a.b.b.o()) {
                     A0(false);
                     return;
                 } else {
-                    f.r.a.g.e.i();
+                    f.r_.a.g.e.i();
                     return;
                 }
             case R.id.ll_add_qg /* 2131362946 */:
                 B0();
                 return;
             case R.id.tv_add_bg_index /* 2131364290 */:
-                if (s.i().p("") >= f.w.a.b.b.k) {
-                    f.r.a.h.c.b(new k());
+                if (s.i().p("") >= f.w_.a.b.b.k) {
+                    f.r_.a.h.c.b(new k());
                     return;
                 } else {
                     A0(true);
@@ -1078,29 +1078,29 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 D0(this.k.b());
                 return;
             case R.id.tv_bg_help /* 2131364376 */:
-                f.r.a.p.h0.a.d((BaseActivity) i());
+                f.r_.a.p.h0.a.d((BaseActivity) i());
                 return;
             case R.id.tv_btn_bg_voice_setting /* 2131364422 */:
                 BgBean b2 = this.k.b();
                 if (b2 == null) {
                     return;
                 }
-                if (f.w.a.m.e.v(b2.getBgPath())) {
+                if (f.w_.a.m.e.v(b2.getBgPath())) {
                     new BgVoicePop(i(), b2).a0();
                     return;
                 } else {
-                    f.w.a.m.b.f("图片不能设置声音");
+                    f.w_.a.m.b.f("图片不能设置声音");
                     return;
                 }
             case R.id.tv_change_bg_fz /* 2131364585 */:
                 if (G0()) {
                     return;
                 }
-                if (!f.w.a.b.b.s()) {
-                    f.r.a.g.e.d(f.r.a.g.e.V);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.V);
                     return;
                 }
-                BgBean bgBean = (BgBean) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.k.b()), BgBean.class);
+                BgBean bgBean = (BgBean) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.a(this.k.b()), BgBean.class);
                 if (bgBean == null) {
                     return;
                 }
@@ -1108,20 +1108,20 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 File externalFilesDir2 = CommonApp.e().getExternalFilesDir("product_file");
                 long currentTimeMillis = System.currentTimeMillis();
                 String bgPath = bgBean.getBgPath();
-                if (f.r.a.n.c.m(bgPath)) {
+                if (f.r_.a.n.c.m(bgPath)) {
                     String[] split = bgBean.getBgPath().split("\\.");
                     bgPath = externalFilesDir + File.separator + currentTimeMillis + "." + split[split.length - 1];
-                    f.w.a.m.e.x(new File(bgBean.getBgPath()), new File(bgPath));
+                    f.w_.a.m.e.x(new File(bgBean.getBgPath()), new File(bgPath));
                 }
                 int i2 = 1;
                 for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
                     String productPath = productBean.getProductPath();
-                    if (f.r.a.n.c.m(productPath)) {
+                    if (f.r_.a.n.c.m(productPath)) {
                         String[] split2 = productBean.getProductPath().split("\\.");
                         i2++;
                         currentTimeMillis += i2;
                         productPath = externalFilesDir2 + File.separator + currentTimeMillis + "." + split2[split2.length - 1];
-                        f.w.a.m.e.x(new File(productBean.getProductPath()), new File(productPath));
+                        f.w_.a.m.e.x(new File(productBean.getProductPath()), new File(productPath));
                     }
                     productBean.setProductPath(productPath);
                     productBean.setCreteTime(currentTimeMillis);
@@ -1137,7 +1137,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 int c2 = this.k.c() + 1;
                 this.m.add(c2, bgBean);
                 this.k.g(c2, bgBean);
-                this.r.setBgBeanJson(f.w.a.m.f.c().toJson(this.m));
+                this.r.setBgBeanJson(f.w_.a.m.f.c().toJson(this.m));
                 s.i().H(this.r);
                 q0 q0Var = new q0();
                 q0Var.h(this.r);
@@ -1160,14 +1160,14 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 inputMarqueeDialog.j();
                 return;
             case R.id.tv_change_bg_path /* 2131364587 */:
-                if (!f.w.a.b.b.x()) {
-                    f.r.a.g.e.d(f.r.a.g.e.W);
+                if (!f.w_.a.b.b.x()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.W);
                     return;
                 }
-                f.w.a.h.c.c(true, false, true);
-                f.w.a.h.c.d = 1;
-                f.r.a.n.c.n(3);
-                f.r.a.n.c.s(this.k.c());
+                f.w_.a.h.c.c(true, false, true);
+                f.w_.a.h.c.d = 1;
+                f.r_.a.n.c.n(3);
+                f.r_.a.n.c.s(this.k.c());
                 AddThemeBgActivity.n0(i(), this.r);
                 return;
             case R.id.tv_change_bg_position /* 2131364588 */:
@@ -1185,8 +1185,8 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 inputMarqueeDialog2.f(c3, this.m.size());
                 return;
             case R.id.tv_edit_bg_tcq /* 2131364760 */:
-                if (!f.w.a.b.b.x() && !f.w.a.b.b.f416f) {
-                    f.r.a.g.e.c();
+                if (!f.w_.a.b.b.x() && !f.w_.a.b.b.f416f) {
+                    f.r_.a.g.e.c();
                     return;
                 }
                 BgBean bgBean2 = this.m.get(this.k.c());
@@ -1207,7 +1207,7 @@ public class TierQgBgSelPop extends BasePopupWindow {
                 this.rlRootView.setVisibility(8);
                 return;
             case R.id.view_no_permission /* 2131365783 */:
-                f.r.a.g.e.n("多层体验");
+                f.r_.a.g.e.n("多层体验");
                 return;
             default:
                 return;

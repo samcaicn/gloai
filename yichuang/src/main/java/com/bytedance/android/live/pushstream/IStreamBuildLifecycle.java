@@ -1,7 +1,7 @@
 package com.bytedance.android.live.pushstream;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.j;
 import kotlin.Metadata;
 
 /* compiled from: IStreamBuildLifecycle.kt */

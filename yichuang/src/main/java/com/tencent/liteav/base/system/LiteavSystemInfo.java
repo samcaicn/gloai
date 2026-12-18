@@ -54,12 +54,12 @@ public class LiteavSystemInfo {
     private static final com.tencent.liteav.base.util.p<Boolean> sIsAppBackground = new com.tencent.liteav.base.util.p<>(g.a());
     private static AtomicBoolean sIsGettingMemoryUsage = new AtomicBoolean(false);
     private static AtomicInteger sLastMemoryUsage = new AtomicInteger(0);
-    private static final com.tencent.liteav.base.b.a sMemoryUsageThrottler = new com.tencent.liteav.base.b.a(15000);
+    private static final com.tencent.liteav.base.b_.a sMemoryUsageThrottler = new com.tencent.liteav.base.b_.a(15000);
     private static final Object sProcessStateOwnerLock = new Object();
     private static int sLastNetworkType = 0;
-    private static final com.tencent.liteav.base.b.a sNetworkTypeThrottler = new com.tencent.liteav.base.b.a(1000);
+    private static final com.tencent.liteav.base.b_.a sNetworkTypeThrottler = new com.tencent.liteav.base.b_.a(1000);
     private static int sLastGateway = 0;
-    private static final com.tencent.liteav.base.b.a sGatewayThrottler = new com.tencent.liteav.base.b.a(1000);
+    private static final com.tencent.liteav.base.b_.a sGatewayThrottler = new com.tencent.liteav.base.b_.a(1000);
 
     @CalledByNative
     public static synchronized int getAppBackgroundState() {

@@ -361,7 +361,7 @@ public class a extends Drawable implements Drawable.Callback, r, s {
     }
 
     private c c(final int i) {
-        return new c() { // from class: com.facebook.drawee.d.a.1
+        return new c() { // from class: com.facebook.drawee.d.a_.1
             @Override // com.facebook.drawee.d.c
             public Drawable a(Drawable drawable) {
                 return a.this.a(i, drawable);

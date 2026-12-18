@@ -21,11 +21,11 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.LinkRankApi;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.ToolbarAudioInteractBehavior;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.IAudioTalkService;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.adapter.a;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f_;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.j.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
@@ -49,8 +49,8 @@ import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.UIUtils;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -80,9 +80,9 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     private u e;
     private Room f;
     private boolean g;
-    private com.bytedance.android.live.liveinteract.api.c.f h;
+    private com.bytedance.android.live.liveinteract.api.c_.f h;
     private boolean i;
-    private com.bytedance.android.livesdk.chatroom.g.f j;
+    private com.bytedance.android.livesdk.chatroom.g_.f j;
     private Map<String, Boolean> k;
     private com.bytedance.ies.sdk.widgets.a l;
     private b m;
@@ -92,7 +92,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     private Disposable q;
     private Disposable r;
     private DialogFragment s;
-    private com.ss.ugc.live.b.a.c.d t;
+    private com.ss.ugc.live.b.a.c_.d t;
     private Observer<com.bytedance.ies.sdk.widgets.d> u;
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.b v;
     private c w;
@@ -102,7 +102,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     public static /* synthetic */ void a(Throwable th) throws Exception {
     }
 
-    @Override // com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a
+    @Override // com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a
     public boolean isVersionSupported(int i) {
         return i == 3;
     }
@@ -116,9 +116,9 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     public void onUserStateChanged(String str, String str2, boolean z) {
     }
 
-    public a(Room room, boolean z, FrameLayout frameLayout, u uVar, Context context, com.bytedance.android.livesdk.chatroom.g.f fVar, com.bytedance.ies.sdk.widgets.a aVar) {
+    public a(Room room, boolean z, FrameLayout frameLayout, u uVar, Context context, com.bytedance.android.livesdk.chatroom.g_.f fVar, com.bytedance.ies.sdk.widgets.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.chatroom.g.f fVar2 = (com.bytedance.android.livesdk.chatroom.g.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.chatroom.g.f.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.chatroom.g_.f fVar2 = (com.bytedance.android.livesdk.chatroom.g_.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.chatroom.g_.f.class, "com.byted.broadcast.lite");
         this.k = new HashMap(9);
         this.o = new C0121a();
         this.p = true;
@@ -146,7 +146,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         this.g = z;
         this.f5200b = frameLayout;
         this.e = uVar;
-        this.h = new com.bytedance.android.live.liveinteract.api.c.f(this);
+        this.h = new com.bytedance.android.live.liveinteract.api.c_.f(this);
         this.j = fVar2;
         this.l = aVar;
         aVar.a("data_audio_chat_support_send_gift_to_linker", this.u);
@@ -156,7 +156,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         this.n = toolbarAudioInteractBehavior;
     }
 
-    @Override // com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a
+    @Override // com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a
     public void onSeiUpdated(SeiAppData seiAppData) {
         if (seiAppData == null || seiAppData.getGrids() == null || seiAppData.getGrids().isEmpty()) {
             return;
@@ -174,7 +174,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     }
 
     public void a(String[] strArr, boolean[] zArr) {
-        com.bytedance.android.livesdk.chatroom.g.f fVar;
+        com.bytedance.android.livesdk.chatroom.g_.f fVar;
         for (int i = 0; i < strArr.length; i++) {
             this.k.put(strArr[i], Boolean.valueOf(zArr[i]));
         }
@@ -226,7 +226,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
     public void onWaitingListChanged(List<d> list, int i) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (this.g || ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h()) {
-            com.bytedance.android.livesdk.chatroom.g.f fVar = this.j;
+            com.bytedance.android.livesdk.chatroom.g_.f fVar = this.j;
             if (fVar != null) {
                 fVar.a(list2);
             }
@@ -295,7 +295,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         layoutParams.topMargin = an.d(ZeusTransformUtils.mapRes(R.dimen.ttlive_live_interact_waiting_list_margin_top, "dimen", "ttlive_live_interact_waiting_list_margin_top"));
         this.f5200b.addView(this.f5201c, layoutParams);
         this.e.a(this);
-        com.ss.ugc.live.b.a.c.d dVar2 = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.l.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar2 = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.l.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.t = dVar2;
         if (dVar2 != null) {
             dVar2.a(MessageType.LINK_MIC_DYNAMIC_EMOJI_MESSAGE.getIntType(), this);
@@ -330,7 +330,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         if (bVar != null) {
             bVar.detachView();
         }
-        com.ss.ugc.live.b.a.c.d dVar = this.t;
+        com.ss.ugc.live.b.a.c_.d dVar = this.t;
         if (dVar != null) {
             dVar.a(this);
         }
@@ -356,8 +356,8 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         this.s = null;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, by.class)) {
             by byVar = (by) ZeusTransformUtils.preCheckCast(bVar2, by.class, "com.byted.broadcast.lite");
             int a2 = this.d.a(byVar.a.getId());
@@ -448,7 +448,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
             c2.show();
             return;
         }
-        com.bytedance.android.live.core.b.a.e("ttlive_link", "try show dialog when user info is null");
+        com.bytedance.android.live.core.b_.a.e("ttlive_link", "try show dialog when user info is null");
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a.a.b
@@ -496,7 +496,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition, a.C0116a.class)) {
             ((a.C0116a) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition, a.C0116a.class, "com.byted.broadcast.lite")).a(z);
         }
-        com.bytedance.android.livesdk.chatroom.g.f fVar = this.j;
+        com.bytedance.android.livesdk.chatroom.g_.f fVar = this.j;
         if (fVar != null) {
             fVar.a(user, z);
         }
@@ -540,7 +540,7 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         if ((disposable != null && !disposable.isDisposed()) || (room = this.f) == null || room.getOwner() == null || dVar == null || dVar.a() == null) {
             return;
         }
-        this.q = ((LinkRankApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkRankApi.class), LinkRankApi.class, "com.byted.broadcast.lite")).getLinkerRankList(this.f.getId(), this.f.getOwner().getId(), dVar.a().getId(), 5L).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.j.-$$Lambda$a$RYiZ2FQKK4FnC1eXe567w6cPcKQ
+        this.q = ((LinkRankApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkRankApi.class), LinkRankApi.class, "com.byted.broadcast.lite")).getLinkerRankList(this.f.getId(), this.f.getOwner().getId(), dVar.a().getId(), 5L).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.j.-$$Lambda$a$RYiZ2FQKK4FnC1eXe567w6cPcKQ
             public final void accept(Object obj) {
                 a.this.a(dVar, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -592,15 +592,15 @@ public class a implements a.InterfaceC0110a, a.b, f.a, h.b<d>, g {
         private com.bytedance.ies.sdk.widgets.a i;
 
         public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a aVar) {
-            n.b.-CC.$default$a(this, aVar);
+            n.b.a(aVar);
         }
 
         public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.d dVar) {
-            n.b.-CC.$default$a(this, dVar);
+            n.b.a(dVar);
         }
 
         public /* synthetic */ void b(boolean z) {
-            n.b.-CC.$default$b(this, z);
+            n.b.b(z);
         }
 
         private C0121a() {

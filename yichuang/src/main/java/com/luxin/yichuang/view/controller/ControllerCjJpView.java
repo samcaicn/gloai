@@ -15,7 +15,7 @@ import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
-import f.r.a.p.e0;
+import f.r_.a.p.e0;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class ControllerCjJpView extends LinearLayout {

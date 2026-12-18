@@ -58,7 +58,7 @@ public class BottomRightBannerWidget extends LiveRecyclableWidget implements Obs
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -88,7 +88,7 @@ public class BottomRightBannerWidget extends LiveRecyclableWidget implements Obs
                 }
             });
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b("BottomRightBannerWidget", th);
+            com.bytedance.android.live.core.b_.a.b("BottomRightBannerWidget", th);
         }
         if (this.c != null) {
             if (Build.VERSION.SDK_INT <= 19) {

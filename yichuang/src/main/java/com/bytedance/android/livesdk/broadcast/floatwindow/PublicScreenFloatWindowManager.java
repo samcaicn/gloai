@@ -63,7 +63,7 @@ public final class PublicScreenFloatWindowManager implements LifecycleOwner, Obs
     private final Room f;
     private String g;
     private com.bytedance.ies.sdk.widgets.a h;
-    private com.ss.ugc.live.b.a.c.d i;
+    private com.ss.ugc.live.b.a.c_.d i;
     private Disposable j;
     private final g k;
     private final IBroadcastFloatWindow.a l;
@@ -208,7 +208,7 @@ public final class PublicScreenFloatWindowManager implements LifecycleOwner, Obs
         this.b.unregisterActivityLifecycleCallbacks((Application.ActivityLifecycleCallbacks) ZeusTransformUtils.preCheckCast(this.d, Application.ActivityLifecycleCallbacks.class, "com.byted.broadcast.lite"));
         this.d.b();
         new Handler(Looper.getMainLooper()).post((Runnable) ZeusTransformUtils.preCheckCast(new e(), Runnable.class, "com.byted.broadcast.lite"));
-        com.ss.ugc.live.b.a.c.d dVar = this.i;
+        com.ss.ugc.live.b.a.c_.d dVar = this.i;
         if (dVar != null) {
             dVar.a(true);
         }
@@ -299,7 +299,7 @@ public final class PublicScreenFloatWindowManager implements LifecycleOwner, Obs
             yVar.a(this.f);
         }
         this.f.setLiteTobBroadcast(true);
-        com.ss.ugc.live.b.a.c.d a6 = ba.a(this.f.getId(), true, this.c);
+        com.ss.ugc.live.b.a.c_.d a6 = ba.a(this.f.getId(), true, this.c);
         this.i = a6;
         aVar.a("data_message_manager", a6);
         LiveRecyclableWidget liveRecyclableWidget = (LiveRecyclableWidget) ZeusTransformUtils.preCheckCast(((ITextMessageService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(ITextMessageService.class), ITextMessageService.class, "com.byted.broadcast.lite")).getTextWidget(TextWidgetType.WIDGET_TYPE_FLOAT, null).newInstance(), LiveRecyclableWidget.class, "com.byted.broadcast.lite");
@@ -309,7 +309,7 @@ public final class PublicScreenFloatWindowManager implements LifecycleOwner, Obs
             d().addObserver((LifecycleObserver) ZeusTransformUtils.preCheckCast(liveRecyclableWidget, LifecycleObserver.class, "com.byted.broadcast.lite"));
         }
         roomContext.i().b(this.i);
-        com.ss.ugc.live.b.a.c.d dVar = this.i;
+        com.ss.ugc.live.b.a.c_.d dVar = this.i;
         if (dVar != null) {
             dVar.a();
         }

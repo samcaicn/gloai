@@ -505,8 +505,8 @@ public class g extends AppCompatDialog {
 
     public void show() {
         super.show();
-        com.bytedance.android.livesdk.b.a().b();
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.b_.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
     }
 
     public void dismiss() {
@@ -530,8 +530,8 @@ public class g extends AppCompatDialog {
                         g.this.mTargetExitAnimationView.setVisibility(8);
                     }
                     g.super.dismiss();
-                    com.bytedance.android.livesdk.b.a().c();
-                    com.bytedance.android.livesdk.c.a().c();
+                    com.bytedance.android.livesdk.b_.a().c();
+                    com.bytedance.android.livesdk.c_.a().c();
                 }
 
                 @Override // android.animation.Animator.AnimatorListener
@@ -540,16 +540,16 @@ public class g extends AppCompatDialog {
                         g.this.mTargetExitAnimationView.setVisibility(8);
                     }
                     g.super.dismiss();
-                    com.bytedance.android.livesdk.b.a().c();
-                    com.bytedance.android.livesdk.c.a().c();
+                    com.bytedance.android.livesdk.b_.a().c();
+                    com.bytedance.android.livesdk.c_.a().c();
                 }
             });
             this.mExitAnimator.start();
             return;
         }
         super.dismiss();
-        com.bytedance.android.livesdk.b.a().c();
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.b_.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
     }
 
     public void injectExitAnimator(Animator animator, View view) {

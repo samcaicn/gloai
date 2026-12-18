@@ -63,7 +63,7 @@ public class e implements b {
                 return a;
             }
         }).addCallAdapterFactory(PbAnnotationCallAdapterFactory.a.a(RxJava2CallAdapterFactory.createAsync())).addConverterFactory(d.a()).addConverterFactory(a.a(GsonConverterFactory.create(NetworkGson.a.a()))).addInterceptor(f.a()).httpExecutor(new SsHttpExecutor());
-        if (com.bytedance.android.livesdk.b.a.a().c() && com.bytedance.android.livesdk.b.a.a().b() != null && (b = com.bytedance.android.livesdk.b.a.a().b()) != null) {
+        if (com.bytedance.android.livesdk.b_.a.a().c() && com.bytedance.android.livesdk.b_.a.a().b() != null && (b = com.bytedance.android.livesdk.b_.a.a().b()) != null) {
             httpExecutor.addInterceptor(b);
         }
         return httpExecutor.build();
@@ -88,7 +88,7 @@ public class e implements b {
                 Log.i("RetrofitProvider", "execute: " + this.a.getPath());
                 String method = this.a.getMethod();
                 if (!"GET".equals(method) && !"POST".equals(method)) {
-                    com.bytedance.android.live.core.b.a.e("RetrofitProvider", "REQUEST NOT GET OR POST");
+                    com.bytedance.android.live.core.b_.a.e("RetrofitProvider", "REQUEST NOT GET OR POST");
                     return null;
                 }
                 ArrayList arrayList = new ArrayList();

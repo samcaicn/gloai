@@ -14,8 +14,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
-import f.w.a.m.b;
-import f.w.a.m.c;
+import f.w_.a.m.b;
+import f.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class TdzInfoSetDialog extends Dialog implements View.OnClickListener {

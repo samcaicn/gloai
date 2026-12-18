@@ -13,8 +13,8 @@ import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomAuthStatus;
 import com.bytedance.ies.sdk.widgets.g;
-import com.ss.ugc.live.b.a.a.b;
-import com.ss.ugc.live.b.a.c.d;
+import com.ss.ugc.live.b.a.a_.b;
+import com.ss.ugc.live.b.a.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -41,8 +41,8 @@ public abstract class GameAbsInteractionDelegate {
     private final com.bytedance.ies.sdk.widgets.a h;
     private final FragmentDelegateCallback i;
 
-    private final com.ss.ugc.live.b.a.c.g f() {
-        return (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this.f.a(), com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite");
+    private final com.ss.ugc.live.b.a.c_.g f() {
+        return (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this.f.a(), com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite");
     }
 
     public void a(List<MessageType> list) {
@@ -92,14 +92,14 @@ public abstract class GameAbsInteractionDelegate {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.chatroom.e.b$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class a extends m implements Function0<com.ss.ugc.live.b.a.c.g> {
+    static final class a extends m implements Function0<com.ss.ugc.live.b.a.c_.g> {
         a() {
             super(0);
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.ss.ugc.live.b.a.c.g invoke() {
-            return (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(new com.ss.ugc.live.b.a.c.g() { // from class: com.bytedance.android.livesdk.chatroom.e.b.a.1
+        public final com.ss.ugc.live.b.a.c_.g invoke() {
+            return (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(new com.ss.ugc.live.b.a.c_.g() { // from class: com.bytedance.android.livesdk.chatroom.e.b.a.1
                 public final void onMessage(b bVar) {
                     b bVar2 = (b) ZeusTransformUtils.wrapperContextForParams(bVar, b.class, "com.byted.broadcast.lite");
                     GameAbsInteractionDelegate gameAbsInteractionDelegate = GameAbsInteractionDelegate.this;
@@ -108,7 +108,7 @@ public abstract class GameAbsInteractionDelegate {
                     }
                     gameAbsInteractionDelegate.a((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite"));
                 }
-            }, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite");
+            }, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite");
         }
     }
 

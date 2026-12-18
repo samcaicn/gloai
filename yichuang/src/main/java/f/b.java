@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 public interface b {
 
     /* renamed from: a, reason: collision with root package name */
-    public static final b f76538a = new b() { // from class: f.b.1
+    public static final b f76538a = new b() { // from class: f.b_.1
         @Override // f.b
         public aa a(ae aeVar, ac acVar) {
             return null;

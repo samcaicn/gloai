@@ -35,12 +35,12 @@ import com.six.common.app.CommonApp;
 import com.six.common.base.BaseFragment;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.a.c.m1;
-import f.r.a.d.s0;
-import f.r.a.d.u0;
-import f.r.a.d.v0;
-import f.r.a.j.a;
-import f.r.a.n.g.s;
+import f.a_.c_.m1;
+import f.r_.a.d.s0;
+import f.r_.a.d.u0;
+import f.r_.a.d.v0;
+import f.r_.a.j.a;
+import f.r_.a.n.g.s;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -51,7 +51,7 @@ public class PendantCustomFragment extends BaseFragment {
     public PendantClassificationAdapter2 B;
     public String D;
     public int E;
-    public f.r.a.j.a H;
+    public f.r_.a.j.a H;
     public boolean I;
     public String J;
     public PendantCustomEntity K;
@@ -61,13 +61,13 @@ public class PendantCustomFragment extends BaseFragment {
     public boolean P;
     public PendantCustomEntity Q;
     public boolean R;
-    public f.r.a.d.f S;
+    public f.r_.a.d.f S;
     public int T;
     public boolean U;
     public boolean V;
     public int g;
     public PendantCustomAdapter h;
-    public f.r.a.f.c j;
+    public f.r_.a.f.c j;
     public long k;
 
     @BindView(R.id.ll_recent_use)
@@ -123,7 +123,7 @@ public class PendantCustomFragment extends BaseFragment {
         public void run() {
             boolean z;
             PendantCustomEntity pendantCustomEntity;
-            Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+            Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
             while (it.hasNext()) {
                 if (TextUtils.equals(it.next().getTier(), this.a.getTier()) && ((pendantCustomEntity = this.b) == null || !TextUtils.equals(pendantCustomEntity.getTier(), this.a.getTier()))) {
                     z = true;
@@ -137,11 +137,11 @@ public class PendantCustomFragment extends BaseFragment {
             PendantCustomFragment.this.c().removeCallbacks(PendantCustomFragment.this.q);
             PendantCustomFragment.this.c().postDelayed(PendantCustomFragment.this.q, 2000L);
             if (PendantCustomFragment.this.p) {
-                f.w.a.m.a.b("ddd", "正在添加");
+                f.w_.a.m.a.b("ddd", "正在添加");
             } else if (PendantCustomFragment.this.j != null) {
                 PendantCustomFragment.this.j.i(this.a);
                 PendantCustomFragment.this.p = true;
-                f.w.a.m.a.b("ddd", "调用挂件添加回调");
+                f.w_.a.m.a.b("ddd", "调用挂件添加回调");
             }
         }
     }
@@ -165,7 +165,7 @@ public class PendantCustomFragment extends BaseFragment {
             PendantCustomFragment.this.c().removeCallbacks(PendantCustomFragment.this.q);
             PendantCustomFragment.this.c().postDelayed(PendantCustomFragment.this.q, 2000L);
             if (PendantCustomFragment.this.p) {
-                f.w.a.m.a.b("ddd", "正在添加");
+                f.w_.a.m.a.b("ddd", "正在添加");
                 return;
             }
             if (PendantCustomFragment.this.j != null) {
@@ -173,7 +173,7 @@ public class PendantCustomFragment extends BaseFragment {
                 pendantCustomEntity.setPlay(pendantCustomEntity.getIsAutoPlay());
                 PendantCustomFragment.this.j.i(this.a);
                 PendantCustomFragment.this.p = true;
-                f.w.a.m.a.b("ddd", "调用挂件添加回调");
+                f.w_.a.m.a.b("ddd", "调用挂件添加回调");
             }
         }
     }
@@ -207,7 +207,7 @@ public class PendantCustomFragment extends BaseFragment {
                 PendantCustomFragment.this.c().removeCallbacks(PendantCustomFragment.this.q);
                 PendantCustomFragment.this.c().postDelayed(PendantCustomFragment.this.q, 2000L);
                 if (PendantCustomFragment.this.p) {
-                    f.w.a.m.a.b("ddd", "正在添加");
+                    f.w_.a.m.a.b("ddd", "正在添加");
                     return;
                 }
                 if (PendantCustomFragment.this.j != null) {
@@ -215,7 +215,7 @@ public class PendantCustomFragment extends BaseFragment {
                     pendantCustomEntity.setPlay(pendantCustomEntity.getIsAutoPlay());
                     PendantCustomFragment.this.j.i(c.this.a);
                     PendantCustomFragment.this.p = true;
-                    f.w.a.m.a.b("ddd", "调用挂件添加回调");
+                    f.w_.a.m.a.b("ddd", "调用挂件添加回调");
                 }
             }
         }
@@ -224,20 +224,20 @@ public class PendantCustomFragment extends BaseFragment {
             this.a = pendantCustomEntity;
         }
 
-        @Override // f.r.a.n.g.s.n
+        @Override // f.r_.a.n.g.s.n
         public void a(TemplateEntity templateEntity, BgBean bgBean) {
             if (templateEntity == null || bgBean == null) {
                 return;
             }
             PendantCustomFragment.this.M = templateEntity;
-            f.r.a.d.i0 i0Var = new f.r.a.d.i0();
+            f.r_.a.d.i0 i0Var = new f.r_.a.d.i0();
             i0Var.j(1);
             q.a.a.c.c().l(i0Var);
             if (PendantCustomFragment.this.v != null) {
                 PendantCustomFragment.this.v.d(PendantCustomFragment.this.M);
             }
             PendantCustomEntity pendantCustomEntity = null;
-            Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+            Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
@@ -293,7 +293,7 @@ public class PendantCustomFragment extends BaseFragment {
                 PendantCustomFragment.this.c().removeCallbacks(PendantCustomFragment.this.q);
                 PendantCustomFragment.this.c().postDelayed(PendantCustomFragment.this.q, 2000L);
                 if (PendantCustomFragment.this.p) {
-                    f.w.a.m.a.b("ddd", "正在添加");
+                    f.w_.a.m.a.b("ddd", "正在添加");
                     return;
                 }
                 if (PendantCustomFragment.this.j != null) {
@@ -301,7 +301,7 @@ public class PendantCustomFragment extends BaseFragment {
                     pendantCustomEntity.setPlay(pendantCustomEntity.getIsAutoPlay());
                     PendantCustomFragment.this.j.i(d.this.a);
                     PendantCustomFragment.this.p = true;
-                    f.w.a.m.a.b("ddd", "调用挂件添加回调");
+                    f.w_.a.m.a.b("ddd", "调用挂件添加回调");
                 }
             }
         }
@@ -335,27 +335,27 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.w.a.i.b.a {
+    public class e implements f.w_.a.i.b.a {
         public final /* synthetic */ PendantCustomEntity a;
 
         public e(PendantCustomEntity pendantCustomEntity) {
             this.a = pendantCustomEntity;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             PendantCustomFragment.this.l.remove(this.a);
-            PendantCustomEntity i = f.r.a.n.g.n.c().i(this.a.getId().longValue());
+            PendantCustomEntity i = f.r_.a.n.g.n.c().i(this.a.getId().longValue());
             if (i != null) {
                 i.setIsRecentUse(false);
-                f.r.a.n.g.n.c().l(i);
+                f.r_.a.n.g.n.c().l(i);
             }
             PendantCustomFragment.this.m.notifyDataSetChanged();
             PendantCustomFragment.this.T0();
             PendantCustomFragment.this.c1();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -367,19 +367,19 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.w.a.i.b.a {
+    public class f implements f.w_.a.i.b.a {
         public final /* synthetic */ PendantCustomEntity a;
 
         public f(PendantCustomEntity pendantCustomEntity) {
             this.a = pendantCustomEntity;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             PendantCustomFragment.this.r0(this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -440,19 +440,19 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.w.a.i.b.a {
+    public class g implements f.w_.a.i.b.a {
         public final /* synthetic */ String a;
 
         public g(PendantCustomFragment pendantCustomFragment, String str) {
             this.a = str;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
-            q.a.a.c.c().l(new f.r.a.d.c0(this.a));
+            q.a.a.c.c().l(new f.r_.a.d.c0(this.a));
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -471,7 +471,7 @@ public class PendantCustomFragment extends BaseFragment {
             this.a = pendantCustomEntity;
         }
 
-        @Override // f.r.a.n.g.s.n
+        @Override // f.r_.a.n.g.s.n
         public void a(TemplateEntity templateEntity, BgBean bgBean) {
             if (templateEntity != null && bgBean != null) {
                 PendantCustomFragment.this.M = templateEntity;
@@ -519,18 +519,18 @@ public class PendantCustomFragment extends BaseFragment {
         public void onClick(View view) {
             String a2 = this.a.a();
             if (TextUtils.isEmpty(a2)) {
-                f.w.a.m.b.f("挂件名不能为空");
+                f.w_.a.m.b.f("挂件名不能为空");
                 return;
             }
             boolean z = !a2.equals(this.b.getPendantName());
             boolean z2 = this.a.b() != 0 ? PendantCustomFragment.this.g - 1 != this.a.c() : false;
             if (!z && !z2) {
-                f.w.a.m.b.f("挂件名和挂件位置都未修改");
+                f.w_.a.m.b.f("挂件名和挂件位置都未修改");
                 return;
             }
             if (z && z2) {
                 if (PendantCustomFragment.this.y0(a2)) {
-                    f.w.a.m.b.f("该挂件名已经存在");
+                    f.w_.a.m.b.f("该挂件名已经存在");
                     return;
                 }
                 this.b.setPendantName(a2);
@@ -552,12 +552,12 @@ public class PendantCustomFragment extends BaseFragment {
                     boolean p0 = PendantCustomFragment.this.p0();
                     PendantCustomFragment.this.V = true;
                     if (p0) {
-                        TemplateEntity B = f.r.a.n.g.s.i().B(PendantCustomFragment.this.M.getId());
-                        List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
+                        TemplateEntity B = f.r_.a.n.g.s.i().B(PendantCustomFragment.this.M.getId());
+                        List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
                         BgBean bgBean = (BgBean) list.get(PendantCustomFragment.this.N);
                         bgBean.setRelevancePendantBeanList(PendantCustomFragment.this.A);
-                        B.setBgBeanJson(f.w.a.m.f.c().toJson(list));
-                        f.r.a.n.g.s.i().H(B);
+                        B.setBgBeanJson(f.w_.a.m.f.c().toJson(list));
+                        f.r_.a.n.g.s.i().H(B);
                         PendantCustomFragment.this.M = B;
                         PendantCustomFragment.this.z = bgBean;
                         if (PendantCustomFragment.this.v != null) {
@@ -568,13 +568,13 @@ public class PendantCustomFragment extends BaseFragment {
             }
             if (z && !z2) {
                 if (PendantCustomFragment.this.y0(a2)) {
-                    f.w.a.m.b.f("该挂件名已经存在");
+                    f.w_.a.m.b.f("该挂件名已经存在");
                     return;
                 }
-                PendantCustomEntity i = f.r.a.n.g.n.c().i(this.b.getId().longValue());
+                PendantCustomEntity i = f.r_.a.n.g.n.c().i(this.b.getId().longValue());
                 if (i != null) {
                     i.setPendantName(a2);
-                    f.r.a.n.g.n.c().l(i);
+                    f.r_.a.n.g.n.c().l(i);
                 }
                 this.b.setPendantName(a2);
                 this.a.dismiss();
@@ -589,12 +589,12 @@ public class PendantCustomFragment extends BaseFragment {
                     boolean p02 = PendantCustomFragment.this.p0();
                     PendantCustomFragment.this.V = true;
                     if (p02) {
-                        TemplateEntity B2 = f.r.a.n.g.s.i().B(PendantCustomFragment.this.M.getId());
-                        List list2 = (List) f.w.a.m.f.c().fromJson(B2.getBgBeanJson(), new b(this).getType());
+                        TemplateEntity B2 = f.r_.a.n.g.s.i().B(PendantCustomFragment.this.M.getId());
+                        List list2 = (List) f.w_.a.m.f.c().fromJson(B2.getBgBeanJson(), new b(this).getType());
                         BgBean bgBean2 = (BgBean) list2.get(PendantCustomFragment.this.N);
                         bgBean2.setRelevancePendantBeanList(PendantCustomFragment.this.A);
-                        B2.setBgBeanJson(f.w.a.m.f.c().toJson(list2));
-                        f.r.a.n.g.s.i().H(B2);
+                        B2.setBgBeanJson(f.w_.a.m.f.c().toJson(list2));
+                        f.r_.a.n.g.s.i().H(B2);
                         PendantCustomFragment.this.M = B2;
                         PendantCustomFragment.this.z = bgBean2;
                         if (PendantCustomFragment.this.v != null) {
@@ -626,18 +626,18 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.w.a.i.b.a {
+    public class j implements f.w_.a.i.b.a {
         public final /* synthetic */ PendantCustomEntity a;
 
         public j(PendantCustomEntity pendantCustomEntity) {
             this.a = pendantCustomEntity;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             PendantCustomFragment.this.G.remove(this.a);
             PendantCustomFragment.this.h.getData().remove(this.a);
-            f.r.a.n.g.n.c().a(this.a);
+            f.r_.a.n.g.n.c().a(this.a);
             if (PendantCustomFragment.this.l.indexOf(this.a) != -1) {
                 PendantCustomFragment.this.l.remove(this.a);
                 PendantCustomFragment.this.m.notifyDataSetChanged();
@@ -645,7 +645,7 @@ public class PendantCustomFragment extends BaseFragment {
             PendantCustomFragment.this.X0();
             if (PendantCustomFragment.this.j != null) {
                 PendantCustomFragment.this.j.e(this.a);
-                q.a.a.c.c().l(new f.r.a.d.b0(2));
+                q.a.a.c.c().l(new f.r_.a.d.b0(2));
             }
             if (PendantCustomFragment.this.v != null) {
                 PendantCustomFragment.this.v.b(this.a);
@@ -654,7 +654,7 @@ public class PendantCustomFragment extends BaseFragment {
             PendantCustomFragment.this.c1();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -681,7 +681,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.i.a.a.a.g.d {
+    public class k implements f.i_.a.a.a.g.d {
         public k() {
         }
 
@@ -758,7 +758,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class t implements f.i.a.a.a.g.b {
+    public class t implements f.i_.a.a.a.g.b {
         public t() {
         }
 
@@ -781,7 +781,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class u implements f.i.a.a.a.g.b {
+    public class u implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements s.n {
@@ -791,9 +791,9 @@ public class PendantCustomFragment extends BaseFragment {
                 this.a = pendantCustomEntity;
             }
 
-            @Override // f.r.a.n.g.s.n
+            @Override // f.r_.a.n.g.s.n
             public void a(TemplateEntity templateEntity, BgBean bgBean) {
-                Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+                Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
                 while (true) {
                     if (!it.hasNext()) {
                         break;
@@ -820,31 +820,31 @@ public class PendantCustomFragment extends BaseFragment {
                 this.a = pendantCustomEntity;
             }
 
-            @Override // f.r.a.j.a.f
+            @Override // f.r_.a.j.a.f
             public void a(int i) {
                 PendantCustomFragment.this.P0(this.a, i);
             }
 
-            @Override // f.r.a.j.a.f
+            @Override // f.r_.a.j.a.f
             public void b(int i) {
                 PendantCustomFragment.this.I0(this.a, i);
             }
 
-            @Override // f.r.a.j.a.f
+            @Override // f.r_.a.j.a.f
             public void c() {
             }
 
-            @Override // f.r.a.j.a.f
+            @Override // f.r_.a.j.a.f
             public void d() {
                 PendantCustomFragment.this.Q0(this.a);
             }
 
-            @Override // f.r.a.j.a.f
+            @Override // f.r_.a.j.a.f
             public void e(int i) {
                 PendantCustomFragment.this.N0(this.a, i);
             }
 
-            @Override // f.r.a.j.a.f
+            @Override // f.r_.a.j.a.f
             public void f(int i) {
                 PendantCustomFragment.this.J0(this.a, i);
             }
@@ -865,7 +865,7 @@ public class PendantCustomFragment extends BaseFragment {
                         PendantCustomFragment.this.k0(i, pendantCustomEntity);
                         return;
                     } else {
-                        f.w.a.m.b.e(f.r.a.p.z.c(PendantCustomFragment.this.z));
+                        f.w_.a.m.b.e(f.r_.a.p.z.c(PendantCustomFragment.this.z));
                         return;
                     }
                 case R.id.iv_edit_delete /* 2131362456 */:
@@ -876,14 +876,14 @@ public class PendantCustomFragment extends BaseFragment {
                     return;
                 case R.id.tv_setting /* 2131365353 */:
                     if (pendantCustomEntity.isRelevance()) {
-                        f.w.a.m.b.f("该挂件在当前场景属于关联挂件，请前往\"关联素材设置\"界面进行设置");
+                        f.w_.a.m.b.f("该挂件在当前场景属于关联挂件，请前往\"关联素材设置\"界面进行设置");
                         return;
                     }
                     if (PendantCustomFragment.this.H != null) {
                         PendantCustomFragment.this.H.dismiss();
                         PendantCustomFragment.this.H = null;
                     }
-                    PendantCustomFragment.this.H = new f.r.a.j.a(PendantCustomFragment.this.e());
+                    PendantCustomFragment.this.H = new f.r_.a.j.a(PendantCustomFragment.this.e());
                     PendantCustomFragment.this.H.g(new b(pendantCustomEntity));
                     PendantCustomFragment.this.H.show();
                     PendantCustomFragment.this.H.e(pendantCustomEntity);
@@ -893,10 +893,10 @@ public class PendantCustomFragment extends BaseFragment {
                         return;
                     }
                     if (PendantCustomFragment.this.z == null || !PendantCustomFragment.this.z.isProtect()) {
-                        f.r.a.n.g.s.i().f(PendantCustomFragment.this.M, PendantCustomFragment.this.N, pendantCustomEntity, new a(pendantCustomEntity));
+                        f.r_.a.n.g.s.i().f(PendantCustomFragment.this.M, PendantCustomFragment.this.N, pendantCustomEntity, new a(pendantCustomEntity));
                         return;
                     } else {
-                        f.w.a.m.b.e(f.r.a.p.z.c(PendantCustomFragment.this.z));
+                        f.w_.a.m.b.e(f.r_.a.p.z.c(PendantCustomFragment.this.z));
                         return;
                     }
                 default:
@@ -961,7 +961,7 @@ public class PendantCustomFragment extends BaseFragment {
 
     public void A0(boolean z2) {
         this.P = z2;
-        f.w.a.m.a.b("aaar", "onResume");
+        f.w_.a.m.a.b("aaar", "onResume");
         if (z2) {
             F0();
         }
@@ -975,12 +975,12 @@ public class PendantCustomFragment extends BaseFragment {
             this.D = materialTypesBean.getName();
         }
         this.C.add(materialTypesBean);
-        for (PendantClassifyEntity pendantClassifyEntity : f.r.a.n.g.m.b().g(0)) {
+        for (PendantClassifyEntity pendantClassifyEntity : f.r_.a.n.g.m.b().g(0)) {
             MaterialHotListBean.MaterialTypesBean materialTypesBean2 = new MaterialHotListBean.MaterialTypesBean();
             materialTypesBean2.setName(pendantClassifyEntity.getPendantClassifyName());
             this.C.add(materialTypesBean2);
         }
-        if (z2 || this.E == 0 || f.r.a.n.g.m.b().d(this.D, 0) != null) {
+        if (z2 || this.E == 0 || f.r_.a.n.g.m.b().d(this.D, 0) != null) {
             return;
         }
         this.E = 0;
@@ -1003,7 +1003,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public final void D0() {
-        List<PendantCustomEntity> k2 = f.r.a.n.g.n.c().k();
+        List<PendantCustomEntity> k2 = f.r_.a.n.g.n.c().k();
         if (k2 != null) {
             this.l.clear();
             this.l.addAll(k2);
@@ -1040,7 +1040,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public void H0(PendantCustomEntity pendantCustomEntity, float f2) {
-        if (this.x != null && f.r.a.n.d.a.contains(pendantCustomEntity)) {
+        if (this.x != null && f.r_.a.n.d.a_.contains(pendantCustomEntity)) {
             Iterator<m1> it = this.x.getOverLayerList().iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -1062,7 +1062,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public void I0(PendantCustomEntity pendantCustomEntity, int i2) {
-        if (this.x != null && f.r.a.n.d.a.contains(pendantCustomEntity)) {
+        if (this.x != null && f.r_.a.n.d.a_.contains(pendantCustomEntity)) {
             Iterator<m1> it = this.x.getOverLayerList().iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -1073,9 +1073,9 @@ public class PendantCustomFragment extends BaseFragment {
                 if (!TextUtils.isEmpty(T) && Long.parseLong(T) == pendantCustomEntity.getId().longValue()) {
                     int ktColorType = pendantCustomEntity.getKtColorType();
                     if (ktColorType == 0) {
-                        next.u0(f.r.a.p.g0.d(0, i2));
+                        next.u0(f.r_.a.p.g0.d(0, i2));
                     } else if (ktColorType == 1) {
-                        next.s0(f.r.a.p.g0.c(1, i2));
+                        next.s0(f.r_.a.p.g0.c(1, i2));
                     }
                 }
             }
@@ -1092,7 +1092,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public void J0(PendantCustomEntity pendantCustomEntity, int i2) {
-        if (this.x != null && f.r.a.n.d.a.contains(pendantCustomEntity)) {
+        if (this.x != null && f.r_.a.n.d.a_.contains(pendantCustomEntity)) {
             Iterator<m1> it = this.x.getOverLayerList().iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -1103,10 +1103,10 @@ public class PendantCustomFragment extends BaseFragment {
                 if (!TextUtils.isEmpty(T) && Long.parseLong(T) == pendantCustomEntity.getId().longValue()) {
                     if (i2 == 0) {
                         next.p0(LSOGreenMattingType.GREEN_MATTING);
-                        next.u0(f.r.a.p.g0.d(0, pendantCustomEntity.getChromaticAberration()));
+                        next.u0(f.r_.a.p.g0.d(0, pendantCustomEntity.getChromaticAberration()));
                     } else if (i2 == 1) {
                         next.p0(LSOGreenMattingType.BLUE_MATTING);
-                        next.s0(f.r.a.p.g0.c(1, pendantCustomEntity.getChromaticAberration()));
+                        next.s0(f.r_.a.p.g0.c(1, pendantCustomEntity.getChromaticAberration()));
                     } else if (i2 == 2) {
                         next.p0(LSOGreenMattingType.RED_MATTING);
                     } else if (i2 == 3) {
@@ -1127,7 +1127,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public void K0(PendantCustomEntity pendantCustomEntity) {
-        if (this.x != null && f.r.a.n.d.a.contains(pendantCustomEntity)) {
+        if (this.x != null && f.r_.a.n.d.a_.contains(pendantCustomEntity)) {
             Iterator<m1> it = this.x.getOverLayerList().iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -1179,14 +1179,14 @@ public class PendantCustomFragment extends BaseFragment {
 
     public void N0(PendantCustomEntity pendantCustomEntity, int i2) {
         pendantCustomEntity.setVoiceNum(i2);
-        f.r.a.f.c cVar = this.j;
+        f.r_.a.f.c cVar = this.j;
         if (cVar != null) {
             cVar.h(pendantCustomEntity);
         }
     }
 
     public void O0(PendantCustomEntity pendantCustomEntity) {
-        f.r.a.f.c cVar = this.j;
+        f.r_.a.f.c cVar = this.j;
         if (cVar != null) {
             cVar.h(pendantCustomEntity);
         }
@@ -1202,7 +1202,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public void P0(PendantCustomEntity pendantCustomEntity, int i2) {
-        if (this.x != null && f.r.a.n.d.a.contains(pendantCustomEntity)) {
+        if (this.x != null && f.r_.a.n.d.a_.contains(pendantCustomEntity)) {
             Iterator<m1> it = this.x.getOverLayerList().iterator();
             while (true) {
                 if (!it.hasNext()) {
@@ -1230,9 +1230,9 @@ public class PendantCustomFragment extends BaseFragment {
     public TemplateEntity Q0(PendantCustomEntity pendantCustomEntity) {
         TemplateEntity templateEntity = this.M;
         if (templateEntity == null || !templateEntity.getFinalIsYanBo()) {
-            PendantCustomEntity i2 = f.r.a.n.g.n.c().i(pendantCustomEntity.getId().longValue());
+            PendantCustomEntity i2 = f.r_.a.n.g.n.c().i(pendantCustomEntity.getId().longValue());
             if (i2 != null) {
-                f.r.a.n.g.n.c().l(o0(i2, pendantCustomEntity));
+                f.r_.a.n.g.n.c().l(o0(i2, pendantCustomEntity));
             }
         } else {
             R0(pendantCustomEntity, this.N);
@@ -1254,14 +1254,14 @@ public class PendantCustomFragment extends BaseFragment {
         if (templateEntity == null || !templateEntity.getFinalIsYanBo()) {
             return;
         }
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.M.getId());
-        List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new e0(this).getType());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(this.M.getId());
+        List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new e0(this).getType());
         if (list.size() <= i2) {
             return;
         }
         BgBean bgBean = (BgBean) list.get(i2);
         List<BgBean.RelevancePendantBean> relevancePendantBeanList = bgBean.getRelevancePendantBeanList();
-        BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) f.w.a.m.f.b(f.w.a.m.f.a(pendantCustomEntity), BgBean.RelevancePendantBean.class);
+        BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) f.w_.a.m.f.b(f.w_.a.m.f.a(pendantCustomEntity), BgBean.RelevancePendantBean.class);
         ArrayList arrayList = new ArrayList(relevancePendantBeanList);
         int i3 = 0;
         while (true) {
@@ -1282,10 +1282,10 @@ public class PendantCustomFragment extends BaseFragment {
             }
             i3++;
         }
-        B.setBgBeanJson(f.w.a.m.f.a(list));
+        B.setBgBeanJson(f.w_.a.m.f.a(list));
         this.z = bgBean;
         this.M = B;
-        f.r.a.n.g.s.i().H(B);
+        f.r_.a.n.g.s.i().H(B);
         Y0(this.M, i2);
     }
 
@@ -1312,7 +1312,7 @@ public class PendantCustomFragment extends BaseFragment {
     public final PendantCustomEntity U0(PendantCustomEntity pendantCustomEntity) {
         for (PendantCustomEntity pendantCustomEntity2 : this.G) {
             pendantCustomEntity2.setSel(false);
-            Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+            Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
@@ -1325,7 +1325,7 @@ public class PendantCustomFragment extends BaseFragment {
         }
         for (PendantCustomEntity pendantCustomEntity3 : this.l) {
             pendantCustomEntity3.setSel(false);
-            Iterator<PendantCustomEntity> it2 = f.r.a.n.d.g().iterator();
+            Iterator<PendantCustomEntity> it2 = f.r_.a.n.d.g().iterator();
             while (true) {
                 if (!it2.hasNext()) {
                     break;
@@ -1339,13 +1339,13 @@ public class PendantCustomFragment extends BaseFragment {
         PendantCustomEntity a1 = pendantCustomEntity != null ? a1(pendantCustomEntity) : null;
         this.m.notifyDataSetChanged();
         F0();
-        f.w.a.m.a.b("aaat", "refreshListData_sendPendantData:");
-        b1('U' + f.w.a.m.f.c().toJson(f.r.a.n.d.g()));
+        f.w_.a.m.a.b("aaat", "refreshListData_sendPendantData:");
+        b1('U' + f.w_.a.m.f.c().toJson(f.r_.a.n.d.g()));
         return a1;
     }
 
     public void V0(TemplateEntity templateEntity, int i2) {
-        Gson c2 = f.w.a.m.f.c();
+        Gson c2 = f.w_.a.m.f.c();
         BgBean bgBean = (BgBean) ((List) c2.fromJson(templateEntity.getBgBeanJson(), new z(this).getType())).get(i2);
         this.M = templateEntity;
         this.N = i2;
@@ -1356,10 +1356,10 @@ public class PendantCustomFragment extends BaseFragment {
 
     public void W0() {
         this.O.clear();
-        if (f.r.a.n.d.g) {
-            Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+        if (f.r_.a.n.d.g) {
+            Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
             while (it.hasNext()) {
-                this.O.add((PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(it.next()), PendantCustomEntity.class));
+                this.O.add((PendantCustomEntity) f.w_.a.m.f.b(f.w_.a.m.f.a(it.next()), PendantCustomEntity.class));
             }
         }
     }
@@ -1369,11 +1369,11 @@ public class PendantCustomFragment extends BaseFragment {
         int i3 = 0;
         try {
             for (PendantCustomEntity pendantCustomEntity : this.G) {
-                if (pendantCustomEntity.getId() != null && (i2 = f.r.a.n.g.n.c().i(pendantCustomEntity.getId().longValue())) != null) {
+                if (pendantCustomEntity.getId() != null && (i2 = f.r_.a.n.g.n.c().i(pendantCustomEntity.getId().longValue())) != null) {
                     i3++;
                     i2.setPendantOrder(i3);
                     i2.setPendantName(pendantCustomEntity.getPendantName());
-                    f.r.a.n.g.n.c().l(i2);
+                    f.r_.a.n.g.n.c().l(i2);
                 }
             }
             F0();
@@ -1397,7 +1397,7 @@ public class PendantCustomFragment extends BaseFragment {
                     String T = ((m1) it.next()).T();
                     if (!TextUtils.isEmpty(T)) {
                         long parseLong = Long.parseLong(T);
-                        int indexOf = this.G.indexOf(f.r.a.n.g.n.c().i(parseLong));
+                        int indexOf = this.G.indexOf(f.r_.a.n.g.n.c().i(parseLong));
                         if (indexOf != -1) {
                             arrayList2.add(this.G.get(indexOf));
                         } else {
@@ -1408,7 +1408,7 @@ public class PendantCustomFragment extends BaseFragment {
                                     if (it2.hasNext()) {
                                         BgBean.RelevancePendantBean next = it2.next();
                                         if (parseLong == next.getId()) {
-                                            PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(next), PendantCustomEntity.class);
+                                            PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(next), PendantCustomEntity.class);
                                             pendantCustomEntity.setRelevance(true);
                                             arrayList2.add(pendantCustomEntity);
                                             break;
@@ -1420,7 +1420,7 @@ public class PendantCustomFragment extends BaseFragment {
                     }
                 }
                 PendantCustomEntity pendantCustomEntity2 = null;
-                Iterator<PendantCustomEntity> it3 = f.r.a.n.d.g().iterator();
+                Iterator<PendantCustomEntity> it3 = f.r_.a.n.d.g().iterator();
                 while (true) {
                     if (!it3.hasNext()) {
                         break;
@@ -1432,7 +1432,7 @@ public class PendantCustomFragment extends BaseFragment {
                     }
                 }
                 for (PendantCustomEntity pendantCustomEntity3 : arrayList2) {
-                    Iterator<PendantCustomEntity> it4 = f.r.a.n.d.g().iterator();
+                    Iterator<PendantCustomEntity> it4 = f.r_.a.n.d.g().iterator();
                     while (true) {
                         if (it4.hasNext()) {
                             PendantCustomEntity next3 = it4.next();
@@ -1444,10 +1444,10 @@ public class PendantCustomFragment extends BaseFragment {
                         }
                     }
                 }
-                f.r.a.n.d.a.clear();
-                f.r.a.n.d.a.addAll(arrayList2);
+                f.r_.a.n.d.a_.clear();
+                f.r_.a.n.d.a_.addAll(arrayList2);
                 if (pendantCustomEntity2 != null) {
-                    f.r.a.n.d.b(pendantCustomEntity2);
+                    f.r_.a.n.d.b(pendantCustomEntity2);
                 }
                 j0 j0Var = this.v;
                 if (j0Var != null) {
@@ -1463,7 +1463,7 @@ public class PendantCustomFragment extends BaseFragment {
 
     public PendantCustomEntity a1(PendantCustomEntity pendantCustomEntity) {
         PendantCustomEntity i2;
-        if (!pendantCustomEntity.isSel() && !pendantCustomEntity.isRelevance() && (i2 = f.r.a.n.g.n.c().i(pendantCustomEntity.getId().longValue())) != null) {
+        if (!pendantCustomEntity.isSel() && !pendantCustomEntity.isRelevance() && (i2 = f.r_.a.n.g.n.c().i(pendantCustomEntity.getId().longValue())) != null) {
             pendantCustomEntity = i2;
         }
         if (!pendantCustomEntity.isSel() && pendantCustomEntity.isRelevance()) {
@@ -1474,7 +1474,7 @@ public class PendantCustomFragment extends BaseFragment {
                 }
                 BgBean.RelevancePendantBean next = it.next();
                 if (pendantCustomEntity.getId().longValue() == next.getId()) {
-                    pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(next), PendantCustomEntity.class);
+                    pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(next), PendantCustomEntity.class);
                     pendantCustomEntity.setRelevance(true);
                     break;
                 }
@@ -1522,7 +1522,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void addPendantEvent(f.r.a.d.e eVar) {
+    public void addPendantEvent(f.r_.a.d.e eVar) {
         if (this.I) {
             return;
         }
@@ -1537,14 +1537,14 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void addPendantEvent(f.r.a.d.f fVar) {
+    public void addPendantEvent(f.r_.a.d.f fVar) {
         this.R = true;
         this.S = fVar;
-        f.w.a.m.a.b("aaae", "挂件添加完成通知:");
+        f.w_.a.m.a.b("aaae", "挂件添加完成通知:");
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void addPendantSuccess(f.r.a.d.d dVar) {
+    public void addPendantSuccess(f.r_.a.d.d dVar) {
         if (this.u == 1) {
             return;
         }
@@ -1557,7 +1557,7 @@ public class PendantCustomFragment extends BaseFragment {
                     String T = ((m1) it.next()).T();
                     if (!TextUtils.isEmpty(T)) {
                         long parseLong = Long.parseLong(T);
-                        int indexOf = this.G.indexOf(f.r.a.n.g.n.c().i(parseLong));
+                        int indexOf = this.G.indexOf(f.r_.a.n.g.n.c().i(parseLong));
                         if (indexOf != -1) {
                             arrayList2.add(this.G.get(indexOf));
                         } else {
@@ -1570,14 +1570,14 @@ public class PendantCustomFragment extends BaseFragment {
                                     }
                                     BgBean.RelevancePendantBean next = it2.next();
                                     if (parseLong == next.getId()) {
-                                        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(next), PendantCustomEntity.class);
+                                        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(next), PendantCustomEntity.class);
                                         pendantCustomEntity.setRelevance(true);
                                         arrayList2.add(pendantCustomEntity);
                                         break;
                                     }
                                 }
                             }
-                            List list = (List) f.w.a.m.f.c().fromJson(f.r.a.n.g.u.a().c().getPendantListJson(), new s(this).getType());
+                            List list = (List) f.w_.a.m.f.c().fromJson(f.r_.a.n.g.u.a().c().getPendantListJson(), new s(this).getType());
                             if (list == null) {
                                 list = new ArrayList();
                             }
@@ -1586,7 +1586,7 @@ public class PendantCustomFragment extends BaseFragment {
                                 if (it3.hasNext()) {
                                     BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) it3.next();
                                     if (parseLong == relevancePendantBean.getId()) {
-                                        PendantCustomEntity pendantCustomEntity2 = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(relevancePendantBean), PendantCustomEntity.class);
+                                        PendantCustomEntity pendantCustomEntity2 = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(relevancePendantBean), PendantCustomEntity.class);
                                         pendantCustomEntity2.setTieZhi(true);
                                         arrayList2.add(pendantCustomEntity2);
                                         break;
@@ -1597,7 +1597,7 @@ public class PendantCustomFragment extends BaseFragment {
                     }
                 }
                 for (PendantCustomEntity pendantCustomEntity3 : arrayList2) {
-                    Iterator<PendantCustomEntity> it4 = f.r.a.n.d.g().iterator();
+                    Iterator<PendantCustomEntity> it4 = f.r_.a.n.d.g().iterator();
                     while (true) {
                         if (it4.hasNext()) {
                             PendantCustomEntity next2 = it4.next();
@@ -1609,9 +1609,9 @@ public class PendantCustomFragment extends BaseFragment {
                         }
                     }
                 }
-                f.r.a.n.d.a.clear();
-                f.r.a.n.d.a.addAll(arrayList2);
-                f.w.a.m.a.b("aaat", "重新处理是否选中完毕_event.getType():" + dVar.b());
+                f.r_.a.n.d.a_.clear();
+                f.r_.a.n.d.a_.addAll(arrayList2);
+                f.w_.a.m.a.b("aaat", "重新处理是否选中完毕_event.getType():" + dVar.b());
             }
         }
         dVar.b();
@@ -1633,7 +1633,7 @@ public class PendantCustomFragment extends BaseFragment {
                 q.a.a.c.c().l(v0Var);
             } else if (pendantCustomEntity4 != null) {
                 if (dVar.b() == 1) {
-                    f.w.a.m.a.a("预设挂件设置成功");
+                    f.w_.a.m.a.a("预设挂件设置成功");
                     pendantCustomEntity4.setSel(true);
                     this.p = false;
                     U0(pendantCustomEntity4);
@@ -1665,11 +1665,11 @@ public class PendantCustomFragment extends BaseFragment {
             }
             q.a.a.c.c().l(new v0());
         }
-        f.w.a.m.a.b("aacc", "AddOrCancelPendantSuccessEvent_post_TierPendantChangeEvent_event.getType():" + dVar.b());
+        f.w_.a.m.a.b("aacc", "AddOrCancelPendantSuccessEvent_post_TierPendantChangeEvent_event.getType():" + dVar.b());
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void addPendantSuccessEvent(f.r.a.d.g gVar) {
+    public void addPendantSuccessEvent(f.r_.a.d.g gVar) {
         if (gVar.a() != 1) {
             this.Q = null;
             return;
@@ -1678,8 +1678,8 @@ public class PendantCustomFragment extends BaseFragment {
         if (pendantCustomEntity == null || !pendantCustomEntity.isSel()) {
             return;
         }
-        f.w.a.m.a.b("ddd", "替换挂件");
-        f.r.a.f.c cVar = this.j;
+        f.w_.a.m.a.b("ddd", "替换挂件");
+        f.r_.a.f.c cVar = this.j;
         if (cVar != null) {
             cVar.e(this.Q);
         }
@@ -1689,16 +1689,16 @@ public class PendantCustomFragment extends BaseFragment {
         ControllerService s2 = ((MyApp) CommonApp.e()).s();
         if (s2 != null) {
             s2.D(str);
-            f.w.a.m.a.a("sendMessageToClient_message:" + str);
+            f.w_.a.m.a.a("sendMessageToClient_message:" + str);
         }
     }
 
     public void c1() {
-        q.a.a.c.c().l(new f.r.a.d.p("pendant_data_db_refresh"));
+        q.a.a.c.c().l(new f.r_.a.d.p("pendant_data_db_refresh"));
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void controllerCmdEvent(f.r.a.d.k kVar) {
+    public void controllerCmdEvent(f.r_.a.d.k kVar) {
         PendantCustomEntity pendantCustomEntity;
         PendantCustomEntity pendantCustomEntity2;
         PendantCustomEntity pendantCustomEntity3;
@@ -1721,7 +1721,7 @@ public class PendantCustomFragment extends BaseFragment {
         if (c2 != 0 && !TextUtils.isEmpty(b2)) {
             if (c2 != 1) {
                 if (c2 == 2) {
-                    PendantCustomEntity pendantCustomEntity13 = (PendantCustomEntity) f.w.a.m.f.b(b2, PendantCustomEntity.class);
+                    PendantCustomEntity pendantCustomEntity13 = (PendantCustomEntity) f.w_.a.m.f.b(b2, PendantCustomEntity.class);
                     this.t = pendantCustomEntity13;
                     if (!TextUtils.equals("T1", pendantCustomEntity13.getTier()) && (a1 = a1(this.t)) != null) {
                         this.t = a1;
@@ -1733,12 +1733,12 @@ public class PendantCustomFragment extends BaseFragment {
                 if (c2 != 3) {
                     return;
                 }
-                int indexOf = this.l.indexOf((PendantCustomEntity) f.w.a.m.f.b(b2, PendantCustomEntity.class));
+                int indexOf = this.l.indexOf((PendantCustomEntity) f.w_.a.m.f.b(b2, PendantCustomEntity.class));
                 if (indexOf != -1) {
-                    PendantCustomEntity i2 = f.r.a.n.g.n.c().i(this.l.remove(indexOf).getId().longValue());
+                    PendantCustomEntity i2 = f.r_.a.n.g.n.c().i(this.l.remove(indexOf).getId().longValue());
                     if (i2 != null) {
                         i2.setIsRecentUse(false);
-                        f.r.a.n.g.n.c().l(i2);
+                        f.r_.a.n.g.n.c().l(i2);
                     }
                     this.m.notifyDataSetChanged();
                     F0();
@@ -1748,11 +1748,11 @@ public class PendantCustomFragment extends BaseFragment {
                 return;
             }
             if (this.F && !x0()) {
-                PendantCustomEntity pendantCustomEntity14 = (PendantCustomEntity) f.w.a.m.f.b(b2, PendantCustomEntity.class);
+                PendantCustomEntity pendantCustomEntity14 = (PendantCustomEntity) f.w_.a.m.f.b(b2, PendantCustomEntity.class);
                 String tier = pendantCustomEntity14.getTier();
                 if (!TextUtils.equals("T1", tier)) {
                     if (pendantCustomEntity14.isSel()) {
-                        f.w.a.m.a.b("aaax", "遥控器不能再取消使用挂件");
+                        f.w_.a.m.a.b("aaax", "遥控器不能再取消使用挂件");
                         return;
                     }
                     Iterator<BgBean.RelevancePendantBean> it = this.A.iterator();
@@ -1776,7 +1776,7 @@ public class PendantCustomFragment extends BaseFragment {
                     this.t = pendantCustomEntity14;
                     String tier2 = pendantCustomEntity14.getTier();
                     PendantCustomEntity pendantCustomEntity15 = null;
-                    Iterator<PendantCustomEntity> it2 = f.r.a.n.d.g().iterator();
+                    Iterator<PendantCustomEntity> it2 = f.r_.a.n.d.g().iterator();
                     while (true) {
                         if (!it2.hasNext()) {
                             break;
@@ -1808,7 +1808,7 @@ public class PendantCustomFragment extends BaseFragment {
                         case 611:
                             break;
                         case 612:
-                            f.r.a.f.c cVar = this.j;
+                            f.r_.a.f.c cVar = this.j;
                             if (cVar == null || (pendantCustomEntity = this.t) == null) {
                                 return;
                             }
@@ -1842,14 +1842,14 @@ public class PendantCustomFragment extends BaseFragment {
                                 return;
                             }
                         case 615:
-                            f.r.a.f.c cVar2 = this.j;
+                            f.r_.a.f.c cVar2 = this.j;
                             if (cVar2 == null || (pendantCustomEntity4 = this.t) == null) {
                                 return;
                             }
                             cVar2.f(true, pendantCustomEntity4);
                             return;
                         case 616:
-                            f.r.a.f.c cVar3 = this.j;
+                            f.r_.a.f.c cVar3 = this.j;
                             if (cVar3 == null || (pendantCustomEntity5 = this.t) == null) {
                                 return;
                             }
@@ -1865,13 +1865,13 @@ public class PendantCustomFragment extends BaseFragment {
                             if (this.t.getVoiceNum().intValue() >= 100) {
                                 this.t.setVoiceNum(100);
                             }
-                            PendantCustomEntity i3 = f.r.a.n.g.n.c().i(this.t.getId().longValue());
+                            PendantCustomEntity i3 = f.r_.a.n.g.n.c().i(this.t.getId().longValue());
                             if (i3 != null) {
                                 i3.setVoiceNum(this.t.getVoiceNum());
-                                f.r.a.n.g.n.c().l(i3);
+                                f.r_.a.n.g.n.c().l(i3);
                             }
                             this.j.h(this.t);
-                            f.r.a.j.a aVar = this.H;
+                            f.r_.a.j.a aVar = this.H;
                             if (aVar != null) {
                                 aVar.f(this.t.getVoiceNum().intValue());
                                 return;
@@ -1886,7 +1886,7 @@ public class PendantCustomFragment extends BaseFragment {
                                 this.t.setVoiceNum(0);
                             }
                             this.j.h(this.t);
-                            f.r.a.j.a aVar2 = this.H;
+                            f.r_.a.j.a aVar2 = this.H;
                             if (aVar2 != null) {
                                 aVar2.f(this.t.getVoiceNum().intValue());
                                 return;
@@ -1907,7 +1907,7 @@ public class PendantCustomFragment extends BaseFragment {
                             this.j.a(this.t);
                             return;
                         case 622:
-                            f.r.a.f.c cVar4 = this.j;
+                            f.r_.a.f.c cVar4 = this.j;
                             if (cVar4 == null || (pendantCustomEntity10 = this.t) == null) {
                                 return;
                             }
@@ -1915,15 +1915,15 @@ public class PendantCustomFragment extends BaseFragment {
                             if (TextUtils.equals("T1", this.t.getTier())) {
                                 return;
                             }
-                            int l2 = f.r.a.n.d.l(this.t.getTier());
+                            int l2 = f.r_.a.n.d.l(this.t.getTier());
                             if (l2 != -1) {
-                                TemplateEntity B = f.r.a.n.g.s.i().B(this.M.getId());
-                                List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new n(this).getType());
+                                TemplateEntity B = f.r_.a.n.g.s.i().B(this.M.getId());
+                                List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new n(this).getType());
                                 BgBean bgBean = (BgBean) list.get(this.N);
-                                bgBean.setPendantTierShowHideInfo(f.r.a.n.d.r(bgBean.getPendantTierShowHideInfo(), this.t.getTier(), l2 == 1));
-                                f.r.a.n.d.t(this.t.getTier(), -1);
-                                B.setBgBeanJson(f.w.a.m.f.a(list));
-                                f.r.a.n.g.s.i().H(B);
+                                bgBean.setPendantTierShowHideInfo(f.r_.a.n.d.r(bgBean.getPendantTierShowHideInfo(), this.t.getTier(), l2 == 1));
+                                f.r_.a.n.d.t(this.t.getTier(), -1);
+                                B.setBgBeanJson(f.w_.a.m.f.a(list));
+                                f.r_.a.n.g.s.i().H(B);
                                 this.M = B;
                                 this.z = bgBean;
                                 j0 j0Var = this.v;
@@ -1931,47 +1931,47 @@ public class PendantCustomFragment extends BaseFragment {
                                     j0Var.h(B);
                                 }
                             }
-                            if (!TextUtils.isEmpty(f.r.a.n.d.c)) {
-                                TemplateEntity B2 = f.r.a.n.g.s.i().B(this.M.getId());
-                                List list2 = (List) f.w.a.m.f.c().fromJson(B2.getBgBeanJson(), new o(this).getType());
+                            if (!TextUtils.isEmpty(f.r_.a.n.d.c)) {
+                                TemplateEntity B2 = f.r_.a.n.g.s.i().B(this.M.getId());
+                                List list2 = (List) f.w_.a.m.f.c().fromJson(B2.getBgBeanJson(), new o(this).getType());
                                 BgBean bgBean2 = (BgBean) list2.get(this.N);
-                                if (!TextUtils.equals(bgBean2.getTierRelationActual(), f.r.a.n.d.c)) {
-                                    bgBean2.setTierRelation(f.r.a.n.d.c);
-                                    B2.setBgBeanJson(f.w.a.m.f.a(list2));
-                                    f.r.a.n.g.s.i().H(B2);
+                                if (!TextUtils.equals(bgBean2.getTierRelationActual(), f.r_.a.n.d.c)) {
+                                    bgBean2.setTierRelation(f.r_.a.n.d.c);
+                                    B2.setBgBeanJson(f.w_.a.m.f.a(list2));
+                                    f.r_.a.n.g.s.i().H(B2);
                                     this.M = B2;
                                     this.z = bgBean2;
                                     j0 j0Var2 = this.v;
                                     if (j0Var2 != null) {
                                         j0Var2.h(B2);
                                     }
-                                    f.w.a.m.a.b("aaae", "挂件层级有变化，修改层级数据结束");
+                                    f.w_.a.m.a.b("aaae", "挂件层级有变化，修改层级数据结束");
                                 }
                             }
                             if (this.T == this.t.getVoiceNum().intValue() && this.U == this.t.getIsOpenVoice()) {
                                 return;
                             }
-                            PendantCustomEntity i4 = f.r.a.n.g.n.c().i(this.t.getId().longValue());
+                            PendantCustomEntity i4 = f.r_.a.n.g.n.c().i(this.t.getId().longValue());
                             if (i4 != null) {
                                 i4.setVoiceNum(this.t.getVoiceNum());
                                 i4.setIsOpenVoice(this.t.getIsOpenVoice());
-                                f.r.a.n.g.n.c().l(i4);
+                                f.r_.a.n.g.n.c().l(i4);
                             }
-                            TemplateEntity B3 = f.r.a.n.g.s.i().B(this.M.getId());
-                            List list3 = (List) f.w.a.m.f.c().fromJson(B3.getBgBeanJson(), new p(this).getType());
+                            TemplateEntity B3 = f.r_.a.n.g.s.i().B(this.M.getId());
+                            List list3 = (List) f.w_.a.m.f.c().fromJson(B3.getBgBeanJson(), new p(this).getType());
                             for (BgBean.RelevancePendantBean relevancePendantBean : ((BgBean) list3.get(this.N)).getRelevancePendantBeanList()) {
                                 if (relevancePendantBean.getId() == this.t.getId().longValue()) {
                                     relevancePendantBean.setVoiceNum(this.t.getVoiceNum());
                                     relevancePendantBean.setOpenVoice(this.t.getIsOpenVoice());
-                                    B3.setBgBeanJson(f.w.a.m.f.a(list3));
-                                    f.r.a.n.g.s.i().H(B3);
+                                    B3.setBgBeanJson(f.w_.a.m.f.a(list3));
+                                    f.r_.a.n.g.s.i().H(B3);
                                     this.M = B3;
                                     V0(B3, this.N);
                                     j0 j0Var3 = this.v;
                                     if (j0Var3 != null) {
                                         j0Var3.h(this.M);
                                     }
-                                    f.w.a.m.a.b("aaae", "挂件声音大小变化:刷新场景组");
+                                    f.w_.a.m.a.b("aaae", "挂件声音大小变化:刷新场景组");
                                     return;
                                 }
                             }
@@ -1995,10 +1995,10 @@ public class PendantCustomFragment extends BaseFragment {
             }
             BgBean bgBean3 = this.z;
             if (bgBean3 != null && bgBean3.isProtect()) {
-                d1(f.r.a.p.z.d(this.z));
+                d1(f.r_.a.p.z.d(this.z));
                 return;
             }
-            f.r.a.f.c cVar5 = this.j;
+            f.r_.a.f.c cVar5 = this.j;
             if (cVar5 != null) {
                 cVar5.b();
             }
@@ -2022,7 +2022,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void eventString(f.r.a.d.p pVar) {
+    public void eventString(f.r_.a.d.p pVar) {
         if (TextUtils.equals(pVar.a(), "pendant_classify_refresh")) {
             B0(false);
             PendantClassificationAdapter2 pendantClassificationAdapter2 = this.B;
@@ -2050,9 +2050,9 @@ public class PendantCustomFragment extends BaseFragment {
         }
         this.i.clear();
         this.i.add(this.n);
-        PendantClassifyEntity d2 = f.r.a.n.g.m.b().d(this.D, 0);
+        PendantClassifyEntity d2 = f.r_.a.n.g.m.b().d(this.D, 0);
         if (d2 != null && !TextUtils.isEmpty(d2.getPendantClassifyListIdsJson())) {
-            Gson c2 = f.w.a.m.f.c();
+            Gson c2 = f.w_.a.m.f.c();
             List list = (List) c2.fromJson(d2.getPendantClassifyListIdsJson(), new i0(this).getType());
             boolean z3 = false;
             for (Long l2 : new ArrayList(list)) {
@@ -2080,7 +2080,7 @@ public class PendantCustomFragment extends BaseFragment {
             }
             if (z3) {
                 d2.setPendantClassifyListIdsJson(c2.toJson(list));
-                f.r.a.n.g.m.b().i(d2);
+                f.r_.a.n.g.m.b().i(d2);
             }
         }
         F0();
@@ -2096,7 +2096,7 @@ public class PendantCustomFragment extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
-        f.w.a.m.a.a("pendantCustomFragment_initView:");
+        f.w_.a.m.a.a("pendantCustomFragment_initView:");
         C0();
         D0();
         T0();
@@ -2169,7 +2169,7 @@ public class PendantCustomFragment extends BaseFragment {
             s0(pendantCustomEntity);
             return;
         }
-        f.r.a.f.c cVar = this.j;
+        f.r_.a.f.c cVar = this.j;
         if (cVar != null) {
             cVar.e(pendantCustomEntity);
         }
@@ -2181,11 +2181,11 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public void i0(PendantCustomEntity pendantCustomEntity, PendantCustomEntity pendantCustomEntity2) {
-        f.r.a.f.c cVar;
+        f.r_.a.f.c cVar;
         boolean z2;
         boolean z3;
         PendantCustomEntity a1;
-        f.w.a.m.a.b("aaxx", "addOrReplacePendant");
+        f.w_.a.m.a.b("aaxx", "addOrReplacePendant");
         if (pendantCustomEntity != null && (a1 = a1(pendantCustomEntity)) != null) {
             a1.setTier(pendantCustomEntity.getTier());
             a1.setRelevance(pendantCustomEntity.isRelevance());
@@ -2231,9 +2231,9 @@ public class PendantCustomFragment extends BaseFragment {
         }
         this.Q = pendantCustomEntity2;
         if (pendantCustomEntity != null && pendantCustomEntity.isSel()) {
-            q.a.a.c.c().l(new f.r.a.d.g(1));
+            q.a.a.c.c().l(new f.r_.a.d.g(1));
         } else if (pendantCustomEntity == null) {
-            q.a.a.c.c().l(new f.r.a.d.g(1));
+            q.a.a.c.c().l(new f.r_.a.d.g(1));
         } else {
             pendantCustomEntity.setPlay(pendantCustomEntity.getIsAutoPlay());
             c().postDelayed(new a(pendantCustomEntity, pendantCustomEntity2), 0L);
@@ -2248,9 +2248,9 @@ public class PendantCustomFragment extends BaseFragment {
         if (this.E == 0) {
             X0();
         } else {
-            PendantClassifyEntity d2 = f.r.a.n.g.m.b().d(this.D, 0);
+            PendantClassifyEntity d2 = f.r_.a.n.g.m.b().d(this.D, 0);
             if (d2 != null) {
-                Gson c2 = f.w.a.m.f.c();
+                Gson c2 = f.w_.a.m.f.c();
                 ArrayList arrayList = new ArrayList();
                 for (PendantCustomEntity pendantCustomEntity : this.i) {
                     if (pendantCustomEntity.getId() != null && !TextUtils.isEmpty(pendantCustomEntity.getPendantBgPath())) {
@@ -2258,7 +2258,7 @@ public class PendantCustomFragment extends BaseFragment {
                     }
                 }
                 d2.setPendantClassifyListIdsJson(c2.toJson(arrayList));
-                f.r.a.n.g.m.b().i(d2);
+                f.r_.a.n.g.m.b().i(d2);
             }
             F0();
         }
@@ -2266,7 +2266,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public synchronized void j1(TemplateEntity templateEntity, int i2) {
-        Gson c2 = f.w.a.m.f.c();
+        Gson c2 = f.w_.a.m.f.c();
         List list = (List) c2.fromJson(templateEntity.getBgBeanJson(), new v(this).getType());
         BgBean bgBean = (BgBean) list.get(i2);
         this.M = templateEntity;
@@ -2275,7 +2275,7 @@ public class PendantCustomFragment extends BaseFragment {
         this.A.clear();
         List list2 = (List) c2.fromJson(c2.toJson(this.z.getRelevancePendantBeanList()), new w(this).getType());
         this.A.addAll(list2);
-        f.r.a.n.c.r(list2);
+        f.r_.a.n.c.r(list2);
         TemplateEntity templateEntity2 = this.M;
         if (templateEntity2 == null || !templateEntity2.getFinalIsYanBo()) {
             if (this.V) {
@@ -2288,9 +2288,9 @@ public class PendantCustomFragment extends BaseFragment {
             this.V = true;
             if (p0) {
                 bgBean.setRelevancePendantBeanList(this.A);
-                TemplateEntity B = f.r.a.n.g.s.i().B(templateEntity.getId());
-                B.setBgBeanJson(f.w.a.m.f.c().toJson(list));
-                f.r.a.n.g.s.i().H(B);
+                TemplateEntity B = f.r_.a.n.g.s.i().B(templateEntity.getId());
+                B.setBgBeanJson(f.w_.a.m.f.c().toJson(list));
+                f.r_.a.n.g.s.i().H(B);
                 this.M = B;
                 this.z = bgBean;
                 c().post(new x());
@@ -2316,8 +2316,8 @@ public class PendantCustomFragment extends BaseFragment {
         boolean z3;
         boolean z4;
         if (i2 == 0) {
-            f.r.a.n.b.a = this.D;
-            f.r.a.n.b.b = this.E;
+            f.r_.a.n.b.a = this.D;
+            f.r_.a.n.b.b = this.E;
             AddPendantActivity.e0(e());
             return;
         }
@@ -2332,10 +2332,10 @@ public class PendantCustomFragment extends BaseFragment {
                 m1(pendantCustomEntity);
                 return;
             } else if (pendantCustomEntity.isSel()) {
-                f.w.a.m.b.f("该挂件已经选中");
+                f.w_.a.m.b.f("该挂件已经选中");
                 return;
             } else {
-                q.a.a.c.c().l(new f.r.a.d.e(pendantCustomEntity, this.K));
+                q.a.a.c.c().l(new f.r_.a.d.e(pendantCustomEntity, this.K));
                 return;
             }
         }
@@ -2343,7 +2343,7 @@ public class PendantCustomFragment extends BaseFragment {
         if (bgBean == null) {
             return;
         }
-        List<String> d2 = f.r.a.p.d0.d(bgBean.getTierRelation());
+        List<String> d2 = f.r_.a.p.d0.d(bgBean.getTierRelation());
         int indexOf = d2.indexOf("P");
         d2.remove("D");
         List<BgBean.RelevancePendantBean> relevancePendantBeanList = this.z.getRelevancePendantBeanList();
@@ -2357,7 +2357,7 @@ public class PendantCustomFragment extends BaseFragment {
                 break;
             }
             str = d2.get(i3);
-            if (f.r.a.n.d.j(str) == null) {
+            if (f.r_.a.n.d.j(str) == null) {
                 if (TextUtils.isEmpty(str3)) {
                     str3 = str;
                 }
@@ -2382,7 +2382,7 @@ public class PendantCustomFragment extends BaseFragment {
         }
         if (TextUtils.isEmpty(str)) {
             String tierRelation = this.z.getTierRelation();
-            List<String> d3 = f.r.a.p.d0.d(tierRelation);
+            List<String> d3 = f.r_.a.p.d0.d(tierRelation);
             ArrayList arrayList = new ArrayList();
             for (char c2 : "ABCUVW".toCharArray()) {
                 arrayList.add(String.valueOf(c2));
@@ -2396,15 +2396,15 @@ public class PendantCustomFragment extends BaseFragment {
                 }
                 String str5 = (String) it2.next();
                 if (!d3.contains(str5)) {
-                    if (f.w.a.b.b.s()) {
+                    if (f.w_.a.b.b.s()) {
                         String str6 = tierRelation + str5;
                         this.z.setTierRelation(str6);
-                        f.r.a.n.d.c = str6;
-                        f.r.a.p.d0.a = str6;
-                        if (f.r.a.n.d.g) {
-                            f.r.a.n.d.b = str6;
+                        f.r_.a.n.d.c = str6;
+                        f.r_.a.p.d0.a = str6;
+                        if (f.r_.a.n.d.g) {
+                            f.r_.a.n.d.b = str6;
                         }
-                        f.r.a.d.k kVar = new f.r.a.d.k(-1);
+                        f.r_.a.d.k kVar = new f.r_.a.d.k(-1);
                         kVar.e(str6);
                         kVar.f(4);
                         q.a.a.c.c().l(kVar);
@@ -2423,8 +2423,8 @@ public class PendantCustomFragment extends BaseFragment {
             str3 = str;
             z2 = false;
         }
-        if (TextUtils.isEmpty(str3) && z2 && !f.w.a.b.b.s()) {
-            f.r.a.g.e.d(f.r.a.g.e.e0);
+        if (TextUtils.isEmpty(str3) && z2 && !f.w_.a.b.b.s()) {
+            f.r_.a.g.e.d(f.r_.a.g.e.e0);
             return;
         }
         if (TextUtils.isEmpty(str3)) {
@@ -2435,9 +2435,9 @@ public class PendantCustomFragment extends BaseFragment {
             tipPop.a0();
             return;
         }
-        boolean z6 = f.w.a.b.b.x() || f.w.a.b.b.f416f || (f.w.a.b.b.p() && "ABC".contains(str3));
-        if (f.w.a.b.b.o()) {
-            List<String> d4 = f.r.a.p.d0.d(this.z.getTierRelation());
+        boolean z6 = f.w_.a.b.b.x() || f.w_.a.b.b.f416f || (f.w_.a.b.b.p() && "ABC".contains(str3));
+        if (f.w_.a.b.b.o()) {
+            List<String> d4 = f.r_.a.p.d0.d(this.z.getTierRelation());
             int i4 = 0;
             boolean z7 = false;
             while (i4 < d4.size()) {
@@ -2455,7 +2455,7 @@ public class PendantCustomFragment extends BaseFragment {
             }
         }
         if (!z6) {
-            f.r.a.g.e.f(f.r.a.g.e.k);
+            f.r_.a.g.e.f(f.r_.a.g.e.k);
             return;
         }
         ArrayList arrayList2 = new ArrayList();
@@ -2488,20 +2488,20 @@ public class PendantCustomFragment extends BaseFragment {
             }
             it3 = it4;
         }
-        int i5 = (!f.r.a.n.d.k(this.z.getPendantTierShowHideInfo(), "A") || arrayList2.size() <= 0) ? 0 : 1;
-        if (f.r.a.n.d.k(this.z.getPendantTierShowHideInfo(), "B") && arrayList3.size() > 0) {
+        int i5 = (!f.r_.a.n.d.k(this.z.getPendantTierShowHideInfo(), "A") || arrayList2.size() <= 0) ? 0 : 1;
+        if (f.r_.a.n.d.k(this.z.getPendantTierShowHideInfo(), "B") && arrayList3.size() > 0) {
             i5++;
         }
-        if (f.r.a.n.d.k(this.z.getPendantTierShowHideInfo(), "C") && arrayList4.size() > 0) {
+        if (f.r_.a.n.d.k(this.z.getPendantTierShowHideInfo(), "C") && arrayList4.size() > 0) {
             i5++;
         }
-        if (f.r.a.n.d.k(this.z.getPendantTierShowHideInfo(), "U") && arrayList5.size() > 0) {
+        if (f.r_.a.n.d.k(this.z.getPendantTierShowHideInfo(), "U") && arrayList5.size() > 0) {
             i5++;
         }
-        if (f.r.a.n.d.k(this.z.getPendantTierShowHideInfo(), "V") && arrayList6.size() > 0) {
+        if (f.r_.a.n.d.k(this.z.getPendantTierShowHideInfo(), "V") && arrayList6.size() > 0) {
             i5++;
         }
-        if (f.r.a.n.d.k(this.z.getPendantTierShowHideInfo(), "W") && arrayList7.size() > 0) {
+        if (f.r_.a.n.d.k(this.z.getPendantTierShowHideInfo(), "W") && arrayList7.size() > 0) {
             i5++;
         }
         int i6 = i5;
@@ -2517,7 +2517,7 @@ public class PendantCustomFragment extends BaseFragment {
         tipPop2.a0();
     }
 
-    public void k1(f.r.a.f.c cVar) {
+    public void k1(f.r_.a.f.c cVar) {
         this.j = cVar;
     }
 
@@ -2545,17 +2545,17 @@ public class PendantCustomFragment extends BaseFragment {
 
     public final void m1(PendantCustomEntity pendantCustomEntity) {
         pendantCustomEntity.setRelevance(true);
-        if (f.r.a.n.d.d) {
+        if (f.r_.a.n.d.d) {
             v0 v0Var = new v0();
             v0Var.e(2);
             v0Var.f(pendantCustomEntity);
             q.a.a.c.c().l(v0Var);
             return;
         }
-        f.r.a.d.j0 j0Var = new f.r.a.d.j0(1, this.J);
+        f.r_.a.d.j0 j0Var = new f.r_.a.d.j0(1, this.J);
         j0Var.d(pendantCustomEntity);
         q.a.a.c.c().l(j0Var);
-        q.a.a.c.c().l(new f.r.a.d.e(pendantCustomEntity, this.K));
+        q.a.a.c.c().l(new f.r_.a.d.e(pendantCustomEntity, this.K));
     }
 
     public void n0(PendantCustomEntity pendantCustomEntity) {
@@ -2621,7 +2621,7 @@ public class PendantCustomFragment extends BaseFragment {
         if (this.R) {
             if (this.S.a() == 1) {
                 if (this.E == 0) {
-                    f.w.a.m.a.b("aaae", "回到挂件界面，开始加载新数据:");
+                    f.w_.a.m.a.b("aaae", "回到挂件界面，开始加载新数据:");
                     C0();
                 } else {
                     C0();
@@ -2739,7 +2739,7 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void pendantRefreshEvent(f.r.a.d.b0 b0Var) {
+    public void pendantRefreshEvent(f.r_.a.d.b0 b0Var) {
         PendantCustomEntity a2;
         int indexOf;
         if (b0Var.b() == 1) {
@@ -2771,7 +2771,7 @@ public class PendantCustomFragment extends BaseFragment {
                     m1(a3);
                     return;
                 } else {
-                    q.a.a.c.c().l(new f.r.a.d.e(a3, this.K));
+                    q.a.a.c.c().l(new f.r_.a.d.e(a3, this.K));
                     return;
                 }
             }
@@ -2797,7 +2797,7 @@ public class PendantCustomFragment extends BaseFragment {
                     m1(a4);
                     return;
                 } else {
-                    q.a.a.c.c().l(new f.r.a.d.e(a4, this.K));
+                    q.a.a.c.c().l(new f.r_.a.d.e(a4, this.K));
                     return;
                 }
             }
@@ -2843,32 +2843,32 @@ public class PendantCustomFragment extends BaseFragment {
     }
 
     public final void q0(PendantCustomEntity pendantCustomEntity) {
-        Iterator<PendantClassifyEntity> it = f.r.a.n.g.m.b().g(0).iterator();
+        Iterator<PendantClassifyEntity> it = f.r_.a.n.g.m.b().g(0).iterator();
         while (true) {
             if (!it.hasNext()) {
                 break;
             }
             PendantClassifyEntity next = it.next();
             if (next != null && !TextUtils.isEmpty(next.getPendantClassifyListIdsJson())) {
-                Gson c2 = f.w.a.m.f.c();
+                Gson c2 = f.w_.a.m.f.c();
                 List list = (List) c2.fromJson(next.getPendantClassifyListIdsJson(), new l(this).getType());
                 if (list.contains(pendantCustomEntity.getId())) {
                     list.remove(pendantCustomEntity.getId());
                     next.setPendantClassifyListIdsJson(c2.toJson(list));
-                    f.r.a.n.g.m.b().i(next);
+                    f.r_.a.n.g.m.b().i(next);
                     break;
                 }
             }
         }
-        b1('v' + f.w.a.m.f.a(f.r.a.n.g.m.b().g(0)));
+        b1('v' + f.w_.a.m.f.a(f.r_.a.n.g.m.b().g(0)));
     }
 
     public final void r0(PendantCustomEntity pendantCustomEntity) {
-        f.r.a.n.g.s.i().b(this.M, this.N, this.z.getTierRelation(), pendantCustomEntity, new h(pendantCustomEntity), true);
+        f.r_.a.n.g.s.i().b(this.M, this.N, this.z.getTierRelation(), pendantCustomEntity, new h(pendantCustomEntity), true);
     }
 
     public final void s0(PendantCustomEntity pendantCustomEntity) {
-        f.r.a.f.c cVar;
+        f.r_.a.f.c cVar;
         TemplateEntity templateEntity = this.M;
         if (templateEntity == null || !templateEntity.getFinalIsYanBo()) {
             PendantSetTierPop pendantSetTierPop = new PendantSetTierPop(e());
@@ -2878,14 +2878,14 @@ public class PendantCustomFragment extends BaseFragment {
             return;
         }
         if (!pendantCustomEntity.isRelevance()) {
-            List<String> d2 = f.r.a.p.d0.d(this.z.getTierRelation());
+            List<String> d2 = f.r_.a.p.d0.d(this.z.getTierRelation());
             d2.remove("P");
             String str = d2.size() > 0 ? d2.get(d2.size() - 1) : "";
-            if (!f.w.a.b.b.y() && !f.w.a.b.b.f416f) {
+            if (!f.w_.a.b.b.y() && !f.w_.a.b.b.f416f) {
                 str = "B";
             }
-            if (!f.w.a.b.b.y() && !f.w.a.b.b.f416f) {
-                f.r.a.g.e.n("多层体验");
+            if (!f.w_.a.b.b.y() && !f.w_.a.b.b.f416f) {
+                f.r_.a.g.e.n("多层体验");
                 return;
             }
             int indexOf = this.G.indexOf(pendantCustomEntity);
@@ -2895,16 +2895,16 @@ public class PendantCustomFragment extends BaseFragment {
             }
             pendantCustomEntity.setTier(str);
             F0();
-            f.r.a.n.g.s.i().a(this.M, this.N, pendantCustomEntity, new c(pendantCustomEntity));
+            f.r_.a.n.g.s.i().a(this.M, this.N, pendantCustomEntity, new c(pendantCustomEntity));
             return;
         }
         pendantCustomEntity.getTier();
-        if (!f.w.a.b.b.y() && !f.w.a.b.b.f416f) {
-            f.r.a.g.e.n("多层体验");
+        if (!f.w_.a.b.b.y() && !f.w_.a.b.b.f416f) {
+            f.r_.a.g.e.n("多层体验");
             return;
         }
         PendantCustomEntity pendantCustomEntity2 = null;
-        Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+        Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
         while (true) {
             if (!it.hasNext()) {
                 break;
@@ -2929,8 +2929,8 @@ public class PendantCustomFragment extends BaseFragment {
             u0(j2);
             return null;
         }
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.M.getId());
-        List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new r(this).getType());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(this.M.getId());
+        List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new r(this).getType());
         int size = list.size();
         int i2 = this.N;
         if (size <= i2) {
@@ -2949,22 +2949,22 @@ public class PendantCustomFragment extends BaseFragment {
             } else if (this.x != null) {
                 for (m1 m1Var : new ArrayList(this.x.getOverLayerList())) {
                     String T = m1Var.T();
-                    if (f.r.a.p.g0.a(T) && j2 == Long.parseLong(T)) {
+                    if (f.r_.a.p.g0.a(T) && j2 == Long.parseLong(T)) {
                         float I = m1Var.I();
                         float H = m1Var.H();
                         float w2 = this.x.getBackGroundLayer().w() / I;
-                        m1Var.k0(f.w.a.m.c.y() / 2.0f, f.r.a.g.a.b / 2.0f);
+                        m1Var.k0(f.w_.a.m.c.y() / 2.0f, f.r_.a.g.a.b / 2.0f);
                         float f2 = I * w2;
                         float f3 = H * w2;
                         m1Var.D0(f2, f3);
                         m1Var.B0(0.0f);
                         relevancePendantBean.setPendantWidth(f2);
                         relevancePendantBean.setPendantHeight(f3);
-                        relevancePendantBean.setCenterPositionX(f.w.a.m.c.y() / 2.0f);
-                        relevancePendantBean.setCenterPositionY(f.r.a.g.a.b / 2.0f);
+                        relevancePendantBean.setCenterPositionX(f.w_.a.m.c.y() / 2.0f);
+                        relevancePendantBean.setCenterPositionY(f.r_.a.g.a.b / 2.0f);
                         relevancePendantBean.setPendantRotation(0.0f);
-                        if (!f.r.a.g.a.a && f.r.a.g.a.c > 0.0f) {
-                            List<Float> b2 = f.r.a.g.a.b(f.w.a.m.c.y(), f.r.a.g.a.b, f.r.a.g.a.c, f.r.a.g.a.d, relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY());
+                        if (!f.r_.a.g.a.a && f.r_.a.g.a.c > 0.0f) {
+                            List<Float> b2 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, relevancePendantBean.getCenterPositionX(), relevancePendantBean.getCenterPositionY());
                             relevancePendantBean.setPendantWidth(relevancePendantBean.getPendantWidth() * b2.get(0).floatValue());
                             relevancePendantBean.setPendantHeight(relevancePendantBean.getPendantHeight() * b2.get(0).floatValue());
                             relevancePendantBean.setCenterPositionX(b2.get(1).floatValue());
@@ -2978,12 +2978,12 @@ public class PendantCustomFragment extends BaseFragment {
         if (relevancePendantBean == null) {
             return null;
         }
-        B.setBgBeanJson(f.w.a.m.f.a(list));
-        f.r.a.n.g.s.i().H(B);
+        B.setBgBeanJson(f.w_.a.m.f.a(list));
+        f.r_.a.n.g.s.i().H(B);
         this.z = bgBean;
         this.M = B;
         Y0(B, this.N);
-        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(relevancePendantBean), PendantCustomEntity.class);
+        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(relevancePendantBean), PendantCustomEntity.class);
         pendantCustomEntity.setRelevance(true);
         pendantCustomEntity.setPlay(relevancePendantBean.isAutoPlay());
         int indexOf = this.G.indexOf(pendantCustomEntity);
@@ -3012,8 +3012,8 @@ public class PendantCustomFragment extends BaseFragment {
 
     public void u0(long j2) {
         BgBean.RelevancePendantBean relevancePendantBean = null;
-        q.a.a.c.c().l(new f.r.a.d.h(null, 9));
-        Iterator it = ((List) f.w.a.m.f.c().fromJson(f.r.a.n.g.u.a().c().getPendantListJson(), new q(this).getType())).iterator();
+        q.a.a.c.c().l(new f.r_.a.d.h(null, 9));
+        Iterator it = ((List) f.w_.a.m.f.c().fromJson(f.r_.a.n.g.u.a().c().getPendantListJson(), new q(this).getType())).iterator();
         while (true) {
             if (!it.hasNext()) {
                 break;
@@ -3029,20 +3029,20 @@ public class PendantCustomFragment extends BaseFragment {
         }
         for (m1 m1Var : new ArrayList(this.x.getOverLayerList())) {
             String T = m1Var.T();
-            if (f.r.a.p.g0.a(T)) {
+            if (f.r_.a.p.g0.a(T)) {
                 if (relevancePendantBean.getId() == Long.parseLong(T)) {
                     float I = m1Var.I();
                     float H = m1Var.H();
-                    float min = Math.min(f.w.a.m.c.y() / I, f.w.a.m.c.x() / H);
-                    m1Var.k0(f.w.a.m.c.y() / 2.0f, f.w.a.m.c.x() / 2.0f);
+                    float min = Math.min(f.w_.a.m.c.y() / I, f.w_.a.m.c.x() / H);
+                    m1Var.k0(f.w_.a.m.c.y() / 2.0f, f.w_.a.m.c.x() / 2.0f);
                     float f2 = I * min;
                     float f3 = H * min;
                     m1Var.D0(f2, f3);
                     m1Var.B0(0.0f);
                     relevancePendantBean.setPendantWidth(f2);
                     relevancePendantBean.setPendantHeight(f3);
-                    relevancePendantBean.setCenterPositionX(f.w.a.m.c.y() / 2.0f);
-                    relevancePendantBean.setCenterPositionY(f.w.a.m.c.x() / 2.0f);
+                    relevancePendantBean.setCenterPositionX(f.w_.a.m.c.y() / 2.0f);
+                    relevancePendantBean.setCenterPositionY(f.w_.a.m.c.x() / 2.0f);
                     relevancePendantBean.setPendantRotation(0.0f);
                     return;
                 }

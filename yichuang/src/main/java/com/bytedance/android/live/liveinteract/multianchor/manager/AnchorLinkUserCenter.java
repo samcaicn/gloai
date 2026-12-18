@@ -35,7 +35,7 @@ import kotlin.jvm.internal.l;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u008c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\f\n\u0002\u0010\b\n\u0000\n\u0002\u0010!\n\u0002\b\u0007\n\u0002\u0010 \n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u00002\u00020\u00012\u00020\u0002B\r\u0012\u0006\u0010\u0003\u001a\u00020\u0004¢\u0006\u0002\u0010\u0005J\u000e\u0010*\u001a\u00020+2\u0006\u0010,\u001a\u00020\u0013J\u0010\u0010-\u001a\u00020+2\u0006\u0010.\u001a\u00020\u0016H\u0016J\u000e\u0010/\u001a\u00020+2\u0006\u0010,\u001a\u00020\u0013J\u000e\u00100\u001a\u00020+2\u0006\u00101\u001a\u00020\u001fJ\b\u00102\u001a\u00020+H\u0016J\u0006\u00103\u001a\u00020+J\u0006\u00104\u001a\u00020+J\u0006\u00105\u001a\u00020+J\b\u00106\u001a\u00020+H\u0016J\u0006\u00107\u001a\u000208J\f\u00109\u001a\b\u0012\u0004\u0012\u00020\u00130:J\u001e\u0010;\u001a\u0004\u0018\u00010#2\b\u00101\u001a\u0004\u0018\u00010\u001f2\b\u0010<\u001a\u0004\u0018\u00010\u001fH\u0016J\f\u0010=\u001a\b\u0012\u0004\u0012\u00020\u00130:J\u0012\u0010>\u001a\u0004\u0018\u00010#2\b\u0010<\u001a\u0004\u0018\u00010\u001fJ\f\u0010?\u001a\b\u0012\u0004\u0012\u00020\u001f0:J\f\u0010@\u001a\b\u0012\u0004\u0012\u00020#0:J\u000e\u0010A\u001a\b\u0012\u0004\u0012\u00020#0BH\u0016J\u000e\u0010C\u001a\b\u0012\u0004\u0012\u00020#0BH\u0016J$\u0010D\u001a\u00020\u001d2\u0006\u0010E\u001a\u00020\u001f2\b\u0010F\u001a\u0004\u0018\u00010\u001f2\b\u0010G\u001a\u0004\u0018\u00010#H\u0002J\b\u0010H\u001a\u00020+H\u0016J\b\u0010I\u001a\u00020+H\u0016J\u0012\u0010J\u001a\u00020+2\b\u0010K\u001a\u0004\u0018\u00010LH\u0016J\u0018\u0010M\u001a\u00020+2\u0006\u0010N\u001a\u0002082\u0006\u0010O\u001a\u00020\u001fH\u0016J\u000e\u0010P\u001a\u00020+2\u0006\u0010,\u001a\u00020\u0013J\u0012\u0010Q\u001a\u00020+2\b\u0010.\u001a\u0004\u0018\u00010\u0016H\u0016J\u000e\u0010R\u001a\u00020+2\u0006\u0010,\u001a\u00020\u0013R\u0017\u0010\u0006\u001a\b\u0012\u0004\u0012\u00020\b0\u0007¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u001c\u0010\u000b\u001a\u00020\f8FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000e\"\u0004\b\u000f\u0010\u0010R\u0014\u0010\u0011\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0014\u001a\u0012\u0012\u0004\u0012\u00020\u00160\u0015j\b\u0012\u0004\u0012\u00020\u0016`\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0003\u001a\u00020\u0004X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0018\u0010\u0019\"\u0004\b\u001a\u0010\u0005R\u0014\u0010\u001b\u001a\b\u0012\u0004\u0012\u00020\u00130\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001c\u001a\u00020\u001dX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020\u001f0\u0012X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\"\u001a\u0012\u0012\u0004\u0012\u00020#0\u0015j\b\u0012\u0004\u0012\u00020#`\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010$\u001a\u0012\u0012\u0004\u0012\u00020#0\u0015j\b\u0012\u0004\u0012\u00020#`\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010%\u001a\u00020&X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010'\u001a\u0012\u0012\u0004\u0012\u00020#0\u0015j\b\u0012\u0004\u0012\u00020#`\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u0017\u0010(\u001a\b\u0012\u0004\u0012\u00020\u001d0\u0007¢\u0006\b\n\u0000\u001a\u0004\b)\u0010\n¨\u0006S"}, d2 = {"Lcom/bytedance/android/live/liveinteract/multianchor/manager/AnchorLinkUserCenter;", "Lcom/bytedance/android/live/liveinteract/plantform/base/IAnchorUserInfoCenter;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "mDataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "(Lcom/bytedance/ies/sdk/widgets/DataCenter;)V", "battleStatsMetaData", "Lcom/bytedance/ies/sdk/widgets/NextLiveData;", "Lcom/bytedance/android/livesdkapi/depend/model/live/linker/BattleStatsMeta;", "getBattleStatsMetaData", "()Lcom/bytedance/ies/sdk/widgets/NextLiveData;", "channelId", "", "getChannelId", "()J", "setChannelId", "(J)V", "mApplicantList", "Ljava/util/concurrent/CopyOnWriteArrayList;", "Lcom/bytedance/android/live/base/model/user/User;", "mCallbacks", "Ljava/util/ArrayList;", "Lcom/bytedance/android/live/liveinteract/plantform/base/IAnchorUserInfoCenter$Callback;", "Lkotlin/collections/ArrayList;", "getMDataCenter", "()Lcom/bytedance/ies/sdk/widgets/DataCenter;", "setMDataCenter", "mInviteeList", "mIsAnchor", "", "mLogShowList", "", "mMessageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "mOnlineAndWaitingList", "Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;", "mOnlineUserList", "mSubscriptions", "Lio/reactivex/disposables/CompositeDisposable;", "mWaitingUserList", "showLastBattleResult", "getShowLastBattleResult", "addApplicant", "", "user", "addCallback", "callback", "addInvitee", "addLogShow", "userId", "attach", "clear", "clearInvitee", "clearLogShowList", "detach", "getAnchorConnectStatus", "", "getApplicantList", "", "getGuestInfo", "interactId", "getInviteeList", "getLinkUserByInteractId", "getLogShowList", "getOnlineAndWaitingList", "getOnlineUserList", "", "getWaitingList", "isSamePerson", "aUserId", "aInteractId", "b", "onEnterBackground", "onEnterForeground", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "queryLinkList", NotificationCompat.CATEGORY_STATUS, "reqSrc", "removeApplicant", "removeCallback", "removeInvitee", "liveinteract-impl_release"}, k = 1, mv = {1, 1, 16})
 /* renamed from: com.bytedance.android.live.liveinteract.multianchor.manager.AnchorLinkUserCenter, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public final class AnchorLinkUserCenter implements com.bytedance.android.live.liveinteract.plantform.a.b, com.ss.ugc.live.b.a.c.g {
+public final class AnchorLinkUserCenter implements com.bytedance.android.live.liveinteract.plantform.a.b, com.ss.ugc.live.b.a.c_.g {
 
     /* renamed from: a, reason: collision with root package name */
     private final ArrayList<com.bytedance.android.live.liveinteract.multianchor.g.e> f5637a;
@@ -53,7 +53,7 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
     private final com.bytedance.ies.sdk.widgets.e<BattleStatsMeta> i;
     private final com.bytedance.ies.sdk.widgets.e<Boolean> j;
     private long k;
-    private com.ss.ugc.live.b.a.c.d l;
+    private com.ss.ugc.live.b.a.c_.d l;
     private boolean m;
     private com.bytedance.ies.sdk.widgets.a n;
 
@@ -321,7 +321,7 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
         this.i = new com.bytedance.ies.sdk.widgets.e<>();
         this.j = new com.bytedance.ies.sdk.widgets.e<>();
         this.k = com.bytedance.android.live.linkpk.c.h().e();
-        this.l = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.n.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        this.l = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.n.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         Object b2 = this.n.b("data_is_anchor", false);
         l.b(b2, "mDataCenter.get<Boolean>…nt.DATA_IS_ANCHOR, false)");
         this.m = ((Boolean) ZeusTransformUtils.preCheckCast(b2, Boolean.class, "com.byted.broadcast.lite")).booleanValue();
@@ -340,20 +340,20 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
     }
 
     public void d() {
-        com.ss.ugc.live.b.a.c.d dVar = this.l;
+        com.ss.ugc.live.b.a.c_.d dVar = this.l;
         if (dVar != null) {
-            dVar.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar2 = this.l;
+        com.ss.ugc.live.b.a.c_.d dVar2 = this.l;
         if (dVar2 != null) {
-            dVar2.a(MessageType.PIX_ACTIVITY_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.PIX_ACTIVITY_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 
     public void e() {
-        com.ss.ugc.live.b.a.c.d dVar = this.l;
+        com.ss.ugc.live.b.a.c_.d dVar = this.l;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         this.g.dispose();
         this.h.clear();
@@ -365,10 +365,10 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
         this.e.clear();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         List list;
         List list2;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 != null && ZeusTransformUtils.instanceOf(bVar2, ch.class)) {
             if (((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).c == 2 || ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).c == 7) {
                 int i = ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).a;
@@ -472,7 +472,7 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
         fVar.b = "0";
         fVar.c = "0";
         fVar.d = "0";
-        this.g.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV3(h.f4368c, GsonHelper.get().toJson(fVar), (long[]) null, 7).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(a.f5640a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.f5641a, Consumer.class, "com.byted.broadcast.lite")));
+        this.g.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV3(h.f4368c, GsonHelper.get().toJson(fVar), (long[]) null, 7).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(a.f5640a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.f5641a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public void i() {
@@ -488,7 +488,7 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
         fVar.b = "0";
         fVar.c = "0";
         fVar.d = "0";
-        this.g.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV3(h.f4368c, GsonHelper.get().toJson(fVar), (long[]) null, 7).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(c.f5642a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f5643a, Consumer.class, "com.byted.broadcast.lite")));
+        this.g.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV3(h.f4368c, GsonHelper.get().toJson(fVar), (long[]) null, 7).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(c.f5642a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f5643a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final com.bytedance.android.live.liveinteract.multianchor.g.e a(String str) {
@@ -518,7 +518,7 @@ public final class AnchorLinkUserCenter implements com.bytedance.android.live.li
         if (c() == 0) {
             return;
         }
-        this.g.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getLinkAnchorList(c(), i, 0L, -1L, 7, !this.m, str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f(i), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.f5646a, Consumer.class, "com.byted.broadcast.lite")));
+        this.g.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getLinkAnchorList(c(), i, 0L, -1L, 7, !this.m, str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f(i), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.f5646a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a(User user) {

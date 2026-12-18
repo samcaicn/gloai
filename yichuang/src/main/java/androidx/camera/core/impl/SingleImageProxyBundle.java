@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.camera.core.ImageInfo;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.impl.utils.futures.Futures;
-import f.m.b.a.a.a;
+import f.m_.b.a.a.a;
 import java.util.Collections;
 import java.util.List;
 

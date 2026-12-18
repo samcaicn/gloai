@@ -171,7 +171,7 @@ public final class InteractAudienceAlertWindow extends FrameLayout {
 
                 public final void a(Long l) {
                     com.bytedance.android.live.liveinteract.plantform.a.d a2;
-                    if (a.this.f5499b == null || (a2 = com.bytedance.android.live.liveinteract.plantform.a.d.a.a()) == null) {
+                    if (a.this.f5499b == null || (a2 = com.bytedance.android.live.liveinteract.plantform.a.d.a_.a()) == null) {
                         return;
                     }
                     a2.permit(a.this.f5499b);

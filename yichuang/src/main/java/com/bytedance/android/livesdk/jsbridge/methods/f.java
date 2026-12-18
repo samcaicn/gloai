@@ -46,7 +46,7 @@ public class f implements com.bytedance.ies.web.a.d {
                 }
             }, new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$f$DQG59H4_AtiXL1d8_-DjRQOB-SY
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.core.b.a.b("ClipboardMethod", (Throwable) obj);
+                    com.bytedance.android.live.core.b_.a.b("ClipboardMethod", (Throwable) obj);
                 }
             });
             return;

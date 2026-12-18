@@ -39,17 +39,17 @@ public class LivePerformanceManager implements IPerformanceManager {
     private final Runnable mBasePerformanceRunnable;
     private final e mDegradeStrategyManager;
     private long mEnterOnePlayRoomTime;
-    private com.bytedance.android.livesdk.performance.a.f mJsonPerformanceReporter;
+    private com.bytedance.android.livesdk.performance.a_.f mJsonPerformanceReporter;
     private long mLastMonitorTimestamp;
     private com.bytedance.android.livesdk.chatroom.room.b.a mLiveMkStallManager;
-    private final com.bytedance.android.livesdk.performance.c.b mLivePlayerStallManager;
-    private com.bytedance.android.livesdk.performance.b.a mLoadStallManager;
+    private final com.bytedance.android.livesdk.performance.c_.b mLivePlayerStallManager;
+    private com.bytedance.android.livesdk.performance.b_.a mLoadStallManager;
     private Handler mMainHandler;
     private final i mModulesManager;
     private final PerformanceCacheData mPerformanceCacheData;
     private IHostPerformanceMonitor mPerformanceMonitor;
-    private com.bytedance.android.livesdk.performance.d.i mPerformanceReporterV2;
-    private com.bytedance.android.livesdk.performance.c.c mPlayerStallMonitor;
+    private com.bytedance.android.livesdk.performance.d_.i mPerformanceReporterV2;
+    private com.bytedance.android.livesdk.performance.c_.c mPlayerStallMonitor;
     private long mStartFpsMonitorTime;
     private int mTimerCollectionTag;
     private Handler mWorkHandler;
@@ -69,19 +69,19 @@ public class LivePerformanceManager implements IPerformanceManager {
     }
 
     public LivePerformanceManager() {
-        com.bytedance.android.livesdk.performance.c.b bVar = new com.bytedance.android.livesdk.performance.c.b();
+        com.bytedance.android.livesdk.performance.c_.b bVar = new com.bytedance.android.livesdk.performance.c_.b();
         this.mLivePlayerStallManager = bVar;
         this.mDegradeStrategyManager = new e();
         i iVar = new i();
         this.mModulesManager = iVar;
-        this.mLoadStallManager = new com.bytedance.android.livesdk.performance.b.a(this, bVar);
-        this.mLiveMkStallManager = new com.bytedance.android.livesdk.chatroom.room.b.a(this, new com.bytedance.android.livesdk.performance.c.b());
+        this.mLoadStallManager = new com.bytedance.android.livesdk.performance.b_.a(this, bVar);
+        this.mLiveMkStallManager = new com.bytedance.android.livesdk.chatroom.room.b.a(this, new com.bytedance.android.livesdk.performance.c_.b());
         this.mPerformanceCacheData = new PerformanceCacheData();
         this.mTimerCollectionTag = -1;
         this.mStartFpsMonitorTime = -1L;
         this.mEnterOnePlayRoomTime = -1L;
-        this.mJsonPerformanceReporter = new com.bytedance.android.livesdk.performance.a.f(iVar);
-        this.mPerformanceReporterV2 = new com.bytedance.android.livesdk.performance.d.i(iVar);
+        this.mJsonPerformanceReporter = new com.bytedance.android.livesdk.performance.a_.f(iVar);
+        this.mPerformanceReporterV2 = new com.bytedance.android.livesdk.performance.d_.i(iVar);
         this.mBasePerformanceRunnable = new Runnable() { // from class: com.bytedance.android.livesdk.performance.LivePerformanceManager.1
             @Override // java.lang.Runnable
             public void run() {
@@ -229,7 +229,7 @@ public class LivePerformanceManager implements IPerformanceManager {
             this.mPerformanceMonitor = TTLiveSDKContext.getHostService().l();
         }
         if (this.mPlayerStallMonitor == null) {
-            this.mPlayerStallMonitor = new com.bytedance.android.livesdk.performance.c.c(this.mLivePlayerStallManager);
+            this.mPlayerStallMonitor = new com.bytedance.android.livesdk.performance.c_.c(this.mLivePlayerStallManager);
         }
         initGpuMonitor();
         c.a().registerReceiver();

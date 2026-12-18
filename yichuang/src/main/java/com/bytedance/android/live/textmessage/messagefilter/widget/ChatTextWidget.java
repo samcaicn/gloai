@@ -59,7 +59,7 @@ public final class ChatTextWidget extends AbsTextWidget implements f {
                 return;
             }
             if (dataChangeEvent.getState() == DataChangeState.NEW_INSERT && dataChangeEvent.c() != null) {
-                if (((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(ChatTextWidget.this.e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).b() != null) {
+                if (((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(ChatTextWidget.this.e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).b() != null) {
                     ChatTextWidget.this.a(dataChangeEvent.c());
                     ChatTextWidget.this.k();
                     return;
@@ -177,8 +177,8 @@ public final class ChatTextWidget extends AbsTextWidget implements f {
         k a2;
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
         this.c = (aVar == null || (a2 = com.bytedance.android.live.core.utils.l.a(aVar)) == null) ? null : a2.a();
-        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).a(LayoutInflater.from(this.context));
-        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).a(this.c);
+        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).a(LayoutInflater.from(this.context));
+        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).a(this.c);
         MessageFilterViewModel messageFilterViewModel = this.g;
         if (messageFilterViewModel == null || (e = messageFilterViewModel.e()) == null) {
             return;
@@ -197,7 +197,7 @@ public final class ChatTextWidget extends AbsTextWidget implements f {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void k() {
-        if (((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() == 0) {
+        if (((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() == 0) {
             View view = this.contentView;
             l.b(view, "contentView");
             ay.a(view);
@@ -213,7 +213,7 @@ public final class ChatTextWidget extends AbsTextWidget implements f {
         View view3 = this.contentView;
         l.b(view3, "contentView");
         ay.c(view3);
-        int itemCount = (((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() * an.a(this.b)) + ((((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1) * an.a(this.a));
+        int itemCount = (((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() * an.a(this.b)) + ((((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1) * an.a(this.a));
         if (itemCount < this.f) {
             View view4 = this.contentView;
             l.b(view4, "contentView");

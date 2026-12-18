@@ -7,7 +7,7 @@ import android.graphics.Point;
 import android.util.AttributeSet;
 import android.view.View;
 import com.luxin.yichuang.R;
-import f.w.a.m.c;
+import f.w_.a.m.c;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Iterator;

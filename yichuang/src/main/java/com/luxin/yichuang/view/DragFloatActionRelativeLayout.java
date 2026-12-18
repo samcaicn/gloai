@@ -10,7 +10,7 @@ import android.widget.RelativeLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import f.w.a.m.a;
+import f.w_.a.m.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class DragFloatActionRelativeLayout extends RelativeLayout {

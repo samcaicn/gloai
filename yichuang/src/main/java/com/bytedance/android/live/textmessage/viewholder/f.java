@@ -13,7 +13,7 @@ import android.widget.TextView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.textmessage.f.a;
+import com.bytedance.android.live.textmessage.f.a_;
 import com.bytedance.android.live.textmessage.model.e;
 import com.bytedance.android.live.textmessage.model.l;
 import com.bytedance.android.live.textmessage.model.m;

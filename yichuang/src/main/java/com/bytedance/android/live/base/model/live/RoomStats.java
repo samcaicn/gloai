@@ -62,7 +62,7 @@ public class RoomStats implements com.bytedance.android.live.base.model.c {
     }
 
     private void initWith(com.bytedance.android.live.base.model.c cVar) {
-        com.bytedance.android.live.base.model.c cVar2 = (com.bytedance.android.live.base.model.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.live.base.model.c.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.c cVar2 = (com.bytedance.android.live.base.model.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.live.base.model.c_.class, "com.byted.broadcast.lite");
         this.ticket = cVar2.getTicket();
         this.totalUser = cVar2.getTotalUser();
         this.totalUserStr = cVar2.getTotalUserStr();
@@ -70,7 +70,7 @@ public class RoomStats implements com.bytedance.android.live.base.model.c {
     }
 
     public static RoomStats from(com.bytedance.android.live.base.model.c cVar) {
-        com.bytedance.android.live.base.model.c cVar2 = (com.bytedance.android.live.base.model.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.live.base.model.c.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.c cVar2 = (com.bytedance.android.live.base.model.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.live.base.model.c_.class, "com.byted.broadcast.lite");
         if (cVar2 == null) {
             return null;
         }

@@ -13,9 +13,9 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.view.TitleBar;
-import f.r.a.r.b;
-import f.r.a.r.c;
-import f.w.a.m.a;
+import f.r_.a.r.b;
+import f.r_.a.r.c;
+import f.w_.a.m.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class GuidePageView extends RelativeLayout {

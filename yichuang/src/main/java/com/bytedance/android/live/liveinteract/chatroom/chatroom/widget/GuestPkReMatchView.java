@@ -90,7 +90,7 @@ public final class GuestPkReMatchView extends FrameLayout {
         } else {
             com.bytedance.android.live.linkpk.c.h().N = 1;
             com.bytedance.android.live.linkpk.c.h().ah = true;
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.f5339b.getId());
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(this.f5339b.getId());
             LinearLayout linearLayout2 = (LinearLayout) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.idl, "id", "idl")), LinearLayout.class, "com.byted.broadcast.lite");
             l.b(linearLayout2, "idl");
             linearLayout2.setVisibility(8);
@@ -155,7 +155,7 @@ public final class GuestPkReMatchView extends FrameLayout {
         public final void onClick(View view) {
             com.bytedance.android.live.linkpk.c.h().ah = true;
             com.bytedance.android.live.linkpk.c.h().N = 1;
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(GuestPkReMatchView.this.f5339b.getId());
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(GuestPkReMatchView.this.f5339b.getId());
             LinearLayout linearLayout = (LinearLayout) ZeusTransformUtils.preCheckCast(GuestPkReMatchView.this.a(ZeusTransformUtils.mapRes(R.id.idl, "id", "idl")), LinearLayout.class, "com.byted.broadcast.lite");
             l.b(linearLayout, "idl");
             linearLayout.setVisibility(8);
@@ -192,7 +192,7 @@ public final class GuestPkReMatchView extends FrameLayout {
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
             com.bytedance.android.live.linkpk.c.h().ah = false;
             com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.b.a();
             u uVar = new u(1);

@@ -30,7 +30,7 @@ import com.bytedance.frameworks.baselib.network.http.util.BoeUtils;
 import com.bytedance.frameworks.baselib.network.http.util.ProcessUtils;
 import com.bytedance.retrofit2.RetrofitLogger;
 import com.bytedance.ttnet.config.AppConfig;
-import com.bytedance.ttnet.f.c;
+import com.bytedance.ttnet.f.c_;
 import com.bytedance.ttnet.http.HttpRequestInfo;
 import com.bytedance.ttnet.utils.c;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -493,7 +493,7 @@ public class TTNetInit {
             throw new IllegalArgumentException("cronetDepend is null");
         }
         sCronetProvider = iCronetAppProvider2;
-        com.bytedance.ttnet.f.c.a(iCronetAppProvider2);
+        com.bytedance.ttnet.f.c_.a(iCronetAppProvider2);
     }
 
     public static void setDelayTime(int i) {
@@ -612,7 +612,7 @@ public class TTNetInit {
             throw new IllegalArgumentException("tryInitTTNet context is null");
         }
         com.bytedance.ttnet.config.d.a();
-        com.bytedance.ttnet.d.a.a(context2);
+        com.bytedance.ttnet.d.a_.a(context2);
         RetrofitLogger.setLogLevel(Logger.getLogLevel());
         NetworkParams.setApiProcessHook(apiProcessHook2);
         HttpRequestInfo.injectCreate();
@@ -622,7 +622,7 @@ public class TTNetInit {
         if (isMainProcessByProcessFlag) {
             new a("NetWork-AsyncInit", context2, z).start();
         }
-        com.bytedance.ttnet.f.c.d().a(context2, isMainProcessByProcessFlag);
+        com.bytedance.ttnet.f.c_.d().a(context2, isMainProcessByProcessFlag);
         AppConfig.getInstance(context2);
         TTNetInitMetrics.inst().initMSSdkFromTTNet(context2);
         if (ProcessUtils.isMessageProcess(context2) || (!isMainProcessByProcessFlag && z2)) {

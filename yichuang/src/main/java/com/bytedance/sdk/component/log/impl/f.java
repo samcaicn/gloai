@@ -9,7 +9,7 @@ import org.json.JSONObject;
 public interface f {
     boolean canUseSDK();
 
-    com.bytedance.sdk.component.log.impl.c.a compositeMonitorStates(JSONObject jSONObject);
+    com.bytedance.sdk.component.log.impl.c_.a compositeMonitorStates(JSONObject jSONObject);
 
     String decryptWithCBC(String str);
 
@@ -31,7 +31,7 @@ public interface f {
 
     boolean isOpenMonitor();
 
-    com.bytedance.sdk.component.log.impl.d.d providerGetExecutor();
+    com.bytedance.sdk.component.log.impl.d_.d providerGetExecutor();
 
     Executor providerIOExecutor();
 

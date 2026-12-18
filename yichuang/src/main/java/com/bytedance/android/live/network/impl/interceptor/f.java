@@ -10,7 +10,7 @@ import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.live.network.NetworkSettingKeys;
 import com.bytedance.android.live.network.PbRequestCallAdapter;
 import com.bytedance.android.live.network.response.RequestError;
-import com.bytedance.android.live.network.response.a;
+import com.bytedance.android.live.network.response.a_;
 import com.bytedance.android.live.network.response.b;
 import com.bytedance.android.live.network.response.c;
 import com.bytedance.android.live.network.response.d;
@@ -119,7 +119,7 @@ public class f implements Interceptor {
                 return;
             }
             if (aVar.b == null) {
-                throw new com.bytedance.android.live.a.a.a.c();
+                throw new com.bytedance.android.live.a_.a.a.c();
             }
             return;
         }
@@ -136,13 +136,13 @@ public class f implements Interceptor {
                 return;
             }
             if (bVar.data == 0) {
-                throw new com.bytedance.android.live.a.a.a.c(bVar);
+                throw new com.bytedance.android.live.a_.a.a.c(bVar);
             }
             return;
         }
         if (ZeusTransformUtils.instanceOf(body, String.class)) {
             if (StringUtils.isEmpty((String) ZeusTransformUtils.preCheckCast(body, String.class, "com.byted.broadcast.lite"))) {
-                throw new com.bytedance.android.live.a.a.a.b();
+                throw new com.bytedance.android.live.a_.a.a.b();
             }
             JSONObject jSONObject = new JSONObject((String) ZeusTransformUtils.preCheckCast(body, String.class, "com.byted.broadcast.lite"));
             if (!a(jSONObject)) {
@@ -158,7 +158,7 @@ public class f implements Interceptor {
                 return;
             }
             if (!jSONObject.has("data")) {
-                throw new com.bytedance.android.live.a.a.a.c();
+                throw new com.bytedance.android.live.a_.a.a.c();
             }
         }
     }
@@ -247,8 +247,8 @@ public class f implements Interceptor {
         }
         try {
             Uri parse = Uri.parse(url);
-            if (com.bytedance.android.live.network.b.a.a() != null && com.bytedance.android.live.network.b.a.a().a() != null) {
-                if (com.bytedance.android.live.network.b.a.a().a().contains(parse.getPath())) {
+            if (com.bytedance.android.live.network.b_.a.a() != null && com.bytedance.android.live.network.b_.a.a().a() != null) {
+                if (com.bytedance.android.live.network.b_.a.a().a().contains(parse.getPath())) {
                     return;
                 }
             }
@@ -271,7 +271,7 @@ public class f implements Interceptor {
         b(jSONObject, IHostAction.BUNDLE_URL, url);
         b(jSONObject, "message", a2);
         b(jSONObject, "classes", "com.bytedance.android.livesdk.network.ResponseInterceptor");
-        com.bytedance.android.live.core.b.a.b("ttlive_net", a("ttlive_net", jSONObject, (JSONObject) null));
+        com.bytedance.android.live.core.b_.a.b("ttlive_net", a("ttlive_net", jSONObject, (JSONObject) null));
         JSONObject jSONObject2 = new JSONObject();
         b(jSONObject2, "xLogId", str);
         b(jSONObject2, "code", status);

@@ -18,8 +18,8 @@ public final class q extends ab {
     q(List<String> list, List<String> list2) {
         List list3 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         List list4 = (List) ZeusTransformUtils.wrapperContextForParams(list2, List.class, "com.byted.broadcast.lite");
-        this.b = f.a.c.a(list3);
-        this.c = f.a.c.a(list4);
+        this.b = f.a_.c_.a(list3);
+        this.c = f.a_.c_.a(list4);
     }
 
     @Override // f.ab

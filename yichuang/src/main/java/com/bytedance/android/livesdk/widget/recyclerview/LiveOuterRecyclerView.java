@@ -5934,7 +5934,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static class q extends com.bytedance.android.livesdk.widget.b.a {
+    public static class q extends com.bytedance.android.livesdk.widget.b_.a {
         public static final Parcelable.Creator<q> CREATOR = new Parcelable.ClassLoaderCreator<q>() { // from class: com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView.q.1
             @Override // android.os.Parcelable.ClassLoaderCreator
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
@@ -5965,7 +5965,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
             super((Parcelable) ZeusTransformUtils.wrapperContextForParams(parcelable, Parcelable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
 
-        @Override // com.bytedance.android.livesdk.widget.b.a, android.os.Parcelable
+        @Override // com.bytedance.android.livesdk.widget.b_.a, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeParcelable(this.b, 0);

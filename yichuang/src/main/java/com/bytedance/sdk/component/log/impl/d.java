@@ -18,7 +18,7 @@ public class d {
         i.d().b(aVar.e());
         i.d().c(aVar.f());
         i.d().d(aVar.c());
-        i.d().a(aVar.a() == null ? com.bytedance.sdk.component.log.impl.a.a.e.a : aVar.a());
+        i.d().a(aVar.a() == null ? com.bytedance.sdk.component.log.impl.a_.a.e.a : aVar.a());
         i.d().a(aVar.h());
         i.d().a(aVar.b());
     }
@@ -29,12 +29,12 @@ public class d {
         c.a(aVar.b(), "AdLogDepend ==null");
     }
 
-    public void a(com.bytedance.sdk.component.log.impl.c.a aVar) {
-        b((com.bytedance.sdk.component.log.impl.c.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.component.log.impl.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    public void a(com.bytedance.sdk.component.log.impl.c_.a aVar) {
+        b((com.bytedance.sdk.component.log.impl.c_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.component.log.impl.c_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    private void b(com.bytedance.sdk.component.log.impl.c.a aVar) {
-        com.bytedance.sdk.component.log.impl.c.a aVar2 = (com.bytedance.sdk.component.log.impl.c.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.component.log.impl.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    private void b(com.bytedance.sdk.component.log.impl.c_.a aVar) {
+        com.bytedance.sdk.component.log.impl.c_.a aVar2 = (com.bytedance.sdk.component.log.impl.c_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.component.log.impl.c_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         com.bytedance.sdk.component.log.impl.b.c.a("dispatchEvent 1");
         if (aVar2 == null) {
             return;
@@ -46,12 +46,12 @@ public class d {
                 i.d().a(aVar2);
                 return;
             } else {
-                i.d().l().providerLogExecutor().execute(new com.bytedance.sdk.component.log.impl.d.i(this, "dispatchEvent", aVar2) { // from class: com.bytedance.sdk.component.log.impl.d.1
-                    final /* synthetic */ com.bytedance.sdk.component.log.impl.c.a a;
+                i.d().l().providerLogExecutor().execute(new com.bytedance.sdk.component.log.impl.d_.i(this, "dispatchEvent", aVar2) { // from class: com.bytedance.sdk.component.log.impl.d_.1
+                    final /* synthetic */ com.bytedance.sdk.component.log.impl.c_.a a;
                     final /* synthetic */ d b;
 
                     {
-                        com.bytedance.sdk.component.log.impl.c.a aVar3 = (com.bytedance.sdk.component.log.impl.c.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.sdk.component.log.impl.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                        com.bytedance.sdk.component.log.impl.c_.a aVar3 = (com.bytedance.sdk.component.log.impl.c_.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.sdk.component.log.impl.c_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                         this.b = this;
                         this.a = aVar3;
                     }

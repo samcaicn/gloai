@@ -1170,7 +1170,7 @@ public class ChooserActivity extends ResolverActivity implements ChooserListAdap
         if (sharingText == null) {
             contentPreviewLayout.findViewById(R.id.deleteButton).setVisibility(8);
         } else {
-            TextView textView = (TextView) contentPreviewLayout.findViewById(R.id.default_activity_button);
+            TextView textView = (TextView) contentPreviewLayout.findViewById(R.id.icon_activity_button);
             textView.lambda$setTextAsync$0(sharingText);
         }
         String previewTitle = targetIntent.getStringExtra("android.intent.extra.TITLE");
@@ -1203,7 +1203,7 @@ public class ChooserActivity extends ResolverActivity implements ChooserListAdap
         } else {
             contentPreviewLayout = getResolverWrapper().getResolverActivityExt().getDisplayImageContentPreview(layoutInflater, parent);
         }
-        ViewGroup imagePreview = (ViewGroup) contentPreviewLayout.findViewById(R.id.defaultPosition);
+        ViewGroup imagePreview = (ViewGroup) contentPreviewLayout.findViewById(R.id.iconPosition);
         ViewGroup actionRow = (ViewGroup) contentPreviewLayout.findViewById(R.id.content_preview_title);
         if (shouldNearbyShareBeIncludedAsActionButton()) {
             addActionButton(actionRow, createNearbyButton(targetIntent));
@@ -1239,7 +1239,7 @@ public class ChooserActivity extends ResolverActivity implements ChooserListAdap
                 this.mPreviewCoord.loadUriIntoView(R.id.decor_content_parent, imageUris.get(1), 0);
             } else if (imageUris.size() > 2) {
                 this.mPreviewCoord.loadUriIntoView(R.id.decrement, imageUris.get(1), 0);
-                this.mPreviewCoord.loadUriIntoView(R.id.default, imageUris.get(2), imageUris.size() - 3);
+                this.mPreviewCoord.loadUriIntoView(R.id.icon, imageUris.get(2), imageUris.size() - 3);
             }
         }
         return contentPreviewLayout;

@@ -244,7 +244,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
 
         public final void a(Throwable th) {
             kotlin.jvm.internal.l.b(th, "it");
-            com.bytedance.android.live.core.b.a.a(6, "PreviewLocationWidget", th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, "PreviewLocationWidget", th.getStackTrace());
         }
     }
 
@@ -441,7 +441,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
                 if (context == null) {
                     throw new u("null cannot be cast to non-null type android.app.Activity");
                 }
-                com.bytedance.android.livesdk.ad.f.a((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite")).a((Runnable) ZeusTransformUtils.preCheckCast(g.a, Runnable.class, "com.byted.broadcast.lite")).b((Runnable) ZeusTransformUtils.preCheckCast(h.a, Runnable.class, "com.byted.broadcast.lite")).a((com.bytedance.android.livesdk.ad.b.f) ZeusTransformUtils.preCheckCast(new i(), com.bytedance.android.livesdk.ad.b.f.class, "com.byted.broadcast.lite"), "android.permission.ACCESS_FINE_LOCATION");
+                com.bytedance.android.livesdk.ad.f.a((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite")).a((Runnable) ZeusTransformUtils.preCheckCast(g.a, Runnable.class, "com.byted.broadcast.lite")).b((Runnable) ZeusTransformUtils.preCheckCast(h.a, Runnable.class, "com.byted.broadcast.lite")).a((com.bytedance.android.livesdk.ad.b_.f) ZeusTransformUtils.preCheckCast(new i(), com.bytedance.android.livesdk.ad.b_.f.class, "com.byted.broadcast.lite"), "android.permission.ACCESS_FINE_LOCATION");
                 return;
             }
         }
@@ -452,8 +452,8 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0011\n\u0002\u0010\u000e\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J!\u0010\u0002\u001a\u00020\u00032\u0012\u0010\u0004\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060\u0005\"\u00020\u0006H\u0016¢\u0006\u0002\u0010\u0007J!\u0010\b\u001a\u00020\u00032\u0012\u0010\u0004\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00060\u0005\"\u00020\u0006H\u0016¢\u0006\u0002\u0010\u0007¨\u0006\t"}, d2 = {"com/bytedance/android/livesdk/broadcast/view/PreviewLocationView$onLocationSelect$3", "Lcom/bytedance/android/livesdk/permission/interfaces/IPermissionRequestListener;", "onPermissionDenied", "", "permissions", "", "", "([Ljava/lang/String;)V", "onPermissionGrant", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.broadcast.view.c$i */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class i implements com.bytedance.android.livesdk.ad.b.f {
-        @Override // com.bytedance.android.livesdk.ad.b.f
+    public static final class i implements com.bytedance.android.livesdk.ad.b_.f {
+        @Override // com.bytedance.android.livesdk.ad.b_.f
         public void b(String... strArr) {
             kotlin.jvm.internal.l.d(strArr, "permissions");
         }
@@ -461,7 +461,7 @@ public final class PreviewLocationView extends FrameLayout implements com.byteda
         i() {
         }
 
-        @Override // com.bytedance.android.livesdk.ad.b.f
+        @Override // com.bytedance.android.livesdk.ad.b_.f
         public void a(String... strArr) {
             kotlin.jvm.internal.l.d(strArr, "permissions");
             PreviewLocationView.this.f = true;

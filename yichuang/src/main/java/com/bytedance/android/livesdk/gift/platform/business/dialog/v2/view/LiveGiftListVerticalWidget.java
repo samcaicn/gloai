@@ -228,7 +228,7 @@ public final class LiveGiftListVerticalWidget extends LiveRecyclableWidget {
                 LiveGiftListVerticalWidget.a(LiveGiftListVerticalWidget.this, giftPage.pageType, false, 2, (Object) null);
                 int i = LiveGiftListVerticalWidget.this.h == 0 ? 1 : LiveGiftListVerticalWidget.this.h;
                 int i2 = LiveGiftListVerticalWidget.this.f;
-                String a = com.bytedance.android.livesdk.gift.d.a.a(LiveGiftListVerticalWidget.this.c(giftPage.pageType));
+                String a = com.bytedance.android.livesdk.gift.d.a_.a(LiveGiftListVerticalWidget.this.c(giftPage.pageType));
                 kotlin.jvm.internal.l.b(a, "GiftInfoLogUtil.mapToStr…rrentGift(page.pageType))");
                 int i3 = giftPage.pageType;
                 int i4 = LiveGiftListVerticalWidget.this.h;

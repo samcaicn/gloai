@@ -25,10 +25,10 @@ import com.luxin.yichuang.adapter.RecordAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.view.langsong.MyStartShootView;
-import f.r.a.d.j;
-import f.r.a.d.w;
-import f.r.a.p.e0;
-import f.r.a.p.n;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
 import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -93,7 +93,7 @@ public class ControllerRecordView extends LinearLayout {
     public TextView tvRecordType;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -152,7 +152,7 @@ public class ControllerRecordView extends LinearLayout {
 
             @Override // java.lang.Runnable
             public void run() {
-                ControllerRecordView.this.tvRecordTime.setText(f.w.a.m.j.j(System.currentTimeMillis() - d.this.a));
+                ControllerRecordView.this.tvRecordTime.setText(f.w_.a.m.j.j(System.currentTimeMillis() - d.this.a));
             }
         }
 
@@ -172,7 +172,7 @@ public class ControllerRecordView extends LinearLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void setRecord(String str) {
-        f.w.a.m.a.b("aaat", "text:" + str);
+        f.w_.a.m.a.b("aaat", "text:" + str);
         this.a.c(str);
         this.startShootView.e(str);
         this.tvRecordTime.setVisibility(4);

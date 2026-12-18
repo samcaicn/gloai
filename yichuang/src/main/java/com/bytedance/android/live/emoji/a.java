@@ -16,7 +16,7 @@ public class a {
     private com.bytedance.android.live.emoji.d.b f4172b = new com.bytedance.android.live.emoji.d.a();
 
     /* renamed from: c, reason: collision with root package name */
-    private com.bytedance.android.live.emoji.b.b f4173c = new com.bytedance.android.live.emoji.b.a();
+    private com.bytedance.android.live.emoji.b_.b f4173c = new com.bytedance.android.live.emoji.b_.a();
 
     private a() {
     }
@@ -28,7 +28,7 @@ public class a {
         return f4171a;
     }
 
-    public List<com.bytedance.android.live.base.model.d.a> b() {
+    public List<com.bytedance.android.live.base.model.d_.a> b() {
         return this.f4172b.a();
     }
 

@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.action.instance;
 
 import android.content.Context;
-import com.bytedance.android.live.c.a;
+import com.bytedance.android.live.c_.a;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.action.ActionMethod;

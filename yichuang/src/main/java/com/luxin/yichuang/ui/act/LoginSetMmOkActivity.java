@@ -8,9 +8,9 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseActivity;
-import f.w.a.b.b;
-import f.w.a.b.c;
-import f.w.a.d.e;
+import f.w_.a.b.b;
+import f.w_.a.b.c;
+import f.w_.a.d.e;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class LoginSetMmOkActivity extends BaseActivity {

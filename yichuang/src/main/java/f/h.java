@@ -139,7 +139,7 @@ public final class h {
     final String bj;
 
     static {
-        Comparator<String> comparator = new Comparator<String>() { // from class: f.h.1
+        Comparator<String> comparator = new Comparator<String>() { // from class: f.h_.1
             @Override // java.util.Comparator
             public /* synthetic */ int compare(String str, String str2) {
                 return a((String) ZeusTransformUtils.preCheckCast(str, String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(str2, String.class, "com.byted.broadcast.lite"));

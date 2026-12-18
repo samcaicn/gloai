@@ -96,7 +96,7 @@ public class DoodleCanvasView extends View {
     @Override // android.view.View
     public boolean onTouchEvent(MotionEvent motionEvent) {
         if (this.f == 0) {
-            com.bytedance.android.live.core.b.a.e("DoodleCanvasView", "doodle gift id invalid, skip doodle.");
+            com.bytedance.android.live.core.b_.a.e("DoodleCanvasView", "doodle gift id invalid, skip doodle.");
             return true;
         }
         int action = motionEvent.getAction();
@@ -106,7 +106,7 @@ public class DoodleCanvasView extends View {
             if (aVar != null) {
                 aVar.a(this.c, getWidth(), getHeight(), this.i);
             }
-            com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a.a(this.c.size(), this.i));
+            com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a_.a(this.c.size(), this.i));
             e();
         } else if (action == 1) {
             f();
@@ -114,7 +114,7 @@ public class DoodleCanvasView extends View {
             if (aVar2 != null) {
                 aVar2.a(this.c, getWidth(), getHeight(), this.i);
             }
-            com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a.a(this.c.size(), this.i));
+            com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a_.a(this.c.size(), this.i));
         } else if (action == 2) {
             if (this.c.size() <= 0) {
                 a(new g((int) motionEvent.getX(), (int) motionEvent.getY(), this.f, this.g));
@@ -122,7 +122,7 @@ public class DoodleCanvasView extends View {
                 if (aVar3 != null) {
                     aVar3.a(this.c, getWidth(), getHeight(), this.i);
                 }
-                com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a.a(this.c.size(), this.i));
+                com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a_.a(this.c.size(), this.i));
                 return true;
             }
             int x = (int) motionEvent.getX();
@@ -147,7 +147,7 @@ public class DoodleCanvasView extends View {
                 if (aVar4 != null) {
                     aVar4.a(this.c, getWidth(), getHeight(), this.i);
                 }
-                com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a.a(this.c.size(), this.i));
+                com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a_.a(this.c.size(), this.i));
             }
         }
         return true;
@@ -211,7 +211,7 @@ public class DoodleCanvasView extends View {
             if (aVar != null) {
                 aVar.a(this.c, getWidth(), getHeight(), this.i);
             }
-            com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a.a(this.c.size(), this.i));
+            com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.gift.a_.a(this.c.size(), this.i));
         }
     }
 

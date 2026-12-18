@@ -14,7 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
-import f.r.a.p.d0;
+import f.r_.a.p.d0;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class InputMarqueeDialog extends Dialog implements View.OnClickListener {
@@ -128,7 +128,7 @@ public class InputMarqueeDialog extends Dialog implements View.OnClickListener {
     public void j() {
         this.j.setVisibility(8);
         this.k.setVisibility(8);
-        this.a.getLayoutParams().height = f.w.a.m.c.i(43.0f);
+        this.a.getLayoutParams().height = f.w_.a.m.c.i(43.0f);
         this.a.setGravity(17);
         this.a.setInputType(1);
         this.a.setFilters(new InputFilter[]{new b(this, 10)});
@@ -173,13 +173,13 @@ public class InputMarqueeDialog extends Dialog implements View.OnClickListener {
                 if (this.g.getVisibility() == 0) {
                     String str = "请输入1到" + this.p + "之间的指定位置";
                     if (this.a.getVisibility() == 8 && TextUtils.isEmpty(obj)) {
-                        f.w.a.m.b.f(str);
+                        f.w_.a.m.b.f(str);
                         return;
                     } else if (!TextUtils.isEmpty(obj)) {
                         int parseInt = Integer.parseInt(obj);
                         this.o = parseInt;
                         if (parseInt == 0 || parseInt > this.p) {
-                            f.w.a.m.b.f(str);
+                            f.w_.a.m.b.f(str);
                             return;
                         }
                     }
@@ -202,15 +202,15 @@ public class InputMarqueeDialog extends Dialog implements View.OnClickListener {
                 return;
             case R.id.tv_cr_yqm /* 2131364648 */:
                 this.m = this.a.getText().toString();
-                String str3 = this.m + "\n我的邀请码是：" + f.w.a.b.b.j().getDiscountCode() + "\n";
+                String str3 = this.m + "\n我的邀请码是：" + f.w_.a.b.b.j().getDiscountCode() + "\n";
                 this.m = str3;
                 this.a.setText(str3);
                 this.a.setSelection(this.m.length());
                 return;
             case R.id.tv_paste /* 2131365125 */:
-                String o = f.w.a.m.c.o(getContext());
+                String o = f.w_.a.m.c.o(getContext());
                 if (TextUtils.isEmpty(o)) {
-                    f.w.a.m.b.f("未获取到粘贴板内容");
+                    f.w_.a.m.b.f("未获取到粘贴板内容");
                     return;
                 } else {
                     this.a.setText(o);
@@ -246,7 +246,7 @@ public class InputMarqueeDialog extends Dialog implements View.OnClickListener {
         setContentView(inflate);
         Window window = getWindow();
         WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.width = f.w.a.m.c.y() - f.w.a.m.c.i(80.0f);
+        attributes.width = f.w_.a.m.c.y() - f.w_.a.m.c.i(80.0f);
         window.setAttributes(attributes);
         setCanceledOnTouchOutside(false);
     }

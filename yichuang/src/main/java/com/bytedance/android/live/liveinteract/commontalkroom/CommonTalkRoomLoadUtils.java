@@ -122,7 +122,7 @@ public final class CommonTalkRoomLoadUtils {
             }
             throw new u("null cannot be cast to non-null type org.json.JSONObject");
         } catch (JSONException e) {
-            com.bytedance.android.live.core.b.a.b("CommonTalkRoomLoadUtils", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("CommonTalkRoomLoadUtils", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
             return null;
         }
     }

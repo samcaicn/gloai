@@ -305,7 +305,7 @@ public class i extends Dialog implements SurfaceHolder.Callback, View.OnClickLis
                     Intent intent = new Intent("android.intent.action.MEDIA_SCANNER_SCAN_FILE");
                     intent.setData(uri);
                     this.a.sendBroadcast(intent);
-                    com.bytedance.android.live.core.b.a.b(i.a, "onScanCompleted,path=" + str);
+                    com.bytedance.android.live.core.b_.a.b(i.a, "onScanCompleted,path=" + str);
                 }
             });
         } else {
@@ -414,7 +414,7 @@ public class i extends Dialog implements SurfaceHolder.Callback, View.OnClickLis
 
     public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
         MediaPlayer mediaPlayer2 = (MediaPlayer) ZeusTransformUtils.wrapperContextForParams(mediaPlayer, MediaPlayer.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.b.a.e(a, "MediaPlayer onError, what = " + i + " extra = " + i2 + " ,fileExist=" + q.a(this.j));
+        com.bytedance.android.live.core.b_.a.e(a, "MediaPlayer onError, what = " + i + " extra = " + i2 + " ,fileExist=" + q.a(this.j));
         mediaPlayer2.release();
         this.k = null;
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_record_video_play_failed, "string", "ttlive_live_record_video_play_failed"));
@@ -461,7 +461,7 @@ public class i extends Dialog implements SurfaceHolder.Callback, View.OnClickLis
             String str = a;
             Logger.e(str, e.toString());
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_record_video_play_failed, "string", "ttlive_live_record_video_play_failed"));
-            com.bytedance.android.live.core.b.a.b(str, "surfaceChanged-exception", e);
+            com.bytedance.android.live.core.b_.a.b(str, "surfaceChanged-exception", e);
         }
     }
 

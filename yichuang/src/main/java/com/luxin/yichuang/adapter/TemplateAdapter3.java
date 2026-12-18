@@ -17,9 +17,9 @@ import com.luxin.yichuang.bean.TgScMainBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.n.e;
-import f.r.a.n.g.s;
+import f.g_.a.b;
+import f.g_.a.n.e;
+import f.r_.a.n.g.s;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -91,14 +91,14 @@ public class TemplateAdapter3 extends BaseRecyclerAdapter<TemplateEntity> {
         frameLayout2.setVisibility(0);
         if (templateEntity.getServiceId() == 0) {
             frameLayout2.setVisibility(8);
-        } else if (TextUtils.equals(templateEntity.getUserId(), f.w.a.b.b.i())) {
+        } else if (TextUtils.equals(templateEntity.getUserId(), f.w_.a.b.b.i())) {
             frameLayout2.setVisibility(8);
         }
         if (templateEntity.getServiceId() == 0) {
             textView3.setText("自定义场景组");
         } else if (templateEntity.getServiceId() == 99999) {
             textView3.setText("导入的场景组");
-            if (TextUtils.equals(templateEntity.getUserId(), f.w.a.b.b.i())) {
+            if (TextUtils.equals(templateEntity.getUserId(), f.w_.a.b.b.i())) {
                 textView3.setText("导入本人的场景组");
             }
         } else if (templateEntity.getServiceId() <= 100000) {

@@ -117,7 +117,7 @@ public class ch extends i {
             this.y = battleLinkerInviteMessageExtra2;
             return battleLinkerInviteMessageExtra2;
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("ttlive_msg", e.toString());
+            com.bytedance.android.live.core.b_.a.e("ttlive_msg", e.toString());
             return null;
         }
     }
@@ -139,7 +139,7 @@ public class ch extends i {
             this.z = linkMicAudienceEnterMessageExtra2;
             return linkMicAudienceEnterMessageExtra2;
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("ttlive_msg", e.toString());
+            com.bytedance.android.live.core.b_.a.e("ttlive_msg", e.toString());
             return null;
         }
     }

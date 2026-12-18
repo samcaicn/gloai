@@ -258,7 +258,7 @@ public class b {
                                     }
                                     jSONObject2.put(string, a(arrayList2));
                                 } catch (JSONException e) {
-                                    com.bytedance.android.live.core.b.a.b("PerformanceMonitor", e);
+                                    com.bytedance.android.live.core.b_.a.b("PerformanceMonitor", e);
                                 }
                             }
                             c.a(jSONObject, str2, jSONObject2);

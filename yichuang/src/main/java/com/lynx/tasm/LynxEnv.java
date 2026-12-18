@@ -63,7 +63,7 @@ public class LynxEnv {
     private volatile boolean x = false;
     private boolean y = false;
     private final o B = new o();
-    private com.lynx.tasm.behavior.ui.a.b C = null;
+    private com.lynx.tasm.behavior.ui.a_.b C = null;
     private CanvasProvider D = null;
     private InputMethodManager E = null;
     private HashMap<String, Object> F = null;
@@ -89,16 +89,13 @@ public class LynxEnv {
         return "2.4.0-rc.2.5-bugfix";
     }
 
-    static {
-        com.lynx.tasm.behavior.utils.c.a();
-    }
     private LynxEnv() {
     }
 
     public synchronized void a(Application application, f fVar, com.lynx.tasm.provider.a aVar, com.lynx.tasm.behavior.b bVar, d dVar) {
         Application application2 = (Application) ZeusTransformUtils.wrapperContextForParams(application, Application.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.lynx.tasm.behavior.b bVar2 = (com.lynx.tasm.behavior.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.lynx.tasm.behavior.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.lynx.tasm.behavior.b bVar2 = (com.lynx.tasm.behavior.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.lynx.tasm.behavior.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.g.get()) {
             LLog.d("LynxEnv", "LynxEnv is already initialized");
             return;
@@ -429,11 +426,11 @@ public class LynxEnv {
         return this.E;
     }
 
-    public void a(com.lynx.tasm.behavior.ui.a.b bVar) {
-        this.C = (com.lynx.tasm.behavior.ui.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.lynx.tasm.behavior.ui.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void a(com.lynx.tasm.behavior.ui.a_.b bVar) {
+        this.C = (com.lynx.tasm.behavior.ui.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.lynx.tasm.behavior.ui.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    public com.lynx.tasm.behavior.ui.a.b x() {
+    public com.lynx.tasm.behavior.ui.a_.b x() {
         return this.C;
     }
 

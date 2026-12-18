@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.util.Base64;
 import com.mob.MobSDK;
 import com.mob.tools.MobLog;
-import com.mob.tools.a;
+import com.mob.tools.a_;
 import com.mob.tools.network.NetworkHelper;
 import com.mob.tools.utils.DH;
 import com.mob.tools.utils.Data;
@@ -92,7 +92,7 @@ public class q {
         @Override // java.lang.Runnable
         public void run() {
             try {
-                if (!com.mob.commons.b.c()) {
+                if (!com.mob.commons.b_.c()) {
                     MobLog.getInstance().d("[LGSM] ULR Ck nt: FBDN", new Object[0]);
                 } else {
                     DH.requester(MobSDK.getContext()).getDetailNetworkTypeForStatic().request(new DH.DHResponder() { // from class: com.mob.commons.q.c.2
@@ -101,12 +101,12 @@ public class q {
                             if (l.a("004gIfm8gh").equals(dHResponse.getDetailNetworkTypeForStatic())) {
                                 return;
                             }
-                            int intValue = ((Integer) com.mob.commons.b.a(l.a("004ehCflfl"), 0)).intValue();
+                            int intValue = ((Integer) com.mob.commons.b_.a(l.a("004ehCflfl"), 0)).intValue();
                             MobLog.getInstance().d("[LGSM] ULR Ck cerr: " + intValue, new Object[0]);
                             if (intValue == 1) {
                                 q.a().a(c.this.a);
                             } else {
-                                q.b(1).a(((Long) com.mob.commons.b.a("cerr_max", 104857600L)).longValue());
+                                q.b(1).a(((Long) com.mob.commons.b_.a("cerr_max", 104857600L)).longValue());
                             }
                         }
                     });
@@ -220,7 +220,7 @@ public class q {
             }
         }
 
-        @Override // com.mob.tools.a.InterfaceC0155a
+        @Override // com.mob.tools.a_.InterfaceC0155a
         public void a(String str) {
             MobLog.getInstance().d("[LGSM] ULL onRd " + str, new Object[0]);
             HashMap<String, Object> fromJson = HashonHelper.fromJson(str);
@@ -232,7 +232,7 @@ public class q {
             this.a.add(fromJson);
         }
 
-        @Override // com.mob.tools.a.InterfaceC0155a
+        @Override // com.mob.tools.a_.InterfaceC0155a
         public boolean a(DH.DHResponse dHResponse) {
             String b;
             MobLog.getInstance().d("[LGSM] ULL onUd", new Object[0]);
@@ -276,7 +276,7 @@ public class q {
             hashMap.put(l.a("006flll)gjgl"), DH.SyncMtd.getPackageName());
             hashMap.put(l.a("006fll$ff!h?fl"), String.valueOf(DH.SyncMtd.getAppVersion()));
             hashMap.put(l.a("005+fhfmfe-hi"), DH.SyncMtd.getModel());
-            if (com.mob.commons.b.b()) {
+            if (com.mob.commons.b_.b()) {
                 hashMap.put(l.a("0087feBhIfffkTeh5fkfe"), dHResponse.getDeviceKey());
             }
             hashMap.put(l.a("006%hkgehkff4hUfl"), String.valueOf(DH.SyncMtd.getOSVersionInt()));

@@ -114,7 +114,7 @@ public class C0244r {
 
     public static <T> T a(String str) {
         try {
-            Bundle bundle = com.mob.tools.b.c.a(MobSDK.getContext()).d().a(MobSDK.getContext().getPackageName(), 128).metaData;
+            Bundle bundle = com.mob.tools.b_.c.a(MobSDK.getContext()).d().a(MobSDK.getContext().getPackageName(), 128).metaData;
             if (bundle == null) {
                 return null;
             }

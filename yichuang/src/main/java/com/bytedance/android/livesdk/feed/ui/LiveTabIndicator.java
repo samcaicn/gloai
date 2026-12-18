@@ -10,7 +10,7 @@ import android.view.ViewParent;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.livesdk.feed.k.f;
+import com.bytedance.android.livesdk.feed.k_.f;
 import com.bytedance.android.livesdkapi.view.ISupportNestedScrollViewPager;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.CollectionUtils;

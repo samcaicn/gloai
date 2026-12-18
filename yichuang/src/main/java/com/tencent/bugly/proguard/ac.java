@@ -133,7 +133,7 @@ public final class ac {
             }
             bs bsVar = btVar.f;
             if (bsVar != null && !ap.b(bsVar.a)) {
-                strategyBean2.s = btVar.f.a;
+                strategyBean2.s = btVar.f.a_;
             }
             long j = btVar.h;
             if (j != 0) {

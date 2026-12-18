@@ -137,14 +137,14 @@ import com.tencent.rtmp.ITXLivePushListener;
 import com.tencent.rtmp.TXLivePushConfig;
 import com.tencent.rtmp.TXLivePusher;
 import com.theartofdev.edmodo.cropper.CropImageView;
-import f.r.a.g.d;
-import f.r.a.i.d.a;
-import f.r.a.i.f.c;
-import f.r.a.p.f0;
-import f.r.a.p.x;
-import f.r.a.p.z;
-import f.r.a.q.v.a.b;
-import f.w.a.m.k;
+import f.r_.a.g.d;
+import f.r_.a.i.d.a_;
+import f.r_.a.i.f.c_;
+import f.r_.a.p.f0;
+import f.r_.a.p.x;
+import f.r_.a.p.z;
+import f.r_.a.q.v.a.b;
+import f.w_.a.m.k;
 import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
@@ -170,7 +170,7 @@ public class LmZbActivity extends BaseActivity {
     public SrsEncoder A0;
     public boolean A1;
     public float B;
-    public f.r.a.i.d.a B0;
+    public f.r_.a.i.d.a B0;
     public boolean B1;
     public float C;
     public boolean C0;
@@ -187,7 +187,7 @@ public class LmZbActivity extends BaseActivity {
     public String G1;
     public int H;
     public Runnable H0;
-    public f.a.c.o H1;
+    public f.a_.c_.o H1;
     public int I;
     public boolean I0;
     public List<PendantCustomEntity> I1;
@@ -211,14 +211,14 @@ public class LmZbActivity extends BaseActivity {
     public boolean Q;
     public CountDownTimer Q0;
     public float Q1;
-    public f.r.a.g.d R;
+    public f.r_.a.g.d R;
     public Timer R0;
     public boolean R1;
     public RemoteControlPop S;
     public SoundEffectPlayPop S0;
     public float S1;
     public volatile boolean T;
-    public f.r.a.k.i T0;
+    public f.r_.a.k.i T0;
     public float T1;
     public V2TXLiveDef.V2TXLiveVideoResolution U;
     public boolean U0;
@@ -227,7 +227,7 @@ public class LmZbActivity extends BaseActivity {
     public LSODataSizeType V0;
     public int V1;
     public TXLivePusher W;
-    public f.w.b.a W0;
+    public f.w_.b.a W0;
     public int W1;
     public f4 X;
     public boolean X0;
@@ -236,7 +236,7 @@ public class LmZbActivity extends BaseActivity {
     public TieZhiPop Y0;
     public int Z;
     public Runnable Z0;
-    public f.r.a.p.i a0;
+    public f.r_.a.p.i a0;
     public boolean a1;
     public boolean b0;
     public YunJinPop b1;
@@ -292,7 +292,7 @@ public class LmZbActivity extends BaseActivity {
     public FrameLayout flZbZz;
     public TemplateEntity g;
     public long g0;
-    public f.a.b.d g1;
+    public f.a_.b_.d g1;
 
     @BindView(R.id.gameAncientPtView)
     public GameAncientPtView gameAncientPtView;
@@ -466,7 +466,7 @@ public class LmZbActivity extends BaseActivity {
     @BindView(R.id.rv_marquee)
     public RecyclerView rvMarquee;
     public boolean s;
-    public List<f.r.a.q.u.a> s0;
+    public List<f.r_.a.q.u.a> s0;
     public int s1;
 
     @BindView(R.id.s_toolbar)
@@ -535,9 +535,9 @@ public class LmZbActivity extends BaseActivity {
     @BindView(R.id.tv_record_time)
     public TextView tv_record_time;
     public DjwPop u;
-    public f.w.a.m.k u0;
+    public f.w_.a.m.k u0;
     public boolean u1;
-    public f.r.a.i.f.c v;
+    public f.r_.a.i.f.c v;
     public TranslateAnimation v0;
     public boolean v1;
 
@@ -546,17 +546,17 @@ public class LmZbActivity extends BaseActivity {
 
     @BindView(R.id.view_right_more)
     public View viewRightMore;
-    public f.r.a.i.d.a w;
+    public f.r_.a.i.d.a w;
     public MarqueeAdapter w0;
     public Timer w1;
-    public f.a.c.m1 x;
+    public f.a_.c_.m1 x;
     public List<String> x0;
     public VideoView4 x1;
-    public f.a.c.m1 y;
+    public f.a_.c_.m1 y;
     public Camera y0;
     public long y1;
     public Surface z;
-    public f.a.c.m1 z0;
+    public f.a_.c_.m1 z0;
     public final List<Long> z1;
     public final List<BgBean> i = new ArrayList();
     public final Gson j = new Gson();
@@ -608,7 +608,7 @@ public class LmZbActivity extends BaseActivity {
             } else {
                 LmZbActivity.this.moveGroup.setShowFrame(true);
             }
-            f.r.a.n.d.f375f = str;
+            f.r_.a.n.d.f375f = str;
             LmZbActivity lmZbActivity = LmZbActivity.this;
             if (lmZbActivity.myImgVideoBannerView == null || !lmZbActivity.n.isProductLoop()) {
                 return;
@@ -619,7 +619,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // com.luxin.yichuang.pop.TierSelPop.v
         public void b() {
             LmZbActivity lmZbActivity = LmZbActivity.this;
-            lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+            lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
             LmZbActivity.this.k.K0(LmZbActivity.this.n);
             LmZbActivity.this.k.C0("画面");
             LmZbActivity.this.k.a0();
@@ -637,7 +637,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // com.luxin.yichuang.pop.TierSelPop.v
         public void d() {
             LmZbActivity lmZbActivity = LmZbActivity.this;
-            lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+            lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
             LmZbActivity.this.k.K0(LmZbActivity.this.n);
             LmZbActivity.this.k.C0("声音");
             LmZbActivity.this.k.y0(LmZbActivity.this.Y);
@@ -646,15 +646,15 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a0 implements f.w.a.i.b.a {
+    public class a0 implements f.w_.a.i.b.a {
         public a0(LmZbActivity lmZbActivity) {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -664,15 +664,15 @@ public class LmZbActivity extends BaseActivity {
         public a1(LmZbActivity lmZbActivity) {
         }
 
-        @Override // f.r.a.p.f0.d
+        @Override // f.r_.a.p.f0.d
         public void a() {
-            f.r.a.p.p.m().x(1);
-            f.r.a.p.p.m().A();
+            f.r_.a.p.p.m().x(1);
+            f.r_.a.p.p.m().A();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a2 implements f.a.c.d0 {
+    public class a2 implements f.a_.c_.d0 {
         public final /* synthetic */ int a;
         public final /* synthetic */ int b;
 
@@ -688,16 +688,16 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.z0.y0(0.0f);
                 LmZbActivity.this.z0.D0(f2, f3);
                 LmZbActivity.this.z0.k0(f2 / 2.0f, f3 / 2.0f);
-                LmZbActivity.this.viewCompareFrame.getLayoutParams().width = ((int) f2) + f.w.a.m.c.i(6.0f);
-                LmZbActivity.this.viewCompareFrame.getLayoutParams().height = ((int) f3) + f.w.a.m.c.i(6.0f);
+                LmZbActivity.this.viewCompareFrame.getLayoutParams().width = ((int) f2) + f.w_.a.m.c.i(6.0f);
+                LmZbActivity.this.viewCompareFrame.getLayoutParams().height = ((int) f3) + f.w_.a.m.c.i(6.0f);
                 LmZbActivity.this.viewCompareFrame.requestLayout();
-                File externalFilesDir = f.w.a.b.c.i().j().getExternalFilesDir("frame_fillet");
+                File externalFilesDir = f.w_.a.b.c.i().j().getExternalFilesDir("frame_fillet");
                 File file = new File(externalFilesDir.getAbsolutePath() + "/alpha_corners2.png");
                 if (!file.exists()) {
-                    f.w.a.m.c.a("alpha_corners2.png", "/alpha_corners2.png", externalFilesDir);
+                    f.w_.a.m.c.a("alpha_corners2.png", "/alpha_corners2.png", externalFilesDir);
                 }
                 LmZbActivity.this.z0.r0(BitmapFactory.decodeFile(file.getAbsolutePath()), true);
-                LmZbActivity.this.z0.k0(LmZbActivity.this.z0.O() + f.w.a.m.c.i(33.0f), LmZbActivity.this.z0.P() + f.w.a.m.c.i(88.0f));
+                LmZbActivity.this.z0.k0(LmZbActivity.this.z0.O() + f.w_.a.m.c.i(33.0f), LmZbActivity.this.z0.P() + f.w_.a.m.c.i(88.0f));
                 LmZbActivity lmZbActivity = LmZbActivity.this;
                 lmZbActivity.j1 = lmZbActivity.z0.O();
                 LmZbActivity lmZbActivity2 = LmZbActivity.this;
@@ -724,14 +724,14 @@ public class LmZbActivity extends BaseActivity {
             this.b = i2;
         }
 
-        public void a(f.a.c.m1 m1Var) {
+        public void a(f.a_.c_.m1 m1Var) {
             LmZbActivity.this.z0 = m1Var;
-            List<f.a.c.m1> overLayerList = LmZbActivity.this.shootVideoCamera.getOverLayerList();
+            List<f.a_.c_.m1> overLayerList = LmZbActivity.this.shootVideoCamera.getOverLayerList();
             overLayerList.remove(LmZbActivity.this.z0);
             overLayerList.add(LmZbActivity.this.z0);
             LmZbActivity.this.shootVideoCamera.setOverLayList(overLayerList);
             LmZbActivity.this.m().post(new a());
-            f.w.a.m.a.b("aaat", "compareLsoCamLayer.hashCode():" + LmZbActivity.this.z0.hashCode());
+            f.w_.a.m.a.b("aaat", "compareLsoCamLayer.hashCode():" + LmZbActivity.this.z0.hashCode());
         }
 
         public void onError(String str) {
@@ -751,18 +751,18 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.pop.ZbSettingPop.o
         public void b() {
-            ZbSettingConfig zbSettingConfig = (ZbSettingConfig) f.w.a.m.f.b(LmZbActivity.this.o, ZbSettingConfig.class);
-            f.w.a.m.a.b("aabb", "lastZbSettingConfigJson:" + zbSettingConfig.isAllTransitionsDisableOpen());
-            f.w.a.m.a.b("aabb", "zbSettingConfig:" + LmZbActivity.this.n.isAllTransitionsDisableOpen());
+            ZbSettingConfig zbSettingConfig = (ZbSettingConfig) f.w_.a.m.f.b(LmZbActivity.this.o, ZbSettingConfig.class);
+            f.w_.a.m.a.b("aabb", "lastZbSettingConfigJson:" + zbSettingConfig.isAllTransitionsDisableOpen());
+            f.w_.a.m.a.b("aabb", "zbSettingConfig:" + LmZbActivity.this.n.isAllTransitionsDisableOpen());
             if (LmZbActivity.this.n == null || zbSettingConfig == null) {
                 return;
             }
             if (LmZbActivity.this.n.getBgVagueNum() != zbSettingConfig.getBgVagueNum()) {
                 int bgVagueNum2 = LmZbActivity.this.n.getBgVagueNum2();
-                f.w.a.m.a.b("aaat", "vagueNum:" + bgVagueNum2);
+                f.w_.a.m.a.b("aaat", "vagueNum:" + bgVagueNum2);
                 if (bgVagueNum2 > 0) {
                     if (LmZbActivity.this.g1 == null) {
-                        LmZbActivity.this.g1 = new f.a.b.d();
+                        LmZbActivity.this.g1 = new f.a_.b_.d();
                         LmZbActivity.this.g1.v(bgVagueNum2);
                         LmZbActivity.this.shootVideoCamera.getBackGroundLayer().J(LmZbActivity.this.g1);
                     } else {
@@ -776,7 +776,7 @@ public class LmZbActivity extends BaseActivity {
             }
             if (LmZbActivity.this.n.isBgIsOpenBgLoop() != zbSettingConfig.isBgIsOpenBgLoop()) {
                 LmZbActivity.this.J6();
-                f.r.a.g.d dVar = LmZbActivity.this.R;
+                f.r_.a.g.d dVar = LmZbActivity.this.R;
                 StringBuilder sb = new StringBuilder();
                 sb.append("Z00");
                 sb.append(LmZbActivity.this.n.isBgIsOpenBgLoop() ? "5" : "6");
@@ -820,7 +820,7 @@ public class LmZbActivity extends BaseActivity {
             }
             if (LmZbActivity.this.n.isLSOProtectArea() != zbSettingConfig.isLSOProtectArea()) {
                 LmZbActivity.this.X5();
-                f.r.a.g.d dVar2 = LmZbActivity.this.R;
+                f.r_.a.g.d dVar2 = LmZbActivity.this.R;
                 StringBuilder sb2 = new StringBuilder();
                 sb2.append("Z00");
                 sb2.append(LmZbActivity.this.n.isLSOProtectArea() ? "40" : "41");
@@ -845,7 +845,7 @@ public class LmZbActivity extends BaseActivity {
             }
             if (LmZbActivity.this.n.isKtReinforce() != zbSettingConfig.isKtReinforce()) {
                 LmZbActivity.this.R.r1();
-                f.r.a.g.d dVar3 = LmZbActivity.this.R;
+                f.r_.a.g.d dVar3 = LmZbActivity.this.R;
                 StringBuilder sb3 = new StringBuilder();
                 sb3.append("Z00");
                 sb3.append(!LmZbActivity.this.n.isKtReinforce() ? "36" : "37");
@@ -853,7 +853,7 @@ public class LmZbActivity extends BaseActivity {
             }
             if (LmZbActivity.this.n.isOpenFillet() != zbSettingConfig.isOpenFillet()) {
                 LmZbActivity.this.R.s0();
-                f.r.a.g.d dVar4 = LmZbActivity.this.R;
+                f.r_.a.g.d dVar4 = LmZbActivity.this.R;
                 StringBuilder sb4 = new StringBuilder();
                 sb4.append("Z00");
                 sb4.append(LmZbActivity.this.n.isOpenFillet() ? "16" : "17");
@@ -866,7 +866,7 @@ public class LmZbActivity extends BaseActivity {
             }
             if (LmZbActivity.this.n.isOpenCompare() != zbSettingConfig.isOpenCompare()) {
                 LmZbActivity.this.r5();
-                f.r.a.g.d dVar5 = LmZbActivity.this.R;
+                f.r_.a.g.d dVar5 = LmZbActivity.this.R;
                 StringBuilder sb5 = new StringBuilder();
                 sb5.append("Z00");
                 sb5.append(LmZbActivity.this.n.isOpenCompare() ? "20" : "21");
@@ -894,7 +894,7 @@ public class LmZbActivity extends BaseActivity {
             if (LmZbActivity.this.n.getSoundEffectVolume() != zbSettingConfig.getSoundEffectVolume()) {
                 if (LmZbActivity.this.c0 != null) {
                     float soundEffectVolume = LmZbActivity.this.n.getSoundEffectVolume() / 100.0f;
-                    if (f.w.a.m.i.a("is_close_voice")) {
+                    if (f.w_.a.m.i.a("is_close_voice")) {
                         soundEffectVolume = 0.0f;
                     }
                     LmZbActivity.this.c0.setVolume(soundEffectVolume, soundEffectVolume);
@@ -917,7 +917,7 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.R.R0(LmZbActivity.this.n.isAllTransitionsDisableOpen() ? 240 : 239);
             }
             LmZbActivity lmZbActivity2 = LmZbActivity.this;
-            lmZbActivity2.o = f.w.a.m.f.a(lmZbActivity2.n);
+            lmZbActivity2.o = f.w_.a.m.f.a(lmZbActivity2.n);
         }
 
         @Override // com.luxin.yichuang.pop.ZbSettingPop.o
@@ -942,16 +942,16 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b0 implements f.w.a.i.b.a {
+    public class b0 implements f.w_.a.i.b.a {
         public b0() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             LmZbActivity.this.f1.a0();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -964,10 +964,10 @@ public class LmZbActivity extends BaseActivity {
             this.a = i;
         }
 
-        @Override // f.r.a.p.f0.d
+        @Override // f.r_.a.p.f0.d
         public void a() {
-            f.r.a.p.r.s().P();
-            f.r.a.p.r.s().v(this.a, false);
+            f.r_.a.p.r.s().P();
+            f.r_.a.p.r.s().v(this.a, false);
         }
     }
 
@@ -980,13 +980,13 @@ public class LmZbActivity extends BaseActivity {
         public void a(boolean z) {
             if (LmZbActivity.this.M0 == null || !LmZbActivity.this.M0.o()) {
                 boolean isRxWzFollow = LmZbActivity.this.n.isRxWzFollow();
-                if (f.w.a.b.b.z() && isRxWzFollow) {
+                if (f.w_.a.b.b.z() && isRxWzFollow) {
                     LmZbActivity.this.E5(true, 1);
                 }
             } else {
                 LmZbActivity.this.M0.b4();
             }
-            f.w.a.m.a.b("aaat", "人像手势抬起");
+            f.w_.a.m.a.b("aaat", "人像手势抬起");
         }
 
         @Override // com.luxin.yichuang.view.langsong.LSOLayerTouchViewCustom.o
@@ -1016,7 +1016,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // android.os.CountDownTimer
         public void onTick(long j) {
             LmZbActivity.this.M1 = this.a - j;
-            String j2 = f.w.a.m.j.j(LmZbActivity.this.M1);
+            String j2 = f.w_.a.m.j.j(LmZbActivity.this.M1);
             if (LmZbActivity.this.tvZbLz != null && !TextUtils.isEmpty(j2)) {
                 LmZbActivity.this.tvZbLz.setText(j2);
             }
@@ -1040,7 +1040,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
         public void onGlobalLayout() {
-            f.w.a.m.a.f("testsss", "走了 templateGoLmZbEvent case2 :bannerPageChange中的showForeGround");
+            f.w_.a.m.a.f("testsss", "走了 templateGoLmZbEvent case2 :bannerPageChange中的showForeGround");
             if (LmZbActivity.this.Y.getProductBeanList().size() > LmZbActivity.this.myImgVideoBannerView.getCurrentItem()) {
                 LmZbActivity lmZbActivity = LmZbActivity.this;
                 lmZbActivity.i6(lmZbActivity.Y.getProductBeanList().get(LmZbActivity.this.myImgVideoBannerView.getCurrentItem()));
@@ -1071,18 +1071,18 @@ public class LmZbActivity extends BaseActivity {
         @Override // java.lang.Runnable
         public void run() {
             String str;
-            if (f.w.a.m.i.a("djw_is_gl_set")) {
+            if (f.w_.a.m.i.a("djw_is_gl_set")) {
                 LmZbActivity.this.R.R0(934);
             } else {
                 LmZbActivity.this.R.R0(935);
             }
-            LmZbActivity.this.R.R0(f.w.a.m.i.a("is_close_voice") ? 350 : 349);
-            f.r.a.m.d.e().k("r" + LmZbActivity.this.g.getId() + "," + LmZbActivity.this.h);
+            LmZbActivity.this.R.R0(f.w_.a.m.i.a("is_close_voice") ? 350 : 349);
+            f.r_.a.m.d.e().k("r" + LmZbActivity.this.g.getId() + "," + LmZbActivity.this.h);
             LmZbActivity.this.R.S0('B' + LmZbActivity.this.n.getSelPortraitTransitions() + "-" + LmZbActivity.this.n.getSelPendantTransitions());
             if (LmZbActivity.this.M0 != null) {
                 LmZbActivity.this.M0.t3();
             }
-            LmZbActivity.this.R.S0('a' + f.w.a.b.b.i() + "");
+            LmZbActivity.this.R.S0('a' + f.w_.a.b.b.i() + "");
             LmZbActivity.this.R.R0(LmZbActivity.this.n.isAllTransitionsDisableOpen() ? 240 : 239);
             LmZbActivity.this.R.R0(LmZbActivity.this.K0 ? 329 : 328);
             LSOSegmentLiveTest lSOSegmentLiveTest = LmZbActivity.this.shootVideoCamera;
@@ -1100,7 +1100,7 @@ public class LmZbActivity extends BaseActivity {
                 str = "0_0";
             }
             LmZbActivity.this.R.S0('M' + str);
-            f.r.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
+            f.r_.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
             if (LmZbActivity.this.Y.isBgVoiceOpen()) {
                 LmZbActivity.this.R.R0(302);
             } else {
@@ -1109,7 +1109,7 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.R.S0("Z002_" + LmZbActivity.this.n.getBgVagueNum());
             LmZbActivity.this.R.S0("Z003_" + LmZbActivity.this.n.getBgLoopType());
             LmZbActivity.this.R.S0("Z004_" + LmZbActivity.this.n.getBgLoopTime());
-            f.r.a.g.d dVar = LmZbActivity.this.R;
+            f.r_.a.g.d dVar = LmZbActivity.this.R;
             StringBuilder sb = new StringBuilder();
             sb.append("Z00");
             sb.append(LmZbActivity.this.n.isBgIsOpenBgLoop() ? "5" : "6");
@@ -1120,29 +1120,29 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.R.R0(LmZbActivity.this.g.getTemplateCarouselSwitch() ? 321 : 322);
             }
             LmZbActivity.this.I5();
-            f.r.a.g.d dVar2 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar2 = LmZbActivity.this.R;
             StringBuilder sb2 = new StringBuilder();
             sb2.append("Z00");
             sb2.append(LmZbActivity.this.n.isFrontCamera() ? "14" : "15");
             dVar2.S0(sb2.toString());
-            f.r.a.g.d dVar3 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar3 = LmZbActivity.this.R;
             StringBuilder sb3 = new StringBuilder();
             sb3.append("Z00");
             sb3.append(LmZbActivity.this.n.isOpenFillet() ? "16" : "17");
             dVar3.S0(sb3.toString());
             LmZbActivity.this.R.R0(LmZbActivity.this.n.getMirrorMap().get(LmZbActivity.this.n.getCameraName()).booleanValue() ? 235 : 236);
-            f.r.a.g.d dVar4 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar4 = LmZbActivity.this.R;
             StringBuilder sb4 = new StringBuilder();
             sb4.append("Z00");
             sb4.append(LmZbActivity.this.n.isOpenCompare() ? "20" : "21");
             dVar4.S0(sb4.toString());
-            f.r.a.g.d dVar5 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar5 = LmZbActivity.this.R;
             StringBuilder sb5 = new StringBuilder();
             sb5.append("Z00");
             sb5.append(LmZbActivity.this.n.isShow16bi9() ? "22" : "23");
             dVar5.S0(sb5.toString());
             LmZbActivity.this.R.R0(LmZbActivity.this.n.isShowYqm() ? 346 : 347);
-            if (f.w.a.m.i.a("is_good_mode")) {
+            if (f.w_.a.m.i.a("is_good_mode")) {
                 LmZbActivity.this.R.S0("Z0042");
             } else {
                 LmZbActivity.this.R.S0("Z0043");
@@ -1153,33 +1153,33 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.R.S0("Z0034_" + LmZbActivity.this.n.getLanMuLatitude());
             LmZbActivity.this.R.S0("Z0035_" + LmZbActivity.this.n.getRxEdgeCropNum());
             LmZbActivity.this.R.R0(LmZbActivity.this.n.isRxWzFollow() ? 700 : 701);
-            f.r.a.g.d dVar6 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar6 = LmZbActivity.this.R;
             StringBuilder sb6 = new StringBuilder();
             sb6.append("Z00");
             sb6.append(!LmZbActivity.this.n.isKtReinforce() ? "36" : "37");
             dVar6.S0(sb6.toString());
-            f.r.a.g.d dVar7 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar7 = LmZbActivity.this.R;
             StringBuilder sb7 = new StringBuilder();
             sb7.append("Z00");
             sb7.append(LmZbActivity.this.n.isOpenKtGlCj() ? "38" : "39");
             dVar7.S0(sb7.toString());
-            f.r.a.g.d dVar8 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar8 = LmZbActivity.this.R;
             StringBuilder sb8 = new StringBuilder();
             sb8.append("Z00");
             sb8.append(LmZbActivity.this.n.isLSOProtectArea() ? "40" : "41");
             dVar8.S0(sb8.toString());
-            boolean a2 = f.w.a.m.i.a("is_open_voice_alarm");
-            f.r.a.g.d dVar9 = LmZbActivity.this.R;
+            boolean a2 = f.w_.a.m.i.a("is_open_voice_alarm");
+            f.r_.a.g.d dVar9 = LmZbActivity.this.R;
             StringBuilder sb9 = new StringBuilder();
             sb9.append("Z00");
             sb9.append(a2 ? "44" : "45");
             dVar9.S0(sb9.toString());
-            f.r.a.g.d dVar10 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar10 = LmZbActivity.this.R;
             StringBuilder sb10 = new StringBuilder();
             sb10.append("Z00");
             sb10.append(LmZbActivity.this.n.getIsOpenGjYjz() == 1 ? "47" : "48");
             dVar10.S0(sb10.toString());
-            f.r.a.g.d dVar11 = LmZbActivity.this.R;
+            f.r_.a.g.d dVar11 = LmZbActivity.this.R;
             StringBuilder sb11 = new StringBuilder();
             sb11.append("Z00");
             sb11.append(LmZbActivity.this.n.isRxShowHide() ? "49" : "50");
@@ -1198,17 +1198,17 @@ public class LmZbActivity extends BaseActivity {
             if (lmZbActivity.shootVideoCamera != null) {
                 lmZbActivity.R.T0(LmZbActivity.this.shootVideoCamera.getOverLayerList());
             }
-            String json = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().m());
+            String json = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().m());
             LmZbActivity.this.R.S0('c' + json);
-            String json2 = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().v());
+            String json2 = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().v());
             LmZbActivity.this.R.S0('d' + json2);
-            String json3 = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().t());
+            String json3 = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().t());
             LmZbActivity.this.R.S0('e' + json3);
-            List<PendantCustomEntity> f2 = f.r.a.n.g.n.c().f();
+            List<PendantCustomEntity> f2 = f.r_.a.n.g.n.c().f();
             f2.add(0, new PendantCustomEntity());
             String json4 = LmZbActivity.this.j.toJson(f2);
             LmZbActivity.this.R.S0(3 + json4);
-            String json5 = LmZbActivity.this.j.toJson(f.r.a.n.g.n.c().k());
+            String json5 = LmZbActivity.this.j.toJson(f.r_.a.n.g.n.c().k());
             LmZbActivity.this.R.S0(4 + json5);
             if (LmZbActivity.this.Y0 != null) {
                 LmZbActivity.this.Y0.K0(0);
@@ -1219,7 +1219,7 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.d1.g0();
             LmZbActivity.this.i1.n0();
             LmZbActivity.this.o1.w0();
-            String json6 = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().u());
+            String json6 = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().u());
             LmZbActivity.this.R.S0('n' + json6);
             LmZbActivity.this.R.R0(LmZbActivity.this.e0 ? 401 : 400);
             if (LmZbActivity.this.e0) {
@@ -1253,7 +1253,7 @@ public class LmZbActivity extends BaseActivity {
             }
             LmZbActivity.this.R.S0("k" + LmZbActivity.this.n.getProductVolume() + "");
             if (LmZbActivity.this.s0 != null && LmZbActivity.this.s0.size() > 0) {
-                if (((f.r.a.q.u.a) LmZbActivity.this.s0.get(LmZbActivity.this.myImgVideoBannerView.getCurrentItem())).c()) {
+                if (((f.r_.a.q.u.a) LmZbActivity.this.s0.get(LmZbActivity.this.myImgVideoBannerView.getCurrentItem())).c()) {
                     LmZbActivity.this.R.R0(327);
                 } else {
                     LmZbActivity.this.R.R0(326);
@@ -1278,8 +1278,8 @@ public class LmZbActivity extends BaseActivity {
             if (LmZbActivity.this.n.getDjwSaveWidth2() != 0.0f) {
                 LmZbActivity.this.R.R0(515);
             }
-            List<PendantClassifyEntity> e = f.r.a.n.g.m.b().e();
-            LmZbActivity.this.R.S0('v' + f.w.a.m.f.a(e));
+            List<PendantClassifyEntity> e = f.r_.a.n.g.m.b().e();
+            LmZbActivity.this.R.S0('v' + f.w_.a.m.f.a(e));
             int i = LmZbActivity.this.E;
             if (i == 0) {
                 LmZbActivity.this.m5("107");
@@ -1294,18 +1294,18 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.m5("110");
                 LmZbActivity.this.R.R0(915);
             }
-            List<SoundEffectEntity> e2 = f.r.a.n.g.q.b().e();
+            List<SoundEffectEntity> e2 = f.r_.a.n.g.q.b().e();
             LmZbActivity.this.R.S0('s' + LmZbActivity.this.j.toJson(e2));
             LmZbActivity.this.R.S0("H1_" + LmZbActivity.this.n.getSoundEffectVolume());
-            LmZbActivity.this.R.S0("H2_" + f.r.a.n.e.e());
-            LmZbActivity.this.R.S0("H4_" + f.r.a.n.e.f() + "_" + f.r.a.n.e.d());
-            f.r.a.g.d dVar12 = LmZbActivity.this.R;
+            LmZbActivity.this.R.S0("H2_" + f.r_.a.n.e.e());
+            LmZbActivity.this.R.S0("H4_" + f.r_.a.n.e.f() + "_" + f.r_.a.n.e.d());
+            f.r_.a.g.d dVar12 = LmZbActivity.this.R;
             StringBuilder sb12 = new StringBuilder();
             sb12.append("H5_");
-            sb12.append(f.r.a.n.e.c());
+            sb12.append(f.r_.a.n.e.c());
             dVar12.S0(sb12.toString());
-            String z = f.w.a.m.e.z(LmZbActivity.this.getExternalFilesDir("data_info") + File.separator + "gc_config.txt");
-            GcSetBean gcSetBean = !TextUtils.isEmpty(z) ? (GcSetBean) f.w.a.m.f.c().fromJson(z, GcSetBean.class) : new GcSetBean();
+            String z = f.w_.a.m.e.z(LmZbActivity.this.getExternalFilesDir("data_info") + File.separator + "gc_config.txt");
+            GcSetBean gcSetBean = !TextUtils.isEmpty(z) ? (GcSetBean) f.w_.a.m.f.c().fromJson(z, GcSetBean.class) : new GcSetBean();
             LmZbActivity.this.R.S0("H8_" + gcSetBean.getGcLineType());
             LmZbActivity.this.R.S0("H9_" + gcSetBean.getGcTextSize());
             LmZbActivity.this.R.S0("H10_" + gcSetBean.getGcColor());
@@ -1338,13 +1338,13 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.R.S0('Y' + String.valueOf(LmZbActivity.this.n.getAllVoiceNum()));
             LmZbActivity.this.R.S0('W' + String.valueOf(LmZbActivity.this.e1.l0()));
             LmZbActivity.this.R.S0("Z06" + LmZbActivity.this.l1);
-            if (f.r.a.i.a.h == 1) {
+            if (f.r_.a.i.a.h == 1) {
                 LmZbActivity.this.R.R0(907);
             } else {
                 LmZbActivity.this.R.R0(908);
             }
-            if (f.r.a.p.r.s().C()) {
-                LmZbActivity.this.R.S0("Z16" + f.r.a.p.r.s().u());
+            if (f.r_.a.p.r.s().C()) {
+                LmZbActivity.this.R.S0("Z16" + f.r_.a.p.r.s().u());
             }
         }
     }
@@ -1361,13 +1361,13 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // android.os.CountDownTimer
         public void onFinish() {
-            f.w.a.m.a.b("aaat", "结束：");
+            f.w_.a.m.a.b("aaat", "结束：");
             LmZbActivity.this.z6();
         }
 
         @Override // android.os.CountDownTimer
         public void onTick(long j) {
-            f.w.a.m.a.b("aaat", "计时cont[0]：" + this.a[0]);
+            f.w_.a.m.a.b("aaat", "计时cont[0]：" + this.a[0]);
             int[] iArr = this.a;
             iArr[0] = iArr[0] + (-1);
             if (iArr[0] >= 0) {
@@ -1456,13 +1456,13 @@ public class LmZbActivity extends BaseActivity {
             marqueeTemplateBean.setMarqueeTextList(arrayList2);
             marqueeTemplateBean.setSel(true);
             arrayList.add(0, marqueeTemplateBean);
-            LmZbActivity.this.L0 = f.w.a.m.f.a(arrayList);
+            LmZbActivity.this.L0 = f.w_.a.m.f.a(arrayList);
             String marqueeTemplateContentJson = LmZbActivity.this.n.getMarqueeTemplateContentJson();
             if (LmZbActivity.this.n.isSaveMarquee()) {
                 LmZbActivity.this.rvMarquee.postDelayed(new c(), 2000L);
                 return;
             }
-            List list = (List) f.w.a.m.f.c().fromJson(marqueeTemplateContentJson, new a(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(marqueeTemplateContentJson, new a(this).getType());
             if (list == null) {
                 list = new ArrayList();
             }
@@ -1473,9 +1473,9 @@ public class LmZbActivity extends BaseActivity {
             marqueeTemplateBean2.setMarqueeTextList(arrayList3);
             marqueeTemplateBean2.setSel(true);
             list.add(0, marqueeTemplateBean2);
-            LmZbActivity.this.n.setMarqueeTemplateContentJson(f.w.a.m.f.a(list), true);
+            LmZbActivity.this.n.setMarqueeTemplateContentJson(f.w_.a.m.f.a(list), true);
             LmZbActivity lmZbActivity = LmZbActivity.this;
-            lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+            lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
             LmZbActivity.this.l.t0();
             LmZbActivity.this.rvMarquee.postDelayed(new b(), 2000L);
         }
@@ -1513,10 +1513,10 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // java.lang.Runnable
         public void run() {
-            f.r.a.n.g.s.i().F(LmZbActivity.this.Y);
-            String json = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().m());
+            f.r_.a.n.g.s.i().F(LmZbActivity.this.Y);
+            String json = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().m());
             LmZbActivity.this.R.S0('c' + json);
-            String json2 = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().u());
+            String json2 = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().u());
             LmZbActivity.this.R.S0('n' + json2);
         }
     }
@@ -1539,10 +1539,10 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.c0.start();
             LmZbActivity.this.R.S0("H4_" + this.a.getId() + "_1");
             LmZbActivity.this.G4();
-            SoundEffectEntity soundEffectEntity = f.r.a.n.e.a;
+            SoundEffectEntity soundEffectEntity = f.r_.a.n.e.a;
             if (soundEffectEntity != null) {
                 soundEffectEntity.setPlay(true);
-                q.a.a.c.c().l(new f.r.a.d.d1());
+                q.a.a.c.c().l(new f.r_.a.d.d1());
             }
             LmZbActivity.this.d0 = this.b;
         }
@@ -1561,7 +1561,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // android.os.CountDownTimer
         public void onTick(long j) {
-            if (f.r.a.p.r.s().D()) {
+            if (f.r_.a.p.r.s().D()) {
                 LmZbActivity.this.flCountdown.setAlpha(0.0f);
             } else {
                 LmZbActivity.this.flCountdown.setAlpha(1.0f);
@@ -1583,16 +1583,16 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d3 implements f.w.a.i.b.a {
+    public class d3 implements f.w_.a.i.b.a {
         public d3() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             LmZbActivity.this.finish();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -1629,12 +1629,12 @@ public class LmZbActivity extends BaseActivity {
         public void onCompletion(MediaPlayer mediaPlayer) {
             LmZbActivity.this.R.S0("H4_" + this.a.getId() + "_0");
             if (this.a.getSoundEffectType() != 1) {
-                q.a.a.c.c().l(new f.r.a.d.x0());
+                q.a.a.c.c().l(new f.r_.a.d.x0());
                 LmZbActivity.this.G4();
-            } else if (f.r.a.n.e.c != 2) {
-                LmZbActivity.this.S0.s0(0, f.r.a.n.e.a().longValue());
+            } else if (f.r_.a.n.e.c != 2) {
+                LmZbActivity.this.S0.s0(0, f.r_.a.n.e.a().longValue());
             } else {
-                q.a.a.c.c().l(new f.r.a.d.x0());
+                q.a.a.c.c().l(new f.r_.a.d.x0());
                 LmZbActivity.this.G4();
             }
         }
@@ -1644,7 +1644,7 @@ public class LmZbActivity extends BaseActivity {
     public class e1 implements d.h0 {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.a.c.e0 {
+        public class a implements f.a_.c_.e0 {
             public final /* synthetic */ List a;
 
             /* renamed from: com.luxin.yichuang.ui.act.LmZbActivity$e1$a$a, reason: collision with other inner class name */
@@ -1666,7 +1666,7 @@ public class LmZbActivity extends BaseActivity {
                         RunnableC0040a runnableC0040a = RunnableC0040a.this;
                         if (runnableC0040a.a) {
                             LmZbActivity.this.Y.setShowRx(LmZbActivity.this.J);
-                            LmZbActivity.this.c1.S0((FenShenEntity) f.w.a.m.f.c().fromJson(LmZbActivity.this.Y.getFenShenJson(), FenShenEntity.class), LmZbActivity.this.Y);
+                            LmZbActivity.this.c1.S0((FenShenEntity) f.w_.a.m.f.c().fromJson(LmZbActivity.this.Y.getFenShenJson(), FenShenEntity.class), LmZbActivity.this.Y);
                         }
                     }
                 }
@@ -1682,7 +1682,7 @@ public class LmZbActivity extends BaseActivity {
                     if (TextUtils.isEmpty(LmZbActivity.this.Y.getYunJinEntityJson()) || !this.a) {
                         return;
                     }
-                    LmZbActivity.this.b1.n0((YunJinEntity) f.w.a.m.f.c().fromJson(LmZbActivity.this.Y.getYunJinEntityJson(), YunJinEntity.class));
+                    LmZbActivity.this.b1.n0((YunJinEntity) f.w_.a.m.f.c().fromJson(LmZbActivity.this.Y.getYunJinEntityJson(), YunJinEntity.class));
                 }
             }
 
@@ -1698,12 +1698,12 @@ public class LmZbActivity extends BaseActivity {
                 Code decompiled incorrectly, please refer to instructions dump.
                 To view partially-correct add '--show-bad-code' argument
             */
-            public void a(f.a.c.o r7) {
+            public void a(f.a_.c_.o r7) {
                 /*
                     Method dump skipped, instructions count: 622
                     To view this dump add '--comments-level debug' option
                 */
-                throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.ui.act.LmZbActivity.e1.a.a(f.a.c.o):void");
+                throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.ui.act.LmZbActivity.e1.a.a(f.a_.c_.o):void");
             }
 
             public void onError(String str) {
@@ -1714,29 +1714,29 @@ public class LmZbActivity extends BaseActivity {
         public e1() {
         }
 
-        @Override // f.r.a.g.d.h0
+        @Override // f.r_.a.g.d.h0
         public void a() {
-            f.w.a.m.a.b("ddd", "bgBean:" + LmZbActivity.this.Y.getBgPath());
-            f.w.a.m.a.b("ddd", "selTemplateEntity:" + LmZbActivity.this.g.getTemplateName());
+            f.w_.a.m.a.b("ddd", "bgBean:" + LmZbActivity.this.Y.getBgPath());
+            f.w_.a.m.a.b("ddd", "selTemplateEntity:" + LmZbActivity.this.g.getTemplateName());
             ArrayList arrayList = new ArrayList();
             LinkedHashMap linkedHashMap = new LinkedHashMap();
             for (BgBean.RelevancePendantBean relevancePendantBean : LmZbActivity.this.Y.getRelevancePendantBeanList()) {
-                if (TextUtils.equals("A", relevancePendantBean.getTier()) && f.r.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
+                if (TextUtils.equals("A", relevancePendantBean.getTier()) && f.r_.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
                     linkedHashMap.put(relevancePendantBean.getTier(), relevancePendantBean);
                 }
-                if (TextUtils.equals("B", relevancePendantBean.getTier()) && f.r.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
+                if (TextUtils.equals("B", relevancePendantBean.getTier()) && f.r_.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
                     linkedHashMap.put(relevancePendantBean.getTier(), relevancePendantBean);
                 }
-                if (TextUtils.equals("C", relevancePendantBean.getTier()) && f.r.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
+                if (TextUtils.equals("C", relevancePendantBean.getTier()) && f.r_.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
                     linkedHashMap.put(relevancePendantBean.getTier(), relevancePendantBean);
                 }
-                if (TextUtils.equals("U", relevancePendantBean.getTier()) && f.r.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
+                if (TextUtils.equals("U", relevancePendantBean.getTier()) && f.r_.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
                     linkedHashMap.put(relevancePendantBean.getTier(), relevancePendantBean);
                 }
-                if (TextUtils.equals("V", relevancePendantBean.getTier()) && f.r.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
+                if (TextUtils.equals("V", relevancePendantBean.getTier()) && f.r_.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
                     linkedHashMap.put(relevancePendantBean.getTier(), relevancePendantBean);
                 }
-                if (TextUtils.equals("W", relevancePendantBean.getTier()) && f.r.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
+                if (TextUtils.equals("W", relevancePendantBean.getTier()) && f.r_.a.n.d.k(LmZbActivity.this.Y.getPendantTierShowHideInfo(), relevancePendantBean.getTier()) && linkedHashMap.get(relevancePendantBean.getTier()) == null) {
                     linkedHashMap.put(relevancePendantBean.getTier(), relevancePendantBean);
                 }
             }
@@ -1752,7 +1752,7 @@ public class LmZbActivity extends BaseActivity {
             }
             LmZbActivity.this.R.G0(LmZbActivity.this.Y, arrayList, new ArrayList(), new ArrayList());
             float bgVolume = (LmZbActivity.this.Y.getBgVolume() / 100.0f) * (LmZbActivity.this.n.getAllVoiceNum() / 100.0f);
-            if (!LmZbActivity.this.Y.isBgVoiceOpen() || f.w.a.m.i.a("is_close_voice")) {
+            if (!LmZbActivity.this.Y.isBgVoiceOpen() || f.w_.a.m.i.a("is_close_voice")) {
                 bgVolume = 0.0f;
             }
             LmZbActivity lmZbActivity = LmZbActivity.this;
@@ -1761,15 +1761,15 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e2 implements f.r.a.r.c {
-        public final /* synthetic */ f.r.a.r.a a;
+    public class e2 implements f.r_.a.r.c {
+        public final /* synthetic */ f.r_.a.r.a a;
 
-        public e2(f.r.a.r.a aVar) {
+        public e2(f.r_.a.r.a aVar) {
             this.a = aVar;
         }
 
         /* JADX WARN: Type inference failed for: r1v2, types: [android.content.Context, com.luxin.yichuang.ui.act.LmZbActivity, com.six.common.base.BaseActivity] */
-        @Override // f.r.a.r.c
+        @Override // f.r_.a.r.c
         public void a(int i) {
             if (i == 1) {
                 LmZbActivity.this.o5(true);
@@ -1787,15 +1787,15 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e3 implements f.w.a.i.b.a {
+    public class e3 implements f.w_.a.i.b.a {
         public e3() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             LmZbActivity.this.R.A0(LmZbActivity.this.e0);
         }
@@ -1853,11 +1853,11 @@ public class LmZbActivity extends BaseActivity {
         public f() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
             LmZbActivity.this.R1 = false;
-            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -1877,19 +1877,19 @@ public class LmZbActivity extends BaseActivity {
                 boolean z = true;
                 if (LmZbActivity.this.c0 != null) {
                     boolean z2 = !LmZbActivity.this.c0.isPlaying();
-                    LrcBean g = f.r.a.p.u.g(f0.this.a, LmZbActivity.this.c0.getCurrentPosition());
+                    LrcBean g = f.r_.a.p.u.g(f0.this.a, LmZbActivity.this.c0.getCurrentPosition());
                     if (g == null) {
-                        String d = f.r.a.p.u.d(f0.this.a, 0);
+                        String d = f.r_.a.p.u.d(f0.this.a, 0);
                         if (TextUtils.equals(d, LmZbActivity.this.lrcView.getDefaultText())) {
                             return;
                         }
                         LmZbActivity.this.lrcView.setPercent(0.0f);
                         LmZbActivity.this.lrcView.setDefaultText(d);
-                        String d2 = f.r.a.p.u.d(f0.this.a, 1);
+                        String d2 = f.r_.a.p.u.d(f0.this.a, 1);
                         LmZbActivity.this.lrcView.setDefaultText2(d2);
                         LmZbActivity.this.lrcView.requestLayout();
-                        f.w.a.m.a.b("aaau", "content:" + d);
-                        f.w.a.m.a.b("aaau", "content2:" + d2);
+                        f.w_.a.m.a.b("aaau", "content:" + d);
+                        f.w_.a.m.a.b("aaau", "content2:" + d2);
                         return;
                     }
                     String str = g.content;
@@ -1899,8 +1899,8 @@ public class LmZbActivity extends BaseActivity {
                     if (!TextUtils.equals(str, LmZbActivity.this.lrcView.getDefaultText())) {
                         LmZbActivity.this.lrcView.setDefaultText(str);
                         LmZbActivity.this.lrcView.setDefaultText2(g.getNextContent());
-                        f.w.a.m.a.b("aaau", "curText:" + str);
-                        f.w.a.m.a.b("aaau", "lrcBean.getNextContent():" + g.getNextContent());
+                        f.w_.a.m.a.b("aaau", "curText:" + str);
+                        f.w_.a.m.a.b("aaau", "lrcBean.getNextContent():" + g.getNextContent());
                     }
                     if (TextUtils.isEmpty(g.content)) {
                         LmZbActivity.this.lrcView.setPercent(0.0f);
@@ -1936,7 +1936,7 @@ public class LmZbActivity extends BaseActivity {
     public class f1 implements Runnable {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.a.c.s0 {
+        public class a implements f.a_.c_.s0 {
             public a() {
             }
 
@@ -1947,8 +1947,8 @@ public class LmZbActivity extends BaseActivity {
                 System.arraycopy(bArr, 0, bArr2, 0, bArr.length);
                 Bitmap createBitmap = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
                 createBitmap.copyPixelsFromBuffer(ByteBuffer.wrap(bArr2));
-                String str = f.w.a.m.e.p() + File.separator + System.currentTimeMillis() + ".jpg";
-                f.w.a.m.c.M(createBitmap, str);
+                String str = f.w_.a.m.e.p() + File.separator + System.currentTimeMillis() + ".jpg";
+                f.w_.a.m.c.M(createBitmap, str);
                 LmZbActivity.this.H6(str);
             }
         }
@@ -2014,16 +2014,16 @@ public class LmZbActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r2v3, types: [android.content.Context, com.luxin.yichuang.ui.act.LmZbActivity, com.six.common.base.BaseActivity] */
         @Override // java.lang.Runnable
         public void run() {
-            String str = f.w.a.m.e.p() + File.separator + f.w.a.m.j.f(System.currentTimeMillis()) + "录屏.mp4";
+            String str = f.w_.a.m.e.p() + File.separator + f.w_.a.m.j.f(System.currentTimeMillis()) + "录屏.mp4";
             String f2 = LmZbActivity.this.o0.f();
-            if (f.w.a.m.e.A(f2, str)) {
+            if (f.w_.a.m.e.A(f2, str)) {
                 var r2 = LmZbActivity.this;
                 r2.l();
-                f.w.a.m.e.B(r2, str);
-                f.w.a.m.e.e(f2);
+                f.w_.a.m.e.B(r2, str);
+                f.w_.a.m.e.e(f2);
             }
             LmZbActivity.this.o();
-            f.w.a.m.b.f("录屏结束，视频已保存到相册");
+            f.w_.a.m.b.f("录屏结束，视频已保存到相册");
             if (Build.VERSION.SDK_INT <= 33 || LmZbActivity.this.m0 == null || LmZbActivity.this.o0 == null) {
                 return;
             }
@@ -2045,7 +2045,7 @@ public class LmZbActivity extends BaseActivity {
         }
 
         public void onNetStatus(Bundle bundle) {
-            f.w.a.m.a.f("testhehe", "Current status, CPU:" + bundle.getString("CPU_USAGE") + ", RES:" + bundle.getInt("VIDEO_WIDTH") + "*" + bundle.getInt("VIDEO_HEIGHT") + ", SPD:" + bundle.getInt("NET_SPEED") + "Kbps, FPS:" + bundle.getInt("VIDEO_FPS") + ", ARA:" + bundle.getInt("AUDIO_BITRATE") + "Kbps, VRA:" + bundle.getInt("VIDEO_BITRATE") + "Kbps");
+            f.w_.a.m.a.f("testhehe", "Current status, CPU:" + bundle.getString("CPU_USAGE") + ", RES:" + bundle.getInt("VIDEO_WIDTH") + "*" + bundle.getInt("VIDEO_HEIGHT") + ", SPD:" + bundle.getInt("NET_SPEED") + "Kbps, FPS:" + bundle.getInt("VIDEO_FPS") + ", ARA:" + bundle.getInt("AUDIO_BITRATE") + "Kbps, VRA:" + bundle.getInt("VIDEO_BITRATE") + "Kbps");
             if (LmZbActivity.this.W1 == 0 && LmZbActivity.this.V1 == 5) {
                 LmZbActivity.this.x5(null, 0);
                 return;
@@ -2120,7 +2120,7 @@ public class LmZbActivity extends BaseActivity {
             public void run() {
                 LmZbActivity.this.D0.n1(LmZbActivity.this.g, LmZbActivity.this.Y);
                 if (this.a == 5) {
-                    LmZbActivity.this.shootVideoCameraTouchView.v0(f.r.a.n.d.f375f);
+                    LmZbActivity.this.shootVideoCameraTouchView.v0(f.r_.a.n.d.f375f);
                 }
                 if (LmZbActivity.this.M0 != null) {
                     int i = this.a;
@@ -2152,10 +2152,10 @@ public class LmZbActivity extends BaseActivity {
             if (list.size() <= LmZbActivity.this.h) {
                 return;
             }
-            f.w.a.m.a.b("aatt", "refreshTemplate_refreshType:" + i);
+            f.w_.a.m.a.b("aatt", "refreshTemplate_refreshType:" + i);
             LmZbActivity lmZbActivity3 = LmZbActivity.this;
             lmZbActivity3.Y = (BgBean) list.get(lmZbActivity3.h);
-            f.w.a.m.a.f("testaaa", "走的refreshTemplate中的setTierPendant");
+            f.w_.a.m.a.f("testaaa", "走的refreshTemplate中的setTierPendant");
             LmZbActivity.this.m().post(new b(i));
         }
     }
@@ -2193,7 +2193,7 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.Q4(false);
                 LmZbActivity.this.moveGroup.setShowFrame(false);
                 if (LmZbActivity.this.E0) {
-                    q.a.a.c.c().l(new f.r.a.d.o(1));
+                    q.a.a.c.c().l(new f.r_.a.d.o(1));
                     LmZbActivity.this.D0.s1();
                 } else {
                     LmZbActivity.this.shootVideoCameraTouchView.setEditTier(false);
@@ -2219,30 +2219,30 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g3 implements f.w.a.i.b.a {
+    public class g3 implements f.w_.a.i.b.a {
         public g3() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             LmZbActivity.this.F6();
-            f.w.a.m.b.f("已关闭推流直播");
+            f.w_.a.m.b.f("已关闭推流直播");
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class h implements x.i {
-        public final /* synthetic */ f.r.a.d.w0 a;
+        public final /* synthetic */ f.r_.a.d.w0 a;
 
-        public h(f.r.a.d.w0 w0Var) {
+        public h(f.r_.a.d.w0 w0Var) {
             this.a = w0Var;
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
             LmZbActivity.this.O1 = false;
@@ -2250,7 +2250,7 @@ public class LmZbActivity extends BaseActivity {
             if (lmZbActivity.shootVideoCameraTouchView != null && lmZbActivity.E0) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true, this.a.e);
             }
-            f.w.a.m.a.f("testccc", "event.isPre=" + this.a.h);
+            f.w_.a.m.a.f("testccc", "event.isPre=" + this.a.h);
             boolean z = this.a.h;
         }
     }
@@ -2260,10 +2260,10 @@ public class LmZbActivity extends BaseActivity {
         public h0() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -2284,7 +2284,7 @@ public class LmZbActivity extends BaseActivity {
                 return;
             }
             if (TextUtils.isEmpty(this.a)) {
-                f.w.a.m.b.f("拍照失败");
+                f.w_.a.m.b.f("拍照失败");
             } else {
                 var r0 = LmZbActivity.this;
                 r0.l();
@@ -2304,7 +2304,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h2 implements f.a.c.e0 {
+    public class h2 implements f.a_.c_.e0 {
         public final /* synthetic */ TemplateEntity a;
         public final /* synthetic */ List b;
         public final /* synthetic */ Long c;
@@ -2314,7 +2314,7 @@ public class LmZbActivity extends BaseActivity {
             public a() {
             }
 
-            @Override // f.r.a.g.d.h0
+            @Override // f.r_.a.g.d.h0
             public void a() {
                 if (LmZbActivity.this.n.getIsOpenGjYjz() == 1) {
                     LmZbActivity.this.R.H0(LmZbActivity.this.L4(), h2.this.b);
@@ -2339,7 +2339,7 @@ public class LmZbActivity extends BaseActivity {
                     b bVar = b.this;
                     if (bVar.a) {
                         LmZbActivity.this.Y.setShowRx(LmZbActivity.this.J);
-                        LmZbActivity.this.c1.S0((FenShenEntity) f.w.a.m.f.c().fromJson(LmZbActivity.this.Y.getFenShenJson(), FenShenEntity.class), LmZbActivity.this.Y);
+                        LmZbActivity.this.c1.S0((FenShenEntity) f.w_.a.m.f.c().fromJson(LmZbActivity.this.Y.getFenShenJson(), FenShenEntity.class), LmZbActivity.this.Y);
                     }
                 }
             }
@@ -2359,7 +2359,7 @@ public class LmZbActivity extends BaseActivity {
                 @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
                 public void onGlobalLayout() {
                     if (LmZbActivity.this.Y.getProductBeanList().size() > 0) {
-                        f.w.a.m.a.f("testsss", "走了onGlobalLayout() showForeGround");
+                        f.w_.a.m.a.f("testsss", "走了onGlobalLayout() showForeGround");
                         LmZbActivity lmZbActivity = LmZbActivity.this;
                         lmZbActivity.i6(lmZbActivity.Y.getProductBeanList().get(0));
                     } else {
@@ -2381,7 +2381,7 @@ public class LmZbActivity extends BaseActivity {
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    Iterator<TemplateEntity> it = f.r.a.n.g.s.i().x().iterator();
+                    Iterator<TemplateEntity> it = f.r_.a.n.g.s.i().x().iterator();
                     while (true) {
                         if (!it.hasNext()) {
                             break;
@@ -2389,8 +2389,8 @@ public class LmZbActivity extends BaseActivity {
                         TemplateEntity next = it.next();
                         if (next.getCreateTime() != this.a.getCreateTime()) {
                             next.setTemplateIsSel(false);
-                            f.r.a.n.g.s.i().H(next);
-                            f.w.a.m.a.b("aacc", "更新之前选中的场景组为不选中");
+                            f.r_.a.n.g.s.i().H(next);
+                            f.w_.a.m.a.b("aacc", "更新之前选中的场景组为不选中");
                         }
                     }
                     LmZbActivity.this.b1.p0(LmZbActivity.this.Y);
@@ -2399,8 +2399,8 @@ public class LmZbActivity extends BaseActivity {
                     LmZbActivity.this.Y.setRecentlyUsedTime(System.currentTimeMillis());
                     this.a.setBgBeanJson(LmZbActivity.this.j.toJson(this.b));
                     this.a.setTemplateIsSel(true);
-                    f.r.a.n.g.s.i().H(this.a);
-                    f.r.a.d.i0 i0Var = new f.r.a.d.i0();
+                    f.r_.a.n.g.s.i().H(this.a);
+                    f.r_.a.d.i0 i0Var = new f.r_.a.d.i0();
                     i0Var.i(this.a.getTemplateName());
                     q.a.a.c.c().l(i0Var);
                     PendantView pendantView = LmZbActivity.this.pendantView;
@@ -2423,7 +2423,7 @@ public class LmZbActivity extends BaseActivity {
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
-                    f.r.a.m.d e2 = f.r.a.m.d.e();
+                    f.r_.a.m.d e2 = f.r_.a.m.d.e();
                     h2 h2Var = h2.this;
                     e2.j(h2Var.a, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
                     if (LmZbActivity.this.M0 != null) {
@@ -2444,29 +2444,29 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.c1.D0(new a());
                 LmZbActivity.this.b1.n0(null);
                 if (!TextUtils.isEmpty(LmZbActivity.this.Y.getYunJinEntityJson()) && this.a) {
-                    LmZbActivity.this.b1.n0((YunJinEntity) f.w.a.m.f.c().fromJson(LmZbActivity.this.Y.getYunJinEntityJson(), YunJinEntity.class));
+                    LmZbActivity.this.b1.n0((YunJinEntity) f.w_.a.m.f.c().fromJson(LmZbActivity.this.Y.getYunJinEntityJson(), YunJinEntity.class));
                 }
                 long currentTimeMillis = System.currentTimeMillis();
                 if (LmZbActivity.this.n.isOpenKtGlCj()) {
-                    f.w.a.m.a.b("aaae", "bgBean.getKtMode()：" + LmZbActivity.this.Y.getKtMode());
-                    f.w.a.m.a.b("aaae", "zbSettingConfig.getZsZbType()：" + LmZbActivity.this.n.getZsZbType());
+                    f.w_.a.m.a.b("aaae", "bgBean.getKtMode()：" + LmZbActivity.this.Y.getKtMode());
+                    f.w_.a.m.a.b("aaae", "zbSettingConfig.getZsZbType()：" + LmZbActivity.this.n.getZsZbType());
                     if (LmZbActivity.this.Y.getKtMode() != 0 && LmZbActivity.this.n.getZsZbType() != LmZbActivity.this.Y.getKtMode()) {
                         LmZbActivity.this.n.setZbType(LmZbActivity.this.Y.getKtMode());
                         LmZbActivity lmZbActivity = LmZbActivity.this;
-                        lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+                        lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
                         LmZbActivity.this.k.K0(LmZbActivity.this.n);
                         LmZbActivity.this.f6(false, true);
                     }
-                    f.w.a.m.a.b("aaae", "lmZbManager.getZbSettingConfigKtType()：" + LmZbActivity.this.R.m0());
+                    f.w_.a.m.a.b("aaae", "lmZbManager.getZbSettingConfigKtType()：" + LmZbActivity.this.R.m0());
                     if (LmZbActivity.this.Y.getKtMode() == 0 && LmZbActivity.this.n.getZsZbType() != LmZbActivity.this.R.m0()) {
                         LmZbActivity.this.n.setZbType(LmZbActivity.this.R.m0());
                         LmZbActivity lmZbActivity2 = LmZbActivity.this;
-                        lmZbActivity2.o = f.w.a.m.f.a(lmZbActivity2.n);
+                        lmZbActivity2.o = f.w_.a.m.f.a(lmZbActivity2.n);
                         LmZbActivity.this.k.K0(LmZbActivity.this.n);
                         LmZbActivity.this.e6(false, true);
                     }
                 }
-                if (f.w.a.m.i.a("djw_is_gl_set")) {
+                if (f.w_.a.m.i.a("djw_is_gl_set")) {
                     if (LmZbActivity.this.u != null && LmZbActivity.this.u.o()) {
                         LmZbActivity.this.u.w0(LmZbActivity.this.Y);
                     }
@@ -2499,16 +2499,16 @@ public class LmZbActivity extends BaseActivity {
                         LmZbActivity.this.V5();
                     }
                 }
-                f.w.a.m.a.b("aaax", "shootVideoCameraTouchView.isShowDjwFrame():" + LmZbActivity.this.shootVideoCameraTouchView.g0());
+                f.w_.a.m.a.b("aaax", "shootVideoCameraTouchView.isShowDjwFrame():" + LmZbActivity.this.shootVideoCameraTouchView.g0());
                 LmZbActivity.this.R.R0(LmZbActivity.this.shootVideoCameraTouchView.g0() ? 517 : 518);
-                f.r.a.p.d0.a = LmZbActivity.this.Y.getTierRelation();
-                if (f.r.a.n.d.g) {
-                    f.r.a.p.d0.a = f.r.a.n.d.b;
+                f.r_.a.p.d0.a = LmZbActivity.this.Y.getTierRelation();
+                if (f.r_.a.n.d.g) {
+                    f.r_.a.p.d0.a = f.r_.a.n.d.b;
                 }
                 LmZbActivity.this.lsoLayerProstectArea.setVisibility(8);
                 LmZbActivity.this.n.setEditLSOProtectArea(false);
                 LmZbActivity.this.pendantView.J();
-                TemplateEntity B = f.r.a.n.g.s.i().B(h2.this.c);
+                TemplateEntity B = f.r_.a.n.g.s.i().B(h2.this.c);
                 if (B == null) {
                     return;
                 }
@@ -2528,7 +2528,7 @@ public class LmZbActivity extends BaseActivity {
                 lmZbActivity8.N5(lmZbActivity8.Y);
                 LmZbActivity.this.k.y0(LmZbActivity.this.Y);
                 if (LmZbActivity.this.n.isOpenProduct()) {
-                    f.r.a.d.f0 f0Var = new f.r.a.d.f0();
+                    f.r_.a.d.f0 f0Var = new f.r_.a.d.f0();
                     f0Var.h(0);
                     LmZbActivity.this.U1 = false;
                     f0Var.g(false);
@@ -2541,16 +2541,16 @@ public class LmZbActivity extends BaseActivity {
                         String productPath = productBean.getProductPath();
                         if (!TextUtils.isEmpty(productPath)) {
                             if (new File(productPath).exists()) {
-                                LmZbActivity.this.s0.add(new f.r.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
+                                LmZbActivity.this.s0.add(new f.r_.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
                             } else if (productPath.contains("htt")) {
-                                LmZbActivity.this.s0.add(new f.r.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
+                                LmZbActivity.this.s0.add(new f.r_.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
                             }
                         }
                         productBean.setSel(false);
                     }
                 }
                 if (LmZbActivity.this.Y.getProductBeanList().size() != 0 && LmZbActivity.this.s0.size() != 0) {
-                    ((f.r.a.q.u.a) LmZbActivity.this.s0.get(0)).g(true);
+                    ((f.r_.a.q.u.a) LmZbActivity.this.s0.get(0)).g(true);
                     LmZbActivity.this.Y.getProductBeanList().get(0).setSel(true);
                     LmZbActivity.this.Y.getProductBeanList().get(0).setRecentlyUsedTime(System.currentTimeMillis());
                 }
@@ -2573,9 +2573,9 @@ public class LmZbActivity extends BaseActivity {
                     h2 h2Var2 = h2.this;
                     tierSelPop.l1(h2Var2.a, LmZbActivity.this.h, LmZbActivity.this.n.isOpenProduct(), LmZbActivity.this.myImgVideoBannerView.getCurrentItem());
                 }
-                f.w.a.m.a.b("aaac", "耗时：" + (System.currentTimeMillis() - currentTimeMillis));
+                f.w_.a.m.a.b("aaac", "耗时：" + (System.currentTimeMillis() - currentTimeMillis));
                 LmZbActivity.this.J6();
-                f.w.a.m.d.a(new d(B, list));
+                f.w_.a.m.d.a(new d(B, list));
             }
         }
 
@@ -2593,17 +2593,17 @@ public class LmZbActivity extends BaseActivity {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public void a(f.a.c.o r11) {
+        public void a(f.a_.c_.o r11) {
             /*
                 Method dump skipped, instructions count: 728
                 To view this dump add '--comments-level debug' option
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.ui.act.LmZbActivity.h2.a(f.a.c.o):void");
+            throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.ui.act.LmZbActivity.h2.a(f.a_.c_.o):void");
         }
 
         public void onError(String str) {
             LmZbActivity.this.R.Z0(false);
-            f.w.a.m.a.b("aaat", "设置背景失败：" + str);
+            f.w_.a.m.a.b("aaat", "设置背景失败：" + str);
             LmZbActivity.this.J6();
             LmZbActivity.this.R.n0();
         }
@@ -2623,7 +2623,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // com.luxin.yichuang.pop.OpenZbPop.t
         public void b() {
             LmZbActivity.this.F6();
-            f.w.a.m.b.f("已关闭推流直播");
+            f.w_.a.m.b.f("已关闭推流直播");
         }
     }
 
@@ -2643,10 +2643,10 @@ public class LmZbActivity extends BaseActivity {
         public i0() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -2664,7 +2664,7 @@ public class LmZbActivity extends BaseActivity {
             File file = new File(LmZbActivity.this.T0.a());
             if (!file.exists() || file.length() <= 0) {
                 LmZbActivity.this.o();
-                f.w.a.m.b.f("拍摄失败");
+                f.w_.a.m.b.f("拍摄失败");
                 return;
             }
             LmZbActivity.this.v4();
@@ -2676,7 +2676,7 @@ public class LmZbActivity extends BaseActivity {
                 e.printStackTrace();
             }
             long duration = mediaPlayer.getDuration();
-            f.w.a.m.a.b("aaae", "拍摄时长time：" + duration);
+            f.w_.a.m.a.b("aaae", "拍摄时长time：" + duration);
             mediaPlayer.release();
             if (!file.exists() || file.length() <= 0 || duration <= 0) {
                 return;
@@ -2709,7 +2709,7 @@ public class LmZbActivity extends BaseActivity {
             if (relativeLayout == null) {
                 return;
             }
-            relativeLayout.getLayoutParams().height = f.r.a.g.a.b;
+            relativeLayout.getLayoutParams().height = f.r_.a.g.a.b;
             LmZbActivity.this.rlFrame.requestLayout();
         }
     }
@@ -2719,17 +2719,17 @@ public class LmZbActivity extends BaseActivity {
         public j() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
             LmZbActivity lmZbActivity = LmZbActivity.this;
             if (lmZbActivity.shootVideoCameraTouchView != null) {
-                if (lmZbActivity.E0 || f.r.a.n.d.e) {
-                    String str = f.r.a.n.d.f375f;
+                if (lmZbActivity.E0 || f.r_.a.n.d.e) {
+                    String str = f.r_.a.n.d.f375f;
                     if (LmZbActivity.this.N0) {
                         str = LmZbActivity.this.M0.b2();
                     }
-                    if (f.r.a.n.d.e) {
+                    if (f.r_.a.n.d.e) {
                         str = "T1";
                     }
                     LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true, str);
@@ -2743,10 +2743,10 @@ public class LmZbActivity extends BaseActivity {
         public j0() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -2781,10 +2781,10 @@ public class LmZbActivity extends BaseActivity {
         public j2() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -2803,12 +2803,12 @@ public class LmZbActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                f.r.a.n.g.s.i().F(LmZbActivity.this.Y);
+                f.r_.a.n.g.s.i().F(LmZbActivity.this.Y);
                 ControllerService controllerService = this.a;
                 if (controllerService != null && controllerService.v() == 1 && this.a.x() == 3) {
-                    String json = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().m());
+                    String json = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().m());
                     LmZbActivity.this.R.S0('c' + json);
-                    String json2 = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().u());
+                    String json2 = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().u());
                     LmZbActivity.this.R.S0('n' + json2);
                 }
             }
@@ -2835,7 +2835,7 @@ public class LmZbActivity extends BaseActivity {
                     LmZbActivity.this.R.R0(324);
                 }
             }
-            f.r.a.q.u.a aVar = (f.r.a.q.u.a) LmZbActivity.this.s0.get(i);
+            f.r_.a.q.u.a aVar = (f.r_.a.q.u.a) LmZbActivity.this.s0.get(i);
             String str = aVar.b;
             long j = aVar.d;
             if (LmZbActivity.this.Y != null) {
@@ -2849,13 +2849,13 @@ public class LmZbActivity extends BaseActivity {
                         productBeanList.get(i2).setSel(false);
                     }
                 }
-                f.w.a.m.d.a(new a(s));
+                f.w_.a.m.d.a(new a(s));
             }
             if (z) {
                 return;
             }
             for (int size = LmZbActivity.this.s0.size() - 1; size >= 0; size--) {
-                if (((f.r.a.q.u.a) LmZbActivity.this.s0.get(size)).e()) {
+                if (((f.r_.a.q.u.a) LmZbActivity.this.s0.get(size)).e()) {
                     LmZbActivity.this.s0.remove(size);
                     z2 = true;
                 }
@@ -2891,10 +2891,10 @@ public class LmZbActivity extends BaseActivity {
             this.a = str;
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals(this.a)) {
+            if (LmZbActivity.this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals(this.a)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true, this.a);
             }
         }
@@ -2921,19 +2921,19 @@ public class LmZbActivity extends BaseActivity {
             boolean z5 = baseObjectResponse.getData().getVipType2() == 6;
             boolean z6 = baseObjectResponse.getData().getIsTimeOut() == 0;
             boolean z7 = baseObjectResponse.getData().getTiYanOut() == 0;
-            f.w.a.b.b.a = z;
-            f.w.a.b.b.b = z2;
-            f.w.a.b.b.c = z4;
-            f.w.a.b.b.d = z5;
-            f.w.a.b.b.e = z3;
-            f.w.a.b.b.f416f = z6;
-            f.w.a.b.b.g = z7;
-            f.w.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
-            f.w.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
+            f.w_.a.b.b.a = z;
+            f.w_.a.b.b.b = z2;
+            f.w_.a.b.b.c = z4;
+            f.w_.a.b.b.d = z5;
+            f.w_.a.b.b.e = z3;
+            f.w_.a.b.b.f416f = z6;
+            f.w_.a.b.b.g = z7;
+            f.w_.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
+            f.w_.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
             if (LmZbActivity.this.m != null) {
                 LmZbActivity.this.m.m0();
             }
-            f.w.a.m.a.b("aaat", "直播端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
+            f.w_.a.m.a.b("aaat", "直播端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -2946,10 +2946,10 @@ public class LmZbActivity extends BaseActivity {
         public k2() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -2983,19 +2983,19 @@ public class LmZbActivity extends BaseActivity {
         public l() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
             LmZbActivity lmZbActivity = LmZbActivity.this;
             if (lmZbActivity.shootVideoCameraTouchView == null || !lmZbActivity.E0) {
                 return;
             }
-            String str = f.r.a.n.d.f375f;
+            String str = f.r_.a.n.d.f375f;
             if (LmZbActivity.this.N0) {
                 str = LmZbActivity.this.M0.b2();
             }
             LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true, str);
-            f.w.a.m.a.f("testnnn", "显示动画框");
+            f.w_.a.m.a.f("testnnn", "显示动画框");
         }
     }
 
@@ -3018,7 +3018,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // com.luxin.yichuang.pop.SoundEffectPlayPop.j
         public void b() {
             if (LmZbActivity.this.c0 != null) {
-                LmZbActivity.this.c0.setLooping(f.r.a.n.e.c == 2);
+                LmZbActivity.this.c0.setLooping(f.r_.a.n.e.c == 2);
             }
         }
 
@@ -3026,11 +3026,11 @@ public class LmZbActivity extends BaseActivity {
         public void c(int i) {
             LmZbActivity.this.n.setSoundEffectVolume(i);
             LmZbActivity lmZbActivity = LmZbActivity.this;
-            lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+            lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
             LmZbActivity.this.k.K0(LmZbActivity.this.n);
             if (LmZbActivity.this.c0 != null) {
                 float soundEffectVolume = LmZbActivity.this.n.getSoundEffectVolume() / 100.0f;
-                if (f.w.a.m.i.a("is_close_voice")) {
+                if (f.w_.a.m.i.a("is_close_voice")) {
                     soundEffectVolume = 0.0f;
                 }
                 LmZbActivity.this.c0.setVolume(soundEffectVolume, soundEffectVolume);
@@ -3044,44 +3044,44 @@ public class LmZbActivity extends BaseActivity {
         public l2() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l3 implements f.w.a.i.b.a {
+    public class l3 implements f.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements f0.d {
             public a(l3 l3Var) {
             }
 
-            @Override // f.r.a.p.f0.d
+            @Override // f.r_.a.p.f0.d
             public void a() {
-                f.r.a.p.o.s().I();
+                f.r_.a.p.o.s().I();
             }
         }
 
         public l3() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
         }
 
         /* JADX WARN: Multi-variable type inference failed */
         /* JADX WARN: Type inference failed for: r1v1, types: [android.content.Context, com.luxin.yichuang.ui.act.LmZbActivity, com.six.common.base.BaseActivity] */
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
-            if (f.r.a.p.o.s().x()) {
+            if (f.r_.a.p.o.s().x()) {
                 return;
             }
-            f.r.a.p.f0 c = f.r.a.p.f0.c();
+            f.r_.a.p.f0 c = f.r_.a.p.f0.c();
             c.e(new a(this));
             var r1 = LmZbActivity.this;
             r1.l();
@@ -3094,10 +3094,10 @@ public class LmZbActivity extends BaseActivity {
         public m() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -3192,10 +3192,10 @@ public class LmZbActivity extends BaseActivity {
         public n() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -3238,13 +3238,13 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.clockView.setVisibility(8);
                 return;
             }
-            int i = f.w.a.m.c.i(clockEntity.getProtoWidth());
-            int i2 = f.w.a.m.c.i(clockEntity.getProtoHeight());
+            int i = f.w_.a.m.c.i(clockEntity.getProtoWidth());
+            int i2 = f.w_.a.m.c.i(clockEntity.getProtoHeight());
             LmZbActivity.this.clockView.getLayoutParams().width = i;
             LmZbActivity.this.clockView.getLayoutParams().height = i2;
             LmZbActivity.this.clockView.setClockBean(clockEntity);
-            int y = (f.w.a.m.c.y() - i) / 2;
-            int i3 = (f.r.a.g.a.b / 2) - (i2 / 2);
+            int y = (f.w_.a.m.c.y() - i) / 2;
+            int i3 = (f.r_.a.g.a.b / 2) - (i2 / 2);
             LmZbActivity.this.clockView.setVisibility(4);
             LmZbActivity.this.clockViewTouch.q();
             LmZbActivity lmZbActivity = LmZbActivity.this;
@@ -3262,10 +3262,10 @@ public class LmZbActivity extends BaseActivity {
         public n2() {
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
-            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true);
             }
         }
@@ -3276,20 +3276,20 @@ public class LmZbActivity extends BaseActivity {
         public final /* synthetic */ boolean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                MainActivity mainActivity = (MainActivity) f.w.a.b.c.i().h(MainActivity.class);
+                MainActivity mainActivity = (MainActivity) f.w_.a.b.c.i().h(MainActivity.class);
                 if (mainActivity != null) {
                     mainActivity.z1();
-                    f.w.a.b.c.i().f(MainActivity.class);
+                    f.w_.a.b.c.i().f(MainActivity.class);
                 }
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
                 n3 n3Var = n3.this;
                 if (n3Var.a) {
@@ -3306,7 +3306,7 @@ public class LmZbActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.luxin.yichuang.ui.act.LmZbActivity, com.six.common.base.BaseActivity] */
-        @Override // f.w.a.m.k.g
+        @Override // f.w_.a.m.k.g
         public void a(VersionBean versionBean) {
             if (versionBean == null) {
                 if (this.a) {
@@ -3344,7 +3344,7 @@ public class LmZbActivity extends BaseActivity {
                 int[] iArr = oVar.a;
                 iArr[0] = iArr[0] - 1;
                 LmZbActivity.this.w5(iArr);
-                f.w.a.m.a.f("testu", "走了onAnimFinish挂件:剩余" + o.this.a[0]);
+                f.w_.a.m.a.f("testu", "走了onAnimFinish挂件:剩余" + o.this.a[0]);
             }
         }
 
@@ -3352,7 +3352,7 @@ public class LmZbActivity extends BaseActivity {
             this.a = iArr;
         }
 
-        @Override // f.r.a.p.x.i
+        @Override // f.r_.a.p.x.i
         public void a(TimerTask timerTask) {
             LmZbActivity.this.J0.remove(timerTask);
             LmZbActivity.this.runOnUiThread(new a());
@@ -3360,7 +3360,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o0 extends f.g.a.n.h.h<Bitmap> {
+    public class o0 extends f.g_.a.n.h.h<Bitmap> {
         public final /* synthetic */ BgBean.ProductBean d;
 
         public o0(BgBean.ProductBean productBean) {
@@ -3368,10 +3368,10 @@ public class LmZbActivity extends BaseActivity {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Bitmap bitmap, @Nullable f.g.a.n.i.b<? super Bitmap> bVar) {
+        public void b(@NonNull Bitmap bitmap, @Nullable f.g_.a.n.i.b<? super Bitmap> bVar) {
             bitmap.getWidth();
             bitmap.getHeight();
-            Bitmap f2 = f.r.a.p.z.f(bitmap, f.w.a.m.c.y(), f.w.a.m.c.x());
+            Bitmap f2 = f.r_.a.p.z.f(bitmap, f.w_.a.m.c.y(), f.w_.a.m.c.x());
             int width = f2.getWidth();
             int height = f2.getHeight();
             this.d.setWidth(width);
@@ -3379,11 +3379,11 @@ public class LmZbActivity extends BaseActivity {
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) LmZbActivity.this.myImgVideoBannerView.getLayoutParams();
             layoutParams.width = width;
             layoutParams.height = height;
-            int y = (f.w.a.m.c.y() - width) / 2;
-            int x = f.w.a.m.c.x() - height;
+            int y = (f.w_.a.m.c.y() - width) / 2;
+            int x = f.w_.a.m.c.x() - height;
             int i = width + y;
             int i2 = height + x;
-            layoutParams.setMargins(y, x, f.w.a.m.c.y() - i, f.w.a.m.c.x() - i2);
+            layoutParams.setMargins(y, x, f.w_.a.m.c.y() - i, f.w_.a.m.c.x() - i2);
             this.d.setLayoutPoint(new int[]{y, x, i, i2});
             LmZbActivity.this.myImgVideoBannerView.requestLayout();
             LmZbActivity.this.myImgVideoBannerView.setRotation(0.0f);
@@ -3405,7 +3405,7 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.gamePhoneView.e();
             LmZbActivity.this.gameOneGoldView.g();
             LmZbActivity.this.gameDelayRetireView.g();
-            f.w.a.m.b.f("玩法位置复位成功~");
+            f.w_.a.m.b.f("玩法位置复位成功~");
         }
 
         @Override // com.luxin.yichuang.pop.GameSelPop.c
@@ -3420,33 +3420,33 @@ public class LmZbActivity extends BaseActivity {
         public final /* synthetic */ long a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends f.r.a.p.i {
+        public class a extends f.r_.a.p.i {
             public a(long j, long j2) {
                 super(j, j2);
             }
 
-            @Override // f.r.a.p.i
+            @Override // f.r_.a.p.i
             public void g() {
-                f.w.a.m.a.f("test888", "onFinish倒计时结束");
-                f.w.a.m.a.c("倒计时结束");
+                f.w_.a.m.a.f("test888", "onFinish倒计时结束");
+                f.w_.a.m.a.c("倒计时结束");
                 if (LmZbActivity.this.E0 || LmZbActivity.this.N0) {
                     return;
                 }
                 if (LmZbActivity.this.M0 == null || !LmZbActivity.this.M0.c2()) {
-                    f.w.a.m.a.c("下一个场景");
+                    f.w_.a.m.a.c("下一个场景");
                     LmZbActivity.this.p5(false, true);
                 }
             }
 
-            @Override // f.r.a.p.i
+            @Override // f.r_.a.p.i
             public void h(long j) {
                 StringBuilder sb = new StringBuilder();
                 sb.append("倒计时 ");
                 long j2 = j / 1000;
                 sb.append(j2);
                 sb.append("s");
-                f.w.a.m.a.c(sb.toString());
-                f.w.a.m.a.f("test888", "onTick轮播倒计时 " + j2 + "s");
+                f.w_.a.m.a.c(sb.toString());
+                f.w_.a.m.a.f("test888", "onTick轮播倒计时 " + j2 + "s");
             }
         }
 
@@ -3516,7 +3516,7 @@ public class LmZbActivity extends BaseActivity {
                 if (i != LmZbActivity.this.n.getDjwLmLatitude()) {
                     LmZbActivity.this.n.setDjwLmLatitude(i);
                     if (LmZbActivity.this.x != null) {
-                        LmZbActivity.this.x.u0(f.r.a.p.g0.e(0, LmZbActivity.this.n.getDjwLmLatitude()));
+                        LmZbActivity.this.x.u0(f.r_.a.p.g0.e(0, LmZbActivity.this.n.getDjwLmLatitude()));
                     }
                     LmZbActivity lmZbActivity = LmZbActivity.this;
                     lmZbActivity.n5("514", String.valueOf(lmZbActivity.n.getDjwLmLatitude()));
@@ -3528,7 +3528,7 @@ public class LmZbActivity extends BaseActivity {
                 if (i != LmZbActivity.this.n.getDjwLanMuLatitude()) {
                     LmZbActivity.this.n.setDjwLanMuLatitude(i);
                     if (LmZbActivity.this.x != null && LmZbActivity.this.E == 1) {
-                        LmZbActivity.this.x.s0(f.r.a.p.g0.e(1, LmZbActivity.this.n.getDjwLanMuLatitude()));
+                        LmZbActivity.this.x.s0(f.r_.a.p.g0.e(1, LmZbActivity.this.n.getDjwLanMuLatitude()));
                     }
                     LmZbActivity lmZbActivity2 = LmZbActivity.this;
                     lmZbActivity2.n5("518", String.valueOf(lmZbActivity2.n.getDjwLanMuLatitude()));
@@ -3541,7 +3541,7 @@ public class LmZbActivity extends BaseActivity {
             }
             LmZbActivity.this.n.setDjwHmLatitude(i);
             if (LmZbActivity.this.x != null) {
-                LmZbActivity.this.x.v0(f.r.a.p.g0.e(2, LmZbActivity.this.n.getDjwHmLatitude()));
+                LmZbActivity.this.x.v0(f.r_.a.p.g0.e(2, LmZbActivity.this.n.getDjwHmLatitude()));
             }
             LmZbActivity lmZbActivity3 = LmZbActivity.this;
             lmZbActivity3.n5("520", String.valueOf(lmZbActivity3.n.getDjwHmLatitude()));
@@ -3550,8 +3550,8 @@ public class LmZbActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r0v19, types: [com.luxin.yichuang.ui.act.LmZbActivity, com.six.common.base.BaseActivity, android.app.Activity] */
         @Override // com.luxin.yichuang.pop.DjwPop.k
         public void c() {
-            f.r.a.n.d.c = "";
-            TemplateEntity A = f.r.a.n.g.s.i().A(LmZbActivity.this.g.getId().longValue());
+            f.r_.a.n.d.c = "";
+            TemplateEntity A = f.r_.a.n.g.s.i().A(LmZbActivity.this.g.getId().longValue());
             LmZbActivity.this.g = A;
             List list = (List) LmZbActivity.this.j.fromJson(LmZbActivity.this.g.getBgBeanJson(), new a(this).getType());
             LmZbActivity.this.i.clear();
@@ -3560,13 +3560,13 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity lmZbActivity = LmZbActivity.this;
                 lmZbActivity.Y = (BgBean) lmZbActivity.i.get(LmZbActivity.this.h);
             }
-            f.r.a.p.d0.a = LmZbActivity.this.Y.getTierRelation();
-            if (f.r.a.n.d.g) {
-                f.r.a.p.d0.a = f.r.a.n.d.b;
+            f.r_.a.p.d0.a = LmZbActivity.this.Y.getTierRelation();
+            if (f.r_.a.n.d.g) {
+                f.r_.a.p.d0.a = f.r_.a.n.d.b;
             }
             LmZbActivity.this.D0.l1(A, LmZbActivity.this.h, false, 0);
             LmZbActivity.this.R.A1("", false);
-            if (f.w.a.m.i.a("djw_is_gl_set")) {
+            if (f.w_.a.m.i.a("djw_is_gl_set")) {
                 LmZbActivity.this.R.R0(934);
                 if (LmZbActivity.this.M && LmZbActivity.this.x != null) {
                     LmZbActivity lmZbActivity2 = LmZbActivity.this;
@@ -3599,11 +3599,11 @@ public class LmZbActivity extends BaseActivity {
             } else {
                 LmZbActivity.this.R.R0(935);
                 if (LmZbActivity.this.M && LmZbActivity.this.x != null) {
-                    if (f.w.a.m.i.a("djw_is_cut")) {
+                    if (f.w_.a.m.i.a("djw_is_cut")) {
                         var r0 = LmZbActivity.this;
                         r0.l();
                         String str = r0.getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png";
-                        if (f.w.a.m.e.r(str)) {
+                        if (f.w_.a.m.e.r(str)) {
                             Bitmap decodeFile = BitmapFactory.decodeFile(str);
                             LmZbActivity.this.shootVideoCameraTouchView.setShowCut(true);
                             LmZbActivity.this.shootVideoCameraTouchView.setIsShowDjwFrame(false);
@@ -3618,13 +3618,13 @@ public class LmZbActivity extends BaseActivity {
                     }
                 }
             }
-            LmZbActivity.this.pendantView.L(f.r.a.n.g.s.i().A(LmZbActivity.this.g.getId().longValue()), true);
-            LmZbActivity.this.R.S0("Z14" + f.w.a.m.f.a(LmZbActivity.this.Y));
+            LmZbActivity.this.pendantView.L(f.r_.a.n.g.s.i().A(LmZbActivity.this.g.getId().longValue()), true);
+            LmZbActivity.this.R.S0("Z14" + f.w_.a.m.f.a(LmZbActivity.this.Y));
         }
 
         @Override // com.luxin.yichuang.pop.DjwPop.k
         public void d(boolean z) {
-            if (!f.w.a.m.c.L(LmZbActivity.this)) {
+            if (!f.w_.a.m.c.L(LmZbActivity.this)) {
                 LmZbActivity.this.D("请先连接WIFI");
             } else {
                 if (!z) {
@@ -3665,7 +3665,7 @@ public class LmZbActivity extends BaseActivity {
             var r4 = LmZbActivity.this;
             r4.l();
             String str = r4.getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png";
-            if (f.w.a.m.e.r(str)) {
+            if (f.w_.a.m.e.r(str)) {
                 LmZbActivity.this.x.r0(BitmapFactory.decodeFile(str), true);
             } else if (LmZbActivity.this.w != null) {
                 LmZbActivity.this.w.i();
@@ -3706,10 +3706,10 @@ public class LmZbActivity extends BaseActivity {
         public void run() {
             if (LmZbActivity.this.D0 != null) {
                 LmZbActivity lmZbActivity = LmZbActivity.this;
-                if (lmZbActivity.shootVideoCamera == null || !lmZbActivity.E0 || TextUtils.isEmpty(f.r.a.n.d.f375f)) {
+                if (lmZbActivity.shootVideoCamera == null || !lmZbActivity.E0 || TextUtils.isEmpty(f.r_.a.n.d.f375f)) {
                     return;
                 }
-                LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true, f.r.a.n.d.f375f);
+                LmZbActivity.this.shootVideoCameraTouchView.setShowFrame(true, f.r_.a.n.d.f375f);
             }
         }
     }
@@ -3724,7 +3724,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // java.lang.Runnable
         public void run() {
-            f.w.a.m.a.f("testsss", "走了reInitForground");
+            f.w_.a.m.a.f("testsss", "走了reInitForground");
             LmZbActivity.this.y5(this.a);
             LmZbActivity.this.v1 = false;
         }
@@ -3748,7 +3748,7 @@ public class LmZbActivity extends BaseActivity {
             }
             LmZbActivity.this.flVideo.removeAllViews();
             LmZbActivity.this.flVideo.setVisibility(8);
-            f.r.a.g.b.c = false;
+            f.r_.a.g.b.c = false;
         }
 
         @Override // com.luxin.yichuang.view.VideoView4.g
@@ -3757,7 +3757,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.view.VideoView4.g
         public void onPlay() {
-            f.r.a.g.b.c = true;
+            f.r_.a.g.b.c = true;
         }
     }
 
@@ -3784,7 +3784,7 @@ public class LmZbActivity extends BaseActivity {
                 }
                 return;
             }
-            f.t.a.f.b("gestureType:" + i);
+            f.t_.a.f.b("gestureType:" + i);
             if (i != 1) {
                 if (i == 3) {
                     LmZbActivity.this.P4();
@@ -3799,7 +3799,7 @@ public class LmZbActivity extends BaseActivity {
             }
             LmZbActivity.this.R.L0();
             boolean isRxWzFollow = LmZbActivity.this.n.isRxWzFollow();
-            if (f.w.a.b.b.z() && isRxWzFollow) {
+            if (f.w_.a.b.b.z() && isRxWzFollow) {
                 LmZbActivity.this.E5(true, 1);
             }
         }
@@ -3863,23 +3863,23 @@ public class LmZbActivity extends BaseActivity {
                 return;
             }
             if (LmZbActivity.this.M0 != null && LmZbActivity.this.M0.c2()) {
-                f.w.a.m.b.f("飞行轨迹未保存，请保存后切换场景或场景组！！！");
+                f.w_.a.m.b.f("飞行轨迹未保存，请保存后切换场景或场景组！！！");
                 return;
             }
             if (LmZbActivity.this.R.u0()) {
-                f.w.a.m.b.f("正在加载关联素材，请稍后切换场景");
+                f.w_.a.m.b.f("正在加载关联素材，请稍后切换场景");
                 return;
             }
             if (LmZbActivity.this.moveGroup.o() || LmZbActivity.this.clockViewTouch.u() || LmZbActivity.this.clockViewTouch.t()) {
                 return;
             }
-            f.w.a.m.a.b("aaac", "System.currentTimeMillis() - lastScrollTime:" + (System.currentTimeMillis() - LmZbActivity.this.K1));
+            f.w_.a.m.a.b("aaac", "System.currentTimeMillis() - lastScrollTime:" + (System.currentTimeMillis() - LmZbActivity.this.K1));
             LmZbActivity.this.K1 = System.currentTimeMillis();
             if (i == 0) {
                 if (LmZbActivity.this.e0) {
                     return;
                 }
-                f.t.a.f.b("SCROLL_TOP");
+                f.t_.a.f.b("SCROLL_TOP");
                 LmZbActivity.this.I6();
                 LmZbActivity.this.q5(true, false);
                 return;
@@ -3888,20 +3888,20 @@ public class LmZbActivity extends BaseActivity {
                 if (LmZbActivity.this.e0) {
                     return;
                 }
-                f.t.a.f.b("SCROLL_BOTTOM");
+                f.t_.a.f.b("SCROLL_BOTTOM");
                 LmZbActivity.this.I6();
                 LmZbActivity.this.j5(true, false);
                 return;
             }
             if (i == 2) {
-                f.t.a.f.b("SCROLL_LEFT");
+                f.t_.a.f.b("SCROLL_LEFT");
                 LmZbActivity.this.I6();
                 LmZbActivity.this.o5(true);
             } else {
                 if (i != 3) {
                     return;
                 }
-                f.t.a.f.b("SCROLL_RIGHT");
+                f.t_.a.f.b("SCROLL_RIGHT");
                 LmZbActivity.this.I6();
                 LmZbActivity.this.h5();
             }
@@ -3909,28 +3909,28 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q3 implements f.r.a.i.e.a {
+    public class q3 implements f.r_.a.i.e.a {
         public q3() {
         }
 
-        @Override // f.r.a.i.e.a
+        @Override // f.r_.a.i.e.a
         public void a(String str, String str2) {
         }
 
-        @Override // f.r.a.i.e.a
+        @Override // f.r_.a.i.e.a
         public void b() {
             LmZbActivity.this.z4();
         }
 
-        @Override // f.r.a.i.e.a
+        @Override // f.r_.a.i.e.a
         public void c() {
         }
 
-        @Override // f.r.a.i.e.a
+        @Override // f.r_.a.i.e.a
         public void d(String str) {
         }
 
-        @Override // f.r.a.i.e.a
+        @Override // f.r_.a.i.e.a
         public void e() {
             LmZbActivity.this.z4();
             if (LmZbActivity.this.v != null) {
@@ -3970,10 +3970,10 @@ public class LmZbActivity extends BaseActivity {
             if (recyclerView == null) {
                 return;
             }
-            if (recyclerView.getWidth() < f.w.a.m.c.y()) {
-                LmZbActivity.this.llMarquee.getLayoutParams().width = f.w.a.m.c.y();
+            if (recyclerView.getWidth() < f.w_.a.m.c.y()) {
+                LmZbActivity.this.llMarquee.getLayoutParams().width = f.w_.a.m.c.y();
                 LmZbActivity.this.llMarquee.requestLayout();
-                LmZbActivity.this.v0 = new TranslateAnimation(f.w.a.m.c.y() - LmZbActivity.this.rvMarquee.getLeft(), (-LmZbActivity.this.rvMarquee.getLeft()) - LmZbActivity.this.rvMarquee.getWidth(), 0.0f, 0.0f);
+                LmZbActivity.this.v0 = new TranslateAnimation(f.w_.a.m.c.y() - LmZbActivity.this.rvMarquee.getLeft(), (-LmZbActivity.this.rvMarquee.getLeft()) - LmZbActivity.this.rvMarquee.getWidth(), 0.0f, 0.0f);
             } else {
                 LmZbActivity.this.v0 = new TranslateAnimation(LmZbActivity.this.hsMarqueeConainer.getWidth(), -LmZbActivity.this.rvMarquee.getWidth(), 0.0f, 0.0f);
             }
@@ -4007,10 +4007,10 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class r3 implements f.r.a.i.e.b {
+    public class r3 implements f.r_.a.i.e.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.a.c.d0 {
+        public class a implements f.a_.c_.d0 {
             public final /* synthetic */ int a;
             public final /* synthetic */ int b;
             public final /* synthetic */ boolean c;
@@ -4019,7 +4019,7 @@ public class LmZbActivity extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.LmZbActivity$r3$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0043a implements f.a.c.z0 {
+            public class C0043a implements f.a_.c_.z0 {
                 public C0043a() {
                 }
 
@@ -4048,7 +4048,7 @@ public class LmZbActivity extends BaseActivity {
                 public void d(String str) {
                 }
 
-                public void e(f.a.c.m1 m1Var) {
+                public void e(f.a_.c_.m1 m1Var) {
                 }
             }
 
@@ -4060,7 +4060,7 @@ public class LmZbActivity extends BaseActivity {
                 this.e = i4;
             }
 
-            public void a(f.a.c.m1 m1Var) {
+            public void a(f.a_.c_.m1 m1Var) {
                 LmZbActivity.this.x = m1Var;
                 LmZbActivity.this.R.b1(LmZbActivity.this.x);
                 LmZbActivity lmZbActivity = LmZbActivity.this;
@@ -4084,7 +4084,7 @@ public class LmZbActivity extends BaseActivity {
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    f.r.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
+                    f.r_.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
                 }
             }
 
@@ -4096,11 +4096,11 @@ public class LmZbActivity extends BaseActivity {
                 if (LmZbActivity.this.S != null) {
                     LmZbActivity.this.S.h0(LmZbActivity.this.M, LmZbActivity.this.L);
                 }
-                q.a.a.c.c().l(new f.r.a.d.n());
+                q.a.a.c.c().l(new f.r_.a.d.n());
                 LmZbActivity.this.D0.Y0(true);
                 if (LmZbActivity.this.u != null) {
                     LmZbActivity.this.u.t0(true);
-                    f.w.a.m.d.a(new a());
+                    f.w_.a.m.d.a(new a());
                 }
             }
         }
@@ -4129,7 +4129,7 @@ public class LmZbActivity extends BaseActivity {
         public r3() {
         }
 
-        @Override // f.r.a.i.e.b
+        @Override // f.r_.a.i.e.b
         public void a(String str, String str2) {
             str.hashCode();
             char c2 = 65535;
@@ -4298,7 +4298,7 @@ public class LmZbActivity extends BaseActivity {
                 case 5:
                     LmZbActivity.this.E = 0;
                     LmZbActivity.this.T5();
-                    if (f.w.a.m.i.a("djw_is_gl_set")) {
+                    if (f.w_.a.m.i.a("djw_is_gl_set")) {
                         LmZbActivity.this.D0.V0(LmZbActivity.this.E);
                         LmZbActivity.this.m5("529");
                         return;
@@ -4307,7 +4307,7 @@ public class LmZbActivity extends BaseActivity {
                 case 6:
                     LmZbActivity.this.E = 1;
                     LmZbActivity.this.T5();
-                    if (f.w.a.m.i.a("djw_is_gl_set")) {
+                    if (f.w_.a.m.i.a("djw_is_gl_set")) {
                         LmZbActivity.this.D0.V0(LmZbActivity.this.E);
                         LmZbActivity.this.m5("529");
                         return;
@@ -4316,7 +4316,7 @@ public class LmZbActivity extends BaseActivity {
                 case 7:
                     LmZbActivity.this.E = 2;
                     LmZbActivity.this.T5();
-                    if (f.w.a.m.i.a("djw_is_gl_set")) {
+                    if (f.w_.a.m.i.a("djw_is_gl_set")) {
                         LmZbActivity.this.D0.V0(LmZbActivity.this.E);
                         LmZbActivity.this.m5("529");
                         return;
@@ -4325,7 +4325,7 @@ public class LmZbActivity extends BaseActivity {
                 case '\b':
                     LmZbActivity.this.E = 3;
                     LmZbActivity.this.T5();
-                    if (f.w.a.m.i.a("djw_is_gl_set")) {
+                    if (f.w_.a.m.i.a("djw_is_gl_set")) {
                         LmZbActivity.this.D0.V0(LmZbActivity.this.E);
                         LmZbActivity.this.m5("529");
                         return;
@@ -4356,7 +4356,7 @@ public class LmZbActivity extends BaseActivity {
                 case 14:
                     LmZbActivity.this.n.setDjwLmLatitude(Integer.parseInt(str2));
                     if (LmZbActivity.this.x != null && LmZbActivity.this.E == 0) {
-                        LmZbActivity.this.x.u0(f.r.a.p.g0.e(0, LmZbActivity.this.n.getDjwLmLatitude()));
+                        LmZbActivity.this.x.u0(f.r_.a.p.g0.e(0, LmZbActivity.this.n.getDjwLmLatitude()));
                     }
                     if (LmZbActivity.this.u != null) {
                         LmZbActivity.this.u.y0(LmZbActivity.this.n);
@@ -4391,7 +4391,7 @@ public class LmZbActivity extends BaseActivity {
                 case 18:
                     LmZbActivity.this.n.setDjwLanMuLatitude(Integer.parseInt(str2));
                     if (LmZbActivity.this.x != null && LmZbActivity.this.E == 1) {
-                        LmZbActivity.this.x.s0(f.r.a.p.g0.e(1, LmZbActivity.this.n.getDjwLanMuLatitude()));
+                        LmZbActivity.this.x.s0(f.r_.a.p.g0.e(1, LmZbActivity.this.n.getDjwLanMuLatitude()));
                     }
                     if (LmZbActivity.this.u != null) {
                         LmZbActivity.this.u.y0(LmZbActivity.this.n);
@@ -4411,7 +4411,7 @@ public class LmZbActivity extends BaseActivity {
                 case 20:
                     LmZbActivity.this.n.setDjwHmLatitude(Integer.parseInt(str2));
                     if (LmZbActivity.this.x != null && LmZbActivity.this.E == 2) {
-                        LmZbActivity.this.x.v0(f.r.a.p.g0.e(2, LmZbActivity.this.n.getDjwHmLatitude()));
+                        LmZbActivity.this.x.v0(f.r_.a.p.g0.e(2, LmZbActivity.this.n.getDjwHmLatitude()));
                     }
                     if (LmZbActivity.this.u != null) {
                         LmZbActivity.this.u.y0(LmZbActivity.this.n);
@@ -4441,21 +4441,21 @@ public class LmZbActivity extends BaseActivity {
             }
         }
 
-        @Override // f.r.a.i.e.b
+        @Override // f.r_.a.i.e.b
         public void b() {
-            f.r.a.g.d dVar = LmZbActivity.this.R;
+            f.r_.a.g.d dVar = LmZbActivity.this.R;
             LmZbActivity lmZbActivity = LmZbActivity.this;
             lmZbActivity.l();
             dVar.C0(lmZbActivity);
             LmZbActivity.this.m().postDelayed(new c(), 1000L);
         }
 
-        @Override // f.r.a.i.e.b
+        @Override // f.r_.a.i.e.b
         public void c(String str) {
             LmZbActivity.this.y4();
             LmZbActivity.this.N.clear();
             try {
-                DjwConfigBean djwConfigBean = (DjwConfigBean) f.w.a.m.f.c().fromJson(str, DjwConfigBean.class);
+                DjwConfigBean djwConfigBean = (DjwConfigBean) f.w_.a.m.f.c().fromJson(str, DjwConfigBean.class);
                 LmZbActivity.this.G = djwConfigBean.getEncoderWidth();
                 LmZbActivity.this.H = djwConfigBean.getEncoderHeight();
                 LmZbActivity.this.I = djwConfigBean.getRotation();
@@ -4466,7 +4466,7 @@ public class LmZbActivity extends BaseActivity {
                 boolean isLandscapeRecorded = djwConfigBean.isLandscapeRecorded();
                 int showWidth2 = djwConfigBean.getShowWidth();
                 int showHeight2 = djwConfigBean.getShowHeight();
-                f.w.a.m.a.b("ddd", "outWidth:" + LmZbActivity.this.G + ",outHeight:" + LmZbActivity.this.H + ",previewRotation:" + LmZbActivity.this.I + ",surfaceLayerMirror:" + LmZbActivity.this.F + ",isScreen:" + LmZbActivity.this.p1 + ",cameraViewWidth:" + showWidth + ",cameraViewHeight:" + showHeight + ",isLandscapeRecorded:" + isLandscapeRecorded + ",screenRecordWidth:" + showWidth2 + ",screenRecordHeight:" + showHeight2);
+                f.w_.a.m.a.b("ddd", "outWidth:" + LmZbActivity.this.G + ",outHeight:" + LmZbActivity.this.H + ",previewRotation:" + LmZbActivity.this.I + ",surfaceLayerMirror:" + LmZbActivity.this.F + ",isScreen:" + LmZbActivity.this.p1 + ",cameraViewWidth:" + showWidth + ",cameraViewHeight:" + showHeight + ",isLandscapeRecorded:" + isLandscapeRecorded + ",screenRecordWidth:" + showWidth2 + ",screenRecordHeight:" + showHeight2);
                 if (LmZbActivity.this.x == null) {
                     LmZbActivity.this.A = true;
                     LmZbActivity.this.shootVideoCamera.addForeGroundLayer(new a(showWidth, showHeight, isLandscapeRecorded, showWidth2, showHeight2));
@@ -4482,28 +4482,28 @@ public class LmZbActivity extends BaseActivity {
             }
         }
 
-        @Override // f.r.a.i.e.b
+        @Override // f.r_.a.i.e.b
         public void d(byte[] bArr) {
             LmZbActivity.this.N.add(bArr);
             int length = bArr.length;
         }
 
-        @Override // f.r.a.i.e.b
+        @Override // f.r_.a.i.e.b
         public void e() {
-            if (f.r.a.i.a.h == 1) {
+            if (f.r_.a.i.a.h == 1) {
                 LmZbActivity.this.R.R0(907);
             } else {
                 LmZbActivity.this.R.R0(908);
             }
         }
 
-        @Override // f.r.a.i.e.b
+        @Override // f.r_.a.i.e.b
         public void f() {
             LmZbActivity.this.M = true;
             LmZbActivity lmZbActivity = LmZbActivity.this;
             lmZbActivity.shootVideoCameraTouchView.setDjwIsConnect(lmZbActivity.M);
-            f.w.a.m.a.b("ddd", "onConnectVerify_djwIsConnect:" + LmZbActivity.this.M);
-            f.w.a.m.a.b("ddd", "djwType:" + LmZbActivity.this.L);
+            f.w_.a.m.a.b("ddd", "onConnectVerify_djwIsConnect:" + LmZbActivity.this.M);
+            f.w_.a.m.a.b("ddd", "djwType:" + LmZbActivity.this.L);
             LmZbActivity.this.A4();
             LmZbActivity.this.m().post(new b());
         }
@@ -4516,7 +4516,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class s0 implements f.r.a.f.b {
+    public class s0 implements f.r_.a.f.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends TypeToken<List<MarqueeTemplateBean>> {
@@ -4533,17 +4533,17 @@ public class LmZbActivity extends BaseActivity {
         public s0() {
         }
 
-        @Override // f.r.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
             if (LmZbActivity.this.flMarquee == null) {
                 return;
             }
-            if (f.w.a.b.b.A()) {
+            if (f.w_.a.b.b.A()) {
                 String marqueeTemplateContentJson = LmZbActivity.this.n.getMarqueeTemplateContentJson();
                 if (TextUtils.isEmpty(marqueeTemplateContentJson)) {
                     return;
                 }
-                List list = (List) f.w.a.m.f.c().fromJson(marqueeTemplateContentJson, new a(this).getType());
+                List list = (List) f.w_.a.m.f.c().fromJson(marqueeTemplateContentJson, new a(this).getType());
                 int i = 0;
                 while (true) {
                     if (i >= list.size()) {
@@ -4582,11 +4582,11 @@ public class LmZbActivity extends BaseActivity {
                 marqueeTemplateBean.setMarqueeTextList(arrayList2);
                 marqueeTemplateBean.setSel(true);
                 arrayList.add(0, marqueeTemplateBean);
-                LmZbActivity.this.L0 = f.w.a.m.f.a(arrayList);
+                LmZbActivity.this.L0 = f.w_.a.m.f.a(arrayList);
             } else {
                 marqueeTemplateContentJson2 = LmZbActivity.this.L0;
             }
-            List list2 = (List) f.w.a.m.f.c().fromJson(marqueeTemplateContentJson2, new b(this).getType());
+            List list2 = (List) f.w_.a.m.f.c().fromJson(marqueeTemplateContentJson2, new b(this).getType());
             int i2 = 0;
             while (true) {
                 if (i2 >= list2.size()) {
@@ -4617,7 +4617,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class s1 implements f.a.c.n0 {
+    public class s1 implements f.a_.c_.n0 {
         public final /* synthetic */ boolean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -4633,7 +4633,7 @@ public class LmZbActivity extends BaseActivity {
                 public void run() {
                     LmZbActivity.this.pendantView.R();
                     if (MainActivity.T != 0) {
-                        PendantCustomEntity i = f.r.a.n.g.n.c().i(MainActivity.T);
+                        PendantCustomEntity i = f.r_.a.n.g.n.c().i(MainActivity.T);
                         i.setRelevance(false);
                         i.setTier("B");
                         LmZbActivity.this.pendantView.k(i, null);
@@ -4683,7 +4683,7 @@ public class LmZbActivity extends BaseActivity {
                 StringBuilder sb = new StringBuilder();
                 sb.append("isCamreStartcountDownTimer——onFinish_");
                 sb.append(LmZbActivity.this.Q0 == null);
-                f.w.a.m.a.b("aaat", sb.toString());
+                f.w_.a.m.a.b("aaat", sb.toString());
                 if (LmZbActivity.this.Q0 != null) {
                     LmZbActivity.this.Q0 = null;
                 }
@@ -4692,7 +4692,7 @@ public class LmZbActivity extends BaseActivity {
             @Override // android.os.CountDownTimer
             public void onTick(long j) {
                 if (LmZbActivity.this.shootVideoCamera.isRunning()) {
-                    f.w.a.m.a.b("aaat", "sdk已经启动完成");
+                    f.w_.a.m.a.b("aaat", "sdk已经启动完成");
                     if (LmZbActivity.this.Q0 != null) {
                         LmZbActivity.this.Q0.cancel();
                         LmZbActivity.this.Q0 = null;
@@ -4729,7 +4729,7 @@ public class LmZbActivity extends BaseActivity {
                     lmZbActivity6.shootVideoCameraTouchView.setLayerWidth(lmZbActivity6.q);
                     LmZbActivity lmZbActivity7 = LmZbActivity.this;
                     lmZbActivity7.shootVideoCameraTouchView.setLayerHeight(lmZbActivity7.r);
-                    f.w.a.m.a.b("aaat", "layerWidth:" + LmZbActivity.this.q + ",layerHeight:" + LmZbActivity.this.r);
+                    f.w_.a.m.a.b("aaat", "layerWidth:" + LmZbActivity.this.q + ",layerHeight:" + LmZbActivity.this.r);
                     LmZbActivity lmZbActivity8 = LmZbActivity.this;
                     lmZbActivity8.P = lmZbActivity8.shootVideoCamera.getCameraLayer().hashCode();
                     LmZbActivity lmZbActivity9 = LmZbActivity.this;
@@ -4813,7 +4813,7 @@ public class LmZbActivity extends BaseActivity {
             public void run() {
                 LSOSegmentLiveTest lSOSegmentLiveTest = LmZbActivity.this.shootVideoCamera;
                 if (lSOSegmentLiveTest != null) {
-                    lSOSegmentLiveTest.getCameraLayer().y0(f.r.a.p.x.c);
+                    lSOSegmentLiveTest.getCameraLayer().y0(f.r_.a.p.x.c);
                 }
             }
         }
@@ -4871,7 +4871,7 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.ivToolRx2.setImageResource(R.drawable.icon_tool_rx_show);
                 LmZbActivity.this.R.R0(306);
                 LmZbActivity.this.m5("103");
-                if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+                if (LmZbActivity.this.E0 && LmZbActivity.this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                     LmZbActivity.this.shootVideoCameraTouchView.v0("P");
                 }
             } else {
@@ -4904,16 +4904,16 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // java.lang.Runnable
         public void run() {
-            f.r.a.n.g.s.i().F(LmZbActivity.this.Y);
+            f.r_.a.n.g.s.i().F(LmZbActivity.this.Y);
             this.a.setRecentlyUsedTime(System.currentTimeMillis());
             this.a.setTemporarySelected(false);
             this.a.setSel(true);
-            f.r.a.n.g.s.i().G(this.a);
+            f.r_.a.n.g.s.i().G(this.a);
             ControllerService controllerService = this.b;
             if (controllerService != null && controllerService.v() == 1 && this.b.x() == 3) {
-                String json = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().m());
+                String json = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().m());
                 LmZbActivity.this.R.S0('c' + json);
-                String json2 = LmZbActivity.this.j.toJson(f.r.a.n.g.s.i().u());
+                String json2 = LmZbActivity.this.j.toJson(f.r_.a.n.g.s.i().u());
                 LmZbActivity.this.R.S0('n' + json2);
             }
         }
@@ -4938,22 +4938,22 @@ public class LmZbActivity extends BaseActivity {
     public class t1 implements Runnable {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 LmZbActivity.this.n.setZbType(2);
                 LmZbActivity lmZbActivity = LmZbActivity.this;
-                lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+                lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
                 LmZbActivity.this.k.K0(LmZbActivity.this.n);
                 LmZbActivity.this.e6(true, true);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
-                f.w.a.m.b.f("如果您觉得卡顿，可以在设置中切换到绿幕直播模式。");
+                f.w_.a.m.b.f("如果您觉得卡顿，可以在设置中切换到绿幕直播模式。");
             }
         }
 
@@ -4968,7 +4968,7 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.A1 = true;
                 return;
             }
-            f.w.a.m.a.d("aaaa", "结束统计间隔时间:" + System.currentTimeMillis());
+            f.w_.a.m.a.d("aaaa", "结束统计间隔时间:" + System.currentTimeMillis());
             LmZbActivity.this.A1 = false;
             if (LmZbActivity.this.z1.size() < 8) {
                 LmZbActivity.this.B1 = false;
@@ -4979,11 +4979,11 @@ public class LmZbActivity extends BaseActivity {
             LmZbActivity.this.z1.remove(Collections.min(LmZbActivity.this.z1));
             long j = 0;
             for (Long l : LmZbActivity.this.z1) {
-                f.w.a.m.a.d("aaa", "time:" + l);
+                f.w_.a.m.a.d("aaa", "time:" + l);
                 j += l.longValue();
             }
             long size = j / LmZbActivity.this.z1.size();
-            f.w.a.m.a.d("aaa", "mean:" + size);
+            f.w_.a.m.a.d("aaa", "mean:" + size);
             if (size > 400) {
                 if (LmZbActivity.this.D1 == null) {
                     LmZbActivity lmZbActivity = LmZbActivity.this;
@@ -5063,11 +5063,11 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.view.langsong.LSOLayerTouchViewCustom.p
         public void a(boolean z) {
-            f.t.a.f.b("isShow:" + z);
+            f.t_.a.f.b("isShow:" + z);
             if (z) {
-                f.w.a.m.b.f("人像已选中，您可以对人像进行拖动、缩放~");
+                f.w_.a.m.b.f("人像已选中，您可以对人像进行拖动、缩放~");
             }
-            f.w.a.m.a.f("testppp", "showCloseFrame");
+            f.w_.a.m.a.f("testppp", "showCloseFrame");
         }
 
         @Override // com.luxin.yichuang.view.langsong.LSOLayerTouchViewCustom.p
@@ -5075,11 +5075,11 @@ public class LmZbActivity extends BaseActivity {
             if (pendantCustomEntity != null && z) {
                 TextUtils.equals("T1", pendantCustomEntity.getTier());
             }
-            f.w.a.m.a.f("testppp", "pendantShowFrame");
+            f.w_.a.m.a.f("testppp", "pendantShowFrame");
         }
 
         @Override // com.luxin.yichuang.view.langsong.LSOLayerTouchViewCustom.p
-        public void c(f.a.c.m1 m1Var, boolean z) {
+        public void c(f.a_.c_.m1 m1Var, boolean z) {
             if (LmZbActivity.this.z0 != null && m1Var != null && LmZbActivity.this.z0.hashCode() == m1Var.hashCode()) {
                 float O = LmZbActivity.this.z0.O();
                 float P = LmZbActivity.this.z0.P();
@@ -5090,18 +5090,18 @@ public class LmZbActivity extends BaseActivity {
                 if (z) {
                     LmZbActivity.this.n.setDbPosX(O);
                     LmZbActivity.this.n.setDbPosY(P);
-                    f.w.a.m.a.b("aaat", "对比模式保存数据:");
+                    f.w_.a.m.a.b("aaat", "对比模式保存数据:");
                 }
-                f.w.a.m.a.b("aaat", "comparisonLSOCamLayer.getPositionX():" + O);
-                f.w.a.m.a.b("aaat", "comparisonLSOCamLayer.getPositionY():" + P);
+                f.w_.a.m.a.b("aaat", "comparisonLSOCamLayer.getPositionX():" + O);
+                f.w_.a.m.a.b("aaat", "comparisonLSOCamLayer.getPositionY():" + P);
             }
-            if (LmZbActivity.this.x != null && m1Var != null && LmZbActivity.this.x.hashCode() == m1Var.hashCode() && f.w.a.m.i.a("djw_is_gl_set") && z) {
+            if (LmZbActivity.this.x != null && m1Var != null && LmZbActivity.this.x.hashCode() == m1Var.hashCode() && f.w_.a.m.i.a("djw_is_gl_set") && z) {
                 LmZbActivity.this.D0.T0(LmZbActivity.this.x.I(), LmZbActivity.this.x.O(), LmZbActivity.this.x.P());
             }
         }
 
         @Override // com.luxin.yichuang.view.langsong.LSOLayerTouchViewCustom.p
-        public void d(f.a.c.m1 m1Var) {
+        public void d(f.a_.c_.m1 m1Var) {
             LmZbActivity.this.y = m1Var;
             if (LmZbActivity.this.y != null) {
                 if (LmZbActivity.this.q1) {
@@ -5126,7 +5126,7 @@ public class LmZbActivity extends BaseActivity {
                     LmZbActivity.this.l6(false);
                 }
             }
-            f.w.a.m.a.f("testppp", "cameraLongPressed");
+            f.w_.a.m.a.f("testppp", "cameraLongPressed");
         }
     }
 
@@ -5140,7 +5140,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // java.lang.Runnable
         public void run() {
-            f.r.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, this.a);
+            f.r_.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, this.a);
         }
     }
 
@@ -5196,7 +5196,7 @@ public class LmZbActivity extends BaseActivity {
 
         public void onDismiss() {
             LmZbActivity.this.E0 = false;
-            f.r.a.n.d.d = false;
+            f.r_.a.n.d.d = false;
             if (!LmZbActivity.this.N0) {
                 LmZbActivity.this.shootVideoCameraTouchView.setEditTier(false);
             }
@@ -5242,9 +5242,9 @@ public class LmZbActivity extends BaseActivity {
         public v0() {
         }
 
-        @Override // f.r.a.g.d.i0
+        @Override // f.r_.a.g.d.i0
         public void a() {
-            if (f.r.a.g.f.b) {
+            if (f.r_.a.g.f.b) {
                 LmZbActivity.this.runOnUiThread(new a());
             }
             if (LmZbActivity.this.X0) {
@@ -5255,12 +5255,12 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class v1 implements f.a.c.m0 {
+    public class v1 implements f.a_.c_.m0 {
         public v1() {
         }
 
         public void a(int i, int i2) {
-            f.w.a.m.a.b("aaat", "分辨率更改：CameraSize:" + LmZbActivity.this.shootVideoCamera.getCameraSize());
+            f.w_.a.m.a.b("aaat", "分辨率更改：CameraSize:" + LmZbActivity.this.shootVideoCamera.getCameraSize());
             if (LmZbActivity.this.m != null) {
                 LmZbActivity.this.m.k0(0, 90);
             }
@@ -5281,16 +5281,16 @@ public class LmZbActivity extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.LmZbActivity$v3$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0045a extends f.g.a.n.h.h<Bitmap> {
+            public class C0045a extends f.g_.a.n.h.h<Bitmap> {
                 public C0045a() {
                 }
 
                 /* renamed from: h, reason: merged with bridge method [inline-methods] */
-                public void b(@NonNull Bitmap bitmap, @Nullable f.g.a.n.i.b<? super Bitmap> bVar) {
+                public void b(@NonNull Bitmap bitmap, @Nullable f.g_.a.n.i.b<? super Bitmap> bVar) {
                     LmZbActivity.this.cropImageView.f();
                     LmZbActivity.this.cropImageView.setImageBitmap(bitmap);
                     LmZbActivity.this.Q5();
-                    f.w.a.m.a.b("aaat", "onResourceReady:");
+                    f.w_.a.m.a.b("aaat", "onResourceReady:");
                     LmZbActivity.this.u.f();
                 }
             }
@@ -5304,28 +5304,28 @@ public class LmZbActivity extends BaseActivity {
                 String str = CommonApp.e().getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "cut.jpg";
                 LmZbActivity lmZbActivity = LmZbActivity.this;
                 lmZbActivity.l();
-                f.g.a.e i = f.g.a.b.w(lmZbActivity).i();
+                f.g_.a.e i = f.g_.a.b.w(lmZbActivity).i();
                 i.G0(str);
-                i.i0(true).g(f.g.a.j.k.h.b).x0(new C0045a());
+                i.i0(true).g(f.g_.a.j.k.h.b).x0(new C0045a());
             }
         }
 
         public v3() {
         }
 
-        @Override // f.r.a.i.d.a.b
+        @Override // f.r_.a.i.d.a_.b
         public void a() {
             LmZbActivity.this.m().post(new a());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class w implements f.a.c.x0 {
+    public class w implements f.a_.c_.x0 {
         public w() {
         }
 
         public void onResume() {
-            f.w.a.m.a.b("aatt", "onResume-startCamera");
+            f.w_.a.m.a.b("aatt", "onResume-startCamera");
             LmZbActivity.this.t6();
         }
     }
@@ -5335,7 +5335,7 @@ public class LmZbActivity extends BaseActivity {
         public w0() {
         }
 
-        @Override // f.r.a.q.v.a.b.InterfaceC0208b
+        @Override // f.r_.a.q.v.a.b.InterfaceC0208b
         public void a(int i, String str) {
             LmZbActivity.this.startShootView.e(str);
             LmZbActivity.this.R.R0(LmZbActivity.this.startShootView.getCmd());
@@ -5355,12 +5355,12 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class w1 implements f.a.c.q0 {
+    public class w1 implements f.a_.c_.q0 {
         public w1(LmZbActivity lmZbActivity) {
         }
 
         public void a(int i) {
-            f.t.a.f.b("执行错误,错误码是:" + i);
+            f.t_.a.f.b("执行错误,错误码是:" + i);
         }
     }
 
@@ -5374,7 +5374,7 @@ public class LmZbActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                f.r.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
+                f.r_.a.m.d.e().j(LmZbActivity.this.g, LmZbActivity.this.i, LmZbActivity.this.h, LmZbActivity.this.Y);
             }
         }
 
@@ -5399,7 +5399,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.pop.RemoteControlPop.c
         public void a() {
-            ControllerService g = f.r.a.m.d.e().g();
+            ControllerService g = f.r_.a.m.d.e().g();
             if (g != null && g.v() == 1 && g.x() == 3) {
                 LmZbActivity.this.S.f();
                 LmZbActivity.this.R.R0(929);
@@ -5411,7 +5411,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // com.luxin.yichuang.pop.RemoteControlPop.c
         public void b(boolean z) {
             if (z) {
-                f.w.a.m.d.a(new a());
+                f.w_.a.m.d.a(new a());
                 if (LmZbActivity.this.n.isOpenProduct()) {
                     LmZbActivity.this.R.R0(304);
                 } else {
@@ -5460,7 +5460,7 @@ public class LmZbActivity extends BaseActivity {
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             if (LmZbActivity.this.R.u0()) {
-                f.w.a.m.b.f("正在加载关联素材，请稍后开始录制");
+                f.w_.a.m.b.f("正在加载关联素材，请稍后开始录制");
                 return;
             }
             if (!LmZbActivity.this.t || !LmZbActivity.this.startShootView.isEnabled() || LmZbActivity.this.flCountdown.getVisibility() == 0 || LmZbActivity.this.f306f.isShowing()) {
@@ -5494,7 +5494,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class x1 implements f.a.c.r0 {
+    public class x1 implements f.a_.c_.r0 {
         public x1() {
         }
 
@@ -5505,8 +5505,8 @@ public class LmZbActivity extends BaseActivity {
             if (LmZbActivity.this.W0 != null) {
                 LmZbActivity.this.W0.l();
             }
-            f.w.a.m.a.f("aaam", "onReleaseOnGPU:" + Thread.currentThread().getName());
-            f.w.a.m.a.f("aaam", "AppToastUtils.isMainThread():" + f.w.a.m.b.d());
+            f.w_.a.m.a.f("aaam", "onReleaseOnGPU:" + Thread.currentThread().getName());
+            f.w_.a.m.a.f("aaam", "AppToastUtils.isMainThread():" + f.w_.a.m.b.d());
         }
 
         public int b(int i, int i2, int i3) {
@@ -5516,19 +5516,19 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.y1 = System.currentTimeMillis();
                 if (currentTimeMillis > 400) {
                     if (!LmZbActivity.this.B1) {
-                        f.w.a.m.a.d("aaa", "开始统计间隔时间:" + System.currentTimeMillis());
+                        f.w_.a.m.a.d("aaa", "开始统计间隔时间:" + System.currentTimeMillis());
                         LmZbActivity.this.z1.clear();
                         LmZbActivity.this.m().removeCallbacks(LmZbActivity.this.E1);
                         LmZbActivity.this.m().postDelayed(LmZbActivity.this.E1, 10000L);
                         LmZbActivity.this.B1 = true;
                     }
                     if (LmZbActivity.this.A1) {
-                        f.w.a.m.a.d("aaa", "回调间隔：" + currentTimeMillis);
+                        f.w_.a.m.a.d("aaa", "回调间隔：" + currentTimeMillis);
                         LmZbActivity.this.z1.add(Long.valueOf(currentTimeMillis));
                     }
                 }
             }
-            if (f.w.a.b.b.l) {
+            if (f.w_.a.b.b.l) {
                 if (LmZbActivity.this.m != null) {
                     return LmZbActivity.this.W0.k(LmZbActivity.this.m.o0(i, i2, i3), i2, i3);
                 }
@@ -5544,22 +5544,22 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class x2 implements f.r.a.f.e {
+    public class x2 implements f.r_.a.f.e {
         public x2() {
         }
 
-        @Override // f.r.a.f.e
+        @Override // f.r_.a.f.e
         public void a(TemplateEntity templateEntity, int i) {
             LmZbActivity.this.z5(templateEntity, i);
         }
 
-        @Override // f.r.a.f.e
+        @Override // f.r_.a.f.e
         public void b(MaterialHotListBean.HotListBean hotListBean) {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class x3 implements f.a.c.i0 {
+    public class x3 implements f.a_.c_.i0 {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -5579,10 +5579,10 @@ public class LmZbActivity extends BaseActivity {
             if (LmZbActivity.this.s) {
                 return;
             }
-            f.t.a.f.b("onChanged");
+            f.t_.a.f.b("onChanged");
             LmZbActivity.this.n.setIsFrontCamera(LmZbActivity.this.shootVideoCamera.isFrontCamera());
             LmZbActivity lmZbActivity = LmZbActivity.this;
-            lmZbActivity.o = f.w.a.m.f.a(lmZbActivity.n);
+            lmZbActivity.o = f.w_.a.m.f.a(lmZbActivity.n);
             LmZbActivity.this.R.t0();
             LmZbActivity.this.y0 = null;
             LmZbActivity.this.r5();
@@ -5635,7 +5635,7 @@ public class LmZbActivity extends BaseActivity {
         }
 
         public void onDismiss() {
-            f.r.a.n.d.e = false;
+            f.r_.a.n.d.e = false;
             LmZbActivity.this.Q4(true);
             LmZbActivity.this.shootVideoCameraTouchView.W();
         }
@@ -5648,7 +5648,7 @@ public class LmZbActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.pop.PmdPop.h
         public void a() {
-            ZbSettingConfig zbSettingConfig = (ZbSettingConfig) f.w.a.m.f.b(LmZbActivity.this.o, ZbSettingConfig.class);
+            ZbSettingConfig zbSettingConfig = (ZbSettingConfig) f.w_.a.m.f.b(LmZbActivity.this.o, ZbSettingConfig.class);
             if (LmZbActivity.this.n == null || zbSettingConfig == null) {
                 return;
             }
@@ -5702,7 +5702,7 @@ public class LmZbActivity extends BaseActivity {
                 }
             }
             LmZbActivity lmZbActivity2 = LmZbActivity.this;
-            lmZbActivity2.o = f.w.a.m.f.a(lmZbActivity2.n);
+            lmZbActivity2.o = f.w_.a.m.f.a(lmZbActivity2.n);
         }
 
         @Override // com.luxin.yichuang.pop.PmdPop.h
@@ -5712,26 +5712,26 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class y3 implements f.r.a.f.b {
+    public class y3 implements f.r_.a.f.b {
         public y3() {
         }
 
-        @Override // f.r.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
             if (LmZbActivity.this.flMarquee == null) {
                 return;
             }
-            if (!f.w.a.b.b.A()) {
-                f.w.a.m.i.k("key_one_vip_close_marquee", 0);
+            if (!f.w_.a.b.b.A()) {
+                f.w_.a.m.i.k("key_one_vip_close_marquee", 0);
                 LmZbActivity.this.n.setMarqueeIsOpen(true);
                 LmZbActivity.this.l.y0(LmZbActivity.this.n);
                 LmZbActivity.this.flMarquee.setVisibility(0);
                 return;
             }
-            if (f.w.a.m.i.d("key_one_vip_close_marquee", 0) <= 0) {
+            if (f.w_.a.m.i.d("key_one_vip_close_marquee", 0) <= 0) {
                 LmZbActivity.this.n.setMarqueeIsOpen(false);
                 LmZbActivity.this.l.y0(LmZbActivity.this.n);
-                f.w.a.m.i.k("key_one_vip_close_marquee", 1);
+                f.w_.a.m.i.k("key_one_vip_close_marquee", 1);
             }
             if (LmZbActivity.this.n.isMarqueeIsOpen()) {
                 LmZbActivity.this.flMarquee.setVisibility(0);
@@ -5742,17 +5742,17 @@ public class LmZbActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class z implements f.w.a.i.b.a {
+    public class z implements f.w_.a.i.b.a {
         public z() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             LmZbActivity.this.startShootView.setEnabled(true);
             LmZbActivity.this.R.R0(808);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -5761,7 +5761,7 @@ public class LmZbActivity extends BaseActivity {
     public class z0 implements Animation.AnimationListener {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.a.c.u0 {
+        public class a implements f.a_.c_.u0 {
             public a() {
             }
 
@@ -5769,7 +5769,7 @@ public class LmZbActivity extends BaseActivity {
             }
 
             public void b(String str) {
-                f.w.a.m.a.b("aaat", "s:" + str);
+                f.w_.a.m.a.b("aaat", "s:" + str);
                 LmZbActivity.this.T0.b(str);
             }
 
@@ -5806,7 +5806,7 @@ public class LmZbActivity extends BaseActivity {
 
             @Override // android.os.CountDownTimer
             public void onTick(long j) {
-                String j2 = f.w.a.m.j.j(System.currentTimeMillis() - LmZbActivity.this.p0);
+                String j2 = f.w_.a.m.j.j(System.currentTimeMillis() - LmZbActivity.this.p0);
                 if (LmZbActivity.this.tv_record_time == null || TextUtils.isEmpty(j2)) {
                     return;
                 }
@@ -5825,16 +5825,16 @@ public class LmZbActivity extends BaseActivity {
                 LmZbActivity.this.tv_record_time.setVisibility(0);
             }
             LmZbActivity.this.tvBtnText.setText("结束");
-            f.w.a.m.a.b("ddd", "开始录制");
-            if (f.w.a.m.e.v(LmZbActivity.this.Y.getBgPath()) && LmZbActivity.this.shootVideoCamera.getMediaPlayer() != null) {
+            f.w_.a.m.a.b("ddd", "开始录制");
+            if (f.w_.a.m.e.v(LmZbActivity.this.Y.getBgPath()) && LmZbActivity.this.shootVideoCamera.getMediaPlayer() != null) {
                 LmZbActivity.this.shootVideoCamera.getMediaPlayer().start();
             }
-            q.a.a.c.c().l(new f.r.a.d.w0(7));
-            f.r.a.g.f.c = true;
+            q.a.a.c.c().l(new f.r_.a.d.w0(7));
+            f.r_.a.g.f.c = true;
             LmZbActivity.this.R.J0();
             if (!LmZbActivity.this.U0) {
-                f.r.a.p.r.s().G();
-                f.r.a.p.r.s().H(true);
+                f.r_.a.p.r.s().G();
+                f.r_.a.p.r.s().H(true);
                 LmZbActivity.this.tv_record_time.setVisibility(0);
                 LmZbActivity.this.startShootView.setStartRecord(true);
                 LmZbActivity.this.shootVideoCamera.startRecord(true, new a());
@@ -5889,11 +5889,11 @@ public class LmZbActivity extends BaseActivity {
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements f.a.c.y0 {
+        public class b implements f.a_.c_.y0 {
             public b(z1 z1Var) {
             }
 
-            public void a(f.a.c.m1 m1Var, int i, int i2) {
+            public void a(f.a_.c_.m1 m1Var, int i, int i2) {
             }
 
             public void onError(String str) {
@@ -5912,7 +5912,7 @@ public class LmZbActivity extends BaseActivity {
                 if (LmZbActivity.this.z0 != null) {
                     if (!LmZbActivity.this.C0) {
                         LmZbActivity.this.C0 = true;
-                        f.w.a.m.a.b("aaat", "设置镜像");
+                        f.w_.a.m.a.b("aaat", "设置镜像");
                         LmZbActivity.this.m().postDelayed(new a(), 260L);
                     }
                     LmZbActivity.this.z0.K0(bArr, this.a, this.b, i, new b(this));
@@ -5959,17 +5959,17 @@ public class LmZbActivity extends BaseActivity {
                         public C0048a() {
                         }
 
-                        @Override // f.r.a.p.z.g
+                        @Override // f.r_.a.p.z.g
                         public void a(String str) {
                             LmZbActivity.this.theThemeSelectedView.k();
                         }
 
-                        @Override // f.r.a.p.z.g
+                        @Override // f.r_.a.p.z.g
                         public void onSuccess(String str) {
-                            f.w.a.m.e.e(a.this.c);
-                            f.w.a.m.a.b("aaax", "thumbnailUrl:" + str);
-                            TemplateEntity B = f.r.a.n.g.s.i().B(LmZbActivity.this.g.getId());
-                            List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new C0049a(this).getType());
+                            f.w_.a.m.e.e(a.this.c);
+                            f.w_.a.m.a.b("aaax", "thumbnailUrl:" + str);
+                            TemplateEntity B = f.r_.a.n.g.s.i().B(LmZbActivity.this.g.getId());
+                            List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new C0049a(this).getType());
                             Iterator it = list.iterator();
                             while (it.hasNext()) {
                                 ((BgBean) it.next()).setBgThumbnailUrl(str);
@@ -5977,8 +5977,8 @@ public class LmZbActivity extends BaseActivity {
                             B.setTemplateThumbnailUrl(str);
                             LmZbActivity.this.i.clear();
                             LmZbActivity.this.i.addAll(list);
-                            B.setBgBeanJson(f.w.a.m.f.a(list));
-                            f.r.a.n.g.s.i().H(B);
+                            B.setBgBeanJson(f.w_.a.m.f.a(list));
+                            f.r_.a.n.g.s.i().H(B);
                             LmZbActivity.this.g = B;
                             LmZbActivity lmZbActivity = LmZbActivity.this;
                             lmZbActivity.Y = (BgBean) list.get(lmZbActivity.h);
@@ -5999,7 +5999,7 @@ public class LmZbActivity extends BaseActivity {
                         }
                         var r0 = LmZbActivity.this;
                         r0.l();
-                        f.r.a.p.z.b(r0, a.this.c, new C0048a());
+                        f.r_.a.p.z.b(r0, a.this.c, new C0048a());
                     }
                 }
 
@@ -6028,17 +6028,17 @@ public class LmZbActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r0v23, types: [android.content.Context, com.luxin.yichuang.ui.act.LmZbActivity, com.six.common.base.BaseActivity] */
             @Override // java.lang.Runnable
             public void run() {
-                if (f.w.a.m.e.r(this.a)) {
+                if (f.w_.a.m.e.r(this.a)) {
                     var r0 = LmZbActivity.this;
                     r0.l();
-                    f.w.a.m.e.B(r0, this.a);
+                    f.w_.a.m.e.B(r0, this.a);
                 }
                 if (this.b) {
                     LmZbActivity.this.i1.h0(this.c, true);
                     return;
                 }
-                TemplateEntity B = f.r.a.n.g.s.i().B(LmZbActivity.this.g.getId());
-                List<BgBean> list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new C0046a(this).getType());
+                TemplateEntity B = f.r_.a.n.g.s.i().B(LmZbActivity.this.g.getId());
+                List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new C0046a(this).getType());
                 int i = this.d;
                 if (i == 1) {
                     Iterator it = list.iterator();
@@ -6062,7 +6062,7 @@ public class LmZbActivity extends BaseActivity {
                         }
                         BgBean bgBean3 = (BgBean) it2.next();
                         if (TextUtils.equals(bgBean3.getBgName(), LmZbActivity.this.Y.getBgName()) && bgBean3.getCreteTime() == LmZbActivity.this.Y.getCreteTime()) {
-                            bgBean2 = (BgBean) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(bgBean3), BgBean.class);
+                            bgBean2 = (BgBean) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.a(bgBean3), BgBean.class);
                             bgBean2.setBgPath(this.c);
                             break;
                         }
@@ -6083,7 +6083,7 @@ public class LmZbActivity extends BaseActivity {
                     LmZbActivity.this.p4(bgBean4);
                     bgBean4.setBgPath(this.c);
                     bgBean4.setCreteTime(System.currentTimeMillis());
-                    bgBean4.setPromptContent(f.w.a.b.a.u);
+                    bgBean4.setPromptContent(f.w_.a.b.a.u);
                     list.add(bgBean4);
                     LmZbActivity.this.h = list.size() - 1;
                     LmZbActivity lmZbActivity2 = LmZbActivity.this;
@@ -6103,8 +6103,8 @@ public class LmZbActivity extends BaseActivity {
                     sb.append(".");
                     sb.append(str);
                     String sb2 = sb.toString();
-                    f.w.a.m.e.x(new File(this.c), new File(sb2));
-                    f.w.a.m.a.b("aaax", "截屏替换所有场景_newBgSavePath：" + sb2);
+                    f.w_.a.m.e.x(new File(this.c), new File(sb2));
+                    f.w_.a.m.a.b("aaax", "截屏替换所有场景_newBgSavePath：" + sb2);
                     for (BgBean bgBean5 : list) {
                         bgBean5.setBgPath(sb2);
                         bgBean5.setBgThumbnailUrl("");
@@ -6116,8 +6116,8 @@ public class LmZbActivity extends BaseActivity {
                 if (LmZbActivity.this.h == 0) {
                     B.setTemplateThumbnailUrl("");
                 }
-                B.setBgBeanJson(f.w.a.m.f.a(list));
-                f.r.a.n.g.s.i().H(B);
+                B.setBgBeanJson(f.w_.a.m.f.a(list));
+                f.r_.a.n.g.s.i().H(B);
                 LmZbActivity.this.g = B;
                 LmZbActivity lmZbActivity3 = LmZbActivity.this;
                 lmZbActivity3.Y = (BgBean) list.get(lmZbActivity3.h);
@@ -6205,7 +6205,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void m6(Context context) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
         } else {
             context.startActivity(new Intent(context, (Class<?>) LmZbActivity.class));
         }
@@ -6213,7 +6213,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void n6(Context context) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
             return;
         }
         Intent intent = new Intent(context, (Class<?>) LmZbActivity.class);
@@ -6223,7 +6223,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void o6(Context context) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
             return;
         }
         Intent intent = new Intent(context, (Class<?>) LmZbActivity.class);
@@ -6233,7 +6233,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void p6(Context context, int i4) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
             return;
         }
         Intent intent = new Intent(context, (Class<?>) LmZbActivity.class);
@@ -6245,7 +6245,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void q6(Context context) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
             return;
         }
         Intent intent = new Intent(context, (Class<?>) LmZbActivity.class);
@@ -6255,7 +6255,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void r6(Context context) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
             return;
         }
         Intent intent = new Intent(context, (Class<?>) LmZbActivity.class);
@@ -6265,7 +6265,7 @@ public class LmZbActivity extends BaseActivity {
 
     public static void s6(Context context) {
         if (Build.VERSION.SDK_INT < 23) {
-            f.w.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
+            f.w_.a.m.b.f("该功能最低支持安卓6.0，当前手机版本过底，请更换手机进行直播或者录制");
             return;
         }
         Intent intent = new Intent(context, (Class<?>) LmZbActivity.class);
@@ -6286,8 +6286,8 @@ public class LmZbActivity extends BaseActivity {
             m5("102");
         }
         if (this.x != null) {
-            n5("007", f.w.a.b.b.i());
-            m5("taiBenId" + f.w.a.m.i.d("taiben_recently_edit_id", 1));
+            n5("007", f.w_.a.b.b.i());
+            m5("taiBenId" + f.w_.a.m.i.d("taiben_recently_edit_id", 1));
             m5(this.J ? "103" : "104");
             n5("513", String.valueOf(this.n.getDjwKtStrength()));
             n5("514", String.valueOf(this.n.getDjwLmLatitude()));
@@ -6295,7 +6295,7 @@ public class LmZbActivity extends BaseActivity {
             n5("518", String.valueOf(this.n.getDjwLanMuLatitude()));
             n5("519", String.valueOf(this.n.getDjwHmStrength()));
             n5("520", String.valueOf(this.n.getDjwHmLatitude()));
-            if (f.w.a.m.i.a("djw_is_gl_set")) {
+            if (f.w_.a.m.i.a("djw_is_gl_set")) {
                 this.E = this.Y.getDjwKtMode();
             }
             T5();
@@ -6315,7 +6315,7 @@ public class LmZbActivity extends BaseActivity {
             if (bArr != null) {
                 this.w.g(bArr);
                 if (bArr.length > 65000) {
-                    f.w.a.m.a.b("aaav", "收到inputData.length>65000：" + bArr.length);
+                    f.w_.a.m.a.b("aaav", "收到inputData.length>65000：" + bArr.length);
                 }
             }
         }
@@ -6328,7 +6328,7 @@ public class LmZbActivity extends BaseActivity {
             m().post(new f1());
             return;
         }
-        f.r.a.g.f.b = true;
+        f.r_.a.g.f.b = true;
         this.tvCountdown.setTextSize(46.0f);
         this.tvCountdown.setText("正在布置场景");
         this.M0.A3(this.g, this.Y, this.h);
@@ -6344,7 +6344,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void B4() {
-        f.a.c.m1 m1Var = this.x;
+        f.a_.c_.m1 m1Var = this.x;
         if (m1Var != null) {
             m1Var.G0(false);
             this.shootVideoCameraTouchView.a0();
@@ -6353,8 +6353,8 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void B5() {
-        f.r.a.g.f.b = false;
-        f.r.a.g.f.c = false;
+        f.r_.a.g.f.b = false;
+        f.r_.a.g.f.c = false;
         this.startShootView.setStartRecord(false);
         this.startShootView.l();
         if (this.U0) {
@@ -6389,25 +6389,25 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void B6() {
-        if (f.r.a.p.r.s().D() && !f.r.a.p.r.s().B()) {
-            f.r.a.p.r.s().F();
+        if (f.r_.a.p.r.s().D() && !f.r_.a.p.r.s().B()) {
+            f.r_.a.p.r.s().F();
             this.startShootView.setEnabled(true);
             return;
         }
         if (this.T0 == null) {
-            this.T0 = new f.r.a.k.i();
+            this.T0 = new f.r_.a.k.i();
         }
-        int d5 = f.w.a.m.i.d("shoot_gesture_num", 0);
+        int d5 = f.w_.a.m.i.d("shoot_gesture_num", 0);
         if (d5 >= 3) {
             z6();
             return;
         }
-        f.w.a.m.i.k("shoot_gesture_num", d5 + 1);
+        f.w_.a.m.i.k("shoot_gesture_num", d5 + 1);
         if (this.llToolbar.getVisibility() == 0 || this.llLeftTool.getVisibility() == 0) {
             Q4(false);
         }
         this.llShootGesture.setVisibility(0);
-        f.w.a.m.a.b("aaat", "开始");
+        f.w_.a.m.a.b("aaat", "开始");
         s4();
         c1 c1Var = new c1(4000L, 1000L, new int[]{4});
         this.k0 = c1Var;
@@ -6415,7 +6415,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void C4() {
-        f.a.c.m1 m1Var = this.x;
+        f.a_.c_.m1 m1Var = this.x;
         if (m1Var != null) {
             m1Var.G0(true);
             this.shootVideoCameraTouchView.a0();
@@ -6424,16 +6424,16 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public void C5() {
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.g.getId());
-        List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new m0(this).getType());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(this.g.getId());
+        List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new m0(this).getType());
         this.g = B;
         BgBean bgBean = (BgBean) list.get(this.h);
         this.Y = bgBean;
         if (bgBean.getRelevancePendantBeanList() == null) {
-            f.w.a.m.a.f("testxxx", "refreshBgBean:当前挂件数量" + this.Y.getRelevancePendantBeanList());
+            f.w_.a.m.a.f("testxxx", "refreshBgBean:当前挂件数量" + this.Y.getRelevancePendantBeanList());
             return;
         }
-        f.w.a.m.a.f("testxxx", "refreshBgBean:当前挂件数量" + this.Y.getRelevancePendantBeanList().size());
+        f.w_.a.m.a.f("testxxx", "refreshBgBean:当前挂件数量" + this.Y.getRelevancePendantBeanList().size());
     }
 
     public void C6(String str, long j4, int i4, boolean z4) {
@@ -6441,7 +6441,7 @@ public class LmZbActivity extends BaseActivity {
         if (!z4) {
             u4();
         }
-        if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+        if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
             this.shootVideoCameraTouchView.setShowFrame(false);
         }
         float centerX = this.Y.getCenterX();
@@ -6452,18 +6452,18 @@ public class LmZbActivity extends BaseActivity {
         float centerY2 = this.Y.getCenterY2();
         float layerWidth2 = this.Y.getLayerWidth2();
         float layerHeight2 = this.Y.getLayerHeight2();
-        if (f.r.a.g.a.a) {
+        if (f.r_.a.g.a.a) {
             z5 = true;
         } else {
-            float y4 = f.w.a.m.c.y();
-            float x4 = f.w.a.m.c.x();
-            List<Float> c5 = f.r.a.g.a.c(y4, x4, f.r.a.g.a.c, f.r.a.g.a.d, centerX, centerY, true);
+            float y4 = f.w_.a.m.c.y();
+            float x4 = f.w_.a.m.c.x();
+            List<Float> c5 = f.r_.a.g.a.c(y4, x4, f.r_.a.g.a.c, f.r_.a.g.a.d, centerX, centerY, true);
             centerX = c5.get(1).floatValue();
             centerY = c5.get(2).floatValue();
             layerWidth *= c5.get(0).floatValue();
             layerHeight *= c5.get(0).floatValue();
             z5 = true;
-            List<Float> c6 = f.r.a.g.a.c(y4, x4, f.r.a.g.a.c, f.r.a.g.a.d, centerX2, centerY2, true);
+            List<Float> c6 = f.r_.a.g.a.c(y4, x4, f.r_.a.g.a.c, f.r_.a.g.a.d, centerX2, centerY2, true);
             centerX2 = c6.get(1).floatValue();
             centerY2 = c6.get(2).floatValue();
             layerWidth2 *= c6.get(0).floatValue();
@@ -6476,14 +6476,14 @@ public class LmZbActivity extends BaseActivity {
         float f9 = layerWidth2;
         float f10 = layerHeight2;
         if (str.equals("skip_location_1")) {
-            this.J0.add(f.r.a.p.x.m(j4, this.shootVideoCamera.getCameraLayer(), this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), f5, f8, f6, f7, new h0()));
+            this.J0.add(f.r_.a.p.x.m(j4, this.shootVideoCamera.getCameraLayer(), this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), f5, f8, f6, f7, new h0()));
             return;
         }
         if (str.equals("skip_location_2")) {
-            this.J0.add(f.r.a.p.x.m(j4, this.shootVideoCamera.getCameraLayer(), this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), f9, f10, centerX2, centerY2, new i0()));
+            this.J0.add(f.r_.a.p.x.m(j4, this.shootVideoCamera.getCameraLayer(), this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), f9, f10, centerX2, centerY2, new i0()));
         } else if (!str.equals("move_and_scale")) {
-            this.J0.add(f.r.a.p.x.A(str, j4, this.shootVideoCamera.getCameraLayer(), new j0(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), true));
-        } else if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+            this.J0.add(f.r_.a.p.x.A(str, j4, this.shootVideoCamera.getCameraLayer(), new j0(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), true));
+        } else if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
             this.shootVideoCameraTouchView.setShowFrame(z5);
         }
     }
@@ -6515,21 +6515,21 @@ public class LmZbActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public final void D6(int i4) {
         if (i4 == -1) {
-            if (f.r.a.p.p.m().o()) {
-                f.r.a.p.p.m().s();
+            if (f.r_.a.p.p.m().o()) {
+                f.r_.a.p.p.m().s();
                 return;
             }
-            f.r.a.p.f0 c5 = f.r.a.p.f0.c();
+            f.r_.a.p.f0 c5 = f.r_.a.p.f0.c();
             c5.e(new a1(this));
             l();
             c5.g(this);
             return;
         }
-        if (f.r.a.p.r.s().C()) {
-            f.r.a.p.r.s().I();
+        if (f.r_.a.p.r.s().C()) {
+            f.r_.a.p.r.s().I();
             return;
         }
-        f.r.a.p.f0 c6 = f.r.a.p.f0.c();
+        f.r_.a.p.f0 c6 = f.r_.a.p.f0.c();
         c6.e(new b1(this, i4));
         l();
         c6.g(this);
@@ -6597,20 +6597,20 @@ public class LmZbActivity extends BaseActivity {
 
     public void F5(boolean z4, boolean z5, int i4) {
         LSOSegmentLiveTest lSOSegmentLiveTest;
-        if (!f.w.a.b.b.z()) {
+        if (!f.w_.a.b.b.z()) {
             if (z4) {
                 this.R.U0("保存人像位置限时体验已到期！请先在直播端开通VIP！");
                 return;
             } else {
-                f.r.a.g.e.n("人像体验");
+                f.r_.a.g.e.n("人像体验");
                 return;
             }
         }
         if (this.g == null || this.Y == null || (lSOSegmentLiveTest = this.shootVideoCamera) == null || lSOSegmentLiveTest.getCameraLayer() == null) {
             return;
         }
-        f.a.c.m1 cameraLayer = this.shootVideoCamera.getCameraLayer();
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.g.getId());
+        f.a_.c_.m1 cameraLayer = this.shootVideoCamera.getCameraLayer();
+        TemplateEntity B = f.r_.a.n.g.s.i().B(this.g.getId());
         if (B == null) {
             return;
         }
@@ -6628,8 +6628,8 @@ public class LmZbActivity extends BaseActivity {
                     float P = cameraLayer.P();
                     float I = cameraLayer.I();
                     float H = cameraLayer.H();
-                    if (!f.r.a.g.a.a) {
-                        List<Float> b5 = f.r.a.g.a.b(f.w.a.m.c.y(), f.r.a.g.a.b, f.r.a.g.a.c, f.r.a.g.a.d, O, P);
+                    if (!f.r_.a.g.a.a) {
+                        List<Float> b5 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, O, P);
                         O = b5.get(1).floatValue();
                         P = b5.get(2).floatValue();
                         I *= b5.get(0).floatValue();
@@ -6650,7 +6650,7 @@ public class LmZbActivity extends BaseActivity {
                         bgBean.setRxRotation(0.0f);
                         this.R.U0("进场位置已取消");
                         if (!z4) {
-                            f.w.a.m.b.e("进场位置已取消");
+                            f.w_.a.m.b.e("进场位置已取消");
                         }
                     }
                 } else {
@@ -6659,8 +6659,8 @@ public class LmZbActivity extends BaseActivity {
                     float P2 = cameraLayer.P();
                     float I2 = cameraLayer.I();
                     float H2 = cameraLayer.H();
-                    if (!f.r.a.g.a.a) {
-                        List<Float> b6 = f.r.a.g.a.b(f.w.a.m.c.y(), f.r.a.g.a.b, f.r.a.g.a.c, f.r.a.g.a.d, O2, P2);
+                    if (!f.r_.a.g.a.a) {
+                        List<Float> b6 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, O2, P2);
                         O2 = b6.get(1).floatValue();
                         P2 = b6.get(2).floatValue();
                         I2 *= b6.get(0).floatValue();
@@ -6675,7 +6675,7 @@ public class LmZbActivity extends BaseActivity {
                         String str = z7 ? "第2个位置已重新保存生效" : "人像在本场景的第2个位置已保存生效";
                         this.R.U0(str);
                         if (!z4) {
-                            f.w.a.m.b.e(str);
+                            f.w_.a.m.b.e(str);
                         }
                     } else {
                         bgBean.setLayerWidth2(0.0f);
@@ -6685,21 +6685,21 @@ public class LmZbActivity extends BaseActivity {
                         bgBean.setRxRotation2(0.0f);
                         this.R.U0("位置2已取消");
                         if (!z4) {
-                            f.w.a.m.b.e("位置2已取消");
+                            f.w_.a.m.b.e("位置2已取消");
                         }
                     }
                 }
                 this.Y = bgBean;
                 this.shootVideoCameraTouchView.setPortraitRecord(z5);
-                f.w.a.m.d.a(new u2(bgBean));
+                f.w_.a.m.d.a(new u2(bgBean));
             }
         }
         B.setBgBeanJson(this.j.toJson(list));
-        f.r.a.n.g.s.i().H(B);
+        f.r_.a.n.g.s.i().H(B);
         this.g = B;
         this.D0.W0(this.Y);
         this.D0.n1(B, this.Y);
-        f.w.a.m.a.f("testaaa", "走的saveCameraLayer中的setTierPendant");
+        f.w_.a.m.a.f("testaaa", "走的saveCameraLayer中的setTierPendant");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -6738,11 +6738,11 @@ public class LmZbActivity extends BaseActivity {
             timer.cancel();
             this.R0 = null;
         }
-        if (!new File(f.r.a.n.e.d).exists() || !f.r.a.n.e.b) {
+        if (!new File(f.r_.a.n.e.d).exists() || !f.r_.a.n.e.b) {
             this.lrcView.setVisibility(8);
             return;
         }
-        List<LrcBean> c5 = f.r.a.p.u.c(f.r.a.p.u.b(f.r.a.n.e.d));
+        List<LrcBean> c5 = f.r_.a.p.u.c(f.r_.a.p.u.b(f.r_.a.n.e.d));
         if (c5 != null) {
             int i4 = 0;
             int i5 = 0;
@@ -6769,8 +6769,8 @@ public class LmZbActivity extends BaseActivity {
         if (this.s0.size() <= this.myImgVideoBannerView.getCurrentItem()) {
             return;
         }
-        f.r.a.q.u.a aVar = this.s0.get(this.myImgVideoBannerView.getCurrentItem());
-        TemplateEntity B = f.r.a.n.g.s.i().B(Long.valueOf(aVar.b()));
+        f.r_.a.q.u.a aVar = this.s0.get(this.myImgVideoBannerView.getCurrentItem());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(Long.valueOf(aVar.b()));
         if (B == null) {
             return;
         }
@@ -6812,8 +6812,8 @@ public class LmZbActivity extends BaseActivity {
         if (z4) {
             return;
         }
-        B.setBgBeanJson(f.w.a.m.f.a(list));
-        f.r.a.n.g.s.i().H(B);
+        B.setBgBeanJson(f.w_.a.m.f.a(list));
+        f.r_.a.n.g.s.i().H(B);
         this.g = B;
     }
 
@@ -6825,13 +6825,13 @@ public class LmZbActivity extends BaseActivity {
         }
         BgBean bgBean = this.i.get(i4);
         bgBean.setBgVoiceOpen(!bgBean.isBgVoiceOpen());
-        f.w.a.m.a.f("testlll", "走了switchBgVolume的setBgVolume");
+        f.w_.a.m.a.f("testlll", "走了switchBgVolume的setBgVolume");
         N5(bgBean);
         this.Y = bgBean;
-        this.g.setBgBeanJson(f.w.a.m.f.a(this.i));
-        f.r.a.n.g.s.i().H(this.g);
+        this.g.setBgBeanJson(f.w_.a.m.f.a(this.i));
+        f.r_.a.n.g.s.i().H(this.g);
         this.k.y0(bgBean);
-        q.a.a.c.c().l(new f.r.a.d.i(this.i.get(this.h), 1));
+        q.a.a.c.c().l(new f.r_.a.d.i(this.i.get(this.h), 1));
         TierSelPop tierSelPop = this.D0;
         if (tierSelPop != null) {
             tierSelPop.n1(this.g, bgBean);
@@ -6853,12 +6853,12 @@ public class LmZbActivity extends BaseActivity {
         int parseInt4 = Integer.parseInt(split[3]);
         int parseInt5 = Integer.parseInt(split[4]);
         int parseInt6 = Integer.parseInt(split[5]);
-        f.w.a.m.a.b("aaat", "bitmapWidth:" + parseInt);
-        f.w.a.m.a.b("aaat", "bitmapHeight:" + parseInt2);
-        f.w.a.m.a.b("aaat", "djwCutFrameInfo_top:" + parseInt4);
-        f.w.a.m.a.b("aaat", "djwCutFrameInfo_left:" + parseInt3);
-        f.w.a.m.a.b("aaat", "djwCutFrameInfo_right:" + parseInt5);
-        f.w.a.m.a.b("aaat", "djwCutFrameInfo_bottom:" + parseInt6);
+        f.w_.a.m.a.b("aaat", "bitmapWidth:" + parseInt);
+        f.w_.a.m.a.b("aaat", "bitmapHeight:" + parseInt2);
+        f.w_.a.m.a.b("aaat", "djwCutFrameInfo_top:" + parseInt4);
+        f.w_.a.m.a.b("aaat", "djwCutFrameInfo_left:" + parseInt3);
+        f.w_.a.m.a.b("aaat", "djwCutFrameInfo_right:" + parseInt5);
+        f.w_.a.m.a.b("aaat", "djwCutFrameInfo_bottom:" + parseInt6);
         Bitmap createBitmap = Bitmap.createBitmap(parseInt, parseInt2, Bitmap.Config.ARGB_8888);
         createBitmap.eraseColor(0);
         Canvas canvas = new Canvas(createBitmap);
@@ -6869,7 +6869,7 @@ public class LmZbActivity extends BaseActivity {
         StringBuilder sb = new StringBuilder();
         sb.append("originalBitmap == null:");
         sb.append(createBitmap == null);
-        f.w.a.m.a.b("aaat", sb.toString());
+        f.w_.a.m.a.b("aaat", sb.toString());
         return createBitmap;
     }
 
@@ -6878,9 +6878,9 @@ public class LmZbActivity extends BaseActivity {
         if (i4 != 1 && i4 != 2) {
             this.flVideo.removeAllViews();
             this.flVideo.setVisibility(8);
-            f.r.a.g.b.c = false;
+            f.r_.a.g.b.c = false;
         } else {
-            if (f.r.a.g.b.c) {
+            if (f.r_.a.g.b.c) {
                 return;
             }
             if (!TextUtils.isEmpty(str)) {
@@ -6952,7 +6952,7 @@ public class LmZbActivity extends BaseActivity {
     public final void I4() {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setKey("raceContent");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).G1(linkPromotionRequest), new c2(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).G1(linkPromotionRequest), new c2(false));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x002c, code lost:
@@ -6969,7 +6969,7 @@ public class LmZbActivity extends BaseActivity {
      */
     /* JADX WARN: Code restructure failed: missing block: B:6:0x0019, code lost:
     
-        if (f.w.a.b.b.o() != false) goto L9;
+        if (f.w_.a.b.b.o() != false) goto L9;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -6984,17 +6984,17 @@ public class LmZbActivity extends BaseActivity {
             java.lang.String r2 = "12"
             java.lang.String r3 = "11"
             if (r0 != 0) goto L1d
-            boolean r0 = f.w.a.b.b.s()
+            boolean r0 = f.w_.a.b.b.s()
             if (r0 == 0) goto L15
             goto L3e
         L15:
-            boolean r0 = f.w.a.b.b.o()
+            boolean r0 = f.w_.a.b.b.o()
             if (r0 == 0) goto L3d
         L1b:
             r1 = r2
             goto L3e
         L1d:
-            boolean r4 = f.w.a.b.b.s()
+            boolean r4 = f.w_.a.b.b.s()
             r5 = 3
             r6 = 2
             r7 = 1
@@ -7007,7 +7007,7 @@ public class LmZbActivity extends BaseActivity {
             r1 = r8
             goto L3e
         L30:
-            boolean r1 = f.w.a.b.b.o()
+            boolean r1 = f.w_.a.b.b.o()
             if (r1 == 0) goto L3d
             if (r0 == r7) goto L3d
             if (r0 == r6) goto L1b
@@ -7016,7 +7016,7 @@ public class LmZbActivity extends BaseActivity {
         L3d:
             r1 = r3
         L3e:
-            f.r.a.g.d r0 = r9.R
+            f.r_.a.g.d r0 = r9.R
             java.lang.StringBuilder r2 = new java.lang.StringBuilder
             r2.<init>()
             java.lang.String r3 = "Z00"
@@ -7030,7 +7030,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void I6() {
-        f.r.a.p.i iVar = this.a0;
+        f.r_.a.p.i iVar = this.a0;
         if (iVar != null) {
             iVar.d();
             this.a0 = null;
@@ -7039,7 +7039,7 @@ public class LmZbActivity extends BaseActivity {
 
     public final GameAncientEntity J4(int i4) {
         Random random = new Random();
-        List<GameAncientEntity> d5 = f.r.a.n.g.h.b().d(i4);
+        List<GameAncientEntity> d5 = f.r_.a.n.g.h.b().d(i4);
         if (d5.size() > 0) {
             return d5.get(random.nextInt(d5.size()));
         }
@@ -7047,7 +7047,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public void J5() {
-        f.w.a.m.d.a(new c0());
+        f.w_.a.m.d.a(new c0());
     }
 
     public final synchronized void J6() {
@@ -7065,15 +7065,15 @@ public class LmZbActivity extends BaseActivity {
                 if (this.i.size() <= 1) {
                     return;
                 }
-                f.w.a.m.a.c("场景组轮播:" + this.Y.getBgName());
+                f.w_.a.m.a.c("场景组轮播:" + this.Y.getBgName());
                 long bgLoopTime = isBgIsOpenBgLoop ? this.n.getBgLoopTime() : this.g.getLoopTime();
                 if (this.Y.getBgType() == 1) {
                     if (bgLoopTime <= 0) {
                         bgLoopTime = 10000;
                     }
-                    f.w.a.m.a.c("当前背景是图片，轮播时间 " + (bgLoopTime / 1000) + "s");
+                    f.w_.a.m.a.c("当前背景是图片，轮播时间 " + (bgLoopTime / 1000) + "s");
                 } else {
-                    f.w.a.m.a.c("当前背景是视频");
+                    f.w_.a.m.a.c("当前背景是视频");
                     MediaPlayer mediaPlayer = new MediaPlayer();
                     try {
                         mediaPlayer.setDataSource(new File(this.Y.getBgPath()).getPath());
@@ -7083,9 +7083,9 @@ public class LmZbActivity extends BaseActivity {
                     }
                     long duration = mediaPlayer.getDuration();
                     mediaPlayer.release();
-                    f.w.a.m.a.f("test888", "开始轮播,素材总时长:" + duration + "ms");
+                    f.w_.a.m.a.f("test888", "开始轮播,素材总时长:" + duration + "ms");
                     if (this.shootVideoCamera.getMediaPlayer() != null) {
-                        f.w.a.m.a.f("test888", "当前时间:" + this.shootVideoCamera.getMediaPlayer().getCurrentPosition() + "ms");
+                        f.w_.a.m.a.f("test888", "当前时间:" + this.shootVideoCamera.getMediaPlayer().getCurrentPosition() + "ms");
                         int currentPosition = this.shootVideoCamera.getMediaPlayer().getCurrentPosition();
                         if (currentPosition > 0) {
                             long j4 = currentPosition;
@@ -7097,8 +7097,8 @@ public class LmZbActivity extends BaseActivity {
                     if (bgLoopTime <= 0 || bgLoopTime >= duration) {
                         bgLoopTime = duration;
                     }
-                    f.w.a.m.a.f("test888", "开始轮播,轮播总时长:" + bgLoopTime + "ms");
-                    f.w.a.m.a.f("test888", "播放完后切换：" + (bgLoopTime / 1000) + "s");
+                    f.w_.a.m.a.f("test888", "开始轮播,轮播总时长:" + bgLoopTime + "ms");
+                    f.w_.a.m.a.f("test888", "播放完后切换：" + (bgLoopTime / 1000) + "s");
                 }
                 x4(bgLoopTime);
             }
@@ -7109,7 +7109,7 @@ public class LmZbActivity extends BaseActivity {
         if (TextUtils.isEmpty(str)) {
             return null;
         }
-        for (PendantCustomEntity pendantCustomEntity : f.r.a.n.d.g()) {
+        for (PendantCustomEntity pendantCustomEntity : f.r_.a.n.d.g()) {
             if (pendantCustomEntity.getId().equals(Long.valueOf(Long.parseLong(str)))) {
                 return pendantCustomEntity;
             }
@@ -7125,18 +7125,18 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public void K6(int i4, boolean z4) {
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.g.getId());
-        List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new l0(this).getType());
+        TemplateEntity B = f.r_.a.n.g.s.i().B(this.g.getId());
+        List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new l0(this).getType());
         this.g = B;
         BgBean bgBean = (BgBean) list.get(this.h);
         bgBean.setBgVolume(i4);
         bgBean.setBgVoiceOpen(z4);
         N5(bgBean);
         this.Y = bgBean;
-        f.w.a.m.a.f("testlll", "走了updateBgVoice_bgBean.isBgVoiceOpen()：" + this.Y.isBgVoiceOpen());
-        this.g.setBgBeanJson(f.w.a.m.f.a(list));
-        f.r.a.n.g.s.i().H(this.g);
-        q.a.a.c.c().l(new f.r.a.d.i(bgBean, 1));
+        f.w_.a.m.a.f("testlll", "走了updateBgVoice_bgBean.isBgVoiceOpen()：" + this.Y.isBgVoiceOpen());
+        this.g.setBgBeanJson(f.w_.a.m.f.a(list));
+        f.r_.a.n.g.s.i().H(this.g);
+        q.a.a.c.c().l(new f.r_.a.d.i(bgBean, 1));
         q.a.a.c.c().l("sel_pop_bgbean_refresh");
     }
 
@@ -7162,20 +7162,20 @@ public class LmZbActivity extends BaseActivity {
     public void L5() {
         ControllerService s4 = MyApp.q().s();
         if (s4 != null && s4.v() == 1 && s4.x() == 3) {
-            s4.D('d' + f.w.a.m.f.a(f.r.a.n.g.s.i().v()));
-            s4.D('e' + f.w.a.m.f.a(f.r.a.n.g.s.i().t()));
-            String json = this.j.toJson(f.r.a.n.g.s.i().u());
+            s4.D('d' + f.w_.a.m.f.a(f.r_.a.n.g.s.i().v()));
+            s4.D('e' + f.w_.a.m.f.a(f.r_.a.n.g.s.i().t()));
+            String json = this.j.toJson(f.r_.a.n.g.s.i().u());
             this.R.S0('n' + json);
         }
     }
 
     public void L6() {
         this.x0.clear();
-        f.r.a.h.c.b(new s0());
+        f.r_.a.h.c.b(new s0());
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void LocusEvent(f.r.a.d.y yVar) {
+    public void LocusEvent(f.r_.a.d.y yVar) {
         switch (yVar.b()) {
             case 1:
                 if (System.currentTimeMillis() - this.X1 > 50) {
@@ -7269,7 +7269,7 @@ public class LmZbActivity extends BaseActivity {
                     this.M0.F3(null);
                     this.M0.a0();
                     this.N0 = true;
-                    q.a.a.c.c().l(new f.r.a.d.o(0));
+                    q.a.a.c.c().l(new f.r_.a.d.o(0));
                 }
                 l6(false);
                 return;
@@ -7312,20 +7312,20 @@ public class LmZbActivity extends BaseActivity {
         }
         this.M0.V1(true);
         boolean isRxWzFollow = this.n.isRxWzFollow();
-        f.a.c.m1 cameraLayer = this.shootVideoCamera.getCameraLayer();
+        f.a_.c_.m1 cameraLayer = this.shootVideoCamera.getCameraLayer();
         float rxAlphaFloat = this.Y.getRxAlphaFloat();
         if (!isRxWzFollow) {
             rxAlphaFloat = 1.0f;
         }
-        f.r.a.p.x.c = rxAlphaFloat;
-        f.r.a.p.x.y();
-        f.w.a.m.a.b("aaat", "setBgRxShow_alpha:" + rxAlphaFloat);
+        f.r_.a.p.x.c = rxAlphaFloat;
+        f.r_.a.p.x.y();
+        f.w_.a.m.a.b("aaat", "setBgRxShow_alpha:" + rxAlphaFloat);
         cameraLayer.y0(rxAlphaFloat);
         if (this.R.l0() != null) {
             this.R.l0().y0(rxAlphaFloat);
         }
         if (!TextUtils.isEmpty(this.Y.getFenShenJson())) {
-            FenShenEntity fenShenEntity = (FenShenEntity) f.w.a.m.f.c().fromJson(this.Y.getFenShenJson(), FenShenEntity.class);
+            FenShenEntity fenShenEntity = (FenShenEntity) f.w_.a.m.f.c().fromJson(this.Y.getFenShenJson(), FenShenEntity.class);
             if (fenShenEntity.getFollowRxType() == 0) {
                 int fenShenType = fenShenEntity.getFenShenType();
                 if (fenShenType == 8) {
@@ -7351,7 +7351,7 @@ public class LmZbActivity extends BaseActivity {
         boolean z6 = this.J;
         if (this.n.isAllTransitionsDisableOpen() || !z6) {
             O5();
-            if (this.E0 && this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (this.E0 && this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 this.shootVideoCameraTouchView.setShowFrame(true);
             }
         } else if (this.Y.getrXtransitionsSel() == null || this.Y.getrXtransitionsSel().equals("no_animation")) {
@@ -7360,9 +7360,9 @@ public class LmZbActivity extends BaseActivity {
                 C6(this.n.getSelPortraitTransitions(), this.n.getPortraitTransitionsTime(), 3, true);
                 this.R.m1();
             } else if (z4) {
-                this.J0.add(f.r.a.p.x.m(this.n.getPortraitTransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), this.Y.getLayerWidth(), this.Y.getLayerHeight(), this.Y.getCenterX(), this.Y.getCenterY(), new j2()));
+                this.J0.add(f.r_.a.p.x.m(this.n.getPortraitTransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), this.Y.getLayerWidth(), this.Y.getLayerHeight(), this.Y.getCenterX(), this.Y.getCenterY(), new j2()));
             } else if (z5) {
-                this.J0.add(f.r.a.p.x.m(this.n.getPortraitTransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), this.Y.getLayerWidth2(), this.Y.getLayerHeight2(), this.Y.getCenterX2(), this.Y.getCenterY2(), new k2()));
+                this.J0.add(f.r_.a.p.x.m(this.n.getPortraitTransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), this.Y.getLayerWidth2(), this.Y.getLayerHeight2(), this.Y.getCenterX2(), this.Y.getCenterY2(), new k2()));
             }
         } else if (this.Y.getrXtransitionsSel().equals("move_and_scale")) {
             float centerX = this.Y.getCenterX();
@@ -7373,7 +7373,7 @@ public class LmZbActivity extends BaseActivity {
             float centerY2 = this.Y.getCenterY2();
             float layerWidth2 = this.Y.getLayerWidth2();
             float layerHeight2 = this.Y.getLayerHeight2();
-            if (f.r.a.g.a.a) {
+            if (f.r_.a.g.a.a) {
                 f5 = layerWidth2;
                 f6 = layerHeight2;
                 f7 = centerX;
@@ -7381,14 +7381,14 @@ public class LmZbActivity extends BaseActivity {
                 f9 = layerWidth;
                 f10 = layerHeight;
             } else {
-                float y4 = f.w.a.m.c.y();
-                float x4 = f.w.a.m.c.x();
-                List<Float> c5 = f.r.a.g.a.c(y4, x4, f.r.a.g.a.c, f.r.a.g.a.d, centerX, centerY, true);
+                float y4 = f.w_.a.m.c.y();
+                float x4 = f.w_.a.m.c.x();
+                List<Float> c5 = f.r_.a.g.a.c(y4, x4, f.r_.a.g.a.c, f.r_.a.g.a.d, centerX, centerY, true);
                 float floatValue = c5.get(1).floatValue();
                 float floatValue2 = c5.get(2).floatValue();
                 float floatValue3 = layerWidth * c5.get(0).floatValue();
                 float floatValue4 = layerHeight * c5.get(0).floatValue();
-                List<Float> c6 = f.r.a.g.a.c(y4, x4, f.r.a.g.a.c, f.r.a.g.a.d, centerX2, centerY2, true);
+                List<Float> c6 = f.r_.a.g.a.c(y4, x4, f.r_.a.g.a.c, f.r_.a.g.a.d, centerX2, centerY2, true);
                 float floatValue5 = c6.get(1).floatValue();
                 float floatValue6 = c6.get(2).floatValue();
                 centerX2 = floatValue5;
@@ -7401,9 +7401,9 @@ public class LmZbActivity extends BaseActivity {
                 f8 = floatValue2;
             }
             if (z4) {
-                this.J0.add(f.r.a.p.x.m(this.Y.getrXtransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), f9, f10, f7, f8, new l2()));
+                this.J0.add(f.r_.a.p.x.m(this.Y.getrXtransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), f9, f10, f7, f8, new l2()));
             } else if (z5) {
-                this.J0.add(f.r.a.p.x.m(this.Y.getrXtransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), f5, f6, centerX2, centerY2, new n2()));
+                this.J0.add(f.r_.a.p.x.m(this.Y.getrXtransitionsTime(), cameraLayer, cameraLayer.I(), cameraLayer.H(), cameraLayer.O(), cameraLayer.P(), f5, f6, centerX2, centerY2, new n2()));
             }
         } else if (TextUtils.equals(this.Y.getrXtransitionsSel(), "use_locus_anim")) {
             this.M0.b3(this.Y, false);
@@ -7432,16 +7432,16 @@ public class LmZbActivity extends BaseActivity {
         if (bgBean == null) {
             return;
         }
-        f.w.a.m.a.f("testlll", "走了setBgVolume：" + bgBean.isBgVoiceOpen());
+        f.w_.a.m.a.f("testlll", "走了setBgVolume：" + bgBean.isBgVoiceOpen());
         float allVoiceNum = ((float) this.n.getAllVoiceNum()) / 100.0f;
         float bgVolume = (((float) bgBean.getBgVolume()) / 100.0f) * allVoiceNum;
         if (bgBean.getBgVolume() < 20) {
             bgVolume = (bgBean.getBgVolume() / 500.0f) * allVoiceNum;
         }
-        if (!bgBean.isBgVoiceOpen() || f.w.a.m.i.a("is_close_voice")) {
+        if (!bgBean.isBgVoiceOpen() || f.w_.a.m.i.a("is_close_voice")) {
             bgVolume = 0.0f;
         }
-        if (f.w.a.m.e.v(bgBean.getBgPath())) {
+        if (f.w_.a.m.e.v(bgBean.getBgPath())) {
             try {
                 if (this.shootVideoCamera.getMediaPlayer() != null) {
                     this.shootVideoCamera.getMediaPlayer().setVolume(bgVolume, bgVolume);
@@ -7477,11 +7477,11 @@ public class LmZbActivity extends BaseActivity {
 
     public BgBean O4() {
         if (this.g != null) {
-            TemplateEntity B = f.r.a.n.g.s.i().B(this.g.getId());
+            TemplateEntity B = f.r_.a.n.g.s.i().B(this.g.getId());
             if (B == null) {
                 return this.Y;
             }
-            List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new v2(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new v2(this).getType());
             this.g = B;
             int size = list.size();
             int i4 = this.h;
@@ -7499,7 +7499,7 @@ public class LmZbActivity extends BaseActivity {
     public final void O6(int i4) {
         LocusAnimPop locusAnimPop = this.M0;
         if (locusAnimPop == null || !locusAnimPop.q2()) {
-            List<f.a.c.m1> j4 = f.r.a.p.x.j();
+            List<f.a_.c_.m1> j4 = f.r_.a.p.x.j();
             if (k5()) {
                 return;
             }
@@ -7514,12 +7514,12 @@ public class LmZbActivity extends BaseActivity {
                 float O = this.shootVideoCamera.getCameraLayer().O();
                 float P = this.shootVideoCamera.getCameraLayer().P();
                 this.shootVideoCamera.getCameraLayer().D0(this.q * 0.001f, this.r * 0.001f);
-                f.r.a.p.x.w(I2, H2, this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), O, P, this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), j4);
+                f.r_.a.p.x.w(I2, H2, this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), O, P, this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), j4);
                 if (!this.E0) {
                     this.shootVideoCameraTouchView.W();
                     return;
                 } else {
-                    if (TextUtils.equals("P", f.r.a.n.d.f375f)) {
+                    if (TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                         this.shootVideoCameraTouchView.v0("P");
                         return;
                     }
@@ -7532,7 +7532,7 @@ public class LmZbActivity extends BaseActivity {
                 float O2 = this.shootVideoCamera.getCameraLayer().O();
                 float P2 = this.shootVideoCamera.getCameraLayer().P();
                 this.shootVideoCamera.getCameraLayer().j0();
-                f.r.a.p.x.w(I3, H3, this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), O2, P2, this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), j4);
+                f.r_.a.p.x.w(I3, H3, this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), O2, P2, this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), j4);
                 if (!this.E0) {
                     this.shootVideoCameraTouchView.W();
                 }
@@ -7540,7 +7540,7 @@ public class LmZbActivity extends BaseActivity {
                     this.shootVideoCameraTouchView.W();
                     return;
                 } else {
-                    if (TextUtils.equals("P", f.r.a.n.d.f375f)) {
+                    if (TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                         this.shootVideoCameraTouchView.v0("P");
                         return;
                     }
@@ -7556,13 +7556,13 @@ public class LmZbActivity extends BaseActivity {
             float H5 = this.shootVideoCamera.getCameraLayer().H();
             float O4 = this.shootVideoCamera.getCameraLayer().O();
             float P4 = this.shootVideoCamera.getCameraLayer().P();
-            if (this.E0 && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (this.E0 && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 this.shootVideoCameraTouchView.y0(U[0] / I);
             }
             if (!this.E0) {
                 this.shootVideoCameraTouchView.W();
             }
-            f.r.a.p.x.w(I4, H4, I5, H5, O3, P3, O4, P4, j4);
+            f.r_.a.p.x.w(I4, H4, I5, H5, O3, P3, O4, P4, j4);
             this.R.K0();
         }
     }
@@ -7572,7 +7572,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void P5(int i4) {
-        f.a.c.m1 cameraLayer;
+        f.a_.c_.m1 cameraLayer;
         float f5;
         int i5;
         int i6;
@@ -7593,22 +7593,22 @@ public class LmZbActivity extends BaseActivity {
         float centerY2 = this.Y.getCenterY2();
         float layerWidth2 = this.Y.getLayerWidth2();
         float layerHeight2 = this.Y.getLayerHeight2();
-        if (f.r.a.g.a.a) {
+        if (f.r_.a.g.a.a) {
             f5 = Q;
             i5 = 1;
             i6 = 2;
         } else {
-            float y4 = f.w.a.m.c.y();
-            float x4 = f.w.a.m.c.x();
+            float y4 = f.w_.a.m.c.y();
+            float x4 = f.w_.a.m.c.x();
             f5 = Q;
             i5 = 1;
-            List<Float> c5 = f.r.a.g.a.c(y4, x4, f.r.a.g.a.c, f.r.a.g.a.d, centerX, centerY, true);
+            List<Float> c5 = f.r_.a.g.a.c(y4, x4, f.r_.a.g.a.c, f.r_.a.g.a.d, centerX, centerY, true);
             centerX = c5.get(1).floatValue();
             i6 = 2;
             centerY = c5.get(2).floatValue();
             layerWidth *= c5.get(0).floatValue();
             layerHeight *= c5.get(0).floatValue();
-            List<Float> c6 = f.r.a.g.a.c(y4, x4, f.r.a.g.a.c, f.r.a.g.a.d, centerX2, centerY2, true);
+            List<Float> c6 = f.r_.a.g.a.c(y4, x4, f.r_.a.g.a.c, f.r_.a.g.a.d, centerX2, centerY2, true);
             centerX2 = c6.get(1).floatValue();
             centerY2 = c6.get(2).floatValue();
             layerWidth2 *= c6.get(0).floatValue();
@@ -7643,11 +7643,11 @@ public class LmZbActivity extends BaseActivity {
                 cameraLayer.B0(this.Y.getRxRotation2());
             }
         }
-        f.r.a.p.x.v(I, H, this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), O, P, this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), f5, this.shootVideoCamera.getCameraLayer().Q(), f.r.a.p.x.j());
+        f.r_.a.p.x.v(I, H, this.shootVideoCamera.getCameraLayer().I(), this.shootVideoCamera.getCameraLayer().H(), O, P, this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), f5, this.shootVideoCamera.getCameraLayer().Q(), f.r_.a.p.x.j());
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void PlaySoundEffectEvent(f.r.a.d.e0 e0Var) {
+    public void PlaySoundEffectEvent(f.r_.a.d.e0 e0Var) {
         SoundEffectEntity soundEffectEntity = new SoundEffectEntity();
         soundEffectEntity.setSoundEffectPath(e0Var.b());
         soundEffectEntity.setSoundEffectLyricPath(e0Var.a());
@@ -7666,7 +7666,7 @@ public class LmZbActivity extends BaseActivity {
             this.ivMoreFunction.setVisibility(8);
             if (!this.startShootView.h()) {
                 if (z4) {
-                    f.w.a.m.b.f("点两下屏幕中间可显示操作菜单~");
+                    f.w_.a.m.b.f("点两下屏幕中间可显示操作菜单~");
                 } else {
                     this.R.U0("再次点击 显示操作菜单~");
                 }
@@ -7686,7 +7686,7 @@ public class LmZbActivity extends BaseActivity {
             this.ivShMore.setVisibility(8);
             return;
         }
-        if (this.N0 || this.E0 || f.r.a.n.d.e) {
+        if (this.N0 || this.E0 || f.r_.a.n.d.e) {
             return;
         }
         this.llLiveModelContainer.setVisibility(0);
@@ -7722,7 +7722,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void Q5() {
-        String djwCutFrameInfo = f.w.a.m.i.a("djw_is_gl_set") ? this.Y.getDjwCutFrameInfo() : f.w.a.m.i.h("djw_cut_frame_info");
+        String djwCutFrameInfo = f.w_.a.m.i.a("djw_is_gl_set") ? this.Y.getDjwCutFrameInfo() : f.w_.a.m.i.h("djw_cut_frame_info");
         if (TextUtils.isEmpty(djwCutFrameInfo)) {
             return;
         }
@@ -7736,12 +7736,12 @@ public class LmZbActivity extends BaseActivity {
     public final void R4(boolean z4) {
         int dpiType = this.n.getDpiType();
         if (dpiType == 0) {
-            if (f.w.a.b.b.w()) {
+            if (f.w_.a.b.b.w()) {
                 this.shootVideoCamera.setCameraSize(LSOCameraSizeType.TYPE_1080P);
             } else {
                 this.shootVideoCamera.setCameraSize(LSOCameraSizeType.TYPE_720P);
             }
-        } else if (!f.w.a.b.b.w()) {
+        } else if (!f.w_.a.b.b.w()) {
             this.shootVideoCamera.setCameraSize(LSOCameraSizeType.TYPE_720P);
         } else if (dpiType == 1) {
             this.shootVideoCamera.setCameraSize(LSOCameraSizeType.TYPE_720P);
@@ -7764,11 +7764,11 @@ public class LmZbActivity extends BaseActivity {
             this.R.R0(936);
             i4 = 0;
         }
-        f.a.c.m1 m1Var = this.x;
+        f.a_.c_.m1 m1Var = this.x;
         if (m1Var != null) {
             m1Var.B0(i4);
         }
-        f.a.c.m1 m1Var2 = this.y;
+        f.a_.c_.m1 m1Var2 = this.y;
         if (m1Var2 != null) {
             m1Var2.B0(i4);
         }
@@ -7811,17 +7811,17 @@ public class LmZbActivity extends BaseActivity {
             m5("110");
             this.R.R0(915);
         }
-        f.a.c.m1 m1Var = this.x;
+        f.a_.c_.m1 m1Var = this.x;
         if (m1Var != null) {
             int i5 = this.E;
             if (i5 == 0) {
                 m1Var.p0(LSOGreenMattingType.GREEN_MATTING);
                 this.x.n0(this.n.getDjwKtStrength());
-                this.x.u0(f.r.a.p.g0.e(0, this.n.getDjwLmLatitude()));
+                this.x.u0(f.r_.a.p.g0.e(0, this.n.getDjwLmLatitude()));
             } else if (i5 == 1) {
                 m1Var.p0(LSOGreenMattingType.BLUE_MATTING);
                 this.x.n0(this.n.getDjwLanMuKtStrength());
-                this.x.s0(f.r.a.p.g0.e(1, this.n.getDjwLanMuLatitude()));
+                this.x.s0(f.r_.a.p.g0.e(1, this.n.getDjwLanMuLatitude()));
             } else if (i5 != 2) {
                 if (i5 != 3) {
                     return;
@@ -7830,16 +7830,16 @@ public class LmZbActivity extends BaseActivity {
             } else {
                 m1Var.p0(LSOGreenMattingType.RED_MATTING);
                 this.x.n0(this.n.getDjwHmStrength());
-                this.x.v0(f.r.a.p.g0.e(2, this.n.getDjwHmLatitude()));
+                this.x.v0(f.r_.a.p.g0.e(2, this.n.getDjwHmLatitude()));
             }
         }
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void TierChange(f.r.a.d.t0 t0Var) {
-        f.w.a.m.a.b("aaae", "收到层级变化消息：" + t0Var.a());
-        f.r.a.n.d.c = t0Var.a();
-        f.r.a.p.d0.a = t0Var.a();
+    public void TierChange(f.r_.a.d.t0 t0Var) {
+        f.w_.a.m.a.b("aaae", "收到层级变化消息：" + t0Var.a());
+        f.r_.a.n.d.c = t0Var.a();
+        f.r_.a.p.d0.a = t0Var.a();
         LocusAnimPop locusAnimPop = this.M0;
         if (locusAnimPop != null) {
             locusAnimPop.A3(this.g, this.Y, this.h);
@@ -7866,35 +7866,35 @@ public class LmZbActivity extends BaseActivity {
         if (this.y == null || this.x == null) {
             return;
         }
-        int i4 = f.w.a.m.c.i(16.0f);
+        int i4 = f.w_.a.m.c.i(16.0f);
         double I = this.x.I();
-        double y4 = f.w.a.m.c.y();
+        double y4 = f.w_.a.m.c.y();
         if (I < 0.9d * y4) {
-            i4 = f.w.a.m.c.i(14.0f);
+            i4 = f.w_.a.m.c.i(14.0f);
         }
         if (I < 0.8d * y4) {
-            i4 = f.w.a.m.c.i(12.0f);
+            i4 = f.w_.a.m.c.i(12.0f);
         }
         if (I < 0.7d * y4) {
-            i4 = f.w.a.m.c.i(10.0f);
+            i4 = f.w_.a.m.c.i(10.0f);
         }
         if (I < 0.6d * y4) {
-            i4 = f.w.a.m.c.i(8.0f);
+            i4 = f.w_.a.m.c.i(8.0f);
         }
         if (I < 0.5d * y4) {
-            i4 = f.w.a.m.c.i(6.0f);
+            i4 = f.w_.a.m.c.i(6.0f);
         }
         if (I < 0.4d * y4) {
-            i4 = f.w.a.m.c.i(4.0f);
+            i4 = f.w_.a.m.c.i(4.0f);
         }
         if (I < 0.3d * y4) {
-            i4 = f.w.a.m.c.i(3.0f);
+            i4 = f.w_.a.m.c.i(3.0f);
         }
         if (I < 0.2d * y4) {
-            i4 = f.w.a.m.c.i(2.0f);
+            i4 = f.w_.a.m.c.i(2.0f);
         }
         if (I < y4 * 0.1d) {
-            i4 = f.w.a.m.c.i(1.0f);
+            i4 = f.w_.a.m.c.i(1.0f);
         }
         this.y.k0(this.x.O(), this.x.P());
         float f5 = i4;
@@ -7913,20 +7913,20 @@ public class LmZbActivity extends BaseActivity {
         if (!this.M || this.x == null || this.Y.getDjwSaveWidth() == 0.0f) {
             return;
         }
-        f.w.a.m.a.b("aaax", "setDjwSize_bgBean:" + this.Y.getBgName());
-        f.w.a.m.a.b("aaax", "surfaceLayer.getLayerWidth():" + this.x.I());
-        f.w.a.m.a.b("aaax", "surfaceLayer.getPositionX():" + this.x.O());
-        f.w.a.m.a.b("aaax", "surfaceLayer.getPositionY():" + this.x.P());
+        f.w_.a.m.a.b("aaax", "setDjwSize_bgBean:" + this.Y.getBgName());
+        f.w_.a.m.a.b("aaax", "surfaceLayer.getLayerWidth():" + this.x.I());
+        f.w_.a.m.a.b("aaax", "surfaceLayer.getPositionX():" + this.x.O());
+        f.w_.a.m.a.b("aaax", "surfaceLayer.getPositionY():" + this.x.P());
         this.D = this.Y.getDjwSaveWidth();
         this.C = this.Y.getDjwSaveWidth();
         if (this.p1) {
             float i02 = this.R.i0() / this.R.j0();
-            f.a.c.m1 m1Var = this.x;
+            f.a_.c_.m1 m1Var = this.x;
             float f5 = this.D;
             m1Var.D0(f5, i02 * f5);
         } else {
             float g02 = this.R.g0() / this.R.h0();
-            f.a.c.m1 m1Var2 = this.x;
+            f.a_.c_.m1 m1Var2 = this.x;
             float f6 = this.C;
             m1Var2.D0(f6, g02 * f6);
         }
@@ -7946,13 +7946,13 @@ public class LmZbActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void W5(int i4) {
-        f.w.a.m.a.b("ddd", "funDjwType:" + i4);
-        f.w.a.m.a.b("ddd", "djwType:" + this.L);
-        f.w.a.m.a.b("ddd", "setDjwType_djwIsConnect:" + this.M);
+        f.w_.a.m.a.b("ddd", "funDjwType:" + i4);
+        f.w_.a.m.a.b("ddd", "djwType:" + this.L);
+        f.w_.a.m.a.b("ddd", "setDjwType_djwIsConnect:" + this.M);
         if (i4 == 1) {
             this.N1 = this.L;
         }
-        f.a.c.m1 m1Var = this.x;
+        f.a_.c_.m1 m1Var = this.x;
         if (m1Var != null) {
             int i5 = this.L;
             if (i5 == 2) {
@@ -7967,11 +7967,11 @@ public class LmZbActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public final void X4() {
         l();
-        if (!f.w.a.m.c.L(this)) {
-            f.w.a.m.b.g("请先连接WIFI");
+        if (!f.w_.a.m.c.L(this)) {
+            f.w_.a.m.b.g("请先连接WIFI");
             return;
         }
-        ControllerService g4 = f.r.a.m.d.e().g();
+        ControllerService g4 = f.r_.a.m.d.e().g();
         if (g4 != null && g4.v() == 1 && g4.x() == 3) {
             this.S.a0();
         } else {
@@ -7991,7 +7991,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void Y5() {
-        Drawable build = new DrawableCreator.Builder().setCornersRadius(f.r.a.p.j.a(CommonApp.e(), 15.0f)).setSolidColor(Color.parseColor(this.n.getMarqueeBgColor())).build();
+        Drawable build = new DrawableCreator.Builder().setCornersRadius(f.r_.a.p.j.a(CommonApp.e(), 15.0f)).setSolidColor(Color.parseColor(this.n.getMarqueeBgColor())).build();
         build.setAlpha((int) ((this.n.isMarqueeBgAlpha() ? 0.0f : this.n.getMarqueeBgAlphaNum() / 100.0f) * 255.0f));
         this.tvPmd.setBackgroundDrawable(build);
         this.tvPmd.setTextColor(Color.parseColor(this.n.getMarqueeTextColor()));
@@ -8001,10 +8001,10 @@ public class LmZbActivity extends BaseActivity {
     public final void Z4() {
         boolean z4 = this.shootTabView.getShineeTime() != this.g0;
         if (!(this.shootTabView.getTabText().size() > 0 ? z4 : true)) {
-            f.w.a.m.a.b("aaat", "不需要重新设置数据");
+            f.w_.a.m.a.b("aaat", "不需要重新设置数据");
             return;
         }
-        f.w.a.m.a.b("aaat", "需要重新设置数据");
+        f.w_.a.m.a.b("aaat", "需要重新设置数据");
         this.shootTabView.b();
         this.shootTabView.a("拍照");
         this.shootTabView.setShineeTime(this.g0);
@@ -8043,7 +8043,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public void a6() {
-        f.r.a.d.f0 f0Var = new f.r.a.d.f0();
+        f.r_.a.d.f0 f0Var = new f.r_.a.d.f0();
         f0Var.h(0);
         f0Var.g(this.U1);
         f0Var.e(this.n);
@@ -8064,7 +8064,7 @@ public class LmZbActivity extends BaseActivity {
             remoteControlPop.i0(new w2());
         }
         l();
-        if (f.w.a.m.c.L(this)) {
+        if (f.w_.a.m.c.L(this)) {
             l();
             new RemoteControlConnectPop(this, 0, 0);
         }
@@ -8100,12 +8100,12 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void bgBeanSettingChange(f.r.a.d.h hVar) {
+    public void bgBeanSettingChange(f.r_.a.d.h hVar) {
         BgBean a5 = hVar.a();
         switch (hVar.b()) {
             case 1:
                 this.n.setZbType(a5.getKtMode());
-                this.o = f.w.a.m.f.a(this.n);
+                this.o = f.w_.a.m.f.a(this.n);
                 this.k.K0(this.n);
                 f6(true, true);
                 return;
@@ -8119,7 +8119,7 @@ public class LmZbActivity extends BaseActivity {
                 this.shootVideoCameraTouchView.setIsShowDjwFrame(c5);
                 if (this.shootVideoCameraTouchView.f0()) {
                     if (this.m1) {
-                        f.w.a.m.b.f("裁剪状态下不能显示手机边框");
+                        f.w_.a.m.b.f("裁剪状态下不能显示手机边框");
                     }
                     this.u.x0(this.m1);
                 }
@@ -8160,7 +8160,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public void c5() {
-        if (f.r.a.n.d.d) {
+        if (f.r_.a.n.d.d) {
             this.myImgVideoBannerView.k(false);
         } else {
             this.myImgVideoBannerView.k(this.n.isProductLoop());
@@ -8226,17 +8226,17 @@ public class LmZbActivity extends BaseActivity {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void controllerCmdEvent(f.r.a.d.k r36) {
+    public void controllerCmdEvent(f.r_.a.d.k r36) {
         /*
             Method dump skipped, instructions count: 11870
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.ui.act.LmZbActivity.controllerCmdEvent(f.r.a.d.k):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.ui.act.LmZbActivity.controllerCmdEvent(f.r_.a.d.k):void");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void d6(String str) {
-        if (f.r.a.g.f.c || this.N0 || this.c1.o()) {
+        if (f.r_.a.g.f.c || this.N0 || this.c1.o()) {
             return;
         }
         LocusAnimPop locusAnimPop = this.M0;
@@ -8248,7 +8248,7 @@ public class LmZbActivity extends BaseActivity {
             return;
         }
         if (this.Y.isProtect()) {
-            f.w.a.m.b.e(f.r.a.p.z.c(this.Y));
+            f.w_.a.m.b.e(f.r_.a.p.z.c(this.Y));
             return;
         }
         LocusAnimPop locusAnimPop2 = this.M0;
@@ -8265,20 +8265,20 @@ public class LmZbActivity extends BaseActivity {
         this.D0.b0(findViewById(R.id.view_edit_pop_anchor));
         this.D0.l1(this.g, this.h, this.n.isOpenProduct(), this.myImgVideoBannerView.getCurrentItem());
         this.E0 = true;
-        f.r.a.n.d.d = true;
+        f.r_.a.n.d.d = true;
         this.D0.k1(str);
         this.D0.o1(this.n);
         l6(false);
         this.llLiveModelContainer.setVisibility(0);
-        f.r.a.n.d.f375f = str;
+        f.r_.a.n.d.f375f = str;
         this.E0 = true;
-        f.r.a.n.d.d = true;
+        f.r_.a.n.d.d = true;
         this.shootVideoCameraTouchView.setEditTier(true);
         this.R.g1(true);
         this.shootVideoCameraTouchView.setEditTier(str);
-        f.r.a.g.f.a = this.e0;
+        f.r_.a.g.f.a = this.e0;
         this.myImgVideoBannerView.q();
-        if (f.w.a.m.i.a("is_show_yj_jc")) {
+        if (f.w_.a.m.i.a("is_show_yj_jc")) {
             return;
         }
         l();
@@ -8286,11 +8286,11 @@ public class LmZbActivity extends BaseActivity {
         guideShowPop2.f0(this.D0.B0());
         guideShowPop2.e0(this.D0.I0());
         guideShowPop2.a0();
-        f.w.a.m.i.j("is_show_yj_jc", true);
+        f.w_.a.m.i.j("is_show_yj_jc", true);
     }
 
     public final void e5() {
-        f.r.a.h.c.b(new y3());
+        f.r_.a.h.c.b(new y3());
     }
 
     public final void e6(boolean z4, boolean z5) {
@@ -8308,9 +8308,9 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void eventString(f.r.a.d.p pVar) {
+    public void eventString(f.r_.a.d.p pVar) {
         if (pVar.a().equals("theme_thumbnail_and_update_compelete")) {
-            TemplateEntity w4 = f.r.a.n.g.s.i().w();
+            TemplateEntity w4 = f.r_.a.n.g.s.i().w();
             if (w4.getId().equals(this.g.getId())) {
                 if (!TextUtils.isEmpty(w4.getTemplateThumbnailUrl())) {
                     this.g.setTemplateThumbnailUrl(w4.getTemplateThumbnailUrl());
@@ -8352,7 +8352,7 @@ public class LmZbActivity extends BaseActivity {
             this.myImgVideoBannerView.k(false);
             return;
         }
-        f.r.a.d.f0 f0Var = new f.r.a.d.f0();
+        f.r_.a.d.f0 f0Var = new f.r_.a.d.f0();
         f0Var.h(0);
         f0Var.e(this.n);
         if (this.n.isOpenProduct()) {
@@ -8384,10 +8384,10 @@ public class LmZbActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void finish() {
-        f.r.a.n.d.d();
-        f.r.a.n.d.b = "";
-        f.w.a.m.i.k("template_quit_sel_bg_index", this.h);
-        f.w.a.m.i.l("template_quit_sel_id", this.g.getId().longValue());
+        f.r_.a.n.d.d();
+        f.r_.a.n.d.b = "";
+        f.w_.a.m.i.k("template_quit_sel_bg_index", this.h);
+        f.w_.a.m.i.l("template_quit_sel_id", this.g.getId().longValue());
         super.finish();
     }
 
@@ -8401,29 +8401,29 @@ public class LmZbActivity extends BaseActivity {
             indexOf = 0;
         }
         this.n.setZbType(((Integer) arrayList.get(indexOf)).intValue());
-        this.o = f.w.a.m.f.a(this.n);
+        this.o = f.w_.a.m.f.a(this.n);
         this.k.K0(this.n);
         e6(true, true);
     }
 
     public final void g6(boolean z4) {
         if (z4) {
-            f.r.a.g.a.a = false;
-            f.r.a.g.a.b = (int) (f.w.a.m.c.y() * 1.7777778f);
-            this.rlFrame.getLayoutParams().height = f.r.a.g.a.b;
+            f.r_.a.g.a.a = false;
+            f.r_.a.g.a.b = (int) (f.w_.a.m.c.y() * 1.7777778f);
+            this.rlFrame.getLayoutParams().height = f.r_.a.g.a.b;
             this.shootVideoCamera.k();
             this.V0 = LSODataSizeType.TYPE_1080P;
-            if (f.w.a.m.c.y() < 1080) {
+            if (f.w_.a.m.c.y() < 1080) {
                 this.V0 = LSODataSizeType.TYPE_720P;
             }
-            this.sToolbar.getLayoutParams().height = (f.w.a.m.c.i(47.0f) * 7) + f.w.a.m.c.i(110.0f);
+            this.sToolbar.getLayoutParams().height = (f.w_.a.m.c.i(47.0f) * 7) + f.w_.a.m.c.i(110.0f);
         } else {
-            f.r.a.g.a.a = true;
-            f.r.a.g.a.b = f.w.a.m.c.x();
-            this.rlFrame.getLayoutParams().height = f.r.a.g.a.b;
+            f.r_.a.g.a.a = true;
+            f.r_.a.g.a.b = f.w_.a.m.c.x();
+            this.rlFrame.getLayoutParams().height = f.r_.a.g.a.b;
             this.shootVideoCamera.l();
             this.V0 = LSODataSizeType.TYPE_FULL;
-            this.sToolbar.getLayoutParams().height = (f.w.a.m.c.i(47.0f) * 9) + f.w.a.m.c.i(130.0f);
+            this.sToolbar.getLayoutParams().height = (f.w_.a.m.c.i(47.0f) * 9) + f.w_.a.m.c.i(130.0f);
         }
         this.flMarquee.e();
         this.R.Z();
@@ -8435,17 +8435,17 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void gcSetChange(f.r.a.d.s sVar) {
+    public void gcSetChange(f.r_.a.d.s sVar) {
         switch (sVar.f()) {
             case 1:
                 MediaPlayer mediaPlayer = this.c0;
                 if (mediaPlayer != null) {
-                    mediaPlayer.setLooping(f.r.a.n.e.c == 2);
+                    mediaPlayer.setLooping(f.r_.a.n.e.c == 2);
                     return;
                 }
                 return;
             case 2:
-                f.w.a.m.a.b("aaat", "SoundEffectConfig.isShowGc:" + f.r.a.n.e.b);
+                f.w_.a.m.a.b("aaat", "SoundEffectConfig.isShowGc:" + f.r_.a.n.e.b);
                 G4();
                 return;
             case 3:
@@ -8465,7 +8465,7 @@ public class LmZbActivity extends BaseActivity {
                 this.lrcView.requestLayout();
                 return;
             case 7:
-                ZbSettingConfig zbSettingConfig = (ZbSettingConfig) f.w.a.m.f.b(this.o, ZbSettingConfig.class);
+                ZbSettingConfig zbSettingConfig = (ZbSettingConfig) f.w_.a.m.f.b(this.o, ZbSettingConfig.class);
                 ZbSettingConfig zbSettingConfig2 = this.n;
                 if (zbSettingConfig2 == null || zbSettingConfig == null) {
                     return;
@@ -8474,13 +8474,13 @@ public class LmZbActivity extends BaseActivity {
                 if (this.n.getSoundEffectVolume() != zbSettingConfig.getSoundEffectVolume()) {
                     if (this.c0 != null) {
                         float soundEffectVolume = this.n.getSoundEffectVolume() / 100.0f;
-                        if (f.w.a.m.i.a("is_close_voice")) {
+                        if (f.w_.a.m.i.a("is_close_voice")) {
                             soundEffectVolume = 0.0f;
                         }
                         this.c0.setVolume(soundEffectVolume, soundEffectVolume);
                     }
                     this.R.S0("H1_" + this.n.getSoundEffectVolume());
-                    this.o = f.w.a.m.f.a(this.n);
+                    this.o = f.w_.a.m.f.a(this.n);
                     return;
                 }
                 return;
@@ -8511,7 +8511,7 @@ public class LmZbActivity extends BaseActivity {
         LSOSegmentLiveTest lSOSegmentLiveTest = this.shootVideoCamera;
         if (lSOSegmentLiveTest != null && lSOSegmentLiveTest.isBackGroundAdding()) {
             if (z4) {
-                f.w.a.m.b.f("您切换场景过快~");
+                f.w_.a.m.b.f("您切换场景过快~");
             } else {
                 this.R.U0("您切换场景过快~");
             }
@@ -8535,19 +8535,19 @@ public class LmZbActivity extends BaseActivity {
             }
             this.h = this.i.size() - 1;
         }
-        f.t.a.f.b("lastBg_selBgPosition:" + this.h);
+        f.t_.a.f.b("lastBg_selBgPosition:" + this.h);
         this.Z = 2;
         c6(this.g, this.h);
     }
 
     public void i6(BgBean.ProductBean productBean) {
-        f.w.a.m.a.f("testsss", "走了showForeGround");
+        f.w_.a.m.a.f("testsss", "走了showForeGround");
         if (this.v1) {
             return;
         }
         this.v1 = true;
         if (productBean.getWidth() == 0 || productBean.getHeight() == 0 || productBean.getLayoutPoint() == null) {
-            f.g.a.e i4 = f.g.a.b.w(this).i();
+            f.g_.a.e i4 = f.g_.a.b.w(this).i();
             i4.G0(productBean.getProductPath());
             i4.x0(new o0(productBean));
             return;
@@ -8560,7 +8560,7 @@ public class LmZbActivity extends BaseActivity {
         layoutParams.width = width;
         layoutParams.height = height;
         layoutParams.gravity = 0;
-        layoutParams.setMargins(layoutPoint[0], layoutPoint[1], f.w.a.m.c.y() - layoutPoint[2], f.w.a.m.c.x() - layoutPoint[3]);
+        layoutParams.setMargins(layoutPoint[0], layoutPoint[1], f.w_.a.m.c.y() - layoutPoint[2], f.w_.a.m.c.x() - layoutPoint[3]);
         this.myImgVideoBannerView.setLayoutParams(layoutParams);
         this.myImgVideoBannerView.requestLayout();
         this.myImgVideoBannerView.setRotation(angle);
@@ -8571,14 +8571,14 @@ public class LmZbActivity extends BaseActivity {
         LSOSegmentLiveTest lSOSegmentLiveTest = this.shootVideoCamera;
         if (lSOSegmentLiveTest != null && lSOSegmentLiveTest.isBackGroundAdding()) {
             if (z4) {
-                f.w.a.m.b.f("您切换场景过快~");
+                f.w_.a.m.b.f("您切换场景过快~");
             } else {
                 this.R.U0("您切换场景过快~");
             }
             J6();
             return;
         }
-        if (f.r.a.n.g.s.i().m().size() > 1) {
+        if (f.r_.a.n.g.s.i().m().size() > 1) {
             this.Z = 0;
             this.theThemeSelectedView.i(z4, z5);
             return;
@@ -8587,12 +8587,12 @@ public class LmZbActivity extends BaseActivity {
             if (this.i.size() > 1) {
                 c6(this.g, this.i.size() - 1);
             } else if (z4) {
-                f.w.a.m.b.f("没有更多场景了，请先添加场景~");
+                f.w_.a.m.b.f("没有更多场景了，请先添加场景~");
             } else {
                 this.R.U0("没有更多场景了，请先添加场景~");
             }
         } else if (z4) {
-            f.w.a.m.b.f("没有更多场景组了，请先添加场景组~");
+            f.w_.a.m.b.f("没有更多场景组了，请先添加场景组~");
         } else {
             this.R.U0("没有更多场景组了，请先添加场景组~");
         }
@@ -8600,127 +8600,127 @@ public class LmZbActivity extends BaseActivity {
 
     public void j6(boolean z4) {
         if (!z4) {
-            if (f.r.a.n.d.k && f.r.a.n.d.j("A") != null) {
-                for (f.a.c.m1 m1Var : this.shootVideoCamera.getOverLayerList()) {
-                    if (!TextUtils.isEmpty(m1Var.T()) && Long.parseLong(m1Var.T()) == f.r.a.n.d.j("A").getId().longValue()) {
+            if (f.r_.a.n.d.k && f.r_.a.n.d.j("A") != null) {
+                for (f.a_.c_.m1 m1Var : this.shootVideoCamera.getOverLayerList()) {
+                    if (!TextUtils.isEmpty(m1Var.T()) && Long.parseLong(m1Var.T()) == f.r_.a.n.d.j("A").getId().longValue()) {
                         m1Var.G0(false);
-                        if (f.r.a.n.d.j("A").getIsVideo()) {
+                        if (f.r_.a.n.d.j("A").getIsVideo()) {
                             m1Var.V().b(0.0f);
                         }
                     }
                 }
             }
-            if (f.r.a.n.d.l && f.r.a.n.d.j("B") != null) {
-                for (f.a.c.m1 m1Var2 : this.shootVideoCamera.getOverLayerList()) {
-                    if (!TextUtils.isEmpty(m1Var2.T()) && Long.parseLong(m1Var2.T()) == f.r.a.n.d.j("B").getId().longValue()) {
+            if (f.r_.a.n.d.l && f.r_.a.n.d.j("B") != null) {
+                for (f.a_.c_.m1 m1Var2 : this.shootVideoCamera.getOverLayerList()) {
+                    if (!TextUtils.isEmpty(m1Var2.T()) && Long.parseLong(m1Var2.T()) == f.r_.a.n.d.j("B").getId().longValue()) {
                         m1Var2.G0(false);
-                        if (f.r.a.n.d.j("B").getIsVideo()) {
+                        if (f.r_.a.n.d.j("B").getIsVideo()) {
                             m1Var2.V().b(0.0f);
                         }
                     }
                 }
             }
-            if (f.r.a.n.d.m && f.r.a.n.d.j("C") != null) {
-                for (f.a.c.m1 m1Var3 : this.shootVideoCamera.getOverLayerList()) {
-                    if (!TextUtils.isEmpty(m1Var3.T()) && Long.parseLong(m1Var3.T()) == f.r.a.n.d.j("C").getId().longValue()) {
+            if (f.r_.a.n.d.m && f.r_.a.n.d.j("C") != null) {
+                for (f.a_.c_.m1 m1Var3 : this.shootVideoCamera.getOverLayerList()) {
+                    if (!TextUtils.isEmpty(m1Var3.T()) && Long.parseLong(m1Var3.T()) == f.r_.a.n.d.j("C").getId().longValue()) {
                         m1Var3.G0(false);
-                        if (f.r.a.n.d.j("C").getIsVideo()) {
+                        if (f.r_.a.n.d.j("C").getIsVideo()) {
                             m1Var3.V().b(0.0f);
                         }
                     }
                 }
             }
-            if (f.r.a.n.d.n && f.r.a.n.d.j("U") != null) {
-                for (f.a.c.m1 m1Var4 : this.shootVideoCamera.getOverLayerList()) {
-                    if (!TextUtils.isEmpty(m1Var4.T()) && Long.parseLong(m1Var4.T()) == f.r.a.n.d.j("U").getId().longValue()) {
+            if (f.r_.a.n.d.n && f.r_.a.n.d.j("U") != null) {
+                for (f.a_.c_.m1 m1Var4 : this.shootVideoCamera.getOverLayerList()) {
+                    if (!TextUtils.isEmpty(m1Var4.T()) && Long.parseLong(m1Var4.T()) == f.r_.a.n.d.j("U").getId().longValue()) {
                         m1Var4.G0(false);
-                        if (f.r.a.n.d.j("U").getIsVideo()) {
+                        if (f.r_.a.n.d.j("U").getIsVideo()) {
                             m1Var4.V().b(0.0f);
                         }
                     }
                 }
             }
-            if (f.r.a.n.d.o && f.r.a.n.d.j("V") != null) {
-                for (f.a.c.m1 m1Var5 : this.shootVideoCamera.getOverLayerList()) {
-                    if (!TextUtils.isEmpty(m1Var5.T()) && Long.parseLong(m1Var5.T()) == f.r.a.n.d.j("V").getId().longValue()) {
+            if (f.r_.a.n.d.o && f.r_.a.n.d.j("V") != null) {
+                for (f.a_.c_.m1 m1Var5 : this.shootVideoCamera.getOverLayerList()) {
+                    if (!TextUtils.isEmpty(m1Var5.T()) && Long.parseLong(m1Var5.T()) == f.r_.a.n.d.j("V").getId().longValue()) {
                         m1Var5.G0(false);
-                        if (f.r.a.n.d.j("V").getIsVideo()) {
+                        if (f.r_.a.n.d.j("V").getIsVideo()) {
                             m1Var5.V().b(0.0f);
                         }
                     }
                 }
             }
-            if (!f.r.a.n.d.p || f.r.a.n.d.j("W") == null) {
+            if (!f.r_.a.n.d.p || f.r_.a.n.d.j("W") == null) {
                 return;
             }
-            for (f.a.c.m1 m1Var6 : this.shootVideoCamera.getOverLayerList()) {
-                if (!TextUtils.isEmpty(m1Var6.T()) && Long.parseLong(m1Var6.T()) == f.r.a.n.d.j("W").getId().longValue()) {
+            for (f.a_.c_.m1 m1Var6 : this.shootVideoCamera.getOverLayerList()) {
+                if (!TextUtils.isEmpty(m1Var6.T()) && Long.parseLong(m1Var6.T()) == f.r_.a.n.d.j("W").getId().longValue()) {
                     m1Var6.G0(false);
-                    if (f.r.a.n.d.j("W").getIsVideo()) {
+                    if (f.r_.a.n.d.j("W").getIsVideo()) {
                         m1Var6.V().b(0.0f);
                     }
                 }
             }
             return;
         }
-        if (f.r.a.n.d.k && f.r.a.n.d.j("A") != null) {
-            for (f.a.c.m1 m1Var7 : this.shootVideoCamera.getOverLayerList()) {
-                if (!TextUtils.isEmpty(m1Var7.T()) && Long.parseLong(m1Var7.T()) == f.r.a.n.d.j("A").getId().longValue()) {
+        if (f.r_.a.n.d.k && f.r_.a.n.d.j("A") != null) {
+            for (f.a_.c_.m1 m1Var7 : this.shootVideoCamera.getOverLayerList()) {
+                if (!TextUtils.isEmpty(m1Var7.T()) && Long.parseLong(m1Var7.T()) == f.r_.a.n.d.j("A").getId().longValue()) {
                     m1Var7.G0(true);
-                    if (f.r.a.n.d.j("A").getIsVideo() && f.r.a.n.d.j("A").getIsOpenVoice()) {
-                        m1Var7.V().b(Float.parseFloat(f.r.a.n.d.j("A").getVoiceNum() + "") / 100.0f);
+                    if (f.r_.a.n.d.j("A").getIsVideo() && f.r_.a.n.d.j("A").getIsOpenVoice()) {
+                        m1Var7.V().b(Float.parseFloat(f.r_.a.n.d.j("A").getVoiceNum() + "") / 100.0f);
                     }
                 }
             }
         }
-        if (f.r.a.n.d.l && f.r.a.n.d.j("B") != null) {
-            for (f.a.c.m1 m1Var8 : this.shootVideoCamera.getOverLayerList()) {
-                if (!TextUtils.isEmpty(m1Var8.T()) && Long.parseLong(m1Var8.T()) == f.r.a.n.d.j("B").getId().longValue()) {
+        if (f.r_.a.n.d.l && f.r_.a.n.d.j("B") != null) {
+            for (f.a_.c_.m1 m1Var8 : this.shootVideoCamera.getOverLayerList()) {
+                if (!TextUtils.isEmpty(m1Var8.T()) && Long.parseLong(m1Var8.T()) == f.r_.a.n.d.j("B").getId().longValue()) {
                     m1Var8.G0(true);
-                    if (f.r.a.n.d.j("B").getIsVideo() && f.r.a.n.d.j("B").getIsOpenVoice()) {
-                        m1Var8.V().b(Float.parseFloat(f.r.a.n.d.j("B").getVoiceNum() + "") / 100.0f);
+                    if (f.r_.a.n.d.j("B").getIsVideo() && f.r_.a.n.d.j("B").getIsOpenVoice()) {
+                        m1Var8.V().b(Float.parseFloat(f.r_.a.n.d.j("B").getVoiceNum() + "") / 100.0f);
                     }
                 }
             }
         }
-        if (f.r.a.n.d.m && f.r.a.n.d.j("C") != null) {
-            for (f.a.c.m1 m1Var9 : this.shootVideoCamera.getOverLayerList()) {
-                if (!TextUtils.isEmpty(m1Var9.T()) && Long.parseLong(m1Var9.T()) == f.r.a.n.d.j("C").getId().longValue()) {
+        if (f.r_.a.n.d.m && f.r_.a.n.d.j("C") != null) {
+            for (f.a_.c_.m1 m1Var9 : this.shootVideoCamera.getOverLayerList()) {
+                if (!TextUtils.isEmpty(m1Var9.T()) && Long.parseLong(m1Var9.T()) == f.r_.a.n.d.j("C").getId().longValue()) {
                     m1Var9.G0(true);
-                    if (f.r.a.n.d.j("C").getIsVideo() && f.r.a.n.d.j("C").getIsOpenVoice()) {
-                        m1Var9.V().b(Float.parseFloat(f.r.a.n.d.j("C").getVoiceNum() + "") / 100.0f);
+                    if (f.r_.a.n.d.j("C").getIsVideo() && f.r_.a.n.d.j("C").getIsOpenVoice()) {
+                        m1Var9.V().b(Float.parseFloat(f.r_.a.n.d.j("C").getVoiceNum() + "") / 100.0f);
                     }
                 }
             }
         }
-        if (f.r.a.n.d.n && f.r.a.n.d.j("U") != null) {
-            for (f.a.c.m1 m1Var10 : this.shootVideoCamera.getOverLayerList()) {
-                if (!TextUtils.isEmpty(m1Var10.T()) && Long.parseLong(m1Var10.T()) == f.r.a.n.d.j("U").getId().longValue()) {
+        if (f.r_.a.n.d.n && f.r_.a.n.d.j("U") != null) {
+            for (f.a_.c_.m1 m1Var10 : this.shootVideoCamera.getOverLayerList()) {
+                if (!TextUtils.isEmpty(m1Var10.T()) && Long.parseLong(m1Var10.T()) == f.r_.a.n.d.j("U").getId().longValue()) {
                     m1Var10.G0(true);
-                    if (f.r.a.n.d.j("U").getIsVideo() && f.r.a.n.d.j("U").getIsOpenVoice()) {
-                        m1Var10.V().b(Float.parseFloat(f.r.a.n.d.j("U").getVoiceNum() + "") / 100.0f);
+                    if (f.r_.a.n.d.j("U").getIsVideo() && f.r_.a.n.d.j("U").getIsOpenVoice()) {
+                        m1Var10.V().b(Float.parseFloat(f.r_.a.n.d.j("U").getVoiceNum() + "") / 100.0f);
                     }
                 }
             }
         }
-        if (f.r.a.n.d.o && f.r.a.n.d.j("V") != null) {
-            for (f.a.c.m1 m1Var11 : this.shootVideoCamera.getOverLayerList()) {
-                if (!TextUtils.isEmpty(m1Var11.T()) && Long.parseLong(m1Var11.T()) == f.r.a.n.d.j("V").getId().longValue()) {
+        if (f.r_.a.n.d.o && f.r_.a.n.d.j("V") != null) {
+            for (f.a_.c_.m1 m1Var11 : this.shootVideoCamera.getOverLayerList()) {
+                if (!TextUtils.isEmpty(m1Var11.T()) && Long.parseLong(m1Var11.T()) == f.r_.a.n.d.j("V").getId().longValue()) {
                     m1Var11.G0(true);
-                    if (f.r.a.n.d.j("V").getIsVideo() && f.r.a.n.d.j("V").getIsOpenVoice()) {
-                        m1Var11.V().b(Float.parseFloat(f.r.a.n.d.j("V").getVoiceNum() + "") / 100.0f);
+                    if (f.r_.a.n.d.j("V").getIsVideo() && f.r_.a.n.d.j("V").getIsOpenVoice()) {
+                        m1Var11.V().b(Float.parseFloat(f.r_.a.n.d.j("V").getVoiceNum() + "") / 100.0f);
                     }
                 }
             }
         }
-        if (!f.r.a.n.d.p || f.r.a.n.d.j("W") == null) {
+        if (!f.r_.a.n.d.p || f.r_.a.n.d.j("W") == null) {
             return;
         }
-        for (f.a.c.m1 m1Var12 : this.shootVideoCamera.getOverLayerList()) {
-            if (!TextUtils.isEmpty(m1Var12.T()) && Long.parseLong(m1Var12.T()) == f.r.a.n.d.j("W").getId().longValue()) {
+        for (f.a_.c_.m1 m1Var12 : this.shootVideoCamera.getOverLayerList()) {
+            if (!TextUtils.isEmpty(m1Var12.T()) && Long.parseLong(m1Var12.T()) == f.r_.a.n.d.j("W").getId().longValue()) {
                 m1Var12.G0(true);
-                if (f.r.a.n.d.j("W").getIsVideo() && f.r.a.n.d.j("W").getIsOpenVoice()) {
-                    m1Var12.V().b(Float.parseFloat(f.r.a.n.d.j("W").getVoiceNum() + "") / 100.0f);
+                if (f.r_.a.n.d.j("W").getIsVideo() && f.r_.a.n.d.j("W").getIsOpenVoice()) {
+                    m1Var12.V().b(Float.parseFloat(f.r_.a.n.d.j("W").getVoiceNum() + "") / 100.0f);
                 }
             }
         }
@@ -8752,16 +8752,16 @@ public class LmZbActivity extends BaseActivity {
             timer.cancel();
             this.R0 = null;
         }
-        SoundEffectEntity soundEffectEntity = f.r.a.n.e.a;
+        SoundEffectEntity soundEffectEntity = f.r_.a.n.e.a;
         if (soundEffectEntity != null && soundEffectEntity.getSoundEffectType() == 1) {
             MediaPlayer mediaPlayer = this.c0;
             if (mediaPlayer == null || !mediaPlayer.isPlaying()) {
                 return;
             }
             this.c0.pause();
-            f.r.a.n.e.a.setPlay(false);
-            this.R.S0("H4_" + f.r.a.n.e.a() + "_0");
-            q.a.a.c.c().l(new f.r.a.d.d1());
+            f.r_.a.n.e.a.setPlay(false);
+            this.R.S0("H4_" + f.r_.a.n.e.a() + "_0");
+            q.a.a.c.c().l(new f.r_.a.d.d1());
             return;
         }
         MediaPlayer mediaPlayer2 = this.c0;
@@ -8771,8 +8771,8 @@ public class LmZbActivity extends BaseActivity {
             }
             this.c0.release();
             this.c0 = null;
-            this.R.S0("H4_" + f.r.a.n.e.a() + "_0");
-            q.a.a.c.c().l(new f.r.a.d.x0());
+            this.R.S0("H4_" + f.r_.a.n.e.a() + "_0");
+            q.a.a.c.c().l(new f.r_.a.d.x0());
         }
     }
 
@@ -8818,7 +8818,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void n5(String str, String str2) {
-        f.r.a.i.f.c cVar = this.v;
+        f.r_.a.i.f.c cVar = this.v;
         if (cVar != null) {
             cVar.e(str, str2);
         }
@@ -8858,7 +8858,7 @@ public class LmZbActivity extends BaseActivity {
             return;
         }
         if (i4 == 105) {
-            f.w.a.m.a.b("aatt", "AddThemeBgActivity.REQUEST_CODE");
+            f.w_.a.m.a.b("aatt", "AddThemeBgActivity.REQUEST_CODE");
             if (intent != null) {
                 this.theThemeSelectedView.g();
                 d6("背景");
@@ -8872,9 +8872,9 @@ public class LmZbActivity extends BaseActivity {
             this.i1.l0(i4, i5, intent);
             return;
         }
-        f.w.a.m.a.b("aatt", "跳转了会员返回");
+        f.w_.a.m.a.b("aatt", "跳转了会员返回");
         e5();
-        if (!f.w.a.b.b.s()) {
+        if (!f.w_.a.b.b.s()) {
             this.ivVipMarkDjw.setVisibility(0);
             this.ivVipMarkFxGj.setVisibility(0);
             this.ivVipMarkTieZhi.setVisibility(0);
@@ -8888,7 +8888,7 @@ public class LmZbActivity extends BaseActivity {
         if (beautyPop != null) {
             beautyPop.m0();
         }
-        boolean z4 = f.w.a.b.b.l;
+        boolean z4 = f.w_.a.b.b.l;
     }
 
     public void onBackPressed() {
@@ -8901,7 +8901,7 @@ public class LmZbActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     @OnClick({R.id.tv_btn_sj, R.id.tv_btn_wlm, R.id.tv_btn_lm, R.id.tv_btn_lanm, R.id.iv_finish, R.id.iv_tool_overturn, R.id.iv_tool_overturn2, R.id.iv_tool_stickers, R.id.iv_tool_stickers2, R.id.iv_tool_tie_zi, R.id.iv_tool_tie_zi2, R.id.iv_zb_lz, R.id.iv_zb_lz2, R.id.iv_tool_setting, R.id.iv_tool_setting2, R.id.ll_tool_hide, R.id.iv_tool_beauty, R.id.iv_tool_beauty2, R.id.ll_start_zb, R.id.iv_start_edit, R.id.iv_start_edit2, R.id.iv_tool_tc, R.id.iv_tool_tc2, R.id.iv_tool_djw, R.id.iv_tool_djw2, R.id.iv_tool_controller, R.id.iv_tool_controller2, R.id.iv_tool_yun_jin, R.id.iv_tool_yun_jin2, R.id.iv_tool_fs, R.id.iv_tool_fs2, R.id.iv_tool_game, R.id.iv_tool_game2, R.id.iv_tool_countdown, R.id.iv_voice_setting, R.id.iv_voice_setting2, R.id.iv_tool_pm_bz, R.id.iv_tool_pm_bz2, R.id.iv_more_function, R.id.ll_sel_shoot_scene, R.id.tv_shoot_tip, R.id.tv_gesture_time, R.id.iv_mp_tcq, R.id.iv_mp_tcq2, R.id.ll_mp_lz_or_lp, R.id.tv_record_loop, R.id.iv_pmd, R.id.iv_pmd2, R.id.ll_tool_bg, R.id.iv_tool_fx_gj, R.id.iv_tool_fx_gj2, R.id.iv_tool_rx, R.id.iv_tool_rx2, R.id.iv_tool_Rx_ts, R.id.iv_tool_Rx_ts2, R.id.iv_tool_clock, R.id.iv_tool_clock2, R.id.iv_djw_cut_back, R.id.tv_cut_affirm})
     public void onClick(View view) {
-        f.w.a.m.a.f("testaaa", "走进了 @OnClick");
+        f.w_.a.m.a.f("testaaa", "走进了 @OnClick");
         if (view.getId() != 2131363498 && view.getId() != 2131363425) {
             this.theThemeSelectedView.g();
         }
@@ -8926,7 +8926,7 @@ public class LmZbActivity extends BaseActivity {
         int id = view.getId();
         switch (id) {
             case R.id.iv_djw_cut_back /* 2131362438 */:
-                if (f.w.a.m.i.a("djw_is_gl_set")) {
+                if (f.w_.a.m.i.a("djw_is_gl_set")) {
                     this.D0.K0();
                     if (this.M && this.x != null) {
                         if (this.Y.getDjwCut() == 2) {
@@ -8951,10 +8951,10 @@ public class LmZbActivity extends BaseActivity {
                 } else {
                     this.u.o0();
                     if (this.M && this.x != null) {
-                        if (f.w.a.m.i.a("djw_is_cut")) {
+                        if (f.w_.a.m.i.a("djw_is_cut")) {
                             l();
                             String str = getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png";
-                            if (f.w.a.m.e.r(str)) {
+                            if (f.w_.a.m.e.r(str)) {
                                 Bitmap decodeFile = BitmapFactory.decodeFile(str);
                                 this.shootVideoCameraTouchView.setShowCut(true);
                                 this.shootVideoCameraTouchView.setIsShowDjwFrame(false);
@@ -9073,13 +9073,13 @@ public class LmZbActivity extends BaseActivity {
                 return;
             case R.id.tv_btn_sj /* 2131364538 */:
                 this.n.setZbType(1);
-                this.o = f.w.a.m.f.a(this.n);
+                this.o = f.w_.a.m.f.a(this.n);
                 this.k.K0(this.n);
                 e6(true, true);
                 return;
             case R.id.tv_btn_wlm /* 2131364555 */:
                 this.n.setZbType(3);
-                this.o = f.w.a.m.f.a(this.n);
+                this.o = f.w_.a.m.f.a(this.n);
                 this.k.K0(this.n);
                 e6(true, true);
                 N6(false);
@@ -9089,10 +9089,10 @@ public class LmZbActivity extends BaseActivity {
                 int i5 = this.cropImageView.getCropRect().top;
                 int i6 = this.cropImageView.getCropRect().right;
                 int i7 = this.cropImageView.getCropRect().bottom;
-                f.w.a.m.a.b("aaat", "cropImageView_top:" + i5);
-                f.w.a.m.a.b("aaat", "cropImageView_left:" + i4);
-                f.w.a.m.a.b("aaat", "cropImageView_right:" + i6);
-                f.w.a.m.a.b("aaat", "cropImageView_bottom:" + i7);
+                f.w_.a.m.a.b("aaat", "cropImageView_top:" + i5);
+                f.w_.a.m.a.b("aaat", "cropImageView_left:" + i4);
+                f.w_.a.m.a.b("aaat", "cropImageView_right:" + i6);
+                f.w_.a.m.a.b("aaat", "cropImageView_bottom:" + i7);
                 int min = Math.min(this.G, this.H);
                 int max = Math.max(this.G, this.H);
                 Bitmap createBitmap = Bitmap.createBitmap(min, max, Bitmap.Config.ARGB_8888);
@@ -9109,9 +9109,9 @@ public class LmZbActivity extends BaseActivity {
                 } else {
                     l();
                     String str3 = getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png";
-                    f.w.a.m.e.e(str3);
-                    f.w.a.m.c.P(createBitmap, str3);
-                    f.w.a.m.i.m("djw_cut_frame_info", str2);
+                    f.w_.a.m.e.e(str3);
+                    f.w_.a.m.c.P(createBitmap, str3);
+                    f.w_.a.m.i.m("djw_cut_frame_info", str2);
                     DjwPop djwPop2 = this.u;
                     if (djwPop2 != null) {
                         djwPop2.a0();
@@ -9151,7 +9151,7 @@ public class LmZbActivity extends BaseActivity {
                         switch (id) {
                             case R.id.iv_pmd /* 2131362656 */:
                             case R.id.iv_pmd2 /* 2131362657 */:
-                                this.o = f.w.a.m.f.a(this.n);
+                                this.o = f.w_.a.m.f.a(this.n);
                                 this.l.y0(this.n);
                                 this.l.a0();
                                 return;
@@ -9190,11 +9190,11 @@ public class LmZbActivity extends BaseActivity {
                                                 return;
                                             case R.id.iv_tool_djw /* 2131362813 */:
                                             case R.id.iv_tool_djw2 /* 2131362814 */:
-                                                if (f.w.a.b.b.s()) {
+                                                if (f.w_.a.b.b.s()) {
                                                     w4(false);
                                                     return;
                                                 } else {
-                                                    f.r.a.g.e.e();
+                                                    f.r_.a.g.e.e();
                                                     return;
                                                 }
                                             case R.id.iv_tool_fs /* 2131362815 */:
@@ -9203,8 +9203,8 @@ public class LmZbActivity extends BaseActivity {
                                                 return;
                                             case R.id.iv_tool_fx_gj /* 2131362817 */:
                                             case R.id.iv_tool_fx_gj2 /* 2131362818 */:
-                                                if (!f.w.a.b.b.s()) {
-                                                    f.r.a.g.e.d(f.r.a.g.e.c0);
+                                                if (!f.w_.a.b.b.s()) {
+                                                    f.r_.a.g.e.d(f.r_.a.g.e.c0);
                                                     return;
                                                 } else {
                                                     v5(true);
@@ -9223,8 +9223,8 @@ public class LmZbActivity extends BaseActivity {
                                                         return;
                                                     case R.id.iv_tool_pm_bz /* 2131362824 */:
                                                     case R.id.iv_tool_pm_bz2 /* 2131362825 */:
-                                                        if (!f.w.a.b.b.t()) {
-                                                            f.r.a.g.e.f(f.r.a.g.e.U);
+                                                        if (!f.w_.a.b.b.t()) {
+                                                            f.r_.a.g.e.f(f.r_.a.g.e.U);
                                                             return;
                                                         }
                                                         l();
@@ -9237,12 +9237,12 @@ public class LmZbActivity extends BaseActivity {
                                                         if (this.n.isRxWzFollow()) {
                                                             if (this.J) {
                                                                 this.Y.setRxShowOrHide(2);
-                                                                f.w.a.m.b.f("人像已隐藏");
+                                                                f.w_.a.m.b.f("人像已隐藏");
                                                             } else {
                                                                 this.Y.setRxShowOrHide(1);
-                                                                f.w.a.m.b.f("人像展示中");
+                                                                f.w_.a.m.b.f("人像展示中");
                                                             }
-                                                            TemplateEntity F = f.r.a.n.g.s.i().F(this.Y);
+                                                            TemplateEntity F = f.r_.a.n.g.s.i().F(this.Y);
                                                             this.g = F;
                                                             List list = (List) this.j.fromJson(F.getBgBeanJson(), new c3(this).getType());
                                                             this.i.clear();
@@ -9253,9 +9253,9 @@ public class LmZbActivity extends BaseActivity {
                                                                 this.Y = this.i.get(i8);
                                                             }
                                                         } else if (this.J) {
-                                                            f.w.a.m.b.f("人像临时隐藏中");
+                                                            f.w_.a.m.b.f("人像临时隐藏中");
                                                         } else {
-                                                            f.w.a.m.b.f("人像临时显示中");
+                                                            f.w_.a.m.b.f("人像临时显示中");
                                                         }
                                                         boolean z8 = !this.J;
                                                         this.K = z8;
@@ -9263,7 +9263,7 @@ public class LmZbActivity extends BaseActivity {
                                                         return;
                                                     case R.id.iv_tool_setting /* 2131362828 */:
                                                     case R.id.iv_tool_setting2 /* 2131362829 */:
-                                                        this.o = f.w.a.m.f.a(this.n);
+                                                        this.o = f.w_.a.m.f.a(this.n);
                                                         this.k.K0(this.n);
                                                         this.k.a0();
                                                         return;
@@ -9276,11 +9276,11 @@ public class LmZbActivity extends BaseActivity {
                                                         break;
                                                     case R.id.iv_tool_tie_zi /* 2131362834 */:
                                                     case R.id.iv_tool_tie_zi2 /* 2131362835 */:
-                                                        if (f.w.a.b.b.w()) {
+                                                        if (f.w_.a.b.b.w()) {
                                                             k6();
                                                             return;
                                                         } else {
-                                                            f.r.a.g.e.d(f.r.a.g.e.i0);
+                                                            f.r_.a.g.e.d(f.r_.a.g.e.i0);
                                                             return;
                                                         }
                                                     case R.id.iv_tool_yun_jin /* 2131362836 */:
@@ -9337,14 +9337,14 @@ public class LmZbActivity extends BaseActivity {
                                                                                 switch (id) {
                                                                                     case R.id.tv_btn_lanm /* 2131364475 */:
                                                                                         this.n.setZbType(4);
-                                                                                        this.o = f.w.a.m.f.a(this.n);
+                                                                                        this.o = f.w_.a.m.f.a(this.n);
                                                                                         this.k.K0(this.n);
                                                                                         e6(true, true);
                                                                                         this.R.m1();
                                                                                         return;
                                                                                     case R.id.tv_btn_lm /* 2131364476 */:
                                                                                         this.n.setZbType(2);
-                                                                                        this.o = f.w.a.m.f.a(this.n);
+                                                                                        this.o = f.w_.a.m.f.a(this.n);
                                                                                         this.k.K0(this.n);
                                                                                         e6(true, true);
                                                                                         this.R.m1();
@@ -9361,8 +9361,8 @@ public class LmZbActivity extends BaseActivity {
                         }
                 }
         }
-        if (!f.w.a.b.b.x() && !f.w.a.b.b.f416f) {
-            f.r.a.g.e.c();
+        if (!f.w_.a.b.b.x() && !f.w_.a.b.b.f416f) {
+            f.r_.a.g.e.c();
             return;
         }
         BgBean bgBean = this.Y;
@@ -9423,7 +9423,7 @@ public class LmZbActivity extends BaseActivity {
         if (camera != null) {
             camera.setPreviewCallback(null);
         }
-        f.r.a.i.d.a aVar = this.B0;
+        f.r_.a.i.d.a aVar = this.B0;
         if (aVar != null) {
             aVar.c();
             this.B0 = null;
@@ -9433,7 +9433,7 @@ public class LmZbActivity extends BaseActivity {
             srsEncoder.stop();
             this.A0 = null;
         }
-        f.r.a.k.i iVar = this.T0;
+        f.r_.a.k.i iVar = this.T0;
         if (iVar != null) {
             iVar.c();
         }
@@ -9443,14 +9443,14 @@ public class LmZbActivity extends BaseActivity {
             this.v.c();
             this.v = null;
         }
-        f.r.a.n.c.e();
+        f.r_.a.n.c.e();
         y4();
-        f.r.a.n.e.b();
-        f.r.a.m.d.e().o(false);
+        f.r_.a.n.e.b();
+        f.r_.a.m.d.e().o(false);
         v4();
         super.onDestroy();
         if (!this.e0) {
-            q.a.a.c.c().l(new f.r.a.d.x());
+            q.a.a.c.c().l(new f.r_.a.d.x());
         }
         F6();
         e4 e4Var = this.m0;
@@ -9463,16 +9463,16 @@ public class LmZbActivity extends BaseActivity {
             this.R.R0(808);
         }
         this.R.S0("M0_0");
-        String a5 = f.w.a.m.f.a(new ArrayList());
+        String a5 = f.w_.a.m.f.a(new ArrayList());
         this.R.S0('g' + a5);
         this.R.B0();
         l5();
         s4();
-        f.w.a.m.a.a(".onDestroy()走完:" + System.currentTimeMillis());
+        f.w_.a.m.a.a(".onDestroy()走完:" + System.currentTimeMillis());
         Z1 = false;
-        f.r.a.g.f.a = false;
-        f.r.a.g.f.b = false;
-        f.r.a.g.f.c = false;
+        f.r_.a.g.f.a = false;
+        f.r_.a.g.f.b = false;
+        f.r_.a.g.f.c = false;
         if (this.L1) {
             if (this.e0) {
                 l();
@@ -9488,7 +9488,7 @@ public class LmZbActivity extends BaseActivity {
         if ((i4 != 4 || keyEvent.getRepeatCount() != 0) && this.t) {
             super.onKeyDown(i4, keyEvent);
             int unicodeChar = keyEvent.getUnicodeChar(keyEvent.getMetaState());
-            f.t.a.f.b("keyCode:" + i4 + ",asciiKey:" + unicodeChar);
+            f.t_.a.f.b("keyCode:" + i4 + ",asciiKey:" + unicodeChar);
             return s5(i4, unicodeChar);
         }
         return super.onKeyDown(i4, keyEvent);
@@ -9502,19 +9502,19 @@ public class LmZbActivity extends BaseActivity {
         this.shootVideoCamera.onPause();
         this.y0 = null;
         if (this.n.isOpenProduct()) {
-            f.r.a.d.f0 f0Var = new f.r.a.d.f0();
+            f.r_.a.d.f0 f0Var = new f.r_.a.d.f0();
             f0Var.h(0);
             f0Var.g(false);
             f0Var.e(this.n);
             q.a.a.c.c().l(f0Var);
         }
-        f.w.a.m.a.a("onPause");
+        f.w_.a.m.a.a("onPause");
     }
 
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.f("testlll", "走了onResume()");
+        f.w_.a.m.a.f("testlll", "走了onResume()");
         this.t = true;
         this.pendantView.setActResume(true);
         LSOSegmentLiveTest lSOSegmentLiveTest = this.shootVideoCamera;
@@ -9527,7 +9527,7 @@ public class LmZbActivity extends BaseActivity {
             beautyPop.l0();
         }
         if (this.n.isOpenProduct()) {
-            f.r.a.d.f0 f0Var = new f.r.a.d.f0();
+            f.r_.a.d.f0 f0Var = new f.r_.a.d.f0();
             f0Var.h(0);
             f0Var.e(this.n);
             f0Var.g(true);
@@ -9539,12 +9539,12 @@ public class LmZbActivity extends BaseActivity {
         }
         m().postDelayed(new y(), 260L);
         J6();
-        f.r.a.g.f.a = this.e0;
+        f.r_.a.g.f.a = this.e0;
         DjwPop djwPop = this.u;
         if (djwPop != null && djwPop.o()) {
             this.u.n0(false);
         }
-        q.a.a.c.c().l(new f.r.a.d.y0());
+        q.a.a.c.c().l(new f.r_.a.d.y0());
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxAppCompatActivity
@@ -9555,44 +9555,44 @@ public class LmZbActivity extends BaseActivity {
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
     public void openVipEvent(OpenVipEvent openVipEvent) {
-        f.r.a.g.e.h();
+        f.r_.a.g.e.h();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     @Override // com.six.common.base.BaseActivity
     public void p() {
         if (this.e0) {
-            this.g = f.r.a.n.g.s.i().w();
+            this.g = f.r_.a.n.g.s.i().w();
         } else {
-            this.g = f.r.a.n.g.s.i().w();
+            this.g = f.r_.a.n.g.s.i().w();
         }
         int i4 = 0;
         if (this.g == null) {
-            f.w.a.m.a.b("aaae", "没有获得选中的我的场景组");
-            TemplateEntity templateEntity = f.r.a.n.g.s.i().m().get(0);
+            f.w_.a.m.a.b("aaae", "没有获得选中的我的场景组");
+            TemplateEntity templateEntity = f.r_.a.n.g.s.i().m().get(0);
             this.g = templateEntity;
             templateEntity.setTemplateIsSel(true);
-            f.r.a.n.g.s.i().H(this.g);
-            f.r.a.d.i0 i0Var = new f.r.a.d.i0();
+            f.r_.a.n.g.s.i().H(this.g);
+            f.r_.a.d.i0 i0Var = new f.r_.a.d.i0();
             i0Var.i(this.g.getTemplateName());
             i0Var.j(1);
             q.a.a.c.c().l(i0Var);
         }
-        f.w.a.m.a.b("aatt", "initData_当前选中场景组:" + this.g.getTemplateName());
+        f.w_.a.m.a.b("aatt", "initData_当前选中场景组:" + this.g.getTemplateName());
         I4();
-        if (!f.w.a.m.i.a("djw_is_gl_set")) {
-            this.shootVideoCameraTouchView.setShowCut(f.w.a.m.i.a("djw_is_cut"));
+        if (!f.w_.a.m.i.a("djw_is_gl_set")) {
+            this.shootVideoCameraTouchView.setShowCut(f.w_.a.m.i.a("djw_is_cut"));
         }
         if (this.r0) {
             w4(true);
         }
-        ControllerService g4 = f.r.a.m.d.e().g();
+        ControllerService g4 = f.r_.a.m.d.e().g();
         if (!(g4 != null && g4.v() == 2 && g4.x() == 3)) {
             try {
-                i4 = Integer.parseInt(f.w.a.b.b.i());
+                i4 = Integer.parseInt(f.w_.a.b.b.i());
             } catch (Exception unused) {
             }
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).B2(i4), new k1());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).B2(i4), new k1());
         }
         l();
         SoundEffectPlayPop soundEffectPlayPop = new SoundEffectPlayPop(this);
@@ -9642,14 +9642,14 @@ public class LmZbActivity extends BaseActivity {
                     sb.append(c5);
                 }
                 String sb2 = sb.toString();
-                f.w.a.m.a.b("aaae", "number:" + sb2);
+                f.w_.a.m.a.b("aaae", "number:" + sb2);
                 if (TextUtils.isEmpty(sb2)) {
                     bgBean.setBgName(bgName + "1");
                 } else {
                     String sb3 = sb.reverse().toString();
                     String replace = bgName.replace(sb3, "");
-                    f.w.a.m.a.b("aaae", "number:" + sb3);
-                    f.w.a.m.a.b("aaae", "startName:" + replace);
+                    f.w_.a.m.a.b("aaae", "number:" + sb3);
+                    f.w_.a.m.a.b("aaae", "startName:" + replace);
                     bgBean.setBgName(replace + (Integer.parseInt(sb3) + 1));
                 }
                 p4(bgBean);
@@ -9662,7 +9662,7 @@ public class LmZbActivity extends BaseActivity {
         LSOSegmentLiveTest lSOSegmentLiveTest = this.shootVideoCamera;
         if (lSOSegmentLiveTest != null && lSOSegmentLiveTest.isBackGroundAdding()) {
             if (z4) {
-                f.w.a.m.b.f("您切换场景过快~");
+                f.w_.a.m.b.f("您切换场景过快~");
             } else {
                 this.R.U0("您切换场景过快~");
             }
@@ -9687,13 +9687,13 @@ public class LmZbActivity extends BaseActivity {
             }
             this.h = 0;
         }
-        f.t.a.f.b("nextBg_selBgPosition:" + this.h);
+        f.t_.a.f.b("nextBg_selBgPosition:" + this.h);
         this.Z = 1;
         c6(this.g, this.h);
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void pendantSetting(f.r.a.d.c0 c0Var) {
+    public void pendantSetting(f.r_.a.d.c0 c0Var) {
         this.pendantView.s();
         this.shootVideoCameraTouchView.v0(c0Var.a());
         d6(c0Var.a());
@@ -9704,17 +9704,17 @@ public class LmZbActivity extends BaseActivity {
     @SuppressLint({"InvalidWakeLockTag"})
     public void q() {
         getWindow().addFlags(128);
-        f.w.b.a c5 = f.w.b.a.c();
+        f.w_.b.a c5 = f.w_.b.a.c();
         this.W0 = c5;
         c5.j();
         this.Z0 = new u0(this);
-        this.tvYqm.setText(f.w.a.b.b.j().getDiscountCode());
-        f.r.a.g.d dVar = new f.r.a.g.d(m());
+        this.tvYqm.setText(f.w_.a.b.b.j().getDiscountCode());
+        f.r_.a.g.d dVar = new f.r_.a.g.d(m());
         this.R = dVar;
-        f.r.a.p.x.t(dVar);
+        f.r_.a.p.x.t(dVar);
         this.R.s1(new v0());
-        f.w.a.m.a.c("initView");
-        f.w.a.m.c.C(getWindow());
+        f.w_.a.m.a.c("initView");
+        f.w_.a.m.c.C(getWindow());
         this.myImgVideoBannerView.j();
         this.myImgVideoBannerView.setZbBanner(true);
         this.R.D1(this.tvBtnSj, this.tvBtnLm, this.tvBtnLanm, this.tvBtnWlm);
@@ -9722,7 +9722,7 @@ public class LmZbActivity extends BaseActivity {
         this.pendantView.setShootVideoCamera(this.shootVideoCamera);
         this.pendantView.setOnRefreshTemplateCallback(new g1());
         this.R.W0(this.shootVideoCameraTouchView, this.shootVideoCamera);
-        if (f.w.a.b.b.m()) {
+        if (f.w_.a.b.b.m()) {
             this.llStartZb.setVisibility(4);
         }
         this.n = this.R.p0(this.e0);
@@ -9741,24 +9741,24 @@ public class LmZbActivity extends BaseActivity {
                 this.ivShMore.setVisibility(0);
             }
         }
-        this.o = f.w.a.m.f.a(this.n);
+        this.o = f.w_.a.m.f.a(this.n);
         this.llYqm.setZbSettingConfig(this.n);
         this.shootVideoCameraTouchView.setPortraitRecordCallback(new b2());
         if (this.n.isShow16bi9()) {
-            f.r.a.g.a.a = false;
-            f.r.a.g.a.b = (int) (f.w.a.m.c.y() * 1.7777778f);
+            f.r_.a.g.a.a = false;
+            f.r_.a.g.a.b = (int) (f.w_.a.m.c.y() * 1.7777778f);
             this.shootVideoCamera.k();
             this.V0 = LSODataSizeType.TYPE_1080P;
-            if (f.w.a.m.c.y() < 1080) {
+            if (f.w_.a.m.c.y() < 1080) {
                 this.V0 = LSODataSizeType.TYPE_720P;
             }
-            this.sToolbar.getLayoutParams().height = (f.w.a.m.c.i(47.0f) * 7) + f.w.a.m.c.i(110.0f);
+            this.sToolbar.getLayoutParams().height = (f.w_.a.m.c.i(47.0f) * 7) + f.w_.a.m.c.i(110.0f);
         } else {
-            f.r.a.g.a.a = true;
-            f.r.a.g.a.b = f.w.a.m.c.x();
+            f.r_.a.g.a.a = true;
+            f.r_.a.g.a.b = f.w_.a.m.c.x();
             this.shootVideoCamera.l();
             this.V0 = LSODataSizeType.TYPE_FULL;
-            this.sToolbar.getLayoutParams().height = (f.w.a.m.c.i(47.0f) * 9) + f.w.a.m.c.i(130.0f);
+            this.sToolbar.getLayoutParams().height = (f.w_.a.m.c.i(47.0f) * 9) + f.w_.a.m.c.i(130.0f);
         }
         this.flMarquee.e();
         T4();
@@ -9766,7 +9766,7 @@ public class LmZbActivity extends BaseActivity {
         b5();
         R4(false);
         e5();
-        if (f.w.a.m.i.d("key_auto_show_gesture_explain_num", 0) >= 0) {
+        if (f.w_.a.m.i.d("key_auto_show_gesture_explain_num", 0) >= 0) {
             this.theThemeSelectedView.m();
         }
         this.theThemeSelectedView.setIHideViewCallback(new m2());
@@ -9776,7 +9776,7 @@ public class LmZbActivity extends BaseActivity {
         this.lsoLayerProstectArea.setAreaBox(this.n.getProstectRectF());
         this.R.y1(this.lsoLayerProstectArea);
         this.rlFrame.post(new i3());
-        if (!f.w.a.b.b.s()) {
+        if (!f.w_.a.b.b.s()) {
             this.ivVipMarkDjw.setVisibility(0);
             this.ivVipMarkFxGj.setVisibility(0);
             this.ivVipMarkTieZhi.setVisibility(0);
@@ -9784,7 +9784,7 @@ public class LmZbActivity extends BaseActivity {
         }
         if (this.e0) {
             this.R.R0(401);
-            f.w.a.m.a.a("isRecord:" + this.e0);
+            f.w_.a.m.a.a("isRecord:" + this.e0);
             this.rlBottomTool.setVisibility(0);
             this.rlBottomToolZb.setVisibility(8);
             this.flZbTc.setVisibility(8);
@@ -9800,7 +9800,7 @@ public class LmZbActivity extends BaseActivity {
             this.shootTabView.setVisibility(8);
         }
         this.R.R0(328);
-        f.r.a.n.d.g = this.K0;
+        f.r_.a.n.d.g = this.K0;
         this.myImgVideoBannerView.setOnPageChangeListener(new j3());
         this.H0 = new d4();
         l();
@@ -9815,7 +9815,7 @@ public class LmZbActivity extends BaseActivity {
         this.o1 = new LocusAllPop(this, false);
         this.pendantView.setTierSelPop(this.D0);
         this.moveGroup.setOnActionListener(new g0());
-        f.r.a.p.x.z(this.shootVideoCamera);
+        f.r_.a.p.x.z(this.shootVideoCamera);
         this.sToolbar.setOnMyScrollListener(new n0());
     }
 
@@ -9827,14 +9827,14 @@ public class LmZbActivity extends BaseActivity {
         LSOSegmentLiveTest lSOSegmentLiveTest = this.shootVideoCamera;
         if (lSOSegmentLiveTest != null && lSOSegmentLiveTest.isBackGroundAdding()) {
             if (z4) {
-                f.w.a.m.b.f("您切换场景过快~");
+                f.w_.a.m.b.f("您切换场景过快~");
             } else {
                 this.R.U0("您切换场景过快~");
             }
             J6();
             return;
         }
-        if (f.r.a.n.g.s.i().m().size() > 1) {
+        if (f.r_.a.n.g.s.i().m().size() > 1) {
             this.Z = 0;
             this.theThemeSelectedView.j(z4);
             return;
@@ -9843,12 +9843,12 @@ public class LmZbActivity extends BaseActivity {
             if (this.i.size() > 1) {
                 c6(this.g, 0);
             } else if (z4) {
-                f.w.a.m.b.f("没有更多场景了，请先添加场景~");
+                f.w_.a.m.b.f("没有更多场景了，请先添加场景~");
             } else {
                 this.R.U0("没有更多场景了，请先添加场景~");
             }
         } else if (z4) {
-            f.w.a.m.b.f("没有更多场景组了，请先添加场景组~");
+            f.w_.a.m.b.f("没有更多场景组了，请先添加场景组~");
         } else {
             this.R.U0("没有更多场景组了，请先添加场景组~");
         }
@@ -9867,12 +9867,12 @@ public class LmZbActivity extends BaseActivity {
         String str3;
         long j5;
         String str4;
-        if (!f.w.a.b.b.z()) {
+        if (!f.w_.a.b.b.z()) {
             if (z4) {
                 this.R.U0("保存人像位置限时体验已到期！请先在直播端开通VIP！");
                 return;
             } else {
-                f.r.a.g.e.n("人像体验");
+                f.r_.a.g.e.n("人像体验");
                 return;
             }
         }
@@ -9889,10 +9889,10 @@ public class LmZbActivity extends BaseActivity {
                 }
                 return;
             }
-            f.a.c.m1 cameraLayer = this.shootVideoCamera.getCameraLayer();
+            f.a_.c_.m1 cameraLayer = this.shootVideoCamera.getCameraLayer();
             if (this.n.isAllTransitionsDisableOpen() || (this.Y.getrXtransitionsSel().equals("no_animation") && this.n.getSelPortraitTransitions().equals("no_animation"))) {
                 P5(1);
-                if (this.E0 && this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+                if (this.E0 && this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                     this.shootVideoCameraTouchView.setShowFrame(true);
                     return;
                 } else {
@@ -9933,10 +9933,10 @@ public class LmZbActivity extends BaseActivity {
             }
             return;
         }
-        f.a.c.m1 cameraLayer2 = this.shootVideoCamera.getCameraLayer();
+        f.a_.c_.m1 cameraLayer2 = this.shootVideoCamera.getCameraLayer();
         if (this.n.isAllTransitionsDisableOpen() || (this.Y.getrXtransitionsSel().equals("no_animation") && this.n.getSelPortraitTransitions().equals("no_animation"))) {
             P5(2);
-            if (this.E0 && this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+            if (this.E0 && this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                 this.shootVideoCameraTouchView.setShowFrame(true);
                 return;
             } else {
@@ -9973,14 +9973,14 @@ public class LmZbActivity extends BaseActivity {
     public final void r5() {
         this.C0 = false;
         if (!this.n.isOpenCompare()) {
-            f.a.c.m1 m1Var = this.z0;
+            f.a_.c_.m1 m1Var = this.z0;
             if (m1Var != null) {
                 m1Var.G0(false);
             }
             this.viewCompareFrame.setVisibility(8);
             return;
         }
-        f.a.c.m1 m1Var2 = this.z0;
+        f.a_.c_.m1 m1Var2 = this.z0;
         if (m1Var2 != null) {
             m1Var2.G0(true);
             this.viewCompareFrame.setVisibility(0);
@@ -9994,8 +9994,8 @@ public class LmZbActivity extends BaseActivity {
         }
         int i4 = camera.getParameters().getPreviewSize().width;
         int i5 = this.y0.getParameters().getPreviewSize().height;
-        f.w.a.m.a.b("aaat", "width:" + i4);
-        f.w.a.m.a.b("aaat", "height:" + i5);
+        f.w_.a.m.a.b("aaat", "width:" + i4);
+        f.w_.a.m.a.b("aaat", "height:" + i5);
         this.y0.setPreviewCallback(null);
         if (this.n.isOpenCompare()) {
             this.y0.setPreviewCallback(new z1(i4, i5));
@@ -10006,17 +10006,17 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void refreshBgVolume(f.r.a.d.i iVar) {
-        f.a.c.k V;
+    public void refreshBgVolume(f.r_.a.d.i iVar) {
+        f.a_.c_.k V;
         if (iVar.a() != null && iVar.b() == 0) {
             BgBean bgBean = this.i.get(this.h);
             bgBean.setBgVolume(iVar.a().getBgVolume());
-            f.w.a.m.a.f("testlll", "走了refreshBgVolume的setBgVolume");
+            f.w_.a.m.a.f("testlll", "走了refreshBgVolume的setBgVolume");
             N5(bgBean);
             if (iVar.c()) {
-                this.g.setBgBeanJson(f.w.a.m.f.a(this.i));
-                f.r.a.n.g.s.i().H(this.g);
-                q.a.a.c.c().l(new f.r.a.d.i(bgBean, 1));
+                this.g.setBgBeanJson(f.w_.a.m.f.a(this.i));
+                f.r_.a.n.g.s.i().H(this.g);
+                q.a.a.c.c().l(new f.r_.a.d.i(bgBean, 1));
                 TierSelPop tierSelPop = this.D0;
                 if (tierSelPop != null) {
                     tierSelPop.n1(this.g, bgBean);
@@ -10030,17 +10030,17 @@ public class LmZbActivity extends BaseActivity {
             float allVoiceNum = this.n.getAllVoiceNum() / 100.0f;
             if (this.c0 != null) {
                 float soundEffectVolume = (this.n.getSoundEffectVolume() / 100.0f) * allVoiceNum;
-                if (f.w.a.m.i.a("is_close_voice")) {
+                if (f.w_.a.m.i.a("is_close_voice")) {
                     soundEffectVolume = 0.0f;
                 }
                 this.c0.setVolume(soundEffectVolume, soundEffectVolume);
             }
-            f.w.a.m.a.f("testlll", "走声音总开关改变.isBgVoiceOpen()：" + this.Y.isBgVoiceOpen());
+            f.w_.a.m.a.f("testlll", "走声音总开关改变.isBgVoiceOpen()：" + this.Y.isBgVoiceOpen());
             N5(this.Y);
-            for (f.a.c.m1 m1Var : this.shootVideoCamera.getOverLayerList()) {
-                if (f.r.a.p.g0.a(m1Var.T()) && (V = m1Var.V()) != null) {
-                    PendantCustomEntity h4 = f.r.a.n.d.h(Long.parseLong(m1Var.T()));
-                    if (h4 == null || !h4.getIsOpenVoice() || f.w.a.m.i.a("is_close_voice")) {
+            for (f.a_.c_.m1 m1Var : this.shootVideoCamera.getOverLayerList()) {
+                if (f.r_.a.p.g0.a(m1Var.T()) && (V = m1Var.V()) != null) {
+                    PendantCustomEntity h4 = f.r_.a.n.d.h(Long.parseLong(m1Var.T()));
+                    if (h4 == null || !h4.getIsOpenVoice() || f.w_.a.m.i.a("is_close_voice")) {
                         V.b(0.0f);
                     } else {
                         V.b((h4.getVoiceNum().intValue() / 100.0f) * allVoiceNum);
@@ -10051,8 +10051,8 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void rxPositionSave(f.r.a.d.h0 h0Var) {
-        if (f.w.a.b.b.z()) {
+    public void rxPositionSave(f.r_.a.d.h0 h0Var) {
+        if (f.w_.a.b.b.z()) {
             E5(true, 1);
         }
     }
@@ -10073,72 +10073,72 @@ public class LmZbActivity extends BaseActivity {
     /* JADX WARN: Failed to find 'out' block for switch in B:19:0x0026. Please report as an issue. */
     public boolean s5(int i4, int i5) {
         if (i4 == 61) {
-            f.t.a.f.b("--");
+            f.t_.a.f.b("--");
         } else if (i4 == 67) {
-            q.a.a.c.c().l(new f.r.a.d.k(211));
+            q.a.a.c.c().l(new f.r_.a.d.k(211));
         } else if (i4 == 160) {
-            q.a.a.c.c().l(new f.r.a.d.k(109));
+            q.a.a.c.c().l(new f.r_.a.d.k(109));
         } else if (i4 == 92) {
-            q.a.a.c.c().l(new f.r.a.d.k(111));
+            q.a.a.c.c().l(new f.r_.a.d.k(111));
         } else if (i4 != 93) {
             if (i4 != 122) {
                 if (i4 != 123) {
                     if (i4 == 157) {
-                        q.a.a.c.c().l(new f.r.a.d.k(210));
+                        q.a.a.c.c().l(new f.r_.a.d.k(210));
                     } else if (i4 != 158) {
                         switch (i4) {
                             case 19:
-                                q.a.a.c.c().l(new f.r.a.d.k(102));
+                                q.a.a.c.c().l(new f.r_.a.d.k(102));
                                 break;
                             case 20:
-                                q.a.a.c.c().l(new f.r.a.d.k(103));
+                                q.a.a.c.c().l(new f.r_.a.d.k(103));
                                 break;
                             case 21:
-                                q.a.a.c.c().l(new f.r.a.d.k(221));
+                                q.a.a.c.c().l(new f.r_.a.d.k(221));
                                 break;
                             case 22:
-                                q.a.a.c.c().l(new f.r.a.d.k(220));
+                                q.a.a.c.c().l(new f.r_.a.d.k(220));
                                 break;
                             default:
                                 switch (i4) {
                                     case 144:
-                                        q.a.a.c.c().l(new f.r.a.d.k(108));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(108));
                                         break;
                                     case 145:
                                         break;
                                     case 146:
-                                        q.a.a.c.c().l(new f.r.a.d.k(206));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(206));
                                         break;
                                     case 147:
-                                        q.a.a.c.c().l(new f.r.a.d.k(110));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(110));
                                         break;
                                     case 148:
-                                        q.a.a.c.c().l(new f.r.a.d.k(207));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(207));
                                         break;
                                     case 149:
                                         break;
                                     case 150:
-                                        q.a.a.c.c().l(new f.r.a.d.k(208));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(208));
                                         break;
                                     case 151:
                                         break;
                                     case 152:
-                                        q.a.a.c.c().l(new f.r.a.d.k(205));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(205));
                                         break;
                                     case 153:
-                                        q.a.a.c.c().l(new f.r.a.d.k(209));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(209));
                                         break;
                                     case 154:
-                                        q.a.a.c.c().l(new f.r.a.d.k(104));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(104));
                                         break;
                                     case 155:
-                                        q.a.a.c.c().l(new f.r.a.d.k(105));
+                                        q.a.a.c.c().l(new f.r_.a.d.k(105));
                                         break;
                                     default:
                                         return false;
                                 }
                             case 23:
-                                q.a.a.c.c().l(new f.r.a.d.k(212));
+                                q.a.a.c.c().l(new f.r_.a.d.k(212));
                                 break;
                         }
                     } else {
@@ -10146,9 +10146,9 @@ public class LmZbActivity extends BaseActivity {
                         N6(false);
                     }
                 }
-                q.a.a.c.c().l(new f.r.a.d.k(107));
+                q.a.a.c.c().l(new f.r_.a.d.k(107));
             }
-            q.a.a.c.c().l(new f.r.a.d.k(106));
+            q.a.a.c.c().l(new f.r_.a.d.k(106));
         } else {
             int i6 = this.L;
             if (i6 == 1) {
@@ -10170,7 +10170,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void shootSelSceneEvent(f.r.a.d.k0 k0Var) {
+    public void shootSelSceneEvent(f.r_.a.d.k0 k0Var) {
         if (k0Var.a() != null) {
             this.O0 = false;
             z5(k0Var.a(), 0);
@@ -10178,7 +10178,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void soketConnectState(f.r.a.d.l lVar) {
+    public void soketConnectState(f.r_.a.d.l lVar) {
         lVar.a();
         if (lVar.a() != 3) {
             return;
@@ -10187,18 +10187,18 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void startZb(f.r.a.d.l0 l0Var) {
+    public void startZb(f.r_.a.d.l0 l0Var) {
         this.p = true;
         this.tvStartZb.setText("下播");
         this.ivStartZb.setImageResource(R.drawable.sel_zb_stop_bg);
         Q4(false);
         l0Var.a();
         this.R.K1(1, l0Var.a() + 1);
-        f.w.a.m.b.f("已准备就绪，请到直播平台开启直播");
+        f.w_.a.m.b.f("已准备就绪，请到直播平台开启直播");
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void stopPlayEvent(f.r.a.d.m0 m0Var) {
+    public void stopPlayEvent(f.r_.a.d.m0 m0Var) {
         if (!m0Var.a()) {
             l5();
             return;
@@ -10210,8 +10210,8 @@ public class LmZbActivity extends BaseActivity {
             }
             this.c0.release();
             this.c0 = null;
-            this.R.S0("H4_" + f.r.a.n.e.a() + "_0");
-            q.a.a.c.c().l(new f.r.a.d.x0());
+            this.R.S0("H4_" + f.r_.a.n.e.a() + "_0");
+            q.a.a.c.c().l(new f.r_.a.d.x0());
         }
         G4();
     }
@@ -10231,39 +10231,39 @@ public class LmZbActivity extends BaseActivity {
             String soundEffectPath = soundEffectEntity.getSoundEffectPath();
             Log.i(this.b, "play: 开始播放了");
             if (TextUtils.isEmpty(soundEffectPath)) {
-                f.w.a.m.b.f("资源不存在");
+                f.w_.a.m.b.f("资源不存在");
                 return;
             }
-            f.r.a.n.e.d = soundEffectEntity.getSoundEffectLyricPath();
-            f.w.a.m.a.c("playPath:" + soundEffectPath);
+            f.r_.a.n.e.d = soundEffectEntity.getSoundEffectLyricPath();
+            f.w_.a.m.a.c("playPath:" + soundEffectPath);
             boolean z4 = true;
-            if (soundEffectEntity.getSoundEffectType() == 1 && f.r.a.n.e.a().equals(soundEffectEntity.getId()) && (mediaPlayer = this.c0) != null && !mediaPlayer.isPlaying()) {
+            if (soundEffectEntity.getSoundEffectType() == 1 && f.r_.a.n.e.a().equals(soundEffectEntity.getId()) && (mediaPlayer = this.c0) != null && !mediaPlayer.isPlaying()) {
                 this.c0.start();
                 G4();
-                f.r.a.n.e.a.setPlay(true);
+                f.r_.a.n.e.a.setPlay(true);
                 this.R.S0("H4_" + soundEffectEntity.getId() + "_1");
-                q.a.a.c.c().l(new f.r.a.d.d1());
-                f.w.a.m.a.b("aaat", "暂停再次播放");
+                q.a.a.c.c().l(new f.r_.a.d.d1());
+                f.w_.a.m.a.b("aaat", "暂停再次播放");
                 return;
             }
-            f.w.a.m.a.b("aaat", "重新开始播放");
+            f.w_.a.m.a.b("aaat", "重新开始播放");
             l5();
             MediaPlayer mediaPlayer2 = new MediaPlayer();
             this.c0 = mediaPlayer2;
             mediaPlayer2.setDataSource(soundEffectPath);
             float soundEffectVolume = this.n.getSoundEffectVolume() / 100.0f;
-            if (f.w.a.m.i.a("is_close_voice")) {
+            if (f.w_.a.m.i.a("is_close_voice")) {
                 soundEffectVolume = 0.0f;
             }
             this.c0.setVolume(soundEffectVolume, soundEffectVolume);
             if (soundEffectEntity.getSoundEffectType() == 1) {
                 MediaPlayer mediaPlayer3 = this.c0;
-                if (f.r.a.n.e.c != 2) {
+                if (f.r_.a.n.e.c != 2) {
                     z4 = false;
                 }
                 mediaPlayer3.setLooping(z4);
             }
-            if (f.w.a.m.i.a("is_open_voice_alarm")) {
+            if (f.w_.a.m.i.a("is_open_voice_alarm")) {
                 this.c0.setAudioAttributes(new AudioAttributes.Builder().setUsage(4).setContentType(2).build());
             } else {
                 this.c0.setAudioStreamType(3);
@@ -10289,19 +10289,19 @@ public class LmZbActivity extends BaseActivity {
         if (this.shootVideoCamera.m(this.n)) {
             this.shootVideoCamera.setOnCameraLayerTextureOutListener(new x1());
         } else {
-            f.t.a.f.b("绿幕相机开启失败");
+            f.t_.a.f.b("绿幕相机开启失败");
         }
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void taibenEditCloseEvent(f.r.a.d.o0 o0Var) {
+    public void taibenEditCloseEvent(f.r_.a.d.o0 o0Var) {
         if (this.e0) {
-            f.r.a.p.p.m().A();
+            f.r_.a.p.p.m().A();
         }
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void templateGoLmZbEvent(f.r.a.d.q0 q0Var) {
+    public void templateGoLmZbEvent(f.r_.a.d.q0 q0Var) {
         TemplateEntity d5 = q0Var.d();
         switch (q0Var.a()) {
             case 0:
@@ -10328,7 +10328,7 @@ public class LmZbActivity extends BaseActivity {
                 this.Y.getBgPath();
                 this.Y.getCreteTime();
                 this.theThemeSelectedView.k();
-                f.w.a.m.a.b("aabb", "selBgPosition:" + this.h);
+                f.w_.a.m.a.b("aabb", "selBgPosition:" + this.h);
                 K5(this.g.getId().longValue(), this.h);
                 if (((BgBean) list.get(this.h)).getCreteTime() != this.Y.getCreteTime()) {
                     m().postDelayed(new c4(), 50L);
@@ -10351,9 +10351,9 @@ public class LmZbActivity extends BaseActivity {
                         String productPath = productBean.getProductPath();
                         if (!TextUtils.isEmpty(productPath)) {
                             if (new File(productPath).exists()) {
-                                this.s0.add(new f.r.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
+                                this.s0.add(new f.r_.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
                             } else if (productPath.contains("htt")) {
-                                this.s0.add(new f.r.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
+                                this.s0.add(new f.r_.a.q.u.a(productBean.getProductPath(), productBean.getName(), productBean.getProductType(), 3000L, productBean.getCreteTime(), productBean.getThemeId()));
                             }
                         }
                         productBean.setSel(false);
@@ -10376,7 +10376,7 @@ public class LmZbActivity extends BaseActivity {
                 Z1 = false;
                 this.Y.setCurrentForeground(this.myImgVideoBannerView.getCurrentItem());
                 this.D0.g1(this.Y.getProductBeanList(), this.myImgVideoBannerView.getCurrentItem(), this.n.isOpenProduct());
-                if (!f.r.a.n.d.d || TextUtils.isEmpty(f.r.a.n.d.f375f) || !f.r.a.n.d.f375f.equals("前景")) {
+                if (!f.r_.a.n.d.d || TextUtils.isEmpty(f.r_.a.n.d.f375f) || !f.r_.a.n.d.f375f.equals("前景")) {
                     this.moveGroup.setShowFrame(false);
                 } else if (this.s0.size() == 0) {
                     this.moveGroup.setShowFrame(false);
@@ -10386,7 +10386,7 @@ public class LmZbActivity extends BaseActivity {
                 BgBean bgBean = this.Y;
                 if (bgBean != null) {
                     List<BgBean.ProductBean> productBeanList = bgBean.getProductBeanList();
-                    f.r.a.q.u.a aVar = this.s0.get(this.myImgVideoBannerView.getCurrentItem());
+                    f.r_.a.q.u.a aVar = this.s0.get(this.myImgVideoBannerView.getCurrentItem());
                     for (int i4 = 0; i4 < productBeanList.size(); i4++) {
                         if (aVar.b.equals(productBeanList.get(i4).getProductPath()) && aVar.d == productBeanList.get(i4).getCreteTime()) {
                             productBeanList.get(i4).setSel(true);
@@ -10396,7 +10396,7 @@ public class LmZbActivity extends BaseActivity {
                             productBeanList.get(i4).setSel(false);
                         }
                     }
-                    f.w.a.m.d.a(new d());
+                    f.w_.a.m.d.a(new d());
                     return;
                 }
                 return;
@@ -10410,7 +10410,7 @@ public class LmZbActivity extends BaseActivity {
                     this.g = d5;
                 }
                 this.theThemeSelectedView.k();
-                f.w.a.m.a.b("aatt", "演播状态有变:" + this.g.getFinalIsYanBo());
+                f.w_.a.m.a.b("aatt", "演播状态有变:" + this.g.getFinalIsYanBo());
                 c6(this.g, this.h);
                 return;
             case 5:
@@ -10426,7 +10426,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void tierPortraitSaveLocationEvent(f.r.a.d.u0 u0Var) {
+    public void tierPortraitSaveLocationEvent(f.r_.a.d.u0 u0Var) {
         switch (u0Var.d()) {
             case 0:
                 E5(u0Var.j(), u0Var.b());
@@ -10434,11 +10434,11 @@ public class LmZbActivity extends BaseActivity {
             case 1:
                 BgBean bgBean = this.i.get(this.h);
                 bgBean.setBgVolume(u0Var.a());
-                f.w.a.m.a.f("testlll", "tierPortraitSaveLocationEvent=1的setBgVolume");
+                f.w_.a.m.a.f("testlll", "tierPortraitSaveLocationEvent=1的setBgVolume");
                 N5(bgBean);
-                this.g.setBgBeanJson(f.w.a.m.f.a(this.i));
-                f.r.a.n.g.s.i().H(this.g);
-                q.a.a.c.c().l(new f.r.a.d.i(bgBean, 1));
+                this.g.setBgBeanJson(f.w_.a.m.f.a(this.i));
+                f.r_.a.n.g.s.i().H(this.g);
+                q.a.a.c.c().l(new f.r_.a.d.i(bgBean, 1));
                 TierSelPop tierSelPop = this.D0;
                 if (tierSelPop != null) {
                     tierSelPop.n1(this.g, bgBean);
@@ -10473,11 +10473,11 @@ public class LmZbActivity extends BaseActivity {
             default:
                 return;
             case 10:
-                if (f.w.a.b.b.s()) {
+                if (f.w_.a.b.b.s()) {
                     w4(false);
                     return;
                 } else {
-                    f.r.a.g.e.e();
+                    f.r_.a.g.e.e();
                     return;
                 }
             case 11:
@@ -10499,11 +10499,11 @@ public class LmZbActivity extends BaseActivity {
                     this.x.r0(H4, true);
                     return;
                 }
-                f.r.a.i.d.a aVar = this.w;
+                f.r_.a.i.d.a aVar = this.w;
                 if (aVar != null) {
                     aVar.i();
                     if (this.N.size() == 0) {
-                        f.r.a.i.d.a aVar2 = this.w;
+                        f.r_.a.i.d.a aVar2 = this.w;
                         aVar2.g(aVar2.d());
                     }
                     this.D0.q1();
@@ -10519,11 +10519,11 @@ public class LmZbActivity extends BaseActivity {
             case 14:
                 this.x.t();
                 this.shootVideoCameraTouchView.setShowCut(true);
-                f.r.a.i.d.a aVar3 = this.w;
+                f.r_.a.i.d.a aVar3 = this.w;
                 if (aVar3 != null) {
                     aVar3.i();
                     if (this.N.size() == 0) {
-                        f.r.a.i.d.a aVar4 = this.w;
+                        f.r_.a.i.d.a aVar4 = this.w;
                         aVar4.g(aVar4.d());
                     }
                     this.D0.q1();
@@ -10531,7 +10531,7 @@ public class LmZbActivity extends BaseActivity {
                 }
                 return;
             case 15:
-                f.a.c.m1 m1Var = this.x;
+                f.a_.c_.m1 m1Var = this.x;
                 if (m1Var != null) {
                     this.D0.T0(m1Var.I(), this.x.O(), this.x.P());
                     return;
@@ -10554,7 +10554,7 @@ public class LmZbActivity extends BaseActivity {
                 this.R.K0();
                 return;
             case 19:
-                TemplateEntity A = f.r.a.n.g.s.i().A(this.g.getId().longValue());
+                TemplateEntity A = f.r_.a.n.g.s.i().A(this.g.getId().longValue());
                 this.g = A;
                 List list = (List) this.j.fromJson(A.getBgBeanJson(), new z3(this).getType());
                 this.i.clear();
@@ -10565,10 +10565,10 @@ public class LmZbActivity extends BaseActivity {
                     this.Y = this.i.get(i4);
                 }
                 this.D0.l1(A, this.h, false, 0);
-                this.R.S0("Z14" + f.w.a.m.f.a(this.Y));
+                this.R.S0("Z14" + f.w_.a.m.f.a(this.Y));
                 return;
             case 20:
-                f.r.a.n.d.t(u0Var.h(), 1);
+                f.r_.a.n.d.t(u0Var.h(), 1);
                 this.D0.O0(u0Var.h());
                 this.R.S0("Z151_" + u0Var.h());
                 return;
@@ -10576,7 +10576,7 @@ public class LmZbActivity extends BaseActivity {
                 this.R.K0();
                 return;
             case 22:
-                TemplateEntity A2 = f.r.a.n.g.s.i().A(this.g.getId().longValue());
+                TemplateEntity A2 = f.r_.a.n.g.s.i().A(this.g.getId().longValue());
                 this.g = A2;
                 List list2 = (List) this.j.fromJson(A2.getBgBeanJson(), new a4(this).getType());
                 this.i.clear();
@@ -10612,14 +10612,14 @@ public class LmZbActivity extends BaseActivity {
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void transitionsEvent(f.r.a.d.w0 w0Var) {
+    public void transitionsEvent(f.r_.a.d.w0 w0Var) {
         char c5;
-        f.a.c.m1 m1Var;
+        f.a_.c_.m1 m1Var;
         PendantCustomEntity pendantCustomEntity;
         char c6;
         ZbSettingConfig zbSettingConfig;
-        List<f.a.c.m1> overLayerList;
-        Iterator<f.a.c.m1> it;
+        List<f.a_.c_.m1> overLayerList;
+        Iterator<f.a_.c_.m1> it;
         String transitionsSel;
         long transitionsTime;
         char c7;
@@ -10645,11 +10645,11 @@ public class LmZbActivity extends BaseActivity {
                     return;
                 }
                 u4();
-                if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals("P")) {
+                if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals("P")) {
                     this.shootVideoCameraTouchView.setShowFrame(false);
                 }
                 this.R1 = true;
-                this.J0.add(f.r.a.p.x.A(w0Var.a, w0Var.b, this.shootVideoCamera.getCameraLayer(), new f(), this.S1, this.T1, true));
+                this.J0.add(f.r_.a.p.x.A(w0Var.a, w0Var.b, this.shootVideoCamera.getCameraLayer(), new f(), this.S1, this.T1, true));
                 return;
             }
             return;
@@ -10657,9 +10657,9 @@ public class LmZbActivity extends BaseActivity {
         if (i4 == 2) {
             LSOSegmentLiveTest lSOSegmentLiveTest2 = this.shootVideoCamera;
             if (lSOSegmentLiveTest2 != null) {
-                List<f.a.c.m1> overLayerList2 = lSOSegmentLiveTest2.getOverLayerList();
+                List<f.a_.c_.m1> overLayerList2 = lSOSegmentLiveTest2.getOverLayerList();
                 if (overLayerList2.size() > 0) {
-                    for (f.a.c.m1 m1Var2 : overLayerList2) {
+                    for (f.a_.c_.m1 m1Var2 : overLayerList2) {
                         String T = m1Var2.T();
                         if (!TextUtils.isEmpty(T) && Long.parseLong(T) == w0Var.d) {
                             if (!this.O1) {
@@ -10667,12 +10667,12 @@ public class LmZbActivity extends BaseActivity {
                                 this.Q1 = m1Var2.P();
                             }
                             u4();
-                            if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f)) {
+                            if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f)) {
                                 this.shootVideoCameraTouchView.postDelayed(new g(), 100L);
                             }
                             if (!TextUtils.equals(w0Var.a, "use_locus_anim")) {
                                 this.O1 = true;
-                                this.J0.add(f.r.a.p.x.A(w0Var.a, w0Var.b, m1Var2, new h(w0Var), this.P1, this.Q1, false));
+                                this.J0.add(f.r_.a.p.x.A(w0Var.a, w0Var.b, m1Var2, new h(w0Var), this.P1, this.Q1, false));
                                 return;
                             }
                             String str = w0Var.e;
@@ -10779,28 +10779,28 @@ public class LmZbActivity extends BaseActivity {
             return;
         }
         if (i4 == 5) {
-            if ((f.r.a.g.f.b && !f.r.a.g.f.c) || (m1Var = w0Var.f353f) == null || (pendantCustomEntity = w0Var.g) == null) {
+            if ((f.r_.a.g.f.b && !f.r_.a.g.f.c) || (m1Var = w0Var.f353f) == null || (pendantCustomEntity = w0Var.g) == null) {
                 return;
             }
-            f.w.a.m.a.b("aaat", "设置动画，lsoCamLayer.getTag():" + m1Var.T() + ",pendantCustomEntity.getPendantName():" + pendantCustomEntity.getPendantName());
+            f.w_.a.m.a.b("aaat", "设置动画，lsoCamLayer.getTag():" + m1Var.T() + ",pendantCustomEntity.getPendantName():" + pendantCustomEntity.getPendantName());
             if (m1Var != null) {
                 if (this.n.isAllTransitionsDisableOpen()) {
-                    f.w.a.m.a.f("testu", "走了挂件添加成功不做动画");
+                    f.w_.a.m.a.f("testu", "走了挂件添加成功不做动画");
                     return;
                 }
                 if (pendantCustomEntity.getTransitionsTime() == 0 || TextUtils.isEmpty(pendantCustomEntity.getTransitionsSel()) || pendantCustomEntity.getTransitionsSel().equals("no_animation")) {
                     if (this.n.getPendantTransitionsTime() == 0 || TextUtils.isEmpty(this.n.getSelPendantTransitions())) {
                         if (this.shootVideoCameraTouchView != null) {
-                            if (this.E0 || f.r.a.n.d.e) {
-                                String str2 = f.r.a.n.d.f375f;
+                            if (this.E0 || f.r_.a.n.d.e) {
+                                String str2 = f.r_.a.n.d.f375f;
                                 if (this.N0) {
                                     str2 = this.M0.b2();
                                 }
-                                if (f.r.a.n.d.e) {
+                                if (f.r_.a.n.d.e) {
                                     str2 = "T1";
                                 }
                                 this.shootVideoCameraTouchView.setShowFrame(true, str2);
-                                f.w.a.m.a.f("testnnn", "显示动画框");
+                                f.w_.a.m.a.f("testnnn", "显示动画框");
                                 return;
                             }
                             return;
@@ -10808,28 +10808,28 @@ public class LmZbActivity extends BaseActivity {
                         return;
                     }
                     if (!this.n.getSelPendantTransitions().equals("no_animation")) {
-                        if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f)) {
+                        if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f)) {
                             this.shootVideoCameraTouchView.postDelayed(new k(), 100L);
                         }
-                        this.J0.add(f.r.a.p.x.A(this.n.getSelPendantTransitions(), this.n.getPendantTransitionsTime(), m1Var, new l(), m1Var.O(), m1Var.P(), false));
+                        this.J0.add(f.r_.a.p.x.A(this.n.getSelPendantTransitions(), this.n.getPendantTransitionsTime(), m1Var, new l(), m1Var.O(), m1Var.P(), false));
                         return;
                     }
                     if (this.shootVideoCameraTouchView == null || !this.E0) {
                         return;
                     }
-                    String str3 = f.r.a.n.d.f375f;
+                    String str3 = f.r_.a.n.d.f375f;
                     if (this.N0) {
                         str3 = this.M0.b2();
                     }
                     this.shootVideoCameraTouchView.setShowFrame(true, str3);
-                    f.w.a.m.a.f("testnnn", "显示动画框");
+                    f.w_.a.m.a.f("testnnn", "显示动画框");
                     return;
                 }
-                if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f)) {
+                if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f)) {
                     this.shootVideoCameraTouchView.postDelayed(new i(), 100L);
                 }
                 if (!TextUtils.equals(pendantCustomEntity.getTransitionsSel(), "use_locus_anim")) {
-                    this.J0.add(f.r.a.p.x.A(pendantCustomEntity.getTransitionsSel(), pendantCustomEntity.getTransitionsTime(), m1Var, new j(), m1Var.O(), m1Var.P(), false));
+                    this.J0.add(f.r_.a.p.x.A(pendantCustomEntity.getTransitionsSel(), pendantCustomEntity.getTransitionsTime(), m1Var, new j(), m1Var.O(), m1Var.P(), false));
                     return;
                 }
                 String tier = pendantCustomEntity.getTier();
@@ -10935,11 +10935,11 @@ public class LmZbActivity extends BaseActivity {
                     String selPortraitTransitions = this.n.getSelPortraitTransitions();
                     v5(true);
                     u4();
-                    if (this.E0 && this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+                    if (this.E0 && this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                         this.shootVideoCameraTouchView.setShowFrame(false);
                     }
-                    f.r.a.p.x.t(this.R);
-                    this.J0.add(f.r.a.p.x.A(selPortraitTransitions, portraitTransitionsTime, this.shootVideoCamera.getCameraLayer(), new m(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), true));
+                    f.r_.a.p.x.t(this.R);
+                    this.J0.add(f.r_.a.p.x.A(selPortraitTransitions, portraitTransitionsTime, this.shootVideoCamera.getCameraLayer(), new m(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), true));
                     return;
                 }
                 long j4 = this.Y.getrXtransitionsTime();
@@ -10955,11 +10955,11 @@ public class LmZbActivity extends BaseActivity {
                 }
                 v5(true);
                 u4();
-                if (this.E0 && this.J && TextUtils.equals("P", f.r.a.n.d.f375f)) {
+                if (this.E0 && this.J && TextUtils.equals("P", f.r_.a.n.d.f375f)) {
                     this.shootVideoCameraTouchView.setShowFrame(false);
                 }
-                f.r.a.p.x.t(this.R);
-                this.J0.add(f.r.a.p.x.A(str4, j4, this.shootVideoCamera.getCameraLayer(), new n(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), true));
+                f.r_.a.p.x.t(this.R);
+                this.J0.add(f.r_.a.p.x.A(str4, j4, this.shootVideoCamera.getCameraLayer(), new n(), this.shootVideoCamera.getCameraLayer().O(), this.shootVideoCamera.getCameraLayer().P(), true));
                 return;
             }
             return;
@@ -10967,28 +10967,28 @@ public class LmZbActivity extends BaseActivity {
         if (i4 != 7) {
             return;
         }
-        int[] iArr = {f.r.a.n.d.a.size() + 1};
-        f.w.a.m.a.f("aaat", "总共:剩余" + iArr[0]);
+        int[] iArr = {f.r_.a.n.d.a_.size() + 1};
+        f.w_.a.m.a.f("aaat", "总共:剩余" + iArr[0]);
         LSOSegmentLiveTest lSOSegmentLiveTest3 = this.shootVideoCamera;
         if (lSOSegmentLiveTest3 == null || (overLayerList = lSOSegmentLiveTest3.getOverLayerList()) == null || overLayerList.size() == 0) {
             return;
         }
-        Iterator<f.a.c.m1> it2 = overLayerList.iterator();
+        Iterator<f.a_.c_.m1> it2 = overLayerList.iterator();
         while (it2.hasNext()) {
-            f.a.c.m1 next = it2.next();
+            f.a_.c_.m1 next = it2.next();
             String T2 = next.T();
             if (TextUtils.isEmpty(T2)) {
                 it = it2;
             } else {
                 PendantCustomEntity K4 = K4(T2);
-                f.w.a.m.a.b("aatt", "lsoCamLayerPendant.getPendantName():" + K4.getPendantName() + ",transitionsSel:" + K4.getTransitionsSel());
+                f.w_.a.m.a.b("aatt", "lsoCamLayerPendant.getPendantName():" + K4.getPendantName() + ",transitionsSel:" + K4.getTransitionsSel());
                 if (K4.getTransitionsSel().equals("no_animation")) {
                     ZbSettingConfig zbSettingConfig2 = this.n;
                     if (zbSettingConfig2 != null) {
                         transitionsSel = zbSettingConfig2.getSelPendantTransitions();
                         transitionsTime = this.n.getPendantTransitionsTime();
                     } else {
-                        f.w.a.m.a.f("testu", "走了zbSettingConfig=null挂件:剩余" + iArr[0]);
+                        f.w_.a.m.a.f("testu", "走了zbSettingConfig=null挂件:剩余" + iArr[0]);
                         iArr[0] = iArr[0] - 1;
                         w5(iArr);
                     }
@@ -11014,10 +11014,10 @@ public class LmZbActivity extends BaseActivity {
                     if (transitionsSel.equals("no_animation")) {
                         iArr[c7] = iArr[c7] - 1;
                         w5(iArr);
-                        f.w.a.m.a.f("testu", "走了transitionsSel.equals(TransitionsGloable.NO_ANIMATION)挂件:剩余" + iArr[c7]);
+                        f.w_.a.m.a.f("testu", "走了transitionsSel.equals(TransitionsGloable.NO_ANIMATION)挂件:剩余" + iArr[c7]);
                     } else {
-                        f.w.a.m.a.f("testppp", "pendantLsoCamLayer.getPositionX()=" + next.O() + ",pendantLsoCamLayer.getPositionY()=" + next.P());
-                        f.w.a.m.a.f("testppp", "lsoCamLayerPendant.getCenterPositionX()=" + K4.getCenterPositionX() + ",lsoCamLayerPendant.getCenterPositionY()=" + K4.getCenterPositionY());
+                        f.w_.a.m.a.f("testppp", "pendantLsoCamLayer.getPositionX()=" + next.O() + ",pendantLsoCamLayer.getPositionY()=" + next.P());
+                        f.w_.a.m.a.f("testppp", "lsoCamLayerPendant.getCenterPositionX()=" + K4.getCenterPositionX() + ",lsoCamLayerPendant.getCenterPositionY()=" + K4.getCenterPositionY());
                         if (TextUtils.equals("use_locus_anim", transitionsSel)) {
                             iArr[0] = iArr[0] - 1;
                             String tier2 = K4.getTier();
@@ -11048,8 +11048,8 @@ public class LmZbActivity extends BaseActivity {
                         } else {
                             float centerPositionX = K4.getCenterPositionX();
                             float centerPositionY = K4.getCenterPositionY();
-                            if (!f.r.a.g.a.a) {
-                                List<Float> c8 = f.r.a.g.a.c(f.w.a.m.c.y(), f.w.a.m.c.x(), f.r.a.g.a.c, f.r.a.g.a.d, centerPositionX, centerPositionY, true);
+                            if (!f.r_.a.g.a.a) {
+                                List<Float> c8 = f.r_.a.g.a.c(f.w_.a.m.c.y(), f.w_.a.m.c.x(), f.r_.a.g.a.c, f.r_.a.g.a.d, centerPositionX, centerPositionY, true);
                                 centerPositionX = c8.get(1).floatValue();
                                 centerPositionY = c8.get(2).floatValue();
                             }
@@ -11058,14 +11058,14 @@ public class LmZbActivity extends BaseActivity {
                             if (f5 != 0.0f || f6 != 0.0f) {
                                 next.k0(f5, f6);
                             }
-                            this.J0.add(f.r.a.p.x.A(transitionsSel, j5, next, new o(iArr), next.O(), next.P(), false));
+                            this.J0.add(f.r_.a.p.x.A(transitionsSel, j5, next, new o(iArr), next.O(), next.P(), false));
                         }
                     }
                 } else {
                     it = it2;
                     iArr[0] = iArr[0] - 1;
                     w5(iArr);
-                    f.w.a.m.a.f("testu", "走了transitionsTime==0挂件:剩余" + iArr[0]);
+                    f.w_.a.m.a.f("testu", "走了transitionsTime==0挂件:剩余" + iArr[0]);
                 }
                 it2 = it;
             }
@@ -11131,17 +11131,17 @@ public class LmZbActivity extends BaseActivity {
         this.X0 = intent.getBooleanExtra("isShowEdit", false);
         this.n1 = intent.getBooleanExtra("showGjPop", false);
         this.r1 = intent.getIntExtra("tcId", -1);
-        f.r.a.g.f.a = this.e0;
-        if (f.w.a.m.i.a("is_good_mode")) {
-            f.a.a.b.h();
+        f.r_.a.g.f.a = this.e0;
+        if (f.w_.a.m.i.a("is_good_mode")) {
+            f.a_.a_.b.h();
         } else {
-            f.a.a.b.g();
+            f.a_.a_.b.g();
         }
     }
 
     public final void v4() {
-        f.r.a.p.p.m().s();
-        f.r.a.p.r.s().I();
+        f.r_.a.p.p.m().s();
+        f.r_.a.p.r.s().I();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -11177,25 +11177,25 @@ public class LmZbActivity extends BaseActivity {
     public final void w4(boolean z4) {
         if (this.u0 == null) {
             l();
-            this.u0 = new f.w.a.m.k(this);
+            this.u0 = new f.w_.a.m.k(this);
         }
         this.u0.g(new n3(z4), false);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void w5(int[] iArr) {
-        if (f.r.a.g.f.b || iArr[0] != 0 || this.M0.l2()) {
+        if (f.r_.a.g.f.b || iArr[0] != 0 || this.M0.l2()) {
             return;
         }
         runOnUiThread(new p());
     }
 
-    public void w6(f.a.c.m1 m1Var, String str, long j4, String str2) {
+    public void w6(f.a_.c_.m1 m1Var, String str, long j4, String str2) {
         u4();
-        if (this.E0 && !TextUtils.isEmpty(f.r.a.n.d.f375f) && f.r.a.n.d.f375f.equals(str2)) {
+        if (this.E0 && !TextUtils.isEmpty(f.r_.a.n.d.f375f) && f.r_.a.n.d.f375f.equals(str2)) {
             this.shootVideoCameraTouchView.setShowFrame(false, str2);
         }
-        this.J0.add(f.r.a.p.x.A(str, j4, m1Var, new k0(str2), m1Var.O(), m1Var.P(), false));
+        this.J0.add(f.r_.a.p.x.A(str, j4, m1Var, new k0(str2), m1Var.O(), m1Var.P(), false));
     }
 
     public final void x4(long j4) {
@@ -11234,20 +11234,20 @@ public class LmZbActivity extends BaseActivity {
         }
         TXLivePushConfig tXLivePushConfig = new TXLivePushConfig();
         tXLivePushConfig.enableNearestIP(false);
-        f.w.a.m.a.b("aaat", "pushConfigBean.dpi:" + pushConfigBean2.dpi);
+        f.w_.a.m.a.b("aaat", "pushConfigBean.dpi:" + pushConfigBean2.dpi);
         tXLivePushConfig.setAutoAdjustBitrate(true);
         tXLivePushConfig.setMaxVideoBitrate(1500);
         tXLivePushConfig.setMinVideoBitrate(1200);
         int i4 = pushConfigBean2.dpi;
         if (i4 == 540) {
             tXLivePushConfig.setVideoResolution(1);
-            f.w.a.m.a.b("aaat", "RESOLUTION_540P");
+            f.w_.a.m.a.b("aaat", "RESOLUTION_540P");
         } else if (i4 == 720) {
             tXLivePushConfig.setVideoResolution(2);
-            f.w.a.m.a.b("aaat", "RESOLUTION_720P");
+            f.w_.a.m.a.b("aaat", "RESOLUTION_720P");
         } else if (i4 == 1080) {
             tXLivePushConfig.setVideoResolution(30);
-            f.w.a.m.a.b("aaat", "RESOLUTION_1080P");
+            f.w_.a.m.a.b("aaat", "RESOLUTION_1080P");
         }
         tXLivePushConfig.setVideoFPS(pushConfigBean2.fps);
         tXLivePushConfig.enableScreenCaptureAutoRotate(true);
@@ -11257,7 +11257,7 @@ public class LmZbActivity extends BaseActivity {
         ScreenRecordingService.b(this);
         this.W.startScreenCapture();
         int startPusher = this.W.startPusher(pushConfigBean2.pushUrl);
-        f.w.a.m.a.b("aaat", "pushConfigBean.pushUrl：" + pushConfigBean2.pushUrl);
+        f.w_.a.m.a.b("aaat", "pushConfigBean.pushUrl：" + pushConfigBean2.pushUrl);
         if (startPusher != 0) {
             x5(pushConfigBean2, 0);
             return;
@@ -11268,7 +11268,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void y4() {
-        f.r.a.i.d.a aVar = this.w;
+        f.r_.a.i.d.a aVar = this.w;
         if (aVar != null) {
             aVar.c();
             this.w = null;
@@ -11298,7 +11298,7 @@ public class LmZbActivity extends BaseActivity {
     }
 
     public final void z4() {
-        f.w.a.m.a.b("ddd", "destroyNetty");
+        f.w_.a.m.a.b("ddd", "destroyNetty");
         m5("004");
         this.R.R0(506);
         this.M = false;
@@ -11333,8 +11333,8 @@ public class LmZbActivity extends BaseActivity {
         }
         this.i0 = this.h0;
         s4();
-        if (f.r.a.p.r.s().D()) {
-            f.r.a.p.r.s().F();
+        if (f.r_.a.p.r.s().D()) {
+            f.r_.a.p.r.s().F();
         }
         this.flCountdown.setVisibility(0);
         if (this.h0 <= 0) {

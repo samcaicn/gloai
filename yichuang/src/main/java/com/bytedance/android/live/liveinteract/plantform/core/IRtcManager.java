@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.plantform.core;
 
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
-import com.ss.avframework.livestreamv2.c.b;
+import com.ss.avframework.livestreamv2.c_.b_;
 import kotlin.Metadata;
 
 /* compiled from: IRtcManager.kt */

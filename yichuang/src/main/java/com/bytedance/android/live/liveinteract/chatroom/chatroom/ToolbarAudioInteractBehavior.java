@@ -79,11 +79,11 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
     }
 
     public /* synthetic */ void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.d dVar) {
-        n.b.-CC.$default$a(this, dVar);
+        n.b.a(dVar);
     }
 
     public /* synthetic */ void b(boolean z) {
-        n.b.-CC.$default$b(this, z);
+        n.b.b(z);
     }
 
     /* compiled from: ToolbarAudioInteractBehavior.kt */
@@ -337,10 +337,10 @@ public final class ToolbarAudioInteractBehavior implements n.b, Observer<com.byt
 
     public void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a aVar) {
         l.d(aVar, "command");
-        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.l.class)) {
-            a(((com.bytedance.android.livesdk.chatroom.viewmodule.d.a.l) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.l.class, "com.byted.broadcast.lite")).a());
-        } else if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h.class)) {
-            this.i = ((com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h.class, "com.byted.broadcast.lite")).a();
+        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.l.class)) {
+            a(((com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.l) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.l.class, "com.byted.broadcast.lite")).a());
+        } else if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h.class)) {
+            this.i = ((com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h.class, "com.byted.broadcast.lite")).a();
             a(this.j ? 0 : 8);
         }
     }

@@ -8,7 +8,7 @@ import com.bytedance.android.live.broadcast.IXTBroadcastService;
 import com.bytedance.android.live.broadcast.api.IBroadcastService;
 import com.bytedance.android.live.broadcast.api.IMsgFilter;
 import com.bytedance.android.live.broadcast.api.InnerForenoticeCallback;
-import com.bytedance.android.live.broadcast.api.a;
+import com.bytedance.android.live.broadcast.api.a_;
 import com.bytedance.android.live.broadcast.api.c.c;
 import com.bytedance.android.live.broadcast.api.c.d;
 import com.bytedance.android.live.broadcast.api.c.e;
@@ -61,7 +61,7 @@ public class BroadcastServiceDummy implements IBroadcastService {
     }
 
     @Override // com.bytedance.android.live.broadcast.api.IBroadcastService
-    public com.bytedance.android.live.broadcast.api.a.a createDutyGiftBaseControlPresenter(Room room, com.bytedance.ies.sdk.widgets.a aVar) {
+    public com.bytedance.android.live.broadcast.api.a_.a createDutyGiftBaseControlPresenter(Room room, com.bytedance.ies.sdk.widgets.a aVar) {
         return null;
     }
 

@@ -127,11 +127,11 @@ public final class AudioLiveGuestViewHolder extends RecyclerView.ViewHolder {
         this.f.setLayoutParams((ViewGroup.LayoutParams) ZeusTransformUtils.preCheckCast(layoutParams2, ViewGroup.LayoutParams.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    private final com.bytedance.lighten.a.a.a a(ImageModel imageModel) {
+    private final com.bytedance.lighten.a.a_.a a(ImageModel imageModel) {
         if (imageModel == null) {
-            return new com.bytedance.lighten.a.a.a(s.a());
+            return new com.bytedance.lighten.a.a_.a(s.a());
         }
-        return new com.bytedance.lighten.a.a.a(imageModel.getUrls());
+        return new com.bytedance.lighten.a.a_.a(imageModel.getUrls());
     }
 
     public final void a(boolean z) {

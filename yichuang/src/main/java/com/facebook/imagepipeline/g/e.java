@@ -3,7 +3,7 @@ package com.facebook.imagepipeline.g;
 import android.graphics.ColorSpace;
 import android.util.Pair;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.facebook.common.f.j;
+import com.facebook.common.f.j_;
 import com.facebook.common.internal.k;
 import com.facebook.imageutils.HeifExifUtil;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -52,7 +52,7 @@ public class e implements Closeable {
         this.m = false;
         this.n = false;
         com.facebook.common.internal.h.a(com.facebook.common.g.a.a((com.facebook.common.g.a<?>) aVar));
-        com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(aVar.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(aVar.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (ZeusTransformUtils.instanceOf(hVar, a.class)) {
             this.a = aVar.clone();
             if (((a) ZeusTransformUtils.preCheckCast(hVar, a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b) {
@@ -144,7 +144,7 @@ public class e implements Closeable {
             return null;
         }
         try {
-            return new j((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(b.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            return new j((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(b.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         } finally {
             com.facebook.common.g.a.c(b);
         }
@@ -253,14 +253,14 @@ public class e implements Closeable {
             return true;
         }
         com.facebook.common.internal.h.a(this.a);
-        com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         return hVar.a(i + (-2)) == -1 && hVar.a(i - 1) == -39;
     }
 
     public int s() {
         com.facebook.common.g.a<com.facebook.common.f.h> aVar = this.a;
         if (aVar != null && aVar.a() != null) {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
         }
         return this.i;
     }
@@ -273,7 +273,7 @@ public class e implements Closeable {
         int min = Math.min(s(), i);
         byte[] bArr = new byte[min];
         try {
-            com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(c.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(c.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (hVar == null) {
                 return "";
             }
@@ -463,38 +463,38 @@ public class e implements Closeable {
 
         @Override // com.facebook.common.f.h
         public int a() {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
         }
 
         @Override // com.facebook.common.f.h
         public byte a(int i) {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i);
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i);
         }
 
         @Override // com.facebook.common.f.h
         public int a(int i, byte[] bArr, int i2, int i3) {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, bArr, i2, i3);
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, bArr, i2, i3);
         }
 
         @Override // com.facebook.common.f.h
         public long b() {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
         }
 
         @Override // com.facebook.common.f.h
         @Nullable
         public ByteBuffer c() {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c();
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c();
         }
 
         @Override // com.facebook.common.f.h, java.io.Closeable, java.lang.AutoCloseable
         public void close() {
-            ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).close();
+            ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).close();
         }
 
         @Override // com.facebook.common.f.h
         public boolean d() {
-            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d();
+            return ((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(this.a.a(), com.facebook.common.f.h_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d();
         }
 
         /* renamed from: a, reason: avoid collision after fix types in other method */

@@ -891,7 +891,7 @@ public class LiveVerticalViewPager extends ViewGroup implements com.bytedance.an
                 super.removeView(view);
             }
         } catch (NullPointerException e2) {
-            com.bytedance.android.live.core.b.a.b("ttlive_exception", e2);
+            com.bytedance.android.live.core.b_.a.b("ttlive_exception", e2);
         }
     }
 
@@ -1603,7 +1603,7 @@ public class LiveVerticalViewPager extends ViewGroup implements com.bytedance.an
         Ldd:
             r10 = move-exception
             java.lang.String r0 = "LiveVerticalViewPager"
-            com.bytedance.android.live.core.b.a.b(r0, r10)
+            com.bytedance.android.live.core.b_.a.b(r0, r10)
         Le3:
             return
         */

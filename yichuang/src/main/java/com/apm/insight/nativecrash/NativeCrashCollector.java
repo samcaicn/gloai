@@ -9,17 +9,17 @@ import cn.sharesdk.onekeyshare.BuildConfig;
 import com.apm.insight.CrashType;
 import com.apm.insight.ICrashCallback;
 import com.apm.insight.Npth;
-import f.d.b.c.g;
-import f.d.b.c.k;
-import f.d.b.d;
-import f.d.b.n;
-import f.d.b.u.p;
-import f.d.b.u.u;
-import f.d.b.w.a.c;
-import f.d.b.w.a.f;
-import f.d.b.w.b;
-import f.d.b.w.i;
-import f.d.b.w.q;
+import f.d_.b.c.g;
+import f.d_.b.c.k;
+import f.d_.b.d;
+import f.d_.b.n;
+import f.d_.b.u.p;
+import f.d_.b.u.u;
+import f.d_.b.w.a.c;
+import f.d_.b.w.a.f;
+import f.d_.b.w.b;
+import f.d_.b.w.i;
+import f.d_.b.w.q;
 import java.io.File;
 import java.io.IOException;
 import java.util.Iterator;
@@ -44,8 +44,8 @@ public class NativeCrashCollector {
             this.f242c = file2;
         }
 
-        @Override // f.d.b.w.a.c.a
-        public f.d.b.k.a a(int i, f.d.b.k.a aVar) {
+        @Override // f.d_.b.w.a.c.a
+        public f.d_.b.k.a a(int i, f.d_.b.k.a aVar) {
             String str;
             String str2;
             str = "true";
@@ -59,11 +59,11 @@ public class NativeCrashCollector {
                     aVar.l("current_message", b);
                     aVar.l("pending_messages", d2);
                     aVar.g("disable_looper_monitor", String.valueOf(b.n()));
-                    aVar.g("npth_force_apm_crash", String.valueOf(f.d.b.e.b.a()));
+                    aVar.g("npth_force_apm_crash", String.valueOf(f.d_.b.e.b.a()));
                 } else if (i != 3) {
                     if (i == 4) {
-                        f.d.b.u.a.c(n.x(), aVar.I());
-                        i.a(f.d.b.u.n.I(n.x()), CrashType.NATIVE, BuildConfig.FLAVOR);
+                        f.d_.b.u.a.c(n.x(), aVar.I());
+                        i.a(f.d_.b.u.n.I(n.x()), CrashType.NATIVE, BuildConfig.FLAVOR);
                     }
                 } else if (b.q()) {
                     aVar.l("all_thread_stacks", u.r(this.b));
@@ -71,7 +71,7 @@ public class NativeCrashCollector {
                 }
                 return aVar;
             }
-            f.d.b.k.b.i(this.a, CrashType.NATIVE);
+            f.d_.b.k.b.i(this.a, CrashType.NATIVE);
             String str3 = this.b;
             if (str3 != null && str3.length() != 0) {
                 aVar.l("java_data", NativeCrashCollector.d(this.b));
@@ -82,22 +82,22 @@ public class NativeCrashCollector {
             return aVar;
         }
 
-        @Override // f.d.b.w.a.c.a
+        @Override // f.d_.b.w.a.c.a
         public void a(Throwable th) {
         }
 
-        @Override // f.d.b.w.a.c.a
-        public f.d.b.k.a b(int i, f.d.b.k.a aVar, boolean z) {
+        @Override // f.d_.b.w.a.c.a
+        public f.d_.b.k.a b(int i, f.d_.b.k.a aVar, boolean z) {
             try {
                 JSONObject I = aVar.I();
                 if (I.length() > 0) {
-                    f.d.b.u.i.n(new File(this.f242c.getAbsolutePath() + '.' + i), I, false);
+                    f.d_.b.u.i.n(new File(this.f242c.getAbsolutePath() + '.' + i), I, false);
                 }
             } catch (IOException e2) {
                 d.a().c("NPTH_CATCH", e2);
             }
             if (i == 0) {
-                f.d.b.a.a.a().h();
+                f.d_.b.a.a.a().h();
             }
             return aVar;
         }
@@ -151,18 +151,18 @@ public class NativeCrashCollector {
 
     @Keep
     public static void onNativeCrash(String str) {
-        f.d.b.v.d dVar;
-        f.d.b.v.d dVar2;
+        f.d_.b.v.d dVar;
+        f.d_.b.v.d dVar2;
         String e2;
-        f.d.b.v.d dVar3;
+        f.d_.b.v.d dVar3;
         long currentTimeMillis = System.currentTimeMillis();
         p.a("[onNativeCrash] enter");
         try {
             try {
-                f.d.b.t.c.b().m();
-                File file = new File(f.d.b.u.n.a(), n.w());
-                File u = f.d.b.u.n.u(file);
-                f.d.b.k.a b = f.e().b(CrashType.NATIVE, null, new a(file, str, u), true);
+                f.d_.b.t.c.b().m();
+                File file = new File(f.d_.b.u.n.a(), n.w());
+                File u = f.d_.b.u.n.u(file);
+                f.d_.b.k.a b = f.e().b(CrashType.NATIVE, null, new a(file, str, u), true);
                 JSONObject I = b.I();
                 if (I != null && I.length() != 0) {
                     long currentTimeMillis2 = System.currentTimeMillis();
@@ -174,13 +174,13 @@ public class NativeCrashCollector {
                     } catch (Throwable unused) {
                     }
                     File file2 = new File(u.getAbsolutePath() + ".tmp");
-                    f.d.b.u.i.n(file2, I, false);
+                    f.d_.b.u.i.n(file2, I, false);
                     file2.renameTo(u);
                 }
                 try {
-                    dVar3 = new f.d.b.v.d(new File(f.d.b.u.n.a(), n.w()));
+                    dVar3 = new f.d_.b.v.d(new File(f.d_.b.u.n.a(), n.w()));
                     try {
-                        f.d.b.a.a.a().c(CrashType.NATIVE, currentTimeMillis, n.w(), f.d.b.k.b.m(dVar3.a()));
+                        f.d_.b.a.a.a().c(CrashType.NATIVE, currentTimeMillis, n.w(), f.d_.b.k.b.m(dVar3.a()));
                     } catch (Throwable unused2) {
                     }
                 } catch (Throwable unused3) {
@@ -194,9 +194,9 @@ public class NativeCrashCollector {
             try {
                 d.a().c("NPTH_CATCH", th);
                 try {
-                    dVar2 = new f.d.b.v.d(new File(f.d.b.u.n.a(), n.w()));
+                    dVar2 = new f.d_.b.v.d(new File(f.d_.b.u.n.a(), n.w()));
                     try {
-                        f.d.b.a.a.a().c(CrashType.NATIVE, currentTimeMillis, n.w(), f.d.b.k.b.m(dVar2.a()));
+                        f.d_.b.a.a.a().c(CrashType.NATIVE, currentTimeMillis, n.w(), f.d_.b.k.b.m(dVar2.a()));
                     } catch (Throwable unused5) {
                     }
                 } catch (Throwable unused6) {
@@ -206,14 +206,14 @@ public class NativeCrashCollector {
                     return;
                 }
                 if (dVar2 == null) {
-                    dVar2 = new f.d.b.v.d(new File(f.d.b.u.n.a(), n.w()));
+                    dVar2 = new f.d_.b.v.d(new File(f.d_.b.u.n.a(), n.w()));
                 }
                 e2 = dVar2.e();
             } catch (Throwable th2) {
                 try {
-                    dVar = new f.d.b.v.d(new File(f.d.b.u.n.a(), n.w()));
+                    dVar = new f.d_.b.v.d(new File(f.d_.b.u.n.a(), n.w()));
                     try {
-                        f.d.b.a.a.a().c(CrashType.NATIVE, currentTimeMillis, n.w(), f.d.b.k.b.m(dVar.a()));
+                        f.d_.b.a.a.a().c(CrashType.NATIVE, currentTimeMillis, n.w(), f.d_.b.k.b.m(dVar.a()));
                     } catch (Throwable unused7) {
                     }
                 } catch (Throwable unused8) {
@@ -224,7 +224,7 @@ public class NativeCrashCollector {
                         throw th2;
                     }
                     if (dVar == null) {
-                        dVar = new f.d.b.v.d(new File(f.d.b.u.n.a(), n.w()));
+                        dVar = new f.d_.b.v.d(new File(f.d_.b.u.n.a(), n.w()));
                     }
                     c(dVar.e(), null);
                     throw th2;
@@ -238,7 +238,7 @@ public class NativeCrashCollector {
             return;
         }
         if (dVar3 == null) {
-            dVar3 = new f.d.b.v.d(new File(f.d.b.u.n.a(), n.w()));
+            dVar3 = new f.d_.b.v.d(new File(f.d_.b.u.n.a(), n.w()));
         }
         e2 = dVar3.e();
         c(e2, null);

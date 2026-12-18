@@ -278,49 +278,13 @@ public class PhoneNumberUtil {
     /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_69_039.dex */
     public static abstract class Leniency {
-        public static final Leniency POSSIBLE = new AnonymousClass1("POSSIBLE", 0);
-        public static final Leniency VALID = new AnonymousClass2("VALID", 1);
-        public static final Leniency STRICT_GROUPING = new AnonymousClass3("STRICT_GROUPING", 2);
-        public static final Leniency EXACT_GROUPING = new AnonymousClass4("EXACT_GROUPING", PhoneNumberUtil.MAX_LENGTH_COUNTRY_CODE);
-        private static final /* synthetic */ Leniency[] $VALUES = $values();
-
-        /* JADX INFO: Access modifiers changed from: package-private */
-        public abstract boolean verify(Phonenumber.PhoneNumber phoneNumber, CharSequence charSequence, PhoneNumberUtil phoneNumberUtil, PhoneNumberMatcher phoneNumberMatcher);
-
-        private static /* synthetic */ Leniency[] $values() {
-            return new Leniency[]{POSSIBLE, VALID, STRICT_GROUPING, EXACT_GROUPING};
-        }
-
-        private Leniency(String str, int i) {
-        }
-
-        public static Leniency valueOf(String name) {
-            return (Leniency) Enum.valueOf(Leniency.class, name);
-        }
-
-        public static Leniency[] values() {
-            return (Leniency[]) $VALUES.clone();
-        }
-
-        /* renamed from: com.android.i18n.phonenumbers.PhoneNumberUtil$Leniency$1, reason: invalid class name */
-        /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_69_039.dex */
-        enum AnonymousClass1 extends Leniency {
-            private AnonymousClass1(String str, int i) {
-                super(str, i);
-            }
+public static final Leniency POSSIBLE = new Leniency() {
 
             @Override // com.android.i18n.phonenumbers.PhoneNumberUtil.Leniency
             boolean verify(Phonenumber.PhoneNumber number, CharSequence candidate, PhoneNumberUtil util, PhoneNumberMatcher matcher) {
                 return util.isPossibleNumber(number);
-            }
-        }
-
-        /* renamed from: com.android.i18n.phonenumbers.PhoneNumberUtil$Leniency$2, reason: invalid class name */
-        /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_69_039.dex */
-        enum AnonymousClass2 extends Leniency {
-            private AnonymousClass2(String str, int i) {
-                super(str, i);
-            }
+            }};
+public static final Leniency VALID = new Leniency() {
 
             @Override // com.android.i18n.phonenumbers.PhoneNumberUtil.Leniency
             boolean verify(Phonenumber.PhoneNumber number, CharSequence candidate, PhoneNumberUtil util, PhoneNumberMatcher matcher) {
@@ -328,15 +292,8 @@ public class PhoneNumberUtil {
                     return false;
                 }
                 return PhoneNumberMatcher.isNationalPrefixPresentIfRequired(number, util);
-            }
-        }
-
-        /* renamed from: com.android.i18n.phonenumbers.PhoneNumberUtil$Leniency$3, reason: invalid class name */
-        /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_69_039.dex */
-        enum AnonymousClass3 extends Leniency {
-            private AnonymousClass3(String str, int i) {
-                super(str, i);
-            }
+            }};
+public static final Leniency STRICT_GROUPING = new Leniency() {
 
             @Override // com.android.i18n.phonenumbers.PhoneNumberUtil.Leniency
             boolean verify(Phonenumber.PhoneNumber number, CharSequence candidate, PhoneNumberUtil util, PhoneNumberMatcher matcher) {
@@ -350,15 +307,8 @@ public class PhoneNumberUtil {
                         return PhoneNumberMatcher.allNumberGroupsRemainGrouped(util2, number2, normalizedCandidate, expectedNumberGroups);
                     }
                 });
-            }
-        }
-
-        /* renamed from: com.android.i18n.phonenumbers.PhoneNumberUtil$Leniency$4, reason: invalid class name */
-        /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_69_039.dex */
-        enum AnonymousClass4 extends Leniency {
-            private AnonymousClass4(String str, int i) {
-                super(str, i);
-            }
+            }};
+public static final Leniency EXACT_GROUPING = new Leniency() {
 
             @Override // com.android.i18n.phonenumbers.PhoneNumberUtil.Leniency
             boolean verify(Phonenumber.PhoneNumber number, CharSequence candidate, PhoneNumberUtil util, PhoneNumberMatcher matcher) {
@@ -372,8 +322,42 @@ public class PhoneNumberUtil {
                         return PhoneNumberMatcher.allNumberGroupsAreExactlyPresent(util2, number2, normalizedCandidate, expectedNumberGroups);
                     }
                 });
-            }
+            }};
+        private static final /* synthetic */ Leniency[] $VALUES = $values();
+
+        /* JADX INFO: Access modifiers changed from: package-private */
+        public abstract boolean verify(Phonenumber.PhoneNumber phoneNumber, CharSequence charSequence, PhoneNumberUtil phoneNumberUtil, PhoneNumberMatcher phoneNumberMatcher);
+
+        private static /* synthetic */ Leniency[] $values() {
+            return new Leniency[]{POSSIBLE, VALID, STRICT_GROUPING, EXACT_GROUPING};
         }
+
+        protected Leniency() {
+        }
+
+        public static Leniency valueOf(String name) {
+            if ("POSSIBLE".equals(name)) {
+                return POSSIBLE;
+            }
+            if ("VALID".equals(name)) {
+                return VALID;
+            }
+            if ("STRICT_GROUPING".equals(name)) {
+                return STRICT_GROUPING;
+            }
+            if ("EXACT_GROUPING".equals(name)) {
+                return EXACT_GROUPING;
+            }
+            return null;
+        }
+
+        public static Leniency[] values() {
+            return (Leniency[]) $VALUES.clone();
+        }
+
+
+
+
     }
 
     PhoneNumberUtil(MetadataSource metadataSource, Map<Integer, List<String>> countryCallingCodeToRegionCodeMap) {

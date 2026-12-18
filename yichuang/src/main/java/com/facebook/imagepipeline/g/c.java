@@ -46,7 +46,7 @@ public abstract class c implements f, h, Closeable {
         if (c()) {
             return;
         }
-        com.facebook.common.d.a.a("CloseableImage", "finalize: %s %x still open.", getClass().getSimpleName(), Integer.valueOf(System.identityHashCode(this)));
+        com.facebook.common.d.a_.a("CloseableImage", "finalize: %s %x still open.", getClass().getSimpleName(), Integer.valueOf(System.identityHashCode(this)));
         try {
             close();
         } finally {

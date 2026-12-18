@@ -1481,7 +1481,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             Resources resources = com.bytedance.android.live.core.utils.an.getResources();
             kotlin.jvm.internal.l.b(resources, "ResUtil.getResources()");
             this.p = resources.getConfiguration();
-            com.bytedance.android.live.core.b.a.b("LivePlayer", (Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException("resize before #onLoad by " + str), Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("LivePlayer", (Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException("resize before #onLoad by " + str), Throwable.class, "com.byted.broadcast.lite"));
         }
         AbsLivePlayerView absLivePlayerView = this.a;
         if (absLivePlayerView == null) {
@@ -1545,7 +1545,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
                     kotlin.jvm.internal.l.c("playerView");
                 }
                 absLivePlayerView7.setScaleType(0);
-            } else if (com.bytedance.android.live.core.utils.b.b.b() && com.bytedance.android.live.core.utils.b.b.a(this.context, this.p) == 0) {
+            } else if (com.bytedance.android.live.core.utils.b_.b.b() && com.bytedance.android.live.core.utils.b_.b.a(this.context, this.p) == 0) {
                 AbsLivePlayerView absLivePlayerView8 = this.a;
                 if (absLivePlayerView8 == null) {
                     kotlin.jvm.internal.l.c("playerView");
@@ -2249,7 +2249,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
     public final void d(boolean z) {
         if (this.s) {
             kotlin.collections.ak.a(kotlin.t.a("event", "resumeWhenInteract"));
-            com.bytedance.android.live.core.b.a.a("ttlive_link", "room player resume", (Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException(), Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.a("ttlive_link", "room player resume", (Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException(), Throwable.class, "com.byted.broadcast.lite"));
         }
         AbsLivePlayerView absLivePlayerView = this.a;
         if (absLivePlayerView == null) {
@@ -2388,7 +2388,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             com.bytedance.android.livesdk.utils.a.a.a("resume remove MSG_WHAT_BACKGROUND_STATUE_TIMER");
             Log.i("LivePlayer", "onResume " + this);
             if (kotlin.jvm.internal.l.a((Boolean) ZeusTransformUtils.preCheckCast(this.A.getJ().f().getValue(), Boolean.class, "com.byted.broadcast.lite"), true)) {
-                com.bytedance.android.live.core.b.a.b("ttlive_room", "Room is end when resume roomId=" + this.A.getAl() + ", userId=" + this.A.getAm() + ", mAutoStartWhenResume=" + this.A.getH());
+                com.bytedance.android.live.core.b_.a.b("ttlive_room", "Room is end when resume roomId=" + this.A.getAl() + ", userId=" + this.A.getAm() + ", mAutoStartWhenResume=" + this.A.getH());
                 return;
             }
             boolean a2 = VideoInnerFloatManager.a.c().a();
@@ -2407,7 +2407,7 @@ public final class LivePlayerWidget extends LiveRecyclableWidget implements PkSt
             }
             if (this.A.getH()) {
                 this.A.getJ().d().setValue(false);
-                com.bytedance.android.live.core.b.a.b("ttlive_room", "LivePlayFragment#onResume, roomId=" + this.A.getAl() + ", userId=" + this.A.getAm() + ", resumePlay=false, mAutoStartWhenResume=" + this.A.getH());
+                com.bytedance.android.live.core.b_.a.b("ttlive_room", "LivePlayFragment#onResume, roomId=" + this.A.getAl() + ", userId=" + this.A.getAm() + ", resumePlay=false, mAutoStartWhenResume=" + this.A.getH());
                 this.A.o(false);
                 if (this.A.getD() == LiveRoomState.PREPARED) {
                     Function0<? extends IRoomEngine> function02 = this.f;

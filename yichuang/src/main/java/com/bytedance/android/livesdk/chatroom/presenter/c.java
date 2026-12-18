@@ -9,7 +9,7 @@ import java.util.List;
 
 /* compiled from: AudienceStickerPresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class c extends l implements com.ss.ugc.live.b.a.c.g {
+public class c extends l implements com.ss.ugc.live.b.a.c_.g {
 
     /* compiled from: AudienceStickerPresenter.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
@@ -47,8 +47,8 @@ public class c extends l implements com.ss.ugc.live.b.a.c.g {
         com.bytedance.android.livesdk.ao.b.aY.setValue(31);
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (((com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite")).getMessageType() != MessageType.MODIFY_DECORATION || k() == null) {
             return;
         }

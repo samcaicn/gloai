@@ -171,14 +171,14 @@ public final class Camera2CameraControl {
     }
 
     @NonNull
-    public f.m.b.a.a.a<Void> addCaptureRequestOptions(@NonNull CaptureRequestOptions captureRequestOptions) {
+    public f.m_.b.a.a.a<Void> addCaptureRequestOptions(@NonNull CaptureRequestOptions captureRequestOptions) {
         addCaptureRequestOptionsInternal(captureRequestOptions);
         return Futures.nonCancellationPropagating(CallbackToFutureAdapter.getFuture(new h(this)));
     }
 
     @NonNull
     @RestrictTo({RestrictTo.Scope.LIBRARY})
-    public f.m.b.a.a.a<Void> clearCaptureRequestOptions() {
+    public f.m_.b.a.a.a<Void> clearCaptureRequestOptions() {
         clearCaptureRequestOptionsInternal();
         return Futures.nonCancellationPropagating(CallbackToFutureAdapter.getFuture(new e(this)));
     }
@@ -217,7 +217,7 @@ public final class Camera2CameraControl {
     }
 
     @NonNull
-    public f.m.b.a.a.a<Void> setCaptureRequestOptions(@NonNull CaptureRequestOptions captureRequestOptions) {
+    public f.m_.b.a.a.a<Void> setCaptureRequestOptions(@NonNull CaptureRequestOptions captureRequestOptions) {
         clearCaptureRequestOptionsInternal();
         addCaptureRequestOptionsInternal(captureRequestOptions);
         return Futures.nonCancellationPropagating(CallbackToFutureAdapter.getFuture(new f(this)));

@@ -102,7 +102,7 @@ public class FlattenUIText extends LynxFlattenUI {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.behavior.a.a hitTest(float f, float f2) {
+    public com.lynx.tasm.behavior.a_.a hitTest(float f, float f2) {
         float f3 = f - this.mPaddingLeft;
         float f4 = f2 - this.mPaddingTop;
         Layout layout = this.a;

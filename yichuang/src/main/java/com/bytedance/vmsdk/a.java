@@ -6,8 +6,8 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.mira.Mira;
 import com.bytedance.mira.core.SafelyLibraryLoader;
 import com.bytedance.mira.pm.PluginPackageManager;
-import com.bytedance.vmsdk.a.b;
-import com.bytedance.vmsdk.a.c;
+import com.bytedance.vmsdk.a_.b;
+import com.bytedance.vmsdk.a_.c;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: VmSdk.java */

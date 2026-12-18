@@ -574,9 +574,9 @@ public final class LiveDebugDialog extends DialogFragment {
             } else {
                 gameExtraInfo.status = 0;
             }
-            com.ss.ugc.live.b.a.c.d a2 = ba.a();
+            com.ss.ugc.live.b.a.c_.d a2 = ba.a();
             if (a2 != null) {
-                a2.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(ew.a(gameExtraInfo), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), true);
+                a2.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(ew.a(gameExtraInfo), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), true);
             }
         }
     }

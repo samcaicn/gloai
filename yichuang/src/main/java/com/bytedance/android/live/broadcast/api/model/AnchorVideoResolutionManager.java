@@ -98,12 +98,12 @@ public final class AnchorVideoResolutionManager {
                 break;
             } else {
                 obj = it.next();
-                if (kotlin.jvm.internal.l.a(((AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a.class, "com.byted.broadcast.lite")).f2314b, str)) {
+                if (kotlin.jvm.internal.l.a(((AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a_.class, "com.byted.broadcast.lite")).f2314b, str)) {
                     break;
                 }
             }
         }
-        AnchorVideoResolutionManager.d.a aVar = (AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a.class, "com.byted.broadcast.lite");
+        AnchorVideoResolutionManager.d.a aVar = (AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a_.class, "com.byted.broadcast.lite");
         if (aVar != null) {
             f2339a.setValue(aVar.f2313a);
         }
@@ -120,7 +120,7 @@ public final class AnchorVideoResolutionManager {
         Collection collection = (Collection) ZeusTransformUtils.preCheckCast(new ArrayList(kotlin.collections.s.a(iterable, 10)), Collection.class, "com.byted.broadcast.lite");
         Iterator it = iterable.iterator();
         while (it.hasNext()) {
-            AnchorVideoResolutionManager.d.a aVar = (AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(it.next(), AnchorVideoResolutionManager.d.a.class, "com.byted.broadcast.lite");
+            AnchorVideoResolutionManager.d.a aVar = (AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(it.next(), AnchorVideoResolutionManager.d.a_.class, "com.byted.broadcast.lite");
             boolean a2 = kotlin.jvm.internal.l.a(aVar.f2314b, e);
             String str = aVar.f2313a;
             kotlin.jvm.internal.l.AnchorVideoResolutionManager(str, "it.text");
@@ -139,12 +139,12 @@ public final class AnchorVideoResolutionManager {
                 break;
             } else {
                 obj = it.next();
-                if (kotlin.jvm.internal.l.a(((AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a.class, "com.byted.broadcast.lite")).f2313a, str)) {
+                if (kotlin.jvm.internal.l.a(((AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a_.class, "com.byted.broadcast.lite")).f2313a, str)) {
                     break;
                 }
             }
         }
-        AnchorVideoResolutionManager.d.a aVar = (AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a.class, "com.byted.broadcast.lite");
+        AnchorVideoResolutionManager.d.a aVar = (AnchorVideoResolutionManager.d.a) ZeusTransformUtils.preCheckCast(obj, AnchorVideoResolutionManager.d.a_.class, "com.byted.broadcast.lite");
         if (aVar == null || kotlin.jvm.internal.l.a(aVar.f2314b, e)) {
             return;
         }

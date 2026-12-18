@@ -23,22 +23,22 @@ import androidx.appcompat.widget.ActivityChooserView;
 import androidx.core.view.NestedScrollingChildHelper;
 import androidx.core.view.NestedScrollingParent;
 import androidx.core.view.NestedScrollingParentHelper;
-import com.a.a.a.a.b;
-import com.a.a.a.a.c;
-import com.a.a.a.a.d;
-import com.a.a.a.a.e;
-import com.a.a.a.a.f;
-import com.a.a.a.a.g;
-import com.a.a.a.a.h;
-import com.a.a.a.a.i;
-import com.a.a.a.a.j;
+import com.a.a.a.a_.b;
+import com.a.a.a.a_.c;
+import com.a.a.a.a_.d;
+import com.a.a.a.a_.e;
+import com.a.a.a.a_.f;
+import com.a.a.a.a_.g;
+import com.a.a.a.a_.h;
+import com.a.a.a.a_.i;
+import com.a.a.a.a_.j;
 import com.byted.broadcast.lite.R;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: SmartRefreshLayout.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public class a extends ViewGroup implements NestedScrollingParent, i {
-    protected static com.a.a.a.a.a aI;
+    protected static com.a.a.a.a_.a aI;
     protected static b aJ;
     protected static c aK;
     protected static ViewGroup.MarginLayoutParams aL = new ViewGroup.MarginLayoutParams(-1, -1);
@@ -136,7 +136,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
     protected Interpolator y;
     protected int[] z;
 
-    @Override // com.a.a.a.a.i
+    @Override // com.a.a.a.a_.i
     public ViewGroup getLayout() {
         return this;
     }
@@ -155,7 +155,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
             Method dump skipped, instructions count: 999
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a.<init>(android.content.Context, android.util.AttributeSet):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a_.<init>(android.content.Context, android.util.AttributeSet):void");
     }
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x0056  */
@@ -169,7 +169,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
             Method dump skipped, instructions count: 201
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a.onFinishInflate():void");
+        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a_.onFinishInflate():void");
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -188,7 +188,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                 }
             }
             if (this.au == null) {
-                com.a.a.a.a.a aVar = aI;
+                com.a.a.a.a_.a aVar = aI;
                 if (aVar != null) {
                     a(aVar.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this));
                 } else {
@@ -591,7 +591,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
             Method dump skipped, instructions count: 888
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a.dispatchTouchEvent(android.view.MotionEvent):boolean");
+        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a_.dispatchTouchEvent(android.view.MotionEvent):boolean");
     }
 
     public boolean a(float f) {
@@ -705,7 +705,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
     }
 
     public void setStateLoading(final boolean z) {
-        AnimatorListenerAdapter animatorListenerAdapter = new AnimatorListenerAdapter() { // from class: com.a.a.a.a.1
+        AnimatorListenerAdapter animatorListenerAdapter = new AnimatorListenerAdapter() { // from class: com.a.a.a.a_.1
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 a.this.setStateDirectLoading(z);
@@ -733,7 +733,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
     }
 
     public void setStateRefreshing(final boolean z) {
-        AnimatorListenerAdapter animatorListenerAdapter = new AnimatorListenerAdapter() { // from class: com.a.a.a.a.3
+        AnimatorListenerAdapter animatorListenerAdapter = new AnimatorListenerAdapter() { // from class: com.a.a.a.a_.3
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 a.this.aB = System.currentTimeMillis();
@@ -846,7 +846,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                 Method dump skipped, instructions count: 233
                 To view this dump add '--comments-level debug' option
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a.b.a():java.lang.Runnable");
+            throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a_.b.a():java.lang.Runnable");
         }
 
         @Override // java.lang.Runnable
@@ -967,7 +967,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
         this.aP = ofInt;
         ofInt.setDuration(i3);
         this.aP.setInterpolator(interpolator2);
-        this.aP.addListener(new AnimatorListenerAdapter() { // from class: com.a.a.a.a.4
+        this.aP.addListener(new AnimatorListenerAdapter() { // from class: com.a.a.a.a_.4
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 a.this.aP = null;
@@ -979,7 +979,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                 }
             }
         });
-        this.aP.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.a.a.a.a.5
+        this.aP.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.a.a.a.a_.5
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator2) {
                 a.this.ay.a(((Integer) ZeusTransformUtils.preCheckCast(valueAnimator2.getAnimatedValue(), Integer.class, "com.byted.broadcast.lite")).intValue(), false);
@@ -1148,7 +1148,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
             this.ay.a(-this.al);
         }
         setStateDirectLoading(false);
-        this.ax.postDelayed(new Runnable() { // from class: com.a.a.a.a.6
+        this.ax.postDelayed(new Runnable() { // from class: com.a.a.a.a_.6
             @Override // java.lang.Runnable
             public void run() {
                 if (a.this.ab != null) {
@@ -1225,7 +1225,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                 r4.recycle()
                 return
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a.c.<init>(android.content.Context, android.util.AttributeSet):void");
+            throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a_.c.<init>(android.content.Context, android.util.AttributeSet):void");
         }
 
         public c(int i, int i2) {
@@ -1390,7 +1390,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
         return this;
     }
 
-    @Override // com.a.a.a.a.i
+    @Override // com.a.a.a.a_.i
     public i d(boolean z) {
         setNestedScrollingEnabled(z);
         return this;
@@ -1562,7 +1562,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
     public i a(int i, final boolean z, final Boolean bool) {
         final int i2 = i >> 16;
         int i3 = (i << 16) >> 16;
-        Runnable runnable = new Runnable() { // from class: com.a.a.a.a.7
+        Runnable runnable = new Runnable() { // from class: com.a.a.a.a_.7
 
             /* renamed from: a, reason: collision with root package name */
             int f451a = 0;
@@ -1729,7 +1729,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                         a.this.d = 0;
                     }
                 }
-                a.this.ax.postDelayed(new Runnable() { // from class: com.a.a.a.a.8.1
+                a.this.ax.postDelayed(new Runnable() { // from class: com.a.a.a.a_.8.1
                     @Override // java.lang.Runnable
                     public void run() {
                         ValueAnimator valueAnimator2;
@@ -1737,7 +1737,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
                         if (a3 != null) {
                             a3.onAnimationUpdate(ValueAnimator.ofInt(0, 0));
                         }
-                        AnimatorListenerAdapter animatorListenerAdapter = new AnimatorListenerAdapter() { // from class: com.a.a.a.a.8.1.1
+                        AnimatorListenerAdapter animatorListenerAdapter = new AnimatorListenerAdapter() { // from class: com.a.a.a.a_.8.1.1
                             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                             public void onAnimationEnd(Animator animator) {
                                 a.this.aH = false;
@@ -1801,8 +1801,8 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
         aJ = (b) ZeusTransformUtils.wrapperContextForParams(bVar, b.class, "com.byted.broadcast.lite");
     }
 
-    public static void setDefaultRefreshFooterCreator(com.a.a.a.a.a aVar) {
-        aI = (com.a.a.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.a.a.a.a.a.class, "com.byted.broadcast.lite");
+    public static void setDefaultRefreshFooterCreator(com.a.a.a.a_.a aVar) {
+        aI = (com.a.a.a.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.a.a.a.a_.a.class, "com.byted.broadcast.lite");
     }
 
     public static void setDefaultRefreshInitializer(c cVar) {
@@ -1815,12 +1815,12 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
         public d() {
         }
 
-        @Override // com.a.a.a.a.h
+        @Override // com.a.a.a.a_.h
         public i a() {
             return a.this;
         }
 
-        @Override // com.a.a.a.a.h
+        @Override // com.a.a.a.a_.h
         public h a(com.a.a.a.b.b bVar) {
             switch (AnonymousClass2.f445a[bVar.ordinal()]) {
                 case 1:
@@ -1951,7 +1951,7 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
             }
         }
 
-        @Override // com.a.a.a.a.h
+        @Override // com.a.a.a.a_.h
         public h b() {
             if (a.this.az == com.a.a.a.b.b.TwoLevel) {
                 a.this.ay.a(com.a.a.a.b.b.TwoLevelFinish);
@@ -1968,26 +1968,26 @@ public class a extends ViewGroup implements NestedScrollingParent, i {
         /* JADX WARN: Removed duplicated region for block: B:51:0x00f1  */
         /* JADX WARN: Removed duplicated region for block: B:53:0x00f4  */
         /* JADX WARN: Removed duplicated region for block: B:56:0x00fa  */
-        @Override // com.a.a.a.a.h
+        @Override // com.a.a.a.a_.h
         /*
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public com.a.a.a.a.h a(int r19, boolean r20) {
+        public com.a.a.a.a_.h a(int r19, boolean r20) {
             /*
                 Method dump skipped, instructions count: 1111
                 To view this dump add '--comments-level debug' option
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a.d.a(int, boolean):com.a.a.a.a.h");
+            throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.a_.d.a(int, boolean):com.a.a.a.a_.h");
         }
 
-        @Override // com.a.a.a.a.h
+        @Override // com.a.a.a.a_.h
         public ValueAnimator a(int i) {
             a aVar = a.this;
             return aVar.a(i, 0, aVar.y, a.this.f);
         }
 
-        @Override // com.a.a.a.a.h
+        @Override // com.a.a.a.a_.h
         public h a(g gVar, int i) {
             g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, "com.byted.broadcast.lite");
             if (a.this.aw == null && i != 0) {

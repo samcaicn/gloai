@@ -5,8 +5,8 @@ import android.webkit.WebView;
 import com.bytedance.android.annie.card.web.WebLifecycleCallback;
 import com.bytedance.android.annie.card.web.base.ISecLinkHandler;
 import com.bytedance.android.annie.card.web.secLink.LiveSecLinkManager;
-import com.bytedance.e.c.a.c;
-import com.bytedance.e.c.a.d;
+import com.bytedance.e.c.a_.c;
+import com.bytedance.e.c.a_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Iterator;
 import java.util.List;
@@ -91,7 +91,7 @@ public final class AnnieWebView extends RoundRectWebView implements ISecLinkHand
             r0 = r6
             java.lang.String r0 = (java.lang.String) r0
         L71:
-            com.bytedance.e.c.a.c r5 = com.bytedance.android.annie.card.web.secLink.LiveSecLinkManager.a(r5, r0)
+            com.bytedance.e.c.a_.c r5 = com.bytedance.android.annie.card.web.secLink.LiveSecLinkManager.a(r5, r0)
             r4.f1421a = r5
         L77:
             java.lang.Class<java.lang.Iterable> r5 = java.lang.Iterable.class

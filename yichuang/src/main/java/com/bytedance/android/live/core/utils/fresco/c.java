@@ -84,7 +84,7 @@ public class c extends com.facebook.imagepipeline.h.a {
             try {
                 jSONObject.put("errorDesc", th.toString());
                 jSONObject.put("url", bVar.b());
-                jSONObject.put("userId", ((com.bytedance.android.live.base.e.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.base.a.a(com.bytedance.android.live.base.e.b.class), com.bytedance.android.live.base.e.b.class, "com.byted.broadcast.lite")).a());
+                jSONObject.put("userId", ((com.bytedance.android.live.base.e.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.base.a_.a(com.bytedance.android.live.base.e.b.class), com.bytedance.android.live.base.e.b.class, "com.byted.broadcast.lite")).a());
                 jSONObject.put("networkType", NetworkUtils.getNetworkAccessType(context));
                 f.a("hotsoon_image_load_log", "image_error", jSONObject);
             } catch (Exception e) {

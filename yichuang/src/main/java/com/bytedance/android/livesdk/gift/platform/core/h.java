@@ -143,8 +143,8 @@ public class h {
         if (currentRoom != null) {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b()));
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b()));
         } else if (ZeusTransformUtils.instanceOf(th, HttpResponseException.class)) {
             hashMap.put("http_status_code", Integer.valueOf(((HttpResponseException) ZeusTransformUtils.preCheckCast(th, HttpResponseException.class, "com.byted.broadcast.lite")).getStatusCode()));
         } else {
@@ -178,8 +178,8 @@ public class h {
         if (currentRoom != null) {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b()));
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b()));
         } else {
             hashMap.put("error_code", 0);
         }
@@ -201,8 +201,8 @@ public class h {
         HashMap hashMap = new HashMap();
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, Long.valueOf(j2));
         hashMap.put("prop_id", Long.valueOf(j));
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b()));
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b()));
         } else if (ZeusTransformUtils.instanceOf(th, HttpResponseException.class)) {
             hashMap.put("http_status_code", Integer.valueOf(((HttpResponseException) ZeusTransformUtils.preCheckCast(th, HttpResponseException.class, "com.byted.broadcast.lite")).getStatusCode()));
         } else {
@@ -271,8 +271,8 @@ public class h {
         if (currentRoom != null) {
             hashMap.put("anchor_id", currentRoom.getOwnerUserId());
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b()));
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            hashMap.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b()));
         } else {
             hashMap.put("error_code", 0);
         }

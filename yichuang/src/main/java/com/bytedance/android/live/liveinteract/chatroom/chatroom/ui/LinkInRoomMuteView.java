@@ -132,7 +132,7 @@ public final class LinkInRoomMuteView extends AppCompatImageView {
                             if (dVar != null) {
                                 dVar.dismiss();
                             }
-                            LinkInRoomMuteView.this.e = (com.bytedance.android.live.liveinteract.chatroom.chatroom.d) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.liveinteract.chatroom.chatroom.d.class, "com.byted.broadcast.lite");
+                            LinkInRoomMuteView.this.e = (com.bytedance.android.live.liveinteract.chatroom.chatroom.d) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.class, "com.byted.broadcast.lite");
                         }
                         LinkInRoomMuteView.this.e = new com.bytedance.android.live.liveinteract.chatroom.chatroom.d();
                         com.bytedance.android.live.liveinteract.chatroom.chatroom.d dVar2 = LinkInRoomMuteView.this.e;

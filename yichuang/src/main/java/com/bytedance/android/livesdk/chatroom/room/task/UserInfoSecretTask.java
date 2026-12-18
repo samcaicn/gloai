@@ -36,7 +36,7 @@ public final class UserInfoSecretTask extends IRoomTask {
         kotlin.jvm.internal.l.d((Map) ZeusTransformUtils.wrapperContextForParams(extra, Map.class, "com.byted.broadcast.lite"), "extra");
         Room m = this.b.getM();
         if (m != null && (roomAuthStatus = m.getRoomAuthStatus()) != null && !roomAuthStatus.isEnableUserCard()) {
-            com.bytedance.android.live.base.d.b.a((com.bytedance.android.live.base.d.a) ZeusTransformUtils.preCheckCast(this.a, com.bytedance.android.live.base.d.a.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.base.d.b.a((com.bytedance.android.live.base.d.a) ZeusTransformUtils.preCheckCast(this.a, com.bytedance.android.live.base.d.a_.class, "com.byted.broadcast.lite"));
         }
         com.bytedance.ies.sdk.widgets.a an = this.b.getAn();
         if (an != null) {

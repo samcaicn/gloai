@@ -31,7 +31,7 @@ public class ca extends i {
     public String F;
 
     @SerializedName("inviter_rival_extra")
-    public com.bytedance.android.livesdk.chatroom.g.a.u G;
+    public com.bytedance.android.livesdk.chatroom.g_.a_.u G;
 
     @SerializedName("rtc_app_id")
     public String H;

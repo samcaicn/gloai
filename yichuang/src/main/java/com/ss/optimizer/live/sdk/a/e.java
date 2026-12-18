@@ -20,7 +20,7 @@ public class e {
     private final Handler b = new Handler(Looper.getMainLooper());
 
     /* renamed from: e, reason: collision with root package name */
-    private com.ss.optimizer.live.sdk.a.a.a f1052e = null;
+    private com.ss.optimizer.live.sdk.a.a_.a f1052e = null;
 
     /* renamed from: f, reason: collision with root package name */
     private boolean f1053f = false;
@@ -31,7 +31,7 @@ public class e {
     /* compiled from: LiveSettingsApi.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public interface a {
-        void a(com.ss.optimizer.live.sdk.a.a.a aVar);
+        void a(com.ss.optimizer.live.sdk.a.a_.a aVar);
     }
 
     static /* synthetic */ int b(e eVar) {
@@ -62,9 +62,9 @@ public class e {
         this.c.a(new Runnable() { // from class: com.ss.optimizer.live.sdk.a.e.1
             @Override // java.lang.Runnable
             public void run() {
-                final com.ss.optimizer.live.sdk.a.a.a aVar;
+                final com.ss.optimizer.live.sdk.a.a_.a aVar;
                 try {
-                    aVar = new com.ss.optimizer.live.sdk.a.a.a(e.this.f1051d.a("/video/live/qos/v2/ipSettings"));
+                    aVar = new com.ss.optimizer.live.sdk.a.a_.a(e.this.f1051d.a("/video/live/qos/v2/ipSettings"));
                 } catch (Exception e2) {
                     e2.printStackTrace();
                     aVar = null;

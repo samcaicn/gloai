@@ -17,9 +17,9 @@ public class VideoHolder extends BaseViewHolder {
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements MyVideoView.e {
-        public final /* synthetic */ f.r.a.q.u.a a;
+        public final /* synthetic */ f.r_.a.q.u.a a;
 
-        public a(f.r.a.q.u.a aVar) {
+        public a(f.r_.a.q.u.a aVar) {
             this.a = aVar;
         }
 
@@ -37,7 +37,7 @@ public class VideoHolder extends BaseViewHolder {
         this.a = (LinearLayout) view.findViewById(R.id.ll_root_view);
     }
 
-    public void e(f.r.a.q.u.a aVar, ZbSettingConfig zbSettingConfig) {
+    public void e(f.r_.a.q.u.a aVar, ZbSettingConfig zbSettingConfig) {
         aVar.f(false);
         String str = aVar.b;
         if (str.contains("http")) {

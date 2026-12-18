@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.gift.platform.core.providers;
 import android.app.Dialog;
 import android.content.Context;
 import com.bytedance.android.live.base.model.user.h;
-import com.bytedance.android.live.gift.b.b;
+import com.bytedance.android.live.gift.b_.b;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.a;

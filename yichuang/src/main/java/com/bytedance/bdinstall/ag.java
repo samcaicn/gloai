@@ -7,8 +7,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.bdinstall.a.b;
-import com.bytedance.bdinstall.i;
+import com.bytedance.bdinstall.a_.b;
+import com.bytedance.bdinstall.i_;
 import com.bytedance.geckox.utils.GeckoSDK;
 import com.volcengine.zeus.receiver.PluginBroadcastReceiver;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -24,27 +24,27 @@ import java.util.concurrent.atomic.AtomicBoolean;
 /* compiled from: InstallDispatcher.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class ag implements Handler.Callback {
-    private static final com.bytedance.bdinstall.l.r<a> k = new com.bytedance.bdinstall.l.r<a>() { // from class: com.bytedance.bdinstall.ag.1
-        @Override // com.bytedance.bdinstall.l.r
+    private static final com.bytedance.bdinstall.l_.r<a> k = new com.bytedance.bdinstall.l_.r<a>() { // from class: com.bytedance.bdinstall.ag.1
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public a create(Object... objArr) {
             return new a((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
     };
     private final ai a;
-    private final com.bytedance.bdinstall.f.m b;
+    private final com.bytedance.bdinstall.f_.m b;
     private final Handler c;
-    private final com.bytedance.bdinstall.a.b d;
+    private final com.bytedance.bdinstall.a_.b d;
     private r e;
     private final AtomicBoolean f;
     private ar g;
     private c h;
     private long i;
-    private com.bytedance.bdinstall.b.b j;
+    private com.bytedance.bdinstall.b_.b j;
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public ag(ai aiVar, com.bytedance.bdinstall.f.m mVar, com.bytedance.bdinstall.a.b bVar, r rVar) {
-        com.bytedance.bdinstall.a.b bVar2 = (com.bytedance.bdinstall.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.bdinstall.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public ag(ai aiVar, com.bytedance.bdinstall.f_.m mVar, com.bytedance.bdinstall.a_.b bVar, r rVar) {
+        com.bytedance.bdinstall.a_.b bVar2 = (com.bytedance.bdinstall.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.bdinstall.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.f = new AtomicBoolean(false);
         this.a = aiVar;
         this.b = mVar;
@@ -59,7 +59,7 @@ public class ag implements Handler.Callback {
         d();
     }
 
-    public void a(com.bytedance.bdinstall.b.b bVar) {
+    public void a(com.bytedance.bdinstall.b_.b bVar) {
         this.j = bVar;
     }
 
@@ -99,7 +99,7 @@ public class ag implements Handler.Callback {
     public void a() {
         q.a("dispatcher#activeManually");
         long currentTimeMillis = System.currentTimeMillis();
-        if (currentTimeMillis - this.i < 900000 || !com.bytedance.bdinstall.l.l.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.a.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
+        if (currentTimeMillis - this.i < 900000 || !com.bytedance.bdinstall.l_.l.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.a.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
             return;
         }
         this.i = currentTimeMillis;
@@ -127,7 +127,7 @@ public class ag implements Handler.Callback {
                     this.a = runnable2;
                 }
 
-                @Override // com.bytedance.bdinstall.a.b.a
+                @Override // com.bytedance.bdinstall.a_.b.a
                 public void a() {
                     this.b.d.a(null);
                     q.a("dispatcher#active onResume");
@@ -153,9 +153,9 @@ public class ag implements Handler.Callback {
         });
         if (this.b.e()) {
             ar arVar = new ar(this.a, this.b, rVar, this.d);
-            com.bytedance.bdinstall.b.b bVar = this.j;
+            com.bytedance.bdinstall.b_.b bVar = this.j;
             if (bVar != null) {
-                bVar.b(new com.bytedance.bdinstall.b.a.a(this.b.d()));
+                bVar.b(new com.bytedance.bdinstall.b_.a_.a(this.b.d()));
             }
             if (z || this.b.j() || this.b.m() || this.b.n()) {
                 arVar.l();
@@ -352,7 +352,7 @@ public class ag implements Handler.Callback {
                                 q.a("intent is null when receive net change event");
                             } else {
                                 if (!intent.getBooleanExtra("noConnectivity", false)) {
-                                    if (com.bytedance.bdinstall.l.l.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(a.this.c, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
+                                    if (com.bytedance.bdinstall.l_.l.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(a.this.c, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
                                         a.this.b();
                                         return;
                                     }

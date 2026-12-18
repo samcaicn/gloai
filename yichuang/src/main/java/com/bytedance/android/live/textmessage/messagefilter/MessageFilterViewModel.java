@@ -23,7 +23,7 @@ import com.bytedance.android.livesdkapi.depend.handler.WeakHandler;
 import com.bytedance.android.livesdkapi.depend.live.MessageSceneType;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ public final class MessageFilterViewModel implements g {
     private final kotlin.g l;
     private final kotlin.g m;
     private com.bytedance.android.livesdk.chatroom.textmessage.b<i> n;
-    private com.ss.ugc.live.b.a.c.d o;
+    private com.ss.ugc.live.b.a.c_.d o;
     private List<IMessageShowInterceptor> p;
     private Room q;
     private com.bytedance.android.live.gift.d r;
@@ -249,13 +249,13 @@ public final class MessageFilterViewModel implements g {
         k a2;
         if (this.o == null) {
             com.bytedance.ies.sdk.widgets.a aVar = this.x;
-            this.o = aVar != null ? (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite") : null;
+            this.o = aVar != null ? (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite") : null;
         }
         com.bytedance.ies.sdk.widgets.a aVar2 = this.x;
         this.q = (aVar2 == null || (a2 = com.bytedance.android.live.core.utils.l.a(aVar2)) == null) ? null : a2.a();
         IGiftService iGiftService = (IGiftService) ZeusTransformUtils.preCheckCast(e.a(IGiftService.class), IGiftService.class, "com.byted.broadcast.lite");
         this.r = iGiftService != null ? iGiftService.getGiftUIStrategy() : null;
-        com.ss.ugc.live.b.a.c.d dVar = this.o;
+        com.ss.ugc.live.b.a.c_.d dVar = this.o;
         if (dVar != null) {
             dVar.a(MessageType.GIFT.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
             dVar.a(MessageType.FREE_CELL_GIFT_MESSAGE.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
@@ -285,7 +285,7 @@ public final class MessageFilterViewModel implements g {
     }
 
     public final void b() {
-        com.ss.ugc.live.b.a.c.d dVar = this.o;
+        com.ss.ugc.live.b.a.c_.d dVar = this.o;
         if (dVar != null) {
             dVar.a((g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
         }
@@ -293,8 +293,8 @@ public final class MessageFilterViewModel implements g {
         this.h.clear();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, bg.class)) {
             a(((bg) ZeusTransformUtils.preCheckCast(bVar2, bg.class, "com.byted.broadcast.lite")).a());
             return;
@@ -309,8 +309,8 @@ public final class MessageFilterViewModel implements g {
     }
 
     private final void a(i iVar) {
-        if (d((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite")) && !b((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"))) {
-            com.bytedance.android.livesdk.chatroom.textmessage.b<i> a2 = a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+        if (d((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite")) && !b((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"))) {
+            com.bytedance.android.livesdk.chatroom.textmessage.b<i> a2 = a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             if (a2 != null) {
                 c(a2);
                 if (this.s && this.t.size() < this.c) {
@@ -323,8 +323,8 @@ public final class MessageFilterViewModel implements g {
             }
             return;
         }
-        if (e((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite")) && !c((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"))) {
-            com.bytedance.android.livesdk.chatroom.textmessage.b<i> a3 = a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+        if (e((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite")) && !c((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"))) {
+            com.bytedance.android.livesdk.chatroom.textmessage.b<i> a3 = a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             if (a3 != null) {
                 if (this.s && this.u.size() < this.c) {
                     this.u.add(a3);
@@ -336,8 +336,8 @@ public final class MessageFilterViewModel implements g {
             }
             return;
         }
-        if (f((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"))) {
-            com.bytedance.android.livesdk.chatroom.textmessage.b<i> a4 = a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+        if (f((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"))) {
+            com.bytedance.android.livesdk.chatroom.textmessage.b<i> a4 = a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             this.n = a4;
             this.i.postValue(a4);
             if (l.a((Boolean) ZeusTransformUtils.preCheckCast(i().getValue(), Boolean.class, "com.byted.broadcast.lite"), true)) {
@@ -444,36 +444,36 @@ public final class MessageFilterViewModel implements g {
         ((af) ZeusTransformUtils.preCheckCast(t, af.class, "com.byted.broadcast.lite")).m = dVar.getGiftViewBg(com.bytedance.android.live.textmessage.messagefilter.widget.a.a((af) ZeusTransformUtils.preCheckCast(t, af.class, "com.byted.broadcast.lite")));
     }
 
-    private final com.bytedance.android.livesdk.chatroom.textmessage.b<i> a(com.ss.ugc.live.b.a.a.b bVar) {
-        return z.a((i) ZeusTransformUtils.preCheckCast((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), i.class, "com.byted.broadcast.lite"), this.y);
+    private final com.bytedance.android.livesdk.chatroom.textmessage.b<i> a(com.ss.ugc.live.b.a.a_.b bVar) {
+        return z.a((i) ZeusTransformUtils.preCheckCast((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), i.class, "com.byted.broadcast.lite"), this.y);
     }
 
-    private final boolean b(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private final boolean b(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         IService a2 = e.a(IBroadcastService.class);
         l.b(a2, "ServiceManager.getServic…dcastService::class.java)");
         return ((IBroadcastService) ZeusTransformUtils.preCheckCast(a2, IBroadcastService.class, "com.byted.broadcast.lite")).getMsgFilter().a(bVar2);
     }
 
-    private final boolean c(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private final boolean c(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         IService a2 = e.a(IBroadcastService.class);
         l.b(a2, "ServiceManager.getServic…dcastService::class.java)");
         return ((IBroadcastService) ZeusTransformUtils.preCheckCast(a2, IBroadcastService.class, "com.byted.broadcast.lite")).getMsgFilter().b(bVar2);
     }
 
-    private final boolean d(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private final boolean d(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         return (bVar2 != null && bVar2.getIntType() == MessageType.GIFT.getIntType()) || (bVar2 != null && bVar2.getIntType() == MessageType.FREE_CELL_GIFT_MESSAGE.getIntType()) || ((bVar2 != null && bVar2.getIntType() == MessageType.DOODLE_GIFT.getIntType()) || ((bVar2 != null && bVar2.getIntType() == MessageType.GIFT_GROUP.getIntType()) || (bVar2 != null && bVar2.getIntType() == MessageType.GAME_GIFT_MESSAGE.getIntType())));
     }
 
-    private final boolean e(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private final boolean e(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         return (bVar2 != null && bVar2.getIntType() == MessageType.CHAT.getIntType()) || (bVar2 != null && bVar2.getIntType() == MessageType.SCREEN.getIntType()) || (bVar2 != null && bVar2.getIntType() == MessageType.PRIVILEGE_BARRAGE.getIntType());
     }
 
-    private final boolean f(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private final boolean f(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         return (bVar2 != null && bVar2.getIntType() == MessageType.LIKE_MESSAGE.getIntType()) || (bVar2 != null && bVar2.getIntType() == MessageType.MEMBER.getIntType()) || ((bVar2 != null && bVar2.getIntType() == MessageType.SOCIAL.getIntType()) || (bVar2 != null && bVar2.getIntType() == MessageType.FANS_CLUB.getIntType()));
     }
 

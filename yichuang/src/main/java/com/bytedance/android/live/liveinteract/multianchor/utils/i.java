@@ -7,7 +7,7 @@ import android.content.res.Resources;
 import android.view.Window;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.aq;
-import com.bytedance.android.live.core.utils.b.b;
+import com.bytedance.android.live.core.utils.b_.b;
 import com.bytedance.android.livesdk.padutils.PadConfigUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

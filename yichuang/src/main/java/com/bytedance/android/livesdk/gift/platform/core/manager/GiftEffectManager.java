@@ -65,9 +65,9 @@ public final class GiftEffectManager {
     }
 
     static {
-        com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.performance.d.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.livesdk.performance.d>() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.b.1
+        com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.performance.d_.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.livesdk.performance.d>() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.b.1
             public /* synthetic */ void accept(Object obj) {
-                a((com.bytedance.android.livesdk.performance.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.performance.d.class, "com.byted.broadcast.lite"));
+                a((com.bytedance.android.livesdk.performance.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.performance.d_.class, "com.byted.broadcast.lite"));
             }
 
             public final void a(com.bytedance.android.livesdk.performance.d dVar) {
@@ -242,7 +242,7 @@ public final class GiftEffectManager {
     private final void a(bb bbVar, Room room) {
         WeakReference<com.bytedance.ies.sdk.widgets.a> weakReference;
         com.bytedance.ies.sdk.widgets.a aVar;
-        if (room != null && GiftManager.inst().getGiftType(bbVar.s()) == com.bytedance.android.live.gift.b.b && bbVar.l() == 1) {
+        if (room != null && GiftManager.inst().getGiftType(bbVar.s()) == com.bytedance.android.live.gift.b_.b && bbVar.l() == 1) {
             CommonMessageData baseMessage = bbVar.getBaseMessage();
             com.bytedance.android.livesdk.gift.platform.business.normal.e.b a2 = new com.bytedance.android.livesdk.gift.platform.business.normal.a.a().a(bbVar, bbVar.s(), room.getOwner(), true);
             l.b(a2, "normalGiftMsg");

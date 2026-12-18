@@ -40,8 +40,8 @@ public class e {
             if (LynxEnv.e().l()) {
                 LLog.c(str, "devtoolEnabled:" + LynxEnv.e().m() + ", redBoxEnabled:" + LynxEnv.e().n());
                 Object newInstance = ZeusTransformUtils.forName("com.lynx.devtool.LynxDevtoolManager", BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME).getConstructor(LynxView.class).newInstance(lynxView);
-                if (ZeusTransformUtils.instanceOf(newInstance, com.lynx.tasm.e.class)) {
-                    this.g = (com.lynx.tasm.e) ZeusTransformUtils.preCheckCast(newInstance, com.lynx.tasm.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                if (ZeusTransformUtils.instanceOf(newInstance, com.lynx.tasm.e_.class)) {
+                    this.g = (com.lynx.tasm.e) ZeusTransformUtils.preCheckCast(newInstance, com.lynx.tasm.e_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 }
                 if (LynxEnv.e().m()) {
                     Object newInstance2 = ZeusTransformUtils.forName("com.lynx.devtool.LynxInspectorOwner", BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME).getConstructor(LynxView.class).newInstance(lynxView);

@@ -104,7 +104,7 @@ public class c {
     }
 
     public static boolean a(String str, String str2) {
-        String str3 = (String) com.mob.commons.b.a("aps", (Object) null);
+        String str3 = (String) com.mob.commons.b_.a("aps", (Object) null);
         if (str3 == null) {
             return true;
         }

@@ -143,7 +143,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
         public void onPrepared(MediaPlayer mediaPlayer) {
             RecordSaveVideoActivity.this.i = r4.g.getDuration();
             RecordSaveVideoActivity recordSaveVideoActivity = RecordSaveVideoActivity.this;
-            recordSaveVideoActivity.tvEndTime.setText(f.w.a.m.j.j(recordSaveVideoActivity.i));
+            recordSaveVideoActivity.tvEndTime.setText(f.w_.a.m.j.j(recordSaveVideoActivity.i));
             RecordSaveVideoActivity recordSaveVideoActivity2 = RecordSaveVideoActivity.this;
             recordSaveVideoActivity2.seekBarTime.setMax((int) recordSaveVideoActivity2.i);
             RecordSaveVideoActivity.this.h = true;
@@ -158,7 +158,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
 
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            f.w.a.m.a.c("onCompletion");
+            f.w_.a.m.a.c("onCompletion");
             if (RecordSaveVideoActivity.this.j != null) {
                 RecordSaveVideoActivity.this.j.cancel();
                 RecordSaveVideoActivity.this.j = null;
@@ -179,7 +179,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
 
         @Override // android.media.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
-            f.w.a.m.a.c("onError");
+            f.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -216,43 +216,43 @@ public class RecordSaveVideoActivity extends BaseActivity {
             if (i == 0) {
                 RecordSaveVideoActivity.this.tvInitTime.setText("00:00");
             } else {
-                RecordSaveVideoActivity.this.tvInitTime.setText(f.w.a.m.j.j(RecordSaveVideoActivity.this.g.getCurrentPosition()));
+                RecordSaveVideoActivity.this.tvInitTime.setText(f.w_.a.m.j.j(RecordSaveVideoActivity.this.g.getCurrentPosition()));
             }
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             RecordSaveVideoActivity.this.k = true;
-            f.w.a.m.a.c("onStartTrackingTouch");
+            f.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            f.w.a.m.a.c("onStopTrackingTouch");
+            f.w_.a.m.a.c("onStopTrackingTouch");
             RecordSaveVideoActivity.this.k = false;
             RecordSaveVideoActivity.this.g.seekTo(seekBar.getProgress());
-            RecordSaveVideoActivity.this.tvInitTime.setText(f.w.a.m.j.j(r4.g.getCurrentPosition()));
+            RecordSaveVideoActivity.this.tvInitTime.setText(f.w_.a.m.j.j(r4.g.getCurrentPosition()));
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.w.a.i.b.a {
+    public class j implements f.w_.a.i.b.a {
         public j() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             RecordSaveVideoActivity.this.d0(false);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             RecordSaveVideoActivity.this.finish();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.w.a.i.b.a {
+    public class k implements f.w_.a.i.b.a {
         public final /* synthetic */ SaveTemplatePop a;
         public final /* synthetic */ boolean b;
 
@@ -268,29 +268,29 @@ public class RecordSaveVideoActivity extends BaseActivity {
             /* JADX WARN: Type inference failed for: r1v8, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.RecordSaveVideoActivity] */
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
-                String str = f.w.a.m.e.p() + File.separator + this.a + ".mp4";
+                String str = f.w_.a.m.e.p() + File.separator + this.a + ".mp4";
                 File file = new File(str);
                 if (RecordSaveVideoActivity.this.Y(file.getName())) {
-                    if (!(RecordSaveVideoActivity.this.m.contains("作品") ? f.w.a.m.e.A(RecordSaveVideoActivity.this.m, str) : f.w.a.m.e.x(new File(RecordSaveVideoActivity.this.m), file))) {
+                    if (!(RecordSaveVideoActivity.this.m.contains("作品") ? f.w_.a.m.e.A(RecordSaveVideoActivity.this.m, str) : f.w_.a.m.e.x(new File(RecordSaveVideoActivity.this.m), file))) {
                         RecordSaveVideoActivity.this.o();
-                        f.w.a.m.b.f("保存失败");
+                        f.w_.a.m.b.f("保存失败");
                         return;
                     }
                     var r1 = RecordSaveVideoActivity.this;
                     r1.l();
-                    f.w.a.m.e.B(r1, str);
-                    f.w.a.m.b.f("保存成功");
+                    f.w_.a.m.e.B(r1, str);
+                    f.w_.a.m.b.f("保存成功");
                     k kVar = k.this;
                     if (kVar.b) {
                         RecordWorksFragment.l = str;
                     }
                     kVar.a.f();
-                    f.w.a.m.e.e(RecordSaveVideoActivity.this.m);
+                    f.w_.a.m.e.e(RecordSaveVideoActivity.this.m);
                     RecordSaveVideoActivity.this.o();
                     var r0 = RecordSaveVideoActivity.this;
                     r0.l();
                     RecordWorksActivity.G(r0);
-                    f.w.a.b.c.i().e(LmZbActivity.class);
+                    f.w_.a.b.c.i().e(LmZbActivity.class);
                     RecordSaveVideoActivity.this.finish();
                 }
             }
@@ -301,11 +301,11 @@ public class RecordSaveVideoActivity extends BaseActivity {
             this.b = z;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             String f0 = this.a.f0();
             if (TextUtils.isEmpty(f0)) {
-                f.w.a.m.b.f("作品名不能为空");
+                f.w_.a.m.b.f("作品名不能为空");
                 return;
             }
             RecordSaveVideoActivity.this.y(200);
@@ -314,7 +314,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
             new a(f0).start();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -327,14 +327,14 @@ public class RecordSaveVideoActivity extends BaseActivity {
     }
 
     public final boolean Y(String str) {
-        File[] listFiles = new File(f.w.a.m.e.p()).listFiles();
+        File[] listFiles = new File(f.w_.a.m.e.p()).listFiles();
         if (listFiles == null) {
             return true;
         }
         for (File file : listFiles) {
             if (file.getName().equals(str)) {
                 o();
-                f.w.a.m.b.f("该作品名已存在");
+                f.w_.a.m.b.f("该作品名已存在");
                 return false;
             }
         }
@@ -379,7 +379,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
 
     public void c0() {
         if (this.r) {
-            f.w.a.m.e.e(this.m);
+            f.w_.a.m.e.e(this.m);
         }
         Timer timer = this.j;
         if (timer != null) {
@@ -409,7 +409,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
     public final void d0(boolean z) {
         l();
         SaveTemplatePop saveTemplatePop = new SaveTemplatePop(this);
-        String f2 = f.w.a.m.j.f(System.currentTimeMillis());
+        String f2 = f.w_.a.m.j.f(System.currentTimeMillis());
         saveTemplatePop.g0(25);
         saveTemplatePop.j0("保存作品");
         saveTemplatePop.i0(f2);
@@ -487,11 +487,11 @@ public class RecordSaveVideoActivity extends BaseActivity {
                 Z();
                 this.k = true;
                 long currentPosition = this.g.getCurrentPosition() + 5000;
-                f.w.a.m.a.c("seekToTime:" + currentPosition);
+                f.w_.a.m.a.c("seekToTime:" + currentPosition);
                 int i2 = (int) currentPosition;
                 this.g.seekTo(i2);
                 this.seekBarTime.setProgress(i2);
-                f.t.a.f.b("time:" + (System.currentTimeMillis() - currentTimeMillis));
+                f.t_.a.f.b("time:" + (System.currentTimeMillis() - currentTimeMillis));
                 return;
             default:
                 return;
@@ -554,7 +554,7 @@ public class RecordSaveVideoActivity extends BaseActivity {
     public void v(Intent intent) {
         super.v(intent);
         this.m = intent.getStringExtra("videoPath");
-        f.w.a.m.a.a("videoPath:" + this.m);
+        f.w_.a.m.a.a("videoPath:" + this.m);
         this.r = intent.getBooleanExtra("isSave", false);
     }
 }

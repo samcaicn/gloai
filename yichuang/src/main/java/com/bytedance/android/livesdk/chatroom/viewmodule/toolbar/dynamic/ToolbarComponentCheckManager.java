@@ -45,7 +45,7 @@ public final class ToolbarComponentCheckManager {
         ToolbarComponentCheckInterface toolbarComponentCheckInterface2 = (ToolbarComponentCheckInterface) ZeusTransformUtils.wrapperContextForParams(toolbarComponentCheckInterface, ToolbarComponentCheckInterface.class, "com.byted.broadcast.lite");
         l.d(newToolbarButtonConstants, "toolbarButton");
         l.d(toolbarComponentCheckInterface2, "service");
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "register filter - " + newToolbarButtonConstants);
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "register filter - " + newToolbarButtonConstants);
         c.put(newToolbarButtonConstants.getId(), toolbarComponentCheckInterface2);
         b(newToolbarButtonConstants);
     }
@@ -53,7 +53,7 @@ public final class ToolbarComponentCheckManager {
     public final void a(int i, ToolbarComponentCheckInterface toolbarComponentCheckInterface) {
         ToolbarComponentCheckInterface toolbarComponentCheckInterface2 = (ToolbarComponentCheckInterface) ZeusTransformUtils.wrapperContextForParams(toolbarComponentCheckInterface, ToolbarComponentCheckInterface.class, "com.byted.broadcast.lite");
         l.d(toolbarComponentCheckInterface2, "service");
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "register filter - " + i);
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "register filter - " + i);
         if (NewToolbarButtonConstants.Companion.getConstants(i) != null) {
             c.put(i, toolbarComponentCheckInterface2);
             NewToolbarButtonConstants constants = NewToolbarButtonConstants.Companion.getConstants(i);
@@ -104,24 +104,24 @@ public final class ToolbarComponentCheckManager {
         l.d(function02, "loadButton");
         l.d(function12, "stopLoadCallback");
         b(newToolbarModel);
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "model.isFromMsg()  " + newToolbarModel.f());
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "model.isFromMsg()  " + newToolbarModel.f());
         StringBuilder sb = new StringBuilder();
         sb.append("LIVE_TOOLBAR_FIX_DOUBLE_CHECK_DELAY  ");
         SettingKey<Boolean> settingKey = LiveConfigSettingKeys.LIVE_TOOLBAR_FIX_DOUBLE_CHECK_DELAY;
         l.b(settingKey, "LiveConfigSettingKeys.LI…AR_FIX_DOUBLE_CHECK_DELAY");
         sb.append((Boolean) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Boolean.class, "com.byted.broadcast.lite"));
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", sb.toString());
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "checkPlaceHolderList  " + b.contains(Integer.valueOf(newToolbarModel.getB())));
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "checkList  " + ((ToolbarComponentCheckInterface) ZeusTransformUtils.preCheckCast(c.get(newToolbarModel.getB()), ToolbarComponentCheckInterface.class, "com.byted.broadcast.lite")));
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", sb.toString());
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "checkPlaceHolderList  " + b.contains(Integer.valueOf(newToolbarModel.getB())));
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "checkList  " + ((ToolbarComponentCheckInterface) ZeusTransformUtils.preCheckCast(c.get(newToolbarModel.getB()), ToolbarComponentCheckInterface.class, "com.byted.broadcast.lite")));
         if (d(newToolbarModel)) {
             c(newToolbarModel);
             NewToolbarButtonConstants constants = NewToolbarButtonConstants.Companion.getConstants(newToolbarModel.getB());
             if (constants != null) {
                 ((Map) ZeusTransformUtils.preCheckCast(d, Map.class, "com.byted.broadcast.lite")).put(constants, new a(newToolbarModel, function02, function12));
-                com.bytedance.android.live.core.b.a.c("NewToolbarLog", "put " + constants.getName() + " to delay list");
+                com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "put " + constants.getName() + " to delay list");
                 return;
             }
-            com.bytedance.android.live.core.b.a.e("NewToolbarLog", newToolbarModel.getB() + " doubleCheck mapping constants error");
+            com.bytedance.android.live.core.b_.a.e("NewToolbarLog", newToolbarModel.getB() + " doubleCheck mapping constants error");
             return;
         }
         b(newToolbarModel, function02, function12);
@@ -156,7 +156,7 @@ public final class ToolbarComponentCheckManager {
         Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(keySet, Iterable.class, "com.byted.broadcast.lite")).iterator();
         while (it.hasNext()) {
             if (((NewToolbarButtonConstants) ZeusTransformUtils.preCheckCast(it.next(), NewToolbarButtonConstants.class, "com.byted.broadcast.lite")).getGroupId() == newToolbarModel.getG()) {
-                com.bytedance.android.live.core.b.a.e("NewToolbarLog", "delayList same groupId is error");
+                com.bytedance.android.live.core.b_.a.e("NewToolbarLog", "delayList same groupId is error");
             }
         }
     }
@@ -216,7 +216,7 @@ public final class ToolbarComponentCheckManager {
         SparseArray<ToolbarComponentCheckInterface> sparseArray = c;
         sb.append((ToolbarComponentCheckInterface) ZeusTransformUtils.preCheckCast(sparseArray.get(newToolbarModel.getB()), ToolbarComponentCheckInterface.class, "com.byted.broadcast.lite"));
         sb.append(' ');
-        com.bytedance.android.live.core.b.a.e("NewToolbarLog", sb.toString());
+        com.bytedance.android.live.core.b_.a.e("NewToolbarLog", sb.toString());
         ToolbarComponentCheckInterface toolbarComponentCheckInterface = (ToolbarComponentCheckInterface) ZeusTransformUtils.preCheckCast(sparseArray.get(newToolbarModel.getB()), ToolbarComponentCheckInterface.class, "com.byted.broadcast.lite");
         Boolean valueOf = toolbarComponentCheckInterface != null ? Boolean.valueOf(toolbarComponentCheckInterface.checkThenLoad((ToolbarMatchInterface) ZeusTransformUtils.preCheckCast(newToolbarModel, ToolbarMatchInterface.class, "com.byted.broadcast.lite"), function02, function12)) : null;
         if (true ^ l.a(valueOf, true)) {
@@ -227,20 +227,20 @@ public final class ToolbarComponentCheckManager {
 
     private final void a(NewToolbarModel newToolbarModel, Boolean bool) {
         if (l.a(bool, true)) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "component handle! - " + newToolbarModel);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "component handle! - " + newToolbarModel);
             return;
         }
         if (l.a(bool, false)) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "component don't handle! - " + newToolbarModel);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "component don't handle! - " + newToolbarModel);
             return;
         }
         if (bool == null) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "no component filter - " + newToolbarModel);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "no component filter - " + newToolbarModel);
         }
     }
 
     public final void a() {
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "CheckManager clear");
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "CheckManager clear");
         c.clear();
         b.clear();
     }

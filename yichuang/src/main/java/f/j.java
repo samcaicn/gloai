@@ -3,7 +3,7 @@ package f;
 import com.ss.android.ugc.bytex.pthread.base.proxy.PThreadPoolExecutor;
 import com.ss.ttm.player.C;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.a.b.g;
+import f.a_.b_.g;
 import java.lang.ref.Reference;
 import java.net.Socket;
 import java.util.ArrayDeque;
@@ -21,8 +21,8 @@ public final class j {
     static final /* synthetic */ boolean c = true;
 
     /* renamed from: d, reason: collision with root package name */
-    private static final Executor f1566d = new PThreadPoolExecutor(0, Integer.MAX_VALUE, 60, TimeUnit.SECONDS, new SynchronousQueue(), f.a.c.a("OkHttp ConnectionPool", true));
-    final f.a.b.d a;
+    private static final Executor f1566d = new PThreadPoolExecutor(0, Integer.MAX_VALUE, 60, TimeUnit.SECONDS, new SynchronousQueue(), f.a_.c_.a("OkHttp ConnectionPool", true));
+    final f.a_.b_.d a;
     boolean b;
 
     /* renamed from: e, reason: collision with root package name */
@@ -33,14 +33,14 @@ public final class j {
 
     /* renamed from: g, reason: collision with root package name */
     private final Runnable f1569g;
-    private final Deque<f.a.b.c> h;
+    private final Deque<f.a_.b_.c> h;
 
     public j() {
         this(5, 5L, TimeUnit.MINUTES);
     }
 
     public j(int i, long j, TimeUnit timeUnit) {
-        this.f1569g = new Runnable() { // from class: f.j.1
+        this.f1569g = new Runnable() { // from class: f.j_.1
             @Override // java.lang.Runnable
             public void run() {
                 while (true) {
@@ -62,7 +62,7 @@ public final class j {
             }
         };
         this.h = new ArrayDeque();
-        this.a = new f.a.b.d();
+        this.a = new f.a_.b_.d();
         this.f1567e = i;
         this.f1568f = timeUnit.toNanos(j);
         if (j > 0) {
@@ -73,13 +73,13 @@ public final class j {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Nullable
-    public f.a.b.c a(a aVar, f.a.b.g gVar, ae aeVar) {
+    public f.a_.b_.c a(a aVar, f.a_.b_.g gVar, ae aeVar) {
         if (!c && !Thread.holdsLock(this)) {
             throw new AssertionError();
         }
-        Iterator<f.a.b.c> it = this.h.iterator();
+        Iterator<f.a_.b_.c> it = this.h.iterator();
         while (it.hasNext()) {
-            f.a.b.c cVar = (f.a.b.c) ZeusTransformUtils.preCheckCast(it.next(), f.a.b.c.class, "com.byted.broadcast.lite");
+            f.a_.b_.c cVar = (f.a_.b_.c) ZeusTransformUtils.preCheckCast(it.next(), f.a_.b_.c.class, "com.byted.broadcast.lite");
             if (cVar.a(aVar, aeVar)) {
                 gVar.a(cVar, true);
                 return cVar;
@@ -90,13 +90,13 @@ public final class j {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     @Nullable
-    public Socket a(a aVar, f.a.b.g gVar) {
+    public Socket a(a aVar, f.a_.b_.g gVar) {
         if (!c && !Thread.holdsLock(this)) {
             throw new AssertionError();
         }
-        Iterator<f.a.b.c> it = this.h.iterator();
+        Iterator<f.a_.b_.c> it = this.h.iterator();
         while (it.hasNext()) {
-            f.a.b.c cVar = (f.a.b.c) ZeusTransformUtils.preCheckCast(it.next(), f.a.b.c.class, "com.byted.broadcast.lite");
+            f.a_.b_.c cVar = (f.a_.b_.c) ZeusTransformUtils.preCheckCast(it.next(), f.a_.b_.c.class, "com.byted.broadcast.lite");
             if (cVar.a(aVar, null) && cVar.e() && cVar != gVar.c()) {
                 return gVar.a(cVar);
             }
@@ -105,7 +105,7 @@ public final class j {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void a(f.a.b.c cVar) {
+    public void a(f.a_.b_.c cVar) {
         if (!c && !Thread.holdsLock(this)) {
             throw new AssertionError();
         }
@@ -117,7 +117,7 @@ public final class j {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public boolean b(f.a.b.c cVar) {
+    public boolean b(f.a_.b_.c cVar) {
         if (!c && !Thread.holdsLock(this)) {
             throw new AssertionError();
         }
@@ -131,13 +131,13 @@ public final class j {
 
     long a(long j) {
         synchronized (this) {
-            Iterator<f.a.b.c> it = this.h.iterator();
-            f.a.b.c cVar = null;
+            Iterator<f.a_.b_.c> it = this.h.iterator();
+            f.a_.b_.c cVar = null;
             long j2 = Long.MIN_VALUE;
             int i = 0;
             int i2 = 0;
             while (it.hasNext()) {
-                f.a.b.c cVar2 = (f.a.b.c) ZeusTransformUtils.preCheckCast(it.next(), f.a.b.c.class, "com.byted.broadcast.lite");
+                f.a_.b_.c cVar2 = (f.a_.b_.c) ZeusTransformUtils.preCheckCast(it.next(), f.a_.b_.c.class, "com.byted.broadcast.lite");
                 if (a(cVar2, j) > 0) {
                     i2++;
                 } else {
@@ -161,20 +161,20 @@ public final class j {
                 return -1L;
             }
             this.h.remove(cVar);
-            f.a.c.a(cVar.b());
+            f.a_.c_.a(cVar.b());
             return 0L;
         }
     }
 
-    private int a(f.a.b.c cVar, long j) {
-        List<Reference<f.a.b.g>> list = cVar.f1409d;
+    private int a(f.a_.b_.c cVar, long j) {
+        List<Reference<f.a_.b_.g>> list = cVar.f1409d;
         int i = 0;
         while (i < list.size()) {
             Reference reference = (Reference) ZeusTransformUtils.preCheckCast(list.get(i), Reference.class, "com.byted.broadcast.lite");
             if (reference.get() != null) {
                 i++;
             } else {
-                f.a.g.f.c().a("A connection to " + cVar.a().a().a() + " was leaked. Did you forget to close a response body?", ((g.a) ZeusTransformUtils.preCheckCast(reference, g.a.class, "com.byted.broadcast.lite")).a);
+                f.a_.g.f.c().a("A connection to " + cVar.a().a().a() + " was leaked. Did you forget to close a response body?", ((g.a) ZeusTransformUtils.preCheckCast(reference, g.a.class, "com.byted.broadcast.lite")).a);
                 list.remove(i);
                 cVar.a = true;
                 if (list.isEmpty()) {

@@ -18,9 +18,9 @@ import com.luxin.yichuang.bean.TgScMainBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.n.e;
-import f.r.a.n.g.s;
-import f.w.a.b.b;
+import f.g_.a.n.e;
+import f.r_.a.n.g.s;
+import f.w_.a.b.b;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -221,7 +221,7 @@ public class TemplateAdapter extends BaseRecyclerAdapter<TemplateEntity> {
             if (list.size() > 0) {
                 i = 0;
                 view.setVisibility(0);
-                f.g.a.b.u(getContext()).t(((BgBean) list.get(0)).getBgPath()).q0(i3).A0(imageView);
+                f.g_.a.b.u(getContext()).t(((BgBean) list.get(0)).getBgPath()).q0(i3).A0(imageView);
             } else {
                 i = 0;
                 view.setVisibility(8);
@@ -234,7 +234,7 @@ public class TemplateAdapter extends BaseRecyclerAdapter<TemplateEntity> {
         for (int i4 = 0; i4 < arrayList.size(); i4++) {
             try {
                 if (i4 < list.size()) {
-                    f.g.a.b.u(getContext()).t(((BgBean) list.get(i4)).getBgPath()).q0(i3).A0((ImageView) arrayList.get(i4));
+                    f.g_.a.b.u(getContext()).t(((BgBean) list.get(i4)).getBgPath()).q0(i3).A0((ImageView) arrayList.get(i4));
                     ((ImageView) arrayList.get(i4)).setVisibility(0);
                 }
             } catch (Exception e) {

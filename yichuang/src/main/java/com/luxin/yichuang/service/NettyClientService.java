@@ -10,13 +10,13 @@ import android.os.Binder;
 import android.os.Build;
 import android.os.IBinder;
 import com.luxin.yichuang.R;
-import f.r.a.i.f.a;
+import f.r_.a.i.f.a_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class NettyClientService extends Service {
-    public f.r.a.i.f.a a;
+    public f.r_.a.i.f.a a;
     public String b;
-    public f.r.a.i.e.a c;
+    public f.r_.a.i.e.a c;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a extends Binder {
@@ -28,7 +28,7 @@ public class NettyClientService extends Service {
         }
     }
 
-    public f.r.a.i.f.a a() {
+    public f.r_.a.i.f.a a() {
         return this.a;
     }
 
@@ -43,16 +43,16 @@ public class NettyClientService extends Service {
     }
 
     public void c() {
-        f.r.a.i.f.a aVar = this.a;
+        f.r_.a.i.f.a aVar = this.a;
         if (aVar != null) {
             aVar.d();
             this.a = null;
         }
     }
 
-    public void d(f.r.a.i.e.a aVar) {
+    public void d(f.r_.a.i.e.a aVar) {
         this.c = aVar;
-        f.w.a.m.a.b("NETTY", "NettyService_setConnectCallback");
+        f.w_.a.m.a.b("NETTY", "NettyService_setConnectCallback");
         b();
     }
 
@@ -73,16 +73,16 @@ public class NettyClientService extends Service {
     public IBinder onBind(Intent intent) {
         if (intent != null) {
             this.b = intent.getStringExtra("serverIp");
-            f.w.a.m.a.b("NETTY", "NettyService_onBind_serverIp:" + this.b);
+            f.w_.a.m.a.b("NETTY", "NettyService_onBind_serverIp:" + this.b);
         }
-        f.w.a.m.a.b("NETTY", "NettyService_onBind");
+        f.w_.a.m.a.b("NETTY", "NettyService_onBind");
         return new a();
     }
 
     @Override // android.app.Service
     public void onCreate() {
         super.onCreate();
-        f.w.a.m.a.b("NETTY", "NettyService_onCreate");
+        f.w_.a.m.a.b("NETTY", "NettyService_onCreate");
         e();
     }
 
@@ -91,7 +91,7 @@ public class NettyClientService extends Service {
         super.onDestroy();
         stopForeground(true);
         c();
-        f.w.a.m.a.b("aaav", "NettyClientService_onDestroy");
+        f.w_.a.m.a.b("aaav", "NettyClientService_onDestroy");
     }
 
     @Override // android.app.Service

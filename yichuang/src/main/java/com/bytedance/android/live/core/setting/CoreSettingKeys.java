@@ -10,7 +10,7 @@ public interface CoreSettingKeys {
     public static final SettingKey<Integer> PROFILE_DOWNLOAD_STYLE = new SettingKey<>("profile_download_style", 0, "我的 tab 是否显示下载任务", "0: 不显示", "1: 显示");
     public static final SettingKey<Integer> ENABLE_NEW_CHAT_NAME = new SettingKey<>("enable_im_new_name", 0, "私信改名为聊天", "0:私信", "1:聊天");
     public static final SettingKey<Boolean> LIFT_CHAT_RESTRICTION = new SettingKey<>("ichat_restrict_range", false, "是否放开私信开关", "true:表示放开限制，关注就能发私信", "false:表示互关才能发私信");
-    public static final SettingKey<com.bytedance.android.live.base.model.a.a[]> COUNTRY_CODE_LIST = new SettingKey<>("country_code_maps", com.bytedance.android.live.base.model.a.a[].class, "国家码下发");
+    public static final SettingKey<com.bytedance.android.live.base.model.a_.a[]> COUNTRY_CODE_LIST = new SettingKey<>("country_code_maps", com.bytedance.android.live.base.model.a_.a[].class, "国家码下发");
     public static final SettingKey<String> REGION = new SettingKey<>("region", "");
     public static final SettingKey<Integer> IMAGE_DOWNLOAD_THREAD_SIZE = new SettingKey<>("image_download_thread_size", 8);
     public static final SettingKey<Integer> ENABLE_ALOG = new SettingKey<>("enable_alog", 0, "是否开启ALOG回捞", "0:不开启", "1:开启");

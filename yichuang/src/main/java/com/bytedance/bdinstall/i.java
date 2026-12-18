@@ -75,7 +75,7 @@ public abstract class i {
         int i2 = 0;
         r2 = 0;
         boolean z2 = 0;
-        boolean z3 = !a() || com.bytedance.bdinstall.l.l.a(this.a);
+        boolean z3 = !a() || com.bytedance.bdinstall.l_.l.a(this.a);
         a aVar = new a();
         if (!z3) {
             j = 60000;

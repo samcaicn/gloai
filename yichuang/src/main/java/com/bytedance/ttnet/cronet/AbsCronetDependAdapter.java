@@ -143,7 +143,7 @@ public abstract class AbsCronetDependAdapter implements ICronetAppProvider, ICro
         @Override // com.bytedance.common.utility.concurrent.ThreadPlus, java.lang.Runnable
         public void run() {
             try {
-                com.bytedance.ttnet.f.c.d().b().a("");
+                com.bytedance.ttnet.f.c_.d().b().a("");
                 AppConfig.getInstance((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(TTNetInit.getTTNetDepend().getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).handleConfigUpdate(this.a);
             } catch (Throwable th) {
                 th.printStackTrace();

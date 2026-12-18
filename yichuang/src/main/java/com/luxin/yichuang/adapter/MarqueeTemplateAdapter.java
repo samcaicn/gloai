@@ -16,7 +16,7 @@ import com.luxin.yichuang.bean.MarqueeTemplateBean;
 import com.luxin.yichuang.pop.InputMarqueeDialog;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.i.a.a.a.g.e;
+import f.i_.a.a.a.g.e;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -41,7 +41,7 @@ public class MarqueeTemplateAdapter extends BaseRecyclerAdapter<MarqueeTemplateB
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements View.OnClickListener {
@@ -61,12 +61,12 @@ public class MarqueeTemplateAdapter extends BaseRecyclerAdapter<MarqueeTemplateB
             public void onClick(View view) {
                 String a = this.a.a();
                 if (TextUtils.isEmpty(a)) {
-                    f.w.a.m.b.f("内容不能为空");
+                    f.w_.a.m.b.f("内容不能为空");
                     return;
                 }
                 this.b.set(this.c, a);
                 this.d.notifyDataSetChanged();
-                f.w.a.m.b.f("内容修改成功");
+                f.w_.a.m.b.f("内容修改成功");
                 this.a.dismiss();
                 c cVar = MarqueeTemplateAdapter.this.a;
                 if (cVar != null) {
@@ -79,7 +79,7 @@ public class MarqueeTemplateAdapter extends BaseRecyclerAdapter<MarqueeTemplateB
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.A()) {
+            if (!f.w_.a.b.b.A()) {
                 MarqueeTemplateAdapter.this.c();
                 return;
             }
@@ -98,12 +98,12 @@ public class MarqueeTemplateAdapter extends BaseRecyclerAdapter<MarqueeTemplateB
             }
             List data2 = baseQuickAdapter.getData();
             if (data2.size() <= 1) {
-                f.w.a.m.b.f("请至少保留一条内容");
+                f.w_.a.m.b.f("请至少保留一条内容");
                 return;
             }
             data2.remove(i);
             baseQuickAdapter.notifyDataSetChanged();
-            f.w.a.m.b.f("删除成功");
+            f.w_.a.m.b.f("删除成功");
             c cVar = MarqueeTemplateAdapter.this.a;
             if (cVar != null) {
                 cVar.b();
@@ -162,6 +162,6 @@ public class MarqueeTemplateAdapter extends BaseRecyclerAdapter<MarqueeTemplateB
     }
 
     public void c() {
-        f.r.a.g.e.l();
+        f.r_.a.g.e.l();
     }
 }

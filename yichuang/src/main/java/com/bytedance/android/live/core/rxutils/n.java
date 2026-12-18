@@ -20,7 +20,7 @@ public class n extends ViewModel {
     private final CompositeDisposable f3505a = new CompositeDisposable();
 
     /* renamed from: b, reason: collision with root package name */
-    private final BehaviorSubject<com.bytedance.android.live.core.rxutils.b.b> f3506b = BehaviorSubject.create();
+    private final BehaviorSubject<com.bytedance.android.live.core.rxutils.b_.b> f3506b = BehaviorSubject.create();
 
     /* renamed from: c, reason: collision with root package name */
     private final List<Pair<LiveData, Observer>> f3507c = new ArrayList();
@@ -34,7 +34,7 @@ public class n extends ViewModel {
             ((LiveData) ZeusTransformUtils.preCheckCast(pair.first, LiveData.class, "com.byted.broadcast.lite")).removeObserver((Observer) ZeusTransformUtils.preCheckCast(pair.second, Observer.class, "com.byted.broadcast.lite"));
         }
         this.f3507c.clear();
-        this.f3506b.onNext(com.bytedance.android.live.core.rxutils.b.b.DESTROY);
+        this.f3506b.onNext(com.bytedance.android.live.core.rxutils.b_.b.DESTROY);
     }
 
     public final void a(Disposable disposable) {

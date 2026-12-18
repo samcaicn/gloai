@@ -1,6 +1,6 @@
 package f;
 
-import f.s;
+import f.s_;
 import java.io.Closeable;
 import javax.annotation.Nullable;
 

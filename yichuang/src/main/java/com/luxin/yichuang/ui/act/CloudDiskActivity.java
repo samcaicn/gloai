@@ -33,7 +33,7 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.photos.PhotoBean;
 import com.six.common.pop.TipPop;
-import f.w.a.f.d;
+import f.w_.a.f.d_;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -146,7 +146,7 @@ public class CloudDiskActivity extends BaseActivity {
         public a() {
         }
 
-        @Override // f.w.a.f.d.b
+        @Override // f.w_.a.f.d_.b
         public void onProgress(int i) {
             CloudDiskActivity.this.m().post(new RunnableC0035a(i));
         }
@@ -160,7 +160,7 @@ public class CloudDiskActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -193,7 +193,7 @@ public class CloudDiskActivity extends BaseActivity {
             if (CloudDiskActivity.this.tvTdzInfoSq == null) {
                 return;
             }
-            f.w.a.m.b.f("风采添加成功");
+            f.w_.a.m.b.f("风采添加成功");
             CloudDiskActivity.this.b0();
         }
     }
@@ -216,7 +216,7 @@ public class CloudDiskActivity extends BaseActivity {
             if (CloudDiskActivity.this.tvTdzInfoSq == null) {
                 return;
             }
-            f.w.a.m.b.f("删除成功");
+            f.w_.a.m.b.f("删除成功");
             CloudDiskActivity.this.b0();
         }
     }
@@ -228,7 +228,7 @@ public class CloudDiskActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.view.MyLL.a
         public void a() {
-            f.w.a.m.a.b("aaat", "向左滑");
+            f.w_.a.m.a.b("aaat", "向左滑");
             int selectedTabPosition = CloudDiskActivity.this.tabLayout.getSelectedTabPosition();
             if (selectedTabPosition < 4) {
                 int i = selectedTabPosition + 1;
@@ -289,22 +289,22 @@ public class CloudDiskActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.i.a.a.a.g.b {
+    public class g implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public final /* synthetic */ TdzInfoBean.FilesDTO a;
 
             public a(TdzInfoBean.FilesDTO filesDTO) {
                 this.a = filesDTO;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 CloudDiskActivity.this.Y(this.a.getId());
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -348,7 +348,7 @@ public class CloudDiskActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.i.a.a.a.g.b {
+    public class h implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements YpSetPop.f {
@@ -366,7 +366,7 @@ public class CloudDiskActivity extends BaseActivity {
 
                 @Override // com.six.common.net.base.BaseObserver
                 public void a(int i, String str) {
-                    f.w.a.m.a.c("onError" + str);
+                    f.w_.a.m.a.c("onError" + str);
                     CloudDiskActivity.this.o();
                 }
 
@@ -443,7 +443,7 @@ public class CloudDiskActivity extends BaseActivity {
                 CloudDiskActivity.this.B();
                 TdzZtRequest tdzZtRequest = new TdzZtRequest();
                 tdzZtRequest.setId(i);
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).j(tdzZtRequest).f(CloudDiskActivity.this.k()), new C0036a());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).j(tdzZtRequest).f(CloudDiskActivity.this.k()), new C0036a());
             }
 
             @Override // com.luxin.yichuang.pop.YpSetPop.f
@@ -488,7 +488,7 @@ public class CloudDiskActivity extends BaseActivity {
             }
             int id = view.getId();
             if (id == 2131362531) {
-                f.w.a.m.b.f("请点击【设置】按钮修改展示状态");
+                f.w_.a.m.b.f("请点击【设置】按钮修改展示状态");
                 return;
             }
             if (id != 2131362891) {
@@ -545,7 +545,7 @@ public class CloudDiskActivity extends BaseActivity {
                 CloudDiskActivity cloudDiskActivity = CloudDiskActivity.this;
                 if (cloudDiskActivity.rvTdzFc != null && (lineCount = cloudDiskActivity.tvTdzInfoSq.getLineCount()) > 0) {
                     int ellipsisCount = CloudDiskActivity.this.tvTdzInfoSq.getLayout().getEllipsisCount(lineCount - 1);
-                    f.w.a.m.a.b("aaat", "ellipsisCount:" + ellipsisCount);
+                    f.w_.a.m.a.b("aaat", "ellipsisCount:" + ellipsisCount);
                     if (ellipsisCount > 0) {
                         CloudDiskActivity.this.ivZkSq.setVisibility(0);
                     }
@@ -558,7 +558,7 @@ public class CloudDiskActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -571,12 +571,12 @@ public class CloudDiskActivity extends BaseActivity {
             while (it.hasNext()) {
                 arrayList.add(new PhotoBean(it.next().getUrl()));
             }
-            f.w.a.h.b.e(arrayList);
+            f.w_.a.h.b.e(arrayList);
             CloudDiskActivity.this.g.setList(baseObjectResponse.getData().getFiles());
             TdzInfoBean data = baseObjectResponse.getData();
             CloudDiskActivity cloudDiskActivity = CloudDiskActivity.this;
             cloudDiskActivity.l();
-            f.g.a.b.w(cloudDiskActivity).t(data.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(CloudDiskActivity.this.ivTdzTx);
+            f.g_.a.b.w(cloudDiskActivity).t(data.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(CloudDiskActivity.this.ivTdzTx);
             CloudDiskActivity.this.tvTdScSizeSurplus.setText(data.getSize() + "MB");
             CloudDiskActivity.this.tvTdScTimeOut.setText(data.getTimeout());
             CloudDiskActivity.this.tvTdzName.setText(data.getNickName());
@@ -617,7 +617,7 @@ public class CloudDiskActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
             CloudDiskActivity cloudDiskActivity = CloudDiskActivity.this;
             if (cloudDiskActivity.rvZt == null) {
                 return;
@@ -681,7 +681,7 @@ public class CloudDiskActivity extends BaseActivity {
             if (CloudDiskActivity.this.tvTdzInfoSq == null) {
                 return;
             }
-            f.w.a.m.b.f("简介修改成功");
+            f.w_.a.m.b.f("简介修改成功");
             this.d.dismiss();
             CloudDiskActivity.this.b0();
         }
@@ -698,28 +698,28 @@ public class CloudDiskActivity extends BaseActivity {
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setBianpaiAuthId(this.k);
         tdScRequest.setUrl(str);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).L0(tdScRequest), new c());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).L0(tdScRequest), new c());
     }
 
     public final void Y(int i2) {
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setId(i2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).T1(tdScRequest), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).T1(tdScRequest), new d());
     }
 
     public final void Z(String str, TdzInfoSetDialog tdzInfoSetDialog) {
         if (TextUtils.equals(str, this.l)) {
-            f.w.a.m.b.f("简介未改变");
+            f.w_.a.m.b.f("简介未改变");
             return;
         }
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setId(this.k);
         tdScRequest.setJianjie(str);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).s(tdScRequest), new m(tdzInfoSetDialog));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).s(tdScRequest), new m(tdzInfoSetDialog));
     }
 
     public final void a0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).W().f(k()), new k());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).W().f(k()), new k());
     }
 
     public final void b0() {
@@ -737,12 +737,12 @@ public class CloudDiskActivity extends BaseActivity {
         }
         this.ivZkSq.setVisibility(8);
         TdScRequest tdScRequest = new TdScRequest();
-        tdScRequest.setUserId(String.valueOf(f.w.a.b.b.i()));
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).X(tdScRequest), new j());
+        tdScRequest.setUserId(String.valueOf(f.w_.a.b.b.i()));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).X(tdScRequest), new j());
     }
 
     public final void c0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).t0(), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).t0(), new i());
     }
 
     public final void d0() {
@@ -787,9 +787,9 @@ public class CloudDiskActivity extends BaseActivity {
     public final void f0(String str) {
         File file = new File(str);
         if (file.exists()) {
-            f.w.a.f.d dVar = new f.w.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+            f.w_.a.f.d dVar = new f.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new a());
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).H2(d0.b.c("file", file.getName(), dVar), 3, f.w.a.b.b.i()), new b(false));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.b.a().b(f.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), 3, f.w_.a.b.b.i()), new b(false));
         }
     }
 
@@ -805,10 +805,10 @@ public class CloudDiskActivity extends BaseActivity {
             if (i2 == 5) {
                 c0();
             }
-        } else if (intent != null && f.r.a.n.c.l.size() > 0) {
+        } else if (intent != null && f.r_.a.n.c.l.size() > 0) {
             List data = this.g.getData();
             TdzInfoBean.FilesDTO filesDTO = new TdzInfoBean.FilesDTO();
-            filesDTO.setUrl(f.r.a.n.c.l.get(0).getAddBgOrQgLocalPath());
+            filesDTO.setUrl(f.r_.a.n.c.l.get(0).getAddBgOrQgLocalPath());
             data.add(0, filesDTO);
             this.g.setDownloadPosition(0);
             this.g.notifyDataSetChanged();
@@ -843,12 +843,12 @@ public class CloudDiskActivity extends BaseActivity {
                 return;
             case R.id.ll_add_fc /* 2131362943 */:
                 if (this.g.getData().size() >= 5) {
-                    f.w.a.m.b.f("最多只能上传5个");
+                    f.w_.a.m.b.f("最多只能上传5个");
                     return;
                 }
-                f.w.a.h.c.c(true, false, true);
-                f.w.a.h.c.b(1, 0);
-                f.w.a.h.c.h = true;
+                f.w_.a.h.c.c(true, false, true);
+                f.w_.a.h.c.b(1, 0);
+                f.w_.a.h.c.h = true;
                 l();
                 PhotosActivity.I(this, CloudDiskActivity.class.getName());
                 return;

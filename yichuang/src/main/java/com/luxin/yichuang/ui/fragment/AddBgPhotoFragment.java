@@ -55,10 +55,10 @@ import com.six.common.photos.AlbumItemsAdapter;
 import com.six.common.photos.PhotoBean;
 import com.six.common.pop.PermissionsTipPop;
 import com.six.common.view.NoDataView;
-import f.r.a.d.k0;
-import f.r.a.n.g.s;
-import f.r.a.p.a0;
-import f.w.a.h.b;
+import f.r_.a.d.k0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.a0;
+import f.w_.a.h.b;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -93,7 +93,7 @@ public class AddBgPhotoFragment extends BaseFragment {
     public ImageView ivZkSq;
     public AlbumItemsAdapter j;
     public AddBgDownloadAdapter k;
-    public f.w.a.h.b l;
+    public f.w_.a.h.b l;
 
     @BindView(R.id.ll_loading_local)
     public LinearLayout llLoadingLocal;
@@ -179,7 +179,7 @@ public class AddBgPhotoFragment extends BaseFragment {
                 if (f2 != null && f2.size() > 0) {
                     List<PhotoBean> list = f2.get(AddBgPhotoFragment.this.l.g());
                     if (list == null || list.size() <= 0) {
-                        f.w.a.m.b.f(AddBgPhotoFragment.this.u);
+                        f.w_.a.m.b.f(AddBgPhotoFragment.this.u);
                         AddBgPhotoFragment.this.f();
                         return;
                     } else {
@@ -190,12 +190,12 @@ public class AddBgPhotoFragment extends BaseFragment {
                         AddBgPhotoFragment.this.viewXcLine.setVisibility(0);
                     }
                 }
-                f.w.a.h.d.f();
+                f.w_.a.h.d.f();
                 ArrayList arrayList = new ArrayList();
                 for (Map.Entry<String, List<PhotoBean>> entry : AddBgPhotoFragment.this.l.f().entrySet()) {
-                    arrayList.add(new f.w.a.h.a(entry.getKey(), (ArrayList) entry.getValue()));
+                    arrayList.add(new f.w_.a.h.a(entry.getKey(), (ArrayList) entry.getValue()));
                 }
-                ((f.w.a.h.a) arrayList.get(0)).e(true);
+                ((f.w_.a.h.a) arrayList.get(0)).e(true);
                 AddBgPhotoFragment.this.j.setList(arrayList);
                 AddBgPhotoFragment.this.f();
                 AddBgPhotoFragment.this.llLoadingLocal.setVisibility(8);
@@ -220,12 +220,12 @@ public class AddBgPhotoFragment extends BaseFragment {
         public a() {
         }
 
-        @Override // f.w.a.h.b.InterfaceC0237b
+        @Override // f.w_.a.h.b.InterfaceC0237b
         public void a() {
             AddBgPhotoFragment.this.c().post(new RunnableC0098a());
         }
 
-        @Override // f.w.a.h.b.InterfaceC0237b
+        @Override // f.w_.a.h.b.InterfaceC0237b
         public void b() {
             if (AddBgPhotoFragment.this.t) {
                 AddBgPhotoFragment.this.llLoadingLocal.setVisibility(0);
@@ -242,11 +242,11 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c extends f.w.a.g.e {
+    public class c extends f.w_.a.g.e {
         public c() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             LmZbActivity.o6(AddBgPhotoFragment.this.e());
         }
@@ -284,11 +284,11 @@ public class AddBgPhotoFragment extends BaseFragment {
     public class f implements View.OnClickListener {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends f.w.a.g.e {
+        public class a extends f.w_.a.g.e {
             public a() {
             }
 
-            @Override // f.w.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 AddBgPhotoFragment.this.j0();
             }
@@ -299,7 +299,7 @@ public class AddBgPhotoFragment extends BaseFragment {
 
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            new f.w.a.g.c(AddBgPhotoFragment.this.e()).c(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+            new f.w_.a.g.c(AddBgPhotoFragment.this.e()).c(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
         }
     }
 
@@ -335,7 +335,7 @@ public class AddBgPhotoFragment extends BaseFragment {
                 String[] split = listDTO.getUrl().split("\\.");
                 String str2 = listDTO.getId() + "_" + listDTO.getFileName().split("\\.")[0] + "." + split[split.length - 1];
                 String str3 = AddBgPhotoFragment.this.e().getExternalFilesDir("netmaterial").getAbsolutePath() + File.separator + str2;
-                f.w.a.m.a.a("savePath:" + str3);
+                f.w_.a.m.a.a("savePath:" + str3);
                 PhotoBean photoBean = new PhotoBean(listDTO.getFileName(), str3, listDTO.getUpdateDate(), 0, 0, 0L, 0L, AddBgPhotoFragment.this.m == 1 ? "image" : "video");
                 photoBean.b(listDTO.getUrl());
                 arrayList.add(photoBean);
@@ -373,14 +373,14 @@ public class AddBgPhotoFragment extends BaseFragment {
             if (data != null) {
                 String i0 = AddBgPhotoFragment.this.i0(data);
                 if (TextUtils.isEmpty(i0)) {
-                    f.w.a.m.b.f("获取文件出错");
+                    f.w_.a.m.b.f("获取文件出错");
                     return;
                 }
                 if (!i0.toLowerCase().endsWith(".svga")) {
-                    f.w.a.m.b.f("请选择svga文件");
+                    f.w_.a.m.b.f("请选择svga文件");
                     return;
                 }
-                String str = "xc_cp_" + System.currentTimeMillis() + f.w.a.m.e.k(i0);
+                String str = "xc_cp_" + System.currentTimeMillis() + f.w_.a.m.e.k(i0);
                 String str2 = CommonApp.e().getExternalFilesDir("pendant").getAbsolutePath() + "/" + str;
                 File file = new File(str2);
                 try {
@@ -400,40 +400,40 @@ public class AddBgPhotoFragment extends BaseFragment {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-                if (f.w.a.b.c.i().h(ScTgActivity.class) == null) {
-                    if (f.w.a.b.c.i().h(AddPendantActivity.class) != null && f.w.a.b.c.i().h(AddThemeBgActivity.class) == null) {
-                        AddPendantBean c = f.r.a.n.b.c(str2);
-                        f.r.a.d.f fVar = new f.r.a.d.f();
+                if (f.w_.a.b.c.i().h(ScTgActivity.class) == null) {
+                    if (f.w_.a.b.c.i().h(AddPendantActivity.class) != null && f.w_.a.b.c.i().h(AddThemeBgActivity.class) == null) {
+                        AddPendantBean c = f.r_.a.n.b.c(str2);
+                        f.r_.a.d.f fVar = new f.r_.a.d.f();
                         if (c != null) {
-                            f.r.a.n.b.g(c);
+                            f.r_.a.n.b.g(c);
                         } else {
                             AddPendantBean addPendantBean = new AddPendantBean();
                             addPendantBean.setPendantBeanName(str);
                             addPendantBean.setLocalPath(str2);
-                            f.r.a.n.b.a(addPendantBean);
+                            f.r_.a.n.b.a(addPendantBean);
                         }
                         q.a.a.c.c().l(fVar);
                         return;
                     }
-                    f.w.a.m.a.b("aaxx", "filePath:" + str2);
+                    f.w_.a.m.a.b("aaxx", "filePath:" + str2);
                     return;
                 }
                 if ((((float) new File(str2).length()) / 1024.0f) / 1024.0f > 50.0d) {
-                    f.w.a.m.b.f("上传的挂件 不能超过50MB");
+                    f.w_.a.m.b.f("上传的挂件 不能超过50MB");
                     return;
                 }
-                AddBgBean g = f.r.a.n.c.g(str2);
-                f.r.a.n.c.l.clear();
+                AddBgBean g = f.r_.a.n.c.g(str2);
+                f.r_.a.n.c.l.clear();
                 if (g != null) {
                     return;
                 }
                 AddBgBean addBgBean = new AddBgBean();
                 addBgBean.setAddBgOrQgLocalPath(str2);
-                if (f.r.a.n.c.a(addBgBean)) {
+                if (f.r_.a.n.c.a(addBgBean)) {
                     TgGjSelBean tgGjSelBean = new TgGjSelBean();
                     tgGjSelBean.setAddBgBean(addBgBean);
                     Intent intent = new Intent();
-                    intent.putExtra("tgGjSelBeanJson", f.w.a.m.f.a(tgGjSelBean));
+                    intent.putExtra("tgGjSelBeanJson", f.w_.a.m.f.a(tgGjSelBean));
                     AddBgPhotoFragment.this.e().setResult(200, intent);
                     AddBgPhotoFragment.this.e().finish();
                 }
@@ -450,19 +450,19 @@ public class AddBgPhotoFragment extends BaseFragment {
         public void onGlobalLayout() {
             AddBgPhotoFragment addBgPhotoFragment = AddBgPhotoFragment.this;
             addBgPhotoFragment.s = addBgPhotoFragment.rlRootLayoutAlbumItems.getHeight();
-            f.w.a.m.a.b("aaat", "height：" + AddBgPhotoFragment.this.s);
+            f.w_.a.m.a.b("aaat", "height：" + AddBgPhotoFragment.this.s);
             AddBgPhotoFragment.this.rlRootLayoutAlbumItems.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             AddBgPhotoFragment.this.rlRootLayoutAlbumItems.setVisibility(8);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.u.a.a.b.c.e {
+    public class j implements f.u_.a.a.b.c.e {
         public j() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // f.u_.a.a.b.c.e
+        public void c(f.u_.a.a.b.a.f fVar) {
             if (AddBgPhotoFragment.this.q) {
                 AddBgPhotoFragment.this.k0(false);
             }
@@ -470,13 +470,13 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.u.a.a.b.c.g {
+    public class k implements f.u_.a.a.b.c.g {
         public k() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // f.u_.a.a.b.c.g
+        public void a(@NonNull f.u_.a.a.b.a.f fVar) {
+            f.w_.a.m.a.a("onRefresh");
             AddBgPhotoFragment.this.o = 1;
             AddBgPhotoFragment.this.k.removeAllFooterView();
             AddBgPhotoFragment.this.smartRefreshLayout.z(true);
@@ -485,7 +485,7 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l implements f.i.a.a.a.g.b {
+    public class l implements f.i_.a.a.a.g.b {
         public l() {
         }
 
@@ -493,25 +493,25 @@ public class AddBgPhotoFragment extends BaseFragment {
             PhotoBean photoBean = (PhotoBean) AddBgPhotoFragment.this.k.getItem(i);
             int id = view.getId();
             if (id == 2131362642) {
-                int i2 = f.r.a.n.c.a;
+                int i2 = f.r_.a.n.c.a;
                 if (i2 == 3 || i2 == 4) {
-                    f.r.a.n.c.l.clear();
+                    f.r_.a.n.c.l.clear();
                 }
-                AddBgBean g = f.r.a.n.c.g(photoBean.k);
+                AddBgBean g = f.r_.a.n.c.g(photoBean.k);
                 if (g == null) {
-                    g = f.r.a.n.c.g(photoBean.b);
+                    g = f.r_.a.n.c.g(photoBean.b);
                 }
                 if (g != null) {
-                    f.r.a.n.c.l.remove(g);
+                    f.r_.a.n.c.l.remove(g);
                 } else {
                     AddBgBean addBgBean = new AddBgBean();
                     addBgBean.setAddBgOrQgLocalPath(photoBean.b);
                     addBgBean.setAddBgOrQgDownloadPath(photoBean.k);
-                    if (!f.r.a.n.c.a(addBgBean)) {
+                    if (!f.r_.a.n.c.a(addBgBean)) {
                         return;
                     }
                 }
-                q.a.a.c.c().l(new f.r.a.d.b());
+                q.a.a.c.c().l(new f.r_.a.d.b());
                 return;
             }
             if (id != 2131362668) {
@@ -523,7 +523,7 @@ public class AddBgPhotoFragment extends BaseFragment {
                 AddBgPhotoFragment.this.h0(photoBean, str, photoBean.k);
                 return;
             }
-            int i3 = f.r.a.n.c.a;
+            int i3 = f.r_.a.n.c.a;
             if (i3 == 1 || i3 == 3) {
                 PreviewSceneActivity.L(AddBgPhotoFragment.this.e(), photoBean.b, "");
                 return;
@@ -535,7 +535,7 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m extends f.w.a.f.h.l {
+    public class m extends f.w_.a.f.h_.l {
         public final /* synthetic */ PhotoBean a;
         public final /* synthetic */ String b;
         public final /* synthetic */ String c;
@@ -551,32 +551,32 @@ public class AddBgPhotoFragment extends BaseFragment {
                 return;
             }
             this.a.b = this.b;
-            if (f.r.a.n.c.g(this.c) != null) {
-                f.r.a.d.b bVar = new f.r.a.d.b();
+            if (f.r_.a.n.c.g(this.c) != null) {
+                f.r_.a.d.b bVar = new f.r_.a.d.b();
                 bVar.b(1);
                 q.a.a.c.c().l(bVar);
             }
             PreviewSceneActivity.L(AddBgPhotoFragment.this.e(), this.b, "");
         }
 
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.w.a.m.e.e(this.b);
+            f.w_.a.m.e.e(this.b);
             AddBgPhotoFragment addBgPhotoFragment = AddBgPhotoFragment.this;
             if (addBgPhotoFragment.tvNetPhoto == null) {
                 return;
             }
             addBgPhotoFragment.f();
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             if (a0.a(AddBgPhotoFragment.this.e())) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddBgPhotoFragment.this.tvNetPhoto == null || eVar.c() <= 0) {
                 return;
@@ -587,28 +587,28 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n implements f.i.a.a.a.g.d {
+    public class n implements f.i_.a.a.a.g.d {
         public n() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (((f.w.a.h.a) AddBgPhotoFragment.this.j.getItem(i)).d()) {
+            if (((f.w_.a.h.a) AddBgPhotoFragment.this.j.getItem(i)).d()) {
                 AddBgPhotoFragment.this.l0();
                 return;
             }
             int i2 = 0;
             while (i2 < AddBgPhotoFragment.this.j.getData().size()) {
-                ((f.w.a.h.a) AddBgPhotoFragment.this.j.getData().get(i2)).e(i == i2);
+                ((f.w_.a.h.a) AddBgPhotoFragment.this.j.getData().get(i2)).e(i == i2);
                 i2++;
             }
             AddBgPhotoFragment.this.j.notifyDataSetChanged();
-            AddBgPhotoFragment.this.g.setList(((f.w.a.h.a) AddBgPhotoFragment.this.j.getData().get(i)).c());
+            AddBgPhotoFragment.this.g.setList(((f.w_.a.h.a) AddBgPhotoFragment.this.j.getData().get(i)).c());
             AddBgPhotoFragment.this.l0();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o implements f.i.a.a.a.g.b {
+    public class o implements f.i_.a.a.a.g.b {
         public o() {
         }
 
@@ -627,7 +627,7 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class p implements f.i.a.a.a.g.b {
+    public class p implements f.i_.a.a.a.g.b {
         public p() {
         }
 
@@ -646,7 +646,7 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q implements f.i.a.a.a.g.b {
+    public class q implements f.i_.a.a.a.g.b {
         public q() {
         }
 
@@ -688,89 +688,89 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     public final void f0(PhotoBean photoBean) {
-        if (f.w.a.b.c.i().h(PhotosActivity.class) != null) {
-            if (f.w.a.h.c.d == 1) {
-                f.r.a.n.c.l.clear();
+        if (f.w_.a.b.c.i().h(PhotosActivity.class) != null) {
+            if (f.w_.a.h.c.d == 1) {
+                f.r_.a.n.c.l.clear();
             }
-            AddBgBean g2 = f.r.a.n.c.g(photoBean.b);
+            AddBgBean g2 = f.r_.a.n.c.g(photoBean.b);
             if (g2 != null) {
-                f.r.a.n.c.l.remove(g2);
+                f.r_.a.n.c.l.remove(g2);
             } else {
                 AddBgBean addBgBean = new AddBgBean();
                 addBgBean.setAddBgOrQgLocalPath(photoBean.b);
-                if (!f.r.a.n.c.a(addBgBean)) {
+                if (!f.r_.a.n.c.a(addBgBean)) {
                     return;
                 }
             }
-            f.r.a.d.b bVar = new f.r.a.d.b();
+            f.r_.a.d.b bVar = new f.r_.a.d.b();
             bVar.b(2);
             q.a.a.c.c().l(bVar);
             n0();
             return;
         }
-        if (f.w.a.b.c.i().h(ScTgActivity.class) != null) {
+        if (f.w_.a.b.c.i().h(ScTgActivity.class) != null) {
             File file = new File(photoBean.b);
-            if (f.w.a.b.c.i().h(PhotosActivity.class) != null) {
+            if (f.w_.a.b.c.i().h(PhotosActivity.class) != null) {
                 if ((((float) file.length()) / 1024.0f) / 1024.0f > 100.0d) {
-                    if (f.w.a.h.c.i) {
-                        f.w.a.m.b.f("上传的预览 不能超过100MB");
+                    if (f.w_.a.h.c.i) {
+                        f.w_.a.m.b.f("上传的预览 不能超过100MB");
                         return;
                     } else {
-                        f.w.a.m.b.f("上传的场景 不能超过100MB");
+                        f.w_.a.m.b.f("上传的场景 不能超过100MB");
                         return;
                     }
                 }
             } else if ((((float) file.length()) / 1024.0f) / 1024.0f > 50.0d) {
-                f.w.a.m.b.f("上传的挂件 不能超过50MB");
+                f.w_.a.m.b.f("上传的挂件 不能超过50MB");
                 return;
             }
-            AddBgBean g3 = f.r.a.n.c.g(photoBean.b);
-            f.r.a.n.c.l.clear();
+            AddBgBean g3 = f.r_.a.n.c.g(photoBean.b);
+            f.r_.a.n.c.l.clear();
             if (g3 == null) {
                 AddBgBean addBgBean2 = new AddBgBean();
                 addBgBean2.setAddBgOrQgLocalPath(photoBean.b);
-                if (!f.r.a.n.c.a(addBgBean2)) {
+                if (!f.r_.a.n.c.a(addBgBean2)) {
                     return;
                 }
             }
-            f.r.a.d.b bVar2 = new f.r.a.d.b();
+            f.r_.a.d.b bVar2 = new f.r_.a.d.b();
             bVar2.b(3);
             q.a.a.c.c().l(bVar2);
             n0();
             return;
         }
-        if (f.w.a.b.c.i().h(AddPendantActivity.class) != null && f.w.a.b.c.i().h(AddThemeBgActivity.class) == null) {
-            AddPendantBean c2 = f.r.a.n.b.c(photoBean.b);
-            f.r.a.d.f fVar = new f.r.a.d.f();
+        if (f.w_.a.b.c.i().h(AddPendantActivity.class) != null && f.w_.a.b.c.i().h(AddThemeBgActivity.class) == null) {
+            AddPendantBean c2 = f.r_.a.n.b.c(photoBean.b);
+            f.r_.a.d.f fVar = new f.r_.a.d.f();
             if (c2 != null) {
                 fVar.e(-1);
-                f.r.a.n.b.g(c2);
+                f.r_.a.n.b.g(c2);
             } else {
                 AddPendantBean addPendantBean = new AddPendantBean();
                 addPendantBean.setPendantBeanName(photoBean.a);
                 addPendantBean.setLocalPath(photoBean.b);
                 fVar.e(1);
-                f.r.a.n.b.a(addPendantBean);
+                f.r_.a.n.b.a(addPendantBean);
             }
             q.a.a.c.c().l(fVar);
             return;
         }
-        if (f.w.a.b.c.i().h(ShootSelSceneActivity.class) == null || f.w.a.b.c.i().h(AddThemeBgActivity.class) != null) {
-            int i2 = f.r.a.n.c.a;
+        if (f.w_.a.b.c.i().h(ShootSelSceneActivity.class) == null || f.w_.a.b.c.i().h(AddThemeBgActivity.class) != null) {
+            int i2 = f.r_.a.n.c.a;
             if (i2 == 3 || i2 == 4) {
-                f.r.a.n.c.l.clear();
+                f.r_.a.n.c.l.clear();
             }
-            AddBgBean g4 = f.r.a.n.c.g(photoBean.b);
+            AddBgBean g4 = f.r_.a.n.c.g(photoBean.b);
             if (g4 != null) {
-                f.r.a.n.c.l.remove(g4);
+                f.r_.a.n.c.l.remove(g4);
             } else {
                 AddBgBean addBgBean3 = new AddBgBean();
                 addBgBean3.setAddBgOrQgLocalPath(photoBean.b);
-                if (!f.r.a.n.c.a(addBgBean3)) {
+                if (!f.r_.a.n.c.a(addBgBean3)) {
                     return;
                 }
             }
-            q.a.a.c.c().l(new f.r.a.d.b());
+            q.a.a.c.c().l(new f.r_.a.d.b());
             return;
         }
         String str = photoBean.b;
@@ -786,10 +786,10 @@ public class AddBgPhotoFragment extends BaseFragment {
         }
         File externalFilesDir = CommonApp.e().getExternalFilesDir("bg_file");
         long currentTimeMillis = System.currentTimeMillis();
-        if (!f.w.a.m.e.v(str) && !str.contains(CommonApp.e().getPackageName())) {
+        if (!f.w_.a.m.e.v(str) && !str.contains(CommonApp.e().getPackageName())) {
             String[] split = str.split("\\.");
             String str2 = externalFilesDir + File.separator + currentTimeMillis + "." + split[split.length - 1];
-            f.w.a.m.e.x(new File(str), new File(str2));
+            f.w_.a.m.e.x(new File(str), new File(str2));
             str = str2;
         }
         BgBean bgBean = new BgBean();
@@ -800,7 +800,7 @@ public class AddBgPhotoFragment extends BaseFragment {
         bgBean.setCreteTime(currentTimeMillis);
         bgBean.setThemeId(y.getId().longValue());
         bgBean.setThemeName(y.getTemplateName());
-        bgBean.setPromptContent(f.w.a.b.a.u);
+        bgBean.setPromptContent(f.w_.a.b.a.u);
         BgBean bgBean2 = null;
         Iterator it = list.iterator();
         while (true) {
@@ -819,18 +819,18 @@ public class AddBgPhotoFragment extends BaseFragment {
         } else {
             list.add(0, bgBean);
         }
-        String a2 = f.w.a.m.f.a(list);
+        String a2 = f.w_.a.m.f.a(list);
         y.setTemplateCoverPath(bgBean.getBgPath());
         y.setBgBeanJson(a2);
         y.setTemplateIsSel(true);
         s.i().H(y);
-        f.w.a.m.i.k("template_quit_sel_bg_index", 0);
-        f.w.a.m.i.l("template_quit_sel_id", y.getId().longValue());
-        if (!f.r.a.g.f.a()) {
-            new f.w.a.g.c(e()).b(new c(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+        f.w_.a.m.i.k("template_quit_sel_bg_index", 0);
+        f.w_.a.m.i.l("template_quit_sel_id", y.getId().longValue());
+        if (!f.r_.a.g.f.a()) {
+            new f.w_.a.g.c(e()).b(new c(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         } else {
             q.a.a.c.c().l(new k0(y, 0));
-            f.w.a.b.c.i().g(ShootSelSceneActivity.class);
+            f.w_.a.b.c.i().g(ShootSelSceneActivity.class);
         }
     }
 
@@ -839,13 +839,13 @@ public class AddBgPhotoFragment extends BaseFragment {
         l(200);
         j();
         this.u = "";
-        if (f.w.a.h.c.c || f.w.a.h.c.b) {
+        if (f.w_.a.h.c.c || f.w_.a.h.c.b) {
             this.u = "未发现图片";
         }
-        if (f.w.a.h.c.a) {
+        if (f.w_.a.h.c.a) {
             this.u = "未发现视频";
         }
-        if (f.w.a.h.c.c && f.w.a.h.c.b && f.w.a.h.c.a) {
+        if (f.w_.a.h.c.c && f.w_.a.h.c.b && f.w_.a.h.c.a) {
             this.u = "未发现照片或者视频";
         }
         this.j = new AlbumItemsAdapter(new ArrayList(), e());
@@ -870,11 +870,11 @@ public class AddBgPhotoFragment extends BaseFragment {
         this.rvLocalPhoto.setAdapter(this.g);
         this.rvLocalPhotoImg.setAdapter(this.h);
         this.rvLocalPhotoVideo.setAdapter(this.i);
-        this.l = new f.w.a.h.b();
+        this.l = new f.w_.a.h.b();
     }
 
     public final void g0(PhotoBean photoBean) {
-        int i2 = f.r.a.n.c.a;
+        int i2 = f.r_.a.n.c.a;
         if (i2 != 2 && i2 != 4) {
             PreviewSceneActivity.L(e(), photoBean.b, "");
             return;
@@ -886,7 +886,7 @@ public class AddBgPhotoFragment extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
-        f.r.a.n.c.d();
+        f.r_.a.n.c.d();
         if (this.B) {
             this.llLocalPhotoWj.setVisibility(0);
         } else {
@@ -901,7 +901,7 @@ public class AddBgPhotoFragment extends BaseFragment {
         }
         this.rlRootLayoutAlbumItems.getViewTreeObserver().addOnGlobalLayoutListener(new i());
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(f.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -920,9 +920,9 @@ public class AddBgPhotoFragment extends BaseFragment {
 
     public final synchronized void h0(PhotoBean photoBean, String str, String str2) {
         File file = new File(str);
-        f.w.a.m.c.e(str);
-        f.w.a.f.h.m.j().s(file);
-        f.w.a.f.h.m.j().r(str2, new m(photoBean, str, str2));
+        f.w_.a.m.c.e(str);
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(str2, new m(photoBean, str, str2));
     }
 
     public final String i0(Uri uri) {
@@ -932,7 +932,7 @@ public class AddBgPhotoFragment extends BaseFragment {
             try {
                 if (query.moveToFirst()) {
                     String string = query.getString(query.getColumnIndexOrThrow("_display_name"));
-                    f.w.a.m.a.b("aaxx", "cursor_fileName:" + string);
+                    f.w_.a.m.a.b("aaxx", "cursor_fileName:" + string);
                     str = string;
                 }
             } finally {
@@ -943,7 +943,7 @@ public class AddBgPhotoFragment extends BaseFragment {
             return str;
         }
         String lastPathSegment = uri.getLastPathSegment();
-        f.w.a.m.a.b("aaxx", "getLastPathSegment_fileName:" + lastPathSegment);
+        f.w_.a.m.a.b("aaxx", "getLastPathSegment_fileName:" + lastPathSegment);
         return lastPathSegment;
     }
 
@@ -962,7 +962,7 @@ public class AddBgPhotoFragment extends BaseFragment {
     }
 
     public final void k0(boolean z) {
-        f.w.a.m.a.a("getMaterialList");
+        f.w_.a.m.a.a("getMaterialList");
         if (z) {
             this.ivLoading.setVisibility(0);
         }
@@ -970,7 +970,7 @@ public class AddBgPhotoFragment extends BaseFragment {
         commonRequest.setType(this.m);
         commonRequest.setPageNum(this.o);
         commonRequest.setPageSize(this.p);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).n1(commonRequest).f(b()), new g());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).n1(commonRequest).f(b()), new g());
     }
 
     public final void l0() {
@@ -1066,19 +1066,19 @@ public class AddBgPhotoFragment extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
-        f.w.a.h.b bVar = this.l;
+        f.w_.a.h.b bVar = this.l;
         if (bVar != null) {
             bVar.m();
         }
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
         this.n = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.r = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -1095,7 +1095,7 @@ public class AddBgPhotoFragment extends BaseFragment {
             k0(true);
         }
         if (!this.w) {
-            if (f.w.a.g.b.c("android.permission.WRITE_EXTERNAL_STORAGE")) {
+            if (f.w_.a.g.b.c("android.permission.WRITE_EXTERNAL_STORAGE")) {
                 j0();
             } else {
                 ArrayList arrayList = new ArrayList();
@@ -1112,7 +1112,7 @@ public class AddBgPhotoFragment extends BaseFragment {
                 }
             }
         }
-        f.w.a.m.a.a("onResume");
+        f.w_.a.m.a.a("onResume");
         this.t = true;
     }
 

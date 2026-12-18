@@ -166,7 +166,7 @@ public class a extends h implements m.b {
         com.bytedance.android.livesdk.ao.b.bp.setValue(getString(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_title_pk, "string", "ttlive_live_interact_title_pk")));
         setBottomSheetSlideProcessor(new g.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.-$$Lambda$a$VallF23frPP10Rwb50CWyagfOd4
             public /* synthetic */ boolean a(int i) {
-                return g.c.-CC.$default$a(this, i);
+                return g.c.a(i);
             }
 
             public final boolean disableDragDown() {
@@ -315,7 +315,7 @@ public class a extends h implements m.b {
         setCancelable(z);
         setBottomSheetSlideProcessor(new g.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.-$$Lambda$a$7BfQX_OLC5YIMN_h6vUxZcpXqrE
             public /* synthetic */ boolean a(int i) {
-                return g.c.-CC.$default$a(this, i);
+                return g.c.a(i);
             }
 
             public final boolean disableDragDown() {
@@ -411,10 +411,10 @@ public class a extends h implements m.b {
                 a((b.AbstractC0119b) i.a(this, this.i));
                 return;
             } else if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_ENABLE_PK_ANCHOR_PANEL.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-                a((b.AbstractC0119b) com.bytedance.android.live.liveinteract.multianchor.d.b.a(this, this.i));
+                a((b.AbstractC0119b) com.bytedance.android.live.liveinteract.multianchor.d_.b.a(this, this.i));
                 return;
             } else {
-                a((b.AbstractC0119b) com.bytedance.android.live.liveinteract.multianchor.d.a.a(this, this.i));
+                a((b.AbstractC0119b) com.bytedance.android.live.liveinteract.multianchor.d_.a.a(this, this.i));
                 return;
             }
         }
@@ -570,8 +570,8 @@ public class a extends h implements m.b {
         if (this.f4878a == 1 && (abstractC0119b = this.s) != null) {
             if (ZeusTransformUtils.instanceOf(abstractC0119b, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.b.class)) {
                 ((com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.b) ZeusTransformUtils.preCheckCast(this.s, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.b.class, "com.byted.broadcast.lite")).b();
-            } else if (ZeusTransformUtils.instanceOf(this.s, com.bytedance.android.live.liveinteract.multianchor.d.c.class)) {
-                ((com.bytedance.android.live.liveinteract.multianchor.d.c) ZeusTransformUtils.preCheckCast(this.s, com.bytedance.android.live.liveinteract.multianchor.d.c.class, "com.byted.broadcast.lite")).a();
+            } else if (ZeusTransformUtils.instanceOf(this.s, com.bytedance.android.live.liveinteract.multianchor.d_.c.class)) {
+                ((com.bytedance.android.live.liveinteract.multianchor.d_.c) ZeusTransformUtils.preCheckCast(this.s, com.bytedance.android.live.liveinteract.multianchor.d_.c.class, "com.byted.broadcast.lite")).a();
             }
         }
         dismiss();

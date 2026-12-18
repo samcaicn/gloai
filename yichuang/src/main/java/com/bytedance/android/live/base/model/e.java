@@ -48,11 +48,11 @@ public class e implements Serializable, Cloneable {
             return false;
         }
         e eVar = (e) ZeusTransformUtils.preCheckCast(obj, e.class, "com.byted.broadcast.lite");
-        return this.f2182a.equals(eVar.f2182a) && com.bytedance.android.live.base.b.a(this.f2183b, eVar.f2183b);
+        return this.f2182a.equals(eVar.f2182a) && com.bytedance.android.live.base.b_.a(this.f2183b, eVar.f2183b);
     }
 
     public int hashCode() {
-        return com.bytedance.android.live.base.b.a(com.bytedance.android.live.base.b.a(17, this.f2182a), this.f2183b);
+        return com.bytedance.android.live.base.b_.a(com.bytedance.android.live.base.b_.a(17, this.f2182a), this.f2183b);
     }
 
     public Object clone() throws CloneNotSupportedException {

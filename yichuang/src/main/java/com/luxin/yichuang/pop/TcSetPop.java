@@ -22,7 +22,7 @@ import com.luxin.yichuang.bean.LiveTaibenBean;
 import com.luxin.yichuang.bean.TcSetBean;
 import com.luxin.yichuang.pop.VoiceTextModeDownPop;
 import com.luxin.yichuang.view.tcq.VerticalScrollTextView;
-import f.w.a.m.f;
+import f.w_.a.m.f;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -120,12 +120,12 @@ public class TcSetPop extends BasePopupWindow implements SeekBar.OnSeekBarChange
                             TcSetPop.this.rgTcType.check(R.id.rb_tc_speed);
                             return;
                         }
-                        if (TcSetPop.this.q.getStatus() != 3 && !f.w.a.b.b.s()) {
-                            f.r.a.g.e.f(f.r.a.g.e.T);
+                        if (TcSetPop.this.q.getStatus() != 3 && !f.w_.a.b.b.s()) {
+                            f.r_.a.g.e.f(f.r_.a.g.e.T);
                             TcSetPop.this.rgTcType.check(R.id.rb_tc_speed);
                             return;
                         }
-                        if (f.w.a.m.e.r(this.a.getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
+                        if (f.w_.a.m.e.r(this.a.getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
                             TcSetPop.this.n0(0);
                             return;
                         }
@@ -145,7 +145,7 @@ public class TcSetPop extends BasePopupWindow implements SeekBar.OnSeekBarChange
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.d {
+    public class b implements f.i_.a.a.a.g.d {
         public b() {
         }
 
@@ -162,7 +162,7 @@ public class TcSetPop extends BasePopupWindow implements SeekBar.OnSeekBarChange
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public c() {
         }
 
@@ -454,11 +454,11 @@ public class TcSetPop extends BasePopupWindow implements SeekBar.OnSeekBarChange
 
     public final void p0() {
         String str = i().getExternalFilesDir("data_info") + File.separator + "tc_set.txt";
-        String z = f.w.a.m.e.z(str);
+        String z = f.w_.a.m.e.z(str);
         if (TextUtils.isEmpty(z)) {
             ArrayList arrayList = new ArrayList();
             arrayList.add(this.l);
-            f.w.a.m.e.D(str, f.a(arrayList));
+            f.w_.a.m.e.D(str, f.a(arrayList));
             return;
         }
         List list = (List) f.c().fromJson(z, new d(this).getType());
@@ -466,7 +466,7 @@ public class TcSetPop extends BasePopupWindow implements SeekBar.OnSeekBarChange
         if (tcSetBean != null) {
             list.remove(tcSetBean);
             list.add(0, this.l);
-            f.w.a.m.e.D(str, f.a(list));
+            f.w_.a.m.e.D(str, f.a(list));
         }
     }
 
@@ -476,8 +476,8 @@ public class TcSetPop extends BasePopupWindow implements SeekBar.OnSeekBarChange
             this.llRootView.getLayoutParams().height = -1;
             this.llRootView.requestLayout();
         } else if (i == 1) {
-            this.llRootView.getLayoutParams().width = f.w.a.m.c.y();
-            this.llRootView.getLayoutParams().height = f.w.a.m.c.y();
+            this.llRootView.getLayoutParams().width = f.w_.a.m.c.y();
+            this.llRootView.getLayoutParams().height = f.w_.a.m.c.y();
             this.llRootView.requestLayout();
         }
     }

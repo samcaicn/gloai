@@ -20,9 +20,9 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TxControllerAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
-import f.i.a.a.a.g.d;
-import f.r.a.d.j;
-import f.r.a.d.w;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
 import q.a.a.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -44,7 +44,7 @@ public class ControllerTxView extends LinearLayout {
                 return;
             }
             boolean z = false;
-            if (f.w.a.b.b.a || TextUtils.equals("花环", mzTxBean.getName()) || (f.w.a.b.b.d && "眼镜1_鳌拜_大发辫".contains(mzTxBean.getName()))) {
+            if (f.w_.a.b.b.a || TextUtils.equals("花环", mzTxBean.getName()) || (f.w_.a.b.b.d && "眼镜1_鳌拜_大发辫".contains(mzTxBean.getName()))) {
                 z = true;
             }
             if (!z) {

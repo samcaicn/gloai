@@ -45,7 +45,7 @@ public class InlineTextShadowNode extends BaseTextShadowNode {
         int x = x();
         Typeface a = z.a((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), str, x);
         if (a == null) {
-            com.lynx.tasm.c.c.a().a((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), str, x, new TextShadowNode.a(this));
+            com.lynx.tasm.c_.c.a().a((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), str, x, new TextShadowNode.a(this));
             a = Typeface.defaultFromStyle(x());
         }
         list2.add(new BaseTextShadowNode.b(i, i2, new i(a)));

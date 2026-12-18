@@ -49,7 +49,7 @@ public class ad {
         }
         this.c = afVar2;
         if (aVar.d == null) {
-            dVar = com.facebook.common.f.e.a();
+            dVar = com.facebook.common.f.e_.a();
         } else {
             dVar = aVar.d;
         }
@@ -153,7 +153,7 @@ public class ad {
         }
 
         public a a(com.facebook.common.f.d dVar) {
-            this.d = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            this.d = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             return this;
         }
 

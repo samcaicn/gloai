@@ -8,7 +8,7 @@ import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TabFragmentAdapter;
 import com.six.common.base.BaseFragment;
-import f.w.a.m.c;
+import f.w_.a.m.c;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -94,7 +94,7 @@ public class MaterialVipTgFragment extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
-        f.w.a.m.a.b("aaat", "MaterialCenterFragment_initView");
+        f.w_.a.m.a.b("aaat", "MaterialCenterFragment_initView");
         ArrayList arrayList = new ArrayList();
         arrayList.add(MaterialVipTgSonFragment.O(0));
         arrayList.add(MaterialVipTgSonFragment.O(1));

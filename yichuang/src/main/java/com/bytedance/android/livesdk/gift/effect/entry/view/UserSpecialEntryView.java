@@ -294,11 +294,11 @@ public final class UserSpecialEntryView extends FrameLayout {
                 i = 0;
             }
             if (i2 <= 0 || i <= 0) {
-                com.bytedance.android.live.core.b.a.e("UserSpecialEntryView", "Invalid image info received: (w=" + i2 + ",h=" + i + ')');
+                com.bytedance.android.live.core.b_.a.e("UserSpecialEntryView", "Invalid image info received: (w=" + i2 + ",h=" + i + ')');
                 i2 = 540;
                 i = 32;
             }
-            UserSpecialEntryView.a.a((View) ZeusTransformUtils.preCheckCast(UserSpecialEntryView.this, View.class, "com.byted.broadcast.lite"), kotlin.b.a.a(i2 * (an.a(32.0f) / i)));
+            UserSpecialEntryView.a.a((View) ZeusTransformUtils.preCheckCast(UserSpecialEntryView.this, View.class, "com.byted.broadcast.lite"), kotlin.b_.a.a(i2 * (an.a(32.0f) / i)));
         }
     }
 }

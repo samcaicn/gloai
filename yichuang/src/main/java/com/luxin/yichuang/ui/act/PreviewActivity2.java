@@ -20,10 +20,10 @@ import com.luxin.yichuang.adapter.PreviewAdapter;
 import com.luxin.yichuang.adapter.PreviewBottomAdapter;
 import com.six.common.base.BaseActivity;
 import com.six.common.photos.PhotoBean;
-import f.r.a.p.a0;
-import f.t.a.f;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
+import f.r_.a.p.a0;
+import f.t_.a.f;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -81,7 +81,7 @@ public class PreviewActivity2 extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public c() {
         }
 
@@ -95,11 +95,11 @@ public class PreviewActivity2 extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d extends f.w.a.g.e {
+    public class d extends f.w_.a.g.e {
         public d() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             PreviewActivity2.this.y(200);
             PreviewActivity2 previewActivity2 = PreviewActivity2.this;
@@ -122,19 +122,19 @@ public class PreviewActivity2 extends BaseActivity {
             if (PreviewActivity2.this.viewPager == null) {
                 return;
             }
-            f.w.a.m.e.A(this.a, this.b);
+            f.w_.a.m.e.A(this.a, this.b);
             var r0 = PreviewActivity2.this;
             r0.l();
-            f.w.a.m.e.B(r0, this.b);
+            f.w_.a.m.e.B(r0, this.b);
             PreviewActivity2.this.o();
-            f.w.a.m.b.f("保存相册成功");
+            f.w_.a.m.b.f("保存相册成功");
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [com.luxin.yichuang.ui.act.PreviewActivity2, android.content.Context, com.six.common.base.BaseActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.w.a.m.e.e(this.b);
+            f.w_.a.m.e.e(this.b);
             PreviewActivity2 previewActivity2 = PreviewActivity2.this;
             if (previewActivity2.viewPager == null) {
                 return;
@@ -146,11 +146,11 @@ public class PreviewActivity2 extends BaseActivity {
             if (a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (PreviewActivity2.this.viewPager == null || eVar.c() <= 0) {
                 return;
@@ -179,7 +179,7 @@ public class PreviewActivity2 extends BaseActivity {
             sb.append(str2);
             String str3 = File.separator;
             sb.append(str3);
-            sb.append(f.w.a.m.c.m());
+            sb.append(f.w_.a.m.c.m());
             sb.append(str3);
             sb.append("易创使用场景案例");
             sb.append(str3);
@@ -188,13 +188,13 @@ public class PreviewActivity2 extends BaseActivity {
             sb.append(".");
             sb.append(split[split.length - 1]);
             String sb2 = sb.toString();
-            if (f.w.a.m.e.q(sb2)) {
+            if (f.w_.a.m.e.q(sb2)) {
                 o();
-                f.w.a.m.b.f("保存相册成功");
+                f.w_.a.m.b.f("保存相册成功");
                 return;
             }
-            String str4 = str2 + str3 + f.w.a.m.c.m() + str3 + "易创使用场景案例" + str3 + this.l + (this.m + 1) + ".tif";
-            f.w.a.m.c.e(str4);
+            String str4 = str2 + str3 + f.w_.a.m.c.m() + str3 + "易创使用场景案例" + str3 + this.l + (this.m + 1) + ".tif";
+            f.w_.a.m.c.e(str4);
             m.j().s(new File(str4));
             m.j().r(str, new e(str4, sb2));
         }
@@ -211,7 +211,7 @@ public class PreviewActivity2 extends BaseActivity {
             return;
         }
         l();
-        new f.w.a.g.c(this).b(new d(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+        new f.w_.a.g.c(this).b(new d(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
     }
 
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
@@ -236,7 +236,7 @@ public class PreviewActivity2 extends BaseActivity {
         childAt.getLayoutManager().setItemPrefetchEnabled(false);
         childAt.setItemViewCacheSize(0);
         A();
-        f.w.a.h.b bVar = new f.w.a.h.b();
+        f.w_.a.h.b bVar = new f.w_.a.h.b();
         if (TextUtils.isEmpty(this.k)) {
             arrayList = bVar.j();
             this.e.setIvBg(2131099961);

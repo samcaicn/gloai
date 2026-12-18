@@ -161,12 +161,12 @@ public class WebViewActivity extends BaseActivity {
         public void onPageStarted(WebView webView, String str, Bitmap bitmap) {
             super.onPageStarted(webView, str, bitmap);
             WebViewActivity.this.q = str;
-            f.w.a.m.a.b("aaat", "onPageStarted_startUrl:" + WebViewActivity.this.q);
+            f.w_.a.m.a.b("aaat", "onPageStarted_startUrl:" + WebViewActivity.this.q);
         }
 
         @Override // android.webkit.WebViewClient
         public boolean shouldOverrideUrlLoading(WebView webView, String str) {
-            f.w.a.m.a.b("aaat", "shouldOverrideUrlLoading_url:" + str);
+            f.w_.a.m.a.b("aaat", "shouldOverrideUrlLoading_url:" + str);
             if (TextUtils.isEmpty(str)) {
                 return false;
             }
@@ -206,24 +206,24 @@ public class WebViewActivity extends BaseActivity {
 
             /* renamed from: com.six.common.act.WebViewActivity$e$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0163a implements f.g.a.n.d<File> {
+            public class C0163a implements f.g_.a.n.d<File> {
                 public C0163a() {
                 }
 
-                public boolean a(@Nullable GlideException glideException, Object obj, f.g.a.n.h.j<File> jVar, boolean z) {
+                public boolean a(@Nullable GlideException glideException, Object obj, f.g_.a.n.h.j<File> jVar, boolean z) {
                     WebViewActivity.this.o();
                     return false;
                 }
 
                 /* JADX WARN: Type inference failed for: r1v3, types: [android.content.Context, com.six.common.base.BaseActivity, com.six.common.act.WebViewActivity] */
                 /* renamed from: c, reason: merged with bridge method [inline-methods] */
-                public boolean b(File file, Object obj, f.g.a.n.h.j<File> jVar, DataSource dataSource, boolean z) {
-                    String str = f.w.a.m.e.o() + File.separator + System.currentTimeMillis() + ".jpg";
-                    f.w.a.m.e.d(file, str);
+                public boolean b(File file, Object obj, f.g_.a.n.h.j<File> jVar, DataSource dataSource, boolean z) {
+                    String str = f.w_.a.m.e.o() + File.separator + System.currentTimeMillis() + ".jpg";
+                    f.w_.a.m.e.d(file, str);
                     var r1 = WebViewActivity.this;
                     r1.l();
-                    f.w.a.m.e.B(r1, str);
-                    f.w.a.m.b.f("图片保存成功");
+                    f.w_.a.m.e.B(r1, str);
+                    f.w_.a.m.b.f("图片保存成功");
                     WebViewActivity.this.o();
                     return false;
                 }
@@ -239,7 +239,7 @@ public class WebViewActivity extends BaseActivity {
                 String extra = this.a.getExtra();
                 WebViewActivity webViewActivity = WebViewActivity.this;
                 webViewActivity.l();
-                f.g.a.e m = f.g.a.b.w(webViewActivity).m();
+                f.g_.a.e m = f.g_.a.b.w(webViewActivity).m();
                 m.G0(extra);
                 m.C0(new C0163a());
                 m.J0();
@@ -305,7 +305,7 @@ public class WebViewActivity extends BaseActivity {
                 return;
             }
             lollipopFixedWebView.loadUrl("javascript:flush()");
-            f.w.a.m.a.b("aaat", "调用JS");
+            f.w_.a.m.a.b("aaat", "调用JS");
             WebViewActivity.this.p = false;
         }
     }
@@ -369,7 +369,7 @@ public class WebViewActivity extends BaseActivity {
 
         @JavascriptInterface
         public void qrCode(String str, String str2) {
-            f.w.a.d.b bVar = new f.w.a.d.b(4);
+            f.w_.a.d.b bVar = new f.w_.a.d.b(4);
             bVar.f(str);
             bVar.g(str2);
             q.a.a.c.c().l(bVar);
@@ -377,7 +377,7 @@ public class WebViewActivity extends BaseActivity {
 
         @JavascriptInterface
         public void setTitleName(String str) {
-            f.w.a.m.a.b("aaat", "titleName:" + str);
+            f.w_.a.m.a.b("aaat", "titleName:" + str);
             if (TextUtils.isEmpty(str)) {
                 return;
             }
@@ -386,7 +386,7 @@ public class WebViewActivity extends BaseActivity {
 
         @JavascriptInterface
         public void share(String str, String str2, String str3) {
-            f.w.a.d.b bVar = new f.w.a.d.b(3);
+            f.w_.a.d.b bVar = new f.w_.a.d.b(3);
             bVar.f(str);
             bVar.e(str2);
             bVar.g(str3);
@@ -395,21 +395,21 @@ public class WebViewActivity extends BaseActivity {
 
         @JavascriptInterface
         public void skipBindWx() {
-            f.w.a.m.a.b("aaat", "skipBindWx:");
-            q.a.a.c.c().l(new f.w.a.d.b(1));
+            f.w_.a.m.a.b("aaat", "skipBindWx:");
+            q.a.a.c.c().l(new f.w_.a.d.b(1));
         }
 
         @JavascriptInterface
         public void skipVip() {
-            f.w.a.m.a.b("aaat", "skipVip:");
-            q.a.a.c.c().l(new f.w.a.d.b(2));
+            f.w_.a.m.a.b("aaat", "skipVip:");
+            q.a.a.c.c().l(new f.w_.a.d.b(2));
             WebViewActivity.this.finish();
         }
 
         /* JADX WARN: Type inference failed for: r0v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.six.common.act.WebViewActivity] */
         @JavascriptInterface
         public void skipWebView(String str, String str2) {
-            f.w.a.m.a.b("aaat", "url:" + str + ",title:" + str2);
+            f.w_.a.m.a.b("aaat", "url:" + str + ",title:" + str2);
             var r0 = WebViewActivity.this;
             r0.l();
             WebViewActivity.d0(r0, str2, str, false);
@@ -417,7 +417,7 @@ public class WebViewActivity extends BaseActivity {
 
         @JavascriptInterface
         public void wxKf() {
-            q.a.a.c.c().l(new f.w.a.d.b(5));
+            q.a.a.c.c().l(new f.w_.a.d.b(5));
         }
     }
 
@@ -441,18 +441,18 @@ public class WebViewActivity extends BaseActivity {
         if (Build.VERSION.SDK_INT >= 21) {
             settings.setMixedContentMode(0);
         }
-        f.t.a.f.b("webUrl:" + str);
+        f.t_.a.f.b("webUrl:" + str);
         if (this.k) {
             HashMap hashMap = new HashMap();
-            String c2 = f.w.a.b.b.c();
+            String c2 = f.w_.a.b.b.c();
             if (TextUtils.isEmpty(c2)) {
                 this.g.loadUrl(str);
             } else {
                 hashMap.put("equipmentToken", c2);
-                hashMap.put("userToken", f.w.a.b.b.k());
-                String str2 = str + "?userToken=" + f.w.a.b.b.k() + "&equipmentToken=" + c2;
+                hashMap.put("userToken", f.w_.a.b.b.k());
+                String str2 = str + "?userToken=" + f.w_.a.b.b.k() + "&equipmentToken=" + c2;
                 this.g.loadUrl(str2, hashMap);
-                f.t.a.f.b("url:" + str2);
+                f.t_.a.f.b("url:" + str2);
             }
         } else {
             this.g.loadUrl(str);
@@ -526,7 +526,7 @@ public class WebViewActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public final void Z() {
         try {
-            String o = f.w.a.m.e.o();
+            String o = f.w_.a.m.e.o();
             File file = new File(o);
             if (!file.exists() && !file.mkdirs()) {
                 V();
@@ -570,7 +570,7 @@ public class WebViewActivity extends BaseActivity {
 
     public final void c0(final String str) {
         this.g.setVisibility(0);
-        m().postDelayed(new Runnable() { // from class: f.w.a.a.a
+        m().postDelayed(new Runnable() { // from class: f.w_.a.a.a
             @Override // java.lang.Runnable
             public final void run() {
                 WebViewActivity.this.X(str);
@@ -591,7 +591,7 @@ public class WebViewActivity extends BaseActivity {
             return;
         }
         if (i2 == 1) {
-            Uri l = f.w.a.m.e.l(intent, this.s);
+            Uri l = f.w_.a.m.e.l(intent, this.s);
             if (l == null) {
                 V();
                 return;
@@ -667,20 +667,20 @@ public class WebViewActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onPause() {
         super.onPause();
-        f.w.a.m.a.b("aaat", "onPause:");
+        f.w_.a.m.a.b("aaat", "onPause:");
     }
 
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.b("aaat", "onResume_skipWxPay:" + this.p);
+        f.w_.a.m.a.b("aaat", "onResume_skipWxPay:" + this.p);
         m().postDelayed(new h(), 500L);
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onStop() {
         super.onStop();
-        f.w.a.m.a.b("aaat", "onStop:");
+        f.w_.a.m.a.b("aaat", "onStop:");
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -699,11 +699,11 @@ public class WebViewActivity extends BaseActivity {
         if (!this.l) {
             this.e.setVisibility(8);
             findViewById.setVisibility(0);
-            findViewById.getLayoutParams().height = f.w.a.m.c.z();
+            findViewById.getLayoutParams().height = f.w_.a.m.c.z();
         }
         if (TextUtils.equals(this.j, "智能客服")) {
             findViewById.setVisibility(0);
-            findViewById.getLayoutParams().height = f.w.a.m.c.z();
+            findViewById.getLayoutParams().height = f.w_.a.m.c.z();
             this.e.setVisibility(8);
             findViewById.setBackgroundColor(Color.parseColor("#0094FE"));
             imageView.setVisibility(0);

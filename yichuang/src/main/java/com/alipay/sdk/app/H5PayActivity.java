@@ -5,10 +5,10 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import com.alipay.sdk.widget.g;
 import com.alipay.sdk.widget.h;
-import f.c.b.a.j;
-import f.c.b.a.k.a;
-import f.c.b.j.d;
-import f.c.b.j.n;
+import f.c_.b.a.j;
+import f.c_.b.a.k.a;
+import f.c_.b.j.d;
+import f.c_.b.j.n;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class H5PayActivity extends Activity {

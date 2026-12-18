@@ -19,12 +19,12 @@ public class b extends Fragment {
     SparseArrayCompat<a> b = new SparseArrayCompat<>();
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void requestPermissions(com.bytedance.android.livesdk.ad.b.f fVar, com.bytedance.android.livesdk.ad.b.e eVar, Runnable runnable, com.bytedance.android.livesdk.ad.b.b bVar, com.bytedance.android.livesdk.ad.b.b bVar2, Runnable runnable2, String... strArr) {
-        com.bytedance.android.livesdk.ad.b.f fVar2 = (com.bytedance.android.livesdk.ad.b.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.ad.b.f.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.ad.b.e eVar2 = (com.bytedance.android.livesdk.ad.b.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.ad.b.e.class, "com.byted.broadcast.lite");
+    public void requestPermissions(com.bytedance.android.livesdk.ad.b_.f fVar, com.bytedance.android.livesdk.ad.b_.e eVar, Runnable runnable, com.bytedance.android.livesdk.ad.b_.b bVar, com.bytedance.android.livesdk.ad.b_.b bVar2, Runnable runnable2, String... strArr) {
+        com.bytedance.android.livesdk.ad.b_.f fVar2 = (com.bytedance.android.livesdk.ad.b_.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.ad.b_.f.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.ad.b_.e eVar2 = (com.bytedance.android.livesdk.ad.b_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.ad.b_.e.class, "com.byted.broadcast.lite");
         Runnable runnable3 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.ad.b.b bVar3 = (com.bytedance.android.livesdk.ad.b.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.ad.b.b.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.ad.b.b bVar4 = (com.bytedance.android.livesdk.ad.b.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.bytedance.android.livesdk.ad.b.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.ad.b_.b bVar3 = (com.bytedance.android.livesdk.ad.b_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.ad.b_.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.ad.b_.b bVar4 = (com.bytedance.android.livesdk.ad.b_.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.bytedance.android.livesdk.ad.b_.b.class, "com.byted.broadcast.lite");
         Runnable runnable4 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable2, Runnable.class, "com.byted.broadcast.lite");
         Log.d("PermissionFragment", "requestPermissions: ");
         a aVar = new a(strArr, runnable3, fVar2, eVar2, bVar3, runnable4, bVar4);
@@ -43,13 +43,13 @@ public class b extends Fragment {
     }
 
     private void a(final a aVar) {
-        aVar.a(ZeusTransformUtils.getActivity(this, "com.byted.broadcast.lite"), new com.bytedance.android.livesdk.ad.b.c() { // from class: com.bytedance.android.livesdk.ad.b.1
-            @Override // com.bytedance.android.livesdk.ad.b.c
+        aVar.a(ZeusTransformUtils.getActivity(this, "com.byted.broadcast.lite"), new com.bytedance.android.livesdk.ad.b_.c() { // from class: com.bytedance.android.livesdk.ad.b_.1
+            @Override // com.bytedance.android.livesdk.ad.b_.c
             public void a() {
                 b.this.b(aVar);
             }
 
-            @Override // com.bytedance.android.livesdk.ad.b.c
+            @Override // com.bytedance.android.livesdk.ad.b_.c
             public void b() {
                 aVar.f();
             }
@@ -94,14 +94,14 @@ public class b extends Fragment {
     }
 
     private void c(final a aVar) {
-        aVar.b(ZeusTransformUtils.getActivity(this, "com.byted.broadcast.lite"), new com.bytedance.android.livesdk.ad.b.c() { // from class: com.bytedance.android.livesdk.ad.b.2
-            @Override // com.bytedance.android.livesdk.ad.b.c
+        aVar.b(ZeusTransformUtils.getActivity(this, "com.byted.broadcast.lite"), new com.bytedance.android.livesdk.ad.b_.c() { // from class: com.bytedance.android.livesdk.ad.b_.2
+            @Override // com.bytedance.android.livesdk.ad.b_.c
             public void a() {
                 b.this.d(aVar);
                 aVar.g();
             }
 
-            @Override // com.bytedance.android.livesdk.ad.b.c
+            @Override // com.bytedance.android.livesdk.ad.b_.c
             public void b() {
                 aVar.f();
             }
@@ -169,18 +169,18 @@ public class b extends Fragment {
         Runnable b;
         private String[] c;
         private String[] d;
-        private com.bytedance.android.livesdk.ad.b.f e;
-        private com.bytedance.android.livesdk.ad.b.e f;
-        private com.bytedance.android.livesdk.ad.b.b g;
-        private com.bytedance.android.livesdk.ad.b.b h;
+        private com.bytedance.android.livesdk.ad.b_.f e;
+        private com.bytedance.android.livesdk.ad.b_.e f;
+        private com.bytedance.android.livesdk.ad.b_.b g;
+        private com.bytedance.android.livesdk.ad.b_.b h;
 
-        a(String[] strArr, Runnable runnable, com.bytedance.android.livesdk.ad.b.f fVar, com.bytedance.android.livesdk.ad.b.e eVar, com.bytedance.android.livesdk.ad.b.b bVar, Runnable runnable2, com.bytedance.android.livesdk.ad.b.b bVar2) {
+        a(String[] strArr, Runnable runnable, com.bytedance.android.livesdk.ad.b_.f fVar, com.bytedance.android.livesdk.ad.b_.e eVar, com.bytedance.android.livesdk.ad.b_.b bVar, Runnable runnable2, com.bytedance.android.livesdk.ad.b_.b bVar2) {
             Runnable runnable3 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.ad.b.f fVar2 = (com.bytedance.android.livesdk.ad.b.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.ad.b.f.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.ad.b.e eVar2 = (com.bytedance.android.livesdk.ad.b.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.ad.b.e.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.ad.b.b bVar3 = (com.bytedance.android.livesdk.ad.b.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.ad.b.b.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.ad.b_.f fVar2 = (com.bytedance.android.livesdk.ad.b_.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.ad.b_.f.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.ad.b_.e eVar2 = (com.bytedance.android.livesdk.ad.b_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.ad.b_.e.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.ad.b_.b bVar3 = (com.bytedance.android.livesdk.ad.b_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.ad.b_.b.class, "com.byted.broadcast.lite");
             Runnable runnable4 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable2, Runnable.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.ad.b.b bVar4 = (com.bytedance.android.livesdk.ad.b.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.bytedance.android.livesdk.ad.b.b.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.ad.b_.b bVar4 = (com.bytedance.android.livesdk.ad.b_.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.bytedance.android.livesdk.ad.b_.b.class, "com.byted.broadcast.lite");
             this.c = strArr;
             this.a = runnable3;
             this.b = runnable4;
@@ -204,11 +204,11 @@ public class b extends Fragment {
         }
 
         public int c() {
-            return com.bytedance.android.livesdk.ad.a.a(this.c) & 65535;
+            return com.bytedance.android.livesdk.ad.a_.a(this.c) & 65535;
         }
 
         public int d() {
-            return (com.bytedance.android.livesdk.ad.a.a(this.c) & (-65536)) >>> 16;
+            return (com.bytedance.android.livesdk.ad.a_.a(this.c) & (-65536)) >>> 16;
         }
 
         public void e() {
@@ -231,18 +231,18 @@ public class b extends Fragment {
         }
 
         public void g() {
-            com.bytedance.android.livesdk.ad.b.e eVar = this.f;
+            com.bytedance.android.livesdk.ad.b_.e eVar = this.f;
             if (eVar != null) {
                 eVar.a();
             }
         }
 
-        public void a(Activity activity, com.bytedance.android.livesdk.ad.b.c cVar) {
-            this.g.a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.ad.b.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.livesdk.ad.b.c.class, "com.byted.broadcast.lite"), this.c, this.d);
+        public void a(Activity activity, com.bytedance.android.livesdk.ad.b_.c cVar) {
+            this.g.a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.ad.b_.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.livesdk.ad.b_.c.class, "com.byted.broadcast.lite"), this.c, this.d);
         }
 
-        public void b(Activity activity, com.bytedance.android.livesdk.ad.b.c cVar) {
-            this.h.a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.ad.b.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.livesdk.ad.b.c.class, "com.byted.broadcast.lite"), this.c, this.d);
+        public void b(Activity activity, com.bytedance.android.livesdk.ad.b_.c cVar) {
+            this.h.a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.ad.b_.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.android.livesdk.ad.b_.c.class, "com.byted.broadcast.lite"), this.c, this.d);
         }
     }
 

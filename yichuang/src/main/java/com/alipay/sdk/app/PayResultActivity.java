@@ -6,9 +6,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.text.TextUtils;
-import f.c.b.a.f;
-import f.c.b.a.j;
-import f.c.b.j.d;
+import f.c_.b.a.f;
+import f.c_.b.a.j;
+import f.c_.b.j.d;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.HashMap;
@@ -92,7 +92,7 @@ public final class PayResultActivity extends Activity {
                 a(this, 300);
                 return;
             }
-            f.c.b.a.k.a.c("biz", "SchemePayWrongHashEx", "Expected " + a.a + ", got " + intExtra);
+            f.c_.b.a.k.a.c("biz", "SchemePayWrongHashEx", "Expected " + a.a + ", got " + intExtra);
             c(a.a);
             a(this, 300);
         } catch (Throwable unused) {

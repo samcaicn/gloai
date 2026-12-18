@@ -17,8 +17,8 @@ import com.lynx.react.bridge.ReadableMap;
 import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.base.TraceEvent;
 import com.lynx.tasm.behavior.f;
-import com.lynx.tasm.ui.image.b.a;
-import com.lynx.tasm.ui.image.b.d;
+import com.lynx.tasm.ui.image.b_.a;
+import com.lynx.tasm.ui.image.b_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
 import java.util.LinkedList;
@@ -31,10 +31,10 @@ public class FrescoImageView extends SimpleDraweeView {
     public static final int REMOTE_IMAGE_FADE_DURATION_MS = 300;
     private static final int sMaxRetryCount = 1;
     private static ConcurrentHashMap<String, b> sUrlImageSizeMap = new ConcurrentHashMap<>();
-    private com.lynx.tasm.ui.image.b.a mBigImageHelper;
+    private com.lynx.tasm.ui.image.b_.a mBigImageHelper;
     private Bitmap.Config mBitmapConfig;
     private com.lynx.tasm.behavior.ui.utils.b mBorderRadii;
-    private com.lynx.tasm.ui.image.b.c mCachedImageSource;
+    private com.lynx.tasm.ui.image.b_.c mCachedImageSource;
     private final Object mCallerContext;
     private String mCapInsets;
     private String mCapInsetsScale;
@@ -49,8 +49,8 @@ public class FrescoImageView extends SimpleDraweeView {
     private boolean mFrescoNinePatch;
     private d mGlobalImageLoadListener;
     private ReadableMap mHeaders;
-    private com.lynx.tasm.ui.image.b.c mImagePlaceholder;
-    private com.lynx.tasm.ui.image.b.c mImageSource;
+    private com.lynx.tasm.ui.image.b_.c mImagePlaceholder;
+    private com.lynx.tasm.ui.image.b_.c mImageSource;
     protected boolean mIsBorderRadiusDirty;
     protected boolean mIsDirty;
     public boolean mIsFrescoAttach;
@@ -73,7 +73,7 @@ public class FrescoImageView extends SimpleDraweeView {
     private int mShowCnt;
     private int mSourceImageHeight;
     private int mSourceImageWidth;
-    private final List<com.lynx.tasm.ui.image.b.c> mSources;
+    private final List<com.lynx.tasm.ui.image.b_.c> mSources;
     private com.facebook.common.g.a<Bitmap> mTempPlaceHolder;
     private boolean mUseLocalCache;
 
@@ -108,7 +108,7 @@ public class FrescoImageView extends SimpleDraweeView {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-    public static class c extends com.lynx.tasm.ui.image.a.b {
+    public static class c extends com.lynx.tasm.ui.image.a_.b {
         private String a;
 
         c(String str, int i, int i2, int i3, int i4, int i5, int i6, float[] fArr, q.b bVar, String str2, String str3, Bitmap.Config config) {
@@ -116,8 +116,8 @@ public class FrescoImageView extends SimpleDraweeView {
             this.a = str;
         }
 
-        @Override // com.lynx.tasm.ui.image.a.b
-        public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b.f fVar) {
+        @Override // com.lynx.tasm.ui.image.a_.b
+        public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b_.f fVar) {
             if (!FrescoImageView.sUrlImageSizeMap.containsKey(this.a)) {
                 FrescoImageView.sUrlImageSizeMap.put(this.a, new b(bitmap.getWidth(), bitmap.getHeight()));
             }
@@ -127,14 +127,14 @@ public class FrescoImageView extends SimpleDraweeView {
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     class a implements a.b {
-        @Override // com.lynx.tasm.ui.image.b.a.b
+        @Override // com.lynx.tasm.ui.image.b_.a.b
         public void a(String str) {
         }
 
         a() {
         }
 
-        @Override // com.lynx.tasm.ui.image.b.a.b
+        @Override // com.lynx.tasm.ui.image.b_.a.b
         public void a(a.c cVar) {
             if (Looper.myLooper() == Looper.getMainLooper()) {
                 FrescoImageView.this.invalidate();
@@ -276,7 +276,7 @@ public class FrescoImageView extends SimpleDraweeView {
     private void onSourceSetted() {
         int i = this.mShowCnt + 1;
         this.mShowCnt = i;
-        com.lynx.tasm.ui.image.b.a aVar = this.mBigImageHelper;
+        com.lynx.tasm.ui.image.b_.a aVar = this.mBigImageHelper;
         if (aVar != null) {
             aVar.a(i);
         }
@@ -288,7 +288,7 @@ public class FrescoImageView extends SimpleDraweeView {
         if (readableArray2 != null && readableArray2.size() != 0) {
             if (readableArray2.size() == 1) {
                 String string = readableArray2.getMap(0).getString("uri");
-                com.lynx.tasm.ui.image.b.c cVar = new com.lynx.tasm.ui.image.b.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), string);
+                com.lynx.tasm.ui.image.b_.c cVar = new com.lynx.tasm.ui.image.b_.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), string);
                 this.mSources.add(cVar);
                 if (Uri.EMPTY.equals(cVar.b())) {
                     warnImageSource(string);
@@ -297,7 +297,7 @@ public class FrescoImageView extends SimpleDraweeView {
                 for (int i = 0; i < readableArray2.size(); i++) {
                     ReadableMap map = readableArray2.getMap(i);
                     String string2 = map.getString("uri");
-                    com.lynx.tasm.ui.image.b.c cVar2 = new com.lynx.tasm.ui.image.b.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), string2, map.getDouble("width"), map.getDouble("height"));
+                    com.lynx.tasm.ui.image.b_.c cVar2 = new com.lynx.tasm.ui.image.b_.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), string2, map.getDouble("width"), map.getDouble("height"));
                     this.mSources.add(cVar2);
                     if (Uri.EMPTY.equals(cVar2.b())) {
                         warnImageSource(string2);
@@ -325,7 +325,7 @@ public class FrescoImageView extends SimpleDraweeView {
         }
         this.mSources.clear();
         if (str != null && !str.isEmpty()) {
-            com.lynx.tasm.ui.image.b.c cVar = new com.lynx.tasm.ui.image.b.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
+            com.lynx.tasm.ui.image.b_.c cVar = new com.lynx.tasm.ui.image.b_.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
             this.mSources.add(cVar);
             if (Uri.EMPTY.equals(cVar.b())) {
                 warnImageSource(str);
@@ -360,7 +360,7 @@ public class FrescoImageView extends SimpleDraweeView {
             str = com.lynx.tasm.behavior.ui.image.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
         }
         if (str != null && !str.isEmpty()) {
-            com.lynx.tasm.ui.image.b.c cVar = new com.lynx.tasm.ui.image.b.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
+            com.lynx.tasm.ui.image.b_.c cVar = new com.lynx.tasm.ui.image.b_.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
             this.mImagePlaceholder = cVar;
             if (Uri.EMPTY.equals(cVar.b())) {
                 warnImageSource(str);
@@ -370,17 +370,17 @@ public class FrescoImageView extends SimpleDraweeView {
     }
 
     public String getSrc() {
-        List<com.lynx.tasm.ui.image.b.c> list = this.mSources;
+        List<com.lynx.tasm.ui.image.b_.c> list = this.mSources;
         if (list == null || list.size() <= 0 || this.mSources.get(0) == null) {
             return null;
         }
-        return ((com.lynx.tasm.ui.image.b.c) ZeusTransformUtils.preCheckCast(this.mSources.get(0), com.lynx.tasm.ui.image.b.c.class, "com.byted.broadcast.lite")).b().toString();
+        return ((com.lynx.tasm.ui.image.b_.c) ZeusTransformUtils.preCheckCast(this.mSources.get(0), com.lynx.tasm.ui.image.b_.c.class, "com.byted.broadcast.lite")).b().toString();
     }
 
     public void setSource(String str) {
         this.mSources.clear();
         if (str != null) {
-            com.lynx.tasm.ui.image.b.c cVar = new com.lynx.tasm.ui.image.b.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
+            com.lynx.tasm.ui.image.b_.c cVar = new com.lynx.tasm.ui.image.b_.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
             this.mSources.add(cVar);
             if (Uri.EMPTY.equals(cVar.b())) {
                 warnImageSource(str);
@@ -391,7 +391,7 @@ public class FrescoImageView extends SimpleDraweeView {
     }
 
     public void setLoadingIndicatorSource(String str) {
-        Drawable b2 = com.lynx.tasm.ui.image.b.e.a().b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
+        Drawable b2 = com.lynx.tasm.ui.image.b_.e.a().b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), str);
         this.mLoadingImageDrawable = b2 != null ? new com.facebook.drawee.d.b(b2, 1000) : null;
         this.mIsDirty = true;
     }
@@ -414,7 +414,7 @@ public class FrescoImageView extends SimpleDraweeView {
 
     public com.facebook.imagepipeline.k.c createImageRequestBuilder(Uri uri) {
         com.facebook.imagepipeline.k.c a2 = com.facebook.imagepipeline.k.c.a(uri);
-        com.lynx.tasm.ui.image.b.b.a(a2);
+        com.lynx.tasm.ui.image.b_.b.a(a2);
         return a2;
     }
 
@@ -430,7 +430,7 @@ public class FrescoImageView extends SimpleDraweeView {
         this.mFrescoNinePatch = z;
     }
 
-    public com.facebook.imagepipeline.k.b createImageRequest(com.lynx.tasm.ui.image.b.c cVar, int i, int i2, int i3, int i4, int i5, int i6, float[] fArr, q.b bVar) {
+    public com.facebook.imagepipeline.k.b createImageRequest(com.lynx.tasm.ui.image.b_.c cVar, int i, int i2, int i3, int i4, int i5, int i6, float[] fArr, q.b bVar) {
         boolean z;
         LinkedList linkedList;
         q.b bVar2 = (q.b) ZeusTransformUtils.wrapperContextForParams(bVar, q.b.class, "com.byted.broadcast.lite");
@@ -463,7 +463,7 @@ public class FrescoImageView extends SimpleDraweeView {
         if (isSupportPostProcess()) {
             b2.a(a2);
         }
-        return com.lynx.tasm.ui.image.a.d.a(b2, this.mHeaders);
+        return com.lynx.tasm.ui.image.a_.d.a(b2, this.mHeaders);
     }
 
     public void maybeUpdateView() {
@@ -478,10 +478,10 @@ public class FrescoImageView extends SimpleDraweeView {
     }
 
     private void maybeUpdateViewInternal(int i, int i2, int i3, int i4, int i5, int i6) {
-        com.lynx.tasm.ui.image.b.c cVar;
+        com.lynx.tasm.ui.image.b_.c cVar;
         com.facebook.drawee.e.e b2;
         setSourceImage();
-        com.lynx.tasm.ui.image.b.c cVar2 = this.mImageSource;
+        com.lynx.tasm.ui.image.b_.c cVar2 = this.mImageSource;
         if (cVar2 == null && this.mImagePlaceholder == null) {
             return;
         }
@@ -580,8 +580,8 @@ public class FrescoImageView extends SimpleDraweeView {
                     }
                     if (ZeusTransformUtils.instanceOf(animatable2, com.facebook.fresco.animation.b.a.class)) {
                         com.facebook.fresco.animation.b.a aVar3 = (com.facebook.fresco.animation.b.a) ZeusTransformUtils.preCheckCast(animatable2, com.facebook.fresco.animation.b.a.class, "com.byted.broadcast.lite");
-                        aVar3.a(new com.lynx.tasm.ui.image.a.c(aVar3.b(), FrescoImageView.this.getLoopCount()));
-                        com.lynx.tasm.ui.image.b.b.a(aVar3);
+                        aVar3.a(new com.lynx.tasm.ui.image.a_.c(aVar3.b(), FrescoImageView.this.getLoopCount()));
+                        com.lynx.tasm.ui.image.b_.b.a(aVar3);
                     }
                     LLog.e("FrescoImageView", "onFinalImageSet");
                 }
@@ -661,15 +661,15 @@ public class FrescoImageView extends SimpleDraweeView {
             return;
         }
         if (hasMultipleSources()) {
-            d.a a2 = com.lynx.tasm.ui.image.b.d.a(getWidth(), getHeight(), this.mSources);
+            d.a a2 = com.lynx.tasm.ui.image.b_.d.a(getWidth(), getHeight(), this.mSources);
             this.mImageSource = a2.a();
             this.mCachedImageSource = a2.b();
             return;
         }
-        this.mImageSource = (com.lynx.tasm.ui.image.b.c) ZeusTransformUtils.preCheckCast(this.mSources.get(0), com.lynx.tasm.ui.image.b.c.class, "com.byted.broadcast.lite");
+        this.mImageSource = (com.lynx.tasm.ui.image.b_.c) ZeusTransformUtils.preCheckCast(this.mSources.get(0), com.lynx.tasm.ui.image.b_.c.class, "com.byted.broadcast.lite");
     }
 
-    private boolean shouldResize(com.lynx.tasm.ui.image.b.c cVar) {
+    private boolean shouldResize(com.lynx.tasm.ui.image.b_.c cVar) {
         if (cVar == null) {
             return false;
         }
@@ -685,7 +685,7 @@ public class FrescoImageView extends SimpleDraweeView {
     }
 
     private boolean isSupportPostProcess() {
-        com.lynx.tasm.ui.image.b.c cVar = this.mImageSource;
+        com.lynx.tasm.ui.image.b_.c cVar = this.mImageSource;
         if (cVar == null) {
             return false;
         }
@@ -741,7 +741,7 @@ public class FrescoImageView extends SimpleDraweeView {
             Bitmap bitmap2 = bitmap;
             if (bitmap2 != null) {
                 LLog.c("Lynx Android Image", "draw image from local cache");
-                if (com.lynx.tasm.ui.image.a.b.a(canvas.getWidth(), canvas.getHeight(), bitmap2.getWidth(), bitmap2.getHeight(), this.mScaleType, this.mCapInsets, this.mCapInsetsScale, canvas, bitmap2)) {
+                if (com.lynx.tasm.ui.image.a_.b.a(canvas.getWidth(), canvas.getHeight(), bitmap2.getWidth(), bitmap2.getHeight(), this.mScaleType, this.mCapInsets, this.mCapInsetsScale, canvas, bitmap2)) {
                     return;
                 }
             }
@@ -749,18 +749,18 @@ public class FrescoImageView extends SimpleDraweeView {
         if (!this.mFrescoNinePatch && this.mCapInsets != null) {
             LLog.c("Lynx Android Image", "load origin bitmap to draw image with cap-insets");
             if (this.mBigImageHelper == null) {
-                this.mBigImageHelper = new com.lynx.tasm.ui.image.b.a(new a(), this.mShowCnt);
+                this.mBigImageHelper = new com.lynx.tasm.ui.image.b_.a(new a(), this.mShowCnt);
             }
-            if (this.mBigImageHelper.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), canvas, this.mCurImageRequest, new a.C0002a(this.mShowCnt, getWidth(), getHeight(), this.mRepeat, this.mScaleType, getSrc(), com.lynx.tasm.ui.image.b.a.a(canvas), this.mCapInsets, this.mCapInsetsScale))) {
+            if (this.mBigImageHelper.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), canvas, this.mCurImageRequest, new a.C0002a(this.mShowCnt, getWidth(), getHeight(), this.mRepeat, this.mScaleType, getSrc(), com.lynx.tasm.ui.image.b_.a.a(canvas), this.mCapInsets, this.mCapInsetsScale))) {
                 return;
             }
         }
         TraceEvent.a("FrescoImageView.onDraw");
         if (this.mIsNoSubSampleMode || (getController() != null && getController().r() == null && this.mCapInsets == null)) {
             if (this.mBigImageHelper == null) {
-                this.mBigImageHelper = new com.lynx.tasm.ui.image.b.a(new a(), this.mShowCnt);
+                this.mBigImageHelper = new com.lynx.tasm.ui.image.b_.a(new a(), this.mShowCnt);
             }
-            a.C0002a c0002a = new a.C0002a(this.mShowCnt, getWidth(), getHeight(), this.mRepeat, this.mScaleType, getSrc(), com.lynx.tasm.ui.image.b.a.a(canvas), this.mCapInsets, this.mCapInsetsScale);
+            a.C0002a c0002a = new a.C0002a(this.mShowCnt, getWidth(), getHeight(), this.mRepeat, this.mScaleType, getSrc(), com.lynx.tasm.ui.image.b_.a.a(canvas), this.mCapInsets, this.mCapInsetsScale);
             if (this.mIsNoSubSampleMode && this.mBigImageHelper.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), canvas, this.mCurImageRequest, c0002a)) {
                 TraceEvent.b("FrescoImageView.onDraw");
                 return;
@@ -803,7 +803,7 @@ public class FrescoImageView extends SimpleDraweeView {
     }
 
     public void destroy() {
-        com.lynx.tasm.ui.image.b.a aVar = this.mBigImageHelper;
+        com.lynx.tasm.ui.image.b_.a aVar = this.mBigImageHelper;
         if (aVar != null) {
             aVar.a();
         }
@@ -831,7 +831,7 @@ public class FrescoImageView extends SimpleDraweeView {
     }
 
     public void tryFetchImageFromLocalCache(int i, int i2) {
-        com.lynx.tasm.ui.image.b.c cVar = this.mImageSource;
+        com.lynx.tasm.ui.image.b_.c cVar = this.mImageSource;
         if (cVar == null || cVar.a() == null || !this.mUseLocalCache || ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) == null) {
             return;
         }

@@ -82,15 +82,15 @@ public final class TeamPlayJoinListView extends com.a.a.a.a {
             r4.d(r0)
             com.bytedance.android.livesdk.broadcast.view.a r0 = new com.bytedance.android.livesdk.broadcast.view.a
             r0.<init>(r5)
-            java.lang.Class<com.a.a.a.a.f> r2 = com.a.a.a.a.f.class
+            java.lang.Class<com.a.a.a.a_.f> r2 = com.a.a.a.a_.f.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r2, r1)
-            com.a.a.a.a.f r0 = (com.a.a.a.a.f) r0
+            com.a.a.a.a_.f r0 = (com.a.a.a.a_.f) r0
             r4.a(r0)
             com.bytedance.android.livesdk.broadcast.view.d r0 = new com.bytedance.android.livesdk.broadcast.view.d
             r0.<init>(r5)
-            java.lang.Class<com.a.a.a.a.e> r2 = com.a.a.a.a.e.class
+            java.lang.Class<com.a.a.a.a_.e> r2 = com.a.a.a.a_.e.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r2, r1)
-            com.a.a.a.a.e r0 = (com.a.a.a.a.e) r0
+            com.a.a.a.a_.e r0 = (com.a.a.a.a_.e) r0
             r4.a(r0)
             com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView r0 = new com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView
             r0.<init>(r5)
@@ -171,7 +171,7 @@ public final class TeamPlayJoinListView extends com.a.a.a.a {
             ArrayList<TeamPlayUser> arrayList = this.aT;
             ArrayList<TeamPlayUser> arrayList2 = new ArrayList<>((Collection<? extends TeamPlayUser>) ZeusTransformUtils.preCheckCast(list, Collection.class, "com.byted.broadcast.lite"));
             this.aT = arrayList2;
-            com.bytedance.android.livesdk.widget.recyclerview.f.a((f.a) ZeusTransformUtils.preCheckCast(new g(arrayList, arrayList2), f.a.class, "com.byted.broadcast.lite")).a((LiveOuterRecyclerView.a) ZeusTransformUtils.preCheckCast(this.aQ, LiveOuterRecyclerView.a.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.widget.recyclerview.f.a((f.a) ZeusTransformUtils.preCheckCast(new g(arrayList, arrayList2), f.a_.class, "com.byted.broadcast.lite")).a((LiveOuterRecyclerView.a) ZeusTransformUtils.preCheckCast(this.aQ, LiveOuterRecyclerView.a.class, "com.byted.broadcast.lite"));
         }
     }
 

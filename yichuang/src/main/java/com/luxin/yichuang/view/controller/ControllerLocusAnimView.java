@@ -40,7 +40,7 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.noober.background.BuildConfig;
-import f.r.a.p.e0;
+import f.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -297,7 +297,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                 return;
             }
             int i2 = height / 2;
-            f.w.a.m.a.b("aaae", "centerPosition:" + ControllerLocusAnimView.this.u);
+            f.w_.a.m.a.b("aaae", "centerPosition:" + ControllerLocusAnimView.this.u);
             if (this.a.findViewByPosition(ControllerLocusAnimView.this.u) != null) {
                 float bottom = r0.getBottom() - (r0.getHeight() / 2.0f);
                 float f2 = i2;
@@ -307,9 +307,9 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                 } else {
                     recyclerView.scrollBy(0, -abs);
                 }
-                f.w.a.m.a.b("aaae", "centerY:" + i2);
-                f.w.a.m.a.b("aaae", "childCenterY:" + bottom);
-                f.w.a.m.a.b("aaae", "distance:" + abs);
+                f.w_.a.m.a.b("aaae", "centerY:" + i2);
+                f.w_.a.m.a.b("aaae", "childCenterY:" + bottom);
+                f.w_.a.m.a.b("aaae", "distance:" + abs);
             }
         }
 
@@ -322,12 +322,12 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
             int i3 = height / 2;
             int findFirstVisibleItemPosition = this.a.findFirstVisibleItemPosition();
             int findLastVisibleItemPosition = this.a.findLastVisibleItemPosition();
-            f.w.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
-            f.w.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
+            f.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
             int i4 = (findLastVisibleItemPosition - findFirstVisibleItemPosition) + 1;
-            f.w.a.m.a.b("aaac", "childCount:" + i4);
+            f.w_.a.m.a.b("aaac", "childCount:" + i4);
             ControllerLocusAnimView.this.u = (i4 / 2) + findFirstVisibleItemPosition;
-            f.w.a.m.a.b("aaac", "centerPosition:" + ControllerLocusAnimView.this.u);
+            f.w_.a.m.a.b("aaac", "centerPosition:" + ControllerLocusAnimView.this.u);
             for (int i5 = 0; i5 < i4; i5++) {
                 View findViewByPosition = this.a.findViewByPosition(findFirstVisibleItemPosition + i5);
                 if (findViewByPosition != null) {
@@ -352,7 +352,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.i.a.a.a.g.b {
+    public class d implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -407,7 +407,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.i.a.a.a.g.b {
+    public class e implements f.i_.a.a.a.g.b {
         public e() {
         }
 
@@ -421,7 +421,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.i.a.a.a.g.b {
+    public class f implements f.i_.a.a.a.g.b {
         public f() {
         }
 
@@ -436,7 +436,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                         ControllerLocusAnimView.this.t("E32-" + showPendantCustomEntity.getId());
                         return;
                     }
-                    q.a.a.c.c().l(new f.r.a.d.j("请先选择挂件"));
+                    q.a.a.c.c().l(new f.r_.a.d.j("请先选择挂件"));
                     return;
                 case R.id.iv_pendant_back /* 2131362623 */:
                 case R.id.iv_portrait_behind /* 2131362661 */:
@@ -449,7 +449,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                         ControllerLocusAnimView.this.t('p' + sb.toString());
                         return;
                     }
-                    q.a.a.c.c().l(new f.r.a.d.j("已经是最顶层了"));
+                    q.a.a.c.c().l(new f.r_.a.d.j("已经是最顶层了"));
                     return;
                 case R.id.iv_pendant_top /* 2131362638 */:
                 case R.id.iv_portrait_front /* 2131362663 */:
@@ -462,7 +462,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                         ControllerLocusAnimView.this.t('p' + sb2.toString());
                         return;
                     }
-                    q.a.a.c.c().l(new f.r.a.d.j("已经是最底层了"));
+                    q.a.a.c.c().l(new f.r_.a.d.j("已经是最底层了"));
                     return;
                 case R.id.ll_anim_switch /* 2131362964 */:
                 case R.id.ll_anim_switch_p /* 2131362965 */:
@@ -506,7 +506,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                         ControllerLocusAnimView.this.s(214);
                         return;
                     } else {
-                        q.a.a.c.c().l(new f.r.a.d.j("人像位置1未保存，请先保存位置1"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("人像位置1未保存，请先保存位置1"));
                         return;
                     }
                 case R.id.tv_p_to_position2 /* 2131365124 */:
@@ -514,7 +514,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                         ControllerLocusAnimView.this.s(314);
                         return;
                     } else {
-                        q.a.a.c.c().l(new f.r.a.d.j("人像位置2未保存，请先保存位置2"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("人像位置2未保存，请先保存位置2"));
                         return;
                     }
                 default:
@@ -524,7 +524,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.i.a.a.a.g.d {
+    public class g implements f.i_.a.a.a.g.d {
         public g() {
         }
 
@@ -537,7 +537,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.i.a.a.a.g.d {
+    public class h implements f.i_.a.a.a.g.d {
         public h() {
         }
 
@@ -651,7 +651,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                 if (TextUtils.isEmpty(this.w)) {
                     return;
                 }
-                q.a.a.c.c().l(new f.r.a.d.j(this.w));
+                q.a.a.c.c().l(new f.r_.a.d.j(this.w));
                 return;
             case R.id.ll_tag_init /* 2131363469 */:
                 t("E11-" + this.t);
@@ -762,7 +762,7 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
                 }
                 float parseFloat = Float.parseFloat(obj);
                 if (parseFloat > 30.0f) {
-                    f.w.a.m.b.f("最多输入30秒");
+                    f.w_.a.m.b.f("最多输入30秒");
                     return;
                 }
                 int i3 = this.j;
@@ -1025,12 +1025,12 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void setLiveCmdEvent(f.r.a.d.w r25) {
+    public void setLiveCmdEvent(f.r_.a.d.w r25) {
         /*
             Method dump skipped, instructions count: 2106
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.view.controller.ControllerLocusAnimView.setLiveCmdEvent(f.r.a.d.w):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.view.controller.ControllerLocusAnimView.setLiveCmdEvent(f.r_.a.d.w):void");
     }
 
     public void setOnNoticeCallback(k kVar) {
@@ -1139,11 +1139,11 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
         this.ivRxRightMove.setOnTouchListener(this);
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.c = gradientDrawable;
-        gradientDrawable.setCornerRadius(f.w.a.m.c.i(3.0f));
+        gradientDrawable.setCornerRadius(f.w_.a.m.c.i(3.0f));
         gradientDrawable.setColor(Color.parseColor("#2D2744"));
         GradientDrawable gradientDrawable2 = new GradientDrawable();
         this.d = gradientDrawable2;
-        gradientDrawable2.setCornerRadius(f.w.a.m.c.i(3.0f));
+        gradientDrawable2.setCornerRadius(f.w_.a.m.c.i(3.0f));
         gradientDrawable2.setColor(Color.parseColor("#3A325B"));
         this.llScBh.setVisibility(8);
         this.editPopTime.setInputType(8194);
@@ -1184,6 +1184,6 @@ public class ControllerLocusAnimView extends RelativeLayout implements View.OnTo
         this.q.setOnItemClickListener(new h());
         this.rvPendant.setLayoutManager(new LinearLayoutManager(getContext(), 0, false));
         this.rvPendant.setAdapter(this.q);
-        this.tvNoSelGjOrNoData.getLayoutParams().width = f.w.a.m.c.i(278.0f);
+        this.tvNoSelGjOrNoData.getLayoutParams().width = f.w_.a.m.c.i(278.0f);
     }
 }

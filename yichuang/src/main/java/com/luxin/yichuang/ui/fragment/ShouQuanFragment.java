@@ -23,7 +23,7 @@ import com.six.common.base.BaseActivity;
 import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,7 +45,7 @@ public class ShouQuanFragment extends BaseFragment {
     public TextView tvLookHelp;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.ShouQuanFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -64,7 +64,7 @@ public class ShouQuanFragment extends BaseFragment {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -78,7 +78,7 @@ public class ShouQuanFragment extends BaseFragment {
                 }
                 this.d.setDownloadStatus(this.e.getDownloadStatus());
                 ShouQuanFragment.this.g.notifyItemChanged(this.f158f);
-                f.w.a.m.b.f("修改成功");
+                f.w_.a.m.b.f("修改成功");
             }
         }
 
@@ -98,7 +98,7 @@ public class ShouQuanFragment extends BaseFragment {
             } else if (downloadStatus == 0) {
                 tdScAuthRequestBean.setDownloadStatus(1);
             }
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).f1(tdScAuthRequestBean).f(ShouQuanFragment.this.b()), new C0117a(tdScAuthUserBean, tdScAuthRequestBean, i));
+            f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).f1(tdScAuthRequestBean).f(ShouQuanFragment.this.b()), new C0117a(tdScAuthUserBean, tdScAuthRequestBean, i));
         }
     }
 
@@ -136,7 +136,7 @@ public class ShouQuanFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.pop.ShouQuanTdScPop.c
         public void a() {
-            f.w.a.m.b.f("授权成功");
+            f.w_.a.m.b.f("授权成功");
             ShouQuanFragment.this.t();
         }
     }
@@ -226,7 +226,7 @@ public class ShouQuanFragment extends BaseFragment {
         this.svNoData.setVisibility(8);
         this.tvLookHelp.setVisibility(8);
         y("授权团队素材下载权限");
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).P0().f(b()), new b());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).P0().f(b()), new b());
     }
 
     public void u() {
@@ -242,12 +242,12 @@ public class ShouQuanFragment extends BaseFragment {
     }
 
     public final void x(String str) {
-        if (((BaseActivity) f.w.a.b.c.i().j()) == null) {
+        if (((BaseActivity) f.w_.a.b.c.i().j()) == null) {
             return;
         }
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123(str);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new d(str));
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new d(str));
     }
 
     public final void y(String str) {

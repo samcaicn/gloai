@@ -300,9 +300,9 @@ public class u implements y.a {
             }
             JSONObject jSONObject = new JSONObject();
             if (z) {
-                jSONObject.put(e.d.a.g, j3);
+                jSONObject.put(e.d.a_.g, j3);
             } else {
-                jSONObject.put(e.d.a.g, j2);
+                jSONObject.put(e.d.a_.g, j2);
             }
             JSONObject b2 = com.umeng.analytics.b.a().b();
             if (b2 != null && b2.length() > 0) {
@@ -314,10 +314,10 @@ public class u implements y.a {
             }
             if (FieldManager.allow("header_foreground_count")) {
                 UMRTLog.e("MobclickRT", "--->>>*** foregroundCount = " + m);
-                jSONObject.put(e.d.a.h, m);
+                jSONObject.put(e.d.a_.h, m);
                 m = 0L;
             } else {
-                jSONObject.put(e.d.a.h, 0L);
+                jSONObject.put(e.d.a_.h, 0L);
             }
             i.a(context).a(a2, jSONObject, i.a.END);
             o.a(i).e();
@@ -391,8 +391,8 @@ public class u implements y.a {
         }
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put(e.d.a.g, j3);
-            jSONObject.put(e.d.a.h, j4);
+            jSONObject.put(e.d.a_.g, j3);
+            jSONObject.put(e.d.a_.h, j4);
             JSONObject b2 = com.umeng.analytics.b.a().b();
             if (b2 != null && b2.length() > 0) {
                 jSONObject.put("__sp", b2);
@@ -429,14 +429,14 @@ public class u implements y.a {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("__ii", str);
             jSONObject.put("__e", j2);
-            jSONObject.put(e.d.a.g, j3);
+            jSONObject.put(e.d.a_.g, j3);
             double[] location = AnalyticsConfig.getLocation();
             if (location != null) {
                 JSONObject jSONObject2 = new JSONObject();
                 jSONObject2.put(d.C, location[0]);
                 jSONObject2.put(d.D, location[1]);
                 jSONObject2.put("ts", System.currentTimeMillis());
-                jSONObject.put(e.d.a.e, jSONObject2);
+                jSONObject.put(e.d.a_.e, jSONObject2);
             }
             Class<?> cls = Class.forName("android.net.TrafficStats");
             Class<?> cls2 = Integer.TYPE;
@@ -452,7 +452,7 @@ public class u implements y.a {
                 JSONObject jSONObject3 = new JSONObject();
                 jSONObject3.put(d.H, longValue);
                 jSONObject3.put(d.G, longValue2);
-                jSONObject.put(e.d.a.d, jSONObject3);
+                jSONObject.put(e.d.a_.d, jSONObject3);
             }
             i.a(i).a(str, jSONObject, i.a.NEWSESSION);
             v.a(i);

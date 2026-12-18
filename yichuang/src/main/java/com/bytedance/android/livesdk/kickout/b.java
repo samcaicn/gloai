@@ -5,7 +5,7 @@ package com.bytedance.android.livesdk.kickout;
 public interface b {
     void a();
 
-    void a(com.bytedance.android.livesdk.kickout.b.a aVar, Exception exc);
+    void a(com.bytedance.android.livesdk.kickout.b_.a aVar, Exception exc);
 
     void a(boolean z, Exception exc);
 

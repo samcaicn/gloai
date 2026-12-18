@@ -117,7 +117,7 @@ public class FrescoImageLoader extends f {
                     com.lynx.b.b bVar2 = bVar;
                     aVar.a(new b(b, bVar2 != null ? bVar2.d : 0));
                     FrescoImageLoader.this.mAnimatedDrawable2.setCallback(FrescoImageLoader.this.mCallback);
-                    com.lynx.tasm.ui.image.b.b.a(FrescoImageLoader.this.mAnimatedDrawable2);
+                    com.lynx.tasm.ui.image.b_.b.a(FrescoImageLoader.this.mAnimatedDrawable2);
                     FrescoImageLoader.this.mAnimatedDrawable2.start();
                 }
             }

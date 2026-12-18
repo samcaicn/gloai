@@ -13,10 +13,10 @@ import com.luxin.yichuang.bean.AddPendantBean;
 import com.luxin.yichuang.ui.act.AddPendantActivity;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.photos.PhotoBean;
-import f.g.a.b;
-import f.g.a.e;
-import f.w.a.b.c;
-import f.w.a.m.j;
+import f.g_.a.b;
+import f.g_.a.e;
+import f.w_.a.b.c;
+import f.w_.a.m.j;
 import java.io.File;
 import java.util.List;
 
@@ -98,18 +98,18 @@ public class AddBgDownloadAdapter extends BaseRecyclerAdapter<PhotoBean> {
         TextView textView4 = (TextView) baseViewHolder.getView(R.id.tv_sel_num);
         frameLayout.setVisibility(8);
         if (c.i().h(AddPendantActivity.class) != null) {
-            AddPendantBean c = f.r.a.n.b.c(photoBean.b);
+            AddPendantBean c = f.r_.a.n.b.c(photoBean.b);
             if (c != null) {
                 frameLayout.setVisibility(0);
-                textView4.setText(f.r.a.n.b.f(c));
+                textView4.setText(f.r_.a.n.b.f(c));
                 return;
             }
             return;
         }
-        AddBgBean i = f.r.a.n.c.i(photoBean.b, photoBean.m);
+        AddBgBean i = f.r_.a.n.c.i(photoBean.b, photoBean.m);
         if (i != null) {
             frameLayout.setVisibility(0);
-            textView4.setText(f.r.a.n.c.k(i));
+            textView4.setText(f.r_.a.n.c.k(i));
         }
     }
 

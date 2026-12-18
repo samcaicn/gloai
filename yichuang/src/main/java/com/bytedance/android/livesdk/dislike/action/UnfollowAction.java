@@ -55,7 +55,7 @@ public final class UnfollowAction extends OptionAction {
         Room a2 = getB();
         map.put("to_user_id", a2 != null ? a2.getOwnerUserId() : null);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "live_detail");
-        ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.-CC.a("from_room_id", a));
+        ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.a("from_room_id", a));
         h.a().a("livesdk_unfollow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, j.a()});
     }
 }

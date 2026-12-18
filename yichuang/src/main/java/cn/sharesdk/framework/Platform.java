@@ -5,7 +5,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.text.TextUtils;
-import cn.sharesdk.framework.a.b.j;
+import cn.sharesdk.framework.a_.b_.j;
 import cn.sharesdk.framework.utils.SSDKLog;
 import cn.sharesdk.framework.utils.k;
 import cn.sharesdk.onekeyshare.BuildConfig;

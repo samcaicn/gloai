@@ -64,7 +64,7 @@ public class NativeJpegTranscoder implements com.facebook.imagepipeline.transcod
                 a2 = c;
             }
             InputStream d = eVar.d();
-            if (com.facebook.imagepipeline.transcoder.d.a.contains(Integer.valueOf(eVar.m()))) {
+            if (com.facebook.imagepipeline.transcoder.d.a_.contains(Integer.valueOf(eVar.m()))) {
                 b(d, outputStream, com.facebook.imagepipeline.transcoder.d.b(rotationOptions, eVar), a2, num.intValue());
             } else {
                 a(d, outputStream, com.facebook.imagepipeline.transcoder.d.a(rotationOptions, eVar), a2, num.intValue());

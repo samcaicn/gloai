@@ -3,13 +3,13 @@ package com.bytedance.android.livesdk.feed.squarefeed.filter;
 import android.net.Uri;
 import android.text.TextUtils;
 import androidx.lifecycle.MutableLiveData;
-import com.bytedance.android.live.base.model.b.b;
+import com.bytedance.android.live.base.model.b_.b;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.base.model.feed.a;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.livehostapi.platform.IHostAction;
-import com.bytedance.android.livesdk.feed.k.d;
-import com.bytedance.android.livesdk.feed.k.e;
+import com.bytedance.android.livesdk.feed.k_.d;
+import com.bytedance.android.livesdk.feed.k_.e;
 import com.bytedance.android.livesdk.feed.setting.LiveFeedSettings;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.common.utility.Lists;
@@ -32,7 +32,7 @@ public final class FeedItemFilter implements e {
     private String b;
     private final MutableLiveData<Integer> c = new MutableLiveData<>();
 
-    @Override // com.bytedance.android.livesdk.feed.k.e
+    @Override // com.bytedance.android.livesdk.feed.k_.e
     public void onItemFilter(String str, List<FeedItem> list, a aVar, boolean z) {
         FeedItem feedItem;
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
@@ -101,7 +101,7 @@ public final class FeedItemFilter implements e {
                 d dVar = new d(list3);
                 dVar.type = 1004;
                 dVar.resId = "";
-                dVar.item = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.base.model.d.class, "com.byted.broadcast.lite");
+                dVar.item = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.base.model.d_.class, "com.byted.broadcast.lite");
                 list2.add(0, dVar);
             }
             SettingKey<Integer> settingKey2 = LiveFeedSettings.FEED_LIVE_BANNER_POSITION;

@@ -10,8 +10,8 @@ import androidx.viewpager.widget.ViewPager;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.livesdk.feed.k.c;
-import com.bytedance.android.livesdk.feed.l;
+import com.bytedance.android.livesdk.feed.k_.c;
+import com.bytedance.android.livesdk.feed.l_;
 import com.bytedance.android.livesdk.feed.ui.BannerSwipeRefreshLayout;
 import com.bytedance.common.utility.UIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -31,10 +31,10 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
     PublishSubject<Object> c;
     PublishSubject<Object> d;
     PublishSubject<Boolean> e;
-    private com.bytedance.android.livesdk.feed.banner.a.b f;
+    private com.bytedance.android.livesdk.feed.banner.a_.b f;
     private RunnableC0098b g;
     private a h;
-    private List<com.bytedance.android.live.base.model.b.a> i;
+    private List<com.bytedance.android.live.base.model.b_.a> i;
     private Context j;
     private String k;
     private boolean l;
@@ -149,7 +149,7 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
         if (feedItem == null || feedItem.banners == null) {
             return;
         }
-        List<com.bytedance.android.live.base.model.b.a> list = feedItem.banners;
+        List<com.bytedance.android.live.base.model.b_.a> list = feedItem.banners;
         if (a(this.i, list)) {
             return;
         }
@@ -159,13 +159,13 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
         this.a.setAdapter((PagerAdapter) null);
         if (list != null && !list.isEmpty()) {
             ViewGroup.LayoutParams layoutParams = this.a.getLayoutParams();
-            Iterator<com.bytedance.android.live.base.model.b.a> it = list.iterator();
+            Iterator<com.bytedance.android.live.base.model.b_.a> it = list.iterator();
             while (true) {
                 if (!it.hasNext()) {
                     i2 = 0;
                     break;
                 }
-                com.bytedance.android.live.base.model.b.a aVar = (com.bytedance.android.live.base.model.b.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.base.model.b.a.class, "com.byted.broadcast.lite");
+                com.bytedance.android.live.base.model.b_.a aVar = (com.bytedance.android.live.base.model.b_.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.base.model.b_.a.class, "com.byted.broadcast.lite");
                 if (aVar != null && aVar.e() != 0) {
                     i2 = (UIUtils.getScreenWidth(this.j) * aVar.d()) / aVar.e();
                     break;
@@ -176,7 +176,7 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
                 this.a.setLayoutParams(layoutParams);
             }
             if (this.f == null) {
-                this.f = new com.bytedance.android.livesdk.feed.banner.a.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.itemView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), LayoutInflater.from((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.itemView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), this.k, this.m);
+                this.f = new com.bytedance.android.livesdk.feed.banner.a_.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.itemView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), LayoutInflater.from((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.itemView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), this.k, this.m);
             }
             this.f.a(this.i);
             this.a.setAdapter(this.f);
@@ -204,14 +204,14 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
         this.b.setVisibility(8);
     }
 
-    private void a(List<com.bytedance.android.live.base.model.b.a> list) {
+    private void a(List<com.bytedance.android.live.base.model.b_.a> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         a aVar = this.h;
         int a2 = aVar != null ? aVar.a() : 0;
         if (list2 == null || list2.isEmpty() || !this.l) {
             return;
         }
-        com.bytedance.android.live.base.model.b.a aVar2 = (com.bytedance.android.live.base.model.b.a) ZeusTransformUtils.preCheckCast(list2.get(a2 % list2.size()), com.bytedance.android.live.base.model.b.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.b_.a aVar2 = (com.bytedance.android.live.base.model.b_.a) ZeusTransformUtils.preCheckCast(list2.get(a2 % list2.size()), com.bytedance.android.live.base.model.b_.a.class, "com.byted.broadcast.lite");
         HashMap hashMap = new HashMap();
         hashMap.put("show_source", this.k);
         hashMap.put("banner_id", String.valueOf(aVar2.getId()));
@@ -228,7 +228,7 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
     public void f() {
         if (this.l && this.itemView != null && this.itemView.getVisibility() == 0) {
             a(this.i);
-            List<com.bytedance.android.live.base.model.b.a> list = this.i;
+            List<com.bytedance.android.live.base.model.b_.a> list = this.i;
             if (list == null || list.size() <= 1 || this.a == null || this.b == null) {
                 return;
             }
@@ -275,11 +275,11 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
         }
 
         public void onPageSelected(int i) {
-            com.bytedance.android.live.base.model.b.a a;
+            com.bytedance.android.live.base.model.b_.a a;
             this.e = i;
             if (this.d) {
                 b.a(this.a, this.b);
-                if (!this.f || ((com.bytedance.android.livesdk.feed.banner.a.b) ZeusTransformUtils.preCheckCast(this.a.getAdapter(), com.bytedance.android.livesdk.feed.banner.a.b.class, "com.byted.broadcast.lite")) == null || (a = ((com.bytedance.android.livesdk.feed.banner.a.b) ZeusTransformUtils.preCheckCast(this.a.getAdapter(), com.bytedance.android.livesdk.feed.banner.a.b.class, "com.byted.broadcast.lite")).a(i)) == null) {
+                if (!this.f || ((com.bytedance.android.livesdk.feed.banner.a_.b) ZeusTransformUtils.preCheckCast(this.a.getAdapter(), com.bytedance.android.livesdk.feed.banner.a_.b.class, "com.byted.broadcast.lite")) == null || (a = ((com.bytedance.android.livesdk.feed.banner.a_.b) ZeusTransformUtils.preCheckCast(this.a.getAdapter(), com.bytedance.android.livesdk.feed.banner.a_.b.class, "com.byted.broadcast.lite")).a(i)) == null) {
                     return;
                 }
                 HashMap hashMap = new HashMap();
@@ -340,7 +340,7 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
         }
     }
 
-    public static boolean a(List<com.bytedance.android.live.base.model.b.a> list, List<com.bytedance.android.live.base.model.b.a> list2) {
+    public static boolean a(List<com.bytedance.android.live.base.model.b_.a> list, List<com.bytedance.android.live.base.model.b_.a> list2) {
         List list3 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         List list4 = (List) ZeusTransformUtils.wrapperContextForParams(list2, List.class, "com.byted.broadcast.lite");
         if (list3 == list4) {
@@ -353,8 +353,8 @@ public class b extends com.bytedance.android.live.core.g.a<FeedItem> {
             return false;
         }
         for (int i = 0; i < list3.size(); i++) {
-            com.bytedance.android.live.base.model.b.a aVar = (com.bytedance.android.live.base.model.b.a) ZeusTransformUtils.preCheckCast(list3.get(i), com.bytedance.android.live.base.model.b.a.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.base.model.b.a aVar2 = (com.bytedance.android.live.base.model.b.a) ZeusTransformUtils.preCheckCast(list4.get(i), com.bytedance.android.live.base.model.b.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.base.model.b_.a aVar = (com.bytedance.android.live.base.model.b_.a) ZeusTransformUtils.preCheckCast(list3.get(i), com.bytedance.android.live.base.model.b_.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.base.model.b_.a aVar2 = (com.bytedance.android.live.base.model.b_.a) ZeusTransformUtils.preCheckCast(list4.get(i), com.bytedance.android.live.base.model.b_.a.class, "com.byted.broadcast.lite");
             if (aVar != null && !aVar.a(aVar2)) {
                 return false;
             }

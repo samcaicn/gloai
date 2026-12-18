@@ -222,7 +222,7 @@ public final class EnterRoomTask extends IRoomTask {
                                 ah.unmute();
                             }
                         }
-                        com.ss.ugc.live.b.a.c.d a3 = ba.a(room.getId(), false, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(EnterRoomTask.this.b.getAj(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), room.isMediaRoom());
+                        com.ss.ugc.live.b.a.c_.d a3 = ba.a(room.getId(), false, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(EnterRoomTask.this.b.getAj(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), room.isMediaRoom());
                         RoomSession roomSession2 = EnterRoomTask.this.b;
                         com.bytedance.ies.sdk.widgets.a an2 = roomSession2.getAn();
                         if (an2 != null) {

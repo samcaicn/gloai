@@ -28,7 +28,7 @@ public final class b extends com.squareup.wire.b<b, a> {
     public b(List<c> list, Long l, Integer num, f fVar) {
         super(a, fVar);
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        this.d = com.squareup.wire.a.b.a("points", list2);
+        this.d = com.squareup.wire.a_.b.a("points", list2);
         this.e = l;
         this.f = num;
     }
@@ -41,7 +41,7 @@ public final class b extends com.squareup.wire.b<b, a> {
             return false;
         }
         b bVar = (b) ZeusTransformUtils.preCheckCast(obj, b.class, "com.byted.broadcast.lite");
-        return a().equals(bVar.a()) && this.d.equals(bVar.d) && com.squareup.wire.a.b.a(this.e, bVar.e) && com.squareup.wire.a.b.a(this.f, bVar.f);
+        return a().equals(bVar.a()) && this.d.equals(bVar.d) && com.squareup.wire.a_.b.a(this.e, bVar.e) && com.squareup.wire.a_.b.a(this.f, bVar.f);
     }
 
     public int hashCode() {
@@ -80,7 +80,7 @@ public final class b extends com.squareup.wire.b<b, a> {
     /* compiled from: DrawingLine.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a extends b.a<b, a> {
-        public List<c> a = com.squareup.wire.a.b.a();
+        public List<c> a = com.squareup.wire.a_.b.a();
         public Long b;
         public Integer c;
 
@@ -112,7 +112,7 @@ public final class b extends com.squareup.wire.b<b, a> {
         }
 
         C0093b() {
-            super(com.squareup.wire.a.c, b.class);
+            super(com.squareup.wire.a_.c, b.class);
         }
 
         public int a(b bVar) {

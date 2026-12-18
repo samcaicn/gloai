@@ -15,12 +15,12 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.luxin.yichuang.ui.act.ShootSelSceneActivity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.i.a.a.a.g.d;
-import f.r.a.d.k0;
-import f.r.a.g.e;
-import f.r.a.n.g.s;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.k0;
+import f.r_.a.g.e;
+import f.r_.a.n.g.s;
+import f.w_.a.m.f;
+import f.w_.a.m.i;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -47,38 +47,38 @@ public class LiveThemeSceneMainAdapter extends BaseRecyclerAdapter<TemplateEntit
             BgBean bgBean = (BgBean) this.a.getItem(i);
             TemplateEntity B = s.i().B(this.b.getId());
             if (B != null) {
-                if (B.getServiceId() > 100000 && B.getZtType() != 1 && !f.w.a.b.b.v() && !f.w.a.b.b.g) {
+                if (B.getServiceId() > 100000 && B.getZtType() != 1 && !f.w_.a.b.b.v() && !f.w_.a.b.b.g) {
                     e.f(e.O);
                     return;
                 } else if (B.getServiceId() == 99999) {
                     long currentTimeMillis = System.currentTimeMillis() - B.getCreateTime();
-                    if (!(f.w.a.b.b.s() || (!f.w.a.b.b.r() ? !f.w.a.b.b.v() || ((float) currentTimeMillis) / 8.64E7f > ((float) f.w.a.b.b.i) * 1.0f : ((float) currentTimeMillis) / 8.64E7f > ((float) f.w.a.b.b.h) * 1.0f))) {
+                    if (!(f.w_.a.b.b.s() || (!f.w_.a.b.b.r() ? !f.w_.a.b.b.v() || ((float) currentTimeMillis) / 8.64E7f > ((float) f.w_.a.b.b.i) * 1.0f : ((float) currentTimeMillis) / 8.64E7f > ((float) f.w_.a.b.b.h) * 1.0f))) {
                         e.f(e.N);
                         return;
                     }
                 }
             }
-            if (f.r.a.n.c.a != 0) {
-                if (!f.w.a.b.b.s()) {
+            if (f.r_.a.n.c.a != 0) {
+                if (!f.w_.a.b.b.s()) {
                     e.d(e.V);
                     return;
                 }
-                int i2 = f.r.a.n.c.a;
+                int i2 = f.r_.a.n.c.a;
                 if (i2 == 3 || i2 == 4) {
-                    f.r.a.n.c.l.clear();
+                    f.r_.a.n.c.l.clear();
                 }
-                AddBgBean f2 = f.r.a.n.c.f(bgBean);
+                AddBgBean f2 = f.r_.a.n.c.f(bgBean);
                 if (f2 != null) {
-                    f.r.a.n.c.l.remove(f2);
+                    f.r_.a.n.c.l.remove(f2);
                 } else {
                     AddBgBean addBgBean = new AddBgBean();
                     addBgBean.setAddBgOrQgLocalPath(bgBean.getBgPath());
                     addBgBean.setBgBean((BgBean) f.c().fromJson(f.a(bgBean), BgBean.class));
-                    if (!f.r.a.n.c.a(addBgBean)) {
+                    if (!f.r_.a.n.c.a(addBgBean)) {
                         return;
                     }
                 }
-                q.a.a.c.c().l(new f.r.a.d.b());
+                q.a.a.c.c().l(new f.r_.a.d.b());
                 return;
             }
             s.i().E();
@@ -93,9 +93,9 @@ public class LiveThemeSceneMainAdapter extends BaseRecyclerAdapter<TemplateEntit
             s.i().H(B);
             i.k("template_quit_sel_bg_index", i);
             i.l("template_quit_sel_id", B.getId().longValue());
-            if (f.r.a.g.f.a()) {
+            if (f.r_.a.g.f.a()) {
                 q.a.a.c.c().l(new k0(B, i));
-                f.w.a.b.c.i().g(ShootSelSceneActivity.class);
+                f.w_.a.b.c.i().g(ShootSelSceneActivity.class);
             } else if (LiveThemeSceneMainAdapter.this.a != null) {
                 LiveThemeSceneMainAdapter.this.a.a();
             }

@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.chatroom.room;
 import android.os.Bundle;
 import android.text.TextUtils;
 import com.bytedance.android.livehostapi.platform.IHostAction;
-import com.bytedance.android.livesdk.chatroom.h;
+import com.bytedance.android.livesdk.chatroom.h_;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.filter.i;

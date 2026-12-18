@@ -3,7 +3,7 @@ package f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import f.ac;
 import f.p;
-import f.s;
+import f.s_;
 import java.net.Proxy;
 import java.net.ProxySelector;
 import java.net.Socket;
@@ -30,8 +30,8 @@ import javax.net.ssl.X509TrustManager;
 /* compiled from: OkHttpClient.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class x implements Cloneable {
-    static final List<y> a = f.a.c.a(y.HTTP_2, y.HTTP_1_1);
-    static final List<k> b = f.a.c.a(k.a, k.c);
+    static final List<y> a = f.a_.c_.a(y.HTTP_2, y.HTTP_1_1);
+    static final List<k> b = f.a_.c_.a(k.a, k.c);
     final int A;
     final int B;
     final int C;
@@ -58,14 +58,14 @@ public class x implements Cloneable {
     final c l;
 
     @Nullable
-    final f.a.a.f m;
+    final f.a_.a_.f m;
     final SocketFactory n;
 
     @Nullable
     final SSLSocketFactory o;
 
     @Nullable
-    final f.a.i.c p;
+    final f.a_.i.c p;
     final HostnameVerifier q;
     final g r;
     final b s;
@@ -78,63 +78,63 @@ public class x implements Cloneable {
     final int z;
 
     static {
-        f.a.a.a = new f.a.a() { // from class: f.x.1
-            @Override // f.a.a
+        f.a_.a_.a = new f.a_.a() { // from class: f.x_.1
+            @Override // f.a_.a
             public void a(s.a aVar, String str) {
                 aVar.a(str);
             }
 
-            @Override // f.a.a
+            @Override // f.a_.a
             public void a(s.a aVar, String str, String str2) {
                 aVar.b(str, str2);
             }
 
-            @Override // f.a.a
-            public boolean a(j jVar, f.a.b.c cVar) {
+            @Override // f.a_.a
+            public boolean a(j jVar, f.a_.b_.c cVar) {
                 return jVar.b(cVar);
             }
 
-            @Override // f.a.a
-            public f.a.b.c a(j jVar, f.a aVar, f.a.b.g gVar, ae aeVar) {
+            @Override // f.a_.a
+            public f.a_.b_.c a(j jVar, f.a aVar, f.a_.b_.g gVar, ae aeVar) {
                 return jVar.a(aVar, gVar, aeVar);
             }
 
-            @Override // f.a.a
+            @Override // f.a_.a
             public boolean a(f.a aVar, f.a aVar2) {
                 return aVar.a(aVar2);
             }
 
-            @Override // f.a.a
-            public Socket a(j jVar, f.a aVar, f.a.b.g gVar) {
+            @Override // f.a_.a
+            public Socket a(j jVar, f.a aVar, f.a_.b_.g gVar) {
                 return jVar.a(aVar, gVar);
             }
 
-            @Override // f.a.a
-            public void b(j jVar, f.a.b.c cVar) {
+            @Override // f.a_.a
+            public void b(j jVar, f.a_.b_.c cVar) {
                 jVar.a(cVar);
             }
 
-            @Override // f.a.a
-            public f.a.b.d a(j jVar) {
+            @Override // f.a_.a
+            public f.a_.b_.d a(j jVar) {
                 return jVar.a;
             }
 
-            @Override // f.a.a
+            @Override // f.a_.a
             public int a(ac.a aVar) {
                 return aVar.c;
             }
 
-            @Override // f.a.a
+            @Override // f.a_.a
             public void a(k kVar, SSLSocket sSLSocket, boolean z) {
                 kVar.a(sSLSocket, z);
             }
 
-            @Override // f.a.a
-            public f.a.b.g a(e eVar) {
+            @Override // f.a_.a
+            public f.a_.b_.g a(e eVar) {
                 return ((z) ZeusTransformUtils.preCheckCast((e) ZeusTransformUtils.wrapperContextForParams(eVar, e.class, "com.byted.broadcast.lite"), z.class, "com.byted.broadcast.lite")).g();
             }
 
-            @Override // f.a.a
+            @Override // f.a_.a
             public e a(x xVar, aa aaVar) {
                 return z.a(xVar, aaVar, true);
             }
@@ -152,8 +152,8 @@ public class x implements Cloneable {
         this.f1603e = aVar.c;
         List<k> list = aVar.f1606d;
         this.f1604f = list;
-        this.f1605g = f.a.c.a(aVar.f1607e);
-        this.h = f.a.c.a(aVar.f1608f);
+        this.f1605g = f.a_.c_.a(aVar.f1607e);
+        this.h = f.a_.c_.a(aVar.f1608f);
         this.i = aVar.f1609g;
         this.j = aVar.h;
         this.k = aVar.i;
@@ -172,7 +172,7 @@ public class x implements Cloneable {
         } else {
             X509TrustManager A = A();
             this.o = a(A);
-            this.p = f.a.i.c.a(A);
+            this.p = f.a_.i.c.a(A);
         }
         this.q = aVar.o;
         this.r = aVar.p.a(this.p);
@@ -205,18 +205,18 @@ public class x implements Cloneable {
             }
             return (X509TrustManager) ZeusTransformUtils.preCheckCast(trustManagers[0], X509TrustManager.class, "com.byted.broadcast.lite");
         } catch (GeneralSecurityException e2) {
-            throw f.a.c.a("No System TLS", (Exception) e2);
+            throw f.a_.c_.a("No System TLS", (Exception) e2);
         }
     }
 
     private SSLSocketFactory a(X509TrustManager x509TrustManager) {
         X509TrustManager x509TrustManager2 = (X509TrustManager) ZeusTransformUtils.wrapperContextForParams(x509TrustManager, X509TrustManager.class, "com.byted.broadcast.lite");
         try {
-            SSLContext ac_ = f.a.g.f.c().ac_();
+            SSLContext ac_ = f.a_.g.f.c().ac_();
             ac_.init(null, new TrustManager[]{x509TrustManager2}, null);
             return ac_.getSocketFactory();
         } catch (GeneralSecurityException e2) {
-            throw f.a.c.a("No System TLS", (Exception) e2);
+            throw f.a_.c_.a("No System TLS", (Exception) e2);
         }
     }
 
@@ -249,7 +249,7 @@ public class x implements Cloneable {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public f.a.a.f h() {
+    public f.a_.a_.f h() {
         c cVar = this.l;
         return cVar != null ? cVar.a : this.m;
     }
@@ -327,7 +327,7 @@ public class x implements Cloneable {
     }
 
     public ag a(aa aaVar, ah ahVar) {
-        f.a.j.a aVar = new f.a.j.a(aaVar, ahVar, new Random(), this.C);
+        f.a_.j.a aVar = new f.a_.j.a(aaVar, ahVar, new Random(), this.C);
         aVar.a(this);
         return aVar;
     }
@@ -364,14 +364,14 @@ public class x implements Cloneable {
         c j;
 
         @Nullable
-        f.a.a.f k;
+        f.a_.a_.f k;
         SocketFactory l;
 
         @Nullable
         SSLSocketFactory m;
 
         @Nullable
-        f.a.i.c n;
+        f.a_.i.c n;
         HostnameVerifier o;
         g p;
         b q;
@@ -395,7 +395,7 @@ public class x implements Cloneable {
             this.h = ProxySelector.getDefault();
             this.i = m.a;
             this.l = SocketFactory.getDefault();
-            this.o = f.a.i.d.a;
+            this.o = f.a_.i.d.a_;
             this.p = g.a;
             this.q = b.a;
             this.r = b.a;
@@ -445,22 +445,22 @@ public class x implements Cloneable {
         }
 
         public a a(long j, TimeUnit timeUnit) {
-            this.x = f.a.c.a("timeout", j, timeUnit);
+            this.x = f.a_.c_.a("timeout", j, timeUnit);
             return this;
         }
 
         public a b(long j, TimeUnit timeUnit) {
-            this.y = f.a.c.a("timeout", j, timeUnit);
+            this.y = f.a_.c_.a("timeout", j, timeUnit);
             return this;
         }
 
         public a c(long j, TimeUnit timeUnit) {
-            this.z = f.a.c.a("timeout", j, timeUnit);
+            this.z = f.a_.c_.a("timeout", j, timeUnit);
             return this;
         }
 
         public a d(long j, TimeUnit timeUnit) {
-            this.A = f.a.c.a("interval", j, timeUnit);
+            this.A = f.a_.c_.a("interval", j, timeUnit);
             return this;
         }
 
@@ -481,7 +481,7 @@ public class x implements Cloneable {
         public a a(SSLSocketFactory sSLSocketFactory) {
             Objects.requireNonNull(sSLSocketFactory, "sslSocketFactory == null");
             this.m = sSLSocketFactory;
-            this.n = f.a.g.f.c().b(sSLSocketFactory);
+            this.n = f.a_.g.f.c().b(sSLSocketFactory);
             return this;
         }
 
@@ -526,7 +526,7 @@ public class x implements Cloneable {
         }
 
         public a b(List<k> list) {
-            this.f1606d = f.a.c.a((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
+            this.f1606d = f.a_.c_.a((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
             return this;
         }
 

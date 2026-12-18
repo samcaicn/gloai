@@ -17,15 +17,15 @@ public class r {
     private d C;
     private k D;
     private ImageView E;
-    private com.bytedance.lighten.a.c.i F;
-    private com.bytedance.lighten.a.c.j G;
-    private com.bytedance.lighten.a.c.l H;
+    private com.bytedance.lighten.a.c_.i F;
+    private com.bytedance.lighten.a.c_.j G;
+    private com.bytedance.lighten.a.c_.l H;
     private boolean I;
     private boolean J;
     private int K;
     private t L;
-    private com.bytedance.lighten.a.a.a M;
-    private com.bytedance.lighten.a.c.d N;
+    private com.bytedance.lighten.a.a_.a M;
+    private com.bytedance.lighten.a.c_.d N;
     private Uri a;
     private Context b;
     private boolean c;
@@ -196,19 +196,19 @@ public class r {
         return this.E;
     }
 
-    public com.bytedance.lighten.a.c.i y() {
+    public com.bytedance.lighten.a.c_.i y() {
         return this.F;
     }
 
-    public void a(com.bytedance.lighten.a.c.i iVar) {
-        this.F = (com.bytedance.lighten.a.c.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.bytedance.lighten.a.c.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void a(com.bytedance.lighten.a.c_.i iVar) {
+        this.F = (com.bytedance.lighten.a.c_.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.bytedance.lighten.a.c_.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    public com.bytedance.lighten.a.c.j z() {
+    public com.bytedance.lighten.a.c_.j z() {
         return this.G;
     }
 
-    public com.bytedance.lighten.a.c.l A() {
+    public com.bytedance.lighten.a.c_.l A() {
         return this.H;
     }
 
@@ -244,7 +244,7 @@ public class r {
         return this.l;
     }
 
-    public com.bytedance.lighten.a.a.a J() {
+    public com.bytedance.lighten.a.a_.a J() {
         return this.M;
     }
 
@@ -252,7 +252,7 @@ public class r {
         return this.d;
     }
 
-    public com.bytedance.lighten.a.c.d L() {
+    public com.bytedance.lighten.a.c_.d L() {
         return this.N;
     }
 }

@@ -1,11 +1,11 @@
 package com.bytedance.android.live.saas.middleware.applog.pangle;
 
-import com.bytedance.sdk.component.b.a.a;
-import com.bytedance.sdk.component.b.b.b;
-import com.bytedance.sdk.component.b.b.c;
-import com.bytedance.sdk.component.log.impl.d.e;
-import com.bytedance.sdk.component.log.impl.d.g;
-import com.bytedance.sdk.component.log.impl.d.h;
+import com.bytedance.sdk.component.b.a_.a;
+import com.bytedance.sdk.component.b.b_.b;
+import com.bytedance.sdk.component.b.b_.c;
+import com.bytedance.sdk.component.log.impl.d_.e;
+import com.bytedance.sdk.component.log.impl.d_.g;
+import com.bytedance.sdk.component.log.impl.d_.h;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.IOException;
 

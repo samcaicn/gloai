@@ -2,7 +2,7 @@ package com.bytedance.android.livehostapi.business.depend.share;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.base.model.ImageModel;
-import com.bytedance.android.live.base.model.c.a;
+import com.bytedance.android.live.base.model.c_.a;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.report.ReportReason;

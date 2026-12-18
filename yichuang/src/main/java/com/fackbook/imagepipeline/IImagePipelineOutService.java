@@ -71,7 +71,7 @@ public interface IImagePipelineOutService {
 
     af<? extends s> getNetworkFetcher();
 
-    com.facebook.imagepipeline.b.f getPlatformBitmapFactory();
+    com.facebook.imagepipeline.b_.f getPlatformBitmapFactory();
 
     ae getPoolFactory();
 

@@ -49,7 +49,7 @@ public class NetApi {
     */
     public static java.lang.String request(boolean r3, java.lang.String r4, java.util.Map<java.lang.String, java.lang.String> r5, java.lang.String r6) {
         /*
-            boolean r0 = com.bytedance.android.live.base.f.a.a(r6)
+            boolean r0 = com.bytedance.android.live.base.f.a_.a(r6)
             r1 = 0
             if (r0 == 0) goto L9
             r6 = r1

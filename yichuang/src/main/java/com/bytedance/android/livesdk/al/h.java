@@ -25,7 +25,7 @@ public class h implements e {
 
     @Override // com.bytedance.android.livesdk.al.e
     public com.bytedance.android.live.network.b b() {
-        return com.bytedance.android.live.network.b.a();
+        return com.bytedance.android.live.network.b_.a();
     }
 
     @Override // com.bytedance.android.livesdk.al.e
@@ -35,7 +35,7 @@ public class h implements e {
 
     @Override // com.bytedance.android.livesdk.al.e
     public com.bytedance.android.livesdk.live.d.a d() {
-        return (com.bytedance.android.livesdk.live.d.a) ZeusTransformUtils.preCheckCast(g.a(com.bytedance.android.livesdk.live.d.a.class), com.bytedance.android.livesdk.live.d.a.class, "com.byted.broadcast.lite");
+        return (com.bytedance.android.livesdk.live.d.a) ZeusTransformUtils.preCheckCast(g.a(com.bytedance.android.livesdk.live.d.a_.class), com.bytedance.android.livesdk.live.d.a_.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.livesdk.al.e
@@ -74,7 +74,7 @@ public class h implements e {
         if (iCheckRoomStatusCallback2 == null) {
             return;
         }
-        ((RoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(RoomRetrofitApi.class), RoomRetrofitApi.class, "com.byted.broadcast.lite")).getRoomInfoByScene(j, str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.al.-$$Lambda$h$N5N2HnUUjz6HtUKinYBka5zHKVQ
+        ((RoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(RoomRetrofitApi.class), RoomRetrofitApi.class, "com.byted.broadcast.lite")).getRoomInfoByScene(j, str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.al.-$$Lambda$h$N5N2HnUUjz6HtUKinYBka5zHKVQ
             public final void accept(Object obj) {
                 h.a(iCheckRoomStatusCallback2, (com.bytedance.android.live.network.response.d) obj);
             }

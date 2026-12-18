@@ -24,14 +24,14 @@ import com.bytedance.android.live.liveinteract.plantform.utils.InteractALogUtils
 import com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor;
 import com.bytedance.android.live.room.e;
 import com.bytedance.android.livesdk.chatroom.event.v;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.chatroom.model.w;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.bz;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.avframework.livestreamv2.c.b.e.b;
+import com.ss.avframework.livestreamv2.c_.b_.e_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -52,7 +52,7 @@ public abstract class BaseAnchorLinkWidget<T extends h.c> extends BaseLinkWidget
     public Room room;
     public RtcManager rtcManager;
 
-    public abstract com.bytedance.android.livesdk.chatroom.g.e createLiveClient();
+    public abstract com.bytedance.android.livesdk.chatroom.g_.e createLiveClient();
 
     public abstract h<T> getLinkUserCenter();
 
@@ -353,7 +353,7 @@ public abstract class BaseAnchorLinkWidget<T extends h.c> extends BaseLinkWidget
         }
         User user3 = (User) ZeusTransformUtils.preCheckCast(obj, User.class, "com.byted.broadcast.lite");
         if (user3 != null) {
-            com.bytedance.android.live.core.b.a.e("ttlive_link", "user already in permitting list " + user3.getId());
+            com.bytedance.android.live.core.b_.a.e("ttlive_link", "user already in permitting list " + user3.getId());
             return;
         }
         this.permittingUsers.add(user);
@@ -431,7 +431,7 @@ public abstract class BaseAnchorLinkWidget<T extends h.c> extends BaseLinkWidget
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onStartFailed(long code, Exception exception) {
-        com.bytedance.android.live.core.b.a.b("ttlive_link", (Throwable) ZeusTransformUtils.preCheckCast(exception, Throwable.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.live.core.b_.a.b("ttlive_link", (Throwable) ZeusTransformUtils.preCheckCast(exception, Throwable.class, "com.byted.broadcast.lite"));
         this.permittingUsers.clear();
         AnchorLinkManager anchorLinkManager = this.linkManager;
         if (anchorLinkManager == null) {

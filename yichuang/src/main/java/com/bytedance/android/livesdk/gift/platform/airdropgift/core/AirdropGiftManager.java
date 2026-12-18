@@ -28,7 +28,7 @@ import com.bytedance.common.utility.Logger;
 import com.bytedance.common.utility.StringUtils;
 import com.google.gson.Gson;
 import com.ss.android.common.util.NetworkUtils;
-import com.ss.ugc.live.a.a.c.e;
+import com.ss.ugc.live.a.a.c_.e;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.BackpressureStrategy;
 import io.reactivex.Flowable;
@@ -70,24 +70,24 @@ public class AirdropGiftManager {
             h.a(j, resourceType, f);
         }
 
-        public void a(com.ss.ugc.live.a.a.c.a aVar) {
+        public void a(com.ss.ugc.live.a.a.c_.a aVar) {
             int i;
-            if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.c.class)) {
+            if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.c.class)) {
                 i = 1;
             } else if (ZeusTransformUtils.instanceOf(aVar, e.class)) {
                 i = 2;
-            } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.b.class)) {
+            } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.b.class)) {
                 i = 3;
-            } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.d.class)) {
+            } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.d.class)) {
                 i = 4;
             } else {
-                i = ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class) ? 5 : -1;
+                i = ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class) ? 5 : -1;
             }
             long f = aVar.c() != null ? aVar.c().f() : -1L;
             AssetsModel c = d.a("effects").c((int) aVar.b());
             int resourceType = c != null ? c.getResourceType() : -1;
-            if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class)) {
-                i = ((com.bytedance.android.livesdk.gift.platform.core.a.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class, "com.byted.broadcast.lite")).a();
+            if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class)) {
+                i = ((com.bytedance.android.livesdk.gift.platform.core.a_.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class, "com.byted.broadcast.lite")).a();
             }
             h.a(aVar.b(), resourceType, f, i, aVar.toString());
         }
@@ -176,7 +176,7 @@ public class AirdropGiftManager {
             final long uptimeMillis = SystemClock.uptimeMillis();
             final boolean equals = TextUtils.equals(str2, str);
             final boolean z3 = z2;
-            ((com.bytedance.android.livesdk.utils.c.b) ZeusTransformUtils.preCheckCast(((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).syncGiftList(String.valueOf(j), i, str, 2, getAirDropGiftExtra(aVar)).compose(j.a()).as(com.bytedance.android.livesdk.utils.c.c.a()), com.bytedance.android.livesdk.utils.c.b.class, "com.byted.broadcast.lite")).a(j.a(3)).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.core.-$$Lambda$AirdropGiftManager$_KhAq9mqh4USvoEqhZLb6GrNRqQ
+            ((com.bytedance.android.livesdk.utils.c.b) ZeusTransformUtils.preCheckCast(((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).syncGiftList(String.valueOf(j), i, str, 2, getAirDropGiftExtra(aVar)).compose(j.a()).as(com.bytedance.android.livesdk.utils.c.c.a()), com.bytedance.android.livesdk.utils.c.b.class, "com.byted.broadcast.lite")).a(j.a(3)).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.core.-$$Lambda$AirdropGiftManager$_KhAq9mqh4USvoEqhZLb6GrNRqQ
                 public final void accept(Object obj) {
                     AirdropGiftManager.this.lambda$syncGiftList$1$AirdropGiftManager(i, z, j, weakReference, j2, equals, aVar, uptimeMillis, z3, (com.bytedance.android.live.network.response.d) obj);
                 }
@@ -217,7 +217,7 @@ public class AirdropGiftManager {
     public static /* synthetic */ void lambda$syncGiftList$2(boolean z, WeakReference weakReference, com.bytedance.android.livesdk.gift.platform.airdropgift.a aVar, Throwable th) throws Exception {
         Exception exc = new Exception(th);
         exc.printStackTrace();
-        com.bytedance.android.live.core.b.a.e("AIRDROP_GIFT_MANAGER", "syncgiftlist error! " + exc.getMessage());
+        com.bytedance.android.live.core.b_.a.e("AIRDROP_GIFT_MANAGER", "syncgiftlist error! " + exc.getMessage());
         if (z) {
             h.a(exc.getMessage());
         }

@@ -14,7 +14,7 @@ import com.bytedance.android.livesdk.message.model.eg;
 import com.bytedance.android.livesdkapi.depend.live.MessageSceneType;
 import com.bytedance.android.livesdkapi.message.BaseMessage;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.ugc.live.b.a.a.b;
+import com.ss.ugc.live.b.a.a_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.functions.Consumer;
 
@@ -37,7 +37,7 @@ public class TransBCTextMessageWidget extends RoomRecyclableWidget implements Ob
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     public void a(Object... objArr) {

@@ -67,7 +67,7 @@ public class a extends com.ss.android.ugc.live.async_pre_layout_view.provider.Ab
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public a(b bVar, com.bytedance.android.live.textmessage.f.a aVar, int i, int i2) {
         super(bVar);
-        com.bytedance.android.live.textmessage.f.a aVar2 = (com.bytedance.android.live.textmessage.f.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.textmessage.f.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.textmessage.f.a aVar2 = (com.bytedance.android.live.textmessage.f.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.textmessage.f.a_.class, "com.byted.broadcast.lite");
         this.a = 1;
         this.b = 2;
         this.c = 4;

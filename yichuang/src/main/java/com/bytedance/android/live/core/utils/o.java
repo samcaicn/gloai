@@ -39,10 +39,10 @@ public class o {
 
     public static void a(Context context, Throwable th, String str) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() != 20006) {
-            String c2 = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
-            String d = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).d();
-            if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).f()) {
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() != 20006) {
+            String c2 = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c();
+            String d = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).d();
+            if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).f()) {
                 return;
             }
             if (!TextUtils.isEmpty(d)) {
@@ -64,10 +64,10 @@ public class o {
         if (th == null || context2 == null) {
             return;
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            String c2 = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
-            String d = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).d();
-            if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).f()) {
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            String c2 = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c();
+            String d = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).d();
+            if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).f()) {
                 return;
             }
             if (!TextUtils.isEmpty(d)) {
@@ -109,10 +109,10 @@ public class o {
     }
 
     public static boolean a(Exception exc) {
-        return ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.base.c.b.class) && a((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(exc, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite"));
+        return ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.base.c_.b.class) && a((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(exc, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite"));
     }
 
-    public static boolean a(com.bytedance.android.live.base.c.b bVar) {
+    public static boolean a(com.bytedance.android.live.base.c_.b bVar) {
         return bVar.b() == 20047;
     }
 }

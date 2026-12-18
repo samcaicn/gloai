@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdkapi.room.handler;
 
-import com.ss.ugc.live.b.a.a.b;
+import com.ss.ugc.live.b.a.a_.b;
 import kotlin.Metadata;
 
 /* compiled from: ILiveRoomMessageHandler.kt */

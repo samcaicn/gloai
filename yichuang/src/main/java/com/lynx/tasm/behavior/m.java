@@ -67,7 +67,7 @@ public class m {
     }
 
     static /* synthetic */ LynxBaseUI a(m mVar, int i, String str, Map map, boolean z) {
-        return mVar.a(i, str, (Map<String, com.lynx.tasm.b.a>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z);
+        return mVar.a(i, str, (Map<String, com.lynx.tasm.b_.a>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z);
     }
 
     public m(j jVar, c cVar, UIBody.a aVar) {
@@ -106,14 +106,14 @@ public class m {
                 a(i, z);
                 lynxBaseUI = (LynxBaseUI) ZeusTransformUtils.preCheckCast(this.g.get(Integer.valueOf(i)), LynxBaseUI.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             }
-            if (com.lynx.tasm.animation.c.a.a(qVar)) {
+            if (com.lynx.tasm.animation.c_.a.a(qVar)) {
                 if (ZeusTransformUtils.instanceOf(lynxBaseUI, UIShadowProxy.class)) {
                     ((UIShadowProxy) ZeusTransformUtils.preCheckCast(lynxBaseUI, UIShadowProxy.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a().initTransitionAnimator(qVar.a);
                 } else {
                     lynxBaseUI.initTransitionAnimator(qVar.a);
                 }
             }
-            if (com.lynx.tasm.animation.a.a.a(qVar)) {
+            if (com.lynx.tasm.animation.a_.a.a(qVar)) {
                 if (ZeusTransformUtils.instanceOf(lynxBaseUI, UIShadowProxy.class)) {
                     ((UIShadowProxy) ZeusTransformUtils.preCheckCast(lynxBaseUI, UIShadowProxy.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a().setAnimation(qVar.d("animation"));
                 } else {
@@ -184,7 +184,7 @@ public class m {
             lynxBaseUI = lynxBaseUI2;
         }
         lynxBaseUI.updateLayoutSize(i18, i19);
-        com.lynx.tasm.animation.c.a transitionAnimator = lynxBaseUI2.getTransitionAnimator();
+        com.lynx.tasm.animation.c_.a transitionAnimator = lynxBaseUI2.getTransitionAnimator();
         String str = "UIOwner.updateLayout." + lynxBaseUI2.getTagName();
         TraceEvent.a(str);
         if (transitionAnimator != null && transitionAnimator.b() && !this.k && !lynxBaseUI2.isFirstAnimatedReady()) {
@@ -216,8 +216,8 @@ public class m {
         }
     }
 
-    public synchronized void a(int i, String str, q qVar, Map<String, com.lynx.tasm.b.a> map, boolean z) {
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public synchronized void a(int i, String str, q qVar, Map<String, com.lynx.tasm.b_.a> map, boolean z) {
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (str.equals("list") && qVar.a("custom-list-name")) {
             str = qVar.c("custom-list-name");
         }
@@ -231,7 +231,7 @@ public class m {
         TraceEvent.b(str2);
     }
 
-    public Future<Runnable> b(int i, String str, q qVar, Map<String, com.lynx.tasm.b.a> map, boolean z) {
+    public Future<Runnable> b(int i, String str, q qVar, Map<String, com.lynx.tasm.b_.a> map, boolean z) {
         return com.lynx.tasm.core.a.b().submit(new Callable<Runnable>(this, str, qVar, i, (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z) { // from class: com.lynx.tasm.behavior.m.1
             final /* synthetic */ String a;
             final /* synthetic */ q b;
@@ -260,7 +260,7 @@ public class m {
                     public void run() {
                         lynxBaseUIArr[0] = AnonymousClass1.this.f.a(lynxBaseUIArr[0], b, AnonymousClass1.this.b);
                         AnonymousClass1.this.f.a(AnonymousClass1.this.c, c, AnonymousClass1.this.b);
-                        AnonymousClass1.this.f.g.put(Integer.valueOf(AnonymousClass1.this.c), lynxBaseUIArr[0]);
+                        AnonymousClass1.this.f.g_.put(Integer.valueOf(AnonymousClass1.this.c), lynxBaseUIArr[0]);
                     }
                 };
             }
@@ -284,19 +284,19 @@ public class m {
     public LynxBaseUI a(LynxBaseUI lynxBaseUI, UIShadowProxy uIShadowProxy, q qVar) {
         if (qVar != null) {
             lynxBaseUI.afterPropsUpdated(qVar);
-            if (com.lynx.tasm.animation.c.a.a(qVar)) {
+            if (com.lynx.tasm.animation.c_.a.a(qVar)) {
                 lynxBaseUI.initTransitionAnimator(qVar.a);
             }
-            if (com.lynx.tasm.animation.a.a.a(qVar)) {
+            if (com.lynx.tasm.animation.a_.a.a(qVar)) {
                 lynxBaseUI.setAnimation(qVar.d("animation"));
             }
         }
         return uIShadowProxy != null ? uIShadowProxy : lynxBaseUI;
     }
 
-    private LynxBaseUI a(int i, String str, Map<String, com.lynx.tasm.b.a> map, boolean z) {
+    private LynxBaseUI a(int i, String str, Map<String, com.lynx.tasm.b_.a> map, boolean z) {
         LynxBaseUI lynxBaseUI;
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.b < 0 && str.equals("page")) {
             lynxBaseUI = this.c;
             this.b = i;

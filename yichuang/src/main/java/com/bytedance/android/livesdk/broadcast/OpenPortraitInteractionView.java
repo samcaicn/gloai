@@ -81,7 +81,7 @@ public final class OpenPortraitInteractionView extends FrameLayout implements Li
     private IPushStreamReport m;
     private String n;
     private AnchorFastMatchGuideDialog o;
-    private com.ss.ugc.live.b.a.c.d p;
+    private com.ss.ugc.live.b.a.c_.d p;
     private boolean q;
     private JSONObject r;
     private Context s;
@@ -421,7 +421,7 @@ public final class OpenPortraitInteractionView extends FrameLayout implements Li
         if (iPushStreamReport != null) {
             iPushStreamReport.b();
         }
-        com.ss.ugc.live.b.a.c.d dVar = this.p;
+        com.ss.ugc.live.b.a.c_.d dVar = this.p;
         if (dVar != null) {
             dVar.a(true);
         }
@@ -567,7 +567,7 @@ public final class OpenPortraitInteractionView extends FrameLayout implements Li
             l.c("widgetManager");
         }
         fVar.a(this.g);
-        com.ss.ugc.live.b.a.c.d a8 = ba.a(this.e.getId(), true, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
+        com.ss.ugc.live.b.a.c_.d a8 = ba.a(this.e.getId(), true, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         this.p = a8;
         com.bytedance.ies.sdk.widgets.a aVar6 = this.g;
         if (aVar6 != null) {
@@ -579,7 +579,7 @@ public final class OpenPortraitInteractionView extends FrameLayout implements Li
         }
         this.h.a((Widget) ZeusTransformUtils.preCheckCast(fVar2.a(ZeusTransformUtils.mapRes(R.id.message_view_container, "id", "message_view_container"), ((ITextMessageService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(ITextMessageService.class), ITextMessageService.class, "com.byted.broadcast.lite")).getTextWidget(TextWidgetType.WIDGET_TYPE_BC, this.g)), Widget.class, "com.byted.broadcast.lite"));
         dataContext.i().b(this.p);
-        com.ss.ugc.live.b.a.c.d dVar = this.p;
+        com.ss.ugc.live.b.a.c_.d dVar = this.p;
         if (dVar != null) {
             dVar.a();
         }

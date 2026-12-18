@@ -264,7 +264,7 @@ public final class DislikeOptionsDialog extends Dialog implements IOptionsDialog
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             systemService = context != null ? context.getSystemService("vibrator") : null;
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("DislikeOptionsDialog", "DislikeOptionsDialog show, vibrator exception = " + e);
+            com.bytedance.android.live.core.b_.a.e("DislikeOptionsDialog", "DislikeOptionsDialog show, vibrator exception = " + e);
         }
         if (systemService == null) {
             throw new u("null cannot be cast to non-null type android.os.Vibrator");

@@ -42,9 +42,9 @@ public interface w {
 
     void a(ai aiVar, r rVar);
 
-    void a(com.bytedance.bdinstall.e.a aVar);
+    void a(com.bytedance.bdinstall.e_.a aVar);
 
-    void a(com.bytedance.bdinstall.e.c cVar);
+    void a(com.bytedance.bdinstall.e_.c cVar);
 
     void a(r rVar);
 
@@ -98,7 +98,7 @@ public interface w {
 
     boolean k();
 
-    com.bytedance.bdinstall.j.d l();
+    com.bytedance.bdinstall.j_.d l();
 
     boolean m();
 
@@ -106,9 +106,9 @@ public interface w {
 
     boolean o();
 
-    com.bytedance.bdinstall.e.c p();
+    com.bytedance.bdinstall.e_.c p();
 
-    com.bytedance.bdinstall.e.a q();
+    com.bytedance.bdinstall.e_.a q();
 
     ai r();
 

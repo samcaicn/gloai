@@ -14,7 +14,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import androidx.annotation.Nullable;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import f.w.a.m.c;
+import f.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class LSOLayerProstectArea extends View {

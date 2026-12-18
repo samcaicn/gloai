@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import f.x.a.c;
-import f.x.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import java.util.List;
 import okio.ByteString;
 
@@ -21,7 +21,7 @@ public final class SpriteEntity extends Message<SpriteEntity, a> {
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public static final class a extends Message.a<SpriteEntity, a> {
         public String d;
-        public List<FrameEntity> e = f.x.a.g.a.g();
+        public List<FrameEntity> e = f.x_.a.g.a.g();
 
         /* renamed from: f, reason: collision with root package name */
         public String f14f;
@@ -107,7 +107,7 @@ public final class SpriteEntity extends Message<SpriteEntity, a> {
             return false;
         }
         SpriteEntity spriteEntity = (SpriteEntity) obj;
-        return unknownFields().equals(spriteEntity.unknownFields()) && f.x.a.g.a.d(this.imageKey, spriteEntity.imageKey) && this.frames.equals(spriteEntity.frames) && f.x.a.g.a.d(this.matteKey, spriteEntity.matteKey);
+        return unknownFields().equals(spriteEntity.unknownFields()) && f.x_.a.g.a.d(this.imageKey, spriteEntity.imageKey) && this.frames.equals(spriteEntity.frames) && f.x_.a.g.a.d(this.matteKey, spriteEntity.matteKey);
     }
 
     public int hashCode() {
@@ -146,7 +146,7 @@ public final class SpriteEntity extends Message<SpriteEntity, a> {
     public SpriteEntity(String str, List<FrameEntity> list, String str2, ByteString byteString) {
         super(ADAPTER, byteString);
         this.imageKey = str;
-        this.frames = f.x.a.g.a.e("frames", list);
+        this.frames = f.x_.a.g.a.e("frames", list);
         this.matteKey = str2;
     }
 
@@ -154,7 +154,7 @@ public final class SpriteEntity extends Message<SpriteEntity, a> {
     public a m13newBuilder() {
         a aVar = new a();
         aVar.d = this.imageKey;
-        aVar.e = f.x.a.g.a.a("frames", this.frames);
+        aVar.e = f.x_.a.g.a.a("frames", this.frames);
         aVar.f14f = this.matteKey;
         aVar.b(unknownFields());
         return aVar;

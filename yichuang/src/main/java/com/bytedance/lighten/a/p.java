@@ -56,7 +56,7 @@ public class p {
         return b.load(str);
     }
 
-    public static s a(com.bytedance.lighten.a.a.a aVar) {
+    public static s a(com.bytedance.lighten.a.a_.a aVar) {
         return b.load(aVar);
     }
 

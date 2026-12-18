@@ -2,7 +2,7 @@ package cn.sharesdk.framework;
 
 import android.text.TextUtils;
 import cn.sharesdk.framework.Platform;
-import cn.sharesdk.framework.a.b.j;
+import cn.sharesdk.framework.a_.b_.j;
 import cn.sharesdk.framework.utils.SSDKLog;
 import com.mob.MobSDK;
 import com.mob.tools.utils.DH;

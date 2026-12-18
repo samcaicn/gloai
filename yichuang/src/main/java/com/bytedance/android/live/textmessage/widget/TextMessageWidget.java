@@ -22,7 +22,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.widget.IWidgetShowCallback;
-import com.bytedance.android.live.textmessage.a.b;
+import com.bytedance.android.live.textmessage.a_.b;
 import com.bytedance.android.live.textmessage.api.ITextMessageView;
 import com.bytedance.android.live.textmessage.foldstrategy.a.a;
 import com.bytedance.android.live.textmessage.model.AudioChatTextMessage;
@@ -91,12 +91,12 @@ public class TextMessageWidget extends RoomRecyclableWidget implements Observer<
     private boolean t = false;
 
     @Override // com.bytedance.android.live.textmessage.api.ITextMessageView
-    public void a(com.ss.ugc.live.b.a.a.b bVar) {
+    public void a(com.ss.ugc.live.b.a.a_.b bVar) {
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -268,7 +268,7 @@ public class TextMessageWidget extends RoomRecyclableWidget implements Observer<
             case '\b':
                 com.bytedance.android.live.textmessage.i.d dVar2 = this.l;
                 if (dVar2 != null) {
-                    dVar2.onMessage((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(dVar.b(), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                    dVar2.onMessage((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(dVar.b(), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
                     return;
                 }
                 return;
@@ -452,7 +452,7 @@ public class TextMessageWidget extends RoomRecyclableWidget implements Observer<
         TextConfig textConfig;
         this.k = null;
         this.g.setItemAnimator(null);
-        com.bytedance.android.live.textmessage.a.b bVar = new com.bytedance.android.live.textmessage.a.b();
+        com.bytedance.android.live.textmessage.a_.b bVar = new com.bytedance.android.live.textmessage.a_.b();
         this.i = bVar;
         this.g.setAdapter(bVar);
         if (this.dataCenter.e("data_room_text_message_presenter") != null) {
@@ -475,7 +475,7 @@ public class TextMessageWidget extends RoomRecyclableWidget implements Observer<
         p();
         this.p = (Room) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_room"), Room.class, "com.byted.broadcast.lite");
         boolean z = this.dataCenter != null && ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
-        com.bytedance.android.live.textmessage.a.b bVar3 = this.i;
+        com.bytedance.android.live.textmessage.a_.b bVar3 = this.i;
         LayoutInflater from = LayoutInflater.from(this.context);
         this.y = from;
         bVar3.a(from);
@@ -513,7 +513,7 @@ public class TextMessageWidget extends RoomRecyclableWidget implements Observer<
                 TextMessageWidget.this.a((com.bytedance.android.live.liveinteract.api.b.a.d) obj);
             }
         });
-        a(com.bytedance.android.live.liveinteract.api.b.b.a.class, new Consumer() { // from class: com.bytedance.android.live.textmessage.widget.-$$Lambda$dqT1MMwAk379sHVjz3Ar-7BTAtw
+        a(com.bytedance.android.live.liveinteract.api.b.b.a_.class, new Consumer() { // from class: com.bytedance.android.live.textmessage.widget.-$$Lambda$dqT1MMwAk379sHVjz3Ar-7BTAtw
             public final void accept(Object obj) {
                 TextMessageWidget.this.a((com.bytedance.android.live.liveinteract.api.b.b.a) obj);
             }
@@ -688,7 +688,7 @@ public class TextMessageWidget extends RoomRecyclableWidget implements Observer<
     public void a(int i, boolean z) {
         this.i.notifyItemRemoved(i);
         if (i != this.i.getItemCount()) {
-            com.bytedance.android.live.textmessage.a.b bVar = this.i;
+            com.bytedance.android.live.textmessage.a_.b bVar = this.i;
             bVar.notifyItemRangeChanged(i, bVar.getItemCount() - i);
         }
         if (!z || this.u) {

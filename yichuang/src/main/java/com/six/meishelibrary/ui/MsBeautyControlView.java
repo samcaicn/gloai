@@ -49,8 +49,8 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     public MzTxAdapter E;
     public String[] F;
     public t G;
-    public final List<f.w.b.b.b> H;
-    public f.w.b.b.b I;
+    public final List<f.w_.b.b.b> H;
+    public f.w_.b.b.b I;
     public int J;
     public BeautyConfig K;
     public final Context L;
@@ -124,7 +124,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                     MsBeautyControlView.this.M.isOpenMy(z);
                 }
                 MsBeautyControlView.this.K.setOpenBeauty(z);
-                f.w.b.a.c().u(z);
+                f.w_.b.a.c().u(z);
             }
         }
     }
@@ -137,7 +137,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             MsBeautyControlView.this.K.setOpenTx(z);
-            f.w.b.a.c().v(z);
+            f.w_.b.a.c().v(z);
         }
     }
 
@@ -152,7 +152,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         @Override // java.lang.Runnable
         public void run() {
             String selBeautyViewName = MsBeautyControlView.this.K.getSelBeautyViewName();
-            if (!f.w.a.b.b.x() && !f.w.a.b.b.f416f && TextUtils.equals(selBeautyViewName, "美型")) {
+            if (!f.w_.a.b.b.x() && !f.w_.a.b.b.f416f && TextUtils.equals(selBeautyViewName, "美型")) {
                 MsBeautyControlView.this.K.setSelBeautyViewName("美肤");
                 selBeautyViewName = "美肤";
             }
@@ -214,7 +214,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e extends f.w.a.f.h.l {
+    public class e extends f.w_.a.f.h_.l {
         public final /* synthetic */ int a;
         public final /* synthetic */ String b;
         public final /* synthetic */ String c;
@@ -233,7 +233,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                 int i = eVar.a;
                 if (i != -1 && i != MsBeautyControlView.this.E.getDownloadPosition()) {
                     MsBeautyControlView.this.E.setDownloadPosition(e.this.a);
-                    f.w.a.m.a.a("index:" + e.this.a);
+                    f.w_.a.m.a.a("index:" + e.this.a);
                 }
                 MsBeautyControlView.this.E.setRingProgress(this.a);
             }
@@ -251,14 +251,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                     MsBeautyControlView.this.E.setDownloadPosition(-1);
                     return;
                 }
-                f.w.a.m.a.b("aaat", "下载成功:savePath" + e.this.c);
+                f.w_.a.m.a.b("aaat", "下载成功:savePath" + e.this.c);
                 MzTxBean mzTxBean = (MzTxBean) MsBeautyControlView.this.E.getItem(e.this.a);
                 mzTxBean.setResourcesAss(e.this.c);
                 MsBeautyControlView.this.E.setRingProgress(100);
                 MsBeautyControlView.this.E.setDownloadPosition2(-1);
                 MsBeautyControlView.this.E.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelTxName(mzTxBean.getName());
-                f.w.b.a.c().m(mzTxBean);
+                f.w_.b.a.c().m(mzTxBean);
                 q.a.a.c.c().l(new SelAvtEvent(mzTxBean.getName()));
             }
         }
@@ -271,7 +271,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             @Override // java.lang.Runnable
             public void run() {
                 MsBeautyControlView.this.E.setDownloadPosition(-1);
-                f.w.a.m.b.f("下载失败！");
+                f.w_.a.m.b.f("下载失败！");
             }
         }
 
@@ -285,28 +285,28 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (MsBeautyControlView.this.t == null) {
                 return;
             }
-            f.w.a.m.e.A(this.b, this.c);
-            ((BaseActivity) f.w.a.b.c.i().j()).m().post(new b());
+            f.w_.a.m.e.A(this.b, this.c);
+            ((BaseActivity) f.w_.a.b.c.i().j()).m().post(new b());
         }
 
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             MsBeautyControlView.this.N = "";
             if (MsBeautyControlView.this.t == null) {
                 return;
             }
-            ((BaseActivity) f.w.a.b.c.i().j()).m().post(new c());
-            f.t.a.f.b("onFail:" + th);
+            ((BaseActivity) f.w_.a.b.c.i().j()).m().post(new c());
+            f.t_.a.f.b("onFail:" + th);
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (MsBeautyControlView.this.t == null || eVar.c() <= 0) {
                 return;
             }
-            ((BaseActivity) f.w.a.b.c.i().j()).m().post(new a((int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d)));
+            ((BaseActivity) f.w_.a.b.c.i().j()).m().post(new a((int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d)));
         }
     }
 
@@ -314,21 +314,21 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     public class f extends OnMultiClickListener {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                f.w.b.b.a.f();
-                MsBeautyControlView.this.K.putFaceMsSkinParamAll(f.w.b.b.a.c);
+                f.w_.b.b.a_.f();
+                MsBeautyControlView.this.K.putFaceMsSkinParamAll(f.w_.b.b.a_.c);
                 MsBeautyControlView.this.q0();
                 MsBeautyControlView.this.k0(MsBeautyControlView.this.e.getCheckedBeautyBoxId());
                 MsBeautyControlView.this.setRecoverFaceSkinEnable(false);
                 MsBeautyControlView.this.m0();
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -352,25 +352,25 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         public void onCheckedChanged(BeautyBoxGroup beautyBoxGroup, int i) {
             MsBeautyControlView.this.A.setVisibility(4);
             if (i == R.id.beauty_box_blur_level1) {
-                f.w.b.b.a.V = 1;
+                f.w_.b.b.a_.V = 1;
                 MsBeautyControlView.this.K.setSelMeiFuType(1);
             } else if (i == R.id.beauty_box_blur_level2) {
-                f.w.b.b.a.V = 2;
+                f.w_.b.b.a_.V = 2;
                 MsBeautyControlView.this.K.setSelMeiFuType(2);
             } else if (i == R.id.beauty_box_blur_level3) {
-                f.w.b.b.a.V = 3;
+                f.w_.b.b.a_.V = 3;
                 MsBeautyControlView.this.K.setSelMeiFuType(3);
             } else if (i == R.id.beauty_box_blur_level4) {
-                f.w.b.b.a.V = 4;
+                f.w_.b.b.a_.V = 4;
                 MsBeautyControlView.this.K.setSelMeiFuType(4);
             } else if (i == R.id.beauty_box_color_level1) {
-                f.w.b.b.a.W = 1;
+                f.w_.b.b.a_.W = 1;
                 MsBeautyControlView.this.K.setSelMeiBaiType(1);
             } else if (i == R.id.beauty_box_color_level2) {
-                f.w.b.b.a.W = 2;
+                f.w_.b.b.a_.W = 2;
                 MsBeautyControlView.this.K.setSelMeiBaiType(2);
             } else if (i == R.id.beauty_box_color_level3) {
-                f.w.b.b.a.W = 3;
+                f.w_.b.b.a_.W = 3;
                 MsBeautyControlView.this.K.setSelMeiBaiType(3);
             }
             MsBeautyControlView.this.m0();
@@ -384,22 +384,22 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     public class h extends OnMultiClickListener {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
-                f.w.b.b.a.e();
+                f.w_.b.b.a_.e();
                 MsBeautyControlView.this.K.setSelMeiFuType(2);
                 MsBeautyControlView.this.K.setSelMeiBaiType(2);
-                MsBeautyControlView.this.K.putMsFaceShapeParamAll(f.w.b.b.a.s);
+                MsBeautyControlView.this.K.putMsFaceShapeParamAll(f.w_.b.b.a_.s);
                 MsBeautyControlView msBeautyControlView = MsBeautyControlView.this;
                 msBeautyControlView.k0(msBeautyControlView.h.getCheckedBeautyBoxId());
                 MsBeautyControlView.this.setRecoverFaceShapeEnable(false);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -435,22 +435,22 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         public void onProgressChanged(DiscreteSeekBar discreteSeekBar, int i, boolean z) {
             if (z) {
                 float max = (i * 1.0f) / discreteSeekBar.getMax();
-                f.w.a.m.a.b("aatt", "value:" + i);
-                f.w.a.m.a.b("aatt", "seekBar.getMin():" + discreteSeekBar.getMin());
-                f.w.a.m.a.b("aatt", "seekBar.getMax():" + discreteSeekBar.getMin());
+                f.w_.a.m.a.b("aatt", "value:" + i);
+                f.w_.a.m.a.b("aatt", "seekBar.getMin():" + discreteSeekBar.getMin());
+                f.w_.a.m.a.b("aatt", "seekBar.getMax():" + discreteSeekBar.getMin());
                 MsBeautyControlView.this.z.setText(String.valueOf(i));
                 MsBeautyControlView.this.z.setVisibility(0);
                 String selBeautyViewName = MsBeautyControlView.this.K.getSelBeautyViewName();
                 if (TextUtils.equals("美肤", selBeautyViewName)) {
                     int checkedBeautyBoxId = MsBeautyControlView.this.e.getCheckedBeautyBoxId();
-                    f.w.b.b.a.h(MsBeautyControlView.this.K.getViewName(checkedBeautyBoxId), max);
+                    f.w_.b.b.a_.h(MsBeautyControlView.this.K.getViewName(checkedBeautyBoxId), max);
                     MsBeautyControlView.this.K.putMsFaceSkinParam(MsBeautyControlView.this.K.getViewName(checkedBeautyBoxId), max);
                     MsBeautyControlView.this.X();
                     return;
                 }
                 if (TextUtils.equals("美型", selBeautyViewName)) {
                     int checkedBeautyBoxId2 = MsBeautyControlView.this.h.getCheckedBeautyBoxId();
-                    f.w.b.b.a.h(MsBeautyControlView.this.K.getViewName(checkedBeautyBoxId2), max);
+                    f.w_.b.b.a_.h(MsBeautyControlView.this.K.getViewName(checkedBeautyBoxId2), max);
                     MsBeautyControlView.this.K.putMsFaceShapeParam(MsBeautyControlView.this.K.getViewName(checkedBeautyBoxId2), max);
                     MsBeautyControlView.this.W();
                     return;
@@ -508,7 +508,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                                 return;
                             }
                             MsBeautyControlView.this.K.getMzStrengthMap().put(MsBeautyControlView.this.K.getSelKouHongName(), Float.valueOf(max));
-                            f.w.b.a.c().r();
+                            f.w_.b.a.c().r();
                             return;
                         case 1:
                             MsBeautyControlView.this.n.setVisibility(0);
@@ -516,7 +516,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                                 return;
                             }
                             MsBeautyControlView.this.K.getMzStrengthMap().put(MsBeautyControlView.this.K.getSelYanYingName(), Float.valueOf(max));
-                            f.w.b.a.c().B();
+                            f.w_.b.a.c().B();
                             return;
                         case 2:
                             MsBeautyControlView.this.l.setVisibility(0);
@@ -524,7 +524,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                                 return;
                             }
                             MsBeautyControlView.this.K.getMzStrengthMap().put(MsBeautyControlView.this.K.getSelMeiMaoName(), Float.valueOf(max));
-                            f.w.b.a.c().t();
+                            f.w_.b.a.c().t();
                             return;
                         case 3:
                             MsBeautyControlView.this.m.setVisibility(0);
@@ -532,7 +532,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                                 return;
                             }
                             MsBeautyControlView.this.K.getMzStrengthMap().put(MsBeautyControlView.this.K.getSelJieMaoName(), Float.valueOf(max));
-                            f.w.b.a.c().p();
+                            f.w_.b.a.c().p();
                             return;
                         case 4:
                             MsBeautyControlView.this.o.setVisibility(0);
@@ -540,7 +540,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                                 return;
                             }
                             MsBeautyControlView.this.K.getMzStrengthMap().put(MsBeautyControlView.this.K.getSelYanXianName(), Float.valueOf(max));
-                            f.w.b.a.c().z();
+                            f.w_.b.a.c().z();
                             return;
                         case 5:
                             MsBeautyControlView.this.p.setVisibility(0);
@@ -548,7 +548,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                                 return;
                             }
                             MsBeautyControlView.this.K.getMzStrengthMap().put(MsBeautyControlView.this.K.getSelSaiHongName(), Float.valueOf(max));
-                            f.w.b.a.c().x();
+                            f.w_.b.a.c().x();
                             return;
                         default:
                             return;
@@ -559,7 +559,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.i.a.a.a.g.d {
+    public class k implements f.i_.a.a.a.g.d {
         public final /* synthetic */ MzTxAdapter a;
 
         public k(MzTxAdapter mzTxAdapter) {
@@ -571,20 +571,20 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (TextUtils.equals("无", mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelMeiMaoName("");
-                f.w.b.a.c().s(null);
+                f.w_.b.a.c().s(null);
                 return;
             }
             if (TextUtils.equals(this.a.getSelMzTxName(), mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelMeiMaoName("");
-                f.w.b.a.c().s(null);
-            } else if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑眉毛", mzTxBean.getName())) {
+                f.w_.b.a.c().s(null);
+            } else if (!f.w_.a.b.b.s() && !TextUtils.equals("暗黑眉毛", mzTxBean.getName())) {
                 q.a.a.c.c().l(new OpenVipEvent());
                 return;
             } else {
                 this.a.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelMeiMaoName(mzTxBean.getName());
-                f.w.b.a.c().s(mzTxBean);
+                f.w_.b.a.c().s(mzTxBean);
             }
             if (TextUtils.isEmpty(MsBeautyControlView.this.K.getSelMeiMaoName())) {
                 MsBeautyControlView.this.A.setVisibility(4);
@@ -600,7 +600,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l implements f.i.a.a.a.g.d {
+    public class l implements f.i_.a.a.a.g.d {
         public final /* synthetic */ MzTxAdapter a;
 
         public l(MzTxAdapter mzTxAdapter) {
@@ -612,14 +612,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (TextUtils.equals(this.a.getSelMzTxName(), mzTxBean.getName()) || TextUtils.equals("无", mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelJieMaoName("");
-                f.w.b.a.c().o(null);
-            } else if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑睫毛", mzTxBean.getName())) {
+                f.w_.b.a.c().o(null);
+            } else if (!f.w_.a.b.b.s() && !TextUtils.equals("暗黑睫毛", mzTxBean.getName())) {
                 q.a.a.c.c().l(new OpenVipEvent());
                 return;
             } else {
                 this.a.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelJieMaoName(mzTxBean.getName());
-                f.w.b.a.c().o(mzTxBean);
+                f.w_.b.a.c().o(mzTxBean);
             }
             if (TextUtils.isEmpty(MsBeautyControlView.this.K.getSelJieMaoName())) {
                 MsBeautyControlView.this.A.setVisibility(4);
@@ -635,7 +635,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements f.i.a.a.a.g.d {
+    public class m implements f.i_.a.a.a.g.d {
         public final /* synthetic */ MzTxAdapter a;
 
         public m(MzTxAdapter mzTxAdapter) {
@@ -647,14 +647,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (TextUtils.equals(this.a.getSelMzTxName(), mzTxBean.getName()) || TextUtils.equals("无", mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelYanYingName("");
-                f.w.b.a.c().A(null);
-            } else if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑眼影", mzTxBean.getName())) {
+                f.w_.b.a.c().A(null);
+            } else if (!f.w_.a.b.b.s() && !TextUtils.equals("暗黑眼影", mzTxBean.getName())) {
                 q.a.a.c.c().l(new OpenVipEvent());
                 return;
             } else {
                 this.a.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelYanYingName(mzTxBean.getName());
-                f.w.b.a.c().A(mzTxBean);
+                f.w_.b.a.c().A(mzTxBean);
             }
             if (TextUtils.isEmpty(MsBeautyControlView.this.K.getSelYanYingName())) {
                 MsBeautyControlView.this.A.setVisibility(4);
@@ -670,7 +670,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n implements f.i.a.a.a.g.d {
+    public class n implements f.i_.a.a.a.g.d {
         public final /* synthetic */ MzTxAdapter a;
 
         public n(MzTxAdapter mzTxAdapter) {
@@ -682,14 +682,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (TextUtils.equals(this.a.getSelMzTxName(), mzTxBean.getName()) || TextUtils.equals("无", mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelYanXianName("");
-                f.w.b.a.c().y(null);
-            } else if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑眼线", mzTxBean.getName())) {
+                f.w_.b.a.c().y(null);
+            } else if (!f.w_.a.b.b.s() && !TextUtils.equals("暗黑眼线", mzTxBean.getName())) {
                 q.a.a.c.c().l(new OpenVipEvent());
                 return;
             } else {
                 this.a.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelYanXianName(mzTxBean.getName());
-                f.w.b.a.c().y(mzTxBean);
+                f.w_.b.a.c().y(mzTxBean);
             }
             if (TextUtils.isEmpty(MsBeautyControlView.this.K.getSelYanXianName())) {
                 MsBeautyControlView.this.A.setVisibility(4);
@@ -705,7 +705,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o implements f.i.a.a.a.g.d {
+    public class o implements f.i_.a.a.a.g.d {
         public final /* synthetic */ MzTxAdapter a;
 
         public o(MzTxAdapter mzTxAdapter) {
@@ -717,14 +717,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (TextUtils.equals(this.a.getSelMzTxName(), mzTxBean.getName()) || TextUtils.equals("无", mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelSaiHongName("");
-                f.w.b.a.c().w(null);
-            } else if (!f.w.a.b.b.s() && !TextUtils.equals("烟熏腮红", mzTxBean.getName())) {
+                f.w_.b.a.c().w(null);
+            } else if (!f.w_.a.b.b.s() && !TextUtils.equals("烟熏腮红", mzTxBean.getName())) {
                 q.a.a.c.c().l(new OpenVipEvent());
                 return;
             } else {
                 this.a.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelSaiHongName(mzTxBean.getName());
-                f.w.b.a.c().w(mzTxBean);
+                f.w_.b.a.c().w(mzTxBean);
             }
             if (TextUtils.isEmpty(MsBeautyControlView.this.K.getSelSaiHongName())) {
                 MsBeautyControlView.this.A.setVisibility(4);
@@ -740,7 +740,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class p implements f.i.a.a.a.g.d {
+    public class p implements f.i_.a.a.a.g.d {
         public final /* synthetic */ MzTxAdapter a;
         public final /* synthetic */ MzTxAdapter b;
 
@@ -754,14 +754,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             if (TextUtils.equals(this.b.getSelMzTxName(), mzTxBean.getName()) || TextUtils.equals("无", mzTxBean.getName())) {
                 this.a.setSelMzTxName("");
                 MsBeautyControlView.this.K.setSelKouHongName("");
-                f.w.b.a.c().q(null);
-            } else if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑口红", mzTxBean.getName())) {
+                f.w_.b.a.c().q(null);
+            } else if (!f.w_.a.b.b.s() && !TextUtils.equals("暗黑口红", mzTxBean.getName())) {
                 q.a.a.c.c().l(new OpenVipEvent());
                 return;
             } else {
                 this.a.setSelMzTxName(mzTxBean.getName());
                 MsBeautyControlView.this.K.setSelKouHongName(mzTxBean.getName());
-                f.w.b.a.c().q(mzTxBean);
+                f.w_.b.a.c().q(mzTxBean);
             }
             if (TextUtils.isEmpty(MsBeautyControlView.this.K.getSelKouHongName())) {
                 MsBeautyControlView.this.A.setVisibility(4);
@@ -777,7 +777,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q implements f.i.a.a.a.g.d {
+    public class q implements f.i_.a.a.a.g.d {
         public q() {
         }
 
@@ -896,13 +896,13 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                 MsBeautyControlView.this.J = this.a;
                 MsBeautyControlView.this.K.setMsSelFilterPosition(MsBeautyControlView.this.J);
                 MsBeautyControlView msBeautyControlView = MsBeautyControlView.this;
-                msBeautyControlView.I = (f.w.b.b.b) msBeautyControlView.H.get(MsBeautyControlView.this.J);
-                f.w.b.b.a.g(MsBeautyControlView.this.I);
+                msBeautyControlView.I = (f.w_.b.b.b) msBeautyControlView.H.get(MsBeautyControlView.this.J);
+                f.w_.b.b.a_.g(MsBeautyControlView.this.I);
                 Float f2 = (Float) MsBeautyControlView.this.K.getMsFilterLevel().get(MsBeautyControlView.this.I.c());
                 if (f2 == null) {
                     f2 = Float.valueOf(0.4f);
                 }
-                f.w.b.b.a.h("滤镜", f2.floatValue());
+                f.w_.b.b.a_.h("滤镜", f2.floatValue());
                 if (MsBeautyControlView.this.J >= 0) {
                     MsBeautyControlView.this.k0(R.id.filter_recycle_view);
                 } else {
@@ -933,8 +933,8 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public void onBindViewHolder(b bVar, @SuppressLint({"RecyclerView"}) int i) {
             List list = MsBeautyControlView.this.H;
-            bVar.a.setImageResource(((f.w.b.b.b) list.get(i)).a());
-            bVar.b.setText(((f.w.b.b.b) list.get(i)).c());
+            bVar.a.setImageResource(((f.w_.b.b.b) list.get(i)).a());
+            bVar.b.setText(((f.w_.b.b.b) list.get(i)).c());
             if (MsBeautyControlView.this.J == i) {
                 bVar.c.setVisibility(0);
                 bVar.b.setSelected(true);
@@ -957,14 +957,14 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
 
         public void setFilterLevels(float f2) {
             if (MsBeautyControlView.this.J >= 0) {
-                MsBeautyControlView.this.setFilterLevel(((f.w.b.b.b) MsBeautyControlView.this.H.get(MsBeautyControlView.this.J)).c(), f2);
+                MsBeautyControlView.this.setFilterLevel(((f.w_.b.b.b) MsBeautyControlView.this.H.get(MsBeautyControlView.this.J)).c(), f2);
             }
         }
 
         public void setFilterProgress() {
             if (MsBeautyControlView.this.J > 0) {
                 MsBeautyControlView msBeautyControlView = MsBeautyControlView.this;
-                msBeautyControlView.i0(msBeautyControlView.a0(((f.w.b.b.b) msBeautyControlView.H.get(MsBeautyControlView.this.J)).c()));
+                msBeautyControlView.i0(msBeautyControlView.a0(((f.w_.b.b.b) msBeautyControlView.H.get(MsBeautyControlView.this.J)).c()));
             } else {
                 MsBeautyControlView.this.A.setVisibility(4);
                 MsBeautyControlView.this.z.setVisibility(4);
@@ -1029,7 +1029,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     public final void W() {
-        if (f.w.b.b.a.a()) {
+        if (f.w_.b.b.a_.a()) {
             setRecoverFaceShapeEnable(true);
         } else {
             setRecoverFaceShapeEnable(false);
@@ -1037,7 +1037,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     public final void X() {
-        if (f.w.b.b.a.b()) {
+        if (f.w_.b.b.a_.b()) {
             setRecoverFaceSkinEnable(true);
         } else {
             setRecoverFaceSkinEnable(false);
@@ -1064,9 +1064,9 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     public final void Z(String str, String str2, String str3, int i2) {
         this.N = str3;
         File file = new File(str);
-        f.w.a.m.c.e(str);
-        f.w.a.f.h.m.j().s(file);
-        f.w.a.f.h.m.j().r(str3, new e(i2, str, str2));
+        f.w_.a.m.c.e(str);
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(str3, new e(i2, str, str2));
     }
 
     public float a0(String str) {
@@ -1082,18 +1082,18 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
 
     public final void b0() {
         boolean equals = TextUtils.equals(getContext().getClass().getName(), "com.luxin.yichuang.ui.act.CameraActivity");
-        f.w.a.m.a.b("aaat", "BeautyControlView_initView");
-        String h2 = f.w.a.m.i.h("beauty_config");
+        f.w_.a.m.a.b("aaat", "BeautyControlView_initView");
+        String h2 = f.w_.a.m.i.h("beauty_config");
         if (!TextUtils.isEmpty(h2) && h2.contains("selFaceShapeViewId")) {
             h2 = "";
         }
         if (!TextUtils.isEmpty(h2)) {
-            this.K = (BeautyConfig) f.w.a.m.f.b(h2, BeautyConfig.class);
+            this.K = (BeautyConfig) f.w_.a.m.f.b(h2, BeautyConfig.class);
         }
         if (this.K == null) {
             this.K = new BeautyConfig();
         }
-        f.w.b.a.c().n(this.K, equals);
+        f.w_.b.a.c().n(this.K, equals);
         m0();
         MzTxMode mzTxMode = new MzTxMode();
         this.a = (ImageView) findViewById(R.id.iv_vip_mark);
@@ -1170,7 +1170,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                 sb.append("avt");
                 String sb2 = sb.toString();
                 String[] split = mzTxBean.getDownUrl().split("/");
-                if (f.w.a.m.e.r(sb2 + str + split[split.length - 1])) {
+                if (f.w_.a.m.e.r(sb2 + str + split[split.length - 1])) {
                     this.E.setSelMzTxName(this.K.getSelTxName());
                 } else {
                     this.K.setSelTxName("");
@@ -1212,10 +1212,10 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         o0();
         this.s.addOnTabSelectedListener(new a());
         for (Map.Entry entry : this.K.getFaceMsSkinParams().entrySet()) {
-            f.w.b.b.a.h((String) entry.getKey(), ((Float) entry.getValue()).floatValue());
+            f.w_.b.b.a_.h((String) entry.getKey(), ((Float) entry.getValue()).floatValue());
         }
         for (Map.Entry entry2 : this.K.getFaceMsShapeParams().entrySet()) {
-            f.w.b.b.a.h((String) entry2.getKey(), ((Float) entry2.getValue()).floatValue());
+            f.w_.b.b.a_.h((String) entry2.getKey(), ((Float) entry2.getValue()).floatValue());
         }
         this.J = this.K.getSelMsFilterPosition();
         if (this.H.size() - 1 < this.J) {
@@ -1276,12 +1276,12 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         }
         int i2 = R.drawable.icon_vip_mark_zb;
         imageView.setImageResource(i2);
-        if (f.w.a.b.b.x()) {
+        if (f.w_.a.b.b.x()) {
             this.a.setVisibility(0);
             return;
         }
         this.a.setVisibility(0);
-        if (f.w.a.b.b.f416f) {
+        if (f.w_.a.b.b.f416f) {
             this.a.setImageResource(R.drawable.icon_mx_ty);
         } else {
             this.a.setImageResource(i2);
@@ -1293,7 +1293,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
     }
 
     public final void j0(float f2, int i2, int i3) {
-        f.t.a.f.b("value:" + f2);
+        f.t_.a.f.b("value:" + f2);
         this.A.setVisibility(0);
         this.z.setVisibility(0);
         this.A.setMin(i2);
@@ -1308,8 +1308,8 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
             return;
         }
         int i3 = 0;
-        float c2 = f.w.b.b.a.c(f.w.b.b.a.d(i2));
-        f.w.a.m.a.b("aatt", "value:" + c2);
+        float c2 = f.w_.b.b.a_.c(f.w_.b.b.a_.d(i2));
+        f.w_.a.m.a.b("aatt", "value:" + c2);
         if (i2 == R.id.beauty_box_cheek_thinning || i2 == R.id.beauty_box_cheek_v || i2 == R.id.beauty_box_cheek_narrow || i2 == R.id.beauty_box_cheek_small || i2 == R.id.beauty_box_intensity_chin || i2 == R.id.beauty_box_intensity_forehead || i2 == R.id.beauty_box_suo_tou || i2 == R.id.beauty_box_quan_gu || i2 == R.id.beauty_box_tai_yang_xue || i2 == R.id.beauty_box_long_nose || i2 == R.id.beauty_box_intensity_nose || i2 == R.id.beauty_box_kuan_bi_liang || i2 == R.id.beauty_box_bi_tou || i2 == R.id.beauty_box_eye_enlarge || i2 == R.id.beauty_box_canthus || i2 == R.id.beauty_box_eye_space || i2 == R.id.beauty_box_eye_rotate || i2 == R.id.beauty_box_yan_gao_du || i2 == R.id.beauty_box_yan_kuan_du || i2 == R.id.beauty_box_yan_hu_du || i2 == R.id.beauty_box_yan_shang_xia || i2 == R.id.beauty_box_intensity_mouth || i2 == R.id.beauty_box_philtrum || i2 == R.id.beauty_box_smile || i2 == R.id.beauty_box_mei_cu_xi || i2 == R.id.beauty_box_mei_jiao_du || i2 == R.id.beauty_box_mei_shang_xia || i2 == R.id.beauty_box_mei_jian_ju) {
             i3 = -100;
         } else if (i2 == R.id.filter_recycle_view) {
@@ -1326,12 +1326,12 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         if (TextUtils.equals(this.E.getSelMzTxName(), mzTxBean.getName()) || TextUtils.equals("无", mzTxBean.getName())) {
             this.E.setSelMzTxName("");
             this.K.setSelTxName("");
-            f.w.b.a.c().m(null);
+            f.w_.b.a.c().m(null);
             q.a.a.c.c().l(new SelAvtEvent("无"));
             return;
         }
         boolean z = false;
-        if (f.w.a.b.b.s() || TextUtils.equals("花环", mzTxBean.getName()) || (f.w.a.b.b.o() && "眼镜1_鳌拜_大发辫".contains(mzTxBean.getName()))) {
+        if (f.w_.a.b.b.s() || TextUtils.equals("花环", mzTxBean.getName()) || (f.w_.a.b.b.o() && "眼镜1_鳌拜_大发辫".contains(mzTxBean.getName()))) {
             z = true;
         }
         if (!z) {
@@ -1348,23 +1348,23 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         String str2 = split[split.length - 1];
         String str3 = sb2 + str + str2 + ".temp";
         String str4 = sb2 + str + str2;
-        if (!f.w.a.m.e.q(getContext().getFilesDir().getAbsolutePath() + str + ".effectsdk/assetpackage/arscene/" + mzTxBean.getLicAss().replace("assets:/meishe/avt/", "").replace(".lic", ""))) {
-            f.w.a.m.e.e(str4);
+        if (!f.w_.a.m.e.q(getContext().getFilesDir().getAbsolutePath() + str + ".effectsdk/assetpackage/arscene/" + mzTxBean.getLicAss().replace("assets:/meishe/avt/", "").replace(".lic", ""))) {
+            f.w_.a.m.e.e(str4);
         }
-        if (f.w.a.m.e.s(str4)) {
+        if (f.w_.a.m.e.s(str4)) {
             mzTxBean.setResourcesAss(str4);
             this.E.setSelMzTxName(mzTxBean.getName());
             this.K.setSelTxName(mzTxBean.getName());
-            f.w.b.a.c().m(mzTxBean);
+            f.w_.b.a.c().m(mzTxBean);
             q.a.a.c.c().l(new SelAvtEvent(mzTxBean.getName()));
             return;
         }
         if (!TextUtils.isEmpty(this.N)) {
-            f.w.a.m.b.f("当前正在下载资源，请稍后在点");
+            f.w_.a.m.b.f("当前正在下载资源，请稍后在点");
             return;
         }
-        f.w.a.f.h.m.j().f();
-        f.w.a.m.e.e(str3);
+        f.w_.a.f.h_.m.j().f();
+        f.w_.a.m.e.e(str3);
         Z(str3, str4, mzTxBean.getDownUrl(), i2);
     }
 
@@ -1373,7 +1373,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         BeautyBox findViewById2 = findViewById(R.id.beauty_box_blur_level2);
         BeautyBox findViewById3 = findViewById(R.id.beauty_box_blur_level3);
         BeautyBox findViewById4 = findViewById(R.id.beauty_box_blur_level4);
-        int i2 = f.w.b.b.a.V;
+        int i2 = f.w_.b.b.a_.V;
         if (i2 == 1) {
             findViewById.showCir();
             findViewById2.hideCir();
@@ -1398,7 +1398,7 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         BeautyBox findViewById5 = findViewById(R.id.beauty_box_color_level1);
         BeautyBox findViewById6 = findViewById(R.id.beauty_box_color_level2);
         BeautyBox findViewById7 = findViewById(R.id.beauty_box_color_level3);
-        int i3 = f.w.b.b.a.W;
+        int i3 = f.w_.b.b.a_.W;
         if (i3 == 1) {
             findViewById5.showCir();
             findViewById6.hideCir();
@@ -1424,10 +1424,10 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                 TextView textView = (TextView) tabAt.getCustomView().findViewById(R.id.tv_tab_title);
                 if (i2 == this.k.getSelectedTabPosition()) {
                     textView.setBackgroundResource(R.drawable.shape_mz_tab_sel);
-                    textView.setTextColor(f.w.a.m.c.p(R.color.white));
+                    textView.setTextColor(f.w_.a.m.c.p(R.color.white));
                 } else {
                     textView.setBackgroundColor(0);
-                    textView.setTextColor(f.w.a.m.c.p(R.color.white_60));
+                    textView.setTextColor(f.w_.a.m.c.p(R.color.white_60));
                 }
                 textView.setText(this.C[i2]);
             }
@@ -1441,10 +1441,10 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
                 TextView textView = (TextView) tabAt.getCustomView().findViewById(R.id.tv_tab_title);
                 if (i2 == this.s.getSelectedTabPosition()) {
                     textView.setBackgroundResource(R.drawable.shape_mz_tab_sel);
-                    textView.setTextColor(f.w.a.m.c.p(R.color.white));
+                    textView.setTextColor(f.w_.a.m.c.p(R.color.white));
                 } else {
                     textView.setBackgroundColor(0);
-                    textView.setTextColor(f.w.a.m.c.p(R.color.white_60));
+                    textView.setTextColor(f.w_.a.m.c.p(R.color.white_60));
                 }
                 textView.setText(this.F[i2]);
             }
@@ -1458,10 +1458,10 @@ public class MsBeautyControlView extends FrameLayout implements TouchStateTextVi
         int action = motionEvent.getAction();
         if (action == 0 || action == 2) {
             view.setAlpha(0.7f);
-            f.w.b.a.c().v(false);
+            f.w_.b.a.c().v(false);
         } else if (action == 1) {
             view.setAlpha(1.0f);
-            f.w.b.a.c().v(true);
+            f.w_.b.a.c().v(true);
         }
         return true;
     }

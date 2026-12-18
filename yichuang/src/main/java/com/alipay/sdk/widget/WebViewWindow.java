@@ -15,10 +15,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import f.c.b.j.k;
-import f.c.b.k.n;
-import f.c.b.k.p;
-import f.c.b.k.q;
+import f.c_.b.j.k;
+import f.c_.b.k.n;
+import f.c_.b.k.p;
+import f.c_.b.k.q;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class WebViewWindow extends LinearLayout {
@@ -143,7 +143,7 @@ public class WebViewWindow extends LinearLayout {
     }
 
     public void e(WebView webView, Context context) {
-        webView.getSettings().setUserAgentString(webView.getSettings().getUserAgentString() + " AlipaySDK(" + context.getPackageName() + "/" + f.c.b.j.n.F(context) + "/15.6.5)");
+        webView.getSettings().setUserAgentString(webView.getSettings().getUserAgentString() + " AlipaySDK(" + context.getPackageName() + "/" + f.c_.b.j.n.F(context) + "/15.6.5)");
     }
 
     public void f(String str) {

@@ -2,7 +2,7 @@ package com.bytedance.android.livehostapi.business;
 
 import android.graphics.drawable.Drawable;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.model.d.a;
+import com.bytedance.android.live.base.model.d_.a;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

@@ -20,7 +20,7 @@ import com.bytedance.android.livesdk.gift.model.Prop;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;
 import com.bytedance.common.utility.Logger;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.ss.avframework.livestreamv2.e;
 import com.ss.avframework.opengl.GLThreadManager;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -44,8 +44,8 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
     private e.d c;
     private e.e d;
     private final Map<String, String> e;
-    private com.ss.avframework.livestreamv2.c.j f;
-    private volatile com.ss.avframework.livestreamv2.c.h g;
+    private com.ss.avframework.livestreamv2.c_.j f;
+    private volatile com.ss.avframework.livestreamv2.c_.h g;
     private g h;
     private int i;
     private boolean j;
@@ -214,8 +214,8 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
     }
 
     @Override // com.bytedance.android.live.pushstream.b
-    public com.ss.avframework.livestreamv2.d.e e() {
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+    public com.ss.avframework.livestreamv2.d_.e e() {
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             return jVar.i();
         }
@@ -229,7 +229,7 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
 
     @Override // com.bytedance.android.live.pushstream.b
     public void b() {
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.b();
         }
@@ -237,7 +237,7 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
 
     @Override // com.bytedance.android.live.pushstream.b
     public void c() {
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.c();
         }
@@ -245,7 +245,7 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
 
     @Override // com.bytedance.android.live.pushstream.b
     public void d() {
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.e();
         }
@@ -254,7 +254,7 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
     @Override // com.bytedance.android.live.pushstream.b
     public void a(SurfaceView surfaceView) {
         l.d(surfaceView, "surfaceView");
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.a((View) ZeusTransformUtils.preCheckCast(surfaceView, View.class, "com.byted.broadcast.lite"));
         }
@@ -264,15 +264,15 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
     public void a(e.f fVar) {
         e.f fVar2 = (e.f) ZeusTransformUtils.wrapperContextForParams(fVar, e.f.class, "com.byted.broadcast.lite");
         l.d(fVar2, "listener");
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.a(fVar2);
         }
     }
 
     @Override // com.bytedance.android.live.pushstream.b
-    public com.ss.avframework.livestreamv2.g.a f() {
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+    public com.ss.avframework.livestreamv2.g_.a f() {
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             return jVar.j();
         }
@@ -283,11 +283,11 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
         if (this.i != 2) {
             this.i = 0;
         }
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.a();
         }
-        com.ss.avframework.livestreamv2.c.j jVar2 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar2 = this.f;
         if (jVar2 != null) {
             jVar2.e();
         }
@@ -296,23 +296,23 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
 
     @Override // com.bytedance.android.live.pushstream.b
     public void a() {
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.a(true, false);
         }
-        com.ss.avframework.livestreamv2.c.j jVar2 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar2 = this.f;
         if (jVar2 != null) {
             jVar2.a(false, false);
         }
-        com.ss.avframework.livestreamv2.c.j jVar3 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar3 = this.f;
         if (jVar3 != null) {
             jVar3.a();
         }
-        com.ss.avframework.livestreamv2.c.j jVar4 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar4 = this.f;
         if (jVar4 != null) {
             jVar4.f();
         }
-        this.f = (com.ss.avframework.livestreamv2.c.j) ZeusTransformUtils.preCheckCast((Object) null, com.ss.avframework.livestreamv2.c.j.class, "com.byted.broadcast.lite");
+        this.f = (com.ss.avframework.livestreamv2.c_.j) ZeusTransformUtils.preCheckCast((Object) null, com.ss.avframework.livestreamv2.c_.j.class, "com.byted.broadcast.lite");
         this.n.removeCallbacksAndMessages(null);
         this.h = (g) ZeusTransformUtils.preCheckCast((Object) null, g.class, "com.byted.broadcast.lite");
         this.d = (e.e) ZeusTransformUtils.preCheckCast((Object) null, e.e.class, "com.byted.broadcast.lite");
@@ -322,14 +322,14 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
     @Override // com.bytedance.android.live.pushstream.b
     public void a(boolean z) {
         this.j = z;
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.a(z);
         }
     }
 
     @Override // com.bytedance.android.live.pushstream.b
-    public com.ss.avframework.livestreamv2.c.b a(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+    public com.ss.avframework.livestreamv2.c_.b a(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
         l.d(bVar, "config");
         IService a2 = com.bytedance.android.live.m.e.a(IHostContext.class);
         l.b(a2, "ServiceManager.getServic…IHostContext::class.java)");
@@ -340,12 +340,12 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
         if (this.g == null) {
             synchronized (TTSDKLiveStream.class) {
                 if (this.g == null) {
-                    this.g = (com.ss.avframework.livestreamv2.c.h) ZeusTransformUtils.preCheckCast(new com.ss.avframework.livestreamv2.c.b.g(this.f), com.ss.avframework.livestreamv2.c.h.class, "com.byted.broadcast.lite");
+                    this.g = (com.ss.avframework.livestreamv2.c_.h) ZeusTransformUtils.preCheckCast(new com.ss.avframework.livestreamv2.c_.b_.g(this.f), com.ss.avframework.livestreamv2.c_.h.class, "com.byted.broadcast.lite");
                 }
                 ab abVar = ab.a;
             }
         }
-        com.ss.avframework.livestreamv2.c.h hVar = this.g;
+        com.ss.avframework.livestreamv2.c_.h hVar = this.g;
         if (hVar != null) {
             return hVar.a(bVar);
         }
@@ -354,51 +354,51 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
 
     @Override // com.bytedance.android.live.pushstream.b
     /* renamed from: g, reason: from getter */
-    public com.ss.avframework.livestreamv2.c.j getF() {
+    public com.ss.avframework.livestreamv2.c_.j getF() {
         return this.f;
     }
 
     private final void j() {
-        com.ss.avframework.livestreamv2.d.e i;
-        com.ss.avframework.livestreamv2.d.e i2;
+        com.ss.avframework.livestreamv2.d_.e i;
+        com.ss.avframework.livestreamv2.d_.e i2;
         j.a k = k();
         this.m = k;
-        com.ss.avframework.livestreamv2.c.j ca = k != null ? k.ca() : null;
+        com.ss.avframework.livestreamv2.c_.j ca = k != null ? k.ca() : null;
         this.f = ca;
         if (ca != null) {
             ca.a(this.p);
         }
-        com.ss.avframework.livestreamv2.c.j jVar = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar = this.f;
         if (jVar != null) {
             jVar.a(this.q);
         }
-        com.ss.avframework.livestreamv2.c.j jVar2 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar2 = this.f;
         if (jVar2 != null) {
             jVar2.a(true, true);
         }
-        com.ss.avframework.livestreamv2.c.j jVar3 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar3 = this.f;
         if (jVar3 != null) {
             jVar3.a(false, true);
         }
         if (this.r.c == 2) {
-            com.ss.avframework.livestreamv2.c.j jVar4 = this.f;
+            com.ss.avframework.livestreamv2.c_.j jVar4 = this.f;
             if (jVar4 != null) {
                 jVar4.a(true, false);
             }
-            com.ss.avframework.livestreamv2.c.j jVar5 = this.f;
+            com.ss.avframework.livestreamv2.c_.j jVar5 = this.f;
             if (jVar5 != null) {
                 jVar5.a(false, false);
             }
         }
-        com.ss.avframework.livestreamv2.c.j jVar6 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar6 = this.f;
         if (jVar6 != null) {
             jVar6.a((j.f) ZeusTransformUtils.preCheckCast(new c(), j.f.class, "com.byted.broadcast.lite"));
         }
-        com.ss.avframework.livestreamv2.c.j jVar7 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar7 = this.f;
         if (jVar7 != null && (i2 = jVar7.i()) != null) {
             i2.b(1L);
         }
-        com.ss.avframework.livestreamv2.c.j jVar8 = this.f;
+        com.ss.avframework.livestreamv2.c_.j jVar8 = this.f;
         if (jVar8 == null || (i = jVar8.i()) == null) {
             return;
         }
@@ -494,8 +494,8 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
         }
 
         public final void a(String str, JSONObject jSONObject) {
-            com.ss.avframework.livestreamv2.c.f t;
-            com.ss.avframework.livestreamv2.b.a k;
+            com.ss.avframework.livestreamv2.c_.f t;
+            com.ss.avframework.livestreamv2.b_.a k;
             TTSDKLiveStream.this.e.put("rtmp_type", String.valueOf(TTSDKLiveStream.this.getR().c));
             Iterator it = TTSDKLiveStream.this.e.keySet().iterator();
             while (it.hasNext()) {
@@ -532,14 +532,14 @@ public final class TTSDKLiveStream implements com.bytedance.android.live.pushstr
                 e4.printStackTrace();
             }
             com.ss.avframework.livestreamv2.j jVar = new com.ss.avframework.livestreamv2.j();
-            com.ss.avframework.livestreamv2.c.j jVar2 = TTSDKLiveStream.this.f;
+            com.ss.avframework.livestreamv2.c_.j jVar2 = TTSDKLiveStream.this.f;
             if (jVar2 != null && jVar2.a(jVar)) {
                 IPerformanceManager iPerformanceManager = (IPerformanceManager) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IPerformanceManager.class), IPerformanceManager.class, "com.byted.broadcast.lite");
-                com.ss.avframework.livestreamv2.c.j jVar3 = TTSDKLiveStream.this.f;
+                com.ss.avframework.livestreamv2.c_.j jVar3 = TTSDKLiveStream.this.f;
                 double d = -1.0d;
                 double j = (jVar3 == null || (k = jVar3.k()) == null) ? -1.0d : k.j();
                 double e5 = jVar.e();
-                com.ss.avframework.livestreamv2.c.j jVar4 = TTSDKLiveStream.this.f;
+                com.ss.avframework.livestreamv2.c_.j jVar4 = TTSDKLiveStream.this.f;
                 if (jVar4 != null && (t = jVar4.t()) != null) {
                     d = t.b();
                 }

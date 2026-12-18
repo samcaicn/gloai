@@ -140,7 +140,7 @@ public class GiftBannerView extends AbsGiftBannerView {
                 liveService.handleSchema((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getA().getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), Uri.parse(str != null ? str : ""));
             }
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.a(6, "GiftBannerView", "failed to open uri " + str, th);
+            com.bytedance.android.live.core.b_.a.a(6, "GiftBannerView", "failed to open uri " + str, th);
         }
     }
 
@@ -205,7 +205,7 @@ public class GiftBannerView extends AbsGiftBannerView {
         try {
             return Color.parseColor(str);
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.a(5, "GiftBannerView", "error parsing color " + str, th);
+            com.bytedance.android.live.core.b_.a.a(5, "GiftBannerView", "error parsing color " + str, th);
             return 0;
         }
     }

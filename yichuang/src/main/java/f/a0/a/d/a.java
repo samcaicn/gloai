@@ -15,7 +15,7 @@ import f.a0.a.h;
 import f.a0.a.z.g;
 import f.a0.a.z.l;
 import f.a0.a.z.o;
-import f.d.a.e;
+import f.d_.a.e;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -89,7 +89,7 @@ public final class a extends AbsApm {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
-    public class d implements f.d.a.b {
+    public class d implements f.d_.a.b {
         public d() {
         }
 
@@ -141,7 +141,7 @@ public final class a extends AbsApm {
 
     @Override // com.volcengine.zeus.apm.AbsApm
     public final String getDid() {
-        f.d.a.a i2 = f.d.a.a.i("334386");
+        f.d_.a.a i2 = f.d_.a.a.i("334386");
         if (i2 != null) {
             String f2 = i2.f();
             if (!TextUtils.isEmpty(f2)) {
@@ -158,15 +158,15 @@ public final class a extends AbsApm {
         }
         synchronized (this.a) {
             if (!this.c) {
-                f.d.a.d dVar = new f.d.a.d("334386", "channel");
+                f.d_.a.d dVar = new f.d_.a.d("334386", "channel");
                 if (l.d()) {
                     e.a aVar = new e.a();
                     aVar.f("http://apmplus.volces.com/apm/device_register");
                     aVar.g(new String[]{"http://apmplus.volces.com/monitor/collect/c/session"});
                     dVar.V(aVar.a());
                 }
-                f.d.a.a.n(Zeus.getAppApplication(), dVar);
-                f.d.a.a.i("334386").a(new d());
+                f.d_.a.a.n(Zeus.getAppApplication(), dVar);
+                f.d_.a.a.i("334386").a(new d());
                 if (!GlobalParam.getInstance().isCloseCrashMonitor()) {
                     int apmFlag = GlobalParam.getInstance().getApmFlag();
                     f.a0.a.d.b.a = MonitorCrash.initSDK(Zeus.getAppApplication(), MonitorCrash.Config.sdk("334386").versionCode(1L).versionName("0.0.1-beta.4200.108-rmdexso.16").keyWords(new String[]{"com.volcengine.zeus"}).customData(new b.a()).enableJavaCrash((apmFlag & 1) != 0).enableAnrMonitor((apmFlag & 2) != 0).enableNativeCrash((apmFlag & 4) != 0).enableRegisterJavaCrash((apmFlag & 8) != 0).disableSelfMonitor().build());

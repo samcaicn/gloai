@@ -20,10 +20,10 @@ import com.luxin.yichuang.adapter.ClockAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.ClockEntity;
-import f.i.a.a.a.g.d;
-import f.r.a.d.j;
-import f.r.a.d.w;
-import f.w.a.m.f;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 import q.a.a.c;
@@ -49,7 +49,7 @@ public class ControllerClockView extends LinearLayout {
                 return;
             }
             boolean z = true;
-            if (!f.w.a.b.b.a && !TextUtils.equals(clockName, "无边框白字") && !TextUtils.equals(clockName, "无边框黑字") && (!f.w.a.b.b.d || (!TextUtils.equals(clockName, "常规-蓝色") && !TextUtils.equals(clockName, "常规-金属")))) {
+            if (!f.w_.a.b.b.a && !TextUtils.equals(clockName, "无边框白字") && !TextUtils.equals(clockName, "无边框黑字") && (!f.w_.a.b.b.d || (!TextUtils.equals(clockName, "常规-蓝色") && !TextUtils.equals(clockName, "常规-金属")))) {
                 z = false;
             }
             if (z) {

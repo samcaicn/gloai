@@ -10,15 +10,15 @@ import androidx.annotation.Nullable;
 import com.bumptech.glide.Priority;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
-import f.g.a.j.k.i;
-import f.g.a.j.k.s;
-import f.g.a.n.a;
-import f.g.a.n.c;
-import f.g.a.n.d;
-import f.g.a.n.f;
-import f.g.a.n.h.i;
-import f.g.a.n.h.j;
-import f.g.a.p.e;
+import f.g_.a.j.k.i;
+import f.g_.a.j.k.s;
+import f.g_.a.n.a;
+import f.g_.a.n.c;
+import f.g_.a.n.d;
+import f.g_.a.n.f;
+import f.g_.a.n.h.i;
+import f.g_.a.n.h.j;
+import f.g_.a.p.e;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.Executor;
@@ -38,14 +38,14 @@ public final class SingleRequest<R> implements c, i, f {
 
     @Nullable
     public final String a;
-    public final f.g.a.p.k.c b;
+    public final f.g_.a.p.k.c b;
     public final Object c;
 
     @Nullable
     public final d<R> d;
     public final RequestCoordinator e;
     public final Context f;
-    public final f.g.a.d g;
+    public final f.g_.a.d g;
 
     @Nullable
     public final Object h;
@@ -58,7 +58,7 @@ public final class SingleRequest<R> implements c, i, f {
 
     @Nullable
     public final List<d<R>> o;
-    public final f.g.a.n.i.c<? super R> p;
+    public final f.g_.a.n.i.c<? super R> p;
     public final Executor q;
 
     @GuardedBy("requestLock")
@@ -69,7 +69,7 @@ public final class SingleRequest<R> implements c, i, f {
 
     @GuardedBy("requestLock")
     public long t;
-    public volatile f.g.a.j.k.i u;
+    public volatile f.g_.a.j.k.i u;
 
     @GuardedBy("requestLock")
     public Status v;
@@ -99,9 +99,9 @@ public final class SingleRequest<R> implements c, i, f {
         CLEARED
     }
 
-    public SingleRequest(Context context, f.g.a.d dVar, @NonNull Object obj, @Nullable Object obj2, Class<R> cls, a<?> aVar, int i, int i2, Priority priority, j<R> jVar, @Nullable d<R> dVar2, @Nullable List<d<R>> list, RequestCoordinator requestCoordinator, f.g.a.j.k.i iVar, f.g.a.n.i.c<? super R> cVar, Executor executor) {
+    public SingleRequest(Context context, f.g_.a.d dVar, @NonNull Object obj, @Nullable Object obj2, Class<R> cls, a<?> aVar, int i, int i2, Priority priority, j<R> jVar, @Nullable d<R> dVar2, @Nullable List<d<R>> list, RequestCoordinator requestCoordinator, f.g_.a.j.k.i iVar, f.g_.a.n.i.c<? super R> cVar, Executor executor) {
         this.a = D ? String.valueOf(super.hashCode()) : null;
-        this.b = f.g.a.p.k.c.a();
+        this.b = f.g_.a.p.k.c.a();
         this.c = obj;
         this.f = context;
         this.g = dVar;
@@ -128,7 +128,7 @@ public final class SingleRequest<R> implements c, i, f {
         return i == Integer.MIN_VALUE ? i : Math.round(f * i);
     }
 
-    public static <R> SingleRequest<R> w(Context context, f.g.a.d dVar, Object obj, Object obj2, Class<R> cls, a<?> aVar, int i, int i2, Priority priority, j<R> jVar, d<R> dVar2, @Nullable List<d<R>> list, RequestCoordinator requestCoordinator, f.g.a.j.k.i iVar, f.g.a.n.i.c<? super R> cVar, Executor executor) {
+    public static <R> SingleRequest<R> w(Context context, f.g_.a.d dVar, Object obj, Object obj2, Class<R> cls, a<?> aVar, int i, int i2, Priority priority, j<R> jVar, d<R> dVar2, @Nullable List<d<R>> list, RequestCoordinator requestCoordinator, f.g_.a.j.k.i iVar, f.g_.a.n.i.c<? super R> cVar, Executor executor) {
         return new SingleRequest<>(context, dVar, obj, obj2, cls, aVar, i, i2, priority, jVar, dVar2, list, requestCoordinator, iVar, cVar, executor);
     }
 
@@ -150,7 +150,7 @@ public final class SingleRequest<R> implements c, i, f {
             this.b.c();
             this.t = e.b();
             if (this.h == null) {
-                if (f.g.a.p.j.s(this.k, this.l)) {
+                if (f.g_.a.p.j.s(this.k, this.l)) {
                     this.z = this.k;
                     this.A = this.l;
                 }
@@ -166,7 +166,7 @@ public final class SingleRequest<R> implements c, i, f {
                 }
                 Status status3 = Status.WAITING_FOR_SIZE;
                 this.v = status3;
-                if (f.g.a.p.j.s(this.k, this.l)) {
+                if (f.g_.a.p.j.s(this.k, this.l)) {
                     e(this.k, this.l);
                 } else {
                     this.n.g(this);
@@ -221,10 +221,10 @@ public final class SingleRequest<R> implements c, i, f {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void c(f.g.a.j.k.s<?> r6, com.bumptech.glide.load.DataSource r7) {
+    public void c(f.g_.a.j.k.s<?> r6, com.bumptech.glide.load.DataSource r7) {
         /*
             r5 = this;
-            f.g.a.p.k.c r0 = r5.b
+            f.g_.a.p.k.c r0 = r5.b
             r0.c()
             r0 = 0
             java.lang.Object r1 = r5.c     // Catch: java.lang.Throwable -> Lb9
@@ -261,7 +261,7 @@ public final class SingleRequest<R> implements c, i, f {
             r5.v = r7     // Catch: java.lang.Throwable -> Lb2
             monitor-exit(r1)     // Catch: java.lang.Throwable -> Lb2
             if (r6 == 0) goto L56
-            f.g.a.j.k.i r7 = r5.u
+            f.g_.a.j.k.i r7 = r5.u
             r7.k(r6)
         L56:
             return
@@ -307,7 +307,7 @@ public final class SingleRequest<R> implements c, i, f {
             r5.a(r7)     // Catch: java.lang.Throwable -> Lb2
             monitor-exit(r1)     // Catch: java.lang.Throwable -> Lb2
             if (r6 == 0) goto Lb1
-            f.g.a.j.k.i r7 = r5.u
+            f.g_.a.j.k.i r7 = r5.u
             r7.k(r6)
         Lb1:
             return
@@ -324,12 +324,12 @@ public final class SingleRequest<R> implements c, i, f {
         Lb9:
             r6 = move-exception
             if (r0 == 0) goto Lc1
-            f.g.a.j.k.i r7 = r5.u
+            f.g_.a.j.k.i r7 = r5.u
             r7.k(r0)
         Lc1:
             throw r6
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.request.SingleRequest.c(f.g.a.j.k.s, com.bumptech.glide.load.DataSource):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bumptech.glide.request.SingleRequest.c(f.g_.a.j.k.s, com.bumptech.glide.load.DataSource):void");
     }
 
     public void clear() {
@@ -397,7 +397,7 @@ public final class SingleRequest<R> implements c, i, f {
             List<d<R>> list2 = singleRequest.o;
             size2 = list2 != null ? list2.size() : 0;
         }
-        return i == i3 && i2 == i4 && f.g.a.p.j.b(obj, obj2) && cls.equals(cls2) && aVar.equals(aVar2) && priority == priority2 && size == size2;
+        return i == i3 && i2 == i4 && f.g_.a.p.j.b(obj, obj2) && cls.equals(cls2) && aVar.equals(aVar2) && priority == priority2 && size == size2;
     }
 
     public void e(int i, int i2) {
@@ -563,7 +563,7 @@ public final class SingleRequest<R> implements c, i, f {
 
     @GuardedBy("requestLock")
     public final Drawable r(@DrawableRes int i) {
-        return f.g.a.j.m.f.a.a(this.g, i, this.j.B() != null ? this.j.B() : this.f.getTheme());
+        return f.g_.a.j.m.f.a_.a(this.g, i, this.j.B() != null ? this.j.B() : this.f.getTheme());
     }
 
     public final void s(String str) {

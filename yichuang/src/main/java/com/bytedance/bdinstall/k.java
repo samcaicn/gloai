@@ -5,7 +5,7 @@ import android.content.Context;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.bdinstall.e.a;
+import com.bytedance.bdinstall.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
 import org.json.JSONObject;
@@ -24,12 +24,12 @@ public class k {
     z J;
     af L;
     boolean M;
-    com.bytedance.bdinstall.e.b N;
-    com.bytedance.bdinstall.e.c O;
+    com.bytedance.bdinstall.e_.b N;
+    com.bytedance.bdinstall.e_.c O;
     ab Q;
     boolean W;
-    com.bytedance.bdinstall.l.c Z;
-    com.bytedance.bdinstall.i.b aa;
+    com.bytedance.bdinstall.l_.c Z;
+    com.bytedance.bdinstall.i_.b aa;
     TelephonyManager ab;
     ap c;
     boolean d;
@@ -59,7 +59,7 @@ public class k {
     boolean f = true;
     boolean H = false;
     boolean K = true;
-    com.bytedance.bdinstall.e.a P = new a.C0040a();
+    com.bytedance.bdinstall.e_.a P = new a.C0040a();
     boolean R = true;
     boolean S = false;
     boolean T = false;
@@ -245,8 +245,8 @@ public class k {
         return this;
     }
 
-    public k a(com.bytedance.bdinstall.e.b bVar) {
-        this.N = (com.bytedance.bdinstall.e.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.bdinstall.e.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public k a(com.bytedance.bdinstall.e_.b bVar) {
+        this.N = (com.bytedance.bdinstall.e_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.bdinstall.e_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         return this;
     }
 
@@ -275,12 +275,12 @@ public class k {
         return this;
     }
 
-    public k a(com.bytedance.bdinstall.l.c cVar) {
+    public k a(com.bytedance.bdinstall.l_.c cVar) {
         this.Z = cVar;
         return this;
     }
 
-    public k a(com.bytedance.bdinstall.i.b bVar) {
+    public k a(com.bytedance.bdinstall.i_.b bVar) {
         this.aa = bVar;
         return this;
     }
@@ -318,7 +318,7 @@ public class k {
         if (this.ab == null) {
             this.ab = (TelephonyManager) ZeusTransformUtils.preCheckCast(this.n.getSystemService("phone"), TelephonyManager.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
-        com.bytedance.bdinstall.l.e.a().a(this.l);
+        com.bytedance.bdinstall.l_.e.a().a(this.l);
         return new ai(this);
     }
 }

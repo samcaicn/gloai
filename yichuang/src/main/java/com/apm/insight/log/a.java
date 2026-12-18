@@ -5,8 +5,8 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Message;
 import android.os.Process;
-import com.apm.insight.log.a.a;
-import com.apm.insight.log.a.f;
+import com.apm.insight.log.a_.a;
+import com.apm.insight.log.a_.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.File;
 import java.util.ArrayList;
@@ -27,10 +27,10 @@ public final class a {
     /* renamed from: c, reason: collision with root package name */
     private static volatile Set<String> f746c = null;
     private static volatile boolean d = false;
-    private static com.apm.insight.log.a.a e;
+    private static com.apm.insight.log.a_.a e;
     private static HandlerThread g;
     private static Handler h;
-    private static HashMap<String, com.apm.insight.log.a.a> f = new HashMap<>();
+    private static HashMap<String, com.apm.insight.log.a_.a> f = new HashMap<>();
     private static long i = -1;
     private static boolean j = false;
     private static Object k = new Object();
@@ -41,7 +41,7 @@ public final class a {
             return false;
         }
         try {
-            com.apm.insight.log.a.a.a(new c());
+            com.apm.insight.log.a_.a.a(new c());
             synchronized (k) {
                 if (j) {
                     return false;
@@ -88,7 +88,7 @@ public final class a {
                 a(2, str, str2);
                 return;
             }
-            com.apm.insight.log.a.a aVar = e;
+            com.apm.insight.log.a_.a aVar = e;
             if (aVar != null && a2) {
                 aVar.a(str, str2);
             } else {
@@ -104,7 +104,7 @@ public final class a {
                 a(3, str, str2);
                 return;
             }
-            com.apm.insight.log.a.a aVar = e;
+            com.apm.insight.log.a_.a aVar = e;
             if (aVar != null && a2) {
                 aVar.b(str, str2);
             } else {
@@ -120,7 +120,7 @@ public final class a {
                 a(4, str, str2);
                 return;
             }
-            com.apm.insight.log.a.a aVar = e;
+            com.apm.insight.log.a_.a aVar = e;
             if (aVar != null && a2) {
                 aVar.c(str, str2);
             } else {
@@ -136,7 +136,7 @@ public final class a {
                 a(5, str, str2);
                 return;
             }
-            com.apm.insight.log.a.a aVar = e;
+            com.apm.insight.log.a_.a aVar = e;
             if (aVar != null && a2) {
                 aVar.d(str, str2);
             } else {
@@ -152,7 +152,7 @@ public final class a {
                 a(6, str, str2);
                 return;
             }
-            com.apm.insight.log.a.a aVar = e;
+            com.apm.insight.log.a_.a aVar = e;
             if (aVar != null && a2) {
                 aVar.e(str, str2);
             } else {
@@ -167,13 +167,13 @@ public final class a {
             handler.sendEmptyMessage(2);
         }
         f.b();
-        com.apm.insight.log.a.a aVar = e;
+        com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.b();
         }
-        Iterator<com.apm.insight.log.a.a> it = f.values().iterator();
+        Iterator<com.apm.insight.log.a_.a> it = f.values().iterator();
         while (it.hasNext()) {
-            ((com.apm.insight.log.a.a) ZeusTransformUtils.preCheckCast(it.next(), com.apm.insight.log.a.a.class, "com.byted.broadcast.lite")).b();
+            ((com.apm.insight.log.a_.a) ZeusTransformUtils.preCheckCast(it.next(), com.apm.insight.log.a_.a.class, "com.byted.broadcast.lite")).b();
         }
     }
 
@@ -181,7 +181,7 @@ public final class a {
         f744a = i2;
         int i3 = i2 - 2;
         f.a(i3);
-        com.apm.insight.log.a.a aVar = e;
+        com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.b(i3);
         }
@@ -193,7 +193,7 @@ public final class a {
 
     public static void c() {
         f.a();
-        com.apm.insight.log.a.a aVar = e;
+        com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.a();
         }
@@ -206,7 +206,7 @@ public final class a {
 
     public static void d() {
         f.a();
-        com.apm.insight.log.a.a aVar = e;
+        com.apm.insight.log.a_.a aVar = e;
         if (aVar != null) {
             aVar.a();
         }
@@ -304,7 +304,7 @@ public final class a {
     }
 
     public static b a(String str) {
-        com.apm.insight.log.a.a aVar = (com.apm.insight.log.a.a) ZeusTransformUtils.preCheckCast(f.get(str), com.apm.insight.log.a.a.class, "com.byted.broadcast.lite");
+        com.apm.insight.log.a_.a aVar = (com.apm.insight.log.a_.a) ZeusTransformUtils.preCheckCast(f.get(str), com.apm.insight.log.a_.a.class, "com.byted.broadcast.lite");
         if (aVar == null) {
             return null;
         }
@@ -317,7 +317,7 @@ public final class a {
         }
         if (!d) {
             try {
-                com.apm.insight.log.a.a.a(new c());
+                com.apm.insight.log.a_.a.a(new c());
             } catch (Throwable unused) {
                 return null;
             }
@@ -325,7 +325,7 @@ public final class a {
         if (!c.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(vLogConfig.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             vLogConfig.setMaxDirSize((int) (vLogConfig.getMaxDirSize() * vLogConfig.getSubProcessMaxDirSizeRatio()));
         }
-        com.apm.insight.log.a.a a2 = new a.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(vLogConfig.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(str).a(vLogConfig.getLevel() - 2).a(f745b).b(vLogConfig.getLogDirPath()).b(vLogConfig.getPerSize()).c(vLogConfig.getMaxDirSize()).d(vLogConfig.getLogFileExpDays()).c(vLogConfig.getBufferDirPath()).e(65536).f(196608).a(a.d.f762a).a(a.g.f771a).a(a.e.f766b).a(vLogConfig.isCompress() ? a.c.f760b : a.c.f759a).a(vLogConfig.isEncrypt() ? a.f.f769b : a.f.f768a).a(vLogConfig.isEncrypt() ? a.EnumC0047a.f754b : a.EnumC0047a.f753a).d(vLogConfig.getPubKey()).a();
+        com.apm.insight.log.a_.a a2 = new a.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(vLogConfig.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(str).a(vLogConfig.getLevel() - 2).a(f745b).b(vLogConfig.getLogDirPath()).b(vLogConfig.getPerSize()).c(vLogConfig.getMaxDirSize()).d(vLogConfig.getLogFileExpDays()).c(vLogConfig.getBufferDirPath()).e(65536).f(196608).a(a.d.f762a).a(a.g.f771a).a(a.e.f766b).a(vLogConfig.isCompress() ? a.c.f760b : a.c.f759a).a(vLogConfig.isEncrypt() ? a.f.f769b : a.f.f768a).a(vLogConfig.isEncrypt() ? a.EnumC0047a.f754b : a.EnumC0047a.f753a).d(vLogConfig.getPubKey()).a();
         if (a2 == null) {
             return null;
         }
@@ -337,9 +337,9 @@ public final class a {
     public static class b implements ILog {
 
         /* renamed from: a, reason: collision with root package name */
-        private final com.apm.insight.log.a.a f774a;
+        private final com.apm.insight.log.a_.a f774a;
 
-        b(com.apm.insight.log.a.a aVar) {
+        b(com.apm.insight.log.a_.a aVar) {
             this.f774a = aVar;
         }
 

@@ -9,9 +9,9 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.photos.PhotoBean;
-import f.g.a.n.e;
-import f.g.a.n.h.h;
-import f.g.a.n.i.b;
+import f.g_.a.n.e;
+import f.g_.a.n.h.h;
+import f.g_.a.n.i.b;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -41,7 +41,7 @@ public class PreviewBottomAdapter extends BaseRecyclerAdapter<PhotoBean> {
         ImageView imageView = (ImageView) baseViewHolder.getView(R.id.iv_img);
         View view = baseViewHolder.getView(R.id.view_select);
         e Y = new e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
-        f.g.a.e i = f.g.a.b.u(getContext()).i();
+        f.g_.a.e i = f.g_.a.b.u(getContext()).i();
         i.G0(photoBean.b);
         i.q0(Y).x0(new a(this, imageView));
         view.setVisibility(8);

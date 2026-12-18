@@ -25,9 +25,9 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragme
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewbinder.PKListUserViewBinder;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.room.m;
-import com.bytedance.android.livesdk.chatroom.g.a.j;
-import com.bytedance.android.livesdk.chatroom.g.a.k;
-import com.bytedance.android.livesdk.chatroom.g.a.u;
+import com.bytedance.android.livesdk.chatroom.g_.a_.j;
+import com.bytedance.android.livesdk.chatroom.g_.a_.k;
+import com.bytedance.android.livesdk.chatroom.g_.a_.u;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.log.model.s;

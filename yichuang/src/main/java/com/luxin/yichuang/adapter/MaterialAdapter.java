@@ -13,10 +13,10 @@ import com.luxin.yichuang.bean.MaterialHotListBean;
 import com.luxin.yichuang.view.RingProgressBar;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.i.a.a.a.i.e;
-import f.r.a.n.c;
-import f.r.a.n.g.f;
-import f.w.a.b.b;
+import f.i_.a.a.a.i.e;
+import f.r_.a.n.c;
+import f.r_.a.n.g.f;
+import f.w_.a.b.b;
 import java.io.File;
 import java.util.List;
 
@@ -49,7 +49,7 @@ public class MaterialAdapter extends BaseRecyclerAdapter<MaterialHotListBean.Hot
         String[] split = hotListBean.getVideoUrl().split("\\.");
         String str = hotListBean.getName() + "." + split[split.length - 1];
         StringBuilder sb = new StringBuilder();
-        sb.append(f.w.a.b.a.f415f);
+        sb.append(f.w_.a.b.a.f415f);
         String str2 = File.separator;
         sb.append(str2);
         sb.append("template_material");
@@ -95,7 +95,7 @@ public class MaterialAdapter extends BaseRecyclerAdapter<MaterialHotListBean.Hot
         }
         imageView2.setVisibility(0);
         textView.setText(hotListBean.getName());
-        f.g.a.b.u(CommonApp.e()).t(hotListBean.getPicUrl()).Z(2131232369).i(2131232369).A0(imageView);
+        f.g_.a.b.u(CommonApp.e()).t(hotListBean.getPicUrl()).Z(2131232369).i(2131232369).A0(imageView);
         if (this.a == 2) {
             View view = baseViewHolder.getView(R.id.view_sel);
             ImageView imageView3 = (ImageView) baseViewHolder.getView(R.id.iv_sel);

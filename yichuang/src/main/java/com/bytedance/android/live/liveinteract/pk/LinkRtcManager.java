@@ -22,9 +22,9 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrl;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrlExtra;
 import com.bytedance.ies.sdk.widgets.LiveWidget;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.bytertc.engine.e;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.bytertc.engine.e_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableTransformer;
@@ -42,14 +42,14 @@ import org.json.JSONObject;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widgets.d> {
     public static final a a = new a(null);
-    private com.bytedance.android.livesdk.chatroom.g.e b;
+    private com.bytedance.android.livesdk.chatroom.g_.e b;
     private boolean c;
     private AnchorRtcManager d;
     private SurfaceView e;
     private Disposable f;
     private Disposable g;
     private PkControlWidget.a h;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b i;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b i;
     private Disposable j;
     private boolean k;
     private Disposable l;
@@ -108,7 +108,7 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
             sb.append((Object) (data != null ? data : ""));
             sb.append(",");
             sb.append(LinkRtcManager.this.getQ().c);
-            com.bytedance.android.live.core.b.a.c("LinkRtcManager", sb.toString());
+            com.bytedance.android.live.core.b_.a.c("LinkRtcManager", sb.toString());
             JSONObject jSONObject = new JSONObject(data);
             if (jSONObject.has("pk_rtc_sei_key")) {
                 JSONObject jSONObject2 = jSONObject.getJSONObject("pk_rtc_sei_key");
@@ -125,12 +125,12 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
                     LinkRtcManager.this.getQ().bg = true;
                     com.bytedance.android.live.liveinteract.plantform.base.g s = g.CC.s();
                     if (s == null) {
-                        com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "service is null");
+                        com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "service is null");
                     }
                     if (s != null) {
                         if (!s.f(4)) {
                             s.b(4);
-                            com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "not in link_mode");
+                            com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "not in link_mode");
                         }
                         LiveWidget g = s.g(4);
                         if (!ZeusTransformUtils.instanceOf(g, LinkCrossRoomWidget.class)) {
@@ -140,7 +140,7 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
                         if (linkCrossRoomWidget != null) {
                             linkCrossRoomWidget.m();
                         }
-                        com.bytedance.android.live.core.b.a.c("LinkRtcManager", "pkBizOptOpenBattle by sei");
+                        com.bytedance.android.live.core.b_.a.c("LinkRtcManager", "pkBizOptOpenBattle by sei");
                     }
                 }
             }
@@ -171,7 +171,7 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
                 message = "";
             }
             sb.append((Object) message);
-            com.bytedance.android.live.core.b.a.e("LinkRtcManager", sb.toString());
+            com.bytedance.android.live.core.b_.a.e("LinkRtcManager", sb.toString());
         }
     }
 
@@ -316,8 +316,8 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
         linkRtcManager.h = (PkControlWidget.a) ZeusTransformUtils.wrapperContextForParams(aVar, PkControlWidget.a.class, "com.byted.broadcast.lite");
     }
 
-    public static final /* synthetic */ void a(LinkRtcManager linkRtcManager, com.bytedance.android.livesdk.chatroom.g.e eVar) {
-        linkRtcManager.b((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite"));
+    public static final /* synthetic */ void a(LinkRtcManager linkRtcManager, com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+        linkRtcManager.b((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite"));
     }
 
     /* renamed from: i, reason: from getter */
@@ -344,12 +344,12 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
         return this.d;
     }
 
-    public final void a(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b bVar) {
+    public final void a(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b bVar) {
         this.i = bVar;
     }
 
     /* renamed from: b, reason: from getter */
-    public final com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b getI() {
+    public final com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b getI() {
         return this.i;
     }
 
@@ -472,9 +472,9 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
         }
 
         @Override // com.bytedance.android.live.liveinteract.plantform.core.BaseRtcListener, com.bytedance.android.live.liveinteract.plantform.core.IRtcConfigInvocation
-        public void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+        public void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
             a.l lVar = LinkRtcManager.this.l() ? a.l.e : a.l.d;
-            LinkRtcManager.this.a(new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b(lVar));
+            LinkRtcManager.this.a(new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b(lVar));
             if (bVar != null) {
                 bVar.a((b.g) ZeusTransformUtils.preCheckCast(LinkRtcManager.this.getI(), b.g.class, "com.byted.broadcast.lite"));
             }
@@ -531,9 +531,9 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
                     bVar.a(bool.booleanValue() ? a.g.c : a.g.b);
                 }
             }
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b i = LinkRtcManager.this.getI();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b i = LinkRtcManager.this.getI();
             if (i != null) {
-                i.a((com.ss.avframework.livestreamv2.c.b.e.a) ZeusTransformUtils.preCheckCast(bVar, com.ss.avframework.livestreamv2.c.b.e.a.class, "com.byted.broadcast.lite"));
+                i.a((com.ss.avframework.livestreamv2.c_.b_.e_.a) ZeusTransformUtils.preCheckCast(bVar, com.ss.avframework.livestreamv2.c_.b_.e_.a.class, "com.byted.broadcast.lite"));
             }
         }
 
@@ -543,12 +543,12 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
             String str = com.bytedance.android.live.linkpk.c.h().o;
             String str2 = str != null ? str.toString() : null;
             for (int i = 0; i < length; i++) {
-                if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(ids != null ? ids[i] : null, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(str2, CharSequence.class, "com.byted.broadcast.lite")) && talkStates != null && talkStates[i] && LinkRtcManager.this.b != null && ZeusTransformUtils.instanceOf(LinkRtcManager.this.b, com.bytedance.android.livesdk.chatroom.g.d.class)) {
-                    com.bytedance.android.livesdk.chatroom.g.e eVar = LinkRtcManager.this.b;
+                if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(ids != null ? ids[i] : null, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(str2, CharSequence.class, "com.byted.broadcast.lite")) && talkStates != null && talkStates[i] && LinkRtcManager.this.b != null && ZeusTransformUtils.instanceOf(LinkRtcManager.this.b, com.bytedance.android.livesdk.chatroom.g_.d.class)) {
+                    com.bytedance.android.livesdk.chatroom.g_.e eVar = LinkRtcManager.this.b;
                     if (eVar == null) {
                         throw new kotlin.u("null cannot be cast to non-null type com.bytedance.android.livesdk.chatroom.interact.LiveVideoClient");
                     }
-                    ((com.bytedance.android.livesdk.chatroom.g.d) ZeusTransformUtils.preCheckCast(eVar, com.bytedance.android.livesdk.chatroom.g.d.class, "com.byted.broadcast.lite")).c();
+                    ((com.bytedance.android.livesdk.chatroom.g_.d) ZeusTransformUtils.preCheckCast(eVar, com.bytedance.android.livesdk.chatroom.g_.d.class, "com.byted.broadcast.lite")).c();
                 }
             }
         }
@@ -593,8 +593,8 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
         return streamUrlExtraSafely.getAnchorInteractProfile() > 0;
     }
 
-    public final void a(com.bytedance.android.livesdk.chatroom.g.e eVar, boolean z) {
-        com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    public final void a(com.bytedance.android.livesdk.chatroom.g_.e eVar, boolean z) {
+        com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(eVar2, "liveVideoClientFactory");
         this.c = z;
         this.q.bk = false;
@@ -621,13 +621,13 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class f implements com.bytedance.android.live.liveinteract.api.b {
         final /* synthetic */ LinkRtcManager a;
-        final /* synthetic */ com.bytedance.android.livesdk.chatroom.g.e b;
+        final /* synthetic */ com.bytedance.android.livesdk.chatroom.g_.e b;
 
         public void a(int i) {
         }
 
-        f(LinkRtcManager linkRtcManager, com.bytedance.android.livesdk.chatroom.g.e eVar) {
-            com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+        f(LinkRtcManager linkRtcManager, com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+            com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
             this.a = linkRtcManager;
             this.b = eVar2;
         }
@@ -637,8 +637,8 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
         }
     }
 
-    public final void a(com.bytedance.android.livesdk.chatroom.g.e eVar) {
-        com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    public final void a(com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+        com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         this.k = false;
         this.q.bj = false;
         IInteractAnchorService a2 = IInteractAnchorService.a.a();
@@ -663,13 +663,13 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class g implements com.bytedance.android.live.liveinteract.api.b {
         final /* synthetic */ LinkRtcManager a;
-        final /* synthetic */ com.bytedance.android.livesdk.chatroom.g.e b;
+        final /* synthetic */ com.bytedance.android.livesdk.chatroom.g_.e b;
 
         public void a(int i) {
         }
 
-        g(LinkRtcManager linkRtcManager, com.bytedance.android.livesdk.chatroom.g.e eVar) {
-            com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+        g(LinkRtcManager linkRtcManager, com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+            com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
             this.a = linkRtcManager;
             this.b = eVar2;
         }
@@ -679,8 +679,8 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
         }
     }
 
-    private final void b(com.bytedance.android.livesdk.chatroom.g.e eVar) {
-        com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    private final void b(com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+        com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         AnchorRtcManager anchorRtcManager = new AnchorRtcManager(this.p, (com.bytedance.android.live.linkpk.a) ZeusTransformUtils.preCheckCast(this.q, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite"), null, this.s);
         this.d = anchorRtcManager;
         if (anchorRtcManager != null) {
@@ -695,7 +695,7 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
     }
 
     private final void m() {
-        com.bytedance.android.live.core.b.a.c("LinkRtcManager", "observeInviterReceiveReplySEI");
+        com.bytedance.android.live.core.b_.a.c("LinkRtcManager", "observeInviterReceiveReplySEI");
         Disposable subscribe = com.bytedance.android.livesdk.ak.a.a().a(RtcExtraDataEvent.class).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(e.a, Consumer.class, "com.byted.broadcast.lite"));
         if (subscribe != null) {
             this.n.add(subscribe);
@@ -874,18 +874,18 @@ public final class LinkRtcManager implements Observer<com.bytedance.ies.sdk.widg
                 }
                 com.bytedance.android.live.liveinteract.plantform.base.g s = g.CC.s();
                 if (s == null) {
-                    com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "service is null");
+                    com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "service is null");
                 }
                 if (s != null) {
                     if (!s.f(4)) {
                         s.b(4);
-                        com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "not in link_mode");
+                        com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "not in link_mode");
                     }
                     if (this.q.bg || !s.f(4)) {
                         return;
                     }
                     if (!ZeusTransformUtils.instanceOf(s.g(4), LinkCrossRoomWidget.class)) {
-                        com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "not is LinkCrossRoomWidget");
+                        com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "not is LinkCrossRoomWidget");
                     }
                     LiveWidget g2 = s.g(4);
                     if (!ZeusTransformUtils.instanceOf(g2, LinkCrossRoomWidget.class)) {

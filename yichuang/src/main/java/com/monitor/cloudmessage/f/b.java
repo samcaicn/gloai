@@ -67,7 +67,7 @@ public final class b {
             return;
         }
         boolean z2 = true;
-        for (File file3 : file2.listFiles(new FileFilter() { // from class: com.monitor.cloudmessage.f.b.1
+        for (File file3 : file2.listFiles(new FileFilter() { // from class: com.monitor.cloudmessage.f.b_.1
             @Override // java.io.FileFilter
             public final boolean accept(File file4) {
                 return file4.isFile();

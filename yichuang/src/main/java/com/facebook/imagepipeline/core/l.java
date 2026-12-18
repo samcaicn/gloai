@@ -36,9 +36,9 @@ public class l {
     private HashMap<String, com.facebook.imagepipeline.c.e> r;
     private com.facebook.cache.disk.h s;
     private HashMap<String, com.facebook.cache.disk.h> t;
-    private com.facebook.imagepipeline.b.f u;
+    private com.facebook.imagepipeline.b_.f u;
     private com.facebook.imagepipeline.i.g v;
-    private com.facebook.imagepipeline.a.b.a w;
+    private com.facebook.imagepipeline.a_.b.a w;
 
     public static l a() {
         return (l) ZeusTransformUtils.preCheckCast(com.facebook.common.internal.h.a(b, "ImagePipelineFactory was not initialized!"), l.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -60,7 +60,7 @@ public class l {
     public static synchronized void a(i iVar) {
         synchronized (l.class) {
             if (b != null) {
-                com.facebook.common.d.a.b(a, "ImagePipelineFactory has already been initialized! `ImagePipelineFactory.initialize(...)` should only be called once to avoid unexpected behavior.");
+                com.facebook.common.d.a_.b(a, "ImagePipelineFactory has already been initialized! `ImagePipelineFactory.initialize(...)` should only be called once to avoid unexpected behavior.");
             }
             b = new l(iVar);
         }
@@ -102,17 +102,17 @@ public class l {
         }
     }
 
-    public com.facebook.imagepipeline.a.b.a c() {
+    public com.facebook.imagepipeline.a_.b.a c() {
         if (this.w == null) {
             t();
-            this.w = com.facebook.imagepipeline.a.b.b.a(k(), this.d.i(), d());
+            this.w = com.facebook.imagepipeline.a_.b.b.a(k(), this.d.i(), d());
         }
         return this.w;
     }
 
     public com.facebook.imagepipeline.f.a b(Context context) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.facebook.imagepipeline.a.b.a c = c();
+        com.facebook.imagepipeline.a_.b.a c = c();
         if (c == null) {
             return null;
         }
@@ -160,7 +160,7 @@ public class l {
             if (this.d.k() != null) {
                 this.l = this.d.k();
             } else {
-                com.facebook.imagepipeline.a.b.a c = c();
+                com.facebook.imagepipeline.a_.b.a c = c();
                 com.facebook.imagepipeline.e.c s = s();
                 if (c != null) {
                     com.facebook.imagepipeline.e.c a2 = c.a(Bitmap.Config.RGB_565);
@@ -208,18 +208,18 @@ public class l {
         return this.m;
     }
 
-    public static com.facebook.imagepipeline.b.f a(ae aeVar, com.facebook.imagepipeline.i.g gVar) {
+    public static com.facebook.imagepipeline.b_.f a(ae aeVar, com.facebook.imagepipeline.i.g gVar) {
         com.facebook.imagepipeline.i.g gVar2 = (com.facebook.imagepipeline.i.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.facebook.imagepipeline.i.g.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (Build.VERSION.SDK_INT >= 21) {
-            return new com.facebook.imagepipeline.b.a(aeVar.a());
+            return new com.facebook.imagepipeline.b_.a(aeVar.a());
         }
         if (Build.VERSION.SDK_INT >= 11) {
-            return new com.facebook.imagepipeline.b.e(new com.facebook.imagepipeline.b.b(aeVar.f()), gVar2);
+            return new com.facebook.imagepipeline.b_.e(new com.facebook.imagepipeline.b_.b(aeVar.f()), gVar2);
         }
-        return new com.facebook.imagepipeline.b.c();
+        return new com.facebook.imagepipeline.b_.c();
     }
 
-    public com.facebook.imagepipeline.b.f k() {
+    public com.facebook.imagepipeline.b_.f k() {
         if (this.u == null) {
             t();
             this.u = a(this.d.s(), l());
@@ -330,7 +330,7 @@ public class l {
     public com.facebook.imagepipeline.e.c s() {
         if (x == null) {
             try {
-                x = (com.facebook.imagepipeline.e.c) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.forName("com.bytedance.fresco.heif.HeifDecoder$HeifFormatDecoder", BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME).getConstructor(com.facebook.common.f.i.class).newInstance(this.d.s().f()), com.facebook.imagepipeline.e.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                x = (com.facebook.imagepipeline.e.c) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.forName("com.bytedance.fresco.heif.HeifDecoder$HeifFormatDecoder", BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME).getConstructor(com.facebook.common.f.i_.class).newInstance(this.d.s().f()), com.facebook.imagepipeline.e.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             } catch (Throwable unused) {
                 return null;
             }

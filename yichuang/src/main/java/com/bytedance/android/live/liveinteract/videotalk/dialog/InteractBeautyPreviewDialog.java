@@ -19,7 +19,7 @@ import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.bytedance.android.livesdk.ao.b;
 import com.bytedance.android.livesdk.ao.c;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
-import com.bytedance.android.livesdk.chatroom.g.e;
+import com.bytedance.android.livesdk.chatroom.g_.e;
 import com.bytedance.android.livesdk.chatroom.viewmodel.IVideoTalkRoomSubScene;
 import com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeEvent;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;

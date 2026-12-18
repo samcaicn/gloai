@@ -2,7 +2,7 @@ package com.apmplus.sdk.event;
 
 import android.content.Context;
 import android.text.TextUtils;
-import com.bytedance.framwork.core.b.d.f;
+import com.bytedance.framwork.core.b.d_.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -106,8 +106,8 @@ public class SDKEventInitConfig {
         private Context f;
         private String g;
         private String h;
-        private List<String> i = f.a;
-        private List<String> j = f.b;
+        private List<String> i = f.a_;
+        private List<String> j = f.b_;
         private SDKEventIDynamicParams k;
 
         Builder() {

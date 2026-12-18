@@ -180,7 +180,7 @@ public final class NewPushStreamReporter implements Handler.Callback, IPushStrea
         if (handler2 != null) {
             handler2.removeMessages(this.g);
         }
-        this.n = ((StatusApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(StatusApi.class), StatusApi.class, "com.byted.broadcast.lite")).sendStatus(this.o.getId(), this.l, this.o.getStreamId(), i, str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(a.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.a, Consumer.class, "com.byted.broadcast.lite"));
+        this.n = ((StatusApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(StatusApi.class), StatusApi.class, "com.byted.broadcast.lite")).sendStatus(this.o.getId(), this.l, this.o.getStreamId(), i, str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(a.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.a, Consumer.class, "com.byted.broadcast.lite"));
         if (this.a) {
             c.a("send status:" + this.l + " reason:" + i);
         }

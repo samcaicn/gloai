@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.feed.adapter;
 
-import com.bytedance.android.livesdk.feed.k.c;
+import com.bytedance.android.livesdk.feed.k_.c;
 import com.bytedance.android.livesdk.feed.ui.BannerSwipeRefreshLayout;
 
 /* compiled from: IPayloadProvider.java */

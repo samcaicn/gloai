@@ -39,20 +39,20 @@ public abstract class ad implements Closeable {
     public final String f() throws IOException {
         g.e c = c();
         try {
-            return c.a(f.a.c.a(c, g()));
+            return c.a(f.a_.c_.a(c, g()));
         } finally {
-            f.a.c.a(c);
+            f.a_.c_.a(c);
         }
     }
 
     private Charset g() {
         v a2 = a();
-        return a2 != null ? a2.a(f.a.c.f1421e) : f.a.c.f1421e;
+        return a2 != null ? a2.a(f.a_.c_.f1421e) : f.a_.c_.f1421e;
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        f.a.c.a(c());
+        f.a_.c_.a(c());
     }
 
     public static ad a(@Nullable v vVar, byte[] bArr) {
@@ -110,7 +110,7 @@ public abstract class ad implements Closeable {
             }
             Reader reader = this.f1543d;
             if (reader == null) {
-                InputStreamReader inputStreamReader = new InputStreamReader(this.a.h(), f.a.c.a(this.a, this.b));
+                InputStreamReader inputStreamReader = new InputStreamReader(this.a.h(), f.a_.c_.a(this.a, this.b));
                 this.f1543d = inputStreamReader;
                 reader = inputStreamReader;
             }

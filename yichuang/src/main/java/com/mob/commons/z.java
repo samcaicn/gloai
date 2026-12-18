@@ -13,8 +13,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class z {
-    public static final String a = "M-" + com.mob.commons.a.l.a("002=glil");
-    public static final String b = "M-" + com.mob.commons.a.l.a("003Jhmgfil");
+    public static final String a = "M-" + com.mob.commons.a_.l.a("002=glil");
+    public static final String b = "M-" + com.mob.commons.a_.l.a("003Jhmgfil");
     public static final ThreadPoolExecutor c;
     public static final ThreadPoolExecutor d;
     public static final ExecutorService e;
@@ -28,7 +28,7 @@ public class z {
         @Override // java.util.concurrent.RejectedExecutionHandler
         public void rejectedExecution(Runnable runnable, ThreadPoolExecutor threadPoolExecutor) {
             try {
-                com.mob.commons.a.l.a().d(500L, runnable);
+                com.mob.commons.a_.l.a().d(500L, runnable);
             } catch (Throwable unused) {
             }
         }
@@ -45,7 +45,7 @@ public class z {
             SecurityManager securityManager = System.getSecurityManager();
             this.b = securityManager != null ? securityManager.getThreadGroup() : Thread.currentThread().getThreadGroup();
             if (TextUtils.isEmpty("M-")) {
-                this.d = com.mob.commons.a.l.a("005kEelelJh>il") + a.getAndIncrement() + com.mob.commons.a.l.a("008Mil'ji-ek8ge4edil");
+                this.d = com.mob.commons.a_.l.a("005kEelelJh>il") + a.getAndIncrement() + com.mob.commons.a_.l.a("008Mil'ji-ek8ge4edil");
                 return;
             }
             this.d = z.b + i + "-" + a.getAndIncrement() + "-";

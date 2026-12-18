@@ -37,7 +37,7 @@ public class b extends n {
                 linkedList.add(Long.valueOf(room.getId()));
             }
         }
-        ((RoomStatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(RoomStatApi.class), RoomStatApi.class, "com.byted.broadcast.lite")).checkRoom(TextUtils.join(",", linkedList)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.live.a.-$$Lambda$b$d6m1WpVJdicvvdROhlq5-fyzSUo
+        ((RoomStatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(RoomStatApi.class), RoomStatApi.class, "com.byted.broadcast.lite")).checkRoom(TextUtils.join(",", linkedList)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.live.a.-$$Lambda$b$d6m1WpVJdicvvdROhlq5-fyzSUo
             public final void accept(Object obj) {
                 b.this.a((c) obj);
             }

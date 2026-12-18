@@ -14,8 +14,8 @@ import android.view.GestureDetector;
 import android.view.MotionEvent;
 import android.view.View;
 import cn.sharesdk.onekeyshare.BuildConfig;
-import f.j.c.b;
-import f.j.d.c;
+import f.j_.c.b;
+import f.j_.d.c;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -64,7 +64,7 @@ public class WheelView extends View {
     public Paint j;
     public Paint k;
     public Paint l;
-    public f.j.a.a m;
+    public f.j_.a.a m;
     public String n;
     public int o;
     public int p;
@@ -121,8 +121,8 @@ public class WheelView extends View {
         if (obj == null) {
             return BuildConfig.FLAVOR;
         }
-        if (obj instanceof f.j.b.a) {
-            return ((f.j.b.a) obj).a();
+        if (obj instanceof f.j_.b.a) {
+            return ((f.j_.b.a) obj).a();
         }
         if (obj instanceof Integer) {
             return d(((Integer) obj).intValue());
@@ -156,8 +156,8 @@ public class WheelView extends View {
 
     public final void g(Context context) {
         this.b = context;
-        this.f262c = new f.j.d.b(this);
-        GestureDetector gestureDetector = new GestureDetector(context, new f.j.c.a(this));
+        this.f262c = new f.j_.d.b(this);
+        GestureDetector gestureDetector = new GestureDetector(context, new f.j_.c.a(this));
         this.f263d = gestureDetector;
         gestureDetector.setIsLongpressEnabled(false);
         this.z = true;
@@ -166,13 +166,13 @@ public class WheelView extends View {
         h();
     }
 
-    public final f.j.a.a getAdapter() {
+    public final f.j_.a.a getAdapter() {
         return this.m;
     }
 
     public final int getCurrentItem() {
         int i;
-        f.j.a.a aVar = this.m;
+        f.j_.a.a aVar = this.m;
         if (aVar == null) {
             return 0;
         }
@@ -196,7 +196,7 @@ public class WheelView extends View {
     }
 
     public int getItemsCount() {
-        f.j.a.a aVar = this.m;
+        f.j_.a.a aVar = this.m;
         if (aVar != null) {
             return aVar.a();
         }
@@ -553,7 +553,7 @@ public class WheelView extends View {
 
     public final void r(float f2) {
         b();
-        this.i = this.h.scheduleWithFixedDelay(new f.j.d.a(this, f2), 0L, 5L, TimeUnit.MILLISECONDS);
+        this.i = this.h.scheduleWithFixedDelay(new f.j_.d.a(this, f2), 0L, 5L, TimeUnit.MILLISECONDS);
     }
 
     public final void s(float f2, float f3) {
@@ -562,7 +562,7 @@ public class WheelView extends View {
         this.j.setAlpha(this.T ? (int) (((90.0f - Math.abs(f3)) / 90.0f) * 255.0f) : 255);
     }
 
-    public final void setAdapter(f.j.a.a aVar) {
+    public final void setAdapter(f.j_.a.a aVar) {
         this.m = aVar;
         p();
         invalidate();

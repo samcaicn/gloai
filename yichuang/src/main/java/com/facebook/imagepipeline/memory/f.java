@@ -64,7 +64,7 @@ class f<V> {
                 this.e = i - 1;
                 b(v);
             } else {
-                com.facebook.common.d.a.c("BUCKET", "Tried to release value %s from an empty bucket!", v);
+                com.facebook.common.d.a_.c("BUCKET", "Tried to release value %s from an empty bucket!", v);
             }
         }
     }

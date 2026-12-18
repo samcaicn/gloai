@@ -51,7 +51,7 @@ public class RechargeCenter implements c {
 
     @Override // com.bytedance.android.live.recharge.api.c
     public void syncExchangeInfo() {
-        ((CashExchangeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(CashExchangeApi.class), CashExchangeApi.class, "com.byted.broadcast.lite")).getIncomeInfo().compose(j.a()).subscribe(new Consumer<IncomeInfo>() { // from class: com.bytedance.android.live.recharge.RechargeCenter.1
+        ((CashExchangeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(CashExchangeApi.class), CashExchangeApi.class, "com.byted.broadcast.lite")).getIncomeInfo().compose(j.a()).subscribe(new Consumer<IncomeInfo>() { // from class: com.bytedance.android.live.recharge.RechargeCenter.1
             public /* synthetic */ void accept(Object obj) throws Exception {
                 a((IncomeInfo) ZeusTransformUtils.preCheckCast(obj, IncomeInfo.class, "com.byted.broadcast.lite"));
             }
@@ -94,7 +94,7 @@ public class RechargeCenter implements c {
 
     @Override // com.bytedance.android.live.recharge.api.c
     public void createCashExchangeOrder(HashMap<String, Long> hashMap, Consumer<? super Object> consumer, Consumer<? super Throwable> consumer2) {
-        ((CashExchangeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(CashExchangeApi.class), CashExchangeApi.class, "com.byted.broadcast.lite")).createIncomeOrder(hashMap).compose(j.a()).subscribe(new Consumer<d<IncomeExchangeOrder>>(this, (Consumer) ZeusTransformUtils.wrapperContextForParams(consumer, Consumer.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.live.recharge.RechargeCenter.3
+        ((CashExchangeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(CashExchangeApi.class), CashExchangeApi.class, "com.byted.broadcast.lite")).createIncomeOrder(hashMap).compose(j.a()).subscribe(new Consumer<d<IncomeExchangeOrder>>(this, (Consumer) ZeusTransformUtils.wrapperContextForParams(consumer, Consumer.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.live.recharge.RechargeCenter.3
             final /* synthetic */ Consumer a;
             final /* synthetic */ RechargeCenter b;
 
@@ -139,7 +139,7 @@ public class RechargeCenter implements c {
     public void sync() {
         if (userLogin()) {
             final long uptimeMillis = SystemClock.uptimeMillis();
-            ((RechargeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(RechargeApi.class), RechargeApi.class, "com.byted.broadcast.lite")).getWalletInfo(((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a().getSecUid()).compose(j.a()).subscribe(new Consumer<d<WalletInfo>>() { // from class: com.bytedance.android.live.recharge.RechargeCenter.5
+            ((RechargeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(RechargeApi.class), RechargeApi.class, "com.byted.broadcast.lite")).getWalletInfo(((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a().getSecUid()).compose(j.a()).subscribe(new Consumer<d<WalletInfo>>() { // from class: com.bytedance.android.live.recharge.RechargeCenter.5
                 public /* synthetic */ void accept(Object obj) throws Exception {
                     a((d) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
                 }
@@ -161,7 +161,7 @@ public class RechargeCenter implements c {
                 public void a(Throwable th) throws Exception {
                     HashMap hashMap = new HashMap();
                     hashMap.put("error_msg", th.getMessage());
-                    hashMap.put("error_code", Integer.valueOf(ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class) ? ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b() : -16));
+                    hashMap.put("error_code", Integer.valueOf(ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class) ? ((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b() : -16));
                     com.bytedance.android.livesdk.at.a.a.b(1, SystemClock.uptimeMillis() - uptimeMillis, hashMap);
                     com.bytedance.android.livesdk.at.a.a.a(1, SystemClock.uptimeMillis() - uptimeMillis, hashMap);
                 }

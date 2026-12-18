@@ -15,16 +15,16 @@ public class d implements ViewModelProvider.Factory {
     private long c;
     private com.bytedance.android.livesdk.feed.g d;
     private Context e;
-    private com.bytedance.android.livesdk.feed.g.a f;
+    private com.bytedance.android.livesdk.feed.g_.a f;
     private m g;
     private boolean h;
 
-    public d(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.repository.a aVar, Context context, m mVar, com.bytedance.android.livesdk.feed.g.a aVar2) {
+    public d(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.repository.a aVar, Context context, m mVar, com.bytedance.android.livesdk.feed.g_.a aVar2) {
         IFeedRepository iFeedRepository2 = (IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite");
         com.bytedance.android.livesdk.feed.repository.a aVar3 = (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite");
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         m mVar2 = (m) ZeusTransformUtils.wrapperContextForParams(mVar, m.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.feed.g.a aVar4 = (com.bytedance.android.livesdk.feed.g.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.g.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.g_.a aVar4 = (com.bytedance.android.livesdk.feed.g_.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.g_.a.class, "com.byted.broadcast.lite");
         this.h = true;
         this.a = iFeedRepository2;
         this.b = aVar3;
@@ -33,8 +33,8 @@ public class d implements ViewModelProvider.Factory {
         this.f = aVar4;
     }
 
-    public d(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.repository.a aVar, Context context, m mVar, com.bytedance.android.livesdk.feed.g.a aVar2, boolean z) {
-        this((IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), (m) ZeusTransformUtils.wrapperContextForParams(mVar, m.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.g.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.g.a.class, "com.byted.broadcast.lite"));
+    public d(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.repository.a aVar, Context context, m mVar, com.bytedance.android.livesdk.feed.g_.a aVar2, boolean z) {
+        this((IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), (m) ZeusTransformUtils.wrapperContextForParams(mVar, m.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.g_.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.g_.a.class, "com.byted.broadcast.lite"));
         this.h = z;
     }
 
@@ -44,7 +44,7 @@ public class d implements ViewModelProvider.Factory {
     }
 
     public d a(com.bytedance.android.livesdk.feed.g gVar) {
-        this.d = (com.bytedance.android.livesdk.feed.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.android.livesdk.feed.g.class, "com.byted.broadcast.lite");
+        this.d = (com.bytedance.android.livesdk.feed.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.android.livesdk.feed.g_.class, "com.byted.broadcast.lite");
         return this;
     }
 

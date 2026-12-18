@@ -8,7 +8,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.AddPendantBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.r.a.n.b;
+import f.r_.a.n.b;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -38,7 +38,7 @@ public class AddPendantSelAdapter extends BaseRecyclerAdapter<AddPendantBean> {
             if (localPath.toLowerCase().endsWith(".svga")) {
                 imageView.setImageResource(R.drawable.icon_svga_cover);
             } else {
-                f.g.a.b.u(getContext()).t(localPath).A0(imageView);
+                f.g_.a.b.u(getContext()).t(localPath).A0(imageView);
             }
         }
         textView2.setText(addPendantBean.getPendantBeanName());

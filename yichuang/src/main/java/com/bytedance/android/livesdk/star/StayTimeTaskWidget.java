@@ -13,8 +13,8 @@ import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableEmitter;
@@ -75,15 +75,15 @@ public final class StayTimeTaskWidget extends LiveRecyclableWidget implements g 
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         Room room;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         l.d(bVar2, "message");
         if (ZeusTransformUtils.instanceOf(bVar2, n.class) && (room = this.b) != null) {
             eb a2 = com.bytedance.android.livesdk.chatroom.bl.b.a(room.getId(), (ImageModel) null, "", 10, ((n) ZeusTransformUtils.preCheckCast(bVar2, n.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a, "#FF004F", "1001", "");
             d dVar = this.c;
             if (dVar != null) {
-                dVar.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(a2, com.ss.ugc.live.b.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), true);
+                dVar.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(a2, com.ss.ugc.live.b.a.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), true);
             }
             try {
                 o.a aVar = o.a;
@@ -102,14 +102,14 @@ public final class StayTimeTaskWidget extends LiveRecyclableWidget implements g 
         }
     }
 
-    private final void a(com.ss.ugc.live.b.a.a.b bVar) {
+    private final void a(com.ss.ugc.live.b.a.a_.b bVar) {
         Map<String, String> a2;
         String str;
         Map<String, String> a3;
         String str2;
         Map<String, String> a4;
         String str3;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (ZeusTransformUtils.instanceOf(bVar2, n.class)) {
             HashMap hashMap = new HashMap();
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).put("lucky_num", ((n) ZeusTransformUtils.preCheckCast(bVar2, n.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b);
@@ -134,15 +134,15 @@ public final class StayTimeTaskWidget extends LiveRecyclableWidget implements g 
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0014\u0010\u0002\u001a\u0010\u0012\f\u0012\n \u0004*\u0004\u0018\u00010\u00010\u00010\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Lio/reactivex/ObservableEmitter;", "kotlin.jvm.PlatformType", "subscribe"}, k = 3, mv = {1, 1, 16})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class b<T> implements ObservableOnSubscribe<T> {
-        final /* synthetic */ com.ss.ugc.live.b.a.a.b a;
+        final /* synthetic */ com.ss.ugc.live.b.a.a_.b a;
 
-        b(com.ss.ugc.live.b.a.a.b bVar) {
-            this.a = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        b(com.ss.ugc.live.b.a.a_.b bVar) {
+            this.a = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
 
         public final void subscribe(ObservableEmitter<ab> observableEmitter) {
             l.d((ObservableEmitter) ZeusTransformUtils.wrapperContextForParams(observableEmitter, ObservableEmitter.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), "it");
-            com.bytedance.android.live.core.b.a.b("ttlive_cny_stay_time_task_message", GsonHelper.get().toJson(this.a));
+            com.bytedance.android.live.core.b_.a.b("ttlive_cny_stay_time_task_message", GsonHelper.get().toJson(this.a));
         }
     }
 }

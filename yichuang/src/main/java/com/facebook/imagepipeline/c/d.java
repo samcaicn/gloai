@@ -14,26 +14,26 @@ public class d implements h.a {
         static final /* synthetic */ int[] a;
 
         static {
-            int[] iArr = new int[com.facebook.common.f.b.values().length];
+            int[] iArr = new int[com.facebook.common.f.b_.values().length];
             a = iArr;
             try {
-                iArr[com.facebook.common.f.b.OnCloseToDalvikHeapLimit.ordinal()] = 1;
+                iArr[com.facebook.common.f.b_.OnCloseToDalvikHeapLimit.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                a[com.facebook.common.f.b.OnAppBackgrounded.ordinal()] = 2;
+                a[com.facebook.common.f.b_.OnAppBackgrounded.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                a[com.facebook.common.f.b.OnSystemMemoryCriticallyLowWhileAppInForeground.ordinal()] = 3;
+                a[com.facebook.common.f.b_.OnSystemMemoryCriticallyLowWhileAppInForeground.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                a[com.facebook.common.f.b.OnSystemLowMemoryWhileAppInForeground.ordinal()] = 4;
+                a[com.facebook.common.f.b_.OnSystemLowMemoryWhileAppInForeground.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                a[com.facebook.common.f.b.OnSystemLowMemoryWhileAppInBackground.ordinal()] = 5;
+                a[com.facebook.common.f.b_.OnSystemLowMemoryWhileAppInBackground.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
         }
@@ -44,14 +44,14 @@ public class d implements h.a {
         int i = AnonymousClass1.a[bVar.ordinal()];
         if (i == 1) {
             if (Build.VERSION.SDK_INT >= 21) {
-                return com.facebook.common.f.b.OnCloseToDalvikHeapLimit.a();
+                return com.facebook.common.f.b_.OnCloseToDalvikHeapLimit.a();
             }
             return 0.0d;
         }
         if (i == 2 || i == 3 || i == 4 || i == 5) {
             return 1.0d;
         }
-        com.facebook.common.d.a.d("BitmapMemoryCacheTrimStrategy", "unknown trim type: %s", bVar);
+        com.facebook.common.d.a_.d("BitmapMemoryCacheTrimStrategy", "unknown trim type: %s", bVar);
         return 0.0d;
     }
 }

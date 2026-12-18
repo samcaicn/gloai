@@ -703,9 +703,9 @@ public abstract class BaseDialogFragment extends HybridDialog {
                 return ((Boolean) ZeusTransformUtils.preCheckCast(f, Boolean.class, "com.byted.broadcast.lite")).booleanValue();
             }
             if (o.c(f) != null) {
-                return g.-CC.$default$a(this, i);
+                return g.a(i);
             }
-            return g.-CC.$default$a(this, i);
+            return g.a(i);
         }
     }
 

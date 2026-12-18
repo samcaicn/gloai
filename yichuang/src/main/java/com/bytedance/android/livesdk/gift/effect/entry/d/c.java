@@ -25,7 +25,7 @@ public class c implements b {
         if (aVar2 != null && (k = aVar2.k()) != null && k.d() != null) {
             Text d = k.d();
             if (!Lists.isEmpty(e.b(d))) {
-                com.bytedance.android.live.core.b.a.b("TextParseInterceptor", "intercept message due to downloading img");
+                com.bytedance.android.live.core.b_.a.b("TextParseInterceptor", "intercept message due to downloading img");
                 new w().a(e.b(d), new w.a(this, aVar3, aVar2) { // from class: com.bytedance.android.livesdk.gift.effect.entry.d.c.1
                     final /* synthetic */ b.a a;
                     final /* synthetic */ com.bytedance.android.livesdk.gift.effect.entry.e.a b;
@@ -39,17 +39,17 @@ public class c implements b {
                     }
 
                     public void a() {
-                        com.bytedance.android.live.core.b.a.b("TextParseInterceptor", "download image success");
+                        com.bytedance.android.live.core.b_.a.b("TextParseInterceptor", "download image success");
                         c.a(this.c, this.a, this.b);
                     }
 
                     public void b() {
-                        com.bytedance.android.live.core.b.a.e("TextParseInterceptor", "download image failed");
+                        com.bytedance.android.live.core.b_.a.e("TextParseInterceptor", "download image failed");
                         c.a(this.c, this.a, this.b);
                     }
 
                     public void c() {
-                        com.bytedance.android.live.core.b.a.e("TextParseInterceptor", "download image timeout");
+                        com.bytedance.android.live.core.b_.a.e("TextParseInterceptor", "download image timeout");
                         c.a(this.c, this.a, this.b);
                     }
                 });

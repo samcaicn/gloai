@@ -304,8 +304,8 @@ public class a extends Drawable implements Animatable, com.facebook.c.a.a {
 
     private void d() {
         this.q++;
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(c, "Dropped a frame. Count: %s", Integer.valueOf(this.q));
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(c, "Dropped a frame. Count: %s", Integer.valueOf(this.q));
         }
     }
 

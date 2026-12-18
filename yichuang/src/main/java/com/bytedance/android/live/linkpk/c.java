@@ -5,7 +5,7 @@ import androidx.collection.LongSparseArray;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.ViewModelProvider;
 import com.bytedance.android.live.base.model.user.User;
-import com.bytedance.android.livesdk.chatroom.g.a.u;
+import com.bytedance.android.livesdk.chatroom.g_.a_.u;
 import com.bytedance.android.livesdk.chatroom.model.interact.PkCancelDialogInfo;
 import com.bytedance.android.livesdk.chatroom.model.interact.RefreshConfig;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
@@ -516,7 +516,7 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
         this.aW = 0L;
         this.bn = new BattleSetting();
         if (((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.SHOW_LINK_CROSS_ROOM_RESET_STACKTRACE.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-            com.bytedance.android.live.core.b.a.a("ttlive_pk", "LinkCrossRoomDataHolder.reset", new IllegalStateException());
+            com.bytedance.android.live.core.b_.a.a("ttlive_pk", "LinkCrossRoomDataHolder.reset", new IllegalStateException());
         }
     }
 
@@ -709,6 +709,6 @@ public class c extends com.bytedance.ies.sdk.widgets.a implements com.bytedance.
 
     public void onCleared() {
         super.onCleared();
-        com.bytedance.android.live.core.b.a.c("DATA_CENTER", "DataCenter onCleared();");
+        com.bytedance.android.live.core.b_.a.c("DATA_CENTER", "DataCenter onCleared();");
     }
 }

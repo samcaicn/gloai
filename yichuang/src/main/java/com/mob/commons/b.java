@@ -203,7 +203,7 @@ public class b {
                                 final byte[][] bArr = new byte[1];
                                 final int[] iArr = new int[1];
                                 try {
-                                    var r7 = new ByteArrayOutputStream() { // from class: com.mob.commons.b.6
+                                    var r7 = new ByteArrayOutputStream() { // from class: com.mob.commons.b_.6
                                         @Override // java.io.ByteArrayOutputStream, java.io.OutputStream, java.io.Closeable, java.lang.AutoCloseable
                                         public void close() {
                                             super.close();
@@ -303,7 +303,7 @@ public class b {
             MobLog.getInstance().d("b db st", new Object[0]);
             e.a((MobProduct) null);
             if (z) {
-                com.mob.commons.a.d.a().b();
+                com.mob.commons.a_.d.a().b();
             }
         }
     }
@@ -381,7 +381,7 @@ public class b {
         Integer num;
         HashMap hashMap5;
         String str2 = (String) ResHelper.forceCast(hashMap.get(m.a("002_dgdg")), null);
-        CountDownLatch a2 = com.mob.tools.b.d.a(MobSDK.getContext()).a(str2);
+        CountDownLatch a2 = com.mob.tools.b_.d.a(MobSDK.getContext()).a(str2);
         try {
             hashMap2 = (HashMap) hashMap.get(m.a("002d:bd"));
             countDownLatch = a2;
@@ -484,10 +484,10 @@ public class b {
                 }
                 o();
             } else if (i2 == 3 || b.compareAndSet(false, true)) {
-                new com.mob.tools.utils.j(m.a("003Rdjgjfi") + i2) { // from class: com.mob.commons.b.1
+                new com.mob.tools.utils.j(m.a("003Rdjgjfi") + i2) { // from class: com.mob.commons.b_.1
                     @Override // com.mob.tools.utils.j
                     public void a() {
-                        p.a(p.a(p.d), false, new o() { // from class: com.mob.commons.b.1.1
+                        p.a(p.a(p.d), false, new o() { // from class: com.mob.commons.b_.1.1
                             @Override // com.mob.commons.o
                             public boolean a(FileLocker fileLocker) {
                                 synchronized (b.f254f) {
@@ -507,10 +507,10 @@ public class b {
                     return;
                 } else {
                     if (i2 == 3 || c.compareAndSet(false, true)) {
-                        new com.mob.tools.utils.j("DS-" + i2) { // from class: com.mob.commons.b.2
+                        new com.mob.tools.utils.j("DS-" + i2) { // from class: com.mob.commons.b_.2
                             @Override // com.mob.tools.utils.j
                             public void a() {
-                                p.a(p.a(p.e), false, new o() { // from class: com.mob.commons.b.2.1
+                                p.a(p.a(p.e), false, new o() { // from class: com.mob.commons.b_.2.1
                                     @Override // com.mob.commons.o
                                     public boolean a(FileLocker fileLocker) {
                                         synchronized (b.g) {
@@ -557,13 +557,13 @@ public class b {
     }
 
     private static void a(final boolean z, final boolean z2, final boolean z3, final int i2) {
-        new com.mob.tools.utils.j("PY-B" + i2) { // from class: com.mob.commons.b.3
+        new com.mob.tools.utils.j("PY-B" + i2) { // from class: com.mob.commons.b_.3
             @Override // com.mob.tools.utils.j
             public void a() {
                 MobLog.getInstance().d("b enter:" + Process.myPid() + ", lbms: " + b.j + ", fc" + z + ", ol: " + z2 + ", gf: " + z3 + ", in: " + i2, new Object[0]);
                 if (!b.j) {
                     MobLog.getInstance().d("b lk st: " + Process.myPid(), new Object[0]);
-                    p.a(p.a(p.f269f), new o() { // from class: com.mob.commons.b.3.1
+                    p.a(p.a(p.f269f), new o() { // from class: com.mob.commons.b_.3.1
                         @Override // com.mob.commons.o
                         public boolean a(FileLocker fileLocker) {
                             boolean unused = b.j = true;
@@ -593,7 +593,7 @@ public class b {
 
     private static void a(HashMap<String, Object> hashMap, HashMap<String, Object> hashMap2, HashMap<String, Object> hashMap3, HashMap<String, Object> hashMap4, HashMap<String, Object> hashMap5, Integer num, CountDownLatch countDownLatch) {
         if (num != null && num.intValue() == 2) {
-            com.mob.tools.c.a.b.set(Boolean.FALSE);
+            com.mob.tools.c_.a.b.set(Boolean.FALSE);
             try {
                 countDownLatch.await(3500L, TimeUnit.MILLISECONDS);
                 MobLog.getInstance().d("dhs wt geot.2 ovr", new Object[0]);
@@ -623,20 +623,20 @@ public class b {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static com.mob.tools.utils.i b(final String str, final int i2) {
-        return new com.mob.tools.utils.i() { // from class: com.mob.commons.b.4
+        return new com.mob.tools.utils.i() { // from class: com.mob.commons.b_.4
             @Override // com.mob.tools.utils.i
             public void a() {
-                com.mob.tools.c.a.b.set(Boolean.TRUE);
+                com.mob.tools.c_.a.b.set(Boolean.TRUE);
                 if (!TextUtils.isEmpty("M-")) {
                     Thread.currentThread().setName("M-" + str);
                 }
-                b.b(new com.mob.tools.utils.e<HashMap<String, Object>>() { // from class: com.mob.commons.b.4.1
+                b.b(new com.mob.tools.utils.e<HashMap<String, Object>>() { // from class: com.mob.commons.b_.4.1
                     @Override // com.mob.tools.utils.e
                     public void a(HashMap<String, Object> hashMap) {
                         try {
                             b.b(hashMap, i2);
                             if (hashMap == null) {
-                                com.mob.commons.a.l a2 = com.mob.commons.a.l.a();
+                                com.mob.commons.a_.l a2 = com.mob.commons.a_.l.a();
                                 AnonymousClass4 anonymousClass4 = AnonymousClass4.this;
                                 a2.e(300000L, b.b(str, i2));
                             }
@@ -645,7 +645,7 @@ public class b {
                         }
                     }
                 });
-                com.mob.tools.c.a.b.set(Boolean.FALSE);
+                com.mob.tools.c_.a.b.set(Boolean.FALSE);
             }
         };
     }
@@ -664,7 +664,7 @@ public class b {
             countDownLatch = c(hashMap);
         }
         a(hashMap, true);
-        com.mob.tools.c.a.b.set(Boolean.FALSE);
+        com.mob.tools.c_.a.b.set(Boolean.FALSE);
         if (((Integer) a("dm", 1)).intValue() == 1 && m.compareAndSet(false, true)) {
             i.a().b();
         }
@@ -672,7 +672,7 @@ public class b {
             s();
         }
         if (countDownLatch == null) {
-            countDownLatch = com.mob.tools.b.d.a(MobSDK.getContext()).a();
+            countDownLatch = com.mob.tools.b_.d.a(MobSDK.getContext()).a();
         }
         try {
             long currentTimeMillis = System.currentTimeMillis();
@@ -698,11 +698,11 @@ public class b {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void b(final com.mob.tools.utils.e<HashMap<String, Object>> eVar) {
-        com.mob.tools.c.a.b.set(Boolean.TRUE);
-        DH.requester(MobSDK.getContext()).getDetailNetworkTypeForStatic().getODH().request(new DH.DHResponder() { // from class: com.mob.commons.b.5
+        com.mob.tools.c_.a.b.set(Boolean.TRUE);
+        DH.requester(MobSDK.getContext()).getDetailNetworkTypeForStatic().getODH().request(new DH.DHResponder() { // from class: com.mob.commons.b_.5
             @Override // com.mob.tools.utils.DH.DHResponder
             public void onResponse(DH.DHResponse dHResponse) {
-                com.mob.tools.c.a.b.set(Boolean.TRUE);
+                com.mob.tools.c_.a.b.set(Boolean.TRUE);
                 try {
                     HashMap b2 = b.b(dHResponse);
                     long j2 = 1;

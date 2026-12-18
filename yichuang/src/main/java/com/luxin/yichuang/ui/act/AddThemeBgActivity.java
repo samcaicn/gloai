@@ -37,10 +37,10 @@ import com.luxin.yichuang.ui.fragment.SceneOneFragment;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.d.s0;
-import f.r.a.p.a0;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
+import f.r_.a.d.s0;
+import f.r_.a.p.a0;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -108,7 +108,7 @@ public class AddThemeBgActivity extends BaseActivity {
                 if (TextUtils.equals(AddThemeBgActivity.this.r[tab.getPosition()], "复制\n场景")) {
                     AddThemeBgActivity.this.e.setTitle("从“我的场景组”复制");
                 } else {
-                    int i = f.r.a.n.c.a;
+                    int i = f.r_.a.n.c.a;
                     if (i == 1) {
                         AddThemeBgActivity.this.e.setTitle("选择要添加的场景素材");
                     } else if (i == 3) {
@@ -135,7 +135,7 @@ public class AddThemeBgActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -143,43 +143,43 @@ public class AddThemeBgActivity extends BaseActivity {
             if (view.getId() != 2131362429) {
                 return;
             }
-            f.r.a.n.c.l.remove(AddThemeBgActivity.this.j.getItem(i));
-            q.a.a.c.c().l(new f.r.a.d.b());
+            f.r_.a.n.c.l.remove(AddThemeBgActivity.this.j.getItem(i));
+            q.a.a.c.c().l(new f.r_.a.d.b());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.w.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public d() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             AddThemeBgActivity.this.finish();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e extends f.w.a.g.e {
+    public class e extends f.w_.a.g.e {
         public e() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
-            if (f.r.a.n.c.a == 1) {
+            if (f.r_.a.n.c.a == 1) {
                 AddThemeBgActivity.this.m = 0;
-                AddThemeBgActivity.this.n = f.r.a.n.c.l.size();
+                AddThemeBgActivity.this.n = f.r_.a.n.c.l.size();
                 AddBgBean addBgBean = (AddBgBean) AddThemeBgActivity.this.l.get(0);
                 AddThemeBgActivity.this.C("正在加载\n（" + AddThemeBgActivity.this.m + "/" + AddThemeBgActivity.this.n + "）");
                 AddThemeBgActivity.this.h0(addBgBean, addBgBean.getAddBgOrQgLocalPath(), addBgBean.getAddBgOrQgDownloadPath());
                 return;
             }
             AddThemeBgActivity.this.m = 0;
-            AddThemeBgActivity.this.n = f.r.a.n.c.l.size();
+            AddThemeBgActivity.this.n = f.r_.a.n.c.l.size();
             AddBgBean addBgBean2 = (AddBgBean) AddThemeBgActivity.this.l.get(0);
             AddThemeBgActivity.this.C("正在加载\n（" + AddThemeBgActivity.this.m + "/" + AddThemeBgActivity.this.n + "）");
             AddThemeBgActivity.this.h0(addBgBean2, addBgBean2.getAddBgOrQgLocalPath(), addBgBean2.getAddBgOrQgDownloadPath());
@@ -229,17 +229,17 @@ public class AddThemeBgActivity extends BaseActivity {
             File externalFilesDir = CommonApp.e().getExternalFilesDir("bg_file");
             File externalFilesDir2 = CommonApp.e().getExternalFilesDir("product_file");
             ArrayList arrayList4 = new ArrayList();
-            List list3 = (List) f.w.a.m.f.c().fromJson(AddThemeBgActivity.this.k.getBgBeanJson(), new a(fVar2).getType());
+            List list3 = (List) f.w_.a.m.f.c().fromJson(AddThemeBgActivity.this.k.getBgBeanJson(), new a(fVar2).getType());
             if (list3 == null) {
                 list3 = new ArrayList();
             }
             int i4 = 0;
             int i5 = 0;
             long j3 = 0;
-            while (i4 < f.r.a.n.c.l.size()) {
-                AddBgBean addBgBean = f.r.a.n.c.l.get(i4);
+            while (i4 < f.r_.a.n.c.l.size()) {
+                AddBgBean addBgBean = f.r_.a.n.c.l.get(i4);
                 long j4 = j3 + 1;
-                if (f.r.a.n.c.a == 1) {
+                if (f.r_.a.n.c.a == 1) {
                     int i6 = i4;
                     long currentTimeMillis = System.currentTimeMillis();
                     int size = list3.size() + 1 + arrayList4.size();
@@ -247,7 +247,7 @@ public class AddThemeBgActivity extends BaseActivity {
                         i3 = i6;
                         bgBean = addBgBean.getBgBean();
                         String bgPath2 = bgBean.getBgPath();
-                        if (f.r.a.n.c.m(bgPath2)) {
+                        if (f.r_.a.n.c.m(bgPath2)) {
                             arrayList3 = arrayList4;
                             cls3 = cls4;
                             String str5 = bgBean.getBgPath().split("\\.")[r4.length - 1];
@@ -259,7 +259,7 @@ public class AddThemeBgActivity extends BaseActivity {
                             sb.append(".");
                             sb.append(str5);
                             str3 = sb.toString();
-                            f.w.a.m.e.x(new File(bgBean.getBgPath()), new File(str3));
+                            f.w_.a.m.e.x(new File(bgBean.getBgPath()), new File(str3));
                         } else {
                             cls3 = cls4;
                             arrayList3 = arrayList4;
@@ -272,14 +272,14 @@ public class AddThemeBgActivity extends BaseActivity {
                             Iterator<BgBean.ProductBean> it2 = it;
                             BgBean.ProductBean next = it.next();
                             String productPath = next.getProductPath();
-                            if (f.r.a.n.c.m(productPath)) {
+                            if (f.r_.a.n.c.m(productPath)) {
                                 list2 = list3;
                                 file3 = externalFilesDir;
                                 i7++;
                                 j2 = j4;
                                 currentTimeMillis += i7;
                                 str4 = externalFilesDir2 + File.separator + currentTimeMillis + "." + next.getProductPath().split("\\.")[r5.length - 1];
-                                f.w.a.m.e.x(new File(next.getProductPath()), new File(str4));
+                                f.w_.a.m.e.x(new File(next.getProductPath()), new File(str4));
                             } else {
                                 file3 = externalFilesDir;
                                 list2 = list3;
@@ -314,7 +314,7 @@ public class AddThemeBgActivity extends BaseActivity {
                         i3 = i6;
                         if (TextUtils.isEmpty(addBgBean.getBgBeanJson())) {
                             String addBgOrQgLocalPath = addBgBean.getAddBgOrQgLocalPath();
-                            if (f.w.a.m.e.v(addBgOrQgLocalPath) || addBgOrQgLocalPath.contains(CommonApp.e().getPackageName())) {
+                            if (f.w_.a.m.e.v(addBgOrQgLocalPath) || addBgOrQgLocalPath.contains(CommonApp.e().getPackageName())) {
                                 file = file5;
                             } else {
                                 String[] split = addBgOrQgLocalPath.split("\\.");
@@ -327,7 +327,7 @@ public class AddThemeBgActivity extends BaseActivity {
                                 sb2.append(".");
                                 sb2.append(str6);
                                 String sb3 = sb2.toString();
-                                f.w.a.m.e.x(new File(addBgOrQgLocalPath), new File(sb3));
+                                f.w_.a.m.e.x(new File(addBgOrQgLocalPath), new File(sb3));
                                 addBgOrQgLocalPath = sb3;
                             }
                             bgBean = new BgBean();
@@ -345,7 +345,7 @@ public class AddThemeBgActivity extends BaseActivity {
                             bgBean.setCreteTime(currentTimeMillis + j);
                             bgBean.setThemeId(AddThemeBgActivity.this.k.getId().longValue());
                             bgBean.setThemeName(AddThemeBgActivity.this.k.getTemplateName());
-                            bgBean.setPromptContent(f.w.a.b.a.u);
+                            bgBean.setPromptContent(f.w_.a.b.a.u);
                             if (TextUtils.isEmpty(addBgBean.getForePath())) {
                                 str2 = "前景";
                             } else {
@@ -378,7 +378,7 @@ public class AddThemeBgActivity extends BaseActivity {
                             list = list4;
                             file = file5;
                             cls = cls5;
-                            bgBean = (BgBean) f.w.a.m.f.b(addBgBean.getBgBeanJson(), cls);
+                            bgBean = (BgBean) f.w_.a.m.f.b(addBgBean.getBgBeanJson(), cls);
                             addBgBean.setAddBgOrQgLocalPath(bgBean.getBgPath());
                             bgBean.setCreteTime(currentTimeMillis + j);
                             bgBean.setThemeId(AddThemeBgActivity.this.k.getId().longValue());
@@ -395,11 +395,11 @@ public class AddThemeBgActivity extends BaseActivity {
                                 for (BgBean.RelevancePendantBean relevancePendantBean : bgBean.getRelevancePendantBeanList()) {
                                     relevancePendantBean.setPendantId((int) relevancePendantBean.getServiceId());
                                     relevancePendantBean.setThumbnailUrl(relevancePendantBean.getDownloadUrl());
-                                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
+                                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
                                     pendantCustomEntity.setRelevance(true);
                                     pendantCustomEntity.setId(null);
                                     bgBean = bgBean;
-                                    relevancePendantBean.setId(f.r.a.n.a.c(pendantCustomEntity, false).getId().longValue());
+                                    relevancePendantBean.setId(f.r_.a.n.a.c(pendantCustomEntity, false).getId().longValue());
                                     s0Var.b(true);
                                     q.a.a.c.c().l(s0Var);
                                     str7 = str7;
@@ -409,17 +409,17 @@ public class AddThemeBgActivity extends BaseActivity {
                         }
                     }
                     if (addBgBean.getHotListBean() != null) {
-                        f.r.a.n.a.h(bgBean, addBgBean.getBgBeanJson());
+                        f.r_.a.n.a.h(bgBean, addBgBean.getBgBeanJson());
                         bgBean.setServiceId(addBgBean.getHotListBean().getId());
                         bgBean.setBgThumbnailUrl(addBgBean.getHotListBean().getPicUrl());
                     }
                     arrayList = arrayList3;
                     arrayList.add(bgBean);
                     i4 = i3;
-                    if (i4 == f.r.a.n.c.l.size() - 1) {
-                        if (f.r.a.n.c.j) {
-                            list.addAll(f.r.a.n.c.b, arrayList);
-                            f.r.a.n.c.k = arrayList.size();
+                    if (i4 == f.r_.a.n.c.l.size() - 1) {
+                        if (f.r_.a.n.c.j) {
+                            list.addAll(f.r_.a.n.c.b, arrayList);
+                            f.r_.a.n.c.k = arrayList.size();
                         } else {
                             list.addAll(arrayList);
                         }
@@ -433,12 +433,12 @@ public class AddThemeBgActivity extends BaseActivity {
                     cls = cls4;
                     arrayList = arrayList4;
                 }
-                if (f.r.a.n.c.a == 3) {
-                    BgBean bgBean2 = (BgBean) list.get(f.r.a.n.c.b);
+                if (f.r_.a.n.c.a == 3) {
+                    BgBean bgBean2 = (BgBean) list.get(f.r_.a.n.c.b);
                     if (addBgBean.getBgBean() != null) {
                         BgBean bgBean3 = addBgBean.getBgBean();
                         bgPath = bgBean3.getBgPath();
-                        if (f.r.a.n.c.m(bgPath)) {
+                        if (f.r_.a.n.c.m(bgPath)) {
                             String[] split2 = bgBean3.getBgPath().split("\\.");
                             String str8 = split2[split2.length - 1];
                             StringBuilder sb5 = new StringBuilder();
@@ -449,7 +449,7 @@ public class AddThemeBgActivity extends BaseActivity {
                             sb5.append(".");
                             sb5.append(str8);
                             bgPath = sb5.toString();
-                            f.w.a.m.e.x(new File(bgBean3.getBgPath()), new File(bgPath));
+                            f.w_.a.m.e.x(new File(bgBean3.getBgPath()), new File(bgPath));
                         } else {
                             arrayList2 = arrayList;
                         }
@@ -459,25 +459,25 @@ public class AddThemeBgActivity extends BaseActivity {
                         arrayList2 = arrayList;
                         if (TextUtils.isEmpty(addBgBean.getBgBeanJson())) {
                             String addBgOrQgLocalPath2 = addBgBean.getAddBgOrQgLocalPath();
-                            if (f.w.a.m.e.v(addBgOrQgLocalPath2) || addBgOrQgLocalPath2.contains(CommonApp.e().getPackageName())) {
+                            if (f.w_.a.m.e.v(addBgOrQgLocalPath2) || addBgOrQgLocalPath2.contains(CommonApp.e().getPackageName())) {
                                 bgPath = addBgOrQgLocalPath2;
                             } else {
                                 String[] split3 = addBgOrQgLocalPath2.split("\\.");
                                 String str9 = file + File.separator + System.currentTimeMillis() + "." + split3[split3.length - 1];
-                                f.w.a.m.e.x(new File(addBgOrQgLocalPath2), new File(str9));
+                                f.w_.a.m.e.x(new File(addBgOrQgLocalPath2), new File(str9));
                                 bgPath = str9;
                             }
                             bgBean2.setDownloadUrl("");
                             bgBean2.setServiceId(0L);
                         } else {
-                            BgBean bgBean4 = (BgBean) f.w.a.m.f.b(addBgBean.getBgBeanJson(), cls);
+                            BgBean bgBean4 = (BgBean) f.w_.a.m.f.b(addBgBean.getBgBeanJson(), cls);
                             bgPath = bgBean4.getBgPath();
                             bgBean2.setDownloadUrl(bgBean4.getDownloadUrl());
                             bgBean2.setServiceId(bgBean4.getServiceId());
                         }
                     }
-                    f.r.a.n.c.b(bgBean2.getBgPath());
-                    f.r.a.n.c.b(bgPath);
+                    f.r_.a.n.c.b(bgBean2.getBgPath());
+                    f.r_.a.n.c.b(bgPath);
                     bgBean2.setBgPath(bgPath);
                     if (!TextUtils.isEmpty(addBgBean.getBgOrQgName())) {
                         bgBean2.setBgName(addBgBean.getBgOrQgName());
@@ -491,7 +491,7 @@ public class AddThemeBgActivity extends BaseActivity {
                 } else {
                     arrayList2 = arrayList;
                 }
-                if (f.r.a.n.c.a != 2) {
+                if (f.r_.a.n.c.a != 2) {
                     fVar = this;
                     cls2 = cls;
                     file2 = file;
@@ -503,7 +503,7 @@ public class AddThemeBgActivity extends BaseActivity {
                         return;
                     }
                     fVar = this;
-                    BgBean bgBean5 = (BgBean) list.get(f.r.a.n.c.b);
+                    BgBean bgBean5 = (BgBean) list.get(f.r_.a.n.c.b);
                     List<BgBean.ProductBean> productBeanList = bgBean5.getProductBeanList();
                     if (productBeanList == null) {
                         productBeanList = new ArrayList<>();
@@ -516,8 +516,8 @@ public class AddThemeBgActivity extends BaseActivity {
                     file2 = file;
                     sb6.append("原本的sourcePath=");
                     sb6.append(addBgOrQgLocalPath3);
-                    f.w.a.m.a.f("testhehe", sb6.toString());
-                    if (f.w.a.m.e.v(addBgOrQgLocalPath3)) {
+                    f.w_.a.m.a.f("testhehe", sb6.toString());
+                    if (f.w_.a.m.e.v(addBgOrQgLocalPath3)) {
                         i = i4;
                         i2 = i5;
                     } else {
@@ -531,10 +531,10 @@ public class AddThemeBgActivity extends BaseActivity {
                         sb7.append(".");
                         sb7.append(str10);
                         String sb8 = sb7.toString();
-                        f.w.a.m.e.x(new File(addBgOrQgLocalPath3), new File(sb8));
+                        f.w_.a.m.e.x(new File(addBgOrQgLocalPath3), new File(sb8));
                         addBgOrQgLocalPath3 = sb8;
                     }
-                    f.w.a.m.a.f("testhehe", "savepath=" + addBgOrQgLocalPath3);
+                    f.w_.a.m.a.f("testhehe", "savepath=" + addBgOrQgLocalPath3);
                     if (TextUtils.isEmpty(addBgBean.getForegroundJson())) {
                         productBean = new BgBean.ProductBean();
                         productBean.setName(addBgBean.getBgOrQgName());
@@ -544,8 +544,8 @@ public class AddThemeBgActivity extends BaseActivity {
                         }
                         productBean.setBgName(bgBean5.getBgName());
                     } else {
-                        BgBean.ProductBean productBean4 = (BgBean.ProductBean) f.w.a.m.f.b(addBgBean.getForegroundJson(), BgBean.ProductBean.class);
-                        f.t.a.f.f("testhehe").d("前景为:" + addBgBean.getForegroundJson(), new Object[0]);
+                        BgBean.ProductBean productBean4 = (BgBean.ProductBean) f.w_.a.m.f.b(addBgBean.getForegroundJson(), BgBean.ProductBean.class);
+                        f.t_.a.f.f("testhehe").d("前景为:" + addBgBean.getForegroundJson(), new Object[0]);
                         productBean = productBean4;
                     }
                     productBean.setProductOrder(size2);
@@ -555,32 +555,32 @@ public class AddThemeBgActivity extends BaseActivity {
                     productBean.setThemeName(AddThemeBgActivity.this.k.getTemplateName());
                     productBean.setThemeId(AddThemeBgActivity.this.k.getId().longValue());
                     productBeanList.add(productBean);
-                    f.r.a.n.c.b(addBgOrQgLocalPath3);
+                    f.r_.a.n.c.b(addBgOrQgLocalPath3);
                     if (productBeanList.size() == 1) {
                         productBean.setSel(true);
                     }
-                    if (!TextUtils.isEmpty(addBgBean.getForegroundJson()) && f.r.a.n.g.e.b().a(productBean.getServiceId()) == null) {
+                    if (!TextUtils.isEmpty(addBgBean.getForegroundJson()) && f.r_.a.n.g.e.b().a(productBean.getServiceId()) == null) {
                         DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                        downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean));
+                        downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean));
                         downloadForegroundEntity.setService_id(productBean.getServiceId());
                         downloadForegroundEntity.setName(productBean.getName());
                         downloadForegroundEntity.setProductPath(productBean.getProductPath());
-                        f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                        f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                     }
                     bgBean5.setProductBeanList(productBeanList);
                 }
-                if (f.r.a.n.c.a == 4) {
-                    BgBean.ProductBean productBean5 = ((BgBean) list.get(f.r.a.n.c.b)).getProductBeanList().get(f.r.a.n.c.c);
+                if (f.r_.a.n.c.a == 4) {
+                    BgBean.ProductBean productBean5 = ((BgBean) list.get(f.r_.a.n.c.b)).getProductBeanList().get(f.r_.a.n.c.c);
                     String addBgOrQgLocalPath4 = addBgBean.getAddBgOrQgLocalPath();
-                    if (!f.w.a.m.e.v(addBgOrQgLocalPath4)) {
+                    if (!f.w_.a.m.e.v(addBgOrQgLocalPath4)) {
                         String[] split4 = addBgOrQgLocalPath4.split("\\.");
                         productBean5.setProductOrder(productBean5.getProductChangeCount() + 1);
                         String str11 = externalFilesDir2.getAbsoluteFile() + File.separator + System.currentTimeMillis() + "." + split4[split4.length - 1];
-                        f.w.a.m.e.x(new File(addBgOrQgLocalPath4), new File(str11));
+                        f.w_.a.m.e.x(new File(addBgOrQgLocalPath4), new File(str11));
                         addBgOrQgLocalPath4 = str11;
                     }
-                    f.r.a.n.c.b(productBean5.getProductPath());
-                    f.r.a.n.c.b(addBgOrQgLocalPath4);
+                    f.r_.a.n.c.b(productBean5.getProductPath());
+                    f.r_.a.n.c.b(addBgOrQgLocalPath4);
                     productBean5.setProductPath(addBgOrQgLocalPath4);
                     if (!TextUtils.isEmpty(addBgBean.getBgOrQgName())) {
                         productBean5.setName(addBgBean.getBgOrQgName());
@@ -596,10 +596,10 @@ public class AddThemeBgActivity extends BaseActivity {
                 j3 = j;
             }
             f fVar3 = fVar2;
-            f.r.a.n.c.o(list3);
-            f.r.a.n.c.q(true);
+            f.r_.a.n.c.o(list3);
+            f.r_.a.n.c.q(true);
             AddThemeBgActivity.this.o();
-            q.a.a.c.c().l(new f.r.a.d.c(i5));
+            q.a.a.c.c().l(new f.r_.a.d.c(i5));
             AddThemeBgActivity.this.finish();
         }
     }
@@ -654,16 +654,16 @@ public class AddThemeBgActivity extends BaseActivity {
             if (this.c.getHotListBean() != null) {
                 AddThemeBgActivity.this.l0(this.c.getHotListBean());
                 if (!TextUtils.isEmpty(this.c.getHotListBean().getBgBeanJson())) {
-                    BgBean bgBean = (BgBean) f.w.a.m.f.b(this.c.getHotListBean().getBgBeanJson(), BgBean.class);
+                    BgBean bgBean = (BgBean) f.w_.a.m.f.b(this.c.getHotListBean().getBgBeanJson(), BgBean.class);
                     if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
                         for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                            if (f.r.a.n.g.e.b().a(productBean.getServiceId()) == null) {
+                            if (f.r_.a.n.g.e.b().a(productBean.getServiceId()) == null) {
                                 DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                                downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean));
+                                downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean));
                                 downloadForegroundEntity.setService_id(productBean.getServiceId());
                                 downloadForegroundEntity.setName(productBean.getName());
                                 downloadForegroundEntity.setProductPath(productBean.getProductPath());
-                                f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                                f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                             }
                         }
                     }
@@ -679,16 +679,16 @@ public class AddThemeBgActivity extends BaseActivity {
             if (this.c.getHotListBean() != null) {
                 AddThemeBgActivity.this.l0(this.c.getHotListBean());
                 if (!TextUtils.isEmpty(this.c.getHotListBean().getBgBeanJson())) {
-                    BgBean bgBean2 = (BgBean) f.w.a.m.f.b(this.c.getHotListBean().getBgBeanJson(), BgBean.class);
+                    BgBean bgBean2 = (BgBean) f.w_.a.m.f.b(this.c.getHotListBean().getBgBeanJson(), BgBean.class);
                     if (bgBean2.getProductBeanList() != null && bgBean2.getProductBeanList().size() > 0) {
                         for (BgBean.ProductBean productBean2 : bgBean2.getProductBeanList()) {
-                            if (f.r.a.n.g.e.b().a(productBean2.getServiceId()) == null) {
+                            if (f.r_.a.n.g.e.b().a(productBean2.getServiceId()) == null) {
                                 DownloadForegroundEntity downloadForegroundEntity2 = new DownloadForegroundEntity();
-                                downloadForegroundEntity2.setForegroundJson(f.w.a.m.f.a(productBean2));
+                                downloadForegroundEntity2.setForegroundJson(f.w_.a.m.f.a(productBean2));
                                 downloadForegroundEntity2.setService_id(productBean2.getServiceId());
                                 downloadForegroundEntity2.setName(productBean2.getName());
                                 downloadForegroundEntity2.setProductPath(productBean2.getProductPath());
-                                f.r.a.n.g.e.b().c(downloadForegroundEntity2);
+                                f.r_.a.n.g.e.b().c(downloadForegroundEntity2);
                             }
                         }
                     }
@@ -699,26 +699,26 @@ public class AddThemeBgActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.AddThemeBgActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.w.a.m.e.e(this.e);
+            f.w_.a.m.e.e(this.e);
             AddThemeBgActivity addThemeBgActivity = AddThemeBgActivity.this;
             if (addThemeBgActivity.tvSelNum == null) {
                 return;
             }
             addThemeBgActivity.o();
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = AddThemeBgActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddThemeBgActivity.this.tvSelNum == null || eVar.c() <= 0) {
                 return;
@@ -758,26 +758,26 @@ public class AddThemeBgActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.AddThemeBgActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.w.a.m.e.e(this.b);
+            f.w_.a.m.e.e(this.b);
             AddThemeBgActivity addThemeBgActivity = AddThemeBgActivity.this;
             if (addThemeBgActivity.tvSelNum == null) {
                 return;
             }
             addThemeBgActivity.o();
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = AddThemeBgActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddThemeBgActivity.this.tvSelNum == null || eVar.c() <= 0) {
                 return;
@@ -812,7 +812,7 @@ public class AddThemeBgActivity extends BaseActivity {
     }
 
     public final void e0() {
-        if (f.r.a.n.c.l.size() == 0) {
+        if (f.r_.a.n.c.l.size() == 0) {
             o();
             return;
         }
@@ -828,7 +828,7 @@ public class AddThemeBgActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void f0() {
-        if (f.r.a.n.c.l.size() <= 0) {
+        if (f.r_.a.n.c.l.size() <= 0) {
             finish();
             return;
         }
@@ -843,9 +843,9 @@ public class AddThemeBgActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void finish() {
-        if (!f.r.a.n.d.d) {
-            f.w.a.h.c.a();
-            f.r.a.n.c.c();
+        if (!f.r_.a.n.d.d) {
+            f.w_.a.h.c.a();
+            f.r_.a.n.c.c();
         }
         super.finish();
     }
@@ -853,7 +853,7 @@ public class AddThemeBgActivity extends BaseActivity {
     public void g0(AddBgBean addBgBean, HashMap<String, String> hashMap, String str, String str2) {
         File file = new File(str2);
         if (!file.exists() || file.length() <= 0) {
-            f.w.a.m.c.e(str2);
+            f.w_.a.m.c.e(str2);
             m.j().s(file);
             m.j().r(str, new h(hashMap, str, addBgBean, str2));
             return;
@@ -869,16 +869,16 @@ public class AddThemeBgActivity extends BaseActivity {
         if (addBgBean.getHotListBean() != null) {
             l0(addBgBean.getHotListBean());
             if (!TextUtils.isEmpty(addBgBean.getHotListBean().getBgBeanJson())) {
-                BgBean bgBean = (BgBean) f.w.a.m.f.b(addBgBean.getHotListBean().getBgBeanJson(), BgBean.class);
+                BgBean bgBean = (BgBean) f.w_.a.m.f.b(addBgBean.getHotListBean().getBgBeanJson(), BgBean.class);
                 if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
                     for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                        if (f.r.a.n.g.e.b().a(productBean.getServiceId()) == null) {
+                        if (f.r_.a.n.g.e.b().a(productBean.getServiceId()) == null) {
                             DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                            downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean));
+                            downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean));
                             downloadForegroundEntity.setService_id(productBean.getServiceId());
                             downloadForegroundEntity.setName(productBean.getName());
                             downloadForegroundEntity.setProductPath(productBean.getProductPath());
-                            f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                            f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                         }
                     }
                 }
@@ -913,7 +913,7 @@ public class AddThemeBgActivity extends BaseActivity {
                 }
                 return;
             }
-            f.w.a.m.c.e(str);
+            f.w_.a.m.c.e(str);
             m.j().s(file);
             m.j().r(str2, new i(addBgBean, str));
         } else {
@@ -964,7 +964,7 @@ public class AddThemeBgActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public void k0(AddBgBean addBgBean) {
         StringBuilder sb = new StringBuilder();
-        String str = f.w.a.b.a.f415f;
+        String str = f.w_.a.b.a.f415f;
         sb.append(str);
         String str2 = File.separator;
         sb.append(str2);
@@ -973,44 +973,44 @@ public class AddThemeBgActivity extends BaseActivity {
         String sb2 = sb.toString();
         String str3 = str + str2 + "foreground" + str2;
         String str4 = getExternalFilesDir("pendant").getAbsolutePath() + str2;
-        BgBean bgBean = (BgBean) f.w.a.m.f.b(addBgBean.getBgBeanJson(), BgBean.class);
+        BgBean bgBean = (BgBean) f.w_.a.m.f.b(addBgBean.getBgBeanJson(), BgBean.class);
         HashMap hashMap = new HashMap();
         File file = new File(bgBean.getBgPath());
-        String q = f.w.a.m.c.q(bgBean.getDownloadUrl());
+        String q = f.w_.a.m.c.q(bgBean.getDownloadUrl());
         if (!file.isFile() || !bgBean.getBgPath().contains(q)) {
-            hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
-            bgBean.setBgPath(sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
+            hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w_.a.m.c.q(bgBean.getDownloadUrl()));
+            bgBean.setBgPath(sb2 + f.w_.a.m.c.q(bgBean.getDownloadUrl()));
         }
         if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
             for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
                 File file2 = new File(productBean.getProductPath());
-                String q2 = f.w.a.m.c.q(productBean.getDownloadUrl());
+                String q2 = f.w_.a.m.c.q(productBean.getDownloadUrl());
                 if (!file2.isFile() || !productBean.getProductPath().contains(q2)) {
-                    hashMap.put(productBean.getDownloadUrl(), str3 + f.w.a.m.c.q(productBean.getDownloadUrl()));
-                    productBean.setProductPath(str3 + f.w.a.m.c.q(productBean.getDownloadUrl()));
+                    hashMap.put(productBean.getDownloadUrl(), str3 + f.w_.a.m.c.q(productBean.getDownloadUrl()));
+                    productBean.setProductPath(str3 + f.w_.a.m.c.q(productBean.getDownloadUrl()));
                 }
             }
         }
         if (bgBean.getRelevancePendantBeanList() != null && bgBean.getRelevancePendantBeanList().size() > 0) {
             for (BgBean.RelevancePendantBean relevancePendantBean : bgBean.getRelevancePendantBeanList()) {
                 File file3 = new File(relevancePendantBean.getPendantBgPath());
-                String q3 = f.w.a.m.c.q(relevancePendantBean.getDownloadUrl());
+                String q3 = f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl());
                 if (!file3.isFile() || !relevancePendantBean.getPendantBgPath().contains(q3)) {
-                    hashMap.put(relevancePendantBean.getDownloadUrl(), str4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
-                    relevancePendantBean.setPendantBgPath(str4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                    hashMap.put(relevancePendantBean.getDownloadUrl(), str4 + f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                    relevancePendantBean.setPendantBgPath(str4 + f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
                 }
             }
         }
         if (!TextUtils.isEmpty(addBgBean.getBgBeanJson())) {
-            addBgBean.setBgBeanJson(f.w.a.m.f.a(bgBean));
+            addBgBean.setBgBeanJson(f.w_.a.m.f.a(bgBean));
             if (addBgBean.getHotListBean() != null && !TextUtils.isEmpty(addBgBean.getHotListBean().getBgBeanJson())) {
-                addBgBean.getHotListBean().setBgBeanJson(f.w.a.m.f.a(bgBean));
+                addBgBean.getHotListBean().setBgBeanJson(f.w_.a.m.f.a(bgBean));
             }
         }
         this.w = 0;
         hashMap.size();
         if (hashMap.size() > 0) {
-            addBgBean.setBgBeanJson(f.w.a.m.f.a(bgBean));
+            addBgBean.setBgBeanJson(f.w_.a.m.f.a(bgBean));
             g0(addBgBean, hashMap, (String) ((Map.Entry) hashMap.entrySet().iterator().next()).getKey(), (String) ((Map.Entry) hashMap.entrySet().iterator().next()).getValue());
             return;
         }
@@ -1019,16 +1019,16 @@ public class AddThemeBgActivity extends BaseActivity {
         if (addBgBean.getHotListBean() != null) {
             l0(addBgBean.getHotListBean());
             if (!TextUtils.isEmpty(addBgBean.getHotListBean().getBgBeanJson())) {
-                BgBean bgBean2 = (BgBean) f.w.a.m.f.b(addBgBean.getHotListBean().getBgBeanJson(), BgBean.class);
+                BgBean bgBean2 = (BgBean) f.w_.a.m.f.b(addBgBean.getHotListBean().getBgBeanJson(), BgBean.class);
                 if (bgBean2.getProductBeanList() != null && bgBean2.getProductBeanList().size() > 0) {
                     for (BgBean.ProductBean productBean2 : bgBean2.getProductBeanList()) {
-                        if (f.r.a.n.g.e.b().a(productBean2.getServiceId()) == null) {
+                        if (f.r_.a.n.g.e.b().a(productBean2.getServiceId()) == null) {
                             DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                            downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean2));
+                            downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean2));
                             downloadForegroundEntity.setService_id(productBean2.getServiceId());
                             downloadForegroundEntity.setName(productBean2.getName());
                             downloadForegroundEntity.setProductPath(productBean2.getProductPath());
-                            f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                            f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                         }
                     }
                 }
@@ -1045,16 +1045,16 @@ public class AddThemeBgActivity extends BaseActivity {
     }
 
     public final void l0(MaterialHotListBean.HotListBean hotListBean) {
-        DownloadedSceneEntity a2 = f.r.a.n.g.f.b().a(hotListBean.getId());
+        DownloadedSceneEntity a2 = f.r_.a.n.g.f.b().a(hotListBean.getId());
         StringBuilder sb = new StringBuilder();
         sb.append("downloadedSceneEntity == null:");
         sb.append(a2 == null);
-        f.w.a.m.a.f("testhehe", sb.toString());
+        f.w_.a.m.a.f("testhehe", sb.toString());
         if (a2 == null) {
-            f.r.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
+            f.r_.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
         } else {
             a2.setBgBeanJson(hotListBean.getBgBeanJson());
-            f.r.a.n.g.f.b().f(a2);
+            f.r_.a.n.g.f.b().f(a2);
         }
     }
 
@@ -1090,10 +1090,10 @@ public class AddThemeBgActivity extends BaseActivity {
             return;
         }
         if (this.l.size() == 0) {
-            f.w.a.m.b.f("请先选择要添加的场景");
+            f.w_.a.m.b.f("请先选择要添加的场景");
         } else {
             l();
-            new f.w.a.g.c(this).b(new e(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            new f.w_.a.g.c(this).b(new e(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         }
     }
 
@@ -1112,13 +1112,13 @@ public class AddThemeBgActivity extends BaseActivity {
         this.ivNoSelBg.setVisibility(0);
         this.tvNoSelBg.setVisibility(0);
         this.rvSelBg.setVisibility(8);
-        this.o = f.w.a.h.c.d;
+        this.o = f.w_.a.h.c.d;
         this.r = new String[]{"本地\n相册", "场景\n下载", "已下载\n场景", "复制\n场景", "已购\n场景"};
         ArrayList arrayList = new ArrayList();
         AddBgPhotoFragment m0 = AddBgPhotoFragment.m0(0);
         this.i = m0;
         arrayList.add(m0);
-        int i2 = f.r.a.n.c.a;
+        int i2 = f.r_.a.n.c.a;
         if (i2 == 1) {
             this.e.setTitle("选择要添加的场景素材");
             AddBgSceneFragment G = AddBgSceneFragment.G();
@@ -1136,7 +1136,7 @@ public class AddThemeBgActivity extends BaseActivity {
         this.e.setIvBg(2131099969);
         this.e.f(0);
         arrayList.add(this.h);
-        int i3 = f.r.a.n.c.a;
+        int i3 = f.r_.a.n.c.a;
         if (i3 == 1 || i3 == 3) {
             LiveThemeSceneFragment y = LiveThemeSceneFragment.y(0);
             this.q = y;
@@ -1162,7 +1162,7 @@ public class AddThemeBgActivity extends BaseActivity {
         RecyclerView recyclerView = this.rvSelBg;
         l();
         recyclerView.setLayoutManager(new LinearLayoutManager(this, 0, false));
-        AddBgSelAdapter addBgSelAdapter = new AddBgSelAdapter(f.r.a.n.c.l);
+        AddBgSelAdapter addBgSelAdapter = new AddBgSelAdapter(f.r_.a.n.c.l);
         this.j = addBgSelAdapter;
         addBgSelAdapter.addChildClickViewIds(new int[]{R.id.iv_delete});
         this.j.setOnItemChildClickListener(new c());
@@ -1175,13 +1175,13 @@ public class AddThemeBgActivity extends BaseActivity {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void refreshSelThemeEvent(f.r.a.d.b bVar) {
+    public void refreshSelThemeEvent(f.r_.a.d.b bVar) {
         this.l.clear();
-        this.l.addAll(f.r.a.n.c.l);
+        this.l.addAll(f.r_.a.n.c.l);
         int i2 = 0;
         if (bVar.a() != 0) {
             if (bVar.a() == 1) {
-                for (AddBgBean addBgBean : f.r.a.n.c.l) {
+                for (AddBgBean addBgBean : f.r_.a.n.c.l) {
                     if (!TextUtils.isEmpty(addBgBean.getAddBgOrQgLocalPath())) {
                         File file = new File(addBgBean.getAddBgOrQgLocalPath());
                         if (!file.exists() || file.length() <= 0) {
@@ -1189,12 +1189,12 @@ public class AddThemeBgActivity extends BaseActivity {
                         }
                     }
                 }
-                f.w.a.m.a.b("aatt", "noLocalPathNum:" + i2);
+                f.w_.a.m.a.b("aatt", "noLocalPathNum:" + i2);
                 return;
             }
             return;
         }
-        int size = f.r.a.n.c.l.size();
+        int size = f.r_.a.n.c.l.size();
         if (size > 0) {
             this.ivNoSelBg.setVisibility(8);
             this.tvNoSelBg.setVisibility(8);
@@ -1234,7 +1234,7 @@ public class AddThemeBgActivity extends BaseActivity {
         if (materialVipTgYetBuySonFragment != null) {
             materialVipTgYetBuySonFragment.Q();
         }
-        for (AddBgBean addBgBean2 : f.r.a.n.c.l) {
+        for (AddBgBean addBgBean2 : f.r_.a.n.c.l) {
             if (!TextUtils.isEmpty(addBgBean2.getAddBgOrQgLocalPath())) {
                 File file2 = new File(addBgBean2.getAddBgOrQgLocalPath());
                 if (!file2.exists() || file2.length() <= 0) {
@@ -1242,7 +1242,7 @@ public class AddThemeBgActivity extends BaseActivity {
                 }
             }
         }
-        f.w.a.m.a.b("aatt", "noLocalPathNum:" + i2);
+        f.w_.a.m.a.b("aatt", "noLocalPathNum:" + i2);
     }
 
     @Override // com.six.common.base.BaseActivity

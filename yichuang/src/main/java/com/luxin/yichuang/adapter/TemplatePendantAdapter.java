@@ -10,9 +10,9 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.n.e;
-import f.r.a.n.d;
+import f.g_.a.b;
+import f.g_.a.n.e;
+import f.r_.a.n.d;
 import java.util.Iterator;
 import java.util.List;
 

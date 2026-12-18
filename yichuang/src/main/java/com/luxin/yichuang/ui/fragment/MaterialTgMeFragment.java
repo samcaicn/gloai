@@ -21,8 +21,8 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.r.a.d.g0;
-import f.w.a.f.f;
+import f.r_.a.d.g0;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -46,11 +46,11 @@ public class MaterialTgMeFragment extends BaseFragment {
     public TabLayout tabLayoutState;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.MaterialTgMeFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0103a implements f.w.a.i.b.a {
+        public class C0103a implements f.w_.a.i.b.a {
 
             /* renamed from: com.luxin.yichuang.ui.fragment.MaterialTgMeFragment$a$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -68,7 +68,7 @@ public class MaterialTgMeFragment extends BaseFragment {
 
                 @Override // com.six.common.net.base.BaseObserver
                 public void e(String str) {
-                    f.w.a.m.b.f("删除成功");
+                    f.w_.a.m.b.f("删除成功");
                     MaterialTgMeFragment.this.i.getData().remove(MaterialTgMeFragment.this.l);
                     MaterialTgMeFragment.this.i.notifyDataSetChanged();
                     MaterialTgMeFragment.this.j.remove(MaterialTgMeFragment.this.l);
@@ -79,15 +79,15 @@ public class MaterialTgMeFragment extends BaseFragment {
             public C0103a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 TdzZtRequest tdzZtRequest = new TdzZtRequest();
                 tdzZtRequest.setId((int) MaterialTgMeFragment.this.l.getId());
                 tdzZtRequest.setType(MaterialTgMeFragment.this.l.getType());
-                f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).Z(tdzZtRequest).f(MaterialTgMeFragment.this.b()), new C0104a());
+                f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).Z(tdzZtRequest).f(MaterialTgMeFragment.this.b()), new C0104a());
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -112,7 +112,7 @@ public class MaterialTgMeFragment extends BaseFragment {
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                f.w.a.m.b.f(this.d);
+                f.w_.a.m.b.f(this.d);
                 MaterialTgMeFragment.this.l.setStatus1(MaterialTgMeFragment.this.l.getStatus1() == 1 ? 2 : 1);
                 MaterialTgMeFragment.this.i.notifyItemChanged(this.e);
                 MaterialTgMeFragment.this.J();
@@ -120,16 +120,16 @@ public class MaterialTgMeFragment extends BaseFragment {
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class c implements f.w.a.i.b.a {
+        public class c implements f.w_.a.i.b.a {
             public c() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 ScTgActivity.k0(MaterialTgMeFragment.this.e(), (int) MaterialTgMeFragment.this.l.getId(), MaterialTgMeFragment.this.l.getType(), MaterialTgMeFragment.this.l.getReason());
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -192,7 +192,7 @@ public class MaterialTgMeFragment extends BaseFragment {
                     } else {
                         str = "";
                     }
-                    f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).V1(tdzZtRequest).f(MaterialTgMeFragment.this.b()), new b(str, i));
+                    f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).V1(tdzZtRequest).f(MaterialTgMeFragment.this.b()), new b(str, i));
                     return;
                 default:
                     return;
@@ -211,7 +211,7 @@ public class MaterialTgMeFragment extends BaseFragment {
         public void onTabSelected(TabLayout.Tab tab) {
             MaterialTgMeFragment.this.I();
             int position = tab.getPosition();
-            f.w.a.m.a.b("aaat", "selPosition:" + position);
+            f.w_.a.m.a.b("aaat", "selPosition:" + position);
             MaterialTgMeFragment.this.k = MaterialTgMeFragment.this.g[position];
             MaterialTgMeFragment.this.J();
         }
@@ -280,10 +280,10 @@ public class MaterialTgMeFragment extends BaseFragment {
                         MaterialTgMeFragment.this.j.add(tgScMainBean);
                     }
                 } else if (MaterialTgMeFragment.this.h == 3) {
-                    if (f.w.a.m.e.v(tgScMainBean.getUrl())) {
+                    if (f.w_.a.m.e.v(tgScMainBean.getUrl())) {
                         MaterialTgMeFragment.this.j.add(tgScMainBean);
                     }
-                } else if (MaterialTgMeFragment.this.h == 4 && !f.w.a.m.e.v(tgScMainBean.getUrl())) {
+                } else if (MaterialTgMeFragment.this.h == 4 && !f.w_.a.m.e.v(tgScMainBean.getUrl())) {
                     MaterialTgMeFragment.this.j.add(tgScMainBean);
                 }
             }
@@ -314,15 +314,15 @@ public class MaterialTgMeFragment extends BaseFragment {
     }
 
     public final void E() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).j2().f(b()), new d());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).j2().f(b()), new d());
     }
 
     public final void F() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).f0().f(b()), new e());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).f0().f(b()), new e());
     }
 
     public final void G() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w0().f(b()), new c());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).w0().f(b()), new c());
     }
 
     public final void I() {
@@ -332,10 +332,10 @@ public class MaterialTgMeFragment extends BaseFragment {
                 TextView textView = (TextView) tabAt.getCustomView().findViewById(R.id.tv_tab_title);
                 if (i == this.tabLayoutState.getSelectedTabPosition()) {
                     textView.setBackgroundResource(R.drawable.shape_319afe_r4);
-                    textView.setTextColor(f.w.a.m.c.p(2131099969));
+                    textView.setTextColor(f.w_.a.m.c.p(2131099969));
                 } else {
                     textView.setBackgroundResource(R.drawable.shape_cee5fc_r4);
-                    textView.setTextColor(f.w.a.m.c.p(2131099800));
+                    textView.setTextColor(f.w_.a.m.c.p(2131099800));
                 }
                 textView.setText(this.g[i]);
             }

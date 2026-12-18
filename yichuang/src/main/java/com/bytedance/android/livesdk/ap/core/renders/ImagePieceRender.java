@@ -26,7 +26,7 @@ import com.bytedance.android.livesdk.ap.utils.c;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.av;
-import com.bytedance.android.livesdk.widget.b;
+import com.bytedance.android.livesdk.widget.b_;
 import com.bytedance.android.livesdkapi.message.PieceType;
 import com.bytedance.android.livesdkapi.message.TextFormat;
 import com.bytedance.android.livesdkapi.message.TextPieceImage;
@@ -73,7 +73,7 @@ public final class ImagePieceRender extends PieceRender {
                 l.b(imageValue2, "textPieceImage");
                 if (imageValue2.getResourceType() == TextPieceImage.ResourceType.Local) {
                     if ((imageValue2.getWidth() <= 0 || imageValue2.getHeight() <= 0) && RenderMonitor.a.b()) {
-                        com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "warning in rend image invalide height " + imageValue2.getHeight() + " width " + imageValue2.getWidth() + " in piece " + imageValue2.getLocalResId());
+                        com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "warning in rend image invalide height " + imageValue2.getHeight() + " width " + imageValue2.getWidth() + " in piece " + imageValue2.getLocalResId());
                     }
                     Bitmap a2 = av.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), imageValue2.getLocalResId(), imageValue2.getWidth(), imageValue2.getHeight(), true);
                     if (a2 != null) {
@@ -91,7 +91,7 @@ public final class ImagePieceRender extends PieceRender {
                         return null;
                     }
                     if (RenderMonitor.a.b()) {
-                        com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "rend image failed , null bitmap in res: " + imageValue2.getLocalResId());
+                        com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "rend image failed , null bitmap in res: " + imageValue2.getLocalResId());
                     }
                     return null;
                 }
@@ -104,7 +104,7 @@ public final class ImagePieceRender extends PieceRender {
             }
         }
         if (RenderMonitor.a.b()) {
-            com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "rend image failed, null data");
+            com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "rend image failed, null data");
         }
         return null;
     }

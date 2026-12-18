@@ -323,7 +323,7 @@ public final class CommentGiftGuideViewModel extends ViewModel {
             HashMap hashMap2 = new HashMap();
             ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put(Long.valueOf(jVar.d()), Integer.valueOf(findGiftById.getType() == 2 ? 1 : jVar.f()));
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-            String a2 = com.bytedance.android.livesdk.gift.d.a.a(hashMap2);
+            String a2 = com.bytedance.android.livesdk.gift.d.a_.a(hashMap2);
             l.b(a2, "GiftInfoLogUtil.mapToString(giftInfo)");
             map2.put("gift_info", a2);
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("gift_cnt", String.valueOf(findGiftById.getType() == 2 ? 1 : jVar.f()));

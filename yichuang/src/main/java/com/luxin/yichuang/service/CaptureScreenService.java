@@ -50,7 +50,7 @@ public class CaptureScreenService extends Service {
         public void run() {
             CaptureScreenService.this.o();
             CaptureScreenService.this.e = true;
-            f.w.a.m.a.b("ddd", "start");
+            f.w_.a.m.a.b("ddd", "start");
             CaptureScreenService captureScreenService = CaptureScreenService.this;
             captureScreenService.d = captureScreenService.n(this.a);
             if (CaptureScreenService.this.d == null) {
@@ -182,7 +182,7 @@ public class CaptureScreenService extends Service {
 
     @Override // android.app.Service
     public IBinder onBind(Intent intent) {
-        f.w.a.m.a.b("ddd", "onBind");
+        f.w_.a.m.a.b("ddd", "onBind");
         try {
             this.a = ((MediaProjectionManager) getSystemService("media_projection")).getMediaProjection(intent.getIntExtra("code", -1), (Intent) intent.getParcelableExtra("data"));
         } catch (Exception e) {
@@ -195,7 +195,7 @@ public class CaptureScreenService extends Service {
     public void onCreate() {
         Notification build;
         super.onCreate();
-        f.w.a.m.a.b("ddd", "onCreate");
+        f.w_.a.m.a.b("ddd", "onCreate");
         if (Build.VERSION.SDK_INT >= 26) {
             ((NotificationManager) getSystemService("notification")).createNotificationChannel(new NotificationChannel("CaptureScreenService", "CaptureScreenService", 4));
             build = new Notification.Builder(this, "CaptureScreenService").setContentTitle("正在录屏，请勿关闭应用").setSmallIcon(R.drawable.icon_app_log).setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.icon_app_log)).build();
@@ -206,12 +206,12 @@ public class CaptureScreenService extends Service {
         }
         startForeground(2, build);
         this.i = 720;
-        int x = (int) ((f.w.a.m.c.x() / (f.w.a.m.c.y() * 1.0f)) * 720.0f);
+        int x = (int) ((f.w_.a.m.c.x() / (f.w_.a.m.c.y() * 1.0f)) * 720.0f);
         this.j = x;
         if (x % 2 != 0) {
             this.j = x + 1;
         }
-        f.w.a.m.a.b("ddd", "recordHeight:" + this.j);
+        f.w_.a.m.a.b("ddd", "recordHeight:" + this.j);
     }
 
     @Override // android.app.Service

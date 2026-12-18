@@ -23,12 +23,12 @@ import com.luxin.yichuang.ui.act.CameraActivity;
 import com.meicam.sdk.NvsStreamingContext;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.d.y0;
-import f.r.a.p.g;
-import f.r.a.p.n;
-import f.r.a.p.s;
-import f.w.a.g.e;
-import f.w.a.m.i;
+import f.r_.a.d.y0;
+import f.r_.a.p.g;
+import f.r_.a.p.n;
+import f.r_.a.p.s;
+import f.w_.a.g.e;
+import f.w_.a.m.i;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
 import q.a.a.l;
@@ -72,16 +72,16 @@ public class ControllerConnectPop extends BasePopupWindow {
     public TextView tvYkqIsLink;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.w.a.i.b.a {
+    public class a implements f.w_.a.i.b.a {
         public a() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             ControllerConnectPop.this.i().startActivityForResult(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"), ControllerConnectPop.n);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -91,26 +91,26 @@ public class ControllerConnectPop extends BasePopupWindow {
         public b() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             ControllerConnectPop.this.h0(true);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.o.a.a {
+    public class c implements f.o_.a.a {
         public c() {
         }
 
-        @Override // f.o.a.a
+        @Override // f.o_.a.a
         public void a(List<String> list, boolean z) {
-            f.w.a.m.b.f("请先开启悬浮窗权限");
+            f.w_.a.m.b.f("请先开启悬浮窗权限");
             if (z) {
-                f.o.a.e.e(ControllerConnectPop.this.i(), list);
+                f.o_.a.e.e(ControllerConnectPop.this.i(), list);
             }
         }
 
-        @Override // f.o.a.a
+        @Override // f.o_.a.a
         public void b(List<String> list, boolean z) {
             if (z) {
                 ControllerConnectPop.this.m = 0;
@@ -118,7 +118,7 @@ public class ControllerConnectPop extends BasePopupWindow {
                 ControllerConnectPop.this.ll_start_zb.setVisibility(8);
                 ControllerConnectPop.this.llConnectType.setVisibility(0);
                 ControllerConnectPop.this.tvConnectTitle.setText("把这台手机\n当成遥控手机");
-                ControllerConnectPop.this.tvBtnHelp.setText(f.r.a.b.a.a("control_use_course"));
+                ControllerConnectPop.this.tvBtnHelp.setText(f.r_.a.b.a.a("control_use_course"));
             }
         }
     }
@@ -146,12 +146,12 @@ public class ControllerConnectPop extends BasePopupWindow {
         h0(false);
         g.a(this.tvBtnHelp);
         this.tvYkqIsLink.setVisibility(8);
-        ControllerService g = f.r.a.m.d.e().g();
+        ControllerService g = f.r_.a.m.d.e().g();
         if (g != null && g.v() == 2 && g.x() == 3) {
             this.tvYkqIsLink.setVisibility(0);
         }
         this.tvDjwIsLink.setVisibility(8);
-        CameraActivity cameraActivity = (CameraActivity) f.w.a.b.c.i().h(CameraActivity.class);
+        CameraActivity cameraActivity = (CameraActivity) f.w_.a.b.c.i().h(CameraActivity.class);
         if (cameraActivity == null || !cameraActivity.m1()) {
             return;
         }
@@ -186,7 +186,7 @@ public class ControllerConnectPop extends BasePopupWindow {
         if (TextUtils.isEmpty(ssid) || "<unknown ssid>".equalsIgnoreCase(ssid)) {
             this.tvWifiSsid.setText("WIFI名称：点击刷新获取");
             if (z) {
-                f.w.a.m.b.f("刷新失败");
+                f.w_.a.m.b.f("刷新失败");
                 return;
             }
             return;
@@ -195,10 +195,10 @@ public class ControllerConnectPop extends BasePopupWindow {
         String str = "WIFI名称：" + replace;
         SpannableString spannableString = new SpannableString(str);
         int indexOf = str.indexOf(replace);
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, replace.length() + indexOf, 17);
+        spannableString.setSpan(new ForegroundColorSpan(f.w_.a.m.c.p(2131099838)), indexOf, replace.length() + indexOf, 17);
         this.tvWifiSsid.setText(spannableString);
         if (z) {
-            f.w.a.m.b.f("刷新成功");
+            f.w_.a.m.b.f("刷新成功");
         }
     }
 
@@ -225,7 +225,7 @@ public class ControllerConnectPop extends BasePopupWindow {
                 f();
                 return;
             case R.id.ll_btn_djw /* 2131362999 */:
-                if (f.w.a.b.c.i().b(CameraActivity.class)) {
+                if (f.w_.a.b.c.i().b(CameraActivity.class)) {
                     CameraActivity.y1(i());
                     f();
                     return;
@@ -235,10 +235,10 @@ public class ControllerConnectPop extends BasePopupWindow {
                 this.ll_start_zb.setVisibility(8);
                 this.llConnectType.setVisibility(0);
                 this.tvConnectTitle.setText("把这台手机\n当成多机位手机投屏");
-                this.tvBtnHelp.setText(f.r.a.b.a.a("djw_use_course"));
+                this.tvBtnHelp.setText(f.r_.a.b.a.a("djw_use_course"));
                 return;
             case R.id.ll_btn_kzq /* 2131363015 */:
-                ControllerService g = f.r.a.m.d.e().g();
+                ControllerService g = f.r_.a.m.d.e().g();
                 if (g == null || g.v() != 2 || g.x() != 3) {
                     s.f((BaseActivity) i(), new c());
                     return;
@@ -253,7 +253,7 @@ public class ControllerConnectPop extends BasePopupWindow {
                 return;
             case R.id.ll_btn_scan_connect /* 2131363049 */:
                 if (!i0(this.l)) {
-                    f.w.a.m.b.g("请先连接WIFI");
+                    f.w_.a.m.b.g("请先连接WIFI");
                     return;
                 }
                 f();
@@ -272,11 +272,11 @@ public class ControllerConnectPop extends BasePopupWindow {
                 return;
             case R.id.tv_btn_connect /* 2131364442 */:
                 if (TextUtils.isEmpty(this.etIp.getText().toString())) {
-                    f.w.a.m.b.g("IP地址不能为空!");
+                    f.w_.a.m.b.g("IP地址不能为空!");
                     return;
                 }
                 if (!i0(this.l)) {
-                    f.w.a.m.b.g("请先连接WIFI");
+                    f.w_.a.m.b.g("请先连接WIFI");
                     return;
                 }
                 d dVar3 = this.k;
@@ -287,9 +287,9 @@ public class ControllerConnectPop extends BasePopupWindow {
                 return;
             case R.id.tv_btn_help /* 2131364467 */:
                 if (this.m == 0) {
-                    f.r.a.p.h0.a.b(i(), "control_use_course");
+                    f.r_.a.p.h0.a.b(i(), "control_use_course");
                 } else {
-                    f.r.a.p.h0.a.b(i(), "djw_use_course");
+                    f.r_.a.p.h0.a.b(i(), "djw_use_course");
                 }
                 f();
                 return;
@@ -298,7 +298,7 @@ public class ControllerConnectPop extends BasePopupWindow {
                     h0(true);
                     return;
                 } else if (g0()) {
-                    new f.w.a.g.c(i()).b(new b(), "android.permission.ACCESS_FINE_LOCATION");
+                    new f.w_.a.g.c(i()).b(new b(), "android.permission.ACCESS_FINE_LOCATION");
                     return;
                 } else {
                     k0();

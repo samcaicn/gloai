@@ -12,7 +12,7 @@ public interface h {
 
     com.bytedance.android.live.base.model.user.a getAnchorInfo();
 
-    com.bytedance.android.live.base.model.user.a.a getAnchorLevel();
+    com.bytedance.android.live.base.model.user.a_.a getAnchorLevel();
 
     ImageModel getAvatarLarge();
 
@@ -73,7 +73,7 @@ public interface h {
 
     List<ImageModel> getUserBadges();
 
-    com.bytedance.android.live.base.model.user.a.b getUserHonor();
+    com.bytedance.android.live.base.model.user.a_.b getUserHonor();
 
     String getVerifiedReason();
 

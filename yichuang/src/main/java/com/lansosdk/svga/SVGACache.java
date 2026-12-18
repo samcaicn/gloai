@@ -1,7 +1,7 @@
 package com.lansosdk.svga;
 
 import android.content.Context;
-import f.q.b.j.f.c;
+import f.q_.b.j.f.c_;
 import java.io.File;
 import java.nio.charset.Charset;
 import java.security.MessageDigest;

@@ -10,9 +10,9 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseActivity;
-import f.r.a.p.a0;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
+import f.r_.a.p.a0;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.math.BigDecimal;
 import java.util.Timer;
@@ -59,7 +59,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
             VoiceTextModeDownPop.this.llDownIng.getViewTreeObserver().removeOnGlobalLayoutListener(this);
             VoiceTextModeDownPop voiceTextModeDownPop = VoiceTextModeDownPop.this;
             voiceTextModeDownPop.o = voiceTextModeDownPop.llDownIng.getWidth();
-            f.t.a.f.b("viewProgressWidth:" + VoiceTextModeDownPop.this.o);
+            f.t_.a.f.b("viewProgressWidth:" + VoiceTextModeDownPop.this.o);
         }
     }
 
@@ -75,7 +75,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
             @Override // java.lang.Thread, java.lang.Runnable
             public void run() {
                 b bVar = b.this;
-                f.w.a.m.e.A(bVar.a, VoiceTextModeDownPop.this.m);
+                f.w_.a.m.e.A(bVar.a, VoiceTextModeDownPop.this.m);
                 VoiceTextModeDownPop voiceTextModeDownPop = VoiceTextModeDownPop.this;
                 voiceTextModeDownPop.r0(voiceTextModeDownPop.m, VoiceTextModeDownPop.this.n);
             }
@@ -91,32 +91,32 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
                 return;
             }
             voiceTextModeDownPop.r = false;
-            if (!f.w.a.m.e.r(this.a)) {
-                f.w.a.m.b.f("下载失败");
+            if (!f.w_.a.m.e.r(this.a)) {
+                f.w_.a.m.b.f("下载失败");
                 return;
             }
-            f.w.a.m.b.f("下载成功");
-            f.w.a.m.a.b("aaxx", "AppToastUtils.isMainThread():" + f.w.a.m.b.d());
+            f.w_.a.m.b.f("下载成功");
+            f.w_.a.m.a.b("aaxx", "AppToastUtils.isMainThread():" + f.w_.a.m.b.d());
             VoiceTextModeDownPop.this.llDownIng.setVisibility(8);
             new a().start();
         }
 
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             if (VoiceTextModeDownPop.this.tvJd == null) {
                 return;
             }
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             if (!a0.a(VoiceTextModeDownPop.this.i())) {
-                f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+                f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
             }
             VoiceTextModeDownPop.this.r = false;
             VoiceTextModeDownPop.this.tvDownload.setText("继续下载");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (VoiceTextModeDownPop.this.tvJd == null || eVar.c() <= 0) {
                 return;
@@ -124,8 +124,8 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
             VoiceTextModeDownPop.this.r = true;
             if (System.currentTimeMillis() - VoiceTextModeDownPop.this.q > 100) {
                 VoiceTextModeDownPop.this.q = System.currentTimeMillis();
-                String a2 = f.w.a.m.e.a(eVar.c());
-                String a3 = f.w.a.m.e.a(eVar.b());
+                String a2 = f.w_.a.m.e.a(eVar.c());
+                String a3 = f.w_.a.m.e.a(eVar.b());
                 VoiceTextModeDownPop.this.p = (int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d);
                 VoiceTextModeDownPop.this.tvJd.setText(a3 + "/" + a2);
                 if (VoiceTextModeDownPop.this.o == 0 || VoiceTextModeDownPop.this.p == 0) {
@@ -156,7 +156,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            f.w.a.m.a.b("aaae", "模型解压中_进度：" + d);
+            f.w_.a.m.a.b("aaae", "模型解压中_进度：" + d);
             this.b.C("模型解压中，当前进度：" + d + "%");
         }
     }
@@ -171,7 +171,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
 
         @Override // java.lang.Runnable
         public void run() {
-            f.w.a.m.b.f("模型解压完成");
+            f.w_.a.m.b.f("模型解压完成");
             this.a.o();
             if (VoiceTextModeDownPop.this.s != null) {
                 VoiceTextModeDownPop.this.s.c();
@@ -190,7 +190,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
 
         @Override // java.lang.Runnable
         public void run() {
-            f.w.a.m.b.f("模型解压失败！");
+            f.w_.a.m.b.f("模型解压失败！");
             this.a.o();
             VoiceTextModeDownPop.this.f();
         }
@@ -218,7 +218,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
         String str = File.separator;
         sb.append(str);
         sb.append("sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20");
-        f.w.a.m.e.r(sb.toString());
+        f.w_.a.m.e.r(sb.toString());
         this.k = "http://sucai.ycxj.top/orther/adminupload/sherpa-onnx-streaming-zipformer-bilingual.zip";
         String absolutePath = i().getExternalFilesDir("mode").getAbsolutePath();
         String str2 = absolutePath + str + "mode.temp";
@@ -226,7 +226,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
         String str3 = absolutePath + str + "mode.zip";
         this.m = str3;
         this.n = i().getFilesDir().getAbsolutePath();
-        if (!f.w.a.m.e.q(str2) && !f.w.a.m.e.q(str3)) {
+        if (!f.w_.a.m.e.q(str2) && !f.w_.a.m.e.q(str3)) {
             this.tvDownload.setText("立即下载");
             return;
         }
@@ -273,12 +273,12 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
     }
 
     public final void p0(String str, String str2) {
-        f.w.a.m.a.b("aaat", "downloadUri:" + str2);
+        f.w_.a.m.a.b("aaat", "downloadUri:" + str2);
         this.llDownInfo.setVisibility(8);
         this.llDownIng.setVisibility(0);
         this.llDownIng.getViewTreeObserver().addOnGlobalLayoutListener(new a());
         File file = new File(str);
-        f.w.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         System.currentTimeMillis();
         this.q = 0L;
         this.r = true;
@@ -292,7 +292,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
 
     public final void r0(String str, String str2) {
         BaseActivity baseActivity = (BaseActivity) i();
-        if (!f.w.a.m.e.q(str)) {
+        if (!f.w_.a.m.e.q(str)) {
             return;
         }
         baseActivity.y(200);
@@ -306,7 +306,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
                 timer2.schedule(new c(this, cVar, baseActivity), 0L, 500L);
                 cVar.f(str2);
                 timer2.cancel();
-                f.w.a.m.e.e(str);
+                f.w_.a.m.e.e(str);
                 if (this.tvDownload == null) {
                     return;
                 }
@@ -318,7 +318,7 @@ public class VoiceTextModeDownPop extends BasePopupWindow {
                 if (timer != null) {
                     timer.cancel();
                 }
-                f.w.a.m.e.e(str2);
+                f.w_.a.m.e.e(str2);
                 if (this.tvDownload == null) {
                     return;
                 }

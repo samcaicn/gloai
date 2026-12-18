@@ -20,10 +20,10 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.n;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.api.l;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.PkFeedbackDialog;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f_;
 import com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceGuestWindow;
 import com.bytedance.android.live.liveinteract.interact.audience.ui.InteractAudienceAlertWindow;
 import com.bytedance.android.live.liveinteract.plantform.a.e;
@@ -80,7 +80,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
     private int p;
     private int q;
     private f r;
-    private com.bytedance.android.live.liveinteract.api.c.f s;
+    private com.bytedance.android.live.liveinteract.api.c_.f s;
     private Room t;
     private boolean u;
     private boolean v;
@@ -161,7 +161,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
         this.d = frameLayout;
         this.k = hVar2;
         hVar2.a(this);
-        this.s = new com.bytedance.android.live.liveinteract.api.c.f(this);
+        this.s = new com.bytedance.android.live.liveinteract.api.c_.f(this);
         this.E = lifecycleOwner2;
         this.r = new f(room, hVar2, this);
         Resources resources = ZeusTransformUtils.getResources(this.f5487c, "com.byted.broadcast.lite");
@@ -290,8 +290,8 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
             }
             int i2 = 0;
             if (this.v) {
-                if (com.bytedance.android.live.liveinteract.plantform.a.d.a.a() != null) {
-                    i2 = com.bytedance.android.live.liveinteract.plantform.a.d.a.a().getLinkUserCenter().e().size();
+                if (com.bytedance.android.live.liveinteract.plantform.a.d.a_.a() != null) {
+                    i2 = com.bytedance.android.live.liveinteract.plantform.a.d.a_.a().getLinkUserCenter().e().size();
                 }
             } else if (com.bytedance.android.live.liveinteract.plantform.a.c.a.a() != null) {
                 i2 = com.bytedance.android.live.liveinteract.plantform.a.c.a.a().getLinkUserCenter().e().size();
@@ -323,13 +323,13 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
         a(a2);
     }
 
-    @Override // com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a
+    @Override // com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a
     public boolean isVersionSupported(int i) {
         return this.x && i == 1;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x00b6 A[RETURN] */
-    @Override // com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a
+    @Override // com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
@@ -392,7 +392,7 @@ public class d extends h.d implements Observer<com.bytedance.ies.sdk.widgets.d>,
             i6 = ((com.bytedance.android.livesdk.chatroom.widget.f) ZeusTransformUtils.preCheckCast(iVar.o().c(), com.bytedance.android.livesdk.chatroom.widget.f.class, "com.byted.broadcast.lite")).b();
             rect = ((com.bytedance.android.livesdk.chatroom.widget.f) ZeusTransformUtils.preCheckCast(iVar.o().c(), com.bytedance.android.livesdk.chatroom.widget.f.class, "com.byted.broadcast.lite")).a();
         } else {
-            com.bytedance.android.live.core.b.a.e("InteractAudienceVideoWindowManager", "getOBSSeiLayoutParams roomContext is null");
+            com.bytedance.android.live.core.b_.a.e("InteractAudienceVideoWindowManager", "getOBSSeiLayoutParams roomContext is null");
             rect = null;
             i6 = 0;
         }

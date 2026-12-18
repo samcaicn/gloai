@@ -51,14 +51,14 @@ import java.util.Map;
 import java.util.Set;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c.g {
+public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c_.g {
     private static int a = 5;
     private static int b = 20;
     private static int c = 10;
     private static int d = 5;
     private static int e = 3;
     private static int f = 1;
-    private com.ss.ugc.live.b.a.c.d h;
+    private com.ss.ugc.live.b.a.c_.d h;
     private BarrageLayout i;
     private com.ss.ugc.live.barrage.controller.ScrollBarrageController j;
     private BarrageLayout k;
@@ -190,7 +190,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
         super.onCreate();
         this.p = new LandscapeBarrageFactory(this.context);
         this.w = ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.h = dVar;
         if (dVar != null) {
             dVar.a(MessageType.CHAT.getIntType(), this);
@@ -248,7 +248,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
             }
         });
         if (com.bytedance.android.livesdk.utils.b.a.a(d().booleanValue())) {
-            com.bytedance.android.livesdk.c.a().a.observe(this, new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.LandscapeDanmakuBarrageWidget.4
+            com.bytedance.android.livesdk.c_.a().a.observe(this, new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.LandscapeDanmakuBarrageWidget.4
                 public /* synthetic */ void onChanged(Object obj) {
                     a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
                 }
@@ -316,7 +316,7 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
     }
 
     public void onDestroy() {
-        com.ss.ugc.live.b.a.c.d dVar = this.h;
+        com.ss.ugc.live.b.a.c_.d dVar = this.h;
         if (dVar != null) {
             dVar.a(this);
         }
@@ -346,8 +346,8 @@ public class LandscapeDanmakuBarrageWidget extends LiveWidget implements Observe
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (isViewValid()) {
             com.bytedance.android.livesdk.message.model.i iVar = (com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite");
             int i = AnonymousClass6.a[iVar.getMessageType().ordinal()];

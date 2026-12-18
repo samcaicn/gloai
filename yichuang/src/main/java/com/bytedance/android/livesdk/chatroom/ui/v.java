@@ -1003,15 +1003,15 @@ public class v extends LiveDialogFragment implements View.OnClickListener, h.b, 
                 com.bytedance.android.live.core.monitor.f.a("ttlive_profile_first_screen_fail", 0, hashMap);
             }
             if (this.w.getVisibility() == 8) {
-                if (ZeusTransformUtils.instanceOf(this.w, TextView.class) && ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && !StringUtils.isEmpty(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c())) {
-                    ((TextView) ZeusTransformUtils.preCheckCast(this.w, TextView.class, "com.byted.broadcast.lite")).setText(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+                if (ZeusTransformUtils.instanceOf(this.w, TextView.class) && ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && !StringUtils.isEmpty(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c())) {
+                    ((TextView) ZeusTransformUtils.preCheckCast(this.w, TextView.class, "com.byted.broadcast.lite")).setText(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
                 }
                 this.v.setVisibility(8);
                 this.w.setVisibility(0);
                 return;
             }
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
             } else {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_profile_load_error_toast, "string", "ttlive_live_profile_load_error_toast"));
             }

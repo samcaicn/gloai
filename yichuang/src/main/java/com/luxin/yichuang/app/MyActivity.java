@@ -25,8 +25,8 @@ import com.six.common.net.requestBean.WechatLoginRequest;
 import com.six.common.pop.TipPop;
 import com.tencent.mm.opensdk.modelmsg.SendAuth;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
-import f.r.a.d.a1;
-import f.r.a.d.d0;
+import f.r_.a.d.a1;
+import f.r_.a.d.d0;
 import k.a.l;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -70,7 +70,7 @@ public class MyActivity extends BaseActivity {
             myActivity.g = true;
             myActivity.h.cancel();
             this.d.setText("获取验证码");
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -96,12 +96,12 @@ public class MyActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserOneBean> baseObjectResponse) {
             UserBean data = baseObjectResponse.getData().getData();
-            f.w.a.m.a.c("user:" + data.toString());
-            f.w.a.m.a.c("update:" + (f.w.a.b.b.j().equals(data) ^ true));
-            if (f.w.a.b.b.j().equals(data)) {
+            f.w_.a.m.a.c("user:" + data.toString());
+            f.w_.a.m.a.c("update:" + (f.w_.a.b.b.j().equals(data) ^ true));
+            if (f.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            f.w.a.b.b.N(data);
+            f.w_.a.b.b.N(data);
             MyActivity.this.Q(true);
         }
 
@@ -122,10 +122,10 @@ public class MyActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            if (MyActivity.this.isFinishing() || baseObjectResponse.getData() == null || f.w.a.b.b.b().equals(baseObjectResponse.getData())) {
+            if (MyActivity.this.isFinishing() || baseObjectResponse.getData() == null || f.w_.a.b.b.b().equals(baseObjectResponse.getData())) {
                 return;
             }
-            f.w.a.b.b.G(baseObjectResponse.getData());
+            f.w_.a.b.b.G(baseObjectResponse.getData());
             MyActivity.this.Q(true);
         }
 
@@ -183,7 +183,7 @@ public class MyActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            TipPop tipPop = new TipPop(f.w.a.b.c.i().j());
+            TipPop tipPop = new TipPop(f.w_.a.b.c.i().j());
             tipPop.q0("绑定失败");
             tipPop.l0(str);
             tipPop.m0(R.color.bg_F94F4F);
@@ -196,20 +196,20 @@ public class MyActivity extends BaseActivity {
         public void d(String str, BaseObjectResponse<UserInfoBean> baseObjectResponse) {
             UserInfoBean data = baseObjectResponse.getData();
             if (data == null || data.getUserInfo() == null) {
-                f.w.a.m.b.f("微信绑定失败,请重试！");
+                f.w_.a.m.b.f("微信绑定失败,请重试！");
                 return;
             }
-            f.w.a.m.b.f("微信绑定成功");
-            f.w.a.b.b.O(baseObjectResponse.getData().getUser_token());
-            f.w.a.b.b.N(baseObjectResponse.getData().getUserInfo());
-            f.w.a.b.b.L(data.getUseCdk());
+            f.w_.a.m.b.f("微信绑定成功");
+            f.w_.a.b.b.O(baseObjectResponse.getData().getUser_token());
+            f.w_.a.b.b.N(baseObjectResponse.getData().getUserInfo());
+            f.w_.a.b.b.L(data.getUseCdk());
             MyActivity.this.W();
             q.a.a.c.c().l(new a1(1));
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.c("onSuccessNoData:" + str);
+            f.w_.a.m.a.c("onSuccessNoData:" + str);
         }
     }
 
@@ -220,21 +220,21 @@ public class MyActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
-            f.w.a.b.b.D();
+            f.w_.a.m.b.f(str);
+            f.w_.a.b.b.D();
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserInfoBean> baseObjectResponse) {
             UserInfoBean data = baseObjectResponse.getData();
             if (data == null || data.getUserInfo() == null) {
-                f.w.a.m.b.f("登录失败,请重试！");
+                f.w_.a.m.b.f("登录失败,请重试！");
                 return;
             }
-            f.w.a.m.a.c("user:" + baseObjectResponse.getData().getUserInfo().toString());
-            f.w.a.m.b.f("微信登录成功");
-            f.w.a.b.b.O(baseObjectResponse.getData().getUser_token());
-            f.w.a.b.b.L(data.getUseCdk());
+            f.w_.a.m.a.c("user:" + baseObjectResponse.getData().getUserInfo().toString());
+            f.w_.a.m.b.f("微信登录成功");
+            f.w_.a.b.b.O(baseObjectResponse.getData().getUser_token());
+            f.w_.a.b.b.L(data.getUseCdk());
             MyActivity.this.Z(baseObjectResponse.getData().getUserInfo());
         }
 
@@ -250,7 +250,7 @@ public class MyActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c(str);
+            f.w_.a.m.a.c(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -270,16 +270,16 @@ public class MyActivity extends BaseActivity {
     public class j extends BaseObserver<BaseObjectResponse<UserInfoBean>> {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 MyActivity.this.V();
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -290,9 +290,9 @@ public class MyActivity extends BaseActivity {
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.app.MyActivity] */
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError:" + str);
+            f.w_.a.m.a.c("onError:" + str);
             if (TextUtils.isEmpty(str) || !(str.contains("未注册") || str.contains("未设置密码"))) {
-                f.w.a.m.b.f(str);
+                f.w_.a.m.b.f(str);
                 return;
             }
             var r1 = MyActivity.this;
@@ -313,12 +313,12 @@ public class MyActivity extends BaseActivity {
         public void d(String str, BaseObjectResponse<UserInfoBean> baseObjectResponse) {
             UserInfoBean data = baseObjectResponse.getData();
             if (data == null || data.getUserInfo() == null) {
-                f.w.a.m.b.f("登录失败,请重试！");
+                f.w_.a.m.b.f("登录失败,请重试！");
                 return;
             }
-            f.w.a.b.b.O(data.getUser_token());
-            f.w.a.b.b.L(data.getUseCdk());
-            f.w.a.b.b.M(data.getUserInfo().getId());
+            f.w_.a.b.b.O(data.getUser_token());
+            f.w_.a.b.b.L(data.getUseCdk());
+            f.w_.a.b.b.M(data.getUserInfo().getId());
             MyActivity.this.T(data.getUserInfo());
             q.a.a.c.c().l(new d0(data.getUserInfo()));
         }
@@ -335,13 +335,13 @@ public class MyActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("checkRegisterCode onError:" + str);
+            f.w_.a.m.a.c("checkRegisterCode onError:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<RegisterCodeInfoBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据异常!");
+                f.w_.a.m.b.f("数据异常!");
             } else {
                 MyActivity.this.I(baseObjectResponse.getData());
             }
@@ -349,29 +349,29 @@ public class MyActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.c("checkRegisterCode onSuccessNoData:" + str);
+            f.w_.a.m.a.c("checkRegisterCode onSuccessNoData:" + str);
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public void G() {
-        f.w.a.m.a.c("bindService");
+        f.w_.a.m.a.c("bindService");
         ((MyApp) getApplication()).n();
     }
 
     public void H(SYLoginRequest sYLoginRequest) {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).Q(sYLoginRequest), new k());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).Q(sYLoginRequest), new k());
     }
 
     public void I(RegisterCodeInfoBean registerCodeInfoBean) {
     }
 
     public void J(String str) {
-        f.w.a.f.f.a(((f.w.a.f.g.b) f.w.a.f.j.a.a().b(f.w.a.f.g.b.class)).a(f.w.a.b.a.k, f.w.a.b.a.l, str, "authorization_code").f(j()), new e());
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.b) f.w_.a.f.j_.a.a().b(f.w_.a.f.g_.b.class)).a(f.w_.a.b.a.k, f.w_.a.b.a.l, str, "authorization_code").f(j()), new e());
     }
 
     public void K() {
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).c(), new d());
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).c(), new d());
     }
 
     public void L(ServiceQRBean serviceQRBean) {
@@ -382,25 +382,25 @@ public class MyActivity extends BaseActivity {
     }
 
     public void N() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).c2(), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).c2(), new i());
     }
 
     public void O(LiveDrainageBean liveDrainageBean) {
     }
 
     public void P() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).i2().f(j()), new c(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(j()), new c(false));
     }
 
     public void Q(boolean z) {
     }
 
     public final void R(WechatOpenIdBean wechatOpenIdBean) {
-        f.w.a.f.f.a(((f.w.a.f.g.b) f.w.a.f.j.a.a().b(f.w.a.f.g.b.class)).b(wechatOpenIdBean.getAccess_token(), wechatOpenIdBean.getOpenid()).f(j()), new f());
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.b) f.w_.a.f.j_.a.a().b(f.w_.a.f.g_.b.class)).b(wechatOpenIdBean.getAccess_token(), wechatOpenIdBean.getOpenid()).f(j()), new f());
     }
 
     public void S(SYLoginRequest sYLoginRequest) {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).j0(sYLoginRequest), new j());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).j0(sYLoginRequest), new j());
     }
 
     public void T(UserBean userBean) {
@@ -413,7 +413,7 @@ public class MyActivity extends BaseActivity {
         aVar.start();
         PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
         phoneLoginRequest.setPhone(str);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).h(phoneLoginRequest), new b(textView));
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).h(phoneLoginRequest), new b(textView));
     }
 
     public void V() {
@@ -425,7 +425,7 @@ public class MyActivity extends BaseActivity {
     public void X() {
         IWXAPI g2 = CommonApp.g();
         if (!g2.isWXAppInstalled()) {
-            f.w.a.m.b.f("未安装微信，无法登录");
+            f.w_.a.m.b.f("未安装微信，无法登录");
             return;
         }
         SendAuth.Req req = new SendAuth.Req();
@@ -438,28 +438,28 @@ public class MyActivity extends BaseActivity {
         if (TextUtils.isEmpty(wechatUserInfoBean.getOpenid())) {
             return;
         }
-        if (!f.w.a.b.c.i().c(BindActivity.class) && !f.w.a.b.c.i().c(BindWxValidateActivity.class)) {
-            f.w.a.m.a.c("wechatLogin");
+        if (!f.w_.a.b.c.i().c(BindActivity.class) && !f.w_.a.b.c.i().c(BindWxValidateActivity.class)) {
+            f.w_.a.m.a.c("wechatLogin");
             WechatLoginRequest wechatLoginRequest = new WechatLoginRequest();
             wechatLoginRequest.setHeadImage(wechatUserInfoBean.getHeadimgurl());
             wechatLoginRequest.setName(wechatUserInfoBean.getNickname());
             wechatLoginRequest.setOpenid(wechatUserInfoBean.getOpenid());
             wechatLoginRequest.setSex(wechatUserInfoBean.getSex() != 1 ? "女" : "男");
             wechatLoginRequest.setUnionid(wechatUserInfoBean.getUnionid());
-            f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).l(wechatLoginRequest).f(j()), new h());
+            f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).l(wechatLoginRequest).f(j()), new h());
             return;
         }
-        f.w.a.m.a.c("wechatBind");
+        f.w_.a.m.a.c("wechatBind");
         WechatBindRequest wechatBindRequest = new WechatBindRequest();
-        if (!TextUtils.isEmpty(f.w.a.b.b.i())) {
-            wechatBindRequest.setId(Integer.parseInt(f.w.a.b.b.i()));
+        if (!TextUtils.isEmpty(f.w_.a.b.b.i())) {
+            wechatBindRequest.setId(Integer.parseInt(f.w_.a.b.b.i()));
         }
         wechatBindRequest.setHeadImage(wechatUserInfoBean.getHeadimgurl());
         wechatBindRequest.setName(wechatUserInfoBean.getNickname());
         wechatBindRequest.setOpenid(wechatUserInfoBean.getOpenid());
         wechatBindRequest.setSex(wechatUserInfoBean.getSex() != 1 ? "女" : "男");
         wechatBindRequest.setUnionid(wechatUserInfoBean.getUnionid());
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).d0(wechatBindRequest).f(j()), new g());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).d0(wechatBindRequest).f(j()), new g());
     }
 
     public void Z(UserBean userBean) {

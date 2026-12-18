@@ -70,7 +70,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -181,7 +181,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
         }
 
         @Override // com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener, com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener
-        public void a(Room room, com.bytedance.android.livesdk.chatroom.g.a.o oVar, int i, long j) {
+        public void a(Room room, com.bytedance.android.livesdk.chatroom.g_.a_.o oVar, int i, long j) {
             String id;
             ch chVar;
             kotlin.jvm.internal.l.d(room, "targetRoom");
@@ -237,7 +237,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 this.a.getH().o = oVar.i;
                 LinkRtcManager linkRtcManager = this.a.j;
                 if (linkRtcManager != null) {
-                    com.bytedance.android.livesdk.chatroom.g.e a2 = this.b.a();
+                    com.bytedance.android.livesdk.chatroom.g_.e a2 = this.b.a();
                     kotlin.jvm.internal.l.b(a2, "mCallback.liveVideoClientFactory");
                     linkRtcManager.a(a2, oVar.j);
                 }
@@ -267,7 +267,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             if (str2 == null) {
                 str2 = "";
             }
-            com.bytedance.android.live.liveinteract.api.c.d.a(str, str2);
+            com.bytedance.android.live.liveinteract.api.c_.d.a(str, str2);
         }
 
         @Override // com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener, com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener
@@ -283,8 +283,8 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 Object value = settingKey.getValue();
                 kotlin.jvm.internal.l.b(value, "LiveSettingKeys.LIVE_PK_CHECKPERMISSION_BACK.value");
                 if (((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-                    if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 31012) {
-                        ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLatestBanRecord(14).as((SingleConverter) ZeusTransformUtils.preCheckCast(this.a.autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(new WeakReference((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.a.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(C0002b.a, Consumer.class, "com.byted.broadcast.lite"));
+                    if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 31012) {
+                        ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLatestBanRecord(14).as((SingleConverter) ZeusTransformUtils.preCheckCast(this.a.autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(new WeakReference((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.a.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(C0002b.a, Consumer.class, "com.byted.broadcast.lite"));
                         return;
                     }
                     com.bytedance.android.live.core.utils.o.a(this.a.context, th);
@@ -325,7 +325,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             }
             BattleLinkerInviteMessageExtra a2 = chVar.a();
             if (a2 != null) {
-                com.bytedance.android.live.liveinteract.api.c.d.b(a2.theme, chVar.toString());
+                com.bytedance.android.live.liveinteract.api.c_.d.b(a2.theme, chVar.toString());
             }
             int a3 = this.a.f().a(chVar);
             if (a3 > 0) {
@@ -366,7 +366,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 this.a.getH().bf = false;
             }
             if (this.a.getH().N == 1) {
-                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
                 String str = chVar.d.fromUserId;
                 this.a.c().a(chVar.b, this.a.e().getId(), 1, str != null ? str : "");
                 return;
@@ -410,7 +410,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             map.put("channel_id", Long.valueOf(this.a.getH().c));
             map.put("rtc_ext_info", gVar.f);
             com.bytedance.android.livesdk.log.j.b().a("ttlive_pk", map);
-            com.bytedance.android.live.liveinteract.api.c.d.a(this.a.getH().l, String.valueOf(1), gVar.toString());
+            com.bytedance.android.live.liveinteract.api.c_.d.a(this.a.getH().l, String.valueOf(1), gVar.toString());
             boolean z = this.a.getH().bf;
             this.a.getH().bg = gVar.j;
             LinkRtcManager linkRtcManager = this.a.j;
@@ -490,7 +490,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
                 PkControlWidget pkControlWidget = this.a;
                 LinkerReplyContent linkerReplyContent8 = chVar.e;
                 pkControlWidget.a(linkerReplyContent8 != null ? Integer.valueOf(linkerReplyContent8.replyStatus) : null);
-                com.bytedance.android.live.liveinteract.api.c.d.c(this.a.getH().l, chVar.toString());
+                com.bytedance.android.live.liveinteract.api.c_.d.c(this.a.getH().l, chVar.toString());
             }
         }
 
@@ -527,7 +527,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             this.a.b();
             if (com.bytedance.android.live.linkpk.c.h().N == 1) {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_refuse_random_clean, "string", "ttlive_interact_refuse_random_clean"), 1);
-                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.a.e().getId());
+                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(this.a.e().getId());
             } else {
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_clean, "string", "ttlive_live_interact_clean"), 1);
             }
@@ -656,7 +656,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
         }
         b();
         String str = com.bytedance.android.live.linkpk.c.h().l;
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a.a(this.dataCenter, (LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite")).a(room, chVar);
         this.i = a2;
         if (a2 != null) {
@@ -752,7 +752,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
             com.bytedance.android.live.linkpk.c r2 = com.bytedance.android.live.linkpk.c.h()
             int r2 = r2.N
             if (r2 != r1) goto Lb2
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a r0 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a()
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a r0 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a()
             com.bytedance.android.livesdkapi.depend.model.live.Room r1 = r6.c
             if (r1 != 0) goto Laa
             java.lang.String r2 = "mRoom"
@@ -833,7 +833,7 @@ public final class PkControlWidget extends LiveWidget implements IPKControlView,
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.IPKService
-    public com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b j() {
+    public com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b j() {
         LinkRtcManager linkRtcManager = this.j;
         if (linkRtcManager != null) {
             return linkRtcManager.getI();

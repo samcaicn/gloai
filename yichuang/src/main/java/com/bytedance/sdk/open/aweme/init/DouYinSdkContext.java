@@ -2,7 +2,7 @@ package com.bytedance.sdk.open.aweme.init;
 
 import android.content.Context;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.f.d;
+import com.bytedance.sdk.open.aweme.f.d_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

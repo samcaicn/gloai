@@ -21,15 +21,15 @@ import androidx.annotation.RawRes;
 import androidx.appcompat.widget.AppCompatImageView;
 import androidx.core.view.ViewCompat;
 import com.google.android.material.shadow.ShadowDrawableWrapper;
-import f.b.a.e;
-import f.b.a.f;
-import f.b.a.h;
-import f.b.a.j;
-import f.b.a.k;
-import f.b.a.m;
-import f.b.a.n;
-import f.b.a.o;
-import f.b.a.p;
+import f.b_.a.e;
+import f.b_.a.f;
+import f.b_.a.h;
+import f.b_.a.j;
+import f.b_.a.k;
+import f.b_.a.m;
+import f.b_.a.n;
+import f.b_.a.o;
+import f.b_.a.p;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.util.HashSet;
@@ -40,7 +40,7 @@ import java.util.Set;
 public class LottieAnimationView extends AppCompatImageView {
     public static final String r = LottieAnimationView.class.getSimpleName();
     public static final h<Throwable> s = new a();
-    public final h<f.b.a.d> a;
+    public final h<f.b_.a.d> a;
     public final h<Throwable> b;
 
     @Nullable
@@ -63,10 +63,10 @@ public class LottieAnimationView extends AppCompatImageView {
     public int o;
 
     @Nullable
-    public m<f.b.a.d> p;
+    public m<f.b_.a.d> p;
 
     @Nullable
-    public f.b.a.d q;
+    public f.b_.a.d q;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
     public static class SavedState extends View.BaseSavedState {
@@ -128,8 +128,8 @@ public class LottieAnimationView extends AppCompatImageView {
     public class a implements h<Throwable> {
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public void onResult(Throwable th) {
-            if (f.b.a.v.h.k(th)) {
-                f.b.a.v.d.d("Unable to load composition.", th);
+            if (f.b_.a.v.h.k(th)) {
+                f.b_.a.v.d.d("Unable to load composition.", th);
                 return;
             }
             throw new IllegalStateException("Unable to parse composition", th);
@@ -137,12 +137,12 @@ public class LottieAnimationView extends AppCompatImageView {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
-    public class b implements h<f.b.a.d> {
+    public class b implements h<f.b_.a.d> {
         public b() {
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public void onResult(f.b.a.d dVar) {
+        public void onResult(f.b_.a.d dVar) {
             LottieAnimationView.this.setComposition(dVar);
         }
     }
@@ -200,7 +200,7 @@ public class LottieAnimationView extends AppCompatImageView {
         j(null);
     }
 
-    private void setCompositionTask(m<f.b.a.d> mVar) {
+    private void setCompositionTask(m<f.b_.a.d> mVar) {
         g();
         f();
         mVar.f(this.a);
@@ -210,17 +210,17 @@ public class LottieAnimationView extends AppCompatImageView {
 
     @Override // android.view.View
     public void buildDrawingCache(boolean z) {
-        f.b.a.c.a("buildDrawingCache");
+        f.b_.a.c.a("buildDrawingCache");
         this.o++;
         super.buildDrawingCache(z);
         if (this.o == 1 && getWidth() > 0 && getHeight() > 0 && getLayerType() == 1 && getDrawingCache(z) == null) {
             setRenderMode(RenderMode.HARDWARE);
         }
         this.o--;
-        f.b.a.c.b("buildDrawingCache");
+        f.b_.a.c.b("buildDrawingCache");
     }
 
-    public <T> void d(f.b.a.s.d dVar, T t, f.b.a.w.c<T> cVar) {
+    public <T> void d(f.b_.a.s.d dVar, T t, f.b_.a.w.c<T> cVar) {
         this.e.c(dVar, t, cVar);
     }
 
@@ -232,7 +232,7 @@ public class LottieAnimationView extends AppCompatImageView {
     }
 
     public final void f() {
-        m<f.b.a.d> mVar = this.p;
+        m<f.b_.a.d> mVar = this.p;
         if (mVar != null) {
             mVar.k(this.a);
             this.p.j(this.b);
@@ -245,7 +245,7 @@ public class LottieAnimationView extends AppCompatImageView {
     }
 
     @Nullable
-    public f.b.a.d getComposition() {
+    public f.b_.a.d getComposition() {
         return this.q;
     }
 
@@ -329,7 +329,7 @@ public class LottieAnimationView extends AppCompatImageView {
             r2 = 1
             goto L3b
         L17:
-            f.b.a.d r1 = r6.q
+            f.b_.a.d r1 = r6.q
             r4 = 0
             if (r1 == 0) goto L27
             boolean r1 = r1.p()
@@ -338,7 +338,7 @@ public class LottieAnimationView extends AppCompatImageView {
             if (r0 >= r1) goto L27
             goto L39
         L27:
-            f.b.a.d r1 = r6.q
+            f.b_.a.d r1 = r6.q
             if (r1 == 0) goto L33
             int r1 = r1.l()
             r5 = 4
@@ -427,7 +427,7 @@ public class LottieAnimationView extends AppCompatImageView {
         h(obtainStyledAttributes.getBoolean(R.styleable.LottieAnimationView_lottie_enableMergePathsForKitKatAndAbove, false));
         int i7 = R.styleable.LottieAnimationView_lottie_colorFilter;
         if (obtainStyledAttributes.hasValue(i7)) {
-            d(new f.b.a.s.d(new String[]{"**"}), k.C, new f.b.a.w.c(new o(obtainStyledAttributes.getColor(i7, 0))));
+            d(new f.b_.a.s.d(new String[]{"**"}), k.C, new f.b_.a.w.c(new o(obtainStyledAttributes.getColor(i7, 0))));
         }
         int i8 = R.styleable.LottieAnimationView_lottie_scale;
         if (obtainStyledAttributes.hasValue(i8)) {
@@ -446,7 +446,7 @@ public class LottieAnimationView extends AppCompatImageView {
             this.e.g0(getScaleType());
         }
         obtainStyledAttributes.recycle();
-        this.e.i0(Boolean.valueOf(f.b.a.v.h.f(getContext()) != 0.0f));
+        this.e.i0(Boolean.valueOf(f.b_.a.v.h.f(getContext()) != 0.0f));
         i();
         this.f = true;
     }
@@ -587,8 +587,8 @@ public class LottieAnimationView extends AppCompatImageView {
         this.l = z;
     }
 
-    public void setComposition(@NonNull f.b.a.d dVar) {
-        if (f.b.a.c.a) {
+    public void setComposition(@NonNull f.b_.a.d dVar) {
+        if (f.b_.a.c.a) {
             Log.v(r, "Set Composition \n" + dVar);
         }
         this.e.setCallback(this);
@@ -615,7 +615,7 @@ public class LottieAnimationView extends AppCompatImageView {
         this.d = i;
     }
 
-    public void setFontAssetDelegate(f.b.a.a aVar) {
+    public void setFontAssetDelegate(f.b_.a.a aVar) {
         this.e.M(aVar);
     }
 
@@ -623,7 +623,7 @@ public class LottieAnimationView extends AppCompatImageView {
         this.e.N(i);
     }
 
-    public void setImageAssetDelegate(f.b.a.b bVar) {
+    public void setImageAssetDelegate(f.b_.a.b bVar) {
         this.e.O(bVar);
     }
 

@@ -11,10 +11,10 @@ import com.luxin.yichuang.bean.LiveThemeBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.e;
-import f.r.a.d.i0;
-import f.r.a.n.g.s;
+import f.g_.a.b;
+import f.g_.a.e;
+import f.r_.a.d.i0;
+import f.r_.a.n.g.s;
 import java.util.ArrayList;
 import java.util.List;
 import q.a.a.c;
@@ -108,10 +108,10 @@ public class LiveThemeAdapter extends BaseRecyclerAdapter<LiveThemeBean> {
         } else {
             imageView2.setImageResource(R.drawable.icon_no_vip_mark);
         }
-        if (f.w.a.b.b.s()) {
+        if (f.w_.a.b.b.s()) {
             if (vip != 5) {
                 imageView2.setVisibility(8);
-            } else if (f.w.a.b.b.t()) {
+            } else if (f.w_.a.b.b.t()) {
                 imageView2.setVisibility(8);
             }
         }
@@ -144,7 +144,7 @@ public class LiveThemeAdapter extends BaseRecyclerAdapter<LiveThemeBean> {
             if (i5 == 2131558783 || i5 == 2131558777) {
                 ImageView imageView7 = (ImageView) baseViewHolder.getView(R.id.iv_ty);
                 imageView7.setVisibility(8);
-                if (liveThemeBean.getAuth() == 1 && liveThemeBean.getId() > 100000 && !f.w.a.b.b.v() && !f.w.a.b.b.g) {
+                if (liveThemeBean.getAuth() == 1 && liveThemeBean.getId() > 100000 && !f.w_.a.b.b.v() && !f.w_.a.b.b.g) {
                     imageView7.setVisibility(0);
                 }
             }
@@ -160,7 +160,7 @@ public class LiveThemeAdapter extends BaseRecyclerAdapter<LiveThemeBean> {
         if (this.b != 2131558780) {
             TemplateEntity C = s.i().C(liveThemeBean.getName(), liveThemeBean.getId());
             boolean z = C != null;
-            boolean t = f.r.a.n.c.t(liveThemeBean);
+            boolean t = f.r_.a.n.c.t(liveThemeBean);
             TextView textView2 = (TextView) baseViewHolder.getView(R.id.tv_yet_download);
             textView2.setVisibility(8);
             if (t) {
@@ -177,14 +177,14 @@ public class LiveThemeAdapter extends BaseRecyclerAdapter<LiveThemeBean> {
                 textView3.setVisibility(8);
             }
             if (C != null && !t) {
-                f.w.a.m.a.b("ddd", "isAdd && !isDownload 删除数据");
+                f.w_.a.m.a.b("ddd", "isAdd && !isDownload 删除数据");
                 if (C.getTemplateIsSel()) {
                     if (s.i().e() > 0) {
                         TemplateEntity templateEntity = s.i().m().get(0);
                         templateEntity.setTemplateIsSel(true);
                         s.i().H(templateEntity);
                     } else {
-                        new f.r.a.n.a().a(true);
+                        new f.r_.a.n.a().a(true);
                     }
                 }
             }

@@ -6,8 +6,8 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import com.alipay.sdk.app.k;
-import f.c.b.a.b;
-import f.c.b.j.n;
+import f.c_.b.a.b;
+import f.c_.b.j.n;
 import java.lang.reflect.Method;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
@@ -44,11 +44,11 @@ public class h extends g {
                 return true;
             }
             k b = k.b(k.NETWORK_ERROR.a());
-            f.c.b.a.j.c(f.c.b.a.j.b(b.a(), b.b(), ""));
+            f.c_.b.a.j.c(f.c_.b.a.j.b(b.a(), b.b(), ""));
             this.a.finish();
             return true;
         }
-        f.c.b.a.j.c(f.c.b.a.j.f());
+        f.c_.b.a.j.c(f.c_.b.a.j.f());
         this.a.finish();
         return true;
     }
@@ -68,7 +68,7 @@ public class h extends g {
         settings.setCacheMode(1);
         this.c.resumeTimers();
         this.c.setVerticalScrollbarOverlay(true);
-        this.c.setDownloadListener(new f.c.b.k.g(this));
+        this.c.setDownloadListener(new f.c_.b.k.g(this));
         try {
             try {
                 this.c.removeJavascriptInterface("searchBoxJavaBridge_");

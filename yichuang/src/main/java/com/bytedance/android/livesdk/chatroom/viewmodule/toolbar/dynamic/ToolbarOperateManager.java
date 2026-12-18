@@ -191,7 +191,7 @@ public final class ToolbarOperateManager {
         }
 
         public final void a() {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "start action " + this.a + ' ' + this.b + " - " + this.c);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "start action " + this.a + ' ' + this.b + " - " + this.c);
             this.d.invoke(this.b);
         }
     }
@@ -221,7 +221,7 @@ public final class ToolbarOperateManager {
 
         public final void a(String str) {
             l.d(str, "it");
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "stop action " + this.a + ' ' + this.b + " - " + this.c + ", reason: " + str);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "stop action " + this.a + ' ' + this.b + " - " + this.c + ", reason: " + str);
         }
     }
 
@@ -442,10 +442,10 @@ public final class ToolbarOperateManager {
         ComponentConfigManager componentConfigManager = this.b;
         if (componentConfigManager != null && (b2 = componentConfigManager.b(newToolbarModel, z, b())) != null) {
             b3.a(newToolbarModel, b2);
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", newToolbarModel.toString() + " updating " + b2.getClass().getSimpleName());
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", newToolbarModel.toString() + " updating " + b2.getClass().getSimpleName());
             return;
         }
-        com.bytedance.android.live.core.b.a.e("NewToolbarLog", "error, updating an unload behavior.");
+        com.bytedance.android.live.core.b_.a.e("NewToolbarLog", "error, updating an unload behavior.");
     }
 
     public final void a(NewToolbarModel newToolbarModel) {
@@ -473,7 +473,7 @@ public final class ToolbarOperateManager {
         l.d(newToolbarModel, "toolbarButton");
         l.d(function12, "action");
         long currentTimeMillis = System.currentTimeMillis();
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "checkThenDoAction " + str + " - " + newToolbarModel + " - " + currentTimeMillis);
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "checkThenDoAction " + str + " - " + newToolbarModel + " - " + currentTimeMillis);
         ToolbarComponentCheckManager.a.a(newToolbarModel, (Function0) ZeusTransformUtils.preCheckCast(new d(str, newToolbarModel, currentTimeMillis, function12), Function0.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new e(str, newToolbarModel, currentTimeMillis), Function1.class, "com.byted.broadcast.lite"));
     }
 
@@ -505,14 +505,14 @@ public final class ToolbarOperateManager {
         if (newToolbarModel.getH() == 2) {
             l.b(bool, "isPortrait");
             if (bool.booleanValue()) {
-                com.bytedance.android.live.core.b.a.b("NewToolbarLog", newToolbarModel + " is only horizon " + str);
+                com.bytedance.android.live.core.b_.a.b("NewToolbarLog", newToolbarModel + " is only horizon " + str);
                 return false;
             }
         }
         if (newToolbarModel.getH() != 1 || bool.booleanValue()) {
             return true;
         }
-        com.bytedance.android.live.core.b.a.b("NewToolbarLog", newToolbarModel + " is only portrait " + str);
+        com.bytedance.android.live.core.b_.a.b("NewToolbarLog", newToolbarModel + " is only portrait " + str);
         return false;
     }
 
@@ -523,10 +523,10 @@ public final class ToolbarOperateManager {
             newToolbarModel.getI().a(Boolean.valueOf(z));
             String str = z2 ? "cmd_specific_behavior_loaded" : "cmd_specific_behavior_un_loaded";
             Object hVar = z2 ? new h(componentConfigManager) : new i(componentConfigManager);
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "realInvokeFunc isLoad：" + z2 + " isInMore：" + z);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "realInvokeFunc isLoad：" + z2 + " isInMore：" + z);
             n.b bVar = (n.b) ZeusTransformUtils.preCheckCast(((Function3) ZeusTransformUtils.preCheckCast(hVar, Function3.class, "com.byted.broadcast.lite")).invoke(newToolbarModel, Boolean.valueOf(z), Boolean.valueOf(b())), n.b.class, "com.byted.broadcast.lite");
             if (bVar != null) {
-                com.bytedance.android.live.core.b.a.c("NewToolbarLog", "realInvokeFunc behavior：" + bVar);
+                com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "realInvokeFunc behavior：" + bVar);
                 function22.invoke(newToolbarModel, bVar);
                 this.d.a(str, new ToolbarBehaviorData(componentConfigManager.d(newToolbarModel, z, b()), z, newToolbarModel.f()));
                 if (z2) {
@@ -549,7 +549,7 @@ public final class ToolbarOperateManager {
         sb.append(" in ");
         sb.append(z ? "more" : "toolbar");
         String sb2 = sb.toString();
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "realInvokeFunc " + str + ' ' + (z2 ? "load" : "unload") + ' ' + str2 + ' ' + sb2);
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "realInvokeFunc " + str + ' ' + (z2 ? "load" : "unload") + ' ' + str2 + ' ' + sb2);
     }
 
     public final void a(ComponentConfigManager componentConfigManager) {

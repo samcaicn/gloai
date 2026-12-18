@@ -21,7 +21,7 @@ import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener;
 import com.bytedance.android.live.liveinteract.api.HandleInteractCallback;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.api.e;
 import com.bytedance.android.live.liveinteract.api.f;
 import com.bytedance.android.live.liveinteract.api.g;
@@ -83,7 +83,7 @@ public class InteractService implements IInteractService {
     private h videoTalkImp;
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public com.ss.avframework.livestreamv2.c.b getLinkClient() {
+    public com.ss.avframework.livestreamv2.c_.b getLinkClient() {
         return null;
     }
 
@@ -152,26 +152,26 @@ public class InteractService implements IInteractService {
 
             @Override // com.bytedance.android.live.liveinteract.api.g
             public int c() {
-                return (int) (((Math.min(UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), UIUtils.getScreenHeight((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) * 16) / 9) * com.bytedance.android.live.liveinteract.multianchor.d.f5584a);
+                return (int) (((Math.min(UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), UIUtils.getScreenHeight((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) * 16) / 9) * com.bytedance.android.live.liveinteract.multianchor.d_.f5584a);
             }
         };
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public BaseLinkWidget createLinkCrossRoomWidget(com.bytedance.android.livesdk.chatroom.g.e eVar) {
-        LinkCrossRoomWidget linkCrossRoomWidget = new LinkCrossRoomWidget((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite"));
+    public BaseLinkWidget createLinkCrossRoomWidget(com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+        LinkCrossRoomWidget linkCrossRoomWidget = new LinkCrossRoomWidget((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite"));
         this.mLinkCrossRoomWidgetWeakRef = new WeakReference<>(linkCrossRoomWidget);
         return linkCrossRoomWidget;
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public BaseLinkWidget createMultiAnchorWidget(com.bytedance.android.livesdk.chatroom.g.e eVar) {
-        return new MultiAnchorLinkWidget((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite"), com.bytedance.android.live.linkpk.c.h());
+    public BaseLinkWidget createMultiAnchorWidget(com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+        return new MultiAnchorLinkWidget((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite"), com.bytedance.android.live.linkpk.c.h());
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public LiveWidget createInteractAudienceAnchorWidget(com.bytedance.android.livesdk.chatroom.g.e eVar) {
-        return new InteractAudienceAnchorWidget((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite"), com.bytedance.android.live.linkpk.d.h());
+    public LiveWidget createInteractAudienceAnchorWidget(com.bytedance.android.livesdk.chatroom.g_.e eVar) {
+        return new InteractAudienceAnchorWidget((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite"), com.bytedance.android.live.linkpk.d.h());
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
@@ -182,8 +182,8 @@ public class InteractService implements IInteractService {
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public BaseLinkWidget createLinkInRoomAudioWidget(com.bytedance.android.live.pushstream.b bVar, com.bytedance.android.livesdk.chatroom.g.f fVar) {
-        LinkInRoomAudioWidget linkInRoomAudioWidget = new LinkInRoomAudioWidget((com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.chatroom.g.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.chatroom.g.f.class, "com.byted.broadcast.lite"));
+    public BaseLinkWidget createLinkInRoomAudioWidget(com.bytedance.android.live.pushstream.b bVar, com.bytedance.android.livesdk.chatroom.g_.f fVar) {
+        LinkInRoomAudioWidget linkInRoomAudioWidget = new LinkInRoomAudioWidget((com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.chatroom.g_.f) ZeusTransformUtils.wrapperContextForParams(fVar, com.bytedance.android.livesdk.chatroom.g_.f.class, "com.byted.broadcast.lite"));
         this.mLinkInRoomAudioWidgetWeakRef = new WeakReference<>(linkInRoomAudioWidget);
         return linkInRoomAudioWidget;
     }
@@ -194,8 +194,8 @@ public class InteractService implements IInteractService {
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public BaseLinkWidget createLinkVideoTalkRoomAnchorWidget(com.bytedance.android.livesdk.chatroom.g.e eVar, com.bytedance.android.live.pushstream.b bVar) {
-        return new VideoTalkRoomAnchorWidget((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite"), com.bytedance.android.live.linkpk.d.h());
+    public BaseLinkWidget createLinkVideoTalkRoomAnchorWidget(com.bytedance.android.livesdk.chatroom.g_.e eVar, com.bytedance.android.live.pushstream.b bVar) {
+        return new VideoTalkRoomAnchorWidget((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite"), com.bytedance.android.live.linkpk.d.h());
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
@@ -228,8 +228,8 @@ public class InteractService implements IInteractService {
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
-    public com.bytedance.android.live.liveinteract.api.data.a.a.a createLiveSeiHelper(a.InterfaceC0110a interfaceC0110a, a.b bVar, a.c cVar, a.d dVar) {
-        return new com.bytedance.android.live.liveinteract.api.c.f((a.InterfaceC0110a) ZeusTransformUtils.wrapperContextForParams(interfaceC0110a, a.InterfaceC0110a.class, "com.byted.broadcast.lite"), (a.b) ZeusTransformUtils.wrapperContextForParams(bVar, a.b.class, "com.byted.broadcast.lite"), (a.c) ZeusTransformUtils.wrapperContextForParams(cVar, a.c.class, "com.byted.broadcast.lite"), (a.d) ZeusTransformUtils.wrapperContextForParams(dVar, a.d.class, "com.byted.broadcast.lite"));
+    public com.bytedance.android.live.liveinteract.api.data.a_.a_.a createLiveSeiHelper(a.InterfaceC0110a interfaceC0110a, a.b bVar, a.c cVar, a.d dVar) {
+        return new com.bytedance.android.live.liveinteract.api.c_.f((a.InterfaceC0110a) ZeusTransformUtils.wrapperContextForParams(interfaceC0110a, a.InterfaceC0110a.class, "com.byted.broadcast.lite"), (a.b) ZeusTransformUtils.wrapperContextForParams(bVar, a.b.class, "com.byted.broadcast.lite"), (a.c) ZeusTransformUtils.wrapperContextForParams(cVar, a.c.class, "com.byted.broadcast.lite"), (a.d) ZeusTransformUtils.wrapperContextForParams(dVar, a.d.class, "com.byted.broadcast.lite"));
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
@@ -273,7 +273,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public boolean isMatching() {
-        return com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().c() || com.bytedance.android.live.linkpk.c.h().f4368c != 0;
+        return com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().c() || com.bytedance.android.live.linkpk.c.h().f4368c != 0;
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
@@ -284,7 +284,7 @@ public class InteractService implements IInteractService {
     /* JADX WARN: Type inference failed for: r7v2, types: [android.content.Context, android.app.Activity, androidx.fragment.app.FragmentActivity] */
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void showPkFeedbackDialog(FragmentActivity fragmentActivity) {
-        ?? r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
+        r7 = (FragmentActivity) ZeusTransformUtils.wrapperContextForParams(fragmentActivity, FragmentActivity.class, "com.byted.broadcast.lite");
         if (r7 == 0) {
             return;
         }
@@ -329,10 +329,10 @@ public class InteractService implements IInteractService {
                     handleInteractCallback2.a(2);
                     return;
                 }
-                if (com.bytedance.android.live.liveinteract.plantform.a.d.a.a() != null) {
-                    if (com.bytedance.android.live.liveinteract.plantform.a.d.a.a().b()) {
-                        com.bytedance.android.live.liveinteract.plantform.a.d.a.a().a(handleInteractCallback2);
-                        com.bytedance.android.live.liveinteract.plantform.a.d.a.a().d("intimate_exclude");
+                if (com.bytedance.android.live.liveinteract.plantform.a.d.a_.a() != null) {
+                    if (com.bytedance.android.live.liveinteract.plantform.a.d.a_.a().b()) {
+                        com.bytedance.android.live.liveinteract.plantform.a.d.a_.a().a(handleInteractCallback2);
+                        com.bytedance.android.live.liveinteract.plantform.a.d.a_.a().d("intimate_exclude");
                         return;
                     } else {
                         handleInteractCallback2.a();
@@ -432,7 +432,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public int getPkState() {
-        int k = g.-CC.s() != null ? g.-CC.s().k() : 0;
+        int k = g.s() != null ? g.s().k() : 0;
         if (l.b(k, 4)) {
             return 1;
         }
@@ -454,7 +454,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public Observable<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.rank.model.e>> syncLinkerRankList(long j, String str, String str2, long j2) {
-        return ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLinkerRankList(j, str, str2, j2);
+        return ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLinkerRankList(j, str, str2, j2);
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
@@ -484,8 +484,8 @@ public class InteractService implements IInteractService {
         if (l.b(linkMode, 8) || l.b(linkMode, 2)) {
             com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.a(str, str2, str3);
             if (equals) {
-                if (com.bytedance.android.live.liveinteract.plantform.a.d.a.a() != null) {
-                    com.bytedance.android.live.liveinteract.plantform.a.d.a.a().a(str, str2, "anchor_stop_normal");
+                if (com.bytedance.android.live.liveinteract.plantform.a.d.a_.a() != null) {
+                    com.bytedance.android.live.liveinteract.plantform.a.d.a_.a().a(str, str2, "anchor_stop_normal");
                 }
             } else {
                 if (!((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().h() || com.bytedance.android.live.liveinteract.plantform.a.c.a.a() == null) {
@@ -498,8 +498,8 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public boolean isMicRoomHost(String str) {
-        if (g.-CC.s() != null) {
-            return g.-CC.s().c(str);
+        if (g.s() != null) {
+            return g.s().c(str);
         }
         return false;
     }
@@ -558,7 +558,7 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public int getLinkMode() {
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             return s.k();
         }
@@ -631,8 +631,8 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public void handleInteractClick() {
-        if (g.-CC.s() != null) {
-            g.-CC.s().o();
+        if (g.s() != null) {
+            g.s().o();
         }
     }
 
@@ -643,12 +643,12 @@ public class InteractService implements IInteractService {
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public Single<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.chatroom.model.interact.d>> getUserWaitingRankPosition(long j, long j2, int i) {
-        return ((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).getUserWaitingRankPosition(j, j2, i, 0);
+        return ((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).getUserWaitingRankPosition(j, j2, i, 0);
     }
 
     @Override // com.bytedance.android.live.liveinteract.api.IInteractService
     public int getCurrentScene() {
-        if (com.bytedance.android.live.liveinteract.plantform.a.d.a.a() != null || com.bytedance.android.live.liveinteract.plantform.a.e.b.a() != null) {
+        if (com.bytedance.android.live.liveinteract.plantform.a.d.a_.a() != null || com.bytedance.android.live.liveinteract.plantform.a.e.b.a() != null) {
             return 4;
         }
         if (m.a.a() == null && n.b.a() == null) {

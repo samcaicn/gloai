@@ -57,7 +57,7 @@ public class b {
         }
 
         public <R> f<R> autoDisposeWithTransformer() {
-            return d.a(com.bytedance.android.live.core.rxutils.autodispose.a.a(this.mDialog.e(), Lifecycle.Event.ON_DESTROY), j.a());
+            return d.a(com.bytedance.android.live.core.rxutils.autodispose.a_.a(this.mDialog.e(), Lifecycle.Event.ON_DESTROY), j.a());
         }
     }
 
@@ -74,7 +74,7 @@ public class b {
         }
 
         public void logThrowable(Throwable th) {
-            com.bytedance.android.live.core.b.a.a(6, this.mTag, th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, this.mTag, th.getStackTrace());
         }
 
         public <S> f<S> autoDispose() {

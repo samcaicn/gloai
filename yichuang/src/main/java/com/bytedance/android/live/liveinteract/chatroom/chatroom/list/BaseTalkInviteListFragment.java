@@ -654,7 +654,7 @@ public abstract class BaseTalkInviteListFragment extends BaseTalkInviteListContr
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteListContract.b
-    public void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar) {
+    public void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar) {
         User owner;
         l.d(bVar, "body");
         LinearLayout linearLayout = this.mEmpty;

@@ -131,7 +131,7 @@ public final class InteractAudienceAnchorKickOutDialog extends com.bytedance.and
             public final void onClick(DialogInterface dialogInterface, int i) {
                 ((DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite")).dismiss();
                 if (InteractAudienceAnchorKickOutDialog.this.getF5396a()) {
-                    d a2 = d.a.a();
+                    d a2 = d.a_.a();
                     if (a2 != null) {
                         String id = InteractAudienceAnchorKickOutDialog.this.getF5397b().getId();
                         l.b(id, "user.id");

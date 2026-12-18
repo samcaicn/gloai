@@ -9,11 +9,11 @@ import android.util.Log;
 import android.util.SparseArray;
 import com.ss.mediakit.medialoader.AVMDLDataLoader;
 import com.ss.ttm.player.MediaPlayer;
-import com.ss.ugc.live.b.a.c.b;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.e;
-import com.ss.ugc.live.b.a.c.f;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.b;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.e;
+import com.ss.ugc.live.b.a.c_.f;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.annotations.SchedulerSupport;
 import java.util.ArrayList;
@@ -41,25 +41,25 @@ public class a extends HandlerThread implements d, f {
     private b.a I;
     private volatile Handler a;
     private volatile Handler b;
-    private com.ss.ugc.live.b.a.c.b c;
+    private com.ss.ugc.live.b.a.c_.b c;
 
     /* renamed from: d, reason: collision with root package name */
     private volatile int f1217d;
 
     /* renamed from: e, reason: collision with root package name */
-    private final List<com.ss.ugc.live.b.a.a.b> f1218e;
+    private final List<com.ss.ugc.live.b.a.a_.b> f1218e;
 
     /* renamed from: f, reason: collision with root package name */
-    private final List<com.ss.ugc.live.b.a.c.a> f1219f;
+    private final List<com.ss.ugc.live.b.a.c_.a> f1219f;
 
     /* renamed from: g, reason: collision with root package name */
     private final List<e> f1220g;
     private final List<Long> h;
     private final SparseArray<Set<g>> i;
-    private final com.ss.ugc.live.b.a.b.a j;
+    private final com.ss.ugc.live.b.a.b_.a j;
     private final long[] k;
     private int l;
-    private com.ss.ugc.live.b.a.c.c m;
+    private com.ss.ugc.live.b.a.c_.c m;
     private volatile boolean n;
     private volatile boolean o;
     private int p;
@@ -87,7 +87,7 @@ public class a extends HandlerThread implements d, f {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a(com.ss.ugc.live.b.a.a.d dVar) {
+    public void a(com.ss.ugc.live.b.a.a_.d dVar) {
         try {
             String str = new String(dVar.b());
             long j = this.F;
@@ -97,7 +97,7 @@ public class a extends HandlerThread implements d, f {
             Log.d("LiveMessageManager", "sendPacketTime = " + j + ", serverTime = " + e2 + ", receivePacketTime = " + currentTimeMillis + ", serverTimeGap = " + (((j2 / 2) + e2) - currentTimeMillis));
             if (TextUtils.equals(str, this.E) && currentTimeMillis > j && j > 0 && e2 > 0 && e2 >= currentTimeMillis && j2 <= 1000) {
                 long j3 = (e2 + (j2 / 2)) - currentTimeMillis;
-                com.ss.ugc.live.b.a.c.b bVar = this.c;
+                com.ss.ugc.live.b.a.c_.b bVar = this.c;
                 if (bVar != null) {
                     bVar.a(j3);
                 }
@@ -108,7 +108,7 @@ public class a extends HandlerThread implements d, f {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public a(com.ss.ugc.live.b.a.a.a aVar) {
+    public a(com.ss.ugc.live.b.a.a_.a aVar) {
         super("LiveMessageManager");
         this.f1217d = 0;
         this.f1218e = new ArrayList();
@@ -118,7 +118,7 @@ public class a extends HandlerThread implements d, f {
         this.f1220g = copyOnWriteArrayList2;
         this.h = new ArrayList();
         this.i = new SparseArray<>();
-        com.ss.ugc.live.b.a.b.a aVar2 = new com.ss.ugc.live.b.a.b.a(this);
+        com.ss.ugc.live.b.a.b_.a aVar2 = new com.ss.ugc.live.b.a.b_.a(this);
         this.j = aVar2;
         this.k = new long[5];
         this.l = 0;
@@ -132,9 +132,9 @@ public class a extends HandlerThread implements d, f {
         this.D = new AtomicInteger(0);
         this.F = 0L;
         this.G = new ArrayList<>();
-        this.I = new b.a() { // from class: com.ss.ugc.live.b.a.a.1
-            @Override // com.ss.ugc.live.b.a.c.b.a
-            public void a(com.ss.ugc.live.b.a.a.e eVar) {
+        this.I = new b.a() { // from class: com.ss.ugc.live.b.a.a_.1
+            @Override // com.ss.ugc.live.b.a.c_.b.a
+            public void a(com.ss.ugc.live.b.a.a_.e eVar) {
                 a.this.x = false;
                 a.this.p = 0;
                 if (a.this.f1217d != 2 || a.this.a == null) {
@@ -160,8 +160,8 @@ public class a extends HandlerThread implements d, f {
                 a(eVar.f1227d, eVar.f1228e);
             }
 
-            @Override // com.ss.ugc.live.b.a.c.b.a
-            public void b(com.ss.ugc.live.b.a.a.e eVar) {
+            @Override // com.ss.ugc.live.b.a.c_.b.a
+            public void b(com.ss.ugc.live.b.a.a_.e eVar) {
                 a.this.x = false;
                 a.this.p = 0;
                 if (a.this.f1217d != 2 || a.this.a == null) {
@@ -174,12 +174,12 @@ public class a extends HandlerThread implements d, f {
                 a(eVar.f1227d, eVar.f1228e);
             }
 
-            private void a(List<com.ss.ugc.live.b.a.a.b> list, long j) {
+            private void a(List<com.ss.ugc.live.b.a.a_.b> list, long j) {
                 b((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"), j);
                 c();
             }
 
-            private void b(List<com.ss.ugc.live.b.a.a.b> list, long j) {
+            private void b(List<com.ss.ugc.live.b.a.a_.b> list, long j) {
                 List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
                 if (list2 == null || list2.isEmpty()) {
                     return;
@@ -188,7 +188,7 @@ public class a extends HandlerThread implements d, f {
                     ArrayList arrayList = new ArrayList();
                     Iterator it = list2.iterator();
                     while (it.hasNext()) {
-                        com.ss.ugc.live.b.a.a.b bVar = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+                        com.ss.ugc.live.b.a.a_.b bVar = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
                         if (bVar.needMonitor()) {
                             a.this.h.add(Long.valueOf(bVar.getMessageId()));
                         }
@@ -206,7 +206,7 @@ public class a extends HandlerThread implements d, f {
                 }
             }
 
-            private void c(List<com.ss.ugc.live.b.a.a.b> list, long j) {
+            private void c(List<com.ss.ugc.live.b.a.a_.b> list, long j) {
                 List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
                 if (list2 == null || list2.isEmpty()) {
                     return;
@@ -214,7 +214,7 @@ public class a extends HandlerThread implements d, f {
                 a.this.a.sendMessageDelayed(a.this.a.obtainMessage(MediaPlayer.MEDIA_PLAYER_OPTION_DISABLE_SHORT_SEEK, list2), j);
             }
 
-            @Override // com.ss.ugc.live.b.a.c.b.a
+            @Override // com.ss.ugc.live.b.a.c_.b.a
             public void a(Exception exc) {
                 a.this.x = false;
                 if (a.this.f1217d != 2 || a.this.b == null) {
@@ -226,7 +226,7 @@ public class a extends HandlerThread implements d, f {
                 a.this.b.sendEmptyMessageDelayed(103, j);
             }
 
-            @Override // com.ss.ugc.live.b.a.c.b.a
+            @Override // com.ss.ugc.live.b.a.c_.b.a
             public void a() {
                 Log.d("LiveMessageManager", "onWebSocketConnected");
                 a.this.h.clear();
@@ -234,7 +234,7 @@ public class a extends HandlerThread implements d, f {
                 a.this.i();
             }
 
-            @Override // com.ss.ugc.live.b.a.c.b.a
+            @Override // com.ss.ugc.live.b.a.c_.b.a
             public void b() {
                 a.m(a.this);
                 Log.d("LiveMessageManager", "onWebSocketDisconnected， ws connect failed count is " + a.this.C);
@@ -260,8 +260,8 @@ public class a extends HandlerThread implements d, f {
                 }
             }
 
-            @Override // com.ss.ugc.live.b.a.c.b.a
-            public void a(com.ss.ugc.live.b.a.a.d dVar) {
+            @Override // com.ss.ugc.live.b.a.c_.b.a
+            public void a(com.ss.ugc.live.b.a.a_.d dVar) {
                 if (a.this.f1217d != 2 || a.this.b == null || dVar == null) {
                     return;
                 }
@@ -277,8 +277,8 @@ public class a extends HandlerThread implements d, f {
                 }
             }
 
-            @Override // com.ss.ugc.live.b.a.c.b.a
-            public void c(com.ss.ugc.live.b.a.a.e eVar) {
+            @Override // com.ss.ugc.live.b.a.c_.b.a
+            public void c(com.ss.ugc.live.b.a.a_.e eVar) {
                 if (a.this.f1217d != 2 || a.this.b == null || eVar == null) {
                     return;
                 }
@@ -295,7 +295,7 @@ public class a extends HandlerThread implements d, f {
                 }
             }
         };
-        this.a = new Handler(Looper.getMainLooper()) { // from class: com.ss.ugc.live.b.a.a.2
+        this.a = new Handler(Looper.getMainLooper()) { // from class: com.ss.ugc.live.b.a.a_.2
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 a.this.a(message);
@@ -306,7 +306,7 @@ public class a extends HandlerThread implements d, f {
         copyOnWriteArrayList.addAll(aVar.c());
         copyOnWriteArrayList2.addAll(aVar.d());
         this.H = aVar.i();
-        com.ss.ugc.live.b.a.c.b a = aVar.a();
+        com.ss.ugc.live.b.a.c_.b a = aVar.a();
         this.c = a;
         if (a != null) {
             a.a(this.I);
@@ -323,7 +323,7 @@ public class a extends HandlerThread implements d, f {
 
     @Override // android.os.HandlerThread
     public void onLooperPrepared() {
-        this.b = new Handler(getLooper()) { // from class: com.ss.ugc.live.b.a.a.3
+        this.b = new Handler(getLooper()) { // from class: com.ss.ugc.live.b.a.a_.3
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 a.this.b(message);
@@ -345,14 +345,14 @@ public class a extends HandlerThread implements d, f {
                     Log.d("LiveMessageManager", "don't need enqueue message, directly dispatch messages");
                     Iterator it = list.iterator();
                     while (it.hasNext()) {
-                        c((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                        c((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
                     }
                     return;
                 }
                 Log.d("LiveMessageManager", "add message list to message queue, size is " + list.size());
                 Iterator it2 = list.iterator();
                 while (it2.hasNext()) {
-                    b((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                    b((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
                 }
                 long currentTimeMillis = System.currentTimeMillis() - this.v;
                 if (currentTimeMillis > 0) {
@@ -372,7 +372,7 @@ public class a extends HandlerThread implements d, f {
                 if (this.f1217d != 2) {
                     return;
                 }
-                com.ss.ugc.live.b.a.a.b bVar = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+                com.ss.ugc.live.b.a.a_.b bVar = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
                 Log.d("LiveMessageManager", "main thread receive single message");
                 if (!this.w) {
                     Log.d("LiveMessageManager", "don't need enqueue message, directly dispatch message");
@@ -399,10 +399,10 @@ public class a extends HandlerThread implements d, f {
                 if (this.n && size > this.s) {
                     size = this.s;
                 }
-                List<com.ss.ugc.live.b.a.a.b> subList = this.f1218e.subList(0, size);
-                Iterator<com.ss.ugc.live.b.a.a.b> it3 = subList.iterator();
+                List<com.ss.ugc.live.b.a.a_.b> subList = this.f1218e.subList(0, size);
+                Iterator<com.ss.ugc.live.b.a.a_.b> it3 = subList.iterator();
                 while (it3.hasNext()) {
-                    com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(it3.next(), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+                    com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(it3.next(), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
                     if (bVar2 != null) {
                         c(bVar2);
                     }
@@ -456,7 +456,7 @@ public class a extends HandlerThread implements d, f {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void b(Message message) {
-        com.ss.ugc.live.b.a.c.b bVar;
+        com.ss.ugc.live.b.a.c_.b bVar;
         switch (message.what) {
             case 101:
                 if (this.f1217d == 2) {
@@ -464,7 +464,7 @@ public class a extends HandlerThread implements d, f {
                 }
                 Log.d("LiveMessageManager", "start message manager");
                 this.f1217d = 2;
-                com.ss.ugc.live.b.a.c.b bVar2 = this.c;
+                com.ss.ugc.live.b.a.c_.b bVar2 = this.c;
                 if (bVar2 != null) {
                     bVar2.a();
                 }
@@ -507,13 +507,13 @@ public class a extends HandlerThread implements d, f {
                 if (this.f1217d != 2 || this.c == null) {
                     return;
                 }
-                this.c.a((com.ss.ugc.live.b.a.a.d) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a.d.class, "com.byted.broadcast.lite"));
+                this.c.a((com.ss.ugc.live.b.a.a_.d) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a_.d.class, "com.byted.broadcast.lite"));
                 return;
             case 108:
                 if (this.f1217d != 2 || this.c == null) {
                     return;
                 }
-                com.ss.ugc.live.b.a.a.e eVar = (com.ss.ugc.live.b.a.a.e) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a.e.class, "com.byted.broadcast.lite");
+                com.ss.ugc.live.b.a.a_.e eVar = (com.ss.ugc.live.b.a.a_.e) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a_.e.class, "com.byted.broadcast.lite");
                 this.c.a(SchedulerSupport.NONE, "ack", eVar.j.getBytes(), eVar.l, eVar.l);
                 return;
             case 109:
@@ -539,13 +539,13 @@ public class a extends HandlerThread implements d, f {
                 if (this.f1217d != 2 || this.c == null) {
                     return;
                 }
-                this.c.b((com.ss.ugc.live.b.a.a.d) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a.d.class, "com.byted.broadcast.lite"));
+                this.c.b((com.ss.ugc.live.b.a.a_.d) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a_.d.class, "com.byted.broadcast.lite"));
                 return;
             case 112:
                 if (this.f1217d != 2 || this.c == null) {
                     return;
                 }
-                com.ss.ugc.live.b.a.a.e eVar2 = (com.ss.ugc.live.b.a.a.e) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a.e.class, "com.byted.broadcast.lite");
+                com.ss.ugc.live.b.a.a_.e eVar2 = (com.ss.ugc.live.b.a.a_.e) ZeusTransformUtils.preCheckCast(message.obj, com.ss.ugc.live.b.a.a_.e.class, "com.byted.broadcast.lite");
                 this.c.a(SchedulerSupport.NONE, "frontier_ack", eVar2.j.getBytes(), eVar2.l, eVar2.l);
                 return;
             default:
@@ -564,8 +564,8 @@ public class a extends HandlerThread implements d, f {
         }
     }
 
-    private void b(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private void b(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (this.o) {
             int size = this.f1218e.size();
             boolean z = false;
@@ -574,7 +574,7 @@ public class a extends HandlerThread implements d, f {
                 if (i >= size) {
                     break;
                 }
-                if (bVar2.getPriority() >= ((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(this.f1218e.get(i), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite")).getPriority()) {
+                if (bVar2.getPriority() >= ((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(this.f1218e.get(i), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite")).getPriority()) {
                     this.f1218e.add(i, bVar2);
                     z = true;
                     break;
@@ -651,11 +651,11 @@ public class a extends HandlerThread implements d, f {
         this.c.b(hashMap);
     }
 
-    private void c(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
-        Iterator<com.ss.ugc.live.b.a.c.a> it = this.f1219f.iterator();
+    private void c(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
+        Iterator<com.ss.ugc.live.b.a.c_.a> it = this.f1219f.iterator();
         while (it.hasNext()) {
-            if (((com.ss.ugc.live.b.a.c.a) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.c.a.class, "com.byted.broadcast.lite")).a(bVar2)) {
+            if (((com.ss.ugc.live.b.a.c_.a) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.c_.a.class, "com.byted.broadcast.lite")).a(bVar2)) {
                 Iterator<e> it2 = this.f1220g.iterator();
                 while (it2.hasNext()) {
                     ((e) ZeusTransformUtils.preCheckCast(it2.next(), e.class, "com.byted.broadcast.lite")).a(bVar2);
@@ -666,8 +666,8 @@ public class a extends HandlerThread implements d, f {
         d(bVar2);
     }
 
-    private void d(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    private void d(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         Set set = (Set) ZeusTransformUtils.preCheckCast(this.i.get(bVar2.getIntType()), Set.class, "com.byted.broadcast.lite");
         if (set == null || set.isEmpty()) {
             return;
@@ -678,7 +678,7 @@ public class a extends HandlerThread implements d, f {
         }
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void a(int i, g gVar) {
         g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, "com.byted.broadcast.lite");
         if (gVar2 == null) {
@@ -692,7 +692,7 @@ public class a extends HandlerThread implements d, f {
         set.add(gVar2);
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void b(int i, g gVar) {
         Set set;
         g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, "com.byted.broadcast.lite");
@@ -702,7 +702,7 @@ public class a extends HandlerThread implements d, f {
         set.remove(gVar2);
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void a(g gVar) {
         g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, "com.byted.broadcast.lite");
         if (gVar2 == null) {
@@ -717,7 +717,7 @@ public class a extends HandlerThread implements d, f {
         }
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void a() {
         if (this.f1217d == 2 || this.f1217d == 1) {
             return;
@@ -730,7 +730,7 @@ public class a extends HandlerThread implements d, f {
         }
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void a(boolean z) {
         if (z) {
             this.j.a();
@@ -741,7 +741,7 @@ public class a extends HandlerThread implements d, f {
         this.b.sendEmptyMessage(z ? 104 : 102);
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void b() {
         this.f1217d = 4;
         if (getLooper() != null) {
@@ -753,7 +753,7 @@ public class a extends HandlerThread implements d, f {
             }
             quit();
         }
-        com.ss.ugc.live.b.a.c.b bVar = this.c;
+        com.ss.ugc.live.b.a.c_.b bVar = this.c;
         if (bVar != null) {
             bVar.c("release");
             this.c.c();
@@ -766,14 +766,14 @@ public class a extends HandlerThread implements d, f {
         this.i.clear();
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
-    public void a(com.ss.ugc.live.b.a.a.b bVar) {
-        a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), false);
+    @Override // com.ss.ugc.live.b.a.c_.d
+    public void a(com.ss.ugc.live.b.a.a_.b bVar) {
+        a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), false);
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
-    public void a(com.ss.ugc.live.b.a.a.b bVar, boolean z) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    @Override // com.ss.ugc.live.b.a.c_.d
+    public void a(com.ss.ugc.live.b.a.a_.b bVar, boolean z) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 == null) {
             return;
         }
@@ -784,12 +784,12 @@ public class a extends HandlerThread implements d, f {
         }
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void a(e eVar) {
         this.f1220g.add((e) ZeusTransformUtils.wrapperContextForParams(eVar, e.class, "com.byted.broadcast.lite"));
     }
 
-    @Override // com.ss.ugc.live.b.a.c.d
+    @Override // com.ss.ugc.live.b.a.c_.d
     public void b(e eVar) {
         this.f1220g.remove((e) ZeusTransformUtils.wrapperContextForParams(eVar, e.class, "com.byted.broadcast.lite"));
     }
@@ -798,7 +798,7 @@ public class a extends HandlerThread implements d, f {
         if (this.f1217d != 2) {
             return;
         }
-        com.ss.ugc.live.b.a.c.b bVar = this.c;
+        com.ss.ugc.live.b.a.c_.b bVar = this.c;
         if ((bVar == null || !bVar.d()) && this.b != null) {
             Log.d("LiveMessageManager", "trigger fallback timer");
             c();
@@ -818,7 +818,7 @@ public class a extends HandlerThread implements d, f {
         if (this.f1217d != 2) {
             return;
         }
-        com.ss.ugc.live.b.a.c.b bVar = this.c;
+        com.ss.ugc.live.b.a.c_.b bVar = this.c;
         if ((bVar == null || bVar.d()) && this.b != null) {
             Log.d("LiveMessageManager", "trigger heartbeat timer");
             d();
@@ -833,7 +833,7 @@ public class a extends HandlerThread implements d, f {
         this.b.removeMessages(110);
     }
 
-    @Override // com.ss.ugc.live.b.a.c.f
+    @Override // com.ss.ugc.live.b.a.c_.f
     public void a(long j, int i, int i2, long j2) {
         f fVar = this.H;
         if (fVar != null) {

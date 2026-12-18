@@ -1,8 +1,8 @@
 package com.bytedance.android.livesdk.feed.tab.api;
 
-import com.bytedance.android.live.network.response.a;
-import com.bytedance.android.livesdk.feed.k.f;
-import com.bytedance.android.livesdk.feed.k.g;
+import com.bytedance.android.live.network.response.a_;
+import com.bytedance.android.livesdk.feed.k_.f;
+import com.bytedance.android.livesdk.feed.k_.g;
 import com.bytedance.retrofit2.http.GET;
 import com.bytedance.retrofit2.http.Query;
 import io.reactivex.Observable;

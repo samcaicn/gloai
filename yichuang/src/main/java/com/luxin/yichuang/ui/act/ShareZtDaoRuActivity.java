@@ -19,11 +19,11 @@ import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.bean.UserBean;
 import com.six.common.pop.TipPop;
-import f.r.a.d.i0;
-import f.r.a.n.g.s;
-import f.r.a.p.c0;
-import f.w.a.m.e;
-import f.w.a.m.f;
+import f.r_.a.d.i0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.c0;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
 import java.io.File;
 import java.io.InputStream;
 import java.util.Timer;
@@ -97,12 +97,12 @@ public class ShareZtDaoRuActivity extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.ShareZtDaoRuActivity$b$b$a */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class a implements f.w.a.i.b.a {
+            public class a implements f.w_.a.i.b.a {
                 public a() {
                 }
 
                 /* JADX WARN: Type inference failed for: r0v8, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ShareZtDaoRuActivity] */
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     if (RunnableC0075b.this.a.contains("成功")) {
                         var r0 = ShareZtDaoRuActivity.this;
@@ -112,7 +112,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
                     ShareZtDaoRuActivity.this.finish();
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -166,8 +166,8 @@ public class ShareZtDaoRuActivity extends BaseActivity {
             String sb2 = sb.toString();
             e.e(sb2);
             String str5 = sb2 + str4 + c0.a(ShareZtDaoRuActivity.this.i);
-            f.w.a.m.c.e(str5);
-            f.w.a.m.a.b("aaat", "zipSavaPath:" + str5);
+            f.w_.a.m.c.e(str5);
+            f.w_.a.m.a.b("aaat", "zipSavaPath:" + str5);
             ShareZtDaoRuActivity shareZtDaoRuActivity = ShareZtDaoRuActivity.this;
             TemplateEntity templateEntity2 = shareZtDaoRuActivity.j;
             shareZtDaoRuActivity.O(templateEntity2, str5);
@@ -197,23 +197,23 @@ public class ShareZtDaoRuActivity extends BaseActivity {
                     if (!z) {
                         str = sb2;
                     }
-                    f.w.a.m.a.b("aaat", "fileSavePath:" + str);
+                    f.w_.a.m.a.b("aaat", "fileSavePath:" + str);
                     StringBuilder sb3 = new StringBuilder();
                     sb3.append(str);
                     str2 = File.separator;
                     sb3.append(str2);
                     sb3.append("ztJson.txt");
                     String sb4 = sb3.toString();
-                    f.w.a.m.a.b("aaat", "txtPath:" + sb4);
+                    f.w_.a.m.a.b("aaat", "txtPath:" + sb4);
                     z2 = e.z(sb4);
-                    f.w.a.m.a.b("aaat", "ztJson:" + z2);
+                    f.w_.a.m.a.b("aaat", "ztJson:" + z2);
                 } catch (Throwable th) {
                     th = th;
                     ShareZtDaoRuActivity.this.o();
                     ShareZtDaoRuActivity.this.N();
                     e.e(sb2);
-                    f.w.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
-                    f.w.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
+                    f.w_.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
+                    f.w_.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
                     ShareZtDaoRuActivity.this.m().post(new RunnableC0075b("场景组导入失败", templateEntity2));
                     throw th;
                 }
@@ -226,25 +226,25 @@ public class ShareZtDaoRuActivity extends BaseActivity {
                 ShareZtDaoRuActivity.this.o();
                 ShareZtDaoRuActivity.this.N();
                 e.e(sb2);
-                f.w.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
-                f.w.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
+                f.w_.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
+                f.w_.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
                 ShareZtDaoRuActivity.this.m().post(new RunnableC0075b("场景组导入失败", templateEntity2));
                 throw th;
             }
             if (!TextUtils.isEmpty(z2)) {
                 LiveThemeBean liveThemeBean = (LiveThemeBean) f.c().fromJson(z2, LiveThemeBean.class);
-                String str6 = f.w.a.b.a.h + str2 + liveThemeBean.getName();
-                f.w.a.m.c.f(str6);
+                String str6 = f.w_.a.b.a.h + str2 + liveThemeBean.getName();
+                f.w_.a.m.c.f(str6);
                 File[] listFiles2 = new File(str).listFiles();
                 if (listFiles2 != null) {
                     for (File file2 : listFiles2) {
                         if (file2.isFile()) {
                             String name = file2.getName();
                             if (!name.endsWith(".txt") && !name.endsWith(".zip")) {
-                                f.w.a.m.a.b("aaat", "解压后的各文件路径:" + file2.getAbsolutePath());
-                                f.w.a.m.a.b("aaat", "解压后的各文件_name:" + name);
+                                f.w_.a.m.a.b("aaat", "解压后的各文件路径:" + file2.getAbsolutePath());
+                                f.w_.a.m.a.b("aaat", "解压后的各文件_name:" + name);
                                 String str7 = str6 + File.separator + name;
-                                f.w.a.m.a.b("aaat", "导入的主题各文件需要保存的路径:" + str7);
+                                f.w_.a.m.a.b("aaat", "导入的主题各文件需要保存的路径:" + str7);
                                 if (!e.r(str7)) {
                                     e.x(file2, new File(str7));
                                 }
@@ -253,7 +253,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
                     }
                 }
                 if (e.t(str6)) {
-                    templateEntity = new f.r.a.n.a().f(liveThemeBean, false);
+                    templateEntity = new f.r_.a.n.a().f(liveThemeBean, false);
                     try {
                         i0 i0Var = new i0();
                         i0Var.j(1);
@@ -262,19 +262,19 @@ public class ShareZtDaoRuActivity extends BaseActivity {
                         ShareZtDaoRuActivity.this.o();
                         ShareZtDaoRuActivity.this.N();
                         e.e(sb2);
-                        f.w.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
-                        f.w.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
+                        f.w_.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
+                        f.w_.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
                         m = ShareZtDaoRuActivity.this.m();
                         runnableC0075b = new RunnableC0075b(str3, templateEntity);
                     } catch (Exception e2) {
                         e = e2;
                         e.printStackTrace();
-                        f.w.a.m.a.b("aaat", "catch:" + e.getMessage());
+                        f.w_.a.m.a.b("aaat", "catch:" + e.getMessage());
                         ShareZtDaoRuActivity.this.o();
                         ShareZtDaoRuActivity.this.N();
                         e.e(sb2);
-                        f.w.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
-                        f.w.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
+                        f.w_.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
+                        f.w_.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
                         m = ShareZtDaoRuActivity.this.m();
                         runnableC0075b = new RunnableC0075b("场景组导入失败", templateEntity);
                         m.post(runnableC0075b);
@@ -289,8 +289,8 @@ public class ShareZtDaoRuActivity extends BaseActivity {
             ShareZtDaoRuActivity.this.o();
             ShareZtDaoRuActivity.this.N();
             e.e(sb2);
-            f.w.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
-            f.w.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
+            f.w_.a.m.a.b("aaat", "finally_fileSavePath:" + sb2);
+            f.w_.a.m.a.b("aaat", "finally_zipSavaPath:" + str5);
             m = ShareZtDaoRuActivity.this.m();
             runnableC0075b = new RunnableC0075b(str3, templateEntity);
             m.post(runnableC0075b);
@@ -298,7 +298,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
     }
 
     public static void P(Context context, Uri uri) {
-        f.w.a.b.c.i().e(ShareZtDaoRuActivity.class);
+        f.w_.a.b.c.i().e(ShareZtDaoRuActivity.class);
         Intent intent = new Intent(context, (Class<?>) ShareZtDaoRuActivity.class);
         intent.setData(uri);
         context.startActivity(intent);
@@ -478,7 +478,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
         super.onResume();
         this.rlLogin.setVisibility(8);
         this.llDaoRu.setVisibility(8);
-        if (!f.w.a.b.b.n()) {
+        if (!f.w_.a.b.b.n()) {
             this.rlLogin.setVisibility(0);
             return;
         }
@@ -487,7 +487,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
         }
         this.llDaoRu.setVisibility(0);
         int q = s.i().q();
-        UserBean j = f.w.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         String str3 = "非会员";
         if (j.getVipStatus() == 1) {
             if (j.getVipType2() == 4) {
@@ -566,7 +566,7 @@ public class ShareZtDaoRuActivity extends BaseActivity {
             this.tvDaoRuZipName.setVisibility(8);
         }
         SpannableString spannableString = new SpannableString("导入规则：\n特邀会员可导入1组场景\n普通会员可导入2组场景\nSVIP超级会员可无限制导入\n金牌会员可无限制导入/导出");
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099828)), 53, 58, 17);
+        spannableString.setSpan(new ForegroundColorSpan(f.w_.a.m.c.p(2131099828)), 53, 58, 17);
         this.tvDaoRuRule.setText(spannableString);
     }
 

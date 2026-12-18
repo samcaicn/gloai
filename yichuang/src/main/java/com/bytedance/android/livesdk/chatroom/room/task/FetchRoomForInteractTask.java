@@ -48,7 +48,7 @@ public final class FetchRoomForInteractTask extends IRoomTask {
 
         @Override // com.bytedance.android.livesdk.chatroom.detail.a.InterfaceC0059a
         public void a(int i, String str) {
-            com.bytedance.android.live.core.b.a.e("FetchRoomForInteractTask", "fetchRoomStateForInteract, fetch fail:errorCode=" + i + ",errMsg=" + str);
+            com.bytedance.android.live.core.b_.a.e("FetchRoomForInteractTask", "fetchRoomStateForInteract, fetch fail:errorCode=" + i + ",errMsg=" + str);
         }
 
         @Override // com.bytedance.android.livesdk.chatroom.detail.a.InterfaceC0059a

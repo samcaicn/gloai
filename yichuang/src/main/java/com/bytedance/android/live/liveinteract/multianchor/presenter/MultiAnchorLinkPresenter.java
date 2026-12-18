@@ -23,7 +23,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerCloseContent;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerLeaveContent;
 import com.bytedance.common.utility.Logger;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.SingleConverter;
 import io.reactivex.functions.Consumer;
@@ -125,13 +125,13 @@ public final class MultiAnchorLinkPresenter extends n<IMultiAnchorLinkView> impl
     }
 
     public final void a() {
-        LinkAnchorApi linkAnchorApi = (LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite");
+        LinkAnchorApi linkAnchorApi = (LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite");
         long j = c.h().f4368c;
         Room room = this.f5690b;
         ((ac) ZeusTransformUtils.preCheckCast(linkAnchorApi.switchScene(j, room != null ? room.getRoomId() : 0L, 7, 1).as((SingleConverter) ZeusTransformUtils.preCheckCast(r(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.f5692a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         IMultiAnchorLinkView iMultiAnchorLinkView;
         IMultiAnchorLinkView iMultiAnchorLinkView2;
         LinkerCloseContent linkerCloseContent;
@@ -140,7 +140,7 @@ public final class MultiAnchorLinkPresenter extends n<IMultiAnchorLinkView> impl
         IMultiAnchorLinkView iMultiAnchorLinkView4;
         com.bytedance.android.livesdk.message.linker.d dVar;
         f fVar;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, ch.class)) {
             int i = ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).a;
             if (i == 2) {

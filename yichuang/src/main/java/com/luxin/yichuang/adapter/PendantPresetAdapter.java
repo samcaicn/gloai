@@ -16,13 +16,13 @@ import com.luxin.yichuang.view.RingProgressBar;
 import com.noober.background.drawable.DrawableCreator;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.n.e;
-import f.r.a.n.g.n;
-import f.r.a.n.g.o;
-import f.r.a.p.d0;
-import f.w.a.b.b;
-import f.w.a.m.c;
-import f.w.a.m.f;
+import f.g_.a.n.e;
+import f.r_.a.n.g.n;
+import f.r_.a.n.g.o;
+import f.r_.a.p.d0;
+import f.w_.a.b.b;
+import f.w_.a.m.c;
+import f.w_.a.m.f;
 import java.io.File;
 import java.util.List;
 
@@ -127,7 +127,7 @@ public class PendantPresetAdapter extends BaseRecyclerAdapter<PendantBean.ListDT
             textView.setVisibility(0);
         }
         textView2.setText(listDTO.getPendantName());
-        f.g.a.b.u(getContext()).t(listDTO.getCoverUrl()).q0(new e().Z(2131232369).i(2131232369)).A0(imageView);
+        f.g_.a.b.u(getContext()).t(listDTO.getCoverUrl()).q0(new e().Z(2131232369).i(2131232369)).A0(imageView);
         if (this.a == baseViewHolder.getAdapterPosition()) {
             progressBar.setVisibility(0);
             imageView3.setVisibility(8);
@@ -137,7 +137,7 @@ public class PendantPresetAdapter extends BaseRecyclerAdapter<PendantBean.ListDT
     public final void b(PendantBean.ListDTO listDTO, TextView textView) {
         PendantCustomEntity j = n.c().j(listDTO.getId());
         if (j != null) {
-            for (BgBean.RelevancePendantBean relevancePendantBean : f.r.a.n.c.i) {
+            for (BgBean.RelevancePendantBean relevancePendantBean : f.r_.a.n.c.i) {
                 if (j.getId().longValue() == relevancePendantBean.getId()) {
                     textView.setText("已关联到\n第" + d0.a(relevancePendantBean.getTier()));
                     textView.setVisibility(0);

@@ -15,13 +15,13 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.SuoLueTuEntity;
-import f.g.a.n.d;
-import f.g.a.n.h.j;
-import f.r.a.n.g.r;
-import f.w.a.m.c;
-import f.w.a.m.e;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import f.g_.a.n.d;
+import f.g_.a.n.h.j;
+import f.r_.a.n.g.r;
+import f.w_.a.m.c;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
+import f.w_.a.m.i;
 import java.io.File;
 import java.util.List;
 import java.util.Vector;
@@ -147,7 +147,7 @@ public class LsShowBgAdapter extends BaseQuickAdapter<BgBean, BaseViewHolder> {
         if (i.d("ykq_sel_cj_cunt", 0) >= 5) {
             baseViewHolder.getView(R.id.tv_use).setVisibility(8);
         }
-        f.w.a.m.a.b("aaat", "bgBean.getBgThumbnailUrl():" + bgBean.getBgThumbnailUrl());
+        f.w_.a.m.a.b("aaat", "bgBean.getBgThumbnailUrl():" + bgBean.getBgThumbnailUrl());
         String bgThumbnailUrl = bgBean.getBgThumbnailUrl();
         if (!TextUtils.isEmpty(bgThumbnailUrl)) {
             SuoLueTuEntity d = r.b().d(bgThumbnailUrl);
@@ -161,9 +161,9 @@ public class LsShowBgAdapter extends BaseQuickAdapter<BgBean, BaseViewHolder> {
             } else {
                 this.d.remove(bgBean.getBgThumbnailUrl());
             }
-            f.g.a.e i = f.g.a.b.u(this.a).i();
+            f.g_.a.e i = f.g_.a.b.u(this.a).i();
             i.G0(bgThumbnailUrl);
-            f.g.a.e i2 = i.Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading);
+            f.g_.a.e i2 = i.Z(R.drawable.ic_float_loading).i(R.drawable.ic_float_loading);
             i2.C0(new a(z, bgBean));
             i2.A0(imageView);
         } else {

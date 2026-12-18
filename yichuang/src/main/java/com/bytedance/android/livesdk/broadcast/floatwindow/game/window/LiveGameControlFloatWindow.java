@@ -294,7 +294,7 @@ public final class LiveGameControlFloatWindow extends IFloatStateListenerAdapter
             public void a() {
                 this.a.d = true;
             }
-        }, f.a.class, "com.byted.broadcast.lite"));
+        }, f.a_.class, "com.byted.broadcast.lite"));
         com.bytedance.android.livesdk.floatwindow.g.a(context2).a((View) ZeusTransformUtils.preCheckCast(fVar, View.class, "com.byted.broadcast.lite")).a("control_view").c(2).a(an.a(com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f.a)).b(an.a(com.bytedance.android.livesdk.broadcast.floatwindow.game.window.f.b)).a(0, 0).a(300, (TimeInterpolator) ZeusTransformUtils.preCheckCast(new AccelerateDecelerateInterpolator(), TimeInterpolator.class, "com.byted.broadcast.lite")).a((com.bytedance.android.livesdk.floatwindow.d) ZeusTransformUtils.preCheckCast(new DummyViewStateListener() { // from class: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.2
             @Override // com.bytedance.android.livesdk.floatwindow.DummyViewStateListener, com.bytedance.android.livesdk.floatwindow.d
             public void a(int i, int i2) {
@@ -601,7 +601,7 @@ public final class LiveGameControlFloatWindow extends IFloatStateListenerAdapter
             z zVar = z.a;
             String format = String.format("ctrlView size is wrong, width=%d, height=%d", Arrays.copyOf(new Object[]{Integer.valueOf(LiveGameControlFloatWindow.this.b.getWidth()), Integer.valueOf(LiveGameControlFloatWindow.this.b.getHeight())}, 2));
             kotlin.jvm.internal.l.c(format, "java.lang.String.format(format, *args)");
-            com.bytedance.android.live.core.b.a.e("GameUiStateMachine", format);
+            com.bytedance.android.live.core.b_.a.e("GameUiStateMachine", format);
             LiveGameControlFloatWindow.this.b.measure(0, 0);
             com.bytedance.android.livesdk.floatwindow.f fVar2 = LiveGameControlFloatWindow.this.a;
             if (fVar2 != null && (h = fVar2.h()) != null) {
@@ -610,7 +610,7 @@ public final class LiveGameControlFloatWindow extends IFloatStateListenerAdapter
             z zVar2 = z.a;
             String format2 = String.format("ctrlView size after measured, measuredWidth=%d, measuredHeight=%d", Arrays.copyOf(new Object[]{Integer.valueOf(LiveGameControlFloatWindow.this.b.getMeasuredWidth()), Integer.valueOf(LiveGameControlFloatWindow.this.b.getMeasuredHeight())}, 2));
             kotlin.jvm.internal.l.c(format2, "java.lang.String.format(format, *args)");
-            com.bytedance.android.live.core.b.a.e("GameUiStateMachine", format2);
+            com.bytedance.android.live.core.b_.a.e("GameUiStateMachine", format2);
         }
     }
 

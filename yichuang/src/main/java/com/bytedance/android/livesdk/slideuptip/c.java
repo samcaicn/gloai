@@ -100,7 +100,7 @@ public class c extends l {
                 try {
                     this.k.h();
                 } catch (Exception e) {
-                    com.bytedance.android.live.core.b.a.e("endFakeDrag", e.getMessage());
+                    com.bytedance.android.live.core.b_.a.e("endFakeDrag", e.getMessage());
                 }
             }
             l.a aVar = this.o;
@@ -114,7 +114,7 @@ public class c extends l {
                 try {
                     this.k.h();
                 } catch (Exception e2) {
-                    com.bytedance.android.live.core.b.a.e("endFakeDrag", e2.getMessage());
+                    com.bytedance.android.live.core.b_.a.e("endFakeDrag", e2.getMessage());
                 }
             }
         } else {
@@ -127,7 +127,7 @@ public class c extends l {
                 try {
                     this.k.b(y2);
                 } catch (Exception e3) {
-                    com.bytedance.android.live.core.b.a.e("fakeDragBy", e3.getMessage());
+                    com.bytedance.android.live.core.b_.a.e("fakeDragBy", e3.getMessage());
                 }
                 this.l += y2;
             }
@@ -137,11 +137,11 @@ public class c extends l {
 
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        com.bytedance.android.livesdk.b.a().b();
+        com.bytedance.android.livesdk.b_.a().b();
     }
 
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        com.bytedance.android.livesdk.b.a().c();
+        com.bytedance.android.livesdk.b_.a().c();
     }
 }

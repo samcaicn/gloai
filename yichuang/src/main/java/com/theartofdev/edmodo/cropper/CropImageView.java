@@ -23,9 +23,9 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import androidx.exifinterface.media.ExifInterface;
 import com.theartofdev.edmodo.cropper.CropOverlayView;
-import f.y.a.a.a;
-import f.y.a.a.b;
-import f.y.a.a.c;
+import f.y_.a.a.a;
+import f.y_.a.a.b;
+import f.y_.a.a.c;
 import java.lang.ref.WeakReference;
 import java.util.UUID;
 
@@ -42,8 +42,8 @@ public class CropImageView extends FrameLayout {
     public int I;
     public boolean J;
     public Uri K;
-    public WeakReference<f.y.a.a.b> L;
-    public WeakReference<f.y.a.a.a> M;
+    public WeakReference<f.y_.a.a.b> L;
+    public WeakReference<f.y_.a.a.a> M;
     public c a;
     public final ImageView b;
     public final CropOverlayView c;
@@ -54,7 +54,7 @@ public class CropImageView extends FrameLayout {
     public final ProgressBar f317f;
     public final float[] g;
     public final float[] h;
-    public f.y.a.a.d i;
+    public f.y_.a.a.d i;
     public Bitmap j;
     public int k;
     public int l;
@@ -234,23 +234,23 @@ public class CropImageView extends FrameLayout {
             n();
             int i = this.l;
             if (i > 0) {
-                this.d.postRotate(i, f.y.a.a.c.q(this.g), f.y.a.a.c.r(this.g));
+                this.d.postRotate(i, f.y_.a.a.c.q(this.g), f.y_.a.a.c.r(this.g));
                 n();
             }
-            float min = Math.min(f2 / f.y.a.a.c.x(this.g), f3 / f.y.a.a.c.t(this.g));
+            float min = Math.min(f2 / f.y_.a.a.c.x(this.g), f3 / f.y_.a.a.c.t(this.g));
             ScaleType scaleType = this.r;
             if (scaleType == ScaleType.FIT_CENTER || ((scaleType == ScaleType.CENTER_INSIDE && min < 1.0f) || (min > 1.0f && this.v))) {
-                this.d.postScale(min, min, f.y.a.a.c.q(this.g), f.y.a.a.c.r(this.g));
+                this.d.postScale(min, min, f.y_.a.a.c.q(this.g), f.y_.a.a.c.r(this.g));
                 n();
             }
             float f4 = this.m ? -this.E : this.E;
             float f5 = this.n ? -this.E : this.E;
-            this.d.postScale(f4, f5, f.y.a.a.c.q(this.g), f.y.a.a.c.r(this.g));
+            this.d.postScale(f4, f5, f.y_.a.a.c.q(this.g), f.y_.a.a.c.r(this.g));
             n();
             this.d.mapRect(cropWindowRect);
             if (z) {
-                this.F = f2 > f.y.a.a.c.x(this.g) ? 0.0f : Math.max(Math.min((f2 / 2.0f) - cropWindowRect.centerX(), -f.y.a.a.c.u(this.g)), getWidth() - f.y.a.a.c.v(this.g)) / f4;
-                this.G = f3 <= f.y.a.a.c.t(this.g) ? Math.max(Math.min((f3 / 2.0f) - cropWindowRect.centerY(), -f.y.a.a.c.w(this.g)), getHeight() - f.y.a.a.c.p(this.g)) / f5 : 0.0f;
+                this.F = f2 > f.y_.a.a.c.x(this.g) ? 0.0f : Math.max(Math.min((f2 / 2.0f) - cropWindowRect.centerX(), -f.y_.a.a.c.u(this.g)), getWidth() - f.y_.a.a.c.v(this.g)) / f4;
+                this.G = f3 <= f.y_.a.a.c.t(this.g) ? Math.max(Math.min((f3 / 2.0f) - cropWindowRect.centerY(), -f.y_.a.a.c.w(this.g)), getHeight() - f.y_.a.a.c.p(this.g)) / f5 : 0.0f;
             } else {
                 this.F = Math.min(Math.max(this.F * f4, -cropWindowRect.left), (-cropWindowRect.right) + f2) / f4;
                 this.G = Math.min(Math.max(this.G * f5, -cropWindowRect.top), (-cropWindowRect.bottom) + f3) / f5;
@@ -327,7 +327,7 @@ public class CropImageView extends FrameLayout {
         if (bitmap == null) {
             return null;
         }
-        return f.y.a.a.c.s(getCropPoints(), bitmap.getWidth() * i, i * bitmap.getHeight(), this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY());
+        return f.y_.a.a.c.s(getCropPoints(), bitmap.getWidth() * i, i * bitmap.getHeight(), this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY());
     }
 
     public CropShape getCropShape() {
@@ -405,12 +405,12 @@ public class CropImageView extends FrameLayout {
         int i5 = requestSizeOptions != requestSizeOptions2 ? i2 : 0;
         if (this.C != null && (this.D > 1 || requestSizeOptions == RequestSizeOptions.SAMPLING)) {
             i3 = i4;
-            bitmap = f.y.a.a.c.d(getContext(), this.C, getCropPoints(), this.l, this.j.getWidth() * this.D, this.j.getHeight() * this.D, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), i4, i5, this.m, this.n).a;
+            bitmap = f.y_.a.a.c.d(getContext(), this.C, getCropPoints(), this.l, this.j.getWidth() * this.D, this.j.getHeight() * this.D, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), i4, i5, this.m, this.n).a;
         } else {
             i3 = i4;
-            bitmap = f.y.a.a.c.g(this.j, getCropPoints(), this.l, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), this.m, this.n).a;
+            bitmap = f.y_.a.a.c.g(this.j, getCropPoints(), this.l, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), this.m, this.n).a;
         }
-        return f.y.a.a.c.y(bitmap, i3, i5, requestSizeOptions);
+        return f.y_.a.a.c.y(bitmap, i3, i5, requestSizeOptions);
     }
 
     public void k(int i, int i2, RequestSizeOptions requestSizeOptions) {
@@ -553,9 +553,9 @@ public class CropImageView extends FrameLayout {
                 if (uri != null) {
                     String string = bundle.getString("LOADED_IMAGE_STATE_BITMAP_KEY");
                     if (string != null) {
-                        Pair<String, WeakReference<Bitmap>> pair = f.y.a.a.c.g;
-                        Bitmap bitmap = (pair == null || !((String) pair.first).equals(string)) ? null : (Bitmap) ((WeakReference) f.y.a.a.c.g.second).get();
-                        f.y.a.a.c.g = null;
+                        Pair<String, WeakReference<Bitmap>> pair = f.y_.a.a.c.g;
+                        Bitmap bitmap = (pair == null || !((String) pair.first).equals(string)) ? null : (Bitmap) ((WeakReference) f.y_.a.a.c.g.second).get();
+                        f.y_.a.a.c.g = null;
                         if (bitmap != null && !bitmap.isRecycled()) {
                             s(bitmap, 0, uri, bundle.getInt("LOADED_SAMPLE_SIZE"), 0);
                         }
@@ -599,22 +599,22 @@ public class CropImageView extends FrameLayout {
 
     @Override // android.view.View
     public Parcelable onSaveInstanceState() {
-        f.y.a.a.b bVar;
+        f.y_.a.a.b bVar;
         if (this.C == null && this.j == null && this.q < 1) {
             return super.onSaveInstanceState();
         }
         Bundle bundle = new Bundle();
         Uri uri = this.C;
         if (this.s && uri == null && this.q < 1) {
-            uri = f.y.a.a.c.D(getContext(), this.j, this.K);
+            uri = f.y_.a.a.c.D(getContext(), this.j, this.K);
             this.K = uri;
         }
         if (uri != null && this.j != null) {
             String uuid = UUID.randomUUID().toString();
-            f.y.a.a.c.g = new Pair<>(uuid, new WeakReference(this.j));
+            f.y_.a.a.c.g = new Pair<>(uuid, new WeakReference(this.j));
             bundle.putString("LOADED_IMAGE_STATE_BITMAP_KEY", uuid);
         }
-        WeakReference<f.y.a.a.b> weakReference = this.L;
+        WeakReference<f.y_.a.a.b> weakReference = this.L;
         if (weakReference != null && (bVar = weakReference.get()) != null) {
             bundle.putParcelable("LOADING_IMAGE_URI", bVar.b());
         }
@@ -624,7 +624,7 @@ public class CropImageView extends FrameLayout {
         bundle.putInt("LOADED_SAMPLE_SIZE", this.D);
         bundle.putInt("DEGREES_ROTATED", this.l);
         bundle.putParcelable("INITIAL_CROP_RECT", this.c.getInitialCropWindowRect());
-        RectF rectF = f.y.a.a.c.c;
+        RectF rectF = f.y_.a.a.c.c;
         rectF.set(this.c.getCropWindowRect());
         this.d.invert(this.e);
         this.e.mapRect(rectF);
@@ -666,7 +666,7 @@ public class CropImageView extends FrameLayout {
                 i2 = i % 360;
             }
             boolean z = !this.c.m() && ((i2 > 45 && i2 < 135) || (i2 > 215 && i2 < 305));
-            RectF rectF = f.y.a.a.c.c;
+            RectF rectF = f.y_.a.a.c.c;
             rectF.set(this.c.getCropWindowRect());
             float height = (z ? rectF.height() : rectF.width()) / 2.0f;
             float width = (z ? rectF.width() : rectF.height()) / 2.0f;
@@ -676,7 +676,7 @@ public class CropImageView extends FrameLayout {
                 this.n = z2;
             }
             this.d.invert(this.e);
-            float[] fArr = f.y.a.a.c.d;
+            float[] fArr = f.y_.a.a.c.d;
             fArr[0] = rectF.centerX();
             fArr[1] = rectF.centerY();
             fArr[2] = 0.0f;
@@ -687,7 +687,7 @@ public class CropImageView extends FrameLayout {
             this.l = (this.l + i2) % 360;
             e(getWidth(), getHeight(), true, false);
             Matrix matrix = this.d;
-            float[] fArr2 = f.y.a.a.c.e;
+            float[] fArr2 = f.y_.a.a.c.e;
             matrix.mapPoints(fArr2, fArr);
             float sqrt = (float) (this.E / Math.sqrt(Math.pow(fArr2[4] - fArr2[2], 2.0d) + Math.pow(fArr2[5] - fArr2[3], 2.0d)));
             this.E = sqrt;
@@ -796,8 +796,8 @@ public class CropImageView extends FrameLayout {
 
     public void setImageUriAsync(Uri uri) {
         if (uri != null) {
-            WeakReference<f.y.a.a.b> weakReference = this.L;
-            f.y.a.a.b bVar = weakReference != null ? weakReference.get() : null;
+            WeakReference<f.y_.a.a.b> weakReference = this.L;
+            f.y_.a.a.b bVar = weakReference != null ? weakReference.get() : null;
             if (bVar != null) {
                 bVar.cancel(true);
             }
@@ -805,7 +805,7 @@ public class CropImageView extends FrameLayout {
             this.H = null;
             this.I = 0;
             this.c.setInitialCropWindowRect(null);
-            WeakReference<f.y.a.a.b> weakReference2 = new WeakReference<>(new f.y.a.a.b(this, uri));
+            WeakReference<f.y_.a.a.b> weakReference2 = new WeakReference<>(new f.y_.a.a.b(this, uri));
             this.L = weakReference2;
             weakReference2.get().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, new Void[0]);
             u();
@@ -914,8 +914,8 @@ public class CropImageView extends FrameLayout {
         Bitmap bitmap = this.j;
         if (bitmap != null) {
             this.b.clearAnimation();
-            WeakReference<f.y.a.a.a> weakReference = this.M;
-            f.y.a.a.a aVar = weakReference != null ? weakReference.get() : null;
+            WeakReference<f.y_.a.a.a> weakReference = this.M;
+            f.y_.a.a.a aVar = weakReference != null ? weakReference.get() : null;
             if (aVar != null) {
                 aVar.cancel(true);
             }
@@ -927,11 +927,11 @@ public class CropImageView extends FrameLayout {
             int i6 = this.D;
             int i7 = height * i6;
             if (this.C != null && (i6 > 1 || requestSizeOptions == RequestSizeOptions.SAMPLING)) {
-                this.M = new WeakReference<>(new f.y.a.a.a(this, this.C, getCropPoints(), this.l, width, i7, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), i4, i5, this.m, this.n, requestSizeOptions, uri, compressFormat, i3));
+                this.M = new WeakReference<>(new f.y_.a.a.a(this, this.C, getCropPoints(), this.l, width, i7, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), i4, i5, this.m, this.n, requestSizeOptions, uri, compressFormat, i3));
                 cropImageView = this;
             } else {
                 cropImageView = this;
-                cropImageView.M = new WeakReference<>(new f.y.a.a.a(this, bitmap, getCropPoints(), this.l, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), i4, i5, this.m, this.n, requestSizeOptions, uri, compressFormat, i3));
+                cropImageView.M = new WeakReference<>(new f.y_.a.a.a(this, bitmap, getCropPoints(), this.l, this.c.m(), this.c.getAspectRatioX(), this.c.getAspectRatioY(), i4, i5, this.m, this.n, requestSizeOptions, uri, compressFormat, i3));
             }
             cropImageView.M.get().executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, new Void[0]);
             u();
@@ -940,7 +940,7 @@ public class CropImageView extends FrameLayout {
 
     public final void w(boolean z) {
         if (this.j != null && !z) {
-            this.c.setCropWindowLimits(getWidth(), getHeight(), (this.D * 100.0f) / f.y.a.a.c.x(this.h), (this.D * 100.0f) / f.y.a.a.c.t(this.h));
+            this.c.setCropWindowLimits(getWidth(), getHeight(), (this.D * 100.0f) / f.y_.a.a.c.x(this.h), (this.D * 100.0f) / f.y_.a.a.c.t(this.h));
         }
         this.c.setBounds(z ? null : this.g, getWidth(), getHeight());
     }
@@ -1040,7 +1040,7 @@ public class CropImageView extends FrameLayout {
             bitmap2 = bitmap;
             i = 0;
         } else {
-            c.b B = f.y.a.a.c.B(bitmap, exifInterface);
+            c.b B = f.y_.a.a.c.B(bitmap, exifInterface);
             Bitmap bitmap3 = B.a;
             int i2 = B.b;
             this.k = i2;

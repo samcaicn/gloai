@@ -18,9 +18,9 @@ import com.bytedance.applog.IDataObserver;
 import com.bytedance.bdinstall.BDInstall;
 import com.bytedance.bdinstall.IOaidObserver;
 import com.bytedance.bdinstall.Level;
-import com.bytedance.sdk.component.log.impl.a;
+import com.bytedance.sdk.component.log.impl.a_;
 import com.bytedance.sdk.component.log.impl.b;
-import com.bytedance.sdk.component.log.impl.c.a.a;
+import com.bytedance.sdk.component.log.impl.c_.a_.a;
 import com.bytedance.sdk.component.log.impl.f;
 import com.bytedance.sdk.component.log.impl.h;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -222,12 +222,12 @@ public final class AppLogImp2B implements IAppLogExtend {
         a aVar = new a(uuid, params);
         aVar.b((byte) 1);
         aVar.a((byte) 0);
-        b.a((com.bytedance.sdk.component.log.impl.c.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.sdk.component.log.impl.c.a.class, "com.byted.broadcast.lite"));
+        b.a((com.bytedance.sdk.component.log.impl.c_.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.sdk.component.log.impl.c_.a_.class, "com.byted.broadcast.lite"));
     }
 
     private final void initPangleAdLogManager() {
         this.livePangleAdLogDepend = new LivePangleAdLogDepend();
-        com.bytedance.sdk.component.log.impl.a a = new a.a().c(com.bytedance.sdk.component.log.impl.c.b.a.c()).a(com.bytedance.sdk.component.log.impl.c.b.a.c()).b(com.bytedance.sdk.component.log.impl.c.b.a.c()).d(com.bytedance.sdk.component.log.impl.c.b.a.c()).a((f) ZeusTransformUtils.preCheckCast(this.livePangleAdLogDepend, f.class, "com.byted.broadcast.lite")).a(false).a();
+        com.bytedance.sdk.component.log.impl.a a = new a.a().c(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).a(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).b(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).d(com.bytedance.sdk.component.log.impl.c_.b_.a.c()).a((f) ZeusTransformUtils.preCheckCast(this.livePangleAdLogDepend, f.class, "com.byted.broadcast.lite")).a(false).a();
         l.b(a, "AdLogConfig.Builder() //…该接口。\n            .build()");
         b.a(a, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(BDLiveSdk.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
     }

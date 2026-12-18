@@ -161,7 +161,7 @@ public final class AudioTextMessageViewHolder extends com.bytedance.android.live
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public AudioTextMessageViewHolder(View view, com.bytedance.android.live.textmessage.f.a aVar) {
         super(view);
-        com.bytedance.android.live.textmessage.f.a aVar2 = (com.bytedance.android.live.textmessage.f.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.textmessage.f.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.textmessage.f.a aVar2 = (com.bytedance.android.live.textmessage.f.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.textmessage.f.a_.class, "com.byted.broadcast.lite");
         l.d(view, "itemView");
         l.d(aVar2, "roomGetter");
         this.C = aVar2;
@@ -781,7 +781,7 @@ public final class AudioTextMessageViewHolder extends com.bytedance.android.live
                 l.b(dVar, "msg.message");
                 long messageId = dVar.getMessageId();
                 if (this.b != messageId) {
-                    com.bytedance.android.live.core.b.a.e("ttlive_msg", "mNameView changed, lastId=" + this.b + ", curId=" + messageId);
+                    com.bytedance.android.live.core.b_.a.e("ttlive_msg", "mNameView changed, lastId=" + this.b + ", curId=" + messageId);
                     return;
                 }
             }
@@ -851,7 +851,7 @@ public final class AudioTextMessageViewHolder extends com.bytedance.android.live
                 l.b(t, "msg.message");
                 long messageId = t.getMessageId();
                 if (this.b != messageId) {
-                    com.bytedance.android.live.core.b.a.e("ttlive_msg", "mNameView changed, lastId=" + this.b + ", curId=" + messageId);
+                    com.bytedance.android.live.core.b_.a.e("ttlive_msg", "mNameView changed, lastId=" + this.b + ", curId=" + messageId);
                     return;
                 }
             }

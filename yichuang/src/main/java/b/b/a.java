@@ -23,11 +23,11 @@ public class a extends File {
         return a((FilenameFilter) ZeusTransformUtils.wrapperContextForParams(filenameFilter, FilenameFilter.class, "com.byted.broadcast.lite"));
     }
 
-    public a(String str) throws b.b.a.a {
+    public a(String str) throws b.b.a_.a {
         super(f175a.a(str));
     }
 
-    public a(String str, String str2) throws b.b.a.a {
+    public a(String str, String str2) throws b.b.a_.a {
         super(f175a.a(str, str2));
     }
 
@@ -39,7 +39,7 @@ public class a extends File {
         }
         try {
             return new a(parent).getPath();
-        } catch (b.b.a.a e) {
+        } catch (b.b.a_.a e) {
             b.d.b.b(e.toString());
             return null;
         }
@@ -54,7 +54,7 @@ public class a extends File {
         }
         try {
             return new a(parent);
-        } catch (b.b.a.a e) {
+        } catch (b.b.a_.a e) {
             b.d.b.b(e.toString());
             return null;
         }
@@ -65,7 +65,7 @@ public class a extends File {
     public a getAbsoluteFile() {
         try {
             return new a(getAbsolutePath());
-        } catch (b.b.a.a e) {
+        } catch (b.b.a_.a e) {
             b.d.b.b(e.toString());
             return null;
         }
@@ -83,7 +83,7 @@ public class a extends File {
         for (int i = 0; i < length; i++) {
             try {
                 aVarArr[i] = new a(getPath(), list[i]);
-            } catch (b.b.a.a e) {
+            } catch (b.b.a_.a e) {
                 b.d.b.b(e.toString());
             }
         }
@@ -101,7 +101,7 @@ public class a extends File {
             if (filenameFilter2 == null || filenameFilter2.accept(this, str)) {
                 try {
                     arrayList.add(new a(getPath(), str));
-                } catch (b.b.a.a e) {
+                } catch (b.b.a_.a e) {
                     b.d.b.b(e.toString());
                 }
             }
@@ -120,7 +120,7 @@ public class a extends File {
         for (String str : list) {
             try {
                 aVar = new a(getPath(), str);
-            } catch (b.b.a.a e) {
+            } catch (b.b.a_.a e) {
                 b.d.b.b(e.toString());
                 aVar = null;
             }

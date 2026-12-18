@@ -1,6 +1,6 @@
 package f;
 
-import f.s;
+import f.s_;
 import java.util.Objects;
 import javax.annotation.Nullable;
 
@@ -179,7 +179,7 @@ public final class aa {
         }
 
         public a delete() {
-            return delete(f.a.c.f1420d);
+            return delete(f.a_.c_.f1420d);
         }
 
         public a a(String str, @Nullable ab abVar) {
@@ -187,10 +187,10 @@ public final class aa {
             if (str.length() == 0) {
                 throw new IllegalArgumentException("method.length() == 0");
             }
-            if (abVar != null && !f.a.c.f.c(str)) {
+            if (abVar != null && !f.a_.c_.f.c(str)) {
                 throw new IllegalArgumentException("method " + str + " must not have a request body.");
             }
-            if (abVar == null && f.a.c.f.b(str)) {
+            if (abVar == null && f.a_.c_.f.b(str)) {
                 throw new IllegalArgumentException("method " + str + " must have a request body.");
             }
             this.b = str;

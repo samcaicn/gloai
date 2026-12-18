@@ -1048,7 +1048,7 @@ public final class c implements d, e, Cloneable, ByteChannel {
 
     public final f f(int i) {
         if (i == 0) {
-            return f.b;
+            return f.b_;
         }
         return new q(this, i);
     }

@@ -25,7 +25,7 @@ import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.base.TraceEvent;
 import com.lynx.tasm.behavior.LynxProp;
 import com.lynx.tasm.behavior.LynxUIMethod;
-import com.lynx.tasm.behavior.b.b;
+import com.lynx.tasm.behavior.b_.b;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.behavior.ui.text.AndroidText;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -36,12 +36,12 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     private static final String TAG = "LynxUI";
     private com.lynx.tasm.behavior.ui.utils.a mBackgroundManager;
     protected LynxBaseUI mDrawHead;
-    private com.lynx.tasm.behavior.b.a mHeroAnimOwner;
-    private com.lynx.tasm.animation.a.a mKeyframeManager;
-    private com.lynx.tasm.animation.b.c mLayoutAnimator;
+    private com.lynx.tasm.behavior.b_.a mHeroAnimOwner;
+    private com.lynx.tasm.animation.a_.a mKeyframeManager;
+    private com.lynx.tasm.animation.b_.c mLayoutAnimator;
     private boolean mOverlappingRendering;
     private boolean mSetVisibleByCSS;
-    private com.lynx.tasm.animation.c.a mTransitionAnimator;
+    private com.lynx.tasm.animation.c_.a mTransitionAnimator;
     protected T mView;
     private int mZIndex;
 
@@ -61,7 +61,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     }
 
     private boolean shouldDoTransformTransition() {
-        com.lynx.tasm.animation.c.a aVar;
+        com.lynx.tasm.animation.c_.a aVar;
         return !this.mIsFirstAnimatedReady && this.hasTransformChanged && (aVar = this.mTransitionAnimator) != null && aVar.a(4096);
     }
 
@@ -135,7 +135,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         if (this.mView == null) {
             return;
         }
-        this.mHeroAnimOwner = new com.lynx.tasm.behavior.b.a(this);
+        this.mHeroAnimOwner = new com.lynx.tasm.behavior.b_.a(this);
         com.lynx.tasm.behavior.ui.utils.a aVar = new com.lynx.tasm.behavior.ui.utils.a(this, (j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         this.mBackgroundManager = aVar;
         setLynxBackground(aVar);
@@ -145,11 +145,11 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
     public void onDetach() {
         super.onDetach();
-        com.lynx.tasm.animation.a.a aVar = this.mKeyframeManager;
+        com.lynx.tasm.animation.a_.a aVar = this.mKeyframeManager;
         if (aVar != null) {
             aVar.g();
         }
-        com.lynx.tasm.animation.b.c cVar = this.mLayoutAnimator;
+        com.lynx.tasm.animation.b_.c cVar = this.mLayoutAnimator;
         if (cVar != null) {
             cVar.a();
         }
@@ -158,7 +158,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
     public void onAttach() {
         super.onAttach();
-        com.lynx.tasm.animation.a.a aVar = this.mKeyframeManager;
+        com.lynx.tasm.animation.a_.a aVar = this.mKeyframeManager;
         if (aVar != null) {
             aVar.f();
         }
@@ -178,7 +178,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         if (getKeyframeManager() != null) {
             getKeyframeManager().a("Alpha", Float.valueOf(f));
         }
-        com.lynx.tasm.animation.c.a aVar = this.mTransitionAnimator;
+        com.lynx.tasm.animation.c_.a aVar = this.mTransitionAnimator;
         if (aVar != null && aVar.a(1)) {
             this.mTransitionAnimator.a(this, 1, Float.valueOf(f));
             return;
@@ -186,7 +186,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         if (f != this.mView.getAlpha()) {
             this.mView.setAlpha(f);
         }
-        com.lynx.tasm.animation.b.c cVar = this.mLayoutAnimator;
+        com.lynx.tasm.animation.b_.c cVar = this.mLayoutAnimator;
         if (cVar != null) {
             cVar.a(f);
         }
@@ -228,7 +228,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         return this.mBackgroundManager.b();
     }
 
-    @Override // com.lynx.tasm.behavior.ui.LynxBaseUI, com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.ui.LynxBaseUI, com.lynx.tasm.behavior.a_.a
     public void onFocusChanged(boolean z, boolean z2) {
         if (z2) {
             return;
@@ -343,7 +343,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
 
     @LynxProp(defaultInt = 1, name = "visibility")
     public void setVisibility(int i) {
-        com.lynx.tasm.animation.c.a aVar = this.mTransitionAnimator;
+        com.lynx.tasm.animation.c_.a aVar = this.mTransitionAnimator;
         if (aVar != null && aVar.a(RoomErrorKt.ERROR_CODE_TEEN_MODE)) {
             this.mTransitionAnimator.a(this, RoomErrorKt.ERROR_CODE_TEEN_MODE, Integer.valueOf(i));
             return;
@@ -375,17 +375,17 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
 
     private void prepareKeyframeManager() {
         if (this.mKeyframeManager == null) {
-            this.mKeyframeManager = new com.lynx.tasm.animation.a.a(this);
+            this.mKeyframeManager = new com.lynx.tasm.animation.a_.a(this);
         }
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
     public void setTransitionData(float[] fArr) {
-        com.lynx.tasm.animation.c.a aVar = this.mTransitionAnimator;
+        com.lynx.tasm.animation.c_.a aVar = this.mTransitionAnimator;
         if (aVar != null) {
             aVar.a();
         }
-        com.lynx.tasm.animation.c.a aVar2 = new com.lynx.tasm.animation.c.a(getTransitionUI());
+        com.lynx.tasm.animation.c_.a aVar2 = new com.lynx.tasm.animation.c_.a(getTransitionUI());
         this.mTransitionAnimator = aVar2;
         if (aVar2.a(fArr)) {
             return;
@@ -430,7 +430,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         int size = readableArray2.size();
         com.lynx.tasm.animation.a[] aVarArr = new com.lynx.tasm.animation.a[size];
         for (int i = 0; i < size; i++) {
-            aVarArr[i] = com.lynx.tasm.animation.a.a(readableArray2.getArray(i));
+            aVarArr[i] = com.lynx.tasm.animation.a_.a(readableArray2.getArray(i));
         }
         this.mKeyframeManager.a(aVarArr);
     }
@@ -475,33 +475,33 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
 
     @LynxProp(name = "enter-transition-name")
     public void setEnterTransitionName(ReadableArray readableArray) {
-        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a_.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         if (a != null) {
-            com.lynx.tasm.behavior.b.b.b().a(this, a);
+            com.lynx.tasm.behavior.b_.b.b().a(this, a);
         }
     }
 
     @LynxProp(name = "exit-transition-name")
     public void setExitTransitionName(ReadableArray readableArray) {
-        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a_.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         if (a != null) {
-            com.lynx.tasm.behavior.b.b.b().b(this, a);
+            com.lynx.tasm.behavior.b_.b.b().b(this, a);
         }
     }
 
     @LynxProp(name = "pause-transition-name")
     public void setPauseTransitionName(ReadableArray readableArray) {
-        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a_.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         if (a != null) {
-            com.lynx.tasm.behavior.b.b.b().d(this, a);
+            com.lynx.tasm.behavior.b_.b.b().d(this, a);
         }
     }
 
     @LynxProp(name = "resume-transition-name")
     public void setResumeTransitionName(ReadableArray readableArray) {
-        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        com.lynx.tasm.animation.a a = com.lynx.tasm.animation.a_.a((ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         if (a != null) {
-            com.lynx.tasm.behavior.b.b.b().c(this, a);
+            com.lynx.tasm.behavior.b_.b.b().c(this, a);
         }
     }
 
@@ -595,7 +595,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.animation.a.a getKeyframeManager() {
+    public com.lynx.tasm.animation.a_.a getKeyframeManager() {
         return this.mKeyframeManager;
     }
 
@@ -680,14 +680,14 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
     public final void onAnimatedNodeReady() {
-        com.lynx.tasm.animation.c.a aVar;
+        com.lynx.tasm.animation.c_.a aVar;
         updatePerspectiveToView();
         if (shouldDoTransform()) {
             this.mBackgroundManager.a(this.mTransformOrigin);
             if (shouldDoTransformTransition()) {
                 this.mTransitionAnimator.a(this);
             } else {
-                com.lynx.tasm.animation.c.a aVar2 = this.mTransitionAnimator;
+                com.lynx.tasm.animation.c_.a aVar2 = this.mTransitionAnimator;
                 if (aVar2 != null) {
                     aVar2.a((Integer) 4096);
                 }
@@ -697,7 +697,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         if (!this.mIsFirstAnimatedReady && (aVar = this.mTransitionAnimator) != null) {
             aVar.d();
         }
-        com.lynx.tasm.animation.a.a aVar3 = this.mKeyframeManager;
+        com.lynx.tasm.animation.a_.a aVar3 = this.mKeyframeManager;
         if (aVar3 != null) {
             aVar3.c();
         }
@@ -723,7 +723,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     public void initTransitionAnimator(ReadableMap readableMap) {
         ReadableMap readableMap2 = (ReadableMap) ZeusTransformUtils.wrapperContextForParams(readableMap, ReadableMap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.mTransitionAnimator == null) {
-            this.mTransitionAnimator = new com.lynx.tasm.animation.c.a(getTransitionUI());
+            this.mTransitionAnimator = new com.lynx.tasm.animation.c_.a(getTransitionUI());
         }
         if (this.mTransitionAnimator.a(readableMap2)) {
             return;
@@ -732,7 +732,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.animation.c.a getTransitionAnimator() {
+    public com.lynx.tasm.animation.c_.a getTransitionAnimator() {
         return this.mTransitionAnimator;
     }
 
@@ -752,7 +752,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
         }
     }
 
-    public com.lynx.tasm.behavior.b.a getFakeSharedElementManager() {
+    public com.lynx.tasm.behavior.b_.a getFakeSharedElementManager() {
         return this.mHeroAnimOwner;
     }
 
@@ -794,18 +794,18 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
     public boolean enableLayoutAnimation() {
-        com.lynx.tasm.animation.b.c cVar = this.mLayoutAnimator;
+        com.lynx.tasm.animation.b_.c cVar = this.mLayoutAnimator;
         return cVar != null && cVar.e();
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.animation.b.c getLayoutAnimator() {
+    public com.lynx.tasm.animation.b_.c getLayoutAnimator() {
         return this.mLayoutAnimator;
     }
 
     private void prepareLayoutAnimator() {
         if (this.mLayoutAnimator == null) {
-            this.mLayoutAnimator = new com.lynx.tasm.animation.b.c();
+            this.mLayoutAnimator = new com.lynx.tasm.animation.b_.c();
         }
     }
 
@@ -939,9 +939,9 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     }
 
     public boolean hasAnimationRunning() {
-        com.lynx.tasm.animation.c.a aVar;
+        com.lynx.tasm.animation.c_.a aVar;
         T t;
-        com.lynx.tasm.animation.a.a aVar2 = this.mKeyframeManager;
+        com.lynx.tasm.animation.a_.a aVar2 = this.mKeyframeManager;
         return (aVar2 != null && aVar2.e()) || ((aVar = this.mTransitionAnimator) != null && aVar.c()) || !((t = this.mView) == null || t.getAnimation() == null);
     }
 
@@ -994,7 +994,7 @@ public abstract class LynxUI<T extends View> extends LynxBaseUI {
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
     public void destroy() {
         super.destroy();
-        com.lynx.tasm.animation.c.a aVar = this.mTransitionAnimator;
+        com.lynx.tasm.animation.c_.a aVar = this.mTransitionAnimator;
         if (aVar != null) {
             aVar.e();
         }

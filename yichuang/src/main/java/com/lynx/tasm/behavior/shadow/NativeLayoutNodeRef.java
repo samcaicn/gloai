@@ -22,7 +22,7 @@ public class NativeLayoutNodeRef extends ShadowNode {
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static class a extends com.lynx.tasm.behavior.shadow.text.h {
-        public a(int i, Map<String, com.lynx.tasm.b.a> map, boolean z) {
+        public a(int i, Map<String, com.lynx.tasm.b_.a> map, boolean z) {
             super(i, (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z);
         }
     }

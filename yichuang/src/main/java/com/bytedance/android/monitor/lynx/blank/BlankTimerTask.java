@@ -73,7 +73,7 @@ public final class BlankTimerTask extends TimerTask {
             this.c.a(f);
             this.c.a(view.getHeight());
             this.c.b(view.getWidth());
-            this.c.c(kotlin.b.a.a(view.getAlpha() * 100));
+            this.c.c(kotlin.b_.a.a(view.getAlpha() * 100));
             LynxBlankData lynxBlankData = this.c;
             com.bytedance.android.monitor.lynx.blank.a aVar = (com.bytedance.android.monitor.lynx.blank.a) ZeusTransformUtils.preCheckCast(LynxViewBlankRecoder.a.a().get((LynxView) ZeusTransformUtils.preCheckCast(view, LynxView.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.android.monitor.lynx.blank.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             lynxBlankData.d((aVar == null || (list = aVar.g) == null) ? 0 : list.size());

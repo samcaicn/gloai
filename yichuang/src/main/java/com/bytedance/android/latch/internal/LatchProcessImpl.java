@@ -412,7 +412,7 @@ public final class LatchProcessImpl extends DisposableWrapper implements Latch.d
                 SingleEmitter singleEmitter2 = (SingleEmitter) ZeusTransformUtils.wrapperContextForParams(singleEmitter, SingleEmitter.class, "com.byted.broadcast.lite");
                 kotlin.jvm.internal.l.d(singleEmitter2, "emitter");
                 try {
-                    LatchProcessImpl.this.n.getF().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LatchProcessImpl.this.m, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (LatchOptions.d.a) ZeusTransformUtils.preCheckCast(new LatchOptions.d.a.C0072a(LatchProcessImpl.this.o), LatchOptions.d.a.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new b.a(singleEmitter2), Function1.class, "com.byted.broadcast.lite"));
+                    LatchProcessImpl.this.n.getF().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LatchProcessImpl.this.m, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (LatchOptions.d.a) ZeusTransformUtils.preCheckCast(new LatchOptions.d.a_.C0072a(LatchProcessImpl.this.o), LatchOptions.d.a_.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new b.a(singleEmitter2), Function1.class, "com.byted.broadcast.lite"));
                 } catch (Throwable th) {
                     singleEmitter2.onError(th);
                 }
@@ -431,7 +431,7 @@ public final class LatchProcessImpl extends DisposableWrapper implements Latch.d
                 SingleEmitter singleEmitter2 = (SingleEmitter) ZeusTransformUtils.wrapperContextForParams(singleEmitter, SingleEmitter.class, "com.byted.broadcast.lite");
                 kotlin.jvm.internal.l.d(singleEmitter2, "emitter");
                 try {
-                    LatchProcessImpl.this.n.getF().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LatchProcessImpl.this.m, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (LatchOptions.d.a) ZeusTransformUtils.preCheckCast(new LatchOptions.d.a.b(LatchProcessImpl.this.o), LatchOptions.d.a.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new b.a(singleEmitter2), Function1.class, "com.byted.broadcast.lite"));
+                    LatchProcessImpl.this.n.getF().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LatchProcessImpl.this.m, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), (LatchOptions.d.a) ZeusTransformUtils.preCheckCast(new LatchOptions.d.a_.b(LatchProcessImpl.this.o), LatchOptions.d.a_.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new b.a(singleEmitter2), Function1.class, "com.byted.broadcast.lite"));
                 } catch (Throwable th) {
                     singleEmitter2.onError(th);
                 }

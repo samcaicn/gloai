@@ -10,12 +10,12 @@ import android.text.TextUtils;
 import android.util.DisplayMetrics;
 import androidx.annotation.Keep;
 import androidx.annotation.Nullable;
-import f.d.b.k.d;
-import f.d.b.l;
-import f.d.b.n;
-import f.d.b.u.o;
-import f.d.b.u.p;
-import f.d.b.w.u;
+import f.d_.b.k.d;
+import f.d_.b.l;
+import f.d_.b.n;
+import f.d_.b.u.o;
+import f.d_.b.u.p;
+import f.d_.b.w.u;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.Map;
@@ -245,20 +245,20 @@ public final class Header {
         /*
             java.lang.StringBuilder r0 = new java.lang.StringBuilder
             r0.<init>()
-            boolean r1 = f.d.b.u.d.f()     // Catch: java.lang.Throwable -> L52
+            boolean r1 = f.d_.b.u.d.f()     // Catch: java.lang.Throwable -> L52
             if (r1 == 0) goto L11
             java.lang.String r1 = "MIUI-"
         Ld:
             r0.append(r1)     // Catch: java.lang.Throwable -> L52
             goto L35
         L11:
-            boolean r1 = f.d.b.u.d.h()     // Catch: java.lang.Throwable -> L52
+            boolean r1 = f.d_.b.u.d.h()     // Catch: java.lang.Throwable -> L52
             if (r1 == 0) goto L1a
             java.lang.String r1 = "FLYME-"
             goto Ld
         L1a:
-            java.lang.String r1 = f.d.b.u.d.a()     // Catch: java.lang.Throwable -> L52
-            boolean r2 = f.d.b.u.d.b(r1)     // Catch: java.lang.Throwable -> L52
+            java.lang.String r1 = f.d_.b.u.d.a()     // Catch: java.lang.Throwable -> L52
+            boolean r2 = f.d_.b.u.d.b(r1)     // Catch: java.lang.Throwable -> L52
             if (r2 == 0) goto L29
             java.lang.String r2 = "EMUI-"
             r0.append(r2)     // Catch: java.lang.Throwable -> L52
@@ -278,7 +278,7 @@ public final class Header {
             r3.put(r1, r0)     // Catch: java.lang.Throwable -> L52
         L49:
             java.lang.String r0 = "rom_version"
-            java.lang.String r1 = f.d.b.u.s.a()     // Catch: java.lang.Throwable -> L52
+            java.lang.String r1 = f.d_.b.u.s.a()     // Catch: java.lang.Throwable -> L52
             r3.put(r0, r1)     // Catch: java.lang.Throwable -> L52
         L52:
             return

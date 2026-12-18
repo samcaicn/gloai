@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk;
 
-import com.bytedance.android.live.m.a.a;
+import com.bytedance.android.live.m.a_.a;
 import com.bytedance.android.livesdk.performance.LiveSdkInitHelper;
 import com.bytedance.android.livesdkapi.util.JavaCalls;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -11,8 +11,8 @@ import java.lang.reflect.InvocationTargetException;
 public class a {
     public static <T> void a(Class<T> cls, final String str) {
         if (LiveSdkInitHelper.isEnableServiceOpt()) {
-            com.bytedance.android.live.m.a.a.a(cls, new a.InterfaceC0015a() { // from class: com.bytedance.android.livesdk.-$$Lambda$a$MG8F6I4WHDFI4xYAVDFNVHT9bio
-                @Override // com.bytedance.android.live.m.a.a.InterfaceC0015a
+            com.bytedance.android.live.m.a_.a.a(cls, new a.InterfaceC0015a() { // from class: com.bytedance.android.livesdk.-$$Lambda$a$MG8F6I4WHDFI4xYAVDFNVHT9bio
+                @Override // com.bytedance.android.live.m.a_.a.InterfaceC0015a
                 public final a.InterfaceC0015a.C0016a setup(a.InterfaceC0015a.C0016a c0016a) {
                     a.InterfaceC0015a.C0016a a;
                     a = a.a(str, c0016a);
@@ -46,7 +46,7 @@ public class a {
         if (instanceOf) {
             exc2 = ((InvocationTargetException) ZeusTransformUtils.preCheckCast(exc, InvocationTargetException.class, "com.byted.broadcast.lite")).getTargetException();
         }
-        com.bytedance.android.live.core.b.a.b("TTLiveSDKContext", str, exc2);
+        com.bytedance.android.live.core.b_.a.b("TTLiveSDKContext", str, exc2);
         com.bytedance.android.live.core.monitor.f.a(exc2, "TTLiveSDKContext" + str);
     }
 }

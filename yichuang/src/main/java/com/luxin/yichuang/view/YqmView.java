@@ -38,7 +38,7 @@ public class YqmView extends LinearLayout {
             }
             YqmView yqmView3 = YqmView.this;
             yqmView3.f203f = yqmView3.getHeight();
-            YqmView.this.g = (f.w.a.m.c.x() / 2.0f) - (YqmView.this.f203f / 2.0f);
+            YqmView.this.g = (f.w_.a.m.c.x() / 2.0f) - (YqmView.this.f203f / 2.0f);
         }
     }
 

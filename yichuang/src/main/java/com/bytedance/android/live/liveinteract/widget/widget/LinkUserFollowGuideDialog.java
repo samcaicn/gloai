@@ -132,9 +132,9 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
         }
 
         public final void a(Throwable th) {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
                 com.bytedance.android.live.liveinteract.api.k kVar = LinkUserFollowGuideDialog.this.f;
-                String c = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
+                String c = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c();
                 kotlin.jvm.internal.l.b(c, "it.prompt");
                 kVar.a(c);
                 return;
@@ -275,7 +275,7 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
         TalkRoomLogUtils.b((Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), this.e.fromUserType);
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "link_user_popup");
         Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-        String a3 = l.-CC.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class));
+        String a3 = l.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class));
         kotlin.jvm.internal.l.b(a3, "Mob.getValue(Mob.KEY.INN…geSourceLog::class.java))");
         map.put("from_room_id", a3);
         com.bytedance.android.livesdk.u.h.a().a("livesdk_follow", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class});

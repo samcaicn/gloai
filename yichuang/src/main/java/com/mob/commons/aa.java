@@ -231,7 +231,7 @@ public class aa {
                     }
                     int a3 = com.mob.commons.cc.a.a();
                     String str16 = "SVM/" + a3;
-                    if (com.mob.tools.b.d.c()) {
+                    if (com.mob.tools.b_.d.c()) {
                         if (!s.a("004!elflic9l").equals(a2)) {
                             a2 = a2 + ",";
                         }

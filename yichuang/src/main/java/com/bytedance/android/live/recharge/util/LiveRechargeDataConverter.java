@@ -1,6 +1,6 @@
 package com.bytedance.android.live.recharge.util;
 
-import com.bytedance.android.live.wallet.a;
+import com.bytedance.android.live.wallet.a_;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.ChargeDeal;
 import kotlin.Metadata;

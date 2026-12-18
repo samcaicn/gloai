@@ -15,7 +15,7 @@ import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.base.TraceEvent;
 import com.lynx.tasm.behavior.f;
 import com.lynx.tasm.ui.image.FrescoImageView;
-import com.lynx.tasm.ui.image.b.d;
+import com.lynx.tasm.ui.image.b_.d;
 import com.ss.ttm.player.MediaPlayer;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
@@ -47,14 +47,14 @@ public class j {
     private g f112d;
 
     /* renamed from: e, reason: collision with root package name */
-    private final List<com.lynx.tasm.ui.image.b.c> f113e;
+    private final List<com.lynx.tasm.ui.image.b_.c> f113e;
 
     /* renamed from: f, reason: collision with root package name */
-    private com.lynx.tasm.ui.image.b.c f114f;
+    private com.lynx.tasm.ui.image.b_.c f114f;
 
     /* renamed from: g, reason: collision with root package name */
-    private com.lynx.tasm.ui.image.b.c f115g;
-    private com.lynx.tasm.ui.image.b.c h;
+    private com.lynx.tasm.ui.image.b_.c f115g;
+    private com.lynx.tasm.ui.image.b_.c h;
     private final com.facebook.drawee.b.b i;
     private com.facebook.imagepipeline.j.a j;
     private com.facebook.drawee.b.e k;
@@ -190,10 +190,10 @@ public class j {
         if (z) {
             str = com.lynx.tasm.behavior.ui.image.a.a(this.c, str);
         }
-        if (this.f113e.isEmpty() || !((com.lynx.tasm.ui.image.b.c) ZeusTransformUtils.preCheckCast(this.f113e.get(0), com.lynx.tasm.ui.image.b.c.class, "com.byted.broadcast.lite")).a().equals(str)) {
+        if (this.f113e.isEmpty() || !((com.lynx.tasm.ui.image.b_.c) ZeusTransformUtils.preCheckCast(this.f113e.get(0), com.lynx.tasm.ui.image.b_.c.class, "com.byted.broadcast.lite")).a().equals(str)) {
             this.f113e.clear();
             if (str != null && !str.isEmpty()) {
-                com.lynx.tasm.ui.image.b.c cVar = new com.lynx.tasm.ui.image.b.c(this.c, str);
+                com.lynx.tasm.ui.image.b_.c cVar = new com.lynx.tasm.ui.image.b_.c(this.c, str);
                 this.f113e.add(cVar);
                 if (Uri.EMPTY.equals(cVar.b())) {
                     f(str);
@@ -208,10 +208,10 @@ public class j {
         if (z) {
             str = com.lynx.tasm.behavior.ui.image.a.a(this.c, str);
         }
-        com.lynx.tasm.ui.image.b.c cVar = this.f115g;
+        com.lynx.tasm.ui.image.b_.c cVar = this.f115g;
         if (cVar == null || !cVar.a().equals(str)) {
             if (str != null && !str.isEmpty()) {
-                com.lynx.tasm.ui.image.b.c cVar2 = new com.lynx.tasm.ui.image.b.c(this.c, str);
+                com.lynx.tasm.ui.image.b_.c cVar2 = new com.lynx.tasm.ui.image.b_.c(this.c, str);
                 this.f115g = cVar2;
                 if (Uri.EMPTY.equals(cVar2.b())) {
                     f(str);
@@ -222,11 +222,11 @@ public class j {
     }
 
     public String c() {
-        List<com.lynx.tasm.ui.image.b.c> list = this.f113e;
+        List<com.lynx.tasm.ui.image.b_.c> list = this.f113e;
         if (list == null || list.size() <= 0 || this.f113e.get(0) == null) {
             return null;
         }
-        return ((com.lynx.tasm.ui.image.b.c) ZeusTransformUtils.preCheckCast(this.f113e.get(0), com.lynx.tasm.ui.image.b.c.class, "com.byted.broadcast.lite")).b().toString();
+        return ((com.lynx.tasm.ui.image.b_.c) ZeusTransformUtils.preCheckCast(this.f113e.get(0), com.lynx.tasm.ui.image.b_.c.class, "com.byted.broadcast.lite")).b().toString();
     }
 
     public void a(Bitmap.Config config) {
@@ -236,11 +236,11 @@ public class j {
 
     public com.facebook.imagepipeline.k.c a(Uri uri) {
         com.facebook.imagepipeline.k.c a2 = com.facebook.imagepipeline.k.c.a(uri);
-        com.lynx.tasm.ui.image.b.b.a(a2, this.J);
+        com.lynx.tasm.ui.image.b_.b.a(a2, this.J);
         return a2;
     }
 
-    public com.facebook.imagepipeline.k.b a(com.lynx.tasm.ui.image.b.c cVar, int i, int i2, int i3, int i4, int i5, int i6, float[] fArr, q.b bVar) {
+    public com.facebook.imagepipeline.k.b a(com.lynx.tasm.ui.image.b_.c cVar, int i, int i2, int i3, int i4, int i5, int i6, float[] fArr, q.b bVar) {
         String str;
         com.facebook.imagepipeline.common.d dVar;
         LinkedList linkedList;
@@ -255,7 +255,7 @@ public class j {
         }
         LinkedList linkedList2 = new LinkedList();
         if (this.E) {
-            linkedList2.add(new com.lynx.tasm.ui.image.a.a(cVar.b().toString(), true, i, i2, i3, i4, i5, i6, this.J));
+            linkedList2.add(new com.lynx.tasm.ui.image.a_.a(cVar.b().toString(), true, i, i2, i3, i4, i5, i6, this.J));
             dVar = dVar2;
             linkedList = linkedList2;
             str = "LynxImageManager.createImageRequest";
@@ -273,7 +273,7 @@ public class j {
         com.facebook.imagepipeline.k.d a2 = k.a(linkedList);
         com.facebook.imagepipeline.k.c a3 = a(cVar.b());
         a3.a(a2).a(dVar).a(true).b(this.p);
-        com.lynx.tasm.ui.image.a.d a4 = com.lynx.tasm.ui.image.a.d.a(a3, this.q);
+        com.lynx.tasm.ui.image.a_.d a4 = com.lynx.tasm.ui.image.a_.d.a(a3, this.q);
         TraceEvent.b(str);
         return a4;
     }
@@ -313,7 +313,7 @@ public class j {
                     ((com.facebook.drawee.e.a) ZeusTransformUtils.preCheckCast(this.u.f(), com.facebook.drawee.e.a.class, "com.byted.broadcast.lite")).a(q.b.a);
                 }
                 if (this.b != null) {
-                    com.lynx.tasm.ui.image.b.c cVar = this.f114f;
+                    com.lynx.tasm.ui.image.b_.c cVar = this.f114f;
                     if (cVar != null && K.containsKey(cVar.b().toString())) {
                         FrescoImageView.b bVar5 = (FrescoImageView.b) ZeusTransformUtils.preCheckCast(K.get(this.f114f.b().toString()), FrescoImageView.b.class, "com.byted.broadcast.lite");
                         this.b.a(bVar5.a(), bVar5.b());
@@ -352,8 +352,8 @@ public class j {
                             }
                             if (ZeusTransformUtils.instanceOf(animatable2, com.facebook.fresco.animation.b.a.class)) {
                                 com.facebook.fresco.animation.b.a aVar = (com.facebook.fresco.animation.b.a) ZeusTransformUtils.preCheckCast(animatable2, com.facebook.fresco.animation.b.a.class, "com.byted.broadcast.lite");
-                                aVar.a(new com.lynx.tasm.ui.image.a.c(aVar.b(), j.this.e()));
-                                com.lynx.tasm.ui.image.b.b.a(aVar);
+                                aVar.a(new com.lynx.tasm.ui.image.a_.c(aVar.b(), j.this.e()));
+                                com.lynx.tasm.ui.image.b_.b.a(aVar);
                             }
                         }
                     }).b(a2).c(bVar8);
@@ -390,8 +390,8 @@ public class j {
                             }
                             if (ZeusTransformUtils.instanceOf(animatable2, com.facebook.fresco.animation.b.a.class)) {
                                 com.facebook.fresco.animation.b.a aVar2 = (com.facebook.fresco.animation.b.a) ZeusTransformUtils.preCheckCast(animatable2, com.facebook.fresco.animation.b.a.class, "com.byted.broadcast.lite");
-                                aVar2.a(new com.lynx.tasm.ui.image.a.c(aVar2.b(), j.this.e()));
-                                com.lynx.tasm.ui.image.b.b.a(aVar2);
+                                aVar2.a(new com.lynx.tasm.ui.image.a_.c(aVar2.b(), j.this.e()));
+                                com.lynx.tasm.ui.image.b_.b.a(aVar2);
                             }
                         }
 
@@ -499,15 +499,15 @@ public class j {
             return;
         }
         if (h()) {
-            d.a a2 = com.lynx.tasm.ui.image.b.d.a(i, i2, this.f113e);
+            d.a a2 = com.lynx.tasm.ui.image.b_.d.a(i, i2, this.f113e);
             this.f114f = a2.a();
             this.h = a2.b();
             return;
         }
-        this.f114f = (com.lynx.tasm.ui.image.b.c) ZeusTransformUtils.preCheckCast(this.f113e.get(0), com.lynx.tasm.ui.image.b.c.class, "com.byted.broadcast.lite");
+        this.f114f = (com.lynx.tasm.ui.image.b_.c) ZeusTransformUtils.preCheckCast(this.f113e.get(0), com.lynx.tasm.ui.image.b_.c.class, "com.byted.broadcast.lite");
     }
 
-    private boolean a(com.lynx.tasm.ui.image.b.c cVar) {
+    private boolean a(com.lynx.tasm.ui.image.b_.c cVar) {
         if (cVar == null) {
             return false;
         }
@@ -530,7 +530,7 @@ public class j {
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: LynxImageManager.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-    public static class b extends com.lynx.tasm.ui.image.a.b {
+    public static class b extends com.lynx.tasm.ui.image.a_.b {
         private String a;
 
         b(String str, int i, int i2, int i3, int i4, int i5, int i6, float[] fArr, q.b bVar, String str2, String str3, Bitmap.Config config) {
@@ -538,8 +538,8 @@ public class j {
             this.a = str;
         }
 
-        @Override // com.lynx.tasm.ui.image.a.b
-        public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b.f fVar) {
+        @Override // com.lynx.tasm.ui.image.a_.b
+        public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b_.f fVar) {
             if (!j.K.containsKey(this.a)) {
                 j.K.put(this.a, new FrescoImageView.b(bitmap.getWidth(), bitmap.getHeight()));
             }
@@ -552,7 +552,7 @@ public class j {
     }
 
     public void b(int i, int i2) {
-        com.lynx.tasm.ui.image.b.c cVar = this.f114f;
+        com.lynx.tasm.ui.image.b_.c cVar = this.f114f;
         if (cVar == null || cVar.a() == null || !this.I || this.c == null) {
             return;
         }

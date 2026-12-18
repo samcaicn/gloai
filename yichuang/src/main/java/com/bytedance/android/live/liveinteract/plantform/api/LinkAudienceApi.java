@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.plantform.api;
 
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.chatroom.model.LinkmicAudienceSettingResponse;
 import com.bytedance.android.livesdk.chatroom.model.c;
 import com.bytedance.android.livesdk.chatroom.model.interact.GetUserWaitingRankResult;

@@ -28,7 +28,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contra
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.live.room.m;
-import com.bytedance.android.livesdk.chatroom.g.a.u;
+import com.bytedance.android.livesdk.chatroom.g_.a_.u;
 import com.bytedance.android.livesdk.chatroom.utils.l;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.message.model.ch;
@@ -402,7 +402,7 @@ public class b extends c.b implements View.OnClickListener {
     private void h() {
         HashMap hashMap = new HashMap();
         hashMap.put("auto_reject_curr_room", true);
-        ((ac) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).updateAnchorBattleSetting(this.s.getId(), this.s.getOwner() != null ? this.s.getOwner().getSecUid() : "", 3, hashMap).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$b$NavQKL9gvcKgwviLqIzQWr8Chco
+        ((ac) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).updateAnchorBattleSetting(this.s.getId(), this.s.getOwner() != null ? this.s.getOwner().getSecUid() : "", 3, hashMap).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$b$NavQKL9gvcKgwviLqIzQWr8Chco
             public final void accept(Object obj) {
                 b.a((d) obj);
             }

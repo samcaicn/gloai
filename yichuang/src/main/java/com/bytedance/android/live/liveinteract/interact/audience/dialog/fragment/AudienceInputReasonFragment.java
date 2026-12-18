@@ -99,9 +99,9 @@ public final class AudienceInputReasonFragment extends com.bytedance.android.liv
 
         public final void a(Throwable th) {
             o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AudienceInputReasonFragment.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), th);
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
                 InteractAudienceGuestLog interactAudienceGuestLog = InteractAudienceGuestLog.f5494a;
-                String c2 = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
+                String c2 = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c();
                 l.b(c2, "it.prompt");
                 interactAudienceGuestLog.d(c2);
             }
@@ -319,7 +319,7 @@ public final class AudienceInputReasonFragment extends com.bytedance.android.liv
         IService a3 = com.bytedance.android.live.m.e.a(IInteractService.class);
         l.b(a3, "ServiceManager.getServic…eractService::class.java)");
         int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(a3, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
-        LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
+        LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
         Room room = this.e;
         long longValue = (room != null ? Long.valueOf(room.getId()) : null).longValue();
         EditText editText3 = (EditText) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.et, "id", "et")), EditText.class, "com.byted.broadcast.lite");

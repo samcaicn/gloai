@@ -27,7 +27,7 @@ import java.io.IOException;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_17_035.dex */
 public class a {
     static {
-        com.umeng.socialize.b.b.a.a();
+        com.umeng.socialize.b.b.a_.a();
     }
 
     public static byte[] a(UMImage uMImage, int i) {

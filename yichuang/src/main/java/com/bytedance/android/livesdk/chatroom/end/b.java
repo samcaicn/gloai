@@ -374,7 +374,7 @@ public class b extends d implements com.bytedance.android.live.room.g, OnBackPre
             }
         }, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.end.-$$Lambda$b$8v7gemTbiL6MHvo4xKPQhl5Firc
             public final void accept(Object obj) {
-                com.bytedance.android.live.core.b.a.e("ttlive_room", "banner config wrong");
+                com.bytedance.android.live.core.b_.a.e("ttlive_room", "banner config wrong");
             }
         });
     }
@@ -566,8 +566,8 @@ public class b extends d implements com.bytedance.android.live.room.g, OnBackPre
         }
         int i = message.what;
         if (ZeusTransformUtils.instanceOf(message.obj, Exception.class)) {
-            if (!(AppConstants.IS_I18N && (i == 21 || i == 22)) && ZeusTransformUtils.instanceOf(message.obj, com.bytedance.android.live.base.c.b.class)) {
-                com.bytedance.android.live.uikit.c.a.a(this.T, ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            if (!(AppConstants.IS_I18N && (i == 21 || i == 22)) && ZeusTransformUtils.instanceOf(message.obj, com.bytedance.android.live.base.c_.b.class)) {
+                com.bytedance.android.live.uikit.c.a.a(this.T, ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
                 return;
             }
             return;

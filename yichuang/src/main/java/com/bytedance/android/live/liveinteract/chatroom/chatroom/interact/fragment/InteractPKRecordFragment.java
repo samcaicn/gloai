@@ -28,7 +28,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewbinder.PKRecordFootViewBinder;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewbinder.PKRecordViewBinder;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
-import com.bytedance.android.livesdk.chatroom.g.a.i;
+import com.bytedance.android.livesdk.chatroom.g_.a_.i;
 import com.bytedance.android.livesdk.chatroom.ui.SSLinearLayoutManager;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleConsecutiveRecordInfo;
@@ -324,8 +324,8 @@ public final class InteractPKRecordFragment extends InteractDialogPkRecordContra
     public void b(Throwable th) {
         if (this.mStatusViewValid) {
             com.bytedance.android.live.linkpk.c.h().g();
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 31012) {
-                ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLatestBanRecord(14).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f4929a, Consumer.class, "com.byted.broadcast.lite"));
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 31012) {
+                ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getLatestBanRecord(14).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f4929a, Consumer.class, "com.byted.broadcast.lite"));
                 this.mDialog.dismiss();
                 return;
             }
@@ -404,10 +404,10 @@ public final class InteractPKRecordFragment extends InteractDialogPkRecordContra
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkRandomView.b
     public void a() {
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a();
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a();
         l.b(a2, "AutoMatchManager.inst()");
         if (a2.c()) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
             h a3 = h.a();
             com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
             l.b(h, "LinkCrossRoomDataHolder.inst()");
@@ -416,7 +416,7 @@ public final class InteractPKRecordFragment extends InteractDialogPkRecordContra
         }
         if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.b.a(2, -1, "", 1)) {
             this.mDataHolder.N = 1;
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a a4 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a a4 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a();
             m.b bVar = this.mDialog;
             l.b(bVar, "mDialog");
             Room d2 = bVar.d();
@@ -516,12 +516,12 @@ public final class InteractPKRecordFragment extends InteractDialogPkRecordContra
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private final void b(com.bytedance.android.livesdk.chatroom.g.a.i r18) {
+    private final void b(com.bytedance.android.livesdk.chatroom.g_.a_.i r18) {
         /*
             Method dump skipped, instructions count: 566
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.InteractPKRecordFragment.b(com.bytedance.android.livesdk.chatroom.g.a.i):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.InteractPKRecordFragment.b(com.bytedance.android.livesdk.chatroom.g_.a_.i):void");
     }
 
     private final List<Object> c(i iVar) {

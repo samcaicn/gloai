@@ -128,7 +128,7 @@ public class b extends AccessibilityNodeProvider {
     }
 
     public boolean a(View view, MotionEvent motionEvent) {
-        com.lynx.tasm.behavior.a.a hitTest = this.f.hitTest((int) motionEvent.getX(), (int) motionEvent.getY());
+        com.lynx.tasm.behavior.a_.a hitTest = this.f.hitTest((int) motionEvent.getX(), (int) motionEvent.getY());
         while (hitTest != null && !ZeusTransformUtils.instanceOf(hitTest, LynxBaseUI.class)) {
             hitTest = hitTest.parent();
         }
@@ -281,7 +281,7 @@ public class b extends AccessibilityNodeProvider {
     private void a() {
         this.g.clear();
         a(this.f, new ArrayList());
-        Collections.sort(this.g, new Comparator() { // from class: com.lynx.tasm.behavior.ui.b.1
+        Collections.sort(this.g, new Comparator() { // from class: com.lynx.tasm.behavior.ui.b_.1
             @Override // java.util.Comparator
             public int compare(Object obj, Object obj2) {
                 Rect rect = ((a) ZeusTransformUtils.preCheckCast(obj, a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c;

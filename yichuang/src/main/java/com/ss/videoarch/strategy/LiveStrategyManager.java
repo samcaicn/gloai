@@ -12,8 +12,8 @@ import android.text.TextUtils;
 import android.util.Log;
 import com.bytedance.android.openbroadcast.plugin.NetWorkUtilsHook;
 import com.ss.android.ugc.bytex.pthread.base.proxy.PThreadPoolExecutor;
-import com.ss.videoarch.strategy.b.c;
-import com.ss.videoarch.strategy.b.e;
+import com.ss.videoarch.strategy.b_.c;
+import com.ss.videoarch.strategy.b_.e;
 import com.ss.videoarch.strategy.inferenceEngine.b.a;
 import com.ss.videoarch.strategy.inferenceEngine.networkStrategy.a;
 import com.ss.videoarch.strategy.utils.JNINamespace;
@@ -43,7 +43,7 @@ public class LiveStrategyManager extends NativeObject {
     private static final long TTL_MIN_THRES = 300000;
     public static com.ss.videoarch.strategy.inferenceEngine.b.a mDnsOptimizer = null;
     private static List<String> mLibraryList = null;
-    public static com.ss.videoarch.strategy.a.a.a mLiveIOEngine = null;
+    public static com.ss.videoarch.strategy.a_.a.a mLiveIOEngine = null;
     private static long mLoadLibraryTime = -1;
     private static boolean mLoadSoSuccess = false;
     public static com.ss.videoarch.strategy.c.a mPitayaWrapper = null;
@@ -165,7 +165,7 @@ public class LiveStrategyManager extends NativeObject {
     private String mTransParamsDefaultBandWidth = "";
     private int mEnableLSRoomPrecon = -1;
     private int mEnablePreconnUDPProbe = -1;
-    private com.ss.videoarch.strategy.b.a.a mStaticConfigSettings = null;
+    private com.ss.videoarch.strategy.b_.a_.a mStaticConfigSettings = null;
     private final PluginBroadcastReceiver networkReceiver = new PluginBroadcastReceiver() { // from class: com.ss.videoarch.strategy.LiveStrategyManager.5
         public void onReceive(Context context, Intent intent) {
             Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
@@ -300,8 +300,8 @@ public class LiveStrategyManager extends NativeObject {
         }
         if (this.mSettingsListener == null) {
             this.mSettingsListener = new e.a() { // from class: com.ss.videoarch.strategy.LiveStrategyManager.6
-                @Override // com.ss.videoarch.strategy.b.e.a
-                public void a(com.ss.videoarch.strategy.b.a.a aVar, String str) {
+                @Override // com.ss.videoarch.strategy.b_.e.a
+                public void a(com.ss.videoarch.strategy.b_.a_.a aVar, String str) {
                     if (str != null) {
                         if (LiveStrategyManager.this.mEnableDnsOptimizer != 1 || LiveStrategyManager.mDnsOptimizer == null) {
                             return;
@@ -364,7 +364,7 @@ public class LiveStrategyManager extends NativeObject {
             if (this.mEnableOpenPreconnect == 1) {
                 mDnsOptimizer.a(this.mOnDoPreconnectListener);
                 if (this.mEnableLiveIO == 1) {
-                    com.ss.videoarch.strategy.a.a.a aVar3 = new com.ss.videoarch.strategy.a.a.a(this.mEngine);
+                    com.ss.videoarch.strategy.a_.a.a aVar3 = new com.ss.videoarch.strategy.a_.a.a(this.mEngine);
                     mLiveIOEngine = aVar3;
                     aVar3.a(this.mAppInfoBundle);
                     mLiveIOEngine.a(this.mContext.getFilesDir().getAbsolutePath() + "/pullstream.scfg");
@@ -432,7 +432,7 @@ public class LiveStrategyManager extends NativeObject {
         this.mHandler = new Handler(Looper.myLooper()) { // from class: com.ss.videoarch.strategy.LiveStrategyManager.8
             @Override // android.os.Handler
             public void handleMessage(Message message) {
-                com.ss.videoarch.strategy.inferenceEngine.c.a.a aVar;
+                com.ss.videoarch.strategy.inferenceEngine.c.a_.a aVar;
                 if (message != null) {
                     switch (message.what) {
                         case 1024:
@@ -446,7 +446,7 @@ public class LiveStrategyManager extends NativeObject {
                                 }
                             }
                             long currentTimeMillis = System.currentTimeMillis();
-                            if (LiveStrategyManager.mStaticConfigStrategy != null && LiveStrategyManager.mStaticConfigStrategy.j != null && (aVar = (com.ss.videoarch.strategy.inferenceEngine.c.a.a) ZeusTransformUtils.preCheckCast(LiveStrategyManager.mStaticConfigStrategy.l.get(LiveStrategyManager.mStaticConfigStrategy.j), com.ss.videoarch.strategy.inferenceEngine.c.a.a.class, "com.byted.broadcast.lite")) != null) {
+                            if (LiveStrategyManager.mStaticConfigStrategy != null && LiveStrategyManager.mStaticConfigStrategy.j != null && (aVar = (com.ss.videoarch.strategy.inferenceEngine.c.a_.a) ZeusTransformUtils.preCheckCast(LiveStrategyManager.mStaticConfigStrategy.l.get(LiveStrategyManager.mStaticConfigStrategy.j), com.ss.videoarch.strategy.inferenceEngine.c.a_.a.class, "com.byted.broadcast.lite")) != null) {
                                 LiveStrategyManager.this.mLastSessionTime = aVar.f1373d;
                             }
                             if ((currentTimeMillis - LiveStrategyManager.this.mLastSessionTime) - (LiveStrategyManager.this.mTTLMs + LiveStrategyManager.this.mDelayTime) > 0) {
@@ -551,14 +551,14 @@ public class LiveStrategyManager extends NativeObject {
     }
 
     public void notifyInfo(int i, int i2, String str) {
-        com.ss.videoarch.strategy.a.a.a aVar;
+        com.ss.videoarch.strategy.a_.a.a aVar;
         if (i == 2 && i2 == 0 && (aVar = mLiveIOEngine) != null) {
             aVar.b(str);
         }
     }
 
     public void setAppInfoBundle(com.ss.videoarch.strategy.a aVar) {
-        this.mAppInfoBundle = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+        this.mAppInfoBundle = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
     }
 
     public <T> T getAppInfoForKey(String str, T t) {
@@ -652,7 +652,7 @@ public class LiveStrategyManager extends NativeObject {
     }
 
     public String getConfigAndStrategyBundle(int i, String str) {
-        com.ss.videoarch.strategy.b.a.a aVar;
+        com.ss.videoarch.strategy.b_.a_.a aVar;
         JSONObject b;
         if (!this.mIsRunning) {
             return null;
@@ -665,7 +665,7 @@ public class LiveStrategyManager extends NativeObject {
     }
 
     public <T> T getConfigAndStrategyByKeyStr(int i, String str, T t, String str2) {
-        com.ss.videoarch.strategy.b.a.a aVar;
+        com.ss.videoarch.strategy.b_.a_.a aVar;
         T t2;
         if (!this.mIsRunning) {
             return t;
@@ -686,7 +686,7 @@ public class LiveStrategyManager extends NativeObject {
         com.ss.videoarch.strategy.inferenceEngine.c.a aVar;
         com.ss.videoarch.strategy.inferenceEngine.c.a aVar2;
         com.ss.videoarch.strategy.c.a aVar3;
-        com.ss.videoarch.strategy.b.a.a aVar4;
+        com.ss.videoarch.strategy.b_.a_.a aVar4;
         if (!this.mIsRunning) {
             if (i2 != 13) {
                 return t;
@@ -719,7 +719,7 @@ public class LiveStrategyManager extends NativeObject {
             case 14:
                 return (this.mEnableStaticConfigDecison == 1 && (aVar2 = mStaticConfigStrategy) != null && this.mEnableNetConnectionTypeStrategy == 1) ? (T) aVar2.b(jSONObject, str3) : t;
             case 15:
-                com.ss.videoarch.strategy.a.a.a aVar7 = mLiveIOEngine;
+                com.ss.videoarch.strategy.a_.a.a aVar7 = mLiveIOEngine;
                 if (aVar7 == null) {
                     return t;
                 }
@@ -762,7 +762,7 @@ public class LiveStrategyManager extends NativeObject {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void updateGlobalSettings(com.ss.videoarch.strategy.b.a.a aVar) {
+    public void updateGlobalSettings(com.ss.videoarch.strategy.b_.a_.a aVar) {
         com.ss.videoarch.strategy.inferenceEngine.b.a aVar2;
         this.mStaticConfigSettings = aVar;
         if (mStaticConfigStrategy != null && !this.mStaticConfigInitFlag.booleanValue()) {
@@ -786,7 +786,7 @@ public class LiveStrategyManager extends NativeObject {
     }
 
     private void updateStaticConfigStrategy() {
-        com.ss.videoarch.strategy.b.a.a aVar = this.mStaticConfigSettings;
+        com.ss.videoarch.strategy.b_.a_.a aVar = this.mStaticConfigSettings;
         if (aVar != null) {
             JSONObject b = aVar.b("2");
             if (this.mEnableStaticConfigDecison == 1) {

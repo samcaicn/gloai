@@ -2,7 +2,7 @@ package com.bytedance.android.livesdkapi.depend.model.live;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.base.model.ImageModel;
-import com.bytedance.android.live.base.model.d;
+import com.bytedance.android.live.base.model.d_;
 import com.bytedance.android.live.base.model.user.h;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRoomPlayFragment;

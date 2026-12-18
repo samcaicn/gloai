@@ -52,7 +52,7 @@ public final class NewToolbarDataManager {
 
     public final void a(LiveToolbarData liveToolbarData) {
         if (liveToolbarData == null) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "enter room toolbar null");
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "enter room toolbar null");
         } else {
             b(liveToolbarData);
         }
@@ -112,7 +112,7 @@ public final class NewToolbarDataManager {
             Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(arrayList, Iterable.class, "com.byted.broadcast.lite")).iterator();
             while (it.hasNext()) {
                 NewToolbarModel newToolbarModel = (NewToolbarModel) ZeusTransformUtils.preCheckCast(it.next(), NewToolbarModel.class, "com.byted.broadcast.lite");
-                com.bytedance.android.live.core.b.a.c("NewToolbarLog", "Enter room data:" + str + ' ' + newToolbarModel + " - extra: " + newToolbarModel.getE());
+                com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "Enter room data:" + str + ' ' + newToolbarModel + " - extra: " + newToolbarModel.getE());
             }
         }
     }
@@ -263,7 +263,7 @@ public final class NewToolbarDataManager {
 
     private final void c(NewToolbarModel newToolbarModel, int i) {
         int i2;
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "onButtonRemove - " + newToolbarModel);
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "onButtonRemove - " + newToolbarModel);
         ToolbarComponentCheckManager.a.a(newToolbarModel);
         if (1 == i) {
             b(newToolbarModel);
@@ -308,7 +308,7 @@ public final class NewToolbarDataManager {
             i3 = 2;
         }
         if (i3 == 0) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "add button op_type not support: " + i);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "add button op_type not support: " + i);
             return;
         }
         this.e.a(new b(newToolbarModel, i3, null, 4, null));

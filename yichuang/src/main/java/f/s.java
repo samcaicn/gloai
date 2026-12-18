@@ -38,7 +38,7 @@ public final class s {
             for (int i2 = 0; i2 < length; i2++) {
                 char charAt = str.charAt(i2);
                 if (charAt <= ' ' || charAt >= 127) {
-                    throw new IllegalArgumentException(f.a.c.a("Unexpected char %#04x at %d in header name: %s", Integer.valueOf(charAt), Integer.valueOf(i2), str));
+                    throw new IllegalArgumentException(f.a_.c_.a("Unexpected char %#04x at %d in header name: %s", Integer.valueOf(charAt), Integer.valueOf(i2), str));
                 }
             }
             if (str2 == null) {
@@ -48,7 +48,7 @@ public final class s {
             for (int i3 = 0; i3 < length2; i3++) {
                 char charAt2 = str2.charAt(i3);
                 if ((charAt2 <= 31 && charAt2 != '\t') || charAt2 >= 127) {
-                    throw new IllegalArgumentException(f.a.c.a("Unexpected char %#04x at %d in %s value: %s", Integer.valueOf(charAt2), Integer.valueOf(i3), str, str2));
+                    throw new IllegalArgumentException(f.a_.c_.a("Unexpected char %#04x at %d in %s value: %s", Integer.valueOf(charAt2), Integer.valueOf(i3), str, str2));
                 }
             }
         }

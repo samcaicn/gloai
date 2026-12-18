@@ -10,7 +10,7 @@ import com.bytedance.android.livesdk.gift.platform.core.manager.GiftManager;
 import com.bytedance.android.livesdk.message.model.bb;
 import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.common.utility.Lists;
-import com.ss.ugc.live.b.a.c.d;
+import com.ss.ugc.live.b.a.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -38,7 +38,7 @@ public class a implements com.bytedance.android.livesdk.message.c {
                         }
                     }
                 } else {
-                    com.bytedance.android.live.core.b.a.e("AssetsInterceptor", "拉不到该特效资源  assetId = " + longValue);
+                    com.bytedance.android.live.core.b_.a.e("AssetsInterceptor", "拉不到该特效资源  assetId = " + longValue);
                 }
                 a.this.b(longValue);
                 it.remove();
@@ -73,9 +73,9 @@ public class a implements com.bytedance.android.livesdk.message.c {
         }
     }
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
         com.bytedance.android.livesdk.gift.model.c findGiftById;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (TextUtils.isEmpty(this.g)) {
             this.g = ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b();
         }

@@ -12,7 +12,7 @@ import java.nio.ByteBuffer;
 /* compiled from: InputAudioStream.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class f implements AudioCapturer.a, c {
-    private com.ss.avframework.livestreamv2.a.a a;
+    private com.ss.avframework.livestreamv2.a_.a a;
     private AudioTrack b;
     private Handler c;
 
@@ -43,7 +43,7 @@ public class f implements AudioCapturer.a, c {
     /* JADX INFO: Access modifiers changed from: package-private */
     public f(MediaEngineFactory mediaEngineFactory, a aVar, int i, int i2, Handler handler, String str) {
         a aVar2 = (a) ZeusTransformUtils.wrapperContextForParams(aVar, a.class, "com.byted.broadcast.lite");
-        com.ss.avframework.livestreamv2.a.a aVar3 = new com.ss.avframework.livestreamv2.a.a(i, i2, 16, handler, this);
+        com.ss.avframework.livestreamv2.a_.a aVar3 = new com.ss.avframework.livestreamv2.a_.a(i, i2, 16, handler, this);
         this.a = aVar3;
         this.b = mediaEngineFactory.a(aVar3, str);
         this.f747g = new AudioMixer.AudioMixerDescription();
@@ -60,7 +60,7 @@ public class f implements AudioCapturer.a, c {
 
     @Override // com.ss.avframework.livestreamv2.c
     public int a(ByteBuffer byteBuffer, int i, int i2, int i3, int i4, long j) {
-        com.ss.avframework.livestreamv2.a.a aVar = this.a;
+        com.ss.avframework.livestreamv2.a_.a aVar = this.a;
         if (aVar != null) {
             return aVar.a(byteBuffer, i, i2, i3, i4, j);
         }
@@ -69,7 +69,7 @@ public class f implements AudioCapturer.a, c {
 
     @Override // com.ss.avframework.livestreamv2.c
     public int a() {
-        com.ss.avframework.livestreamv2.a.a aVar = this.a;
+        com.ss.avframework.livestreamv2.a_.a aVar = this.a;
         if (aVar == null) {
             return 0;
         }
@@ -79,7 +79,7 @@ public class f implements AudioCapturer.a, c {
 
     @Override // com.ss.avframework.livestreamv2.c
     public int b() {
-        com.ss.avframework.livestreamv2.a.a aVar = this.a;
+        com.ss.avframework.livestreamv2.a_.a aVar = this.a;
         if (aVar == null) {
             return 0;
         }
@@ -117,7 +117,7 @@ public class f implements AudioCapturer.a, c {
         if (aVar != null) {
             aVar.a(this);
         }
-        com.ss.avframework.livestreamv2.a.a aVar2 = this.a;
+        com.ss.avframework.livestreamv2.a_.a aVar2 = this.a;
         if (aVar2 != null) {
             aVar2.a();
             this.a = null;

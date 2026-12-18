@@ -6,7 +6,7 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.open.aweme.base.openentity.EffectObject;
 import com.bytedance.sdk.open.aweme.base.openentity.permission.DownloadType;
 import com.bytedance.sdk.open.aweme.base.openentity.permission.PrivateStatus;
-import com.bytedance.sdk.open.aweme.f.b;
+import com.bytedance.sdk.open.aweme.f.b_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

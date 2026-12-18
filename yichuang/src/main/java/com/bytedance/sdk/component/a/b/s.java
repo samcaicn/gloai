@@ -74,7 +74,7 @@ public final class s {
         }
         int length = this.a.length() + 3;
         String str = this.j;
-        return this.j.substring(length, com.bytedance.sdk.component.a.b.a.c.a(str, length, str.length(), ":@"));
+        return this.j.substring(length, com.bytedance.sdk.component.a.b.a_.c_.a(str, length, str.length(), ":@"));
     }
 
     public String f() {
@@ -102,7 +102,7 @@ public final class s {
     public String i() {
         int indexOf = this.j.indexOf(47, this.a.length() + 3);
         String str = this.j;
-        return this.j.substring(indexOf, com.bytedance.sdk.component.a.b.a.c.a(str, indexOf, str.length(), "?#"));
+        return this.j.substring(indexOf, com.bytedance.sdk.component.a.b.a_.c_.a(str, indexOf, str.length(), "?#"));
     }
 
     static void a(StringBuilder sb, List<String> list) {
@@ -117,11 +117,11 @@ public final class s {
     public List<String> j() {
         int indexOf = this.j.indexOf(47, this.a.length() + 3);
         String str = this.j;
-        int a2 = com.bytedance.sdk.component.a.b.a.c.a(str, indexOf, str.length(), "?#");
+        int a2 = com.bytedance.sdk.component.a.b.a_.c_.a(str, indexOf, str.length(), "?#");
         ArrayList arrayList = new ArrayList();
         while (indexOf < a2) {
             int i = indexOf + 1;
-            int a3 = com.bytedance.sdk.component.a.b.a.c.a(this.j, i, a2, '/');
+            int a3 = com.bytedance.sdk.component.a.b.a_.c_.a(this.j, i, a2, '/');
             arrayList.add(this.j.substring(i, a3));
             indexOf = a3;
         }
@@ -134,7 +134,7 @@ public final class s {
         }
         int indexOf = this.j.indexOf(63) + 1;
         String str = this.j;
-        return this.j.substring(indexOf, com.bytedance.sdk.component.a.b.a.c.a(str, indexOf, str.length(), '#'));
+        return this.j.substring(indexOf, com.bytedance.sdk.component.a.b.a_.c_.a(str, indexOf, str.length(), '#'));
     }
 
     static void b(StringBuilder sb, List<String> list) {
@@ -318,7 +318,7 @@ public final class s {
         private a a(String str, boolean z) {
             int i = 0;
             do {
-                int a = com.bytedance.sdk.component.a.b.a.c.a(str, i, str.length(), "/\\");
+                int a = com.bytedance.sdk.component.a.b.a_.c_.a(str, i, str.length(), "/\\");
                 a(str, i, a, a < str.length(), z);
                 i = a + 1;
             } while (i <= str.length());
@@ -432,8 +432,8 @@ public final class s {
         EnumC0088a a(s sVar, String str) {
             int a;
             int i;
-            int a2 = com.bytedance.sdk.component.a.b.a.c.a(str, 0, str.length());
-            int b = com.bytedance.sdk.component.a.b.a.c.b(str, a2, str.length());
+            int a2 = com.bytedance.sdk.component.a.b.a_.c_.a(str, 0, str.length());
+            int b = com.bytedance.sdk.component.a.b.a_.c_.b(str, a2, str.length());
             if (b(str, a2, b) != -1) {
                 if (str.regionMatches(true, a2, "https:", 0, 6)) {
                     this.a = "https";
@@ -457,14 +457,14 @@ public final class s {
                 boolean z = false;
                 boolean z2 = false;
                 while (true) {
-                    a = com.bytedance.sdk.component.a.b.a.c.a(str, i2, b, "@/\\?#");
+                    a = com.bytedance.sdk.component.a.b.a_.c_.a(str, i2, b, "@/\\?#");
                     char charAt = a != b ? str.charAt(a) : (char) 65535;
                     if (charAt == 65535 || charAt == c3 || charAt == '/' || charAt == '\\' || charAt == c2) {
                         break;
                     }
                     if (charAt == '@') {
                         if (!z) {
-                            int a3 = com.bytedance.sdk.component.a.b.a.c.a(str, i2, a, ':');
+                            int a3 = com.bytedance.sdk.component.a.b.a_.c_.a(str, i2, a, ':');
                             i = a;
                             String a4 = s.a(str, i2, a3, " \"':;<=>@[]^`{}|/\\?#", true, false, false, true, null);
                             if (z2) {
@@ -513,10 +513,10 @@ public final class s {
                     f(sVar.k());
                 }
             }
-            int a5 = com.bytedance.sdk.component.a.b.a.c.a(str, a2, b, "?#");
+            int a5 = com.bytedance.sdk.component.a.b.a_.c_.a(str, a2, b, "?#");
             a(str, a2, a5);
             if (a5 < b && str.charAt(a5) == '?') {
-                int a6 = com.bytedance.sdk.component.a.b.a.c.a(str, a5, b, '#');
+                int a6 = com.bytedance.sdk.component.a.b.a_.c_.a(str, a5, b, '#');
                 this.g = s.b(s.a(str, a5 + 1, a6, " \"'<>#", true, false, true, true, null));
                 a5 = a6;
             }
@@ -544,7 +544,7 @@ public final class s {
                 if (i3 >= i2) {
                     return;
                 }
-                i = com.bytedance.sdk.component.a.b.a.c.a(str, i3, i2, "/\\");
+                i = com.bytedance.sdk.component.a.b.a_.c_.a(str, i3, i2, "/\\");
                 boolean z = i < i2;
                 a(str, i3, i, z, true);
                 if (z) {
@@ -650,7 +650,7 @@ public final class s {
         }
 
         private static String e(String str, int i, int i2) {
-            return com.bytedance.sdk.component.a.b.a.c.a(s.a(str, i, i2, false));
+            return com.bytedance.sdk.component.a.b.a_.c_.a(s.a(str, i, i2, false));
         }
 
         private static int f(String str, int i, int i2) {
@@ -699,8 +699,8 @@ public final class s {
         while (i < i2) {
             int codePointAt = str.codePointAt(i);
             if (codePointAt == 37 && (i3 = i + 2) < i2) {
-                int a2 = com.bytedance.sdk.component.a.b.a.c.a(str.charAt(i + 1));
-                int a3 = com.bytedance.sdk.component.a.b.a.c.a(str.charAt(i3));
+                int a2 = com.bytedance.sdk.component.a.b.a_.c_.a(str.charAt(i + 1));
+                int a3 = com.bytedance.sdk.component.a.b.a_.c_.a(str.charAt(i3));
                 if (a2 != -1 && a3 != -1) {
                     cVar.i((a2 << 4) + a3);
                     i = i3;
@@ -718,7 +718,7 @@ public final class s {
 
     static boolean a(String str, int i, int i2) {
         int i3 = i + 2;
-        return i3 < i2 && str.charAt(i) == '%' && com.bytedance.sdk.component.a.b.a.c.a(str.charAt(i + 1)) != -1 && com.bytedance.sdk.component.a.b.a.c.a(str.charAt(i3)) != -1;
+        return i3 < i2 && str.charAt(i) == '%' && com.bytedance.sdk.component.a.b.a_.c_.a(str.charAt(i + 1)) != -1 && com.bytedance.sdk.component.a.b.a_.c_.a(str.charAt(i3)) != -1;
     }
 
     static String a(String str, int i, int i2, String str2, boolean z, boolean z2, boolean z3, boolean z4, Charset charset) {
@@ -749,7 +749,7 @@ public final class s {
                     if (cVar2 == null) {
                         cVar2 = new com.bytedance.sdk.component.a.a.c();
                     }
-                    if (charset == null || charset.equals(com.bytedance.sdk.component.a.b.a.c.e)) {
+                    if (charset == null || charset.equals(com.bytedance.sdk.component.a.b.a_.c_.e)) {
                         cVar2.a(codePointAt);
                     } else {
                         cVar2.a(str, i, Character.charCount(codePointAt) + i, charset);

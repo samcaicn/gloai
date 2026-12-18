@@ -5,14 +5,14 @@ import android.text.TextUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.apm.insight.ICommonParams;
-import f.d.b.h;
-import f.d.b.n;
-import f.d.b.u.g;
-import f.d.b.u.j;
-import f.d.b.u.o;
-import f.d.b.w.e;
-import f.d.b.w.p;
-import f.d.b.w.r;
+import f.d_.b.h;
+import f.d_.b.n;
+import f.d_.b.u.g;
+import f.d_.b.u.j;
+import f.d_.b.u.o;
+import f.d_.b.w.e;
+import f.d_.b.w.p;
+import f.d_.b.w.r;
 import java.util.Set;
 import java.util.concurrent.ThreadPoolExecutor;
 
@@ -71,7 +71,7 @@ public class ConfigManager {
         public a(ConfigManager configManager) {
         }
 
-        @Override // f.d.b.h
+        @Override // f.d_.b.h
         public byte[] a(byte[] bArr) {
             return g.a(bArr);
         }
@@ -88,12 +88,12 @@ public class ConfigManager {
         @Override // java.lang.Runnable
         public void run() {
             n.q().b(this.a);
-            f.d.b.s.b.e();
+            f.d_.b.s.b.e();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
-    public class c extends f.d.b.w.g {
+    public class c extends f.d_.b.w.g {
 
         /* renamed from: c, reason: collision with root package name */
         public final /* synthetic */ String f244c;
@@ -102,7 +102,7 @@ public class ConfigManager {
             this.f244c = str;
         }
 
-        @Override // f.d.b.w.g
+        @Override // f.d_.b.w.g
         @Nullable
         public Object a(String str) {
             return str.equals("md5") ? this.f244c : super.a(str);
@@ -191,7 +191,7 @@ public class ConfigManager {
     }
 
     public boolean isApmExists() {
-        return f.d.b.t.a.c();
+        return f.d_.b.t.a.c();
     }
 
     public boolean isBlockMonitorEnable() {
@@ -207,7 +207,7 @@ public class ConfigManager {
             if (!o.c(n.x())) {
                 return false;
             }
-            f.d.b.t.a.d();
+            f.d_.b.t.a.d();
             return p.b("java_crash_ignore", cVar);
         } catch (Throwable unused) {
             return false;
@@ -273,7 +273,7 @@ public class ConfigManager {
     }
 
     public void setCurrentProcessName(String str) {
-        f.d.b.u.a.d(str);
+        f.d_.b.u.a.d(str);
     }
 
     public void setDebugMode(boolean z) {

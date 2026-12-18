@@ -46,7 +46,7 @@ public class OnlineFriendsCircleContainer extends RelativeLayout {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r4v11, types: [com.bytedance.android.live.core.widget.HSImageView, android.view.View] */
-    public boolean a(List<com.bytedance.android.live.liveinteract.chatroom.chatroom.f.a> list) {
+    public boolean a(List<com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.a> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         removeAllViews();
         int size = list2.size();
@@ -57,7 +57,7 @@ public class OnlineFriendsCircleContainer extends RelativeLayout {
         int i2 = 0;
         boolean z = false;
         while (i2 < size) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.f.a aVar = (com.bytedance.android.live.liveinteract.chatroom.chatroom.f.a) ZeusTransformUtils.preCheckCast(list2.get(i2), com.bytedance.android.live.liveinteract.chatroom.chatroom.f.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.a aVar = (com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.a) ZeusTransformUtils.preCheckCast(list2.get(i2), com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.a.class, "com.byted.broadcast.lite");
             RelativeLayout relativeLayout = new RelativeLayout((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
             int i3 = this.f4840b;
             RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(i3, i3);

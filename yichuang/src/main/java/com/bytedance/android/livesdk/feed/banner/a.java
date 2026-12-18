@@ -80,7 +80,7 @@ public class a {
         }
         z.b(this.a, cVar.a);
         this.c.setText(cVar.b);
-        this.f.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.banner.a.1
+        this.f.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.banner.a_.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 try {

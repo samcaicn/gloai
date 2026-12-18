@@ -9,7 +9,7 @@ import com.bytedance.sdk.open.aweme.base.openentity.MentionSticker;
 import com.bytedance.sdk.open.aweme.base.openentity.PoiSticker;
 import com.bytedance.sdk.open.aweme.base.openentity.QuickFlashSticker;
 import com.bytedance.sdk.open.aweme.base.openentity.Sticker;
-import com.bytedance.sdk.open.aweme.f.d;
+import com.bytedance.sdk.open.aweme.f.d_;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;

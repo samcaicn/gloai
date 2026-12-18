@@ -98,10 +98,10 @@ public final class BottomSelfDiggView extends View {
         l.d(pointF4, "extraControlPoint");
         boolean z = true;
         if (i == 1) {
-            this.d = d.a.a(2, 5);
+            this.d = d.a_.a(2, 5);
         }
         if (Math.abs(i - this.d) < 2) {
-            this.d += d.a.a(2, 5);
+            this.d += d.a_.a(2, 5);
         } else {
             z = false;
         }
@@ -486,7 +486,7 @@ public final class BottomSelfDiggView extends View {
 
         private final AnimatorSet a(boolean z, PointF pointF, PointF pointF2, PointF pointF3, PointF pointF4) {
             AnimatorSet animatorSet;
-            long a2 = kotlin.random.d.a.a(500L, 1000L);
+            long a2 = kotlin.random.d.a_.a(500L, 1000L);
             AnimatorSet animatorSet2 = new AnimatorSet();
             ArrayList arrayList = new ArrayList();
             ValueAnimator ofObject = ValueAnimator.ofObject((TypeEvaluator) ZeusTransformUtils.preCheckCast(new SEvaluator(), TypeEvaluator.class, "com.byted.broadcast.lite"), pointF2, pointF3);
@@ -513,7 +513,7 @@ public final class BottomSelfDiggView extends View {
                 AnimatorSet j2 = j();
                 j2.setStartDelay(a2);
                 arrayList.add(j2);
-                long a3 = a2 + kotlin.random.d.a.a(100, 200);
+                long a3 = a2 + kotlin.random.d.a_.a(100, 200);
                 ValueAnimator ofInt = ValueAnimator.ofInt(153, 0);
                 a unused5 = BottomSelfDiggView.a;
                 ofInt.setDuration(2000 - a3);

@@ -312,7 +312,7 @@ public final class LiveDialogManager {
             if (!(str3 == null || str3.length() == 0)) {
                 hashMap.put("cover_uri", str);
             } else {
-                CharSequence charSequence = (CharSequence) this.f.a;
+                CharSequence charSequence = (CharSequence) this.f.a_;
                 if (!(charSequence == null || charSequence.length() == 0)) {
                     hashMap.put("cover_uri", this.f.a);
                 }
@@ -332,7 +332,7 @@ public final class LiveDialogManager {
         }
 
         public void onInternalError(int errorCode, String errorMsg) {
-            com.bytedance.android.live.core.b.a.e("LiveDialogManager", "onInternalError[code:" + errorCode + ", msg:" + errorMsg + ']');
+            com.bytedance.android.live.core.b_.a.e("LiveDialogManager", "onInternalError[code:" + errorCode + ", msg:" + errorMsg + ']');
             TTLogger.w("LiveDialogManager", "onError[code:" + errorCode + ", msg:" + errorMsg + ']');
         }
 

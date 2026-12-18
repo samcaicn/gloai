@@ -6,9 +6,9 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import com.lansosdk.svga.proto.ShapeEntity;
 import com.lansosdk.svga.proto.Transform;
-import f.m.c.j.b;
-import f.q.b.h.c;
-import f.q.b.h.e;
+import f.m_.c.j.b;
+import f.q_.b.h.c;
+import f.q_.b.h.e;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -122,14 +122,14 @@ public final class SVGAVideoShapeEntity {
         if (this.e != null) {
             return;
         }
-        f.q.b.h.f.a().reset();
+        f.q_.b.h.f.a().reset();
         Type type = this.a;
         if (type == Type.shape) {
             Map<String, ? extends Object> map = this.b;
             Object obj = map != null ? map.get("d") : null;
             String str = (String) (obj instanceof String ? obj : null);
             if (str != null) {
-                new c(str).a(f.q.b.h.f.a());
+                new c(str).a(f.q_.b.h.f.a());
             }
         } else if (type == Type.ellipse) {
             Map<String, ? extends Object> map2 = this.b;
@@ -169,7 +169,7 @@ public final class SVGAVideoShapeEntity {
             float floatValue2 = number2.floatValue();
             float floatValue3 = number3.floatValue();
             float floatValue4 = number4.floatValue();
-            f.q.b.h.f.a().addOval(new RectF(floatValue - floatValue3, floatValue2 - floatValue4, floatValue + floatValue3, floatValue2 + floatValue4), Path.Direction.CW);
+            f.q_.b.h.f.a().addOval(new RectF(floatValue - floatValue3, floatValue2 - floatValue4, floatValue + floatValue3, floatValue2 + floatValue4), Path.Direction.CW);
         } else if (type == Type.rect) {
             Map<String, ? extends Object> map6 = this.b;
             Object obj6 = map6 != null ? map6.get("x") : null;
@@ -218,12 +218,12 @@ public final class SVGAVideoShapeEntity {
             float floatValue7 = number7.floatValue();
             float floatValue8 = number8.floatValue();
             float floatValue9 = number9.floatValue();
-            f.q.b.h.f.a().addRoundRect(new RectF(floatValue5, floatValue6, floatValue7 + floatValue5, floatValue8 + floatValue6), floatValue9, floatValue9, Path.Direction.CW);
+            f.q_.b.h.f.a().addRoundRect(new RectF(floatValue5, floatValue6, floatValue7 + floatValue5, floatValue8 + floatValue6), floatValue9, floatValue9, Path.Direction.CW);
         }
         Path path = new Path();
         this.e = path;
         if (path != null) {
-            path.set(f.q.b.h.f.a());
+            path.set(f.q_.b.h.f.a());
         }
     }
 

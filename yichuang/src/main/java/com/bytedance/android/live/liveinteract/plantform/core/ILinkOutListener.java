@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.plantform.core;
 
 import com.bytedance.android.live.liveinteract.plantform.model.b;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.chatroom.model.interact.g;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ch;

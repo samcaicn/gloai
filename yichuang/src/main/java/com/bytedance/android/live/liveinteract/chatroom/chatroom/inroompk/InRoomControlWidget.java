@@ -44,11 +44,11 @@ public final class InRoomControlWidget extends LiveWidget implements LinkInRoomP
     }
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     /* renamed from: a, reason: from getter */

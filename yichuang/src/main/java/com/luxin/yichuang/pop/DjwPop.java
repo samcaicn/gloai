@@ -27,8 +27,8 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.zb.ZbSettingConfig;
 import com.meicam.sdk.NvsStreamingContext;
 import com.six.common.pop.TipPop;
-import f.r.a.d.p;
-import f.r.a.n.g.s;
+import f.r_.a.d.p;
+import f.r_.a.n.g.s;
 import java.io.File;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -128,11 +128,11 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     public int x;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a extends f.w.a.g.e {
+    public class a extends f.w_.a.g.e {
         public a() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             DjwPop.this.n0(true);
         }
@@ -149,10 +149,10 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 if (!DjwPop.this.k) {
                     DjwPop djwPop = DjwPop.this;
                     djwPop.switchDjwFrame.setChecked(djwPop.q);
-                    f.w.a.m.b.f("请先连接多机位");
+                    f.w_.a.m.b.f("请先连接多机位");
                 } else {
                     DjwPop.this.q = z;
-                    f.r.a.d.h hVar = new f.r.a.d.h(DjwPop.this.o, 3);
+                    f.r_.a.d.h hVar = new f.r_.a.d.h(DjwPop.this.o, 3);
                     hVar.d(DjwPop.this.q);
                     q.a.a.c.c().l(hVar);
                 }
@@ -177,7 +177,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                         DjwPop.this.o.setDjwTier(1);
                         break;
                 }
-                q.a.a.c.c().l(new f.r.a.d.h(DjwPop.this.o, 4));
+                q.a.a.c.c().l(new f.r_.a.d.h(DjwPop.this.o, 4));
                 DjwPop djwPop = DjwPop.this;
                 djwPop.r0(djwPop.o);
             }
@@ -220,7 +220,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
-                f.w.a.m.i.j("djw_is_gl_set", z);
+                f.w_.a.m.i.j("djw_is_gl_set", z);
                 if (DjwPop.this.m != null) {
                     DjwPop.this.m.c();
                 }
@@ -242,7 +242,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
             if (DjwPop.this.tabLayout.isEnabled()) {
                 View customView = tab.getCustomView();
                 int position = tab.getPosition();
-                f.w.a.m.a.b("aaae", "selTabPosition:" + position);
+                f.w_.a.m.a.b("aaae", "selTabPosition:" + position);
                 if (position == 0) {
                     DjwPop.this.llDjwYetConnect.setVisibility(0);
                 } else if (position == 1) {
@@ -272,11 +272,11 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
                 if (!DjwPop.this.k) {
-                    DjwPop.this.switchDjwCut.setChecked(f.w.a.m.i.a("djw_is_cut"));
-                    f.w.a.m.b.f("请先连接多机位后设置");
+                    DjwPop.this.switchDjwCut.setChecked(f.w_.a.m.i.a("djw_is_cut"));
+                    f.w_.a.m.b.f("请先连接多机位后设置");
                     return;
                 }
-                f.w.a.m.i.j("djw_is_cut", z);
+                f.w_.a.m.i.j("djw_is_cut", z);
                 if (z) {
                     DjwPop.this.tvDjwCutSet.setVisibility(0);
                     if (DjwPop.this.m != null) {
@@ -303,7 +303,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         @Override // android.widget.CompoundButton.OnCheckedChangeListener
         public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
             if (compoundButton.isPressed()) {
-                f.w.a.m.a.a("onCheckedChanged:" + z);
+                f.w_.a.m.a.a("onCheckedChanged:" + z);
                 if (DjwPop.this.m != null) {
                     DjwPop.this.m.g(z);
                 }
@@ -331,16 +331,16 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.w.a.i.b.a {
+    public class j implements f.w_.a.i.b.a {
         public j() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             DjwPop.this.i().startActivityForResult(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"), 201);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -379,7 +379,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         T(true);
         Q(context.getResources().getColor(2131099961));
         l().setFocusable(false);
-        this.switchDjwCut.setChecked(f.w.a.m.i.a("djw_is_cut"));
+        this.switchDjwCut.setChecked(f.w_.a.m.i.a("djw_is_cut"));
         if (this.switchDjwCut.isChecked()) {
             this.tvDjwCutSet.setVisibility(0);
         } else {
@@ -391,7 +391,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         this.llDjwYetConnect.setVisibility(0);
         this.llConnectOff.setVisibility(8);
         this.tvConnect2.setVisibility(0);
-        boolean a2 = f.w.a.m.i.a("djw_is_gl_set");
+        boolean a2 = f.w_.a.m.i.a("djw_is_gl_set");
         this.switchDjwGlSet.setChecked(a2);
         A0(a2);
         this.switchDjwGlSet.setOnCheckedChangeListener(new e());
@@ -448,10 +448,10 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     public void f() {
-        f.w.a.m.a.b("aaat", "dismiss_saveBg:");
-        if (!TextUtils.equals(this.p, f.w.a.m.f.a(this.o))) {
+        f.w_.a.m.a.b("aaat", "dismiss_saveBg:");
+        if (!TextUtils.equals(this.p, f.w_.a.m.f.a(this.o))) {
             s.i().F(this.o);
-            f.w.a.m.a.b("aaat", "dismiss_saveBg_ok:");
+            f.w_.a.m.a.b("aaat", "dismiss_saveBg_ok:");
             q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
         }
         super.f();
@@ -467,7 +467,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         if (TextUtils.isEmpty(ssid) || "<unknown ssid>".equalsIgnoreCase(ssid)) {
             this.tvWifiSsid.setText("WIFI名称：点击刷新获取");
             if (z) {
-                f.w.a.m.b.f("刷新失败");
+                f.w_.a.m.b.f("刷新失败");
                 return;
             }
             return;
@@ -476,18 +476,18 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         String str = "WIFI名称：" + replace;
         SpannableString spannableString = new SpannableString(str);
         int indexOf = str.indexOf(replace);
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099969)), indexOf, replace.length() + indexOf, 17);
+        spannableString.setSpan(new ForegroundColorSpan(f.w_.a.m.c.p(2131099969)), indexOf, replace.length() + indexOf, 17);
         this.tvWifiSsid.setText(spannableString);
         if (z) {
-            f.w.a.m.b.f("刷新成功");
+            f.w_.a.m.b.f("刷新成功");
         }
     }
 
     public void o0() {
-        if (!f.w.a.m.e.r(i().getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png")) {
-            f.w.a.m.i.j("djw_is_cut", false);
+        if (!f.w_.a.m.e.r(i().getExternalFilesDir("djw_cut").getAbsolutePath() + File.separator + "mask.png")) {
+            f.w_.a.m.i.j("djw_is_cut", false);
         }
-        this.switchDjwCut.setChecked(f.w.a.m.i.a("djw_is_cut"));
+        this.switchDjwCut.setChecked(f.w_.a.m.i.a("djw_is_cut"));
         if (this.switchDjwCut.isChecked()) {
             this.tvDjwCutSet.setVisibility(0);
         } else {
@@ -519,7 +519,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 return;
             case R.id.tv_djw_cut_set /* 2131364703 */:
                 if (!this.k) {
-                    f.w.a.m.b.f("请先连接多机位后设置");
+                    f.w_.a.m.b.f("请先连接多机位后设置");
                     return;
                 }
                 k kVar3 = this.m;
@@ -532,17 +532,17 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
                 f();
                 return;
             case R.id.tv_help2 /* 2131364871 */:
-                f.r.a.h.c.a(f.r.a.h.c.k);
+                f.r_.a.h.c.a(f.r_.a.h.c.k);
                 return;
             case R.id.tv_open_gl /* 2131365099 */:
-                f.w.a.m.b.f("多机位已经开启关联场景\n这些设置请到“当前场景设置”内调整");
+                f.w_.a.m.b.f("多机位已经开启关联场景\n这些设置请到“当前场景设置”内调整");
                 return;
             case R.id.tv_referrer /* 2131365244 */:
                 if (Build.VERSION.SDK_INT < 28) {
                     n0(true);
                     return;
                 } else if (m0()) {
-                    new f.w.a.g.c(i()).b(new a(), "android.permission.ACCESS_FINE_LOCATION");
+                    new f.w_.a.g.c(i()).b(new a(), "android.permission.ACCESS_FINE_LOCATION");
                     return;
                 } else {
                     B0();
@@ -616,7 +616,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     public void p0() {
-        f.w.a.m.a.b("ddd", "refreshDjwModeUidjwType:" + this.l);
+        f.w_.a.m.a.b("ddd", "refreshDjwModeUidjwType:" + this.l);
         int i2 = this.l;
         if (i2 == 1) {
             this.switchDjwHide.setChecked(false);
@@ -685,7 +685,7 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         }
         this.klAdjust.setVisibility(0);
         this.x = i2;
-        f.w.a.m.a.b("aaxx", "setDjwKtType:" + i2);
+        f.w_.a.m.a.b("aaxx", "setDjwKtType:" + i2);
         if (i2 == 0) {
             this.rgKtSel.check(R.id.rb_kl);
             this.tvKtQdTz.setText("抠绿强度调整");
@@ -727,13 +727,13 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
     }
 
     public void v0(int i2) {
-        f.w.a.m.a.b("ddd", "setDjwTypedjwType:" + i2);
+        f.w_.a.m.a.b("ddd", "setDjwTypedjwType:" + i2);
         this.l = i2;
         p0();
     }
 
     public void w0(BgBean bgBean) {
-        this.p = f.w.a.m.f.a(bgBean);
+        this.p = f.w_.a.m.f.a(bgBean);
         r0(bgBean);
     }
 
@@ -756,12 +756,12 @@ public class DjwPop extends BasePopupWindow implements SeekBar.OnSeekBarChangeLi
         this.u = zbSettingConfig.getDjwLanMuLatitude();
         this.v = zbSettingConfig.getDjwHmStrength();
         this.w = zbSettingConfig.getDjwHmLatitude();
-        f.w.a.m.a.b("aaxx", "strength:" + this.r);
-        f.w.a.m.a.b("aaxx", "chromaticAberration:" + this.s);
-        f.w.a.m.a.b("aaxx", "djwLanMuKtStrength:" + this.t);
-        f.w.a.m.a.b("aaxx", "djwLanMuLatitude:" + this.u);
-        f.w.a.m.a.b("aaxx", "djwHmKtStrength:" + this.v);
-        f.w.a.m.a.b("aaxx", "djwHmLatitude:" + this.w);
+        f.w_.a.m.a.b("aaxx", "strength:" + this.r);
+        f.w_.a.m.a.b("aaxx", "chromaticAberration:" + this.s);
+        f.w_.a.m.a.b("aaxx", "djwLanMuKtStrength:" + this.t);
+        f.w_.a.m.a.b("aaxx", "djwLanMuLatitude:" + this.u);
+        f.w_.a.m.a.b("aaxx", "djwHmKtStrength:" + this.v);
+        f.w_.a.m.a.b("aaxx", "djwHmLatitude:" + this.w);
         int i2 = this.x;
         if (i2 == 0) {
             this.tvKtStrengthNum.setText(this.r + "");

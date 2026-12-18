@@ -25,12 +25,12 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.app.CommonApp;
-import f.g.a.e;
-import f.i.a.a.a.g.d;
-import f.r.a.p.e0;
-import f.r.a.p.n;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import f.g_.a.e;
+import f.i_.a.a.a.g.d;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
+import f.w_.a.m.f;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -126,7 +126,7 @@ public class ControllerSelCjzCjView extends LinearLayout {
         BgBean bgBean = (BgBean) this.a.getItem(0);
         this.flOneUseShow.setVisibility(0);
         this.tvCjNameHelp.setText(bgBean.getBgName());
-        e i2 = f.g.a.b.u(CommonApp.e()).i();
+        e i2 = f.g_.a.b.u(CommonApp.e()).i();
         i2.G0(bgBean.getBgThumbnailUrl());
         i2.Z(2131232369).i(2131232369).A0(this.ivCjCoverHelp);
         i.k("is_show_cj_sel_ykq", 1);

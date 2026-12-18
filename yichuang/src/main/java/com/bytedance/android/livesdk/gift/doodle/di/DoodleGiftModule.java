@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.gift.doodle.di;
 
 import android.content.Context;
-import com.bytedance.android.livesdk.gift.doodle.d;
+import com.bytedance.android.livesdk.gift.doodle.d_;
 import com.bytedance.android.livesdk.gift.doodle.interceptor.DoodleGiftMessageInterceptor;
 import com.bytedance.android.livesdk.gift.platform.business.GiftEnumKey;
 import com.bytedance.android.livesdk.gift.platform.business.GiftPluginType;

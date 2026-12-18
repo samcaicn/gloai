@@ -3,7 +3,7 @@ package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact;
 import com.bytedance.android.live.base.api.push.ILivePushWrapper;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d;
 import com.bytedance.android.live.room.m;
-import com.bytedance.android.livesdk.chatroom.g.a.u;
+import com.bytedance.android.livesdk.chatroom.g_.a_.u;
 import com.bytedance.android.livesdk.log.model.i;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.h;
@@ -22,7 +22,7 @@ public class d {
         if (th == null) {
             hashMap.put("invitee_status", "0");
         } else {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 31002) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 31002) {
                 hashMap.put("invitee_status", "1");
             }
             hashMap.put("invitee_status", "2");
@@ -31,7 +31,7 @@ public class d {
             iVar.d(room.getOwner().getId());
         }
         hashMap.put("is_oncemore", "0");
-        hashMap.put("pitch_on", aVar == d.a.USER_SELECT ? "1" : "0");
+        hashMap.put("pitch_on", aVar == d.a_.USER_SELECT ? "1" : "0");
         hashMap.put("pk_time", String.valueOf(com.bytedance.android.livesdk.ao.b.bj.getValue()));
         com.bytedance.android.live.linkpk.c h = com.bytedance.android.live.linkpk.c.h();
         if (h.ae != null) {

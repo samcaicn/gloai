@@ -10,7 +10,7 @@ import java.util.Map;
 
 /* compiled from: LinkInRoomDataHolder.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class d extends com.bytedance.android.livesdk.c.a.a<Boolean> implements a {
+public class d extends com.bytedance.android.livesdk.c_.a.a<Boolean> implements a {
     private static d w;
     private LinkApplyType A;
     private int C;

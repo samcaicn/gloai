@@ -16,7 +16,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.openbroadcast.plugin.SystemHookUtils;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.common.utility.NetworkUtils;
-import com.bytedance.sdk.component.log.impl.c.a;
+import com.bytedance.sdk.component.log.impl.c_.a_;
 import com.bytedance.sdk.component.log.impl.h;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
@@ -122,8 +122,8 @@ public final class LiveLogNetDepend implements h {
         return encryptBodyWithCBC;
     }
 
-    public com.bytedance.sdk.component.log.impl.d.h providerPostExecutor() {
-        return (com.bytedance.sdk.component.log.impl.d.h) ZeusTransformUtils.preCheckCast(new PostExecutorWrapper(), com.bytedance.sdk.component.log.impl.d.h.class, "com.byted.broadcast.lite");
+    public com.bytedance.sdk.component.log.impl.d_.h providerPostExecutor() {
+        return (com.bytedance.sdk.component.log.impl.d_.h) ZeusTransformUtils.preCheckCast(new PostExecutorWrapper(), com.bytedance.sdk.component.log.impl.d_.h.class, "com.byted.broadcast.lite");
     }
 
     public String getOAID() {

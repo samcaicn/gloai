@@ -13,7 +13,7 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.open.aweme.authorize.model.Authorization;
 import com.bytedance.sdk.open.aweme.core.OpenServiceManager;
 import com.bytedance.sdk.open.aweme.core.service.OpenDouYinAppService;
-import com.bytedance.sdk.open.aweme.f.d;
+import com.bytedance.sdk.open.aweme.f.d_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -67,7 +67,7 @@ public class a {
         Intent intent = new Intent();
         intent.setComponent(new ComponentName(str, "com.ss.android.ugc.aweme.openauthorize.AwemeAuthSilentActivity"));
         ActivityInfo resolveActivityInfo = intent.resolveActivityInfo(context2.getPackageManager(), 65536);
-        return resolveActivityInfo != null && resolveActivityInfo.exported && com.bytedance.sdk.open.aweme.f.a.a(context2, str, "com.ss.android.ugc.aweme.openauthorize.AwemeAuthSilentActivity") >= 10;
+        return resolveActivityInfo != null && resolveActivityInfo.exported && com.bytedance.sdk.open.aweme.f.a_.a(context2, str, "com.ss.android.ugc.aweme.openauthorize.AwemeAuthSilentActivity") >= 10;
     }
 
     public boolean a(Activity activity, Authorization.Request request, com.bytedance.sdk.open.aweme.c.b bVar) {
@@ -92,7 +92,7 @@ public class a {
             d.c("AuthImpl", "authorizeNative: checkArgs fail");
             return false;
         }
-        com.bytedance.sdk.open.aweme.c.a.b.a(bVar.a());
+        com.bytedance.sdk.open.aweme.c.a_.b.a(bVar.a());
         if (bVar.a() != null) {
             bVar.a().a("auth_type", HotsoonAd.AdType.TYPE_SDK);
         }
@@ -102,7 +102,7 @@ public class a {
         bundle.putString("_bytedance_params_client_key", this.a);
         bundle.putString("_bytedance_params_type_caller_package", activity2.getPackageName());
         if (TextUtils.isEmpty(request.callerLocalEntry)) {
-            bundle.putString("_bytedance_params_from_entry", com.bytedance.sdk.open.aweme.f.a.a(activity2.getPackageName(), bVar.d()));
+            bundle.putString("_bytedance_params_from_entry", com.bytedance.sdk.open.aweme.f.a_.a(activity2.getPackageName(), bVar.d()));
         }
         bundle.putString("_aweme_params_caller_open_sdk_name", bVar.b());
         bundle.putString("_aweme_params_caller_open_sdk_version", bVar.c());
@@ -116,12 +116,12 @@ public class a {
                 openDouYinAppService.authWithStartApp(activity2, intent);
             } else {
                 ZeusTransformUtils.startActivityForResult(activity2, intent, 100, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-                com.bytedance.sdk.open.aweme.d.a.a(request, com.bytedance.sdk.open.aweme.d.a.b(bVar.a));
+                com.bytedance.sdk.open.aweme.d.a_.a(request, com.bytedance.sdk.open.aweme.d.a_.b(bVar.a));
             }
             if (((Boolean) ZeusTransformUtils.preCheckCast(a.second, Boolean.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).booleanValue()) {
                 activity2.overridePendingTransition(0, 0);
             }
-            com.bytedance.sdk.open.aweme.d.a.a(bVar.a, "auth");
+            com.bytedance.sdk.open.aweme.d.a_.a(bVar.a, "auth");
             return true;
         } catch (Exception e) {
             d.c("AuthImpl", "authorizeNative: fail to startActivityForResult", e);
@@ -152,7 +152,7 @@ public class a {
         intent.addFlags(67108864);
         try {
             ZeusTransformUtils.startActivity(activity2, intent, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-            com.bytedance.sdk.open.aweme.d.a.a(request, "H5");
+            com.bytedance.sdk.open.aweme.d.a_.a(request, "H5");
             return true;
         } catch (Exception e) {
             d.c("AuthImpl", "authorizeWeb: fail to startActivity", e);

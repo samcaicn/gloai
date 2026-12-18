@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.FrameLayout;
-import com.bytedance.android.live.base.model.f;
+import com.bytedance.android.live.base.model.f_;
 import com.bytedance.android.live.base.model.g;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.setting.SettingKey;
@@ -68,7 +68,7 @@ public final class BigCardComponent implements IShortTouchLifeCycle {
             BigCardComponent.this.d = true;
             CommonIconEntryView commonIconEntryView = (CommonIconEntryView) ZeusTransformUtils.preCheckCast(this.b.a, CommonIconEntryView.class, "com.byted.broadcast.lite");
             if (commonIconEntryView != null) {
-                String str2 = BigCardComponent.this.getF().f.f;
+                String str2 = BigCardComponent.this.getF().f.f_;
                 l.b(str2, "info.shortTouchInfo.imageUrl");
                 commonIconEntryView.a(str2, BigCardComponent.this.getF().f.g);
             }
@@ -104,7 +104,7 @@ public final class BigCardComponent implements IShortTouchLifeCycle {
     public final CommonIconEntryView a() {
         w.d dVar = new w.d();
         dVar.a = (CommonIconEntryView) ZeusTransformUtils.preCheckCast((Object) null, CommonIconEntryView.class, "com.byted.broadcast.lite");
-        g gVar = this.f.g;
+        g gVar = this.f.g_;
         if (gVar != null) {
             String a2 = a(gVar.a);
             dVar.a = this.a.a(gVar.b, a2, (CommonIconModel.b) ZeusTransformUtils.preCheckCast(new a(a2, this, dVar), CommonIconModel.b.class, "com.byted.broadcast.lite"));
@@ -193,7 +193,7 @@ public final class BigCardComponent implements IShortTouchLifeCycle {
             }
             CommonIconEntryView commonIconEntryView2 = (CommonIconEntryView) ZeusTransformUtils.preCheckCast(this.c.a, CommonIconEntryView.class, "com.byted.broadcast.lite");
             if (commonIconEntryView2 != null) {
-                String str = this.b.getF().f.f;
+                String str = this.b.getF().f.f_;
                 l.b(str, "info.shortTouchInfo.imageUrl");
                 commonIconEntryView2.a(str, this.b.getF().f.g);
             }
@@ -202,7 +202,7 @@ public final class BigCardComponent implements IShortTouchLifeCycle {
 
     public final void a(View view) {
         l.d(view, "container");
-        g gVar = this.f.g;
+        g gVar = this.f.g_;
         if (gVar == null || gVar.c <= 0 || gVar.d <= 0) {
             return;
         }
@@ -228,7 +228,7 @@ public final class BigCardComponent implements IShortTouchLifeCycle {
             jSONObject.put("current_time", String.valueOf(br.a()));
             return jSONObject;
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b("BigCardComponent", th);
+            com.bytedance.android.live.core.b_.a.b("BigCardComponent", th);
             return new JSONObject();
         }
     }
@@ -241,7 +241,7 @@ public final class BigCardComponent implements IShortTouchLifeCycle {
             jSONObject.put("current_time", String.valueOf(br.a()));
             return shortTouchUtils.a(jSONObject);
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b("BigCardComponent", th);
+            com.bytedance.android.live.core.b_.a.b("BigCardComponent", th);
             return null;
         }
     }

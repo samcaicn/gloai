@@ -31,7 +31,7 @@ public class GiftUserInfoView extends ConstraintLayout {
     private AnimatorSet g;
     private AnimatorSet h;
     private a i;
-    private com.bytedance.android.livesdk.gift.effect.d.a.a j;
+    private com.bytedance.android.livesdk.gift.effect.d.a_.a j;
     private String k;
 
     /* JADX WARN: Illegal instructions before constructor call */
@@ -54,7 +54,7 @@ public class GiftUserInfoView extends ConstraintLayout {
             r0 = 0
             r4.<init>()
             r2.i = r4
-            com.bytedance.android.livesdk.gift.effect.d.a.a r4 = new com.bytedance.android.livesdk.gift.effect.d.a.a
+            com.bytedance.android.livesdk.gift.effect.d.a_.a r4 = new com.bytedance.android.livesdk.gift.effect.d.a_.a
             r4.<init>()
             r2.j = r4
             r2.a(r3)

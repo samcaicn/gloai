@@ -33,7 +33,7 @@ public class a extends Dialog implements View.OnClickListener, com.bytedance.and
     }
 
     @Override // com.bytedance.android.livesdk.kickout.b
-    public void a(com.bytedance.android.livesdk.kickout.b.a aVar, Exception exc) {
+    public void a(com.bytedance.android.livesdk.kickout.b_.a aVar, Exception exc) {
     }
 
     @Override // com.bytedance.android.livesdk.kickout.b
@@ -128,7 +128,7 @@ public class a extends Dialog implements View.OnClickListener, com.bytedance.and
             dismiss();
             com.bytedance.android.livesdk.ak.a.a().a(new b(0));
         }
-        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.kickout.a.b(true, this.f));
+        com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.kickout.a_.b(true, this.f));
     }
 
     @Override // com.bytedance.android.livesdk.kickout.b

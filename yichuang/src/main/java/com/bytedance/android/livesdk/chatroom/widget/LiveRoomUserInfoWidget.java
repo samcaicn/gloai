@@ -210,7 +210,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     public void handleMsg(Message message) {
@@ -736,7 +736,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
                 Logger.throwException(e2);
             }
         }
-        ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).setLiveContext((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
+        ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).setLiveContext((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         Room room3 = this.l;
         if (room3 != null) {
             a(room3.getOwnerUserId(), this.l.getOwnerUnionId());
@@ -814,7 +814,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
             this.au.b();
             this.av.b();
         }
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         if (dVar != null && (room = this.l) != null) {
             this.ax = new AvatarBorderController(dVar, room.getOwnerUserId(), new Function1() { // from class: com.bytedance.android.livesdk.chatroom.widget.-$$Lambda$LiveRoomUserInfoWidget$p1YJVsJZyUtD7cSSBbDUWw84eKw
                 public final Object invoke(Object obj) {
@@ -866,7 +866,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void c(Throwable th) throws Exception {
-        com.bytedance.android.live.core.b.a.b(b, th);
+        com.bytedance.android.live.core.b_.a.b(b, th);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -897,7 +897,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(x xVar) throws Exception {
-        ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).insertFakeFanClubPushMessage(this.l.getId(), xVar.a(), TextUtils.isEmpty(xVar.b()) ? "join_fans_club" : xVar.b());
+        ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).insertFakeFanClubPushMessage(this.l.getId(), xVar.a(), TextUtils.isEmpty(xVar.b()) ? "join_fans_club" : xVar.b());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1039,7 +1039,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
         if (weakHandler != null) {
             weakHandler.removeCallbacksAndMessages((Object) null);
         }
-        ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).setLiveContext((Context) null);
+        ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).setLiveContext((Context) null);
         try {
             if (this.D != null && this.contentView.getParent() == null) {
                 if (this.D.getTag(ZeusTransformUtils.mapRes(R.id.ttlive_tag_image_request, "id", "ttlive_tag_image_request")) != null) {
@@ -1150,7 +1150,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ com.bytedance.android.livesdk.user.b a(User user, Boolean bool) {
-        return ((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.-CC.o().a(user.getId()), b.a.class, "com.byted.broadcast.lite")).c(this.l.getRequestId()), e.b.class, "com.byted.broadcast.lite")).d(this.o), e.b.class, "com.byted.broadcast.lite")).e("live"), e.b.class, "com.byted.broadcast.lite")).a(this.l.getId()), e.b.class, "com.byted.broadcast.lite")).a(this.K), e.b.class, "com.byted.broadcast.lite")).f("live_detail"), e.b.class, "com.byted.broadcast.lite")).g("follow"), e.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), e.b.class, "com.byted.broadcast.lite")).d();
+        return ((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((e.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.o().a(user.getId()), b.a.class, "com.byted.broadcast.lite")).c(this.l.getRequestId()), e.b.class, "com.byted.broadcast.lite")).d(this.o), e.b.class, "com.byted.broadcast.lite")).e("live"), e.b.class, "com.byted.broadcast.lite")).a(this.l.getId()), e.b.class, "com.byted.broadcast.lite")).a(this.K), e.b.class, "com.byted.broadcast.lite")).f("live_detail"), e.b.class, "com.byted.broadcast.lite")).g("follow"), e.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), e.b.class, "com.byted.broadcast.lite")).d();
     }
 
     private void a(User user) {
@@ -1203,7 +1203,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
                 this.D.setTag(ZeusTransformUtils.mapRes(R.id.ttlive_tag_image_request, "id", "ttlive_tag_image_request"), owner);
                 com.bytedance.android.livesdk.chatroom.utils.l.a((ImageView) this.D, owner.getAvatarThumbByRoomAuth(this.l.mRoomAuthStatus), ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_default_head_small, "drawable", "ttlive_ic_default_head_small"), new z.a() { // from class: com.bytedance.android.livesdk.chatroom.widget.LiveRoomUserInfoWidget.11
                     public void a(ImageModel imageModel) {
-                        com.bytedance.android.live.core.b.a.e("updateUserInfo image start", imageModel == null ? "null" : imageModel.toString());
+                        com.bytedance.android.live.core.b_.a.e("updateUserInfo image start", imageModel == null ? "null" : imageModel.toString());
                     }
 
                     public void a(ImageModel imageModel, int i2, int i3, boolean z) {
@@ -1213,11 +1213,11 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
                         sb.append(i2);
                         sb.append(" height ");
                         sb.append(i3);
-                        com.bytedance.android.live.core.b.a.e("updateUserInfo image success", sb.toString());
+                        com.bytedance.android.live.core.b_.a.e("updateUserInfo image success", sb.toString());
                     }
 
                     public void a(ImageModel imageModel, Exception exc) {
-                        com.bytedance.android.live.core.b.a.b("updateUserInfo image failed", imageModel == null ? "null" : imageModel.toString(), exc);
+                        com.bytedance.android.live.core.b_.a.b("updateUserInfo image failed", imageModel == null ? "null" : imageModel.toString(), exc);
                     }
                 });
                 UIUtils.setViewVisibility(this.F, 8);
@@ -1278,7 +1278,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
             sb.append("\"}");
             str3 = sb.toString();
         }
-        com.bytedance.android.live.core.b.a.e(str, str3);
+        com.bytedance.android.live.core.b_.a.e(str, str3);
     }
 
     public void onResume() {
@@ -1571,7 +1571,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
         if (str.equals(FansService.FAN_RANK_LIST_REQUEST)) {
             parse = parse.buildUpon().appendQueryParameter("isAnchor", this.m ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE).build();
         }
-        ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).showFansEntranceDialogForDH(this.context, parse.toString(), this.l.getId(), this.l.getOwnerUserId(), this.aa, this.U, str, this.o, "top", com.bytedance.android.livesdk.utils.r.f(this.dataCenter));
+        ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).showFansEntranceDialogForDH(this.context, parse.toString(), this.l.getId(), this.l.getOwnerUserId(), this.aa, this.U, str, this.o, "top", com.bytedance.android.livesdk.utils.r.f(this.dataCenter));
         HashMap hashMap = new HashMap();
         hashMap.put("anchor_id", this.l.getOwnerUserId());
         hashMap.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.l.getId()));
@@ -1640,7 +1640,7 @@ public class LiveRoomUserInfoWidget extends LiveRecyclableWidget implements Obse
                     str3 = str15;
                     str4 = str7;
                 }
-                ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).showFansEntranceDialogForXT(this.context, str14, this.l.getId(), this.l.getOwnerUserId(), this.U, this.m, this.aq, this.l.getOwner().getRealNickNameByRoomAuth(this.l.mRoomAuthStatus), this.ap, this.ar, this.ao, str3, str12, str13, str4, str2, (String) ZeusTransformUtils.preCheckCast(this.dataCenter.e("log_action_type"), String.class, "com.byted.broadcast.lite"));
+                ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).showFansEntranceDialogForXT(this.context, str14, this.l.getId(), this.l.getOwnerUserId(), this.U, this.m, this.aq, this.l.getOwner().getRealNickNameByRoomAuth(this.l.mRoomAuthStatus), this.ap, this.ar, this.ao, str3, str12, str13, str4, str2, (String) ZeusTransformUtils.preCheckCast(this.dataCenter.e("log_action_type"), String.class, "com.byted.broadcast.lite"));
                 HashMap hashMap3 = new HashMap();
                 hashMap3.put("anchor_id", this.l.getOwnerUserId());
                 hashMap3.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(this.l.getId()));

@@ -13,10 +13,10 @@ public final class GiftDummyInterceptor implements com.bytedance.android.livesdk
     }
 
     @Override // com.bytedance.android.livesdk.message.c
-    public void a(com.ss.ugc.live.b.a.c.d dVar) {
+    public void a(com.ss.ugc.live.b.a.c_.d dVar) {
     }
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
         return false;
     }
 }

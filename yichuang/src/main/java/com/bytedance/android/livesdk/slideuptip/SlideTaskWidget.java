@@ -242,7 +242,7 @@ public final class SlideTaskWidget extends LiveRecyclableWidget {
             com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
             l.b(aVar, "dataCenter");
             if (com.bytedance.android.live.core.utils.l.a(aVar, false, 1, (Object) null)) {
-                com.bytedance.android.livesdk.b a2 = com.bytedance.android.livesdk.b.a();
+                com.bytedance.android.livesdk.b a2 = com.bytedance.android.livesdk.b_.a();
                 l.b(a2, "DialogAndTipManager.getInstance()");
                 if (!a2.d() && SlideTaskManager.a.i()) {
                     com.bytedance.android.livesdk.ao.c cVar = com.bytedance.android.livesdk.ao.b.bx;
@@ -269,7 +269,7 @@ public final class SlideTaskWidget extends LiveRecyclableWidget {
                 }
             }
             SlideTaskManager.a.b("tobsdk_livesdk_minus_time_hit");
-            com.bytedance.android.livesdk.b a2 = com.bytedance.android.livesdk.b.a();
+            com.bytedance.android.livesdk.b a2 = com.bytedance.android.livesdk.b_.a();
             l.b(a2, "DialogAndTipManager.getInstance()");
             if (!a2.d() && SlideTaskManager.a.g()) {
                 this.i = true;

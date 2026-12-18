@@ -65,8 +65,8 @@ public class ShootSelSceneActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "抖音推流是否开启：" + value123);
-            f.r.a.n.d.u = TextUtils.equals("1", value123);
+            f.w_.a.m.a.b("getConfigNew", "抖音推流是否开启：" + value123);
+            f.r_.a.n.d.u = TextUtils.equals("1", value123);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -105,16 +105,16 @@ public class ShootSelSceneActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.r.a.r.b {
+    public class c implements f.r_.a.r.b {
         public final /* synthetic */ TemplateSelFragment a;
 
         public c(TemplateSelFragment templateSelFragment) {
             this.a = templateSelFragment;
         }
 
-        @Override // f.r.a.r.b
+        @Override // f.r_.a.r.b
         public void a(int i) {
-            f.r.a.r.a a = f.r.a.r.a.a();
+            f.r_.a.r.a a = f.r_.a.r.a.a();
             switch (i) {
                 case R.id.ll_add_new_cjz /* 2131362945 */:
                     this.a.h0();
@@ -154,9 +154,9 @@ public class ShootSelSceneActivity extends BaseActivity {
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class d implements TemplateSelFragment.q {
-        public final /* synthetic */ f.r.a.r.a a;
+        public final /* synthetic */ f.r_.a.r.a a;
 
-        public d(f.r.a.r.a aVar) {
+        public d(f.r_.a.r.a aVar) {
             this.a = aVar;
         }
 
@@ -257,7 +257,7 @@ public class ShootSelSceneActivity extends BaseActivity {
             this.k = new String[]{"我的\n场景组", "选择\n场景", "场景组\n下载", "团队\n素材", "已购\n场景组"};
             TemplateSelFragment c0 = TemplateSelFragment.c0();
             this.guidePageView.setOnClickBtnCallback(new c(c0));
-            c0.g0(new d(f.r.a.r.a.a()));
+            c0.g0(new d(f.r_.a.r.a.a()));
             LiveThemeSceneFragment y = LiveThemeSceneFragment.y(1);
             arrayList.add(c0);
             arrayList.add(y);
@@ -271,8 +271,8 @@ public class ShootSelSceneActivity extends BaseActivity {
             this.k = new String[]{"拍同款", "我的\n场景", "从相册\n选素材", "素材\n中心", "已购\n场景"};
             arrayList.add(ShootSceneFragment.z(1));
             arrayList.add(LiveThemeSceneFragment.y(2));
-            f.w.a.h.c.c(true, false, true);
-            f.w.a.h.c.d = 1;
+            f.w_.a.h.c.c(true, false, true);
+            f.w_.a.h.c.d = 1;
             AddBgPhotoFragment m0 = AddBgPhotoFragment.m0(0);
             this.h = m0;
             arrayList.add(m0);
@@ -317,8 +317,8 @@ public class ShootSelSceneActivity extends BaseActivity {
                 }
                 if (this.k.length <= 4) {
                     FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) textView.getLayoutParams();
-                    layoutParams.rightMargin = f.w.a.m.c.i(9.0f);
-                    layoutParams.leftMargin = f.w.a.m.c.i(9.0f);
+                    layoutParams.rightMargin = f.w_.a.m.c.i(9.0f);
+                    layoutParams.leftMargin = f.w_.a.m.c.i(9.0f);
                     textView.requestLayout();
                 }
                 textView.setText(this.k[i]);
@@ -361,17 +361,17 @@ public class ShootSelSceneActivity extends BaseActivity {
         super.onResume();
         int i = this.g;
         if (i == 1) {
-            f.r.a.g.f.a = false;
+            f.r_.a.g.f.a = false;
         }
         if (i == 2) {
-            f.r.a.g.f.a = true;
+            f.r_.a.g.f.a = true;
         }
     }
 
     @Override // com.six.common.base.BaseActivity
     public void p() {
         if (this.g == 1) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).j1(), new b());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).j1(), new b());
         } else {
             K();
         }
@@ -384,14 +384,14 @@ public class ShootSelSceneActivity extends BaseActivity {
             this.e.setTitle("直播场景组");
             PtVipBean ptVipBean = new PtVipBean();
             ptVipBean.setKey123("douyin_tuiliu");
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new a(this));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new a(this));
         } else if (i == 2) {
             this.e.setTitle("拍视频");
         }
         this.e.f(0);
         this.e.setIvBg(2131099969);
         this.e.a();
-        f.r.a.g.a.a();
+        f.r_.a.g.a.a();
     }
 
     @Override // com.six.common.base.BaseActivity

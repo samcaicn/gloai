@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import f.x.a.c;
-import f.x.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import java.util.List;
 import java.util.Map;
 import okio.ByteString;
@@ -26,9 +26,9 @@ public final class MovieEntity extends Message<MovieEntity, a> {
         public MovieParams e;
 
         /* renamed from: f, reason: collision with root package name */
-        public Map<String, ByteString> f7f = f.x.a.g.a.h();
-        public List<SpriteEntity> g = f.x.a.g.a.g();
-        public List<AudioEntity> h = f.x.a.g.a.g();
+        public Map<String, ByteString> f7f = f.x_.a.g.a.h();
+        public List<SpriteEntity> g = f.x_.a.g.a.g();
+        public List<AudioEntity> h = f.x_.a.g.a.g();
 
         /* renamed from: g, reason: merged with bridge method [inline-methods] */
         public MovieEntity c() {
@@ -120,7 +120,7 @@ public final class MovieEntity extends Message<MovieEntity, a> {
             return false;
         }
         MovieEntity movieEntity = (MovieEntity) obj;
-        return unknownFields().equals(movieEntity.unknownFields()) && f.x.a.g.a.d(this.version, movieEntity.version) && f.x.a.g.a.d(this.params, movieEntity.params) && this.images.equals(movieEntity.images) && this.sprites.equals(movieEntity.sprites) && this.audios.equals(movieEntity.audios);
+        return unknownFields().equals(movieEntity.unknownFields()) && f.x_.a.g.a.d(this.version, movieEntity.version) && f.x_.a.g.a.d(this.params, movieEntity.params) && this.images.equals(movieEntity.images) && this.sprites.equals(movieEntity.sprites) && this.audios.equals(movieEntity.audios);
     }
 
     public int hashCode() {
@@ -168,9 +168,9 @@ public final class MovieEntity extends Message<MovieEntity, a> {
         super(ADAPTER, byteString);
         this.version = str;
         this.params = movieParams;
-        this.images = f.x.a.g.a.f("images", map);
-        this.sprites = f.x.a.g.a.e("sprites", list);
-        this.audios = f.x.a.g.a.e("audios", list2);
+        this.images = f.x_.a.g.a.f("images", map);
+        this.sprites = f.x_.a.g.a.e("sprites", list);
+        this.audios = f.x_.a.g.a.e("audios", list2);
     }
 
     /* renamed from: newBuilder, reason: merged with bridge method [inline-methods] */
@@ -178,9 +178,9 @@ public final class MovieEntity extends Message<MovieEntity, a> {
         a aVar = new a();
         aVar.d = this.version;
         aVar.e = this.params;
-        aVar.f7f = f.x.a.g.a.b("images", this.images);
-        aVar.g = f.x.a.g.a.a("sprites", this.sprites);
-        aVar.h = f.x.a.g.a.a("audios", this.audios);
+        aVar.f7f = f.x_.a.g.a.b("images", this.images);
+        aVar.g = f.x_.a.g.a.a("sprites", this.sprites);
+        aVar.h = f.x_.a.g.a.a("audios", this.audios);
         aVar.b(unknownFields());
         return aVar;
     }

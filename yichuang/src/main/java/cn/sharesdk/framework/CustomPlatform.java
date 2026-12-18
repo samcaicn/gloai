@@ -1,7 +1,7 @@
 package cn.sharesdk.framework;
 
 import cn.sharesdk.framework.Platform;
-import cn.sharesdk.framework.a.b.j;
+import cn.sharesdk.framework.a_.b_.j;
 import java.util.HashMap;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */

@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
 import com.theartofdev.edmodo.cropper.CropImageView;
-import f.y.a.a.e;
+import f.y_.a.a.e;
 import java.util.Arrays;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -107,10 +107,10 @@ public class CropOverlayView extends View {
     }
 
     public final boolean b(RectF rectF) {
-        float u = f.y.a.a.c.u(this.k);
-        float w = f.y.a.a.c.w(this.k);
-        float v = f.y.a.a.c.v(this.k);
-        float p = f.y.a.a.c.p(this.k);
+        float u = f.y_.a.a.c.u(this.k);
+        float w = f.y_.a.a.c.w(this.k);
+        float v = f.y_.a.a.c.v(this.k);
+        float p = f.y_.a.a.c.p(this.k);
         if (!n()) {
             this.l.set(u, w, v, p);
             return false;
@@ -214,10 +214,10 @@ public class CropOverlayView extends View {
     public final void d(Canvas canvas) {
         int i = Build.VERSION.SDK_INT;
         RectF h = this.c.h();
-        float max = Math.max(f.y.a.a.c.u(this.k), 0.0f);
-        float max2 = Math.max(f.y.a.a.c.w(this.k), 0.0f);
-        float min = Math.min(f.y.a.a.c.v(this.k), getWidth());
-        float min2 = Math.min(f.y.a.a.c.p(this.k), getHeight());
+        float max = Math.max(f.y_.a.a.c.u(this.k), 0.0f);
+        float max2 = Math.max(f.y_.a.a.c.w(this.k), 0.0f);
+        float min = Math.min(f.y_.a.a.c.v(this.k), getWidth());
+        float min2 = Math.min(f.y_.a.a.c.p(this.k), getHeight());
         if (this.z == CropImageView.CropShape.RECTANGLE) {
             if (n() && i > 17) {
                 this.j.reset();
@@ -441,10 +441,10 @@ public class CropOverlayView extends View {
     }
 
     public final void l() {
-        float max = Math.max(f.y.a.a.c.u(this.k), 0.0f);
-        float max2 = Math.max(f.y.a.a.c.w(this.k), 0.0f);
-        float min = Math.min(f.y.a.a.c.v(this.k), getWidth());
-        float min2 = Math.min(f.y.a.a.c.p(this.k), getHeight());
+        float max = Math.max(f.y_.a.a.c.u(this.k), 0.0f);
+        float max2 = Math.max(f.y_.a.a.c.w(this.k), 0.0f);
+        float min = Math.min(f.y_.a.a.c.v(this.k), getWidth());
+        float min2 = Math.min(f.y_.a.a.c.p(this.k), getHeight());
         if (min <= max || min2 <= max2) {
             return;
         }
@@ -571,7 +571,7 @@ public class CropOverlayView extends View {
 
     public void r() {
         if (this.B) {
-            setCropWindowRect(f.y.a.a.c.b);
+            setCropWindowRect(f.y_.a.a.c.b);
             l();
             invalidate();
         }
@@ -716,7 +716,7 @@ public class CropOverlayView extends View {
     public void setInitialCropWindowRect(Rect rect) {
         Rect rect2 = this.A;
         if (rect == null) {
-            rect = f.y.a.a.c.a;
+            rect = f.y_.a.a.c.a;
         }
         rect2.set(rect);
         if (this.B) {

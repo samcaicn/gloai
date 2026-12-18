@@ -10,10 +10,10 @@ public class b {
     private String d;
     private String e;
     private String f;
-    private com.bytedance.sdk.open.aweme.c.a.a g;
+    private com.bytedance.sdk.open.aweme.c.a_.a g;
 
     public b(String str, String str2, String str3, String str4) {
-        com.bytedance.sdk.open.aweme.c.a.a aVar = new com.bytedance.sdk.open.aweme.c.a.a();
+        com.bytedance.sdk.open.aweme.c.a_.a aVar = new com.bytedance.sdk.open.aweme.c.a_.a();
         this.g = aVar;
         this.c = str;
         this.d = str2;
@@ -24,7 +24,7 @@ public class b {
         this.g.a(Api.KEY_SDK_VERSION, str3);
     }
 
-    public com.bytedance.sdk.open.aweme.c.a.a a() {
+    public com.bytedance.sdk.open.aweme.c.a_.a a() {
         return this.g;
     }
 

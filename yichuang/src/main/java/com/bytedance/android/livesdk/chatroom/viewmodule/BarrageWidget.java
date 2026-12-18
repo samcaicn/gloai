@@ -45,7 +45,7 @@ import kotlin.ab;
 import kotlin.jvm.functions.Function1;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class BarrageWidget extends IBarrageWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, j, com.ss.ugc.live.b.a.c.g {
+public class BarrageWidget extends IBarrageWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, j, com.ss.ugc.live.b.a.c_.g {
     private com.ss.ugc.live.barrage.controller.AbsBarrageController l;
     private BarrageLayout m;
     private com.bytedance.android.livesdk.chatroom.barrage.viewholder.c n;
@@ -247,7 +247,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
                 getH().i().a(new Function1() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$BarrageWidget$61b1kPWPaiUtB9WjpMksd4sjBuk
                     public final Object invoke(Object obj) {
                         ab b;
-                        b = BarrageWidget.this.b((com.ss.ugc.live.b.a.c.d) obj);
+                        b = BarrageWidget.this.b((com.ss.ugc.live.b.a.c_.d) obj);
                         return b;
                     }
                 });
@@ -257,7 +257,7 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
             getH().i().a(new Function1() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$BarrageWidget$h5ixWl6E7uFIlAGdWxA8k5s7zjA
                 public final Object invoke(Object obj) {
                     ab a;
-                    a = BarrageWidget.this.a((com.ss.ugc.live.b.a.c.d) obj);
+                    a = BarrageWidget.this.a((com.ss.ugc.live.b.a.c_.d) obj);
                     return a;
                 }
             });
@@ -266,14 +266,14 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ ab b(com.ss.ugc.live.b.a.c.d dVar) {
-        ((com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")).a(MessageType.PRIVILEGE_BARRAGE.getIntType(), this);
+    public /* synthetic */ ab b(com.ss.ugc.live.b.a.c_.d dVar) {
+        ((com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")).a(MessageType.PRIVILEGE_BARRAGE.getIntType(), this);
         return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ ab a(com.ss.ugc.live.b.a.c.d dVar) {
-        ((com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")).a(MessageType.SCREEN.getIntType(), this);
+    public /* synthetic */ ab a(com.ss.ugc.live.b.a.c_.d dVar) {
+        ((com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")).a(MessageType.SCREEN.getIntType(), this);
         return null;
     }
 
@@ -380,15 +380,15 @@ public class BarrageWidget extends IBarrageWidget implements Observer<com.byteda
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.b(j_(), th.toString());
+        com.bytedance.android.live.core.b_.a.b(j_(), th.toString());
     }
 
     public void a(com.bytedance.android.livesdk.chatroom.barrage.viewholder.c cVar) {
         this.n = cVar;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (isViewValid()) {
             com.bytedance.android.livesdk.message.model.i iVar = (com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite");
             if (iVar.getMessageType() == MessageType.PRIVILEGE_BARRAGE) {

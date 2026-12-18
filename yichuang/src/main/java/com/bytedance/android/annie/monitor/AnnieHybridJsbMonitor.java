@@ -21,7 +21,7 @@ public final class AnnieHybridJsbMonitor implements s {
     private final ISendLogProvider f1443b;
 
     public /* synthetic */ void a(x xVar, int i, Object obj) {
-        s.-CC.$default$a(this, xVar, i, obj);
+        s.a(xVar, i, obj);
     }
 
     public void a(String str, String str2) {
@@ -31,7 +31,7 @@ public final class AnnieHybridJsbMonitor implements s {
     }
 
     public /* synthetic */ void a(String str, String str2, int i, String str3) {
-        s.-CC.$default$a(this, str, str2, i, str3);
+        s.a(str, str2, i, str3);
     }
 
     public AnnieHybridJsbMonitor(ISendLogProvider iSendLogProvider) {

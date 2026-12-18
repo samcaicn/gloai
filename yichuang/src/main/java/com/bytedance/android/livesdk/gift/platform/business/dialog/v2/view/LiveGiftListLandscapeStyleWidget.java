@@ -387,8 +387,8 @@ public class LiveGiftListLandscapeStyleWidget extends LiveRecyclableWidget {
     }
 
     private void c() {
-        com.bytedance.android.livesdk.gift.platform.core.ui.a.a aVar = new com.bytedance.android.livesdk.gift.platform.core.ui.a.a() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.LiveGiftListLandscapeStyleWidget.1
-            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.a, com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+        com.bytedance.android.livesdk.gift.platform.core.ui.a_.a aVar = new com.bytedance.android.livesdk.gift.platform.core.ui.a_.a() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.LiveGiftListLandscapeStyleWidget.1
+            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
             public int a(RecyclerView.LayoutManager layoutManager, int i, int i2) {
                 LiveGiftListLandscapeStyleWidget.this.h = super.a(layoutManager, i, i2);
                 LiveGiftListLandscapeStyleWidget liveGiftListLandscapeStyleWidget = LiveGiftListLandscapeStyleWidget.this;
@@ -396,7 +396,7 @@ public class LiveGiftListLandscapeStyleWidget extends LiveRecyclableWidget {
                 return LiveGiftListLandscapeStyleWidget.this.h;
             }
 
-            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.a, com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
             public View a(RecyclerView.LayoutManager layoutManager) {
                 View a2 = super.a(layoutManager);
                 if (a2 == null) {
@@ -455,7 +455,7 @@ public class LiveGiftListLandscapeStyleWidget extends LiveRecyclableWidget {
                 }
             }
         }
-        com.bytedance.android.livesdk.gift.platform.business.dialog.v2.c.a((Room) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_room", (Object) null), Room.class, "com.byted.broadcast.lite"), i, this.l, com.bytedance.android.livesdk.gift.d.a.a(hashMap));
+        com.bytedance.android.livesdk.gift.platform.business.dialog.v2.c.a((Room) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_room", (Object) null), Room.class, "com.byted.broadcast.lite"), i, this.l, com.bytedance.android.livesdk.gift.d.a_.a(hashMap));
         if (this.l != 5) {
             return;
         }

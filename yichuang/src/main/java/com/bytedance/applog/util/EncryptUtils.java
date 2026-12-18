@@ -11,7 +11,7 @@ import com.bytedance.applog.log.LoggerImpl;
 import com.bytedance.applog.monitor.MonitorKey;
 import com.bytedance.applog.monitor.MonitorState;
 import com.bytedance.applog.server.Api;
-import com.bytedance.d.a;
+import com.bytedance.d.a_;
 import com.bytedance.frameworks.core.encrypt.TTEncryptUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.ByteArrayOutputStream;

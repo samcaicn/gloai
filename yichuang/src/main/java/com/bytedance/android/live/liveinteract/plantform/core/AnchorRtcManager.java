@@ -18,11 +18,11 @@ import com.bytedance.android.livesdk.gift.model.Prop;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.util.WeakReferenceWrapper;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.ss.avframework.utils.AVLog;
-import com.ss.bytertc.engine.e;
+import com.ss.bytertc.engine.e_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableTransformer;
@@ -47,7 +47,7 @@ import org.json.JSONObject;
 /* renamed from: com.bytedance.android.live.liveinteract.plantform.d.d, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class AnchorRtcManager implements IRtcManager, b.g {
-    private com.ss.avframework.livestreamv2.c.b b;
+    private com.ss.avframework.livestreamv2.c_.b b;
     private j c;
     private ArrayList<IRtcListener> d;
     private CompositeDisposable e;
@@ -55,13 +55,13 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
     private Disposable g;
     private final Handler h;
     private boolean i;
-    private com.bytedance.android.live.liveinteract.api.c.b j;
+    private com.bytedance.android.live.liveinteract.api.c_.b j;
     private boolean k;
     private long l;
     private long m;
     private final b.e n;
-    private com.bytedance.android.livesdk.chatroom.g.e o;
-    private com.ss.avframework.livestreamv2.c.b.e.b p;
+    private com.bytedance.android.livesdk.chatroom.g_.e o;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.b p;
     private b.g q;
     private HashMap<String, View> r;
     private Room s;
@@ -130,13 +130,13 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         this.d = new ArrayList<>();
         this.e = new CompositeDisposable();
         this.h = new Handler();
-        this.j = new com.bytedance.android.live.liveinteract.api.c.b();
+        this.j = new com.bytedance.android.live.liveinteract.api.c_.b();
         this.n = (b.e) ZeusTransformUtils.preCheckCast(WeakReferenceWrapper.wrap((b.e) ZeusTransformUtils.preCheckCast(this, b.e.class, "com.byted.broadcast.lite")), b.e.class, "com.byted.broadcast.lite");
         this.r = new HashMap<>();
     }
 
-    public static final /* synthetic */ void a(AnchorRtcManager anchorRtcManager, com.ss.avframework.livestreamv2.c.b bVar) {
-        anchorRtcManager.b = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
+    public static final /* synthetic */ void a(AnchorRtcManager anchorRtcManager, com.ss.avframework.livestreamv2.c_.b bVar) {
+        anchorRtcManager.b = (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite");
     }
 
     /* renamed from: j, reason: from getter */
@@ -212,8 +212,8 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         }
     }
 
-    public static /* synthetic */ void a(AnchorRtcManager anchorRtcManager, com.bytedance.android.livesdk.chatroom.g.e eVar, IRtcConfigInvocation iRtcConfigInvocation, boolean z, boolean z2, int i, Object obj) {
-        com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    public static /* synthetic */ void a(AnchorRtcManager anchorRtcManager, com.bytedance.android.livesdk.chatroom.g_.e eVar, IRtcConfigInvocation iRtcConfigInvocation, boolean z, boolean z2, int i, Object obj) {
+        com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         IRtcConfigInvocation iRtcConfigInvocation2 = (IRtcConfigInvocation) ZeusTransformUtils.wrapperContextForParams(iRtcConfigInvocation, IRtcConfigInvocation.class, "com.byted.broadcast.lite");
         if ((i & 4) != 0) {
             z = true;
@@ -224,13 +224,13 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         anchorRtcManager.a(eVar2, iRtcConfigInvocation2, z, z2);
     }
 
-    public final void a(com.bytedance.android.livesdk.chatroom.g.e eVar, IRtcConfigInvocation iRtcConfigInvocation, boolean z, boolean z2) {
-        com.ss.avframework.livestreamv2.c.b bVar;
-        com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    public final void a(com.bytedance.android.livesdk.chatroom.g_.e eVar, IRtcConfigInvocation iRtcConfigInvocation, boolean z, boolean z2) {
+        com.ss.avframework.livestreamv2.c_.b bVar;
+        com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         IRtcConfigInvocation iRtcConfigInvocation2 = (IRtcConfigInvocation) ZeusTransformUtils.wrapperContextForParams(iRtcConfigInvocation, IRtcConfigInvocation.class, "com.byted.broadcast.lite");
         l.d(iRtcConfigInvocation2, "configInvocation");
         if (getI()) {
-            com.bytedance.android.live.core.b.a.e("ttlive_interact", "rtc already start.");
+            com.bytedance.android.live.core.b_.a.e("ttlive_interact", "rtc already start.");
             return;
         }
         if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(this.t.d(), CharSequence.class, "com.byted.broadcast.lite"))) {
@@ -261,7 +261,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
                 a.a();
             }
             this.c = eVar2 != null ? eVar2.d() : null;
-            com.ss.avframework.livestreamv2.c.b a2 = a(eVar2, iRtcConfigInvocation2);
+            com.ss.avframework.livestreamv2.c_.b a2 = a(eVar2, iRtcConfigInvocation2);
             this.b = a2;
             if (a2 != null) {
                 a2.a(this.n);
@@ -274,12 +274,12 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
                 bVar.d(z2);
             }
             if (z) {
-                com.ss.avframework.livestreamv2.c.b bVar2 = this.b;
+                com.ss.avframework.livestreamv2.c_.b bVar2 = this.b;
                 if (bVar2 != null) {
                     bVar2.a();
                 }
             } else {
-                com.ss.avframework.livestreamv2.c.b bVar3 = this.b;
+                com.ss.avframework.livestreamv2.c_.b bVar3 = this.b;
                 if (bVar3 != null) {
                     bVar3.b();
                 }
@@ -291,7 +291,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
             if (disposable2 != null) {
                 disposable2.dispose();
             }
-            com.bytedance.android.live.liveinteract.api.c.c.a("start_crash", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.liveinteract.api.c_.c.a("start_crash", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
             Iterator<IRtcListener> it2 = this.d.iterator();
             while (it2.hasNext()) {
                 IRtcListener iRtcListener2 = (IRtcListener) ZeusTransformUtils.preCheckCast(it2.next(), IRtcListener.class, "com.byted.broadcast.lite");
@@ -322,10 +322,10 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
     }
 
     public final void a(String str) {
-        com.ss.avframework.livestreamv2.c.b bVar;
+        com.ss.avframework.livestreamv2.c_.b bVar;
         if (str != null) {
             if ((((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite")).length() > 0 ? str : null) != null) {
-                com.bytedance.android.live.core.b.a.d(w, "updateLiveCoreExtInfo " + str);
+                com.bytedance.android.live.core.b_.a.d(w, "updateLiveCoreExtInfo " + str);
                 LinkSlardarMonitor.f(str);
                 SettingKey<Boolean> settingKey = LiveConfigSettingKeys.LIVE_VOICE_INTERACT_DYNAMIC_RESOLUTION_ENABLE;
                 l.b(settingKey, "LiveConfigSettingKeys.LI…DYNAMIC_RESOLUTION_ENABLE");
@@ -340,10 +340,10 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
     }
 
     public final void b(String str) {
-        com.ss.avframework.livestreamv2.c.b bVar;
+        com.ss.avframework.livestreamv2.c_.b bVar;
         if (str != null) {
             if ((((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite")).length() > 0 ? str : null) != null) {
-                com.bytedance.android.live.core.b.a.d(w, "updateRtcExtInfo " + str);
+                com.bytedance.android.live.core.b_.a.d(w, "updateRtcExtInfo " + str);
                 LinkSlardarMonitor.g(str);
                 SettingKey<Boolean> settingKey = LiveConfigSettingKeys.LIVE_VOICE_INTERACT_DYNAMIC_RESOLUTION_ENABLE;
                 l.b(settingKey, "LiveConfigSettingKeys.LI…DYNAMIC_RESOLUTION_ENABLE");
@@ -359,21 +359,21 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
 
     public final void a(a.e eVar) {
         l.d(eVar, "interactMode");
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.a(eVar);
         }
     }
 
     public final void b() {
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.c();
         }
     }
 
     public final void c() {
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.d();
         }
@@ -395,11 +395,11 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         if (iRtcInvocation != null) {
             iRtcInvocation.beforeEndEngine();
         }
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.e();
         }
-        com.ss.avframework.livestreamv2.c.b bVar2 = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar2 = this.b;
         if (bVar2 != null) {
             bVar2.f();
         }
@@ -434,7 +434,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcManager
     public void c(String str) {
         l.d(str, "message");
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.c(str);
         }
@@ -442,18 +442,18 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
 
     public final void a(String str, boolean z) {
         l.d(str, "interactId");
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.a(str, z);
         }
-        com.ss.avframework.livestreamv2.c.b bVar2 = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar2 = this.b;
         if (bVar2 != null) {
             bVar2.g();
         }
     }
 
     public final void g() {
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.g();
         }
@@ -465,7 +465,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
     }
 
     public final void a(boolean z) {
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.a(z);
         }
@@ -473,14 +473,14 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
     }
 
     public final void b(boolean z) {
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.d(z);
         }
     }
 
-    public final com.ss.avframework.livestreamv2.c.b.e.a i() {
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+    public final com.ss.avframework.livestreamv2.c_.b_.e_.a i() {
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             return bVar.j();
         }
@@ -551,11 +551,11 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
                     }
                     return;
                 case 5:
-                    com.ss.avframework.livestreamv2.c.b bVar = AnchorRtcManager.this.b;
+                    com.ss.avframework.livestreamv2.c_.b bVar = AnchorRtcManager.this.b;
                     if (bVar != null) {
                         bVar.a((b.e) null);
                     }
-                    AnchorRtcManager.a(AnchorRtcManager.this, (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.preCheckCast((Object) null, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite"));
+                    AnchorRtcManager.a(AnchorRtcManager.this, (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.preCheckCast((Object) null, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite"));
                     AnchorRtcManager.this.k = false;
                     LinkSlardarMonitor.a(AnchorRtcManager.this.getT(), AnchorRtcManager.this.m);
                     AnchorRtcManager.this.m = 0L;
@@ -864,7 +864,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         }
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b bVar, int i, long j, Object... objArr) {
+    public void a(com.ss.avframework.livestreamv2.c_.b bVar, int i, long j, Object... objArr) {
         l.d(objArr, "params");
         this.h.post((Runnable) ZeusTransformUtils.preCheckCast(new c(i, j, objArr), Runnable.class, "com.byted.broadcast.lite"));
     }
@@ -938,22 +938,22 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         }
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b bVar, int i, long j, Exception exc) {
+    public void a(com.ss.avframework.livestreamv2.c_.b bVar, int i, long j, Exception exc) {
         this.h.post((Runnable) ZeusTransformUtils.preCheckCast(new b(i, j, exc), Runnable.class, "com.byted.broadcast.lite"));
     }
 
-    private final com.ss.avframework.livestreamv2.c.b a(com.bytedance.android.livesdk.chatroom.g.e eVar, IRtcConfigInvocation iRtcConfigInvocation) {
-        com.bytedance.android.livesdk.chatroom.g.e eVar2 = (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    private final com.ss.avframework.livestreamv2.c_.b a(com.bytedance.android.livesdk.chatroom.g_.e eVar, IRtcConfigInvocation iRtcConfigInvocation) {
+        com.bytedance.android.livesdk.chatroom.g_.e eVar2 = (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         IRtcConfigInvocation iRtcConfigInvocation2 = (IRtcConfigInvocation) ZeusTransformUtils.wrapperContextForParams(iRtcConfigInvocation, IRtcConfigInvocation.class, "com.byted.broadcast.lite");
         this.o = eVar2;
-        com.ss.avframework.livestreamv2.c.b.e.b bVar = new com.ss.avframework.livestreamv2.c.b.e.b();
-        com.ss.avframework.livestreamv2.c.b.e.a e2 = bVar.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(TTLiveSDK.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).g(this.t.d()).c(5).e(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_stream_project_key, "string", "ttlive_stream_project_key")));
+        com.ss.avframework.livestreamv2.c_.b_.e_.b bVar = new com.ss.avframework.livestreamv2.c_.b_.e_.b();
+        com.ss.avframework.livestreamv2.c_.b_.e_.a e2 = bVar.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(TTLiveSDK.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).g(this.t.d()).c(5).e(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_stream_project_key, "string", "ttlive_stream_project_key")));
         IService a2 = com.bytedance.android.live.m.e.a(IHostContext.class);
         l.b(a2, "ServiceManager.getServic…IHostContext::class.java)");
-        com.ss.avframework.livestreamv2.c.b.e.a a3 = e2.f(((IHostContext) ZeusTransformUtils.preCheckCast(a2, IHostContext.class, "com.byted.broadcast.lite")).getChannel()).a(String.valueOf(((IHostContext) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostContext.class), IHostContext.class, "com.byted.broadcast.lite")).appId()));
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a3 = e2.f(((IHostContext) ZeusTransformUtils.preCheckCast(a2, IHostContext.class, "com.byted.broadcast.lite")).getChannel()).a(String.valueOf(((IHostContext) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostContext.class), IHostContext.class, "com.byted.broadcast.lite")).appId()));
         IService a4 = com.bytedance.android.live.m.e.a(IHostContext.class);
         l.b(a4, "ServiceManager.getServic…IHostContext::class.java)");
-        com.ss.avframework.livestreamv2.c.b.e.a b2 = a3.b(((IHostContext) ZeusTransformUtils.preCheckCast(a4, IHostContext.class, "com.byted.broadcast.lite")).getVersionCode());
+        com.ss.avframework.livestreamv2.c_.b_.e_.a b2 = a3.b(((IHostContext) ZeusTransformUtils.preCheckCast(a4, IHostContext.class, "com.byted.broadcast.lite")).getVersionCode());
         IService a5 = com.bytedance.android.live.m.e.a(IHostContext.class);
         l.b(a5, "ServiceManager.getServic…IHostContext::class.java)");
         b2.c(String.valueOf(((IHostContext) ZeusTransformUtils.preCheckCast(a5, IHostContext.class, "com.byted.broadcast.lite")).getUpdateVersionCode()));
@@ -985,7 +985,7 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         this.p = bVar;
         CharSequence charSequence = (CharSequence) ZeusTransformUtils.preCheckCast(this.t.d(), CharSequence.class, "com.byted.broadcast.lite");
         if (charSequence == null || charSequence.length() == 0) {
-            com.bytedance.android.live.core.b.a.e(w, "dataHolder.rtcInfo is empty");
+            com.bytedance.android.live.core.b_.a.e(w, "dataHolder.rtcInfo is empty");
         }
         if (eVar2 != null) {
             return eVar2.a(bVar);
@@ -997,13 +997,13 @@ public final class AnchorRtcManager implements IRtcManager, b.g {
         b.g gVar2 = (b.g) ZeusTransformUtils.wrapperContextForParams(gVar, b.g.class, "com.byted.broadcast.lite");
         l.d(gVar2, "streamMixer");
         this.q = gVar2;
-        com.ss.avframework.livestreamv2.c.b bVar = this.b;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.b;
         if (bVar != null) {
             bVar.g();
         }
     }
 
-    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
+    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
         String a2;
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         b.g gVar = this.q;

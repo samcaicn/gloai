@@ -67,8 +67,8 @@ public abstract class a {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(Throwable th) throws Exception {
         if (this.c) {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                com.bytedance.android.live.base.c.b bVar = (com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite");
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                com.bytedance.android.live.base.c_.b bVar = (com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite");
                 a(bVar.b(), bVar.a());
             } else {
                 a(0, th.toString());

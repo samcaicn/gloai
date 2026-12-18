@@ -46,15 +46,15 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         }
 
         public /* synthetic */ boolean a() {
-            return g.b.-CC.$default$a(this);
+            return g.b.a();
         }
 
         public /* synthetic */ boolean b() {
-            return g.b.-CC.$default$b(this);
+            return g.b.b();
         }
 
         public /* synthetic */ boolean c() {
-            return g.b.-CC.$default$c(this);
+            return g.b.c();
         }
 
         public final boolean enablePullUp() {
@@ -142,7 +142,7 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         }
 
         public /* synthetic */ boolean a(int i) {
-            return g.c.-CC.$default$a(this, i);
+            return g.c.a(i);
         }
 
         public final boolean disableDragDown() {
@@ -322,7 +322,7 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
 
     public void onDismiss(DialogInterface dialog) {
         DialogInterface dialogInterface = (DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialog, DialogInterface.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
         super.onDismiss(dialogInterface);
         DialogInterface.OnDismissListener onDismissListener = this.onDismissListener;
         if (onDismissListener != null) {
@@ -334,7 +334,7 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         if (isAdded()) {
             return 0;
         }
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
         JavaCalls.setField(this, "mDismissed", false);
         JavaCalls.setField(this, "mShownByMe", true);
         if (transaction != null) {
@@ -354,7 +354,7 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         if (isAdded()) {
             return;
         }
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
         JavaCalls.setField(this, "mDismissed", false);
         JavaCalls.setField(this, "mShownByMe", true);
         if (manager == null || (beginTransaction = manager.beginTransaction()) == null) {
@@ -370,7 +370,7 @@ public class LiveDialogFragment extends com.bytedance.android.livesdk.widget.h {
         if (isAdded()) {
             return;
         }
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
         JavaCalls.setField(this, "mDismissed", false);
         JavaCalls.setField(this, "mShownByMe", true);
         if (manager == null || (beginTransaction = manager.beginTransaction()) == null) {

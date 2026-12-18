@@ -143,7 +143,7 @@ public final class TTDislikeDialog extends Dialog {
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final DislikeApi invoke() {
-            return (DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite");
+            return (DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite");
         }
     }
 

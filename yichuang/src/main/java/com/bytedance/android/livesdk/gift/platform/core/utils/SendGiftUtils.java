@@ -86,7 +86,7 @@ public final class SendGiftUtils {
         f user;
         m mVar;
         k messageManagerHelper;
-        com.ss.ugc.live.b.a.c.d a2;
+        com.ss.ugc.live.b.a.c_.d a2;
         com.bytedance.android.live.wallet.b walletCenter;
         Boolean bool;
         if (jVar != null) {
@@ -98,7 +98,7 @@ public final class SendGiftUtils {
                 walletCenter.a(jVar.c());
             }
             if (z && (mVar = (m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")) != null && (messageManagerHelper = mVar.messageManagerHelper()) != null && (a2 = messageManagerHelper.a()) != null) {
-                a2.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(room != null ? room.getId() : 0L, jVar, user2), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                a2.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(room != null ? room.getId() : 0L, jVar, user2), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             }
             HashMap hashMap = new HashMap();
             if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(jVar.x, CharSequence.class, "com.byted.broadcast.lite"))) {
@@ -147,7 +147,7 @@ public final class SendGiftUtils {
         boolean booleanValue = (aVar == null || (bool2 = (Boolean) ZeusTransformUtils.preCheckCast(aVar.b("data_is_portrait", true), Boolean.class, "com.byted.broadcast.lite")) == null) ? true : bool2.booleanValue();
         boolean z = false;
         boolean booleanValue2 = (aVar == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(aVar.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")) == null) ? false : bool.booleanValue();
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.gift.b.class) || (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 40001)) {
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.gift.b.class) || (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 40001)) {
             if (i == 0) {
                 return;
             }
@@ -159,11 +159,11 @@ public final class SendGiftUtils {
             } else {
                 new j.a(context2, 0).b((CharSequence) ZeusTransformUtils.preCheckCast(context2 != null ? context2.getString(ZeusTransformUtils.mapRes(R.string.ttlive_not_enough_diamond, "string", "ttlive_not_enough_diamond")) : null, CharSequence.class, "com.byted.broadcast.lite")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_ok, "string", "ttlive_ok"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new b(context2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(c.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).b();
             }
-        } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 90501) {
+        } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 90501) {
             com.bytedance.android.livesdk.gift.platform.core.manager.f.a().b(room != null ? room.getId() : 0L);
             new j.a(context2).a(true).b(ZeusTransformUtils.mapRes(R.string.ttlive_live_prop_count_error_title, "string", "ttlive_live_prop_count_error_title")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_label_ok, "string", "ttlive_label_ok"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(d.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).b();
-        } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 43011 && !booleanValue2) {
+        } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 43011 && !booleanValue2) {
                 SettingKey<String> settingKey2 = LiveConfigSettingKeys.SEND_GIFT_FAIL_DIALOG_URL;
                 l.b(settingKey2, "LiveConfigSettingKeys.SEND_GIFT_FAIL_DIALOG_URL");
                 if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(settingKey2.getValue(), CharSequence.class, "com.byted.broadcast.lite"))) {
@@ -241,7 +241,7 @@ public final class SendGiftUtils {
         String str;
         String ownerUserId;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.c.a aVar2 = (com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.c_.a aVar2 = (com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite");
         String str2 = "";
         if (aVar2 != null) {
             aVar2.showJoinFansDialog(context2, room, aVar != null ? (String) ZeusTransformUtils.preCheckCast(aVar.b("log_action_type", ""), String.class, "com.byted.broadcast.lite") : null, "fans_gift", z, (Map) null);
@@ -312,8 +312,8 @@ public final class SendGiftUtils {
 
         @Override // com.bytedance.android.live.recharge.api.IExchangeResultListener
         public void a(Throwable th) {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class)) {
-                this.c.a = ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).c();
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class)) {
+                this.c.a = ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).c();
             }
             SendGiftUtils.a(SendGiftUtils.a, (String) ZeusTransformUtils.preCheckCast(this.c.a, String.class, "com.byted.broadcast.lite"), this.b, this.d, this.e);
         }
@@ -335,10 +335,10 @@ public final class SendGiftUtils {
         }
     }
 
-    public final void a(com.ss.ugc.live.b.a.c.d dVar, User user, Room room, boolean z) {
+    public final void a(com.ss.ugc.live.b.a.c_.d dVar, User user, Room room, boolean z) {
         Object obj;
         f user2;
-        com.ss.ugc.live.b.a.c.d dVar2 = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar2 = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         if (dVar2 == null || user == null || room == null || !com.bytedance.android.livesdk.rank.i.a.a()) {
             return;
         }
@@ -352,7 +352,7 @@ public final class SendGiftUtils {
                 l.b(a2, "msg");
                 a2.g("#FF5F78");
                 a2.a(ZeusTransformUtils.mapRes(R.drawable.ttlive_room_bottom_right_arrow_red, "drawable", "ttlive_room_bottom_right_arrow_red"));
-                dVar2.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(a2, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), true);
+                dVar2.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(a2, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), true);
                 com.bytedance.android.livesdk.ao.c<Boolean> cVar2 = com.bytedance.android.livesdk.ao.b.aL;
                 l.b(cVar2, "LivePluginProperties.ANCHOR_SHOW_BOTTOM_RANK_GUIDE");
                 cVar2.setValue(false);
@@ -374,7 +374,7 @@ public final class SendGiftUtils {
                 l.b(a3, "msg");
                 a3.g("#FF5F78");
                 a3.a(ZeusTransformUtils.mapRes(R.drawable.ttlive_room_bottom_right_arrow_red, "drawable", "ttlive_room_bottom_right_arrow_red"));
-                dVar2.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(a3, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), true);
+                dVar2.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(a3, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), true);
                 com.bytedance.android.livesdk.ao.c<Boolean> cVar4 = com.bytedance.android.livesdk.ao.b.aK;
                 l.b(cVar4, "LivePluginProperties.AUD…CE_SHOW_BOTTOM_RANK_GUIDE");
                 cVar4.setValue(false);

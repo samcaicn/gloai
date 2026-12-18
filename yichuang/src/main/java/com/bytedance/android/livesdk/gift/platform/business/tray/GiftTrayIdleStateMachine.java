@@ -74,7 +74,7 @@ public final class GiftTrayIdleStateMachine {
 
             public final void a(bm.c<a.c, a.AbstractC0137a, a.b>.a<a.c.b> aVar) {
                 l.d(aVar, "$receiver");
-                aVar.a(bm.d.a.a(a.AbstractC0137a.C0138a.class), (Function2) ZeusTransformUtils.preCheckCast(new C01421(aVar), Function2.class, "com.byted.broadcast.lite"));
+                aVar.a(bm.d.a_.a(a.AbstractC0137a.C0138a.class), (Function2) ZeusTransformUtils.preCheckCast(new C01421(aVar), Function2.class, "com.byted.broadcast.lite"));
             }
         }
 
@@ -122,7 +122,7 @@ public final class GiftTrayIdleStateMachine {
 
             public final void a(bm.c<a.c, a.AbstractC0137a, a.b>.a<a.c.C0141a> aVar) {
                 l.d(aVar, "$receiver");
-                aVar.a(bm.d.a.a(a.AbstractC0137a.b.class), (Function2) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, "com.byted.broadcast.lite"));
+                aVar.a(bm.d.a_.a(a.AbstractC0137a.b.class), (Function2) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, "com.byted.broadcast.lite"));
             }
         }
 
@@ -166,8 +166,8 @@ public final class GiftTrayIdleStateMachine {
         public final void a(bm.c<a.c, a.AbstractC0137a, a.b> cVar) {
             l.d(cVar, "$receiver");
             cVar.a(a.c.b.a);
-            cVar.a(bm.d.a.a(a.c.b.class), (Function1) ZeusTransformUtils.preCheckCast(AnonymousClass1.a, Function1.class, "com.byted.broadcast.lite"));
-            cVar.a(bm.d.a.a(a.c.C0141a.class), (Function1) ZeusTransformUtils.preCheckCast(AnonymousClass2.a, Function1.class, "com.byted.broadcast.lite"));
+            cVar.a(bm.d.a_.a(a.c.b.class), (Function1) ZeusTransformUtils.preCheckCast(AnonymousClass1.a, Function1.class, "com.byted.broadcast.lite"));
+            cVar.a(bm.d.a_.a(a.c.C0141a.class), (Function1) ZeusTransformUtils.preCheckCast(AnonymousClass2.a, Function1.class, "com.byted.broadcast.lite"));
             cVar.a((Function1) ZeusTransformUtils.preCheckCast(new AnonymousClass3(), Function1.class, "com.byted.broadcast.lite"));
         }
     }

@@ -10,7 +10,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkPkTaskWidge
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.InRoomControlWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.LinkChijiWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.b;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.InRoomPKAnimationView;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
@@ -42,11 +42,11 @@ public class LinkInRoomPkWidget extends InRoomControlWidget.SubWidget implements
     private i i;
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer

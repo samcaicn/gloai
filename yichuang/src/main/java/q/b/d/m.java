@@ -115,7 +115,7 @@ public abstract class m implements Cloneable {
     }
 
     public void L(Appendable appendable) {
-        q.b.f.f.c(new a(appendable, n.a(this)), this);
+        q.b.f.f_.c(new a(appendable, n.a(this)), this);
     }
 
     public abstract void M(Appendable appendable, int i2, Document.OutputSettings outputSettings);
@@ -373,7 +373,7 @@ public abstract class m implements Cloneable {
 
     public m j0(q.b.f.h hVar) {
         q.b.b.e.k(hVar);
-        q.b.f.f.c(hVar, this);
+        q.b.f.f_.c(hVar, this);
         return this;
     }
 
@@ -506,7 +506,7 @@ public abstract class m implements Cloneable {
 
     public m w(NodeFilter nodeFilter) {
         q.b.b.e.k(nodeFilter);
-        q.b.f.f.a(nodeFilter, this);
+        q.b.f.f_.a(nodeFilter, this);
         return this;
     }
 

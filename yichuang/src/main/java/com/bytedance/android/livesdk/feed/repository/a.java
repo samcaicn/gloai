@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.feed.repository;
 
-import com.bytedance.android.livesdk.feed.k.f;
-import com.bytedance.android.livesdk.feed.k.g;
+import com.bytedance.android.livesdk.feed.k_.f;
+import com.bytedance.android.livesdk.feed.k_.g;
 import io.reactivex.Observable;
 import java.util.List;
 

@@ -560,7 +560,7 @@ public class LiveRoomNotifyWidget extends LiveRecyclableWidget implements Observ
         }
         if (a(parse)) {
             str2 = str2 + "&enter_live_source=top_message&enter_from_v3=live_detail&enter_from_module=top_message&top_message_type=gift";
-            ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).setCrossRoomGift(new com.bytedance.android.live.room.b.a(str2, user, j));
+            ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).setCrossRoomGift(new com.bytedance.android.live.room.b_.a(str2, user, j));
         }
         com.bytedance.android.livesdk.al.h.k().i().handle(this.context, ((str2 + "&back_room=true&host=aweme") + String.format(Locale.US, "&%s=%s", "data_live_new_feed_style", Boolean.valueOf(r.a(this.dataCenter)))) + "&enter_from_merge=live_detail&enter_method=top_message");
     }

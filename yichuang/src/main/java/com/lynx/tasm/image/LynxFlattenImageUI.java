@@ -75,7 +75,7 @@ public class LynxFlattenImageUI extends LynxFlattenUI {
         super.c(canvas);
         if (this.f16g && (bVar2 = this.f14e) != null && bVar2.c() != null) {
             if (this.b == null) {
-                this.b = com.lynx.tasm.image.b.c.a();
+                this.b = com.lynx.tasm.image.b_.c.a();
             }
             this.b.a(canvas, this.f14e, this.c);
             return;
@@ -88,7 +88,7 @@ public class LynxFlattenImageUI extends LynxFlattenUI {
         }
         if (this.h && (bVar = this.f15f) != null && bVar.c() != null) {
             if (this.f13d == null) {
-                this.f13d = com.lynx.tasm.image.b.c.b();
+                this.f13d = com.lynx.tasm.image.b_.c.b();
             }
             this.f13d.a(canvas, this.f15f, this.c);
         } else {
@@ -132,8 +132,8 @@ public class LynxFlattenImageUI extends LynxFlattenUI {
         this.a.a(i, f2, f3);
     }
 
-    public void setEvents(Map<String, com.lynx.tasm.b.a> map) {
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
+    public void setEvents(Map<String, com.lynx.tasm.b_.a> map) {
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         super.setEvents(map2);
         this.a.a(map2);
     }

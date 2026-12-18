@@ -46,9 +46,9 @@ import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.nicevideoplayer.NiceTextureView;
-import f.q.b.i.b;
-import f.r.a.d.s0;
-import f.r.a.p.z;
+import f.q_.b.i.b;
+import f.r_.a.d.s0;
+import f.r_.a.p.z;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -168,7 +168,7 @@ public class ScDetailsActivity extends BaseActivity {
         }
 
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            f.w.a.m.a.b("aaat", "onCompletion");
+            f.w_.a.m.a.b("aaat", "onCompletion");
             ScDetailsActivity.this.F0();
         }
     }
@@ -178,7 +178,7 @@ public class ScDetailsActivity extends BaseActivity {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements b.InterfaceC0171b {
-            public final /* synthetic */ f.q.b.i.b a;
+            public final /* synthetic */ f.q_.b.i.b a;
 
             /* renamed from: com.luxin.yichuang.ui.act.ScDetailsActivity$a0$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -190,7 +190,7 @@ public class ScDetailsActivity extends BaseActivity {
 
                     /* renamed from: com.luxin.yichuang.ui.act.ScDetailsActivity$a0$a$a$a$a, reason: collision with other inner class name */
                     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-                    public class C0061a extends f.g.a.n.h.c<Drawable> {
+                    public class C0061a extends f.g_.a.n.h.c<Drawable> {
                         public final /* synthetic */ String d;
 
                         public C0061a(String str) {
@@ -201,7 +201,7 @@ public class ScDetailsActivity extends BaseActivity {
                         }
 
                         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-                        public void b(@NonNull Drawable drawable, @Nullable f.g.a.n.i.b<? super Drawable> bVar) {
+                        public void b(@NonNull Drawable drawable, @Nullable f.g_.a.n.i.b<? super Drawable> bVar) {
                             if (TextUtils.equals((String) ScDetailsActivity.this.ivCover.getTag(R.id.iv_cover), this.d)) {
                                 ScDetailsActivity.this.ivCover.setImageDrawable(drawable);
                                 ScDetailsActivity.this.ivCover.setScaleType(ImageView.ScaleType.CENTER);
@@ -220,7 +220,7 @@ public class ScDetailsActivity extends BaseActivity {
                             p = a.this.a.p(0L);
                         } else {
                             long currentTimeMillis = (System.currentTimeMillis() * 1000) - ScDetailsActivity.this.B;
-                            f.q.b.i.b bVar = a.this.a;
+                            f.q_.b.i.b bVar = a.this.a;
                             p = bVar.p(bVar.q() + currentTimeMillis);
                         }
                         ScDetailsActivity.this.B = System.currentTimeMillis() * 1000;
@@ -241,7 +241,7 @@ public class ScDetailsActivity extends BaseActivity {
                         ScDetailsActivity.this.ivCover.setTag(R.id.iv_cover, p);
                         ScDetailsActivity scDetailsActivity2 = ScDetailsActivity.this;
                         scDetailsActivity2.l();
-                        f.g.a.b.w(scDetailsActivity2).t(p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).g(f.g.a.j.k.h.b).i0(false).x0(new C0061a(p));
+                        f.g_.a.b.w(scDetailsActivity2).t(p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).g(f.g_.a.j.k.h.b).i0(false).x0(new C0061a(p));
                     }
                 }
 
@@ -254,11 +254,11 @@ public class ScDetailsActivity extends BaseActivity {
                 }
             }
 
-            public a(f.q.b.i.b bVar) {
+            public a(f.q_.b.i.b bVar) {
                 this.a = bVar;
             }
 
-            @Override // f.q.b.i.b.InterfaceC0171b
+            @Override // f.q_.b.i.b.InterfaceC0171b
             public void a(long j) {
                 if (ScDetailsActivity.this.A != null) {
                     ScDetailsActivity.this.A.cancel();
@@ -277,7 +277,7 @@ public class ScDetailsActivity extends BaseActivity {
         public void run() {
             var r1 = ScDetailsActivity.this;
             r1.l();
-            f.q.b.i.b bVar = new f.q.b.i.b(r1, ScDetailsActivity.this.t);
+            f.q_.b.i.b bVar = new f.q_.b.i.b(r1, ScDetailsActivity.this.t);
             bVar.w(true);
             bVar.t(new a(bVar));
             bVar.r();
@@ -293,7 +293,7 @@ public class ScDetailsActivity extends BaseActivity {
             if (i == -38 || i == Integer.MIN_VALUE || i2 == -38 || i2 == Integer.MIN_VALUE) {
                 return true;
             }
-            f.w.c.d.a("onError ——> STATE_ERROR ———— what：" + i + ", extra: " + i2);
+            f.w_.c.d.a("onError ——> STATE_ERROR ———— what：" + i + ", extra: " + i2);
             return true;
         }
     }
@@ -370,7 +370,7 @@ public class ScDetailsActivity extends BaseActivity {
         }
 
         public void onVideoSizeChanged(IMediaPlayer iMediaPlayer, int i, int i2, int i3, int i4) {
-            f.w.a.m.a.a("aaat:width:" + i + ",height:" + i2);
+            f.w_.a.m.a.a("aaat:width:" + i + ",height:" + i2);
             if (ScDetailsActivity.this.z) {
                 ScDetailsActivity.this.l.d(i, i2);
             } else {
@@ -385,7 +385,7 @@ public class ScDetailsActivity extends BaseActivity {
         }
 
         public boolean onInfo(IMediaPlayer iMediaPlayer, int i, int i2) {
-            f.t.a.f.b("onInfo_what:" + i);
+            f.t_.a.f.b("onInfo_what:" + i);
             return false;
         }
     }
@@ -405,7 +405,7 @@ public class ScDetailsActivity extends BaseActivity {
             ScDetailsActivity scDetailsActivity2 = ScDetailsActivity.this;
             scDetailsActivity2.seekBarTime.setMax((int) scDetailsActivity2.q);
             ScDetailsActivity scDetailsActivity3 = ScDetailsActivity.this;
-            scDetailsActivity3.tvVideoTime.setText(f.w.a.m.j.m(scDetailsActivity3.q));
+            scDetailsActivity3.tvVideoTime.setText(f.w_.a.m.j.m(scDetailsActivity3.q));
             if (this.a) {
                 ScDetailsActivity.this.A0();
             }
@@ -489,7 +489,7 @@ public class ScDetailsActivity extends BaseActivity {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            f.w.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            f.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             ScDetailsActivity.this.C("场景组解压中，当前进度：" + d + "%");
         }
     }
@@ -501,7 +501,7 @@ public class ScDetailsActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            f.w_.a.m.a.c("onError" + str);
             ScDetailsActivity.this.o();
         }
 
@@ -528,7 +528,7 @@ public class ScDetailsActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements f.r.a.f.b {
+    public class m implements f.r_.a.f.b {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -540,10 +540,10 @@ public class ScDetailsActivity extends BaseActivity {
             }
 
             /* JADX WARN: Type inference failed for: r2v4, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
-            @Override // f.r.a.p.z.f
+            @Override // f.r_.a.p.z.f
             public void a(HashMap<Object, String> hashMap) {
-                f.r.a.n.g.s.i().H(this.a);
-                f.w.a.m.b.f("已将该场景组添加到我的场景组");
+                f.r_.a.n.g.s.i().H(this.a);
+                f.w_.a.m.b.f("已将该场景组添加到我的场景组");
                 var r2 = ScDetailsActivity.this;
                 r2.l();
                 MaterialThemeActivity.U0(r2, m.this.a);
@@ -569,15 +569,15 @@ public class ScDetailsActivity extends BaseActivity {
             this.a = liveThemeBean;
         }
 
-        @Override // f.r.a.f.b
+        @Override // f.r_.a.f.b
         public void a(boolean z) {
-            if (!z && !f.w.a.b.b.o()) {
+            if (!z && !f.w_.a.b.b.o()) {
                 ScDetailsActivity.this.m().post(new b());
                 return;
             }
-            f.t.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
-            TemplateEntity f2 = new f.r.a.n.a().f(this.a, false);
-            f.r.a.p.z.i(f2, new a(f2));
+            f.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
+            TemplateEntity f2 = new f.r_.a.n.a().f(this.a, false);
+            f.r_.a.p.z.i(f2, new a(f2));
         }
     }
 
@@ -605,16 +605,16 @@ public class ScDetailsActivity extends BaseActivity {
             this.b = liveThemeBean;
         }
 
-        @Override // f.r.a.p.z.f
+        @Override // f.r_.a.p.z.f
         public void a(HashMap<Object, String> hashMap) {
-            f.r.a.n.g.s.i().H(this.a);
-            f.w.a.m.b.f("已将该场景组添加到我的场景组");
+            f.r_.a.n.g.s.i().H(this.a);
+            f.w_.a.m.b.f("已将该场景组添加到我的场景组");
             ScDetailsActivity.this.m().post(new a());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o extends f.w.a.f.h.l {
+    public class o extends f.w_.a.f.h_.l {
         public final /* synthetic */ String a;
         public final /* synthetic */ String b;
         public final /* synthetic */ MaterialHotListBean.HotListBean c;
@@ -647,25 +647,25 @@ public class ScDetailsActivity extends BaseActivity {
             if (ScDetailsActivity.this.tvBuy == null) {
                 return;
             }
-            f.w.a.m.e.A(this.a, this.b);
+            f.w_.a.m.e.A(this.a, this.b);
             ScDetailsActivity.this.m().post(new a());
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = ScDetailsActivity.this;
             r3.l();
-            if (f.r.a.p.a0.a(r3)) {
+            if (f.r_.a.p.a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (ScDetailsActivity.this.tvBuy == null || eVar.c() <= 0) {
                 return;
@@ -694,20 +694,20 @@ public class ScDetailsActivity extends BaseActivity {
                 return;
             }
             for (BgBean.ProductBean productBean : this.b.getProductBeanList()) {
-                if (f.r.a.n.g.e.b().a(productBean.getServiceId()) == null) {
+                if (f.r_.a.n.g.e.b().a(productBean.getServiceId()) == null) {
                     DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                    downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean));
+                    downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean));
                     downloadForegroundEntity.setService_id(productBean.getServiceId());
                     downloadForegroundEntity.setName(productBean.getName());
                     downloadForegroundEntity.setProductPath(productBean.getProductPath());
-                    f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                    f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                 }
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class q extends f.w.a.f.h.l {
+    public class q extends f.w_.a.f.h_.l {
         public final /* synthetic */ HashMap a;
         public final /* synthetic */ String b;
         public final /* synthetic */ MaterialHotListBean.HotListBean c;
@@ -734,41 +734,41 @@ public class ScDetailsActivity extends BaseActivity {
             if (hotListBean != null) {
                 ScDetailsActivity.this.G0(hotListBean);
                 ScDetailsActivity.this.J0(this.c);
-                BgBean bgBean = (BgBean) f.w.a.m.f.b(this.c.getBgBeanJson(), BgBean.class);
+                BgBean bgBean = (BgBean) f.w_.a.m.f.b(this.c.getBgBeanJson(), BgBean.class);
                 if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
                     for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                        if (f.r.a.n.g.e.b().a(productBean.getServiceId()) == null) {
+                        if (f.r_.a.n.g.e.b().a(productBean.getServiceId()) == null) {
                             DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                            downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean));
+                            downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean));
                             downloadForegroundEntity.setService_id(productBean.getServiceId());
                             downloadForegroundEntity.setName(productBean.getName());
                             downloadForegroundEntity.setProductPath(productBean.getProductPath());
-                            f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                            f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                         }
                     }
                 }
             }
             q.a.a.c.c().l(new s0());
-            f.w.a.m.b.f("场景下载成功!");
+            f.w_.a.m.b.f("场景下载成功!");
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.w.a.m.e.e(this.e);
+            f.w_.a.m.e.e(this.e);
             ScDetailsActivity.this.o();
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = ScDetailsActivity.this;
             r3.l();
-            if (f.r.a.p.a0.a(r3)) {
+            if (f.r_.a.p.a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (eVar.c() <= 0) {
                 return;
@@ -780,7 +780,7 @@ public class ScDetailsActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class r extends f.w.a.f.h.l {
+    public class r extends f.w_.a.f.h_.l {
         public final /* synthetic */ boolean a;
         public final /* synthetic */ PendantBean.ListDTO b;
 
@@ -826,25 +826,25 @@ public class ScDetailsActivity extends BaseActivity {
             if (scDetailsActivity.tvBuy == null) {
                 return;
             }
-            f.w.a.m.e.A(scDetailsActivity.u, ScDetailsActivity.this.t);
+            f.w_.a.m.e.A(scDetailsActivity.u, ScDetailsActivity.this.t);
             ScDetailsActivity.this.m().post(new b());
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             var r3 = ScDetailsActivity.this;
             r3.l();
-            if (f.r.a.p.a0.a(r3)) {
+            if (f.r_.a.p.a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (ScDetailsActivity.this.tvBuy == null || eVar.c() <= 0) {
                 return;
@@ -884,12 +884,12 @@ public class ScDetailsActivity extends BaseActivity {
     public class u implements View.OnClickListener {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends f.w.a.g.e {
+        public class a extends f.w_.a.g.e {
             public a() {
             }
 
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScDetailsActivity] */
-            @Override // f.w.a.g.d
+            @Override // f.w_.a.g.d
             public void c() {
                 var r0 = ScDetailsActivity.this;
                 r0.l();
@@ -904,7 +904,7 @@ public class ScDetailsActivity extends BaseActivity {
         public void onClick(View view) {
             ScDetailsActivity scDetailsActivity = ScDetailsActivity.this;
             scDetailsActivity.l();
-            new f.w.a.g.c(scDetailsActivity).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            new f.w_.a.g.c(scDetailsActivity).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         }
     }
 
@@ -942,7 +942,7 @@ public class ScDetailsActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                ScDetailsActivity.this.tvTgScTimeSize.setText(f.w.a.m.j.m(this.a));
+                ScDetailsActivity.this.tvTgScTimeSize.setText(f.w_.a.m.j.m(this.a));
             }
         }
 
@@ -955,7 +955,7 @@ public class ScDetailsActivity extends BaseActivity {
             MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
             try {
                 try {
-                    if (f.w.a.m.e.q(this.a)) {
+                    if (f.w_.a.m.e.q(this.a)) {
                         mediaMetadataRetriever.setDataSource(this.a);
                     } else {
                         mediaMetadataRetriever.setDataSource(this.a, new HashMap());
@@ -987,7 +987,7 @@ public class ScDetailsActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                ScDetailsActivity.this.tvTgScTimeSize.setText(f.w.a.m.j.m(this.a));
+                ScDetailsActivity.this.tvTgScTimeSize.setText(f.w_.a.m.j.m(this.a));
             }
         }
 
@@ -1000,7 +1000,7 @@ public class ScDetailsActivity extends BaseActivity {
             MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
             try {
                 try {
-                    if (f.w.a.m.e.q(this.a)) {
+                    if (f.w_.a.m.e.q(this.a)) {
                         mediaMetadataRetriever.setDataSource(this.a);
                     } else {
                         mediaMetadataRetriever.setDataSource(this.a, new HashMap());
@@ -1084,7 +1084,7 @@ public class ScDetailsActivity extends BaseActivity {
     /* renamed from: w0, reason: merged with bridge method [inline-methods] */
     public /* synthetic */ void x0(long j2) {
         if (j2 > 0) {
-            this.tvTgScSize.setText(f.w.a.m.e.a(j2));
+            this.tvTgScSize.setText(f.w_.a.m.e.a(j2));
         } else {
             this.tvTgScSize.setText("大小未知");
         }
@@ -1132,7 +1132,7 @@ public class ScDetailsActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public void D0(MaterialHotListBean.HotListBean hotListBean) {
         StringBuilder sb = new StringBuilder();
-        String str = f.w.a.b.a.f415f;
+        String str = f.w_.a.b.a.f415f;
         sb.append(str);
         String str2 = File.separator;
         sb.append(str2);
@@ -1145,25 +1145,25 @@ public class ScDetailsActivity extends BaseActivity {
         sb3.append(getExternalFilesDir("pendant").getAbsolutePath());
         sb3.append(str2);
         String sb4 = sb3.toString();
-        BgBean bgBean = (BgBean) f.w.a.m.f.b(hotListBean.getBgBeanJson(), BgBean.class);
+        BgBean bgBean = (BgBean) f.w_.a.m.f.b(hotListBean.getBgBeanJson(), BgBean.class);
         HashMap hashMap = new HashMap();
-        hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
-        bgBean.setBgPath(sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
+        hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w_.a.m.c.q(bgBean.getDownloadUrl()));
+        bgBean.setBgPath(sb2 + f.w_.a.m.c.q(bgBean.getDownloadUrl()));
         if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
             for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                hashMap.put(productBean.getDownloadUrl(), str3 + f.w.a.m.c.q(productBean.getDownloadUrl()));
-                productBean.setProductPath(str3 + f.w.a.m.c.q(productBean.getDownloadUrl()));
+                hashMap.put(productBean.getDownloadUrl(), str3 + f.w_.a.m.c.q(productBean.getDownloadUrl()));
+                productBean.setProductPath(str3 + f.w_.a.m.c.q(productBean.getDownloadUrl()));
             }
         }
         if (bgBean.getRelevancePendantBeanList() != null && bgBean.getRelevancePendantBeanList().size() > 0) {
             for (BgBean.RelevancePendantBean relevancePendantBean : bgBean.getRelevancePendantBeanList()) {
-                hashMap.put(relevancePendantBean.getDownloadUrl(), sb4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
-                relevancePendantBean.setPendantBgPath(sb4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                hashMap.put(relevancePendantBean.getDownloadUrl(), sb4 + f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                relevancePendantBean.setPendantBgPath(sb4 + f.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
             }
         }
         this.E = 0;
         this.F = hashMap.size();
-        hotListBean.setBgBeanJson(f.w.a.m.f.a(bgBean));
+        hotListBean.setBgBeanJson(f.w_.a.m.f.a(bgBean));
         l();
         y(200);
         if (hashMap.size() > 0) {
@@ -1226,32 +1226,32 @@ public class ScDetailsActivity extends BaseActivity {
     }
 
     public final void G0(MaterialHotListBean.HotListBean hotListBean) {
-        DownloadedSceneEntity a2 = f.r.a.n.g.f.b().a(hotListBean.getId());
+        DownloadedSceneEntity a2 = f.r_.a.n.g.f.b().a(hotListBean.getId());
         if (a2 == null) {
-            f.r.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
+            f.r_.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
         } else {
             a2.setBgBeanJson(hotListBean.getBgBeanJson());
-            f.r.a.n.g.f.b().f(a2);
+            f.r_.a.n.g.f.b().f(a2);
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final synchronized void H0(PendantBean.ListDTO listDTO) {
         PendantCustomEntity pendantCustomEntity;
-        PendantCustomEntity j2 = f.r.a.n.g.n.c().j(listDTO.getId());
+        PendantCustomEntity j2 = f.r_.a.n.g.n.c().j(listDTO.getId());
         int i2 = 0;
         int i3 = 1;
         if (j2 == null) {
             j2 = new PendantCustomEntity();
             if (TextUtils.isEmpty(listDTO.getPendantJson())) {
-                j2.setUserId(f.w.a.b.b.i());
+                j2.setUserId(f.w_.a.b.b.i());
                 j2.setCreateTime(System.currentTimeMillis());
                 j2.setServiceId(listDTO.getId());
                 j2.setPendantId(listDTO.getId());
                 j2.setPendantName(listDTO.getPendantName());
                 j2.setPendantBgPath(this.t);
                 long j3 = 1;
-                if (f.w.a.m.e.v(this.t)) {
+                if (f.w_.a.m.e.v(this.t)) {
                     MediaPlayer mediaPlayer = new MediaPlayer();
                     try {
                         mediaPlayer.setDataSource(this.t);
@@ -1291,13 +1291,13 @@ public class ScDetailsActivity extends BaseActivity {
                 j2.setCoverUrl(listDTO.getCoverUrl());
                 pendantCustomEntity = j2;
             } else {
-                pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.b(listDTO.getPendantJson(), PendantCustomEntity.class);
-                pendantCustomEntity.setUserId(f.w.a.b.b.i());
+                pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.b(listDTO.getPendantJson(), PendantCustomEntity.class);
+                pendantCustomEntity.setUserId(f.w_.a.b.b.i());
                 pendantCustomEntity.setCreateTime(System.currentTimeMillis());
                 pendantCustomEntity.setPendantId((int) pendantCustomEntity.getServiceId());
                 pendantCustomEntity.setPendantBgPath(this.t);
             }
-            List<PendantCustomEntity> f2 = f.r.a.n.g.n.c().f();
+            List<PendantCustomEntity> f2 = f.r_.a.n.g.n.c().f();
             s sVar = new s(this);
             if (f2 != null) {
                 Collections.sort(f2, sVar);
@@ -1307,17 +1307,17 @@ public class ScDetailsActivity extends BaseActivity {
                     i2++;
                     it.next().setPendantOrder(i2);
                 }
-                f.r.a.n.g.n.c().e(f2);
+                f.r_.a.n.g.n.c().e(f2);
             }
-            f.r.a.d.b0 b0Var = new f.r.a.d.b0(1);
+            f.r_.a.d.b0 b0Var = new f.r_.a.d.b0(1);
             b0Var.c(pendantCustomEntity);
             q.a.a.c.c().l(b0Var);
         } else {
             l();
-            String str = getExternalFilesDir("pendant").getAbsolutePath() + "/" + f.w.a.m.c.q(listDTO.getUrl());
+            String str = getExternalFilesDir("pendant").getAbsolutePath() + "/" + f.w_.a.m.c.q(listDTO.getUrl());
             String pendantBgPath = j2.getPendantBgPath();
-            f.w.a.m.a.a("stickSavePath:" + str);
-            f.w.a.m.a.a("pendantBgPath:" + pendantBgPath);
+            f.w_.a.m.a.a("stickSavePath:" + str);
+            f.w_.a.m.a.a("pendantBgPath:" + pendantBgPath);
             if (!pendantBgPath.equals(str)) {
                 j2.setPendantBgPath(str);
                 i2 = 1;
@@ -1328,9 +1328,9 @@ public class ScDetailsActivity extends BaseActivity {
                 i3 = i2;
             }
             if (i3 != 0) {
-                f.r.a.n.g.n.c().l(j2);
+                f.r_.a.n.g.n.c().l(j2);
             }
-            f.r.a.d.b0 b0Var2 = new f.r.a.d.b0(6);
+            f.r_.a.d.b0 b0Var2 = new f.r_.a.d.b0(6);
             b0Var2.c(j2);
             q.a.a.c.c().l(b0Var2);
         }
@@ -1389,11 +1389,11 @@ public class ScDetailsActivity extends BaseActivity {
         this.tvTgScName.setText(hotListBean.getName());
         this.e.setTitle(hotListBean.getName());
         this.tvTgScType.setText("场景素材");
-        this.s = f.r.a.n.g.f.b().d(hotListBean);
+        this.s = f.r_.a.n.g.f.b().d(hotListBean);
         String[] split = hotListBean.getVideoUrl().split("\\.");
         String str = hotListBean.getName() + "." + split[split.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = f.w.a.b.a.f415f;
+        String str2 = f.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -1412,7 +1412,7 @@ public class ScDetailsActivity extends BaseActivity {
         }
         if (!TextUtils.isEmpty(hotListBean.getBgBeanJson())) {
             String str4 = str2 + str3 + "template_material" + str3;
-            sb2 = str4 + f.w.a.m.c.q(((BgBean) f.w.a.m.f.b(hotListBean.getBgBeanJson(), BgBean.class)).getDownloadUrl());
+            sb2 = str4 + f.w_.a.m.c.q(((BgBean) f.w_.a.m.f.b(hotListBean.getBgBeanJson(), BgBean.class)).getDownloadUrl());
         }
         if (TextUtils.isEmpty(hotListBean.getYulanVideo())) {
             z2 = false;
@@ -1420,36 +1420,36 @@ public class ScDetailsActivity extends BaseActivity {
             if (TextUtils.isEmpty(this.p)) {
                 String yulanVideo = hotListBean.getYulanVideo();
                 this.p = yulanVideo;
-                if (f.w.a.m.e.v(yulanVideo)) {
+                if (f.w_.a.m.e.v(yulanVideo)) {
                     v0();
                     this.ivPlayOrStop.setVisibility(0);
                 } else {
                     l();
-                    f.g.a.b.w(this).t(this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
+                    f.g_.a.b.w(this).t(this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
                     this.ivCover.setVisibility(0);
                 }
             }
             this.tvBuyEndTip.setText("当前是素材的预览效果");
         }
         if (!z2) {
-            if (f.w.a.m.e.v(hotListBean.getVideoUrl())) {
+            if (f.w_.a.m.e.v(hotListBean.getVideoUrl())) {
                 this.ivPlayOrStop.setVisibility(0);
             }
             this.tvBuyEndTip.setVisibility(8);
         }
-        String videoUrl = f.w.a.m.e.v(hotListBean.getVideoUrl()) ? hotListBean.getVideoUrl() : "";
-        if (f.w.a.m.e.r(sb2)) {
+        String videoUrl = f.w_.a.m.e.v(hotListBean.getVideoUrl()) ? hotListBean.getVideoUrl() : "";
+        if (f.w_.a.m.e.r(sb2)) {
             this.tvBuy.setText("使用");
-            if (f.w.a.m.e.v(sb2)) {
+            if (f.w_.a.m.e.v(sb2)) {
                 videoUrl = sb2;
             }
             if (!z2) {
-                if (f.w.a.m.e.v(sb2)) {
+                if (f.w_.a.m.e.v(sb2)) {
                     this.p = sb2;
                     v0();
                 } else {
                     l();
-                    f.g.a.b.w(this).t(sb2).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
+                    f.g_.a.b.w(this).t(sb2).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
                     this.ivCover.setVisibility(0);
                 }
             }
@@ -1457,7 +1457,7 @@ public class ScDetailsActivity extends BaseActivity {
             this.tvBuy.setText("下载");
             if (!z2) {
                 l();
-                f.g.a.b.w(this).t(hotListBean.getPicUrl()).Z(2131232369).i(2131232369).A0(this.ivCover);
+                f.g_.a.b.w(this).t(hotListBean.getPicUrl()).Z(2131232369).i(2131232369).A0(this.ivCover);
                 this.ivCover.setVisibility(0);
             }
         }
@@ -1474,7 +1474,7 @@ public class ScDetailsActivity extends BaseActivity {
         this.tvTgScName.setText(liveThemeBean.getName());
         this.e.setTitle(liveThemeBean.getName());
         this.tvTgScType.setText("场景组素材   共" + liveThemeBean.getList().size() + "个场景  ");
-        boolean t2 = f.r.a.n.c.t(liveThemeBean);
+        boolean t2 = f.r_.a.n.c.t(liveThemeBean);
         this.s = t2;
         if (t2) {
             this.tvBuy.setText("使用");
@@ -1514,11 +1514,11 @@ public class ScDetailsActivity extends BaseActivity {
             this.cardView.setVisibility(0);
             String yulanVideo = liveThemeBean.getYulanVideo();
             this.p = yulanVideo;
-            if (f.w.a.m.e.v(yulanVideo)) {
+            if (f.w_.a.m.e.v(yulanVideo)) {
                 v0();
             } else {
                 l();
-                f.g.a.b.w(this).t(this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
+                f.g_.a.b.w(this).t(this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
                 this.ivCover.setVisibility(0);
             }
             this.tvBuyEndTip.setText("当前是素材的预览效果");
@@ -1573,10 +1573,10 @@ public class ScDetailsActivity extends BaseActivity {
         this.e.setTitle(this.v.getPendantName());
         l();
         String absolutePath = getExternalFilesDir("pendant").getAbsolutePath();
-        String q2 = f.w.a.m.c.q(this.v.getUrl());
+        String q2 = f.w_.a.m.c.q(this.v.getUrl());
         String str2 = absolutePath + "/" + q2;
         this.t = str2;
-        if (!f.w.a.m.e.r(str2) && q2.endsWith(".svga")) {
+        if (!f.w_.a.m.e.r(str2) && q2.endsWith(".svga")) {
             absolutePath = getFilesDir().getAbsolutePath() + File.separator + "pendant";
             this.t = absolutePath + "/" + q2;
         }
@@ -1599,12 +1599,12 @@ public class ScDetailsActivity extends BaseActivity {
             if (TextUtils.isEmpty(this.p)) {
                 String yulanVideo = this.v.getYulanVideo();
                 this.p = yulanVideo;
-                if (f.w.a.m.e.v(yulanVideo)) {
+                if (f.w_.a.m.e.v(yulanVideo)) {
                     v0();
                     this.ivPlayOrStop.setVisibility(0);
                 } else {
                     l();
-                    f.g.a.b.w(this).t(this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
+                    f.g_.a.b.w(this).t(this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(this.ivCover);
                     this.ivCover.setVisibility(0);
                 }
             }
@@ -1612,13 +1612,13 @@ public class ScDetailsActivity extends BaseActivity {
             z2 = true;
         }
         if (!z2) {
-            if (f.w.a.m.e.v(this.v.getUrl()) || this.v.isSvga()) {
+            if (f.w_.a.m.e.v(this.v.getUrl()) || this.v.isSvga()) {
                 this.ivPlayOrStop.setVisibility(0);
             }
             this.tvBuyEndTip.setVisibility(8);
         }
         this.tvTgScType.setText("图片挂件");
-        if (f.w.a.m.e.v(this.v.getUrl())) {
+        if (f.w_.a.m.e.v(this.v.getUrl())) {
             str = this.v.getUrl();
             this.tvTgScType.setText("视频挂件");
         } else {
@@ -1627,20 +1627,20 @@ public class ScDetailsActivity extends BaseActivity {
         if (this.v.isSvga()) {
             this.tvTgScType.setText("SVGA挂件");
         }
-        if (f.w.a.m.e.r(this.t)) {
-            if (f.w.a.m.e.v(this.t)) {
+        if (f.w_.a.m.e.r(this.t)) {
+            if (f.w_.a.m.e.v(this.t)) {
                 this.p = this.t;
             }
-            this.tvTgScSize.setText(f.w.a.m.e.a(new File(this.t).length()));
+            this.tvTgScSize.setText(f.w_.a.m.e.a(new File(this.t).length()));
             if (this.v.isSvga()) {
                 this.ivPlayOrStop.setVisibility(8);
             }
             this.s = true;
-            if (f.r.a.n.g.n.c().j(this.v.getId()) != null) {
+            if (f.r_.a.n.g.n.c().j(this.v.getId()) != null) {
                 this.tvBuy.setText("使用");
             }
             if (!z2) {
-                if (f.w.a.m.e.v(this.t)) {
+                if (f.w_.a.m.e.v(this.t)) {
                     this.z = false;
                     this.p = this.t;
                     v0();
@@ -1649,7 +1649,7 @@ public class ScDetailsActivity extends BaseActivity {
                 } else {
                     this.ivCover.setScaleType(ImageView.ScaleType.FIT_CENTER);
                     l();
-                    f.g.a.b.w(this).t(this.t).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).i(2131232369).A0(this.ivCover);
+                    f.g_.a.b.w(this).t(this.t).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).i(2131232369).A0(this.ivCover);
                     this.ivCover.setVisibility(0);
                 }
             }
@@ -1659,9 +1659,9 @@ public class ScDetailsActivity extends BaseActivity {
             if (!z2) {
                 this.ivCover.setScaleType(ImageView.ScaleType.FIT_CENTER);
                 l();
-                f.g.a.b.w(this).t(this.v.getCoverUrl()).Z(2131232369).i(2131232369).A0(this.ivCover);
+                f.g_.a.b.w(this).t(this.v.getCoverUrl()).Z(2131232369).i(2131232369).A0(this.ivCover);
                 this.ivCover.setVisibility(0);
-                if (!f.w.a.m.e.v(this.v.getUrl()) && !this.v.isSvga()) {
+                if (!f.w_.a.m.e.v(this.v.getUrl()) && !this.v.isSvga()) {
                     r0(this.u, this.v.getUrl(), this.v, false);
                 }
             }
@@ -1693,10 +1693,10 @@ public class ScDetailsActivity extends BaseActivity {
     }
 
     public final void N0(MaterialHotListBean.HotListBean hotListBean) {
-        boolean d2 = f.r.a.n.g.f.b().d(hotListBean);
+        boolean d2 = f.r_.a.n.g.f.b().d(hotListBean);
         String str = hotListBean.getName() + "." + hotListBean.getVideoUrl().split("\\.")[r1.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = f.w.a.b.a.f415f;
+        String str2 = f.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -1724,7 +1724,7 @@ public class ScDetailsActivity extends BaseActivity {
     public final void Q0(String str, String str2, LiveThemeBean liveThemeBean) {
         n.a.a.a.c cVar;
         Timer timer;
-        if (f.w.a.m.e.q(str)) {
+        if (f.w_.a.m.e.q(str)) {
             y(200);
             C("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -1742,24 +1742,24 @@ public class ScDetailsActivity extends BaseActivity {
                 if (this.tvBuy == null) {
                     return;
                 }
-                f.w.a.m.b.f("场景组解压完成");
+                f.w_.a.m.b.f("场景组解压完成");
                 o();
-                f.w.a.m.e.e(str);
+                f.w_.a.m.e.e(str);
                 m().post(new l());
-                if (f.r.a.n.g.t.a().d(liveThemeBean.getId()) == null) {
+                if (f.r_.a.n.g.t.a().d(liveThemeBean.getId()) == null) {
                     ThemeEntity themeEntity = new ThemeEntity();
                     themeEntity.setThemeId(liveThemeBean.getId());
                     themeEntity.setThemeName(liveThemeBean.getName());
-                    themeEntity.setThemeBeanJson(f.w.a.m.f.a(liveThemeBean));
-                    f.r.a.n.g.t.a().b(themeEntity);
+                    themeEntity.setThemeBeanJson(f.w_.a.m.f.a(liveThemeBean));
+                    f.r_.a.n.g.t.a().b(themeEntity);
                 }
-                if (f.r.a.n.g.s.i().e() >= f.w.a.b.b.j) {
-                    f.r.a.h.c.b(new m(liveThemeBean));
+                if (f.r_.a.n.g.s.i().e() >= f.w_.a.b.b.j) {
+                    f.r_.a.h.c.b(new m(liveThemeBean));
                     return;
                 }
-                f.t.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
-                TemplateEntity f2 = new f.r.a.n.a().f(liveThemeBean, false);
-                f.r.a.p.z.i(f2, new n(f2, liveThemeBean));
+                f.t_.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
+                TemplateEntity f2 = new f.r_.a.n.a().f(liveThemeBean, false);
+                f.r_.a.p.z.i(f2, new n(f2, liveThemeBean));
             } catch (Exception e3) {
                 e = e3;
                 timer2 = timer;
@@ -1770,16 +1770,16 @@ public class ScDetailsActivity extends BaseActivity {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                f.w.a.m.b.f("场景组解压失败！");
+                f.w_.a.m.b.f("场景组解压失败！");
                 o();
-                f.w.a.m.e.e(str2);
+                f.w_.a.m.e.e(str2);
             }
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void R0(final long j2) {
-        runOnUiThread(new Runnable() { // from class: f.r.a.o.a.b
+        runOnUiThread(new Runnable() { // from class: f.r_.a.o.a.b
             @Override // java.lang.Runnable
             public final void run() {
                 ScDetailsActivity.this.x0(j2);
@@ -1815,14 +1815,14 @@ public class ScDetailsActivity extends BaseActivity {
     public void onResume() {
         A0();
         super.onResume();
-        f.w.a.m.a.b("aaat", "onResume");
+        f.w_.a.m.a.b("aaat", "onResume");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onStop() {
         z0();
         super.onStop();
-        f.w.a.m.a.b("aaat", "onStop");
+        f.w_.a.m.a.b("aaat", "onStop");
     }
 
     @OnClick({R.id.rl_surface, R.id.iv_play_or_stop, R.id.tv_buy})
@@ -1886,46 +1886,46 @@ public class ScDetailsActivity extends BaseActivity {
         this.rvBg.setVisibility(8);
         int i2 = this.r;
         if (i2 == 1) {
-            L0((PendantBean.ListDTO) f.w.a.m.f.c().fromJson(this.w, PendantBean.ListDTO.class));
+            L0((PendantBean.ListDTO) f.w_.a.m.f.c().fromJson(this.w, PendantBean.ListDTO.class));
             return;
         }
         if (i2 == 2) {
-            J0((MaterialHotListBean.HotListBean) f.w.a.m.f.c().fromJson(this.w, MaterialHotListBean.HotListBean.class));
+            J0((MaterialHotListBean.HotListBean) f.w_.a.m.f.c().fromJson(this.w, MaterialHotListBean.HotListBean.class));
             return;
         }
         if (i2 == 3) {
             this.ivPlayOrStop.setVisibility(8);
             B();
-            LiveThemeBean liveThemeBean = (LiveThemeBean) f.w.a.m.f.c().fromJson(this.w, LiveThemeBean.class);
+            LiveThemeBean liveThemeBean = (LiveThemeBean) f.w_.a.m.f.c().fromJson(this.w, LiveThemeBean.class);
             TdzZtRequest tdzZtRequest = new TdzZtRequest();
             tdzZtRequest.setId(liveThemeBean.getId());
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).n0(tdzZtRequest).f(k()), new k());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).n0(tdzZtRequest).f(k()), new k());
         }
     }
 
     public final void q0(String str, String str2, MaterialHotListBean.HotListBean hotListBean) {
         File file = new File(str);
-        f.w.a.m.c.e(str);
-        f.w.a.f.h.m.j().s(file);
-        f.w.a.f.h.m.j().r(hotListBean.getVideoUrl(), new o(str, str2, hotListBean));
+        f.w_.a.m.c.e(str);
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(hotListBean.getVideoUrl(), new o(str, str2, hotListBean));
     }
 
     public final void r0(String str, String str2, PendantBean.ListDTO listDTO, boolean z2) {
         File file = new File(str);
-        f.w.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         this.ivPlayOrStop.setVisibility(8);
         this.progressBar.setProgress(0);
         this.progressBar.setVisibility(0);
-        f.w.a.f.h.m.j().s(file);
-        f.w.a.f.h.m.j().r(str2, new r(z2, listDTO));
+        f.w_.a.f.h_.m.j().s(file);
+        f.w_.a.f.h_.m.j().r(str2, new r(z2, listDTO));
     }
 
     public void s0(MaterialHotListBean.HotListBean hotListBean, HashMap<String, String> hashMap, String str, String str2) {
         File file = new File(str2);
         if (!file.exists() || file.length() <= 0) {
-            f.w.a.m.c.e(str2);
-            f.w.a.f.h.m.j().s(file);
-            f.w.a.f.h.m.j().r(str, new q(hashMap, str, hotListBean, str2));
+            f.w_.a.m.c.e(str2);
+            f.w_.a.f.h_.m.j().s(file);
+            f.w_.a.f.h_.m.j().r(str, new q(hashMap, str, hotListBean, str2));
             return;
         }
         hashMap.remove(str);
@@ -1939,22 +1939,22 @@ public class ScDetailsActivity extends BaseActivity {
         if (hotListBean != null) {
             G0(hotListBean);
             J0(hotListBean);
-            BgBean bgBean = (BgBean) f.w.a.m.f.b(hotListBean.getBgBeanJson(), BgBean.class);
+            BgBean bgBean = (BgBean) f.w_.a.m.f.b(hotListBean.getBgBeanJson(), BgBean.class);
             if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
                 for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                    if (f.r.a.n.g.e.b().a(productBean.getServiceId()) == null) {
+                    if (f.r_.a.n.g.e.b().a(productBean.getServiceId()) == null) {
                         DownloadForegroundEntity downloadForegroundEntity = new DownloadForegroundEntity();
-                        downloadForegroundEntity.setForegroundJson(f.w.a.m.f.a(productBean));
+                        downloadForegroundEntity.setForegroundJson(f.w_.a.m.f.a(productBean));
                         downloadForegroundEntity.setService_id(productBean.getServiceId());
                         downloadForegroundEntity.setName(productBean.getName());
                         downloadForegroundEntity.setProductPath(productBean.getProductPath());
-                        f.r.a.n.g.e.b().c(downloadForegroundEntity);
+                        f.r_.a.n.g.e.b().c(downloadForegroundEntity);
                     }
                 }
             }
         }
         q.a.a.c.c().l(new s0());
-        f.w.a.m.b.f("场景下载成功!");
+        f.w_.a.m.b.f("场景下载成功!");
     }
 
     public final void t0(String str) {
@@ -1996,7 +1996,7 @@ public class ScDetailsActivity extends BaseActivity {
         niceTextureView.setSurfaceTextureListener(new b0());
         this.rlSurface.addView(this.l, new RelativeLayout.LayoutParams(-1, -1));
         this.seekBarTime.setOnSeekBarChangeListener(new c0());
-        y0(this.p, f.w.a.f.k.e.c());
+        y0(this.p, f.w_.a.f.k_.e.c());
         I0();
     }
 
@@ -2006,7 +2006,7 @@ public class ScDetailsActivity extends BaseActivity {
         }
         this.rlSurface.setKeepScreenOn(true);
         try {
-            if (!f.w.a.m.e.q(str)) {
+            if (!f.w_.a.m.e.q(str)) {
                 str = MyApp.r().j(str);
             }
             this.g.setDataSource(str);
@@ -2017,10 +2017,10 @@ public class ScDetailsActivity extends BaseActivity {
                 this.g.setSurface(this.n);
             }
             this.g.prepareAsync();
-            f.w.c.d.a("STATE_PREPARING");
+            f.w_.c.d.a("STATE_PREPARING");
         } catch (IOException | IllegalStateException e2) {
             e2.printStackTrace();
-            f.w.c.d.b("打开播放器发生错误", e2);
+            f.w_.c.d.b("打开播放器发生错误", e2);
         }
         this.g.setOnPreparedListener(new f(z2));
     }

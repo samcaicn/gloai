@@ -25,7 +25,7 @@ public class n {
 
     public static boolean a(Context context) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        return b(context2) || new com.bytedance.android.live.core.utils.b.a(context2).a() || c(context2);
+        return b(context2) || new com.bytedance.android.live.core.utils.b_.a(context2).a() || c(context2);
     }
 
     public static boolean b(Context context) {

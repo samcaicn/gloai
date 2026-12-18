@@ -70,7 +70,7 @@ public final class GamePlayWindow extends SceneHost {
                 sb.append(teamPlayConfigResp != null ? teamPlayConfigResp.getA() : null);
                 sb.append(", prompts:");
                 sb.append(teamPlayConfigResp != null ? teamPlayConfigResp.getB() : null);
-                com.bytedance.android.live.core.b.a.e("GamePlayWindow", sb.toString());
+                com.bytedance.android.live.core.b_.a.e("GamePlayWindow", sb.toString());
                 GamePlayWindow.this.a(teamPlayConfigResp != null ? teamPlayConfigResp.getB() : null);
                 return;
             }
@@ -94,7 +94,7 @@ public final class GamePlayWindow extends SceneHost {
 
         public final void a(int i, String str) {
             GamePlayWindow.this.a(str);
-            com.bytedance.android.live.core.b.a.e("GamePlayWindow", "fetchTeamPlayConfig error errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("GamePlayWindow", "fetchTeamPlayConfig error errorCode: " + i + ", errMsg: " + str);
         }
     }
 
@@ -122,7 +122,7 @@ public final class GamePlayWindow extends SceneHost {
                 sb.append(interactionPlayConfigResp != null ? interactionPlayConfigResp.getA() : null);
                 sb.append(", prompts:");
                 sb.append(interactionPlayConfigResp != null ? interactionPlayConfigResp.getB() : null);
-                com.bytedance.android.live.core.b.a.e("GamePlayWindow", sb.toString());
+                com.bytedance.android.live.core.b_.a.e("GamePlayWindow", sb.toString());
                 GamePlayWindow.this.a(interactionPlayConfigResp != null ? interactionPlayConfigResp.getB() : null);
                 return;
             }
@@ -147,7 +147,7 @@ public final class GamePlayWindow extends SceneHost {
 
         public final void a(int i, String str) {
             GamePlayWindow.this.a(str);
-            com.bytedance.android.live.core.b.a.e("GamePlayWindow", "fetchInteractionPlayConfig error errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("GamePlayWindow", "fetchInteractionPlayConfig error errorCode: " + i + ", errMsg: " + str);
         }
     }
 

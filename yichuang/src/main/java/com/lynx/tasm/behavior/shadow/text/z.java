@@ -58,7 +58,7 @@ public class z {
                     return a2;
                 }
             }
-            Typeface a3 = com.lynx.tasm.c.c.a().a(jVar2, str, i, (b) null);
+            Typeface a3 = com.lynx.tasm.c_.c.a().a(jVar2, str, i, (b) null);
             if (a3 != null) {
                 return a3;
             }

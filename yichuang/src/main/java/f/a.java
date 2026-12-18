@@ -1,7 +1,7 @@
 package f;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.t;
+import f.t_;
 import java.net.Proxy;
 import java.net.ProxySelector;
 import java.util.List;
@@ -56,9 +56,9 @@ public final class a {
         Objects.requireNonNull(bVar2, "proxyAuthenticator == null");
         this.f1388d = bVar2;
         Objects.requireNonNull(list3, "protocols == null");
-        this.f1389e = f.a.c.a(list3);
+        this.f1389e = f.a_.c_.a(list3);
         Objects.requireNonNull(list4, "connectionSpecs == null");
-        this.f1390f = f.a.c.a(list4);
+        this.f1390f = f.a_.c_.a(list4);
         Objects.requireNonNull(proxySelector, "proxySelector == null");
         this.f1391g = proxySelector;
         this.h = proxy;
@@ -133,7 +133,7 @@ public final class a {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public boolean a(a aVar) {
-        return this.b.equals(aVar.b) && this.f1388d.equals(aVar.f1388d) && this.f1389e.equals(aVar.f1389e) && this.f1390f.equals(aVar.f1390f) && this.f1391g.equals(aVar.f1391g) && f.a.c.a(this.h, aVar.h) && f.a.c.a(this.i, aVar.i) && f.a.c.a(this.j, aVar.j) && f.a.c.a(this.k, aVar.k) && a().g() == aVar.a().g();
+        return this.b.equals(aVar.b) && this.f1388d.equals(aVar.f1388d) && this.f1389e.equals(aVar.f1389e) && this.f1390f.equals(aVar.f1390f) && this.f1391g.equals(aVar.f1391g) && f.a_.c_.a(this.h, aVar.h) && f.a_.c_.a(this.i, aVar.i) && f.a_.c_.a(this.j, aVar.j) && f.a_.c_.a(this.k, aVar.k) && a().g() == aVar.a().g();
     }
 
     public String toString() {

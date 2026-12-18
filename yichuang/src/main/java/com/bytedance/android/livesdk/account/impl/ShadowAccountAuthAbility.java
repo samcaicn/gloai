@@ -122,12 +122,12 @@ public final class ShadowAccountAuthAbility implements IAuthAbilityWrapper {
     public boolean shouldTreatAsLoggedIn() {
         TokenInfoWrapper tokenInfo = this.b.getTokenInfo();
         if (tokenInfo == null) {
-            com.bytedance.android.live.core.b.a.c(this.a, "token is null");
+            com.bytedance.android.live.core.b_.a.c(this.a, "token is null");
         } else {
             String accessToken = tokenInfo.getAccessToken();
             l.b(accessToken, "tokenInfo.accessToken");
             r1 = ((CharSequence) ZeusTransformUtils.preCheckCast(accessToken, CharSequence.class, "com.byted.broadcast.lite")).length() > 0;
-            com.bytedance.android.live.core.b.a.c(this.a, "tokenNotEmpty:" + r1 + ' ');
+            com.bytedance.android.live.core.b_.a.c(this.a, "tokenNotEmpty:" + r1 + ' ');
         }
         return r1;
     }

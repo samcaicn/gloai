@@ -32,10 +32,10 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.s0;
-import f.r.a.p.a0;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
+import f.r_.a.d.s0;
+import f.r_.a.p.a0;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -64,12 +64,12 @@ public class AddBgSceneSonFragment extends BaseFragment {
     public List<MaterialHotListBean.HotListBean> m = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.u.a.a.b.c.e {
+    public class a implements f.u_.a.a.b.c.e {
         public a() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // f.u_.a.a.b.c.e
+        public void c(f.u_.a.a.b.a.f fVar) {
             if (AddBgSceneSonFragment.this.j) {
                 AddBgSceneSonFragment.this.J();
             }
@@ -77,13 +77,13 @@ public class AddBgSceneSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.u.a.a.b.c.g {
+    public class b implements f.u_.a.a.b.c.g {
         public b() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // f.u_.a.a.b.c.g
+        public void a(@NonNull f.u_.a.a.b.a.f fVar) {
+            f.w_.a.m.a.a("onRefresh");
             AddBgSceneSonFragment.this.h = 1;
             AddBgSceneSonFragment.this.l.removeAllFooterView();
             AddBgSceneSonFragment.this.smartRefreshLayout.z(true);
@@ -92,7 +92,7 @@ public class AddBgSceneSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -101,39 +101,39 @@ public class AddBgSceneSonFragment extends BaseFragment {
             boolean z = false;
             boolean z2 = true;
             if (id == 2131362668) {
-                if (!f.w.a.b.b.n()) {
+                if (!f.w_.a.b.b.n()) {
                     LoginActivity.i0(AddBgSceneSonFragment.this.e(), 3);
                     return;
                 }
                 MaterialHotListBean.HotListBean hotListBean = (MaterialHotListBean.HotListBean) AddBgSceneSonFragment.this.l.getData().get(i);
                 int vip = hotListBean.getVip();
-                if (vip != 1 ? vip != 2 ? vip != 3 ? vip != 4 ? vip != 5 ? vip != 6 || f.w.a.b.b.w() : f.w.a.b.b.t() : f.w.a.b.b.x() : f.w.a.b.b.y() : f.w.a.b.b.A() : f.w.a.b.b.s()) {
+                if (vip != 1 ? vip != 2 ? vip != 3 ? vip != 4 ? vip != 5 ? vip != 6 || f.w_.a.b.b.w() : f.w_.a.b.b.t() : f.w_.a.b.b.x() : f.w_.a.b.b.y() : f.w_.a.b.b.A() : f.w_.a.b.b.s()) {
                     z = true;
                 }
                 if (z) {
                     AddBgSceneSonFragment.this.R(hotListBean, true);
                     return;
                 } else {
-                    f.r.a.g.e.j(vip);
+                    f.r_.a.g.e.j(vip);
                     return;
                 }
             }
             if (id != 2131362795) {
                 return;
             }
-            if (!f.w.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(AddBgSceneSonFragment.this.e(), 3);
                 return;
             }
             MaterialHotListBean.HotListBean hotListBean2 = (MaterialHotListBean.HotListBean) AddBgSceneSonFragment.this.l.getData().get(i);
             int vip2 = hotListBean2.getVip();
-            if (vip2 != 1 ? !(vip2 != 2 ? vip2 != 3 ? vip2 != 4 ? vip2 != 5 ? vip2 != 6 || f.w.a.b.b.w() : f.w.a.b.b.t() : f.w.a.b.b.x() : f.w.a.b.b.y() : f.w.a.b.b.A()) : !f.w.a.b.b.s()) {
+            if (vip2 != 1 ? !(vip2 != 2 ? vip2 != 3 ? vip2 != 4 ? vip2 != 5 ? vip2 != 6 || f.w_.a.b.b.w() : f.w_.a.b.b.t() : f.w_.a.b.b.x() : f.w_.a.b.b.y() : f.w_.a.b.b.A()) : !f.w_.a.b.b.s()) {
                 z2 = false;
             }
             if (z2) {
                 AddBgSceneSonFragment.this.R(hotListBean2, false);
             } else {
-                f.r.a.g.e.j(vip2);
+                f.r_.a.g.e.j(vip2);
             }
         }
     }
@@ -157,7 +157,7 @@ public class AddBgSceneSonFragment extends BaseFragment {
                 int indexOf = AddBgSceneSonFragment.this.l.getData().indexOf(d.this.a);
                 if (indexOf != -1 && indexOf != AddBgSceneSonFragment.this.l.getDownloadPosition()) {
                     AddBgSceneSonFragment.this.l.setDownloadPosition(indexOf);
-                    f.w.a.m.a.a("index:" + indexOf);
+                    f.w_.a.m.a.a("index:" + indexOf);
                 }
                 AddBgSceneSonFragment.this.l.setRingProgress(this.a);
             }
@@ -173,8 +173,8 @@ public class AddBgSceneSonFragment extends BaseFragment {
                 AddBgSceneSonFragment.this.l.setDownloadPosition(-1);
                 if (new File(d.this.c).exists()) {
                     q.a.a.c.c().l(new s0());
-                    if (f.r.a.n.c.g(d.this.a.getVideoUrl()) != null) {
-                        f.r.a.d.b bVar = new f.r.a.d.b();
+                    if (f.r_.a.n.c.g(d.this.a.getVideoUrl()) != null) {
+                        f.r_.a.d.b bVar = new f.r_.a.d.b();
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
@@ -215,11 +215,11 @@ public class AddBgSceneSonFragment extends BaseFragment {
             if (AddBgSceneSonFragment.this.recyclerView == null) {
                 return;
             }
-            f.w.a.m.e.A(this.b, this.c);
+            f.w_.a.m.e.A(this.b, this.c);
             AddBgSceneSonFragment.this.c().post(new b());
         }
 
-        @Override // f.w.a.f.h.l
+        @Override // f.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             AddBgSceneSonFragment addBgSceneSonFragment = AddBgSceneSonFragment.this;
@@ -227,15 +227,15 @@ public class AddBgSceneSonFragment extends BaseFragment {
                 return;
             }
             addBgSceneSonFragment.c().post(new c());
-            f.t.a.f.b("onFail:" + th);
+            f.t_.a.f.b("onFail:" + th);
             if (a0.a(AddBgSceneSonFragment.this.e())) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            f.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // f.w_.a.f.h_.l
+        public void onNext(f.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddBgSceneSonFragment.this.recyclerView == null || eVar.c() <= 0) {
                 return;
@@ -320,7 +320,7 @@ public class AddBgSceneSonFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<MaterialHotListBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据获取失败！");
+                f.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             AddBgSceneSonFragment addBgSceneSonFragment = AddBgSceneSonFragment.this;
@@ -479,7 +479,7 @@ public class AddBgSceneSonFragment extends BaseFragment {
 
     public final void H(String str, String str2, MaterialHotListBean.HotListBean hotListBean) {
         File file = new File(str);
-        f.w.a.m.c.e(str);
+        f.w_.a.m.c.e(str);
         m.j().s(file);
         m.j().r(hotListBean.getVideoUrl(), new d(hotListBean, str, str2));
     }
@@ -487,14 +487,14 @@ public class AddBgSceneSonFragment extends BaseFragment {
     public final void I() {
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setLiveType(0);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             commonRequest.setLiveType(1);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).y1(commonRequest).f(b()), new g());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).y1(commonRequest).f(b()), new g());
     }
 
     public final void J() {
-        f.w.a.m.a.a("getMaterialList");
+        f.w_.a.m.a.a("getMaterialList");
         if (!TextUtils.isEmpty(this.p) && (this.p.equals("金牌会员专属") || this.p.equals("特供会员专属") || this.p.equals("特惠会员专属") || this.p.equals("特邀会员专属") || this.p.equals("免费场景") || this.p.equals("场景示例") || this.p.equals("普通VIP专属"))) {
             L();
             return;
@@ -505,7 +505,7 @@ public class AddBgSceneSonFragment extends BaseFragment {
             this.smartRefreshLayout.A(false);
             this.smartRefreshLayout.z(false);
             this.m.clear();
-            List<DownloadedSceneEntity> e2 = f.r.a.n.g.f.b().e();
+            List<DownloadedSceneEntity> e2 = f.r_.a.n.g.f.b().e();
             if (e2 != null && e2.size() != 0) {
                 Gson gson = new Gson();
                 this.m.addAll((ArrayList) gson.fromJson(gson.toJson(e2), new e(this).getType()));
@@ -529,31 +529,31 @@ public class AddBgSceneSonFragment extends BaseFragment {
         materialListRequest.setPageNum(this.h);
         materialListRequest.setPageSize(this.i);
         materialListRequest.setLiveType(0);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             materialListRequest.setLiveType(1);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).W2(materialListRequest).f(b()), new f());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).W2(materialListRequest).f(b()), new f());
     }
 
     public final void K() {
-        f.w.a.m.a.a("getNewestMaterialList");
+        f.w_.a.m.a.a("getNewestMaterialList");
         if (this.l.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setPageNum(this.h);
         commonRequest.setPageSize(this.i);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).i0(commonRequest).f(b()), new h());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).i0(commonRequest).f(b()), new h());
     }
 
     public final void L() {
-        f.w.a.m.a.a("meterialByVip");
+        f.w_.a.m.a.a("meterialByVip");
         if (this.l.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setVip(this.g);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U0(commonRequest).f(b()), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).U0(commonRequest).f(b()), new i());
     }
 
     public void O() {
@@ -567,21 +567,21 @@ public class AddBgSceneSonFragment extends BaseFragment {
     }
 
     public final void Q(MaterialHotListBean.HotListBean hotListBean) {
-        DownloadedSceneEntity a2 = f.r.a.n.g.f.b().a(hotListBean.getId());
+        DownloadedSceneEntity a2 = f.r_.a.n.g.f.b().a(hotListBean.getId());
         if (a2 == null) {
-            f.r.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
+            f.r_.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
         } else {
             a2.setBgBeanJson(hotListBean.getBgBeanJson());
-            f.r.a.n.g.f.b().f(a2);
+            f.r_.a.n.g.f.b().f(a2);
         }
     }
 
     public final void R(MaterialHotListBean.HotListBean hotListBean, boolean z) {
         AddBgBean h2;
-        boolean d2 = f.r.a.n.g.f.b().d(hotListBean);
+        boolean d2 = f.r_.a.n.g.f.b().d(hotListBean);
         String str = hotListBean.getName() + "." + hotListBean.getVideoUrl().split("\\.")[r1.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = f.w.a.b.a.f415f;
+        String str2 = f.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -611,20 +611,20 @@ public class AddBgSceneSonFragment extends BaseFragment {
                 return;
             }
         }
-        int i2 = f.r.a.n.c.a;
+        int i2 = f.r_.a.n.c.a;
         if (i2 == 3 || i2 == 4) {
-            f.r.a.n.c.l.clear();
+            f.r_.a.n.c.l.clear();
         }
         if (TextUtils.isEmpty(hotListBean.getBgBeanJson())) {
-            h2 = f.r.a.n.c.g(hotListBean.getVideoUrl());
+            h2 = f.r_.a.n.c.g(hotListBean.getVideoUrl());
             if (h2 == null) {
-                h2 = f.r.a.n.c.g(sb2);
+                h2 = f.r_.a.n.c.g(sb2);
             }
         } else {
-            h2 = f.r.a.n.c.h(hotListBean.getVideoUrl(), hotListBean.getId());
+            h2 = f.r_.a.n.c.h(hotListBean.getVideoUrl(), hotListBean.getId());
         }
         if (h2 != null) {
-            f.r.a.n.c.l.remove(h2);
+            f.r_.a.n.c.l.remove(h2);
         } else {
             TextUtils.isEmpty(hotListBean.getBgBeanJson());
             AddBgBean addBgBean = new AddBgBean();
@@ -634,11 +634,11 @@ public class AddBgSceneSonFragment extends BaseFragment {
             addBgBean.setAddBgOrQgDownloadPath(hotListBean.getVideoUrl());
             addBgBean.setBgBeanJson(hotListBean.getBgBeanJson());
             addBgBean.setHotListBean(hotListBean);
-            if (!f.r.a.n.c.a(addBgBean)) {
+            if (!f.r_.a.n.c.a(addBgBean)) {
                 return;
             }
         }
-        q.a.a.c.c().l(new f.r.a.d.b());
+        q.a.a.c.c().l(new f.r_.a.d.b());
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -656,7 +656,7 @@ public class AddBgSceneSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(f.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -684,14 +684,14 @@ public class AddBgSceneSonFragment extends BaseFragment {
     public void onDestroy() {
         m.j().f();
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
         this.n = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.k = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -707,13 +707,13 @@ public class AddBgSceneSonFragment extends BaseFragment {
             this.h = 1;
             J();
         }
-        f.w.a.m.a.a("onResume");
+        f.w_.a.m.a.a("onResume");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onStop() {
         super.onStop();
-        f.w.a.m.a.a("onStop");
+        f.w_.a.m.a.a("onStop");
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)

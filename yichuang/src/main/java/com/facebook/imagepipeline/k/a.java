@@ -28,7 +28,7 @@ public abstract class a implements d {
     }
 
     @Override // com.facebook.imagepipeline.k.d
-    public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b.f fVar) {
+    public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b_.f fVar) {
         Bitmap.Config config = bitmap.getConfig();
         int width = bitmap.getWidth();
         int height = bitmap.getHeight();

@@ -21,10 +21,10 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TieZhiEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
-import f.r.a.d.h;
-import f.r.a.d.v0;
-import f.r.a.n.g.u;
-import f.w.a.m.f;
+import f.r_.a.d.h;
+import f.r_.a.d.v0;
+import f.r_.a.n.g.u;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -51,7 +51,7 @@ public class TieZhiLoopActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements View.OnClickListener {
@@ -69,13 +69,13 @@ public class TieZhiLoopActivity extends BaseActivity {
             public void onClick(View view) {
                 String a = this.a.a();
                 if (TextUtils.isEmpty(a)) {
-                    f.w.a.m.b.f("挂件名不能为空");
+                    f.w_.a.m.b.f("挂件名不能为空");
                     return;
                 }
                 boolean z = !a.equals(this.b.getPendantName());
                 boolean z2 = this.c != this.a.c();
                 if (!z && !z2) {
-                    f.w.a.m.b.f("挂件名和挂件位置都未修改");
+                    f.w_.a.m.b.f("挂件名和挂件位置都未修改");
                     return;
                 }
                 if (!z) {
@@ -86,7 +86,7 @@ public class TieZhiLoopActivity extends BaseActivity {
                     u.a().d(TieZhiLoopActivity.this.g);
                 } else {
                     if (TieZhiLoopActivity.this.J(a)) {
-                        f.w.a.m.b.f("该挂件名已经存在");
+                        f.w_.a.m.b.f("该挂件名已经存在");
                         return;
                     }
                     this.b.setPendantName(a);
@@ -117,7 +117,7 @@ public class TieZhiLoopActivity extends BaseActivity {
             public void onClick(View view) {
                 String str = (String) view.getTag();
                 if (TextUtils.isEmpty(str)) {
-                    f.w.a.m.b.f("请输入时长");
+                    f.w_.a.m.b.f("请输入时长");
                     return;
                 }
                 this.a.setLoopTime((int) (Float.parseFloat(str) * 1000.0f));

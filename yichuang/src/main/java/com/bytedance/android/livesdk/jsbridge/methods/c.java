@@ -56,7 +56,7 @@ public class c extends com.bytedance.ies.web.jsbridge2.e<JSONObject, JSONObject>
                 int optInt3 = jSONObject.optInt("is_enter_live");
                 com.bytedance.android.livesdk.ak.a.a().a(new com.bytedance.android.livesdk.event.g(optInt, optInt2, jSONObject.optString("enter_from"), optInt3));
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("syncCertificationStatus", e);
+                com.bytedance.android.live.core.b_.a.b("syncCertificationStatus", e);
             }
         }
         ((IHostAction) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostAction.class), IHostAction.class, "com.byted.broadcast.lite")).handleSchemaWithCallback((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), "//verify/handlejsmethods", jSONObject, new IHostAction.SchemeCallback() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$c$05x7gmBfqSBrgfkEA7ICQIzC5jQ

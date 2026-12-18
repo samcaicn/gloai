@@ -25,22 +25,22 @@ public class t {
     private static Map<String, ExecutorService> b = new ConcurrentHashMap(4);
     private static Map<String, Looper> c = new ConcurrentHashMap(4);
     private static Map<String, Handler> d = new ConcurrentHashMap(4);
-    private static final com.bytedance.bdinstall.l.r<Executor> e = new com.bytedance.bdinstall.l.r<Executor>() { // from class: com.bytedance.bdinstall.t.1
-        @Override // com.bytedance.bdinstall.l.r
+    private static final com.bytedance.bdinstall.l_.r<Executor> e = new com.bytedance.bdinstall.l_.r<Executor>() { // from class: com.bytedance.bdinstall.t.1
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public Executor create(Object... objArr) {
             return new PThreadPoolExecutor(0, CongestionController.MAX_REQUEST_FREQUENCY_REALTIME, 10L, TimeUnit.SECONDS, new SynchronousQueue(), new DefaultThreadFactory("xecutorUtil$1"));
         }
     };
-    private static final com.bytedance.bdinstall.l.r<ExecutorService> f = new com.bytedance.bdinstall.l.r<ExecutorService>() { // from class: com.bytedance.bdinstall.t.2
-        @Override // com.bytedance.bdinstall.l.r
+    private static final com.bytedance.bdinstall.l_.r<ExecutorService> f = new com.bytedance.bdinstall.l_.r<ExecutorService>() { // from class: com.bytedance.bdinstall.t.2
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public ExecutorService create(Object... objArr) {
             return new PThreadPoolExecutor(0, CongestionController.MAX_REQUEST_FREQUENCY_REALTIME, 5L, TimeUnit.SECONDS, new SynchronousQueue(), new DefaultThreadFactory("xecutorUtil$2"));
         }
     };
-    private static final com.bytedance.bdinstall.l.r<Looper> g = new com.bytedance.bdinstall.l.r<Looper>() { // from class: com.bytedance.bdinstall.t.3
-        @Override // com.bytedance.bdinstall.l.r
+    private static final com.bytedance.bdinstall.l_.r<Looper> g = new com.bytedance.bdinstall.l_.r<Looper>() { // from class: com.bytedance.bdinstall.t.3
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public Looper create(Object... objArr) {
             try {
@@ -52,8 +52,8 @@ public class t {
             }
         }
     };
-    private static final com.bytedance.bdinstall.l.r<Handler> h = new com.bytedance.bdinstall.l.r<Handler>() { // from class: com.bytedance.bdinstall.t.4
-        @Override // com.bytedance.bdinstall.l.r
+    private static final com.bytedance.bdinstall.l_.r<Handler> h = new com.bytedance.bdinstall.l_.r<Handler>() { // from class: com.bytedance.bdinstall.t.4
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public Handler create(Object... objArr) {
             return new Handler((Looper) ZeusTransformUtils.preCheckCast(t.g.get(new Object[0]), Looper.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));

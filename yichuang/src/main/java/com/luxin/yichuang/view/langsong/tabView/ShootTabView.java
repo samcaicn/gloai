@@ -8,9 +8,9 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import androidx.annotation.Nullable;
-import f.r.a.q.v.a.a;
-import f.r.a.q.v.a.b;
-import f.w.a.m.c;
+import f.r_.a.q.v.a.a;
+import f.r_.a.q.v.a.b;
+import f.w_.a.m.c;
 import java.util.ArrayList;
 import java.util.List;
 

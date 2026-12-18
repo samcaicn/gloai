@@ -50,10 +50,10 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewho
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.PKTitleViewHolder;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.b;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d;
-import com.bytedance.android.livesdk.chatroom.g.a.n;
-import com.bytedance.android.livesdk.chatroom.g.a.u;
-import com.bytedance.android.livesdk.chatroom.g.a.w;
-import com.bytedance.android.livesdk.chatroom.g.a.z;
+import com.bytedance.android.livesdk.chatroom.g_.a_.n;
+import com.bytedance.android.livesdk.chatroom.g_.a_.u;
+import com.bytedance.android.livesdk.chatroom.g_.a_.w;
+import com.bytedance.android.livesdk.chatroom.g_.a_.z;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.model.LiveAudioPkConfig;
@@ -409,7 +409,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         }
         RecyclerView.ViewHolder findViewHolderForAdapterPosition2 = this.f4942a.findViewHolderForAdapterPosition(i);
         if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition2, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d.class)) {
-            ((com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition2, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d.class, "com.byted.broadcast.lite")).a(d.a.USER_SELECT);
+            ((com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition2, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.viewholder.d.class, "com.byted.broadcast.lite")).a(d.a_.USER_SELECT);
         }
     }
 
@@ -505,7 +505,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.b.AbstractC0119b
     public String getTitle() {
-        if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().c()) {
+        if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().c()) {
             return an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_matching, "string", "ttlive_interact_pk_matching"));
         }
         return an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_start_pk, "string", "ttlive_interact_start_pk"));
@@ -572,7 +572,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             HashMap hashMap = new HashMap();
             hashMap.put("accept_precision_match", true);
             if (this.E != null) {
-                ((ac) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).updateAnchorBattleSetting(this.E.getId(), this.E.getOwner().getSecUid(), 6, hashMap).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$i$EYNk1_xPJBzvky9d70jm6pDZvRk
+                ((ac) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).updateAnchorBattleSetting(this.E.getId(), this.E.getOwner().getSecUid(), 6, hashMap).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.-$$Lambda$i$EYNk1_xPJBzvky9d70jm6pDZvRk
                     public final void accept(Object obj) {
                         i.this.a((com.bytedance.android.live.network.response.d) obj);
                     }
@@ -803,17 +803,17 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         view.setBackground(new BitmapDrawable(bitmap));
     }
 
-    private List<com.bytedance.android.livesdk.chatroom.g.a.j> a(List<com.bytedance.android.livesdk.chatroom.g.a.j> list) {
-        List<com.bytedance.android.livesdk.chatroom.g.a.j> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+    private List<com.bytedance.android.livesdk.chatroom.g_.a_.j> a(List<com.bytedance.android.livesdk.chatroom.g_.a_.j> list) {
+        List<com.bytedance.android.livesdk.chatroom.g_.a_.j> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_PK_FOLLOWED_LIST_SORT_BY_CLIENT.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             return list2;
         }
         LinkedList linkedList = new LinkedList();
         LinkedList linkedList2 = new LinkedList();
         LinkedList linkedList3 = new LinkedList();
-        Iterator<com.bytedance.android.livesdk.chatroom.g.a.j> it = list2.iterator();
+        Iterator<com.bytedance.android.livesdk.chatroom.g_.a_.j> it = list2.iterator();
         while (it.hasNext()) {
-            com.bytedance.android.livesdk.chatroom.g.a.j jVar = (com.bytedance.android.livesdk.chatroom.g.a.j) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.chatroom.g.a.j.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.chatroom.g_.a_.j jVar = (com.bytedance.android.livesdk.chatroom.g_.a_.j) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.chatroom.g_.a_.j.class, "com.byted.broadcast.lite");
             if (a(jVar)) {
                 linkedList2.add(jVar);
             } else {
@@ -825,7 +825,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         return linkedList;
     }
 
-    private boolean a(com.bytedance.android.livesdk.chatroom.g.a.j jVar) {
+    private boolean a(com.bytedance.android.livesdk.chatroom.g_.a_.j jVar) {
         if (jVar == null) {
             return false;
         }
@@ -836,7 +836,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         if (wVar.b == null || wVar.b.c == null || wVar.b.c.get(Integer.valueOf(n.a.b.ordinal())) == null) {
             return;
         }
-        List<com.bytedance.android.livesdk.chatroom.g.a.j> a2 = a(((n) ZeusTransformUtils.preCheckCast(wVar.b.c.get(Integer.valueOf(n.a.b.ordinal())), n.class, "com.byted.broadcast.lite")).b);
+        List<com.bytedance.android.livesdk.chatroom.g_.a_.j> a2 = a(((n) ZeusTransformUtils.preCheckCast(wVar.b.c.get(Integer.valueOf(n.a.b.ordinal())), n.class, "com.byted.broadcast.lite")).b);
         if (Lists.isEmpty(a2) || a2.size() <= 0) {
             return;
         }
@@ -845,7 +845,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             if (i >= a2.size()) {
                 break;
             }
-            if (((com.bytedance.android.livesdk.chatroom.g.a.j) ZeusTransformUtils.preCheckCast(a2.get(i), com.bytedance.android.livesdk.chatroom.g.a.j.class, "com.byted.broadcast.lite")).h.b) {
+            if (((com.bytedance.android.livesdk.chatroom.g_.a_.j) ZeusTransformUtils.preCheckCast(a2.get(i), com.bytedance.android.livesdk.chatroom.g_.a_.j.class, "com.byted.broadcast.lite")).h.b) {
                 this.i = i;
                 break;
             }
@@ -860,7 +860,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         List list;
         String str;
         String str2;
-        List<com.bytedance.android.livesdk.chatroom.g.a.j> list2;
+        List<com.bytedance.android.livesdk.chatroom.g_.a_.j> list2;
         String str3;
         String str4;
         String str5;
@@ -901,7 +901,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             Iterator it = list.iterator();
             int i2 = 0;
             while (it.hasNext()) {
-                com.bytedance.android.livesdk.chatroom.g.a.j jVar = (com.bytedance.android.livesdk.chatroom.g.a.j) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.chatroom.g.a.j.class, "com.byted.broadcast.lite");
+                com.bytedance.android.livesdk.chatroom.g_.a_.j jVar = (com.bytedance.android.livesdk.chatroom.g_.a_.j) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.chatroom.g_.a_.j.class, "com.byted.broadcast.lite");
                 PKListUserViewBinder.a aVar2 = new PKListUserViewBinder.a();
                 aVar2.a(jVar.a());
                 aVar2.a(9);
@@ -942,13 +942,13 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 linkedList.add(aVar3);
             }
             int size2 = list2.size();
-            Iterator<com.bytedance.android.livesdk.chatroom.g.a.j> it2 = list2.iterator();
+            Iterator<com.bytedance.android.livesdk.chatroom.g_.a_.j> it2 = list2.iterator();
             int i3 = 0;
             while (true) {
                 if (!it2.hasNext()) {
                     break;
                 }
-                com.bytedance.android.livesdk.chatroom.g.a.j jVar2 = (com.bytedance.android.livesdk.chatroom.g.a.j) ZeusTransformUtils.preCheckCast(it2.next(), com.bytedance.android.livesdk.chatroom.g.a.j.class, "com.byted.broadcast.lite");
+                com.bytedance.android.livesdk.chatroom.g_.a_.j jVar2 = (com.bytedance.android.livesdk.chatroom.g_.a_.j) ZeusTransformUtils.preCheckCast(it2.next(), com.bytedance.android.livesdk.chatroom.g_.a_.j.class, "com.byted.broadcast.lite");
                 if (!this.j && i3 == (i = this.i) && i < list2.size()) {
                     PKExpandCollapseViewBinder.a aVar4 = new PKExpandCollapseViewBinder.a();
                     aVar4.a(this.j);
@@ -1026,7 +1026,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             Iterator it3 = list3.iterator();
             int i4 = 0;
             while (it3.hasNext()) {
-                com.bytedance.android.livesdk.chatroom.g.a.j jVar3 = (com.bytedance.android.livesdk.chatroom.g.a.j) ZeusTransformUtils.preCheckCast(it3.next(), com.bytedance.android.livesdk.chatroom.g.a.j.class, "com.byted.broadcast.lite");
+                com.bytedance.android.livesdk.chatroom.g_.a_.j jVar3 = (com.bytedance.android.livesdk.chatroom.g_.a_.j) ZeusTransformUtils.preCheckCast(it3.next(), com.bytedance.android.livesdk.chatroom.g_.a_.j.class, "com.byted.broadcast.lite");
                 PKListUserViewBinder.a aVar8 = new PKListUserViewBinder.a();
                 aVar8.a(jVar3.a());
                 aVar8.a(2);
@@ -1077,7 +1077,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
         }
     }
 
-    private String b(List<com.bytedance.android.livesdk.chatroom.g.a.j> list) {
+    private String b(List<com.bytedance.android.livesdk.chatroom.g_.a_.j> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         return (!c() || list2 == null) ? an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_follow_list_title, "string", "ttlive_interact_pk_follow_list_title")) : an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_follow_list_title_v2, "string", "ttlive_interact_pk_follow_list_title_v2"), Integer.valueOf(list2.size()));
     }
@@ -1115,7 +1115,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
     public void a(Room room, Throwable th) {
         if (this.mStatusViewValid) {
             c.h().g();
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 31012) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 31012) {
                 this.mDialog.dismiss();
             }
         }
@@ -1154,7 +1154,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.b.h.a
-    public void a(Room room, int i, u uVar, int i2, com.bytedance.android.livesdk.chatroom.g.a.j jVar, d.a aVar) {
+    public void a(Room room, int i, u uVar, int i2, com.bytedance.android.livesdk.chatroom.g_.a_.j jVar, d.a aVar) {
         if (this.mDialog.d() == null) {
             return;
         }
@@ -1166,8 +1166,8 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
             this.mDialog.dismiss();
             return;
         }
-        if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().c()) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+        if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().c()) {
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
             if (this.f4943b.getItemCount() > 0) {
                 this.f4943b.notifyItemChanged(0);
             }
@@ -1193,8 +1193,8 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.PkRandomView.b
     public void a() {
-        if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().c()) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+        if (com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().c()) {
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
             com.bytedance.android.livesdk.log.h.a().a("match_cancel_click", new Object[]{c.h().l(), Room.class});
             return;
         }
@@ -1203,7 +1203,7 @@ public class i extends h.c implements View.OnClickListener, Observer<d>, PkRando
                 b(this.mDataHolder.am);
             }
             this.mDataHolder.N = 1;
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.mDialog.d().getId());
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(this.mDialog.d().getId());
             HashMap hashMap = new HashMap();
             hashMap.put("is_oncemore", "0");
             hashMap.put("connection_type", "random_pk");

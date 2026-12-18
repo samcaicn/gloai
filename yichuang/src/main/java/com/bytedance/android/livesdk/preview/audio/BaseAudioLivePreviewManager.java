@@ -134,7 +134,7 @@ public class BaseAudioLivePreviewManager implements View.OnAttachStateChangeList
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final LiveAudioLinkApi invoke() {
-            return (LiveAudioLinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LiveAudioLinkApi.class), LiveAudioLinkApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            return (LiveAudioLinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LiveAudioLinkApi.class), LiveAudioLinkApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
     }
 

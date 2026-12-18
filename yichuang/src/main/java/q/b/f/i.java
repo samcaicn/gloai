@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.jsoup.select.Selector;
-import q.b.f.c;
-import q.b.f.d;
-import q.b.f.j;
+import q.b.f.c_;
+import q.b.f.d_;
+import q.b.f.j_;
 
 /* compiled from: QueryParser.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
@@ -134,11 +134,11 @@ public class i {
             java.util.List<q.b.f.d> r1 = r10.c
             java.lang.Object r1 = r1.get(r4)
             q.b.f.d r1 = (q.b.f.d) r1
-            boolean r5 = r1 instanceof q.b.f.c.b
+            boolean r5 = r1 instanceof q.b.f.c_.b
             if (r5 == 0) goto L3a
             if (r11 == r2) goto L3a
             r5 = r1
-            q.b.f.c$b r5 = (q.b.f.c.b) r5
+            q.b.f.c$b r5 = (q.b.f.c_.b) r5
             q.b.f.d r5 = r5.c()
             r6 = 1
             r9 = r5
@@ -165,9 +165,9 @@ public class i {
             r7 = 43
             if (r11 == r7) goto L78
             if (r11 != r2) goto L68
-            boolean r11 = r1 instanceof q.b.f.c.b
+            boolean r11 = r1 instanceof q.b.f.c_.b
             if (r11 == 0) goto L5b
-            q.b.f.c$b r1 = (q.b.f.c.b) r1
+            q.b.f.c$b r1 = (q.b.f.c_.b) r1
             goto L64
         L5b:
             q.b.f.c$b r11 = new q.b.f.c$b
@@ -225,7 +225,7 @@ public class i {
         Lbc:
             if (r6 == 0) goto Lc5
             r11 = r5
-            q.b.f.c$b r11 = (q.b.f.c.b) r11
+            q.b.f.c$b r11 = (q.b.f.c_.b) r11
             r11.b(r1)
             goto Lc6
         Lc5:
@@ -235,7 +235,7 @@ public class i {
             r11.add(r5)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: q.b.f.i.f(char):void");
+        throw new UnsupportedOperationException("Method not decompiled: q.b.f.i_.f(char):void");
     }
 
     public final int g() {

@@ -74,7 +74,7 @@ import kotlin.u;
 public final class OpenRankFragment extends BaseOpenFeedFragment implements IFeedLiveParams, IFeedActionCallback {
     public static final a a = new a(null);
     private OpenFeedParams b;
-    private com.bytedance.android.livesdk.feed.k.f d;
+    private com.bytedance.android.livesdk.feed.k_.f d;
     private OpenRankViewModel e;
     private OpenRankAdapter g;
     private FeedTitleBar h;
@@ -111,8 +111,8 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
         }
     }
 
-    public com.bytedance.android.livesdk.feed.k.c C() {
-        return (com.bytedance.android.livesdk.feed.k.c) ZeusTransformUtils.preCheckCast(this.o.a(), com.bytedance.android.livesdk.feed.k.c.class, "com.byted.broadcast.lite");
+    public com.bytedance.android.livesdk.feed.k_.c C() {
+        return (com.bytedance.android.livesdk.feed.k_.c) ZeusTransformUtils.preCheckCast(this.o.a(), com.bytedance.android.livesdk.feed.k_.c.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.livesdk.feed.squarefeed.BaseOpenFeedFragment
@@ -294,7 +294,7 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final com.bytedance.android.livesdk.feed.dislike.a invoke() {
-            return new com.bytedance.android.livesdk.feed.dislike.a((DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite"));
+            return new com.bytedance.android.livesdk.feed.dislike.a((DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -417,13 +417,13 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/bytedance/android/livesdk/feed/model/FeedDataKey;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.feed.squarefeed.i$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class h extends kotlin.jvm.internal.m implements Function0<com.bytedance.android.livesdk.feed.k.c> {
+    static final class h extends kotlin.jvm.internal.m implements Function0<com.bytedance.android.livesdk.feed.k_.c> {
         h() {
             super(0);
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.bytedance.android.livesdk.feed.k.c invoke() {
+        public final com.bytedance.android.livesdk.feed.k_.c invoke() {
             return OpenRankFragment.this.M();
         }
     }
@@ -502,7 +502,7 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
         if (openRankViewModel2 == null) {
             kotlin.jvm.internal.l.c("feedRankViewModel");
         }
-        openRankAdapter2.a((com.bytedance.android.live.core.e.d.a) ZeusTransformUtils.preCheckCast(openRankViewModel2, com.bytedance.android.live.core.e.d.a.class, "com.byted.broadcast.lite"));
+        openRankAdapter2.a((com.bytedance.android.live.core.e.d.a) ZeusTransformUtils.preCheckCast(openRankViewModel2, com.bytedance.android.live.core.e.d.a_.class, "com.byted.broadcast.lite"));
         RecyclerView m4 = m();
         if (m4 != null) {
             OpenRankAdapter openRankAdapter3 = this.g;
@@ -873,7 +873,7 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final com.bytedance.android.livesdk.feed.k.c M() {
+    public final com.bytedance.android.livesdk.feed.k_.c M() {
         String str;
         String a2;
         String a3 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_feed_live, "string", "ttlive_feed_live"));
@@ -924,34 +924,34 @@ public final class OpenRankFragment extends BaseOpenFeedFragment implements IFee
             }
             a(a2);
         } else {
-            List<com.bytedance.android.livesdk.feed.k.f> d2 = D().d();
+            List<com.bytedance.android.livesdk.feed.k_.f> d2 = D().d();
             if (d2 != null && (!((Collection) ZeusTransformUtils.preCheckCast(d2, Collection.class, "com.byted.broadcast.lite")).isEmpty())) {
-                com.bytedance.android.livesdk.feed.k.f fVar = (com.bytedance.android.livesdk.feed.k.f) ZeusTransformUtils.preCheckCast(d2.get(0), com.bytedance.android.livesdk.feed.k.f.class, "com.byted.broadcast.lite");
+                com.bytedance.android.livesdk.feed.k_.f fVar = (com.bytedance.android.livesdk.feed.k_.f) ZeusTransformUtils.preCheckCast(d2.get(0), com.bytedance.android.livesdk.feed.k_.f.class, "com.byted.broadcast.lite");
                 this.d = fVar;
                 if (fVar == null || (str = fVar.b()) == null) {
                     str = "";
                 }
                 a(str);
-                com.bytedance.android.livesdk.feed.k.f fVar2 = this.d;
+                com.bytedance.android.livesdk.feed.k_.f fVar2 = this.d;
                 if (fVar2 == null || (a3 = fVar2.e()) == null) {
                     a3 = "";
                 }
-                com.bytedance.android.livesdk.feed.k.f fVar3 = this.d;
+                com.bytedance.android.livesdk.feed.k_.f fVar3 = this.d;
                 if (fVar3 != null) {
                     j2 = fVar3.h();
                 }
             }
         }
-        com.bytedance.android.livesdk.feed.k.c a4 = com.bytedance.android.livesdk.feed.k.c.a(a3, getJ(), j2);
+        com.bytedance.android.livesdk.feed.k_.c a4 = com.bytedance.android.livesdk.feed.k_.c.a(a3, getJ(), j2);
         kotlin.jvm.internal.l.b(a4, "FeedDataKey.buildKey(name, feedUrl, tabId)");
         return a4;
     }
 
     @Override // com.bytedance.android.livesdk.feed.IFeedLiveParams
     /* renamed from: d */
-    public com.bytedance.android.livesdk.feed.k.f getQ() {
-        com.bytedance.android.livesdk.feed.k.f fVar = this.d;
-        return fVar != null ? fVar : new com.bytedance.android.livesdk.feed.k.f();
+    public com.bytedance.android.livesdk.feed.k_.f getQ() {
+        com.bytedance.android.livesdk.feed.k_.f fVar = this.d;
+        return fVar != null ? fVar : new com.bytedance.android.livesdk.feed.k_.f();
     }
 
     @Override // com.bytedance.android.livesdk.feed.IFeedLiveParams

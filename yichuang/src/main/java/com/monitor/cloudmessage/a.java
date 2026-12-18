@@ -5,7 +5,7 @@ import android.os.AsyncTask;
 import com.apm.insight.log.ILog;
 import com.apm.insight.log.VLog;
 import com.apmplus.sdk.cloudmessage.b.e;
-import com.monitor.cloudmessage.a.d;
+import com.monitor.cloudmessage.a_.d;
 import com.monitor.cloudmessage.c.c;
 import com.monitor.cloudmessage.config.SDKCloudInitConfig;
 import com.monitor.cloudmessage.d.b;
@@ -32,7 +32,7 @@ public final class a {
 
     /* renamed from: g, reason: collision with root package name */
     private Context f130g;
-    private com.monitor.cloudmessage.a.b h;
+    private com.monitor.cloudmessage.a_.b h;
     private d i;
     private volatile String k;
     private volatile String l;
@@ -63,14 +63,14 @@ public final class a {
         }
         this.b = (ExecutorService) ZeusTransformUtils.preCheckCast(AsyncTask.THREAD_POOL_EXECUTOR, ExecutorService.class, "com.byted.broadcast.lite");
         ArrayList arrayList = new ArrayList(10);
-        com.monitor.cloudmessage.d.a.a aVar = new com.monitor.cloudmessage.d.a.a();
+        com.monitor.cloudmessage.d.a_.a aVar = new com.monitor.cloudmessage.d.a_.a();
         aVar.a(this.c);
         arrayList.add(aVar);
         this.a = Collections.unmodifiableList(arrayList);
-        com.monitor.cloudmessage.f.b a = com.monitor.cloudmessage.f.b.a(this.c);
+        com.monitor.cloudmessage.f.b a = com.monitor.cloudmessage.f.b_.a(this.c);
         a.c = sDKCloudInitConfig;
         a.b = new File(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(sDKCloudInitConfig.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getFilesDir(), "cloud_uploading" + sDKCloudInitConfig.getAid());
-        com.monitor.cloudmessage.a.b bVar = this.h;
+        com.monitor.cloudmessage.a_.b bVar = this.h;
         if (bVar != null) {
             a(bVar);
             this.h = null;
@@ -80,10 +80,10 @@ public final class a {
             a(dVar);
             this.i = null;
         }
-        com.monitor.cloudmessage.a.b bVar2 = new com.monitor.cloudmessage.a.b() { // from class: com.monitor.cloudmessage.a.1
+        com.monitor.cloudmessage.a_.b bVar2 = new com.monitor.cloudmessage.a_.b() { // from class: com.monitor.cloudmessage.a_.1
             private List<String> b;
 
-            @Override // com.monitor.cloudmessage.a.b
+            @Override // com.monitor.cloudmessage.a_.b
             public final List<String> a(long j, long j2) {
                 List<String> list;
                 if (j < j2) {
@@ -109,7 +109,7 @@ public final class a {
                 return this.b;
             }
 
-            @Override // com.monitor.cloudmessage.a.c
+            @Override // com.monitor.cloudmessage.a_.c
             public final c a() {
                 List<String> list = this.b;
                 boolean z = list != null && list.size() > 0;
@@ -121,7 +121,7 @@ public final class a {
         } else {
             this.h = bVar2;
         }
-        if (com.monitor.cloudmessage.f.b.a(this.c).c.isDebug()) {
+        if (com.monitor.cloudmessage.f.b_.a(this.c).c.isDebug()) {
             com.monitor.cloudmessage.h.d.b("ApmInsight", "CloudMessageManager Init:" + this.c);
         }
     }
@@ -132,22 +132,22 @@ public final class a {
             Iterator<b> it = this.a.iterator();
             while (it.hasNext()) {
                 b bVar = (b) ZeusTransformUtils.preCheckCast(it.next(), b.class, "com.byted.broadcast.lite");
-                if (ZeusTransformUtils.instanceOf(bVar, com.monitor.cloudmessage.d.a.b.class)) {
-                    ((com.monitor.cloudmessage.d.a.b) ZeusTransformUtils.preCheckCast(bVar, com.monitor.cloudmessage.d.a.b.class, "com.byted.broadcast.lite")).b = dVar2;
+                if (ZeusTransformUtils.instanceOf(bVar, com.monitor.cloudmessage.d.a_.b.class)) {
+                    ((com.monitor.cloudmessage.d.a_.b) ZeusTransformUtils.preCheckCast(bVar, com.monitor.cloudmessage.d.a_.b.class, "com.byted.broadcast.lite")).b = dVar2;
                     return;
                 }
             }
         }
     }
 
-    private void a(com.monitor.cloudmessage.a.b bVar) {
-        com.monitor.cloudmessage.a.b bVar2 = (com.monitor.cloudmessage.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.monitor.cloudmessage.a.b.class, "com.byted.broadcast.lite");
+    private void a(com.monitor.cloudmessage.a_.b bVar) {
+        com.monitor.cloudmessage.a_.b bVar2 = (com.monitor.cloudmessage.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.monitor.cloudmessage.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 != null) {
             Iterator<b> it = this.a.iterator();
             while (it.hasNext()) {
                 b bVar3 = (b) ZeusTransformUtils.preCheckCast(it.next(), b.class, "com.byted.broadcast.lite");
-                if (ZeusTransformUtils.instanceOf(bVar3, com.monitor.cloudmessage.d.a.a.class)) {
-                    ((com.monitor.cloudmessage.d.a.a) ZeusTransformUtils.preCheckCast(bVar3, com.monitor.cloudmessage.d.a.a.class, "com.byted.broadcast.lite")).b = bVar2;
+                if (ZeusTransformUtils.instanceOf(bVar3, com.monitor.cloudmessage.d.a_.a.class)) {
+                    ((com.monitor.cloudmessage.d.a_.a) ZeusTransformUtils.preCheckCast(bVar3, com.monitor.cloudmessage.d.a_.a.class, "com.byted.broadcast.lite")).b = bVar2;
                     return;
                 }
             }
@@ -176,7 +176,7 @@ public final class a {
                 Method dump skipped, instructions count: 793
                 To view this dump add '--comments-level debug' option
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.monitor.cloudmessage.a.AnonymousClass3.run():void");
+            throw new UnsupportedOperationException("Method not decompiled: com.monitor.cloudmessage.a_.AnonymousClass3.run():void");
         }
     }
 

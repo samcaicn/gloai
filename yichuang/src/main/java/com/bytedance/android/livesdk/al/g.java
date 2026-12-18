@@ -10,7 +10,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.IBroadcastToolb
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.IInteractGameToolbarConfig;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.InteractGameToolbarConfig;
 import com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.af;
-import com.bytedance.android.livesdk.live.d.a;
+import com.bytedance.android.livesdk.live.d.a_;
 import com.bytedance.android.livesdk.schema.LiveActionHandlerImpl;
 import com.bytedance.android.livesdkapi.depend.live.ILiveRecordService;
 import com.google.gson.Gson;
@@ -30,7 +30,7 @@ public class g {
 
     private g() {
         a(Gson.class, new com.bytedance.android.livesdk.live.d.b());
-        a(com.bytedance.android.livesdk.live.d.a.class, new a.C0170a());
+        a(com.bytedance.android.livesdk.live.d.a_.class, new a.C0170a());
         a(o.class, new af.a());
         a(IBroadcastToolbarConfig.class, new BroadcastToolbarConfig.a());
         a(IInteractGameToolbarConfig.class, new InteractGameToolbarConfig.a());

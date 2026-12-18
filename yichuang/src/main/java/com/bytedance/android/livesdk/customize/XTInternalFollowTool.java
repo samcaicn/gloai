@@ -56,7 +56,7 @@ public final class XTInternalFollowTool implements IInternalFollowTool {
                 SettingKey<InternalFollowSyncContentConfig> settingKey = LiveConfigSettingKeys.INTERNAL_FOLLOW_SYNC_CONTENT_CONFIG_SETTING_KEY;
                 l.b(settingKey, "LiveConfigSettingKeys.IN…ONTENT_CONFIG_SETTING_KEY");
                 String e = ((InternalFollowSyncContentConfig) ZeusTransformUtils.preCheckCast(settingKey.getValue(), InternalFollowSyncContentConfig.class, "com.byted.broadcast.lite")).getE();
-                String d = e.a.a.a.a.a.d((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
+                String d = e.a.a.a.a_.a.d((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
                 l.b(d, "ToolUtils.getApplicationName(ResUtil.getContext())");
                 return n.a(e, "{host}", d, false, 4, (Object) null);
             }
@@ -107,7 +107,7 @@ public final class XTInternalFollowTool implements IInternalFollowTool {
         l.d(context2, "context");
         l.d(function1, "paramBuilder");
         com.bytedance.android.livesdk.user.b bVar = (com.bytedance.android.livesdk.user.b) ZeusTransformUtils.preCheckCast(function1.invoke(false), com.bytedance.android.livesdk.user.b.class, "com.byted.broadcast.lite");
-        if (!com.bytedance.android.live.base.f.a.a((room == null || (owner = room.getOwner()) == null) ? null : owner.getUserId(), bVar.a)) {
+        if (!com.bytedance.android.live.base.f.a_.a((room == null || (owner = room.getOwner()) == null) ? null : owner.getUserId(), bVar.a)) {
             Observable<FollowPair> a2 = TTLiveSDKContext.getHostService().g().a(bVar);
             l.b(a2, "TTLiveSDKContext.getHost…ser().follow(followParam)");
             return a2;

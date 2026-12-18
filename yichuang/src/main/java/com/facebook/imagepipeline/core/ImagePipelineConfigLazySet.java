@@ -380,7 +380,7 @@ public final class ImagePipelineConfigLazySet {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/facebook/imagepipeline/bitmaps/PlatformBitmapFactory;", "invoke"}, k = 3, mv = {1, 1, 15})
     /* renamed from: com.facebook.imagepipeline.core.j$x */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    static final class x extends kotlin.jvm.internal.m implements Function0<com.facebook.imagepipeline.b.f> {
+    static final class x extends kotlin.jvm.internal.m implements Function0<com.facebook.imagepipeline.b_.f> {
         public static final x a = new x();
 
         x() {
@@ -388,7 +388,7 @@ public final class ImagePipelineConfigLazySet {
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.facebook.imagepipeline.b.f invoke() {
+        public final com.facebook.imagepipeline.b_.f invoke() {
             return DefaultImagepipelineConfig.b.t();
         }
     }
@@ -734,11 +734,11 @@ public final class ImagePipelineConfigLazySet {
     public final com.facebook.common.f.d o() {
         LazySet lazySet = this.q;
         kotlin.c.h hVar = a[15];
-        return (com.facebook.common.f.d) ZeusTransformUtils.preCheckCast(lazySet.a(), com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (com.facebook.common.f.d) ZeusTransformUtils.preCheckCast(lazySet.a(), com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public final void a(com.facebook.common.f.d dVar) {
-        com.facebook.common.f.d dVar2 = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.facebook.common.f.d dVar2 = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         LazySet lazySet = this.q;
         kotlin.c.h hVar = a[15];
         lazySet.a(dVar2);
@@ -781,7 +781,7 @@ public final class ImagePipelineConfigLazySet {
         lazySet.a(num);
     }
 
-    public final void a(com.facebook.imagepipeline.b.f fVar) {
+    public final void a(com.facebook.imagepipeline.b_.f fVar) {
         LazySet lazySet = this.u;
         kotlin.c.h hVar = a[19];
         lazySet.a(fVar);

@@ -53,7 +53,7 @@ import com.bytedance.android.livesdkapi.message.BaseMessage;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.WeakHandler;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.ugc.live.b.a.a.b;
+import com.ss.ugc.live.b.a.a_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -68,7 +68,7 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
     private LiveMessageRecyclerView c;
     private View d;
     private TextView e;
-    private com.bytedance.android.live.textmessage.a.a f;
+    private com.bytedance.android.live.textmessage.a_.a f;
     private SmoothLinearLayoutManager g;
     private com.bytedance.android.live.textmessage.i.d i;
     private com.bytedance.android.live.textmessage.i.a j;
@@ -95,7 +95,7 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -133,7 +133,7 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
         if (ZeusTransformUtils.instanceOf(bVar2, cx.class)) {
             final cx cxVar = (cx) ZeusTransformUtils.preCheckCast(bVar2, cx.class, "com.byted.broadcast.lite");
             long a2 = (cxVar.b - (com.bytedance.android.livesdk.utils.ntp.a.a() / 1000)) - 60;
-            com.bytedance.android.live.core.b.a.e(a, "mic room: anchor delay = " + a2);
+            com.bytedance.android.live.core.b_.a.e(a, "mic room: anchor delay = " + a2);
             if (a2 <= 0) {
                 return;
             }
@@ -415,7 +415,7 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
 
     public void b(Object... objArr) {
         this.l = null;
-        com.bytedance.android.live.textmessage.a.a aVar = new com.bytedance.android.live.textmessage.a.a();
+        com.bytedance.android.live.textmessage.a_.a aVar = new com.bytedance.android.live.textmessage.a_.a();
         this.f = aVar;
         this.c.setAdapter(aVar);
         j();
@@ -436,7 +436,7 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
         this.w = false;
         a(com.bytedance.android.live.textmessage.b.a.class);
         a(com.bytedance.android.live.liveinteract.api.b.a.d.class);
-        a(com.bytedance.android.live.liveinteract.api.b.b.a.class);
+        a(com.bytedance.android.live.liveinteract.api.b.b.a_.class);
         a(AudioCommentPlayClickEvent.class);
         a(AudioCommentStopPlayEvent.class);
         this.dataCenter.b("data_normal_gift_end_event", this).b("cmd_hide_in_douyin_commerce", this).a("data_media_introduction_showing", this).a("data_pre_show_keyboard", this).a("data_bottom_right_banner_container_state", this).b("cmd_show_dynamic_emoji_in_comment", this);
@@ -485,8 +485,8 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
                     BCTextMessageWidget.this.a((com.bytedance.android.live.liveinteract.api.b.a.d) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.liveinteract.api.b.a.d.class, "com.byted.broadcast.lite"));
                     return;
                 }
-                if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.live.liveinteract.api.b.b.a.class)) {
-                    BCTextMessageWidget.this.a((com.bytedance.android.live.liveinteract.api.b.b.a) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.liveinteract.api.b.b.a.class, "com.byted.broadcast.lite"));
+                if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.live.liveinteract.api.b.b.a_.class)) {
+                    BCTextMessageWidget.this.a((com.bytedance.android.live.liveinteract.api.b.b.a) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.liveinteract.api.b.b.a_.class, "com.byted.broadcast.lite"));
                 } else if (ZeusTransformUtils.instanceOf(t, AudioCommentPlayClickEvent.class)) {
                     BCTextMessageWidget.this.a((AudioCommentPlayClickEvent) ZeusTransformUtils.preCheckCast(t, AudioCommentPlayClickEvent.class, "com.byted.broadcast.lite"));
                 } else if (ZeusTransformUtils.instanceOf(t, AudioCommentStopPlayEvent.class)) {
@@ -596,7 +596,7 @@ public class BCTextMessageWidget extends RoomRecyclableWidget implements Observe
     public void a(int i, boolean z) {
         this.f.notifyItemRemoved(i);
         if (i != this.f.getItemCount()) {
-            com.bytedance.android.live.textmessage.a.a aVar = this.f;
+            com.bytedance.android.live.textmessage.a_.a aVar = this.f;
             aVar.notifyItemRangeChanged(i, aVar.getItemCount() - i);
         }
         if (!z || this.w) {

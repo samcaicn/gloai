@@ -19,7 +19,7 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.view.NoDataView;
-import f.r.a.n.g.s;
+import f.r_.a.n.g.s;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -46,7 +46,7 @@ public class ZtBfDaoChuSelActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
         public b() {
         }
 
@@ -117,7 +117,7 @@ public class ZtBfDaoChuSelActivity extends BaseActivity {
             }
         }
         if (arrayList.size() == 0) {
-            f.w.a.m.b.f("请先选择需要导出的场景组");
+            f.w_.a.m.b.f("请先选择需要导出的场景组");
         } else {
             l();
             ZtBfDaoChuActivity.h0(this, arrayList);

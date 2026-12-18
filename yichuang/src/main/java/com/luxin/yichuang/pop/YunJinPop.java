@@ -21,10 +21,10 @@ import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.luxin.yichuang.zb.view.DoubleClickViewGroup;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
-import f.r.a.g.e;
-import f.r.a.n.g.s;
-import f.r.a.n.g.v;
-import f.w.a.m.f;
+import f.r_.a.g.e;
+import f.r_.a.n.g.s;
+import f.r_.a.n.g.v;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -46,7 +46,7 @@ public class YunJinPop extends BasePopupWindow {
     public RecyclerView recyclerView;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -68,7 +68,7 @@ public class YunJinPop extends BasePopupWindow {
                 return;
             }
             boolean z = true;
-            if (!f.w.a.b.b.s() && (!TextUtils.equals(v.e().c(), YunJinPop.this.o.getYunJinName()) || !f.w.a.b.b.f416f)) {
+            if (!f.w_.a.b.b.s() && (!TextUtils.equals(v.e().c(), YunJinPop.this.o.getYunJinName()) || !f.w_.a.b.b.f416f)) {
                 z = false;
             }
             if (!z) {
@@ -224,7 +224,7 @@ public class YunJinPop extends BasePopupWindow {
         if (id == 2131364787) {
             f();
         } else if (id == 2131364870) {
-            f.r.a.h.c.a(f.r.a.h.c.h);
+            f.r_.a.h.c.a(f.r_.a.h.c.h);
         } else {
             if (id != 2131365682) {
                 return;

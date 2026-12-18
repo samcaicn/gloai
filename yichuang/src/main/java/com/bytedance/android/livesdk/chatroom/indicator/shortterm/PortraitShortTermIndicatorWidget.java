@@ -527,7 +527,7 @@ public class PortraitShortTermIndicatorWidget extends AbsShortTermIndicatorWidge
             l.b(ofInt, "animator");
             ofInt.setDuration(500L);
             ofInt.setInterpolator((TimeInterpolator) ZeusTransformUtils.preCheckCast(PathInterpolatorCompat.create(0.4f, 0.73f, 0.74f, 1.0f), TimeInterpolator.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.live.core.utils.c.b((Animator) ZeusTransformUtils.preCheckCast(ofInt, Animator.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new g(function02), Function1.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.utils.c_.b((Animator) ZeusTransformUtils.preCheckCast(ofInt, Animator.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new g(function02), Function1.class, "com.byted.broadcast.lite"));
             Disposable fromAction = Disposables.fromAction((Action) ZeusTransformUtils.preCheckCast(new h(ofInt), Action.class, "com.byted.broadcast.lite"));
             l.b(fromAction, "Disposables.fromAction { animator.cancel() }");
             b(fromAction);

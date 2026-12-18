@@ -8,11 +8,11 @@ import io.reactivex.Observable;
 
 /* compiled from: AndroidLifecycleScopeProvider.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public final class a implements com.bytedance.android.live.core.rxutils.autodispose.b.d<Lifecycle.Event> {
+public final class a implements com.bytedance.android.live.core.rxutils.autodispose.b_.d<Lifecycle.Event> {
 
     /* renamed from: a, reason: collision with root package name */
-    private static final com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> f3412a = new com.bytedance.android.live.core.rxutils.autodispose.b.a() { // from class: com.bytedance.android.live.core.rxutils.autodispose.-$$Lambda$a$5Fap79zk6GlzFaQwg0ymFmp90Mk
-        @Override // com.bytedance.android.live.core.rxutils.autodispose.b.a
+    private static final com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> f3412a = new com.bytedance.android.live.core.rxutils.autodispose.b_.a() { // from class: com.bytedance.android.live.core.rxutils.autodispose.-$$Lambda$a$5Fap79zk6GlzFaQwg0ymFmp90Mk
+        @Override // com.bytedance.android.live.core.rxutils.autodispose.b_.a
         public final Object apply(Object obj) {
             Lifecycle.Event a2;
             a2 = a.a((Lifecycle.Event) obj);
@@ -21,7 +21,7 @@ public final class a implements com.bytedance.android.live.core.rxutils.autodisp
     };
 
     /* renamed from: b, reason: collision with root package name */
-    private final com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> f3413b;
+    private final com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> f3413b;
 
     /* renamed from: c, reason: collision with root package name */
     private final LifecycleEventsObservable f3414c;
@@ -80,7 +80,7 @@ public final class a implements com.bytedance.android.live.core.rxutils.autodisp
         if (i == 4) {
             return Lifecycle.Event.ON_STOP;
         }
-        throw new com.bytedance.android.live.core.rxutils.autodispose.b.b("Lifecycle has ended! Last event was " + event);
+        throw new com.bytedance.android.live.core.rxutils.autodispose.b_.b("Lifecycle has ended! Last event was " + event);
     }
 
     public static a a(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
@@ -91,48 +91,48 @@ public final class a implements com.bytedance.android.live.core.rxutils.autodisp
         return a(lifecycle, new C0101a(event));
     }
 
-    public static a a(Lifecycle lifecycle, com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> aVar) {
-        return new a(lifecycle, (com.bytedance.android.live.core.rxutils.autodispose.b.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.rxutils.autodispose.b.a.class, "com.byted.broadcast.lite"));
+    public static a a(Lifecycle lifecycle, com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> aVar) {
+        return new a(lifecycle, (com.bytedance.android.live.core.rxutils.autodispose.b_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.rxutils.autodispose.b_.a.class, "com.byted.broadcast.lite"));
     }
 
-    private a(Lifecycle lifecycle, com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> aVar) {
-        com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> aVar2 = (com.bytedance.android.live.core.rxutils.autodispose.b.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.rxutils.autodispose.b.a.class, "com.byted.broadcast.lite");
+    private a(Lifecycle lifecycle, com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> aVar) {
+        com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> aVar2 = (com.bytedance.android.live.core.rxutils.autodispose.b_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.rxutils.autodispose.b_.a.class, "com.byted.broadcast.lite");
         this.f3414c = new LifecycleEventsObservable(lifecycle);
         this.f3413b = aVar2;
     }
 
-    @Override // com.bytedance.android.live.core.rxutils.autodispose.b.d
+    @Override // com.bytedance.android.live.core.rxutils.autodispose.b_.d
     public Observable<Lifecycle.Event> a() {
         return this.f3414c;
     }
 
-    @Override // com.bytedance.android.live.core.rxutils.autodispose.b.d
-    public com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> b() {
+    @Override // com.bytedance.android.live.core.rxutils.autodispose.b_.d
+    public com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> b() {
         return this.f3413b;
     }
 
-    @Override // com.bytedance.android.live.core.rxutils.autodispose.b.d
+    @Override // com.bytedance.android.live.core.rxutils.autodispose.b_.d
     /* renamed from: c, reason: merged with bridge method [inline-methods] */
     public Lifecycle.Event d() {
         this.f3414c.b();
         return this.f3414c.a();
     }
 
-    @Override // com.bytedance.android.live.core.rxutils.autodispose.b.d, com.bytedance.android.live.core.rxutils.autodispose.ab
+    @Override // com.bytedance.android.live.core.rxutils.autodispose.b_.d, com.bytedance.android.live.core.rxutils.autodispose.ab
     public CompletableSource requestScope() {
-        return com.bytedance.android.live.core.rxutils.autodispose.b.e.a(this);
+        return com.bytedance.android.live.core.rxutils.autodispose.b_.e.a(this);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: AndroidLifecycleScopeProvider.java */
     /* renamed from: com.bytedance.android.live.core.rxutils.autodispose.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    public static class C0101a implements com.bytedance.android.live.core.rxutils.autodispose.b.a<Lifecycle.Event> {
+    public static class C0101a implements com.bytedance.android.live.core.rxutils.autodispose.b_.a<Lifecycle.Event> {
 
         /* renamed from: a, reason: collision with root package name */
         private final Lifecycle.Event f3417a;
 
-        @Override // com.bytedance.android.live.core.rxutils.autodispose.b.a
+        @Override // com.bytedance.android.live.core.rxutils.autodispose.b_.a
         public /* synthetic */ Lifecycle.Event apply(Lifecycle.Event event) throws z {
             return a((Lifecycle.Event) ZeusTransformUtils.preCheckCast(event, Lifecycle.Event.class, "com.byted.broadcast.lite"));
         }

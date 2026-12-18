@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.chatroom.miniapp.util;
 
 import android.app.Activity;
 import android.os.Build;
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

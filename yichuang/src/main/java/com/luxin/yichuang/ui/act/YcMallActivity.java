@@ -68,7 +68,7 @@ public class YcMallActivity extends BaseActivity {
 
     @BindView(R.id.iv_vip_type)
     public ImageView ivVipType;
-    public f.v.a.g.b.a j;
+    public f.v_.a.g.b.a j;
     public double k;
 
     @BindView(R.id.ll_goods_buy)
@@ -146,19 +146,19 @@ public class YcMallActivity extends BaseActivity {
     public AddressInfoBean x;
     public String y;
     public final List<VipProductBean2> g = new ArrayList();
-    public final List<f.v.a.g.a> l = new ArrayList();
+    public final List<f.v_.a.g.a> l = new ArrayList();
     public String u = "shiwu";
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.v.a.f.c.a {
+    public class a implements f.v_.a.f.c_.a {
         public a(YcMallActivity ycMallActivity) {
         }
 
-        @Override // f.v.a.f.c.a
+        @Override // f.v_.a.f.c_.a
         public void a(String str) {
         }
 
-        @Override // f.v.a.f.c.a
+        @Override // f.v_.a.f.c_.a
         public void onSuccess(String str) {
         }
     }
@@ -181,10 +181,10 @@ public class YcMallActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserOneBean> baseObjectResponse) {
             UserBean data = baseObjectResponse.getData().getData();
-            if (f.w.a.b.b.j().equals(data)) {
+            if (f.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            f.w.a.b.b.N(data);
+            f.w_.a.b.b.N(data);
             YcMallActivity.this.m0(true);
         }
 
@@ -213,11 +213,11 @@ public class YcMallActivity extends BaseActivity {
             int i = this.d;
             if (i != 0) {
                 if (i == 1) {
-                    f.w.a.m.b.f("地址添加成功");
+                    f.w_.a.m.b.f("地址添加成功");
                     return;
                 } else {
                     if (i == 2) {
-                        f.w.a.m.b.f("地址修改成功");
+                        f.w_.a.m.b.f("地址修改成功");
                         return;
                     }
                     return;
@@ -244,7 +244,7 @@ public class YcMallActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.v.a.f.c.b {
+    public class d implements f.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -271,14 +271,14 @@ public class YcMallActivity extends BaseActivity {
         public d() {
         }
 
-        @Override // f.v.a.f.c.b
+        @Override // f.v_.a.f.c_.b
         public void a(int i, String str) {
             YcMallActivity.this.m().post(new a(i, str));
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.i.a.a.a.g.b {
+    public class e implements f.i_.a.a.a.g.b {
         public e() {
         }
 
@@ -291,7 +291,7 @@ public class YcMallActivity extends BaseActivity {
                 YcMallActivity ycMallActivity2 = YcMallActivity.this;
                 ycMallActivity2.r0(ycMallActivity2.i);
             } else if (id == 2131365015 && !TextUtils.isEmpty(YcMallActivity.this.i.getOrderJson())) {
-                OrderBean orderBean = (OrderBean) f.w.a.m.f.c().fromJson(YcMallActivity.this.i.getOrderJson(), OrderBean.class);
+                OrderBean orderBean = (OrderBean) f.w_.a.m.f.c().fromJson(YcMallActivity.this.i.getOrderJson(), OrderBean.class);
                 YcMallActivity.this.v = true;
                 var r3 = YcMallActivity.this;
                 r3.l();
@@ -301,12 +301,12 @@ public class YcMallActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.v.a.g.b.b {
+    public class f implements f.v_.a.g.b.b {
         public f() {
         }
 
-        @Override // f.v.a.g.b.b
-        public void g(List<f.v.a.g.a> list, int i) {
+        @Override // f.v_.a.g.b.b
+        public void g(List<f.v_.a.g.a> list, int i) {
             YcMallActivity ycMallActivity = YcMallActivity.this;
             if (ycMallActivity.llSelWxPay == null) {
                 return;
@@ -315,7 +315,7 @@ public class YcMallActivity extends BaseActivity {
             YcMallActivity.this.l.addAll(list);
             boolean z = false;
             boolean z2 = false;
-            for (f.v.a.g.a aVar : YcMallActivity.this.l) {
+            for (f.v_.a.g.a aVar : YcMallActivity.this.l) {
                 if (aVar.a() == 0) {
                     YcMallActivity.this.llSelZfbPay.setVisibility(0);
                     z = true;
@@ -327,7 +327,7 @@ public class YcMallActivity extends BaseActivity {
             if (z && z2) {
                 YcMallActivity.this.llSelZfbPay.setVisibility(0);
                 YcMallActivity.this.llSelWxPay.setVisibility(0);
-                YcMallActivity.this.llZf.getLayoutParams().height = f.w.a.m.c.i(158.0f);
+                YcMallActivity.this.llZf.getLayoutParams().height = f.w_.a.m.c.i(158.0f);
                 YcMallActivity.this.llZf.requestLayout();
             } else {
                 if (z) {
@@ -339,7 +339,7 @@ public class YcMallActivity extends BaseActivity {
                     YcMallActivity.this.llSelWxPay.setVisibility(0);
                     YcMallActivity.this.llSelWxPay.performClick();
                 }
-                YcMallActivity.this.llZf.getLayoutParams().height = f.w.a.m.c.i(115.0f);
+                YcMallActivity.this.llZf.getLayoutParams().height = f.w_.a.m.c.i(115.0f);
                 YcMallActivity.this.llZf.requestLayout();
             }
             if (YcMallActivity.this.o == 0) {
@@ -349,7 +349,7 @@ public class YcMallActivity extends BaseActivity {
                     if (!it.hasNext()) {
                         break;
                     }
-                    f.v.a.g.a aVar2 = (f.v.a.g.a) it.next();
+                    f.v_.a.g.a aVar2 = (f.v_.a.g.a) it.next();
                     if (aVar2.a() == 0) {
                         YcMallActivity.this.m = aVar2.b();
                         YcMallActivity.this.j.m(str, YcMallActivity.this.m);
@@ -362,7 +362,7 @@ public class YcMallActivity extends BaseActivity {
                     if (!it2.hasNext()) {
                         break;
                     }
-                    f.v.a.g.a aVar3 = (f.v.a.g.a) it2.next();
+                    f.v_.a.g.a aVar3 = (f.v_.a.g.a) it2.next();
                     if (aVar3.a() == 1) {
                         String format = new DecimalFormat("0.00").format(((Double.parseDouble(aVar3.c()) / 100.0d) + 1.0d) * YcMallActivity.this.k);
                         YcMallActivity.this.m = aVar3.b();
@@ -375,22 +375,22 @@ public class YcMallActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r1v4, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.YcMallActivity] */
-        @Override // f.v.a.g.b.b
+        @Override // f.v_.a.g.b.b
         public void h(String str) {
             YcMallActivity.this.o();
-            if (f.v.a.e.a.n.equals(YcMallActivity.this.m) && str != null) {
+            if (f.v_.a.e.a.n.equals(YcMallActivity.this.m) && str != null) {
                 YcMallActivity ycMallActivity = YcMallActivity.this;
                 ycMallActivity.i0(str, ycMallActivity.j.i().toString());
             } else {
-                if (!f.v.a.e.a.o.equals(YcMallActivity.this.m) || str == null) {
-                    f.v.a.e.a.p.equals(YcMallActivity.this.m);
+                if (!f.v_.a.e.a.o.equals(YcMallActivity.this.m) || str == null) {
+                    f.v_.a.e.a.p.equals(YcMallActivity.this.m);
                     return;
                 }
                 var r1 = YcMallActivity.this;
                 r1.l();
                 Intent intent = new Intent((Context) r1, (Class<?>) LibH5PayActivity.class);
-                intent.putExtra(f.v.a.e.a.c, str);
-                YcMallActivity.this.startActivityForResult(intent, f.v.a.e.a.d);
+                intent.putExtra(f.v_.a.e.a.c, str);
+                YcMallActivity.this.startActivityForResult(intent, f.v_.a.e.a.d);
             }
         }
     }
@@ -469,7 +469,7 @@ public class YcMallActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -498,7 +498,7 @@ public class YcMallActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -563,7 +563,7 @@ public class YcMallActivity extends BaseActivity {
 
             @Override // java.lang.Runnable
             public void run() {
-                f.v.a.d.a aVar = new f.v.a.d.a(this.a);
+                f.v_.a.d.a aVar = new f.v_.a.d.a(this.a);
                 aVar.a();
                 String b = aVar.b();
                 if (TextUtils.equals(b, "9000")) {
@@ -573,7 +573,7 @@ public class YcMallActivity extends BaseActivity {
                 } else if (!TextUtils.equals(b, "6001")) {
                     YcMallActivity.this.j0("支付失败");
                 } else {
-                    f.w.a.m.b.f("取消支付");
+                    f.w_.a.m.b.f("取消支付");
                     YcMallActivity.this.c0();
                 }
             }
@@ -650,7 +650,7 @@ public class YcMallActivity extends BaseActivity {
     }
 
     public final void c0() {
-        f.v.a.f.b.b(this.n, new a(this));
+        f.v_.a.f.b_.b(this.n, new a(this));
     }
 
     public final void d0() {
@@ -661,33 +661,33 @@ public class YcMallActivity extends BaseActivity {
         HashMap hashMap = new HashMap();
         hashMap.put("orderNo", this.p);
         hashMap.put("orderType", this.u);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).k(hashMap).f(j()), new l(false));
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).k(hashMap).f(j()), new l(false));
     }
 
     public final void e0(int i2) {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q0().f(k()), new c(i2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q0().f(k()), new c(i2));
     }
 
     public final void f0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).D2().f(j()), new h(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).D2().f(j()), new h(false));
     }
 
     public final void g0(String str, String str2) {
         if (TextUtils.isEmpty(str)) {
-            f.w.a.m.b.f("业务订单号为空，请重新下单");
+            f.w_.a.m.b.f("业务订单号为空，请重新下单");
             return;
         }
         IWXAPI g2 = CommonApp.g();
         if (g2 == null || !g2.isWXAppInstalled()) {
-            f.w.a.m.b.f("请先安装微信");
+            f.w_.a.m.b.f("请先安装微信");
             return;
         }
         WXLaunchMiniProgram.Req req = new WXLaunchMiniProgram.Req();
-        req.userName = f.w.a.b.a.m;
+        req.userName = f.w_.a.b.a.m;
         req.path = "pages/huifu-entry/index?orderNo=" + Uri.encode(str) + "&orderType=" + Uri.encode(str2) + "&launchId=" + System.currentTimeMillis();
         req.miniprogramType = 0;
         if (!g2.sendReq(req)) {
-            f.w.a.m.b.f("打开微信支付小程序失败，请稍后重试");
+            f.w_.a.m.b.f("打开微信支付小程序失败，请稍后重试");
             return;
         }
         this.p = str;
@@ -697,7 +697,7 @@ public class YcMallActivity extends BaseActivity {
     }
 
     public final void h0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).x1().f(j()), new i(false));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).x1().f(j()), new i(false));
     }
 
     public void i0(String str, String str2) {
@@ -706,7 +706,7 @@ public class YcMallActivity extends BaseActivity {
     }
 
     public void j0(String str) {
-        f.w.a.m.b.f(str);
+        f.w_.a.m.b.f(str);
         this.ivPayState.setImageResource(R.drawable.icon_shopping_pay_fail);
         this.tvPayState.setText("支付失败");
         this.tvAgainPayOrLookOrder.setText("重新购买");
@@ -719,7 +719,7 @@ public class YcMallActivity extends BaseActivity {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setItemId(vipProductBean2.getId());
         linkPromotionRequest.setAddId(i2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).d1(linkPromotionRequest).f(k()), new k(false, vipProductBean2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).d1(linkPromotionRequest).f(k()), new k(false, vipProductBean2));
     }
 
     public void l0() {
@@ -728,14 +728,14 @@ public class YcMallActivity extends BaseActivity {
             return;
         }
         if (vipProductBean2.getId() == 2000 || this.i.getId() == 2002 || this.i.getId() == 138 || this.i.getId() == 2014) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).i2().f(j()), new b(false));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(j()), new b(false));
         } else {
             m0(false);
         }
     }
 
     public void m0(boolean z) {
-        f.w.a.m.b.f("支付成功");
+        f.w_.a.m.b.f("支付成功");
         this.ivPayState.setImageResource(R.drawable.icon_shopping_pay_success);
         this.tvPayState.setText("支付成功");
         this.tvAgainPayOrLookOrder.setText("查看订单");
@@ -765,11 +765,11 @@ public class YcMallActivity extends BaseActivity {
             C("正在支付请稍等...");
             paymentVipRequest paymentviprequest = new paymentVipRequest();
             paymentviprequest.setVipItemId(vipProductBean2.getId());
-            f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).g(paymentviprequest).f(k()), new j(false));
+            f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).g(paymentviprequest).f(k()), new j(false));
             return;
         }
         if (this.w == null) {
-            f.w.a.m.b.f("请先选择收货地址");
+            f.w_.a.m.b.f("请先选择收货地址");
         } else {
             C("正在支付请稍等...");
             k0(vipProductBean2, this.w.getId());
@@ -833,10 +833,10 @@ public class YcMallActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void onActivityResult(int i2, int i3, @Nullable Intent intent) {
         super.onActivityResult(i2, i3, intent);
-        if (i2 == f.v.a.e.a.d) {
+        if (i2 == f.v_.a.e.a.d) {
             o();
-            if (i3 == f.v.a.e.a.e || i3 == f.v.a.e.a.f413f) {
-                f.v.a.a.f().d(this.j.i().toString(), new d());
+            if (i3 == f.v_.a.e.a.e || i3 == f.v_.a.e.a.f413f) {
+                f.v_.a.a.f().d(this.j.i().toString(), new d());
                 return;
             }
             return;
@@ -847,9 +847,9 @@ public class YcMallActivity extends BaseActivity {
             if (TextUtils.isEmpty(stringExtra)) {
                 return;
             }
-            this.w = (AddressInfoBean) f.w.a.m.f.c().fromJson(stringExtra, AddressInfoBean.class);
+            this.w = (AddressInfoBean) f.w_.a.m.f.c().fromJson(stringExtra, AddressInfoBean.class);
             if (!TextUtils.isEmpty(stringExtra2)) {
-                this.x = (AddressInfoBean) f.w.a.m.f.c().fromJson(stringExtra2, AddressInfoBean.class);
+                this.x = (AddressInfoBean) f.w_.a.m.f.c().fromJson(stringExtra2, AddressInfoBean.class);
             }
             q0();
         }
@@ -936,13 +936,13 @@ public class YcMallActivity extends BaseActivity {
         this.llSelZfbPay.setVisibility(4);
         this.llSelWxPay.setVisibility(4);
         l();
-        f.v.a.g.b.a aVar = new f.v.a.g.b.a(this, new f());
+        f.v_.a.g.b.a aVar = new f.v_.a.g.b.a(this, new f());
         this.j = aVar;
         aVar.h();
     }
 
     public void p0() {
-        UserBean j2 = f.w.a.b.b.j();
+        UserBean j2 = f.w_.a.b.b.j();
         this.ivVipType.setImageResource(R.drawable.icon_vip_no);
         if (j2.getVipStatus() != 1) {
             if (j2.getVipType2() == 1) {
@@ -1032,26 +1032,26 @@ public class YcMallActivity extends BaseActivity {
         if (vipProductBean2 == null) {
             return;
         }
-        if (f.w.a.b.b.t()) {
+        if (f.w_.a.b.b.t()) {
             if (vipProductBean2.getId() == 2000 || vipProductBean2.getId() == 2002 || vipProductBean2.getId() == 138 || vipProductBean2.getId() == 2014) {
                 vipProductBean2.setYetBuy(true);
             }
-        } else if (f.w.a.b.b.s()) {
+        } else if (f.w_.a.b.b.s()) {
             if (vipProductBean2.getId() == 138 || vipProductBean2.getId() == 2014) {
                 vipProductBean2.setYetBuy(true);
             }
-        } else if (f.w.a.b.b.o() && vipProductBean2.getId() == 2014) {
+        } else if (f.w_.a.b.b.o() && vipProductBean2.getId() == 2014) {
             vipProductBean2.setYetBuy(true);
         }
         this.i = vipProductBean2;
-        String k2 = f.w.a.m.c.k(vipProductBean2.getPrice() - vipProductBean2.getReduction());
+        String k2 = f.w_.a.m.c.k(vipProductBean2.getPrice() - vipProductBean2.getReduction());
         this.tvBuyGoodsPrice.setText(k2);
         this.tvPayGoodsPrice.setText(k2);
         this.tvGoodsIntroduce.setText(vipProductBean2.getGoods());
         l();
-        f.g.a.b.w(this).t(vipProductBean2.getIcon()).i(2131232369).Z(2131232369).A0(this.ivGoodsCover);
+        f.g_.a.b.w(this).t(vipProductBean2.getIcon()).i(2131232369).Z(2131232369).A0(this.ivGoodsCover);
         l();
-        f.g.a.b.w(this).t(vipProductBean2.getLaber5()).i(2131232369).Z(2131232369).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(this.ivGoodsDetails);
+        f.g_.a.b.w(this).t(vipProductBean2.getLaber5()).i(2131232369).Z(2131232369).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(this.ivGoodsDetails);
         this.tvBuyGoods.setVisibility(8);
         this.tvBuyGoodsYet.setVisibility(8);
         if (vipProductBean2.isYetBuy() || !TextUtils.isEmpty(vipProductBean2.getOrderJson())) {
@@ -1071,18 +1071,18 @@ public class YcMallActivity extends BaseActivity {
     public final void u0(PayVipBean2 payVipBean2, String str) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", f.w.a.b.a.p);
+            jSONObject.put("appid", f.w_.a.b.a.p);
             jSONObject.put("body", str);
             jSONObject.put("total_fee", payVipBean2.getPrice());
-            f.w.a.m.a.e("充值金额 vipMoney = " + payVipBean2.getPrice());
+            f.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean2.getPrice());
             jSONObject.put("out_trade_no", payVipBean2.getOrderNo());
             this.p = payVipBean2.getOrderNo();
             jSONObject.put("notify_url", payVipBean2.getNotifyurl());
-            f.w.a.m.a.e("notify_url" + payVipBean2.getNotifyurl());
+            f.w_.a.m.a.e("notify_url" + payVipBean2.getNotifyurl());
             jSONObject.put("package_name", getPackageName());
-            jSONObject.put("publickey", f.w.a.b.a.q);
-            jSONObject.put("privatekey", f.w.a.b.a.r);
-            f.w.a.m.a.e("pay_json:" + jSONObject.toString());
+            jSONObject.put("publickey", f.w_.a.b.a.q);
+            jSONObject.put("privatekey", f.w_.a.b.a.r);
+            f.w_.a.m.a.e("pay_json:" + jSONObject.toString());
             this.k = Double.parseDouble(this.j.j(jSONObject.toString()).getString("total_fee"));
             this.j.h();
         } catch (Exception e2) {
@@ -1098,25 +1098,25 @@ public class YcMallActivity extends BaseActivity {
         if (TextUtils.isEmpty(stringExtra)) {
             return;
         }
-        this.i = (VipProductBean2) f.w.a.m.f.c().fromJson(this.y, VipProductBean2.class);
+        this.i = (VipProductBean2) f.w_.a.m.f.c().fromJson(this.y, VipProductBean2.class);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void v0(PayVipBean payVipBean, String str) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", f.w.a.b.a.p);
+            jSONObject.put("appid", f.w_.a.b.a.p);
             jSONObject.put("body", str);
             jSONObject.put("total_fee", payVipBean.getSumPrice());
-            f.w.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
+            f.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
             jSONObject.put("out_trade_no", payVipBean.getOrderNo());
             this.p = payVipBean.getOrderNo();
             jSONObject.put("notify_url", payVipBean.getNotifyurl());
-            f.w.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
+            f.w_.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
             jSONObject.put("package_name", getPackageName());
-            jSONObject.put("publickey", f.w.a.b.a.q);
-            jSONObject.put("privatekey", f.w.a.b.a.r);
-            f.w.a.m.a.e("pay_json:" + jSONObject.toString());
+            jSONObject.put("publickey", f.w_.a.b.a.q);
+            jSONObject.put("privatekey", f.w_.a.b.a.r);
+            f.w_.a.m.a.e("pay_json:" + jSONObject.toString());
             this.k = Double.parseDouble(this.j.j(jSONObject.toString()).getString("total_fee"));
             this.j.h();
         } catch (Exception e2) {

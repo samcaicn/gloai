@@ -174,7 +174,7 @@ public final class AudienceCommerceWrapper extends ExternalButtonBehaviorWrapper
         } else {
             b();
             al.a().b(ToolbarButton.COMMERCE.extended());
-            com.bytedance.android.live.core.b.a.c("AudienceCommerceWrapper", "dismiss commerce icon");
+            com.bytedance.android.live.core.b_.a.c("AudienceCommerceWrapper", "dismiss commerce icon");
         }
     }
 }

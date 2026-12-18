@@ -112,7 +112,7 @@ public final class InteractPlayViewManager {
                         if (optInt >= 8 && map.containsKey(Integer.valueOf(optInt))) {
                             if (this.a != optInt) {
                                 this.a = optInt;
-                                this.i = com.bytedance.android.live.core.utils.b.b.a();
+                                this.i = com.bytedance.android.live.core.utils.b_.b.a();
                                 kotlin.jvm.internal.l.b(map, "configMap");
                                 kotlin.jvm.internal.l.b(optJSONObject, "canvas");
                                 a(map, optInt, optJSONObject, absLivePlayerView);
@@ -120,8 +120,8 @@ public final class InteractPlayViewManager {
                                 if (aVar != null) {
                                     aVar.a("cmd_audience_add_pk_background", true);
                                 }
-                            } else if (com.bytedance.android.live.core.utils.b.b.b() && com.bytedance.android.live.core.utils.b.b.a() != this.i) {
-                                this.i = com.bytedance.android.live.core.utils.b.b.a();
+                            } else if (com.bytedance.android.live.core.utils.b_.b.b() && com.bytedance.android.live.core.utils.b_.b.a() != this.i) {
+                                this.i = com.bytedance.android.live.core.utils.b_.b.a();
                                 kotlin.jvm.internal.l.b(map, "configMap");
                                 kotlin.jvm.internal.l.b(optJSONObject, "canvas");
                                 a(map, optInt, optJSONObject, absLivePlayerView);
@@ -137,7 +137,7 @@ public final class InteractPlayViewManager {
                         a(absLivePlayerView);
                     }
                 } catch (JSONException e) {
-                    com.bytedance.android.live.core.b.a.b("InteractPlayViewManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+                    com.bytedance.android.live.core.b_.a.b("InteractPlayViewManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
                 }
             }
         }
@@ -231,7 +231,7 @@ public final class InteractPlayViewManager {
             if (view4 != null) {
                 view4.setTranslationX(0.0f);
             }
-            if (com.bytedance.android.live.core.utils.b.b.b() && com.bytedance.android.live.core.utils.b.b.a() == 0 && (i == 9 || i == 11)) {
+            if (com.bytedance.android.live.core.utils.b_.b.b() && com.bytedance.android.live.core.utils.b_.b.a() == 0 && (i == 9 || i == 11)) {
                 absLivePlayerView.setScaleType(0);
                 IRenderView renderView4 = absLivePlayerView.getRenderView();
                 if (!ZeusTransformUtils.instanceOf(renderView4, View.class)) {
@@ -565,7 +565,7 @@ public final class InteractPlayViewManager {
             }
             throw new kotlin.u("null cannot be cast to non-null type org.json.JSONObject");
         } catch (JSONException e) {
-            com.bytedance.android.live.core.b.a.b("InteractPlayViewManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("InteractPlayViewManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
             return null;
         }
     }

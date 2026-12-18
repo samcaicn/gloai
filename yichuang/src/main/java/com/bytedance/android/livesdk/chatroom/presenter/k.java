@@ -9,7 +9,7 @@ import java.util.Queue;
 
 /* compiled from: RoomPushPresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class k extends n<a> implements com.ss.ugc.live.b.a.c.g {
+public class k extends n<a> implements com.ss.ugc.live.b.a.c_.g {
     private Queue<eb> a;
     private long b;
     private boolean e;
@@ -66,8 +66,8 @@ public class k extends n<a> implements com.ss.ugc.live.b.a.c.g {
         super.detachView();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, eb.class)) {
             eb ebVar = (eb) ZeusTransformUtils.preCheckCast(bVar2, eb.class, "com.byted.broadcast.lite");
             if (ebVar.getBaseMessage() == null || ebVar.getBaseMessage().roomId != this.b) {

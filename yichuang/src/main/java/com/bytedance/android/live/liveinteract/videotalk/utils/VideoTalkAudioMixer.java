@@ -15,9 +15,9 @@ import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.livesdk.gift.platform.business.normal.view.NormalGiftView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.facebook.imagepipeline.nativecode.NativeBlurFilter;
-import com.ss.avframework.livestreamv2.c.b.e.c;
-import com.ss.avframework.livestreamv2.c.j;
-import com.ss.avframework.livestreamv2.d;
+import com.ss.avframework.livestreamv2.c_.b_.e_.c;
+import com.ss.avframework.livestreamv2.c_.j;
+import com.ss.avframework.livestreamv2.d_;
 import com.ss.avframework.mixer.VideoMixer;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableTransformer;
@@ -189,7 +189,7 @@ public final class VideoTalkAudioMixer {
             byteBuffer.position(0);
         }
         VideoMixer.VideoMixerDescription videoMixerDescription = new VideoMixer.VideoMixerDescription();
-        c a = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d.a(i - 1, this.ver);
+        c a = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d.a(i - 1, this.ver);
         if (a != null) {
             videoMixerDescription.a = (float) a.d();
             videoMixerDescription.c = videoMixerDescription.a + ((float) a.f());

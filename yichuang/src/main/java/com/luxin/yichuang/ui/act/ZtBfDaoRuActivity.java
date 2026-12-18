@@ -24,11 +24,11 @@ import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.r.a.n.g.m;
-import f.r.a.n.g.n;
-import f.r.a.n.g.s;
-import f.r.a.p.c0;
-import f.r.a.p.z;
+import f.r_.a.n.g.m;
+import f.r_.a.n.g.n;
+import f.r_.a.n.g.s;
+import f.r_.a.p.c0;
+import f.r_.a.p.z;
 import java.io.File;
 import java.io.FileFilter;
 import java.util.ArrayList;
@@ -77,7 +77,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
 
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
-            f.w.a.m.e.e(ZtBfDaoRuActivity.this.j);
+            f.w_.a.m.e.e(ZtBfDaoRuActivity.this.j);
             ZtBfDaoRuActivity.this.o();
         }
     }
@@ -115,20 +115,20 @@ public class ZtBfDaoRuActivity extends BaseActivity {
         public final /* synthetic */ FilePathBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements f.w_.a.i.b.a {
             public final /* synthetic */ int a;
 
             public a(int i) {
                 this.a = i;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 e eVar = e.this;
                 ZtBfDaoRuActivity.this.Y(this.a, eVar.a);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -228,8 +228,8 @@ public class ZtBfDaoRuActivity extends BaseActivity {
 
             @Override // java.util.TimerTask, java.lang.Runnable
             public void run() {
-                f.w.a.m.a.b("aaae", "yetCopyFileSize:" + ZtBfDaoRuActivity.this.r);
-                f.w.a.m.a.b("aaae", "copyFileLength:" + this.a);
+                f.w_.a.m.a.b("aaae", "yetCopyFileSize:" + ZtBfDaoRuActivity.this.r);
+                f.w_.a.m.a.b("aaae", "copyFileLength:" + this.a);
                 int i = (int) ((((float) ZtBfDaoRuActivity.this.r) / (((float) this.a) * 1.0f)) * 100.0f);
                 ZtBfDaoRuActivity.this.C("正在同步备份数据，当前进度：" + i + "%");
             }
@@ -283,7 +283,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
             try {
                 List<TemplateEntity> o = s.i().o();
                 List<PendantCustomEntity> f2 = n.c().f();
-                f.w.a.m.e.e(ZtBfDaoRuActivity.this.j);
+                f.w_.a.m.e.e(ZtBfDaoRuActivity.this.j);
                 String str = ZtBfDaoRuActivity.this.j + "/bf.zip";
                 String str2 = ZtBfDaoRuActivity.this.j + "/bf";
                 ZtBfDaoRuActivity.this.C("正在复制主题备份压缩包，当前进度：0%");
@@ -291,11 +291,11 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                 ZtBfDaoRuActivity.this.s = new Timer();
                 ZtBfDaoRuActivity.this.s.schedule(new c(), 0L, 1000L);
                 ZtBfDaoRuActivity.this.c0(this.a.getFile(), new File(str));
-                f.w.a.m.b.f("复制压缩包成功");
+                f.w_.a.m.b.f("复制压缩包成功");
                 ZtBfDaoRuActivity.this.X();
                 long length = new File(str).length();
                 ZtBfDaoRuActivity.this.C("正在解压主题备份压缩包，当前进度：0%");
-                f.w.a.m.c.f(str2);
+                f.w_.a.m.c.f(str2);
                 n.a.a.a.c cVar = new n.a.a.a.c(str);
                 cVar.j("UTF-8");
                 cVar.k(c0.c());
@@ -303,8 +303,8 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                 ZtBfDaoRuActivity.this.s.schedule(new d(cVar), 0L, 1000L);
                 cVar.f(str2);
                 ZtBfDaoRuActivity.this.X();
-                f.w.a.m.e.e(str);
-                f.w.a.m.b.f("解压完成");
+                f.w_.a.m.e.e(str);
+                f.w_.a.m.b.f("解压完成");
                 File[] listFiles = new File(str2).listFiles();
                 Long l = null;
                 if (listFiles != null) {
@@ -319,13 +319,13 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                 }
                 file = null;
                 if (file == null) {
-                    f.w.a.m.e.e(ZtBfDaoRuActivity.this.j);
-                    f.w.a.m.b.f("导入失败~");
+                    f.w_.a.m.e.e(ZtBfDaoRuActivity.this.j);
+                    f.w_.a.m.b.f("导入失败~");
                     return;
                 }
                 ZtBfDaoRuActivity.this.a0(file);
-                if (!TextUtils.isEmpty(ZtBfDaoRuActivity.this.p) && !TextUtils.equals(ZtBfDaoRuActivity.this.p, f.w.a.b.b.i())) {
-                    f.w.a.m.e.e(ZtBfDaoRuActivity.this.j);
+                if (!TextUtils.isEmpty(ZtBfDaoRuActivity.this.p) && !TextUtils.equals(ZtBfDaoRuActivity.this.p, f.w_.a.b.b.i())) {
+                    f.w_.a.m.e.e(ZtBfDaoRuActivity.this.j);
                     ZtBfDaoRuActivity.this.runOnUiThread(new e());
                     return;
                 }
@@ -333,14 +333,14 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                 ZtBfDaoRuActivity.this.s = new Timer();
                 ZtBfDaoRuActivity.this.s.schedule(new C0096f(length), 0L, 1000L);
                 ZtBfDaoRuActivity.this.f0(file);
-                f.w.a.m.a.b("aaae", "获取到账号信息为：" + ZtBfDaoRuActivity.this.p);
+                f.w_.a.m.a.b("aaae", "获取到账号信息为：" + ZtBfDaoRuActivity.this.p);
                 HashMap hashMap2 = new HashMap();
                 if (!TextUtils.isEmpty(ZtBfDaoRuActivity.this.n)) {
                     if (ZtBfDaoRuActivity.this.n.contains("com.weiyuchen.livebox")) {
                         ZtBfDaoRuActivity ztBfDaoRuActivity = ZtBfDaoRuActivity.this;
                         ztBfDaoRuActivity.n = ztBfDaoRuActivity.n.replace("com.weiyuchen.livebox", ZtBfDaoRuActivity.this.getPackageName());
                     }
-                    List<PendantCustomEntity> list2 = (List) f.w.a.m.f.c().fromJson(ZtBfDaoRuActivity.this.n, new g(this).getType());
+                    List<PendantCustomEntity> list2 = (List) f.w_.a.m.f.c().fromJson(ZtBfDaoRuActivity.this.n, new g(this).getType());
                     ArrayList<PendantCustomEntity> arrayList = new ArrayList();
                     for (PendantCustomEntity pendantCustomEntity : list2) {
                         if (!arrayList.contains(pendantCustomEntity)) {
@@ -359,11 +359,11 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                             pendantCustomEntity2.setServiceId(0L);
                             n.c().d(pendantCustomEntity2);
                             hashMap3.put(Long.valueOf(longValue), pendantCustomEntity2.getId());
-                            f.w.a.m.a.b("aaae", "导入挂件：" + pendantCustomEntity2.getPendantName() + ",原有ID：" + longValue + ",现有ID:" + pendantCustomEntity2.getId());
+                            f.w_.a.m.a.b("aaae", "导入挂件：" + pendantCustomEntity2.getPendantName() + ",原有ID：" + longValue + ",现有ID:" + pendantCustomEntity2.getId());
                             hashMap2 = hashMap3;
                             l = null;
                         } else if (new File(h2.getPendantBgPath()).length() == new File(pendantCustomEntity2.getPendantBgPath()).length()) {
-                            f.w.a.m.a.b("aaae", "数据库已经有相同的挂件：" + pendantCustomEntity2.getPendantName());
+                            f.w_.a.m.a.b("aaae", "数据库已经有相同的挂件：" + pendantCustomEntity2.getPendantName());
                             hashMap2.put(pendantCustomEntity2.getId(), h2.getId());
                         }
                     }
@@ -379,12 +379,12 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                     e2.clear();
                 }
                 if (!TextUtils.isEmpty(ZtBfDaoRuActivity.this.o)) {
-                    Iterator it3 = ((List) f.w.a.m.f.c().fromJson(ZtBfDaoRuActivity.this.o, new h(this).getType())).iterator();
+                    Iterator it3 = ((List) f.w_.a.m.f.c().fromJson(ZtBfDaoRuActivity.this.o, new h(this).getType())).iterator();
                     int i5 = 0;
                     while (it3.hasNext()) {
                         PendantClassifyEntity pendantClassifyEntity = (PendantClassifyEntity) it3.next();
                         i5++;
-                        Gson c2 = f.w.a.m.f.c();
+                        Gson c2 = f.w_.a.m.f.c();
                         List list3 = (List) c2.fromJson(pendantClassifyEntity.getPendantClassifyListIdsJson(), new i(this).getType());
                         if (list3 == null) {
                             list3 = new ArrayList();
@@ -417,13 +417,13 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                                     list4.add(l2);
                                 }
                             }
-                            b0.setPendantClassifyListIdsJson(f.w.a.m.f.a(list4));
+                            b0.setPendantClassifyListIdsJson(f.w_.a.m.f.a(list4));
                             m.b().i(b0);
                             list = e2;
                             it = it3;
                         } else {
                             pendantClassifyEntity.setId(null);
-                            pendantClassifyEntity.setPendantClassifyListIdsJson(f.w.a.m.f.a(arrayList2));
+                            pendantClassifyEntity.setPendantClassifyListIdsJson(f.w_.a.m.f.a(arrayList2));
                             list = e2;
                             it = it3;
                             pendantClassifyEntity.setOrderTime(System.currentTimeMillis() + i5);
@@ -438,7 +438,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                         ZtBfDaoRuActivity ztBfDaoRuActivity2 = ZtBfDaoRuActivity.this;
                         ztBfDaoRuActivity2.m = ztBfDaoRuActivity2.m.replace("com.weiyuchen.livebox", ZtBfDaoRuActivity.this.getPackageName());
                     }
-                    List list5 = (List) f.w.a.m.f.c().fromJson(ZtBfDaoRuActivity.this.m, new k(this).getType());
+                    List list5 = (List) f.w_.a.m.f.c().fromJson(ZtBfDaoRuActivity.this.m, new k(this).getType());
                     List<TemplateEntity> n = s.i().n(true);
                     List<TemplateEntity> n2 = s.i().n(false);
                     int size2 = n.size();
@@ -461,7 +461,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                             size3++;
                             templateEntity.setTemplateOrder(size3);
                         }
-                        List list7 = (List) f.w.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType());
+                        List list7 = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType());
                         Iterator it8 = list7.iterator();
                         while (it8.hasNext()) {
                             for (BgBean.RelevancePendantBean relevancePendantBean : ((BgBean) it8.next()).getRelevancePendantBeanList()) {
@@ -473,16 +473,16 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                                     PendantCustomEntity i8 = n.c().i(l3.longValue());
                                     if (i8 != null && !TextUtils.equals(i8.getPendantBgPath(), relevancePendantBean.getPendantBgPath())) {
                                         i8.setPendantBgPath(relevancePendantBean.getPendantBgPath());
-                                        f.w.a.m.a.b("aaae", "重新设置我的挂件的路径：" + i8.getPendantBgPath());
+                                        f.w_.a.m.a.b("aaae", "重新设置我的挂件的路径：" + i8.getPendantBgPath());
                                         n.c().l(i8);
                                     }
-                                    f.w.a.m.a.b("aaae", "重新设置关联挂件的Id：" + l3);
+                                    f.w_.a.m.a.b("aaae", "重新设置关联挂件的Id：" + l3);
                                 } else {
                                     i2 = i7;
                                     hashMap = hashMap4;
                                     PendantCustomEntity pendantCustomEntity3 = new PendantCustomEntity();
                                     n.c().d(pendantCustomEntity3);
-                                    f.w.a.m.a.b("aaae", "当前未获取到这个挂件id，先插入，在删除，插入id：" + pendantCustomEntity3.getId());
+                                    f.w_.a.m.a.b("aaae", "当前未获取到这个挂件id，先插入，在删除，插入id：" + pendantCustomEntity3.getId());
                                     relevancePendantBean.setId(pendantCustomEntity3.getId().longValue());
                                     n.c().a(pendantCustomEntity3);
                                 }
@@ -490,11 +490,11 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                                 i7 = i2;
                             }
                         }
-                        templateEntity.setBgBeanJson(f.w.a.m.f.a(list7));
+                        templateEntity.setBgBeanJson(f.w_.a.m.f.a(list7));
                         ZtBfDaoRuActivity.this.W(templateEntity);
                         s.i().k(templateEntity);
                         z.h(templateEntity);
-                        f.w.a.m.a.b("aaae", "导入主题：" + templateEntity.getTemplateName());
+                        f.w_.a.m.a.b("aaae", "导入主题：" + templateEntity.getTemplateName());
                         hashMap4 = hashMap4;
                         i6 = i7;
                         f2 = list6;
@@ -509,23 +509,23 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                     String str3 = "Android/data/" + ZtBfDaoRuActivity.this.getPackageName();
                     for (TemplateEntity templateEntity2 : o) {
                         if (!TextUtils.isEmpty(templateEntity2.getBgBeanJson())) {
-                            for (BgBean bgBean : (List) f.w.a.m.f.c().fromJson(templateEntity2.getBgBeanJson(), new b(this).getType())) {
+                            for (BgBean bgBean : (List) f.w_.a.m.f.c().fromJson(templateEntity2.getBgBeanJson(), new b(this).getType())) {
                                 String bgPath = bgBean.getBgPath();
                                 if (bgPath.contains(str3) && !ZtBfDaoRuActivity.this.q.contains(bgPath)) {
-                                    f.w.a.m.e.e(bgPath);
+                                    f.w_.a.m.e.e(bgPath);
                                 }
                                 Iterator<BgBean.ProductBean> it9 = bgBean.getProductBeanList().iterator();
                                 while (it9.hasNext()) {
                                     String productPath = it9.next().getProductPath();
                                     if (productPath.contains(str3) && !ZtBfDaoRuActivity.this.q.contains(productPath)) {
-                                        f.w.a.m.e.e(productPath);
+                                        f.w_.a.m.e.e(productPath);
                                     }
                                 }
                                 Iterator<BgBean.RelevancePendantBean> it10 = bgBean.getRelevancePendantBeanList().iterator();
                                 while (it10.hasNext()) {
                                     String pendantBgPath = it10.next().getPendantBgPath();
                                     if (pendantBgPath.contains(str3) && !ZtBfDaoRuActivity.this.q.contains(pendantBgPath)) {
-                                        f.w.a.m.e.e(pendantBgPath);
+                                        f.w_.a.m.e.e(pendantBgPath);
                                     }
                                 }
                             }
@@ -536,7 +536,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                     while (it11.hasNext()) {
                         String pendantBgPath2 = it11.next().getPendantBgPath();
                         if (pendantBgPath2.contains(str3) && !ZtBfDaoRuActivity.this.q.contains(pendantBgPath2)) {
-                            f.w.a.m.e.e(pendantBgPath2);
+                            f.w_.a.m.e.e(pendantBgPath2);
                         }
                     }
                     n.c().b(list8);
@@ -551,18 +551,18 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                     ZtBfDaoRuActivity.this.Z(new File(absolutePath4));
                     ZtBfDaoRuActivity.this.Z(new File(absolutePath5));
                     ZtBfDaoRuActivity.this.F(new File(absolutePath4));
-                    f.w.a.m.b.f("原有数据删除完成");
+                    f.w_.a.m.b.f("原有数据删除完成");
                 }
                 ZtBfDaoRuActivity.this.C("正在删除解压的中转数据，请稍后...");
-                f.w.a.m.e.e(ZtBfDaoRuActivity.this.j);
+                f.w_.a.m.e.e(ZtBfDaoRuActivity.this.j);
                 ZtBfDaoRuActivity.this.o();
-                f.w.a.m.b.f("数据导入完成");
+                f.w_.a.m.b.f("数据导入完成");
             } catch (Exception e3) {
                 e3.printStackTrace();
                 ZtBfDaoRuActivity.this.X();
                 ZtBfDaoRuActivity.this.o();
-                f.w.a.m.b.f("数据导入失败");
-                f.w.a.m.a.b("aaae", "数据导入失败：e.getMessage():" + e3.getMessage());
+                f.w_.a.m.b.f("数据导入失败");
+                f.w_.a.m.a.b("aaae", "数据导入失败：e.getMessage():" + e3.getMessage());
             }
         }
     }
@@ -616,7 +616,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
         String absolutePath2 = file.getAbsolutePath();
         if (listFiles != null) {
             if (listFiles.length == 0 && !TextUtils.equals(absolutePath2, absolutePath)) {
-                f.w.a.m.e.e(absolutePath2);
+                f.w_.a.m.e.e(absolutePath2);
             }
             for (File file2 : listFiles) {
                 if (file2.isDirectory()) {
@@ -665,7 +665,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                 String absolutePath = file2.getAbsolutePath();
                 if (file2.isFile()) {
                     if (!this.q.contains(absolutePath)) {
-                        f.w.a.m.e.e(absolutePath);
+                        f.w_.a.m.e.e(absolutePath);
                     }
                 } else {
                     Z(file2);
@@ -679,7 +679,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
         if (listFiles != null) {
             for (File file2 : listFiles) {
                 if (file2.isFile() && file2.getAbsolutePath().endsWith(".txt")) {
-                    String j2 = f.w.a.m.e.j(file2.getName());
+                    String j2 = f.w_.a.m.e.j(file2.getName());
                     if (j2.length() <= 8) {
                         this.p = j2;
                         return;
@@ -743,7 +743,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
             for (File file : listFiles) {
                 String absolutePath = file.getAbsolutePath();
                 if (file.length() == 0) {
-                    f.w.a.m.e.e(absolutePath);
+                    f.w_.a.m.e.e(absolutePath);
                 } else if (file.getAbsolutePath().endsWith("zip")) {
                     FilePathBean filePathBean = new FilePathBean();
                     filePathBean.setFile(file);
@@ -770,17 +770,17 @@ public class ZtBfDaoRuActivity extends BaseActivity {
                     String str = "/ztbf/bf/" + this.i;
                     String absolutePath = file2.getAbsolutePath();
                     if (absolutePath.endsWith("templateEntityJson.txt")) {
-                        this.m = f.w.a.m.e.z(absolutePath);
+                        this.m = f.w_.a.m.e.z(absolutePath);
                     } else if (absolutePath.endsWith("pendantCustomJson.txt")) {
-                        this.n = f.w.a.m.e.z(absolutePath);
+                        this.n = f.w_.a.m.e.z(absolutePath);
                     } else if (absolutePath.endsWith("pendantClassifyJson.txt")) {
-                        this.o = f.w.a.m.e.z(absolutePath);
+                        this.o = f.w_.a.m.e.z(absolutePath);
                     } else {
                         String replace = absolutePath.replace(str, "");
                         File file3 = new File(replace);
                         this.q.add(replace);
                         if (!file3.exists()) {
-                            f.w.a.m.e.y(file2, file3);
+                            f.w_.a.m.e.y(file2, file3);
                         }
                         this.r += file3.length();
                     }
@@ -811,7 +811,7 @@ public class ZtBfDaoRuActivity extends BaseActivity {
         this.q.clear();
         FilePathBean c2 = this.g.c();
         if (c2 == null) {
-            f.w.a.m.b.f("请先选择需要导入的主题备份zip文件");
+            f.w_.a.m.b.f("请先选择需要导入的主题备份zip文件");
             return;
         }
         l();

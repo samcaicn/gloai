@@ -29,7 +29,7 @@ import androidx.lifecycle.Observer;
 import com.airbnb.lottie.LottieAnimationView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.GsonHelper;
-import com.bytedance.android.live.base.api.callback.EmptyCallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.EmptyCallbackWrapper;
 import com.bytedance.android.live.base.api.outer.ILiveStatusListenerWrapper;
 import com.bytedance.android.live.base.api.outer.IStandalonePreviewViewWrapper;
 import com.bytedance.android.live.base.model.ImageModel;
@@ -45,7 +45,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.live.api.DislikeApi;
@@ -125,7 +125,7 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
     private ILivePlayerClient N;
     private Room O;
     private boolean P;
-    private com.bytedance.android.live.liveinteract.api.c.f Q;
+    private com.bytedance.android.live.liveinteract.api.c_.f Q;
     private final AudioLivePreviewManager R;
     private final VideoTalkPreviewManager S;
     private boolean T;
@@ -723,12 +723,12 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
 
         public final void a(String str) {
             if (str != null) {
-                com.bytedance.android.live.liveinteract.api.c.f fVar = StandalonePreviewCoverView.this.Q;
+                com.bytedance.android.live.liveinteract.api.c_.f fVar = StandalonePreviewCoverView.this.Q;
                 if (fVar != null) {
                     fVar.a(str);
                 }
                 if (System.currentTimeMillis() - StandalonePreviewCoverView.this.g > StandalonePreviewCoverView.this.h) {
-                    com.bytedance.android.live.liveinteract.api.c.f fVar2 = StandalonePreviewCoverView.this.Q;
+                    com.bytedance.android.live.liveinteract.api.c_.f fVar2 = StandalonePreviewCoverView.this.Q;
                     if (fVar2 != null) {
                         fVar2.a();
                     }
@@ -1045,7 +1045,7 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
         if (disposable != null && !disposable.isDisposed()) {
             disposable.dispose();
         }
-        this.aI = ((LiveOpenApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LiveOpenApi.class), LiveOpenApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getRoomByOpenRoomId(str, "pre_enter").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new j(), Consumer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (Consumer) ZeusTransformUtils.preCheckCast(new k(), Consumer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        this.aI = ((LiveOpenApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LiveOpenApi.class), LiveOpenApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getRoomByOpenRoomId(str, "pre_enter").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new j(), Consumer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (Consumer) ZeusTransformUtils.preCheckCast(new k(), Consumer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1433,7 +1433,7 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
             }
             Room o = StandalonePreviewCoverView.this.getO();
             if (o != null) {
-                com.bytedance.android.live.base.b.a aVar = new com.bytedance.android.live.base.b.a();
+                com.bytedance.android.live.base.b_.a aVar = new com.bytedance.android.live.base.b_.a();
                 aVar.b = o.getOwnerUserId();
                 aVar.a = o.getId();
                 aVar.c = true;
@@ -1600,7 +1600,7 @@ public class StandalonePreviewCoverView extends FrameLayout implements IStandalo
         if (!TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(this.aj, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) && (room2 = this.O) != null) {
             room2.setRequestId(this.aj);
         }
-        this.Q = new com.bytedance.android.live.liveinteract.api.c.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        this.Q = new com.bytedance.android.live.liveinteract.api.c_.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         ILivePlayerClient iLivePlayerClient = this.N;
         if (iLivePlayerClient != null) {
             iLivePlayerClient.release();

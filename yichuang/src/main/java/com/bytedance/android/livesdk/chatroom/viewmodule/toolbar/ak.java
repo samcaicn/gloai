@@ -54,15 +54,15 @@ public class ak implements n {
         if (ZeusTransformUtils.instanceOf(extendedToolbarButton, ExtendedToolbarButton.LocalIcon.class)) {
             ToolbarButton icon = ((ExtendedToolbarButton.LocalIcon) ZeusTransformUtils.preCheckCast(extendedToolbarButton, ExtendedToolbarButton.LocalIcon.class, "com.byted.broadcast.lite")).getIcon();
             if (icon == ToolbarButton.TURNTABLE) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "load TurnTable");
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "load TurnTable");
             } else if (icon == ToolbarButton.TURNTABLE_V2) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "load TurnTable v2");
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "load TurnTable v2");
             } else if (icon == ToolbarButton.GIFT) {
-                com.bytedance.android.live.core.b.a.c("ttlive_gift", "load Gift icon");
+                com.bytedance.android.live.core.b_.a.c("ttlive_gift", "load Gift icon");
             } else if (icon == ToolbarButton.FAST_GIFT) {
-                com.bytedance.android.live.core.b.a.c("ttlive_gift", "load FastGift icon");
+                com.bytedance.android.live.core.b_.a.c("ttlive_gift", "load FastGift icon");
             } else if (icon == ToolbarButton.COMMERCE) {
-                com.bytedance.android.live.core.b.a.c("ttlive_gift", "load commerce icon");
+                com.bytedance.android.live.core.b_.a.c("ttlive_gift", "load commerce icon");
             }
             com.bytedance.ies.sdk.widgets.a aVar = this.c;
             if (aVar != null) {
@@ -234,23 +234,23 @@ public class ak implements n {
         if (ZeusTransformUtils.instanceOf(extendedToolbarButton, ExtendedToolbarButton.LocalIcon.class)) {
             ToolbarButton icon = ((ExtendedToolbarButton.LocalIcon) ZeusTransformUtils.preCheckCast(extendedToolbarButton, ExtendedToolbarButton.LocalIcon.class, "com.byted.broadcast.lite")).getIcon();
             if (icon == ToolbarButton.TURNTABLE) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "TurnTable onToolbarButtonReady(), behavior valid: " + z);
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "TurnTable onToolbarButtonReady(), behavior valid: " + z);
                 return;
             }
             if (icon == ToolbarButton.TURNTABLE_V2) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "TurnTable v2 onToolbarButtonReady(), behavior valid: " + z);
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "TurnTable v2 onToolbarButtonReady(), behavior valid: " + z);
                 return;
             }
             if (icon == ToolbarButton.GIFT) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "Gift onToolbarButtonReady(), behavior valid: " + z);
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "Gift onToolbarButtonReady(), behavior valid: " + z);
                 return;
             }
             if (icon == ToolbarButton.FAST_GIFT) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "FastGift onToolbarButtonReady(), behavior valid: " + z);
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "FastGift onToolbarButtonReady(), behavior valid: " + z);
                 return;
             }
             if (icon == ToolbarButton.COMMERCE) {
-                com.bytedance.android.live.core.b.a.c("ToolbarManager", "Commerce onToolbarButtonReady(), behavior valid: " + z);
+                com.bytedance.android.live.core.b_.a.c("ToolbarManager", "Commerce onToolbarButtonReady(), behavior valid: " + z);
             }
         }
     }

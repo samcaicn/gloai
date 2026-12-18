@@ -171,7 +171,7 @@ public final class GiftAnchorTicketWidget extends LiveRecyclableWidget implement
             if ((room != null ? room.getOwner() : null) == null) {
                 return;
             }
-            LinkRankApi linkRankApi = (LinkRankApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkRankApi.class), LinkRankApi.class, "com.byted.broadcast.lite");
+            LinkRankApi linkRankApi = (LinkRankApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkRankApi.class), LinkRankApi.class, "com.byted.broadcast.lite");
             Room room2 = this.c;
             long id = room2 != null ? room2.getId() : 0L;
             Room room3 = this.c;

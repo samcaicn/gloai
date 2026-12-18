@@ -6,7 +6,7 @@ import android.widget.TextView;
 import butterknife.BindView;
 import com.luxin.yichuang.R;
 import com.six.common.app.CommonApp;
-import f.g.a.b;
+import f.g_.a.b;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class NotifyPop extends CustomBasePop {

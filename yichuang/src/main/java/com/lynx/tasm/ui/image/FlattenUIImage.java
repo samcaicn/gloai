@@ -14,7 +14,7 @@ import com.lynx.tasm.LynxEnv;
 import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.behavior.LynxProp;
 import com.lynx.tasm.behavior.ui.LynxFlattenUI;
-import com.lynx.tasm.ui.image.b.a;
+import com.lynx.tasm.ui.image.b_.a;
 import com.lynx.tasm.ui.image.j;
 import com.ss.texturerender.TextureRenderKeys;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -26,7 +26,7 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
     String c;
 
     /* renamed from: d, reason: collision with root package name */
-    private com.lynx.tasm.ui.image.b.a f68d;
+    private com.lynx.tasm.ui.image.b_.a f68d;
 
     /* renamed from: e, reason: collision with root package name */
     private final Handler f69e;
@@ -55,14 +55,14 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     class a implements a.b {
-        @Override // com.lynx.tasm.ui.image.b.a.b
+        @Override // com.lynx.tasm.ui.image.b_.a.b
         public void a(String str) {
         }
 
         a() {
         }
 
-        @Override // com.lynx.tasm.ui.image.b.a.b
+        @Override // com.lynx.tasm.ui.image.b_.a.b
         public void a(a.c cVar) {
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 FlattenUIImage.this.h();
@@ -142,7 +142,7 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
     private void e() {
         int i = this.f71g + 1;
         this.f71g = i;
-        com.lynx.tasm.ui.image.b.a aVar = this.f68d;
+        com.lynx.tasm.ui.image.b_.a aVar = this.f68d;
         if (aVar != null) {
             aVar.a(i);
         }
@@ -289,7 +289,7 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
     public void destroy() {
         super.destroy();
         this.a.b();
-        com.lynx.tasm.ui.image.b.a aVar = this.f68d;
+        com.lynx.tasm.ui.image.b_.a aVar = this.f68d;
         if (aVar != null) {
             aVar.a();
         }
@@ -320,7 +320,7 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
             Bitmap bitmap2 = bitmap;
             if (bitmap2 != null) {
                 LLog.c("Lynx Android Flatten Image", "draw image from local cache");
-                if (com.lynx.tasm.ui.image.a.b.a(getWidth(), getHeight(), bitmap2.getWidth(), bitmap2.getHeight(), this.m, this.b, this.c, canvas, bitmap2)) {
+                if (com.lynx.tasm.ui.image.a_.b.a(getWidth(), getHeight(), bitmap2.getWidth(), bitmap2.getHeight(), this.m, this.b, this.c, canvas, bitmap2)) {
                     return;
                 }
             }
@@ -328,9 +328,9 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
         if (!this.n && this.b != null) {
             LLog.c("Lynx Android Flatten Image", "load origin bitmap to draw image with cap-insets");
             if (this.f68d == null) {
-                this.f68d = new com.lynx.tasm.ui.image.b.a(new a(), this.f71g);
+                this.f68d = new com.lynx.tasm.ui.image.b_.a(new a(), this.f71g);
             }
-            if (this.f68d.c((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite"), canvas, this.a.d(), new a.C0002a(this.f71g, getWidth(), getHeight(), this.h, this.m, this.a.c(), com.lynx.tasm.ui.image.b.a.a(canvas), this.b, this.c))) {
+            if (this.f68d.c((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite"), canvas, this.a.d(), new a.C0002a(this.f71g, getWidth(), getHeight(), this.h, this.m, this.a.c(), com.lynx.tasm.ui.image.b_.a.a(canvas), this.b, this.c))) {
                 return;
             }
         }
@@ -396,7 +396,7 @@ public class FlattenUIImage extends LynxFlattenUI implements Drawable.Callback, 
     public void onDetach() {
         super.onDetach();
         this.a.b();
-        com.lynx.tasm.ui.image.b.a aVar = this.f68d;
+        com.lynx.tasm.ui.image.b_.a aVar = this.f68d;
         if (aVar != null) {
             aVar.a();
         }

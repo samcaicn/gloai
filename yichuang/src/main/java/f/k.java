@@ -87,19 +87,19 @@ public final class k {
         String[] enabledCipherSuites;
         String[] enabledProtocols;
         if (this.f1572f != null) {
-            enabledCipherSuites = f.a.c.a(h.a, sSLSocket.getEnabledCipherSuites(), this.f1572f);
+            enabledCipherSuites = f.a_.c_.a(h.a, sSLSocket.getEnabledCipherSuites(), this.f1572f);
         } else {
             enabledCipherSuites = sSLSocket.getEnabledCipherSuites();
         }
         if (this.f1573g != null) {
-            enabledProtocols = f.a.c.a(f.a.c.h, sSLSocket.getEnabledProtocols(), this.f1573g);
+            enabledProtocols = f.a_.c_.a(f.a_.c_.h, sSLSocket.getEnabledProtocols(), this.f1573g);
         } else {
             enabledProtocols = sSLSocket.getEnabledProtocols();
         }
         String[] supportedCipherSuites = sSLSocket.getSupportedCipherSuites();
-        int a2 = f.a.c.a(h.a, supportedCipherSuites, "TLS_FALLBACK_SCSV");
+        int a2 = f.a_.c_.a(h.a, supportedCipherSuites, "TLS_FALLBACK_SCSV");
         if (z && a2 != -1) {
-            enabledCipherSuites = f.a.c.a(enabledCipherSuites, supportedCipherSuites[a2]);
+            enabledCipherSuites = f.a_.c_.a(enabledCipherSuites, supportedCipherSuites[a2]);
         }
         return new a(this).a(enabledCipherSuites).b(enabledProtocols).a();
     }
@@ -108,8 +108,8 @@ public final class k {
         if (!this.f1570d) {
             return false;
         }
-        if (this.f1573g == null || f.a.c.b(f.a.c.h, this.f1573g, sSLSocket.getEnabledProtocols())) {
-            return this.f1572f == null || f.a.c.b(h.a, this.f1572f, sSLSocket.getEnabledCipherSuites());
+        if (this.f1573g == null || f.a_.c_.b(f.a_.c_.h, this.f1573g, sSLSocket.getEnabledProtocols())) {
+            return this.f1572f == null || f.a_.c_.b(h.a, this.f1572f, sSLSocket.getEnabledCipherSuites());
         }
         return false;
     }

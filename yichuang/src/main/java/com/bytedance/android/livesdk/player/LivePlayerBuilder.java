@@ -108,7 +108,7 @@ public final class LivePlayerBuilder {
     }
 
     public final LivePlayerBuilder a(com.ss.videoarch.a.b bVar) {
-        com.ss.videoarch.a.b bVar2 = (com.ss.videoarch.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.videoarch.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.ss.videoarch.a.b bVar2 = (com.ss.videoarch.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.videoarch.a.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         kotlin.jvm.internal.l.e(bVar2, "listener");
         ((LivePlayerBuilder) ZeusTransformUtils.preCheckCast(this, LivePlayerBuilder.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).e = bVar2;
         return (LivePlayerBuilder) ZeusTransformUtils.preCheckCast(this, LivePlayerBuilder.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -134,7 +134,7 @@ public final class LivePlayerBuilder {
         List lutBitmap;
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.j.getW(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         int i = 0;
-        com.ss.videoarch.a.i a2 = com.ss.videoarch.a.i.a(context != null ? (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(context.getApplicationContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : null).b(this.f).a((com.ss.videoarch.a.d) ZeusTransformUtils.preCheckCast(new an(), com.ss.videoarch.a.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(false).b(false).a(this.a ? 2 : 1).a(this.e).a((com.ss.videoarch.a.c) ZeusTransformUtils.preCheckCast(new a(), com.ss.videoarch.a.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
+        com.ss.videoarch.a.i a2 = com.ss.videoarch.a.i.a(context != null ? (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(context.getApplicationContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : null).b(this.f).a((com.ss.videoarch.a.d) ZeusTransformUtils.preCheckCast(new an(), com.ss.videoarch.a.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(false).b(false).a(this.a ? 2 : 1).a(this.e).a((com.ss.videoarch.a.c) ZeusTransformUtils.preCheckCast(new a(), com.ss.videoarch.a.c_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
         if (((PlayerLivePlayerConfig) ZeusTransformUtils.preCheckCast(LivePlayerService.INSTANCE.getConfig(PlayerLivePlayerConfig.class), PlayerLivePlayerConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getEnableUploadTimeLine()) {
             a2.f();
         }

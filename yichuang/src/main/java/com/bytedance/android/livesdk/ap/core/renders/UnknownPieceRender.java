@@ -33,7 +33,7 @@ public final class UnknownPieceRender extends PieceRender {
         if (!RenderMonitor.a.b()) {
             return null;
         }
-        com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "got unknown piece: " + renderPiece);
+        com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "got unknown piece: " + renderPiece);
         return null;
     }
 }

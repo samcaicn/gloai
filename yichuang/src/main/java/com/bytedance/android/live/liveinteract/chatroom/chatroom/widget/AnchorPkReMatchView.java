@@ -91,7 +91,7 @@ public final class AnchorPkReMatchView extends FrameLayout {
     private final void a() {
         com.bytedance.android.live.linkpk.c.h().N = 1;
         ZeusTransformUtils.inflate(LayoutInflater.from((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), ZeusTransformUtils.mapRes(R.layout.ttlive_view_pk_rematch_finisher, "layout", "ttlive_view_pk_rematch_finisher"), (ViewGroup) ZeusTransformUtils.preCheckCast(this, ViewGroup.class, "com.byted.broadcast.lite"), true, "com.byted.broadcast.lite");
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.f5334a.getId());
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(this.f5334a.getId());
         com.bytedance.android.live.linkpk.c.h().ah = true;
         ((Button) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.cancel, "id", "cancel")), Button.class, "com.byted.broadcast.lite")).setOnClickListener((View.OnClickListener) ZeusTransformUtils.preCheckCast(new a(), View.OnClickListener.class, "com.byted.broadcast.lite"));
         m.a((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.anim, "id", "anim")), HSImageView.class, "com.byted.broadcast.lite"), "http://lf1-dycdn-tos.pstatp.com/obj/live-android/dy_pk_rematch_loading.webp");
@@ -115,7 +115,7 @@ public final class AnchorPkReMatchView extends FrameLayout {
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
             AnchorPkReMatchView.this.getF5336c().a("pk_room", "end", true);
             AnchorPkReMatchView.this.getF5336c().a("pk_room");
             com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.b.a();

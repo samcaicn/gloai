@@ -566,7 +566,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         String f2 = roomSession.getF().getF();
         String string = ap.getString("live.intent.extra.ROOM_LABELS", null);
         String b2 = roomSession.getF().getB();
-        Bundle a2 = com.bytedance.android.livesdk.chatroom.h.a(ap);
+        Bundle a2 = com.bytedance.android.livesdk.chatroom.h_.a(ap);
         a2 = a2 == null ? new Bundle() : a2;
         ap.getString("live.intent.extra.PRIVATE_INFO");
         Bundle bundle = ap.getBundle("live.intent.extra.BACK_PRE_ROOM_EXTRA");
@@ -1008,7 +1008,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
         if (a2 != null) {
             a2.a("live_reason");
         }
-        Bundle a3 = com.bytedance.android.livesdk.chatroom.h.a(this.a);
+        Bundle a3 = com.bytedance.android.livesdk.chatroom.h_.a(this.a);
         if (a3 != null) {
             String string4 = a3.getString("live_reason");
             if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(string4, CharSequence.class, "com.byted.broadcast.lite")) || a2 == null) {
@@ -1163,7 +1163,7 @@ public final class LiveRoomMetrics implements IRoomLifecycleObserver {
                 User user2 = officialChannelInfo.channelUser;
                 a19.put("anchor_id", String.valueOf(user2 != null ? user2.getId() : null));
             }
-            Bundle a20 = com.bytedance.android.livesdk.chatroom.h.a(this.a);
+            Bundle a20 = com.bytedance.android.livesdk.chatroom.h_.a(this.a);
             if (a20 != null) {
                 Map a21 = a2.a();
                 kotlin.jvm.internal.l.b(a21, "filter.map");

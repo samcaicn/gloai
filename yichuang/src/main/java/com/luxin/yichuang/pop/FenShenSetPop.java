@@ -17,9 +17,9 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.FenShenEntity;
 import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.six.common.pop.TipPop;
-import f.a.c.m1;
-import f.r.a.d.h0;
-import f.r.a.p.e0;
+import f.a_.c_.m1;
+import f.r_.a.d.h0;
+import f.r_.a.p.e0;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Timer;
@@ -125,14 +125,14 @@ public class FenShenSetPop extends BasePopupWindow {
         public void onClick(View view) {
             String a = this.a.a();
             if (TextUtils.isEmpty(a)) {
-                f.w.a.m.b.f("分身名称不能为空");
+                f.w_.a.m.b.f("分身名称不能为空");
                 return;
             }
             boolean z = !a.equals(FenShenSetPop.this.n.getFenShenName());
-            Iterator<FenShenEntity> it = f.r.a.n.g.g.c().g().iterator();
+            Iterator<FenShenEntity> it = f.r_.a.n.g.g.c().g().iterator();
             while (it.hasNext()) {
                 if (TextUtils.equals(it.next().getFenShenName(), a)) {
-                    f.w.a.m.b.f("分身名称已经存在");
+                    f.w_.a.m.b.f("分身名称已经存在");
                     return;
                 }
             }
@@ -147,11 +147,11 @@ public class FenShenSetPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.w.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public d() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             FenShenSetPop.this.q0();
             if (FenShenSetPop.this.q != null) {
@@ -160,31 +160,31 @@ public class FenShenSetPop extends BasePopupWindow {
             FenShenSetPop.this.f();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.w.a.i.b.a {
+    public class e implements f.w_.a.i.b.a {
         public e() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             FenShenSetPop.this.r0();
             if (FenShenSetPop.this.n.getId() == null) {
                 int i = 100;
-                for (FenShenEntity fenShenEntity : f.r.a.n.g.g.c().g()) {
+                for (FenShenEntity fenShenEntity : f.r_.a.n.g.g.c().g()) {
                     if (fenShenEntity.getFenShenType() == 8) {
                         fenShenEntity.setPx(i);
                         i++;
                     }
                 }
                 FenShenSetPop.this.n.setPx(i);
-                f.r.a.n.g.g.c().e(FenShenSetPop.this.n);
+                f.r_.a.n.g.g.c().e(FenShenSetPop.this.n);
             } else {
-                f.r.a.n.g.g.c().j(FenShenSetPop.this.n);
+                f.r_.a.n.g.g.c().j(FenShenSetPop.this.n);
             }
             if (FenShenSetPop.this.q != null) {
                 FenShenSetPop.this.q.a(true);
@@ -193,7 +193,7 @@ public class FenShenSetPop extends BasePopupWindow {
             FenShenSetPop.this.f();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             FenShenSetPop.this.q0();
             FenShenSetPop.this.f();
@@ -273,7 +273,7 @@ public class FenShenSetPop extends BasePopupWindow {
                 return;
             case R.id.tv_cancel_set /* 2131364583 */:
                 u0();
-                if (this.n.getId() != null && TextUtils.equals(this.o, f.w.a.m.f.a(this.n))) {
+                if (this.n.getId() != null && TextUtils.equals(this.o, f.w_.a.m.f.a(this.n))) {
                     f();
                     return;
                 }
@@ -297,7 +297,7 @@ public class FenShenSetPop extends BasePopupWindow {
                 return;
             case R.id.tv_save_set /* 2131365290 */:
                 u0();
-                if (this.n.getId() != null && TextUtils.equals(this.o, f.w.a.m.f.a(this.n))) {
+                if (this.n.getId() != null && TextUtils.equals(this.o, f.w_.a.m.f.a(this.n))) {
                     f();
                     return;
                 }
@@ -348,7 +348,7 @@ public class FenShenSetPop extends BasePopupWindow {
     }
 
     public final void q0() {
-        FenShenEntity fenShenEntity = (FenShenEntity) f.w.a.m.f.c().fromJson(this.o, FenShenEntity.class);
+        FenShenEntity fenShenEntity = (FenShenEntity) f.w_.a.m.f.c().fromJson(this.o, FenShenEntity.class);
         this.n.setRxWidth(fenShenEntity.getRxWidth());
         this.n.setRxHeight(fenShenEntity.getRxHeight());
         this.n.setRxX(fenShenEntity.getRxX());
@@ -369,8 +369,8 @@ public class FenShenSetPop extends BasePopupWindow {
             float P = cameraLayer.P();
             float I = cameraLayer.I();
             float H = cameraLayer.H();
-            if (!f.r.a.g.a.a) {
-                List<Float> b2 = f.r.a.g.a.b(f.w.a.m.c.y(), f.r.a.g.a.b, f.r.a.g.a.c, f.r.a.g.a.d, O, P);
+            if (!f.r_.a.g.a.a) {
+                List<Float> b2 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, O, P);
                 O = b2.get(1).floatValue();
                 P = b2.get(2).floatValue();
                 I *= b2.get(0).floatValue();
@@ -388,8 +388,8 @@ public class FenShenSetPop extends BasePopupWindow {
             float P2 = this.m.P();
             float I2 = this.m.I();
             float H2 = this.m.H();
-            if (!f.r.a.g.a.a) {
-                List<Float> b3 = f.r.a.g.a.b(f.w.a.m.c.y(), f.r.a.g.a.b, f.r.a.g.a.c, f.r.a.g.a.d, O2, P2);
+            if (!f.r_.a.g.a.a) {
+                List<Float> b3 = f.r_.a.g.a.b(f.w_.a.m.c.y(), f.r_.a.g.a.b, f.r_.a.g.a.c, f.r_.a.g.a.d, O2, P2);
                 O2 = b3.get(1).floatValue();
                 P2 = b3.get(2).floatValue();
                 I2 *= b3.get(0).floatValue();
@@ -529,7 +529,7 @@ public class FenShenSetPop extends BasePopupWindow {
     public void t0(FenShenEntity fenShenEntity) {
         this.k = false;
         this.n = fenShenEntity;
-        this.o = f.w.a.m.f.a(fenShenEntity);
+        this.o = f.w_.a.m.f.a(fenShenEntity);
         this.tvFenShenName.setText(fenShenEntity.getFenShenName());
         this.switchFollowBt.setChecked(fenShenEntity.getFollowRxType() == 0);
         this.seekBarAlpha.setProgress(fenShenEntity.getCopyRxAlpha());
@@ -563,7 +563,7 @@ public class FenShenSetPop extends BasePopupWindow {
             m1Var.G0(true);
             m1 cameraLayer = this.l.getCameraLayer();
             if (cameraLayer != null) {
-                FenShenEntity fenShenEntity = (FenShenEntity) f.w.a.m.f.c().fromJson(this.o, FenShenEntity.class);
+                FenShenEntity fenShenEntity = (FenShenEntity) f.w_.a.m.f.c().fromJson(this.o, FenShenEntity.class);
                 if (this.k) {
                     cameraLayer.D0(fenShenEntity.getRxWidth(), fenShenEntity.getRxHeight());
                     cameraLayer.k0(fenShenEntity.getRxX(), fenShenEntity.getRxY());

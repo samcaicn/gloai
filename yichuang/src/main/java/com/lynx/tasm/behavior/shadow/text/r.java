@@ -31,7 +31,7 @@ public class r {
     public boolean q = false;
     public boolean r = false;
     public String s = null;
-    public com.lynx.tasm.behavior.ui.a.a v = null;
+    public com.lynx.tasm.behavior.ui.a_.a v = null;
 
     public int a() {
         int i = this.g;
@@ -88,7 +88,7 @@ public class r {
         int hashCode = (intValue + (str == null ? 0 : str.hashCode())) * 31;
         com.lynx.tasm.behavior.ui.e eVar = this.t;
         int hashCode2 = (((((hashCode + (eVar == null ? 0 : eVar.hashCode())) * 31) + this.u) * 31) + this.e) * 31;
-        com.lynx.tasm.behavior.ui.a.a aVar = this.v;
+        com.lynx.tasm.behavior.ui.a_.a aVar = this.v;
         return hashCode2 + (aVar != null ? aVar.hashCode() : 0);
     }
 

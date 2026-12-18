@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import androidx.lifecycle.Observer;
 import com.bytedance.android.live.base.api.IBaseHorizontalLiveListViewWrapper;
-import com.bytedance.android.live.base.api.callback.CallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.CallbackWrapper;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

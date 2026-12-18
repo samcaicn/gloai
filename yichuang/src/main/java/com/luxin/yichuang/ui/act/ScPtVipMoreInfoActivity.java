@@ -22,10 +22,10 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.PhoneLoginRequest;
 import com.six.common.view.NoDataView;
-import f.w.a.f.e;
-import f.w.a.f.f;
-import f.w.a.m.c;
-import f.w.a.m.j;
+import f.w_.a.f.e_;
+import f.w_.a.f.f_;
+import f.w_.a.m.c;
+import f.w_.a.m.j;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -82,7 +82,7 @@ public class ScPtVipMoreInfoActivity extends BaseActivity {
     public TextView tv_user_yk_vip_count;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -102,7 +102,7 @@ public class ScPtVipMoreInfoActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -302,7 +302,7 @@ public class ScPtVipMoreInfoActivity extends BaseActivity {
         this.l.setEmptyView(noDataView);
         PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
         phoneLoginRequest.setCdk(this.g);
-        f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).D0(phoneLoginRequest).f(j()), new b());
+        f.a(((f.r_.a.h.d.a) e.a().b(f.r_.a.h.d.a_.class)).D0(phoneLoginRequest).f(j()), new b());
     }
 
     @Override // com.six.common.base.BaseActivity

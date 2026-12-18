@@ -7,7 +7,7 @@ import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.message.model.ca;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.google.gson.JsonObject;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -49,18 +49,18 @@ public class b extends n<a> implements g {
         super.detachView();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() != null && ZeusTransformUtils.instanceOf(bVar2, ca.class)) {
             a(bVar2);
         }
     }
 
-    private void a(com.ss.ugc.live.b.a.a.b bVar) {
-        ((y) ZeusTransformUtils.preCheckCast(Observable.just((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.computation()).map(new Function() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.-$$Lambda$b$7KEKFpaEpo4J6dI_HfFTdlSgrEQ
+    private void a(com.ss.ugc.live.b.a.a_.b bVar) {
+        ((y) ZeusTransformUtils.preCheckCast(Observable.just((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.computation()).map(new Function() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.-$$Lambda$b$7KEKFpaEpo4J6dI_HfFTdlSgrEQ
             public final Object apply(Object obj) {
                 String b2;
-                b2 = b.b((com.ss.ugc.live.b.a.a.b) obj);
+                b2 = b.b((com.ss.ugc.live.b.a.a_.b) obj);
                 return b2;
             }
         }).observeOn(AndroidSchedulers.mainThread()).as(q()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.-$$Lambda$b$ZoAFDibFS55KO3EFktrdGoKkLfQ
@@ -75,8 +75,8 @@ public class b extends n<a> implements g {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ String b(com.ss.ugc.live.b.a.a.b bVar) throws Exception {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public static /* synthetic */ String b(com.ss.ugc.live.b.a.a_.b bVar) throws Exception {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, ca.class)) {
             ca caVar = (ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite");
             JsonObject jsonObject = new JsonObject();

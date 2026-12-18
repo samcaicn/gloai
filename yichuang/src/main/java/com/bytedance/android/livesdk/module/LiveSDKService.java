@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
-import com.bytedance.android.live.base.model.f.a;
+import com.bytedance.android.live.base.model.f_.a;
 import com.bytedance.android.live.liveinteract.api.f;
 import com.bytedance.android.live.livepullstream.api.IPullStreamService;
 import com.bytedance.android.live.m.e;
@@ -84,7 +84,7 @@ public class LiveSDKService implements ILiveSDKService {
     }
 
     @Override // com.bytedance.android.live.room.ILiveSDKService
-    public com.ss.ugc.live.b.a.c.d getMessageManager(long j, boolean z, Context context) {
+    public com.ss.ugc.live.b.a.c_.d getMessageManager(long j, boolean z, Context context) {
         return ba.a(j, z, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"));
     }
 

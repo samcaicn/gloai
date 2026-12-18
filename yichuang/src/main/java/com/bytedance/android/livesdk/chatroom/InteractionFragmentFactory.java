@@ -21,8 +21,8 @@ public final class InteractionFragmentFactory {
     public static final com.bytedance.android.live.room.e a(Room room, boolean z) {
         l.d(room, "room");
         if (z) {
-            return (com.bytedance.android.live.room.e) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.g.c(), com.bytedance.android.live.room.e.class, "com.byted.broadcast.lite");
+            return (com.bytedance.android.live.room.e) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.g_.c(), com.bytedance.android.live.room.e.class, "com.byted.broadcast.lite");
         }
-        return (com.bytedance.android.live.room.e) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.g.b(), com.bytedance.android.live.room.e.class, "com.byted.broadcast.lite");
+        return (com.bytedance.android.live.room.e) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.g_.b(), com.bytedance.android.live.room.e.class, "com.byted.broadcast.lite");
     }
 }

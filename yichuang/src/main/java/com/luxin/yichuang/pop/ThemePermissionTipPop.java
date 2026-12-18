@@ -16,11 +16,11 @@ import com.luxin.yichuang.net.requestBean.ServiceQRRequest;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.g.a.j.k.h;
-import f.r.a.p.m;
-import f.w.a.f.f;
-import f.w.a.g.c;
-import f.w.a.g.e;
+import f.g_.a.j.k.h;
+import f.r_.a.p.m;
+import f.w_.a.f.f_;
+import f.w_.a.g.c;
+import f.w_.a.g.e;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -40,14 +40,14 @@ public class ThemePermissionTipPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<ServiceQRBean> baseObjectResponse) {
             ThemePermissionTipPop.this.k = baseObjectResponse.getData();
-            f.g.a.b.t(ThemePermissionTipPop.this.i()).t(ThemePermissionTipPop.this.k.getPicUrl()).g(h.a).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).j().A0(ThemePermissionTipPop.this.ivQrCode);
-            ThemePermissionTipPop.this.tvUid.setText("易创ID:" + f.w.a.b.b.j().getId());
+            f.g_.a.b.t(ThemePermissionTipPop.this.i()).t(ThemePermissionTipPop.this.k.getPicUrl()).g(h.a).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).j().A0(ThemePermissionTipPop.this.ivQrCode);
+            ThemePermissionTipPop.this.tvUid.setText("易创ID:" + f.w_.a.b.b.j().getId());
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -76,13 +76,13 @@ public class ThemePermissionTipPop extends BasePopupWindow {
             public a() {
             }
 
-            @Override // f.r.a.p.m.b
+            @Override // f.r_.a.p.m.b
             public void a(boolean z) {
                 if (z) {
-                    f.w.a.m.b.f("二维码保存成功！");
+                    f.w_.a.m.b.f("二维码保存成功！");
                     ((BaseActivity) ThemePermissionTipPop.this.i()).m().postDelayed(new RunnableC0023a(), 300L);
                 } else {
-                    f.w.a.m.b.f("二维码保存失败！");
+                    f.w_.a.m.b.f("二维码保存失败！");
                 }
             }
         }
@@ -90,7 +90,7 @@ public class ThemePermissionTipPop extends BasePopupWindow {
         public b() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // f.w_.a.g.d
         public void c() {
             m.c(ThemePermissionTipPop.this.i(), ThemePermissionTipPop.this.k.getPicUrl(), m.a() + "客服.png", new a());
         }
@@ -106,8 +106,8 @@ public class ThemePermissionTipPop extends BasePopupWindow {
     public void I() {
         super.I();
         if (this.k != null) {
-            f.g.a.b.t(i()).t(this.k.getPicUrl()).g(h.a).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).j().A0(this.ivQrCode);
-            this.tvUid.setText("UID:" + f.w.a.b.b.j().getId());
+            f.g_.a.b.t(i()).t(this.k.getPicUrl()).g(h.a).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).j().A0(this.ivQrCode);
+            this.tvUid.setText("UID:" + f.w_.a.b.b.j().getId());
             return;
         }
         g0();
@@ -122,7 +122,7 @@ public class ThemePermissionTipPop extends BasePopupWindow {
     public void g0() {
         ServiceQRRequest serviceQRRequest = new ServiceQRRequest();
         serviceQRRequest.setType(2);
-        f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).z(serviceQRRequest), new a());
+        f.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).z(serviceQRRequest), new a());
     }
 
     public void h0(ServiceQRBean serviceQRBean) {
@@ -138,7 +138,7 @@ public class ThemePermissionTipPop extends BasePopupWindow {
                 b bVar = new b();
                 cVar.b(bVar, "android.permission.WRITE_EXTERNAL_STORAGE");
             } else {
-                f.w.a.m.b.f("二维码信息获取失败");
+                f.w_.a.m.b.f("二维码信息获取失败");
             }
         }
         f();

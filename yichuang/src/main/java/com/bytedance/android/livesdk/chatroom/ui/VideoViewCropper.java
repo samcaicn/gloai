@@ -117,7 +117,7 @@ public final class VideoViewCropper implements IVideoViewCropper {
                 }
                 IRenderView iRenderView = this.i;
                 if (ZeusTransformUtils.instanceOf(iRenderView, SurfaceRenderView.class)) {
-                    com.bytedance.android.live.core.b.a.e("VideoViewCropper", "onVideoFrameMetaData, render view is surfaceRenderView");
+                    com.bytedance.android.live.core.b_.a.e("VideoViewCropper", "onVideoFrameMetaData, render view is surfaceRenderView");
                     return;
                 }
                 if (ZeusTransformUtils.instanceOf(iRenderView, TextureRenderView.class)) {
@@ -132,7 +132,7 @@ public final class VideoViewCropper implements IVideoViewCropper {
                     a(parseCropSei);
                     return;
                 }
-                com.bytedance.android.live.core.b.a.e("VideoViewCropper", "onVideoFrameMetaData, illegal renderView:" + this.i);
+                com.bytedance.android.live.core.b_.a.e("VideoViewCropper", "onVideoFrameMetaData, illegal renderView:" + this.i);
             } catch (JSONException unused) {
                 a(this, true, false, 2, null);
             }

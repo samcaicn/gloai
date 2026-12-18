@@ -5,8 +5,8 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* compiled from: RTCEngine.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public abstract class e {
-    protected static com.ss.bytertc.engine.f.b a = new com.ss.bytertc.engine.f.c();
-    private static com.ss.bytertc.engine.d.a b;
+    protected static com.ss.bytertc.engine.f_.b a = new com.ss.bytertc.engine.f_.c();
+    private static com.ss.bytertc.engine.d_.a b;
 
     public abstract void a(com.ss.bytertc.engine.live.b bVar);
 
@@ -113,13 +113,13 @@ public abstract class e {
         }
     }
 
-    public static void a(com.ss.bytertc.engine.f.b bVar) {
-        com.ss.bytertc.engine.f.b bVar2 = (com.ss.bytertc.engine.f.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.bytertc.engine.f.b.class, "com.byted.broadcast.lite");
+    public static void a(com.ss.bytertc.engine.f_.b bVar) {
+        com.ss.bytertc.engine.f_.b bVar2 = (com.ss.bytertc.engine.f_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.bytertc.engine.f_.b.class, "com.byted.broadcast.lite");
         com.ss.bytertc.engine.utils.c.b("RtcEngine", "set rtc native library loader" + bVar2);
         a = bVar2;
     }
 
     public static String a() {
-        return com.ss.bytertc.engine.d.a.h();
+        return com.ss.bytertc.engine.d_.a.h();
     }
 }

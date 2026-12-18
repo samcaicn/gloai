@@ -6,12 +6,12 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: MessagePresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class j implements com.ss.ugc.live.b.a.c.g {
+public class j implements com.ss.ugc.live.b.a.c_.g {
     private com.bytedance.android.livesdk.chatroom.view.b a;
 
     public void a(com.bytedance.android.livesdk.chatroom.view.b bVar) {
         this.a = (com.bytedance.android.livesdk.chatroom.view.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.chatroom.view.b.class, "com.byted.broadcast.lite");
-        com.ss.ugc.live.b.a.c.d a = ba.a();
+        com.ss.ugc.live.b.a.c_.d a = ba.a();
         if (a != null) {
             a.a(MessageType.MEMBER.getIntType(), this);
             a.a(MessageType.ROOM_NOTIFY.getIntType(), this);
@@ -37,8 +37,8 @@ public class j implements com.ss.ugc.live.b.a.c.g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         com.bytedance.android.livesdk.chatroom.view.b bVar3 = this.a;
         if (bVar3 != null) {
             bVar3.a((com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite"));

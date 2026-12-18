@@ -15,7 +15,7 @@ public class a extends Extra {
 
     /* renamed from: b, reason: collision with root package name */
     @SerializedName("rank_round_banner")
-    public com.bytedance.android.live.base.model.b.c f2193b;
+    public com.bytedance.android.live.base.model.b_.c f2193b;
 
     /* renamed from: c, reason: collision with root package name */
     @SerializedName("unread_extra")
@@ -29,7 +29,7 @@ public class a extends Extra {
     public String f;
 
     @SerializedName("banner")
-    public com.bytedance.android.live.base.model.b.b g;
+    public com.bytedance.android.live.base.model.b_.b g;
 
     @SerializedName("total")
     public int h;

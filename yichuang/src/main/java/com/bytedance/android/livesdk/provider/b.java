@@ -4,7 +4,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
-import com.bytedance.android.live.base.api.callback.CallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.CallbackWrapper;
 import com.bytedance.android.live.base.api.outer.ILivePreviewLayoutWrapper;
 import com.bytedance.android.live.base.api.outer.ILiveProviderWrapper;
 import com.bytedance.android.live.base.api.outer.ILiveViewWrapper;
@@ -101,7 +101,7 @@ public class b implements ILiveProviderWrapper {
         liveToBProperty.setCacheTime(0L);
         liveToBProperty.setCacheValue("");
         com.bytedance.android.livesdk.ao.b.gJ.setValue(liveToBProperty);
-        SsResponse<com.bytedance.android.live.network.response.d<String>> execute = ((LiveOpenApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LiveOpenApi.class), LiveOpenApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getUserIdentity().execute();
+        SsResponse<com.bytedance.android.live.network.response.d<String>> execute = ((LiveOpenApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LiveOpenApi.class), LiveOpenApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getUserIdentity().execute();
         if (execute == null || !execute.isSuccessful() || execute.body() == null) {
             return "";
         }

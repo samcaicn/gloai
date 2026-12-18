@@ -19,9 +19,9 @@ public final class g {
     private final Set<b> b;
 
     @Nullable
-    private final f.a.i.c c;
+    private final f.a_.i.c c;
 
-    g(Set<b> set, @Nullable f.a.i.c cVar) {
+    g(Set<b> set, @Nullable f.a_.i.c cVar) {
         this.b = (Set) ZeusTransformUtils.wrapperContextForParams(set, Set.class, "com.byted.broadcast.lite");
         this.c = cVar;
     }
@@ -30,11 +30,11 @@ public final class g {
         if (obj == this) {
             return true;
         }
-        return ZeusTransformUtils.instanceOf(obj, g.class) && f.a.c.a(this.c, ((g) ZeusTransformUtils.preCheckCast(obj, g.class, "com.byted.broadcast.lite")).c) && this.b.equals(((g) ZeusTransformUtils.preCheckCast(obj, g.class, "com.byted.broadcast.lite")).b);
+        return ZeusTransformUtils.instanceOf(obj, g.class) && f.a_.c_.a(this.c, ((g) ZeusTransformUtils.preCheckCast(obj, g.class, "com.byted.broadcast.lite")).c) && this.b.equals(((g) ZeusTransformUtils.preCheckCast(obj, g.class, "com.byted.broadcast.lite")).b);
     }
 
     public int hashCode() {
-        f.a.i.c cVar = this.c;
+        f.a_.i.c cVar = this.c;
         return ((cVar != null ? cVar.hashCode() : 0) * 31) + this.b.hashCode();
     }
 
@@ -44,7 +44,7 @@ public final class g {
         if (a2.isEmpty()) {
             return;
         }
-        f.a.i.c cVar = this.c;
+        f.a_.i.c cVar = this.c;
         if (cVar != null) {
             list2 = cVar.a(list2, str);
         }
@@ -114,8 +114,8 @@ public final class g {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public g a(@Nullable f.a.i.c cVar) {
-        return f.a.c.a(this.c, cVar) ? this : new g(this.b, cVar);
+    public g a(@Nullable f.a_.i.c cVar) {
+        return f.a_.c_.a(this.c, cVar) ? this : new g(this.b, cVar);
     }
 
     public static String a(Certificate certificate) {

@@ -149,7 +149,7 @@ public final class TTHostSettingCache {
             if (n.a()) {
                 throw ((Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
             }
-            com.bytedance.android.live.core.b.a.e("TTHostSettingCache", "getObj error:key:" + str + ", name:" + str2 + ",type:" + type2 + ", \n error:" + e);
+            com.bytedance.android.live.core.b_.a.e("TTHostSettingCache", "getObj error:key:" + str + ", name:" + str2 + ",type:" + type2 + ", \n error:" + e);
             return t;
         }
     }

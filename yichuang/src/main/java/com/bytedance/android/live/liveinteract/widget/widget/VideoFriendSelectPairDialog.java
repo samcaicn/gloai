@@ -229,7 +229,7 @@ public final class VideoFriendSelectPairDialog extends com.bytedance.android.liv
         RoomContext a6 = RoomContext.a.a(RoomContext.b, null, 0L, 3, null);
         Room room = (a6 == null || (a3 = a6.a()) == null) ? null : (Room) ZeusTransformUtils.preCheckCast(a3.a(), Room.class, "com.byted.broadcast.lite");
         if (room != null) {
-            LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
+            LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
             long id2 = room.getId();
             User owner = room.getOwner();
             kotlin.jvm.internal.l.b(owner, "room.owner");
@@ -277,7 +277,7 @@ public final class VideoFriendSelectPairDialog extends com.bytedance.android.liv
         RoomContext a3 = RoomContext.a.a(RoomContext.b, null, 0L, 3, null);
         Room room = (a3 == null || (a2 = a3.a()) == null) ? null : (Room) ZeusTransformUtils.preCheckCast(a2.a(), Room.class, "com.byted.broadcast.lite");
         if (room != null) {
-            this.a.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).updatePairUser(room.getId(), this.c, (String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite")).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(dVar), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(dVar), Consumer.class, "com.byted.broadcast.lite")));
+            this.a.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).updatePairUser(room.getId(), this.c, (String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite")).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(dVar), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(dVar), Consumer.class, "com.byted.broadcast.lite")));
         }
     }
 }

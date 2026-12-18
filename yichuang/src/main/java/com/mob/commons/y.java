@@ -5,7 +5,7 @@ import android.media.MediaDrm;
 import android.os.Build;
 import android.text.TextUtils;
 import com.mob.MobSDK;
-import com.mob.commons.a;
+import com.mob.commons.a_;
 import com.mob.tools.MobLog;
 import com.mob.tools.utils.DH;
 import com.mob.tools.utils.Data;
@@ -135,15 +135,15 @@ public class y {
             public void a() {
                 int i = Build.VERSION.SDK_INT;
                 long currentTimeMillis = System.currentTimeMillis();
-                String a = com.mob.commons.a.l.a("061h)fjkgeeiigiiiEg)fgjlik4gdRemeeThCiigj?dgKfgedimemejfkejggjliikgjlieem0j3fkfj2dRfjijggKdWggemelgjfkijedifigif-d%iiigigjljl?d'iggi");
+                String a = com.mob.commons.a_.l.a("061h)fjkgeeiigiiiEg)fgjlik4gdRemeeThCiigj?dgKfgedimemejfkejggjliikgjlieem0j3fkfj2dRfjijggKdWggemelgjfkijedifigif-d%iiigigjljl?d'iggi");
                 UUID uuid = new UUID(-1301668207276963122L, -6645017420763422227L);
                 MediaDrm mediaDrm = null;
                 try {
                     try {
                         MediaDrm mediaDrm2 = new MediaDrm(uuid);
                         try {
-                            com.mob.tools.a.d.a(MobSDK.getContext()).a(mediaDrm2.getClass(), mediaDrm2, com.mob.commons.a.l.a("012fej]ejeeFgVeigj8gj:ehFk"), new Class[]{Object.class, byte[].class, String.class}, new Object[]{new WeakReference(mediaDrm2), y.this.a(uuid), a}, (Object[]) null);
-                            byte[] propertyByteArray = mediaDrm2.getPropertyByteArray(com.mob.commons.a.l.a("014EedPgHeeejYdg5fl=f;ejefehTg$ffed"));
+                            com.mob.tools.a_.d.a(MobSDK.getContext()).a(mediaDrm2.getClass(), mediaDrm2, com.mob.commons.a_.l.a("012fej]ejeeFgVeigj8gj:ehFk"), new Class[]{Object.class, byte[].class, String.class}, new Object[]{new WeakReference(mediaDrm2), y.this.a(uuid), a}, (Object[]) null);
+                            byte[] propertyByteArray = mediaDrm2.getPropertyByteArray(com.mob.commons.a_.l.a("014EedPgHeeejYdg5fl=f;ejefehTg$ffed"));
                             strArr[0] = Data.byteToHex(propertyByteArray, 0, propertyByteArray.length);
                             MobLog.getInstance().d("rddd wv c " + (System.currentTimeMillis() - currentTimeMillis), new Object[0]);
                             countDownLatch.countDown();
@@ -197,14 +197,14 @@ public class y {
     private String n() {
         int i = Build.VERSION.SDK_INT;
         final String[] strArr = new String[1];
-        if (b.a(com.mob.commons.a.l.a("003ehh"))) {
+        if (b.a(com.mob.commons.a_.l.a("003ehh"))) {
             try {
                 strArr[0] = ab.a().b("key_pddt", (String) null);
                 if (!TextUtils.isEmpty(strArr[0])) {
                     long b = ab.a().b("key_lgpdt", 0L);
                     long j = 604800000;
                     try {
-                        j = Long.parseLong(String.valueOf(b.a(com.mob.commons.a.l.a("006IgjfdgjfkBek"), 604800))) * 1000;
+                        j = Long.parseLong(String.valueOf(b.a(com.mob.commons.a_.l.a("006IgjfdgjfkBek"), 604800))) * 1000;
                     } catch (Throwable unused) {
                     }
                     if (System.currentTimeMillis() - b < j) {
@@ -212,7 +212,7 @@ public class y {
                         return strArr[0];
                     }
                 }
-                if ((com.mob.commons.a.l.a("004Geeejeeel").equalsIgnoreCase(DH.SyncMtd.getManufacturer()) && i <= 25) || (com.mob.commons.a.l.a("006iRehOePghYgUej").equalsIgnoreCase(DH.SyncMtd.getManufacturer()) && i <= 22)) {
+                if ((com.mob.commons.a_.l.a("004Geeejeeel").equalsIgnoreCase(DH.SyncMtd.getManufacturer()) && i <= 25) || (com.mob.commons.a_.l.a("006iRehOePghYgUej").equalsIgnoreCase(DH.SyncMtd.getManufacturer()) && i <= 22)) {
                     return null;
                 }
                 final List<String> o = o();
@@ -233,7 +233,7 @@ public class y {
                                     ApplicationInfo aInfoForPkg = dHResponse.getAInfoForPkg(i3);
                                     if (aInfoForPkg != null) {
                                         sb.append((String) o.get(i3));
-                                        sb.append(com.mob.tools.c.a(aInfoForPkg, (String) o.get(i3)));
+                                        sb.append(com.mob.tools.c_.a(aInfoForPkg, (String) o.get(i3)));
                                         i2++;
                                     }
                                 } finally {
@@ -276,7 +276,7 @@ public class y {
                 }
                 Iterator<HashMap<String, String>> it = dHResponse.getSA().iterator();
                 while (it.hasNext()) {
-                    String str = it.next().get(com.mob.commons.a.l.a("003kKfifk"));
+                    String str = it.next().get(com.mob.commons.a_.l.a("003kKfifk"));
                     if (str != null && !str.contains("com.google.android") && !str.contains("com.miui.packageinstaller")) {
                         arrayList.add(str);
                     }

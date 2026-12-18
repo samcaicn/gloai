@@ -17,7 +17,7 @@ public class e {
     }
 
     public static String a(String str, String str2, int i) {
-        com.bytedance.e.c.c.a c = com.bytedance.e.c.a.c();
+        com.bytedance.e.c.c.a c = com.bytedance.e.c.a_.c();
         if (c == null || TextUtils.isEmpty(str) || a(str) || !b(str)) {
             return str;
         }
@@ -48,7 +48,7 @@ public class e {
     }
 
     public static String a() {
-        return com.bytedance.e.c.a.c().c();
+        return com.bytedance.e.c.a_.c().c();
     }
 
     public static boolean a(String str) {
@@ -81,10 +81,10 @@ public class e {
     }
 
     public static void a(String str, String str2, int i, com.bytedance.e.c.d.a aVar) {
-        com.bytedance.e.c.d.c.a().a(new d.a().a(com.bytedance.e.c.a.c().a()).d(com.bytedance.e.c.a.c().b()).c(str).b(str2).a((com.bytedance.e.c.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.e.c.d.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i).a());
+        com.bytedance.e.c.d.c.a().a(new d.a().a(com.bytedance.e.c.a_.c().a()).d(com.bytedance.e.c.a_.c().b()).c(str).b(str2).a((com.bytedance.e.c.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.e.c.d.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i).a());
     }
 
     public static Future<com.bytedance.e.c.d.b> a(String str, String str2, int i, boolean z) {
-        return com.bytedance.e.c.d.c.a().b(new d.a().a(com.bytedance.e.c.a.c().a()).d(com.bytedance.e.c.a.c().b()).c(str).b(str2).a(i).a(z).a());
+        return com.bytedance.e.c.d.c.a().b(new d.a().a(com.bytedance.e.c.a_.c().a()).d(com.bytedance.e.c.a_.c().b()).c(str).b(str2).a(i).a(z).a());
     }
 }

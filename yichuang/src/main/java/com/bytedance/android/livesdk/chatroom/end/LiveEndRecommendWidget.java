@@ -333,10 +333,10 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         bundle.putString("enter_method", "live_cover");
         bundle.putString("anchor_id", room.getOwnerUserId());
         r.b(bundle, this.dataCenter);
-        String a2 = l.-CC.a("enter_from_merge", com.bytedance.android.livesdk.u.h.a().a(s.class));
-        String a3 = l.-CC.a("enter_method", com.bytedance.android.livesdk.u.h.a().a(s.class));
+        String a2 = l.a("enter_from_merge", com.bytedance.android.livesdk.u.h.a().a(s.class));
+        String a3 = l.a("enter_method", com.bytedance.android.livesdk.u.h.a().a(s.class));
         Bundle bundle2 = this.m;
-        Bundle a4 = bundle2 != null ? com.bytedance.android.livesdk.chatroom.h.a(bundle2) : null;
+        Bundle a4 = bundle2 != null ? com.bytedance.android.livesdk.chatroom.h_.a(bundle2) : null;
         String str = a2 + '_' + a3;
         if (!kotlin.jvm.internal.l.a("homepage_hot", a2) || (!kotlin.jvm.internal.l.a("live_cell", a3) && !kotlin.jvm.internal.l.a("video_head", a3))) {
             SettingKey<Map<String, Boolean>> settingKey = LiveConfigSettingKeys.LIVE_END_SLIDE_ENTRY;
@@ -657,8 +657,8 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("order", String.valueOf(i + 1));
         hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(room), Map.class, "com.byted.broadcast.lite"));
         i a2 = com.bytedance.android.livesdk.u.h.a().a(s.class);
-        String a3 = l.-CC.a("enter_from_merge", a2);
-        String a4 = l.-CC.a("enter_method", a2);
+        String a3 = l.a("enter_from_merge", a2);
+        String a4 = l.a("enter_method", a2);
         if (kotlin.jvm.internal.l.a("live_merge", a3)) {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("first_request_page", "live_merge");
         } else if (kotlin.jvm.internal.l.a("homepage_hot", a3) && kotlin.jvm.internal.l.a("video_head", a4)) {
@@ -666,7 +666,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         } else if (kotlin.jvm.internal.l.a("homepage_hot", a3) && kotlin.jvm.internal.l.a("live_cell", a4)) {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("first_request_page", "feed_live_cell");
         }
-        ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.-CC.a("from_room_id", a2));
+        ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("from_room_id", l.a("from_room_id", a2));
         if (room.getLinkMicInfo() == null) {
             com.bytedance.android.livesdk.u.h.a().a("livesdk_live_show", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{p.class, new s()});
         } else {

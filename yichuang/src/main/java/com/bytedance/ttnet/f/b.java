@@ -10,7 +10,7 @@ import com.bytedance.common.utility.Logger;
 import com.bytedance.frameworks.baselib.network.http.ok3.impl.httpdns.HttpDns;
 import com.bytedance.frameworks.baselib.network.http.ok3.impl.urldispatcher.URLDispatcher;
 import com.bytedance.frameworks.baselib.network.http.storeregion.StoreRegionManager;
-import com.bytedance.ttnet.f.c;
+import com.bytedance.ttnet.f.c_;
 import com.bytedance.ttnet.utils.TtnetUtil;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
@@ -187,12 +187,12 @@ public class b {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public boolean a(org.json.JSONObject r17, com.bytedance.ttnet.f.c.EnumC0108c r18, java.lang.String r19, java.lang.String r20, long r21) {
+    public boolean a(org.json.JSONObject r17, com.bytedance.ttnet.f.c_.EnumC0108c r18, java.lang.String r19, java.lang.String r20, long r21) {
         /*
             Method dump skipped, instructions count: 387
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.ttnet.f.b.a(org.json.JSONObject, com.bytedance.ttnet.f.c$c, java.lang.String, java.lang.String, long):boolean");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.ttnet.f.b_.a(org.json.JSONObject, com.bytedance.ttnet.f.c$c, java.lang.String, java.lang.String, long):boolean");
     }
 
     public void b(long j) {

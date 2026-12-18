@@ -78,13 +78,13 @@ public class SceneOneFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.g = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {

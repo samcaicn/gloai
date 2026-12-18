@@ -40,7 +40,7 @@ public class c {
             com.facebook.imagepipeline.l.b.a("Fresco#initialize");
         }
         if (d) {
-            com.facebook.common.d.a.c(a, "Fresco has already been initialized! `Fresco.initialize(...)` should only be called 1 single time to avoid memory leaks!");
+            com.facebook.common.d.a_.c(a, "Fresco has already been initialized! `Fresco.initialize(...)` should only be called 1 single time to avoid memory leaks!");
             if (!e) {
                 if (com.facebook.imagepipeline.l.b.b()) {
                     com.facebook.imagepipeline.l.b.a();
@@ -60,7 +60,7 @@ public class c {
                 com.facebook.imagepipeline.l.b.a();
             }
         } catch (IOException e2) {
-            com.facebook.common.d.a.a(a, e2, "Could not initialize SoLoader", new Object[0]);
+            com.facebook.common.d.a_.a(a, e2, "Could not initialize SoLoader", new Object[0]);
             if (com.facebook.imagepipeline.l.b.b()) {
                 com.facebook.imagepipeline.l.b.a();
             }

@@ -86,7 +86,7 @@ public class b<DH extends com.facebook.drawee.g.b> implements u {
         if (this.a) {
             return;
         }
-        com.facebook.common.d.a.b((Class<?>) com.facebook.drawee.a.b.class, "%x: Draw requested for a non-attached controller %x. %s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.e)), toString());
+        com.facebook.common.d.a_.b((Class<?>) com.facebook.drawee.a.b.class, "%x: Draw requested for a non-attached controller %x. %s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.e)), toString());
         this.b = true;
         this.c = true;
         l();

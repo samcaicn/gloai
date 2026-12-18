@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.zb.ZbSettingConfig;
 import com.six.nicevideoplayer.NiceTextureView;
-import f.r.a.d.f0;
+import f.r_.a.d.f0;
 import org.greenrobot.eventbus.ThreadMode;
 import q.a.a.l;
 
@@ -50,7 +50,7 @@ public class MyVideoView extends FrameLayout implements TextureView.SurfaceTextu
 
         @Override // android.media.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            f.w.a.m.a.a("onCompletion");
+            f.w_.a.m.a.a("onCompletion");
             if (MyVideoView.this.d != null) {
                 MyVideoView.this.d.a();
             }
@@ -94,7 +94,7 @@ public class MyVideoView extends FrameLayout implements TextureView.SurfaceTextu
     }
 
     public void e(String str) {
-        f.w.a.m.a.a("play_path:" + str);
+        f.w_.a.m.a.a("play_path:" + str);
         MediaPlayer mediaPlayer = this.b;
         if (mediaPlayer == null) {
             return;
@@ -154,7 +154,7 @@ public class MyVideoView extends FrameLayout implements TextureView.SurfaceTextu
     @Override // android.view.ViewGroup, android.view.View
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        f.w.a.m.a.c("onAttachedToWindow");
+        f.w_.a.m.a.c("onAttachedToWindow");
         this.b = new MediaPlayer();
         NiceTextureView niceTextureView = new NiceTextureView(getContext());
         this.e = niceTextureView;
@@ -170,14 +170,14 @@ public class MyVideoView extends FrameLayout implements TextureView.SurfaceTextu
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        f.w.a.m.a.c("onDetachedFromWindow:");
+        f.w_.a.m.a.c("onDetachedFromWindow:");
         g();
         q.a.a.c.c().r(this);
     }
 
     @Override // android.view.TextureView.SurfaceTextureListener
     public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surfaceTexture, int i, int i2) {
-        f.w.a.m.a.a("onSurfaceTextureAvailable");
+        f.w_.a.m.a.a("onSurfaceTextureAvailable");
         if (this.f231f == null) {
             this.f231f = surfaceTexture;
             if (this.g == null) {

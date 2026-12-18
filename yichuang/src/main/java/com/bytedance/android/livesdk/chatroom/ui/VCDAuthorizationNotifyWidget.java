@@ -72,7 +72,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.live.core.b.a.b("VCDAuthorizationNotifyWidget", "reportTipDismissed fail", th);
+            com.bytedance.android.live.core.b_.a.b("VCDAuthorizationNotifyWidget", "reportTipDismissed fail", th);
         }
     }
 
@@ -160,7 +160,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
             z2 = z;
         }
         if (z2 && !com.bytedance.android.livesdk.slideuptip.b.a()) {
-            com.bytedance.android.livesdk.c a2 = com.bytedance.android.livesdk.c.a();
+            com.bytedance.android.livesdk.c a2 = com.bytedance.android.livesdk.c_.a();
             kotlin.jvm.internal.l.b(a2, "DialogManager.getInstance()");
             if (!a2.d()) {
                 this.c = (com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite");

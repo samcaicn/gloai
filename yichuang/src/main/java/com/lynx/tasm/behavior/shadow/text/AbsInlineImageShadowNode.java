@@ -28,8 +28,8 @@ public abstract class AbsInlineImageShadowNode extends BaseTextShadowNode {
     public abstract void setSource(String str);
 
     @Override // com.lynx.tasm.behavior.shadow.ShadowNode
-    public void a(Map<String, com.lynx.tasm.b.a> map) {
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void a(Map<String, com.lynx.tasm.b_.a> map) {
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         super.a(map2);
         if (map2 != null) {
             this.g = map2.containsKey("load");
@@ -39,7 +39,7 @@ public abstract class AbsInlineImageShadowNode extends BaseTextShadowNode {
 
     public void a(int i, int i2) {
         if (this.g) {
-            com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(p(), "load");
+            com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(p(), "load");
             cVar.a("height", Integer.valueOf(i2));
             cVar.a("width", Integer.valueOf(i));
             ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(cVar);
@@ -48,7 +48,7 @@ public abstract class AbsInlineImageShadowNode extends BaseTextShadowNode {
 
     public void a(String str) {
         if (this.h) {
-            com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(p(), PlayerMonitorEvent.LEVEL_ERROR);
+            com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(p(), PlayerMonitorEvent.LEVEL_ERROR);
             cVar.a("errMsg", str);
             ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(cVar);
         }

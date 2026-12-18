@@ -77,25 +77,6 @@ public class ModemPowerProfile {
     public @interface ModemTxLevel {
     }
 
-    static {
-        MODEM_DRAIN_TYPE_NAMES.put(0, "SLEEP");
-        MODEM_DRAIN_TYPE_NAMES.put(268435456, "IDLE");
-        MODEM_DRAIN_TYPE_NAMES.put(536870912, "RX");
-        MODEM_DRAIN_TYPE_NAMES.put(MODEM_DRAIN_TYPE_TX, "TX");
-        MODEM_TX_LEVEL_NAMES.put(0, "0");
-        MODEM_TX_LEVEL_NAMES.put(16777216, "1");
-        MODEM_TX_LEVEL_NAMES.put(33554432, "2");
-        MODEM_TX_LEVEL_NAMES.put(50331648, "3");
-        MODEM_TX_LEVEL_NAMES.put(67108864, "4");
-        MODEM_RAT_TYPE_NAMES.put(0, "DEFAULT");
-        MODEM_RAT_TYPE_NAMES.put(1048576, DctConstants.RAT_NAME_LTE);
-        MODEM_RAT_TYPE_NAMES.put(2097152, "NR");
-        MODEM_NR_FREQUENCY_RANGE_NAMES.put(0, "DEFAULT");
-        MODEM_NR_FREQUENCY_RANGE_NAMES.put(65536, "LOW");
-        MODEM_NR_FREQUENCY_RANGE_NAMES.put(131072, "MID");
-        MODEM_NR_FREQUENCY_RANGE_NAMES.put(MODEM_NR_FREQUENCY_RANGE_HIGH, "HIGH");
-        MODEM_NR_FREQUENCY_RANGE_NAMES.put(262144, "MMWAVE");
-    }
     public void parseFromXml(XmlPullParser parser) throws IOException, XmlPullParserException {
         char c;
         int depth = parser.getDepth();

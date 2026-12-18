@@ -417,7 +417,7 @@ public class c implements Connection {
             this.f531j = httpURLConnection.getContentType();
             LinkedHashMap<String, List<String>> y = y(httpURLConnection);
             B(y);
-            q.b.b.a.d(c0044c, this.a, y);
+            q.b.b.a_.d(c0044c, this.a, y);
             if (dVar != null) {
                 for (Map.Entry<String, String> entry : dVar.e().entrySet()) {
                     if (!m(entry.getKey())) {
@@ -565,7 +565,7 @@ public class c implements Connection {
             if (c0044c.s().hasBody()) {
                 httpURLConnection.setDoOutput(true);
             }
-            q.b.b.a.a(c0044c, httpURLConnection);
+            q.b.b.a_.a(c0044c, httpURLConnection);
             for (Map.Entry<String, List<String>> entry : c0044c.t().entrySet()) {
                 Iterator<String> it = entry.getValue().iterator();
                 while (it.hasNext()) {

@@ -12,21 +12,21 @@ import com.bytedance.android.live.base.api.IFeedProvider;
 import com.bytedance.android.live.base.api.ILiveBorderAnimControllerWrapper;
 import com.bytedance.android.live.base.api.ILiveOuterPreviewCoverViewWrapper;
 import com.bytedance.android.live.base.api.IOuterLiveServiceWrapper;
-import com.bytedance.android.live.base.api.callback.CallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.CallbackWrapper;
 import com.bytedance.android.live.base.api.outer.ILiveProviderWrapper;
 import com.bytedance.android.live.base.api.outer.data.OpenUserInfoWrapper;
 import com.bytedance.android.live.base.api.push.ILivePushWrapper;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
-import com.bytedance.android.livesdk.chatroom.h.ablity.CheckAuthenticatedMethod;
-import com.bytedance.android.livesdk.chatroom.h.ablity.CheckFeatureSupport;
-import com.bytedance.android.livesdk.chatroom.h.ablity.CheckLiveRoomMethod;
-import com.bytedance.android.livesdk.chatroom.h.ablity.EnterCommercePage;
-import com.bytedance.android.livesdk.chatroom.h.ablity.GetRoomStatusFromCache;
-import com.bytedance.android.livesdk.chatroom.h.ablity.SaasCheckLiveRoomMethod;
-import com.bytedance.android.livesdk.chatroom.h.ablity.SendLiveAppLog;
-import com.bytedance.android.livesdk.chatroom.h.ablity.SetRoomStatusCachePeriod;
-import com.bytedance.android.livesdk.chatroom.h.ablity.WarmingUpBeforeEnterMethod;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.CheckAuthenticatedMethod;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.CheckFeatureSupport;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.CheckLiveRoomMethod;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.EnterCommercePage;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.GetRoomStatusFromCache;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.SaasCheckLiveRoomMethod;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.SendLiveAppLog;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.SetRoomStatusCachePeriod;
+import com.bytedance.android.livesdk.chatroom.h_.ablity.WarmingUpBeforeEnterMethod;
 import com.bytedance.android.livesdk.chatroom.utils.q;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.gift.model.Prop;
@@ -62,7 +62,7 @@ public class OuterLiveRoomServiceImpl implements IOuterLiveServiceWrapper {
 
     public void enterRoomWithDraw(Bundle bundle) {
         HashMap hashMap = new HashMap();
-        com.bytedance.android.livesdk.provider.d.a.a(bundle, hashMap);
+        com.bytedance.android.livesdk.provider.d.a_.a(bundle, hashMap);
         q.a(hashMap);
     }
 
@@ -346,7 +346,7 @@ public class OuterLiveRoomServiceImpl implements IOuterLiveServiceWrapper {
         if (iFeedProvider == null) {
             return null;
         }
-        com.bytedance.android.livesdk.provider.d.a.a(bundle);
+        com.bytedance.android.livesdk.provider.d.a_.a(bundle);
         return iFeedProvider.getFollowListView(context2, bundle, iLiveBorderAnimControllerWrapper2);
     }
 
@@ -401,7 +401,7 @@ public class OuterLiveRoomServiceImpl implements IOuterLiveServiceWrapper {
             return null;
         }
         try {
-            return (OpenUserInfoWrapper) ZeusTransformUtils.preCheckCast(((LiveOpenApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LiveOpenApi.class), LiveOpenApi.class, "com.byted.broadcast.lite")).queryMe().map(new Function() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$OuterLiveRoomServiceImpl$LA6W74VpcjqWhim0PW-BPX7sINU
+            return (OpenUserInfoWrapper) ZeusTransformUtils.preCheckCast(((LiveOpenApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LiveOpenApi.class), LiveOpenApi.class, "com.byted.broadcast.lite")).queryMe().map(new Function() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$OuterLiveRoomServiceImpl$LA6W74VpcjqWhim0PW-BPX7sINU
                 public final Object apply(Object obj) {
                     return OuterLiveRoomServiceImpl.lambda$getUserInfo$0((com.bytedance.android.live.network.response.b) obj);
                 }
@@ -411,9 +411,9 @@ public class OuterLiveRoomServiceImpl implements IOuterLiveServiceWrapper {
                 }
             }).blockingGet(), OpenUserInfoWrapper.class, "com.byted.broadcast.lite");
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b(TAG, th);
-            if (ZeusTransformUtils.instanceOf(th.getCause(), com.bytedance.android.live.core.d.a.class)) {
-                Log.i(TAG, "getUserInfo: CustomApiServerException: errorCode:" + ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th.getCause(), com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).b());
+            com.bytedance.android.live.core.b_.a.b(TAG, th);
+            if (ZeusTransformUtils.instanceOf(th.getCause(), com.bytedance.android.live.core.d.a_.class)) {
+                Log.i(TAG, "getUserInfo: CustomApiServerException: errorCode:" + ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th.getCause(), com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).b());
             }
             return null;
         }

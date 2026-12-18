@@ -20,11 +20,11 @@ import com.luxin.yichuang.adapter.FenShenAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.FenShenEntity;
-import f.i.a.a.a.g.d;
-import f.r.a.d.j;
-import f.r.a.d.w;
-import f.r.a.n.g.g;
-import f.w.a.m.f;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.j;
+import f.r_.a.d.w;
+import f.r_.a.n.g.g;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 import q.a.a.c;
@@ -51,13 +51,13 @@ public class ControllerFenShenView extends LinearLayout {
             int fenShenType = fenShenEntity.getFenShenType();
             boolean z = false;
             boolean z2 = fenShenType == 7 || fenShenType == 9;
-            if (!f.w.a.b.b.a) {
-                if (!f.w.a.b.b.d || (fenShenType != 3 && fenShenType != 4 && fenShenType != 6 && fenShenType != 7)) {
+            if (!f.w_.a.b.b.a) {
+                if (!f.w_.a.b.b.d || (fenShenType != 3 && fenShenType != 4 && fenShenType != 6 && fenShenType != 7)) {
                     z = true;
                 }
                 if (z) {
                     if (z2) {
-                        if (!f.w.a.b.b.f416f) {
+                        if (!f.w_.a.b.b.f416f) {
                             c.c().l(new j("分身功能需要直播端账号开通SVIP才可以使用！"));
                             return;
                         }

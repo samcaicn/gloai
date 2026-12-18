@@ -68,12 +68,12 @@ public class c extends Dialog {
     @Override // android.app.Dialog, android.content.DialogInterface
     public void dismiss() {
         super.dismiss();
-        com.bytedance.android.livesdk.b.a().c();
+        com.bytedance.android.livesdk.b_.a().c();
     }
 
     @Override // android.app.Dialog
     public void show() {
         super.show();
-        com.bytedance.android.livesdk.b.a().b();
+        com.bytedance.android.livesdk.b_.a().b();
     }
 }

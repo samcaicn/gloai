@@ -9,7 +9,7 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public class a implements b {
     @Override // com.bytedance.android.live.emoji.d.b
-    public List<com.bytedance.android.live.base.model.d.a> a() {
+    public List<com.bytedance.android.live.base.model.d_.a> a() {
         return ((IHostEmoji) ZeusTransformUtils.preCheckCast(e.a(IHostEmoji.class), IHostEmoji.class, "com.byted.broadcast.lite")).loadAllBaseEmoji();
     }
 }

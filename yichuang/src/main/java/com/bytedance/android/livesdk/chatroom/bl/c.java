@@ -53,7 +53,7 @@ public enum c {
         this.b = new ArrayDeque();
         this.e = true;
         this.d = false;
-        com.bytedance.android.livesdk.c.a().a.observeForever(new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.bl.c.1
+        com.bytedance.android.livesdk.c_.a().a.observeForever(new Observer<Boolean>() { // from class: com.bytedance.android.livesdk.chatroom.bl.c.1
             public /* synthetic */ void onChanged(Object obj) {
                 a((Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite"));
             }
@@ -218,6 +218,6 @@ public enum c {
     }
 
     private boolean f() {
-        return !com.bytedance.android.livesdk.b.a().d();
+        return !com.bytedance.android.livesdk.b_.a().d();
     }
 }

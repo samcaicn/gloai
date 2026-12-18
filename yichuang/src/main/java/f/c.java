@@ -1,7 +1,7 @@
 package f;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.a.a.d;
+import f.a_.a_.d;
 import java.io.Closeable;
 import java.io.Flushable;
 import java.io.IOException;
@@ -13,8 +13,8 @@ import javax.annotation.Nullable;
 /* compiled from: Cache.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public final class c implements Closeable, Flushable {
-    final f.a.a.f a;
-    final f.a.a.d b;
+    final f.a_.a_.f a;
+    final f.a_.a_.d b;
 
     void update(ac acVar, ac acVar2) {
         d.a aVar;
@@ -60,8 +60,8 @@ public final class c implements Closeable, Flushable {
     /* compiled from: Cache.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     private static final class b {
-        private static final String a = f.a.g.f.c().d() + "-Sent-Millis";
-        private static final String b = f.a.g.f.c().d() + "-Received-Millis";
+        private static final String a = f.a_.g.f.c().d() + "-Sent-Millis";
+        private static final String b = f.a_.g.f.c().d() + "-Received-Millis";
         private final String c;
 
         /* renamed from: d, reason: collision with root package name */
@@ -85,7 +85,7 @@ public final class c implements Closeable, Flushable {
 
         b(ac acVar) {
             this.c = acVar.a().a().toString();
-            this.f1549d = f.a.c.e.b(acVar);
+            this.f1549d = f.a_.c_.e.b(acVar);
             this.f1550e = acVar.a().b();
             this.f1551f = acVar.b();
             this.f1552g = acVar.c();
@@ -105,7 +105,7 @@ public final class c implements Closeable, Flushable {
             for (int i = 0; i < a3; i++) {
                 a2.b(this.f1549d.a(i)).b(": ").b(this.f1549d.b(i)).k(10);
             }
-            a2.b(new f.a.c.k(this.f1551f, this.f1552g, this.h).toString()).k(10);
+            a2.b(new f.a_.c_.k(this.f1551f, this.f1552g, this.h).toString()).k(10);
             a2.n(this.i.a() + 2).k(10);
             int a4 = this.i.a();
             for (int i2 = 0; i2 < a4; i2++) {

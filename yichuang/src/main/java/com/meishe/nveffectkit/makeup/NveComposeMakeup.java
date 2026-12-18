@@ -1,6 +1,6 @@
 package com.meishe.nveffectkit.makeup;
 
-import f.s.a.d.a;
+import f.s_.a.d.a_;
 import java.io.Serializable;
 import java.util.List;
 

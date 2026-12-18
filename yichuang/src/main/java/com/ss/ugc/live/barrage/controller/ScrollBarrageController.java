@@ -286,11 +286,11 @@ public final class ScrollBarrageController extends AbsBarrageController {
                 int a3 = ScrollBarrageController.this.k.a(i, this.c);
                 int a4 = ScrollBarrageController.this.k.a(i2, this.c);
                 if (a3 == a4) {
-                    return kotlin.b.a.a(i - i2);
+                    return kotlin.b_.a.a(i - i2);
                 }
-                return kotlin.b.a.a(a4 - a3);
+                return kotlin.b_.a.a(a4 - a3);
             }
-            return kotlin.b.a.a((int) (a - a2));
+            return kotlin.b_.a.a((int) (a - a2));
         }
     }
 

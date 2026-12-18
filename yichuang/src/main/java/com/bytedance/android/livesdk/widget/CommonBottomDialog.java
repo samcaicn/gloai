@@ -95,14 +95,14 @@ public abstract class CommonBottomDialog extends g {
     @Override // com.bytedance.android.livesdk.widget.g
     public void show() {
         super.show();
-        com.bytedance.android.livesdk.b.a().b();
+        com.bytedance.android.livesdk.b_.a().b();
         com.bytedance.android.livesdk.CommonBottomDialog.a().b();
     }
 
     @Override // com.bytedance.android.livesdk.widget.g
     public void dismiss() {
         super.dismiss();
-        com.bytedance.android.livesdk.b.a().CommonBottomDialog();
+        com.bytedance.android.livesdk.b_.a().CommonBottomDialog();
         com.bytedance.android.livesdk.CommonBottomDialog.a().CommonBottomDialog();
     }
 }

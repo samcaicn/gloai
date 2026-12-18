@@ -3,7 +3,7 @@ package com.bytedance.android.livehostapi.foundation;
 import android.content.Context;
 import android.util.Pair;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.a.a;
+import com.bytedance.android.live.base.a_.a;
 import com.bytedance.android.livehostapi.foundation.base.IBaseHostContext;
 import com.bytedance.android.livehostapi.foundation.callback.TicketCallback;
 import com.bytedance.android.livehostapi.foundation.depend.HostBoeParams;

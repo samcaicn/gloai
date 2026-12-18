@@ -207,7 +207,7 @@ public final class LiveBroadcastFinishDialog extends BaseGameBroadcastDialog {
     }
 
     private final void i() {
-        ((OpenRoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(OpenRoomRetrofitApi.class), OpenRoomRetrofitApi.class, "com.byted.broadcast.lite")).broadcastRoomStatus(this.i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.a, Consumer.class, "com.byted.broadcast.lite"));
+        ((OpenRoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(OpenRoomRetrofitApi.class), OpenRoomRetrofitApi.class, "com.byted.broadcast.lite")).broadcastRoomStatus(this.i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(b.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     @Override // android.app.Dialog

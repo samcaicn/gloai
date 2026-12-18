@@ -233,7 +233,7 @@ public final class NewVideoInnerFloatManager implements IVideoFloatManager {
         /* JADX WARN: Type inference failed for: r0v0, types: [com.bytedance.android.livesdk.floatview.f$b$1] */
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final AnonymousClass1 invoke() {
-            return new DialogFragmentListenerStub() { // from class: com.bytedance.android.livesdk.floatview.f.b.1
+            return new DialogFragmentListenerStub() { // from class: com.bytedance.android.livesdk.floatview.f.b_.1
                 @Override // com.bytedance.android.livesdk.floatview.DialogFragmentListenerStub
                 public void onStart(DialogFragment fragment, FrameLayout rootView) {
                     kotlin.jvm.internal.l.d(fragment, "fragment");

@@ -51,7 +51,7 @@ import java.util.Iterator;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class RadioWidget extends LiveRecyclableWidget implements View.OnClickListener, com.bytedance.android.livesdk.chatroom.g.f, RadioViewPresenter.a {
+public class RadioWidget extends LiveRecyclableWidget implements View.OnClickListener, com.bytedance.android.livesdk.chatroom.g_.f, RadioViewPresenter.a {
     private static final String a = "RadioWidget";
     private ConstraintLayout.LayoutParams A;
     private LinkGuestSendGiftView B;
@@ -124,7 +124,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
     public static /* synthetic */ void b(Throwable th) throws Exception {
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.f
+    @Override // com.bytedance.android.livesdk.chatroom.g_.f
     public void a(User user, boolean z) {
     }
 
@@ -134,10 +134,10 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.f
+    @Override // com.bytedance.android.livesdk.chatroom.g_.f
     public void a(List<com.bytedance.android.live.liveinteract.plantform.model.d> list) {
     }
 
@@ -319,7 +319,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
         if ((disposable != null && !disposable.isDisposed()) || (room = this.b) == null || room.getOwner() == null) {
             return;
         }
-        this.C = ((LinkRankApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkRankApi.class), LinkRankApi.class, "com.byted.broadcast.lite")).getLinkerRankList(this.b.getId(), this.b.getOwner().getId(), this.b.getOwner().getId(), 5L).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$RadioWidget$WfFFmciCCn_-f600o6pHZhVBPCA
+        this.C = ((LinkRankApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkRankApi.class), LinkRankApi.class, "com.byted.broadcast.lite")).getLinkerRankList(this.b.getId(), this.b.getOwner().getId(), this.b.getOwner().getId(), 5L).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$RadioWidget$WfFFmciCCn_-f600o6pHZhVBPCA
             public final void accept(Object obj) {
                 RadioWidget.this.a((com.bytedance.android.live.network.response.d) obj);
             }
@@ -374,7 +374,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
             str = (String) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_AUDIO_LIVE_WEBP.getValue(), String.class, "com.byted.broadcast.lite");
         }
         if (TextUtils.isEmpty(str)) {
-            com.bytedance.android.live.core.b.a.e(a, "radio effect is null");
+            com.bytedance.android.live.core.b_.a.e(a, "radio effect is null");
             return;
         }
         this.j.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(Uri.parse(str)).c(true), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).j());
@@ -555,7 +555,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
         l();
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.f
+    @Override // com.bytedance.android.livesdk.chatroom.g_.f
     public void a(String str, boolean z) {
         if (this.d != z) {
             this.d = z;
@@ -567,7 +567,7 @@ public class RadioWidget extends LiveRecyclableWidget implements View.OnClickLis
         }
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.f
+    @Override // com.bytedance.android.livesdk.chatroom.g_.f
     public void b(String str, boolean z) {
         if (TextUtils.equals(str, this.b.getOwner().getId())) {
             if (z) {

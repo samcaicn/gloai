@@ -63,24 +63,24 @@ public class c {
                                     a.this.c.put(C0244r.b("006ciiZdg2eOdb"), u.a());
                                     a.this.c.put(C0244r.b("006ciiiBdgdi"), DH.SyncMtd.getPackageName());
                                     a.this.c.put(C0244r.b("006cii7cc?e;ci"), DH.SyncMtd.getAppVersionName());
-                                    long longValue = ((Long) com.mob.commons.b.a(C0244r.b("010Jeh@hYci@cheUdidbddcb"), 0L)).longValue();
+                                    long longValue = ((Long) com.mob.commons.b_.a(C0244r.b("010Jeh@hYci@cheUdidbddcb"), 0L)).longValue();
                                     if (longValue != 0) {
                                         a.this.c.put(C0244r.b("010Beh-hWci'cheBdidbddcb"), Long.valueOf(longValue));
                                     }
                                 }
                                 contentValues.put(C0244r.b("004CcbGchc"), Base64.encodeToString(Data.AES128Encode(Data.rawMD5(DH.SyncMtd.getManufacturer()), HashonHelper.fromHashMap(a.this.c).getBytes("utf-8")), 2));
                                 SQLiteHelper.insert(c.b, contentValues);
-                                long longValue2 = ((Long) com.mob.commons.b.a(C0244r.b("004Icb0e5cfJi"), 2L)).longValue();
+                                long longValue2 = ((Long) com.mob.commons.b_.a(C0244r.b("004Icb0e5cfJi"), 2L)).longValue();
                                 if (C0244r.b("004d:cj$de").equals(dHResponse.getDetailNetworkTypeForStatic())) {
                                     longValue2 = 120;
                                 }
-                                if (!com.mob.commons.b.c() || (a2 = b.a()) == null) {
+                                if (!com.mob.commons.b_.c() || (a2 = b.a()) == null) {
                                     return;
                                 }
                                 if (longValue2 <= 0) {
                                     a2.run();
                                 } else {
-                                    if (com.mob.commons.a.l.a().a(longValue2, a2)) {
+                                    if (com.mob.commons.a_.l.a().a(longValue2, a2)) {
                                         return;
                                     }
                                     a2.c();
@@ -181,7 +181,7 @@ public class c {
             DH.requester(MobSDK.getContext()).getDeviceKey().getDetailNetworkTypeForStatic().getDataNtType().request(new DH.DHResponder() { // from class: com.mob.commons.c.b.1
                 /* JADX WARN: Code restructure failed: missing block: B:10:0x001e, code lost:
                 
-                    com.mob.commons.a.l.a().d();
+                    com.mob.commons.a_.l.a().d();
                  */
                 @Override // com.mob.tools.utils.DH.DHResponder
                 /*
@@ -204,7 +204,7 @@ public class c {
                         com.mob.commons.c$b r4 = com.mob.commons.c.b.this     // Catch: java.lang.Throwable -> L41
                         boolean r4 = r4.a     // Catch: java.lang.Throwable -> L41
                         if (r4 == 0) goto L26
-                        com.mob.commons.a.l r6 = com.mob.commons.a.l.a()     // Catch: java.lang.Throwable -> L41
+                        com.mob.commons.a_.l r6 = com.mob.commons.a_.l.a()     // Catch: java.lang.Throwable -> L41
                         r6.d()     // Catch: java.lang.Throwable -> L41
                         goto L3b
                     L26:
@@ -378,7 +378,7 @@ public class c {
             hashMap.put(C0244r.b("005hTcjdgVed"), ac.a().b());
             HashMap<String, String> hashMap2 = new HashMap<>();
             hashMap2.put(C0244r.b("013Zdjeh]e]cigjddcbNedh9ch_hGdb"), aa.c());
-            hashMap2.put(C0244r.b("004Ocecjchcb"), com.mob.tools.b.c.a(MobSDK.getContext()).d().ai());
+            hashMap2.put(C0244r.b("004Ocecjchcb"), com.mob.tools.b_.c.a(MobSDK.getContext()).d().ai());
             NetworkHelper.NetworkTimeOut networkTimeOut = new NetworkHelper.NetworkTimeOut();
             networkTimeOut.readTimout = 30000;
             networkTimeOut.connectionTimeout = 30000;
@@ -403,7 +403,7 @@ public class c {
             b.addField(C0244r.b("004?cb2chc"), C0244r.b("004heNdh]h"), true);
             b a2 = b.a();
             if (a2 != null) {
-                com.mob.commons.a.l.a().a(0L, 180, a2);
+                com.mob.commons.a_.l.a().a(0L, 180, a2);
             }
         } catch (Throwable th) {
             MobLog.getInstance().w(th);
@@ -461,7 +461,7 @@ public class c {
                                     h.a().a(19);
                                 } else {
                                     h.a().a(14);
-                                    com.mob.commons.a.c.a(str, file4, str3, str4);
+                                    com.mob.commons.a_.c.a(str, file4, str3, str4);
                                 }
                                 try {
                                     ResHelper.deleteFileAndFolder(file);
@@ -527,7 +527,7 @@ public class c {
     }
 
     public void a(long j, HashMap<String, Object> hashMap) {
-        boolean a2 = com.mob.commons.b.a();
+        boolean a2 = com.mob.commons.b_.a();
         MobLog.getInstance().d("DH PD: " + hashMap.get(C0244r.b("004h)dbMie")) + ", to: " + a2, new Object[0]);
         if (a2) {
             z.d.execute(a.b(j, hashMap));
@@ -583,15 +583,15 @@ public class c {
                                     HashMap hashMap2 = new HashMap();
                                     hashMap2.put(C0244r.b("004[cbcfchcb"), a2);
                                     hashMap2.put(C0244r.b("005hOcjdg*ed"), ac.a().b());
-                                    hashMap2.put(C0244r.b("004Ucecjchcb"), com.mob.tools.b.c.a(MobSDK.getContext()).d().ah());
+                                    hashMap2.put(C0244r.b("004Ucecjchcb"), com.mob.tools.b_.c.a(MobSDK.getContext()).d().ah());
                                     hashMap2.put(C0244r.b("010Yehcbdgfj8e%ciehchcjPd"), Integer.valueOf(MobSDK.SDK_VERSION_CODE));
                                     hashMap2.put(C0244r.b("006ciiDdg_eUdb"), u.a());
                                     hashMap2.put(C0244r.b("009ciiQdkOeb8ciSeh"), MobSDK.getAppSecret());
                                     hashMap2.put(C0244r.b("006Kcbcjce7cXchId"), MobSDK.getDomain().getDomain());
                                     hashMap2.put(C0244r.b("010Jdecjci!beFejVhhi?eh"), Boolean.valueOf(MobSDK.checkForceHttps()));
                                     hashMap2.put(C0244r.b("009!decjciYbe dd;i.ccgg"), Boolean.valueOf(MobSDK.checkV6()));
-                                    hashMap2.put(C0244r.b("004ebe4dh"), Long.valueOf(((Long) com.mob.commons.b.a(C0244r.b("004ebe6dh"), 5L)).longValue()));
-                                    hashMap2.put(C0244r.b("002b2cb"), (String) com.mob.commons.b.a(C0244r.b("002b1cb"), C0244r.b("006Tgdgdgegegege")));
+                                    hashMap2.put(C0244r.b("004ebe4dh"), Long.valueOf(((Long) com.mob.commons.b_.a(C0244r.b("004ebe6dh"), 5L)).longValue()));
+                                    hashMap2.put(C0244r.b("002b2cb"), (String) com.mob.commons.b_.a(C0244r.b("002b1cb"), C0244r.b("006Tgdgdgegegege")));
                                     hashMap2.put("usridt", aa.e());
                                     hashMap2.put(C0244r.b("002Mchcb"), obj);
                                     if (!TextUtils.isEmpty(str3)) {
@@ -784,7 +784,7 @@ public class c {
         try {
             Method method = null;
             boolean z = false;
-            for (Method method2 : com.mob.tools.c.a.class.getMethods()) {
+            for (Method method2 : com.mob.tools.c_.a.class.getMethods()) {
                 Annotation[] annotations = method2.getAnnotations();
                 if (annotations != null) {
                     int length = annotations.length;
@@ -794,7 +794,7 @@ public class c {
                             break;
                         }
                         Annotation annotation = annotations[i2];
-                        if (annotation != null && annotation.annotationType() == com.mob.tools.c.b.class) {
+                        if (annotation != null && annotation.annotationType() == com.mob.tools.c_.b.class) {
                             method = method2;
                             z = true;
                             break;

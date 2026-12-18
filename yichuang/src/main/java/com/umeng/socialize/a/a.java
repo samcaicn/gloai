@@ -772,7 +772,7 @@ public final class a {
 
     public void a() {
         c();
-        com.umeng.socialize.b.b.a.b();
+        com.umeng.socialize.b.b.a_.b();
         UMSSOHandler uMSSOHandler = this.e.get(SHARE_MEDIA.SINA);
         if (uMSSOHandler != null) {
             uMSSOHandler.release();

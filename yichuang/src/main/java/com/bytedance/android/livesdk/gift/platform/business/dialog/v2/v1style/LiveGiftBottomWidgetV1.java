@@ -813,7 +813,7 @@ public final class LiveGiftBottomWidgetV1 extends Widget implements View.OnClick
     private final void a(com.bytedance.android.live.wallet.b bVar) {
         com.bytedance.android.livesdk.user.f user;
         com.bytedance.android.livesdk.user.f user2;
-        com.bytedance.android.live.wallet.b bVar2 = (com.bytedance.android.live.wallet.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.wallet.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.wallet.b bVar2 = (com.bytedance.android.live.wallet.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.wallet.b_.class, "com.byted.broadcast.lite");
         Object obj = 0L;
         if (this.o == r.a.GOLDEN_BEAN) {
             TextView textView = this.c;

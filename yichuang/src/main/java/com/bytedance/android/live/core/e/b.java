@@ -2,7 +2,7 @@ package com.bytedance.android.live.core.e;
 
 import androidx.lifecycle.LiveData;
 import androidx.paging.PagedList;
-import com.bytedance.android.live.core.a.g;
+import com.bytedance.android.live.core.a_.g;
 
 /* compiled from: Listing.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */

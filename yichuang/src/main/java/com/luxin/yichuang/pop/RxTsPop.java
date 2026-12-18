@@ -22,12 +22,12 @@ import com.luxin.yichuang.ui.act.LmZbActivity;
 import com.luxin.yichuang.ui.act.PhotosActivity;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import f.r.a.g.d;
-import f.r.a.g.e;
-import f.r.a.n.g.p;
-import f.r.a.p.z;
-import f.w.a.h.c;
-import f.w.a.m.f;
+import f.r_.a.g.d;
+import f.r_.a.g.e;
+import f.r_.a.n.g.p;
+import f.r_.a.p.z;
+import f.w_.a.h.c;
+import f.w_.a.m.f;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -47,7 +47,7 @@ public class RxTsPop extends BasePopupWindow {
     public RecyclerView rvTs;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.pop.RxTsPop$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -66,14 +66,14 @@ public class RxTsPop extends BasePopupWindow {
             public void onClick(View view) {
                 String a = this.a.a();
                 if (TextUtils.isEmpty(a)) {
-                    f.w.a.m.b.f("替身名称不能为空");
+                    f.w_.a.m.b.f("替身名称不能为空");
                     return;
                 }
                 boolean z = !a.equals(this.b.getRxTsName());
                 Iterator it = RxTsPop.this.k.iterator();
                 while (it.hasNext()) {
                     if (TextUtils.equals(((RxTsEntity) it.next()).getRxTsName(), a)) {
-                        f.w.a.m.b.f("替身名称已经存在");
+                        f.w_.a.m.b.f("替身名称已经存在");
                         return;
                     }
                 }
@@ -89,14 +89,14 @@ public class RxTsPop extends BasePopupWindow {
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements f.w.a.i.b.a {
+        public class b implements f.w_.a.i.b.a {
             public final /* synthetic */ RxTsEntity a;
 
             public b(RxTsEntity rxTsEntity) {
                 this.a = rxTsEntity;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void affirm() {
                 boolean z;
                 if (RxTsPop.this.m.c() == this.a.getCreateTime()) {
@@ -117,7 +117,7 @@ public class RxTsPop extends BasePopupWindow {
                 RxTsPop.this.n0();
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // f.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -148,7 +148,7 @@ public class RxTsPop extends BasePopupWindow {
                 inputMarqueeDialog.j();
                 return;
             }
-            if (!f.w.a.b.b.s()) {
+            if (!f.w_.a.b.b.s()) {
                 e.f(e.P);
                 return;
             }
@@ -188,23 +188,23 @@ public class RxTsPop extends BasePopupWindow {
                 this.b = rxTsEntity;
             }
 
-            @Override // f.r.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void a(String str) {
                 int[] iArr = this.a;
                 iArr[0] = iArr[0] - 1;
                 if (iArr[0] == 0) {
-                    f.w.a.m.a.f("aaat", "替身缩略图全部处理完成");
+                    f.w_.a.m.a.f("aaat", "替身缩略图全部处理完成");
                     RxTsPop.this.n0();
                 }
             }
 
-            @Override // f.r.a.p.z.g
+            @Override // f.r_.a.p.z.g
             public void onSuccess(String str) {
                 this.a[0] = r0[0] - 1;
                 this.b.setRxTsUrl(str);
                 p.b().e(this.b);
                 if (this.a[0] == 0) {
-                    f.w.a.m.a.f("aaat", "替身缩略图全部处理完成");
+                    f.w_.a.m.a.f("aaat", "替身缩略图全部处理完成");
                     RxTsPop.this.n0();
                 }
             }
@@ -225,7 +225,7 @@ public class RxTsPop extends BasePopupWindow {
                 } else {
                     iArr[0] = iArr[0] - 1;
                     if (iArr[0] == 0) {
-                        f.w.a.m.a.f("aaat", "替身缩略图全部处理完成");
+                        f.w_.a.m.a.f("aaat", "替身缩略图全部处理完成");
                         RxTsPop.this.n0();
                     }
                 }
@@ -303,7 +303,7 @@ public class RxTsPop extends BasePopupWindow {
     }
 
     public void h0(String str, boolean z) {
-        if (f.w.a.m.e.r(str)) {
+        if (f.w_.a.m.e.r(str)) {
             RxTsEntity rxTsEntity = new RxTsEntity();
             i0("", this.k);
             rxTsEntity.setRxTsName(this.o);
@@ -373,7 +373,7 @@ public class RxTsPop extends BasePopupWindow {
         if (i != 2 || intent == null) {
             return;
         }
-        Iterator<AddBgBean> it = f.r.a.n.c.l.iterator();
+        Iterator<AddBgBean> it = f.r_.a.n.c.l.iterator();
         while (it.hasNext()) {
             h0(it.next().getAddBgOrQgLocalPath(), false);
         }
@@ -414,7 +414,7 @@ public class RxTsPop extends BasePopupWindow {
             if (id != 2131364870) {
                 return;
             }
-            f.r.a.h.c.a(f.r.a.h.c.m);
+            f.r_.a.h.c.a(f.r_.a.h.c.m);
         }
     }
 

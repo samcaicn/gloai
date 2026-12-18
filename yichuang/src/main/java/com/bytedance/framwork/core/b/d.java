@@ -3,7 +3,7 @@ package com.bytedance.framwork.core.b;
 import android.content.Context;
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.framwork.core.b.f.f;
+import com.bytedance.framwork.core.b.f.f_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.LinkedList;
 import org.json.JSONObject;
@@ -12,7 +12,7 @@ import org.json.JSONObject;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class d implements com.bytedance.framwork.core.b.e.b {
     private c a;
-    private final LinkedList<com.bytedance.framwork.core.b.c.a> b;
+    private final LinkedList<com.bytedance.framwork.core.b.c_.a> b;
     private final int c;
     private long d;
     private final int e;
@@ -38,7 +38,7 @@ public class d implements com.bytedance.framwork.core.b.e.b {
         if (this.g || jSONObject == null) {
             return;
         }
-        a(new com.bytedance.framwork.core.b.c.a(this.f, str, str2, jSONObject.toString(), System.currentTimeMillis()));
+        a(new com.bytedance.framwork.core.b.c_.a(this.f, str, str2, jSONObject.toString(), System.currentTimeMillis()));
     }
 
     @Override // com.bytedance.framwork.core.b.e.b
@@ -49,7 +49,7 @@ public class d implements com.bytedance.framwork.core.b.e.b {
         a(j, false);
     }
 
-    public void a(com.bytedance.framwork.core.b.c.a aVar) {
+    public void a(com.bytedance.framwork.core.b.c_.a aVar) {
         if (this.b.size() >= 200) {
             a(System.currentTimeMillis(), true);
         }

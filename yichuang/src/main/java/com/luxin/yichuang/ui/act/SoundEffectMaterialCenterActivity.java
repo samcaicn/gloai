@@ -21,15 +21,15 @@ import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.TitleBar;
-import f.r.a.d.e0;
-import f.r.a.d.m0;
-import f.r.a.d.p;
-import f.r.a.d.x0;
-import f.r.a.n.g.q;
-import f.w.a.f.f;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
-import f.w.a.m.e;
+import f.r_.a.d.e0;
+import f.r_.a.d.m0;
+import f.r_.a.d.p;
+import f.r_.a.d.x0;
+import f.r_.a.n.g.q;
+import f.w_.a.f.f_;
+import f.w_.a.f.h_.l;
+import f.w_.a.f.h_.m;
+import f.w_.a.m.e;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -112,11 +112,11 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
             public void onComplete() {
                 e.A(SoundEffectMaterialCenterActivity.this.k, SoundEffectMaterialCenterActivity.this.j);
                 if (!e.r(SoundEffectMaterialCenterActivity.this.j)) {
-                    f.w.a.m.b.f("下载失败");
+                    f.w_.a.m.b.f("下载失败");
                     return;
                 }
                 SoundEffectMaterialCenterActivity.this.o();
-                f.w.a.m.b.f("下载成功");
+                f.w_.a.m.b.f("下载成功");
                 SoundEffectBean soundEffectBean = (SoundEffectBean) SoundEffectMaterialCenterActivity.this.h.get(this.a);
                 boolean isPlay = soundEffectBean.isPlay();
                 soundEffectBean.setDownLoad(true);
@@ -125,15 +125,15 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
                 SoundEffectMaterialCenterActivity.this.m().postDelayed(new RunnableC0078a(isPlay, soundEffectBean), 100L);
             }
 
-            @Override // f.w.a.f.h.l
+            @Override // f.w_.a.f.h_.l
             public void onError(Throwable th) {
                 super.onError(th);
                 SoundEffectMaterialCenterActivity.this.o();
-                f.w.a.m.b.f("下载失败");
+                f.w_.a.m.b.f("下载失败");
             }
 
-            @Override // f.w.a.f.h.l
-            public void onNext(f.w.a.f.h.e eVar) {
+            @Override // f.w_.a.f.h_.l
+            public void onNext(f.w_.a.f.h_.e eVar) {
                 super.onNext(eVar);
                 if (eVar.c() <= 0) {
                     return;
@@ -157,7 +157,7 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
         public void b(int i) {
             SoundEffectMaterialCenterActivity soundEffectMaterialCenterActivity = SoundEffectMaterialCenterActivity.this;
             StringBuilder sb = new StringBuilder();
-            String str = f.w.a.b.a.g;
+            String str = f.w_.a.b.a.g;
             sb.append(str);
             String str2 = File.separator;
             sb.append(str2);
@@ -169,9 +169,9 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
             SoundEffectMaterialCenterActivity.this.k = str + str2 + "template_material" + str2 + ((SoundEffectBean) SoundEffectMaterialCenterActivity.this.h.get(i)).getName() + ".temp";
             File file = new File(SoundEffectMaterialCenterActivity.this.k);
             if (file.exists()) {
-                f.w.a.m.c.g(SoundEffectMaterialCenterActivity.this.k);
+                f.w_.a.m.c.g(SoundEffectMaterialCenterActivity.this.k);
             }
-            f.w.a.m.c.e(SoundEffectMaterialCenterActivity.this.k);
+            f.w_.a.m.c.e(SoundEffectMaterialCenterActivity.this.k);
             m.j().s(file);
             m.j().r(((SoundEffectBean) SoundEffectMaterialCenterActivity.this.h.get(i)).getUrl(), new b(i));
         }
@@ -179,7 +179,7 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
         @Override // com.luxin.yichuang.adapter.SoundEffectMaterialCenterAdapter.c
         public void c(int i) {
             StringBuilder sb = new StringBuilder();
-            sb.append(f.w.a.b.a.g);
+            sb.append(f.w_.a.b.a.g);
             String str = File.separator;
             sb.append(str);
             sb.append("template_material");
@@ -194,7 +194,7 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
                 soundEffectEntity.setOrderTime(System.currentTimeMillis());
                 soundEffectEntity.setCreateTime(System.currentTimeMillis());
                 q.b().c(soundEffectEntity);
-                f.w.a.m.b.f("添加成功!");
+                f.w_.a.m.b.f("添加成功!");
                 q.a.a.c.c().l(new p("sound_effect_refresh"));
                 List<SoundEffectEntity> e = q.b().e();
                 SoundEffectMaterialCenterActivity.this.O('s' + new Gson().toJson(e));
@@ -236,7 +236,7 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
             List<SoundEffectBean> data = baseObjectResponse.getData();
             for (SoundEffectBean soundEffectBean : data) {
                 StringBuilder sb = new StringBuilder();
-                sb.append(f.w.a.b.a.g);
+                sb.append(f.w_.a.b.a.g);
                 String str2 = File.separator;
                 sb.append(str2);
                 sb.append("template_material");
@@ -322,7 +322,7 @@ public class SoundEffectMaterialCenterActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void p() {
         this.l.addAll(q.b().e());
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).T2(), new c());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).T2(), new c());
     }
 
     /* JADX WARN: Multi-variable type inference failed */

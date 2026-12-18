@@ -11,10 +11,10 @@ import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.bean.UserBean;
 import com.six.common.bean.VipProductBean2;
-import f.g.a.b;
-import f.r.a.p.c0;
-import f.w.a.b.a;
-import f.w.a.m.c;
+import f.g_.a.b;
+import f.r_.a.p.c0;
+import f.w_.a.b.a;
+import f.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -40,7 +40,7 @@ public class ShareGoodsPop extends BasePopupWindow {
         b.t(i()).t(vipProductBean2.getIcon()).i(2131232369).Z(2131232369).A0(this.ivGoodsCover);
         this.tvGoodsIntroduce.setText(vipProductBean2.getGoods());
         this.tvBuyGoodsPrice.setText((vipProductBean2.getPrice() - vipProductBean2.getReduction()) + "");
-        UserBean j = f.w.a.b.b.j();
+        UserBean j = f.w_.a.b.b.j();
         if (TextUtils.isEmpty(j.getName())) {
             str = "尾号：" + e0(j.getPhone());
         } else {

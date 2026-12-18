@@ -85,7 +85,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
         }
         RoomContext roomContext = getDataContext();
         if (roomContext != null && ((Boolean) ZeusTransformUtils.preCheckCast(roomContext.v().a(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-            com.bytedance.android.live.core.b.a.c("follow_guide", "intercept since hasShownLinkFollowGuide");
+            com.bytedance.android.live.core.b_.a.c("follow_guide", "intercept since hasShownLinkFollowGuide");
             com.bytedance.android.livesdk.chatroom.bl.c.INSTANCE.a();
             return;
         }
@@ -102,7 +102,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
             this.c.getWindow().setDimAmount(0.0f);
         }
         this.c.show();
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
         this.c.setOnDismissListener(new DialogInterface.OnDismissListener() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$FollowGuideWidget$0zNjgtxi6-f9ieP0BdpUzlbc79k
             @Override // android.content.DialogInterface.OnDismissListener
             public final void onDismiss(DialogInterface dialogInterface) {
@@ -122,7 +122,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void a(com.bytedance.ies.sdk.widgets.a aVar, DialogInterface dialogInterface) {
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
         aVar.a("cmd_start_count_authorization", true);
     }
 
@@ -204,7 +204,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ com.bytedance.android.livesdk.user.b a(Boolean bool) {
-        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.-CC.n().a(this.b.author().getId()), b.a.class, "com.byted.broadcast.lite")).c(this.b.getRequestId()), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e("live"), b.b.class, "com.byted.broadcast.lite")).a(this.b.getId()), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
+        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.n().a(this.b.author().getId()), b.a.class, "com.byted.broadcast.lite")).c(this.b.getRequestId()), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e("live"), b.b.class, "com.byted.broadcast.lite")).a(this.b.getId()), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
     }
 
     private void c() {
@@ -238,7 +238,7 @@ public class FollowGuideWidget extends RoomWidget implements View.OnClickListene
         a(hashMap, "enter_from_merge", "enter_method", "action_type");
         hashMap.put("is_gaming", ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).isPlayingGame() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
         hashMap.put("popup_reason", this.j);
-        hashMap.put("from_room_id", l.-CC.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class)));
+        hashMap.put("from_room_id", l.a("from_room_id", com.bytedance.android.livesdk.u.h.a().a(s.class)));
         if (this.b.extra != null && this.b.extra.xiguaUid != 0) {
             hashMap.put("xg_uid", String.valueOf(this.b.extra.xiguaUid));
         }

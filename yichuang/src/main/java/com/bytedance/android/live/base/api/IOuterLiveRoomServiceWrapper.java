@@ -2,7 +2,7 @@ package com.bytedance.android.live.base.api;
 
 import android.content.Context;
 import android.os.Bundle;
-import com.bytedance.android.live.base.api.callback.CallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.CallbackWrapper;
 import com.bytedance.android.live.base.api.outer.ILiveProviderWrapper;
 import com.bytedance.android.live.base.api.outer.data.OpenUserInfoWrapper;
 import com.bytedance.android.live.base.api.push.ILivePushWrapper;

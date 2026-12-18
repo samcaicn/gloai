@@ -64,7 +64,7 @@ public class ToolbarConstraints {
                 l.b(toolbarConstraints2, "constraints");
                 return toolbarConstraints2;
             } catch (IOException e) {
-                com.bytedance.android.live.core.b.a.b("ToolbarConstraints", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.live.core.b_.a.b("ToolbarConstraints", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
                 return new ToolbarConstraints();
             }
         }

@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.feed.tab.config;
 
-import com.bytedance.android.livesdk.feed.k.f;
+import com.bytedance.android.livesdk.feed.k_.f;
 import java.util.List;
 
 /* compiled from: ITabConfig.java */

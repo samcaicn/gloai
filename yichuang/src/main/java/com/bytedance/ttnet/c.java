@@ -51,7 +51,7 @@ public class c {
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(TTNetInit.getTTNetDepend().getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             SsOkHttp3Client inst = SsOkHttp3Client.inst(context);
             if (ProcessUtils.isMainProcessByProcessFlag(context)) {
-                inst.setOk3TncBridge(com.bytedance.ttnet.f.c.d());
+                inst.setOk3TncBridge(com.bytedance.ttnet.f.c_.d());
             }
             return inst;
         }

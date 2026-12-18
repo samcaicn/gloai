@@ -40,7 +40,7 @@ public final class GiftTabViewModelNew extends AbsGiftViewModelNew {
                 eVar = null;
             }
             bm.e.b bVar = (bm.e.b) ZeusTransformUtils.preCheckCast(eVar, bm.e.b.class, "com.byted.broadcast.lite");
-            if (bVar == null || !l.a((GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite"), GiftStateMachineConfig.f.b.a)) {
+            if (bVar == null || !l.a((GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite"), GiftStateMachineConfig.f.b_.a)) {
                 return;
             }
             GiftTabViewModelNew.this.d();

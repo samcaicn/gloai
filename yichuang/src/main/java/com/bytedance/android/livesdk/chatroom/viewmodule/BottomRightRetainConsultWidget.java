@@ -181,7 +181,7 @@ public final class BottomRightRetainConsultWidget extends LiveRecyclableWidget i
             kotlin.jvm.internal.l.d(webView, "webView");
             kotlin.jvm.internal.l.d(url, IHostAction.BUNDLE_URL);
             kotlin.jvm.internal.l.d(msg, "msg");
-            com.bytedance.android.live.core.b.a.e("RetainConsult", msg);
+            com.bytedance.android.live.core.b_.a.e("RetainConsult", msg);
         }
     }
 

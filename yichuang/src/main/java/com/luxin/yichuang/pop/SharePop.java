@@ -19,11 +19,11 @@ import com.six.common.app.CommonApp;
 import com.six.common.bean.ShareInfoBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.p.c0;
-import f.w.a.f.e;
-import f.w.a.f.f;
-import f.w.a.m.b;
-import f.w.a.m.c;
+import f.r_.a.p.c0;
+import f.w_.a.f.e_;
+import f.w_.a.f.f_;
+import f.w_.a.m.b;
+import f.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -51,7 +51,7 @@ public class SharePop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c(str);
+            f.w_.a.m.a.c(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -60,7 +60,7 @@ public class SharePop extends BasePopupWindow {
                 b.f("数据获取失败！");
             } else {
                 SharePop.this.tvCodeCopy.setText(baseObjectResponse.getData().getDiscountCode());
-                f.g.a.b.u(CommonApp.e()).t(baseObjectResponse.getData().getPicUrl()).A0(SharePop.this.ivPromotionImage);
+                f.g_.a.b.u(CommonApp.e()).t(baseObjectResponse.getData().getPicUrl()).A0(SharePop.this.ivPromotionImage);
             }
         }
 
@@ -95,7 +95,7 @@ public class SharePop extends BasePopupWindow {
         } else {
             linkPromotionRequest.setKey("poster");
         }
-        f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).n2(linkPromotionRequest), new a());
+        f.a(((f.r_.a.h.d.a) e.a().b(f.r_.a.h.d.a_.class)).n2(linkPromotionRequest), new a());
     }
 
     public void f0(ShareInfoBean shareInfoBean) {
@@ -135,7 +135,7 @@ public class SharePop extends BasePopupWindow {
                             c0.g(Wechat.NAME, null, null, this.m, null, 2);
                         }
                     } else if (!TextUtils.isEmpty(this.m)) {
-                        c0.g(Wechat.NAME, null, null, this.m, null, f.w.a.m.e.v(this.m) ? 6 : 2);
+                        c0.g(Wechat.NAME, null, null, this.m, null, f.w_.a.m.e.v(this.m) ? 6 : 2);
                     }
                     z = true;
                     break;
@@ -150,7 +150,7 @@ public class SharePop extends BasePopupWindow {
                             c0.g(Wechat.NAME, null, null, this.m, null, 2);
                         }
                     } else if (!TextUtils.isEmpty(this.m)) {
-                        c0.g(Wechat.NAME, null, null, this.m, null, f.w.a.m.e.v(this.m) ? 6 : 2);
+                        c0.g(Wechat.NAME, null, null, this.m, null, f.w_.a.m.e.v(this.m) ? 6 : 2);
                     }
                     z = true;
                     break;

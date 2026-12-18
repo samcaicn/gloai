@@ -15,7 +15,7 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class BannerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     public final Context a;
-    public ArrayList<f.r.a.q.u.a> b;
+    public ArrayList<f.r_.a.q.u.a> b;
     public MyImgVideoBannerView.f c;
     public MyImgVideoBannerView.d d;
     public boolean e;
@@ -41,7 +41,7 @@ public class BannerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         }
     }
 
-    public BannerAdapter(Context context, ArrayList<f.r.a.q.u.a> arrayList, MyImgVideoBannerView.f fVar) {
+    public BannerAdapter(Context context, ArrayList<f.r_.a.q.u.a> arrayList, MyImgVideoBannerView.f fVar) {
         this.a = context;
         this.b = arrayList;
         this.c = fVar;
@@ -51,7 +51,7 @@ public class BannerAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>
         this.d = dVar;
     }
 
-    public void c(List<f.r.a.q.u.a> list) {
+    public void c(List<f.r_.a.q.u.a> list) {
         VideoHolder videoHolder = this.g;
         if (videoHolder != null) {
             videoHolder.f();

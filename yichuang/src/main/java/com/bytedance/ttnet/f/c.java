@@ -34,7 +34,7 @@ import com.bytedance.ttnet.cronet.CronetDataStorageAccess;
 import com.bytedance.ttnet.utils.RetrofitUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import f.aa;
-import f.t;
+import f.t_;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -182,7 +182,7 @@ public class c implements Ok3TncBridge {
             Method dump skipped, instructions count: 311
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.ttnet.f.c.a(f.ac, java.lang.String):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.ttnet.f.c_.a(f.ac, java.lang.String):void");
     }
 
     private void a(boolean z, long j, EnumC0108c enumC0108c) {
@@ -478,7 +478,7 @@ public class c implements Ok3TncBridge {
             Method dump skipped, instructions count: 422
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.ttnet.f.c.onOk3Response(f.aa, f.ac):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.ttnet.f.c_.onOk3Response(f.aa, f.ac):void");
     }
 
     @Override // com.bytedance.frameworks.baselib.network.http.ok3.impl.Ok3TncBridge

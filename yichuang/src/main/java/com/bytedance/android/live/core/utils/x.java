@@ -240,7 +240,7 @@ public class x {
                     com.facebook.b.c cVar2 = (com.facebook.b.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.facebook.b.c.class, "com.byted.broadcast.lite");
                     com.facebook.common.g.a aVar = (com.facebook.common.g.a) ZeusTransformUtils.preCheckCast(cVar2.d(), com.facebook.common.g.a.class, "com.byted.broadcast.lite");
                     if (aVar != null) {
-                        com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(aVar.a(), com.facebook.common.f.h.class, "com.byted.broadcast.lite");
+                        com.facebook.common.f.h hVar = (com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(aVar.a(), com.facebook.common.f.h_.class, "com.byted.broadcast.lite");
                         byte[] bArr = new byte[hVar.a()];
                         hVar.a(0, bArr, 0, hVar.a());
                         try {

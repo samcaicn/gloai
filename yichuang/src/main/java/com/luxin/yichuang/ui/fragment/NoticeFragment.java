@@ -20,8 +20,8 @@ import com.six.common.act.WebViewActivity;
 import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.i.a.a.a.g.d;
-import f.w.a.f.f;
+import f.i_.a.a.a.g.d;
+import f.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,7 +54,7 @@ public class NoticeFragment extends BaseFragment {
                 if (mainActivity == null) {
                     VipActivity.W0(NoticeFragment.this.e());
                     return;
-                } else if (f.w.a.b.b.n()) {
+                } else if (f.w_.a.b.b.n()) {
                     VipActivity.W0(NoticeFragment.this.e());
                     return;
                 } else {
@@ -66,7 +66,7 @@ public class NoticeFragment extends BaseFragment {
                 if (mainActivity == null) {
                     WebViewActivity.d0(NoticeFragment.this.e(), "推广赚钱中心", "http://go.ycxj.top/yc/h5/index.html#/pages/index/index", true);
                     return;
-                } else if (f.w.a.b.b.n()) {
+                } else if (f.w_.a.b.b.n()) {
                     WebViewActivity.d0(NoticeFragment.this.e(), "推广赚钱中心", "http://go.ycxj.top/yc/h5/index.html#/pages/index/index", true);
                     return;
                 } else {
@@ -99,7 +99,7 @@ public class NoticeFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("getBannerData:" + str);
+            f.w_.a.m.a.c("getBannerData:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -119,7 +119,7 @@ public class NoticeFragment extends BaseFragment {
                 NoticeFragment.this.g.addAll(baseObjectResponse.getData());
             }
             NoticeFragment.this.h.notifyDataSetChanged();
-            f.w.a.m.a.b("aaat", "notifyDataSetChanged:");
+            f.w_.a.m.a.b("aaat", "notifyDataSetChanged:");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -136,7 +136,7 @@ public class NoticeFragment extends BaseFragment {
     }
 
     public final void A() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).d().f(b()), new b());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).d().f(b()), new b());
     }
 
     @Override // com.six.common.base.BaseFragment

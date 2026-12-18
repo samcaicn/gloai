@@ -50,7 +50,7 @@ public class LibH5PayActivity extends LibBaseActivity {
 
         @Override // android.webkit.WebViewClient
         public boolean shouldOverrideUrlLoading(WebView webView, String str) {
-            f.v.a.h.b.a(LibH5PayActivity.this.f303f, "url::" + str);
+            f.v_.a.h.b.a(LibH5PayActivity.this.f303f, "url::" + str);
             try {
             } catch (Exception e) {
                 e.printStackTrace();
@@ -106,7 +106,7 @@ public class LibH5PayActivity extends LibBaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public boolean onKeyDown(int i, KeyEvent keyEvent) {
         if (i == 4) {
-            setResult(f.v.a.e.a.f413f);
+            setResult(f.v_.a.e.a.f413f);
             finish();
         }
         return super.onKeyDown(i, keyEvent);
@@ -116,7 +116,7 @@ public class LibH5PayActivity extends LibBaseActivity {
     public void onResume() {
         super/*androidx.fragment.app.FragmentActivity*/.onResume();
         if (this.d) {
-            setResult(f.v.a.e.a.e);
+            setResult(f.v_.a.e.a.e);
             finish();
         }
     }
@@ -124,8 +124,8 @@ public class LibH5PayActivity extends LibBaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public void t() {
         try {
-            String stringExtra = getIntent().getStringExtra(f.v.a.e.a.c);
-            f.v.a.h.b.a(this.f303f, "content_url::" + stringExtra);
+            String stringExtra = getIntent().getStringExtra(f.v_.a.e.a.c);
+            f.v_.a.h.b.a(this.f303f, "content_url::" + stringExtra);
             if (stringExtra != null) {
                 WebSettings settings = this.b.getSettings();
                 settings.setSavePassword(false);
@@ -143,7 +143,7 @@ public class LibH5PayActivity extends LibBaseActivity {
                 String encode = URLEncoder.encode(stringExtra, "utf-8");
                 String encode2 = URLEncoder.encode("http://kaolamobi.com", "utf-8");
                 this.b.loadUrl("http://paysdk.paiming666.com/paysdk/666/api/getWeixinH5PayAddOrder?mwebUrl=" + encode + "&mwebUrlredirect=" + encode2);
-                f.v.a.h.b.a(this.f303f, "微信: http://paysdk.paiming666.com/paysdk/666/api/getWeixinH5PayAddOrder?mwebUrl=" + encode + "&mwebUrlredirect=" + encode2);
+                f.v_.a.h.b.a(this.f303f, "微信: http://paysdk.paiming666.com/paysdk/666/api/getWeixinH5PayAddOrder?mwebUrl=" + encode + "&mwebUrlredirect=" + encode2);
                 this.b.setWebViewClient(new b());
             }
         } catch (Exception e) {

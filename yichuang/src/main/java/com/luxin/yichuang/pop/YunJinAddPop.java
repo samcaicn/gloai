@@ -23,9 +23,9 @@ import com.luxin.yichuang.view.jgg.PointView;
 import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.luxin.yichuang.zb.view.DoubleClickViewGroup;
 import com.six.common.pop.TipPop;
-import f.a.c.m1;
-import f.r.a.n.g.v;
-import f.r.a.p.e0;
+import f.a_.c_.m1;
+import f.r_.a.n.g.v;
+import f.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -148,12 +148,12 @@ public class YunJinAddPop extends BasePopupWindow {
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                f.w.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                f.w.a.m.b.f("最多输入30秒");
+                f.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             YunJinAddPop.this.tvYunJinAnimTime.setText(parseFloat + "秒");
@@ -164,16 +164,16 @@ public class YunJinAddPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.w.a.i.b.a {
+    public class e implements f.w_.a.i.b.a {
         public e() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             YunJinAddPop.this.llYunJinSave.performClick();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             YunJinAddPop.this.A0();
             YunJinAddPop.this.f();
@@ -192,14 +192,14 @@ public class YunJinAddPop extends BasePopupWindow {
         public void onClick(View view) {
             String a = this.a.a();
             if (TextUtils.isEmpty(a)) {
-                f.w.a.m.b.f("运镜名称不能为空");
+                f.w_.a.m.b.f("运镜名称不能为空");
                 return;
             }
             boolean z = !a.equals(YunJinAddPop.this.r.getYunJinName());
             Iterator<YunJinEntity> it = v.e().i().iterator();
             while (it.hasNext()) {
                 if (TextUtils.equals(it.next().getYunJinName(), a)) {
-                    f.w.a.m.b.f("运镜名称已经存在");
+                    f.w_.a.m.b.f("运镜名称已经存在");
                     return;
                 }
             }
@@ -326,10 +326,10 @@ public class YunJinAddPop extends BasePopupWindow {
                 float centerY = locusanimbean.getCenterY(false);
                 float rotate = locusanimbean.getRotate();
                 float alphaNeed = locusanimbean.getAlphaNeed();
-                f.w.a.m.a.b("aaax", "desWBl:" + zoomBl);
-                f.w.a.m.a.b("aaax", "desHBl:" + zoomBl2);
-                f.w.a.m.a.b("aaax", "desX:" + centerX);
-                f.w.a.m.a.b("aaax", "desY:" + centerY);
+                f.w_.a.m.a.b("aaax", "desWBl:" + zoomBl);
+                f.w_.a.m.a.b("aaax", "desHBl:" + zoomBl2);
+                f.w_.a.m.a.b("aaax", "desX:" + centerX);
+                f.w_.a.m.a.b("aaax", "desY:" + centerY);
                 YunJinAddPop.this.C0(animTimeLong, this.a, scaleX, scaleY, translationX, translationY, rotation, K, zoomBl, zoomBl2, centerX, centerY, rotate, alphaNeed);
             } catch (Exception unused) {
             }
@@ -438,7 +438,7 @@ public class YunJinAddPop extends BasePopupWindow {
 
         @Override // com.luxin.yichuang.view.jgg.LockPatternView.a
         public void d(List<PointView> list) {
-            f.w.a.m.a.b("aaat", "onPatternList:" + list.size());
+            f.w_.a.m.a.b("aaat", "onPatternList:" + list.size());
             YunJinAddPop.this.n.clear();
             YunJinAddPop.this.p.clear();
             for (PointView pointView : list) {
@@ -531,7 +531,7 @@ public class YunJinAddPop extends BasePopupWindow {
         @Override // com.luxin.yichuang.view.jgg.CenterSeekBar.a
         public void a(CenterSeekBar centerSeekBar, int i, boolean z) {
             if (centerSeekBar.isPressed()) {
-                f.w.a.m.a.b("aaax", "角度：" + i);
+                f.w_.a.m.a.b("aaax", "角度：" + i);
                 if (i < 0) {
                     YunJinAddPop.this.tvLeftRotate.setText("左" + Math.abs(i) + "度");
                     YunJinAddPop.this.tvRightRotate.setText("右0度");
@@ -571,7 +571,7 @@ public class YunJinAddPop extends BasePopupWindow {
                 if (YunJinAddPop.this.q != null) {
                     YunJinAddPop.this.q.setAlpha(i);
                     if (YunJinAddPop.this.x != null) {
-                        f.w.a.m.a.b("aaat", "editLocusAnimBean.getAlphaNeed():" + YunJinAddPop.this.q.getAlphaNeed());
+                        f.w_.a.m.a.b("aaat", "editLocusAnimBean.getAlphaNeed():" + YunJinAddPop.this.q.getAlphaNeed());
                         YunJinAddPop.this.x.y0(YunJinAddPop.this.q.getAlphaNeed());
                     }
                 }
@@ -742,7 +742,7 @@ public class YunJinAddPop extends BasePopupWindow {
             return;
         }
         this.s = yunJinEntity;
-        List<BgBean.locusAnimBean> list = (List) f.w.a.m.f.c().fromJson(yunJinEntity.getYunJinListJson(), new h(this).getType());
+        List<BgBean.locusAnimBean> list = (List) f.w_.a.m.f.c().fromJson(yunJinEntity.getYunJinListJson(), new h(this).getType());
         if (this.s.getJsonType() == 1) {
             int i2 = 0;
             for (BgBean.locusAnimBean locusanimbean : list) {
@@ -791,7 +791,7 @@ public class YunJinAddPop extends BasePopupWindow {
         }
         this.m.clear();
         this.m.addAll(list);
-        List list2 = (List) f.w.a.m.f.c().fromJson(yunJinEntity.getYunJinSelListJson(), new i(this).getType());
+        List list2 = (List) f.w_.a.m.f.c().fromJson(yunJinEntity.getYunJinSelListJson(), new i(this).getType());
         this.n.clear();
         Iterator it = list2.iterator();
         while (it.hasNext()) {
@@ -816,7 +816,7 @@ public class YunJinAddPop extends BasePopupWindow {
         if (this.k != null) {
             A0();
             this.o.clear();
-            f.w.a.m.a.b("aaat", "playYunJin_selLocusAnimBeanList:" + this.n.size());
+            f.w_.a.m.a.b("aaat", "playYunJin_selLocusAnimBeanList:" + this.n.size());
             this.o.addAll(this.n);
             this.o.add(this.l);
             BgBean.locusAnimBean locusanimbean = this.o.get(0);
@@ -880,7 +880,7 @@ public class YunJinAddPop extends BasePopupWindow {
             YunJinEntity yunJinEntity2 = new YunJinEntity();
             this.r = yunJinEntity2;
             w0(yunJinEntity2);
-            this.v = f.w.a.m.f.a(this.r);
+            this.v = f.w_.a.m.f.a(this.r);
             this.m.clear();
             for (int i2 = 0; i2 < 9; i2++) {
                 BgBean.locusAnimBean locusanimbean = new BgBean.locusAnimBean();
@@ -904,11 +904,11 @@ public class YunJinAddPop extends BasePopupWindow {
             }
             this.tvYunJinName.post(new s());
         } else {
-            this.v = f.w.a.m.f.a(yunJinEntity);
-            List list = (List) f.w.a.m.f.c().fromJson(yunJinEntity.getYunJinListJson(), new a(this).getType());
+            this.v = f.w_.a.m.f.a(yunJinEntity);
+            List list = (List) f.w_.a.m.f.c().fromJson(yunJinEntity.getYunJinListJson(), new a(this).getType());
             this.m.clear();
             this.m.addAll(list);
-            List list2 = (List) f.w.a.m.f.c().fromJson(yunJinEntity.getYunJinSelListJson(), new b(this).getType());
+            List list2 = (List) f.w_.a.m.f.c().fromJson(yunJinEntity.getYunJinSelListJson(), new b(this).getType());
             this.t = yunJinEntity.getIsOpenLoop();
             this.tvYunJinName.post(new c(list2));
         }
@@ -991,9 +991,9 @@ public class YunJinAddPop extends BasePopupWindow {
                 return;
             case 2131362404:
                 this.r.setIsOpenLoop(this.t);
-                this.r.setYunJinListJson(f.w.a.m.f.a(this.m));
-                this.r.setYunJinSelListJson(f.w.a.m.f.a(this.p));
-                if (this.p.size() <= 0 || TextUtils.equals(this.v, f.w.a.m.f.a(this.r))) {
+                this.r.setYunJinListJson(f.w_.a.m.f.a(this.m));
+                this.r.setYunJinSelListJson(f.w_.a.m.f.a(this.p));
+                if (this.p.size() <= 0 || TextUtils.equals(this.v, f.w_.a.m.f.a(this.r))) {
                     A0();
                     f();
                     return;
@@ -1047,16 +1047,16 @@ public class YunJinAddPop extends BasePopupWindow {
                     YunJinEntity yunJinEntity = new YunJinEntity();
                     yunJinEntity.setYunJinName(this.r.getYunJinName());
                     yunJinEntity.setIsOpenLoop(this.t);
-                    yunJinEntity.setYunJinListJson(f.w.a.m.f.a(this.m));
-                    yunJinEntity.setYunJinSelListJson(f.w.a.m.f.a(this.p));
+                    yunJinEntity.setYunJinListJson(f.w_.a.m.f.a(this.m));
+                    yunJinEntity.setYunJinSelListJson(f.w_.a.m.f.a(this.p));
                     yunJinEntity.setCreateTime(System.currentTimeMillis());
                     List<YunJinEntity> i3 = v.e().i();
                     yunJinEntity.setPx(i3.size() > 0 ? 1 + i3.get(i3.size() - 1).getPx() : 1);
                     v.e().g(yunJinEntity);
                 } else {
                     this.r.setIsOpenLoop(this.t);
-                    this.r.setYunJinListJson(f.w.a.m.f.a(this.m));
-                    this.r.setYunJinSelListJson(f.w.a.m.f.a(this.p));
+                    this.r.setYunJinListJson(f.w_.a.m.f.a(this.m));
+                    this.r.setYunJinSelListJson(f.w_.a.m.f.a(this.p));
                     v.e().j(this.r);
                 }
                 A0();
@@ -1066,7 +1066,7 @@ public class YunJinAddPop extends BasePopupWindow {
                 while (i2 < this.p.size()) {
                     if (this.p.get(i2).intValue() == this.w) {
                         if (i2 < 1) {
-                            f.w.a.m.b.f("当前已经是第一个点了");
+                            f.w_.a.m.b.f("当前已经是第一个点了");
                             return;
                         }
                         int intValue = this.p.get(i2 - 1).intValue();
@@ -1081,7 +1081,7 @@ public class YunJinAddPop extends BasePopupWindow {
                 while (i2 < this.p.size()) {
                     if (this.p.get(i2).intValue() == this.w) {
                         if (i2 > this.p.size() - 2) {
-                            f.w.a.m.b.f("当前已经是最后一个点了");
+                            f.w_.a.m.b.f("当前已经是最后一个点了");
                             return;
                         }
                         int intValue2 = this.p.get(i2 + 1).intValue();

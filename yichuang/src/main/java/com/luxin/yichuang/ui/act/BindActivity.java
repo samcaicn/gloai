@@ -9,9 +9,9 @@ import butterknife.BindView;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.app.MyActivity;
-import f.r.a.d.a1;
-import f.r.a.d.b1;
-import f.w.a.m.a;
+import f.r_.a.d.a1;
+import f.r_.a.d.b1;
+import f.w_.a.m.a;
 import org.greenrobot.eventbus.ThreadMode;
 import q.a.a.l;
 

@@ -11,7 +11,7 @@ import com.bytedance.android.livesdk.message.model.af;
 import com.bytedance.android.livesdk.message.model.ag;
 import com.bytedance.android.livesdk.message.model.ah;
 import com.bytedance.android.livesdkapi.depend.handler.WeakHandler;
-import com.ss.ugc.live.b.a.c.d;
+import com.ss.ugc.live.b.a.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Collection;
 import java.util.HashSet;
@@ -39,19 +39,19 @@ public final class DoodleGiftMessageInterceptor implements c, WeakHandler.IHandl
     public void a() {
     }
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, af.class)) {
             af afVar = (af) ZeusTransformUtils.preCheckCast(bVar2, af.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.b.a.c("DoodleGiftInterceptor", "收到 DoodleGiftMessage: " + afVar);
+            com.bytedance.android.live.core.b_.a.c("DoodleGiftInterceptor", "收到 DoodleGiftMessage: " + afVar);
             if (afVar.f() == null) {
-                com.bytedance.android.live.core.b.a.e("DoodleGiftInterceptor", "doodleGiftMessage#fromUser is null! messageId = " + afVar.getMessageId());
+                com.bytedance.android.live.core.b_.a.e("DoodleGiftInterceptor", "doodleGiftMessage#fromUser is null! messageId = " + afVar.getMessageId());
                 return true;
             }
             ag j = afVar.j();
             Set<Long> set = (Set) ZeusTransformUtils.preCheckCast((Object) null, Set.class, "com.byted.broadcast.lite");
             if (j == null || j.a() == null) {
-                com.bytedance.android.live.core.b.a.e("DoodleGiftInterceptor", "DoodleGiftMessage#compose is null! messageId = " + afVar.getMessageId());
+                com.bytedance.android.live.core.b_.a.e("DoodleGiftInterceptor", "DoodleGiftMessage#compose is null! messageId = " + afVar.getMessageId());
                 return true;
             }
             List<ah> a2 = j.a();
@@ -70,7 +70,7 @@ public final class DoodleGiftMessageInterceptor implements c, WeakHandler.IHandl
             if (set != null && (!((Collection) ZeusTransformUtils.preCheckCast(set, Collection.class, "com.byted.broadcast.lite")).isEmpty())) {
                 a(afVar, set);
                 b();
-                com.bytedance.android.live.core.b.a.c("DoodleGiftInterceptor", "DoodleGiftMessage#intercept due to no images, ids=" + set);
+                com.bytedance.android.live.core.b_.a.c("DoodleGiftInterceptor", "DoodleGiftMessage#intercept due to no images, ids=" + set);
                 return true;
             }
         }
@@ -130,7 +130,7 @@ public final class DoodleGiftMessageInterceptor implements c, WeakHandler.IHandl
         }
 
         public final void a() {
-            com.bytedance.android.live.core.b.a.e("DoodleGiftInterceptor", "DoodleGiftMessage#download doodle image fail, drop this message");
+            com.bytedance.android.live.core.b_.a.e("DoodleGiftInterceptor", "DoodleGiftMessage#download doodle image fail, drop this message");
             if (this.c) {
                 return;
             }
@@ -149,7 +149,7 @@ public final class DoodleGiftMessageInterceptor implements c, WeakHandler.IHandl
             int i = this.b - 1;
             this.b = i;
             if (i <= 0) {
-                com.bytedance.android.live.core.b.a.c("DoodleGiftInterceptor", "DoodleGiftMessage#download doodle image done, schedule DoodleGiftMessage again");
+                com.bytedance.android.live.core.b_.a.c("DoodleGiftInterceptor", "DoodleGiftMessage#download doodle image done, schedule DoodleGiftMessage again");
                 DoodleGiftMessageInterceptor.this.f.removeMessages(1);
                 DoodleGiftMessageInterceptor.this.d = false;
                 DoodleGiftMessageInterceptor.this.b();
@@ -170,7 +170,7 @@ public final class DoodleGiftMessageInterceptor implements c, WeakHandler.IHandl
                 d dVar = DoodleGiftMessageInterceptor.this.e;
                 if (dVar != null) {
                     Pair pair = b.this.d;
-                    dVar.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(pair != null ? (af) ZeusTransformUtils.preCheckCast(pair.second, af.class, "com.byted.broadcast.lite") : null, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), true);
+                    dVar.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(pair != null ? (af) ZeusTransformUtils.preCheckCast(pair.second, af.class, "com.byted.broadcast.lite") : null, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), true);
                 }
             }
         }

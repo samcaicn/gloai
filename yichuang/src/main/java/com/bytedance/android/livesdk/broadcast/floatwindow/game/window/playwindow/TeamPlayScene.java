@@ -99,7 +99,7 @@ public final class TeamPlayScene extends Scene {
                 sb.append(teamPlaySubmitResp != null ? teamPlaySubmitResp.getA() : null);
                 sb.append(", prompts:");
                 sb.append(teamPlaySubmitResp != null ? teamPlaySubmitResp.getB() : null);
-                com.bytedance.android.live.core.b.a.e("TeamPlayScene", sb.toString());
+                com.bytedance.android.live.core.b_.a.e("TeamPlayScene", sb.toString());
                 h.a.a(teamPlaySubmitResp != null ? teamPlaySubmitResp.getB() : null);
             }
         }
@@ -158,7 +158,7 @@ public final class TeamPlayScene extends Scene {
 
         public final void a(int i, String str) {
             h.a.a(str);
-            com.bytedance.android.live.core.b.a.e("TeamPlayScene", "openTeamPlay error errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("TeamPlayScene", "openTeamPlay error errorCode: " + i + ", errMsg: " + str);
         }
     }
 

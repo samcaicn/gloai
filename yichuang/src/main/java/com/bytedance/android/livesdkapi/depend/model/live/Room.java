@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.base.model.ImageModel;
-import com.bytedance.android.live.base.model.d;
+import com.bytedance.android.live.base.model.d_;
 import com.bytedance.android.live.base.model.live.RoomStats;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.base.model.user.h;

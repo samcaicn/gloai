@@ -11,7 +11,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TabFragmentAdapter;
 import com.luxin.yichuang.ui.fragment.MaterialTgMeFragment;
 import com.six.common.base.BaseActivity;
-import f.r.a.d.g0;
+import f.r_.a.d.g0;
 import java.util.ArrayList;
 import org.greenrobot.eventbus.ThreadMode;
 import q.a.a.c;
@@ -44,7 +44,7 @@ public class ScTgMeTgActivity extends BaseActivity {
         public void onTabSelected(TabLayout.Tab tab) {
             if (ScTgMeTgActivity.this.tabLayout.isEnabled()) {
                 View customView = tab.getCustomView();
-                f.w.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
+                f.w_.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
                 if (customView == null) {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }

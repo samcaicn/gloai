@@ -26,11 +26,11 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
-import f.r.a.d.w;
-import f.r.a.p.d0;
-import f.r.a.p.e0;
-import f.r.a.p.n;
-import f.w.a.m.f;
+import f.r_.a.d.w;
+import f.r_.a.p.d0;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -100,7 +100,7 @@ public class FloatVoiceView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -315,7 +315,7 @@ public class FloatVoiceView extends FrameLayout {
             Collections.reverse(this.b);
             sb.reverse();
             d0.a = sb.toString();
-            f.w.a.m.a.b("aaat", "遥控器TierUtils.selBgTierRelation:" + d0.a);
+            f.w_.a.m.a.b("aaat", "遥控器TierUtils.selBgTierRelation:" + d0.a);
             this.a.notifyDataSetChanged();
         }
         if (wVar.d() == 18 && !TextUtils.isEmpty(c2)) {

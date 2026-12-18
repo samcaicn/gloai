@@ -15,16 +15,16 @@ public final class e {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (aiVar != null && !aiVar.M()) {
-            String h = com.bytedance.bdinstall.l.q.h(context2, aiVar);
+            String h = com.bytedance.bdinstall.l_.q.h(context2, aiVar);
             if (!TextUtils.isEmpty(h)) {
                 map2.put("mac_address", h);
             }
-            String a = com.bytedance.bdinstall.l.q.a(context2, aiVar);
+            String a = com.bytedance.bdinstall.l_.q.a(context2, aiVar);
             if (!au.b(a)) {
                 map2.put("uuid", a);
             }
         }
-        String b = com.bytedance.bdinstall.f.a.a().b();
+        String b = com.bytedance.bdinstall.f_.a.a().b();
         if (!TextUtils.isEmpty(b)) {
             map2.put("aliyun_uuid", b);
         }
@@ -46,8 +46,8 @@ public final class e {
         String[] c;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (!aiVar.M()) {
-            d.a(sb, "build_serial", com.bytedance.bdinstall.l.q.g(context2, aiVar));
-            if (aiVar.z() && (c = com.bytedance.bdinstall.l.q.c(context2, aiVar)) != null && c.length > 0) {
+            d.a(sb, "build_serial", com.bytedance.bdinstall.l_.q.g(context2, aiVar));
+            if (aiVar.z() && (c = com.bytedance.bdinstall.l_.q.c(context2, aiVar)) != null && c.length > 0) {
                 String str = c[0];
                 for (int i = 1; i < c.length; i++) {
                     str = str + "," + c[i];

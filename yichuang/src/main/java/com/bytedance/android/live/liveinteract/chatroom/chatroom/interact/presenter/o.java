@@ -14,12 +14,12 @@ import com.bytedance.android.live.core.rxutils.autodispose.ac;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.linkpk.c;
-import com.bytedance.android.live.liveinteract.api.b.b.a.a;
+import com.bytedance.android.live.liveinteract.api.b.b.a_.a;
 import com.bytedance.android.live.liveinteract.api.l;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkControlWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.api.PkFeedbackApi;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.PkFeedbackDialog;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b;
 import com.bytedance.android.live.liveinteract.pk.PkControlWidget;
 import com.bytedance.android.live.liveinteract.plantform.a.k;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
@@ -27,7 +27,7 @@ import com.bytedance.android.live.broadcast.api.game.interactgame.IInteractGameM
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livesdk.chatroom.event.u;
 import com.bytedance.android.livesdk.chatroom.event.v;
-import com.bytedance.android.livesdk.chatroom.g.e;
+import com.bytedance.android.livesdk.chatroom.g_.e;
 import com.bytedance.android.livesdk.chatroom.presenter.n;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
@@ -42,8 +42,8 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.BanUser;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -223,7 +223,7 @@ public class o extends n<a> implements Observer<d>, g {
                 o.this.a(exc.getMessage(), j);
             }
 
-            public void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+            public void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
                 super.updateConfig(bVar);
                 a.l lVar = o.this.k() ? a.l.e : a.l.d;
                 o.this.l = new b(lVar);
@@ -237,7 +237,7 @@ public class o extends n<a> implements Observer<d>, g {
                     bVar.d(false);
                     bVar.a(booleanValue ? a.g.c : a.g.b);
                 }
-                o.this.l.a((com.ss.avframework.livestreamv2.c.b.e.a) bVar);
+                o.this.l.a((com.ss.avframework.livestreamv2.c_.b_.e_.a) bVar);
                 o.this.f.aF = bVar.q() == a.g.c;
             }
         };
@@ -271,7 +271,7 @@ public class o extends n<a> implements Observer<d>, g {
                     this.k.a(this.q);
                     d();
                     this.l = new b(a.l.e);
-                    com.ss.avframework.livestreamv2.c.b.e.a i = this.k.i();
+                    com.ss.avframework.livestreamv2.c_.b_.e_.a i = this.k.i();
                     i.d(2);
                     this.l.a(i);
                     this.k.a(this.l);
@@ -347,10 +347,10 @@ public class o extends n<a> implements Observer<d>, g {
         super.detachView();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         List list;
         BanUser banUser;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, ca.class)) {
             int type = ((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).getType();
             if (type == 105) {
@@ -541,11 +541,11 @@ public class o extends n<a> implements Observer<d>, g {
             com.bytedance.android.livesdk.message.f fVar = new com.bytedance.android.livesdk.message.f();
             fVar.i = z ? 100102 : 100101;
             fVar.e = String.valueOf(((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b());
-            fVar.g = this.f.o;
+            fVar.g = this.f.o_;
             fVar.b = "0";
             fVar.c = "0";
             fVar.d = "0";
-            ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV3(this.f.f4368c, GsonHelper.get().toJson(fVar), (long[]) null, 1).as(r()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$o$XUa5uZPS4pNqhmy-zmojFxiQlRw
+            ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV3(this.f.f4368c, GsonHelper.get().toJson(fVar), (long[]) null, 1).as(r()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$o$XUa5uZPS4pNqhmy-zmojFxiQlRw
                 public final void accept(Object obj) {
                     o.b((com.bytedance.android.live.network.response.d) obj);
                 }
@@ -584,10 +584,10 @@ public class o extends n<a> implements Observer<d>, g {
         for (int i = 0; i < length; i++) {
             if (TextUtils.equals(strArr[i], valueOf) && zArr[i]) {
                 e eVar = this.m;
-                if (eVar == null || !ZeusTransformUtils.instanceOf(eVar, com.bytedance.android.livesdk.chatroom.g.d.class)) {
+                if (eVar == null || !ZeusTransformUtils.instanceOf(eVar, com.bytedance.android.livesdk.chatroom.g_.d.class)) {
                     return;
                 }
-                ((com.bytedance.android.livesdk.chatroom.g.d) ZeusTransformUtils.preCheckCast(this.m, com.bytedance.android.livesdk.chatroom.g.d.class, "com.byted.broadcast.lite")).c();
+                ((com.bytedance.android.livesdk.chatroom.g_.d) ZeusTransformUtils.preCheckCast(this.m, com.bytedance.android.livesdk.chatroom.g_.d.class, "com.byted.broadcast.lite")).c();
                 return;
             }
         }
@@ -650,14 +650,14 @@ public class o extends n<a> implements Observer<d>, g {
         } catch (JSONException e) {
             e.printStackTrace();
         }
-        ((y) ZeusTransformUtils.preCheckCast(((PkFeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PkFeedbackApi.class), PkFeedbackApi.class, "com.byted.broadcast.lite")).feedback(hashMap).as(r()), y.class, "com.byted.broadcast.lite")).a();
+        ((y) ZeusTransformUtils.preCheckCast(((PkFeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PkFeedbackApi.class), PkFeedbackApi.class, "com.byted.broadcast.lite")).feedback(hashMap).as(r()), y.class, "com.byted.broadcast.lite")).a();
     }
 
     public void n_() {
         this.f.a("data_link_state", c.EnumC0109c.SELF_JOIN);
         boolean b2 = l.b(((Integer) ZeusTransformUtils.preCheckCast(this.e.b("data_link_state", 0), Integer.class, "com.byted.broadcast.lite")).intValue(), 2);
         final long currentTimeMillis = System.currentTimeMillis();
-        ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).joinChannelV3(this.f.f4368c, b2 ? 1 : 0, 1, 0L).as(r()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$o$D77o5Bj6gHIkcFptC3zo_CMPKJc
+        ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).joinChannelV3(this.f.f4368c, b2 ? 1 : 0, 1, 0L).as(r()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$o$D77o5Bj6gHIkcFptC3zo_CMPKJc
             public final void accept(Object obj) {
                 o.this.a(currentTimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -671,7 +671,7 @@ public class o extends n<a> implements Observer<d>, g {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(long j, com.bytedance.android.live.network.response.d dVar) throws Exception {
         this.f.a("data_link_state", c.EnumC0109c.SELF_JOIN_SUCCEED);
-        com.bytedance.android.live.liveinteract.api.c.d.a(this.f.l, String.valueOf(dVar), System.currentTimeMillis() - j);
+        com.bytedance.android.live.liveinteract.api.c_.d.a(this.f.l, String.valueOf(dVar), System.currentTimeMillis() - j);
         if (((Boolean) ZeusTransformUtils.preCheckCast(this.e.b("data_is_need_wait_encoder_format_changed_msg", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && !((Boolean) ZeusTransformUtils.preCheckCast(this.e.b("cdm_video_encoder_format_changed", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             this.e.a("cdm_video_encoder_format_changed", new Observer<d>() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.o.2
                 @Override // androidx.lifecycle.Observer
@@ -708,8 +708,8 @@ public class o extends n<a> implements Observer<d>, g {
         if (getViewInterface() != null) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).b("join_channel_error");
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            th2 = Integer.valueOf(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            th2 = Integer.valueOf(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b());
         } else {
             th2 = th.toString();
         }
@@ -728,7 +728,7 @@ public class o extends n<a> implements Observer<d>, g {
         this.f.a("data_pk_team_task_state", c.h.DISABLED);
         boolean b2 = l.b(((Integer) ZeusTransformUtils.preCheckCast(this.e.b("data_link_state", 0), Integer.class, "com.byted.broadcast.lite")).intValue(), 2);
         System.currentTimeMillis();
-        ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).finishV3(this.f.f4368c, b2 ? 1 : 0, str).as(s()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$o$qJXZRR3gbzziq4z_maIRTmr_CEE
+        ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).finishV3(this.f.f4368c, b2 ? 1 : 0, str).as(s()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$o$qJXZRR3gbzziq4z_maIRTmr_CEE
             public final void accept(Object obj) {
                 o.this.a((com.bytedance.android.live.network.response.d) obj);
             }
@@ -770,7 +770,7 @@ public class o extends n<a> implements Observer<d>, g {
             com.bytedance.android.live.liveinteract.plantform.a.j.e.a().i().g();
             HashMap hashMap = new HashMap();
             hashMap.put("target_linkmic_id", this.f.h);
-            com.bytedance.android.live.liveinteract.api.c.c.a("rtc_mute_other", hashMap, c.h());
+            com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_mute_other", hashMap, c.h());
             return;
         }
         if (this.k == null || this.f.h == null) {
@@ -781,7 +781,7 @@ public class o extends n<a> implements Observer<d>, g {
         this.k.g();
         HashMap hashMap2 = new HashMap();
         hashMap2.put("target_linkmic_id", this.f.h);
-        com.bytedance.android.live.liveinteract.api.c.c.a("rtc_mute_other", hashMap2, c.h());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("rtc_mute_other", hashMap2, c.h());
     }
 
     public void c() {
@@ -817,7 +817,7 @@ public class o extends n<a> implements Observer<d>, g {
         if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.SHOW_LINK_CROSS_ROOM_RESET_STACKTRACE.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || this.f5088b) {
             return;
         }
-        com.bytedance.android.live.core.b.a.a("ttlive_pk", "LinkCrossRoomDataHolder.unloadModule", new IllegalStateException());
+        com.bytedance.android.live.core.b_.a.a("ttlive_pk", "LinkCrossRoomDataHolder.unloadModule", new IllegalStateException());
     }
 
     private void h() {
@@ -833,7 +833,7 @@ public class o extends n<a> implements Observer<d>, g {
             this.k.a(this.m, this.q, true, true);
             this.f.a("data_link_state", c.EnumC0109c.TURN_ON_ENGINE);
             this.e.a("data_join_channel_finished", c.EnumC0109c.TURN_ON_ENGINE);
-            com.bytedance.android.live.liveinteract.api.c.d.a(String.valueOf(this.f.l));
+            com.bytedance.android.live.liveinteract.api.c_.d.a(String.valueOf(this.f.l));
             LinkControlWidget.b(PkFeedbackDialog.f4617b, this.f.aF);
         }
     }
@@ -871,7 +871,7 @@ public class o extends n<a> implements Observer<d>, g {
         }
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.a(a.CC.a().toString(), 0, 0);
         this.f.a("data_link_state", c.EnumC0109c.TURN_ON_ENGINE_SUCCEED);
-        com.bytedance.android.live.liveinteract.api.c.d.c(this.f.l);
+        com.bytedance.android.live.liveinteract.api.c_.d.c(this.f.l);
         this.h = true;
         com.bytedance.ies.sdk.widgets.a aVar = this.e;
         if (aVar != null) {
@@ -896,7 +896,7 @@ public class o extends n<a> implements Observer<d>, g {
         }
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.a(1, TTCJPayResult.TT_CJ_PAY_H5_TRIGGER_FAILED, "code: " + i + ", desc: " + str, "anchor", PkFeedbackDialog.f4617b, a.CC.a().toString());
         this.f.M = 0L;
-        com.bytedance.android.live.liveinteract.api.c.d.a(this.f.l, i);
+        com.bytedance.android.live.liveinteract.api.c_.d.a(this.f.l, i);
         c("rtc_join_channel_error");
     }
 
@@ -910,7 +910,7 @@ public class o extends n<a> implements Observer<d>, g {
         if (aVar != null) {
             aVar.a("data_interact_debug_info", new com.bytedance.android.live.liveinteract.api.b.event.b(false, null));
         }
-        com.bytedance.android.live.liveinteract.api.c.d.d(this.f.l, String.valueOf(this.f.e));
+        com.bytedance.android.live.liveinteract.api.c_.d.d(this.f.l, String.valueOf(this.f.e));
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.a(0, 0, null, "anchor", PkFeedbackDialog.f4617b, a.CC.a().toString());
     }
 
@@ -918,7 +918,7 @@ public class o extends n<a> implements Observer<d>, g {
     public void b(int i, String str) {
         com.bytedance.android.live.liveinteract.plantform.utils.LinkSlardarMonitor.b(i, str, this.f);
         g();
-        com.bytedance.android.live.liveinteract.api.c.d.a(this.f.l, i);
+        com.bytedance.android.live.liveinteract.api.c_.d.a(this.f.l, i);
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.a(1, 207, "code: " + i + ", desc: " + str, "anchor", PkFeedbackDialog.f4617b, a.CC.a().toString());
     }
 
@@ -930,7 +930,7 @@ public class o extends n<a> implements Observer<d>, g {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).d("STREAM_ON_ERROR" + str);
         }
         this.j = true;
-        com.bytedance.android.live.liveinteract.api.c.d.a(this.f.l, 401);
+        com.bytedance.android.live.liveinteract.api.c_.d.a(this.f.l, 401);
         com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.c.a(1, TTCJPayResult.TT_CJ_PAY_H5_TRIGGER_CALLBACK, "code: 401, desc: " + str, "anchor", PkFeedbackDialog.f4617b, a.CC.a().toString());
     }
 
@@ -953,7 +953,7 @@ public class o extends n<a> implements Observer<d>, g {
         if (disposable != null) {
             disposable.dispose();
         }
-        com.bytedance.android.live.liveinteract.api.c.d.a(this.f.l, System.currentTimeMillis() - this.f.M);
+        com.bytedance.android.live.liveinteract.api.c_.d.a(this.f.l, System.currentTimeMillis() - this.f.M);
         if (this.f.M > 0) {
             this.f.M = 0L;
         }

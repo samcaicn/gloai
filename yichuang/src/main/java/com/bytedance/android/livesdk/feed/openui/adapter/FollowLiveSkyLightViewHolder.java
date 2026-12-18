@@ -275,7 +275,7 @@ public final class FollowLiveSkyLightViewHolder extends com.bytedance.android.li
                 if (TextUtils.equals((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"), (CharSequence) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), CharSequence.class, "com.byted.broadcast.lite"))) {
                     return;
                 }
-                com.bytedance.android.live.core.b.a.e("FollowLiveSkyLightViewHolder", "adRawString is_other_channel unexpected: isOtherChannel=" + str + ", remote=" + ((String) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), String.class, "com.byted.broadcast.lite")) + "; set as remote");
+                com.bytedance.android.live.core.b_.a.e("FollowLiveSkyLightViewHolder", "adRawString is_other_channel unexpected: isOtherChannel=" + str + ", remote=" + ((String) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), String.class, "com.byted.broadcast.lite")) + "; set as remote");
                 if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(hashMap.get("is_other_channel"), CharSequence.class, "com.byted.broadcast.lite"))) {
                     return;
                 }

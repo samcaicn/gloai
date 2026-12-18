@@ -113,7 +113,7 @@ public class a implements View.OnClickListener, b {
             return;
         }
         if (d(aVar)) {
-            com.bytedance.android.live.core.b.a.b("DefaultEntryController", "start intercept enter message.");
+            com.bytedance.android.live.core.b_.a.b("DefaultEntryController", "start intercept enter message.");
         } else {
             b(aVar);
         }
@@ -254,7 +254,7 @@ public class a implements View.OnClickListener, b {
     public void b() {
         int i;
         if (!g()) {
-            com.bytedance.android.live.core.b.a.c("DefaultEntryController", "intercept play animation in pk mode");
+            com.bytedance.android.live.core.b_.a.c("DefaultEntryController", "intercept play animation in pk mode");
             return;
         }
         if (!this.e.isEmpty() && (i = this.k) < 1) {
@@ -340,7 +340,7 @@ public class a implements View.OnClickListener, b {
         if (!TextUtils.isEmpty(a2)) {
             hSImageView.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(new Uri.Builder().scheme("file").path(a2).build()).c(true), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).j());
         }
-        com.bytedance.android.livesdk.gift.effect.entry.f.a.b(aVar2, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.8
+        com.bytedance.android.livesdk.gift.effect.entry.f.a_.b(aVar2, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.8
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
                 aVar2.a();
@@ -374,7 +374,7 @@ public class a implements View.OnClickListener, b {
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ZeusTransformUtils.preCheckCast(aVar2.getLayoutParams(), ViewGroup.MarginLayoutParams.class, "com.byted.broadcast.lite");
         marginLayoutParams.bottomMargin = an.a(175.0f);
         aVar2.setLayoutParams(marginLayoutParams);
-        com.bytedance.android.livesdk.gift.effect.entry.f.a.b(aVar2, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.9
+        com.bytedance.android.livesdk.gift.effect.entry.f.a_.b(aVar2, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.9
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
                 aVar2.c();
@@ -419,7 +419,7 @@ public class a implements View.OnClickListener, b {
         ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ZeusTransformUtils.preCheckCast(cVar.getLayoutParams(), ViewGroup.MarginLayoutParams.class, "com.byted.broadcast.lite");
         marginLayoutParams.bottomMargin = this.i;
         cVar.setLayoutParams(marginLayoutParams);
-        AnimatorSet a2 = com.bytedance.android.livesdk.gift.effect.entry.f.a.a(cVar, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.10
+        AnimatorSet a2 = com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(cVar, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.10
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
             }
@@ -448,7 +448,7 @@ public class a implements View.OnClickListener, b {
         f.setX(this.f.getWidth());
         f.setY(0.0f);
         this.f.addView(f);
-        com.bytedance.android.livesdk.gift.effect.entry.f.a.a(f, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.11
+        com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(f, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.11
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
                 UserSpecialEntryView userSpecialEntryView = (UserSpecialEntryView) ZeusTransformUtils.preCheckCast(f.findViewById(ZeusTransformUtils.mapRes(R.id.view_user_special_entry, "id", "view_user_special_entry")), UserSpecialEntryView.class, "com.byted.broadcast.lite");
@@ -502,7 +502,7 @@ public class a implements View.OnClickListener, b {
                 textView.setSelected(true);
             }
         });
-        com.bytedance.android.livesdk.gift.effect.entry.f.a.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.13
+        com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.13
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 a.this.f.removeView(viewGroup);
@@ -536,7 +536,7 @@ public class a implements View.OnClickListener, b {
         }
         a(textView, aVar);
         textView.setSelected(true);
-        com.bytedance.android.livesdk.gift.effect.entry.f.a.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.14
+        com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.14
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 a.this.f.removeView(viewGroup);
@@ -562,7 +562,7 @@ public class a implements View.OnClickListener, b {
         viewGroup.setX(this.f.getWidth());
         viewGroup.setY(0.0f);
         this.f.addView(viewGroup);
-        AnimatorSet a2 = com.bytedance.android.livesdk.gift.effect.entry.f.a.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.2
+        AnimatorSet a2 = com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.2
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
                 UserEnterLevelView userEnterLevelView2 = (UserEnterLevelView) ZeusTransformUtils.preCheckCast(viewGroup.findViewById(ZeusTransformUtils.mapRes(R.id.view_user_entry, "id", "view_user_entry")), UserEnterLevelView.class, "com.byted.broadcast.lite");
@@ -612,7 +612,7 @@ public class a implements View.OnClickListener, b {
         if (!TextUtils.isEmpty(a2)) {
             hSImageView.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(new Uri.Builder().scheme("file").path(a2).build()).c(true), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).j());
         }
-        AnimatorSet b = com.bytedance.android.livesdk.gift.effect.entry.f.a.b(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.3
+        AnimatorSet b = com.bytedance.android.livesdk.gift.effect.entry.f.a_.b(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.3
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
                 UserEnterLevelView userEnterLevelView2 = (UserEnterLevelView) ZeusTransformUtils.preCheckCast(viewGroup.findViewById(ZeusTransformUtils.mapRes(R.id.view_user_entry, "id", "view_user_entry")), UserEnterLevelView.class, "com.byted.broadcast.lite");
@@ -761,7 +761,7 @@ public class a implements View.OnClickListener, b {
                 hSImageView5.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(build).c(true), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).j());
             }
         }
-        AnimatorSet a3 = com.bytedance.android.livesdk.gift.effect.entry.f.a.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.7
+        AnimatorSet a3 = com.bytedance.android.livesdk.gift.effect.entry.f.a_.a(viewGroup, new com.bytedance.android.livesdk.gift.effect.entry.a.b() { // from class: com.bytedance.android.livesdk.gift.effect.entry.c.a.7
             @Override // com.bytedance.android.livesdk.gift.effect.entry.a.b
             public void a(Animator animator) {
                 UserEnterLevelView userEnterLevelView2 = (UserEnterLevelView) ZeusTransformUtils.preCheckCast(viewGroup.findViewById(ZeusTransformUtils.mapRes(R.id.view_user_entry, "id", "view_user_entry")), UserEnterLevelView.class, "com.byted.broadcast.lite");

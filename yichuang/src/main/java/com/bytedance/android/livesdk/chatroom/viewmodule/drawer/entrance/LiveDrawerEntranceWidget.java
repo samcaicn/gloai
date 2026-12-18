@@ -107,7 +107,7 @@ public class LiveDrawerEntranceWidget extends LiveRecyclableWidget implements Ob
         this.dataCenter.a("DATA_DRAWER_LAYOUT_IS_OPEN", this).b("data_keyboard_status_douyin", this);
         c();
         if (x() && f) {
-            this.j = ((y) ZeusTransformUtils.preCheckCast(Observable.just(this).delay(5000L, TimeUnit.MILLISECONDS).compose(j.a()).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a.a(getLifecycle(), Lifecycle.Event.ON_DESTROY))), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.-$$Lambda$LiveDrawerEntranceWidget$iIhCo4BcFVDu1zZSw5fkI3VHcUw
+            this.j = ((y) ZeusTransformUtils.preCheckCast(Observable.just(this).delay(5000L, TimeUnit.MILLISECONDS).compose(j.a()).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a_.a(getLifecycle(), Lifecycle.Event.ON_DESTROY))), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.-$$Lambda$LiveDrawerEntranceWidget$iIhCo4BcFVDu1zZSw5fkI3VHcUw
                 public final void accept(Object obj) {
                     ((LiveDrawerEntranceWidget) obj).f();
                 }
@@ -190,7 +190,7 @@ public class LiveDrawerEntranceWidget extends LiveRecyclableWidget implements Ob
                 }
             }
         });
-        this.k = ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.c.b.a(0L, 1L, TimeUnit.SECONDS).take(g).compose(j.a()).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a.a(getLifecycle(), Lifecycle.Event.ON_DESTROY))), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.-$$Lambda$LiveDrawerEntranceWidget$Dic_rlKW0vDUuNR_76b5DYLjuCw
+        this.k = ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.utils.c.b.a(0L, 1L, TimeUnit.SECONDS).take(g).compose(j.a()).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a_.a(getLifecycle(), Lifecycle.Event.ON_DESTROY))), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.drawer.entrance.-$$Lambda$LiveDrawerEntranceWidget$Dic_rlKW0vDUuNR_76b5DYLjuCw
             public final void accept(Object obj) {
                 LiveDrawerEntranceWidget.a((Long) obj);
             }
@@ -450,7 +450,7 @@ public class LiveDrawerEntranceWidget extends LiveRecyclableWidget implements Ob
             hashMap.put("anchor_id", currentRoom.author().getId());
             h.a().a("livesdk_guide_bubble_show", hashMap, new Object[0]);
         } catch (WindowManager.BadTokenException unused) {
-            com.bytedance.android.live.core.b.a.c("LiveDrawerEntranceWidget.showMoreAnchorGuide", "BadTokenException");
+            com.bytedance.android.live.core.b_.a.c("LiveDrawerEntranceWidget.showMoreAnchorGuide", "BadTokenException");
         }
     }
 
@@ -496,7 +496,7 @@ public class LiveDrawerEntranceWidget extends LiveRecyclableWidget implements Ob
             this.o.showAsDropDown(this.contentView, b, b2);
             this.m.setLayerType(2, null);
         } catch (WindowManager.BadTokenException unused) {
-            com.bytedance.android.live.core.b.a.c("LiveDrawerEntranceWidget.showMoreAnchorGuide", "BadTokenException");
+            com.bytedance.android.live.core.b_.a.c("LiveDrawerEntranceWidget.showMoreAnchorGuide", "BadTokenException");
         }
     }
 

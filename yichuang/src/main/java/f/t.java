@@ -75,7 +75,7 @@ public final class t {
         }
         int length = this.a.length() + 3;
         String str = this.j;
-        return this.j.substring(length, f.a.c.a(str, length, str.length(), ":@"));
+        return this.j.substring(length, f.a_.c_.a(str, length, str.length(), ":@"));
     }
 
     public String e() {
@@ -103,7 +103,7 @@ public final class t {
     public String h() {
         int indexOf = this.j.indexOf(47, this.a.length() + 3);
         String str = this.j;
-        return this.j.substring(indexOf, f.a.c.a(str, indexOf, str.length(), "?#"));
+        return this.j.substring(indexOf, f.a_.c_.a(str, indexOf, str.length(), "?#"));
     }
 
     static void a(StringBuilder sb, List<String> list) {
@@ -118,11 +118,11 @@ public final class t {
     public List<String> i() {
         int indexOf = this.j.indexOf(47, this.a.length() + 3);
         String str = this.j;
-        int a2 = f.a.c.a(str, indexOf, str.length(), "?#");
+        int a2 = f.a_.c_.a(str, indexOf, str.length(), "?#");
         ArrayList arrayList = new ArrayList();
         while (indexOf < a2) {
             int i = indexOf + 1;
-            int a3 = f.a.c.a(this.j, i, a2, '/');
+            int a3 = f.a_.c_.a(this.j, i, a2, '/');
             arrayList.add(this.j.substring(i, a3));
             indexOf = a3;
         }
@@ -136,7 +136,7 @@ public final class t {
         }
         int indexOf = this.j.indexOf(63) + 1;
         String str = this.j;
-        return this.j.substring(indexOf, f.a.c.a(str, indexOf, str.length(), '#'));
+        return this.j.substring(indexOf, f.a_.c_.a(str, indexOf, str.length(), '#'));
     }
 
     static void b(StringBuilder sb, List<String> list) {
@@ -438,8 +438,8 @@ public final class t {
         EnumC0072a a(@Nullable t tVar, String str) {
             int a;
             int i;
-            int a2 = f.a.c.a(str, 0, str.length());
-            int b = f.a.c.b(str, a2, str.length());
+            int a2 = f.a_.c_.a(str, 0, str.length());
+            int b = f.a_.c_.b(str, a2, str.length());
             if (b(str, a2, b) != -1) {
                 if (str.regionMatches(true, a2, "https:", 0, 6)) {
                     this.a = "https";
@@ -463,14 +463,14 @@ public final class t {
                 boolean z = false;
                 boolean z2 = false;
                 while (true) {
-                    a = f.a.c.a(str, i2, b, "@/\\?#");
+                    a = f.a_.c_.a(str, i2, b, "@/\\?#");
                     char charAt = a != b ? str.charAt(a) : (char) 65535;
                     if (charAt == 65535 || charAt == c3 || charAt == '/' || charAt == '\\' || charAt == c2) {
                         break;
                     }
                     if (charAt == '@') {
                         if (!z) {
-                            int a3 = f.a.c.a(str, i2, a, ':');
+                            int a3 = f.a_.c_.a(str, i2, a, ':');
                             i = a;
                             String a4 = t.a(str, i2, a3, " \"':;<=>@[]^`{}|/\\?#", true, false, false, true, null);
                             if (z2) {
@@ -519,10 +519,10 @@ public final class t {
                     e(tVar.j());
                 }
             }
-            int a5 = f.a.c.a(str, a2, b, "?#");
+            int a5 = f.a_.c_.a(str, a2, b, "?#");
             a(str, a2, a5);
             if (a5 < b && str.charAt(a5) == '?') {
-                int a6 = f.a.c.a(str, a5, b, '#');
+                int a6 = f.a_.c_.a(str, a5, b, '#');
                 this.f1591g = t.b(t.a(str, a5 + 1, a6, " \"'<>#", true, false, true, true, null));
                 a5 = a6;
             }
@@ -550,7 +550,7 @@ public final class t {
                 if (i3 >= i2) {
                     return;
                 }
-                i = f.a.c.a(str, i3, i2, "/\\");
+                i = f.a_.c_.a(str, i3, i2, "/\\");
                 boolean z = i < i2;
                 a(str, i3, i, z, true);
                 if (z) {
@@ -656,7 +656,7 @@ public final class t {
         }
 
         private static String e(String str, int i, int i2) {
-            return f.a.c.a(t.a(str, i, i2, false));
+            return f.a_.c_.a(t.a(str, i, i2, false));
         }
 
         private static int f(String str, int i, int i2) {
@@ -705,8 +705,8 @@ public final class t {
         while (i < i2) {
             int codePointAt = str.codePointAt(i);
             if (codePointAt == 37 && (i3 = i + 2) < i2) {
-                int a2 = f.a.c.a(str.charAt(i + 1));
-                int a3 = f.a.c.a(str.charAt(i3));
+                int a2 = f.a_.c_.a(str.charAt(i + 1));
+                int a3 = f.a_.c_.a(str.charAt(i3));
                 if (a2 != -1 && a3 != -1) {
                     cVar.k((a2 << 4) + a3);
                     i = i3;
@@ -724,7 +724,7 @@ public final class t {
 
     static boolean a(String str, int i, int i2) {
         int i3 = i + 2;
-        return i3 < i2 && str.charAt(i) == '%' && f.a.c.a(str.charAt(i + 1)) != -1 && f.a.c.a(str.charAt(i3)) != -1;
+        return i3 < i2 && str.charAt(i) == '%' && f.a_.c_.a(str.charAt(i + 1)) != -1 && f.a_.c_.a(str.charAt(i3)) != -1;
     }
 
     static String a(String str, int i, int i2, String str2, boolean z, boolean z2, boolean z3, boolean z4, Charset charset) {
@@ -755,7 +755,7 @@ public final class t {
                     if (cVar2 == null) {
                         cVar2 = new g.c();
                     }
-                    if (charset == null || charset.equals(f.a.c.f1421e)) {
+                    if (charset == null || charset.equals(f.a_.c_.f1421e)) {
                         cVar2.a(codePointAt);
                     } else {
                         cVar2.a(str, i, Character.charCount(codePointAt) + i, charset);

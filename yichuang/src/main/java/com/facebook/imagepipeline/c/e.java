@@ -36,7 +36,7 @@ public class e {
 
     public e(com.facebook.cache.disk.h hVar, com.facebook.common.f.i iVar, com.facebook.common.f.l lVar, Executor executor, Executor executor2, n nVar) {
         com.facebook.cache.disk.h hVar2 = (com.facebook.cache.disk.h) ZeusTransformUtils.wrapperContextForParams(hVar, com.facebook.cache.disk.h.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.facebook.common.f.i iVar2 = (com.facebook.common.f.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.facebook.common.f.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.facebook.common.f.i iVar2 = (com.facebook.common.f.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.facebook.common.f.i_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Executor executor3 = (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Executor executor4 = (Executor) ZeusTransformUtils.wrapperContextForParams(executor2, Executor.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         n nVar2 = (n) ZeusTransformUtils.wrapperContextForParams(nVar, n.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -82,7 +82,7 @@ public class e {
                 }
             }, this.e);
         } catch (Exception e) {
-            com.facebook.common.d.a.a(a, e, "Failed to schedule disk-cache read for %s", dVar2.a());
+            com.facebook.common.d.a_.a(a, e, "Failed to schedule disk-cache read for %s", dVar2.a());
             return a.h.a(e);
         }
     }
@@ -122,11 +122,11 @@ public class e {
         com.facebook.imagepipeline.g.e b = this.g.b(dVar2);
         if (b != null) {
             b.close();
-            com.facebook.common.d.a.a(a, "Found image for %s in staging area", dVar2.a());
+            com.facebook.common.d.a_.a(a, "Found image for %s in staging area", dVar2.a());
             this.h.c(dVar2);
             return true;
         }
-        com.facebook.common.d.a.a(a, "Did not find image for %s in staging area", dVar2.a());
+        com.facebook.common.d.a_.a(a, "Did not find image for %s in staging area", dVar2.a());
         this.h.e();
         try {
             return this.b.d(dVar2);
@@ -159,10 +159,10 @@ public class e {
                         if (!this.a.get()) {
                             com.facebook.imagepipeline.g.e b = this.c.g.b(this.b);
                             if (b != null) {
-                                com.facebook.common.d.a.a((Class<?>) e.a, "Found image for %s in staging area", this.b.a());
+                                com.facebook.common.d.a_.a((Class<?>) e.a, "Found image for %s in staging area", this.b.a());
                                 this.c.h.c(this.b);
                             } else {
-                                com.facebook.common.d.a.a((Class<?>) e.a, "Did not find image for %s in staging area", this.b.a());
+                                com.facebook.common.d.a_.a((Class<?>) e.a, "Did not find image for %s in staging area", this.b.a());
                                 this.c.h.e();
                                 try {
                                     com.facebook.common.g.a a2 = com.facebook.common.g.a.a(e.b(this.c, this.b));
@@ -181,7 +181,7 @@ public class e {
                             if (!Thread.interrupted()) {
                                 return b;
                             }
-                            com.facebook.common.d.a.a((Class<?>) e.a, "Host thread was interrupted, decreasing reference count");
+                            com.facebook.common.d.a_.a((Class<?>) e.a, "Host thread was interrupted, decreasing reference count");
                             if (b != null) {
                                 b.close();
                             }
@@ -196,7 +196,7 @@ public class e {
                 }
             }, this.e);
         } catch (Exception e) {
-            com.facebook.common.d.a.a(a, e, "Failed to schedule disk-cache read for %s", dVar2.a());
+            com.facebook.common.d.a_.a(a, e, "Failed to schedule disk-cache read for %s", dVar2.a());
             return a.h.a(e);
         }
     }
@@ -241,7 +241,7 @@ public class e {
                     }
                 });
             } catch (Exception e) {
-                com.facebook.common.d.a.a(a, e, "Failed to schedule disk-cache write for %s", dVar2.a());
+                com.facebook.common.d.a_.a(a, e, "Failed to schedule disk-cache write for %s", dVar2.a());
                 this.g.b(dVar2, eVar);
                 com.facebook.imagepipeline.g.e.d(a2);
             }
@@ -283,14 +283,14 @@ public class e {
                 }
             }, this.f);
         } catch (Exception e) {
-            com.facebook.common.d.a.a(a, e, "Failed to schedule disk-cache remove for %s", dVar2.a());
+            com.facebook.common.d.a_.a(a, e, "Failed to schedule disk-cache remove for %s", dVar2.a());
             return a.h.a(e);
         }
     }
 
     private a.h<com.facebook.imagepipeline.g.e> b(com.facebook.cache.a.d dVar, com.facebook.imagepipeline.g.e eVar) {
         com.facebook.cache.a.d dVar2 = (com.facebook.cache.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.cache.a.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.facebook.common.d.a.a(a, "Found image for %s in staging area", dVar2.a());
+        com.facebook.common.d.a_.a(a, "Found image for %s in staging area", dVar2.a());
         this.h.c(dVar2);
         return a.h.a(eVar);
     }
@@ -299,27 +299,27 @@ public class e {
         com.facebook.cache.a.d dVar2 = (com.facebook.cache.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.cache.a.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         try {
             Class<?> cls = a;
-            com.facebook.common.d.a.a(cls, "Disk cache read for %s", dVar2.a());
+            com.facebook.common.d.a_.a(cls, "Disk cache read for %s", dVar2.a());
             com.facebook.a.a a2 = this.b.a(dVar2);
             if (a2 == null) {
-                com.facebook.common.d.a.a(cls, "Disk cache miss for %s", dVar2.a());
+                com.facebook.common.d.a_.a(cls, "Disk cache miss for %s", dVar2.a());
                 this.h.f();
                 return null;
             }
-            com.facebook.common.d.a.a(cls, "Found entry in disk cache for %s", dVar2.a());
+            com.facebook.common.d.a_.a(cls, "Found entry in disk cache for %s", dVar2.a());
             this.h.d(dVar2);
             InputStream a3 = a2.a();
             try {
                 com.facebook.common.f.h a4 = this.c.a(a3, (int) a2.b());
                 a3.close();
-                com.facebook.common.d.a.a(cls, "Successful read from disk cache for %s", dVar2.a());
+                com.facebook.common.d.a_.a(cls, "Successful read from disk cache for %s", dVar2.a());
                 return a4;
             } catch (Throwable th) {
                 a3.close();
                 throw th;
             }
         } catch (IOException e) {
-            com.facebook.common.d.a.a(a, e, "Exception reading from cache for %s", dVar2.a());
+            com.facebook.common.d.a_.a(a, e, "Exception reading from cache for %s", dVar2.a());
             this.h.g();
             throw e;
         }
@@ -328,7 +328,7 @@ public class e {
     private void c(com.facebook.cache.a.d dVar, final com.facebook.imagepipeline.g.e eVar) {
         com.facebook.cache.a.d dVar2 = (com.facebook.cache.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.cache.a.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Class<?> cls = a;
-        com.facebook.common.d.a.a(cls, "About to write to disk-cache for key %s", dVar2.a());
+        com.facebook.common.d.a_.a(cls, "About to write to disk-cache for key %s", dVar2.a());
         try {
             this.b.insert(dVar2, new com.facebook.cache.a.j() { // from class: com.facebook.imagepipeline.c.e.5
                 @Override // com.facebook.cache.a.j
@@ -336,9 +336,9 @@ public class e {
                     e.this.d.a(eVar.d(), outputStream);
                 }
             });
-            com.facebook.common.d.a.a(cls, "Successful disk-cache write for key %s", dVar2.a());
+            com.facebook.common.d.a_.a(cls, "Successful disk-cache write for key %s", dVar2.a());
         } catch (IOException e) {
-            com.facebook.common.d.a.a(a, e, "Failed to write to disk-cache for key %s", dVar2.a());
+            com.facebook.common.d.a_.a(a, e, "Failed to write to disk-cache for key %s", dVar2.a());
         }
     }
 }

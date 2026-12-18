@@ -3,7 +3,7 @@ package com.bytedance.android.live.network.impl.utils;
 import android.text.TextUtils;
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.core.utils.au;
-import com.bytedance.android.live.network.a;
+import com.bytedance.android.live.network.a_;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.log.filter.i;
@@ -86,7 +86,7 @@ public class f {
     }
 
     public void b(boolean z) {
-        com.bytedance.android.live.core.b.a.e("TrialBroadcastHelper", "setEnableTrialLive = " + z);
+        com.bytedance.android.live.core.b_.a.e("TrialBroadcastHelper", "setEnableTrialLive = " + z);
         this.g = z;
         e();
     }
@@ -159,7 +159,7 @@ public class f {
             return (Map) ZeusTransformUtils.preCheckCast(GsonHelper.get().fromJson(str, new TypeToken<HashMap<String, String>>() { // from class: com.bytedance.android.live.network.impl.c.f.1
             }.getType()), Map.class, "com.byted.broadcast.lite");
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("TrialBroadcastHelper", "getMockList " + e.getMessage());
+            com.bytedance.android.live.core.b_.a.e("TrialBroadcastHelper", "getMockList " + e.getMessage());
             return null;
         }
     }

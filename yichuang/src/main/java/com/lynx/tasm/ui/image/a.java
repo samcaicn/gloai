@@ -13,7 +13,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: FrescoBackgroundImageDrawable.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public class a extends com.lynx.tasm.behavior.ui.a.c implements Drawable.Callback, j.a {
+public class a extends com.lynx.tasm.behavior.ui.a_.c implements Drawable.Callback, j.a {
     private j a;
     private Drawable b;
     private boolean c;
@@ -51,7 +51,7 @@ public class a extends com.lynx.tasm.behavior.ui.a.c implements Drawable.Callbac
         this.a = jVar;
         jVar.b(true);
         this.a.a(g.AUTO);
-        this.a.b = new e(this, context2, str) { // from class: com.lynx.tasm.ui.image.a.1
+        this.a.b = new e(this, context2, str) { // from class: com.lynx.tasm.ui.image.a_.1
             final /* synthetic */ Context a;
             final /* synthetic */ String b;
             final /* synthetic */ a c;

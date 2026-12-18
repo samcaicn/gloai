@@ -4,13 +4,13 @@ import android.app.Application;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.common.utility.reflect.ReflectUtils;
 import com.lynx.tasm.LynxEnv;
-import com.lynx.tasm.behavior.a;
-import com.lynx.tasm.behavior.b;
+import com.lynx.tasm.behavior.a_;
+import com.lynx.tasm.behavior.b_;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.behavior.ui.LynxFlattenUI;
 import com.lynx.tasm.behavior.ui.LynxUI;
-import com.lynx.tasm.d;
-import com.lynx.tasm.f;
+import com.lynx.tasm.d_;
+import com.lynx.tasm.f_;
 import com.lynx.tasm.ui.image.FlattenUIImage;
 import com.lynx.tasm.ui.image.UIImage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -47,7 +47,7 @@ public class LynxInitializer {
         }, new d() { // from class: com.bytedance.android.openlive.utils.LynxInitializer.3
         });
         LynxEnv.e().h(z);
-        LynxEnv.e().a((com.lynx.tasm.behavior.ui.a.b) new com.lynx.tasm.ui.image.b());
+        LynxEnv.e().a((com.lynx.tasm.behavior.ui.a_.b) new com.lynx.tasm.ui.image.b());
         LynxEnv.e().j(false);
         try {
             ReflectUtils.getMethod(LynxEnv.class, "enableDevtool", new Class[]{Boolean.TYPE}).invoke(LynxEnv.e(), true);

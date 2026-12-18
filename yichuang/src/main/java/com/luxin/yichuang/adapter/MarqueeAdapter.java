@@ -9,7 +9,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.noober.background.drawable.DrawableCreator;
 import com.six.common.app.CommonApp;
-import f.r.a.p.j;
+import f.r_.a.p.j;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

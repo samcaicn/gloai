@@ -296,8 +296,8 @@ public final class DouyinOpenSDKAbility implements IAuthAbility {
     private final void a(IHostDouyinOpenSDKAuth iHostDouyinOpenSDKAuth, Activity activity, AuthScope authScope) {
         IHostDouyinOpenSDKAuth iHostDouyinOpenSDKAuth2 = (IHostDouyinOpenSDKAuth) ZeusTransformUtils.wrapperContextForParams(iHostDouyinOpenSDKAuth, IHostDouyinOpenSDKAuth.class, "com.byted.broadcast.lite");
         Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
-        com.bytedance.sdk.open.douyin.a.a(new com.bytedance.sdk.open.douyin.b(iHostDouyinOpenSDKAuth2.getClientKey()));
-        com.bytedance.sdk.open.douyin.a.a a2 = com.bytedance.sdk.open.douyin.a.a(activity2);
+        com.bytedance.sdk.open.douyin.a_.a(new com.bytedance.sdk.open.douyin.b(iHostDouyinOpenSDKAuth2.getClientKey()));
+        com.bytedance.sdk.open.douyin.a_.a a2 = com.bytedance.sdk.open.douyin.a_.a(activity2);
         Authorization.Request request = new Authorization.Request();
         request.state = "ww";
         if (authScope == AuthScope.BROADCAST) {

@@ -204,7 +204,7 @@ public final class CropFragment extends DialogFragment {
         sb.append("original bitmap byteCount:");
         Bitmap bitmap = this.k;
         sb.append(bitmap != null ? Integer.valueOf(bitmap.getByteCount()) : null);
-        com.bytedance.android.live.core.b.a.c("CropFragment", sb.toString());
+        com.bytedance.android.live.core.b_.a.c("CropFragment", sb.toString());
         PreviewBoxView previewBoxView = this.e;
         if (previewBoxView != null) {
             previewBoxView.addOnLayoutChangeListener((View.OnLayoutChangeListener) ZeusTransformUtils.preCheckCast(new c(), View.OnLayoutChangeListener.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
@@ -360,7 +360,7 @@ public final class CropFragment extends DialogFragment {
                     if (hVar.b()) {
                         au.a(((Number) ZeusTransformUtils.preCheckCast(((n) ZeusTransformUtils.preCheckCast(hVar.e(), n.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(), Number.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).intValue());
                     } else {
-                        com.bytedance.android.live.core.b.a.e("CropFragment", "saveToFile task failed");
+                        com.bytedance.android.live.core.b_.a.e("CropFragment", "saveToFile task failed");
                     }
                     Exception exc = new Exception("saveToFile task failed,task complete status:" + hVar.b());
                     b bVar2 = CropFragment.this.b;
@@ -396,7 +396,7 @@ public final class CropFragment extends DialogFragment {
         if (pinchImageView != null && bitmap != null) {
             RectF a2 = pinchImageView.a((RectF) null);
             if (this.l == null) {
-                com.bytedance.android.live.core.b.a.b("CropFragment", "getCropBitmap mWindowRect is null");
+                com.bytedance.android.live.core.b_.a.b("CropFragment", "getCropBitmap mWindowRect is null");
             }
             if (this.l == null) {
                 return new n<>(bitmap, Integer.valueOf(ZeusTransformUtils.mapRes(R.string.ttlive_live_backtrack_dialog_retry, "string", "ttlive_live_backtrack_dialog_retry")));
@@ -409,16 +409,16 @@ public final class CropFragment extends DialogFragment {
             int coerceAtMost2 = RangesKt.coerceAtMost((int) (r1.height() * height), bitmap.getHeight() - coerceAtLeast2);
             if (coerceAtMost < this.p || coerceAtMost2 < this.q) {
                 if (coerceAtLeast == 0 || coerceAtLeast2 == 0) {
-                    com.bytedance.android.live.core.b.a.c("CropFragment", "crop image too small :minWidth=" + this.p + ",minHeight=" + this.q + ",w=" + coerceAtMost + ",h=" + coerceAtMost2);
+                    com.bytedance.android.live.core.b_.a.c("CropFragment", "crop image too small :minWidth=" + this.p + ",minHeight=" + this.q + ",w=" + coerceAtMost + ",h=" + coerceAtMost2);
                     this.j = true;
                     return new n<>((Object) null, Integer.valueOf(ZeusTransformUtils.mapRes(R.string.ttlive_picture_too_total_small, "string", "ttlive_picture_too_total_small")));
                 }
-                com.bytedance.android.live.core.b.a.c("CropFragment", "whole image too small w=" + coerceAtMost + ",h=" + coerceAtMost2);
+                com.bytedance.android.live.core.b_.a.c("CropFragment", "whole image too small w=" + coerceAtMost + ",h=" + coerceAtMost2);
                 return new n<>((Object) null, Integer.valueOf(ZeusTransformUtils.mapRes(R.string.ttlive_picture_too_small_retry, "string", "ttlive_picture_too_small_retry")));
             }
             Bitmap createBitmap = Bitmap.createBitmap(bitmap, coerceAtLeast, coerceAtLeast2, coerceAtMost, coerceAtMost2);
             if (createBitmap != null && a(bitmap, coerceAtLeast, coerceAtLeast2, createBitmap)) {
-                com.bytedance.android.live.core.b.a.c("CropFragment", "crop is successful " + width + ' ' + height + ' ' + coerceAtLeast + ' ' + coerceAtLeast2 + ' ' + coerceAtMost + ' ' + coerceAtMost2 + ",croppedBitmap byteCount:" + createBitmap.getByteCount());
+                com.bytedance.android.live.core.b_.a.c("CropFragment", "crop is successful " + width + ' ' + height + ' ' + coerceAtLeast + ' ' + coerceAtLeast2 + ' ' + coerceAtMost + ' ' + coerceAtMost2 + ",croppedBitmap byteCount:" + createBitmap.getByteCount());
             } else {
                 StringBuilder sb = new StringBuilder();
                 sb.append(coerceAtLeast);
@@ -434,7 +434,7 @@ public final class CropFragment extends DialogFragment {
                 sb.append(bitmap.getHeight());
                 sb.append(' ');
                 sb.append(bitmap.getConfig());
-                com.bytedance.android.live.core.b.a.e("CropFragment", sb.toString());
+                com.bytedance.android.live.core.b_.a.e("CropFragment", sb.toString());
             }
             return new n<>(createBitmap, Integer.valueOf(ZeusTransformUtils.mapRes(R.string.ttlive_live_backtrack_dialog_retry, "string", "ttlive_live_backtrack_dialog_retry")));
         }
@@ -457,8 +457,8 @@ public final class CropFragment extends DialogFragment {
         StringBuilder sb = new StringBuilder();
         sb.append("saveToFile:");
         sb.append(a3 ? file.getAbsolutePath() : "null");
-        com.bytedance.android.live.core.b.a.b("CropFragment", sb.toString());
-        com.bytedance.android.live.core.b.a.b("CropFragment", "saveBitmapToSD status: " + a3 + ' ' + file.length());
+        com.bytedance.android.live.core.b_.a.b("CropFragment", sb.toString());
+        com.bytedance.android.live.core.b_.a.b("CropFragment", "saveBitmapToSD status: " + a3 + ' ' + file.length());
         return new n<>(a3 ? file.getAbsolutePath() : null, Integer.valueOf(ZeusTransformUtils.mapRes(R.string.ttlive_picture_common_failed, "string", "ttlive_picture_common_failed")));
     }
 
@@ -482,9 +482,9 @@ public final class CropFragment extends DialogFragment {
             for (int coerceAtLeast = RangesKt.coerceAtLeast(coerceAtMost2 - 10, 0); coerceAtLeast < coerceAtMost2; coerceAtLeast++) {
                 try {
                 } catch (IllegalArgumentException e2) {
-                    com.bytedance.android.live.core.b.a.b("CropFragment", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                    com.bytedance.android.live.core.b_.a.b("CropFragment", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 } catch (IllegalStateException e3) {
-                    com.bytedance.android.live.core.b.a.b("CropFragment", (Throwable) ZeusTransformUtils.preCheckCast(e3, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                    com.bytedance.android.live.core.b_.a.b("CropFragment", (Throwable) ZeusTransformUtils.preCheckCast(e3, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 }
                 if (bitmap.getPixel(i + i3, i2 + coerceAtLeast) != bitmap2.getPixel(i3, coerceAtLeast)) {
                     return false;
@@ -496,18 +496,18 @@ public final class CropFragment extends DialogFragment {
 
     private final boolean a(Bitmap bitmap, String str, String str2) {
         if (!l.a("mounted", Environment.getExternalStorageState())) {
-            com.bytedance.android.live.core.b.a.e("CropFragment", "saveBitmapToSD failed ,not mounted");
+            com.bytedance.android.live.core.b_.a.e("CropFragment", "saveBitmapToSD failed ,not mounted");
             return false;
         }
         File file = new File(str);
         if (!file.exists() && !file.mkdirs()) {
-            com.bytedance.android.live.core.b.a.e("CropFragment", "saveBitmapToSD failed ,mkdirs fails");
+            com.bytedance.android.live.core.b_.a.e("CropFragment", "saveBitmapToSD failed ,mkdirs fails");
             return false;
         }
         File file2 = new File(file.getPath() + "/" + str2);
         try {
             if (!file2.exists() && !file2.createNewFile()) {
-                com.bytedance.android.live.core.b.a.e("CropFragment", "saveBitmapToSD failed ,createNewFile fails");
+                com.bytedance.android.live.core.b_.a.e("CropFragment", "saveBitmapToSD failed ,createNewFile fails");
                 return false;
             }
             FileOutputStream fileOutputStream = new FileOutputStream(file2);
@@ -515,14 +515,14 @@ public final class CropFragment extends DialogFragment {
                 try {
                     boolean compress = bitmap.compress(Bitmap.CompressFormat.PNG, 100, (OutputStream) ZeusTransformUtils.preCheckCast(fileOutputStream, OutputStream.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                     if (!compress) {
-                        com.bytedance.android.live.core.b.a.e("CropFragment", "saveBitmapToSD failed ,compress fails");
+                        com.bytedance.android.live.core.b_.a.e("CropFragment", "saveBitmapToSD failed ,compress fails");
                     }
                     fileOutputStream.flush();
                     try {
                         fileOutputStream.close();
                         bitmap.recycle();
                     } catch (Exception e2) {
-                        com.bytedance.android.live.core.b.a.b("CropFragment", "saveBitmapToSD failed(catch3)", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                        com.bytedance.android.live.core.b_.a.b("CropFragment", "saveBitmapToSD failed(catch3)", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                     }
                     return compress;
                 } catch (Throwable th) {
@@ -530,22 +530,22 @@ public final class CropFragment extends DialogFragment {
                         fileOutputStream.close();
                         bitmap.recycle();
                     } catch (Exception e3) {
-                        com.bytedance.android.live.core.b.a.b("CropFragment", "saveBitmapToSD failed(catch3)", (Throwable) ZeusTransformUtils.preCheckCast(e3, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                        com.bytedance.android.live.core.b_.a.b("CropFragment", "saveBitmapToSD failed(catch3)", (Throwable) ZeusTransformUtils.preCheckCast(e3, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                     }
                     throw th;
                 }
             } catch (Exception e4) {
-                com.bytedance.android.live.core.b.a.b("CropFragment", "saveBitmapToSD failed(catch2)", (Throwable) ZeusTransformUtils.preCheckCast(e4, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.live.core.b_.a.b("CropFragment", "saveBitmapToSD failed(catch2)", (Throwable) ZeusTransformUtils.preCheckCast(e4, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 try {
                     fileOutputStream.close();
                     bitmap.recycle();
                 } catch (Exception e5) {
-                    com.bytedance.android.live.core.b.a.b("CropFragment", "saveBitmapToSD failed(catch3)", (Throwable) ZeusTransformUtils.preCheckCast(e5, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                    com.bytedance.android.live.core.b_.a.b("CropFragment", "saveBitmapToSD failed(catch3)", (Throwable) ZeusTransformUtils.preCheckCast(e5, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 }
                 return false;
             }
         } catch (Exception e6) {
-            com.bytedance.android.live.core.b.a.b("CropFragment", "saveBitmapToSD failed(catch1)", (Throwable) ZeusTransformUtils.preCheckCast(e6, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            com.bytedance.android.live.core.b_.a.b("CropFragment", "saveBitmapToSD failed(catch1)", (Throwable) ZeusTransformUtils.preCheckCast(e6, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             return false;
         }
     }

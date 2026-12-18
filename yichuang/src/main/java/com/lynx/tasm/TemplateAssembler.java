@@ -67,7 +67,7 @@ public class TemplateAssembler {
 
         void a(LynxPerfMetric lynxPerfMetric);
 
-        void a(com.lynx.tasm.f.a aVar);
+        void a(com.lynx.tasm.f_.a aVar);
 
         void a(p pVar);
 
@@ -265,7 +265,7 @@ public class TemplateAssembler {
             LLog.e("TemplateAssembler", "Load Template with null template");
             return;
         }
-        ByteBuffer a2 = com.lynx.tasm.a.a.a.a(map2);
+        ByteBuffer a2 = com.lynx.tasm.a_.a.a.a(map2);
         this.d = str;
         this.b = aVar2;
         this.g = bArr.length;
@@ -350,17 +350,17 @@ public class TemplateAssembler {
         return this.p;
     }
 
-    public void a(com.lynx.tasm.b.b bVar) {
+    public void a(com.lynx.tasm.b_.b bVar) {
         String d = bVar.d();
         if (this.j == null) {
             LLog.e("TemplateAssembler", "sendCustomEvent: " + d + " error: mlepusApiActor is null.");
             return;
         }
-        ByteBuffer a2 = com.lynx.tasm.a.a.a.a(bVar.a());
+        ByteBuffer a2 = com.lynx.tasm.a_.a.a.a(bVar.a());
         this.j.a(d, bVar.c(), a2, a2 == null ? 0 : a2.position(), bVar.b());
     }
 
-    public void a(com.lynx.tasm.b.i iVar) {
+    public void a(com.lynx.tasm.b_.i iVar) {
         String d = iVar.d();
         LepusApiActor lepusApiActor = this.j;
         if (lepusApiActor == null) {
@@ -370,7 +370,7 @@ public class TemplateAssembler {
         lepusApiActor.a(d, iVar.c(), iVar.a().a(), iVar.a().b(), iVar.b().a(), iVar.b().b(), iVar.e().a(), iVar.e().b());
     }
 
-    public void a(com.lynx.tasm.b.f fVar) {
+    public void a(com.lynx.tasm.b_.f fVar) {
         ByteBuffer byteBuffer;
         int i;
         if (this.h) {
@@ -378,7 +378,7 @@ public class TemplateAssembler {
             return;
         }
         if (fVar.c() != null) {
-            ByteBuffer a2 = com.lynx.tasm.a.a.a.a(fVar.c());
+            ByteBuffer a2 = com.lynx.tasm.a_.a.a.a(fVar.c());
             byteBuffer = a2;
             i = a2.position();
         } else {
@@ -389,12 +389,12 @@ public class TemplateAssembler {
     }
 
     public void a(String str, List<Object> list) {
-        ByteBuffer a2 = com.lynx.tasm.a.a.a.a((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        ByteBuffer a2 = com.lynx.tasm.a_.a.a.a((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         nativeSendGlobalEventToLepus(this.a, str, a2, a2 == null ? 0 : a2.position());
     }
 
     public void b(String str, List<Object> list) {
-        ByteBuffer a2 = com.lynx.tasm.a.a.a.a((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        ByteBuffer a2 = com.lynx.tasm.a_.a.a.a((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         nativeTriggerEventBus(this.a, str, a2, a2 == null ? 0 : a2.position());
     }
 
@@ -494,13 +494,13 @@ public class TemplateAssembler {
         nativeUpdateScreenMetrics(this.a, i, i2, 1.0f);
     }
 
-    public void a(com.lynx.tasm.f.a aVar) {
+    public void a(com.lynx.tasm.f_.a aVar) {
         if (aVar == null) {
             return;
         }
         HashMap hashMap = new HashMap();
         aVar.a(hashMap, "theme");
-        ByteBuffer a2 = com.lynx.tasm.a.a.a.a(hashMap);
+        ByteBuffer a2 = com.lynx.tasm.a_.a.a.a(hashMap);
         if (a2 != null) {
             nativeUpdateConfig(this.a, a2, a2.position());
         }
@@ -525,7 +525,7 @@ public class TemplateAssembler {
         }
         HashMap hashMap = (HashMap) ZeusTransformUtils.preCheckCast(obj, HashMap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if ("theme".equals(str)) {
-            com.lynx.tasm.f.a aVar = new com.lynx.tasm.f.a();
+            com.lynx.tasm.f_.a aVar = new com.lynx.tasm.f_.a();
             Iterator it = hashMap.entrySet().iterator();
             while (it.hasNext()) {
                 Map.Entry entry = (Map.Entry) ZeusTransformUtils.preCheckCast(it.next(), Map.Entry.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -591,7 +591,7 @@ public class TemplateAssembler {
 
     public void getDataBack(ByteBuffer byteBuffer, int i) {
         k kVar = (k) ZeusTransformUtils.preCheckCast(this.w.get(i), k.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        Object a2 = com.lynx.tasm.a.a.a.a(byteBuffer);
+        Object a2 = com.lynx.tasm.a_.a.a.a(byteBuffer);
         if (ZeusTransformUtils.instanceOf(a2, Map.class)) {
             kVar.a(JavaOnlyMap.a((Map) ZeusTransformUtils.preCheckCast(a2, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)));
         } else {
@@ -715,7 +715,7 @@ public class TemplateAssembler {
     }
 
     public ByteBuffer triggerLepusBridge(String str, Object obj) {
-        return com.lynx.tasm.a.a.a.a(com.lynx.c.a.a(str, obj));
+        return com.lynx.tasm.a_.a.a.a(com.lynx.c.a.a(str, obj));
     }
 
     public void triggerLepusBridgeAsync(String str, Object obj) {
@@ -805,7 +805,7 @@ public class TemplateAssembler {
         HashSet hashSet = new HashSet();
         Iterator<com.lynx.tasm.behavior.a> it = LynxEnv.e().f().iterator();
         while (it.hasNext()) {
-            hashSet.add(((com.lynx.tasm.behavior.a) ZeusTransformUtils.preCheckCast(it.next(), com.lynx.tasm.behavior.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getName());
+            hashSet.add(((com.lynx.tasm.behavior.a) ZeusTransformUtils.preCheckCast(it.next(), com.lynx.tasm.behavior.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getName());
         }
         h.a a2 = new h.a().a(this.p.d()).b(this.p.i()).c(this.p.j()).d(this.p.k()).e(this.d).f(this.p.l()).g(this.p.m()).a(this.r).a(this.p.n());
         l lVar = this.i;

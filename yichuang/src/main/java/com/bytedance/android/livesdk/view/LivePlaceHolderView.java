@@ -10,7 +10,7 @@ import androidx.core.view.LayoutInflaterCompat;
 import androidx.core.view.LayoutInflaterFactory;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.c;
+import com.bytedance.android.live.base.c_;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

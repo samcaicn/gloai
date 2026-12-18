@@ -5,12 +5,12 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
-import com.a.a.a.a;
-import com.a.a.a.a.e;
-import com.a.a.a.a.f;
-import com.a.a.a.a.g;
-import com.a.a.a.a.h;
-import com.a.a.a.a.i;
+import com.a.a.a.a_;
+import com.a.a.a.a_.e;
+import com.a.a.a.a_.f;
+import com.a.a.a.a_.g;
+import com.a.a.a.a_.h;
+import com.a.a.a.a_.i;
 import com.a.a.a.b.c;
 import com.a.a.a.e.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -50,7 +50,7 @@ public abstract class a extends RelativeLayout implements g {
         return ZeusTransformUtils.instanceOf(obj, g.class) && getView() == ((g) ZeusTransformUtils.preCheckCast(obj, g.class, "com.byted.broadcast.lite")).getView();
     }
 
-    @Override // com.a.a.a.a.g
+    @Override // com.a.a.a.a_.g
     public View getView() {
         View view = this.w;
         return view == null ? this : view;
@@ -73,7 +73,7 @@ public abstract class a extends RelativeLayout implements g {
         gVar.setPrimaryColors(iArr);
     }
 
-    @Override // com.a.a.a.a.g
+    @Override // com.a.a.a.a_.g
     public c getSpinnerStyle() {
         c cVar = this.x;
         if (cVar != null) {
@@ -107,7 +107,7 @@ public abstract class a extends RelativeLayout implements g {
         return cVar4;
     }
 
-    @Override // com.a.a.a.a.g
+    @Override // com.a.a.a.a_.g
     public void a(h hVar, int i, int i2) {
         h hVar2 = (h) ZeusTransformUtils.wrapperContextForParams(hVar, h.class, "com.byted.broadcast.lite");
         g gVar = this.y;

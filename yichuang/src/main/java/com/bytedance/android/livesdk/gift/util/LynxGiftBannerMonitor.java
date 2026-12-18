@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.gift.util;
 
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.model.s;

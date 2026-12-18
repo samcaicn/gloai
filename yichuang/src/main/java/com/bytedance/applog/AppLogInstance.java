@@ -61,7 +61,7 @@ import com.bytedance.bdinstall.ab;
 import com.bytedance.bdinstall.ae;
 import com.bytedance.bdinstall.ah;
 import com.bytedance.bdinstall.am;
-import com.bytedance.bdinstall.j.d;
+import com.bytedance.bdinstall.j_.d;
 import com.bytedance.geckox.Constants;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.net.Proxy;

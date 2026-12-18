@@ -34,7 +34,7 @@ import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkCrossRoomWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkPKMvpWidget;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.q;
 import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.livesdk.chatroom.event.UserProfileEvent;
@@ -72,13 +72,13 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     private HSImageView g;
     private TextView h;
     private Disposable i;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a<LinearLayout> j;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a<LinearLayout> k;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a<LinearLayout> j;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a<LinearLayout> k;
     private List<a> l;
     private List<a> m;
     private BaseWebDialogFragment n;
     private q o;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b p;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b p;
     private ObjectAnimator q;
     private ObjectAnimator r;
     private int s;
@@ -91,11 +91,11 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
     private boolean z;
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     @Override // androidx.lifecycle.Observer
@@ -165,7 +165,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
                 return;
             case 2:
                 if (dVar != null) {
-                    com.bytedance.android.live.core.b.a.b("LinkPKMvpWidget", "video interact stream bottom changed: " + dVar.b());
+                    com.bytedance.android.live.core.b_.a.b("LinkPKMvpWidget", "video interact stream bottom changed: " + dVar.b());
                 }
                 a(2000L);
                 return;
@@ -190,36 +190,36 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
         this.f = viewGroup;
         this.g = (HSImageView) ZeusTransformUtils.preCheckCast(viewGroup.findViewById(ZeusTransformUtils.mapRes(R.id.img_avatar, "id", "img_avatar")), HSImageView.class, "com.byted.broadcast.lite");
         this.h = (TextView) ZeusTransformUtils.preCheckCast(this.f.findViewById(ZeusTransformUtils.mapRes(R.id.tv_content, "id", "tv_content")), TextView.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b bVar = new com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b(this.f4483a, this.contentView);
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b bVar = new com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b(this.f4483a, this.contentView);
         this.p = bVar;
         this.j = bVar.a(ZeusTransformUtils.mapRes(R.id.left_mvp_container, "id", "left_mvp_container")).a(new a.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$1YhXj2td9UbMs8vA7f1LYSXvY4I
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.c
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.c
             public final void onInit(View view) {
                 LinkPKMvpWidget.this.b((LinearLayout) view);
             }
         }).a("data_pk_mvp_list_anchor", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$mKlyrTbQgJ04N4SWeOQZ58s1ss8
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKMvpWidget.this.b((LinearLayout) view, (List) obj);
             }
         }).a("data_pk_state", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$mEu2faSc-Ky_vmV5p7xHzwpckXw
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKMvpWidget.this.b((LinearLayout) view, (c.f) obj);
             }
         }).a();
         this.k = this.p.a(ZeusTransformUtils.mapRes(R.id.right_mvp_container, "id", "right_mvp_container")).a(new a.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$SW9S99bpCxoeAGeBLTXBAy7q4t8
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.c
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.c
             public final void onInit(View view) {
                 LinkPKMvpWidget.this.a((LinearLayout) view);
             }
         }).a("data_pk_mvp_list_guest", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$TVq__gwSj_oJIs0xGaUuNwoEnoA
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKMvpWidget.this.a((LinearLayout) view, (List) obj);
             }
         }).a("data_pk_state", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKMvpWidget$m-WIBkbWM6iUfHXRKJy6rFqYJUM
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKMvpWidget.this.a((LinearLayout) view, (c.f) obj);
             }
@@ -500,11 +500,11 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
         bj bjVar2 = new bj(i3);
         bjVar2.b = true;
         this.dataCenter.a("cmd_enter_widget_layout_change", bjVar2);
-        com.bytedance.android.live.core.b.a.b("LinkPKMvpWidget", "calculate pk gift margin: " + bjVar + ", enter margin: " + bjVar2);
+        com.bytedance.android.live.core.b_.a.b("LinkPKMvpWidget", "calculate pk gift margin: " + bjVar + ", enter margin: " + bjVar2);
         if (g()) {
             int i5 = i3 - (this.e + (this.d * 2));
             this.dataCenter.a("cmd_live_request_text_message_height_change", Integer.valueOf(i5));
-            com.bytedance.android.live.core.b.a.b("LinkPKMvpWidget", "calculate pk text message top: " + i5);
+            com.bytedance.android.live.core.b_.a.b("LinkPKMvpWidget", "calculate pk text message top: " + i5);
         }
     }
 
@@ -714,7 +714,7 @@ public class LinkPKMvpWidget extends LinkCrossRoomWidget.SubWidget implements Ob
         hashMap.put("channel_id", String.valueOf(this.f4483a.f4368c));
         hashMap.put("is_anchor", this.f4485c ? "1" : "0");
         hashMap.put("click_user_id", String.valueOf(((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b()));
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             String str2 = null;
             if (s.f(64)) {

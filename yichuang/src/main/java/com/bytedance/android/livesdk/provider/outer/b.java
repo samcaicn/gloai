@@ -45,9 +45,9 @@ public class b {
         if (obj == null) {
             return new b(-1, MagicNumber.UNKNOWN, str, str2);
         }
-        if (ZeusTransformUtils.instanceOf(obj, com.bytedance.android.live.base.c.b.class)) {
-            i = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
-            str3 = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
+        if (ZeusTransformUtils.instanceOf(obj, com.bytedance.android.live.base.c_.b.class)) {
+            i = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
+            str3 = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
         }
         if (ZeusTransformUtils.instanceOf(obj, IOException.class)) {
             i = -2;

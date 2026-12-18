@@ -34,8 +34,8 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.StreamUrl;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.BattleStatsMeta;
 import com.bytedance.ies.sdk.widgets.Widget;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.SingleConverter;
 import io.reactivex.disposables.Disposable;
@@ -79,10 +79,10 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
     private MultiPKLastResultWidget r;
     private com.bytedance.android.live.liveinteract.multianchor.pk.b s;
     private Disposable t;
-    private com.bytedance.android.livesdk.chatroom.g.e u;
+    private com.bytedance.android.livesdk.chatroom.g_.e u;
 
     public /* synthetic */ void a(Throwable th) {
-        j.-CC.$default$a(this, th);
+        j.a(th);
     }
 
     public int getScene() {
@@ -90,7 +90,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
     }
 
     public /* synthetic */ String j_() {
-        return j.-CC.$default$j_(this);
+        return j.j_();
     }
 
     public void onUserJoined(String s) {
@@ -183,13 +183,13 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public MultiAnchorLinkWidget(com.bytedance.android.livesdk.chatroom.g.e r3, com.bytedance.android.live.linkpk.a r4) {
+    public MultiAnchorLinkWidget(com.bytedance.android.livesdk.chatroom.g_.e r3, com.bytedance.android.live.linkpk.a r4) {
         /*
             r2 = this;
-            java.lang.Class<com.bytedance.android.livesdk.chatroom.g.e> r0 = com.bytedance.android.livesdk.chatroom.g.e.class
+            java.lang.Class<com.bytedance.android.livesdk.chatroom.g_.e> r0 = com.bytedance.android.livesdk.chatroom.g_.e.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            com.bytedance.android.livesdk.chatroom.g.e r3 = (com.bytedance.android.livesdk.chatroom.g.e) r3
+            com.bytedance.android.livesdk.chatroom.g_.e r3 = (com.bytedance.android.livesdk.chatroom.g_.e) r3
             java.lang.Class<com.bytedance.android.live.linkpk.a> r0 = com.bytedance.android.live.linkpk.a.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
             com.bytedance.android.live.linkpk.a r4 = (com.bytedance.android.live.linkpk.a) r4
@@ -207,7 +207,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
             r2.p = r3
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.multianchor.MultiAnchorLinkWidget.<init>(com.bytedance.android.livesdk.chatroom.g.e, com.bytedance.android.live.linkpk.a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.multianchor.MultiAnchorLinkWidget.<init>(com.bytedance.android.livesdk.chatroom.g_.e, com.bytedance.android.live.linkpk.a):void");
     }
 
     /* renamed from: a, reason: from getter */
@@ -289,7 +289,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
             }
             com.bytedance.android.live.liveinteract.multianchor.ui.g gVar3 = this.e;
             if (gVar3 != null) {
-                gVar3.a((f.b) ZeusTransformUtils.preCheckCast(this, f.b.class, "com.byted.broadcast.lite"));
+                gVar3.a((f.b) ZeusTransformUtils.preCheckCast(this, f.b_.class, "com.byted.broadcast.lite"));
             }
             if (!k()) {
                 AnchorLinkUserCenter anchorLinkUserCenter3 = this.d;
@@ -337,7 +337,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
                 l.b(h, "LinkCrossRoomDataHolder.inst()");
                 a6.a("livesdk_connection_success", map2, new Object[]{h.k(), Room.class, s.class});
                 com.bytedance.android.live.linkpk.c.h().Z = false;
-                com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+                com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
                 if (s != null && (q = s.q()) != null && q.isShowing()) {
                     q.dismiss();
                 }
@@ -555,14 +555,14 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
     }
 
     /* renamed from: d, reason: from getter */
-    public com.bytedance.android.livesdk.chatroom.g.e getU() {
+    public com.bytedance.android.livesdk.chatroom.g_.e getU() {
         return this.u;
     }
 
-    public void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
-        com.ss.avframework.livestreamv2.c.b.e.a a2;
-        com.ss.avframework.livestreamv2.c.b.e.a a3;
-        com.bytedance.android.live.liveinteract.multianchor.d dVar = new com.bytedance.android.live.liveinteract.multianchor.d((com.ss.avframework.livestreamv2.c.b.e.a) ZeusTransformUtils.preCheckCast(bVar, com.ss.avframework.livestreamv2.c.b.e.a.class, "com.byted.broadcast.lite"));
+    public void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a2;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a3;
+        com.bytedance.android.live.liveinteract.multianchor.d dVar = new com.bytedance.android.live.liveinteract.multianchor.d((com.ss.avframework.livestreamv2.c_.b_.e_.a) ZeusTransformUtils.preCheckCast(bVar, com.ss.avframework.livestreamv2.c_.b_.e_.a.class, "com.byted.broadcast.lite"));
         this.f5513c = dVar;
         if (bVar != null) {
             bVar.a((b.g) ZeusTransformUtils.preCheckCast(dVar, b.g.class, "com.byted.broadcast.lite"));
@@ -664,7 +664,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
             this.h = str2;
             return;
         }
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             s.c(64);
         }
@@ -700,7 +700,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
         if (jVar != null && jVar.isShowing()) {
             jVar.dismiss();
         }
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             s.c(64);
         }
@@ -784,7 +784,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
             j2.b(str);
         }
         g();
-        com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+        com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
         if (s != null) {
             s.b(4);
         }
@@ -858,7 +858,7 @@ public final class MultiAnchorLinkWidget extends BaseEqualLinkWidget<com.bytedan
             j.a(str, z);
         }
         if (z) {
-            ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).mute(i().getId(), 7, str2, m().e()).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(e.f5518a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.f5519a, Consumer.class, "com.byted.broadcast.lite"));
+            ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).mute(i().getId(), 7, str2, m().e()).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(e.f5518a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.f5519a, Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 }

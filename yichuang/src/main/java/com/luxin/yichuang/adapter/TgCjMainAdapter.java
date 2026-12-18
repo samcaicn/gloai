@@ -15,7 +15,7 @@ import com.luxin.yichuang.pop.ScTgBhTipPop;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.w.a.m.f;
+import f.w_.a.m.f;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -30,7 +30,7 @@ public class TgCjMainAdapter extends BaseRecyclerAdapter<TemplateEntity> {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
         public final /* synthetic */ TgCjSonAdapter a;
         public final /* synthetic */ TemplateEntity b;
 

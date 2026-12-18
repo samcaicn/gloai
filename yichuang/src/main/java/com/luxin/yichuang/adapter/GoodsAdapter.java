@@ -9,9 +9,9 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.OrderBean;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.bean.VipProductBean2;
-import f.g.a.b;
-import f.w.a.m.c;
-import f.w.a.m.f;
+import f.g_.a.b;
+import f.w_.a.m.c;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -45,7 +45,7 @@ public class GoodsAdapter extends BaseRecyclerAdapter<VipProductBean2> {
         textView4.setVisibility(8);
         textView5.setVisibility(8);
         textView6.setVisibility(8);
-        if (f.w.a.b.b.t()) {
+        if (f.w_.a.b.b.t()) {
             if (vipProductBean2.getId() == 2000 || vipProductBean2.getId() == 2002 || vipProductBean2.getId() == 138 || vipProductBean2.getId() == 2014) {
                 textView5.setVisibility(0);
                 textView5.setText("您已经是金牌VIP");
@@ -53,7 +53,7 @@ public class GoodsAdapter extends BaseRecyclerAdapter<VipProductBean2> {
             } else {
                 textView4.setVisibility(0);
             }
-        } else if (f.w.a.b.b.s()) {
+        } else if (f.w_.a.b.b.s()) {
             if (vipProductBean2.getId() == 138 || vipProductBean2.getId() == 2014) {
                 textView5.setVisibility(0);
                 textView5.setText("您已经是终身SVIP会员");
@@ -61,7 +61,7 @@ public class GoodsAdapter extends BaseRecyclerAdapter<VipProductBean2> {
             } else {
                 textView4.setVisibility(0);
             }
-        } else if (!f.w.a.b.b.o()) {
+        } else if (!f.w_.a.b.b.o()) {
             textView4.setVisibility(0);
         } else if (vipProductBean2.getId() == 2014) {
             textView5.setVisibility(0);

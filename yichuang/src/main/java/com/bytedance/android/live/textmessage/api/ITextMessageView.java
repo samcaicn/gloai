@@ -16,7 +16,7 @@ public interface ITextMessageView extends j {
 
     void a(eg egVar);
 
-    void a(com.ss.ugc.live.b.a.a.b bVar);
+    void a(com.ss.ugc.live.b.a.a_.b bVar);
 
     void a(String str);
 

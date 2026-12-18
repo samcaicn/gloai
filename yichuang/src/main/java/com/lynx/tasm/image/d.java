@@ -113,7 +113,7 @@ class d {
     }
 
     private void a(String str) {
-        Bitmap.Config b2 = com.lynx.tasm.image.b.b(str);
+        Bitmap.Config b2 = com.lynx.tasm.image.b_.b(str);
         if (b2 == null) {
             b2 = Bitmap.Config.ARGB_8888;
         }
@@ -349,7 +349,7 @@ class d {
                         this.a.b(readableMap.getString(nextKey));
                         break;
                     case 15:
-                        this.a.a(com.lynx.tasm.image.b.a(readableMap.getString(nextKey), this.f25d));
+                        this.a.a(com.lynx.tasm.image.b_.a(readableMap.getString(nextKey), this.f25d));
                         break;
                     case 16:
                         b(-1, readableMap, nextKey);
@@ -703,7 +703,7 @@ class d {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void a(Map<String, com.lynx.tasm.b.a> map) {
+    public void a(Map<String, com.lynx.tasm.b_.a> map) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         if (map2 == null) {
             this.q = false;
@@ -923,9 +923,9 @@ class d {
                         z3 = true;
                     } else {
                         if (!z2) {
-                            b2 = com.lynx.tasm.image.b.c.a();
+                            b2 = com.lynx.tasm.image.b_.c.a();
                         } else {
-                            b2 = com.lynx.tasm.image.b.c.b();
+                            b2 = com.lynx.tasm.image.b_.c.b();
                         }
                         com.lynx.tasm.image.a aVar = new com.lynx.tasm.image.a((Bitmap) ZeusTransformUtils.preCheckCast(require.c(), Bitmap.class, "com.byted.broadcast.lite"));
                         aVar.setDrawFilter(new PaintFlagsDrawFilter(0, 3));
@@ -983,7 +983,7 @@ class d {
     public void a(int i, int i2, String str) {
         if (this.p && TextUtils.equals(this.f28g, str)) {
             this.u = false;
-            com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(this.f25d.getSign(), "load");
+            com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(this.f25d.getSign(), "load");
             cVar.a("width", Integer.valueOf(i));
             cVar.a("height", Integer.valueOf(i2));
             this.f26e.j().a(cVar);
@@ -994,16 +994,16 @@ class d {
     public void a(Throwable th, String str) {
         if (this.q && this.u && TextUtils.equals(this.f28g, str)) {
             this.u = false;
-            com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(this.f25d.getSign(), "error");
+            com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(this.f25d.getSign(), "error");
             cVar.a("errMsg", th != null ? th.getCause() : "unknown reason");
             this.f26e.j().a(cVar);
-            this.f26e.j().a(new com.lynx.tasm.b.f(this.f25d.getSign(), 0));
+            this.f26e.j().a(new com.lynx.tasm.b_.f(this.f25d.getSign(), 0));
             this.f26e.a(str, "image", Log.getStackTraceString(th));
         }
     }
 
     private void b(String str) {
-        this.a.a(com.lynx.tasm.image.b.a(str));
+        this.a.a(com.lynx.tasm.image.b_.a(str));
     }
 
     private void c(String str) {
@@ -1063,13 +1063,13 @@ class d {
             return
         L2e:
             if (r1 != r3) goto L36
-            com.lynx.tasm.behavior.ui.a.e r1 = new com.lynx.tasm.behavior.ui.a.e
+            com.lynx.tasm.behavior.ui.a_.e r1 = new com.lynx.tasm.behavior.ui.a_.e
             r1.<init>(r6)
             goto L40
         L36:
             r2 = 3
             if (r1 != r2) goto L3f
-            com.lynx.tasm.behavior.ui.a.h r1 = new com.lynx.tasm.behavior.ui.a.h
+            com.lynx.tasm.behavior.ui.a_.h r1 = new com.lynx.tasm.behavior.ui.a_.h
             r1.<init>(r6)
             goto L40
         L3f:
@@ -1081,7 +1081,7 @@ class d {
             return
         L48:
             com.lynx.tasm.image.c r6 = r5.a
-            com.lynx.tasm.image.a.a r0 = new com.lynx.tasm.image.a.a
+            com.lynx.tasm.image.a_.a r0 = new com.lynx.tasm.image.a_.a
             r0.<init>(r1)
             r6.a(r0)
             return

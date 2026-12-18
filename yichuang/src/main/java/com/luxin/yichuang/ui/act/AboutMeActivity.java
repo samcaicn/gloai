@@ -9,9 +9,9 @@ import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.six.common.act.WebViewActivity;
 import com.six.common.base.BaseActivity;
-import f.w.a.m.b;
-import f.w.a.m.c;
-import f.w.a.m.k;
+import f.w_.a.m.b;
+import f.w_.a.m.c;
+import f.w_.a.m.k;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class AboutMeActivity extends BaseActivity {
@@ -85,7 +85,7 @@ public class AboutMeActivity extends BaseActivity {
     public void q() {
         this.e.setTitle("关于我们");
         this.tvVersion.setText("V" + c.B());
-        this.tvUserIdNum.setText(f.w.a.b.b.j().getId());
+        this.tvUserIdNum.setText(f.w_.a.b.b.j().getId());
         this.tvLogoff.getPaint().setFlags(8);
         this.tvChannel.setText(c.n());
     }

@@ -75,30 +75,30 @@ public final class SettingsInstaller {
 
                 public void a(String str, String str2) {
                     kotlin.jvm.internal.l.d(str, "tag");
-                    com.bytedance.android.live.core.b.a.c(str, str2);
+                    com.bytedance.android.live.core.b_.a.c(str, str2);
                 }
 
                 public void b(String str, String str2) {
                     kotlin.jvm.internal.l.d(str, "tag");
-                    com.bytedance.android.live.core.b.a.e(str, str2);
+                    com.bytedance.android.live.core.b_.a.e(str, str2);
                 }
 
                 public void a(String str, Throwable th) {
                     kotlin.jvm.internal.l.d(str, "tag");
                     kotlin.jvm.internal.l.d(th, "throwable");
-                    com.bytedance.android.live.core.b.a.b(str, th);
+                    com.bytedance.android.live.core.b_.a.b(str, th);
                 }
 
                 public void a(String str, String str2, Throwable th) {
                     kotlin.jvm.internal.l.d(str, "tag");
                     kotlin.jvm.internal.l.d(th, "throwable");
-                    com.bytedance.android.live.core.b.a.b(str, str2, th);
+                    com.bytedance.android.live.core.b_.a.b(str, str2, th);
                 }
 
                 public void c(String str, String str2) {
                     kotlin.jvm.internal.l.d(str, "tag");
                     kotlin.jvm.internal.l.d(str2, "msg");
-                    com.bytedance.android.live.core.b.a.d(str, str2);
+                    com.bytedance.android.live.core.b_.a.d(str, str2);
                 }
 
                 public void a(String str, Throwable th, String str2) {

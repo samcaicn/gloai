@@ -39,10 +39,10 @@ public final class AirdropMonitor {
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "game_id", j);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", l != null ? l.longValue() : 0L);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, DefaultLivePlayerActivity.ROOM_ID, j2);
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
-        } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a.b.class)) {
-            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b());
+        } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a_.b.class)) {
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a_.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a_.b.class, "com.byted.broadcast.lite")).a());
         } else {
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 0);
         }
@@ -74,10 +74,10 @@ public final class AirdropMonitor {
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", aVar.c);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "switch_id", aVar.e);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "round_id", aVar.b);
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
-        } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a.b.class)) {
-            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b());
+        } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a_.b.class)) {
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a_.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a_.b.class, "com.byted.broadcast.lite")).a());
         } else {
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 0);
         }
@@ -105,10 +105,10 @@ public final class AirdropMonitor {
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "play_kind", aVar.c);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "switch_id", aVar.e);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "round_id", aVar.b);
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
-        } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a.b.class)) {
-            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a.b.class, "com.byted.broadcast.lite")).a());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", ((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b());
+        } else if (ZeusTransformUtils.instanceOf(th, com.ss.android.a.a.a_.b.class)) {
+            com.bytedance.android.live.core.monitor.a.a(jSONObject, "http_status_code", ((com.ss.android.a.a.a_.b) ZeusTransformUtils.preCheckCast(th, com.ss.android.a.a.a_.b.class, "com.byted.broadcast.lite")).a());
         } else {
             com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_code", 0);
         }

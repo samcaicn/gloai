@@ -216,7 +216,7 @@ public class XSwiperUI extends UISimpleView<b> {
                 if (!XSwiperUI.this.i || bVar.a().f()) {
                     return;
                 }
-                com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(XSwiperUI.this.getSign(), "change");
+                com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(XSwiperUI.this.getSign(), "change");
                 cVar.a("current", Integer.valueOf(i2));
                 ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(XSwiperUI.this.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(cVar);
             }
@@ -230,7 +230,7 @@ public class XSwiperUI extends UISimpleView<b> {
                 if (!XSwiperUI.this.n || bVar.a().f()) {
                     return;
                 }
-                com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(XSwiperUI.this.getSign(), "scrollstart");
+                com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(XSwiperUI.this.getSign(), "scrollstart");
                 cVar.a("current", Integer.valueOf(bVar.a().a()));
                 cVar.a("dx", Float.valueOf(h.c(f)));
                 cVar.a("dy", Float.valueOf(h.c(f2)));
@@ -243,7 +243,7 @@ public class XSwiperUI extends UISimpleView<b> {
                 if (!XSwiperUI.this.o || bVar.a().f()) {
                     return;
                 }
-                com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(XSwiperUI.this.getSign(), "scrollend");
+                com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(XSwiperUI.this.getSign(), "scrollend");
                 cVar.a("current", Integer.valueOf(bVar.a().a()));
                 ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(XSwiperUI.this.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(cVar);
             }
@@ -255,7 +255,7 @@ public class XSwiperUI extends UISimpleView<b> {
                     if (!XSwiperUI.this.p || bVar.a().f()) {
                         return;
                     }
-                    com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(XSwiperUI.this.getSign(), "transition");
+                    com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(XSwiperUI.this.getSign(), "transition");
                     cVar.a("current", Integer.valueOf(bVar.a().a()));
                     cVar.a("dx", Float.valueOf(h.c(f)));
                     cVar.a("dy", Float.valueOf(h.c(f2)));
@@ -304,8 +304,8 @@ public class XSwiperUI extends UISimpleView<b> {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public void setEvents(Map<String, com.lynx.tasm.b.a> map) {
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void setEvents(Map<String, com.lynx.tasm.b_.a> map) {
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         super.setEvents(map2);
         if (map2 != null) {
             this.i = map2.containsKey("change");

@@ -97,7 +97,7 @@ public abstract class PathUtils {
         }
         sDataDirectorySuffix = str;
         sCacheSubDirectory = str2;
-        sDirPathFetchTask = new FutureTask<>(com.tencent.liteav.base.a.a());
+        sDirPathFetchTask = new FutureTask<>(com.tencent.liteav.base.a_.a());
     }
 
     /* JADX INFO: Access modifiers changed from: private */

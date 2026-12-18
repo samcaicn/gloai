@@ -58,7 +58,7 @@ public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObjec
         if (ZeusTransformUtils.instanceOf((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), Activity.class)) {
             Activity activity = (Activity) ZeusTransformUtils.preCheckCast((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite");
             str2 = activity.getRequestedOrientation() != 1 ? "horizontal" : "vertical";
-            com.bytedance.android.live.core.b.a.b("app info", "request orientation :" + activity.getRequestedOrientation());
+            com.bytedance.android.live.core.b_.a.b("app info", "request orientation :" + activity.getRequestedOrientation());
         }
         hVar.h(str2);
         hVar.d(BDLiveSdk.appLog().getDid());
@@ -108,7 +108,7 @@ public class b extends com.bytedance.android.live.browser.jsbridge.b.a<JSONObjec
         hashMap.put("black_list", String.valueOf(a()));
         hashMap.put("width", String.valueOf(com.bytedance.android.live.core.utils.an.b()));
         hashMap.put("height", String.valueOf(com.bytedance.android.live.core.utils.an.a()));
-        com.bytedance.android.live.core.b.a.b("AppInfoMethod", "monitorAppInfo: " + hashMap.toString());
+        com.bytedance.android.live.core.b_.a.b("AppInfoMethod", "monitorAppInfo: " + hashMap.toString());
         com.bytedance.android.live.core.monitor.f.a("ttlive_app_info_status", 0, hashMap);
     }
 }

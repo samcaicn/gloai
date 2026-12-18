@@ -21,7 +21,7 @@ public class h extends a {
                 }
             }, new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.-$$Lambda$h$k2_tDK8BjK9DI5XGu1CUGqn3mvs
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.core.b.a.b("GiftViewModelManager", (Throwable) obj);
+                    com.bytedance.android.live.core.b_.a.b("GiftViewModelManager", (Throwable) obj);
                 }
             }));
         }

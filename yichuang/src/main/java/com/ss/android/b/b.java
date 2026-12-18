@@ -29,7 +29,7 @@ public class b {
     private int f171f = 10000;
 
     /* renamed from: g, reason: collision with root package name */
-    private com.ss.android.b.c.a f172g;
+    private com.ss.android.b.c_.a f172g;
 
     private b() {
     }
@@ -71,8 +71,8 @@ public class b {
         }
     }
 
-    public void a(com.ss.android.b.c.b bVar) {
-        com.ss.android.b.c.a aVar = this.f172g;
+    public void a(com.ss.android.b.c_.b bVar) {
+        com.ss.android.b.c_.a aVar = this.f172g;
         if (aVar != null) {
             aVar.a(bVar);
         }

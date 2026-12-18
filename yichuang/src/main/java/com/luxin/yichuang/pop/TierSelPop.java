@@ -34,13 +34,13 @@ import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import f.a.c.m1;
-import f.r.a.d.i0;
-import f.r.a.d.j0;
-import f.r.a.d.u0;
-import f.r.a.n.g.s;
-import f.r.a.p.d0;
-import f.r.a.p.x;
+import f.a_.c_.m1;
+import f.r_.a.d.i0;
+import f.r_.a.d.j0;
+import f.r_.a.d.u0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.d0;
+import f.r_.a.p.x;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -140,35 +140,35 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.w.a.i.b.a {
+    public class c implements f.w_.a.i.b.a {
         public final /* synthetic */ String a;
 
         public c(String str) {
             this.a = str;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TierSelPop.this.y0(this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.w.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public d() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TierSelPop tierSelPop = TierSelPop.this;
             tierSelPop.u1(tierSelPop.s);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -181,7 +181,7 @@ public class TierSelPop extends BasePopupWindow {
             this.a = pendantCustomEntity;
         }
 
-        @Override // f.r.a.n.g.s.n
+        @Override // f.r_.a.n.g.s.n
         public void a(TemplateEntity templateEntity, BgBean bgBean) {
             if (templateEntity != null && bgBean != null) {
                 TierSelPop.this.u = templateEntity;
@@ -243,7 +243,7 @@ public class TierSelPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f("校验失败");
+            f.w_.a.m.b.f("校验失败");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -275,7 +275,7 @@ public class TierSelPop extends BasePopupWindow {
                     }
                 }
             }
-            f.w.a.m.a.f("testaaa", "共有" + this.e.size() + "个需要处理");
+            f.w_.a.m.a.f("testaaa", "共有" + this.e.size() + "个需要处理");
             TierSelPop tierSelPop = TierSelPop.this;
             tierSelPop.w1(this.e, tierSelPop.u, this.d);
         }
@@ -311,7 +311,7 @@ public class TierSelPop extends BasePopupWindow {
         public void a(int i, String str) {
             this.g.add(this.d);
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 TierSelPop.this.v1(this.g, this.h, this.i);
             }
@@ -319,7 +319,7 @@ public class TierSelPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            f.w.a.m.a.f("testaaa", "走进了onSuccessHaveData");
+            f.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData");
             String data = baseObjectResponse.getData();
             Object obj = this.d;
             if (obj instanceof BgBean) {
@@ -334,7 +334,7 @@ public class TierSelPop extends BasePopupWindow {
             StringBuilder sb = new StringBuilder();
             sb.append("剩余");
             sb.append(this.e.size());
-            f.w.a.m.a.f("testaaa", sb.toString());
+            f.w_.a.m.a.f("testaaa", sb.toString());
             if (this.e.size() == 0) {
                 TierSelPop.this.v1(this.g, this.h, this.i);
             }
@@ -344,7 +344,7 @@ public class TierSelPop extends BasePopupWindow {
         public void e(String str) {
             this.g.add(this.d);
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            f.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 TierSelPop.this.v1(this.g, this.h, this.i);
             }
@@ -352,7 +352,7 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.w.a.i.b.a {
+    public class j implements f.w_.a.i.b.a {
         public final /* synthetic */ List a;
         public final /* synthetic */ TemplateEntity b;
         public final /* synthetic */ BgBean c;
@@ -364,23 +364,23 @@ public class TierSelPop extends BasePopupWindow {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.a.f("testaaa", "onError=" + str);
+                f.w_.a.m.a.f("testaaa", "onError=" + str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-                BgBean bgBean = (BgBean) f.w.a.m.f.b(baseObjectResponse.getData(), BgBean.class);
-                f.w.a.m.a.f("testaaa", "(data.getServiceId()=" + bgBean.getServiceId());
+                BgBean bgBean = (BgBean) f.w_.a.m.f.b(baseObjectResponse.getData(), BgBean.class);
+                f.w_.a.m.a.f("testaaa", "(data.getServiceId()=" + bgBean.getServiceId());
                 j jVar = j.this;
                 TierSelPop.this.x1(bgBean, jVar.c);
                 j jVar2 = j.this;
                 jVar2.c.setThemeId(TierSelPop.this.u.getId().longValue());
-                f.r.a.n.g.s.i().F(j.this.c);
+                f.r_.a.n.g.s.i().F(j.this.c);
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                f.w.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+                f.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
             }
         }
 
@@ -390,22 +390,22 @@ public class TierSelPop extends BasePopupWindow {
             this.c = bgBean;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             TierSelPop.this.w1(this.a, this.b, this.c);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
-            f.t.a.f.f("testupdate").f("上传的背景json为:" + f.w.a.m.f.a(this.c));
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).K0(this.c), new a());
+            f.t_.a.f.f("testupdate").f("上传的背景json为:" + f.w_.a.m.f.a(this.c));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).K0(this.c), new a());
             this.c.setThemeId(TierSelPop.this.u.getId().longValue());
-            f.r.a.n.g.s.i().F(this.c);
+            f.r_.a.n.g.s.i().F(this.c);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.i.a.a.a.g.b {
+    public class k implements f.i_.a.a.a.g.b {
         public k() {
         }
 
@@ -425,7 +425,7 @@ public class TierSelPop extends BasePopupWindow {
                     TierSelPop.this.F0((PendantTierBean) TierSelPop.this.k.getItem(i), i, false, true);
                     return;
                 case R.id.iv_rx_state /* 2131362711 */:
-                    q.a.a.c.c().l(new f.r.a.d.k(260));
+                    q.a.a.c.c().l(new f.r_.a.d.k(260));
                     return;
                 case R.id.tv_tier /* 2131365506 */:
                     TierSelPop.this.p.P0();
@@ -436,10 +436,10 @@ public class TierSelPop extends BasePopupWindow {
                     return;
                 case R.id.view_no_permission /* 2131365783 */:
                     if (((PendantTierBean) TierSelPop.this.k.getItem(i)).getTierName().contains("D")) {
-                        f.r.a.g.e.f(f.r.a.g.e.j);
+                        f.r_.a.g.e.f(f.r_.a.g.e.j);
                         return;
                     } else {
-                        f.r.a.g.e.n("多层体验");
+                        f.r_.a.g.e.n("多层体验");
                         return;
                     }
                 default:
@@ -458,24 +458,24 @@ public class TierSelPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.f("testaaa", "onError=" + str);
-            f.w.a.m.b.f("场景上传失败!" + str);
+            f.w_.a.m.a.f("testaaa", "onError=" + str);
+            f.w_.a.m.b.f("场景上传失败!" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            BgBean bgBean = (BgBean) f.w.a.m.f.b(baseObjectResponse.getData(), BgBean.class);
-            f.t.a.f.f("testxxx").d(f.w.a.m.f.a(bgBean), new Object[0]);
+            BgBean bgBean = (BgBean) f.w_.a.m.f.b(baseObjectResponse.getData(), BgBean.class);
+            f.t_.a.f.f("testxxx").d(f.w_.a.m.f.a(bgBean), new Object[0]);
             TierSelPop.this.x1(bgBean, this.d);
             this.d.setThemeId(TierSelPop.this.u.getId().longValue());
-            f.r.a.n.g.s.i().F(this.d);
-            f.w.a.m.b.f("场景上传成功!");
+            f.r_.a.n.g.s.i().F(this.d);
+            f.w_.a.m.b.f("场景上传成功!");
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.f("testaaa", "onSuccessNoData=" + str);
-            f.w.a.m.b.f("场景上传成功!");
+            f.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+            f.w_.a.m.b.f("场景上传成功!");
         }
     }
 
@@ -516,8 +516,8 @@ public class TierSelPop extends BasePopupWindow {
         public void onScrolled(@NonNull RecyclerView recyclerView, int i, int i2) {
             super.onScrolled(recyclerView, i, i2);
             TierSelPop.this.y += i2;
-            f.w.a.m.a.b("aaac", "dy：" + i2);
-            f.w.a.m.a.b("aaac", "sumScrollDy：" + TierSelPop.this.y);
+            f.w_.a.m.a.b("aaac", "dy：" + i2);
+            f.w_.a.m.a.b("aaac", "sumScrollDy：" + TierSelPop.this.y);
         }
     }
 
@@ -712,7 +712,7 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     public void A0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q1(), new m());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q1(), new m());
     }
 
     public int B0() {
@@ -748,7 +748,7 @@ public class TierSelPop extends BasePopupWindow {
             }
             str = str + str2;
         }
-        f.w.a.m.a.b("ddd", "tierRelation:" + str);
+        f.w_.a.m.a.b("ddd", "tierRelation:" + str);
         return str;
     }
 
@@ -761,65 +761,65 @@ public class TierSelPop extends BasePopupWindow {
         m1 l3;
         boolean z3 = false;
         if (pendantTierBean.isShowGjLayer()) {
-            str = f.r.a.n.d.r(this.s.getPendantTierShowHideInfo(), pendantTierBean.getTierName(), false);
+            str = f.r_.a.n.d.r(this.s.getPendantTierShowHideInfo(), pendantTierBean.getTierName(), false);
             pendantTierBean.setShowGjLayer(false);
             this.k.notifyItemChanged(i2);
-            PendantCustomEntity i3 = f.r.a.n.d.i(pendantTierBean.getTierName());
+            PendantCustomEntity i3 = f.r_.a.n.d.i(pendantTierBean.getTierName());
             if (i3 == null || (l3 = x.l(i3.getTier())) == null) {
                 str2 = "图层已隐藏";
             } else {
                 str2 = "素材“" + i3.getPendantName() + "”已隐藏";
-                f.a.c.k V = l3.V();
+                f.a_.c_.k V = l3.V();
                 if (V != null) {
                     V.pause();
                 }
                 l3.G0(false);
                 if (this.k.c() == i2) {
-                    q.a.a.c.c().l(new f.r.a.d.k(281));
+                    q.a.a.c.c().l(new f.r_.a.d.k(281));
                 }
             }
             if (!z) {
-                f.w.a.m.b.f(str2);
+                f.w_.a.m.b.f(str2);
             }
         } else {
-            String r2 = f.r.a.n.d.r(this.s.getPendantTierShowHideInfo(), pendantTierBean.getTierName(), true);
+            String r2 = f.r_.a.n.d.r(this.s.getPendantTierShowHideInfo(), pendantTierBean.getTierName(), true);
             pendantTierBean.setShowGjLayer(true);
             this.k.notifyItemChanged(i2);
-            PendantCustomEntity i4 = f.r.a.n.d.i(pendantTierBean.getTierName());
+            PendantCustomEntity i4 = f.r_.a.n.d.i(pendantTierBean.getTierName());
             StringBuilder sb = new StringBuilder();
             sb.append("useEntity != null:");
             sb.append(i4 != null);
-            f.w.a.m.a.b("aaxx", sb.toString());
+            f.w_.a.m.a.b("aaxx", sb.toString());
             String str3 = "图层已开启";
             if (i4 == null || (l2 = x.l(i4.getTier())) == null) {
                 z3 = true;
             } else {
-                f.a.c.k V2 = l2.V();
+                f.a_.c_.k V2 = l2.V();
                 if (V2 != null) {
                     V2.start();
                 }
                 l2.G0(true);
                 str3 = "素材“" + i4.getPendantName() + "”展示中";
                 if (this.k.c() == i2) {
-                    q.a.a.c.c().l(new f.r.a.d.k(280));
+                    q.a.a.c.c().l(new f.r_.a.d.k(280));
                 }
             }
-            if (z3 && z2 && (D0 = D0(pendantTierBean.getTierName())) != null && (pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(D0), PendantCustomEntity.class)) != null) {
+            if (z3 && z2 && (D0 = D0(pendantTierBean.getTierName())) != null && (pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.b(f.w_.a.m.f.a(D0), PendantCustomEntity.class)) != null) {
                 pendantCustomEntity.setRelevance(true);
                 this.t.k(pendantCustomEntity, null);
                 str3 = "素材“" + pendantCustomEntity.getPendantName() + "”展示中";
             }
             if (!z) {
-                f.w.a.m.b.f(str3);
+                f.w_.a.m.b.f(str3);
             }
             str = r2;
         }
         if (z) {
-            f.r.a.n.d.t(pendantTierBean.getTierName(), pendantTierBean.isShowGjLayer() ? 1 : 0);
+            f.r_.a.n.d.t(pendantTierBean.getTierName(), pendantTierBean.isShowGjLayer() ? 1 : 0);
         } else {
-            f.r.a.n.d.t(pendantTierBean.getTierName(), -1);
+            f.r_.a.n.d.t(pendantTierBean.getTierName(), -1);
             this.s.setPendantTierShowHideInfo(str);
-            TemplateEntity F = f.r.a.n.g.s.i().F(this.s);
+            TemplateEntity F = f.r_.a.n.g.s.i().F(this.s);
             this.u = F;
             PendantView pendantView = this.t;
             if (pendantView != null) {
@@ -897,7 +897,7 @@ public class TierSelPop extends BasePopupWindow {
             if (TextUtils.equals("A", tierName) || TextUtils.equals("B", tierName) || TextUtils.equals("C", tierName) || TextUtils.equals("U", tierName) || TextUtils.equals("V", tierName) || TextUtils.equals("W", tierName)) {
                 next.setShowTierInfo(t1(tierName) ? "不展示" : "未使用");
                 next.setUsePendantCustomEntity(null);
-                Iterator<PendantCustomEntity> it2 = f.r.a.n.d.g().iterator();
+                Iterator<PendantCustomEntity> it2 = f.r_.a.n.d.g().iterator();
                 while (true) {
                     if (it2.hasNext()) {
                         PendantCustomEntity next2 = it2.next();
@@ -917,7 +917,7 @@ public class TierSelPop extends BasePopupWindow {
         int c2 = this.k.c();
         String d2 = this.k.d();
         boolean z = TextUtils.equals("A", d2) || TextUtils.equals("B", d2) || TextUtils.equals("C", d2) || TextUtils.equals("U", d2) || TextUtils.equals("V", d2) || TextUtils.equals("W", d2);
-        f.w.a.m.a.b("aatt", "refreshPendant_tier:" + d2);
+        f.w_.a.m.a.b("aatt", "refreshPendant_tier:" + d2);
         if (z) {
             this.q.O0();
             this.q.Y0(this.s, d2, this.n.get(c2).getUsePendantCustomEntity());
@@ -927,7 +927,7 @@ public class TierSelPop extends BasePopupWindow {
             v vVar = this.r;
             if (vVar != null) {
                 vVar.a(d2);
-                f.w.a.m.a.b("aacc", "refreshPendant_onSetTier");
+                f.w_.a.m.a.b("aacc", "refreshPendant_onSetTier");
             }
         }
     }
@@ -971,10 +971,10 @@ public class TierSelPop extends BasePopupWindow {
             q.a.a.c.c().l(new j0(3, ""));
             this.w = false;
         }
-        f.r.a.n.d.d = false;
+        f.r_.a.n.d.d = false;
         this.o.f();
         f();
-        q.a.a.c.c().l(new f.r.a.d.p("pop_edit_finish"));
+        q.a.a.c.c().l(new f.r_.a.d.p("pop_edit_finish"));
     }
 
     public void S0() {
@@ -988,7 +988,7 @@ public class TierSelPop extends BasePopupWindow {
         }
         this.s.setCurSelTier(this.k.d());
         this.s.setCurSelTierTime(System.currentTimeMillis());
-        f.r.a.n.g.s.i().F(this.s);
+        f.r_.a.n.g.s.i().F(this.s);
         u0 u0Var = new u0();
         u0Var.l(22);
         q.a.a.c.c().l(u0Var);
@@ -1025,7 +1025,7 @@ public class TierSelPop extends BasePopupWindow {
         StringBuilder sb = new StringBuilder();
         sb.append("tierSelAdapter == null：");
         sb.append(this.k == null);
-        f.w.a.m.a.b("aaxx", sb.toString());
+        f.w_.a.m.a.b("aaxx", sb.toString());
         if (this.k == null) {
             return;
         }
@@ -1140,7 +1140,7 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     public final void j1(int i2) {
-        if (f.r.a.n.d.d) {
+        if (f.r_.a.n.d.d) {
             PendantView pendantView = this.t;
             if (pendantView != null) {
                 pendantView.s();
@@ -1162,7 +1162,7 @@ public class TierSelPop extends BasePopupWindow {
             this.k.i(i2);
             this.k.notifyDataSetChanged();
             p1(i2);
-            f.w.a.m.a.b("aaae", "tier:" + tierName + ",lastTier:" + d2);
+            f.w_.a.m.a.b("aaae", "tier:" + tierName + ",lastTier:" + d2);
             if (this.r != null && !TextUtils.equals(tierName, d2)) {
                 this.r.a(tierName);
             }
@@ -1279,7 +1279,7 @@ public class TierSelPop extends BasePopupWindow {
                     }
                     break;
             }
-            q.a.a.c.c().l(new f.r.a.d.p("pop_edit_sel_tire"));
+            q.a.a.c.c().l(new f.r_.a.d.p("pop_edit_sel_tire"));
         }
     }
 
@@ -1307,23 +1307,23 @@ public class TierSelPop extends BasePopupWindow {
         this.u = templateEntity;
         this.q.W0(templateEntity, i2);
         String d2 = this.k.d();
-        f.w.a.m.a.b("aatt", "之前选中的层级：" + d2);
-        List<BgBean> list = (List) f.w.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new u(this).getType());
+        f.w_.a.m.a.b("aatt", "之前选中的层级：" + d2);
+        List<BgBean> list = (List) f.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new u(this).getType());
         if (list.size() <= i2) {
             return;
         }
         BgBean bgBean = list.get(i2);
         this.s = bgBean;
         this.k.g(bgBean.getRxAlpha());
-        f.w.a.m.a.b("aacc", "RelevancePendantBeanList().size:" + this.s.getRelevancePendantBeanList().size());
+        f.w_.a.m.a.b("aacc", "RelevancePendantBeanList().size:" + this.s.getRelevancePendantBeanList().size());
         this.p.L0(templateEntity, list, this.s, i2);
         this.C.t0(this.s);
         this.o.k0(this.s);
         this.l = this.s.getTierRelation();
-        f.w.a.m.a.b("aaax", "setTierData:" + this.l);
+        f.w_.a.m.a.b("aaax", "setTierData:" + this.l);
         this.k.j(this.l);
-        if (f.r.a.n.d.g) {
-            this.l = f.r.a.n.d.b;
+        if (f.r_.a.n.d.g) {
+            this.l = f.r_.a.n.d.b;
         }
         this.m.clear();
         this.m.addAll(d0.d(this.l));
@@ -1361,11 +1361,11 @@ public class TierSelPop extends BasePopupWindow {
                 if (i6 == 0) {
                     pendantTierBean.setPendantOneTier(true);
                 }
-                int l2 = f.r.a.n.d.l(pendantTierBean.getTierName());
+                int l2 = f.r_.a.n.d.l(pendantTierBean.getTierName());
                 if (l2 != -1) {
                     pendantTierBean.setShowGjLayer(l2 == 1);
                 } else {
-                    pendantTierBean.setShowGjLayer(f.r.a.n.d.k(this.s.getPendantTierShowHideInfo(), str));
+                    pendantTierBean.setShowGjLayer(f.r_.a.n.d.k(this.s.getPendantTierShowHideInfo(), str));
                 }
                 if (this.D == -1) {
                     this.D = i6;
@@ -1375,7 +1375,7 @@ public class TierSelPop extends BasePopupWindow {
             i6++;
             this.n.add(pendantTierBean);
         }
-        if (!f.w.a.m.i.a("djw_is_gl_set") && (i4 = this.D) > i5) {
+        if (!f.w_.a.m.i.a("djw_is_gl_set") && (i4 = this.D) > i5) {
             this.D = i4 - 1;
         }
         PendantTierBean pendantTierBean2 = new PendantTierBean();
@@ -1395,7 +1395,7 @@ public class TierSelPop extends BasePopupWindow {
             if (TextUtils.equals(tierName, d2)) {
                 i8 = i7;
             }
-            Iterator<PendantCustomEntity> it = f.r.a.n.d.g().iterator();
+            Iterator<PendantCustomEntity> it = f.r_.a.n.d.g().iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
@@ -1411,7 +1411,7 @@ public class TierSelPop extends BasePopupWindow {
             while (it2.hasNext()) {
                 if (TextUtils.equals(it2.next().getTier(), tierName)) {
                     pendantTierBean3.setRelevancePedantList(this.s.getRelevancePendantBeanList());
-                    if (f.r.a.n.d.k(this.s.getPendantTierShowHideInfo(), tierName) && TextUtils.isEmpty(str2)) {
+                    if (f.r_.a.n.d.k(this.s.getPendantTierShowHideInfo(), tierName) && TextUtils.isEmpty(str2)) {
                         str2 = tierName;
                     }
                 }
@@ -1427,7 +1427,7 @@ public class TierSelPop extends BasePopupWindow {
                 if (i8 == -1 || i8 == this.k.c()) {
                     return;
                 }
-                f.w.a.m.a.b("aatt", "之前选的图层和现在bg数据的position不一致了：");
+                f.w_.a.m.a.b("aatt", "之前选的图层和现在bg数据的position不一致了：");
                 k1(d2);
                 return;
             }
@@ -1455,27 +1455,27 @@ public class TierSelPop extends BasePopupWindow {
         boolean z2 = false;
         if (z) {
             i2 = indexOf - 1;
-            if (!f.w.a.m.i.a("djw_is_gl_set") && this.m.indexOf("D") == i2) {
+            if (!f.w_.a.m.i.a("djw_is_gl_set") && this.m.indexOf("D") == i2) {
                 i2--;
             }
             if (i2 < 0) {
                 if (str.equals("P")) {
-                    f.w.a.m.b.f(i().getString(R.string.portrait_tier) + "已经在最顶层了");
+                    f.w_.a.m.b.f(i().getString(R.string.portrait_tier) + "已经在最顶层了");
                 } else {
-                    f.w.a.m.b.f(d0.a(str) + "已经在最顶层了");
+                    f.w_.a.m.b.f(d0.a(str) + "已经在最顶层了");
                 }
             }
             z2 = true;
         } else {
             i2 = indexOf + 1;
-            if (!f.w.a.m.i.a("djw_is_gl_set") && this.m.indexOf("D") == i2) {
+            if (!f.w_.a.m.i.a("djw_is_gl_set") && this.m.indexOf("D") == i2) {
                 i2++;
             }
             if (i2 >= this.m.size()) {
                 if (str.equals("P")) {
-                    f.w.a.m.b.f(i().getString(R.string.portrait_tier) + "已经在最底层了");
+                    f.w_.a.m.b.f(i().getString(R.string.portrait_tier) + "已经在最底层了");
                 } else {
-                    f.w.a.m.b.f(d0.a(str) + "已经在最底层了");
+                    f.w_.a.m.b.f(d0.a(str) + "已经在最底层了");
                 }
             }
             z2 = true;
@@ -1491,16 +1491,16 @@ public class TierSelPop extends BasePopupWindow {
             String E0 = E0();
             this.l = E0;
             this.k.j(E0);
-            if (f.r.a.n.d.g) {
-                f.r.a.n.d.b = this.l;
+            if (f.r_.a.n.d.g) {
+                f.r_.a.n.d.b = this.l;
             } else {
-                f.w.a.m.a.b("aaae", "更新的层级：" + this.l);
-                TemplateEntity I = f.r.a.n.g.s.i().I(this.u, this.v, this.l);
+                f.w_.a.m.a.b("aaae", "更新的层级：" + this.l);
+                TemplateEntity I = f.r_.a.n.g.s.i().I(this.u, this.v, this.l);
                 this.u = I;
                 this.t.l(I);
                 this.w = true;
             }
-            f.r.a.d.k kVar = new f.r.a.d.k(-1);
+            f.r_.a.d.k kVar = new f.r_.a.d.k(-1);
             kVar.e(this.l);
             kVar.f(4);
             q.a.a.c.c().l(kVar);
@@ -1515,7 +1515,7 @@ public class TierSelPop extends BasePopupWindow {
             this.q.Y0(this.s, this.k.d(), this.n.get(this.k.c()).getUsePendantCustomEntity());
         }
         this.o.o0(this.s);
-        this.p.L0(this.u, (List) f.w.a.m.f.c().fromJson(this.u.getBgBeanJson(), new t(this).getType()), this.s, this.v);
+        this.p.L0(this.u, (List) f.w_.a.m.f.c().fromJson(this.u.getBgBeanJson(), new t(this).getType()), this.s, this.v);
     }
 
     public void o1(ZbSettingConfig zbSettingConfig) {
@@ -1528,13 +1528,13 @@ public class TierSelPop extends BasePopupWindow {
 
     @OnClick({R.id.iv_zk, R.id.iv_add_tier, R.id.iv_delete_tier, R.id.iv_edit_tc, R.id.iv_sq, R.id.iv_tier_up, R.id.iv_tier_down, R.id.ll_btn_frames, R.id.ll_btn_voice, R.id.tv_btn_update_bg, R.id.iv_last_cj, R.id.iv_pop_next_cj})
     public void onClick(View view) {
-        f.w.a.m.a.b("aaae", "点击按钮：");
+        f.w_.a.m.a.b("aaae", "点击按钮：");
         boolean z = true;
         boolean z2 = false;
         switch (view.getId()) {
             case R.id.iv_add_tier /* 2131362354 */:
-                if (!f.w.a.b.b.s()) {
-                    f.r.a.g.e.d(f.r.a.g.e.e0);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.e0);
                     return;
                 }
                 String tierRelation = this.s.getTierRelation();
@@ -1543,17 +1543,17 @@ public class TierSelPop extends BasePopupWindow {
                     if (!d2.contains(str)) {
                         String str2 = tierRelation + str;
                         this.s.setTierRelation(str2);
-                        f.w.a.m.a.b("aaae", "新增层级后层级关系：" + this.s.getTierRelation());
-                        this.u = f.r.a.n.g.s.i().F(this.s);
+                        f.w_.a.m.a.b("aaae", "新增层级后层级关系：" + this.s.getTierRelation());
+                        this.u = f.r_.a.n.g.s.i().F(this.s);
                         this.l = str2;
                         this.k.j(str2);
                         String str3 = this.l;
-                        f.r.a.n.d.c = str3;
+                        f.r_.a.n.d.c = str3;
                         d0.a = str2;
-                        if (f.r.a.n.d.g) {
-                            f.r.a.n.d.b = str3;
+                        if (f.r_.a.n.d.g) {
+                            f.r_.a.n.d.b = str3;
                         }
-                        f.r.a.d.k kVar = new f.r.a.d.k(-1);
+                        f.r_.a.d.k kVar = new f.r_.a.d.k(-1);
                         kVar.e(str3);
                         kVar.f(4);
                         q.a.a.c.c().l(kVar);
@@ -1569,8 +1569,8 @@ public class TierSelPop extends BasePopupWindow {
                 }
                 return;
             case R.id.iv_delete_tier /* 2131362430 */:
-                if (!f.w.a.b.b.s()) {
-                    f.r.a.g.e.d(f.r.a.g.e.e0);
+                if (!f.w_.a.b.b.s()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.e0);
                     return;
                 }
                 String d3 = this.k.d();
@@ -1613,8 +1613,8 @@ public class TierSelPop extends BasePopupWindow {
                 return;
             case R.id.iv_tier_down /* 2131362797 */:
                 PendantTierBean pendantTierBean = this.n.get(this.k.c());
-                if (!f.w.a.b.b.y() && pendantTierBean.isPendant() && !f.w.a.b.b.f416f) {
-                    f.r.a.g.e.n("多层体验");
+                if (!f.w_.a.b.b.y() && pendantTierBean.isPendant() && !f.w_.a.b.b.f416f) {
+                    f.r_.a.g.e.n("多层体验");
                     z = false;
                 }
                 if (z) {
@@ -1624,10 +1624,10 @@ public class TierSelPop extends BasePopupWindow {
                 return;
             case R.id.iv_tier_up /* 2131362801 */:
                 PendantTierBean pendantTierBean2 = this.n.get(this.k.c());
-                if (f.w.a.b.b.y() || !pendantTierBean2.isPendant() || f.w.a.b.b.f416f) {
+                if (f.w_.a.b.b.y() || !pendantTierBean2.isPendant() || f.w_.a.b.b.f416f) {
                     z2 = true;
                 } else {
-                    f.r.a.g.e.n("多层体验");
+                    f.r_.a.g.e.n("多层体验");
                 }
                 if (z2) {
                     m1(pendantTierBean2.getTierName(), pendantTierBean2, true);
@@ -1672,8 +1672,8 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     public final void p1(int i2) {
-        f.w.a.m.a.b("aaae", "position:" + i2);
-        f.w.a.m.a.b("aaae", "pendantTierBeanList.size():" + this.n.size());
+        f.w_.a.m.a.b("aaae", "position:" + i2);
+        f.w_.a.m.a.b("aaae", "pendantTierBeanList.size():" + this.n.size());
         if (this.m.size() >= 8) {
             this.ivAddTier.setImageResource(R.drawable.icon_zb_edit_add_tier0);
             this.ivAddTier.setEnabled(false);
@@ -1740,7 +1740,7 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void refreshBgBean(f.r.a.d.p pVar) {
+    public void refreshBgBean(f.r_.a.d.p pVar) {
         TierPendantRelevancePop tierPendantRelevancePop;
         if (!pVar.a().equals("sel_pop_bgbean_refresh")) {
             if (pVar.a().equals("tier_sel_pop_close")) {
@@ -1754,10 +1754,10 @@ public class TierSelPop extends BasePopupWindow {
                 return;
             }
         }
-        f.w.a.m.a.b("aatt", "SEL_POP_BGBEAN_REFRESH");
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.u.getId());
+        f.w_.a.m.a.b("aatt", "SEL_POP_BGBEAN_REFRESH");
+        TemplateEntity B = f.r_.a.n.g.s.i().B(this.u.getId());
         this.u = B;
-        this.s = (BgBean) ((List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new g(this).getType())).get(this.v);
+        this.s = (BgBean) ((List) f.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new g(this).getType())).get(this.v);
         PendantView pendantView = this.t;
         if (pendantView != null) {
             pendantView.N(this.u, 2);
@@ -1767,7 +1767,7 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     public void s1() {
-        f.w.a.m.a.b("aaat", "tierPendantRelevancePop.isShowing():" + this.q.o());
+        f.w_.a.m.a.b("aaat", "tierPendantRelevancePop.isShowing():" + this.q.o());
         if (this.q.o()) {
             return;
         }
@@ -1776,7 +1776,7 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void showOrHideEditPop(f.r.a.d.o oVar) {
+    public void showOrHideEditPop(f.r_.a.d.o oVar) {
         int i2 = oVar.a;
         if (i2 == 0) {
             r1(false);
@@ -1812,12 +1812,12 @@ public class TierSelPop extends BasePopupWindow {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void tierPendantChangeEvent(f.r.a.d.v0 r33) {
+    public void tierPendantChangeEvent(f.r_.a.d.v0 r33) {
         /*
             Method dump skipped, instructions count: 910
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.pop.TierSelPop.tierPendantChangeEvent(f.r.a.d.v0):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.pop.TierSelPop.tierPendantChangeEvent(f.r_.a.d.v0):void");
     }
 
     public void u1(BgBean bgBean) {
@@ -1827,8 +1827,8 @@ public class TierSelPop extends BasePopupWindow {
         this.z.y(200);
         this.z.C("开始准备上传场景");
         ArrayList arrayList = new ArrayList();
-        bgBean.setScreenWidth(f.w.a.m.c.y());
-        bgBean.setScreenHeight(f.w.a.m.c.x());
+        bgBean.setScreenWidth(f.w_.a.m.c.y());
+        bgBean.setScreenHeight(f.w_.a.m.c.x());
         bgBean.setYunJinDownloadJson(bgBean.getYunJinEntityJson());
         bgBean.setFenShenDownloadJson(bgBean.getFenShenJson());
         ArrayList arrayList2 = new ArrayList();
@@ -1863,7 +1863,7 @@ public class TierSelPop extends BasePopupWindow {
         }
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setFiles(arrayList2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).b0(tdScRequest), new h(bgBean, arrayList));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).b0(tdScRequest), new h(bgBean, arrayList));
     }
 
     public void v1(List<Object> list, TemplateEntity templateEntity, BgBean bgBean) {
@@ -1873,10 +1873,10 @@ public class TierSelPop extends BasePopupWindow {
             bgBean.setBgType(0);
         }
         if (list.size() <= 0) {
-            f.t.a.f.f("testupdate").f("上传的背景json为:" + f.w.a.m.f.a(bgBean));
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).K0(bgBean), new l(bgBean));
+            f.t_.a.f.f("testupdate").f("上传的背景json为:" + f.w_.a.m.f.a(bgBean));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).K0(bgBean), new l(bgBean));
             bgBean.setThemeId(this.u.getId().longValue());
-            f.r.a.n.g.s.i().F(bgBean);
+            f.r_.a.n.g.s.i().F(bgBean);
             return;
         }
         TipPop tipPop = new TipPop(this.z);
@@ -1916,7 +1916,7 @@ public class TierSelPop extends BasePopupWindow {
                 i2 = 0;
             }
             File file = new File(pendantBgPath);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).F1(d0.b.c("file", file.getName(), h0.c(c0.d("multipart/form-data"), file)), i2, f.w.a.b.b.i()), new i(false, obj, arrayList, list, arrayList2, templateEntity, bgBean));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.b.a().b(f.r_.a.h.d.a_.class)).F1(d0.b.c("file", file.getName(), h0.c(c0.d("multipart/form-data"), file)), i2, f.w_.a.b.b.i()), new i(false, obj, arrayList, list, arrayList2, templateEntity, bgBean));
         }
     }
 
@@ -1943,38 +1943,38 @@ public class TierSelPop extends BasePopupWindow {
     }
 
     public final void y0(String str) {
-        if (f.r.a.n.d.j(str) != null) {
-            this.t.k(f.r.a.n.d.j(str), null);
+        if (f.r_.a.n.d.j(str) != null) {
+            this.t.k(f.r_.a.n.d.j(str), null);
         }
         PendantTierBean pendantTierBean = this.n.get(this.k.c());
         List<BgBean.RelevancePendantBean> C0 = C0(this.k.d());
-        f.w.a.m.a.b("aaae", "删除层级前关联挂件数量：" + this.s.getRelevancePendantBeanList().size());
+        f.w_.a.m.a.b("aaae", "删除层级前关联挂件数量：" + this.s.getRelevancePendantBeanList().size());
         this.s.getRelevancePendantBeanList().removeAll(C0);
-        f.w.a.m.a.b("aaae", "删除层级后关联挂件数量：" + this.s.getRelevancePendantBeanList().size());
+        f.w_.a.m.a.b("aaae", "删除层级后关联挂件数量：" + this.s.getRelevancePendantBeanList().size());
         String replace = this.s.getTierRelation().replace(str, "");
         this.s.setTierRelation(replace);
         this.l = replace;
         this.k.j(replace);
         String str2 = this.l;
-        f.r.a.n.d.c = str2;
-        f.r.a.p.d0.a = replace;
-        if (f.r.a.n.d.g) {
-            f.r.a.n.d.b = str2;
+        f.r_.a.n.d.c = str2;
+        f.r_.a.p.d0.a = replace;
+        if (f.r_.a.n.d.g) {
+            f.r_.a.n.d.b = str2;
         }
-        this.u = f.r.a.n.g.s.i().F(this.s);
+        this.u = f.r_.a.n.g.s.i().F(this.s);
         this.n.remove(pendantTierBean);
         int c2 = this.k.c();
         int i2 = c2 == 0 ? 0 : c2 - 1;
-        if (!f.w.a.m.i.a("djw_is_gl_set") && TextUtils.equals("D", ((PendantTierBean) this.k.getItem(i2)).getTierName())) {
+        if (!f.w_.a.m.i.a("djw_is_gl_set") && TextUtils.equals("D", ((PendantTierBean) this.k.getItem(i2)).getTierName())) {
             i2 = i2 == 0 ? i2 + 1 : i2 - 1;
         }
         j1(i2);
         this.ivAddTier.setImageResource(R.drawable.icon_zb_edit_add_tier1);
         this.ivAddTier.setEnabled(true);
         this.m.clear();
-        this.m.addAll(f.r.a.p.d0.d(this.l));
+        this.m.addAll(f.r_.a.p.d0.d(this.l));
         Collections.reverse(this.m);
-        f.r.a.d.k kVar = new f.r.a.d.k(-1);
+        f.r_.a.d.k kVar = new f.r_.a.d.k(-1);
         kVar.e(this.l);
         kVar.f(4);
         q.a.a.c.c().l(kVar);

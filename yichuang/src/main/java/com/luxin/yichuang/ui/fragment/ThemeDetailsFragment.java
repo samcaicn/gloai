@@ -15,9 +15,9 @@ import com.luxin.yichuang.ui.act.MaterialThemeActivity;
 import com.luxin.yichuang.view.VideoPlayView2;
 import com.luxin.yichuang.view.imgvideobanner.MyImgVideoBannerView;
 import com.six.common.base.BaseFragment;
-import f.g.a.n.h.h;
-import f.t.a.f;
-import f.w.a.m.c;
+import f.g_.a.n.h.h;
+import f.t_.a.f;
+import f.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class ThemeDetailsFragment extends BaseFragment {
@@ -61,7 +61,7 @@ public class ThemeDetailsFragment extends BaseFragment {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Drawable drawable, @Nullable f.g.a.n.i.b<? super Drawable> bVar) {
+        public void b(@NonNull Drawable drawable, @Nullable f.g_.a.n.i.b<? super Drawable> bVar) {
             ImageView imageView = ThemeDetailsFragment.this.ivMaterialDetails;
             if (imageView == null) {
                 return;
@@ -74,7 +74,7 @@ public class ThemeDetailsFragment extends BaseFragment {
             if (TextUtils.isEmpty(ThemeDetailsFragment.this.g.getForePic())) {
                 return;
             }
-            f.g.a.b.w(ThemeDetailsFragment.this.e()).t(ThemeDetailsFragment.this.g.getForePic()).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(ThemeDetailsFragment.this.ivMaterialForeground);
+            f.g_.a.b.w(ThemeDetailsFragment.this.e()).t(ThemeDetailsFragment.this.g.getForePic()).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(ThemeDetailsFragment.this.ivMaterialForeground);
         }
     }
 
@@ -164,7 +164,7 @@ public class ThemeDetailsFragment extends BaseFragment {
     }
 
     public final void s(String str) {
-        f.g.a.b.w(e()).t(str).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).x0(new b());
+        f.g_.a.b.w(e()).t(str).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).x0(new b());
     }
 
     /* JADX WARN: Removed duplicated region for block: B:15:0x008a  */

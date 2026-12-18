@@ -45,7 +45,7 @@ public final class d extends com.squareup.wire.b<d, a> {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         this.g = num;
         this.h = num2;
-        this.i = com.squareup.wire.a.b.a("lines", list2);
+        this.i = com.squareup.wire.a_.b.a("lines", list2);
         this.j = aVar;
         this.k = num3;
         this.l = num4;
@@ -60,7 +60,7 @@ public final class d extends com.squareup.wire.b<d, a> {
             return false;
         }
         d dVar = (d) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite");
-        return a().equals(dVar.a()) && com.squareup.wire.a.b.a(this.g, dVar.g) && com.squareup.wire.a.b.a(this.h, dVar.h) && this.i.equals(dVar.i) && com.squareup.wire.a.b.a(this.j, dVar.j) && com.squareup.wire.a.b.a(this.k, dVar.k) && com.squareup.wire.a.b.a(this.l, dVar.l) && com.squareup.wire.a.b.a(this.m, dVar.m);
+        return a().equals(dVar.a()) && com.squareup.wire.a_.b.a(this.g, dVar.g) && com.squareup.wire.a_.b.a(this.h, dVar.h) && this.i.equals(dVar.i) && com.squareup.wire.a_.b.a(this.j, dVar.j) && com.squareup.wire.a_.b.a(this.k, dVar.k) && com.squareup.wire.a_.b.a(this.l, dVar.l) && com.squareup.wire.a_.b.a(this.m, dVar.m);
     }
 
     public int hashCode() {
@@ -125,7 +125,7 @@ public final class d extends com.squareup.wire.b<d, a> {
     public static final class a extends b.a<d, a> {
         public Integer a;
         public Integer b;
-        public List<com.bytedance.android.livesdk.drawsomething.a.b> c = com.squareup.wire.a.b.a();
+        public List<com.bytedance.android.livesdk.drawsomething.a.b> c = com.squareup.wire.a_.b.a();
         public com.bytedance.android.livesdk.drawsomething.a.a d;
         public Integer e;
         public Integer f;
@@ -178,7 +178,7 @@ public final class d extends com.squareup.wire.b<d, a> {
         }
 
         b() {
-            super(com.squareup.wire.a.c, d.class);
+            super(com.squareup.wire.a_.c, d.class);
         }
 
         public int a(d dVar) {

@@ -6,7 +6,7 @@ import com.ss.avframework.livestreamv2.e;
 /* compiled from: ILiveStream.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public interface b {
-    com.ss.avframework.livestreamv2.c.b a(com.ss.avframework.livestreamv2.c.b.e.b bVar);
+    com.ss.avframework.livestreamv2.c_.b a(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar);
 
     void a();
 
@@ -24,11 +24,11 @@ public interface b {
 
     void d();
 
-    com.ss.avframework.livestreamv2.d.e e();
+    com.ss.avframework.livestreamv2.d_.e e();
 
-    com.ss.avframework.livestreamv2.g.a f();
+    com.ss.avframework.livestreamv2.g_.a f();
 
-    com.ss.avframework.livestreamv2.c.j g();
+    com.ss.avframework.livestreamv2.c_.j g();
 
     /* compiled from: ILiveStream.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

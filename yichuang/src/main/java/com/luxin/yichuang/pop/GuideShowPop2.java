@@ -7,8 +7,8 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
-import f.r.a.g.a;
-import f.w.a.m.c;
+import f.r_.a.g.a;
+import f.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -48,11 +48,11 @@ public class GuideShowPop2 extends BasePopupWindow {
             i2 = 0;
         } else {
             i2 = (c.x() - a.b) / 2;
-            f.w.a.m.a.b("aaxx", "needAddHeight：" + i2);
+            f.w_.a.m.a.b("aaxx", "needAddHeight：" + i2);
         }
         if (i >= 0) {
             int i3 = c.i((i * 44) + 128) + i2;
-            f.w.a.m.a.b("aaxx", "height：" + i3);
+            f.w_.a.m.a.b("aaxx", "height：" + i3);
             this.viewZw.getLayoutParams().height = i3;
         }
     }

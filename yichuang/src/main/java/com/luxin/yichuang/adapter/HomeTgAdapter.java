@@ -16,7 +16,7 @@ import com.luxin.yichuang.ui.act.LoginActivity;
 import com.luxin.yichuang.ui.act.ScTgBuyActivity;
 import com.luxin.yichuang.ui.act.ScTgUserActivity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.i.a.a.a.g.b;
+import f.i_.a.a.a.g.b;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -31,7 +31,7 @@ public class HomeTgAdapter extends BaseRecyclerAdapter<TgHomeBean> {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomeTgAdapter.this.getContext(), 3);
                 return;
             }

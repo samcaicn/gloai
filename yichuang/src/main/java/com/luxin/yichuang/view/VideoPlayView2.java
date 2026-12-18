@@ -141,25 +141,25 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
             if (i == 0) {
                 VideoPlayView2.this.tvInitTime.setText("00:00");
             } else if (VideoPlayView2.this.a != null) {
-                VideoPlayView2.this.tvInitTime.setText(f.w.a.m.j.j(VideoPlayView2.this.a.getCurrentPosition()));
+                VideoPlayView2.this.tvInitTime.setText(f.w_.a.m.j.j(VideoPlayView2.this.a.getCurrentPosition()));
             }
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             VideoPlayView2.this.e = true;
-            f.w.a.m.a.c("onStartTrackingTouch");
+            f.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            f.w.a.m.a.c("onStopTrackingTouch");
+            f.w_.a.m.a.c("onStopTrackingTouch");
             VideoPlayView2.this.e = false;
-            f.t.a.f.b("seekBar.getProgress():" + seekBar.getProgress());
+            f.t_.a.f.b("seekBar.getProgress():" + seekBar.getProgress());
             if (VideoPlayView2.this.a != null) {
                 VideoPlayView2.this.a.seekTo(seekBar.getProgress());
                 VideoPlayView2 videoPlayView2 = VideoPlayView2.this;
-                videoPlayView2.tvInitTime.setText(f.w.a.m.j.j(videoPlayView2.a.getCurrentPosition()));
+                videoPlayView2.tvInitTime.setText(f.w_.a.m.j.j(videoPlayView2.a.getCurrentPosition()));
             }
         }
     }
@@ -170,7 +170,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
         }
 
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            f.t.a.f.d("onCompletion", new Object[0]);
+            f.t_.a.f.d("onCompletion", new Object[0]);
             VideoPlayView2.this.y();
         }
     }
@@ -184,7 +184,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
             if (i == -38 || i == Integer.MIN_VALUE || i2 == -38 || i2 == Integer.MIN_VALUE) {
                 return true;
             }
-            f.w.c.d.a("onError ——> STATE_ERROR ———— what：" + i + ", extra: " + i2);
+            f.w_.c.d.a("onError ——> STATE_ERROR ———— what：" + i + ", extra: " + i2);
             return true;
         }
     }
@@ -204,7 +204,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
         }
 
         public void onVideoSizeChanged(IMediaPlayer iMediaPlayer, int i, int i2, int i3, int i4) {
-            f.t.a.f.b("onVideoSizeChanged:,width:" + i + ",height:" + i2);
+            f.t_.a.f.b("onVideoSizeChanged:,width:" + i + ",height:" + i2);
             if (VideoPlayView2.this.o) {
                 int height = VideoPlayView2.this.getHeight();
                 float f2 = i / (i2 * 1.0f);
@@ -217,9 +217,9 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
                     return;
                 }
             }
-            int x = f.w.a.m.c.x();
+            int x = f.w_.a.m.c.x();
             int i5 = (int) (x * (i / (i2 * 1.0f)));
-            f.t.a.f.b("onVideoSizeChanged:,videoWidth:" + i5 + ",screenHeight:" + x);
+            f.t_.a.f.b("onVideoSizeChanged:,videoWidth:" + i5 + ",screenHeight:" + x);
             VideoPlayView2.this.j.a(i5, x);
         }
     }
@@ -230,18 +230,18 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
         }
 
         public boolean onInfo(IMediaPlayer iMediaPlayer, int i, int i2) {
-            f.t.a.f.b("onInfo_what:" + i);
+            f.t_.a.f.b("onInfo_what:" + i);
             return false;
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j extends f.g.a.n.h.h<Drawable> {
+    public class j extends f.g_.a.n.h.h<Drawable> {
         public j() {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Drawable drawable, @Nullable f.g.a.n.i.b<? super Drawable> bVar) {
+        public void b(@NonNull Drawable drawable, @Nullable f.g_.a.n.i.b<? super Drawable> bVar) {
             VideoPlayView2.this.ivPreview.setImageDrawable(drawable);
             if (VideoPlayView2.this.m != null) {
                 VideoPlayView2.this.m.a();
@@ -255,7 +255,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
         }
 
         public void onPrepared(IMediaPlayer iMediaPlayer) {
-            f.t.a.f.b("onPrepared_videoPath:" + VideoPlayView2.this.g);
+            f.t_.a.f.b("onPrepared_videoPath:" + VideoPlayView2.this.g);
             if (VideoPlayView2.this.q) {
                 VideoPlayView2.this.B();
                 VideoPlayView2.this.q();
@@ -267,7 +267,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
             VideoPlayView2 videoPlayView2 = VideoPlayView2.this;
             videoPlayView2.c = videoPlayView2.a.getDuration();
             VideoPlayView2 videoPlayView22 = VideoPlayView2.this;
-            videoPlayView22.tvEndTime.setText(f.w.a.m.j.j(videoPlayView22.c));
+            videoPlayView22.tvEndTime.setText(f.w_.a.m.j.j(videoPlayView22.c));
             VideoPlayView2 videoPlayView23 = VideoPlayView2.this;
             videoPlayView23.seekBarTime.setMax((int) videoPlayView23.c);
             VideoPlayView2.this.w();
@@ -364,10 +364,10 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
         ArrayList arrayList = new ArrayList();
         for (MaterialHotListBean.HotListBean.Foreground foreground : hotListBean.getForeList()) {
             String str2 = str + foreground.getForeUrl().substring(foreground.getForeUrl().lastIndexOf("/"));
-            if (f.w.a.m.e.q(str2)) {
-                arrayList.add(new f.r.a.q.u.a(str2, foreground.getName(), f.w.a.m.e.v(str2) ? 2 : 1, 3000L, System.currentTimeMillis(), -1L));
+            if (f.w_.a.m.e.q(str2)) {
+                arrayList.add(new f.r_.a.q.u.a(str2, foreground.getName(), f.w_.a.m.e.v(str2) ? 2 : 1, 3000L, System.currentTimeMillis(), -1L));
             }
-            this.bannerPreview.getLayoutParams().height = (int) (f.w.a.m.c.y() * 0.625f);
+            this.bannerPreview.getLayoutParams().height = (int) (f.w_.a.m.c.y() * 0.625f);
             this.bannerPreview.k(false);
             this.bannerPreview.j();
             this.bannerPreview.setData(arrayList);
@@ -382,7 +382,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
     @Override // android.view.ViewGroup, android.view.View
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
-        f.t.a.f.b("onAttachedToWindow");
+        f.t_.a.f.b("onAttachedToWindow");
         s();
         NiceTextureView2 niceTextureView2 = new NiceTextureView2(getContext());
         this.j = niceTextureView2;
@@ -410,7 +410,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
-        f.t.a.f.b("onDetachedFromWindow");
+        f.t_.a.f.b("onDetachedFromWindow");
         x();
         if (this.h != null) {
             getHandler().removeCallbacks(this.h);
@@ -419,7 +419,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
 
     @Override // android.view.TextureView.SurfaceTextureListener
     public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surfaceTexture, int i2, int i3) {
-        f.t.a.f.b("onSurfaceTextureAvailable");
+        f.t_.a.f.b("onSurfaceTextureAvailable");
         if (this.k != null) {
             if (this.j.getSurfaceTexture() == null) {
                 this.j.setSurfaceTexture(this.k);
@@ -447,12 +447,12 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
     }
 
     public void p(String str, String str2) {
-        this.bannerPreview.getLayoutParams().height = (int) (f.w.a.m.c.y() * 0.625f);
+        this.bannerPreview.getLayoutParams().height = (int) (f.w_.a.m.c.y() * 0.625f);
         this.bannerPreview.k(false);
         this.bannerPreview.j();
-        int i2 = f.w.a.m.e.v(str) ? 2 : 1;
+        int i2 = f.w_.a.m.e.v(str) ? 2 : 1;
         ArrayList arrayList = new ArrayList();
-        arrayList.add(new f.r.a.q.u.a(str, str2, i2, 3000L, System.currentTimeMillis(), -1L));
+        arrayList.add(new f.r_.a.q.u.a(str, str2, i2, 3000L, System.currentTimeMillis(), -1L));
         this.bannerPreview.setData(arrayList);
         this.bannerPreview.setVisibility(0);
         B();
@@ -488,7 +488,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
     }
 
     public void setCoverPath(String str) {
-        f.g.a.b.u(getContext()).t(str).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).x0(new j());
+        f.g_.a.b.u(getContext()).t(str).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).x0(new j());
     }
 
     public void setILoadCompleteCallback(l lVar) {
@@ -530,7 +530,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
         if (TextUtils.isEmpty(str)) {
             return;
         }
-        f.g.a.b.u(getContext()).t(str).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(this.ivVideoForeground);
+        f.g_.a.b.u(getContext()).t(str).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(this.ivVideoForeground);
     }
 
     public boolean t() {
@@ -538,7 +538,7 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
     }
 
     public final void u(String str) {
-        f.t.a.f.b("load:" + str);
+        f.t_.a.f.b("load:" + str);
         if (TextUtils.isEmpty(str) || this.a == null) {
             return;
         }
@@ -557,13 +557,13 @@ public class VideoPlayView2 extends RelativeLayout implements TextureView.Surfac
                 this.a.setSurface(this.l);
             }
             this.a.prepareAsync();
-            f.w.c.d.a("STATE_PREPARING");
+            f.w_.c.d.a("STATE_PREPARING");
         } catch (IOException e2) {
             e2.printStackTrace();
-            f.w.c.d.b("打开播放器发生错误", e2);
+            f.w_.c.d.b("打开播放器发生错误", e2);
         } catch (IllegalStateException e3) {
             e3.printStackTrace();
-            f.w.c.d.b("打开播放器发生错误", e3);
+            f.w_.c.d.b("打开播放器发生错误", e3);
         }
         this.a.setOnPreparedListener(new k());
     }

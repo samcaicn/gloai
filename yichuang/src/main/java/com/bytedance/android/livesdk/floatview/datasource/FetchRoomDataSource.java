@@ -26,7 +26,7 @@ import kotlin.jvm.internal.l;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class FetchRoomDataSource implements InnerContextEntity.FloatWindowDataSource {
     public static final a a = new a(null);
-    private static final com.bytedance.android.live.core.a.c<Long, Room> e = new com.bytedance.android.live.core.a.c<>();
+    private static final com.bytedance.android.live.core.a_.c<Long, Room> e = new com.bytedance.android.live.core.a_.c<>();
     private Room b;
     private Disposable c;
     private final long d;
@@ -94,7 +94,7 @@ public final class FetchRoomDataSource implements InnerContextEntity.FloatWindow
 
         public final void a(Throwable th) {
             l.b(th, "it");
-            com.bytedance.android.live.core.b.a.a(3, "FetchRoomDataSource", th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(3, "FetchRoomDataSource", th.getStackTrace());
         }
     }
 
@@ -148,7 +148,7 @@ public final class FetchRoomDataSource implements InnerContextEntity.FloatWindow
             if (disposable != null) {
                 disposable.dispose();
             }
-            com.bytedance.android.live.network.b a2 = com.bytedance.android.live.network.b.a();
+            com.bytedance.android.live.network.b a2 = com.bytedance.android.live.network.b_.a();
             this.c = (a2 == null || (roomRetrofitApi = (RoomRetrofitApi) ZeusTransformUtils.preCheckCast(a2.a(RoomRetrofitApi.class), RoomRetrofitApi.class, "com.byted.broadcast.lite")) == null || (roomInfoByScene = roomRetrofitApi.getRoomInfoByScene(this.d, "product_detail_preview")) == null || (observeOn = roomInfoByScene.observeOn(AndroidSchedulers.mainThread())) == null || (subscribeOn = observeOn.subscribeOn(Schedulers.io())) == null || (map = subscribeOn.map((Function) ZeusTransformUtils.preCheckCast(b.a, Function.class, "com.byted.broadcast.lite"))) == null || (yVar = (y) ZeusTransformUtils.preCheckCast(map.as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(lifecycleOwner2), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")) == null) ? null : yVar.a((Consumer) ZeusTransformUtils.preCheckCast(new c(this, function1), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.a, Consumer.class, "com.byted.broadcast.lite"));
         }
     }

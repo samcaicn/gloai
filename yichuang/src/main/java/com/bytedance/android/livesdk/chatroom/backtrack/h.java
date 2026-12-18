@@ -202,12 +202,12 @@ public class h extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
     /* JADX WARN: Multi-variable type inference failed */
     public void show() {
         super.show();
-        com.bytedance.android.livesdk.c.a().a("ANCHOR_BACKTRACK", this);
+        com.bytedance.android.livesdk.c_.a().a("ANCHOR_BACKTRACK", this);
     }
 
     public void dismiss() {
         super.dismiss();
-        com.bytedance.android.livesdk.c.a().a("ANCHOR_BACKTRACK");
+        com.bytedance.android.livesdk.c_.a().a("ANCHOR_BACKTRACK");
     }
 
     public void a(com.bytedance.ies.sdk.widgets.d dVar) {
@@ -240,11 +240,11 @@ public class h extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
     }
 
     private void a(Runnable runnable) {
-        com.bytedance.android.livesdk.ad.f.a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")).a(new com.bytedance.android.livesdk.ad.b.f(this, (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.livesdk.chatroom.backtrack.h.1
+        com.bytedance.android.livesdk.ad.f.a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")).a(new com.bytedance.android.livesdk.ad.b_.f(this, (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.livesdk.chatroom.backtrack.h.1
             final /* synthetic */ Runnable a;
             final /* synthetic */ h b;
 
-            @Override // com.bytedance.android.livesdk.ad.b.f
+            @Override // com.bytedance.android.livesdk.ad.b_.f
             public void b(String... strArr) {
             }
 
@@ -254,7 +254,7 @@ public class h extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
                 this.a = runnable2;
             }
 
-            @Override // com.bytedance.android.livesdk.ad.b.f
+            @Override // com.bytedance.android.livesdk.ad.b_.f
             public void a(String... strArr) {
                 if (((float) ((Environment.getDataDirectory().getFreeSpace() * 1.0d) / 1048576.0d)) < 20.0f) {
                     au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_record_in_progress_failed, "string", "ttlive_live_record_in_progress_failed"));

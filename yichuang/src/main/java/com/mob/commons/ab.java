@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.util.Base64;
 import com.mob.MobSDK;
-import com.mob.commons.a;
+import com.mob.commons.a_;
 import com.mob.tools.MobLog;
 import com.mob.tools.utils.DH;
 import com.mob.tools.utils.Data;

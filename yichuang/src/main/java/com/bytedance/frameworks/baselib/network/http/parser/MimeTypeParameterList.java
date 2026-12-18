@@ -8,7 +8,7 @@ import java.util.Locale;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class MimeTypeParameterList {
-    private static final String TSPECIALS = "()<>@,;:/[]?=\\"";
+    private static final String TSPECIALS = "()<>@,;:/[]?=\\\"";
     private Hashtable parameters = new Hashtable();
 
     public MimeTypeParameterList() {

@@ -71,7 +71,7 @@ public class a {
     public void a(Context context, com.ss.videoarch.strategy.a aVar) {
         Handler handler;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+        com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
         if (HostSetupWatcher.INSTANCE.isHostSetup()) {
             b(context2, aVar2);
             return;
@@ -83,7 +83,7 @@ public class a {
 
             {
                 Context context3 = (Context) ZeusTransformUtils.wrapperContextForParams(context2, Context.class, "com.byted.broadcast.lite");
-                com.ss.videoarch.strategy.a aVar3 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+                com.ss.videoarch.strategy.a aVar3 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
                 this.c = this;
                 this.a = ZeusTransformUtils.wrapperContext(context3, "com.byted.broadcast.lite");
                 this.b = aVar3;
@@ -102,12 +102,12 @@ public class a {
     private void b(Context context, com.ss.videoarch.strategy.a aVar) {
         PitayaCoreFactory.getCore(this.f1346e).setup((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), new PTYSetupInfo(this.f1346e, "1.4.46.3", this.i, new PTYDIDCallback() { // from class: com.ss.videoarch.strategy.c.a.2
         }, new PTYUIDCallback() { // from class: com.ss.videoarch.strategy.c.a.3
-        }, (PTYPackageFilterCallback) null, new PTYSettingsCallback(this, (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite")) { // from class: com.ss.videoarch.strategy.c.a.4
+        }, (PTYPackageFilterCallback) null, new PTYSettingsCallback(this, (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite")) { // from class: com.ss.videoarch.strategy.c.a.4
             final /* synthetic */ com.ss.videoarch.strategy.a a;
             final /* synthetic */ a b;
 
             {
-                com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(r4, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+                com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(r4, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
                 this.b = this;
                 this.a = aVar2;
             }

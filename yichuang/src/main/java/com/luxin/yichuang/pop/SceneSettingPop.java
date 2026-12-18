@@ -29,11 +29,11 @@ import com.luxin.yichuang.template.db.entity.YunJinEntity;
 import com.luxin.yichuang.zb.ZbSettingConfig;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import f.r.a.d.i;
-import f.r.a.d.p;
-import f.r.a.d.y;
-import f.r.a.n.g.s;
-import f.r.a.n.g.v;
+import f.r_.a.d.i;
+import f.r_.a.d.p;
+import f.r_.a.d.y;
+import f.r_.a.n.g.s;
+import f.r_.a.n.g.v;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -117,7 +117,7 @@ public class SceneSettingPop extends BasePopupWindow {
     public TextView tvYunJinXg;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -131,21 +131,21 @@ public class SceneSettingPop extends BasePopupWindow {
                     if (SceneSettingPop.this.k != null) {
                         SceneSettingPop.this.k.setYunJinEntityJson("");
                         SceneSettingPop.this.tvYunJinXg.setText("不用运镜");
-                        SceneSettingPop.this.tvYunJinXg.setTextColor(f.w.a.m.c.p(2131099969));
+                        SceneSettingPop.this.tvYunJinXg.setTextColor(f.w_.a.m.c.p(2131099969));
                         SceneSettingPop.this.n.c(null);
                         SceneSettingPop.this.n.notifyDataSetChanged();
                     }
                 }
             } else {
                 boolean z = true;
-                if (!f.w.a.b.b.s() && (!TextUtils.equals(v.e().c(), yunJinEntity.getYunJinName()) || !f.w.a.b.b.f416f)) {
+                if (!f.w_.a.b.b.s() && (!TextUtils.equals(v.e().c(), yunJinEntity.getYunJinName()) || !f.w_.a.b.b.f416f)) {
                     z = false;
                 }
                 if (z) {
                     if (SceneSettingPop.this.k != null) {
-                        SceneSettingPop.this.k.setYunJinEntityJson(f.w.a.m.f.a(yunJinEntity));
+                        SceneSettingPop.this.k.setYunJinEntityJson(f.w_.a.m.f.a(yunJinEntity));
                         SceneSettingPop.this.tvYunJinXg.setText(yunJinEntity.getYunJinName());
-                        SceneSettingPop.this.tvYunJinXg.setTextColor(f.w.a.m.c.p(2131099838));
+                        SceneSettingPop.this.tvYunJinXg.setTextColor(f.w_.a.m.c.p(2131099838));
                         SceneSettingPop.this.n.c(yunJinEntity);
                         SceneSettingPop.this.n.notifyDataSetChanged();
                         y yVar2 = new y(9);
@@ -153,7 +153,7 @@ public class SceneSettingPop extends BasePopupWindow {
                         q.a.a.c.c().l(yVar2);
                     }
                 } else {
-                    f.r.a.g.e.d(f.r.a.g.e.j0);
+                    f.r_.a.g.e.d(f.r_.a.g.e.j0);
                     return;
                 }
             }
@@ -175,7 +175,7 @@ public class SceneSettingPop extends BasePopupWindow {
                 } else {
                     SceneSettingPop.this.k.setDjwShowFrame(0);
                 }
-                q.a.a.c.c().l(new f.r.a.d.h(SceneSettingPop.this.k, 3));
+                q.a.a.c.c().l(new f.r_.a.d.h(SceneSettingPop.this.k, 3));
                 SceneSettingPop sceneSettingPop = SceneSettingPop.this;
                 sceneSettingPop.l0(sceneSettingPop.k);
             }
@@ -194,20 +194,20 @@ public class SceneSettingPop extends BasePopupWindow {
                 switch (i) {
                     case R.id.rb_bg_play_end_loop /* 2131363695 */:
                         SceneSettingPop.this.k.setBgPlayEndEffect(0);
-                        SceneSettingPop.this.rbBgPlayEndLoop.setTextColor(f.w.a.m.c.p(2131099969));
-                        SceneSettingPop.this.rbBgPlayEndStop.setTextColor(f.w.a.m.c.p(2131099976));
-                        q.a.a.c.c().l(new f.r.a.d.h(SceneSettingPop.this.k, 7));
+                        SceneSettingPop.this.rbBgPlayEndLoop.setTextColor(f.w_.a.m.c.p(2131099969));
+                        SceneSettingPop.this.rbBgPlayEndStop.setTextColor(f.w_.a.m.c.p(2131099976));
+                        q.a.a.c.c().l(new f.r_.a.d.h(SceneSettingPop.this.k, 7));
                         break;
                     case R.id.rb_bg_play_end_stop /* 2131363696 */:
-                        if (f.w.a.b.b.s()) {
+                        if (f.w_.a.b.b.s()) {
                             SceneSettingPop.this.k.setBgPlayEndEffect(1);
-                            SceneSettingPop.this.rbBgPlayEndLoop.setTextColor(f.w.a.m.c.p(2131099976));
-                            SceneSettingPop.this.rbBgPlayEndStop.setTextColor(f.w.a.m.c.p(2131099969));
-                            q.a.a.c.c().l(new f.r.a.d.h(SceneSettingPop.this.k, 8));
+                            SceneSettingPop.this.rbBgPlayEndLoop.setTextColor(f.w_.a.m.c.p(2131099976));
+                            SceneSettingPop.this.rbBgPlayEndStop.setTextColor(f.w_.a.m.c.p(2131099969));
+                            q.a.a.c.c().l(new f.r_.a.d.h(SceneSettingPop.this.k, 8));
                             break;
                         } else {
                             SceneSettingPop.this.rgBgPlayEndXg.check(R.id.rb_bg_play_end_loop);
-                            f.r.a.g.e.f(f.r.a.g.e.D);
+                            f.r_.a.g.e.f(f.r_.a.g.e.D);
                             break;
                         }
                 }
@@ -229,16 +229,16 @@ public class SceneSettingPop extends BasePopupWindow {
                 switch (i) {
                     case R.id.rb_djw_tier_bottom /* 2131363712 */:
                         SceneSettingPop.this.k.setDjwTier(2);
-                        SceneSettingPop.this.rbDjwTierTop.setTextColor(f.w.a.m.c.p(2131099976));
-                        SceneSettingPop.this.rbDjwTierBottom.setTextColor(f.w.a.m.c.p(2131099969));
+                        SceneSettingPop.this.rbDjwTierTop.setTextColor(f.w_.a.m.c.p(2131099976));
+                        SceneSettingPop.this.rbDjwTierBottom.setTextColor(f.w_.a.m.c.p(2131099969));
                         break;
                     case R.id.rb_djw_tier_top /* 2131363713 */:
                         SceneSettingPop.this.k.setDjwTier(1);
-                        SceneSettingPop.this.rbDjwTierTop.setTextColor(f.w.a.m.c.p(2131099969));
-                        SceneSettingPop.this.rbDjwTierBottom.setTextColor(f.w.a.m.c.p(2131099976));
+                        SceneSettingPop.this.rbDjwTierTop.setTextColor(f.w_.a.m.c.p(2131099969));
+                        SceneSettingPop.this.rbDjwTierBottom.setTextColor(f.w_.a.m.c.p(2131099976));
                         break;
                 }
-                q.a.a.c.c().l(new f.r.a.d.h(SceneSettingPop.this.k, 4));
+                q.a.a.c.c().l(new f.r_.a.d.h(SceneSettingPop.this.k, 4));
                 SceneSettingPop sceneSettingPop = SceneSettingPop.this;
                 sceneSettingPop.l0(sceneSettingPop.k);
             }
@@ -258,7 +258,7 @@ public class SceneSettingPop extends BasePopupWindow {
                 } else {
                     SceneSettingPop.this.k.setComparisonIsOpen(0);
                 }
-                q.a.a.c.c().l(new f.r.a.d.h(SceneSettingPop.this.k, 5));
+                q.a.a.c.c().l(new f.r_.a.d.h(SceneSettingPop.this.k, 5));
                 SceneSettingPop sceneSettingPop = SceneSettingPop.this;
                 sceneSettingPop.l0(sceneSettingPop.k);
             }
@@ -327,7 +327,7 @@ public class SceneSettingPop extends BasePopupWindow {
                             SceneSettingPop.this.tvSelKtType.setText("绿幕");
                             break;
                     }
-                    q.a.a.c.c().l(new f.r.a.d.h(SceneSettingPop.this.k, 1));
+                    q.a.a.c.c().l(new f.r_.a.d.h(SceneSettingPop.this.k, 1));
                     SceneSettingPop sceneSettingPop = SceneSettingPop.this;
                     sceneSettingPop.rgKtSel.check(sceneSettingPop.k.getZbTypeId());
                 }
@@ -348,7 +348,7 @@ public class SceneSettingPop extends BasePopupWindow {
             for (int i = 0; i < SceneSettingPop.this.m.size(); i++) {
                 YunJinEntity yunJinEntity = (YunJinEntity) SceneSettingPop.this.m.get(i);
                 if (yunJinEntity.getId() != null && this.a.getId().equals(yunJinEntity.getId()) && this.a.getCreateTime() == yunJinEntity.getCreateTime()) {
-                    f.w.a.m.a.b("aaae", "i:" + i);
+                    f.w_.a.m.a.b("aaae", "i:" + i);
                     SceneSettingPop.this.rvYunJin.scrollToPosition(i);
                     return;
                 }
@@ -377,7 +377,7 @@ public class SceneSettingPop extends BasePopupWindow {
         this.seekBarBgVoiceNum.setOnSeekBarChangeListener(new f());
         this.rgKtSel.setOnCheckedChangeListener(new g());
         this.ivPlayEndVipTag.setVisibility(0);
-        if (f.w.a.b.b.s()) {
+        if (f.w_.a.b.b.s()) {
             return;
         }
         this.ivPlayEndVipTag.setVisibility(0);
@@ -390,7 +390,7 @@ public class SceneSettingPop extends BasePopupWindow {
     }
 
     public void f() {
-        if (!TextUtils.equals(this.l, f.w.a.m.f.a(this.k))) {
+        if (!TextUtils.equals(this.l, f.w_.a.m.f.a(this.k))) {
             s.i().F(this.k);
             q.a.a.c.c().l(new p("sel_pop_bgbean_refresh"));
         }
@@ -398,7 +398,7 @@ public class SceneSettingPop extends BasePopupWindow {
     }
 
     public void i0(BgBean bgBean) {
-        this.l = f.w.a.m.f.a(bgBean);
+        this.l = f.w_.a.m.f.a(bgBean);
         l0(bgBean);
         this.tvSceneName.setText("当前场景：" + bgBean.getBgName() + "  关联设置");
     }
@@ -417,7 +417,7 @@ public class SceneSettingPop extends BasePopupWindow {
         ArrayList arrayList = new ArrayList();
         YunJinEntity yunJinEntity2 = null;
         if (!TextUtils.equals(bgBean.getYunJinEntityJson(), bgBean.getYunJinDownloadJson()) && !TextUtils.isEmpty(bgBean.getYunJinDownloadJson())) {
-            YunJinEntity yunJinEntity3 = (YunJinEntity) f.w.a.m.f.c().fromJson(bgBean.getYunJinDownloadJson(), YunJinEntity.class);
+            YunJinEntity yunJinEntity3 = (YunJinEntity) f.w_.a.m.f.c().fromJson(bgBean.getYunJinDownloadJson(), YunJinEntity.class);
             if (!(yunJinEntity3.getPx() <= v.e().a)) {
                 Iterator<YunJinEntity> it = i.iterator();
                 while (true) {
@@ -436,7 +436,7 @@ public class SceneSettingPop extends BasePopupWindow {
             }
         }
         if (!TextUtils.isEmpty(bgBean.getYunJinEntityJson())) {
-            YunJinEntity yunJinEntity4 = (YunJinEntity) f.w.a.m.f.c().fromJson(bgBean.getYunJinEntityJson(), YunJinEntity.class);
+            YunJinEntity yunJinEntity4 = (YunJinEntity) f.w_.a.m.f.c().fromJson(bgBean.getYunJinEntityJson(), YunJinEntity.class);
             if (!(yunJinEntity4.getPx() <= v.e().a)) {
                 Iterator<YunJinEntity> it2 = i.iterator();
                 while (true) {
@@ -455,7 +455,7 @@ public class SceneSettingPop extends BasePopupWindow {
             }
         }
         arrayList.addAll(i);
-        j0('N' + f.w.a.m.f.a(arrayList));
+        j0('N' + f.w_.a.m.f.a(arrayList));
     }
 
     public void l0(BgBean bgBean) {
@@ -466,25 +466,25 @@ public class SceneSettingPop extends BasePopupWindow {
         this.switchDjwFrame.setChecked(bgBean.getDjwShowFrame() == 1);
         if (bgBean.getDjwTier() == 0) {
             this.rgDjwTier.clearCheck();
-            this.rbDjwTierTop.setTextColor(f.w.a.m.c.p(2131099976));
-            this.rbDjwTierBottom.setTextColor(f.w.a.m.c.p(2131099976));
+            this.rbDjwTierTop.setTextColor(f.w_.a.m.c.p(2131099976));
+            this.rbDjwTierBottom.setTextColor(f.w_.a.m.c.p(2131099976));
         } else if (bgBean.getDjwTier() == 1) {
             this.rgDjwTier.check(R.id.rb_djw_tier_top);
-            this.rbDjwTierTop.setTextColor(f.w.a.m.c.p(2131099969));
-            this.rbDjwTierBottom.setTextColor(f.w.a.m.c.p(2131099976));
+            this.rbDjwTierTop.setTextColor(f.w_.a.m.c.p(2131099969));
+            this.rbDjwTierBottom.setTextColor(f.w_.a.m.c.p(2131099976));
         } else if (bgBean.getDjwTier() == 2) {
             this.rgDjwTier.check(R.id.rb_djw_tier_bottom);
-            this.rbDjwTierTop.setTextColor(f.w.a.m.c.p(2131099976));
-            this.rbDjwTierBottom.setTextColor(f.w.a.m.c.p(2131099969));
+            this.rbDjwTierTop.setTextColor(f.w_.a.m.c.p(2131099976));
+            this.rbDjwTierBottom.setTextColor(f.w_.a.m.c.p(2131099969));
         }
         if (this.k.getBgPlayEndEffect() == 0) {
             this.rgBgPlayEndXg.check(R.id.rb_bg_play_end_loop);
-            this.rbBgPlayEndLoop.setTextColor(f.w.a.m.c.p(2131099969));
-            this.rbBgPlayEndStop.setTextColor(f.w.a.m.c.p(2131099976));
+            this.rbBgPlayEndLoop.setTextColor(f.w_.a.m.c.p(2131099969));
+            this.rbBgPlayEndStop.setTextColor(f.w_.a.m.c.p(2131099976));
         } else if (this.k.getBgPlayEndEffect() == 1) {
             this.rgBgPlayEndXg.check(R.id.rb_bg_play_end_stop);
-            this.rbBgPlayEndLoop.setTextColor(f.w.a.m.c.p(2131099976));
-            this.rbBgPlayEndStop.setTextColor(f.w.a.m.c.p(2131099969));
+            this.rbBgPlayEndLoop.setTextColor(f.w_.a.m.c.p(2131099976));
+            this.rbBgPlayEndStop.setTextColor(f.w_.a.m.c.p(2131099969));
         }
         if (this.k.getBgType() == 1) {
             this.llBgVoiceNum.setVisibility(8);
@@ -512,9 +512,9 @@ public class SceneSettingPop extends BasePopupWindow {
         YunJinEntity yunJinEntity2 = null;
         this.n.c(null);
         this.tvYunJinXg.setText("不用运镜");
-        this.tvYunJinXg.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvYunJinXg.setTextColor(f.w_.a.m.c.p(2131099969));
         if (!TextUtils.equals(this.k.getYunJinEntityJson(), this.k.getYunJinDownloadJson()) && !TextUtils.isEmpty(this.k.getYunJinDownloadJson())) {
-            YunJinEntity yunJinEntity3 = (YunJinEntity) f.w.a.m.f.c().fromJson(this.k.getYunJinDownloadJson(), YunJinEntity.class);
+            YunJinEntity yunJinEntity3 = (YunJinEntity) f.w_.a.m.f.c().fromJson(this.k.getYunJinDownloadJson(), YunJinEntity.class);
             if (!(yunJinEntity3.getPx() <= v.e().a)) {
                 Iterator<YunJinEntity> it = this.m.iterator();
                 while (true) {
@@ -533,7 +533,7 @@ public class SceneSettingPop extends BasePopupWindow {
             }
         }
         if (!TextUtils.isEmpty(this.k.getYunJinEntityJson())) {
-            YunJinEntity yunJinEntity4 = (YunJinEntity) f.w.a.m.f.c().fromJson(this.k.getYunJinEntityJson(), YunJinEntity.class);
+            YunJinEntity yunJinEntity4 = (YunJinEntity) f.w_.a.m.f.c().fromJson(this.k.getYunJinEntityJson(), YunJinEntity.class);
             if (!(yunJinEntity4.getPx() <= v.e().a)) {
                 Iterator<YunJinEntity> it2 = this.m.iterator();
                 while (true) {
@@ -551,7 +551,7 @@ public class SceneSettingPop extends BasePopupWindow {
                 }
             }
             this.tvYunJinXg.setText(yunJinEntity4.getYunJinName());
-            this.tvYunJinXg.setTextColor(f.w.a.m.c.p(2131099838));
+            this.tvYunJinXg.setTextColor(f.w_.a.m.c.p(2131099838));
             this.n.c(yunJinEntity4);
         }
         YunJinEntity yunJinEntity5 = new YunJinEntity();

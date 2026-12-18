@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.lynx.data.entity;
 
-import com.bytedance.android.monitor.b.b;
+import com.bytedance.android.monitor.b_.b;
 import com.bytedance.android.monitor.lynx.jsb.LynxMonitorModule;
 import com.bytedance.android.monitor.util.e;
 import kotlin.Metadata;
@@ -48,7 +48,7 @@ public final class LynxNativeErrorData extends b {
         this.e = str;
     }
 
-    @Override // com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         l.d(jSONObject, "jsonObject");
         b(jSONObject);

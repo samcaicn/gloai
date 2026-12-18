@@ -12,8 +12,8 @@ import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
 import com.bytedance.android.livesdk.feed.dislike.a;
-import com.bytedance.android.livesdk.feed.i.b;
-import com.bytedance.android.livesdk.feed.k.c;
+import com.bytedance.android.livesdk.feed.i_.b;
+import com.bytedance.android.livesdk.feed.k_.c;
 import com.bytedance.android.livesdk.feed.openui.view.XgSmallLiveCardView;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.log.model.j;
@@ -37,23 +37,23 @@ public class g extends b {
     private View a;
     private XgSmallLiveCardView y;
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String g() {
         return "live_double_card";
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public int j() {
         return 1;
     }
 
-    public g(View view, a aVar, com.bytedance.android.livesdk.feed.c.b bVar, c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<Boolean> publishSubject, ViewGroup viewGroup, IFeedLiveParams iFeedLiveParams) {
-        super(view, aVar, (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite"), cVar, (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite"), null, publishSubject, null, null, (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite"));
+    public g(View view, a aVar, com.bytedance.android.livesdk.feed.c_.b bVar, c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<Boolean> publishSubject, ViewGroup viewGroup, IFeedLiveParams iFeedLiveParams) {
+        super(view, aVar, (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite"), cVar, (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite"), null, publishSubject, null, null, (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite"));
         this.a = view.findViewById(ZeusTransformUtils.mapRes(R.id.content_container, "id", "content_container"));
         this.y = (XgSmallLiveCardView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_card, "id", "live_card")), XgSmallLiveCardView.class, "com.byted.broadcast.lite");
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b, com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.b, com.bytedance.android.livesdk.feed.i_.a
     public void a(FeedItem feedItem, Room room, int i) {
         super.a(feedItem, room, i);
         if (room != null) {
@@ -138,7 +138,7 @@ public class g extends b {
         return Boolean.valueOf(((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.ENABLE_DISLIKE_IN_FEED.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && this.c != null);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public void a(FeedItem feedItem) {
         Bundle bundle = new Bundle();
         Bundle bundle2 = new Bundle();
@@ -170,7 +170,7 @@ public class g extends b {
         a(feedItem, true, "small_picture", bundle);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String k() {
         return this.l.g() == FeedType.COMMON_FEED ? this.l.i() : "homepage_follow";
     }

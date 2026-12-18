@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.entity;
 
-import com.bytedance.android.monitor.b.a;
+import com.bytedance.android.monitor.b_.a;
 import com.bytedance.android.monitor.util.e;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -24,7 +24,7 @@ public final class ContainerCommon extends a {
         this.a = list2;
     }
 
-    @Override // com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         l.d(jSONObject, "jsonObject");
         Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(this.a, Iterable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).iterator();

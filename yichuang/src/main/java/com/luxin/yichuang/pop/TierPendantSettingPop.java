@@ -24,10 +24,10 @@ import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.luxin.yichuang.view.PendantView;
 import com.luxin.yichuang.zb.ZbSettingConfig;
-import f.r.a.d.p;
-import f.r.a.d.w0;
-import f.r.a.n.g.s;
-import f.r.a.p.d0;
+import f.r_.a.d.p;
+import f.r_.a.d.w0;
+import f.r_.a.n.g.s;
+import f.r_.a.p.d0;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -217,12 +217,12 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                f.w.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                f.w.a.m.b.f("最多输入30秒");
+                f.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             TierPendantSettingPop.this.tvDelayedShowTime.setText(parseFloat + "秒");
@@ -244,12 +244,12 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                f.w.a.m.b.f("请输入时长");
+                f.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                f.w.a.m.b.f("最多输入30秒");
+                f.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             TierPendantSettingPop.this.tvTime.setText(parseFloat + "秒");
@@ -265,7 +265,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.i.a.a.a.g.b {
+    public class f implements f.i_.a.a.a.g.b {
         public final /* synthetic */ List a;
 
         public f(List list) {
@@ -315,9 +315,9 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            if (!f.w.a.b.b.w()) {
+            if (!f.w_.a.b.b.w()) {
                 TierPendantSettingPop.this.sbAlpha.setProgress(0);
-                f.r.a.g.e.d(f.r.a.g.e.Y);
+                f.r_.a.g.e.d(f.r_.a.g.e.Y);
                 return;
             }
             int progress = seekBar.getProgress();
@@ -365,11 +365,11 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
         }
         this.ivDelayedShowVipTag.setVisibility(0);
         this.ivAlphaVipTag.setVisibility(0);
-        if (f.w.a.b.b.s()) {
+        if (f.w_.a.b.b.s()) {
             return;
         }
         this.ivDelayedShowVipTag.setVisibility(0);
-        if (f.w.a.b.b.o()) {
+        if (f.w_.a.b.b.o()) {
             return;
         }
         this.ivAlphaVipTag.setVisibility(0);
@@ -401,7 +401,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
     }
 
     public final boolean k0() {
-        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.b(this.l, PendantCustomEntity.class);
+        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.b(this.l, PendantCustomEntity.class);
         return (this.k.getPlayType() == pendantCustomEntity.getPlayType() && this.k.getIsAutoPlay() == pendantCustomEntity.getIsAutoPlay() && this.k.getIsOpenVoice() == pendantCustomEntity.getIsOpenVoice() && this.k.getStrength() == pendantCustomEntity.getStrength() && this.k.getKtColorType() == pendantCustomEntity.getKtColorType() && this.k.getIsPickGreen() == pendantCustomEntity.getIsPickGreen() && this.k.getVoiceNum().equals(pendantCustomEntity.getVoiceNum()) && this.k.getMaxYz() == pendantCustomEntity.getMaxYz() && this.k.getDelayShowTimeUse() == pendantCustomEntity.getDelayShowTimeUse() && this.k.getAlphaUse() == pendantCustomEntity.getAlphaUse() && this.k.getChromaticAberration() == pendantCustomEntity.getChromaticAberration()) ? false : true;
     }
 
@@ -418,7 +418,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
         if (hVar != null) {
             hVar.a(this.n);
         }
-        this.l = f.w.a.m.f.a(this.k);
+        this.l = f.w_.a.m.f.a(this.k);
     }
 
     public void m0(boolean z) {
@@ -496,8 +496,8 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
                 locusSetTimeDialog.i("请输入挂件动画速度时长");
                 return;
             case R.id.tv_delayed_show_time_set /* 2131364691 */:
-                if (!f.w.a.b.b.x()) {
-                    f.r.a.g.e.d(f.r.a.g.e.a0);
+                if (!f.w_.a.b.b.x()) {
+                    f.r_.a.g.e.d(f.r_.a.g.e.a0);
                     return;
                 }
                 LocusSetTimeDialog locusSetTimeDialog2 = new LocusSetTimeDialog(i());
@@ -526,7 +526,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
                     if (pendantView != null) {
                         pendantView.B(this.k);
                     }
-                    f.w.a.m.b.f("已切换为展示完后隐藏，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为展示完后隐藏，您在下次使用此挂件时会按照当前设置生效");
                     l0();
                     return;
                 }
@@ -540,7 +540,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
                     if (pendantView2 != null) {
                         pendantView2.B(this.k);
                     }
-                    f.w.a.m.b.f("已切换为一直展示，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为一直展示，您在下次使用此挂件时会按照当前设置生效");
                     l0();
                     return;
                 }
@@ -554,13 +554,13 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
                     if (pendantView3 != null) {
                         pendantView3.B(this.k);
                     }
-                    f.w.a.m.b.f("已切换为展示完后暂停，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为展示完后暂停，您在下次使用此挂件时会按照当前设置生效");
                     l0();
                     return;
                 }
                 return;
             case R.id.tv_fold /* 2131364787 */:
-                f.r.a.n.d.h = true;
+                f.r_.a.n.d.h = true;
                 f();
                 return;
             case R.id.tv_gj_dui_qi /* 2131364833 */:
@@ -630,7 +630,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
                     if (pendantView7 != null) {
                         pendantView7.A(this.k);
                     }
-                    f.w.a.m.b.f("已切换为自动播放，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为自动播放，您在下次使用此挂件时会按照当前设置生效");
                     l0();
                     return;
                 }
@@ -644,7 +644,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
                     if (pendantView8 != null) {
                         pendantView8.A(this.k);
                     }
-                    f.w.a.m.b.f("已切换为手动播放，您在下次使用此挂件时会按照当前设置生效");
+                    f.w_.a.m.b.f("已切换为手动播放，您在下次使用此挂件时会按照当前设置生效");
                     l0();
                     return;
                 }
@@ -824,7 +824,7 @@ public class TierPendantSettingPop extends BasePopupWindow implements SeekBar.On
         this.o = str;
         this.k = pendantCustomEntity;
         this.llSetting.setVisibility(8);
-        this.l = f.w.a.m.f.a(pendantCustomEntity);
+        this.l = f.w_.a.m.f.a(pendantCustomEntity);
         q0(pendantCustomEntity);
         t0(pendantCustomEntity);
     }

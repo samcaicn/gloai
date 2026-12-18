@@ -8,7 +8,7 @@ import android.widget.LinearLayout;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.emoji.api.a;
+import com.bytedance.android.live.emoji.api.a_;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.chatroom.barrage.view.StrokeColorTextView;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;

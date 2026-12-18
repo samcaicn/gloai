@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.log;
 
-import com.bytedance.android.live.core.b.b;
+import com.bytedance.android.live.core.b_.b;
 import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdk.log.filter.y;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

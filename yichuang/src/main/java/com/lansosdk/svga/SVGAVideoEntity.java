@@ -11,9 +11,9 @@ import com.lansosdk.svga.proto.MovieEntity;
 import com.lansosdk.svga.proto.MovieParams;
 import com.lansosdk.svga.proto.SpriteEntity;
 import com.meicam.sdk.NvsStreamingContext;
-import f.q.b.c;
-import f.q.b.d;
-import f.q.b.h.g;
+import f.q_.b.c;
+import f.q_.b.d;
+import f.q_.b.h.g;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -82,7 +82,7 @@ public final class SVGAVideoEntity {
 
         @Override // android.media.SoundPool.OnLoadCompleteListener
         public final void onLoadComplete(SoundPool soundPool, int i, int i2) {
-            f.q.b.j.f.c.a.e("SVGAParser", "pool_complete");
+            f.q_.b.j.f.c_.a.e("SVGAParser", "pool_complete");
             Ref.IntRef intRef = this.a;
             int i3 = intRef.element + 1;
             intRef.element = i3;
@@ -131,16 +131,16 @@ public final class SVGAVideoEntity {
     }
 
     public final Bitmap b(String str) {
-        return f.q.b.f.d.a.a(str, this.m, this.l);
+        return f.q_.b.f.d_.a.a(str, this.m, this.l);
     }
 
     public final Bitmap c(byte[] bArr, String str) {
-        Bitmap a2 = f.q.b.f.b.a.a(bArr, this.m, this.l);
+        Bitmap a2 = f.q_.b.f.b_.a.a(bArr, this.m, this.l);
         return a2 != null ? a2 : b(str);
     }
 
-    public final f.q.b.h.a d(AudioEntity audioEntity, HashMap<String, File> hashMap) {
-        f.q.b.h.a aVar = new f.q.b.h.a(audioEntity);
+    public final f.q_.b.h.a d(AudioEntity audioEntity, HashMap<String, File> hashMap) {
+        f.q_.b.h.a aVar = new f.q_.b.h.a(audioEntity);
         Integer num = audioEntity.startTime;
         double intValue = num != null ? num.intValue() : 0;
         Integer num2 = audioEntity.totalTime;
@@ -270,7 +270,7 @@ public final class SVGAVideoEntity {
             }
             return soundPool;
         } catch (Exception e) {
-            f.q.b.j.f.c.a.d(this.a, e);
+            f.q_.b.j.f.c_.a.d(this.a, e);
             return null;
         }
     }
@@ -463,7 +463,7 @@ public final class SVGAVideoEntity {
             return;
         }
         this.h = i(movieEntity);
-        f.q.b.j.f.c.a.e("SVGAParser", "pool_start");
+        f.q_.b.j.f.c_.a.e("SVGAParser", "pool_start");
         SoundPool soundPool = this.h;
         if (soundPool != null) {
             soundPool.setOnLoadCompleteListener(new b(intRef, movieEntity, aVar));

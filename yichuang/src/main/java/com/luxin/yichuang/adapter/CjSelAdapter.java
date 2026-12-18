@@ -12,10 +12,10 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.e;
-import f.r.a.p.z;
-import f.w.a.m.j;
+import f.g_.a.b;
+import f.g_.a.e;
+import f.r_.a.p.z;
+import f.w_.a.m.j;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -65,7 +65,7 @@ public class CjSelAdapter extends BaseRecyclerAdapter<BgBean> {
         }
         textView2.setText(String.valueOf(baseViewHolder.getAdapterPosition() + 1));
         textView4.setVisibility(8);
-        if (f.w.a.m.e.v(bgBean.getBgPath())) {
+        if (f.w_.a.m.e.v(bgBean.getBgPath())) {
             MediaPlayer mediaPlayer = new MediaPlayer();
             try {
                 mediaPlayer.setDataSource(bgBean.getBgPath());

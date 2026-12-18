@@ -62,7 +62,7 @@ public final class FastGiftLoggerHelper {
         map.put("request_page", "shortcut");
         HashMap hashMap = new HashMap();
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put(Long.valueOf(j), Integer.valueOf(i));
-        String a2 = com.bytedance.android.livesdk.gift.d.a.a(hashMap);
+        String a2 = com.bytedance.android.livesdk.gift.d.a_.a(hashMap);
         l.b(a2, "GiftInfoLogUtil.mapToString(giftInfo)");
         map.put("gift_info", a2);
         IWalletService iWalletService = (IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite");

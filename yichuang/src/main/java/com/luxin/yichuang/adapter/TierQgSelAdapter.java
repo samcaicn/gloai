@@ -12,9 +12,9 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.view.NiceImageView;
-import f.g.a.b;
-import f.w.a.m.e;
-import f.w.a.m.j;
+import f.g_.a.b;
+import f.w_.a.m.e;
+import f.w_.a.m.j;
 import java.io.IOException;
 import java.util.List;
 

@@ -61,7 +61,7 @@ public final class PkCancelDialogInfo {
         return this.e;
     }
 
-    public final void a(com.bytedance.android.livesdk.chatroom.g.a.j jVar) {
+    public final void a(com.bytedance.android.livesdk.chatroom.g_.a_.j jVar) {
         kotlin.jvm.internal.l.d(jVar, "battleRival");
         this.a = jVar.d;
         this.b = jVar.e;

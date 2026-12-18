@@ -2,7 +2,7 @@ package com.bytedance.vmsdk.worker;
 
 import android.util.Log;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.vmsdk.a;
+import com.bytedance.vmsdk.a_;
 import com.bytedance.vmsdk.jsbridge.JSModuleManager;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 

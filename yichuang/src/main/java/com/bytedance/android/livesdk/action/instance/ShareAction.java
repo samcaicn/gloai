@@ -17,7 +17,7 @@ import com.bytedance.android.livesdk.utils.x;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.message.Text;
-import com.ss.ugc.live.b.a.a.b;
+import com.ss.ugc.live.b.a.a_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableTransformer;
 import io.reactivex.functions.Consumer;
@@ -162,7 +162,7 @@ public final class ShareAction extends BaseActionMethod<Void> {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void handleMiddleGroundShareMessage(ShareReportResult result) {
-        com.ss.ugc.live.b.a.c.d a;
+        com.ss.ugc.live.b.a.c_.d a;
         if (result == null || result.getDeltaIntimacy() <= 0 || (a = ba.a()) == null) {
             return;
         }

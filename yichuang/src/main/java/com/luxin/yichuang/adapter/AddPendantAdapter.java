@@ -17,13 +17,13 @@ import com.luxin.yichuang.template.db.entity.PendantNetEntity;
 import com.noober.background.drawable.DrawableCreator;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.r.a.n.d;
-import f.r.a.n.g.n;
-import f.r.a.n.g.o;
-import f.r.a.p.d0;
-import f.w.a.b.b;
-import f.w.a.m.c;
-import f.w.a.m.f;
+import f.r_.a.n.d;
+import f.r_.a.n.g.n;
+import f.r_.a.n.g.o;
+import f.r_.a.p.d0;
+import f.w_.a.b.b;
+import f.w_.a.m.c;
+import f.w_.a.m.f;
 import java.io.File;
 import java.util.List;
 
@@ -165,19 +165,19 @@ public class AddPendantAdapter extends BaseRecyclerAdapter<AddPendantBean> {
         }
         if (!TextUtils.isEmpty(localPath)) {
             if (!z) {
-                f.g.a.b.u(getContext()).t(localPath).A0(imageView);
+                f.g_.a.b.u(getContext()).t(localPath).A0(imageView);
             } else if (TextUtils.isEmpty(str)) {
                 imageView.setImageResource(R.drawable.icon_svga_cover);
             } else {
-                f.g.a.b.u(getContext()).t(str).A0(imageView);
+                f.g_.a.b.u(getContext()).t(str).A0(imageView);
             }
         }
         textView2.setText(addPendantBean.getPendantBeanName());
         FrameLayout frameLayout3 = frameLayout;
         frameLayout3.setVisibility(8);
-        if (f.r.a.n.b.d(addPendantBean)) {
+        if (f.r_.a.n.b.d(addPendantBean)) {
             frameLayout3.setVisibility(0);
-            textView.setText(f.r.a.n.b.f(addPendantBean));
+            textView.setText(f.r_.a.n.b.f(addPendantBean));
         }
         textView4.setVisibility(8);
         if ((d.d || d.e) && addPendantBean.getPendantCustomEntity() != null) {
@@ -186,7 +186,7 @@ public class AddPendantAdapter extends BaseRecyclerAdapter<AddPendantBean> {
     }
 
     public final void b(PendantCustomEntity pendantCustomEntity, TextView textView) {
-        for (BgBean.RelevancePendantBean relevancePendantBean : f.r.a.n.c.i) {
+        for (BgBean.RelevancePendantBean relevancePendantBean : f.r_.a.n.c.i) {
             if (pendantCustomEntity.getId().longValue() == relevancePendantBean.getId()) {
                 String str = "已关联到\n第" + d0.a(relevancePendantBean.getTier());
                 if (TextUtils.equals("T1", relevancePendantBean.getTier())) {

@@ -2,7 +2,7 @@ package com.bytedance.android.live.core.monitor;
 
 import android.text.TextUtils;
 import androidx.core.app.NotificationCompat;
-import com.bytedance.android.live.base.a;
+import com.bytedance.android.live.base.a_;
 import com.bytedance.android.livehostapi.platform.IHostMonitor;
 import com.bytedance.common.utility.Logger;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

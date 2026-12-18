@@ -13,8 +13,8 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.view.NiceImageView;
-import f.w.a.m.e;
-import f.w.a.m.f;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -98,16 +98,16 @@ public class YpUpTipPop extends BasePopupWindow {
         this.tvBgCountsDesc.setText(liveThemeBean.getList().size() + "个场景");
         for (int i = 0; i < liveThemeBean.getList().size(); i++) {
             if (i == 0) {
-                f.g.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg1);
+                f.g_.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg1);
             }
             if (i == 1) {
-                f.g.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg2);
+                f.g_.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg2);
             }
             if (i == 2) {
-                f.g.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg3);
+                f.g_.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg3);
             }
             if (i == 3) {
-                f.g.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg4);
+                f.g_.a.b.w(baseActivity).t(liveThemeBean.getList().get(i).getPicUrl()).A0(this.ivImg4);
             }
         }
         this.tvSize.setText(liveThemeBean.getFileSize());
@@ -128,16 +128,16 @@ public class YpUpTipPop extends BasePopupWindow {
         this.tvBgCountsDesc.setText("共 " + list.size() + " 个场景");
         for (int i = 0; i < list.size(); i++) {
             if (i == 0) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg1);
+                f.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg1);
             }
             if (i == 1) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg2);
+                f.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg2);
             }
             if (i == 2) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg3);
+                f.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg3);
             }
             if (i == 3) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg4);
+                f.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg4);
             }
         }
     }

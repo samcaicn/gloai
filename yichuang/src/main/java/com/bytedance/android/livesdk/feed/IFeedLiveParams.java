@@ -10,7 +10,7 @@ import kotlin.Metadata;
 /* renamed from: com.bytedance.android.livesdk.feed.j, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public interface IFeedLiveParams {
-    com.bytedance.android.livesdk.feed.k.f d();
+    com.bytedance.android.livesdk.feed.k_.f d();
 
     FeedType g();
 

@@ -24,7 +24,7 @@ import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.base.TraceEvent;
 import com.lynx.tasm.behavior.LayoutContext;
 import com.lynx.tasm.behavior.PaintingContext;
-import com.lynx.tasm.behavior.b.b;
+import com.lynx.tasm.behavior.b_.b;
 import com.lynx.tasm.behavior.ui.LynxBaseUI;
 import com.lynx.tasm.behavior.ui.LynxUI;
 import com.lynx.tasm.behavior.ui.UIBody;
@@ -58,7 +58,7 @@ public class LynxTemplateRender {
     private List<e> H;
     private boolean I;
     private float J;
-    private com.lynx.tasm.behavior.ui.b.b K;
+    private com.lynx.tasm.behavior.ui.b_.b K;
     private TemplateAssembler b;
     private com.lynx.tasm.behavior.m c;
     private com.lynx.tasm.behavior.o d;
@@ -83,7 +83,7 @@ public class LynxTemplateRender {
     private LynxView w;
     private boolean x;
     private PaintingContext y;
-    private com.lynx.tasm.f.a z;
+    private com.lynx.tasm.f_.a z;
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void b(MotionEvent motionEvent) {
@@ -330,7 +330,7 @@ public class LynxTemplateRender {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public com.lynx.tasm.behavior.ui.b.b i() {
+    public com.lynx.tasm.behavior.ui.b_.b i() {
         return this.K;
     }
 
@@ -351,13 +351,13 @@ public class LynxTemplateRender {
     }
 
     private void y() {
-        com.lynx.tasm.behavior.c.a.a aVar;
+        com.lynx.tasm.behavior.c_.a_.a aVar;
         com.lynx.tasm.behavior.shadow.f fVar;
         if (z()) {
             if (this.n == r.MULTI_THREADS) {
-                aVar = new com.lynx.tasm.behavior.c.a.b(this.c);
+                aVar = new com.lynx.tasm.behavior.c_.a_.b(this.c);
             } else {
-                aVar = new com.lynx.tasm.behavior.c.a.a(this.c, this.r.m);
+                aVar = new com.lynx.tasm.behavior.c_.a_.a(this.c, this.r.m);
             }
             if (this.n == r.ALL_ON_UI) {
                 com.lynx.tasm.behavior.shadow.p pVar = new com.lynx.tasm.behavior.shadow.p(this.w);
@@ -427,7 +427,7 @@ public class LynxTemplateRender {
             this.t = lVar;
             this.i.a(lVar);
             this.i.j().a(this.t);
-            com.lynx.tasm.f.a aVar2 = this.z;
+            com.lynx.tasm.f_.a aVar2 = this.z;
             if (aVar2 != null) {
                 this.b.a(aVar2);
             }
@@ -453,7 +453,7 @@ public class LynxTemplateRender {
         this.i.a((com.lynx.tasm.behavior.f) this.o);
         this.i.a((n) this.o);
         if (B()) {
-            com.lynx.tasm.behavior.ui.b.b bVar = new com.lynx.tasm.behavior.ui.b.b();
+            com.lynx.tasm.behavior.ui.b_.b bVar = new com.lynx.tasm.behavior.ui.b_.b();
             this.K = bVar;
             this.i.a(bVar);
         }
@@ -726,11 +726,11 @@ public class LynxTemplateRender {
         D();
     }
 
-    public void a(com.lynx.tasm.f.a aVar) {
+    public void a(com.lynx.tasm.f_.a aVar) {
         if (aVar == null) {
             return;
         }
-        com.lynx.tasm.f.a aVar2 = this.z;
+        com.lynx.tasm.f_.a aVar2 = this.z;
         if (aVar2 == null) {
             this.z = aVar;
         } else {
@@ -752,7 +752,7 @@ public class LynxTemplateRender {
         this.b.a(byteBuffer);
     }
 
-    public com.lynx.tasm.f.a m() {
+    public com.lynx.tasm.f_.a m() {
         return this.z;
     }
 
@@ -917,7 +917,7 @@ public class LynxTemplateRender {
             this.i.r().a();
         }
         this.i = null;
-        com.lynx.tasm.behavior.ui.b.b bVar = this.K;
+        com.lynx.tasm.behavior.ui.b_.b bVar = this.K;
         if (bVar != null) {
             bVar.a(this);
         }
@@ -1317,7 +1317,7 @@ public class LynxTemplateRender {
 
         @Override // com.lynx.tasm.TemplateAssembler.a
         public void a() {
-            com.lynx.tasm.behavior.b.b.b().a(LynxTemplateRender.this.w, (b.InterfaceC0154b) null);
+            com.lynx.tasm.behavior.b_.b.b().a(LynxTemplateRender.this.w, (b.InterfaceC0154b) null);
             if (LynxTemplateRender.this.o != null) {
                 LynxTemplateRender.this.b(this.b.f());
             }
@@ -1383,7 +1383,7 @@ public class LynxTemplateRender {
         }
 
         @Override // com.lynx.tasm.TemplateAssembler.a
-        public void a(com.lynx.tasm.f.a aVar) {
+        public void a(com.lynx.tasm.f_.a aVar) {
             if (aVar == null) {
                 return;
             }

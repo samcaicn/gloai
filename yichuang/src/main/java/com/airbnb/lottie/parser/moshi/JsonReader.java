@@ -1,6 +1,6 @@
 package com.airbnb.lottie.parser.moshi;
 
-import f.b.a.u.k0.b;
+import f.b_.a.u.k0.b;
 import java.io.Closeable;
 import java.io.IOException;
 import java.util.Arrays;
@@ -64,7 +64,7 @@ public abstract class JsonReader implements Closeable {
             g[i] = String.format("\\u%04x", Integer.valueOf(i));
         }
         String[] strArr = g;
-        strArr[34] = "\\"";
+        strArr[34] = "\\\"";
         strArr[92] = "\\\\";
         strArr[9] = "\\t";
         strArr[8] = "\\b";
@@ -131,7 +131,7 @@ public abstract class JsonReader implements Closeable {
     public abstract void L();
 
     public final String M() {
-        return f.b.a.u.k0.a.a(this.a, this.b, this.c, this.d);
+        return f.b_.a.u.k0.a.a(this.a, this.b, this.c, this.d);
     }
 
     public abstract boolean N();

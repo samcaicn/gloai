@@ -157,7 +157,7 @@ public final class PeriodPackageFragment extends LiveDialogFragment {
             PeriodPackageFragment.this.h();
             PeriodPackageFragment periodPackageFragment = PeriodPackageFragment.this;
             periodPackageFragment.a(periodPackageFragment.F, true);
-            PeriodPackageFragment.a(PeriodPackageFragment.this, Observable.timer(2520L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Long>() { // from class: com.bytedance.android.live.recharge.d.a.b.1
+            PeriodPackageFragment.a(PeriodPackageFragment.this, Observable.timer(2520L, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<Long>() { // from class: com.bytedance.android.live.recharge.d.a_.b.1
                 public /* synthetic */ void accept(Object obj) {
                     a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
                 }
@@ -612,8 +612,8 @@ public final class PeriodPackageFragment extends LiveDialogFragment {
             kotlin.jvm.internal.l.c("mLoadingView");
         }
         loadingStatusView2.e();
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
         } else {
             au.a("");
         }

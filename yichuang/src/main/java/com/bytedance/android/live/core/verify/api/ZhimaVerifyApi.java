@@ -24,7 +24,7 @@ public interface ZhimaVerifyApi {
     Observable<d<GetCertificationEntranceResponse>> getCertificationEntrance();
 
     @GET("/webcast/openapi/certification/get_certification_status/")
-    Observable<d<com.bytedance.android.live.base.model.f.a>> getCertificationStatusForAll(@Query("open_app_id") int openAppId, @Query("third_user_id") String thirdUserId, @Query("open_cert_token") String openCertToken);
+    Observable<d<com.bytedance.android.live.base.model.f_.a>> getCertificationStatusForAll(@Query("open_app_id") int openAppId, @Query("third_user_id") String thirdUserId, @Query("open_cert_token") String openCertToken);
 
     @FormUrlEncoded
     @POST("/webcast/openapi/certification/auth/")

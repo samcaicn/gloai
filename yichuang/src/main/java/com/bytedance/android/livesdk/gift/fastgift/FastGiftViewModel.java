@@ -53,7 +53,7 @@ public final class FastGiftViewModel extends ViewModel {
     private final MutableLiveData<com.bytedance.android.livesdk.gift.model.c> e = new MutableLiveData<>();
     private final MutableLiveData<Boolean> f = new MutableLiveData<>();
     private final MutableLiveData<j> g = new MutableLiveData<>();
-    private final MutableLiveData<com.bytedance.android.live.base.c.b> h = new MutableLiveData<>();
+    private final MutableLiveData<com.bytedance.android.live.base.c_.b> h = new MutableLiveData<>();
     private final MutableLiveData<String> i = new MutableLiveData<>();
     private final MutableLiveData<NotEnoughMessage> j = new MutableLiveData<>();
     private final MutableLiveData<Boolean> k = new MutableLiveData<>();
@@ -102,9 +102,9 @@ public final class FastGiftViewModel extends ViewModel {
             com.bytedance.ies.sdk.widgets.a b = this.d.getB();
             User user = b != null ? (User) ZeusTransformUtils.preCheckCast(b.e("data_user_in_room"), User.class, "com.byted.broadcast.lite") : null;
             com.bytedance.ies.sdk.widgets.a b2 = this.d.getB();
-            com.ss.ugc.live.b.a.c.d dVar2 = b2 != null ? (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(b2.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite") : null;
+            com.ss.ugc.live.b.a.c_.d dVar2 = b2 != null ? (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(b2.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite") : null;
             if (dVar2 != null) {
-                dVar2.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(this.a.getId(), jVar, user), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                dVar2.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(this.a.getId(), jVar, user), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             }
             this.d.y();
             com.bytedance.ies.sdk.widgets.a b3 = this.d.getB();
@@ -149,9 +149,9 @@ public final class FastGiftViewModel extends ViewModel {
             if (this.b.F()) {
                 com.bytedance.android.livesdk.gift.platform.core.h.a(this.b.d(), this.a.getId(), 1, "fast_gift", th);
             }
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
                 long t = this.c.t() - ((IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite")).walletCenter().b();
-                if (40001 == ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() && LiveRechargeUtils.a.a(t)) {
+                if (40001 == ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() && LiveRechargeUtils.a.a(t)) {
                     IRechargeService iRechargeService = (IRechargeService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IRechargeService.class), IRechargeService.class, "com.byted.broadcast.lite");
                     Context context = this.d;
                     ExchangeType exchangeType = ExchangeType.EXCHANGE_TYPE_FAST_GIFT;
@@ -229,7 +229,7 @@ public final class FastGiftViewModel extends ViewModel {
         return this.g;
     }
 
-    public final MutableLiveData<com.bytedance.android.live.base.c.b> g() {
+    public final MutableLiveData<com.bytedance.android.live.base.c_.b> g() {
         return this.h;
     }
 
@@ -417,9 +417,9 @@ public final class FastGiftViewModel extends ViewModel {
 
         @Override // com.bytedance.android.live.recharge.api.IExchangeResultListener
         public void a(Throwable th) {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class)) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class)) {
                 MutableLiveData<NotEnoughMessage> i = this.a.i();
-                String c = ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).c();
+                String c = ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).c();
                 l.b(c, "throwable.prompt");
                 i.postValue(new NotEnoughMessage(true, c));
                 return;
@@ -441,7 +441,7 @@ public final class FastGiftViewModel extends ViewModel {
         IGiftInternalService b2 = com.bytedance.android.livesdk.gift.util.a.b();
         int d2 = b2 != null ? b2.d() : 1;
         CompositeDisposable compositeDisposable = this.m;
-        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
+        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
         long d3 = q.d();
         long id = room.getId();
         User owner = room.getOwner();

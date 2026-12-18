@@ -84,7 +84,7 @@ public class d extends SimpleGiftPlugin {
         k();
         this.a.b(8);
         this.a.a(0);
-        this.a.a(new com.bytedance.android.livesdk.gift.a.b(this.c.s(), this.d, (String) ZeusTransformUtils.preCheckCast(getB().e("log_enter_live_source"), String.class, "com.byted.broadcast.lite")));
+        this.a.a(new com.bytedance.android.livesdk.gift.a_.b(this.c.s(), this.d, (String) ZeusTransformUtils.preCheckCast(getB().e("log_enter_live_source"), String.class, "com.byted.broadcast.lite")));
         b.a();
     }
 

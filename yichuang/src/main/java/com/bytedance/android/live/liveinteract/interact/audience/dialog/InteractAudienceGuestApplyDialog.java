@@ -223,7 +223,7 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_pk_interact_reject, "string", "ttlive_pk_interact_reject"));
                 return;
             }
-            com.bytedance.android.live.liveinteract.plantform.a.g s = g.-CC.s();
+            com.bytedance.android.live.liveinteract.plantform.a.g s = g.s();
             int i = (s == null || !s.p()) ? 2 : 1;
             com.bytedance.android.live.liveinteract.plantform.a.e a3 = com.bytedance.android.live.liveinteract.plantform.a.e.b.a();
             if (a3 != null) {

@@ -4,7 +4,7 @@ import android.view.View;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.g.a;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
-import com.bytedance.android.livesdk.feed.k.c;
+import com.bytedance.android.livesdk.feed.k_.c;
 import com.bytedance.android.livesdk.feed.openui.view.SimpleLiveView;
 import com.bytedance.android.livesdk.feed.squarefeed.IFeedActionCallback;
 import com.bytedance.android.livesdkapi.feed.constant.FeedType;

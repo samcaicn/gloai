@@ -12,13 +12,13 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public class EmojiService implements com.bytedance.android.live.emoji.api.a {
     public EmojiService() {
-        com.bytedance.android.live.m.e.a(com.bytedance.android.live.emoji.api.a.class, this);
+        com.bytedance.android.live.m.e.a(com.bytedance.android.live.emoji.api.a_.class, this);
     }
 
     @Override // com.bytedance.android.live.emoji.api.a
-    public View createEmojiSelectPanel(Context context, boolean z, int i, com.bytedance.android.live.emoji.api.a.a aVar) {
+    public View createEmojiSelectPanel(Context context, boolean z, int i, com.bytedance.android.live.emoji.api.a_.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.emoji.api.a.a aVar2 = (com.bytedance.android.live.emoji.api.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.emoji.api.a.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.emoji.api.a_.a aVar2 = (com.bytedance.android.live.emoji.api.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.emoji.api.a_.a.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.emoji.h.c cVar = new com.bytedance.android.live.emoji.h.c(context2);
         cVar.setOnEmojiSelectListener(aVar2);
         cVar.a(z, i);

@@ -729,7 +729,7 @@ public final class FloatWindowStateMachine {
     public final void a(Command command) {
         l.d(command, "cmd");
         if (l.a(this.j, this.n)) {
-            com.bytedance.android.live.core.b.a.e("GameUiStateMachine", "stateMachine is destroy, cmd=" + command);
+            com.bytedance.android.live.core.b_.a.e("GameUiStateMachine", "stateMachine is destroy, cmd=" + command);
             return;
         }
         command.a(this.j);

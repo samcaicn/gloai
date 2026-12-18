@@ -18,9 +18,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.FileProvider;
 import com.luxin.yichuang.R;
-import f.r.a.e.b;
-import f.r.a.e.g;
-import f.r.a.e.h;
+import f.r_.a.e.b;
+import f.r_.a.e.g;
+import f.r_.a.e.h;
 import java.io.File;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -52,7 +52,7 @@ public class FileDownloadActivity extends AppCompatActivity implements b.Interfa
             if ("下载".equals(FileDownloadActivity.this.f28f.getText().toString()) || "重新下载".equals(FileDownloadActivity.this.f28f.getText().toString())) {
                 if (h.b(FileDownloadActivity.this, "android.permission.WRITE_EXTERNAL_STORAGE")) {
                     FileDownloadActivity.this.f28f.setEnabled(false);
-                    f.r.a.e.c.d().c(FileDownloadActivity.this.g, FileDownloadActivity.this.j, FileDownloadActivity.this);
+                    f.r_.a.e.c.d().c(FileDownloadActivity.this.g, FileDownloadActivity.this.j, FileDownloadActivity.this);
                     FileDownloadActivity.this.e.setVisibility(0);
                     FileDownloadActivity.this.d.setText("正在下载");
                     FileDownloadActivity.this.f28f.setText("正在下载");
@@ -106,20 +106,20 @@ public class FileDownloadActivity extends AppCompatActivity implements b.Interfa
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // f.r.a.e.b.InterfaceC0173b
+    @Override // f.r_.a.e.b.InterfaceC0173b
     public void a() {
         runOnUiThread(new d());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // f.r.a.e.b.InterfaceC0173b
+    @Override // f.r_.a.e.b.InterfaceC0173b
     public void b(String str) {
         this.j = str;
         runOnUiThread(new c());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // f.r.a.e.b.InterfaceC0173b
+    @Override // f.r_.a.e.b.InterfaceC0173b
     public void e(int i, long j) {
         runOnUiThread(new b(i));
     }
@@ -163,7 +163,7 @@ public class FileDownloadActivity extends AppCompatActivity implements b.Interfa
             }
             if (z) {
                 this.f28f.setEnabled(false);
-                f.r.a.e.c.d().c(this.g, this.j, this);
+                f.r_.a.e.c.d().c(this.g, this.j, this);
                 this.e.setVisibility(0);
                 this.d.setText("正在下载");
                 this.f28f.setText("正在下载");
@@ -175,16 +175,16 @@ public class FileDownloadActivity extends AppCompatActivity implements b.Interfa
 
     /* JADX WARN: Multi-variable type inference failed */
     public void p() {
-        this.a.setImageResource(f.r.a.e.d.c(this.h));
+        this.a.setImageResource(f.r_.a.e.d.c(this.h));
         this.b.setText(this.h);
-        this.c.setText(f.r.a.e.d.d(this.i));
-        this.j = f.r.a.e.d.b(this) + File.separator + this.h;
+        this.c.setText(f.r_.a.e.d.d(this.i));
+        this.j = f.r_.a.e.d.b(this) + File.separator + this.h;
         File file = new File(this.j);
         if (file.exists()) {
             long length = file.length();
             long j = this.i;
             if (j != length && j != length - 2) {
-                if (j > length && f.r.a.e.c.d().b(this.g)) {
+                if (j > length && f.r_.a.e.c.d().b(this.g)) {
                     this.f28f.setEnabled(false);
                     this.f28f.setText("打开");
                     this.d.setText("下载中");
@@ -248,7 +248,7 @@ public class FileDownloadActivity extends AppCompatActivity implements b.Interfa
             }
             startActivity(intent);
         } catch (Exception unused) {
-            f.w.a.m.b.f("请先安装对应打开文件");
+            f.w_.a.m.b.f("请先安装对应打开文件");
         }
     }
 }

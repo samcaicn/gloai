@@ -61,7 +61,7 @@ public final class l {
         if (str.equals(str2)) {
             return true;
         }
-        return str.endsWith(str2) && str.charAt((str.length() - str2.length()) - 1) == '.' && !f.a.c.c(str);
+        return str.endsWith(str2) && str.charAt((str.length() - str2.length()) - 1) == '.' && !f.a_.c_.c(str);
     }
 
     @Nullable
@@ -82,7 +82,7 @@ public final class l {
             Method dump skipped, instructions count: 311
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: f.l.a(long, f.t, java.lang.String):f.l");
+        throw new UnsupportedOperationException("Method not decompiled: f.l_.a(long, f.t, java.lang.String):f.l");
     }
 
     private static long a(String str, int i, int i2) {
@@ -140,7 +140,7 @@ public final class l {
         if (i8 < 0 || i8 > 59) {
             throw new IllegalArgumentException();
         }
-        GregorianCalendar gregorianCalendar = new GregorianCalendar(f.a.c.f1423g);
+        GregorianCalendar gregorianCalendar = new GregorianCalendar(f.a_.c_.f1423g);
         gregorianCalendar.setLenient(false);
         gregorianCalendar.set(1, i3);
         gregorianCalendar.set(2, i6 - 1);
@@ -185,7 +185,7 @@ public final class l {
         if (str.startsWith(".")) {
             str = str.substring(1);
         }
-        String a2 = f.a.c.a(str);
+        String a2 = f.a_.c_.a(str);
         if (a2 != null) {
             return a2;
         }
@@ -225,7 +225,7 @@ public final class l {
                 sb.append("; max-age=0");
             } else {
                 sb.append("; expires=");
-                sb.append(f.a.c.d.a(new Date(this.f1578g)));
+                sb.append(f.a_.c_.d.a(new Date(this.f1578g)));
             }
         }
         if (!this.m) {

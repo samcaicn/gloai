@@ -190,7 +190,7 @@ public final class r {
             for (int i = 0; i < length; i++) {
                 char charAt = str.charAt(i);
                 if (charAt <= ' ' || charAt >= 127) {
-                    throw new IllegalArgumentException(com.bytedance.sdk.component.a.b.a.c.a("Unexpected char %#04x at %d in header name: %s", Integer.valueOf(charAt), Integer.valueOf(i), str));
+                    throw new IllegalArgumentException(com.bytedance.sdk.component.a.b.a_.c_.a("Unexpected char %#04x at %d in header name: %s", Integer.valueOf(charAt), Integer.valueOf(i), str));
                 }
             }
             if (str2 == null) {
@@ -200,7 +200,7 @@ public final class r {
             for (int i2 = 0; i2 < length2; i2++) {
                 char charAt2 = str2.charAt(i2);
                 if ((charAt2 <= 31 && charAt2 != '\t') || charAt2 >= 127) {
-                    throw new IllegalArgumentException(com.bytedance.sdk.component.a.b.a.c.a("Unexpected char %#04x at %d in %s value: %s", Integer.valueOf(charAt2), Integer.valueOf(i2), str, str2));
+                    throw new IllegalArgumentException(com.bytedance.sdk.component.a.b.a_.c_.a("Unexpected char %#04x at %d in %s value: %s", Integer.valueOf(charAt2), Integer.valueOf(i2), str, str2));
                 }
             }
         }

@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import com.bytedance.android.live.base.model.user.h;
 import com.bytedance.android.live.base.model.user.l;
 import com.bytedance.android.live.core.rxutils.n;
-import com.bytedance.android.livesdk.feed.k;
+import com.bytedance.android.livesdk.feed.k_;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.Logger;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -21,19 +21,19 @@ import java.util.List;
 /* compiled from: FeedTabViewModel.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class c extends n {
-    private BehaviorSubject<List<com.bytedance.android.livesdk.feed.k.f>> a;
+    private BehaviorSubject<List<com.bytedance.android.livesdk.feed.k_.f>> a;
     private PublishSubject<Integer> b;
     private com.bytedance.android.livesdk.feed.repository.a c;
-    private k<com.bytedance.android.livesdk.feed.k.f> d;
+    private k<com.bytedance.android.livesdk.feed.k_.f> d;
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void a(List list) throws Exception {
     }
 
-    public c(com.bytedance.android.livesdk.feed.repository.a aVar, k<com.bytedance.android.livesdk.feed.k.f> kVar, com.bytedance.android.livesdk.feed.g.a aVar2) {
+    public c(com.bytedance.android.livesdk.feed.repository.a aVar, k<com.bytedance.android.livesdk.feed.k_.f> kVar, com.bytedance.android.livesdk.feed.g_.a aVar2) {
         com.bytedance.android.livesdk.feed.repository.a aVar3 = (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite");
-        k<com.bytedance.android.livesdk.feed.k.f> kVar2 = (k) ZeusTransformUtils.wrapperContextForParams(kVar, k.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.feed.g.a aVar4 = (com.bytedance.android.livesdk.feed.g.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.g.a.class, "com.byted.broadcast.lite");
+        k<com.bytedance.android.livesdk.feed.k_.f> kVar2 = (k) ZeusTransformUtils.wrapperContextForParams(kVar, k.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.g_.a aVar4 = (com.bytedance.android.livesdk.feed.g_.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.g_.a.class, "com.byted.broadcast.lite");
         this.a = BehaviorSubject.create();
         this.b = PublishSubject.create();
         this.c = aVar3;
@@ -68,13 +68,13 @@ public class c extends n {
         c();
     }
 
-    public List<com.bytedance.android.livesdk.feed.k.f> a() {
+    public List<com.bytedance.android.livesdk.feed.k_.f> a() {
         return this.c.d();
     }
 
     public String b() {
         String str = this.c.e() != null ? this.c.e().a : null;
-        return (!TextUtils.isEmpty(str) || Lists.isEmpty(this.c.d()) || this.c.d().get(0) == null) ? str : ((com.bytedance.android.livesdk.feed.k.f) ZeusTransformUtils.preCheckCast(this.c.d().get(0), com.bytedance.android.livesdk.feed.k.f.class, "com.byted.broadcast.lite")).e();
+        return (!TextUtils.isEmpty(str) || Lists.isEmpty(this.c.d()) || this.c.d().get(0) == null) ? str : ((com.bytedance.android.livesdk.feed.k_.f) ZeusTransformUtils.preCheckCast(this.c.d().get(0), com.bytedance.android.livesdk.feed.k_.f.class, "com.byted.broadcast.lite")).e();
     }
 
     public void c() {
@@ -118,7 +118,7 @@ public class c extends n {
         ArrayList arrayList = new ArrayList();
         Iterator it = list2.iterator();
         while (it.hasNext()) {
-            com.bytedance.android.livesdk.feed.k.f fVar = (com.bytedance.android.livesdk.feed.k.f) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.feed.k.f.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.feed.k_.f fVar = (com.bytedance.android.livesdk.feed.k_.f) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.feed.k_.f.class, "com.byted.broadcast.lite");
             if (fVar != null && fVar.l()) {
                 arrayList.add(fVar);
             }
@@ -143,7 +143,7 @@ public class c extends n {
             }
         }, new Consumer() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$c$VB5nFxkSPtxA7YdWburT-ZLP0Gk
             public final void accept(Object obj) {
-                com.bytedance.android.live.core.b.a.b("Tab Request", (Throwable) obj);
+                com.bytedance.android.live.core.b_.a.b("Tab Request", (Throwable) obj);
             }
         }));
     }

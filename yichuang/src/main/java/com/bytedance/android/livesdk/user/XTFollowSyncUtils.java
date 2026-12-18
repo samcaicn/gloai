@@ -117,7 +117,7 @@ public final class XTFollowSyncUtils {
 
         public final void a(SubscriberJsEvent subscriberJsEvent) {
             Map<String, Object> params;
-            com.bytedance.android.live.core.b.a.c("XTFollowSyncUtils", "onJsEvent:" + subscriberJsEvent);
+            com.bytedance.android.live.core.b_.a.c("XTFollowSyncUtils", "onJsEvent:" + subscriberJsEvent);
             if (kotlin.jvm.internal.l.a((subscriberJsEvent == null || (params = subscriberJsEvent.getParams()) == null) ? null : params.get("result"), "success")) {
                 this.a.onNext(true);
             } else {
@@ -197,14 +197,14 @@ public final class XTFollowSyncUtils {
             SettingKey settingKey = LiveConfigSettingKeys.INTERNAL_FOLLOW_SYNC_CONTENT_CONFIG_SETTING_KEY;
             kotlin.jvm.internal.l.b(settingKey, "LiveConfigSettingKeys.IN…ONTENT_CONFIG_SETTING_KEY");
             String d2 = ((com.bytedance.android.livesdk.config.n) ZeusTransformUtils.preCheckCast(settingKey.getValue(), com.bytedance.android.livesdk.config.n.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d();
-            String d3 = e.a.a.a.a.a.d((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            String d3 = e.a.a.a.a_.a.d((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             kotlin.jvm.internal.l.b(d3, "ToolUtils.getApplicationName(ResUtil.getContext())");
             au.a(kotlin.e.n.a(d2, "{host}", d3, false, 4, (Object) null));
         }
     }
 
     public final boolean b() {
-        com.bytedance.android.live.core.b.a.b("XTFollowSyncUtils", "canShowAnchorDialog today:" + XTFollowSyncPrefs.b.c() + " total:" + XTFollowSyncPrefs.b.d());
+        com.bytedance.android.live.core.b_.a.b("XTFollowSyncUtils", "canShowAnchorDialog today:" + XTFollowSyncPrefs.b.c() + " total:" + XTFollowSyncPrefs.b.d());
         if (c()) {
             return true;
         }
@@ -220,7 +220,7 @@ public final class XTFollowSyncUtils {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final boolean d() {
-        com.bytedance.android.live.core.b.a.b("XTFollowSyncUtils", "canShowFollowDialog today:" + XTFollowSyncPrefs.b.e() + " total:" + XTFollowSyncPrefs.b.f() + " week:" + XTFollowSyncPrefs.b.g());
+        com.bytedance.android.live.core.b_.a.b("XTFollowSyncUtils", "canShowFollowDialog today:" + XTFollowSyncPrefs.b.e() + " total:" + XTFollowSyncPrefs.b.f() + " week:" + XTFollowSyncPrefs.b.g());
         if (c()) {
             return true;
         }
@@ -238,7 +238,7 @@ public final class XTFollowSyncUtils {
 
     public final Observable<com.bytedance.android.live.core.utils.a.d<RelationSyncSwitch>> a(String str) {
         kotlin.jvm.internal.l.d(str, "userOpenId");
-        Observable<com.bytedance.android.live.core.utils.a.d<RelationSyncSwitch>> observeOn = ((UserSettingApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(UserSettingApi.class), UserSettingApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getUserRelationSyncSwitch(str).map((Function) ZeusTransformUtils.preCheckCast(b.a, Function.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).onErrorReturnItem(com.bytedance.android.live.core.utils.a.d.a()).observeOn(AndroidSchedulers.mainThread());
+        Observable<com.bytedance.android.live.core.utils.a.d<RelationSyncSwitch>> observeOn = ((UserSettingApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(UserSettingApi.class), UserSettingApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getUserRelationSyncSwitch(str).map((Function) ZeusTransformUtils.preCheckCast(b.a, Function.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).onErrorReturnItem(com.bytedance.android.live.core.utils.a.d.a()).observeOn(AndroidSchedulers.mainThread());
         kotlin.jvm.internal.l.b(observeOn, "LiveClient.get().getServ…dSchedulers.mainThread())");
         return observeOn;
     }
@@ -252,7 +252,7 @@ public final class XTFollowSyncUtils {
             SettingKey settingKey = LiveConfigSettingKeys.SAAS_FOLLOW_AUTH_SCHEMA;
             kotlin.jvm.internal.l.b(settingKey, "LiveConfigSettingKeys.SAAS_FOLLOW_AUTH_SCHEMA");
             Uri parse = Uri.parse(((String) ZeusTransformUtils.preCheckCast(settingKey.getValue(), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) + "%3Fscene%3D" + str + "%26auth%3D" + str2);
-            com.bytedance.android.live.core.b.a.c("XTFollowSyncUtils", "openUrl " + parse);
+            com.bytedance.android.live.core.b_.a.c("XTFollowSyncUtils", "openUrl " + parse);
             ILiveService liveService = TTLiveService.getLiveService();
             if (liveService != null && liveService.handleSchema(context2, parse)) {
                 Function0 function0 = (Function0) ZeusTransformUtils.preCheckCast(d.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);

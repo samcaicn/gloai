@@ -17,9 +17,9 @@ import com.bytedance.frameworks.baselib.network.http.ok3.impl.urldispatcher.URLD
 import com.bytedance.frameworks.baselib.network.http.util.ProcessUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import f.af;
-import f.h;
-import f.s;
-import f.y;
+import f.h_;
+import f.s_;
+import f.y_;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
 import java.net.InetAddress;

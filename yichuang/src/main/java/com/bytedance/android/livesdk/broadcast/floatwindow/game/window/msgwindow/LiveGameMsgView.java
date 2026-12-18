@@ -48,12 +48,12 @@ import kotlin.t;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0094\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\t\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 D2\u00020\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00040\u0003:\u0002DEB%\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u0006\u0010\u0007\u001a\u00020\b\u0012\u0006\u0010\t\u001a\u00020\n\u0012\u0006\u0010\u000b\u001a\u00020\f¢\u0006\u0002\u0010\rJ\b\u00102\u001a\u000203H\u0002J\b\u00104\u001a\u000203H\u0002J\u0006\u00105\u001a\u000203J>\u00106\u001a&\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'08\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'0807j\u0002`92\u0010\u0010:\u001a\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'08H\u0002J\b\u0010;\u001a\u000203H\u0002J\u0012\u0010<\u001a\u0002032\b\u0010=\u001a\u0004\u0018\u00010\u0004H\u0016J\u0012\u0010>\u001a\u0002032\b\u0010?\u001a\u0004\u0018\u00010@H\u0016J<\u0010A\u001a\u0002032\u0006\u0010B\u001a\u00020\u001c2*\u0010C\u001a&\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'08\u0012\u000e\u0012\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'0807j\u0002`9H\u0002R\u0011\u0010\t\u001a\u00020\n¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000fR\u000e\u0010\u0010\u001a\u00020\u0011X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0012\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010\u0016\u001a\u00020\f2\u0006\u0010\u0015\u001a\u00020\f@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b\u0017\u0010\u0018R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u001e\u001a\u00020\fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001f\u001a\u0004\u0018\u00010 X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\"\u001a\u0012\u0012\u0004\u0012\u00020$0#j\b\u0012\u0004\u0012\u00020$`%X\u0082\u0004¢\u0006\u0002\n\u0000R&\u0010&\u001a\u001a\u0012\b\u0012\u0006\u0012\u0002\b\u00030'0#j\f\u0012\b\u0012\u0006\u0012\u0002\b\u00030'`%X\u0082\u0004¢\u0006\u0002\n\u0000R$\u0010(\u001a\u00020\f2\u0006\u0010\u0015\u001a\u00020\f@FX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b)\u0010*\"\u0004\b+\u0010\u0018R\u000e\u0010,\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010-\u001a\u0012\u0012\u0004\u0012\u00020\f0#j\b\u0012\u0004\u0012\u00020\f`%X\u0082\u0004¢\u0006\u0002\n\u0000R\u001e\u0010/\u001a\u00020.2\u0006\u0010\u0015\u001a\u00020.@BX\u0082\u000e¢\u0006\b\n\u0000\"\u0004\b0\u00101¨\u0006F"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/window/msgwindow/LiveGameMsgView;", "Landroid/widget/LinearLayout;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "Landroidx/lifecycle/Observer;", "Lcom/bytedance/ies/sdk/widgets/KVData;", "context", "Landroid/content/Context;", "adapter", "Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/IPublicScreenFloatWindow$IFloatWindowAdapter;", "callback", "Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/window/msgwindow/FloatMsgViewCallback;", "initState", "", "(Landroid/content/Context;Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/IPublicScreenFloatWindow$IFloatWindowAdapter;Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/window/msgwindow/FloatMsgViewCallback;I)V", "getCallback", "()Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/window/msgwindow/FloatMsgViewCallback;", "compositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "currentMsgCount", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "value", "diggCount", "setDiggCount", "(I)V", "gameMsgCtx", "Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/window/msgwindow/LiveGameMsgContext;", "giftPanelEnable", "", "maxExpandedHeight", "maxListSize", "messageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "messageManagerBinded", "methodList", "Ljava/util/ArrayList;", "", "Lkotlin/collections/ArrayList;", "msgList", "Lcom/bytedance/android/livesdk/chatroom/textmessage/AbsTextMessage;", "state", "getState", "()I", "setState", "textPresenterBinded", "typeList", "", "userCount", "setUserCount", "(J)V", "bindMessageManager", "", "bindTextPresenter", "dismiss", "filterValidatedMsg", "Lkotlin/Pair;", "", "Lcom/bytedance/android/livesdk/broadcast/floatwindow/game/window/msgwindow/MsgGiftList;", "messageList", "initMessage", "onChanged", "kvData", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "updateShowMsg", "clear", "msgGiftList", "Companion", "MsgViewPagerAdapter", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.msgwindow.e, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class LiveGameMsgView extends LinearLayout implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c.g {
+public final class LiveGameMsgView extends LinearLayout implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c_.g {
     public static final a a = new a(null);
     private final int b;
     private final boolean c;
     private final CompositeDisposable d;
-    private com.ss.ugc.live.b.a.c.d e;
+    private com.ss.ugc.live.b.a.c_.d e;
     private final com.bytedance.ies.sdk.widgets.a f;
     private final int g;
     private long h;
@@ -358,9 +358,9 @@ public final class LiveGameMsgView extends LinearLayout implements Observer<com.
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         MessageType messageType;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, i.class) && (messageType = ((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite")).getMessageType()) != null) {
             int i = f.a[messageType.ordinal()];
             if (i == 1) {
@@ -384,14 +384,14 @@ public final class LiveGameMsgView extends LinearLayout implements Observer<com.
 
     private final void c() {
         if (this.p) {
-            com.bytedance.android.live.core.b.a.e("LiveGameMsgView", "bindTextPresenter already binded");
+            com.bytedance.android.live.core.b_.a.e("LiveGameMsgView", "bindTextPresenter already binded");
             return;
         }
-        com.bytedance.android.a.a aVar = (com.bytedance.android.a.a) ZeusTransformUtils.preCheckCast(this.f.b("data_room_text_message_presenter", (Object) null), com.bytedance.android.a.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.a_.a aVar = (com.bytedance.android.a_.a) ZeusTransformUtils.preCheckCast(this.f.b("data_room_text_message_presenter", (Object) null), com.bytedance.android.a_.a.class, "com.byted.broadcast.lite");
         if (aVar != null) {
             Observable e = aVar.e();
             if (e == null) {
-                com.bytedance.android.live.core.b.a.e("LiveGameMsgView", "bindTextPresenter observeFloatWindowMsgList return null");
+                com.bytedance.android.live.core.b_.a.e("LiveGameMsgView", "bindTextPresenter observeFloatWindowMsgList return null");
                 return;
             }
             this.p = true;
@@ -400,15 +400,15 @@ public final class LiveGameMsgView extends LinearLayout implements Observer<com.
     }
 
     private final void d() {
-        com.ss.ugc.live.b.a.c.d dVar;
-        if (this.q || (dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.f.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")) == null) {
+        com.ss.ugc.live.b.a.c_.d dVar;
+        if (this.q || (dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.f.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")) == null) {
             return;
         }
         this.q = true;
         this.e = dVar;
-        dVar.a(MessageType.LIKE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
-        dVar.a(MessageType.USER_SEQ.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
-        dVar.a(MessageType.ROOM_STATS.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+        dVar.a(MessageType.LIKE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
+        dVar.a(MessageType.USER_SEQ.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
+        dVar.a(MessageType.ROOM_STATS.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -465,9 +465,9 @@ public final class LiveGameMsgView extends LinearLayout implements Observer<com.
 
     public final void a() {
         this.d.dispose();
-        com.ss.ugc.live.b.a.c.d dVar = this.e;
+        com.ss.ugc.live.b.a.c_.d dVar = this.e;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         this.f.a((Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
     }

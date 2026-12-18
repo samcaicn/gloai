@@ -15,10 +15,10 @@ import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.i.a.a.a.g.d;
-import f.r.a.d.e;
-import f.r.a.p.d0;
-import f.w.a.m.f;
+import f.i_.a.a.a.g.d;
+import f.r_.a.d.e;
+import f.r_.a.p.d0;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -30,7 +30,7 @@ public class PendantAddRelevanceMainAdapter extends BaseRecyclerAdapter<PendantT
     public c c;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public final /* synthetic */ PendantAddRelevanceSonAdapter a;
 
         public a(PendantAddRelevanceSonAdapter pendantAddRelevanceSonAdapter) {
@@ -41,14 +41,14 @@ public class PendantAddRelevanceMainAdapter extends BaseRecyclerAdapter<PendantT
             PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) this.a.getItem(i);
             int id = view.getId();
             if (id == 2131362223) {
-                f.w.a.m.b.f("当前层级不可添加，请到对应的层级添加。");
+                f.w_.a.m.b.f("当前层级不可添加，请到对应的层级添加。");
                 return;
             }
             if (id != 2131362784) {
                 return;
             }
             if (pendantCustomEntity.isSel()) {
-                f.w.a.m.b.f("该挂件已经选中");
+                f.w_.a.m.b.f("该挂件已经选中");
                 return;
             }
             q.a.a.c.c().l(new e(pendantCustomEntity, PendantAddRelevanceMainAdapter.this.b));

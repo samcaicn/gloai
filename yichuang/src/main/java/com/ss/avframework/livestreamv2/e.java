@@ -92,11 +92,11 @@ public interface e {
 
     void h();
 
-    com.ss.avframework.livestreamv2.d.e i();
+    com.ss.avframework.livestreamv2.d_.e i();
 
-    com.ss.avframework.livestreamv2.g.a j();
+    com.ss.avframework.livestreamv2.g_.a j();
 
-    com.ss.avframework.livestreamv2.b.a k();
+    com.ss.avframework.livestreamv2.b_.a k();
 
     com.ss.avframework.livestreamv2.c l();
 

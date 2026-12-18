@@ -28,7 +28,7 @@ public class h {
     private final int c;
 
     /* renamed from: d, reason: collision with root package name */
-    private final com.ss.videoarch.a.a.b f1305d;
+    private final com.ss.videoarch.a.a_.b f1305d;
 
     /* renamed from: e, reason: collision with root package name */
     private com.ss.videoarch.live.ttquic.b f1306e;
@@ -59,7 +59,7 @@ public class h {
     private boolean z;
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public h(Context context, i iVar, com.ss.videoarch.a.a.b bVar) {
+    public h(Context context, i iVar, com.ss.videoarch.a.a_.b bVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         this.h = 1000;
         this.i = 5000;
@@ -200,7 +200,7 @@ public class h {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(int i, String str, int i2, String str2, String str3) {
-        com.ss.videoarch.a.a.b bVar = this.f1305d;
+        com.ss.videoarch.a.a_.b bVar = this.f1305d;
         if (bVar != null) {
             bVar.a(i, str, i2, str2, str3);
         }
@@ -242,9 +242,9 @@ public class h {
 
     /* JADX INFO: Access modifiers changed from: private */
     public int a(String str, TTRequestParam tTRequestParam) {
-        com.ss.videoarch.a.c.a aVar = new com.ss.videoarch.a.c.a();
+        com.ss.videoarch.a.c_.a aVar = new com.ss.videoarch.a.c_.a();
         try {
-            com.ss.videoarch.a.c.b bVar = new com.ss.videoarch.a.c.b(new JSONObject(str));
+            com.ss.videoarch.a.c_.b bVar = new com.ss.videoarch.a.c_.b(new JSONObject(str));
             String a2 = bVar.a();
             aVar.a(bVar.b());
             int a3 = a(aVar, a2, "main");
@@ -270,11 +270,11 @@ public class h {
         }
     }
 
-    private int a(com.ss.videoarch.a.c.a aVar, String str, String str2) {
+    private int a(com.ss.videoarch.a.c_.a aVar, String str, String str2) {
         return !TextUtils.equals("cmaf", aVar.f(str, str2)) ? -2002 : 0;
     }
 
-    private int a(com.ss.videoarch.a.c.a aVar, String str, String str2, TTRequestParam tTRequestParam) {
+    private int a(com.ss.videoarch.a.c_.a aVar, String str, String str2, TTRequestParam tTRequestParam) {
         String g2 = aVar.g(str, str2);
         if (TextUtils.equals("h2", g2)) {
             tTRequestParam.httpVersion = 2;
@@ -291,7 +291,7 @@ public class h {
         return 0;
     }
 
-    private String b(com.ss.videoarch.a.c.a aVar, String str, String str2, TTRequestParam tTRequestParam) {
+    private String b(com.ss.videoarch.a.c_.a aVar, String str, String str2, TTRequestParam tTRequestParam) {
         String a2 = aVar.a(str, "cmaf", str2);
         String g2 = aVar.g(str, str2);
         try {
@@ -311,7 +311,7 @@ public class h {
         }
     }
 
-    private int c(com.ss.videoarch.a.c.a aVar, String str, String str2, TTRequestParam tTRequestParam) {
+    private int c(com.ss.videoarch.a.c_.a aVar, String str, String str2, TTRequestParam tTRequestParam) {
         try {
             JSONObject jSONObject = new JSONObject(aVar.d(str, str2));
             if (jSONObject.has("CmafEnableFastOpen")) {

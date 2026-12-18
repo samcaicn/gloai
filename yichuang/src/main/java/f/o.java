@@ -8,7 +8,7 @@ import java.util.List;
 /* compiled from: Dns.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public interface o {
-    public static final o a = new o() { // from class: f.o.1
+    public static final o a = new o() { // from class: f.o_.1
         @Override // f.o
         public List<InetAddress> lookup(String str) throws UnknownHostException {
             if (str == null) {

@@ -2,8 +2,8 @@ package com.bytedance.sdk.open.aweme.authorize.model;
 
 import android.os.Bundle;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.a.b.a;
-import com.bytedance.sdk.open.aweme.a.b.b;
+import com.bytedance.sdk.open.aweme.a_.b.a;
+import com.bytedance.sdk.open.aweme.a_.b.b;
 import com.google.gson.Gson;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -40,7 +40,7 @@ public class Authorization {
             fromBundle(bundle);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public void fromBundle(Bundle bundle) {
             super.fromBundle(bundle);
             this.state = bundle.getString("_bytedance_params_state");
@@ -67,12 +67,12 @@ public class Authorization {
             return this.clientKey;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public int getType() {
             return 1;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public void toBundle(Bundle bundle) {
             super.toBundle(bundle);
             bundle.putString("_bytedance_params_state", this.state);
@@ -108,7 +108,7 @@ public class Authorization {
             fromBundle(bundle);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public void fromBundle(Bundle bundle) {
             super.fromBundle(bundle);
             this.authCode = bundle.getString("_bytedance_params_authcode");
@@ -116,12 +116,12 @@ public class Authorization {
             this.grantedPermissions = bundle.getString("_bytedance_params_granted_permission");
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public int getType() {
             return 2;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public void toBundle(Bundle bundle) {
             super.toBundle(bundle);
             bundle.putString("_bytedance_params_authcode", this.authCode);

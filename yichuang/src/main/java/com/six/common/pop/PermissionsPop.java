@@ -17,7 +17,7 @@ public class PermissionsPop extends BasePopupWindow {
     public FrameLayout o;
     public FrameLayout p;
     public TextView q;
-    public f.w.a.i.b.a r;
+    public f.w_.a.i.b.a r;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements View.OnClickListener {
@@ -92,7 +92,7 @@ public class PermissionsPop extends BasePopupWindow {
         }
     }
 
-    public PermissionsPop g0(f.w.a.i.b.a aVar) {
+    public PermissionsPop g0(f.w_.a.i.b.a aVar) {
         this.r = aVar;
         return this;
     }

@@ -48,7 +48,7 @@ public class z extends com.bytedance.ies.web.jsbridge2.e<a, Object> {
         if (str.equals("3")) {
             aVar.l = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         }
-        ((PublishVideoAPI) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PublishVideoAPI.class), PublishVideoAPI.class, "com.byted.broadcast.lite")).publish(aVar.f, str, aVar.l).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$z$qiTdJf6fkSLQ4aLdFT-Yp3Hx9jg
+        ((PublishVideoAPI) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PublishVideoAPI.class), PublishVideoAPI.class, "com.byted.broadcast.lite")).publish(aVar.f, str, aVar.l).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$z$qiTdJf6fkSLQ4aLdFT-Yp3Hx9jg
             public final void accept(Object obj) {
                 z.a(z.a.this, (com.bytedance.android.live.broadcast.api.publish.a) obj);
             }

@@ -2,8 +2,8 @@ package com.bytedance.android.monitor;
 
 import android.os.Looper;
 import android.text.TextUtils;
-import com.bytedance.android.monitor.b.e;
-import com.bytedance.android.monitor.b.g;
+import com.bytedance.android.monitor.b_.e;
+import com.bytedance.android.monitor.b_.g;
 import com.bytedance.android.monitor.executor.MonitorExecutor;
 import com.bytedance.android.monitor.util.MonitorUtils;
 import com.bytedance.android.monitor.util.j;
@@ -21,11 +21,11 @@ public class b implements e {
         this.a = (com.bytedance.android.monitor.webview.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.monitor.webview.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    @Override // com.bytedance.android.monitor.b.e
+    @Override // com.bytedance.android.monitor.b_.e
     public void a(g gVar) {
         g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (Looper.getMainLooper() == Looper.myLooper()) {
-            MonitorExecutor.a.a().submit(new Runnable(this, gVar2) { // from class: com.bytedance.android.monitor.b.1
+            MonitorExecutor.a.a().submit(new Runnable(this, gVar2) { // from class: com.bytedance.android.monitor.b_.1
                 final /* synthetic */ g a;
                 final /* synthetic */ b b;
 

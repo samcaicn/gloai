@@ -12,7 +12,7 @@ import kotlin.Metadata;
 /* renamed from: com.bytedance.android.live.pushstream.c, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public interface IPushStreamService extends IService {
-    com.ss.avframework.livestreamv2.c.b createGuestClient(Context context, com.ss.avframework.livestreamv2.c.b.e.b bVar);
+    com.ss.avframework.livestreamv2.c_.b createGuestClient(Context context, com.ss.avframework.livestreamv2.c_.b_.e_.b bVar);
 
     b getRecordLiveStream(Context context);
 

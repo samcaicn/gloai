@@ -141,7 +141,7 @@ public class l {
         c();
         a(ZeusTransformUtils.mapRes(R.string.ttlive_back_to_pre_room, "string", "ttlive_back_to_pre_room"));
         a(0L);
-        ((y) ZeusTransformUtils.preCheckCast(Observable.just(this).delay(((LiveBackToPreRoomSettingV2) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.BACK_TO_PRE_ROOM_SETTING_V2.getValue(), LiveBackToPreRoomSettingV2.class, "com.byted.broadcast.lite")).delayTime * 1000, TimeUnit.MILLISECONDS).compose(com.bytedance.android.live.core.rxutils.j.a()).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a.a(this.f, Lifecycle.Event.ON_DESTROY))), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$TMQ-JGkcTUx-AQQUeNNRCvTB4bU
+        ((y) ZeusTransformUtils.preCheckCast(Observable.just(this).delay(((LiveBackToPreRoomSettingV2) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.BACK_TO_PRE_ROOM_SETTING_V2.getValue(), LiveBackToPreRoomSettingV2.class, "com.byted.broadcast.lite")).delayTime * 1000, TimeUnit.MILLISECONDS).compose(com.bytedance.android.live.core.rxutils.j.a()).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a_.a(this.f, Lifecycle.Event.ON_DESTROY))), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$TMQ-JGkcTUx-AQQUeNNRCvTB4bU
             public final void accept(Object obj) {
                 ((l) obj).a();
             }

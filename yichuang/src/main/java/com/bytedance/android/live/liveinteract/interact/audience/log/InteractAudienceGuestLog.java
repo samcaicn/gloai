@@ -111,7 +111,7 @@ public final class InteractAudienceGuestLog {
         h.a().a("livesdk_guest_connection_apply", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
     }
 
-    public final void a(com.bytedance.android.live.base.c.b bVar, AudienceLogParams audienceLogParams) {
+    public final void a(com.bytedance.android.live.base.c_.b bVar, AudienceLogParams audienceLogParams) {
         l.d(bVar, "throwable");
         l.d(audienceLogParams, "logParams");
         HashMap<String, String> hashMap = new HashMap<>();
@@ -311,7 +311,7 @@ public final class InteractAudienceGuestLog {
         IMicRoomService iMicRoomService = (IMicRoomService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMicRoomService.class), IMicRoomService.class, "com.byted.broadcast.lite");
         if (iMicRoomService != null) {
             if (iMicRoomService.isMicRoom(room)) {
-                g s = g.-CC.s();
+                g s = g.s();
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("is_carousel_room_host", s != null && s.p() ? "1" : "0");
                 String str = null;
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("carousel_room_id", String.valueOf((room == null || (officialChannelInfo2 = room.officialChannelInfo) == null) ? null : Long.valueOf(officialChannelInfo2.backupRoomId)));

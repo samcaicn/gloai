@@ -15,7 +15,7 @@ public class a {
 
     /* renamed from: com.bytedance.sdk.open.aweme.e.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static class C0103a extends com.bytedance.sdk.open.aweme.a.b.a {
+    public static class C0103a extends com.bytedance.sdk.open.aweme.a_.b.a {
         public ArrayList<String> b;
         public MediaContent c;
         public MicroAppInfo d;
@@ -38,7 +38,7 @@ public class a {
             fromBundle(bundle);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public boolean checkArgs() {
             MediaContent mediaContent = this.c;
             if (mediaContent != null) {
@@ -48,7 +48,7 @@ public class a {
             return false;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public void fromBundle(Bundle bundle) {
             super.fromBundle(bundle);
             this.f = bundle.getString("_aweme_open_sdk_params_caller_package");
@@ -66,12 +66,12 @@ public class a {
             this.m = bundle.getString("_aweme_open_sdk_params_feature");
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public int getType() {
             return 3;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public void toBundle(Bundle bundle) {
             super.toBundle(bundle);
             bundle.putString("_aweme_open_sdk_params_caller_local_entry", this.callerLocalEntry);
@@ -111,7 +111,7 @@ public class a {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static class b extends com.bytedance.sdk.open.aweme.a.b.b {
+    public static class b extends com.bytedance.sdk.open.aweme.a_.b.b {
         public String a;
         public int b;
 
@@ -122,7 +122,7 @@ public class a {
             fromBundle(bundle);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public void fromBundle(Bundle bundle) {
             super.fromBundle(bundle);
             this.errorCode = bundle.getInt("_aweme_open_sdk_params_error_code");
@@ -132,12 +132,12 @@ public class a {
             this.b = bundle.getInt("_aweme_open_sdk_params_sub_error_code", -1000);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public int getType() {
             return 4;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public void toBundle(Bundle bundle) {
             super.toBundle(bundle);
             bundle.putInt("_aweme_open_sdk_params_error_code", this.errorCode);

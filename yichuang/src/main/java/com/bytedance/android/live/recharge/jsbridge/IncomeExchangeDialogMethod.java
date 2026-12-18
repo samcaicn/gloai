@@ -79,8 +79,8 @@ public final class IncomeExchangeDialogMethod extends e<b, c> {
         @Override // com.bytedance.android.live.recharge.api.IExchangeResultListener
         public void a(Throwable th) {
             IncomeExchangeDialogMethod.this.finishWithResult(new c(3));
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class)) {
-                this.b.a = ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).c();
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class)) {
+                this.b.a = ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).c();
             }
             IncomeExchangeDialogMethod.this.a((String) ZeusTransformUtils.preCheckCast(this.b.a, String.class, "com.byted.broadcast.lite"));
         }

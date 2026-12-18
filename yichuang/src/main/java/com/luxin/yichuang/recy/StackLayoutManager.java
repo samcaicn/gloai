@@ -107,7 +107,7 @@ public class StackLayoutManager extends RecyclerView.LayoutManager {
         @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationEnd(Animator animator) {
             StackLayoutManager.this.lastAnimateValue = 0;
-            f.w.a.m.a.b("aaat", "brewAndStartAnimator_onAnimationEnd");
+            f.w_.a.m.a.b("aaat", "brewAndStartAnimator_onAnimationEnd");
             if (StackLayoutManager.this.onSelPositionCallback != null) {
                 StackLayoutManager.this.onSelPositionCallback.a(StackLayoutManager.this.curPosition);
             }
@@ -141,7 +141,7 @@ public class StackLayoutManager extends RecyclerView.LayoutManager {
         void a(int i);
     }
 
-    public StackLayoutManager(f.r.a.l.a aVar) {
+    public StackLayoutManager(f.r_.a.l.a aVar) {
         this();
         this.maxStackCount = aVar.b;
         this.mSpace = aVar.a;

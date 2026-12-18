@@ -24,8 +24,8 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.u.a.a.b.a.f;
-import f.u.a.a.b.c.g;
+import f.u_.a.a.b.a.f;
+import f.u_.a.a.b.c.g;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -48,11 +48,11 @@ public class AddPendantNetSonFragment extends BaseFragment {
     public SmartRefreshLayout smartRefreshLayout;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.u.a.a.b.c.e {
+    public class a implements f.u_.a.a.b.c.e {
         public a() {
         }
 
-        @Override // f.u.a.a.b.c.e
+        @Override // f.u_.a.a.b.c.e
         public void c(f fVar) {
             if (AddPendantNetSonFragment.this.i) {
                 AddPendantNetSonFragment.this.z();
@@ -65,9 +65,9 @@ public class AddPendantNetSonFragment extends BaseFragment {
         public b() {
         }
 
-        @Override // f.u.a.a.b.c.g
+        @Override // f.u_.a.a.b.c.g
         public void a(@NonNull f fVar) {
-            f.w.a.m.a.a("onRefresh");
+            f.w_.a.m.a.a("onRefresh");
             AddPendantNetSonFragment.this.g = 1;
             AddPendantNetSonFragment.this.m.removeAllFooterView();
             AddPendantNetSonFragment.this.smartRefreshLayout.z(true);
@@ -76,28 +76,28 @@ public class AddPendantNetSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public c() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
             PendantBean.ListDTO listDTO = ((AddPendantBean) AddPendantNetSonFragment.this.m.getItem(i)).getListDTO();
-            if (listDTO != null && listDTO.getVip() == 1 && !f.w.a.b.b.s()) {
-                f.r.a.g.e.d(f.r.a.g.e.l0);
+            if (listDTO != null && listDTO.getVip() == 1 && !f.w_.a.b.b.s()) {
+                f.r_.a.g.e.d(f.r_.a.g.e.l0);
                 return;
             }
-            if (listDTO != null && listDTO.getVip() == 5 && !f.w.a.b.b.t()) {
-                f.r.a.g.e.d(f.r.a.g.e.m0);
+            if (listDTO != null && listDTO.getVip() == 5 && !f.w_.a.b.b.t()) {
+                f.r_.a.g.e.d(f.r_.a.g.e.m0);
                 return;
             }
-            if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+            if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
                 AddPendantBean addPendantBean = (AddPendantBean) AddPendantNetSonFragment.this.m.getItem(i);
-                if (f.r.a.n.b.d(addPendantBean)) {
-                    f.r.a.n.b.g(addPendantBean);
+                if (f.r_.a.n.b.d(addPendantBean)) {
+                    f.r_.a.n.b.g(addPendantBean);
                 } else {
-                    f.r.a.n.b.a(addPendantBean);
+                    f.r_.a.n.b.a(addPendantBean);
                 }
-                q.a.a.c.c().l(new f.r.a.d.f());
+                q.a.a.c.c().l(new f.r_.a.d.f());
             }
         }
     }
@@ -129,7 +129,7 @@ public class AddPendantNetSonFragment extends BaseFragment {
             AddPendantNetSonFragment.this.smartRefreshLayout.o();
             AddPendantNetSonFragment.this.smartRefreshLayout.j();
             PendantBean data = baseObjectResponse.getData();
-            f.t.a.f.f("testpendant").d(f.w.a.m.f.a(data), new Object[0]);
+            f.t_.a.f.f("testpendant").d(f.w_.a.m.f.a(data), new Object[0]);
             ArrayList arrayList = new ArrayList();
             for (PendantBean.ListDTO listDTO : data.getList()) {
                 AddPendantBean addPendantBean = new AddPendantBean();
@@ -184,7 +184,7 @@ public class AddPendantNetSonFragment extends BaseFragment {
             AddPendantNetSonFragment.this.smartRefreshLayout.o();
             AddPendantNetSonFragment.this.smartRefreshLayout.j();
             PendantBean data = baseObjectResponse.getData();
-            f.t.a.f.f("testpendant").d(f.w.a.m.f.a(data), new Object[0]);
+            f.t_.a.f.f("testpendant").d(f.w_.a.m.f.a(data), new Object[0]);
             ArrayList arrayList = new ArrayList();
             for (PendantBean.ListDTO listDTO : data.getList()) {
                 AddPendantBean addPendantBean = new AddPendantBean();
@@ -242,7 +242,7 @@ public class AddPendantNetSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(f.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -272,7 +272,7 @@ public class AddPendantNetSonFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.j = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -284,7 +284,7 @@ public class AddPendantNetSonFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.a("onResume");
+        f.w_.a.m.a.a("onResume");
         if (!this.k) {
             this.g = 1;
             z();
@@ -312,18 +312,18 @@ public class AddPendantNetSonFragment extends BaseFragment {
     }
 
     public final void y() {
-        f.w.a.m.a.a("getNewestPendantList");
+        f.w_.a.m.a.a("getNewestPendantList");
         if (this.m.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setPageNum(this.g);
         commonRequest.setPageSize(this.h);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C0(commonRequest).f(b()), new e());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).C0(commonRequest).f(b()), new e());
     }
 
     public final void z() {
-        f.w.a.m.a.a("getPendantList");
+        f.w_.a.m.a.a("getPendantList");
         if (this.m.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
@@ -335,6 +335,6 @@ public class AddPendantNetSonFragment extends BaseFragment {
         materialListRequest.setTypeId(this.l);
         materialListRequest.setPageNum(this.g);
         materialListRequest.setPageSize(this.h);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h(materialListRequest).f(b()), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h(materialListRequest).f(b()), new d());
     }
 }

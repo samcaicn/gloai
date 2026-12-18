@@ -33,11 +33,11 @@ public final class LiveMessageTracer {
     /* renamed from: com.bytedance.android.livesdk.utils.LiveMessageTracer$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class a extends kotlin.jvm.internal.m implements Function1<JSONObject, kotlin.ab> {
-        final /* synthetic */ com.ss.ugc.live.b.a.a.e a;
+        final /* synthetic */ com.ss.ugc.live.b.a.a_.e a;
         final /* synthetic */ String b;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        a(com.ss.ugc.live.b.a.a.e eVar, String str) {
+        a(com.ss.ugc.live.b.a.a_.e eVar, String str) {
             super(1);
             this.a = eVar;
             this.b = str;
@@ -64,10 +64,10 @@ public final class LiveMessageTracer {
     /* renamed from: com.bytedance.android.livesdk.utils.LiveMessageTracer$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class b extends kotlin.jvm.internal.m implements Function1<JSONObject, kotlin.ab> {
-        final /* synthetic */ com.ss.ugc.live.b.a.a.e a;
+        final /* synthetic */ com.ss.ugc.live.b.a.a_.e a;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        b(com.ss.ugc.live.b.a.a.e eVar) {
+        b(com.ss.ugc.live.b.a.a_.e eVar) {
             super(1);
             this.a = eVar;
         }
@@ -108,7 +108,7 @@ public final class LiveMessageTracer {
     }
 
     @JvmStatic
-    public static final void a(com.ss.ugc.live.b.a.a.e eVar, String str, boolean z) {
+    public static final void a(com.ss.ugc.live.b.a.a_.e eVar, String str, boolean z) {
         kotlin.jvm.internal.l.d(str, "logId");
         if (eVar != null) {
             LiveMessageTracer liveMessageTracer = a;
@@ -160,7 +160,7 @@ public final class LiveMessageTracer {
     }
 
     @JvmStatic
-    public static final void a(com.ss.ugc.live.b.a.a.d dVar) {
+    public static final void a(com.ss.ugc.live.b.a.a_.d dVar) {
         kotlin.jvm.internal.l.d(dVar, "payloadItem");
         a.g("ws packet received, payload type is " + dVar.a() + ", logId: " + dVar.d());
     }
@@ -172,7 +172,7 @@ public final class LiveMessageTracer {
     }
 
     @JvmStatic
-    public static final void a(com.ss.ugc.live.b.a.a.e eVar) {
+    public static final void a(com.ss.ugc.live.b.a.a_.e eVar) {
         if (eVar != null) {
             a.a((Function1<? super JSONObject, kotlin.ab>) ZeusTransformUtils.preCheckCast(new b(eVar), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
@@ -223,7 +223,7 @@ public final class LiveMessageTracer {
 
     /* JADX INFO: Access modifiers changed from: private */
     @JvmStatic
-    public static final String c(com.ss.ugc.live.b.a.a.e eVar) {
+    public static final String c(com.ss.ugc.live.b.a.a_.e eVar) {
         CharSequence charSequence = (CharSequence) ZeusTransformUtils.preCheckCast(",", CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         List list = eVar.d;
         kotlin.jvm.internal.l.b(list, "apiResult.messages");
@@ -231,7 +231,7 @@ public final class LiveMessageTracer {
         Collection collection = (Collection) ZeusTransformUtils.preCheckCast(new ArrayList(kotlin.collections.s.a(iterable, 10)), Collection.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Iterator it = iterable.iterator();
         while (it.hasNext()) {
-            com.ss.ugc.live.b.a.a.b bVar = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            com.ss.ugc.live.b.a.a_.b bVar = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(it.next(), com.ss.ugc.live.b.a.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             kotlin.jvm.internal.l.b(bVar, "it");
             collection.add(Integer.valueOf(bVar.getIntType()));
         }

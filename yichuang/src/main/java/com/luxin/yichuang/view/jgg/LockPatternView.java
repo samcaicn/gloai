@@ -11,7 +11,7 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import com.luxin.yichuang.R;
-import f.w.a.m.c;
+import f.w_.a.m.c;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -285,7 +285,7 @@ public class LockPatternView extends View {
                 while (it.hasNext()) {
                     str = str + it.next().a();
                 }
-                f.w.a.m.a.b("aaat", "patternPassword:" + str);
+                f.w_.a.m.a.b("aaat", "patternPassword:" + str);
                 if (this.l != null && !TextUtils.isEmpty(str)) {
                     this.l.b(str);
                 }

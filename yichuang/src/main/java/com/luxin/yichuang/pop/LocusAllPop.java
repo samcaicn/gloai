@@ -23,9 +23,9 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.LocusEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import f.r.a.d.y;
-import f.r.a.n.g.k;
-import f.w.a.m.f;
+import f.r_.a.d.y;
+import f.r_.a.n.g.k;
+import f.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -77,7 +77,7 @@ public class LocusAllPop extends BasePopupWindow {
 
         @Override // java.lang.Runnable
         public void run() {
-            LocusAllPop.this.flRvRoot.getLayoutParams().height = f.w.a.m.c.i(180.0f);
+            LocusAllPop.this.flRvRoot.getLayoutParams().height = f.w_.a.m.c.i(180.0f);
             LocusAllPop.this.flRvRoot.requestLayout();
         }
     }
@@ -89,13 +89,13 @@ public class LocusAllPop extends BasePopupWindow {
 
         @Override // java.lang.Runnable
         public void run() {
-            LocusAllPop.this.flRvRoot.getLayoutParams().height = f.w.a.m.c.i(400.0f);
+            LocusAllPop.this.flRvRoot.getLayoutParams().height = f.w_.a.m.c.i(400.0f);
             LocusAllPop.this.flRvRoot.requestLayout();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements LocusEditPop.a {
@@ -133,14 +133,14 @@ public class LocusAllPop extends BasePopupWindow {
                 public void onClick(View view) {
                     String a = this.a.a();
                     if (TextUtils.isEmpty(a)) {
-                        f.w.a.m.b.f("轨迹名称不能为空");
+                        f.w_.a.m.b.f("轨迹名称不能为空");
                         return;
                     }
                     boolean z = !a.equals(LocusAllPop.this.p.getLocusAnimName());
                     Iterator<LocusEntity> it = k.c().g().iterator();
                     while (it.hasNext()) {
                         if (TextUtils.equals(it.next().getLocusAnimName(), a)) {
-                            f.w.a.m.b.f("轨迹名称已经存在");
+                            f.w_.a.m.b.f("轨迹名称已经存在");
                             return;
                         }
                     }
@@ -154,7 +154,7 @@ public class LocusAllPop extends BasePopupWindow {
                     aVar.a.f0(LocusAllPop.this.p);
                     k.c().h(LocusAllPop.this.p);
                     this.a.dismiss();
-                    f.w.a.m.b.f("轨迹改名成功");
+                    f.w_.a.m.b.f("轨迹改名成功");
                     a.this.a.f();
                     LocusAllPop.this.w0();
                 }
@@ -201,28 +201,28 @@ public class LocusAllPop extends BasePopupWindow {
                     k.c().f(g);
                     LocusAllPop.this.v0();
                     this.a.dismiss();
-                    f.w.a.m.b.f("位置调整成功");
+                    f.w_.a.m.b.f("位置调整成功");
                     a.this.a.f();
                     LocusAllPop.this.w0();
                 }
             }
 
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class d implements f.w.a.i.b.a {
+            public class d implements f.w_.a.i.b.a {
                 public d() {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     LocusAllPop.this.m.getData().remove(LocusAllPop.this.p);
                     LocusAllPop.this.m.notifyDataSetChanged();
                     k.c().a(LocusAllPop.this.p);
-                    f.w.a.m.b.e("轨迹删除成功");
+                    f.w_.a.m.b.e("轨迹删除成功");
                     a.this.a.f();
                     LocusAllPop.this.w0();
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -270,7 +270,7 @@ public class LocusAllPop extends BasePopupWindow {
                         }
                         k.c().f(g);
                         LocusAllPop.this.v0();
-                        f.w.a.m.b.f("轨迹复制成功");
+                        f.w_.a.m.b.f("轨迹复制成功");
                         this.a.f();
                         LocusAllPop.this.w0();
                         return;
@@ -432,7 +432,7 @@ public class LocusAllPop extends BasePopupWindow {
         k.c().f(g);
         w0();
         v0();
-        f.w.a.m.b.f("轨迹“" + str + "”已另存为模板");
+        f.w_.a.m.b.f("轨迹“" + str + "”已另存为模板");
     }
 
     public void n0(LocusEntity locusEntity) {
@@ -479,14 +479,14 @@ public class LocusAllPop extends BasePopupWindow {
             return;
         }
         if (id == 2131364870) {
-            f.r.a.h.c.a(f.r.a.h.c.e);
+            f.r_.a.h.c.a(f.r_.a.h.c.e);
             return;
         }
         if (id != 2131365322) {
             return;
         }
         if (this.q == null) {
-            f.w.a.m.b.f("请先选择轨迹");
+            f.w_.a.m.b.f("请先选择轨迹");
             return;
         }
         d dVar2 = this.o;
@@ -515,14 +515,14 @@ public class LocusAllPop extends BasePopupWindow {
                     sb.append(c2);
                 }
                 String sb2 = sb.toString();
-                f.w.a.m.a.b("aaae", "number:" + sb2);
+                f.w_.a.m.a.b("aaae", "number:" + sb2);
                 if (TextUtils.isEmpty(sb2)) {
                     locusEntity.setLocusAnimName(locusAnimName + "1");
                 } else {
                     String sb3 = sb.reverse().toString();
                     String replace = locusAnimName.replace(sb3, "");
-                    f.w.a.m.a.b("aaae", "number:" + sb3);
-                    f.w.a.m.a.b("aaae", "startName:" + replace);
+                    f.w_.a.m.a.b("aaae", "number:" + sb3);
+                    f.w_.a.m.a.b("aaae", "startName:" + replace);
                     locusEntity.setLocusAnimName(replace + (Integer.parseInt(sb3) + 1));
                 }
                 p0(locusEntity, list);
@@ -564,7 +564,7 @@ public class LocusAllPop extends BasePopupWindow {
         Iterator it = this.m.getData().iterator();
         while (it.hasNext()) {
             if (TextUtils.equals(str, ((LocusEntity) it.next()).getLocusAnimName())) {
-                f.w.a.m.b.f("轨迹名称已经存在");
+                f.w_.a.m.b.f("轨迹名称已经存在");
                 return false;
             }
         }
@@ -603,7 +603,7 @@ public class LocusAllPop extends BasePopupWindow {
         }
     }
 
-    public void y0(f.r.a.d.k kVar) {
+    public void y0(f.r_.a.d.k kVar) {
         String b2 = kVar.b();
         if (kVar.c() != 17 || TextUtils.isEmpty(b2)) {
             return;

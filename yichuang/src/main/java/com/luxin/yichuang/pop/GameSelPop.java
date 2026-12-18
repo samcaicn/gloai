@@ -19,10 +19,10 @@ import com.luxin.yichuang.ui.act.GameTipActivity;
 import com.luxin.yichuang.ui.act.HelpPlayActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.i.a.a.a.g.d;
-import f.r.a.g.e;
-import f.w.a.f.f;
-import f.w.a.m.i;
+import f.i_.a.a.a.g.d;
+import f.r_.a.g.e;
+import f.w_.a.f.f_;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
@@ -66,27 +66,27 @@ public class GameSelPop extends BasePopupWindow {
             }
             int gameType = gameEntity.getGameType();
             if (gameType == 1 || gameType == 2) {
-                if (!f.w.a.b.b.t() && i.d("game_ancient_cunt", 0) >= 3) {
+                if (!f.w_.a.b.b.t() && i.d("game_ancient_cunt", 0) >= 3) {
                     e.f(e.E);
                 }
                 GameSelPop.this.tv_game_sm.setText("穿越到古代玩法说明");
             } else if (gameType == 3) {
-                if (!f.w.a.b.b.s() && f.r.a.n.g.i.b().d(3).size() >= 3) {
+                if (!f.w_.a.b.b.s() && f.r_.a.n.g.i.b().d(3).size() >= 3) {
                     e.f(e.G);
                 }
                 GameSelPop.this.tv_game_sm.setText("测长大身高玩法说明");
             } else if (gameType == 4) {
-                if (!f.w.a.b.b.w() && f.r.a.n.g.i.b().d(4).size() >= 3) {
+                if (!f.w_.a.b.b.w() && f.r_.a.n.g.i.b().d(4).size() >= 3) {
                     e.f(e.H);
                 }
                 GameSelPop.this.tv_game_sm.setText("手机号估价玩法说明");
             } else if (gameType == 5) {
-                if (!f.w.a.b.b.t() && i.d("game_one_gold_cunt", 0) >= 3) {
+                if (!f.w_.a.b.b.t() && i.d("game_one_gold_cunt", 0) >= 3) {
                     e.f(e.F);
                 }
                 GameSelPop.this.tv_game_sm.setText("你的第一桶金玩法说明");
             } else if (gameType == 6) {
-                if (!f.w.a.b.b.s() && i.d("game_retire_test_cunt", 0) >= 3) {
+                if (!f.w_.a.b.b.s() && i.d("game_retire_test_cunt", 0) >= 3) {
                     e.f(e.I);
                 }
                 GameSelPop.this.tv_game_sm.setText("退休年龄计算说明");
@@ -177,7 +177,7 @@ public class GameSelPop extends BasePopupWindow {
         this.recyclerView.setAdapter(gameSelAdapter);
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("game");
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q(ptVipBean), new b());
+        f.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).q(ptVipBean), new b());
     }
 
     public View b() {
@@ -206,7 +206,7 @@ public class GameSelPop extends BasePopupWindow {
         String str;
         switch (view.getId()) {
             case R.id.iv_help /* 2131362526 */:
-                f.r.a.h.c.a(f.r.a.h.c.a);
+                f.r_.a.h.c.a(f.r_.a.h.c.a);
                 return;
             case R.id.tv_fold /* 2131364787 */:
                 f();
@@ -241,7 +241,7 @@ public class GameSelPop extends BasePopupWindow {
                         break;
                 }
                 if (TextUtils.isEmpty(str2)) {
-                    f.w.a.m.b.f("获取教程资源失败");
+                    f.w_.a.m.b.f("获取教程资源失败");
                     return;
                 } else {
                     HelpPlayActivity.a0(i(), str2, str);

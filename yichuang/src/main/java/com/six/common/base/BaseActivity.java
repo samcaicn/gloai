@@ -15,8 +15,8 @@ import com.noober.background.BackgroundLibrary;
 import com.six.common.R;
 import com.six.common.view.TitleBar;
 import com.trello.rxlifecycle2.components.support.RxAppCompatActivity;
-import f.w.a.d.f;
-import f.w.a.m.h;
+import f.w_.a.d.f;
+import f.w_.a.m.h;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public abstract class BaseActivity extends RxAppCompatActivity {
@@ -34,7 +34,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
     public TitleBar f64485e;
 
     /* renamed from: f, reason: collision with root package name */
-    public f.w.a.i.a.a f64486f;
+    public f.w_.a.i.a.a f64486f;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements TitleBar.a {
@@ -83,7 +83,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
     }
 
     public void A() {
-        f.w.a.j.c.j(this);
+        f.w_.a.j.c.j(this);
     }
 
     public void B() {
@@ -98,7 +98,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
         if (isFinishing()) {
             return;
         }
-        f.w.a.m.b.f(str);
+        f.w_.a.m.b.f(str);
     }
 
     public void E() {
@@ -111,7 +111,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
             return;
         }
         super.finish();
-        f.w.a.b.c.i().d(this);
+        f.w_.a.b.c.i().d(this);
     }
 
     @Override // androidx.appcompat.app.AppCompatActivity, android.view.ContextThemeWrapper, android.content.ContextWrapper, android.content.Context
@@ -123,7 +123,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
         return resources;
     }
 
-    public <T> f.z.a.b<T> k() {
+    public <T> f.z_.a.b<T> k() {
         return j();
     }
 
@@ -158,11 +158,11 @@ public abstract class BaseActivity extends RxAppCompatActivity {
         BackgroundLibrary.inject(this);
         super.onCreate(bundle);
         if (!getClass().getName().equals("com.luxin.yichuang.kefu.KefuWebviewActivity")) {
-            f.w.a.j.c.o(this);
+            f.w_.a.j.c.o(this);
         }
-        f.w.a.j.c.k(this);
+        f.w_.a.j.c.k(this);
         setRequestedOrientation(1);
-        f.w.a.b.c.i().a(this);
+        f.w_.a.b.c.i().a(this);
         Intent intent = getIntent();
         if (intent != null) {
             v(intent);
@@ -175,7 +175,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
                 h.b(this, 360.0f, 0, 0);
             }
             setContentView(n());
-            this.f64486f = new f.w.a.i.a.a(this);
+            this.f64486f = new f.w_.a.i.a.a(this);
             this.f64484d = ButterKnife.bind(this);
             this.f64485e = (TitleBar) findViewById(R.id.title_bar);
             q();
@@ -187,14 +187,14 @@ public abstract class BaseActivity extends RxAppCompatActivity {
             if (Build.VERSION.SDK_INT < 19 || (findViewById = findViewById(R.id.view_state_bar_bg)) == null) {
                 return;
             }
-            findViewById.getLayoutParams().height = f.w.a.m.c.z();
+            findViewById.getLayoutParams().height = f.w_.a.m.c.z();
         }
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxAppCompatActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, com.volcengine.zeus.activity.GeneratePluginActivity, android.app.Activity
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.b.c.i().d(this);
+        f.w_.a.b.c.i().d(this);
         Handler handler = this.f64483c;
         if (handler != null) {
             handler.removeCallbacksAndMessages(null);
@@ -207,7 +207,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
         if (r() && q.a.a.c.c().j(this)) {
             q.a.a.c.c().r(this);
         }
-        f.w.a.i.a.a aVar = this.f64486f;
+        f.w_.a.i.a.a aVar = this.f64486f;
         if (aVar != null) {
             aVar.a();
         }
@@ -221,7 +221,7 @@ public abstract class BaseActivity extends RxAppCompatActivity {
     @Override // com.trello.rxlifecycle2.components.support.RxAppCompatActivity, androidx.fragment.app.FragmentActivity, com.volcengine.zeus.activity.GeneratePluginActivity, android.app.Activity
     public void onResume() {
         super.onResume();
-        q.a.a.c.c().l(new f.w.a.d.c());
+        q.a.a.c.c().l(new f.w_.a.d.c());
     }
 
     public abstract void p();
@@ -253,13 +253,13 @@ public abstract class BaseActivity extends RxAppCompatActivity {
     }
 
     public void y(int i2) {
-        f.w.a.i.a.a aVar = this.f64486f;
+        f.w_.a.i.a.a aVar = this.f64486f;
         if (aVar != null) {
             aVar.c(i2);
         }
     }
 
     public void z() {
-        f.w.a.j.c.k(this);
+        f.w_.a.j.c.k(this);
     }
 }

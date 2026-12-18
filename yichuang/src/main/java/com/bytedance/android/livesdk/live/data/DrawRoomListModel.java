@@ -43,7 +43,7 @@ public final class DrawRoomListModel {
         }
 
         public /* synthetic */ Object apply(Object obj) {
-            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite"));
+            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite"));
         }
 
         public final Pair<List<FeedItem>, com.bytedance.android.live.base.model.feed.a> a(com.bytedance.android.live.network.response.a<FeedItem, com.bytedance.android.live.base.model.feed.a> aVar) {
@@ -101,7 +101,7 @@ public final class DrawRoomListModel {
         }
 
         public /* synthetic */ Object apply(Object obj) {
-            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite"));
+            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite"));
         }
 
         public final Pair<List<FeedItem>, com.bytedance.android.live.base.model.feed.a> a(com.bytedance.android.live.network.response.a<FeedItem, com.bytedance.android.live.base.model.feed.a> aVar) {

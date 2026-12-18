@@ -62,7 +62,7 @@ public class a extends c implements View.OnClickListener {
     private final Room d;
     private final long e;
     private String f;
-    private final com.bytedance.android.live.gift.b.b g;
+    private final com.bytedance.android.live.gift.b_.b g;
     private final long h;
     private final String i;
     private HSImageView j;
@@ -80,7 +80,7 @@ public class a extends c implements View.OnClickListener {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public a(android.content.Context r4, com.bytedance.android.livesdkapi.depend.model.live.Room r5, com.bytedance.android.live.base.model.user.h r6, com.bytedance.android.live.gift.b.b r7, long r8, java.lang.String r10, long r11, java.lang.String r13, com.bytedance.ies.sdk.widgets.a r14) {
+    public a(android.content.Context r4, com.bytedance.android.livesdkapi.depend.model.live.Room r5, com.bytedance.android.live.base.model.user.h r6, com.bytedance.android.live.gift.b_.b r7, long r8, java.lang.String r10, long r11, java.lang.String r13, com.bytedance.ies.sdk.widgets.a r14) {
         /*
             r3 = this;
             java.lang.Class<android.content.Context> r0 = android.content.Context.class
@@ -90,9 +90,9 @@ public class a extends c implements View.OnClickListener {
             java.lang.Class<com.bytedance.android.live.base.model.user.h> r0 = com.bytedance.android.live.base.model.user.h.class
             java.lang.Object r6 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r6, r0, r1)
             com.bytedance.android.live.base.model.user.h r6 = (com.bytedance.android.live.base.model.user.h) r6
-            java.lang.Class<com.bytedance.android.live.gift.b.b> r0 = com.bytedance.android.live.gift.b.b.class
+            java.lang.Class<com.bytedance.android.live.gift.b_.b> r0 = com.bytedance.android.live.gift.b_.b.class
             java.lang.Object r7 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r7, r0, r1)
-            com.bytedance.android.live.gift.b.b r7 = (com.bytedance.android.live.gift.b.b) r7
+            com.bytedance.android.live.gift.b_.b r7 = (com.bytedance.android.live.gift.b_.b) r7
             r0 = 1
             java.lang.Boolean r0 = java.lang.Boolean.valueOf(r0)
             java.lang.String r2 = "data_is_portrait"
@@ -118,7 +118,7 @@ public class a extends c implements View.OnClickListener {
             r3.p = r14
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.gift.guide.a.<init>(android.content.Context, com.bytedance.android.livesdkapi.depend.model.live.Room, com.bytedance.android.live.base.model.user.h, com.bytedance.android.live.gift.b.b, long, java.lang.String, long, java.lang.String, com.bytedance.ies.sdk.widgets.a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.gift.guide.a.<init>(android.content.Context, com.bytedance.android.livesdkapi.depend.model.live.Room, com.bytedance.android.live.base.model.user.h, com.bytedance.android.live.gift.b_.b, long, java.lang.String, long, java.lang.String, com.bytedance.ies.sdk.widgets.a):void");
     }
 
     @Override // android.app.Dialog
@@ -175,7 +175,7 @@ public class a extends c implements View.OnClickListener {
 
                 @Override // com.bytedance.android.livehostapi.foundation.IHostFrescoHelper.GetBitmapCallBack
                 public void fail(IHostFrescoHelper.BitmapDataSource bitmapDataSource) {
-                    com.bytedance.android.live.core.b.a.b("GiftGuideDialog", bitmapDataSource.error);
+                    com.bytedance.android.live.core.b_.a.b("GiftGuideDialog", bitmapDataSource.error);
                     a.this.l.setText(spannableString);
                 }
             });
@@ -278,7 +278,7 @@ public class a extends c implements View.OnClickListener {
         }
         this.o = true;
         final long uptimeMillis = SystemClock.uptimeMillis();
-        ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).sendWithExtra(this.e, this.d.getId(), this.d.getOwner().getId(), 1, 125, 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, this.d.getId(), com.bytedance.android.live.core.gift.a.d().b()).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.guide.-$$Lambda$a$12iVmnUOh1hHGZeKNPmvy1Nd_nk
+        ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).sendWithExtra(this.e, this.d.getId(), this.d.getOwner().getId(), 1, 125, 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, this.d.getId(), com.bytedance.android.live.core.gift.a.d().b()).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.guide.-$$Lambda$a$12iVmnUOh1hHGZeKNPmvy1Nd_nk
             public final void accept(Object obj) {
                 a.this.a(uptimeMillis, cVar, (d) obj);
             }
@@ -301,7 +301,7 @@ public class a extends c implements View.OnClickListener {
         if (cVar != null && cVar.F()) {
             com.bytedance.android.livesdk.gift.platform.core.h.a(this.e, this.d.getId(), dVar.logId, 1, "gift_guide", SystemClock.uptimeMillis() - j);
         }
-        com.bytedance.android.live.gift.b.b bVar = this.g;
+        com.bytedance.android.live.gift.b_.b bVar = this.g;
         if (bVar == null) {
             return;
         }
@@ -324,8 +324,8 @@ public class a extends c implements View.OnClickListener {
         if (this.g == null) {
             return;
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            com.bytedance.android.live.base.c.b bVar = (com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite");
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            com.bytedance.android.live.base.c_.b bVar = (com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite");
             if (40001 == bVar.b()) {
                 long e = cVar.e() - ((IWalletService) ZeusTransformUtils.preCheckCast(e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite")).walletCenter().b();
                 if (LiveRechargeUtils.a.a(e)) {

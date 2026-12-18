@@ -12,15 +12,15 @@ import androidx.core.view.NestedScrollingChild;
 import androidx.core.view.NestedScrollingParent;
 import androidx.legacy.widget.Space;
 import androidx.viewpager.widget.ViewPager;
-import com.a.a.a.a.h;
-import com.a.a.a.a.j;
+import com.a.a.a.a_.h;
+import com.a.a.a.a_.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.LinkedList;
 import java.util.List;
 
 /* compiled from: RefreshContentWrapper.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, com.a.a.a.g.a {
+public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a_.d, com.a.a.a.g.a {
 
     /* renamed from: a, reason: collision with root package name */
     protected View f487a;
@@ -112,12 +112,12 @@ public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, c
         return view2;
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public View a() {
         return this.f487a;
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public View b() {
         return this.f489c;
     }
@@ -129,7 +129,7 @@ public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, c
     /* JADX WARN: Removed duplicated region for block: B:22:? A[RETURN, SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:23:0x0048  */
     /* JADX WARN: Removed duplicated region for block: B:24:0x0033  */
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
@@ -200,17 +200,17 @@ public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, c
         throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.e.a.a(int, int, int):void");
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public boolean c() {
         return this.g && this.i.a(this.f487a);
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public boolean d() {
         return this.h && this.i.b(this.f487a);
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public void a(MotionEvent motionEvent) {
         PointF pointF = new PointF(motionEvent.getX(), motionEvent.getY());
         pointF.offset(-this.f487a.getLeft(), -this.f487a.getTop());
@@ -226,7 +226,7 @@ public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, c
         }
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public void a(h hVar, View view, View view2) {
         h hVar2 = (h) ZeusTransformUtils.wrapperContextForParams(hVar, h.class, "com.byted.broadcast.lite");
         a(this.f487a, hVar2);
@@ -265,7 +265,7 @@ public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, c
         }
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public void a(j jVar) {
         j jVar2 = (j) ZeusTransformUtils.wrapperContextForParams(jVar, j.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(jVar2, d.class)) {
@@ -275,12 +275,12 @@ public class a implements ValueAnimator.AnimatorUpdateListener, com.a.a.a.a.d, c
         }
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public void a(boolean z) {
         this.i.f492c = z;
     }
 
-    @Override // com.a.a.a.a.d
+    @Override // com.a.a.a.a_.d
     public ValueAnimator.AnimatorUpdateListener a(int i) {
         View view = this.f489c;
         if (view == null || i == 0) {

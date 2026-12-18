@@ -246,7 +246,7 @@ public final class PkCancelMatchDialog extends h {
                 tVar.a(j, id, ownerUserId, str, 0, "click_item_cancel");
                 return;
             }
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b();
             PkCancelMatchDialog.this.dismiss();
         }
     }

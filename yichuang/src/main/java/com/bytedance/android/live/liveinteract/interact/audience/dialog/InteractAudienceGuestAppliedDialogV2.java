@@ -165,7 +165,7 @@ public final class InteractAudienceGuestAppliedDialogV2 extends com.bytedance.an
     /* JADX WARN: Multi-variable type inference failed */
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
+        LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
         Room room = this.f5421a;
         long id = room != null ? room.getId() : 0L;
         Room room2 = this.f5421a;

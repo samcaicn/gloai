@@ -3,9 +3,9 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import f.x.a.c;
-import f.x.a.d;
-import f.x.a.f;
+import f.x_.a.c;
+import f.x_.a.d;
+import f.x_.a.f;
 import okio.ByteString;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -153,7 +153,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                 return false;
             }
             EllipseArgs ellipseArgs = (EllipseArgs) obj;
-            return unknownFields().equals(ellipseArgs.unknownFields()) && f.x.a.g.a.d(this.x, ellipseArgs.x) && f.x.a.g.a.d(this.y, ellipseArgs.y) && f.x.a.g.a.d(this.radiusX, ellipseArgs.radiusX) && f.x.a.g.a.d(this.radiusY, ellipseArgs.radiusY);
+            return unknownFields().equals(ellipseArgs.unknownFields()) && f.x_.a.g.a.d(this.x, ellipseArgs.x) && f.x_.a.g.a.d(this.y, ellipseArgs.y) && f.x_.a.g.a.d(this.radiusX, ellipseArgs.radiusX) && f.x_.a.g.a.d(this.radiusY, ellipseArgs.radiusY);
         }
 
         public int hashCode() {
@@ -367,7 +367,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                 return false;
             }
             RectArgs rectArgs = (RectArgs) obj;
-            return unknownFields().equals(rectArgs.unknownFields()) && f.x.a.g.a.d(this.x, rectArgs.x) && f.x.a.g.a.d(this.y, rectArgs.y) && f.x.a.g.a.d(this.width, rectArgs.width) && f.x.a.g.a.d(this.height, rectArgs.height) && f.x.a.g.a.d(this.cornerRadius, rectArgs.cornerRadius);
+            return unknownFields().equals(rectArgs.unknownFields()) && f.x_.a.g.a.d(this.x, rectArgs.x) && f.x_.a.g.a.d(this.y, rectArgs.y) && f.x_.a.g.a.d(this.width, rectArgs.width) && f.x_.a.g.a.d(this.height, rectArgs.height) && f.x_.a.g.a.d(this.cornerRadius, rectArgs.cornerRadius);
         }
 
         public int hashCode() {
@@ -514,7 +514,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                 return false;
             }
             ShapeArgs shapeArgs = (ShapeArgs) obj;
-            return unknownFields().equals(shapeArgs.unknownFields()) && f.x.a.g.a.d(this.d, shapeArgs.d);
+            return unknownFields().equals(shapeArgs.unknownFields()) && f.x_.a.g.a.d(this.d, shapeArgs.d);
         }
 
         public int hashCode() {
@@ -601,7 +601,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                 return LineCap_SQUARE;
             }
 
-            @Override // f.x.a.f
+            @Override // f.x_.a.f
             public int getValue() {
                 return this.value;
             }
@@ -633,7 +633,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                 return LineJoin_BEVEL;
             }
 
-            @Override // f.x.a.f
+            @Override // f.x_.a.f
             public int getValue() {
                 return this.value;
             }
@@ -772,7 +772,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                     return false;
                 }
                 RGBAColor rGBAColor = (RGBAColor) obj;
-                return unknownFields().equals(rGBAColor.unknownFields()) && f.x.a.g.a.d(this.r, rGBAColor.r) && f.x.a.g.a.d(this.g, rGBAColor.g) && f.x.a.g.a.d(this.b, rGBAColor.b) && f.x.a.g.a.d(this.a, rGBAColor.a);
+                return unknownFields().equals(rGBAColor.unknownFields()) && f.x_.a.g.a.d(this.r, rGBAColor.r) && f.x_.a.g.a.d(this.g, rGBAColor.g) && f.x_.a.g.a.d(this.b, rGBAColor.b) && f.x_.a.g.a.d(this.a, rGBAColor.a);
             }
 
             public int hashCode() {
@@ -1051,7 +1051,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
                 return false;
             }
             ShapeStyle shapeStyle = (ShapeStyle) obj;
-            return unknownFields().equals(shapeStyle.unknownFields()) && f.x.a.g.a.d(this.fill, shapeStyle.fill) && f.x.a.g.a.d(this.stroke, shapeStyle.stroke) && f.x.a.g.a.d(this.strokeWidth, shapeStyle.strokeWidth) && f.x.a.g.a.d(this.lineCap, shapeStyle.lineCap) && f.x.a.g.a.d(this.lineJoin, shapeStyle.lineJoin) && f.x.a.g.a.d(this.miterLimit, shapeStyle.miterLimit) && f.x.a.g.a.d(this.lineDashI, shapeStyle.lineDashI) && f.x.a.g.a.d(this.lineDashII, shapeStyle.lineDashII) && f.x.a.g.a.d(this.lineDashIII, shapeStyle.lineDashIII);
+            return unknownFields().equals(shapeStyle.unknownFields()) && f.x_.a.g.a.d(this.fill, shapeStyle.fill) && f.x_.a.g.a.d(this.stroke, shapeStyle.stroke) && f.x_.a.g.a.d(this.strokeWidth, shapeStyle.strokeWidth) && f.x_.a.g.a.d(this.lineCap, shapeStyle.lineCap) && f.x_.a.g.a.d(this.lineJoin, shapeStyle.lineJoin) && f.x_.a.g.a.d(this.miterLimit, shapeStyle.miterLimit) && f.x_.a.g.a.d(this.lineDashI, shapeStyle.lineDashI) && f.x_.a.g.a.d(this.lineDashII, shapeStyle.lineDashII) && f.x_.a.g.a.d(this.lineDashIII, shapeStyle.lineDashIII);
         }
 
         public int hashCode() {
@@ -1185,7 +1185,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
             return KEEP;
         }
 
-        @Override // f.x.a.f
+        @Override // f.x_.a.f
         public int getValue() {
             return this.value;
         }
@@ -1341,7 +1341,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
             return false;
         }
         ShapeEntity shapeEntity = (ShapeEntity) obj;
-        return unknownFields().equals(shapeEntity.unknownFields()) && f.x.a.g.a.d(this.type, shapeEntity.type) && f.x.a.g.a.d(this.styles, shapeEntity.styles) && f.x.a.g.a.d(this.transform, shapeEntity.transform) && f.x.a.g.a.d(this.shape, shapeEntity.shape) && f.x.a.g.a.d(this.rect, shapeEntity.rect) && f.x.a.g.a.d(this.ellipse, shapeEntity.ellipse);
+        return unknownFields().equals(shapeEntity.unknownFields()) && f.x_.a.g.a.d(this.type, shapeEntity.type) && f.x_.a.g.a.d(this.styles, shapeEntity.styles) && f.x_.a.g.a.d(this.transform, shapeEntity.transform) && f.x_.a.g.a.d(this.shape, shapeEntity.shape) && f.x_.a.g.a.d(this.rect, shapeEntity.rect) && f.x_.a.g.a.d(this.ellipse, shapeEntity.ellipse);
     }
 
     public int hashCode() {
@@ -1399,7 +1399,7 @@ public final class ShapeEntity extends Message<ShapeEntity, a> {
 
     public ShapeEntity(ShapeType shapeType, ShapeStyle shapeStyle, Transform transform, ShapeArgs shapeArgs, RectArgs rectArgs, EllipseArgs ellipseArgs, ByteString byteString) {
         super(ADAPTER, byteString);
-        if (f.x.a.g.a.c(shapeArgs, rectArgs, ellipseArgs) <= 1) {
+        if (f.x_.a.g.a.c(shapeArgs, rectArgs, ellipseArgs) <= 1) {
             this.type = shapeType;
             this.styles = shapeStyle;
             this.transform = transform;

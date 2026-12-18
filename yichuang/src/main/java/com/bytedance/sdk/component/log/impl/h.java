@@ -84,7 +84,7 @@ public interface h {
 
     boolean isTv(Context context);
 
-    void processResult(int i, List<com.bytedance.sdk.component.log.impl.c.a> list);
+    void processResult(int i, List<com.bytedance.sdk.component.log.impl.c_.a> list);
 
-    com.bytedance.sdk.component.log.impl.d.h providerPostExecutor();
+    com.bytedance.sdk.component.log.impl.d_.h providerPostExecutor();
 }

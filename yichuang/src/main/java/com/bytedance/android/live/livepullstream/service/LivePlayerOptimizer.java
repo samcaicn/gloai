@@ -2,7 +2,7 @@ package com.bytedance.android.live.livepullstream.service;
 
 import android.content.Context;
 import android.os.Bundle;
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.live.core.setting.n;
 import com.bytedance.android.live.livepullstream.api.ILivePlayerOptimizer;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;

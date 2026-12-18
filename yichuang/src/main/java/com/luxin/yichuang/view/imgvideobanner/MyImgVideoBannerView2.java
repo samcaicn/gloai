@@ -24,7 +24,7 @@ import java.util.List;
 public class MyImgVideoBannerView2 extends FrameLayout {
     public final ViewPager2 a;
     public final LinearLayout b;
-    public final ArrayList<f.r.a.q.u.a> c;
+    public final ArrayList<f.r_.a.q.u.a> c;
     public final Handler d;
     public BannerAdapter2 e;
 
@@ -60,7 +60,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
                     }
                 }
                 if (MyImgVideoBannerView2.this.h != null) {
-                    f.w.a.m.a.b("aacc", "onPageSelected_position:" + i + ",isTemporaryAdd:" + MyImgVideoBannerView2.this.o);
+                    f.w_.a.m.a.b("aacc", "onPageSelected_position:" + i + ",isTemporaryAdd:" + MyImgVideoBannerView2.this.o);
                     MyImgVideoBannerView2.this.h.a(size, MyImgVideoBannerView2.this.o);
                     MyImgVideoBannerView2.this.o = false;
                 }
@@ -125,8 +125,8 @@ public class MyImgVideoBannerView2 extends FrameLayout {
             b();
             if (MyImgVideoBannerView2.this.k && MyImgVideoBannerView2.this.c.size() > 1) {
                 int currentItem = MyImgVideoBannerView2.this.a.getCurrentItem() % MyImgVideoBannerView2.this.c.size();
-                f.r.a.q.u.a aVar = (f.r.a.q.u.a) MyImgVideoBannerView2.this.c.get(currentItem);
-                f.t.a.f.b("start_item:" + currentItem + ",dataBean.viewType:" + aVar.f397f + ",isPlayComplete:" + z + ",dataBean.isPlayComplete():" + aVar.d());
+                f.r_.a.q.u.a aVar = (f.r_.a.q.u.a) MyImgVideoBannerView2.this.c.get(currentItem);
+                f.t_.a.f.b("start_item:" + currentItem + ",dataBean.viewType:" + aVar.f397f + ",isPlayComplete:" + z + ",dataBean.isPlayComplete():" + aVar.d());
                 if (MyImgVideoBannerView2.this.i) {
                     return;
                 }
@@ -150,7 +150,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
             }
             int currentItem = MyImgVideoBannerView2.this.a.getCurrentItem() + 1;
             MyImgVideoBannerView2.this.a.setCurrentItem(currentItem, false);
-            f.r.a.q.u.a aVar = (f.r.a.q.u.a) MyImgVideoBannerView2.this.c.get(currentItem % MyImgVideoBannerView2.this.c.size());
+            f.r_.a.q.u.a aVar = (f.r_.a.q.u.a) MyImgVideoBannerView2.this.c.get(currentItem % MyImgVideoBannerView2.this.c.size());
             if (aVar.f397f == 2) {
                 b();
                 return;
@@ -206,7 +206,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
         return this.c.size() == 0 ? this.a.getCurrentItem() : this.a.getCurrentItem() % this.c.size();
     }
 
-    public ArrayList<f.r.a.q.u.a> getTestDataVideo() {
+    public ArrayList<f.r_.a.q.u.a> getTestDataVideo() {
         return this.c;
     }
 
@@ -267,7 +267,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
         this.g = eVar;
     }
 
-    public void setData(List<f.r.a.q.u.a> list) {
+    public void setData(List<f.r_.a.q.u.a> list) {
         if (list.size() > 0 && this.a.getAdapter() == null) {
             BannerAdapter2 bannerAdapter2 = new BannerAdapter2(getContext(), new ArrayList(), this.f230f);
             this.e = bannerAdapter2;
@@ -304,7 +304,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
                     imageView.setEnabled(true);
                 }
                 LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-                layoutParams.setMargins(f.w.a.m.c.i(2.0f), 0, f.w.a.m.c.i(2.0f), 0);
+                layoutParams.setMargins(f.w_.a.m.c.i(2.0f), 0, f.w_.a.m.c.i(2.0f), 0);
                 imageView.setLayoutParams(layoutParams);
                 imageView.setImageResource(R.drawable.sel_banner_dot);
                 this.b.addView(imageView);
@@ -315,7 +315,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
         this.f230f.a(false);
     }
 
-    public void setData(List<f.r.a.q.u.a> list, int i) {
+    public void setData(List<f.r_.a.q.u.a> list, int i) {
         if (list.size() > 0 && this.a.getAdapter() == null) {
             BannerAdapter2 bannerAdapter2 = new BannerAdapter2(getContext(), new ArrayList(), this.f230f);
             this.e = bannerAdapter2;
@@ -352,7 +352,7 @@ public class MyImgVideoBannerView2 extends FrameLayout {
                     imageView.setEnabled(true);
                 }
                 LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-                layoutParams.setMargins(f.w.a.m.c.i(2.0f), 0, f.w.a.m.c.i(2.0f), 0);
+                layoutParams.setMargins(f.w_.a.m.c.i(2.0f), 0, f.w_.a.m.c.i(2.0f), 0);
                 imageView.setLayoutParams(layoutParams);
                 imageView.setImageResource(R.drawable.sel_banner_dot);
                 this.b.addView(imageView);

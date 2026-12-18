@@ -2,12 +2,12 @@ package com.airbnb.lottie.model.layer;
 
 import androidx.annotation.Nullable;
 import com.airbnb.lottie.model.content.Mask;
-import f.b.a.d;
-import f.b.a.s.i.j;
-import f.b.a.s.i.k;
-import f.b.a.s.i.l;
-import f.b.a.s.j.b;
-import f.b.a.w.a;
+import f.b_.a.d;
+import f.b_.a.s.i.j;
+import f.b_.a.s.i.k;
+import f.b_.a.s.i.l;
+import f.b_.a.s.j.b;
+import f.b_.a.w.a;
 import java.util.List;
 import java.util.Locale;
 
@@ -39,7 +39,7 @@ public class Layer {
     public final k r;
 
     @Nullable
-    public final f.b.a.s.i.b s;
+    public final f.b_.a.s.i.b s;
     public final List<a<Float>> t;
     public final MatteType u;
     public final boolean v;
@@ -63,7 +63,7 @@ public class Layer {
         UNKNOWN
     }
 
-    public Layer(List<b> list, d dVar, String str, long j, LayerType layerType, long j2, @Nullable String str2, List<Mask> list2, l lVar, int i, int i2, int i3, float f, float f2, int i4, int i5, @Nullable j jVar, @Nullable k kVar, List<a<Float>> list3, MatteType matteType, @Nullable f.b.a.s.i.b bVar, boolean z) {
+    public Layer(List<b> list, d dVar, String str, long j, LayerType layerType, long j2, @Nullable String str2, List<Mask> list2, l lVar, int i, int i2, int i3, float f, float f2, int i4, int i5, @Nullable j jVar, @Nullable k kVar, List<a<Float>> list3, MatteType matteType, @Nullable f.b_.a.s.i.b bVar, boolean z) {
         this.a = list;
         this.b = dVar;
         this.c = str;
@@ -164,7 +164,7 @@ public class Layer {
     }
 
     @Nullable
-    public f.b.a.s.i.b s() {
+    public f.b_.a.s.i.b s() {
         return this.s;
     }
 

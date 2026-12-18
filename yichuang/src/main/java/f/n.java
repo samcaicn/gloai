@@ -2,7 +2,7 @@ package f;
 
 import com.ss.android.ugc.bytex.pthread.base.proxy.PThreadPoolExecutor;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.z;
+import f.z_;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -56,7 +56,7 @@ public final class n {
 
     public synchronized ExecutorService a() {
         if (this.f1579d == null) {
-            this.f1579d = new PThreadPoolExecutor(0, Integer.MAX_VALUE, 60L, TimeUnit.SECONDS, new SynchronousQueue(), f.a.c.a("OkHttp Dispatcher", false));
+            this.f1579d = new PThreadPoolExecutor(0, Integer.MAX_VALUE, 60L, TimeUnit.SECONDS, new SynchronousQueue(), f.a_.c_.a("OkHttp Dispatcher", false));
         }
         return this.f1579d;
     }

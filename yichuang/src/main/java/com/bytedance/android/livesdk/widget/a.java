@@ -41,7 +41,7 @@ public class a extends LinearLayout {
             r2.a(r3)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.widget.a.<init>(android.content.Context):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.widget.a_.<init>(android.content.Context):void");
     }
 
     private void a(Context context) {

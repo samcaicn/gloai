@@ -8,7 +8,7 @@ import android.widget.FrameLayout;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.Observer;
 import com.bytedance.android.live.GsonHelper;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.livesdk.log.model.LiveShareLog;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
@@ -52,7 +52,7 @@ public class LivePurePreviewView extends FrameLayout implements a.a, ILivePurePr
     private final ViewGroup d;
     private LivePlayerView e;
     private PreviewRoomData f;
-    private com.bytedance.android.live.liveinteract.api.c.f g;
+    private com.bytedance.android.live.liveinteract.api.c_.f g;
     private long h;
     private long i;
     private boolean j;
@@ -334,7 +334,7 @@ public class LivePurePreviewView extends FrameLayout implements a.a, ILivePurePr
             LivePurePreviewView.d(LivePurePreviewView.this).setVisibility(8);
             PreviewRoomData f = LivePurePreviewView.this.getF();
             if (f != null) {
-                com.bytedance.android.live.base.b.a aVar = new com.bytedance.android.live.base.b.a();
+                com.bytedance.android.live.base.b_.a aVar = new com.bytedance.android.live.base.b_.a();
                 aVar.b = f.ownerOpenId;
                 aVar.a = f.id;
                 aVar.c = true;
@@ -414,7 +414,7 @@ public class LivePurePreviewView extends FrameLayout implements a.a, ILivePurePr
         }
         PreviewRoomData previewRoomData2 = this.f;
         if (previewRoomData2 != null) {
-            this.g = new com.bytedance.android.live.liveinteract.api.c.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            this.g = new com.bytedance.android.live.liveinteract.api.c_.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             l.b(context, "context");
             this.e = new LivePlayerView(context, null, 0, previewRoomData2.id, null, null, false, RoomErrorKt.ERROR_CODE_PING_KICK_OUT, null);

@@ -6,8 +6,8 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.server.Api;
 import com.bytedance.sdk.open.aweme.core.OpenEventService;
 import com.bytedance.sdk.open.aweme.core.OpenServiceManager;
-import com.bytedance.sdk.open.aweme.f.g;
-import com.bytedance.sdk.open.aweme.f.i;
+import com.bytedance.sdk.open.aweme.f.g_;
+import com.bytedance.sdk.open.aweme.f.i_;
 import com.bytedance.sdk.open.aweme.init.DouYinSdkContext;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Iterator;
@@ -41,8 +41,8 @@ public class a {
             this.c.a("is_open", Integer.valueOf(!g.a() ? 1 : 0));
             try {
                 Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(DouYinSdkContext.inst().getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-                this.c.a("douyin_install", Integer.valueOf(com.bytedance.sdk.open.aweme.f.a.a(context, "com.ss.android.ugc.aweme") ? 1 : 0));
-                this.c.a("dylite_install", Integer.valueOf(com.bytedance.sdk.open.aweme.f.a.a(context, "com.ss.android.ugc.aweme.lite") ? 1 : 0));
+                this.c.a("douyin_install", Integer.valueOf(com.bytedance.sdk.open.aweme.f.a_.a(context, "com.ss.android.ugc.aweme") ? 1 : 0));
+                this.c.a("dylite_install", Integer.valueOf(com.bytedance.sdk.open.aweme.f.a_.a(context, "com.ss.android.ugc.aweme.lite") ? 1 : 0));
             } catch (Exception unused) {
             }
         }
@@ -79,7 +79,7 @@ public class a {
                 if (a != null) {
                     a.sendEventV3(a.this.c, jSONObject);
                 } else if (g.a()) {
-                    com.bytedance.sdk.open.aweme.f.d.d("OpenEvent", "please implement OpenEventService");
+                    com.bytedance.sdk.open.aweme.f.d_.d("OpenEvent", "please implement OpenEventService");
                 }
             } catch (Throwable unused) {
             }
@@ -111,7 +111,7 @@ public class a {
             return this;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.c.a.d
+        @Override // com.bytedance.sdk.open.aweme.c.a_.d
         public JSONObject a() {
             return this.a;
         }

@@ -104,10 +104,10 @@ public class c extends e<a, JSONObject> {
     public void a(Throwable th) {
         JSONObject jSONObject = new JSONObject();
         try {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.a.class)) {
-                jSONObject.put("error_code", ((com.bytedance.android.live.base.c.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.a.class, "com.byted.broadcast.lite")).b());
-                if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                    jSONObject.put("error_msg", ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.a.class)) {
+                jSONObject.put("error_code", ((com.bytedance.android.live.base.c_.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.a.class, "com.byted.broadcast.lite")).b());
+                if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                    jSONObject.put("error_msg", ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
                 }
                 finishWithResult(jSONObject);
                 return;

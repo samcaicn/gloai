@@ -16,7 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.GsonHelper;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.c.b;
+import com.bytedance.android.live.base.c_.b;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.o;
@@ -335,7 +335,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
         }
         dynamicEmojiPresenter.detachView();
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().a(this.mLinkStateObserver);
-        com.bytedance.android.live.core.b.a.d("ttlive_link", "self panel dismissed");
+        com.bytedance.android.live.core.b_.a.d("ttlive_link", "self panel dismissed");
         super.dismiss();
     }
 
@@ -938,7 +938,7 @@ public final class DynamicEmojiDialog extends a implements DynamicEmojiClickList
             r2 = (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.instanceOf(context2, FragmentActivity.class) ? context2 : null, FragmentActivity.class, "com.byted.broadcast.lite");
         }
         if (r2 == null) {
-            com.bytedance.android.live.core.b.a.e("", "fragmentActivity is null context:" + this.dataCenter.br.getClass());
+            com.bytedance.android.live.core.b_.a.e("", "fragmentActivity is null context:" + this.dataCenter.br.getClass());
             return;
         }
         dismissDialog();

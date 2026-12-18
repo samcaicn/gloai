@@ -5,7 +5,7 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.linkpk.a;
 import com.bytedance.android.live.linkpk.d;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.api.c.c;
+import com.bytedance.android.live.liveinteract.api.c_.c;
 import com.bytedance.android.live.liveinteract.videotalk.DiffCallBack;
 import com.bytedance.android.live.liveinteract.videotalk.emoji.model.TalkRoomDynamicEmoji;
 import com.bytedance.android.live.m.e;
@@ -321,9 +321,9 @@ public final class LinkSlardarMonitor {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         l.d(map2, "extra");
         if (th != null) {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                map2.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b()));
-                String a2 = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).a();
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                map2.put("error_code", Integer.valueOf(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b()));
+                String a2 = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).a();
                 if (a2 == null) {
                     a2 = "error msg is null!";
                 }

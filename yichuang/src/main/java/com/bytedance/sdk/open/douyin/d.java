@@ -10,7 +10,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 public abstract class d {
     private static b a;
 
-    public static com.bytedance.sdk.open.douyin.a.a a(Activity activity) {
+    public static com.bytedance.sdk.open.douyin.a_.a a(Activity activity) {
         Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (a == null || activity2 == null) {
             return null;

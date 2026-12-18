@@ -149,7 +149,7 @@ public final class FollowToolUtil {
         kotlin.jvm.internal.l.FollowToolUtil(context2, "context");
         kotlin.jvm.internal.l.FollowToolUtil(function12, "paramBuilder");
         com.bytedance.android.livesdk.user.b bVar = (com.bytedance.android.livesdk.user.b) ZeusTransformUtils.preCheckCast(function12.invoke(false), com.bytedance.android.livesdk.user.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (!com.bytedance.android.live.base.f.a.a((room == null || (owner = room.getOwner()) == null) ? null : owner.getUserId(), bVar.a)) {
+        if (!com.bytedance.android.live.base.f.a_.a((room == null || (owner = room.getOwner()) == null) ? null : owner.getUserId(), bVar.a)) {
             Observable<FollowPair> a3 = TTLiveSDKContext.getHostService().g().a(bVar);
             kotlin.jvm.internal.l.b(a3, "TTLiveSDKContext.getHost…ser().follow(followParam)");
             return a3;
@@ -174,7 +174,7 @@ public final class FollowToolUtil {
         kotlin.jvm.internal.l.FollowToolUtil(context2, "context");
         kotlin.jvm.internal.l.FollowToolUtil(function12, "paramBuilder");
         j jVar = (j) ZeusTransformUtils.preCheckCast(function12.invoke(false), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (!com.bytedance.android.live.base.f.a.a((room == null || (owner = room.getOwner()) == null) ? null : owner.getUserId(), jVar.a)) {
+        if (!com.bytedance.android.live.base.f.a_.a((room == null || (owner = room.getOwner()) == null) ? null : owner.getUserId(), jVar.a)) {
             Observable<FollowPair> a3 = TTLiveSDKContext.getHostService().g().a(jVar);
             kotlin.jvm.internal.l.b(a3, "TTLiveSDKContext.getHost…r().unFollow(followParam)");
             return a3;
@@ -233,7 +233,7 @@ public final class FollowToolUtil {
     }
 
     private final Observable<Boolean> a(Context context, Map<String, String> map) {
-        Observable<Boolean> flatMap = UserSettingApi.a.a((UserSettingApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(UserSettingApi.class), UserSettingApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) null, 1, (Object) null).observeOn(AndroidSchedulers.mainThread()).flatMap((Function) ZeusTransformUtils.preCheckCast(new a((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), Function.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        Observable<Boolean> flatMap = UserSettingApi.a.a((UserSettingApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(UserSettingApi.class), UserSettingApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) null, 1, (Object) null).observeOn(AndroidSchedulers.mainThread()).flatMap((Function) ZeusTransformUtils.preCheckCast(new a((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), Function.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         kotlin.jvm.internal.l.b(flatMap, "LiveClient.get().getServ…)\n            }\n        }");
         return flatMap;
     }

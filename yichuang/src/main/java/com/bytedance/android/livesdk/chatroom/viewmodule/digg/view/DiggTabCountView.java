@@ -350,7 +350,7 @@ public final class DiggTabCountView extends FrameLayout {
             r6.append(r5)
             java.lang.String r5 = r6.toString()
             java.lang.String r6 = "DiggTabCountView"
-            com.bytedance.android.live.core.b.a.e(r6, r5)
+            com.bytedance.android.live.core.b_.a.e(r6, r5)
         Lb2:
             r5 = 16
             float r5 = com.bytedance.android.live.core.utils.ay.a(r5)
@@ -428,7 +428,7 @@ public final class DiggTabCountView extends FrameLayout {
         this.h.clear();
         while (i < i2) {
             this.h.add(Integer.valueOf(i));
-            i += d.a.a(2, 4);
+            i += d.a_.a(2, 4);
         }
     }
 

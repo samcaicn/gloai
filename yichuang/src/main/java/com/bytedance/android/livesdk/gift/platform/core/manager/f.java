@@ -82,7 +82,7 @@ public class f {
         }
         this.d = true;
         final long uptimeMillis = SystemClock.uptimeMillis();
-        ((PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite")).getPropList(j).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$f$rWTD7eX7j4H65OOOAwLTnVwgCfc
+        ((PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite")).getPropList(j).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$f$rWTD7eX7j4H65OOOAwLTnVwgCfc
             public final void accept(Object obj) {
                 f.this.a(uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }

@@ -9,7 +9,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.emoji.api.a;
+import com.bytedance.android.live.emoji.api.a_;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.uikit.c.b;
 import com.bytedance.android.livesdk.chatroom.ui.StrokeTextView;

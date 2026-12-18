@@ -19,7 +19,7 @@ public class TipPop extends BasePopupWindow {
     public ImageView q;
     public LinearLayout r;
     public boolean s;
-    public f.w.a.i.b.a t;
+    public f.w_.a.i.b.a t;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements View.OnClickListener {
@@ -126,9 +126,9 @@ public class TipPop extends BasePopupWindow {
 
     public void k0(String str) {
         this.p.setVisibility(0);
-        if (str.equals(f.w.a.b.a.a)) {
+        if (str.equals(f.w_.a.b.a.a)) {
             this.p.setImageResource(R.drawable.icon_floating_window_xm_tip);
-        } else if (str.equals(f.w.a.b.a.b)) {
+        } else if (str.equals(f.w_.a.b.a.b)) {
             this.p.setImageResource(R.drawable.icon_floating_window_hw_tip);
         } else {
             this.p.setImageResource(R.drawable.icon_floating_window_ov_tip);
@@ -152,12 +152,12 @@ public class TipPop extends BasePopupWindow {
 
     public void o0(int i) {
         this.p.setVisibility(0);
-        ((LinearLayout.LayoutParams) this.p.getLayoutParams()).setMargins(f.w.a.m.c.i(14.0f), f.w.a.m.c.i(19.0f), f.w.a.m.c.i(14.0f), 26);
+        ((LinearLayout.LayoutParams) this.p.getLayoutParams()).setMargins(f.w_.a.m.c.i(14.0f), f.w_.a.m.c.i(19.0f), f.w_.a.m.c.i(14.0f), 26);
         this.p.setImageResource(i);
         this.l.setVisibility(8);
     }
 
-    public void p0(f.w.a.i.b.a aVar) {
+    public void p0(f.w_.a.i.b.a aVar) {
         this.t = aVar;
     }
 

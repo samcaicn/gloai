@@ -13,8 +13,8 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.r.a.d.j;
-import f.r.a.p.e0;
+import f.r_.a.d.j;
+import f.r_.a.p.e0;
 import java.util.Arrays;
 import java.util.List;
 
@@ -25,7 +25,7 @@ public class ControllerAnimGlobalEditAdapter extends BaseRecyclerAdapter<Pendant
     public boolean c;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public final /* synthetic */ TransitionsAdapter a;
 
         public a(TransitionsAdapter transitionsAdapter) {
@@ -63,7 +63,7 @@ public class ControllerAnimGlobalEditAdapter extends BaseRecyclerAdapter<Pendant
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public final /* synthetic */ TransitionsAdapter a;
 
         public c(TransitionsAdapter transitionsAdapter) {

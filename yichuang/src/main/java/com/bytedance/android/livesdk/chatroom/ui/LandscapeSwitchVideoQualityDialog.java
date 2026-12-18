@@ -190,12 +190,12 @@ public final class LandscapeSwitchVideoQualityDialog extends Dialog {
     @Override // android.app.Dialog
     public void show() {
         super.show();
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
     }
 
     @Override // android.app.Dialog, android.content.DialogInterface
     public void dismiss() {
         super.dismiss();
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
     }
 }

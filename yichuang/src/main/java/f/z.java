@@ -9,7 +9,7 @@ import java.util.ArrayList;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public final class z implements e {
     final x a;
-    final f.a.c.j b;
+    final f.a_.c_.j b;
     final aa c;
 
     /* renamed from: d, reason: collision with root package name */
@@ -25,7 +25,7 @@ public final class z implements e {
         this.a = xVar;
         this.c = aaVar;
         this.f1614d = z;
-        this.b = new f.a.c.j(xVar, z);
+        this.b = new f.a_.c_.j(xVar, z);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -68,7 +68,7 @@ public final class z implements e {
     }
 
     private void k() {
-        this.b.a(f.a.g.f.c().a("response.body().close()"));
+        this.b.a(f.a_.g.f.c().a("response.body().close()"));
     }
 
     @Override // f.e
@@ -105,14 +105,14 @@ public final class z implements e {
         return a(this.a, this.c, this.f1614d);
     }
 
-    public f.a.b.g g() {
+    public f.a_.b_.g g() {
         return this.b.c();
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: RealCall.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-    public final class a extends f.a.b {
+    public final class a extends f.a_.b {
         final /* synthetic */ z a;
         private final f c;
 
@@ -134,7 +134,7 @@ public final class z implements e {
             return this.a;
         }
 
-        @Override // f.a.b
+        @Override // f.a_.b
         public void c() {
             Throwable th;
             IOException iOException;
@@ -159,7 +159,7 @@ public final class z implements e {
                             this.a.f1615e.callFailed(this.a, iOException);
                             this.c.onFailure(this.a, iOException);
                         } else {
-                            f.a.g.f.c().a(4, "Callback failure for " + this.a.h(), iOException);
+                            f.a_.g.f.c().a(4, "Callback failure for " + this.a.h(), iOException);
                         }
                     } finally {
                         this.a.a.t().b(this);
@@ -189,13 +189,13 @@ public final class z implements e {
         ArrayList arrayList = new ArrayList();
         arrayList.addAll(this.a.w());
         arrayList.add(this.b);
-        arrayList.add(new f.a.c.a(this.a.g()));
-        arrayList.add(new f.a.a.a(this.a.h()));
-        arrayList.add(new f.a.b.a(this.a));
+        arrayList.add(new f.a_.c_.a(this.a.g()));
+        arrayList.add(new f.a_.a_.a(this.a.h()));
+        arrayList.add(new f.a_.b_.a(this.a));
         if (!this.f1614d) {
             arrayList.addAll(this.a.x());
         }
-        arrayList.add(new f.a.c.b(this.f1614d));
-        return new f.a.c.g(arrayList, null, null, null, 0, this.c, this, this.f1615e, this.a.a(), this.a.b(), this.a.c()).a(this.c);
+        arrayList.add(new f.a_.c_.b(this.f1614d));
+        return new f.a_.c_.g(arrayList, null, null, null, 0, this.c, this, this.f1615e, this.a.a(), this.a.b(), this.a.c()).a(this.c);
     }
 }

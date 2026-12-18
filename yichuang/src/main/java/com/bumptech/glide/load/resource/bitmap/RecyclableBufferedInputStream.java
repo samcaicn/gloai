@@ -3,7 +3,7 @@ package com.bumptech.glide.load.resource.bitmap;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 import androidx.exifinterface.media.ExifInterface;
-import f.g.a.j.k.x.b;
+import f.g_.a.j.k.x.b;
 import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;

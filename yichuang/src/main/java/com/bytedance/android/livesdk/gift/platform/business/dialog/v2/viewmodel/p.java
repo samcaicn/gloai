@@ -25,7 +25,7 @@ public class p extends a {
                 }
             }, new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.a.-$$Lambda$p$Arg_yh6R5-VQnytUxXYkWxI7hyI
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.core.b.a.b("GiftViewModelManager", (Throwable) obj);
+                    com.bytedance.android.live.core.b_.a.b("GiftViewModelManager", (Throwable) obj);
                 }
             }));
         }

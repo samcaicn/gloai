@@ -14,9 +14,9 @@ import com.luxin.yichuang.ui.act.PreviewSceneActivity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.view.NiceImageView;
-import f.g.a.b;
-import f.w.a.m.e;
-import f.w.a.m.f;
+import f.g_.a.b;
+import f.w_.a.m.e;
+import f.w_.a.m.f;
 import java.util.Iterator;
 import java.util.List;
 
@@ -61,7 +61,7 @@ public class TgCjSonAdapter extends BaseRecyclerAdapter<BgBean> {
         String absolutePath = getContext().getExternalFilesDir("bg_file").getAbsolutePath();
         String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
         String bgPath = bgBean.getBgPath();
-        if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(f.w.a.b.b.i())) {
+        if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(f.w_.a.b.b.i())) {
             frameLayout.setVisibility(0);
         }
         Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();

@@ -25,11 +25,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class EnterAnimWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.bytedance.android.live.gift.f, com.ss.ugc.live.b.a.c.g {
+public class EnterAnimWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.bytedance.android.live.gift.f, com.ss.ugc.live.b.a.c_.g {
     private EnterAnimationView a;
     private int b;
     private com.bytedance.android.livesdk.gift.effect.entry.a.c c;
-    private com.ss.ugc.live.b.a.c.d d = null;
+    private com.ss.ugc.live.b.a.c_.d d = null;
 
     public /* synthetic */ void onChanged(Object obj) {
         a((com.bytedance.ies.sdk.widgets.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.ies.sdk.widgets.d.class, "com.byted.broadcast.lite"));
@@ -128,7 +128,7 @@ public class EnterAnimWidget extends LiveRecyclableWidget implements Observer<co
         this.dataCenter.b("data_keyboard_status_douyin", this);
         this.dataCenter.a("data_member_count", this);
         if (this.dataCenter.b("data_message_manager", (Object) null) != null) {
-            com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+            com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
             this.d = dVar;
             dVar.a(MessageType.ENTER.getIntType(), this);
         }
@@ -203,10 +203,10 @@ public class EnterAnimWidget extends LiveRecyclableWidget implements Observer<co
 
     public void a_() {
         this.dataCenter.a(this);
-        com.ss.ugc.live.b.a.c.d dVar = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar = this.d;
         if (dVar != null) {
-            dVar.a(new com.ss.ugc.live.b.a.c.g() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$mNRsyPey1KQ461qVRQC6zlGF3HY
-                public final void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+            dVar.a(new com.ss.ugc.live.b.a.c_.g() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$mNRsyPey1KQ461qVRQC6zlGF3HY
+                public final void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
                     EnterAnimWidget.this.onMessage(bVar);
                 }
             });
@@ -235,8 +235,8 @@ public class EnterAnimWidget extends LiveRecyclableWidget implements Observer<co
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (((com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite")).getMessageType() == MessageType.ENTER) {
             a((ex) ZeusTransformUtils.preCheckCast(bVar2, ex.class, "com.byted.broadcast.lite"));
         }

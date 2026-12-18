@@ -39,7 +39,7 @@ public class RechargeService implements IRechargeService {
     @Override // com.bytedance.android.live.recharge.IRechargeService
     public DialogFragment getFirstChargeDealFragment(Context context, Bundle bundle) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.recharge.a.b bVar = (com.bytedance.android.live.recharge.a.b) ZeusTransformUtils.preCheckCast(a.a(com.bytedance.android.live.recharge.a.b.class), com.bytedance.android.live.recharge.a.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.recharge.a_.b bVar = (com.bytedance.android.live.recharge.a_.b) ZeusTransformUtils.preCheckCast(a.a(com.bytedance.android.live.recharge.a_.b.class), com.bytedance.android.live.recharge.a_.b.class, "com.byted.broadcast.lite");
         if (bVar != null) {
             return bVar.a(context2, bundle);
         }

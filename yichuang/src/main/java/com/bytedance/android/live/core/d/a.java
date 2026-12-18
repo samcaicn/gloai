@@ -4,7 +4,7 @@ import android.text.TextUtils;
 
 /* compiled from: CustomApiServerException.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class a extends com.bytedance.android.live.base.c.b {
+public class a extends com.bytedance.android.live.base.c_.b {
 
     /* renamed from: a, reason: collision with root package name */
     private String f3312a;
@@ -30,7 +30,7 @@ public class a extends com.bytedance.android.live.base.c.b {
         return this.f3312a;
     }
 
-    @Override // com.bytedance.android.live.base.c.b, com.bytedance.android.live.base.c.a, java.lang.Throwable
+    @Override // com.bytedance.android.live.base.c_.b, com.bytedance.android.live.base.c_.a, java.lang.Throwable
     public String getMessage() {
         return " TYPE = CustomApiServerException, url = " + this.f3312a + ", xTtLogId = " + this.f3313b + "  " + super.getMessage();
     }

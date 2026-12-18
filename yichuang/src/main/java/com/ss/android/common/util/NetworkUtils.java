@@ -13,11 +13,11 @@ import com.bytedance.android.openbroadcast.plugin.NetWorkUtilsHook;
 import com.bytedance.android.openbroadcast.plugin.SystemHookUtils;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.common.utility.StringUtils;
-import com.ss.android.a.a.b.e;
-import com.ss.android.a.a.b.f;
-import com.ss.android.a.a.c.a;
+import com.ss.android.a.a.b_.e;
+import com.ss.android.a.a.b_.f;
+import com.ss.android.a.a.c_.a;
 import com.ss.android.a.a.d;
-import com.ss.android.b.b;
+import com.ss.android.b.b_;
 import com.ss.android.common.a.c;
 import com.ss.android.socialbase.downloader.utils.DownloadExpSwitchCode;
 import com.ss.android.socialbase.downloader.utils.DownloadUtils;
@@ -520,7 +520,7 @@ public class NetworkUtils {
     }
 
     public static byte[] downloadFile(int i, String str) throws Exception {
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(i, str);
         }
@@ -528,7 +528,7 @@ public class NetworkUtils {
     }
 
     public static InputStream downloadFile(String str) throws Exception {
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(str);
         }
@@ -550,7 +550,7 @@ public class NetworkUtils {
                 Logger.w(TAG, "entity length exceed given maxLength: " + i + " " + j);
                 return null;
             }
-            com.ss.android.a.a.e.a aVar = new com.ss.android.a.a.e.a((int) j);
+            com.ss.android.a.a.e_.a aVar = new com.ss.android.a.a.e_.a((int) j);
             byte[] bArr = new byte[4096];
             int i2 = 0;
             do {
@@ -571,7 +571,7 @@ public class NetworkUtils {
     public static boolean downloadFile(int i, String str, String str2, String str3, String str4, IDownloadPublisher<String> iDownloadPublisher, String str5, TaskInfo taskInfo, List<e> list, String[] strArr, int[] iArr) throws Exception {
         IDownloadPublisher<String> iDownloadPublisher2 = (IDownloadPublisher) ZeusTransformUtils.wrapperContextForParams(iDownloadPublisher, IDownloadPublisher.class, "com.byted.broadcast.lite");
         List<e> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(i, str, str2, str3, str4, iDownloadPublisher2, str5, taskInfo, list2, strArr, iArr);
         }
@@ -582,7 +582,7 @@ public class NetworkUtils {
         IDownloadPublisher<String> iDownloadPublisher2 = (IDownloadPublisher) ZeusTransformUtils.wrapperContextForParams(iDownloadPublisher, IDownloadPublisher.class, "com.byted.broadcast.lite");
         List<e> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         RedirectHandler redirectHandler2 = (RedirectHandler) ZeusTransformUtils.wrapperContextForParams(redirectHandler, RedirectHandler.class, "com.byted.broadcast.lite");
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(i, str, stringBuffer, stringBuffer2, stringBuffer3, iDownloadPublisher2, str2, taskInfo, list2, strArr, iArr, redirectHandler2);
         }
@@ -764,7 +764,7 @@ public class NetworkUtils {
         } else {
             sb.append("&");
         }
-        sb.append(com.ss.android.a.a.a.a.a.a((List<? extends d>) list2, "UTF-8"));
+        sb.append(com.ss.android.a.a.a_.a_.a.a((List<? extends d>) list2, "UTF-8"));
         return sb.toString();
     }
 
@@ -870,12 +870,12 @@ public class NetworkUtils {
         if (Logger.debug()) {
             Logger.v(TAG, "GET " + z4 + " " + filterUrl);
         }
-        c b = com.ss.android.common.a.a.b();
+        c b = com.ss.android.common.a.a_.b();
         if (b != null) {
             filterUrl = b.a(filterUrl, null, false);
         }
         String str2 = filterUrl;
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(i, i2, str2, list2, z4, z2, fVar, z3);
         }
@@ -932,9 +932,9 @@ public class NetworkUtils {
         if (Logger.debug()) {
             Logger.v(TAG, "GET " + z4 + " " + filterUrl);
         }
-        c b = com.ss.android.common.a.a.b();
+        c b = com.ss.android.common.a.a_.b();
         String a = b != null ? b.a(filterUrl, list4, true) : filterUrl;
-        com.ss.android.common.a.b a2 = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a2 = com.ss.android.common.a.a_.a();
         if (a2 != null) {
             return a2.a(i, i2, a, list3, z4, z2, fVar, z3);
         }
@@ -947,12 +947,12 @@ public class NetworkUtils {
             return;
         }
         if (!StringUtils.isEmpty(str)) {
-            list2.add(new com.ss.android.a.a.b.a(HNAME_IF_NONE_MATCH, str));
+            list2.add(new com.ss.android.a.a.b_.a(HNAME_IF_NONE_MATCH, str));
         }
         if (StringUtils.isEmpty(str2)) {
             return;
         }
-        list2.add(new com.ss.android.a.a.b.a(HNAME_IF_MODIFIED_SINCE, str2));
+        list2.add(new com.ss.android.a.a.b_.a(HNAME_IF_MODIFIED_SINCE, str2));
     }
 
     public static Pair<String, String> parseContentType(String str) {
@@ -960,7 +960,7 @@ public class NetworkUtils {
         if (str == null) {
             return null;
         }
-        com.ss.android.a.a.c[] d2 = new com.ss.android.a.a.b.a(DownloadUtils.CONTENT_TYPE, str).d();
+        com.ss.android.a.a.c[] d2 = new com.ss.android.a.a.b_.a(DownloadUtils.CONTENT_TYPE, str).d();
         if (d2.length == 0) {
             return null;
         }
@@ -1042,12 +1042,12 @@ public class NetworkUtils {
             }
         } catch (Exception unused) {
         }
-        c b = com.ss.android.common.a.a.b();
+        c b = com.ss.android.common.a.a_.b();
         if (b != null) {
             joinCommonParams = b.a(joinCommonParams, list2, false);
         }
         String str2 = joinCommonParams;
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(i, i2, str2, list2, true, dVarArr);
         }
@@ -1067,12 +1067,12 @@ public class NetworkUtils {
         String filterUrl = filterUrl(str);
         if (filterUrl != null && !StringUtils.isEmpty(str3)) {
             File file = new File(str3);
-            com.ss.android.common.a.a.a aVar = new com.ss.android.common.a.a.a();
+            com.ss.android.common.a.a_.a aVar = new com.ss.android.common.a.a_.a();
             aVar.a(str2, file);
             ArrayList arrayList = new ArrayList();
             putCommonParams(arrayList, true);
             String joinCommonParams = joinCommonParams(filterUrl, arrayList);
-            com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+            com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
             if (a != null) {
                 return a.a(i, joinCommonParams, aVar, iUploadPublisher2, j, dVarArr);
             }
@@ -1160,7 +1160,7 @@ public class NetworkUtils {
             r5 = r8
             r4 = r9
         L81:
-            com.ss.android.common.a.b r0 = com.ss.android.common.a.a.a()
+            com.ss.android.common.a.b r0 = com.ss.android.common.a.a_.a()
             if (r0 == 0) goto L8f
             r1 = 0
             r2 = r7
@@ -1174,14 +1174,14 @@ public class NetworkUtils {
     }
 
     public static String postFile(int i, String str, String str2, String str3) throws Exception {
-        com.ss.android.common.a.a.a aVar = new com.ss.android.common.a.a.a();
+        com.ss.android.common.a.a_.a aVar = new com.ss.android.common.a.a_.a();
         aVar.a(str2, new File(str3));
         return executePost(0, i, str, aVar);
     }
 
     public static String postFile(int i, String str, String str2, String str3, Map<String, String> map, com.ss.android.common.a.d[] dVarArr) throws Exception {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        com.ss.android.common.a.a.a aVar = new com.ss.android.common.a.a.a();
+        com.ss.android.common.a.a_.a aVar = new com.ss.android.common.a.a_.a();
         aVar.a(str2, new File(str3));
         if (map2 != null) {
             Iterator it = map2.entrySet().iterator();
@@ -1195,7 +1195,7 @@ public class NetworkUtils {
 
     public static String postData(int i, String str, String str2, byte[] bArr, String str3, Map<String, String> map, com.ss.android.common.a.d[] dVarArr) throws Exception {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        com.ss.android.common.a.a.a aVar = new com.ss.android.common.a.a.a();
+        com.ss.android.common.a.a_.a aVar = new com.ss.android.common.a.a_.a();
         aVar.a(str2, bArr, str3);
         if (map2 != null) {
             Iterator it = map2.entrySet().iterator();
@@ -1207,7 +1207,7 @@ public class NetworkUtils {
         return executePost(0, i, str, aVar, dVarArr);
     }
 
-    public static String executePost(int i, int i2, String str, com.ss.android.common.a.a.a aVar, com.ss.android.common.a.d[] dVarArr) throws Exception {
+    public static String executePost(int i, int i2, String str, com.ss.android.common.a.a_.a aVar, com.ss.android.common.a.d[] dVarArr) throws Exception {
         String filterUrl = filterUrl(str);
         if (filterUrl == null) {
             return null;
@@ -1215,22 +1215,22 @@ public class NetworkUtils {
         ArrayList arrayList = new ArrayList();
         putCommonParams(arrayList, true);
         String joinCommonParams = joinCommonParams(filterUrl, arrayList);
-        com.ss.android.common.a.b a = com.ss.android.common.a.a.a();
+        com.ss.android.common.a.b a = com.ss.android.common.a.a_.a();
         if (a != null) {
             return a.a(i, i2, joinCommonParams, arrayList, aVar, dVarArr);
         }
         return null;
     }
 
-    public static String executePost(int i, int i2, String str, com.ss.android.common.a.a.a aVar) throws Exception {
+    public static String executePost(int i, int i2, String str, com.ss.android.common.a.a_.a aVar) throws Exception {
         return executePost(i, i2, str, aVar, (com.ss.android.common.a.d[]) null);
     }
 
-    public static String executePost(int i, String str, com.ss.android.common.a.a.a aVar, com.ss.android.common.a.d[] dVarArr) throws Exception {
+    public static String executePost(int i, String str, com.ss.android.common.a.a_.a aVar, com.ss.android.common.a.d[] dVarArr) throws Exception {
         return executePost(0, i, str, aVar, dVarArr);
     }
 
-    public static String executePost(int i, String str, com.ss.android.common.a.a.a aVar) throws Exception {
+    public static String executePost(int i, String str, com.ss.android.common.a.a_.a aVar) throws Exception {
         return executePost(0, i, str, aVar, (com.ss.android.common.a.d[]) null);
     }
 
@@ -1310,7 +1310,7 @@ public class NetworkUtils {
             r5 = r9
             r4 = r10
         L81:
-            com.ss.android.common.a.b r0 = com.ss.android.common.a.a.a()
+            com.ss.android.common.a.b r0 = com.ss.android.common.a.a_.a()
             if (r0 == 0) goto L8f
             r1 = r7
             r2 = r8

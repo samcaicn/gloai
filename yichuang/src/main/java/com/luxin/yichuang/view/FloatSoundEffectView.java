@@ -34,8 +34,8 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.SoundEffectEntity;
 import com.luxin.yichuang.view.ColorBarView;
-import f.r.a.p.e0;
-import f.r.a.p.n;
+import f.r_.a.p.e0;
+import f.r_.a.p.n;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -176,7 +176,7 @@ public class FloatSoundEffectView extends FrameLayout {
     public View viewNoPermission;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -190,7 +190,7 @@ public class FloatSoundEffectView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
         public b() {
         }
 
@@ -343,7 +343,7 @@ public class FloatSoundEffectView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.i.a.a.a.g.d {
+    public class j implements f.i_.a.a.a.g.d {
         public final /* synthetic */ List a;
 
         public j(List list) {
@@ -437,12 +437,12 @@ public class FloatSoundEffectView extends FrameLayout {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void LiveCmdEvent(f.r.a.d.w r14) {
+    public void LiveCmdEvent(f.r_.a.d.w r14) {
         /*
             Method dump skipped, instructions count: 646
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.view.FloatSoundEffectView.LiveCmdEvent(f.r.a.d.w):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.view.FloatSoundEffectView.LiveCmdEvent(f.r_.a.d.w):void");
     }
 
     public final void o() {
@@ -491,7 +491,7 @@ public class FloatSoundEffectView extends FrameLayout {
                         this.m = this.g.get(0).getId().longValue();
                     }
                     if (this.m == -1) {
-                        q.a.a.c.c().l(new f.r.a.d.j("请先添加音乐"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("请先添加音乐"));
                         return;
                     }
                     v("I4_" + this.m + "_0");
@@ -502,7 +502,7 @@ public class FloatSoundEffectView extends FrameLayout {
                         this.n = this.h.get(0).getId().longValue();
                     }
                     if (this.n == -1) {
-                        q.a.a.c.c().l(new f.r.a.d.j("请先添加音效"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("请先添加音效"));
                         return;
                     }
                     v("I4_" + this.n + "_1");
@@ -575,7 +575,7 @@ public class FloatSoundEffectView extends FrameLayout {
                 this.llGcSet.setVisibility(0);
                 return;
             case R.id.view_no_permission /* 2131365783 */:
-                q.a.a.c.c().l(new f.r.a.d.j("氛围音效功能体验期已过，需要直播端账号开通SVIP才可以继续使用！"));
+                q.a.a.c.c().l(new f.r_.a.d.j("氛围音效功能体验期已过，需要直播端账号开通SVIP才可以继续使用！"));
                 return;
             default:
                 return;
@@ -634,8 +634,8 @@ public class FloatSoundEffectView extends FrameLayout {
             this.switchGc.setChecked(true);
             return;
         }
-        this.ivGcShowHide.setColorFilter(f.w.a.m.c.p(2131099969));
-        this.tvGcShowHide.setTextColor(f.w.a.m.c.p(2131099969));
+        this.ivGcShowHide.setColorFilter(f.w_.a.m.c.p(2131099969));
+        this.tvGcShowHide.setTextColor(f.w_.a.m.c.p(2131099969));
         this.tvGcShowHide.setText("歌词隐藏");
         this.switchGc.setChecked(false);
     }
@@ -686,10 +686,10 @@ public class FloatSoundEffectView extends FrameLayout {
     public void w() {
         this.viewNoPermission.setVisibility(8);
         this.tvTy.setVisibility(8);
-        if (f.w.a.b.b.a || f.w.a.b.b.c) {
+        if (f.w_.a.b.b.a || f.w_.a.b.b.c) {
             return;
         }
-        if (f.w.a.b.b.f416f) {
+        if (f.w_.a.b.b.f416f) {
             this.tvTy.setVisibility(0);
             this.tvTy.setText("SVIP功能，限时体验中");
         } else {
@@ -705,7 +705,7 @@ public class FloatSoundEffectView extends FrameLayout {
         this.tvSelYy.setBackgroundResource(0);
         this.tvSelYy.setTextColor(Color.parseColor("#707492"));
         this.tvSelYx.setBackgroundResource(R.drawable.shape_yy_yx_sel);
-        this.tvSelYx.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvSelYx.setTextColor(f.w_.a.m.c.p(2131099969));
         this.llYx.setVisibility(0);
         this.llGcShowHide.setVisibility(4);
         this.llLoopNoOrYes.setVisibility(4);
@@ -716,7 +716,7 @@ public class FloatSoundEffectView extends FrameLayout {
         this.tvBtnRelease.setVisibility(0);
         this.llYy.setVisibility(0);
         this.tvSelYy.setBackgroundResource(R.drawable.shape_yy_yx_sel);
-        this.tvSelYy.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvSelYy.setTextColor(f.w_.a.m.c.p(2131099969));
         this.tvSelYx.setBackgroundResource(0);
         this.tvSelYx.setTextColor(Color.parseColor("#707492"));
         this.llYx.setVisibility(8);

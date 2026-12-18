@@ -25,12 +25,12 @@ public abstract class p<T> extends RecyclerView.Adapter {
 
     public abstract int a(int i);
 
-    public void a(com.bytedance.android.live.core.widget.b.a aVar, T t, int i) {
+    public void a(com.bytedance.android.live.core.widget.b_.a aVar, T t, int i) {
     }
 
-    public abstract void b(com.bytedance.android.live.core.widget.b.a aVar, T t, int i);
+    public abstract void b(com.bytedance.android.live.core.widget.b_.a aVar, T t, int i);
 
-    public void c(com.bytedance.android.live.core.widget.b.a aVar, T t, int i) {
+    public void c(com.bytedance.android.live.core.widget.b_.a aVar, T t, int i) {
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
@@ -44,10 +44,10 @@ public abstract class p<T> extends RecyclerView.Adapter {
             /* JADX WARN: Multi-variable type inference failed */
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (view.getTag() == null || !ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.live.core.widget.b.a.class)) {
+                if (view.getTag() == null || !ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.live.core.widget.b_.a.class)) {
                     return;
                 }
-                com.bytedance.android.live.core.widget.b.a aVar = (com.bytedance.android.live.core.widget.b.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.live.core.widget.b.a.class, "com.byted.broadcast.lite");
+                com.bytedance.android.live.core.widget.b_.a aVar = (com.bytedance.android.live.core.widget.b_.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.live.core.widget.b_.a.class, "com.byted.broadcast.lite");
                 p pVar = p.this;
                 pVar.a(aVar, pVar.b(aVar.getPosition()), aVar.getPosition());
             }
@@ -56,10 +56,10 @@ public abstract class p<T> extends RecyclerView.Adapter {
             /* JADX WARN: Multi-variable type inference failed */
             @Override // android.view.View.OnLongClickListener
             public boolean onLongClick(View view) {
-                if (view.getTag() == null || !ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.live.core.widget.b.a.class)) {
+                if (view.getTag() == null || !ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.live.core.widget.b_.a.class)) {
                     return false;
                 }
-                com.bytedance.android.live.core.widget.b.a aVar = (com.bytedance.android.live.core.widget.b.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.live.core.widget.b.a.class, "com.byted.broadcast.lite");
+                com.bytedance.android.live.core.widget.b_.a aVar = (com.bytedance.android.live.core.widget.b_.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.live.core.widget.b_.a.class, "com.byted.broadcast.lite");
                 p pVar = p.this;
                 pVar.c(aVar, pVar.b(aVar.getPosition()), aVar.getPosition());
                 return false;
@@ -75,7 +75,7 @@ public abstract class p<T> extends RecyclerView.Adapter {
         View inflate = ZeusTransformUtils.inflate(this.f3589c, a(i), viewGroup, false, "com.byted.broadcast.lite");
         inflate.setOnClickListener(this.d);
         inflate.setOnLongClickListener(this.e);
-        final com.bytedance.android.live.core.widget.b.a aVar = new com.bytedance.android.live.core.widget.b.a(inflate);
+        final com.bytedance.android.live.core.widget.b_.a aVar = new com.bytedance.android.live.core.widget.b_.a(inflate);
         inflate.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() { // from class: com.bytedance.android.live.core.setting.p.1
             /* JADX WARN: Multi-variable type inference failed */
             @Override // android.view.View.OnAttachStateChangeListener

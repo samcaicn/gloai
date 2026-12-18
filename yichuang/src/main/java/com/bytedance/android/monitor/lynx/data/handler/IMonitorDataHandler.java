@@ -1,7 +1,7 @@
 package com.bytedance.android.monitor.lynx.data.handler;
 
 import android.view.View;
-import com.bytedance.android.monitor.b.a;
+import com.bytedance.android.monitor.b_.a;
 import kotlin.Metadata;
 
 /* compiled from: IMonitorDataHandler.kt */

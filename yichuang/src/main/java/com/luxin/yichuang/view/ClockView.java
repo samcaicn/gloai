@@ -17,8 +17,8 @@ import butterknife.ButterKnife;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.WeekAdapter;
 import com.luxin.yichuang.template.db.entity.ClockEntity;
-import f.w.a.m.c;
-import f.w.a.m.j;
+import f.w_.a.m.c;
+import f.w_.a.m.j;
 import java.text.SimpleDateFormat;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -191,11 +191,11 @@ public class ClockView extends FrameLayout {
     public void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         d();
-        f.w.a.m.a.b("aaaer", "onDetachedFromWindow");
+        f.w_.a.m.a.b("aaaer", "onDetachedFromWindow");
     }
 
     public void setClockBean(ClockEntity clockEntity) {
-        f.r.a.n.g.b d = f.r.a.n.g.b.d();
+        f.r_.a.n.g.b d = f.r_.a.n.g.b.d();
         int a2 = d.a(clockEntity.getClockName());
         if (a2 == 0) {
             this.llClock.setBackgroundResource(0);
@@ -214,7 +214,7 @@ public class ClockView extends FrameLayout {
     @Override // android.view.View
     public void setVisibility(int i) {
         super.setVisibility(i);
-        f.w.a.m.a.b("aaaer", "setVisibility");
+        f.w_.a.m.a.b("aaaer", "setVisibility");
         if (i == 8) {
             d();
         } else if (i == 0) {

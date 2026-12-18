@@ -8,7 +8,7 @@ import android.text.style.ImageSpan;
 
 /* compiled from: EmojiCenterImageSpan.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class a extends ImageSpan implements com.bytedance.android.live.core.widget.c.a {
+public class a extends ImageSpan implements com.bytedance.android.live.core.widget.c_.a {
 
     /* renamed from: a, reason: collision with root package name */
     private int f4203a;
@@ -30,7 +30,7 @@ public class a extends ImageSpan implements com.bytedance.android.live.core.widg
         super(drawable);
     }
 
-    @Override // com.bytedance.android.live.core.widget.c.a
+    @Override // com.bytedance.android.live.core.widget.c_.a
     public String a() {
         return this.f4205c;
     }

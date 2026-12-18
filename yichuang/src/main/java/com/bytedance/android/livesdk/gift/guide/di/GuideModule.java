@@ -29,8 +29,8 @@ public final class GuideModule {
         }
 
         @Override // com.bytedance.android.livesdk.gift.platform.core.providers.GuideDialogFactory
-        public Dialog a(Context context, Room room, h hVar, com.bytedance.android.live.gift.b.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.a aVar) {
-            return (Dialog) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.gift.guide.a((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), room, (h) ZeusTransformUtils.wrapperContextForParams(hVar, h.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.gift.b.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.gift.b.b.class, "com.byted.broadcast.lite"), j, str, j2, str2, aVar), Dialog.class, "com.byted.broadcast.lite");
+        public Dialog a(Context context, Room room, h hVar, com.bytedance.android.live.gift.b_.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.a aVar) {
+            return (Dialog) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.gift.guide.a((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite"), room, (h) ZeusTransformUtils.wrapperContextForParams(hVar, h.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.gift.b_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.gift.b_.b.class, "com.byted.broadcast.lite"), j, str, j2, str2, aVar), Dialog.class, "com.byted.broadcast.lite");
         }
     }
 
@@ -48,9 +48,9 @@ public final class GuideModule {
         }
 
         @Override // com.bytedance.android.livesdk.gift.platform.core.providers.GuidePresenterFactory
-        public com.bytedance.android.live.gift.b.a a(com.bytedance.ies.sdk.widgets.a aVar) {
+        public com.bytedance.android.live.gift.b_.a a(com.bytedance.ies.sdk.widgets.a aVar) {
             l.d(aVar, "dataCenter");
-            return (com.bytedance.android.live.gift.b.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.gift.guide.b(aVar), com.bytedance.android.live.gift.b.a.class, "com.byted.broadcast.lite");
+            return (com.bytedance.android.live.gift.b_.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.gift.guide.b(aVar), com.bytedance.android.live.gift.b_.a.class, "com.byted.broadcast.lite");
         }
     }
 

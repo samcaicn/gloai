@@ -128,8 +128,8 @@ public final class LivePlayerStateMachine {
 
             public final void a(PlayerStateMachine.c<State, Event, SideEffect>.a<State.Released> aVar) {
                 kotlin.jvm.internal.l.e(aVar, "$receiver");
-                aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Released, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new C00041(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-                aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.Reset.class), (Function2<? super State.Released, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Released, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new C00041(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.Reset.class), (Function2<? super State.Released, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
         }
 
@@ -207,7 +207,7 @@ public final class LivePlayerStateMachine {
             LivePlayerStateMachine.this.d(cVar);
             LivePlayerStateMachine.this.c(cVar);
             LivePlayerStateMachine.this.e(cVar);
-            cVar.a(PlayerStateMachine.d.a.a(State.Released.class), (Function1) ZeusTransformUtils.preCheckCast(new AnonymousClass1(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            cVar.a(PlayerStateMachine.d.a_.a(State.Released.class), (Function1) ZeusTransformUtils.preCheckCast(new AnonymousClass1(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             cVar.a((Function1<? super PlayerStateMachine.e<? extends State, ? extends Event, ? extends SideEffect>, kotlin.ab>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
     }
@@ -364,12 +364,12 @@ public final class LivePlayerStateMachine {
 
         public final void a(PlayerStateMachine.c<State, Event, SideEffect>.a<State.Background> aVar) {
             kotlin.jvm.internal.l.e(aVar, "$receiver");
-            aVar.a(PlayerStateMachine.d.a.a(Event.Foreground.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Start.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Mute.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass3(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.UnMute.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass4(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Foreground.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Start.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Mute.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass3(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.UnMute.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass4(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             if (((PlayerModularizationConfig) ZeusTransformUtils.preCheckCast(LivePlayerService.INSTANCE.getConfig(PlayerModularizationConfig.class), PlayerModularizationConfig.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getEnableV2()) {
-                aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass5(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Background, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass5(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
             LivePlayerStateMachine.this.a(aVar);
             LivePlayerStateMachine.this.b(aVar);
@@ -419,7 +419,7 @@ public final class LivePlayerStateMachine {
 
         public final void a(PlayerStateMachine.c<State, Event, SideEffect>.a<State.Paused> aVar) {
             kotlin.jvm.internal.l.e(aVar, "$receiver");
-            aVar.a(PlayerStateMachine.d.a.a(Event.Start.class), (Function2<? super State.Paused, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Start.class), (Function2<? super State.Paused, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             LivePlayerStateMachine.this.a(aVar);
             LivePlayerStateMachine.this.b(aVar);
         }
@@ -624,13 +624,13 @@ public final class LivePlayerStateMachine {
 
         public final void a(PlayerStateMachine.c<State, Event, SideEffect>.a<State.Playing> aVar) {
             kotlin.jvm.internal.l.e(aVar, "$receiver");
-            aVar.a(PlayerStateMachine.d.a.a(Event.Start.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Pause.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Mute.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass3(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.UnMute.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass4(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Background.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass5(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass6(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.ChangeRenderView.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass7(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Start.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Pause.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Mute.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass3(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.UnMute.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass4(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Background.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass5(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass6(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.ChangeRenderView.class), (Function2<? super State.Playing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass7(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             LivePlayerStateMachine.this.a(aVar);
             LivePlayerStateMachine.this.b(aVar);
         }
@@ -827,14 +827,14 @@ public final class LivePlayerStateMachine {
 
         public final void a(PlayerStateMachine.c<State, Event, SideEffect>.a<State.Preparing> aVar) {
             kotlin.jvm.internal.l.e(aVar, "$receiver");
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.Reset.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.PreCreateSurface.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass3(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.SurfaceReady.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass4(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.PlayerPrepared.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass5(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.Reset.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.PreCreateSurface.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.RenderViewBound.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass3(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.SurfaceReady.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass4(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.PlayerPrepared.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass5(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             Event.Prepare.FirstFrame firstFrame = Event.Prepare.FirstFrame.INSTANCE;
-            aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.FirstFrame.class).a((Function1) ZeusTransformUtils.preCheckCast(new PlayerStateMachine.d.a.C0002a(firstFrame), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass6(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Start.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass7(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.FirstFrame.class).a((Function1) ZeusTransformUtils.preCheckCast(new PlayerStateMachine.d.a_.C0002a(firstFrame), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass6(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Start.class), (Function2<? super State.Preparing, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass7(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             LivePlayerStateMachine.this.b(aVar);
         }
     }
@@ -903,8 +903,8 @@ public final class LivePlayerStateMachine {
 
         public final void a(PlayerStateMachine.c<State, Event, SideEffect>.a<State.Stopped> aVar) {
             kotlin.jvm.internal.l.e(aVar, "$receiver");
-            aVar.a(PlayerStateMachine.d.a.a(Event.Start.class), (Function2<? super State.Stopped, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-            aVar.a(PlayerStateMachine.d.a.a(Event.Release.class), (Function2<? super State.Stopped, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Start.class), (Function2<? super State.Stopped, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            aVar.a(PlayerStateMachine.d.a_.a(Event.Release.class), (Function2<? super State.Stopped, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new AnonymousClass2(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             LivePlayerStateMachine.this.a(aVar);
         }
     }
@@ -1099,32 +1099,32 @@ public final class LivePlayerStateMachine {
     }
 
     public final void a(PlayerStateMachine.c<State, Event, SideEffect> cVar) {
-        cVar.a(PlayerStateMachine.d.a.a(State.Preparing.class), (Function1) ZeusTransformUtils.preCheckCast(new i(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        cVar.a(PlayerStateMachine.d.a_.a(State.Preparing.class), (Function1) ZeusTransformUtils.preCheckCast(new i(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final void b(PlayerStateMachine.c<State, Event, SideEffect> cVar) {
-        cVar.a(PlayerStateMachine.d.a.a(State.Playing.class), (Function1) ZeusTransformUtils.preCheckCast(new h(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        cVar.a(PlayerStateMachine.d.a_.a(State.Playing.class), (Function1) ZeusTransformUtils.preCheckCast(new h(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final void c(PlayerStateMachine.c<State, Event, SideEffect> cVar) {
-        cVar.a(PlayerStateMachine.d.a.a(State.Paused.class), (Function1) ZeusTransformUtils.preCheckCast(new g(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        cVar.a(PlayerStateMachine.d.a_.a(State.Paused.class), (Function1) ZeusTransformUtils.preCheckCast(new g(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final void d(PlayerStateMachine.c<State, Event, SideEffect> cVar) {
-        cVar.a(PlayerStateMachine.d.a.a(State.Background.class), (Function1) ZeusTransformUtils.preCheckCast(new e(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        cVar.a(PlayerStateMachine.d.a_.a(State.Background.class), (Function1) ZeusTransformUtils.preCheckCast(new e(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final void e(PlayerStateMachine.c<State, Event, SideEffect> cVar) {
-        cVar.a(PlayerStateMachine.d.a.a(State.Stopped.class), (Function1) ZeusTransformUtils.preCheckCast(new j(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        cVar.a(PlayerStateMachine.d.a_.a(State.Stopped.class), (Function1) ZeusTransformUtils.preCheckCast(new j(), Function1.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final <S extends State> void a(PlayerStateMachine.c<State, Event, SideEffect>.a<S> aVar) {
-        aVar.a(PlayerStateMachine.d.a.a(Event.Prepare.Reset.class), (Function2<? super S, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new b(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        aVar.a(PlayerStateMachine.d.a_.a(Event.Prepare.Reset.class), (Function2<? super S, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new b(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final <S extends State> void b(PlayerStateMachine.c<State, Event, SideEffect>.a<S> aVar) {
-        aVar.a(PlayerStateMachine.d.a.a(Event.Stop.class), (Function2<? super S, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new c(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-        aVar.a(PlayerStateMachine.d.a.a(Event.Release.class), (Function2<? super S, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new d(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        aVar.a(PlayerStateMachine.d.a_.a(Event.Stop.class), (Function2<? super S, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new c(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        aVar.a(PlayerStateMachine.d.a_.a(Event.Release.class), (Function2<? super S, ? super E, ? extends PlayerStateMachine.Graph.a.TransitionTo<? extends STATE, ? extends SIDE_EFFECT>>) ZeusTransformUtils.preCheckCast(new d(aVar), Function2.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public final SideEffect a(State.Preparing preparing) {

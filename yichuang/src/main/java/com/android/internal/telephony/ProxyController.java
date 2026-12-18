@@ -565,7 +565,7 @@ public class ProxyController {
     public boolean isCapabilitySwitching() {
         int i;
         synchronized (this.mSetRadioAccessFamilyStatus) {
-            for (0; i < this.mPhones.length; i + 1) {
+            for (i = 0; i < this.mPhones.length; i++) {
                 try {
                     int i2 = this.mSetRadioAccessFamilyStatus[i];
                     i = (i2 == 2 || i2 == 3 || i2 == 4) ? 0 : i + 1;

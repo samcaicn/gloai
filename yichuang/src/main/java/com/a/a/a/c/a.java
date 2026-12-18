@@ -5,8 +5,8 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import androidx.core.graphics.ColorUtils;
-import com.a.a.a.a.e;
-import com.a.a.a.a.i;
+import com.a.a.a.a_.e;
+import com.a.a.a.a_.i;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: BallPulseFooter.java */
@@ -153,7 +153,7 @@ public class a extends com.a.a.a.f.a implements e {
         }
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public void a(i iVar, int i, int i2) {
         if (this.h) {
             return;
@@ -164,7 +164,7 @@ public class a extends com.a.a.a.f.a implements e {
         this.f480c.setColor(this.e);
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public int a(i iVar, boolean z) {
         this.h = false;
         this.g = 0L;
@@ -172,7 +172,7 @@ public class a extends com.a.a.a.f.a implements e {
         return 0;
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     @Deprecated
     public void setPrimaryColors(int... iArr) {
         if (!this.f479b && iArr.length > 1) {

@@ -156,7 +156,7 @@ public final class y {
         }
 
         public a delete() {
-            return delete(com.bytedance.sdk.component.a.b.a.c.d);
+            return delete(com.bytedance.sdk.component.a.b.a_.c_.d);
         }
 
         public a a(String str, z zVar) {
@@ -164,10 +164,10 @@ public final class y {
             if (str.length() == 0) {
                 throw new IllegalArgumentException("method.length() == 0");
             }
-            if (zVar != null && !com.bytedance.sdk.component.a.b.a.c.f.c(str)) {
+            if (zVar != null && !com.bytedance.sdk.component.a.b.a_.c_.f.c(str)) {
                 throw new IllegalArgumentException("method " + str + " must not have a request body.");
             }
-            if (zVar == null && com.bytedance.sdk.component.a.b.a.c.f.b(str)) {
+            if (zVar == null && com.bytedance.sdk.component.a.b.a_.c_.f.b(str)) {
                 throw new IllegalArgumentException("method " + str + " must have a request body.");
             }
             this.b = str;

@@ -26,7 +26,7 @@ public class a implements IWebViewActionHandler {
     public boolean a(Context context, Uri uri) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Context context3 = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.a.a(context2, a(uri, "is_will_finish", 0) == 1), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.bytedance.android.live.core.b.a.c("BaseHybridHandler", "当前有效的activity为: " + context3);
+        com.bytedance.android.live.core.b_.a.c("BaseHybridHandler", "当前有效的activity为: " + context3);
         if (!b(uri) || ((IBrowserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBrowserService.class), IBrowserService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).showHybridDialogWithListener(context3, uri, new com.bytedance.android.annie.a.e.a(), (DialogInterface.OnDismissListener) null) == null) {
             return a(context2, uri, context3);
         }

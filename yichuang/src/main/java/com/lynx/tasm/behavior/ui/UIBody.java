@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.tasm.base.TraceEvent;
 import com.lynx.tasm.behavior.j;
-import com.lynx.tasm.behavior.ui.a;
+import com.lynx.tasm.behavior.ui.a_;
 import com.lynx.tasm.p;
 import com.lynx.tasm.s;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -112,7 +112,7 @@ public class UIBody extends UIGroup<a> {
         }
 
         public void bindDrawChildHook(com.lynx.tasm.behavior.ui.a aVar) {
-            this.mDrawChildHook = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            this.mDrawChildHook = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
 
         public void bindAccessibilityNodeProvider(b bVar) {

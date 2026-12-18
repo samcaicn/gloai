@@ -13,7 +13,7 @@ public class b {
     private static volatile boolean a = false;
 
     public static void a(List<com.lynx.tasm.behavior.a> list) {
-        com.lynx.tasm.core.a.a().execute(new Runnable((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.lynx.tasm.b.1
+        com.lynx.tasm.core.a.a().execute(new Runnable((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.lynx.tasm.b_.1
             final /* synthetic */ List a;
 
             {
@@ -26,7 +26,7 @@ public class b {
                 try {
                     Iterator it = this.a.iterator();
                     while (it.hasNext()) {
-                        a createClassWarmer = ((com.lynx.tasm.behavior.a) ZeusTransformUtils.preCheckCast(it.next(), com.lynx.tasm.behavior.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).createClassWarmer();
+                        a createClassWarmer = ((com.lynx.tasm.behavior.a) ZeusTransformUtils.preCheckCast(it.next(), com.lynx.tasm.behavior.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).createClassWarmer();
                         if (createClassWarmer != null) {
                             createClassWarmer.a();
                         }

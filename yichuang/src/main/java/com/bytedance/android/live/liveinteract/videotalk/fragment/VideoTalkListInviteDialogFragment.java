@@ -24,7 +24,7 @@ import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.videotalk.adapter.VideoTalkGuestViewBinder;
 import com.bytedance.android.live.liveinteract.videotalk.presenter.VideoTalkListInvitePresenter;
 import com.bytedance.android.live.m.e;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.ies.sdk.widgets.a;

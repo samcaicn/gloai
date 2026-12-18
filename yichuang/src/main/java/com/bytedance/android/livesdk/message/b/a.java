@@ -10,11 +10,11 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: ChatInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class a implements com.ss.ugc.live.b.a.c.a {
+public class a implements com.ss.ugc.live.b.a.c_.a {
     private String a;
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         ZeusTransformUtils.instanceOf(bVar2, eg.class);
         if (!ZeusTransformUtils.instanceOf(bVar2, s.class)) {
             return false;

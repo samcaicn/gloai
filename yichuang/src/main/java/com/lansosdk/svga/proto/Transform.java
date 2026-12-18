@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import f.x.a.c;
-import f.x.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import okio.ByteString;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -183,7 +183,7 @@ public final class Transform extends Message<Transform, a> {
             return false;
         }
         Transform transform = (Transform) obj;
-        return unknownFields().equals(transform.unknownFields()) && f.x.a.g.a.d(this.a, transform.a) && f.x.a.g.a.d(this.b, transform.b) && f.x.a.g.a.d(this.c, transform.c) && f.x.a.g.a.d(this.d, transform.d) && f.x.a.g.a.d(this.tx, transform.tx) && f.x.a.g.a.d(this.ty, transform.ty);
+        return unknownFields().equals(transform.unknownFields()) && f.x_.a.g.a.d(this.a, transform.a) && f.x_.a.g.a.d(this.b, transform.b) && f.x_.a.g.a.d(this.c, transform.c) && f.x_.a.g.a.d(this.d, transform.d) && f.x_.a.g.a.d(this.tx, transform.tx) && f.x_.a.g.a.d(this.ty, transform.ty);
     }
 
     public int hashCode() {

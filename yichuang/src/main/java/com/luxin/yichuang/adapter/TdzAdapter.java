@@ -10,10 +10,10 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.TdzInfoBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.j.k.h;
-import f.w.a.m.a;
-import f.w.a.m.e;
+import f.g_.a.b;
+import f.g_.a.j.k.h;
+import f.w_.a.m.a;
+import f.w_.a.m.e;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,7 +46,7 @@ public class TdzAdapter extends BaseRecyclerAdapter<TdzInfoBean> {
         b.u(getContext()).t(tdzInfoBean.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(imageView);
         textView.setVisibility(8);
         textView2.setVisibility(8);
-        if (TextUtils.equals(f.w.a.b.b.j().getUpUserId(), String.valueOf(tdzInfoBean.getUserId()))) {
+        if (TextUtils.equals(f.w_.a.b.b.j().getUpUserId(), String.valueOf(tdzInfoBean.getUserId()))) {
             textView2.setVisibility(0);
         } else if (tdzInfoBean.getPayState() > 0) {
             textView.setVisibility(0);
@@ -84,9 +84,9 @@ public class TdzAdapter extends BaseRecyclerAdapter<TdzInfoBean> {
                 }
                 String url = filesDTO2.getUrl();
                 if (e.v(url)) {
-                    f.g.a.e i2 = b.u(getContext()).i();
+                    f.g_.a.e i2 = b.u(getContext()).i();
                     i2.G0(url);
-                    i2.q0(new f.g.a.n.e().l(0L).g(h.c).Y(400, 400).Z(2131232369).i(2131232369)).a0(Priority.LOW).A0((ImageView) arrayList.get(i));
+                    i2.q0(new f.g_.a.n.e().l(0L).g(h.c).Y(400, 400).Z(2131232369).i(2131232369)).a0(Priority.LOW).A0((ImageView) arrayList.get(i));
                 } else {
                     b.u(getContext()).t(url).Z(2131232369).i(2131232369).A0((ImageView) arrayList.get(i));
                 }

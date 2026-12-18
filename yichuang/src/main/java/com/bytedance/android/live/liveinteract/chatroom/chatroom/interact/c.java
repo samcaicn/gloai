@@ -19,14 +19,14 @@ public class c {
         String str5 = h.f4368c + "";
         String str6 = h.e + "";
         if (i == 0) {
-            com.bytedance.android.live.liveinteract.api.c.c.a(str, str2, str3, str4, str5, str6);
+            com.bytedance.android.live.liveinteract.api.c_.c.a(str, str2, str3, str4, str5, str6);
         } else {
-            com.bytedance.android.live.liveinteract.api.c.c.a(i2, obj.toString(), str, str2, str3, str4, str5, str6);
+            com.bytedance.android.live.liveinteract.api.c_.c.a(i2, obj.toString(), str, str2, str3, str4, str5, str6);
         }
     }
 
     public static void a(String str, int i, int i2) {
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).reportStartLinkStatus(str.toLowerCase(), i, i2).observeOn(AndroidSchedulers.mainThread()).subscribeOn(Schedulers.io()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.-$$Lambda$c$9QAUFVGMKsLz0DBSVUdbkq19i3M
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).reportStartLinkStatus(str.toLowerCase(), i, i2).observeOn(AndroidSchedulers.mainThread()).subscribeOn(Schedulers.io()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.-$$Lambda$c$9QAUFVGMKsLz0DBSVUdbkq19i3M
             public final void accept(Object obj) {
                 c.a((com.bytedance.android.live.network.response.d) obj);
             }
@@ -39,6 +39,6 @@ public class c {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void a(Throwable th) throws Exception {
-        com.bytedance.android.live.core.b.a.e("link", th.toString());
+        com.bytedance.android.live.core.b_.a.e("link", th.toString());
     }
 }

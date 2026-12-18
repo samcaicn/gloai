@@ -112,7 +112,7 @@ public final class LiveGameControlMenuListAdapter extends LiveOuterRecyclerView.
         if (list3.size() > 1) {
             s.a(list3, (Comparator) ZeusTransformUtils.preCheckCast(new b(), Comparator.class, "com.byted.broadcast.lite"));
         }
-        com.bytedance.android.live.core.b.a.c("LiveGameControlMenuListAdapter", "refreshAllMenuList menuListSize=" + list2.size() + ", handledListSize=" + arrayList2.size());
+        com.bytedance.android.live.core.b_.a.c("LiveGameControlMenuListAdapter", "refreshAllMenuList menuListSize=" + list2.size() + ", handledListSize=" + arrayList2.size());
         e().clear();
         e().addAll((Collection) ZeusTransformUtils.preCheckCast(arrayList2, Collection.class, "com.byted.broadcast.lite"));
     }
@@ -131,7 +131,7 @@ public final class LiveGameControlMenuListAdapter extends LiveOuterRecyclerView.
             }
             i++;
         }
-        com.bytedance.android.live.core.b.a.c("LiveGameControlMenuListAdapter", "appendOrRefreshMenuItem findIndex=" + i + ", menuTyp=" + menuItemType + ", checkedStatus=" + z);
+        com.bytedance.android.live.core.b_.a.c("LiveGameControlMenuListAdapter", "appendOrRefreshMenuItem findIndex=" + i + ", menuTyp=" + menuItemType + ", checkedStatus=" + z);
         if (i < 0) {
             e().add(new FloatWindowMenuItem(menuItemType, z));
             b(e());
@@ -158,7 +158,7 @@ public final class LiveGameControlMenuListAdapter extends LiveOuterRecyclerView.
             }
             i++;
         }
-        com.bytedance.android.live.core.b.a.c("LiveGameControlMenuListAdapter", "removeMenuItem findIndex=" + i + ", menuTyp=" + menuItemType);
+        com.bytedance.android.live.core.b_.a.c("LiveGameControlMenuListAdapter", "removeMenuItem findIndex=" + i + ", menuTyp=" + menuItemType);
         if (i > 0) {
             e().remove(i);
             this.c.a(menuItemType, false);

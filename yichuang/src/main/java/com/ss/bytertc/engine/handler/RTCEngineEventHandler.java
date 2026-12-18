@@ -7,7 +7,7 @@ import java.lang.ref.WeakReference;
 public class RTCEngineEventHandler {
     private a a = a.IDLE;
     private long b = 0;
-    private WeakReference<com.ss.bytertc.engine.d.a> c;
+    private WeakReference<com.ss.bytertc.engine.d_.a> c;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     private enum a {
@@ -19,7 +19,7 @@ public class RTCEngineEventHandler {
         }
     }
 
-    public RTCEngineEventHandler(com.ss.bytertc.engine.d.a aVar) {
+    public RTCEngineEventHandler(com.ss.bytertc.engine.d_.a aVar) {
         this.c = new WeakReference<>(aVar);
     }
 }

@@ -284,7 +284,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
             return;
         }
         int d = com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1;
-        PropApi propApi = (PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite");
+        PropApi propApi = (PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite");
         long j3 = a2.id;
         User user = this.e;
         propApi.sendProp(j3, j, i, user == null ? this.f.getOwnerUserId() : user.getId(), 0, d, a2.isAwemeFreeGift).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.-$$Lambda$b$85U9BnLg5vGwWq3nxUOfEOlQIZI
@@ -348,7 +348,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
             id = this.e.getLiveRoomId();
         }
         long j3 = id;
-        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
+        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
         User user = this.e;
         if (user == null) {
             user = this.f.getOwner();
@@ -402,7 +402,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
     }
 
     private void a(j jVar) {
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.m.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.m.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         User user = (User) ZeusTransformUtils.preCheckCast(this.m.e("data_user_in_room"), User.class, "com.byted.broadcast.lite");
         if (dVar != null) {
             dVar.a(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(this.f.getId(), jVar, this.e, user));
@@ -445,10 +445,10 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
             hashMap.put("growth_deepevent", String.valueOf(1));
             hashMap.put("gift_position", String.valueOf(this.v));
             hashMap2.put(Long.valueOf(jVar.d()), 1);
-            hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
         } else {
             hashMap2.put(Long.valueOf(jVar.m), 1);
-            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
         }
         User user2 = this.e;
         if (user2 != null && !TextUtils.equals(user2.getId(), this.f.getOwnerUserId())) {
@@ -492,10 +492,10 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         if (jVar.m <= 0) {
             hashMap.put("gift_position", String.valueOf(this.v));
             hashMap2.put(Long.valueOf(jVar.d()), 1);
-            hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
         } else {
             hashMap2.put(Long.valueOf(jVar.m), 1);
-            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
         }
         hashMap.put("gift_cnt", String.valueOf(1));
         hashMap.put("money", String.valueOf(GiftManager.inst().findGiftById(jVar.d()).e()));
@@ -505,7 +505,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         }
         if (jVar.m > 0) {
             hashMap2.put(Long.valueOf(jVar.m), 1);
-            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
             com.bytedance.android.livesdk.log.h a2 = com.bytedance.android.livesdk.log.h.a();
             Object[] objArr = new Object[7];
             objArr[0] = p.class;
@@ -520,7 +520,7 @@ public class b extends Dialog implements View.OnClickListener, WeakHandler.IHand
         }
         hashMap.put("gift_position", String.valueOf(this.v));
         hashMap2.put(Long.valueOf(jVar.d()), 1);
-        hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+        hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
         hashMap.put("growth_deepevent", String.valueOf(1));
         User user4 = this.e;
         hashMap.put("to_user_id", user4 != null ? user4.getId() : this.f.getOwnerUserId());

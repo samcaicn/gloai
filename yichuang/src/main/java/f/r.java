@@ -48,13 +48,13 @@ public final class r {
             certificateArr = null;
         }
         if (certificateArr != null) {
-            emptyList = f.a.c.a(certificateArr);
+            emptyList = f.a_.c_.a(certificateArr);
         } else {
             emptyList = Collections.emptyList();
         }
         Certificate[] localCertificates = sSLSession2.getLocalCertificates();
         if (localCertificates != null) {
-            emptyList2 = f.a.c.a(localCertificates);
+            emptyList2 = f.a_.c_.a(localCertificates);
         } else {
             emptyList2 = Collections.emptyList();
         }

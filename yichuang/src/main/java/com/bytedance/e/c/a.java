@@ -4,8 +4,8 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.webkit.WebView;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.e.c.a.a.b;
-import com.bytedance.e.c.a.c;
+import com.bytedance.e.c.a_.a_.b;
+import com.bytedance.e.c.a_.c;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.List;
 
@@ -15,7 +15,7 @@ public class a {
     private static Context a = null;
     private static com.bytedance.e.c.c.a b = null;
     private static boolean c = false;
-    private static com.bytedance.e.c.a.a d;
+    private static com.bytedance.e.c.a_.a d;
 
     public static void a(Context context, String str, String str2, String str3) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -37,7 +37,7 @@ public class a {
         c = true;
     }
 
-    public static com.bytedance.e.c.a.a a() {
+    public static com.bytedance.e.c.a_.a a() {
         return d;
     }
 

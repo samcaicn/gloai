@@ -37,14 +37,14 @@ import com.luxin.yichuang.ui.act.SoundEffectActivity;
 import com.luxin.yichuang.ui.act.SoundEffectMaterialCenterActivity;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import f.r.a.d.c1;
-import f.r.a.d.d1;
-import f.r.a.d.e0;
-import f.r.a.d.m0;
-import f.r.a.d.p;
-import f.r.a.d.r;
-import f.r.a.d.x0;
-import f.r.a.n.g.q;
+import f.r_.a.d.c1;
+import f.r_.a.d.d1;
+import f.r_.a.d.e0;
+import f.r_.a.d.m0;
+import f.r_.a.d.p;
+import f.r_.a.d.r;
+import f.r_.a.d.x0;
+import f.r_.a.n.g.q;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -127,7 +127,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
     public View viewNoPermission;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.pop.SoundEffectPlayPop$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -204,7 +204,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.w.a.i.b.a {
+    public class d implements f.w_.a.i.b.a {
         public final /* synthetic */ SoundEffectEntity a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -222,12 +222,12 @@ public class SoundEffectPlayPop extends BasePopupWindow {
             this.a = soundEffectEntity;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void affirm() {
             SetGcActivity.J(SoundEffectPlayPop.this.i(), 2, this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // f.w_.a.i.b.a
         public void cancel() {
             SelSoundEffectLyricPop selSoundEffectLyricPop = new SelSoundEffectLyricPop(SoundEffectPlayPop.this.i());
             selSoundEffectLyricPop.e0(new a());
@@ -266,10 +266,10 @@ public class SoundEffectPlayPop extends BasePopupWindow {
                 }
                 LocationSoundEffectActivity.Q(SoundEffectPlayPop.this.i(), SoundEffectPlayPop.this.n);
             } else {
-                f.w.a.h.c.c(true, false, false);
-                f.w.a.h.c.b(100, 0);
-                f.w.a.h.c.g = true;
-                f.w.a.h.c.h = true;
+                f.w_.a.h.c.c(true, false, false);
+                f.w_.a.h.c.b(100, 0);
+                f.w_.a.h.c.g = true;
+                f.w_.a.h.c.h = true;
                 PhotosActivity.I(SoundEffectPlayPop.this.i(), SoundEffectActivity.class.getName());
             }
         }
@@ -379,7 +379,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
         allSoundEffectAdapter.addChildClickViewIds(new int[]{R.id.tv_play_or_stop, R.id.iv_play_or_stop, R.id.rl_root, R.id.iv_refresh, R.id.tv_set, R.id.iv_set, R.id.iv_yy_gc_have2});
         allSoundEffectAdapter.setOnItemChildClickListener(new a());
         this.recyclerView.setAdapter(allSoundEffectAdapter);
-        int i2 = f.r.a.n.e.c;
+        int i2 = f.r_.a.n.e.c;
         if (i2 == 2) {
             this.ivLoopState.setImageResource(R.drawable.icon_loop_yes);
             this.tvLoopState.setText("单曲循环");
@@ -390,7 +390,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
             this.ivLoopState.setImageResource(R.drawable.icon_loop_sj);
             this.tvLoopState.setText("随机播放");
         }
-        if (f.r.a.n.e.b) {
+        if (f.r_.a.n.e.b) {
             this.ivShowGc.setImageResource(R.drawable.icon_checkbox_check);
         } else {
             this.ivShowGc.setImageResource(R.drawable.icon_checkbox_check_un);
@@ -417,8 +417,8 @@ public class SoundEffectPlayPop extends BasePopupWindow {
         this.viewNoPermission.setVisibility(8);
         this.tvTy.setVisibility(8);
         this.ivClose2.setVisibility(8);
-        if (!f.w.a.b.b.x()) {
-            if (f.w.a.b.b.f416f) {
+        if (!f.w_.a.b.b.x()) {
+            if (f.w_.a.b.b.f416f) {
                 this.tvTy.setVisibility(0);
                 this.tvTy.setText("SVIP功能，限时体验中");
             } else {
@@ -465,7 +465,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
     }
 
     public final void m0(boolean z) {
-        f.r.a.n.e.b = z;
+        f.r_.a.n.e.b = z;
         if (z) {
             this.ivShowGc.setImageResource(R.drawable.icon_checkbox_check);
         } else {
@@ -475,7 +475,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
         if (jVar != null) {
             jVar.a();
         }
-        v0("H2_" + f.r.a.n.e.e());
+        v0("H2_" + f.r_.a.n.e.e());
     }
 
     public final SoundEffectEntity n0(long j2, List<SoundEffectEntity> list) {
@@ -493,16 +493,16 @@ public class SoundEffectPlayPop extends BasePopupWindow {
         this.llNoYy.setVisibility(8);
         int i2 = this.n;
         if (i2 == 0) {
-            this.tvYy.setTextColor(f.w.a.m.c.p(2131099969));
-            this.tvYx.setTextColor(f.w.a.m.c.p(2131099815));
+            this.tvYy.setTextColor(f.w_.a.m.c.p(2131099969));
+            this.tvYx.setTextColor(f.w_.a.m.c.p(2131099815));
             this.ivYyLine.setVisibility(0);
             this.ivYxLine.setVisibility(8);
             this.tvManage.setText("歌单管理");
             this.tvAdd.setText("添加音乐");
             this.llSelYyPlaySet.setVisibility(0);
         } else if (i2 == 1) {
-            this.tvYy.setTextColor(f.w.a.m.c.p(2131099815));
-            this.tvYx.setTextColor(f.w.a.m.c.p(2131099969));
+            this.tvYy.setTextColor(f.w_.a.m.c.p(2131099815));
+            this.tvYx.setTextColor(f.w_.a.m.c.p(2131099969));
             this.ivYyLine.setVisibility(8);
             this.ivYxLine.setVisibility(0);
             this.tvManage.setText("音效管理");
@@ -552,17 +552,17 @@ public class SoundEffectPlayPop extends BasePopupWindow {
                 f();
                 return;
             case R.id.iv_help /* 2131362526 */:
-                f.r.a.h.c.a(f.r.a.h.c.f358f);
+                f.r_.a.h.c.a(f.r_.a.h.c.f358f);
                 return;
             case R.id.iv_loop_state /* 2131362581 */:
             case R.id.tv_loop_state /* 2131365022 */:
-                int i2 = f.r.a.n.e.c;
-                f.r.a.n.e.c = i2 < 2 ? i2 + 1 : 0;
+                int i2 = f.r_.a.n.e.c;
+                f.r_.a.n.e.c = i2 < 2 ? i2 + 1 : 0;
                 q0();
                 return;
             case R.id.iv_show_gc /* 2131362739 */:
             case R.id.tv_show_gc /* 2131365370 */:
-                m0(!f.r.a.n.e.b);
+                m0(!f.r_.a.n.e.b);
                 return;
             case R.id.rl_yx /* 2131363908 */:
                 this.n = 1;
@@ -573,8 +573,8 @@ public class SoundEffectPlayPop extends BasePopupWindow {
                 o0();
                 return;
             case R.id.tv_add /* 2131364289 */:
-                if (this.n == 0 && !f.w.a.b.b.x() && this.p.size() >= 1) {
-                    f.r.a.g.e.o();
+                if (this.n == 0 && !f.w_.a.b.b.x() && this.p.size() >= 1) {
+                    f.r_.a.g.e.o();
                     return;
                 }
                 SelSoundEffectResourcePop selSoundEffectResourcePop = new SelSoundEffectResourcePop(i(), this.n);
@@ -589,7 +589,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
                 this.s.a0();
                 return;
             case R.id.view_no_permission /* 2131365783 */:
-                f.r.a.g.e.o();
+                f.r_.a.g.e.o();
                 return;
             default:
                 return;
@@ -607,7 +607,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
     }
 
     public final void q0() {
-        int i2 = f.r.a.n.e.c;
+        int i2 = f.r_.a.n.e.c;
         if (i2 == 2) {
             this.ivLoopState.setImageResource(R.drawable.icon_loop_yes);
             this.tvLoopState.setText("单曲循环");
@@ -622,7 +622,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
         if (jVar != null) {
             jVar.b();
         }
-        v0("H5_" + f.r.a.n.e.c());
+        v0("H5_" + f.r_.a.n.e.c());
     }
 
     public void r0(int i2, long j2) {
@@ -659,7 +659,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
             arrayList.addAll(this.q);
         }
         SoundEffectEntity soundEffectEntity = null;
-        if (f.r.a.n.e.c == 0) {
+        if (f.r_.a.n.e.c == 0) {
             int i3 = 0;
             while (i3 < arrayList.size()) {
                 SoundEffectEntity soundEffectEntity2 = arrayList.get(i3);
@@ -712,7 +712,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
         if (i2 != 2 || intent == null) {
             return;
         }
-        for (AddBgBean addBgBean : f.r.a.n.c.l) {
+        for (AddBgBean addBgBean : f.r_.a.n.c.l) {
             SoundEffectEntity soundEffectEntity = new SoundEffectEntity();
             soundEffectEntity.setSoundEffectPath(addBgBean.getAddBgOrQgLocalPath());
             this.t = this.l.size() + 1;
@@ -747,7 +747,7 @@ public class SoundEffectPlayPop extends BasePopupWindow {
             return;
         }
         boolean z = false;
-        if (f.r.a.n.e.a().equals(soundEffectEntity.getId()) && f.r.a.n.e.a.isPlay()) {
+        if (f.r_.a.n.e.a().equals(soundEffectEntity.getId()) && f.r_.a.n.e.a.isPlay()) {
             q.a.a.c.c().l(new m0());
         } else {
             z = true;
@@ -925,11 +925,11 @@ public class SoundEffectPlayPop extends BasePopupWindow {
                     return;
                 case 4:
                     if (TextUtils.equals(str3, "0")) {
-                        f.r.a.n.e.c = 0;
+                        f.r_.a.n.e.c = 0;
                     } else if (TextUtils.equals(str3, "1")) {
-                        f.r.a.n.e.c = 1;
+                        f.r_.a.n.e.c = 1;
                     } else if (TextUtils.equals(str3, "2")) {
-                        f.r.a.n.e.c = 2;
+                        f.r_.a.n.e.c = 2;
                     }
                     q0();
                     this.s.p0();

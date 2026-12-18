@@ -333,7 +333,7 @@ public class VerticalGiftViewHolderOptimize extends SimpleSweepGiftViewHolder {
                 TextView textView = this.k;
                 kotlin.jvm.internal.l.b(textView, "mGiftNameTv");
                 textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(b2.a(), CharSequence.class, "com.byted.broadcast.lite"));
-                com.bytedance.android.live.core.b.a.c("CustomSpecialGiftEffects", "show gift id: " + cVar.d() + " relatedid: " + b2.d());
+                com.bytedance.android.live.core.b_.a.c("CustomSpecialGiftEffects", "show gift id: " + cVar.d() + " relatedid: " + b2.d());
             }
         }
     }
@@ -1216,7 +1216,7 @@ public class VerticalGiftViewHolderOptimize extends SimpleSweepGiftViewHolder {
                 com.bytedance.android.livesdk.gift.model.c cVar = (com.bytedance.android.livesdk.gift.model.c) ZeusTransformUtils.preCheckCast(y, com.bytedance.android.livesdk.gift.model.c.class, "com.byted.broadcast.lite");
                 com.bytedance.android.livesdk.gift.model.c b2 = CustomGiftHelper.b(cVar);
                 if (b2 != null) {
-                    com.bytedance.android.live.core.b.a.c("CustomSpecialGiftEffects", "send gift id: " + cVar.d() + " relatedid: " + b2.d());
+                    com.bytedance.android.live.core.b_.a.c("CustomSpecialGiftEffects", "send gift id: " + cVar.d() + " relatedid: " + b2.d());
                     com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b<?> j2 = com.bytedance.android.livesdk.gift.util.f.j();
                     if (j2 != null) {
                         com.bytedance.android.livesdk.gift.util.a.a((GiftStateMachineConfig.b) ZeusTransformUtils.preCheckCast(new GiftStateMachineConfig.b.m(j2, 1, 4, 0, i2 == 1), GiftStateMachineConfig.b.class, "com.byted.broadcast.lite"));

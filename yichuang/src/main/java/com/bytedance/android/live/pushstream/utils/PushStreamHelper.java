@@ -34,7 +34,7 @@ public final class PushStreamHelper {
 
         public boolean a(String str) throws Exception {
             l.d(str, "s");
-            com.bytedance.android.live.core.b.a.e("PushStreamHelper", "start sdk load library name:" + str);
+            com.bytedance.android.live.core.b_.a.e("PushStreamHelper", "start sdk load library name:" + str);
             try {
                 if (!j.a(PushStreamHelper.a(PushStreamHelper.a), str)) {
                     return true;
@@ -52,7 +52,7 @@ public final class PushStreamHelper {
     }
 
     public final void a() {
-        d.a((d.a) ZeusTransformUtils.preCheckCast(new a(), d.a.class, "com.byted.broadcast.lite"));
+        d.a((d.a) ZeusTransformUtils.preCheckCast(new a(), d.a_.class, "com.byted.broadcast.lite"));
         int length = b.length;
         if (length < 0) {
             return;

@@ -10,7 +10,7 @@ import com.facebook.common.internal.k;
 import com.facebook.drawee.a.a;
 import com.facebook.drawee.a.b;
 import com.facebook.drawee.b.b;
-import com.facebook.drawee.f.a;
+import com.facebook.drawee.f.a_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.concurrent.Executor;
@@ -168,8 +168,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
             this.i = null;
         }
         this.j = null;
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s -> %s: initialize", Integer.valueOf(System.identityHashCode(this)), this.k, str);
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s -> %s: initialize", Integer.valueOf(System.identityHashCode(this)), this.k, str);
         }
         this.k = str;
         this.l = obj;
@@ -298,8 +298,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
     @Override // com.facebook.drawee.g.a
     public void a(@Nullable com.facebook.drawee.g.b bVar) {
         com.facebook.drawee.g.b bVar2 = (com.facebook.drawee.g.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.facebook.drawee.g.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: setHierarchy: %s", Integer.valueOf(System.identityHashCode(this)), this.k, bVar2);
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: setHierarchy: %s", Integer.valueOf(System.identityHashCode(this)), this.k, bVar2);
         }
         this.b.a(bVar2 != null ? b.a.ON_SET_HIERARCHY : b.a.ON_CLEAR_HIERARCHY);
         if (this.n) {
@@ -337,8 +337,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
         if (com.facebook.imagepipeline.l.b.b()) {
             com.facebook.imagepipeline.l.b.a("AbstractDraweeController#onAttach");
         }
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: onAttach: %s", Integer.valueOf(System.identityHashCode(this)), this.k, this.n ? "request already submitted" : "request needs submit");
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: onAttach: %s", Integer.valueOf(System.identityHashCode(this)), this.k, this.n ? "request already submitted" : "request needs submit");
         }
         this.b.a(b.a.ON_ATTACH_CONTROLLER);
         com.facebook.common.internal.h.a(this.i);
@@ -357,8 +357,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
         if (com.facebook.imagepipeline.l.b.b()) {
             com.facebook.imagepipeline.l.b.a("AbstractDraweeController#onDetach");
         }
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: onDetach", Integer.valueOf(System.identityHashCode(this)), this.k);
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: onDetach", Integer.valueOf(System.identityHashCode(this)), this.k);
         }
         this.b.a(b.a.ON_DETACH_CONTROLLER);
         this.m = false;
@@ -370,8 +370,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
 
     @Override // com.facebook.drawee.g.a
     public boolean a(MotionEvent motionEvent) {
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: onTouchEvent %s", Integer.valueOf(System.identityHashCode(this)), this.k, motionEvent);
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: onTouchEvent %s", Integer.valueOf(System.identityHashCode(this)), this.k, motionEvent);
         }
         com.facebook.drawee.f.a aVar = this.f;
         if (aVar == null) {
@@ -393,10 +393,10 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
         return this.p && (cVar = this.e) != null && cVar.c();
     }
 
-    @Override // com.facebook.drawee.f.a.InterfaceC0121a
+    @Override // com.facebook.drawee.f.a_.InterfaceC0121a
     public boolean p() {
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: onClick", Integer.valueOf(System.identityHashCode(this)), this.k);
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: onClick", Integer.valueOf(System.identityHashCode(this)), this.k);
         }
         if (!b()) {
             return false;
@@ -438,8 +438,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
         this.n = true;
         this.p = false;
         this.s = c();
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: submitRequest: dataSource: %x", Integer.valueOf(System.identityHashCode(this)), this.k, Integer.valueOf(System.identityHashCode(this.s)));
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: submitRequest: dataSource: %x", Integer.valueOf(System.identityHashCode(this)), this.k, Integer.valueOf(System.identityHashCode(this.s)));
         }
         final String str = this.k;
         final boolean c = this.s.c();
@@ -499,8 +499,8 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
                 Drawable drawable = this.u;
                 this.t = t;
                 this.u = d;
-                if (ZeusTransformUtils.instanceOf(cVar2, f.a.class)) {
-                    k<com.facebook.b.c<T>> k = ((f.a) ZeusTransformUtils.preCheckCast(cVar2, f.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).k();
+                if (ZeusTransformUtils.instanceOf(cVar2, f.a_.class)) {
+                    k<com.facebook.b.c<T>> k = ((f.a) ZeusTransformUtils.preCheckCast(cVar2, f.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).k();
                     if (ZeusTransformUtils.instanceOf(k, b.AbstractC0120b.class)) {
                         Object a2 = ((b.AbstractC0120b) ZeusTransformUtils.preCheckCast(k, b.AbstractC0120b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
                         if (this.w == null && a2 != null) {
@@ -628,14 +628,14 @@ public abstract class a<T, INFO> implements a.InterfaceC0118a, a.InterfaceC0121a
     }
 
     private void c(String str, T t) {
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: %s: image: %s %x", Integer.valueOf(System.identityHashCode(this)), this.k, str, e(t), Integer.valueOf(b((a<T, INFO>) t)));
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: %s: image: %s %x", Integer.valueOf(System.identityHashCode(this)), this.k, str, e(t), Integer.valueOf(b((a<T, INFO>) t)));
         }
     }
 
     private void a(String str, Throwable th) {
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(a, "controller %x %s: %s: failure: %s", Integer.valueOf(System.identityHashCode(this)), this.k, str, th);
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(a, "controller %x %s: %s: failure: %s", Integer.valueOf(System.identityHashCode(this)), this.k, str, th);
         }
     }
 

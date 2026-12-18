@@ -3,8 +3,8 @@ package com.lansosdk.svga.proto;
 import com.squareup.wire.FieldEncoding;
 import com.squareup.wire.Message;
 import com.squareup.wire.ProtoAdapter;
-import f.x.a.c;
-import f.x.a.d;
+import f.x_.a.c;
+import f.x_.a.d;
 import okio.ByteString;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -148,7 +148,7 @@ public final class AudioEntity extends Message<AudioEntity, a> {
             return false;
         }
         AudioEntity audioEntity = (AudioEntity) obj;
-        return unknownFields().equals(audioEntity.unknownFields()) && f.x.a.g.a.d(this.audioKey, audioEntity.audioKey) && f.x.a.g.a.d(this.startFrame, audioEntity.startFrame) && f.x.a.g.a.d(this.endFrame, audioEntity.endFrame) && f.x.a.g.a.d(this.startTime, audioEntity.startTime) && f.x.a.g.a.d(this.totalTime, audioEntity.totalTime);
+        return unknownFields().equals(audioEntity.unknownFields()) && f.x_.a.g.a.d(this.audioKey, audioEntity.audioKey) && f.x_.a.g.a.d(this.startFrame, audioEntity.startFrame) && f.x_.a.g.a.d(this.endFrame, audioEntity.endFrame) && f.x_.a.g.a.d(this.startTime, audioEntity.startTime) && f.x_.a.g.a.d(this.totalTime, audioEntity.totalTime);
     }
 
     public int hashCode() {

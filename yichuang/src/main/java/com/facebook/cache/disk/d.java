@@ -221,13 +221,13 @@ public class d implements h, com.facebook.common.a.a {
                     return a4;
                 } finally {
                     if (!a3.a()) {
-                        com.facebook.common.d.a.c(b, "Failed to delete temp file");
+                        com.facebook.common.d.a_.c(b, "Failed to delete temp file");
                     }
                 }
             } catch (IOException e) {
                 a2.a(e);
                 this.i.f(a2);
-                com.facebook.common.d.a.b(b, "Failed inserting a file into the cache", (Throwable) e);
+                com.facebook.common.d.a_.b(b, "Failed inserting a file into the cache", (Throwable) e);
                 throw e;
             }
         } finally {

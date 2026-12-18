@@ -65,7 +65,7 @@ public class UIImage<T extends FrescoImageView> extends AbsUIImage<T> {
                 if (UIImage.this.mEvents == null || !UIImage.this.mEvents.containsKey("load")) {
                     return;
                 }
-                com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(UIImage.this.getSign(), "load");
+                com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(UIImage.this.getSign(), "load");
                 cVar.a("height", Integer.valueOf(i2));
                 cVar.a("width", Integer.valueOf(i));
                 ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(UIImage.this.getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite")).j().a(cVar);
@@ -73,10 +73,10 @@ public class UIImage<T extends FrescoImageView> extends AbsUIImage<T> {
 
             @Override // com.lynx.tasm.ui.image.e
             public void a(String str) {
-                com.lynx.tasm.b.c cVar = new com.lynx.tasm.b.c(UIImage.this.getSign(), "error");
+                com.lynx.tasm.b_.c cVar = new com.lynx.tasm.b_.c(UIImage.this.getSign(), "error");
                 cVar.a("errMsg", str);
                 ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(UIImage.this.getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite")).j().a(cVar);
-                ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(UIImage.this.getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite")).j().a(new com.lynx.tasm.b.f(UIImage.this.getSign(), 0));
+                ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(UIImage.this.getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite")).j().a(new com.lynx.tasm.b_.f(UIImage.this.getSign(), 0));
                 ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(UIImage.this.getLynxContext(), "com.byted.broadcast.lite"), com.lynx.tasm.behavior.j.class, "com.byted.broadcast.lite")).a(UIImage.this.f77e, "image", str);
             }
 

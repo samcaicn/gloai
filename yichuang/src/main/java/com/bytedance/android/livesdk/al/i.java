@@ -3,7 +3,7 @@ package com.bytedance.android.livesdk.al;
 import com.bytedance.android.live.core.utils.u;
 import com.bytedance.android.livesdk.aj.b;
 import com.bytedance.android.livesdk.al.g;
-import com.bytedance.android.livesdk.widget.a.a;
+import com.bytedance.android.livesdk.widget.a_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: SingletonsImpl.java */

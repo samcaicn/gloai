@@ -26,7 +26,7 @@ public final class LynxCommonData extends e {
         this.m = str;
     }
 
-    @Override // com.bytedance.android.monitor.entity.e, com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.entity.e, com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         super.a(jSONObject);
         com.bytedance.android.monitor.util.e.a(jSONObject, "template_state", this.l);

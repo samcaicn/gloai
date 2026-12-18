@@ -2,7 +2,7 @@ package com.chad.library.adapter.base.diff;
 
 import androidx.recyclerview.widget.ListUpdateCallback;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import f.i.a.a.a.i.b;
+import f.i_.a.a.a.i.b;
 import l.m.b.f;
 
 /* compiled from: BrvahListUpdateCallback.kt */

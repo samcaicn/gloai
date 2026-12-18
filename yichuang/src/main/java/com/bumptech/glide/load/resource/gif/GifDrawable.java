@@ -13,9 +13,9 @@ import android.view.Gravity;
 import androidx.annotation.NonNull;
 import androidx.annotation.VisibleForTesting;
 import androidx.vectordrawable.graphics.drawable.Animatable2Compat;
-import f.g.a.b;
-import f.g.a.j.i;
-import f.g.a.j.m.h.f;
+import f.g_.a.b;
+import f.g_.a.j.i;
+import f.g_.a.j.m.h.f;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,7 +62,7 @@ public class GifDrawable extends Drawable implements f.b, Animatable, Animatable
         }
     }
 
-    public GifDrawable(Context context, f.g.a.i.a aVar, i<Bitmap> iVar, int i, int i2, Bitmap bitmap) {
+    public GifDrawable(Context context, f.g_.a.i.a aVar, i<Bitmap> iVar, int i, int i2, Bitmap bitmap) {
         this(new a(new f(b.c(context), aVar, i, i2, iVar, bitmap)));
     }
 
@@ -196,7 +196,7 @@ public class GifDrawable extends Drawable implements f.b, Animatable, Animatable
     }
 
     public final void n() {
-        f.g.a.p.i.a(!this.d, "You cannot start a recycled Drawable. Ensure thatyou clear any references to the Drawable when clearing the corresponding request.");
+        f.g_.a.p.i.a(!this.d, "You cannot start a recycled Drawable. Ensure thatyou clear any references to the Drawable when clearing the corresponding request.");
         if (this.a.a.f() == 1) {
             invalidateSelf();
         } else {
@@ -243,7 +243,7 @@ public class GifDrawable extends Drawable implements f.b, Animatable, Animatable
 
     @Override // android.graphics.drawable.Drawable
     public boolean setVisible(boolean z, boolean z2) {
-        f.g.a.p.i.a(!this.d, "Cannot change the visibility of a recycled resource. Ensure that you unset the Drawable from your View before changing the View's visibility.");
+        f.g_.a.p.i.a(!this.d, "Cannot change the visibility of a recycled resource. Ensure that you unset the Drawable from your View before changing the View's visibility.");
         this.e = z;
         if (!z) {
             o();
@@ -280,7 +280,7 @@ public class GifDrawable extends Drawable implements f.b, Animatable, Animatable
     public GifDrawable(a aVar) {
         this.e = true;
         this.g = -1;
-        f.g.a.p.i.d(aVar);
+        f.g_.a.p.i.d(aVar);
         this.a = aVar;
     }
 }

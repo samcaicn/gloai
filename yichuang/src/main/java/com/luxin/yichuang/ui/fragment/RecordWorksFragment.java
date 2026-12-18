@@ -18,9 +18,9 @@ import com.luxin.yichuang.ui.act.RecordSaveVideoActivity;
 import com.six.common.base.BaseFragment;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.r.a.d.z0;
-import f.r.a.p.c0;
-import f.w.a.m.e;
+import f.r_.a.d.z0;
+import f.r_.a.p.c0;
+import f.w_.a.m.e;
 import java.io.File;
 import java.io.FileFilter;
 import java.util.ArrayList;
@@ -44,7 +44,7 @@ public class RecordWorksFragment extends BaseFragment {
     public RecyclerView recyclerView;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.RecordWorksFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -53,7 +53,7 @@ public class RecordWorksFragment extends BaseFragment {
 
             /* renamed from: com.luxin.yichuang.ui.fragment.RecordWorksFragment$a$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0113a implements f.w.a.i.b.a {
+            public class C0113a implements f.w_.a.i.b.a {
                 public final /* synthetic */ SaveTemplatePop a;
                 public final /* synthetic */ String b;
 
@@ -71,7 +71,7 @@ public class RecordWorksFragment extends BaseFragment {
                         @Override // java.lang.Runnable
                         public void run() {
                             RecordWorksFragment.this.A();
-                            f.w.a.m.b.f("修改成功");
+                            f.w_.a.m.b.f("修改成功");
                             RecordWorksFragment.this.f();
                             C0113a.this.a.f();
                         }
@@ -88,7 +88,7 @@ public class RecordWorksFragment extends BaseFragment {
                             return;
                         }
                         RecordWorksFragment.this.f();
-                        f.w.a.m.b.e("修改失败,可到DCIM/" + f.w.a.m.c.m() + "/易创作品文件夹下手动修改");
+                        f.w_.a.m.b.e("修改失败,可到DCIM/" + f.w_.a.m.c.m() + "/易创作品文件夹下手动修改");
                     }
                 }
 
@@ -97,11 +97,11 @@ public class RecordWorksFragment extends BaseFragment {
                     this.b = str;
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     String f0 = this.a.f0();
                     if (TextUtils.isEmpty(f0)) {
-                        f.w.a.m.b.f("作品名不能为空");
+                        f.w_.a.m.b.f("作品名不能为空");
                         return;
                     }
                     String str = e.p() + File.separator + f0 + (e.v(this.b) ? ".mp4" : ".jpg");
@@ -111,29 +111,29 @@ public class RecordWorksFragment extends BaseFragment {
                     }
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
 
             /* renamed from: com.luxin.yichuang.ui.fragment.RecordWorksFragment$a$a$b */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class b implements f.w.a.i.b.a {
+            public class b implements f.w_.a.i.b.a {
                 public b() {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void affirm() {
                     if (!e.e(C0112a.this.a.getFilePath())) {
-                        f.w.a.m.b.f("删除失败，可以前往文件管理器手动删除");
+                        f.w_.a.m.b.f("删除失败，可以前往文件管理器手动删除");
                         return;
                     }
                     RecordWorksFragment.this.j.getData().remove(C0112a.this.a);
                     RecordWorksFragment.this.j.notifyDataSetChanged();
-                    f.w.a.m.b.f("删除成功");
+                    f.w_.a.m.b.f("删除成功");
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // f.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -351,7 +351,7 @@ public class RecordWorksFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.a("onResume");
+        f.w_.a.m.a.a("onResume");
         A();
         if (TextUtils.isEmpty(l)) {
             return;
@@ -369,7 +369,7 @@ public class RecordWorksFragment extends BaseFragment {
         Iterator it = this.j.getData().iterator();
         while (it.hasNext()) {
             if (((FilePathBean) it.next()).getFilePathName().equals(str)) {
-                f.w.a.m.b.f("该作品名已存在");
+                f.w_.a.m.b.f("该作品名已存在");
                 return false;
             }
         }

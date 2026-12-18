@@ -21,9 +21,9 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.ies.sdk.widgets.a;
-import com.ss.ugc.live.b.a.a.b;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.a_.b;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.CompositeDisposable;
@@ -224,7 +224,7 @@ public class u implements g {
     private void a(v vVar) {
         if (this.f && 6 == vVar.a && ZeusTransformUtils.instanceOf(vVar.b, Long.class) && !this.d) {
             this.d = true;
-            this.i.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).contributorRank(this.e.getId(), (String) ZeusTransformUtils.preCheckCast(vVar.b, String.class, "com.byted.broadcast.lite"), 0).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$cZIzUQHgle1U77Qk_4hjXx_JPiI
+            this.i.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).contributorRank(this.e.getId(), (String) ZeusTransformUtils.preCheckCast(vVar.b, String.class, "com.byted.broadcast.lite"), 0).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$cZIzUQHgle1U77Qk_4hjXx_JPiI
                 public final void accept(Object obj) {
                     u.this.d((com.bytedance.android.live.network.response.d) obj);
                 }
@@ -246,7 +246,7 @@ public class u implements g {
             return;
         }
         this.b = true;
-        this.i.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getPageList(this.e.getId(), this.e.getOwnerUserId(), 1, 0, 0L, false, "", 0L, "").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$w6uVPo_XxVrc6oyWBaLlGzzvYGA
+        this.i.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getPageList(this.e.getId(), this.e.getOwnerUserId(), 1, 0, 0L, false, "", 0L, "").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$w6uVPo_XxVrc6oyWBaLlGzzvYGA
             public final void accept(Object obj) {
                 u.this.b(z, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -289,7 +289,7 @@ public class u implements g {
             return;
         }
         this.c = true;
-        this.i.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getPageList(this.e.getId(), this.e.getOwnerUserId(), 2, 0, 0L, false, "", 0L, "").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$g5DpxRZo7Ih2TC8f8WnniHK2Pl8
+        this.i.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getPageList(this.e.getId(), this.e.getOwnerUserId(), 2, 0, 0L, false, "", 0L, "").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$g5DpxRZo7Ih2TC8f8WnniHK2Pl8
             public final void accept(Object obj) {
                 u.this.a(z, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -374,7 +374,7 @@ public class u implements g {
             }
         }
         if (dVar != null) {
-            this.i.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.e.getId()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$rK8IbMQZ97mZLqw9GAxVQpSi25w
+            this.i.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.e.getId()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$rK8IbMQZ97mZLqw9GAxVQpSi25w
                 public final void accept(Object obj) {
                     u.c((com.bytedance.android.live.network.response.d) obj);
                 }
@@ -493,7 +493,7 @@ public class u implements g {
         fVar.b = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.c = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.d = IHostAction.IBeautyValueChangeService.GENDER_MALE;
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.e.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$ynhiI67PGTEzSML0EDhoufFQjSU
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.e.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$ynhiI67PGTEzSML0EDhoufFQjSU
             public final void accept(Object obj) {
                 u.b((com.bytedance.android.live.network.response.d) obj);
             }
@@ -506,7 +506,7 @@ public class u implements g {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void c(Throwable th) throws Exception {
-        com.bytedance.android.live.core.b.a.a(6, "LinkUserInfoCenter", th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, "LinkUserInfoCenter", th.getStackTrace());
     }
 
     public void h() {
@@ -518,7 +518,7 @@ public class u implements g {
         fVar.b = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.c = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.d = IHostAction.IBeautyValueChangeService.GENDER_MALE;
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.e.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$RJtkUpg1vfZNwL4BT6wkpxTyCo8
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.e.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.plantform.d.-$$Lambda$u$RJtkUpg1vfZNwL4BT6wkpxTyCo8
             public final void accept(Object obj) {
                 u.a((com.bytedance.android.live.network.response.d) obj);
             }
@@ -531,7 +531,7 @@ public class u implements g {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void b(Throwable th) throws Exception {
-        com.bytedance.android.live.core.b.a.a(6, "LinkUserInfoCenter", th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, "LinkUserInfoCenter", th.getStackTrace());
     }
 
     private void a(com.bytedance.android.live.liveinteract.plantform.model.d dVar) {
@@ -557,6 +557,6 @@ public class u implements g {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, "LinkUserInfoCenter", th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, "LinkUserInfoCenter", th.getStackTrace());
     }
 }

@@ -1264,7 +1264,7 @@ public enum HtmlTreeBuilderState {
                     }
                     bVar.C(false);
                     if (f.F() && (L = bVar.L("body")) != null) {
-                        Iterator it = f.n.iterator();
+                        Iterator it = f.n_.iterator();
                         while (it.hasNext()) {
                             q.b.d.d dVar = (q.b.d.d) it.next();
                             if (!L.z(dVar.c())) {
@@ -1291,7 +1291,7 @@ public enum HtmlTreeBuilderState {
                     if (bVar.O().size() > 0) {
                         Element element4 = (Element) bVar.O().get(0);
                         if (f.F()) {
-                            Iterator it2 = f.n.iterator();
+                            Iterator it2 = f.n_.iterator();
                             while (it2.hasNext()) {
                                 q.b.d.d dVar2 = (q.b.d.d) it2.next();
                                 if (!element4.z(dVar2.c())) {
@@ -1353,17 +1353,17 @@ public enum HtmlTreeBuilderState {
                     }
                     bVar.m("form");
                     if (f.E("action") && (K = bVar.K()) != null && f.E("action")) {
-                        K.j().x("action", f.n.m("action"));
+                        K.j().x("action", f.n_.m("action"));
                     }
                     bVar.m("hr");
                     bVar.m("label");
-                    String m = f.E("prompt") ? f.n.m("prompt") : "This is a searchable index. Enter search keywords: ";
+                    String m = f.E("prompt") ? f.n_.m("prompt") : "This is a searchable index. Enter search keywords: ";
                     Token.c cVar = new Token.c();
                     cVar.v(m);
                     bVar.k(cVar);
                     e eVar = new e();
                     if (f.F()) {
-                        Iterator it3 = f.n.iterator();
+                        Iterator it3 = f.n_.iterator();
                         while (it3.hasNext()) {
                             q.b.d.d dVar3 = (q.b.d.d) it3.next();
                             if (!c.d(dVar3.c(), b.n)) {
@@ -1545,7 +1545,7 @@ public enum HtmlTreeBuilderState {
                             return bVar.D0(token, HtmlTreeBuilderState.InHead);
                         }
                         if (K.equals("input")) {
-                            if (f.F() && f.n.m("type").equalsIgnoreCase("hidden")) {
+                            if (f.F() && f.n_.m("type").equalsIgnoreCase("hidden")) {
                                 bVar.e0(f);
                             } else {
                                 return anythingElse(token, bVar);

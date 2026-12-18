@@ -73,7 +73,7 @@ public final class CommonGuideWidget extends LiveWidget implements ViewModelProv
             if (commonGuideDialog != null) {
                 commonGuideDialog.show();
             }
-            com.bytedance.android.livesdk.c.a().b();
+            com.bytedance.android.livesdk.c_.a().b();
             CommonGuideDialog commonGuideDialog2 = this.a;
             if (commonGuideDialog2 != null) {
                 commonGuideDialog2.setOnDismissListener((DialogInterface.OnDismissListener) ZeusTransformUtils.preCheckCast(b.a, DialogInterface.OnDismissListener.class, "com.byted.broadcast.lite"));
@@ -102,7 +102,7 @@ public final class CommonGuideWidget extends LiveWidget implements ViewModelProv
 
         @Override // android.content.DialogInterface.OnDismissListener
         public final void onDismiss(DialogInterface dialogInterface) {
-            com.bytedance.android.livesdk.c.a().c();
+            com.bytedance.android.livesdk.c_.a().c();
         }
     }
 

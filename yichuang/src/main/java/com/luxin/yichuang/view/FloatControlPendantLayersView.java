@@ -41,8 +41,8 @@ import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.p.d0;
-import f.r.a.p.e0;
+import f.r_.a.p.d0;
+import f.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Iterator;
@@ -337,7 +337,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
         @Override // android.view.View.OnLongClickListener
         public boolean onLongClick(View view) {
             e0.a(CommonApp.e(), 90);
-            f.r.a.p.n.W().V().E(9);
+            f.r_.a.p.n.W().V().E(9);
             return true;
         }
     }
@@ -350,13 +350,13 @@ public class FloatControlPendantLayersView extends FrameLayout {
         @Override // android.view.View.OnLongClickListener
         public boolean onLongClick(View view) {
             e0.a(CommonApp.e(), 90);
-            f.r.a.p.n.W().V().E(9);
+            f.r_.a.p.n.W().V().E(9);
             return true;
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements f.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -403,21 +403,21 @@ public class FloatControlPendantLayersView extends FrameLayout {
             boolean z5 = baseObjectResponse.getData().getVipType2() == 6;
             boolean z6 = baseObjectResponse.getData().getIsTimeOut() == 0;
             boolean z7 = baseObjectResponse.getData().getTiYanOut() == 0;
-            f.w.a.b.b.a = z;
-            f.w.a.b.b.b = z2;
-            f.w.a.b.b.c = z4;
-            f.w.a.b.b.d = z5;
-            f.w.a.b.b.e = z3;
-            f.w.a.b.b.f416f = z6;
-            f.w.a.b.b.g = z7;
-            f.w.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
-            f.w.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
+            f.w_.a.b.b.a = z;
+            f.w_.a.b.b.b = z2;
+            f.w_.a.b.b.c = z4;
+            f.w_.a.b.b.d = z5;
+            f.w_.a.b.b.e = z3;
+            f.w_.a.b.b.f416f = z6;
+            f.w_.a.b.b.g = z7;
+            f.w_.a.b.b.h = baseObjectResponse.getData().getDaoruTimeOutTy();
+            f.w_.a.b.b.i = baseObjectResponse.getData().getDaoruTimeOutPt();
             if (z || z4) {
                 FloatControlPendantLayersView.this.H(246);
             } else {
-                q.a.a.c.c().l(new f.r.a.d.j("挂件全锁需要直播端账号开通SVIP才可以操作！"));
+                q.a.a.c.c().l(new f.r_.a.d.j("挂件全锁需要直播端账号开通SVIP才可以操作！"));
             }
-            f.w.a.m.a.b("aaat", "遥控端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
+            f.w_.a.m.a.b("aaat", "遥控端请求，是否超级会员：" + z + "，是否特供会员：" + z4 + "，是否特惠会员：" + z2 + "，是否特邀会员：" + z3 + "，是否在体验期：" + z6);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -456,7 +456,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.i.a.a.a.g.b {
+    public class k implements f.i_.a.a.a.g.b {
         public k(FloatControlPendantLayersView floatControlPendantLayersView) {
         }
 
@@ -464,12 +464,12 @@ public class FloatControlPendantLayersView extends FrameLayout {
             e0.a(view.getContext(), 90);
             int id = view.getId();
             if (id == 2131363184) {
-                f.r.a.p.n.W().Q(i, true);
+                f.r_.a.p.n.W().Q(i, true);
             } else {
                 if (id != 2131363414) {
                     return;
                 }
-                f.r.a.p.n.W().Q(i, false);
+                f.r_.a.p.n.W().Q(i, false);
             }
         }
     }
@@ -493,7 +493,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
 
         @Override // android.os.CountDownTimer
         public void onTick(long j) {
-            String j2 = f.w.a.m.j.j((this.a - j) + this.b);
+            String j2 = f.w_.a.m.j.j((this.a - j) + this.b);
             if (FloatControlPendantLayersView.this.tvZbjLp == null || TextUtils.isEmpty(j2)) {
                 return;
             }
@@ -609,7 +609,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class t implements f.i.a.a.a.g.b {
+    public class t implements f.i_.a.a.a.g.b {
         public t() {
         }
 
@@ -622,7 +622,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 if (id != 2131363184) {
                     return;
                 }
-                f.r.a.p.n.W().P(i);
+                f.r_.a.p.n.W().P(i);
             }
         }
     }
@@ -643,7 +643,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class v implements f.i.a.a.a.g.b {
+    public class v implements f.i_.a.a.a.g.b {
         public v() {
         }
 
@@ -653,7 +653,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
             floatControlPendantLayersView.y = ((PendantTierBean) floatControlPendantLayersView.c.get(i)).getTierName();
             switch (view.getId()) {
                 case R.id.fl_btn_foreground_change /* 2131362157 */:
-                    f.r.a.p.n.W().P0();
+                    f.r_.a.p.n.W().P0();
                     return;
                 case R.id.fl_btn_foreground_sound_switch /* 2131362158 */:
                     FloatControlPendantLayersView.this.H(225);
@@ -675,7 +675,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                     if (TextUtils.isEmpty(tierName)) {
                         return;
                     }
-                    f.r.a.p.n.W().K0(arrayList, tierName, false);
+                    f.r_.a.p.n.W().K0(arrayList, tierName, false);
                     return;
                 case R.id.iv_djw_top /* 2131362447 */:
                 case R.id.iv_pendant_behind /* 2131362624 */:
@@ -690,7 +690,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                     if (TextUtils.isEmpty(tierName2)) {
                         return;
                     }
-                    f.r.a.p.n.W().K0(arrayList2, tierName2, true);
+                    f.r_.a.p.n.W().K0(arrayList2, tierName2, true);
                     return;
                 case R.id.ll_frame_state /* 2131363135 */:
                     FloatControlPendantLayersView floatControlPendantLayersView2 = FloatControlPendantLayersView.this;
@@ -719,9 +719,9 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                 i2 = i3;
                             }
                         }
-                        FloatControlPendantLayersView.this.I(6 + f.w.a.m.f.a(usePendantCustomEntity));
-                        f.r.a.p.n.W().V().setShowGjLayer(((PendantTierBean) FloatControlPendantLayersView.this.c.get(i)).isShowGjLayer());
-                        f.r.a.p.n.W().V().B(FloatControlPendantLayersView.this.k, usePendantCustomEntity, i2);
+                        FloatControlPendantLayersView.this.I(6 + f.w_.a.m.f.a(usePendantCustomEntity));
+                        f.r_.a.p.n.W().V().setShowGjLayer(((PendantTierBean) FloatControlPendantLayersView.this.c.get(i)).isShowGjLayer());
+                        f.r_.a.p.n.W().V().B(FloatControlPendantLayersView.this.k, usePendantCustomEntity, i2);
                         return;
                     }
                     FloatControlPendantLayersView.this.J("没有使用中的挂件");
@@ -751,20 +751,20 @@ public class FloatControlPendantLayersView extends FrameLayout {
                     FloatControlPendantLayersView.this.C(1);
                     return;
                 case R.id.tv_btn_foreground_replace /* 2131364455 */:
-                    f.r.a.p.n.W().V().C(FloatControlPendantLayersView.this.b.getProductBeanList());
+                    f.r_.a.p.n.W().V().C(FloatControlPendantLayersView.this.b.getProductBeanList());
                     return;
                 case R.id.tv_btn_foreground_switch /* 2131364459 */:
                     FloatControlPendantLayersView.this.H(111);
                     return;
                 case R.id.tv_btn_portrait_change /* 2131364503 */:
-                    f.r.a.p.n.W().U0();
+                    f.r_.a.p.n.W().U0();
                     return;
                 case R.id.tv_btn_portrait_greenlive /* 2131364504 */:
-                    if (f.w.a.b.b.a) {
+                    if (f.w_.a.b.b.a) {
                         FloatControlPendantLayersView.this.I("E3-P");
                         return;
                     } else {
-                        q.a.a.c.c().l(new f.r.a.d.j("飞行轨迹功能需要直播端账号开通SVIP才可以使用！"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("飞行轨迹功能需要直播端账号开通SVIP才可以使用！"));
                         return;
                     }
                 case R.id.tv_btn_portrait_reset /* 2131364505 */:
@@ -802,11 +802,11 @@ public class FloatControlPendantLayersView extends FrameLayout {
                     FloatControlPendantLayersView.this.llRelevanceAndAllPendantDialog.setVisibility(0);
                     return;
                 case R.id.tv_btn_track_start /* 2131364547 */:
-                    if (f.w.a.b.b.a) {
+                    if (f.w_.a.b.b.a) {
                         FloatControlPendantLayersView.this.I("E8-0-P");
                         return;
                     } else {
-                        q.a.a.c.c().l(new f.r.a.d.j("飞行轨迹功能需要直播端账号开通SVIP才可以使用！"));
+                        q.a.a.c.c().l(new f.r_.a.d.j("飞行轨迹功能需要直播端账号开通SVIP才可以使用！"));
                         return;
                     }
                 case R.id.tv_djw_set /* 2131364728 */:
@@ -821,7 +821,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                             i4 = i5;
                         }
                     }
-                    f.r.a.p.n.W().V().B(FloatControlPendantLayersView.this.k, null, i4);
+                    f.r_.a.p.n.W().V().B(FloatControlPendantLayersView.this.k, null, i4);
                     return;
                 case R.id.tv_start_connect /* 2131365411 */:
                     FloatControlPendantLayersView.this.H(503);
@@ -848,14 +848,14 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 case R.id.view_gj_scbh /* 2131365768 */:
                 case R.id.view_rx_scbh /* 2131365802 */:
                     FloatControlPendantLayersView floatControlPendantLayersView5 = FloatControlPendantLayersView.this;
-                    floatControlPendantLayersView5.J(f.r.a.p.z.c(floatControlPendantLayersView5.b));
+                    floatControlPendantLayersView5.J(f.r_.a.p.z.c(floatControlPendantLayersView5.b));
                     return;
                 case R.id.view_no_permission /* 2131365783 */:
                 case R.id.view_no_permission2 /* 2131365784 */:
                     FloatControlPendantLayersView.this.J("多图层限时体验已到期！请先在直播端开通SVIP！");
                     return;
                 case R.id.view_no_permission_djw /* 2131365785 */:
-                    q.a.a.c.c().l(new f.r.a.d.j("多机位功能需要直播端账号开通SVIP才可以使用！"));
+                    q.a.a.c.c().l(new f.r_.a.d.j("多机位功能需要直播端账号开通SVIP才可以使用！"));
                     return;
                 default:
                     return;
@@ -864,19 +864,19 @@ public class FloatControlPendantLayersView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class w implements f.i.a.a.a.g.b {
+    public class w implements f.i_.a.a.a.g.b {
         public w() {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
             e0.a(view.getContext(), 90);
-            f.r.a.p.n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson((BgBean.RelevancePendantBean) FloatControlPendantLayersView.this.g.get(i)), PendantCustomEntity.class));
+            f.r_.a.p.n.W().A0((PendantCustomEntity) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson((BgBean.RelevancePendantBean) FloatControlPendantLayersView.this.g.get(i)), PendantCustomEntity.class));
             FloatControlPendantLayersView.this.llRelevanceAndAllPendantDialog.setVisibility(8);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class x implements f.i.a.a.a.g.b {
+    public class x implements f.i_.a.a.a.g.b {
         public x() {
         }
 
@@ -888,7 +888,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
             String tierName = ((PendantTierBean) FloatControlPendantLayersView.this.c.get(FloatControlPendantLayersView.this.l)).getTierName();
             PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) FloatControlPendantLayersView.this.i.getItem(i);
             pendantCustomEntity.setTier(tierName);
-            f.r.a.p.n.W().A0(pendantCustomEntity);
+            f.r_.a.p.n.W().A0(pendantCustomEntity);
             FloatControlPendantLayersView.this.llRelevanceAndAllPendantDialog.setVisibility(8);
         }
     }
@@ -901,7 +901,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
         @Override // android.view.View.OnLongClickListener
         public boolean onLongClick(View view) {
             e0.a(CommonApp.e(), 90);
-            f.r.a.p.n.W().V().E(13);
+            f.r_.a.p.n.W().V().E(13);
             return true;
         }
     }
@@ -914,7 +914,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
         @Override // android.view.View.OnLongClickListener
         public boolean onLongClick(View view) {
             e0.a(CommonApp.e(), 90);
-            f.r.a.p.n.W().V().E(13);
+            f.r_.a.p.n.W().V().E(13);
             return true;
         }
     }
@@ -967,17 +967,17 @@ public class FloatControlPendantLayersView extends FrameLayout {
         this.tvAddPendantToTier.setText("在" + d0.a(this.y) + "添加挂件");
         this.tvBtnRelevancePendant.setText(d0.b(this.y) + "关联挂件");
         if (i2 == 0) {
-            this.tvBtnRelevancePendant.setTextColor(f.w.a.m.c.p(2131099814));
+            this.tvBtnRelevancePendant.setTextColor(f.w_.a.m.c.p(2131099814));
             this.viewBtnRelevancePendant.setVisibility(0);
-            this.tvBtnAllPendant.setTextColor(f.w.a.m.c.p(2131099978));
+            this.tvBtnAllPendant.setTextColor(f.w_.a.m.c.p(2131099978));
             this.viewBtnAllPendant.setVisibility(8);
             this.rvRelevancePendant.setVisibility(0);
             this.llAllPendant.setVisibility(8);
             return;
         }
-        this.tvBtnRelevancePendant.setTextColor(f.w.a.m.c.p(2131099978));
+        this.tvBtnRelevancePendant.setTextColor(f.w_.a.m.c.p(2131099978));
         this.viewBtnRelevancePendant.setVisibility(8);
-        this.tvBtnAllPendant.setTextColor(f.w.a.m.c.p(2131099814));
+        this.tvBtnAllPendant.setTextColor(f.w_.a.m.c.p(2131099814));
         this.viewBtnAllPendant.setVisibility(0);
         this.rvRelevancePendant.setVisibility(8);
         this.llAllPendant.setVisibility(0);
@@ -1070,7 +1070,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
         if (i2 == 0) {
             this.v.addAll(this.h);
         } else {
-            List list = (List) f.w.a.m.f.c().fromJson(this.t.get(i2).getPendantClassifyListIdsJson(), new d(this).getType());
+            List list = (List) f.w_.a.m.f.c().fromJson(this.t.get(i2).getPendantClassifyListIdsJson(), new d(this).getType());
             if (list != null && list.size() > 0) {
                 for (int i3 = 0; i3 < list.size(); i3++) {
                     int i4 = 0;
@@ -1105,7 +1105,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
     }
 
     public void J(String str) {
-        q.a.a.c.c().l(new f.r.a.d.j(str));
+        q.a.a.c.c().l(new f.r_.a.d.j(str));
         Timer timer = this.e;
         if (timer != null) {
             timer.cancel();
@@ -1114,13 +1114,13 @@ public class FloatControlPendantLayersView extends FrameLayout {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void LiveCmdEvent(f.r.a.d.w wVar) {
+    public void LiveCmdEvent(f.r_.a.d.w wVar) {
         PendantTierBean pendantTierBean;
         boolean z2;
         String c2 = wVar.c();
         if (wVar.d() == 1 && !TextUtils.isEmpty(c2) && !TextUtils.isEmpty(c2)) {
             this.h.clear();
-            this.h.addAll((Collection) f.w.a.m.f.c().fromJson(c2, new f(this).getType()));
+            this.h.addAll((Collection) f.w_.a.m.f.c().fromJson(c2, new f(this).getType()));
             if (this.h.size() > 0) {
                 this.h.remove(0);
             }
@@ -1143,7 +1143,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
         }
         if (wVar.d() == 28 && !TextUtils.isEmpty(c2)) {
             this.w.clear();
-            this.w.addAll((Collection) f.w.a.m.f.c().fromJson(c2, new g(this).getType()));
+            this.w.addAll((Collection) f.w_.a.m.f.c().fromJson(c2, new g(this).getType()));
             for (PendantCustomEntity pendantCustomEntity3 : this.h) {
                 pendantCustomEntity3.setSel(false);
                 for (PendantCustomEntity pendantCustomEntity4 : this.w) {
@@ -1165,7 +1165,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
             this.j.notifyDataSetChanged();
         }
         if (wVar.d() == 12 && !TextUtils.isEmpty(c2)) {
-            List<PendantClassifyEntity> list = (List) f.w.a.m.f.c().fromJson(c2, new h(this).getType());
+            List<PendantClassifyEntity> list = (List) f.w_.a.m.f.c().fromJson(c2, new h(this).getType());
             if (list == null) {
                 list = new ArrayList();
             }
@@ -1202,12 +1202,12 @@ public class FloatControlPendantLayersView extends FrameLayout {
                     } else if (TextUtils.equals("1", str)) {
                         next.setShowGjLayer(true);
                         if (TextUtils.equals(this.m, str2)) {
-                            f.r.a.p.n.W().V().setShowGjLayer(true);
+                            f.r_.a.p.n.W().V().setShowGjLayer(true);
                         }
                     } else if (TextUtils.equals("2", str)) {
                         next.setShowGjLayer(false);
                         if (TextUtils.equals(this.m, str2)) {
-                            f.r.a.p.n.W().V().setShowGjLayer(false);
+                            f.r_.a.p.n.W().V().setShowGjLayer(false);
                         }
                     }
                 }
@@ -1215,12 +1215,12 @@ public class FloatControlPendantLayersView extends FrameLayout {
             }
         }
         if (wVar.d() == 8 && !TextUtils.isEmpty(c2)) {
-            f.t.a.f.f("testyyy").f(c2);
-            List<PendantTierBean> list2 = (List) f.w.a.m.f.c().fromJson(c2, new i(this).getType());
+            f.t_.a.f.f("testyyy").f(c2);
+            List<PendantTierBean> list2 = (List) f.w_.a.m.f.c().fromJson(c2, new i(this).getType());
             if (list2 == null || list2.size() == 0) {
                 return;
             }
-            List list3 = (List) f.w.a.m.f.c().fromJson(c2, new j(this).getType());
+            List list3 = (List) f.w_.a.m.f.c().fromJson(c2, new j(this).getType());
             this.n.clear();
             this.n.addAll(list3);
             this.x.clear();
@@ -1228,7 +1228,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
             for (PendantTierBean pendantTierBean2 : list2) {
                 this.x.addAll(pendantTierBean2.getRelevancePedantList());
                 if (pendantTierBean2.getUsePendantCustomEntity() != null) {
-                    BgBean.RelevancePendantBean relevancePendantBean3 = (BgBean.RelevancePendantBean) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(pendantTierBean2.getUsePendantCustomEntity()), BgBean.RelevancePendantBean.class);
+                    BgBean.RelevancePendantBean relevancePendantBean3 = (BgBean.RelevancePendantBean) f.w_.a.m.f.c().fromJson(f.w_.a.m.f.c().toJson(pendantTierBean2.getUsePendantCustomEntity()), BgBean.RelevancePendantBean.class);
                     List<BgBean.RelevancePendantBean> relevancePedantList = pendantTierBean2.getRelevancePedantList();
                     if (relevancePedantList.size() == 0) {
                         relevancePedantList.add(relevancePendantBean3);
@@ -1297,7 +1297,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                     i5++;
                 }
             }
-            f.t.a.f.f("testyyy").f("新" + f.w.a.m.f.a(this.c));
+            f.t_.a.f.f("testyyy").f("新" + f.w_.a.m.f.a(this.c));
             this.k.clear();
             FloatPendantChangeDialogLayersBean floatPendantChangeDialogLayersBean = new FloatPendantChangeDialogLayersBean();
             floatPendantChangeDialogLayersBean.setLayers("G");
@@ -1326,11 +1326,11 @@ public class FloatControlPendantLayersView extends FrameLayout {
                         z3 = pendantTierBean5.isShowGjLayer();
                     }
                 }
-                f.r.a.p.n.W().V().setShowGjLayer(z3);
+                f.r_.a.p.n.W().V().setShowGjLayer(z3);
                 if (pendantCustomEntity5 != null) {
-                    f.r.a.p.n.W().V().setDialogLayersPendantChangeData(this.k, pendantCustomEntity5);
+                    f.r_.a.p.n.W().V().setDialogLayersPendantChangeData(this.k, pendantCustomEntity5);
                 } else if (TextUtils.equals(this.m, "D")) {
-                    f.r.a.p.n.W().V().setDialogLayersPendantChangeData(this.k, null);
+                    f.r_.a.p.n.W().V().setDialogLayersPendantChangeData(this.k, null);
                 }
             }
         }
@@ -1430,14 +1430,14 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 floatPendantLayersAdapter.n(0);
                 F();
             }
-            if (f.r.a.p.n.W().V().getDialogType() == 16) {
-                f.r.a.p.n.W().V().p();
+            if (f.r_.a.p.n.W().V().getDialogType() == 16) {
+                f.r_.a.p.n.W().V().p();
                 return;
             }
             return;
         }
         if (a2 == 328) {
-            f.r.a.n.d.g = false;
+            f.r_.a.n.d.g = false;
             this.tvPendantLockSwitch.setText("挂件锁关");
             this.tvBtnPendantLock.setText("挂件\n未锁");
             this.tvBtnPendantLock.setTextColor(Color.parseColor("#FFFFFF"));
@@ -1447,7 +1447,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
             return;
         }
         if (a2 == 329) {
-            f.r.a.n.d.g = true;
+            f.r_.a.n.d.g = true;
             this.tvPendantLockSwitch.setText("挂件锁开");
             this.tvPendantLockSwitch.setTextColor(Color.parseColor("#34C057"));
             this.ivPendantLockSwitch.setImageResource(R.drawable.icon_lock_pendant_relevance_on);
@@ -1465,7 +1465,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
             return;
         }
         if (a2 == 517) {
-            f.w.a.m.a.b("aaax", "ControllerCmd.DJW_FRAME_SHOW");
+            f.w_.a.m.a.b("aaax", "ControllerCmd.DJW_FRAME_SHOW");
             this.C = true;
             FloatPendantLayersAdapter floatPendantLayersAdapter2 = this.d;
             if (floatPendantLayersAdapter2 != null) {
@@ -1477,7 +1477,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
         }
         if (a2 == 518) {
             this.C = false;
-            f.w.a.m.a.b("aaax", "ControllerCmd.DJW_FRAME_HIDE");
+            f.w_.a.m.a.b("aaax", "ControllerCmd.DJW_FRAME_HIDE");
             FloatPendantLayersAdapter floatPendantLayersAdapter3 = this.d;
             if (floatPendantLayersAdapter3 != null) {
                 floatPendantLayersAdapter3.l(this.C);
@@ -1567,10 +1567,10 @@ public class FloatControlPendantLayersView extends FrameLayout {
                             this.tvBtnSearchFloat.setText("背景播放");
                             return;
                         case 312:
-                            if (f.r.a.p.n.W().V().getDialogType() == 0) {
+                            if (f.r_.a.p.n.W().V().getDialogType() == 0) {
                                 return;
                             }
-                            f.r.a.p.n.W().V().p();
+                            f.r_.a.p.n.W().V().p();
                             return;
                         default:
                             switch (a2) {
@@ -1605,7 +1605,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                 floatPendantLayersAdapter4.n(500);
                                                 F();
                                             }
-                                            f.r.a.p.n.W().V().setDjwMode(this.D);
+                                            f.r_.a.p.n.W().V().setDjwMode(this.D);
                                             return;
                                         case 501:
                                             this.D = 501;
@@ -1614,7 +1614,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                 floatPendantLayersAdapter5.n(501);
                                                 F();
                                             }
-                                            f.r.a.p.n.W().V().setDjwMode(this.D);
+                                            f.r_.a.p.n.W().V().setDjwMode(this.D);
                                             return;
                                         case 502:
                                             this.D = 502;
@@ -1623,7 +1623,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                 floatPendantLayersAdapter6.n(502);
                                                 F();
                                             }
-                                            f.r.a.p.n.W().V().setDjwMode(this.D);
+                                            f.r_.a.p.n.W().V().setDjwMode(this.D);
                                             return;
                                         default:
                                             switch (a2) {
@@ -1634,7 +1634,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                         floatPendantLayersAdapter7.m(0);
                                                         F();
                                                     }
-                                                    f.r.a.p.n.W().V().setDjwKtMode(this.E);
+                                                    f.r_.a.p.n.W().V().setDjwKtMode(this.E);
                                                     return;
                                                 case 913:
                                                     this.E = 1;
@@ -1643,7 +1643,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                         floatPendantLayersAdapter8.m(1);
                                                         F();
                                                     }
-                                                    f.r.a.p.n.W().V().setDjwKtMode(this.E);
+                                                    f.r_.a.p.n.W().V().setDjwKtMode(this.E);
                                                     return;
                                                 case 914:
                                                     this.E = 2;
@@ -1652,7 +1652,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                         floatPendantLayersAdapter9.m(2);
                                                         F();
                                                     }
-                                                    f.r.a.p.n.W().V().setDjwKtMode(this.E);
+                                                    f.r_.a.p.n.W().V().setDjwKtMode(this.E);
                                                     return;
                                                 case 915:
                                                     this.E = 3;
@@ -1661,7 +1661,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                                                         floatPendantLayersAdapter10.m(3);
                                                         F();
                                                     }
-                                                    f.r.a.p.n.W().V().setDjwKtMode(this.E);
+                                                    f.r_.a.p.n.W().V().setDjwKtMode(this.E);
                                                     return;
                                                 default:
                                                     return;
@@ -1703,30 +1703,30 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 return;
             case R.id.ll_btn_goto_position1 /* 2131363007 */:
             case R.id.ll_btn_last_bg /* 2131363017 */:
-                f.r.a.p.n.W().s0();
+                f.r_.a.p.n.W().s0();
                 return;
             case R.id.ll_btn_goto_position2 /* 2131363008 */:
             case R.id.ll_btn_next_bg /* 2131363027 */:
-                f.r.a.p.n.W().u0();
+                f.r_.a.p.n.W().u0();
                 return;
             case R.id.ll_btn_green_live /* 2131363009 */:
             case R.id.tv_btn_green_live /* 2131364465 */:
                 H(113);
                 return;
             case R.id.ll_btn_jp /* 2131363012 */:
-                f.r.a.p.n.W().N0();
+                f.r_.a.p.n.W().N0();
                 return;
             case R.id.ll_btn_last_theme /* 2131363021 */:
-                f.r.a.p.n.W().V().E(14);
+                f.r_.a.p.n.W().V().E(14);
                 return;
             case R.id.ll_btn_last_theme1 /* 2131363022 */:
-                f.r.a.p.n.W().t0();
+                f.r_.a.p.n.W().t0();
                 return;
             case R.id.ll_btn_next_theme /* 2131363031 */:
                 H(818);
                 return;
             case R.id.ll_btn_next_theme1 /* 2131363032 */:
-                f.r.a.p.n.W().v0();
+                f.r_.a.p.n.W().v0();
                 return;
             case R.id.ll_btn_quick_actions /* 2131363036 */:
                 boolean z2 = !this.o;
@@ -1757,7 +1757,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 }
             case R.id.ll_btn_rx_switch /* 2131363044 */:
             case R.id.tv_btn_rx_switch /* 2131364528 */:
-                f.r.a.p.n.W().V().E(3);
+                f.r_.a.p.n.W().V().E(3);
                 return;
             case R.id.ll_btn_search_float /* 2131363050 */:
             case R.id.tv_btn_search_float /* 2131364534 */:
@@ -1772,7 +1772,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 H(111);
                 return;
             case R.id.ll_gd_pp /* 2131363146 */:
-                f.r.a.p.n.W().T0();
+                f.r_.a.p.n.W().T0();
                 return;
             case R.id.ll_hm_db /* 2131363168 */:
             case R.id.tv_btn_bg_pause /* 2131364415 */:
@@ -1798,31 +1798,31 @@ public class FloatControlPendantLayersView extends FrameLayout {
             case R.id.ll_pendant_lock_switch /* 2131363288 */:
             case R.id.tv_btn_pendant_lock /* 2131364498 */:
                 try {
-                    i2 = Integer.parseInt(f.w.a.b.b.e());
+                    i2 = Integer.parseInt(f.w_.a.b.b.e());
                 } catch (Exception unused) {
                 }
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).B2(i2), new e());
+                f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).B2(i2), new e());
                 return;
             case R.id.ll_sc_bh /* 2131363397 */:
-                J(f.r.a.p.z.c(this.b));
+                J(f.r_.a.p.z.c(this.b));
                 return;
             case R.id.ll_show_locus_view /* 2131363448 */:
-                f.r.a.p.n.W().X0();
+                f.r_.a.p.n.W().X0();
                 return;
             case R.id.tv_btn_all_pendant /* 2131364411 */:
                 C(1);
                 return;
             case R.id.tv_btn_bg_prompt /* 2131364416 */:
-                f.r.a.p.n.W().L();
+                f.r_.a.p.n.W().L();
                 return;
             case R.id.tv_btn_blue_live /* 2131364423 */:
                 H(116);
                 return;
             case R.id.tv_btn_change_bg3 /* 2131364426 */:
-                f.r.a.p.n.W().V0("换场景");
+                f.r_.a.p.n.W().V0("换场景");
                 return;
             case R.id.tv_btn_change_foreground /* 2131364429 */:
-                f.r.a.p.n.W().N();
+                f.r_.a.p.n.W().N();
                 return;
             case R.id.tv_btn_del_all_pendant /* 2131364446 */:
                 H(713);
@@ -1834,7 +1834,7 @@ public class FloatControlPendantLayersView extends FrameLayout {
                 H(114);
                 return;
             case R.id.tv_btn_pendant_lock_un /* 2131364499 */:
-                if (f.r.a.n.d.g) {
+                if (f.r_.a.n.d.g) {
                     H(246);
                     return;
                 }
@@ -1865,10 +1865,10 @@ public class FloatControlPendantLayersView extends FrameLayout {
 
     public void setBgBeanData(BgBean bgBean) {
         this.b = bgBean;
-        f.r.a.p.n.W().V().setDjwKtMode(this.b.getDjwKtMode());
+        f.r_.a.p.n.W().V().setDjwKtMode(this.b.getDjwKtMode());
         if (this.b.isProtect()) {
             this.llScBh.setVisibility(0);
-            this.tvScBh.setText(f.r.a.p.z.e(this.b));
+            this.tvScBh.setText(f.r_.a.p.z.e(this.b));
         } else {
             this.llScBh.setVisibility(8);
         }

@@ -26,10 +26,10 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantClassifyEntity;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.base.BaseActivity;
-import f.r.a.d.p;
-import f.r.a.n.g.m;
-import f.r.a.n.g.n;
-import f.r.a.n.g.u;
+import f.r_.a.d.p;
+import f.r_.a.n.g.m;
+import f.r_.a.n.g.n;
+import f.r_.a.n.g.u;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -69,7 +69,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
     public int o = 0;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -90,7 +90,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements f.i_.a.a.a.g.b {
         public b() {
         }
 
@@ -110,7 +110,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
             }
             PendantBatchClassifyActivity.this.k.notifyDataSetChanged();
             PendantBatchClassifyActivity.this.tvMovetoDesc.setText("已选中" + PendantBatchClassifyActivity.this.m.size() + "个挂件");
-            if (f.r.a.n.d.e) {
+            if (f.r_.a.n.d.e) {
                 PendantBatchClassifyActivity.this.tvMovetoDesc.setText("已选中" + PendantBatchClassifyActivity.this.m.size() + "个贴纸");
             }
             boolean z = true;
@@ -169,7 +169,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
             for (PendantClassifyEntity pendantClassifyEntity2 : PendantBatchClassifyActivity.this.h) {
                 boolean z = false;
                 if (pendantClassifyEntity.getPendantClassifyName().equals(pendantClassifyEntity2.getPendantClassifyName())) {
-                    List list = (List) f.w.a.m.f.c().fromJson(pendantClassifyEntity2.getPendantClassifyListIdsJson(), new a(this).getType());
+                    List list = (List) f.w_.a.m.f.c().fromJson(pendantClassifyEntity2.getPendantClassifyListIdsJson(), new a(this).getType());
                     if (list == null) {
                         list = new ArrayList();
                     }
@@ -179,9 +179,9 @@ public class PendantBatchClassifyActivity extends BaseActivity {
                             z = true;
                         }
                     }
-                    pendantClassifyEntity2.setPendantClassifyListIdsJson(f.w.a.m.f.a(list));
+                    pendantClassifyEntity2.setPendantClassifyListIdsJson(f.w_.a.m.f.a(list));
                 } else {
-                    List list2 = (List) f.w.a.m.f.c().fromJson(pendantClassifyEntity2.getPendantClassifyListIdsJson(), new b(this).getType());
+                    List list2 = (List) f.w_.a.m.f.c().fromJson(pendantClassifyEntity2.getPendantClassifyListIdsJson(), new b(this).getType());
                     if (list2 == null) {
                         list2 = new ArrayList();
                     }
@@ -191,7 +191,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
                             z = true;
                         }
                     }
-                    pendantClassifyEntity2.setPendantClassifyListIdsJson(f.w.a.m.f.a(list2));
+                    pendantClassifyEntity2.setPendantClassifyListIdsJson(f.w_.a.m.f.a(list2));
                 }
                 if (z && !pendantClassifyEntity2.getPendantClassifyName().equals("未分类")) {
                     m.b().i(pendantClassifyEntity2);
@@ -199,10 +199,10 @@ public class PendantBatchClassifyActivity extends BaseActivity {
             }
             PendantBatchClassifyActivity.this.m.clear();
             PendantBatchClassifyActivity.this.U();
-            if (f.r.a.n.d.e) {
-                f.w.a.m.b.f("贴纸移动成功");
+            if (f.r_.a.n.d.e) {
+                f.w_.a.m.b.f("贴纸移动成功");
             } else {
-                f.w.a.m.b.f("挂件移动成功");
+                f.w_.a.m.b.f("挂件移动成功");
             }
             q.a.a.c.c().l(new p("pendant_classify_refresh"));
             PendantBatchClassifyActivity.this.V();
@@ -221,19 +221,19 @@ public class PendantBatchClassifyActivity extends BaseActivity {
         public void onClick(View view) {
             String a = this.a.a();
             if (TextUtils.isEmpty(a)) {
-                f.w.a.m.b.f("分类名称不能为空");
+                f.w_.a.m.b.f("分类名称不能为空");
                 return;
             }
             if (a.length() > 5) {
-                f.w.a.m.b.f("分类名称不能超过5个字");
+                f.w_.a.m.b.f("分类名称不能超过5个字");
                 return;
             }
             if (PendantBatchClassifyActivity.this.T(a) || a.equals("未分类")) {
-                f.w.a.m.b.f("该分类名称已存在");
+                f.w_.a.m.b.f("该分类名称已存在");
                 return;
             }
-            f.w.a.m.b.f("添加成功");
-            PendantClassifyEntity pendantClassifyEntity = new PendantClassifyEntity(null, a, "", System.currentTimeMillis(), f.r.a.n.d.e ? 1 : 0);
+            f.w_.a.m.b.f("添加成功");
+            PendantClassifyEntity pendantClassifyEntity = new PendantClassifyEntity(null, a, "", System.currentTimeMillis(), f.r_.a.n.d.e ? 1 : 0);
             PendantBatchClassifyActivity.this.h.add(pendantClassifyEntity);
             PendantBatchClassifyActivity.this.g.notifyDataSetChanged();
             m.b().c(pendantClassifyEntity);
@@ -250,7 +250,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
     }
 
     public final void P() {
-        if (f.r.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             this.p = "贴纸分类" + this.o;
         } else {
             this.p = "挂件分类" + this.o;
@@ -262,9 +262,9 @@ public class PendantBatchClassifyActivity extends BaseActivity {
     }
 
     public List<PendantCustomEntity> Q() {
-        if (!f.r.a.n.d.e) {
+        if (!f.r_.a.n.d.e) {
             ArrayList arrayList = new ArrayList();
-            List<Long> list = (List) f.w.a.m.f.c().fromJson(this.h.get(this.i).getPendantClassifyListIdsJson(), new e(this).getType());
+            List<Long> list = (List) f.w_.a.m.f.c().fromJson(this.h.get(this.i).getPendantClassifyListIdsJson(), new e(this).getType());
             if (list != null && list.size() > 0) {
                 for (Long l : list) {
                     Iterator<PendantCustomEntity> it = this.l.iterator();
@@ -284,17 +284,17 @@ public class PendantBatchClassifyActivity extends BaseActivity {
             }
             return arrayList;
         }
-        List<BgBean.RelevancePendantBean> list2 = (List) f.w.a.m.f.c().fromJson(u.a().c().getPendantListJson(), new c(this).getType());
+        List<BgBean.RelevancePendantBean> list2 = (List) f.w_.a.m.f.c().fromJson(u.a().c().getPendantListJson(), new c(this).getType());
         if (list2 == null) {
             list2 = new ArrayList();
         }
         ArrayList arrayList2 = new ArrayList();
-        List<Long> list3 = (List) f.w.a.m.f.c().fromJson(this.h.get(this.i).getPendantClassifyListIdsJson(), new d(this).getType());
+        List<Long> list3 = (List) f.w_.a.m.f.c().fromJson(this.h.get(this.i).getPendantClassifyListIdsJson(), new d(this).getType());
         if (list3 != null && list3.size() > 0) {
             for (Long l2 : list3) {
                 for (BgBean.RelevancePendantBean relevancePendantBean : list2) {
                     if (l2.equals(Long.valueOf(relevancePendantBean.getId()))) {
-                        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
+                        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w_.a.m.f.b(f.w_.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
                         pendantCustomEntity.setSel(false);
                         if (this.m.contains(pendantCustomEntity.getId())) {
                             pendantCustomEntity.setSel(true);
@@ -312,7 +312,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
         List<Long> h = m.b().h();
         PendantClassifyEntity pendantClassifyEntity = new PendantClassifyEntity();
         pendantClassifyEntity.setPendantClassifyName("未分类");
-        pendantClassifyEntity.setPendantClassifyListIdsJson(f.w.a.m.f.a(h));
+        pendantClassifyEntity.setPendantClassifyListIdsJson(f.w_.a.m.f.a(h));
         this.h.add(pendantClassifyEntity);
         List<PendantClassifyEntity> f2 = m.b().f();
         if (f2 != null && f2.size() > 0) {
@@ -365,7 +365,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
         this.j.addAll(Q());
         this.k.notifyDataSetChanged();
         this.tvMovetoDesc.setText("已选中" + this.m.size() + "个挂件");
-        if (f.r.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             this.tvMovetoDesc.setText("已选中" + this.m.size() + "个贴纸");
         }
     }
@@ -373,7 +373,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
     public void V() {
         ControllerService s = MyApp.q().s();
         if (s != null && s.v() == 1 && s.x() == 3) {
-            s.D('v' + f.w.a.m.f.a(m.b().e()));
+            s.D('v' + f.w_.a.m.f.a(m.b().e()));
         }
     }
 
@@ -428,7 +428,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
                     }
                 }
                 this.tvMovetoDesc.setText("已选中" + this.m.size() + "个挂件");
-                if (f.r.a.n.d.e) {
+                if (f.r_.a.n.d.e) {
                     this.tvMovetoDesc.setText("已选中" + this.m.size() + "个贴纸");
                 }
                 this.k.notifyDataSetChanged();
@@ -442,11 +442,11 @@ public class PendantBatchClassifyActivity extends BaseActivity {
                     choiseClassifyPop.a0();
                     choiseClassifyPop.f0(new f());
                     return;
-                } else if (f.r.a.n.d.e) {
-                    f.w.a.m.b.f("请选择需要移动的贴纸");
+                } else if (f.r_.a.n.d.e) {
+                    f.w_.a.m.b.f("请选择需要移动的贴纸");
                     return;
                 } else {
-                    f.w.a.m.b.f("请选择需要移动的挂件");
+                    f.w_.a.m.b.f("请选择需要移动的挂件");
                     return;
                 }
             default:
@@ -469,7 +469,7 @@ public class PendantBatchClassifyActivity extends BaseActivity {
         this.e.setIvBg(2131099969);
         this.e.f(0);
         this.tvGjOrTzText.setText("请选择挂件");
-        if (f.r.a.n.d.e) {
+        if (f.r_.a.n.d.e) {
             this.tvGjOrTzText.setText("请选择贴纸");
         }
         S();

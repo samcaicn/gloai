@@ -11,9 +11,9 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.AddBgBean;
 import com.luxin.yichuang.view.VideoPlayView2;
 import com.six.common.base.BaseActivity;
-import f.r.a.d.b;
-import f.r.a.n.c;
-import f.w.a.m.e;
+import f.r_.a.d.b;
+import f.r_.a.n.c;
+import f.w_.a.m.e;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class ForegroundPreviewActivity extends BaseActivity {

@@ -178,7 +178,7 @@ public class g {
                 StringBuilder sb2 = new StringBuilder();
                 sb2.append("on text widget illegal lp : ");
                 sb2.append(layoutParams == null ? " null" : "height == 0");
-                com.bytedance.android.live.core.b.a.a("ttlive_comment_error", sb2.toString(), new IllegalStateException());
+                com.bytedance.android.live.core.b_.a.a("ttlive_comment_error", sb2.toString(), new IllegalStateException());
                 return;
             } catch (Exception unused) {
                 return;

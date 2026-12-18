@@ -13,7 +13,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.af;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.c.f;
+import com.bytedance.android.live.liveinteract.api.c_.f;
 import com.bytedance.android.live.liveinteract.multianchor.g.g;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkAnchorApi;
 import com.bytedance.android.live.liveinteract.plantform.model.i;
@@ -288,7 +288,7 @@ public final class EqualTalkRoomFeedView extends FrameLayout implements IInterac
     public void onOnlineListChanged() {
         Disposable subscribe;
         Room room = this.f;
-        if (room == null || (subscribe = ((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 2, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"))) == null) {
+        if (room == null || (subscribe = ((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 2, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"))) == null) {
             return;
         }
         this.h.add(subscribe);

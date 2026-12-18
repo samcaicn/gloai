@@ -35,10 +35,10 @@ import kotlin.u;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u008c\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\u0000\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0010!\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\t\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\f\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\b\u0012\u0004\u0012\u00020\u00020\u00032\b\u0012\u0004\u0012\u00020\u00020\u0004B\r\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J?\u0010,\u001a\u001a\u0012\u0016\u0012\u0014\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00020/\u0012\u0004\u0012\u00020\r0.0-2\u0006\u00100\u001a\u0002012\b\u00102\u001a\u0004\u0018\u0001032\u0006\u00104\u001a\u00020)H\u0016¢\u0006\u0002\u00105J\u0018\u00106\u001a\u0002072\u0006\u0010\u001c\u001a\u00020\f2\u0006\u00108\u001a\u00020\tH\u0016J6\u00109\u001a\u0002072\u0006\u0010\u001c\u001a\u00020\f2\u0006\u0010\b\u001a\u00020\t2\u0012\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020&0%2\b\u0010*\u001a\u0004\u0018\u00010\tH\u0016J\u0010\u0010:\u001a\u0004\u0018\u00010\u00022\u0006\u0010;\u001a\u00020\tJ\b\u0010<\u001a\u00020\tH\u0004J\b\u0010=\u001a\u00020\tH\u0004J\u0018\u0010>\u001a\u0002072\u0006\u0010?\u001a\u00020\u00022\u0006\u0010@\u001a\u00020\rH\u0002J\u0018\u0010A\u001a\u0002072\u0006\u0010?\u001a\u00020\u00022\u0006\u0010@\u001a\u00020\rH\u0002J\u0010\u0010B\u001a\u0002072\b\u0010*\u001a\u0004\u0018\u00010\tR\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R'\u0010\n\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\r0\u000b8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0010\u0010\u0011\u001a\u0004\b\u000e\u0010\u000fR\u001b\u0010\u0012\u001a\u00020\u00138BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0016\u0010\u0011\u001a\u0004\b\u0014\u0010\u0015R'\u0010\u0017\u001a\u000e\u0012\u0004\u0012\u00020\f\u0012\u0004\u0012\u00020\u00020\u00188VX\u0096\u0084\u0002¢\u0006\f\n\u0004\b\u001b\u0010\u0011\u001a\u0004\b\u0019\u0010\u001aR\u000e\u0010\u001c\u001a\u00020\fX\u0082.¢\u0006\u0002\n\u0000R\u001b\u0010\u001d\u001a\u00020\u001e8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b!\u0010\u0011\u001a\u0004\b\u001f\u0010 R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\"\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010#X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010$\u001a\u000e\u0012\u0004\u0012\u00020\t\u0012\u0004\u0012\u00020&0%X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010'\u001a\b\u0012\u0004\u0012\u00020)0(X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010+\u001a\u00020\tX\u0082.¢\u0006\u0002\n\u0000¨\u0006C"}, d2 = {"Lcom/bytedance/android/livesdk/feed/squarefeed/vm/OpenFeedViewModel;", "Lcom/bytedance/android/live/core/paging/viewmodel/PagingViewModel;", "Lcom/bytedance/android/live/base/model/feed/FeedItem;", "Lcom/bytedance/android/live/core/paging/datasource/PagingLoadCallback;", "Lcom/bytedance/android/livesdk/feed/squarefeed/vm/IOpenFeedViewModel;", "feedListConfig", "Lcom/bytedance/android/livesdk/feed/squarefeed/IFeedListConfig;", "(Lcom/bytedance/android/livesdk/feed/squarefeed/IFeedListConfig;)V", "enterSource", "", "extraCache", "Lcom/bytedance/android/live/core/cache/Cache;", "Lcom/bytedance/android/livesdk/feed/model/FeedDataKey;", "Lcom/bytedance/android/live/base/model/feed/FeedExtra;", "getExtraCache", "()Lcom/bytedance/android/live/core/cache/Cache;", "extraCache$delegate", "Lkotlin/Lazy;", "feedApi", "Lcom/bytedance/android/live/core/feed/FeedApi;", "getFeedApi", "()Lcom/bytedance/android/live/core/feed/FeedApi;", "feedApi$delegate", "feedCache", "Lcom/bytedance/android/live/core/cache/ListCache;", "getFeedCache", "()Lcom/bytedance/android/live/core/cache/ListCache;", "feedCache$delegate", "feedDataKey", "feedItemFilter", "Lcom/bytedance/android/livesdk/feed/squarefeed/filter/FeedItemFilter;", "getFeedItemFilter", "()Lcom/bytedance/android/livesdk/feed/squarefeed/filter/FeedItemFilter;", "feedItemFilter$delegate", "listing", "Lcom/bytedance/android/live/core/paging/Listing;", "params", "", "", "pos", "Landroidx/lifecycle/MutableLiveData;", "", "reqFrom", IHostAction.BUNDLE_URL, "createObservable", "Lio/reactivex/Observable;", "Landroid/util/Pair;", "", "initial", "", "key", "", "pageSize", "(ZLjava/lang/Long;I)Lio/reactivex/Observable;", "deleteItem", "", "roomId", "fetch", "getFeedItem", "id", "getLoadMoreFrom", "getRefreshFrom", "handleFeedAdParams", "item", "extra", "handleRoomParams", "refresh", "livefeed_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.feed.squarefeed.d.b, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d.a<FeedItem> implements com.bytedance.android.live.core.e.c.b<FeedItem>, IOpenFeedViewModel<FeedItem> {
+public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d.a<FeedItem> implements com.bytedance.android.live.core.e.c_.b<FeedItem>, IOpenFeedViewModel<FeedItem> {
     private String a;
     private Map<String, Object> b;
-    private com.bytedance.android.livesdk.feed.k.c c;
+    private com.bytedance.android.livesdk.feed.k_.c c;
     private String d;
     private final g e;
     private final g f;
@@ -49,8 +49,8 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
     private MutableLiveData<Integer> k;
     private final IFeedListConfig l;
 
-    private final com.bytedance.android.live.core.a.a<com.bytedance.android.livesdk.feed.k.c, com.bytedance.android.live.base.model.feed.a> n() {
-        return (com.bytedance.android.live.core.a.a) ZeusTransformUtils.preCheckCast(this.f.a(), com.bytedance.android.live.core.a.a.class, "com.byted.broadcast.lite");
+    private final com.bytedance.android.live.core.a_.a<com.bytedance.android.livesdk.feed.k_.c, com.bytedance.android.live.base.model.feed.a> n() {
+        return (com.bytedance.android.live.core.a_.a) ZeusTransformUtils.preCheckCast(this.f.a(), com.bytedance.android.live.core.a_.a.class, "com.byted.broadcast.lite");
     }
 
     private final FeedApi o() {
@@ -62,8 +62,8 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
         return (FeedItemFilter) ZeusTransformUtils.preCheckCast(this.i.a(), FeedItemFilter.class, "com.byted.broadcast.lite");
     }
 
-    public com.bytedance.android.live.core.a.b<com.bytedance.android.livesdk.feed.k.c, FeedItem> k() {
-        return (com.bytedance.android.live.core.a.b) ZeusTransformUtils.preCheckCast(this.e.a(), com.bytedance.android.live.core.a.b.class, "com.byted.broadcast.lite");
+    public com.bytedance.android.live.core.a_.b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> k() {
+        return (com.bytedance.android.live.core.a_.b) ZeusTransformUtils.preCheckCast(this.e.a(), com.bytedance.android.live.core.a_.b.class, "com.byted.broadcast.lite");
     }
 
     public final String l() {
@@ -82,7 +82,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
         }
 
         public /* synthetic */ Object apply(Object obj) {
-            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite"));
+            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite"));
         }
 
         public final Pair<List<FeedItem>, com.bytedance.android.live.base.model.feed.a> a(com.bytedance.android.live.network.response.a<FeedItem, com.bytedance.android.live.base.model.feed.a> aVar) {
@@ -113,7 +113,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "item", "Lcom/bytedance/android/live/base/model/feed/FeedItem;", "test"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.feed.squarefeed.d.b$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class f<T> implements com.bytedance.android.live.core.a.g<FeedItem> {
+    public static final class f<T> implements com.bytedance.android.live.core.a_.g<FeedItem> {
         final /* synthetic */ String a;
 
         f(String str) {
@@ -162,7 +162,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "Lcom/bytedance/android/live/core/cache/MemoryListCache;", "Lcom/bytedance/android/livesdk/feed/model/FeedDataKey;", "Lcom/bytedance/android/live/base/model/feed/FeedItem;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.feed.squarefeed.d.b$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class d extends m implements Function0<com.bytedance.android.live.core.a.f<com.bytedance.android.livesdk.feed.k.c, FeedItem>> {
+    static final class d extends m implements Function0<com.bytedance.android.live.core.a_.f<com.bytedance.android.livesdk.feed.k_.c, FeedItem>> {
         public static final d a = new d();
 
         d() {
@@ -170,8 +170,8 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.bytedance.android.live.core.a.f<com.bytedance.android.livesdk.feed.k.c, FeedItem> invoke() {
-            return new com.bytedance.android.live.core.a.f<>();
+        public final com.bytedance.android.live.core.a_.f<com.bytedance.android.livesdk.feed.k_.c, FeedItem> invoke() {
+            return new com.bytedance.android.live.core.a_.f<>();
         }
     }
 
@@ -179,7 +179,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u000e\u0012\u0004\u0012\u00020\u0002\u0012\u0004\u0012\u00020\u00030\u0001H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "Lcom/bytedance/android/live/core/cache/MemoryCache;", "Lcom/bytedance/android/livesdk/feed/model/FeedDataKey;", "Lcom/bytedance/android/live/base/model/feed/FeedExtra;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.feed.squarefeed.d.b$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class b extends m implements Function0<com.bytedance.android.live.core.a.e<com.bytedance.android.livesdk.feed.k.c, com.bytedance.android.live.base.model.feed.a>> {
+    static final class b extends m implements Function0<com.bytedance.android.live.core.a_.e<com.bytedance.android.livesdk.feed.k_.c, com.bytedance.android.live.base.model.feed.a>> {
         public static final b a = new b();
 
         b() {
@@ -187,8 +187,8 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.bytedance.android.live.core.a.e<com.bytedance.android.livesdk.feed.k.c, com.bytedance.android.live.base.model.feed.a> invoke() {
-            return new com.bytedance.android.live.core.a.e<>();
+        public final com.bytedance.android.live.core.a_.e<com.bytedance.android.livesdk.feed.k_.c, com.bytedance.android.live.base.model.feed.a> invoke() {
+            return new com.bytedance.android.live.core.a_.e<>();
         }
     }
 
@@ -205,7 +205,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final FeedApi invoke() {
-            return (FeedApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FeedApi.class), FeedApi.class, "com.byted.broadcast.lite");
+            return (FeedApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FeedApi.class), FeedApi.class, "com.byted.broadcast.lite");
         }
     }
 
@@ -227,7 +227,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
     }
 
     @Override // com.bytedance.android.livesdk.feed.squarefeed.vm.IOpenFeedViewModel
-    public void a(com.bytedance.android.livesdk.feed.k.c cVar, String str, Map<String, Object> map, String str2) {
+    public void a(com.bytedance.android.livesdk.feed.k_.c cVar, String str, Map<String, Object> map, String str2) {
         Map<String, Object> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         l.d(cVar, "feedDataKey");
         l.d(str, "enterSource");
@@ -239,7 +239,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
         this.a = str;
         this.b = map2;
         this.j = str2;
-        com.bytedance.android.live.core.e.b<FeedItem> r = new com.bytedance.android.live.core.e.b.d().a((com.bytedance.android.live.core.e.c.b) ZeusTransformUtils.preCheckCast(this, com.bytedance.android.live.core.e.c.b.class, "com.byted.broadcast.lite")).a(cVar).a(k(), n()).a(new PagedList.Config.Builder().setEnablePlaceholders(false).setPageSize(this.l.x()).setPrefetchDistance(this.l.y()).setInitialLoadSizeHint(this.l.x()).build()).r();
+        com.bytedance.android.live.core.e.b<FeedItem> r = new com.bytedance.android.live.core.e.b_.d().a((com.bytedance.android.live.core.e.c_.b) ZeusTransformUtils.preCheckCast(this, com.bytedance.android.live.core.e.c_.b.class, "com.byted.broadcast.lite")).a(cVar).a(k(), n()).a(new PagedList.Config.Builder().setEnablePlaceholders(false).setPageSize(this.l.x()).setPrefetchDistance(this.l.y()).setInitialLoadSizeHint(this.l.x()).build()).r();
         this.g = r;
         a(r);
     }
@@ -251,7 +251,7 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
         }
     }
 
-    public void a(com.bytedance.android.livesdk.feed.k.c cVar, String str) {
+    public void a(com.bytedance.android.livesdk.feed.k_.c cVar, String str) {
         l.d(cVar, "feedDataKey");
         l.d(str, "roomId");
         FeedItem b2 = b(str);
@@ -266,12 +266,12 @@ public final class OpenFeedViewModel extends com.bytedance.android.live.core.e.d
 
     public final FeedItem b(String str) {
         l.d(str, "id");
-        com.bytedance.android.live.core.a.b<com.bytedance.android.livesdk.feed.k.c, FeedItem> k = k();
-        com.bytedance.android.livesdk.feed.k.c cVar = this.c;
+        com.bytedance.android.live.core.a_.b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> k = k();
+        com.bytedance.android.livesdk.feed.k_.c cVar = this.c;
         if (cVar == null) {
             l.c("feedDataKey");
         }
-        return (FeedItem) ZeusTransformUtils.preCheckCast(k.a(cVar, (com.bytedance.android.live.core.a.g) ZeusTransformUtils.preCheckCast(new f(str), com.bytedance.android.live.core.a.g.class, "com.byted.broadcast.lite")), FeedItem.class, "com.byted.broadcast.lite");
+        return (FeedItem) ZeusTransformUtils.preCheckCast(k.a(cVar, (com.bytedance.android.live.core.a_.g) ZeusTransformUtils.preCheckCast(new f(str), com.bytedance.android.live.core.a_.g.class, "com.byted.broadcast.lite")), FeedItem.class, "com.byted.broadcast.lite");
     }
 
     /* JADX INFO: Access modifiers changed from: private */

@@ -53,12 +53,12 @@ public class a implements WeakHandler.IHandler {
             Exception exc = (Exception) ZeusTransformUtils.preCheckCast(message.obj, Exception.class, "com.byted.broadcast.lite");
             b bVar2 = this.a;
             if (bVar2 != null) {
-                bVar2.a((com.bytedance.android.livesdk.kickout.b.a) null, exc);
+                bVar2.a((com.bytedance.android.livesdk.kickout.b_.a) null, exc);
                 return;
             }
             return;
         }
-        com.bytedance.android.livesdk.kickout.b.a aVar = (com.bytedance.android.livesdk.kickout.b.a) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.livesdk.kickout.b.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.kickout.b_.a aVar = (com.bytedance.android.livesdk.kickout.b_.a) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.livesdk.kickout.b_.a.class, "com.byted.broadcast.lite");
         if (aVar != null) {
             b bVar3 = this.a;
             if (bVar3 != null) {
@@ -76,7 +76,7 @@ public class a implements WeakHandler.IHandler {
             unKickOut = ((BannedApiV2) ZeusTransformUtils.preCheckCast(h.k().b().a(BannedApiV2.class), BannedApiV2.class, "com.byted.broadcast.lite")).unKickOut(j, str, str2);
         }
         final int i = z ? 1 : 2;
-        unKickOut.compose(j.a()).subscribe(new Consumer<d<Void>>() { // from class: com.bytedance.android.livesdk.kickout.a.1
+        unKickOut.compose(j.a()).subscribe(new Consumer<d<Void>>() { // from class: com.bytedance.android.livesdk.kickout.a_.1
             public /* synthetic */ void accept(Object obj) throws Exception {
                 a((d) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
             }
@@ -86,7 +86,7 @@ public class a implements WeakHandler.IHandler {
                     a.this.b.sendMessage(a.this.b.obtainMessage(i));
                 }
             }
-        }, new Consumer<Throwable>() { // from class: com.bytedance.android.livesdk.kickout.a.2
+        }, new Consumer<Throwable>() { // from class: com.bytedance.android.livesdk.kickout.a_.2
             public /* synthetic */ void accept(Object obj) throws Exception {
                 a((Throwable) ZeusTransformUtils.preCheckCast(obj, Throwable.class, "com.byted.broadcast.lite"));
             }
@@ -103,7 +103,7 @@ public class a implements WeakHandler.IHandler {
     }
 
     public void a(long j, String str, int i, int i2) {
-        Observable<com.bytedance.android.live.network.response.b<Object, com.bytedance.android.livesdk.kickout.b.a>> bannedTalkList;
+        Observable<com.bytedance.android.live.network.response.b<Object, com.bytedance.android.livesdk.kickout.b_.a>> bannedTalkList;
         if (this.c) {
             b bVar = this.a;
             if (bVar != null) {

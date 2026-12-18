@@ -13,7 +13,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.SearchCall
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.list.SearchData;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.common.e;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

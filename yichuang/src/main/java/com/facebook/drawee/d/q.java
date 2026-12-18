@@ -22,7 +22,7 @@ public class q {
         public static final b f = e.j;
         public static final b g = d.j;
         public static final b h = k.j;
-        public static final b i = f.j;
+        public static final b i = f.j_;
 
         Matrix a(Matrix matrix, Rect rect, int i2, int i3, float f2, float f3);
     }
@@ -44,8 +44,8 @@ public class q {
         if (ZeusTransformUtils.instanceOf(drawable, com.facebook.drawee.d.c.class)) {
             return a(((com.facebook.drawee.d.c) ZeusTransformUtils.preCheckCast(drawable, com.facebook.drawee.d.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a());
         }
-        if (ZeusTransformUtils.instanceOf(drawable, com.facebook.drawee.d.a.class)) {
-            com.facebook.drawee.d.a aVar = (com.facebook.drawee.d.a) ZeusTransformUtils.preCheckCast(drawable, com.facebook.drawee.d.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        if (ZeusTransformUtils.instanceOf(drawable, com.facebook.drawee.d.a_.class)) {
+            com.facebook.drawee.d.a aVar = (com.facebook.drawee.d.a) ZeusTransformUtils.preCheckCast(drawable, com.facebook.drawee.d.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             int a2 = aVar.a();
             for (int i2 = 0; i2 < a2; i2++) {
                 p a3 = a(aVar.a(i2));

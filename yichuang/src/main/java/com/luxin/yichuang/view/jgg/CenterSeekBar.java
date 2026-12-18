@@ -197,7 +197,7 @@ public class CenterSeekBar extends View {
                 int i5 = this.f233f;
                 this.h = (((i4 - i5) * i3) / (i - i2)) + (i5 / 2);
                 this.u = i2 + i3;
-                f.w.a.m.a.b("aaae", "this.progress：" + this.u);
+                f.w_.a.m.a.b("aaae", "this.progress：" + this.u);
                 int i6 = this.s;
                 if (i3 <= i6) {
                     int i7 = this.u;

@@ -1,7 +1,0 @@
-package com.monitor.cloudmessage.a;
-
-/* compiled from: ITemplateConsumer.java */
-/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public interface d extends c {
-    String b();
-}

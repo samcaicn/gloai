@@ -1,6 +1,6 @@
 package com.bytedance.android.live.textmessage.util;
 
-import com.bytedance.android.live.textmessage.g.a.a;
+import com.bytedance.android.live.textmessage.g.a_.a;
 import com.bytedance.android.livesdk.chatroom.textmessage.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayDeque;

@@ -49,7 +49,7 @@ public interface IBroadcastService extends IService {
 
     com.bytedance.android.live.broadcast.api.c.e createCoverController(Fragment fragment, Room room);
 
-    com.bytedance.android.live.broadcast.api.a.a createDutyGiftBaseControlPresenter(Room room, com.bytedance.ies.sdk.widgets.a aVar);
+    com.bytedance.android.live.broadcast.api.a_.a createDutyGiftBaseControlPresenter(Room room, com.bytedance.ies.sdk.widgets.a aVar);
 
     IEffectGameControlService createEffectGameControl();
 

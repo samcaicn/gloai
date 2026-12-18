@@ -635,7 +635,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
             getWindow().setNavigationBarColor(-16777216);
         }
         super.show();
-        com.bytedance.android.livesdk.c.a().a("MORE", this);
+        com.bytedance.android.livesdk.c_.a().a("MORE", this);
         this.y = false;
         if (this.a.contains(ToolbarButton.ROOM_INTRO)) {
             n.b c = this.r.c(ToolbarButton.ROOM_INTRO);
@@ -651,7 +651,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
 
     public void dismiss() {
         super.dismiss();
-        com.bytedance.android.livesdk.c.a().a("MORE");
+        com.bytedance.android.livesdk.c_.a().a("MORE");
     }
 
     public void a() {

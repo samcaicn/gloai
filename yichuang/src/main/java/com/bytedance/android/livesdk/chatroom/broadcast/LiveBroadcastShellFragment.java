@@ -165,9 +165,9 @@ public final class LiveBroadcastShellFragment extends com.bytedance.android.live
         if (bundle != null) {
             bundle.putBoolean("from_trial", z);
         }
-        Fragment createLiveBroadcastFragment = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createLiveBroadcastFragment((com.bytedance.android.live.broadcast.api.a) ZeusTransformUtils.preCheckCast(this, com.bytedance.android.live.broadcast.api.a.class, "com.byted.broadcast.lite"), bundle);
-        if (ZeusTransformUtils.instanceOf(createLiveBroadcastFragment, com.bytedance.android.live.room.b.class)) {
-            this.c = (com.bytedance.android.live.room.b) ZeusTransformUtils.preCheckCast(createLiveBroadcastFragment, com.bytedance.android.live.room.b.class, "com.byted.broadcast.lite");
+        Fragment createLiveBroadcastFragment = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createLiveBroadcastFragment((com.bytedance.android.live.broadcast.api.a) ZeusTransformUtils.preCheckCast(this, com.bytedance.android.live.broadcast.api.a_.class, "com.byted.broadcast.lite"), bundle);
+        if (ZeusTransformUtils.instanceOf(createLiveBroadcastFragment, com.bytedance.android.live.room.b_.class)) {
+            this.c = (com.bytedance.android.live.room.b) ZeusTransformUtils.preCheckCast(createLiveBroadcastFragment, com.bytedance.android.live.room.b_.class, "com.byted.broadcast.lite");
         }
         supportFragmentManager.beginTransaction().add(ZeusTransformUtils.mapRes(R.id.core_container, "id", "core_container"), createLiveBroadcastFragment, "IBroadcastCoreFragment").commit();
     }

@@ -30,9 +30,9 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.i0;
-import f.r.a.d.s0;
-import f.w.a.f.h.m;
+import f.r_.a.d.i0;
+import f.r_.a.d.s0;
+import f.w_.a.f.h_.m;
 import java.util.ArrayList;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
@@ -54,7 +54,7 @@ public class SceneSonFragment extends BaseFragment {
 
     @BindView(R.id.recycler_view)
     public RecyclerView recyclerView;
-    public f.r.a.f.e s;
+    public f.r_.a.f.e s;
 
     @BindView(R.id.smartRefreshLayout)
     public SmartRefreshLayout smartRefreshLayout;
@@ -115,12 +115,12 @@ public class SceneSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.u.a.a.b.c.e {
+    public class b implements f.u_.a.a.b.c.e {
         public b() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // f.u_.a.a.b.c.e
+        public void c(f.u_.a.a.b.a.f fVar) {
             if (SceneSonFragment.this.k) {
                 SceneSonFragment.this.C();
             }
@@ -128,13 +128,13 @@ public class SceneSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.u.a.a.b.c.g {
+    public class c implements f.u_.a.a.b.c.g {
         public c() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // f.u_.a.a.b.c.g
+        public void a(@NonNull f.u_.a.a.b.a.f fVar) {
+            f.w_.a.m.a.a("onRefresh");
             SceneSonFragment.this.i = 1;
             SceneSonFragment.this.m.removeAllFooterView();
             SceneSonFragment.this.smartRefreshLayout.z(true);
@@ -149,15 +149,15 @@ public class SceneSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.i.a.a.a.g.d {
+    public class e implements f.i_.a.a.a.g.d {
         public e() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(SceneSonFragment.this.e(), 3);
             } else {
-                ScDetailsActivity.O0(SceneSonFragment.this.e(), 2, f.w.a.m.f.a(SceneSonFragment.this.m.getData().get(i)));
+                ScDetailsActivity.O0(SceneSonFragment.this.e(), 2, f.w_.a.m.f.a(SceneSonFragment.this.m.getData().get(i)));
             }
         }
     }
@@ -238,7 +238,7 @@ public class SceneSonFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<MaterialHotListBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据获取失败！");
+                f.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             SceneSonFragment sceneSonFragment = SceneSonFragment.this;
@@ -341,14 +341,14 @@ public class SceneSonFragment extends BaseFragment {
     public final void B() {
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setLiveType(0);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             commonRequest.setLiveType(1);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).y1(commonRequest).f(b()), new h());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).y1(commonRequest).f(b()), new h());
     }
 
     public final void C() {
-        f.w.a.m.a.a("getMaterialList");
+        f.w_.a.m.a.a("getMaterialList");
         if (!TextUtils.isEmpty(this.r) && (this.r.equals("金牌会员专属") || this.r.equals("特供会员专属") || this.r.equals("特惠会员专属") || this.r.equals("特邀会员专属") || this.r.equals("免费场景") || this.r.equals("场景示例") || this.r.equals("普通VIP专属"))) {
             E();
             return;
@@ -358,7 +358,7 @@ public class SceneSonFragment extends BaseFragment {
             this.smartRefreshLayout.A(false);
             this.smartRefreshLayout.z(false);
             this.n.clear();
-            List<DownloadedSceneEntity> e2 = f.r.a.n.g.f.b().e();
+            List<DownloadedSceneEntity> e2 = f.r_.a.n.g.f.b().e();
             if (e2 != null && e2.size() != 0) {
                 Gson gson = new Gson();
                 this.n.addAll((ArrayList) gson.fromJson(gson.toJson(e2), new f(this).getType()));
@@ -382,25 +382,25 @@ public class SceneSonFragment extends BaseFragment {
         materialListRequest.setPageNum(this.i);
         materialListRequest.setPageSize(this.j);
         materialListRequest.setLiveType(0);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (f.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             materialListRequest.setLiveType(1);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).W2(materialListRequest).f(b()), new g());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).W2(materialListRequest).f(b()), new g());
     }
 
     public final void D() {
-        f.w.a.m.a.a("getNewestMaterialList");
+        f.w_.a.m.a.a("getNewestMaterialList");
         if (this.m.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setPageNum(this.i);
         commonRequest.setPageSize(this.j);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).i0(commonRequest).f(b()), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).i0(commonRequest).f(b()), new i());
     }
 
     public final void E() {
-        f.w.a.m.a.a("meterialByVip");
+        f.w_.a.m.a.a("meterialByVip");
         if (this.m.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
@@ -408,10 +408,10 @@ public class SceneSonFragment extends BaseFragment {
         commonRequest.setVip(this.g);
         commonRequest.setPageNum(this.i);
         commonRequest.setPageSize(this.j);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U0(commonRequest).f(b()), new a());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).U0(commonRequest).f(b()), new a());
     }
 
-    public void H(f.r.a.f.e eVar) {
+    public void H(f.r_.a.f.e eVar) {
         this.s = eVar;
     }
 
@@ -419,7 +419,7 @@ public class SceneSonFragment extends BaseFragment {
         MaterialHotListBean.HotListBean hotListBean2 = this.q;
         if (hotListBean2 == null || hotListBean2.getId() != hotListBean.getId()) {
             this.q = hotListBean;
-            f.r.a.f.e eVar = this.s;
+            f.r_.a.f.e eVar = this.s;
             if (eVar != null) {
                 eVar.b(hotListBean);
             }
@@ -441,7 +441,7 @@ public class SceneSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(f.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -486,14 +486,14 @@ public class SceneSonFragment extends BaseFragment {
     public void onDestroy() {
         m.j().f();
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
         this.o = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.l = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -510,14 +510,14 @@ public class SceneSonFragment extends BaseFragment {
             this.i = 1;
             C();
         }
-        f.w.a.m.a.a("onResume");
+        f.w_.a.m.a.a("onResume");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onStop() {
         super.onStop();
         this.p = false;
-        f.w.a.m.a.a("onStop");
+        f.w_.a.m.a.a("onStop");
     }
 
     @l(threadMode = ThreadMode.MAIN)

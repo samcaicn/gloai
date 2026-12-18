@@ -58,7 +58,7 @@ public final class LiveRecordPublishProgressWidget extends LiveRecyclableWidget 
         } else if (i == 4) {
             a(progress);
         }
-        com.bytedance.android.live.core.b.a.e("LiveRecordPublishProgressWidget", "publish video status:" + status.name() + " progress:" + progress);
+        com.bytedance.android.live.core.b_.a.e("LiveRecordPublishProgressWidget", "publish video status:" + status.name() + " progress:" + progress);
     }
 
     public void onChange(ILiveRecordService.RecordStatus status) {

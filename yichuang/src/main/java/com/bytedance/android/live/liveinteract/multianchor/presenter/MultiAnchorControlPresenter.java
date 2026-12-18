@@ -12,7 +12,7 @@ import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.linker.LinkerEnterContent;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;
 import io.reactivex.functions.Consumer;
@@ -130,7 +130,7 @@ public final class MultiAnchorControlPresenter extends n<IMultiAnchorControlView
         if (aVar != null) {
             aVar.a("data_interact_update_room_done", (Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar = this.d;
         if (dVar != null) {
             dVar.a(MessageType.LINKER.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
         }
@@ -152,19 +152,19 @@ public final class MultiAnchorControlPresenter extends n<IMultiAnchorControlView
             return;
         }
         long longValue = ((Number) ZeusTransformUtils.preCheckCast(l, Number.class, "com.byted.broadcast.lite")).longValue();
-        com.bytedance.android.live.core.b.a.c("ttlive_anchor_link", "loadMultiAnchorWidget, channelId=" + longValue);
+        com.bytedance.android.live.core.b_.a.c("ttlive_anchor_link", "loadMultiAnchorWidget, channelId=" + longValue);
         com.bytedance.android.live.linkpk.c.h().f4368c = longValue;
         ((IMultiAnchorControlView) ZeusTransformUtils.preCheckCast(getViewInterface(), IMultiAnchorControlView.class, "com.byted.broadcast.lite")).g();
     }
 
     public final void a(String str) {
         kotlin.jvm.internal.l.d(str, "reqSrc");
-        ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).finishV3(this.f5684a.f4368c, 0, 7, str).as((ObservableConverter) ZeusTransformUtils.preCheckCast(r(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
+        ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).finishV3(this.f5684a.f4368c, 0, 7, str).as((ObservableConverter) ZeusTransformUtils.preCheckCast(r(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         List list;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, ch.class) && ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).c == 7 && ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).a == 6 && !a()) {
             com.bytedance.android.live.linkpk.c.h().f4368c = ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).b;
             IMultiAnchorControlView iMultiAnchorControlView = (IMultiAnchorControlView) ZeusTransformUtils.preCheckCast(getViewInterface(), IMultiAnchorControlView.class, "com.byted.broadcast.lite");

@@ -41,7 +41,7 @@ public class a extends d implements c.a {
     }
 
     public a(d.a aVar, Handler handler) {
-        d.a aVar2 = (d.a) ZeusTransformUtils.wrapperContextForParams(aVar, d.a.class, "com.byted.broadcast.lite");
+        d.a aVar2 = (d.a) ZeusTransformUtils.wrapperContextForParams(aVar, d.a_.class, "com.byted.broadcast.lite");
         this.i = false;
         this.f455e = true;
         this.f456f = false;

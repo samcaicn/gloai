@@ -17,7 +17,7 @@ public class d {
     private com.bytedance.e.c.d.a i;
 
     static /* synthetic */ com.bytedance.e.c.d.a a(d dVar, com.bytedance.e.c.d.a aVar) {
-        com.bytedance.e.c.d.a aVar2 = (com.bytedance.e.c.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.e.c.d.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.bytedance.e.c.d.a aVar2 = (com.bytedance.e.c.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.e.c.d.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         dVar.i = aVar2;
         return aVar2;
     }
@@ -86,7 +86,7 @@ public class d {
         }
 
         public a a(com.bytedance.e.c.d.a aVar) {
-            this.f = (com.bytedance.e.c.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.e.c.d.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            this.f = (com.bytedance.e.c.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.e.c.d.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             return this;
         }
 

@@ -7,7 +7,7 @@ import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.util.Pair;
 import com.bytedance.apm.common.utility.NetworkUtils;
-import f.h.b.a.d.f;
+import f.h_.b.a.d.f;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -73,7 +73,7 @@ public class j {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public static f.h.b.a.a.a a(java.lang.String r10, byte[] r11, com.bytedance.framwork.core.fg.j.a r12, java.lang.String r13, boolean r14, java.util.Map<java.lang.String, java.lang.String> r15) {
+    public static f.h_.b.a.a.a a(java.lang.String r10, byte[] r11, com.bytedance.framwork.core.fg.j.a r12, java.lang.String r13, boolean r14, java.util.Map<java.lang.String, java.lang.String> r15) {
         /*
             r2 = 0
             if (r10 != 0) goto L4
@@ -156,7 +156,7 @@ public class j {
             r8 = 1
             java.lang.String r6 = "POST"
             r9 = r15
-            f.h.b.a.a.a r0 = b(r2, r3, r4, r5, r6, r7, r8, r9)
+            f.h_.b.a.a.a r0 = b(r2, r3, r4, r5, r6, r7, r8, r9)
             return r0
         L91:
             r6 = 1
@@ -168,13 +168,13 @@ public class j {
             r5 = r6
             r6 = r7
             r7 = r15
-            f.h.b.a.a.a r0 = b(r0, r1, r2, r3, r4, r5, r6, r7)
+            f.h_.b.a.a.a r0 = b(r0, r1, r2, r3, r4, r5, r6, r7)
             return r0
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.framwork.core.fg.j.a(java.lang.String, byte[], com.bytedance.framwork.core.fg.j$a, java.lang.String, boolean, java.util.Map):f.h.b.a.a.a");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.framwork.core.fg.j.a(java.lang.String, byte[], com.bytedance.framwork.core.fg.j$a, java.lang.String, boolean, java.util.Map):f.h_.b.a.a.a");
     }
 
-    public static f.h.b.a.a.a b(String str, byte[] bArr, String str2, String str3, String str4, boolean z, boolean z2, Map<String, String> map) {
+    public static f.h_.b.a.a.a b(String str, byte[] bArr, String str2, String str3, String str4, boolean z, boolean z2, Map<String, String> map) {
         HttpURLConnection httpURLConnection;
         byte[] d;
         DataOutputStream dataOutputStream;
@@ -225,10 +225,10 @@ public class j {
                             try {
                                 dataOutputStream.write(bArr);
                                 dataOutputStream.flush();
-                                f.h.b.a.d.d.a(dataOutputStream);
+                                f.h_.b.a.d.d.a(dataOutputStream);
                             } catch (Throwable th) {
                                 th = th;
-                                f.h.b.a.d.d.a(dataOutputStream);
+                                f.h_.b.a.d.d.a(dataOutputStream);
                                 throw th;
                             }
                         } catch (Throwable th2) {
@@ -246,11 +246,11 @@ public class j {
                                     GZIPInputStream gZIPInputStream = new GZIPInputStream(inputStream2);
                                     try {
                                         d = d(gZIPInputStream);
-                                        f.h.b.a.d.d.a(gZIPInputStream);
+                                        f.h_.b.a.d.d.a(gZIPInputStream);
                                     } catch (Throwable th3) {
                                         th = th3;
                                         inputStream = gZIPInputStream;
-                                        f.h.b.a.d.d.a(inputStream);
+                                        f.h_.b.a.d.d.a(inputStream);
                                         throw th;
                                     }
                                 } catch (Throwable th4) {
@@ -267,8 +267,8 @@ public class j {
                                     hashMap.put(str5, list.get(0));
                                 }
                             }
-                            f.h.b.a.a.a aVar = new f.h.b.a.a.a(responseCode, hashMap, d);
-                            f.h.b.a.d.d.a(inputStream2);
+                            f.h_.b.a.a.a aVar = new f.h_.b.a.a.a(responseCode, hashMap, d);
+                            f.h_.b.a.d.d.a(inputStream2);
                             if (httpURLConnection2 != null) {
                                 try {
                                     httpURLConnection2.disconnect();
@@ -285,7 +285,7 @@ public class j {
                             try {
                                 throw th;
                             } catch (Throwable th7) {
-                                f.h.b.a.d.d.a(inputStream);
+                                f.h_.b.a.d.d.a(inputStream);
                                 if (httpURLConnection != null) {
                                     try {
                                         httpURLConnection.disconnect();

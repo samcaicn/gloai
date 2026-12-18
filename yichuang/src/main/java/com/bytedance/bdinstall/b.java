@@ -13,24 +13,24 @@ public abstract class b implements Cloneable {
     private ak b;
     private boolean c;
     private boolean d;
-    private final com.bytedance.bdinstall.l.r<SharedPreferences> e = new com.bytedance.bdinstall.l.r<SharedPreferences>() { // from class: com.bytedance.bdinstall.b.1
-        @Override // com.bytedance.bdinstall.l.r
+    private final com.bytedance.bdinstall.l_.r<SharedPreferences> e = new com.bytedance.bdinstall.l_.r<SharedPreferences>() { // from class: com.bytedance.bdinstall.b_.1
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public SharedPreferences create(Object... objArr) {
-            String a = com.bytedance.bdinstall.l.j.a(b.this);
+            String a = com.bytedance.bdinstall.l_.j.a(b.this);
             if (TextUtils.equals(a, "ug_install_settings_pref")) {
-                return com.bytedance.bdinstall.l.j.a((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                return com.bytedance.bdinstall.l_.j.a((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
             return ((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getSharedPreferences(a, 0);
         }
     };
-    private final com.bytedance.bdinstall.l.k<SharedPreferences> f = new com.bytedance.bdinstall.l.k<SharedPreferences>() { // from class: com.bytedance.bdinstall.b.2
-        @Override // com.bytedance.bdinstall.l.k
+    private final com.bytedance.bdinstall.l_.k<SharedPreferences> f = new com.bytedance.bdinstall.l_.k<SharedPreferences>() { // from class: com.bytedance.bdinstall.b_.2
+        @Override // com.bytedance.bdinstall.l_.k
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public SharedPreferences b(String str, Object... objArr) {
-            String a = com.bytedance.bdinstall.l.j.a(b.this, str);
+            String a = com.bytedance.bdinstall.l_.j.a(b.this, str);
             if (TextUtils.equals(a, "ug_install_settings_pref_" + str)) {
-                return com.bytedance.bdinstall.l.j.a((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), str);
+                return com.bytedance.bdinstall.l_.j.a((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), str);
             }
             return ((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getSharedPreferences(a, 0);
         }

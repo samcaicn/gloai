@@ -2,9 +2,9 @@ package com.LanSongSDK.box;
 
 import android.content.Context;
 import com.LanSongSDK.box.decoder.LSONativeGifDecoder;
-import f.a.c.e2;
-import f.a.c.f1;
-import f.a.c.g1;
+import f.a_.c_.e2;
+import f.a_.c_.f1;
+import f.a_.c_.g1;
 import java.io.File;
 import java.util.concurrent.atomic.AtomicBoolean;
 

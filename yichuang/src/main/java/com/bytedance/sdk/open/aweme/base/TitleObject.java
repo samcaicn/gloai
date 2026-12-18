@@ -6,7 +6,7 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.open.aweme.base.openentity.HashtagTitleMarker;
 import com.bytedance.sdk.open.aweme.base.openentity.MentionTitleMarker;
 import com.bytedance.sdk.open.aweme.base.openentity.PublishTitleMarker;
-import com.bytedance.sdk.open.aweme.f.d;
+import com.bytedance.sdk.open.aweme.f.d_;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;

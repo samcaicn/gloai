@@ -27,7 +27,7 @@ import com.bytedance.android.livesdkapi.message.CommonMessageData;
 import com.bytedance.live.datacontext.IConstantNonNull;
 import com.bytedance.live.datacontext.IConstantNullable;
 import com.bytedance.live.datacontext.IMutableNonNull;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,7 +49,7 @@ public final class CeremonyViewModel extends ViewModel implements g {
     private final com.bytedance.ies.sdk.widgets.e<StaticBorderModel> b;
     private final com.bytedance.ies.sdk.widgets.e<DynamicBorderModel> c;
     private final kotlin.g d;
-    private com.ss.ugc.live.b.a.c.d e;
+    private com.ss.ugc.live.b.a.c_.d e;
     private Room f;
     private boolean g;
     private RoomContext h;
@@ -130,17 +130,17 @@ public final class CeremonyViewModel extends ViewModel implements g {
     }
 
     public final void d() {
-        r<com.ss.ugc.live.b.a.c.d> i;
-        com.ss.ugc.live.b.a.c.d dVar;
+        r<com.ss.ugc.live.b.a.c_.d> i;
+        com.ss.ugc.live.b.a.c_.d dVar;
         if (this.g) {
             return;
         }
         RoomContext roomContext = this.h;
-        com.ss.ugc.live.b.a.c.d dVar2 = null;
-        if (roomContext == null || (i = roomContext.i()) == null || (dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(i.c(), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")) == null) {
+        com.ss.ugc.live.b.a.c_.d dVar2 = null;
+        if (roomContext == null || (i = roomContext.i()) == null || (dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(i.c(), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")) == null) {
             com.bytedance.ies.sdk.widgets.a aVar = this.i;
             if (aVar != null) {
-                dVar2 = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+                dVar2 = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
             }
         } else {
             dVar2 = dVar;
@@ -149,7 +149,7 @@ public final class CeremonyViewModel extends ViewModel implements g {
         if (dVar2 != null) {
             dVar2.a(MessageType.PRIZE_NOTICE_MESSAGE.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar3 = this.e;
+        com.ss.ugc.live.b.a.c_.d dVar3 = this.e;
         if (dVar3 != null) {
             dVar3.a(MessageType.ROOM_BORDER_MESSAGE.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
         }
@@ -170,9 +170,9 @@ public final class CeremonyViewModel extends ViewModel implements g {
         return null;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         RoomBorderInfo roomBorderInfo;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, dd.class)) {
             a((dd) ZeusTransformUtils.preCheckCast(bVar2, dd.class, "com.byted.broadcast.lite"));
         } else {
@@ -225,9 +225,9 @@ public final class CeremonyViewModel extends ViewModel implements g {
         commonMessageData.roomId = room != null ? room.getId() : 0L;
         commonMessageData.messageId = random.nextInt(10000000);
         dzVar.baseMessage = commonMessageData;
-        com.ss.ugc.live.b.a.c.d dVar = this.e;
+        com.ss.ugc.live.b.a.c_.d dVar = this.e;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(dzVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(dzVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -319,7 +319,7 @@ public final class CeremonyViewModel extends ViewModel implements g {
         Boolean bool;
         f fVar = new f((a) ZeusTransformUtils.wrapperContextForParams(aVar, a.class, "com.byted.broadcast.lite"));
         if (f().c(j) == null) {
-            f().a((f.a) ZeusTransformUtils.preCheckCast(new e(j, fVar), f.a.class, "com.byted.broadcast.lite"));
+            f().a((f.a) ZeusTransformUtils.preCheckCast(new e(j, fVar), f.a_.class, "com.byted.broadcast.lite"));
             RoomContext roomContext = this.h;
             Boolean bool2 = null;
             if (roomContext == null || (h = roomContext.h()) == null || (bool = (Boolean) ZeusTransformUtils.preCheckCast(h.c(), Boolean.class, "com.byted.broadcast.lite")) == null) {

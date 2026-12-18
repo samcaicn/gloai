@@ -79,7 +79,7 @@ public class y {
 
     public y a(String str, String str2, f<?, ?> fVar) {
         e();
-        this.f.k.a(str, fVar);
+        this.f.k_.a(str, fVar);
         v vVar = this.j;
         if (vVar != null) {
             vVar.a(str);
@@ -94,7 +94,7 @@ public class y {
     public y a(String str, String str2, e.b bVar) {
         e.b bVar2 = (e.b) ZeusTransformUtils.wrapperContextForParams(bVar, e.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         e();
-        this.f.k.a(str, bVar2);
+        this.f.k_.a(str, bVar2);
         v vVar = this.j;
         if (vVar != null) {
             vVar.a(str);
@@ -124,7 +124,7 @@ public class y {
 
     public y a(String str, String str2) {
         e();
-        this.f.k.a(str);
+        this.f.k_.a(str);
         v vVar = this.j;
         if (vVar != null) {
             vVar.b(str);

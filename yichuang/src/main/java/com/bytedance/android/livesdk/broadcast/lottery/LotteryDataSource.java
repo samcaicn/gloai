@@ -165,7 +165,7 @@ public final class LotteryDataSource {
         Function2 function22 = (Function2) ZeusTransformUtils.wrapperContextForParams(function2, Function2.class, "com.byted.broadcast.lite");
         l.d(function12, "onResult");
         l.d(function22, "onFail");
-        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryConfig(j).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryConfig(j).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
         l.b(observeOn, "LiveClient.get().getServ…dSchedulers.mainThread())");
         Disposable subscribe = com.bytedance.android.livesdk.broadcast.game.a.a(observeOn, (Function2<? super Integer, ? super String, ab>) function22).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(function12), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…ype == 1 })\n            }");
@@ -179,7 +179,7 @@ public final class LotteryDataSource {
         l.d(str2, "conditions");
         l.d(function12, "onResult");
         l.d(function22, "onFail");
-        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).createLottery(1L, j, 1L, j2, j3, j4, str, str2, i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).createLottery(1L, j, 1L, j2, j3, j4, str, str2, i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
         l.b(observeOn, "LiveClient.get().getServ…dSchedulers.mainThread())");
         Disposable subscribe = com.bytedance.android.livesdk.broadcast.game.a.a(observeOn, (Function2<? super Integer, ? super String, ab>) function22).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(function12), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…onse.data?.lotteryInfo) }");
@@ -191,7 +191,7 @@ public final class LotteryDataSource {
         Function2 function22 = (Function2) ZeusTransformUtils.wrapperContextForParams(function2, Function2.class, "com.byted.broadcast.lite");
         l.d(function12, "onResult");
         l.d(function22, "onFail");
-        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryInfo(j, 5).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryInfo(j, 5).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
         l.b(observeOn, "LiveClient.get().getServ…dSchedulers.mainThread())");
         Disposable subscribe = com.bytedance.android.livesdk.broadcast.game.a.a(observeOn, (Function2<? super Integer, ? super String, ab>) function22).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(function12), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…onse.data?.lotteryInfo) }");
@@ -203,7 +203,7 @@ public final class LotteryDataSource {
         Function2 function22 = (Function2) ZeusTransformUtils.wrapperContextForParams(function2, Function2.class, "com.byted.broadcast.lite");
         l.d(function12, "onResult");
         l.d(function22, "onFail");
-        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryUserInfo(j, i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryUserInfo(j, i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
         l.b(observeOn, "LiveClient.get().getServ…dSchedulers.mainThread())");
         Disposable subscribe = com.bytedance.android.livesdk.broadcast.game.a.a(observeOn, (Function2<? super Integer, ? super String, ab>) function22).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(function12), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…t.invoke(response.data) }");
@@ -215,7 +215,7 @@ public final class LotteryDataSource {
         Function2 function22 = (Function2) ZeusTransformUtils.wrapperContextForParams(function2, Function2.class, "com.byted.broadcast.lite");
         l.d(function12, "onResult");
         l.d(function22, "onFail");
-        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryHistory(10, i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
+        Observable observeOn = ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryHistory(10, i).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
         l.b(observeOn, "LiveClient.get().getServ…dSchedulers.mainThread())");
         Disposable subscribe = com.bytedance.android.livesdk.broadcast.game.a.a(observeOn, (Function2<? super Integer, ? super String, ab>) function22).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(function12), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…t.invoke(response.data) }");

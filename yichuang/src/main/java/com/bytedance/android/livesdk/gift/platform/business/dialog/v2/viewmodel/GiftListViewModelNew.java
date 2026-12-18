@@ -83,12 +83,12 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
             bm.e.b bVar = (bm.e.b) ZeusTransformUtils.preCheckCast(eVar, bm.e.b.class, "com.byted.broadcast.lite");
             if (bVar != null) {
                 GiftStateMachineConfig.f fVar = (GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite");
-                if (l.a(fVar, GiftStateMachineConfig.f.b.a)) {
+                if (l.a(fVar, GiftStateMachineConfig.f.b_.a)) {
                     GiftListViewModelNew.this.e();
-                } else if (l.a(fVar, GiftStateMachineConfig.f.c.a)) {
+                } else if (l.a(fVar, GiftStateMachineConfig.f.c_.a)) {
                     GiftListViewModelNew.this.e();
-                } else if (ZeusTransformUtils.instanceOf(fVar, GiftStateMachineConfig.f.d.class)) {
-                    GiftListViewModelNew.this.a(((GiftStateMachineConfig.f.d) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.d.class, "com.byted.broadcast.lite")).getA());
+                } else if (ZeusTransformUtils.instanceOf(fVar, GiftStateMachineConfig.f.d_.class)) {
+                    GiftListViewModelNew.this.a(((GiftStateMachineConfig.f.d) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.d_.class, "com.byted.broadcast.lite")).getA());
                 }
             }
         }
@@ -169,7 +169,7 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
             r5.<init>(r3)
             r2.f = r5
             com.bytedance.android.livesdk.gift.platform.core.manager.f r3 = com.bytedance.android.livesdk.gift.platform.core.manager.f.a()
-            java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.manager.f$a> r5 = com.bytedance.android.livesdk.gift.platform.core.manager.f.a.class
+            java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.manager.f$a> r5 = com.bytedance.android.livesdk.gift.platform.core.manager.f.a_.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r4, r5, r1)
             com.bytedance.android.livesdk.gift.platform.core.manager.f$a r4 = (com.bytedance.android.livesdk.gift.platform.core.manager.f.a) r4
             r3.a(r4)
@@ -457,7 +457,7 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
     @Override // com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.AbsGiftViewModelNew
     public void c() {
         super.c();
-        com.bytedance.android.livesdk.gift.platform.core.manager.f.a().b((f.a) ZeusTransformUtils.preCheckCast(this.d, f.a.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.gift.platform.core.manager.f.a().b((f.a) ZeusTransformUtils.preCheckCast(this.d, f.a_.class, "com.byted.broadcast.lite"));
     }
 
     static /* synthetic */ void a(GiftListViewModelNew giftListViewModelNew, List list, boolean z, Function1 function1, int i, Object obj) {

@@ -67,7 +67,7 @@ import com.bytedance.android.dy.sdk.platform.ZeusPlatformUtils;
 import com.bytedance.android.live.base.api.IBaseHorizontalLiveListView;
 import com.bytedance.android.live.base.api.ILiveOuterPreviewCoverView;
 import com.bytedance.android.live.base.api.IOuterLiveService;
-import com.bytedance.android.live.base.api.callback.CommonCallback;
+import com.bytedance.android.live.base.api.callback_.CommonCallback;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -371,7 +371,7 @@ public class AwemeOpenSdkWrapper {
                     if (!it2.hasNext()) {
                         try {
                             AwemeOpenSdkWrapper.this.liveService.callExpandMethod("asyncCheckRoomAlive", jSONArray, new CommonCallback<JSONArray, String>() { // from class: com.bytedance.android.dy.sdk.internal.awemeopen.AwemeOpenSdkWrapper.4.3
-                                @Override // com.bytedance.android.live.base.api.callback.CommonCallback
+                                @Override // com.bytedance.android.live.base.api.callback_.CommonCallback
                                 public void onFail(String str) {
                                     if (str == null) {
                                         str = "回调失败但是msg为null";
@@ -379,7 +379,7 @@ public class AwemeOpenSdkWrapper {
                                     eEDetectLiveStatusCallback.onFail(str);
                                 }
 
-                                @Override // com.bytedance.android.live.base.api.callback.CommonCallback
+                                @Override // com.bytedance.android.live.base.api.callback_.CommonCallback
                                 public void onSuccess(JSONArray jSONArray2) {
                                     if (jSONArray2 == null) {
                                         eEDetectLiveStatusCallback.onFail("回调结果为null");
@@ -474,8 +474,8 @@ public class AwemeOpenSdkWrapper {
                     @Override // com.bytedance.android.dy.sdk.api.live.EELiveFollowListView
                     public void setRoomCountListener(final Callback<Integer> callback) {
                         if (callback != null) {
-                            makeFollowListView.setRoomCountListener(new com.bytedance.android.live.base.api.callback.Callback<Integer>() { // from class: com.bytedance.android.dy.sdk.internal.awemeopen.AwemeOpenSdkWrapper.4.2.1
-                                @Override // com.bytedance.android.live.base.api.callback.Callback
+                            makeFollowListView.setRoomCountListener(new com.bytedance.android.live.base.api.callback_.Callback<Integer>() { // from class: com.bytedance.android.dy.sdk.internal.awemeopen.AwemeOpenSdkWrapper.4.2.1
+                                @Override // com.bytedance.android.live.base.api.callback_.Callback
                                 public void invoke(Integer num) {
                                     callback.invoke(num);
                                 }

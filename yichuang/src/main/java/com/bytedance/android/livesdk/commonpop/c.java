@@ -6,7 +6,7 @@ import com.bytedance.android.livesdk.chatroom.presenter.n;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.message.model.x;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import org.json.JSONObject;
 
@@ -31,8 +31,8 @@ public class c extends n<d> implements g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() == null || bVar2 == null || !ZeusTransformUtils.instanceOf(bVar2, x.class)) {
             return;
         }
@@ -46,7 +46,7 @@ public class c extends n<d> implements g {
             f.a("ttlive_show_common_dialog", 0, new JSONObject());
             ((d) ZeusTransformUtils.preCheckCast(getViewInterface(), d.class, "com.byted.broadcast.lite")).a(xVar.a);
             try {
-                com.bytedance.android.live.core.b.a.b("COMMON_POPUP_DIALOG_SHOW", xVar.a);
+                com.bytedance.android.live.core.b_.a.b("COMMON_POPUP_DIALOG_SHOW", xVar.a);
             } catch (Exception e) {
                 e.printStackTrace();
             }

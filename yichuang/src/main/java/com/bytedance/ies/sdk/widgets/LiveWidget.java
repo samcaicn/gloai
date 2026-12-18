@@ -18,7 +18,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
     private static final String TAG = "LiveWidget";
     private CompositeDisposable compositeDisposable;
     private com.bytedance.android.live.core.rxutils.a lifecycleTransformer;
-    private LifecycleLogObserver mLifecycleLogObserver = com.bytedance.android.live.f.a.a();
+    private LifecycleLogObserver mLifecycleLogObserver = com.bytedance.android.live.f.a_.a();
     private Animator showAnimator;
     private com.bytedance.android.live.core.rxutils.f transformer;
 
@@ -61,7 +61,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
         try {
             super.onCreate();
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b(TAG, e);
+            com.bytedance.android.live.core.b_.a.b(TAG, e);
         }
         this.showAnimator = startShowAnimation();
         LifecycleLogObserver lifecycleLogObserver = this.mLifecycleLogObserver;
@@ -75,7 +75,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
         try {
             super.onDestroy();
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b(TAG, e);
+            com.bytedance.android.live.core.b_.a.b(TAG, e);
         }
         this.compositeDisposable.dispose();
         this.subWidgetManager = null;
@@ -98,7 +98,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
         try {
             super.onResume();
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b(TAG, e);
+            com.bytedance.android.live.core.b_.a.b(TAG, e);
         }
         LifecycleLogObserver lifecycleLogObserver = this.mLifecycleLogObserver;
         if (lifecycleLogObserver != null) {
@@ -111,7 +111,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
         try {
             super.onPause();
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b(TAG, e);
+            com.bytedance.android.live.core.b_.a.b(TAG, e);
         }
         LifecycleLogObserver lifecycleLogObserver = this.mLifecycleLogObserver;
         if (lifecycleLogObserver != null) {
@@ -132,7 +132,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
         if (this.transformer == null) {
             this.transformer = new com.bytedance.android.live.core.rxutils.f();
         }
-        return com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a.a(this, Lifecycle.Event.ON_DESTROY), this.transformer);
+        return com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a_.a(this, Lifecycle.Event.ON_DESTROY), this.transformer);
     }
 
     public final <T> com.bytedance.android.live.core.rxutils.autodispose.f<T> activityAutoDispose() {
@@ -143,7 +143,7 @@ public abstract class LiveWidget extends Widget implements ITrackData {
         if (this.transformer == null) {
             this.transformer = new com.bytedance.android.live.core.rxutils.f();
         }
-        return com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this.context, LifecycleOwner.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Lifecycle.Event.ON_DESTROY), this.transformer);
+        return com.bytedance.android.live.core.rxutils.autodispose.d.a(com.bytedance.android.live.core.rxutils.autodispose.a_.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this.context, LifecycleOwner.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Lifecycle.Event.ON_DESTROY), this.transformer);
     }
 
     public Context getContext() {

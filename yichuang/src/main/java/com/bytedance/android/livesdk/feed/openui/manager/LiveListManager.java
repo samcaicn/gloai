@@ -129,7 +129,7 @@ public final class LiveListManager implements ILiveListManager {
         }
 
         public /* synthetic */ Object apply(Object obj) {
-            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite"));
+            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite"));
         }
 
         public final Pair<List<Room>, com.bytedance.android.live.base.model.feed.a> a(com.bytedance.android.live.network.response.a<FeedItem, com.bytedance.android.live.base.model.feed.a> aVar) {
@@ -316,7 +316,7 @@ public final class LiveListManager implements ILiveListManager {
         if (openFeedParams.getCardStyle() == CardStyle.PREVIEW_CARD_X && !ConfigDistribution.a.b()) {
             throw ((Throwable) ZeusTransformUtils.preCheckCast(new m("暂未支持"), Throwable.class, "com.byted.broadcast.lite"));
         }
-        Observable map2 = ((FeedApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FeedApi.class), FeedApi.class, "com.byted.broadcast.lite")).feed(com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a((String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite"), str, openFeedParams.getFeedType()), 0L, "feed_refresh", str2, map).map((Function) ZeusTransformUtils.preCheckCast(e.a, Function.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).map((Function) ZeusTransformUtils.preCheckCast(new f(openFeedParams, context2, dVar), Function.class, "com.byted.broadcast.lite"));
+        Observable map2 = ((FeedApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FeedApi.class), FeedApi.class, "com.byted.broadcast.lite")).feed(com.bytedance.android.live.core.feed.LiveFeedOutFlowHelper.a((String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite"), str, openFeedParams.getFeedType()), 0L, "feed_refresh", str2, map).map((Function) ZeusTransformUtils.preCheckCast(e.a, Function.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).map((Function) ZeusTransformUtils.preCheckCast(new f(openFeedParams, context2, dVar), Function.class, "com.byted.broadcast.lite"));
         Observable subscribeOn = map2 != null ? map2.subscribeOn(AndroidSchedulers.mainThread()) : null;
         if (!ZeusTransformUtils.instanceOf(context2, LifecycleOwner.class)) {
             if (subscribeOn != null) {

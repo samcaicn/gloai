@@ -63,7 +63,7 @@ public class HomeZbExampleFragment extends BaseFragment {
     public final List<Fragment> k = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements f.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -88,7 +88,7 @@ public class HomeZbExampleFragment extends BaseFragment {
         }
 
         public void onPageSelected(int i) {
-            f.w.a.m.a.b("aaax", "position:" + i);
+            f.w_.a.m.a.b("aaax", "position:" + i);
             if (HomeZbExampleFragment.this.i.b() != i) {
                 HomeZbExampleFragment.this.i.c(i);
                 HomeZbExampleFragment.this.i.notifyDataSetChanged();
@@ -97,12 +97,12 @@ public class HomeZbExampleFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public c() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(HomeZbExampleFragment.this.e(), 3);
                 return;
             }
@@ -288,11 +288,11 @@ public class HomeZbExampleFragment extends BaseFragment {
         if (i2 == 0) {
             HomeZbExampleRequest homeZbExampleRequest = new HomeZbExampleRequest();
             homeZbExampleRequest.setKeyword(obj);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).f2(homeZbExampleRequest).f(b()), new f());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).f2(homeZbExampleRequest).f(b()), new f());
         } else if (i2 == 1) {
             HomeZbExampleRequest homeZbExampleRequest2 = new HomeZbExampleRequest();
             homeZbExampleRequest2.setKeyword(obj);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).f2(homeZbExampleRequest2).f(b()), new g());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).f2(homeZbExampleRequest2).f(b()), new g());
         }
     }
 
@@ -350,13 +350,13 @@ public class HomeZbExampleFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.l = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -382,10 +382,10 @@ public class HomeZbExampleFragment extends BaseFragment {
     public final void y() {
         HomeZbExampleRequest homeZbExampleRequest = new HomeZbExampleRequest();
         homeZbExampleRequest.setBigId(11);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).P1(homeZbExampleRequest), new i());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).P1(homeZbExampleRequest), new i());
     }
 
     public final void z() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).D1(), new h());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).D1(), new h());
     }
 }

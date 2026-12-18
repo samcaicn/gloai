@@ -51,9 +51,9 @@ import kotlin.n;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000|\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\b\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u00012\u00020\u0002B-\u0012\u0006\u0010\u0003\u001a\u00020\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006\u0012\u000e\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\t\u0018\u00010\b\u0012\u0006\u0010\n\u001a\u00020\u000b¢\u0006\u0002\u0010\fJ\b\u0010\u001e\u001a\u00020\u0018H\u0016J\u0006\u0010\u001f\u001a\u00020 J\u0012\u0010!\u001a\u00020\u00182\b\u0010\"\u001a\u0004\u0018\u00010#H\u0016J\u0010\u0010$\u001a\u00020 2\u0006\u0010%\u001a\u00020#H\u0002J\u0006\u0010&\u001a\u00020 J\u0012\u0010'\u001a\u00020 2\b\u0010(\u001a\u0004\u0018\u00010)H\u0016J\u0018\u0010*\u001a\u00020 2\u0006\u0010+\u001a\u00020#2\u0006\u0010,\u001a\u00020-H\u0016J\u0006\u0010.\u001a\u00020 J\u0018\u0010/\u001a\u00020 2\u0006\u0010+\u001a\u00020#2\u0006\u00100\u001a\u00020\u0018H\u0016J2\u00101\u001a\u00020 2\u0006\u00100\u001a\u00020\u00182\u0006\u00102\u001a\u00020\u00182\u0006\u00103\u001a\u00020\u00182\u0006\u00104\u001a\u00020\u00182\b\u00105\u001a\u0004\u0018\u000106H\u0016R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u000f\u001a\u0004\u0018\u00010\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0011\u001a\u00020\u0012X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010\u0007\u001a\n\u0012\u0004\u0012\u00020\t\u0018\u00010\bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\u001dX\u0082\u000e¢\u0006\u0002\n\u0000¨\u00067"}, d2 = {"Lcom/bytedance/android/live/liveinteract/plantform/camera/SwitchCameraManager;", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCameraManager;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "mContext", "Landroid/content/Context;", "mDataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "mUserInfoCenter", "Lcom/bytedance/android/live/liveinteract/plantform/base/ILinkUserInfoCenter;", "Lcom/bytedance/android/live/liveinteract/plantform/model/LinkPlayerInfo;", "mSwitchCamera", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCamera;", "(Landroid/content/Context;Lcom/bytedance/ies/sdk/widgets/DataCenter;Lcom/bytedance/android/live/liveinteract/plantform/base/ILinkUserInfoCenter;Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCamera;)V", "compositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "dialog", "Landroid/app/Dialog;", "frequencyUtils", "Lcom/bytedance/android/live/liveinteract/videotalk/utils/OpenCameraFrequencyUtils;", "getFrequencyUtils", "()Lcom/bytedance/android/live/liveinteract/videotalk/utils/OpenCameraFrequencyUtils;", "setFrequencyUtils", "(Lcom/bytedance/android/live/liveinteract/videotalk/utils/OpenCameraFrequencyUtils;)V", "isCloseByServer", "", "mIsAnchor", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "messageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "canOpenCamera", "end", "", "isOpenCamera", "interactId", "", "logClick", "selection", "onJoinSuccess", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "replyCamera", "targetUid", "replyType", "", "start", "switchOtherCamera", "openCamera", "switchSelfCamera", "switchCamera", "skipServer", "skipFrequncy", "callback", "Lcom/bytedance/android/live/liveinteract/plantform/camera/ISwitchCallback;", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.live.liveinteract.plantform.b.e, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.ugc.live.b.a.c.g {
+public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.ugc.live.b.a.c_.g {
     private final CompositeDisposable b;
-    private com.ss.ugc.live.b.a.c.d c;
+    private com.ss.ugc.live.b.a.c_.d c;
     private Dialog d;
     private Room e;
     private boolean f;
@@ -164,14 +164,14 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
         Object b2 = this.j.b("data_is_anchor", false);
         l.b(b2, "mDataCenter.get(WidgetCo…nt.DATA_IS_ANCHOR, false)");
         this.f = ((Boolean) ZeusTransformUtils.preCheckCast(b2, Boolean.class, "com.byted.broadcast.lite")).booleanValue();
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.j.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.j.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.c = dVar;
         if (dVar != null) {
-            dVar.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar2 = this.c;
+        com.ss.ugc.live.b.a.c_.d dVar2 = this.c;
         if (dVar2 != null) {
-            dVar2.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         n a2 = j.a((Function0) ZeusTransformUtils.preCheckCast(e.a, Function0.class, "com.byted.broadcast.lite"));
         ((SwitchCameraContext) ZeusTransformUtils.preCheckCast(a2.a(), SwitchCameraContext.class, "com.byted.broadcast.lite")).a().b(this);
@@ -263,19 +263,19 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
             return;
         }
         int i = z ? 1 : 2;
-        LinkCameraApi linkCameraApi = (LinkCameraApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkCameraApi.class), LinkCameraApi.class, "com.byted.broadcast.lite");
+        LinkCameraApi linkCameraApi = (LinkCameraApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkCameraApi.class), LinkCameraApi.class, "com.byted.broadcast.lite");
         Room room = this.e;
         this.b.add(linkCameraApi.updateLinkTypeApply(room != null ? room.getId() : 0L, str, i, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public void a(String str, int i) {
         l.d(str, "targetUid");
-        LinkCameraApi linkCameraApi = (LinkCameraApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkCameraApi.class), LinkCameraApi.class, "com.byted.broadcast.lite");
+        LinkCameraApi linkCameraApi = (LinkCameraApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkCameraApi.class), LinkCameraApi.class, "com.byted.broadcast.lite");
         Room room = this.e;
         this.b.add(linkCameraApi.updateLinkTypeReply(room != null ? room.getId() : 0L, str, i).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(i), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.a, Consumer.class, "com.byted.broadcast.lite")));
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         LinkerUpdateLinkTypeReplyContent linkerUpdateLinkTypeReplyContent;
         String str;
         r<IVideoTalkRoomSubScene> r;
@@ -288,7 +288,7 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
         r<IVideoTalkRoomSubScene> r3;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene3;
         SwitchSceneWithPlayModeEvent a4;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 != null && ZeusTransformUtils.instanceOf(bVar2, ch.class)) {
             int i = ((ch) ZeusTransformUtils.preCheckCast(bVar2, ch.class, "com.byted.broadcast.lite")).a;
             if (i != 18) {
@@ -348,11 +348,11 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
     public static final class a implements DialogInterface.OnClickListener {
         final /* synthetic */ w.d a;
         final /* synthetic */ SwitchCameraManager b;
-        final /* synthetic */ com.ss.ugc.live.b.a.a.b c;
+        final /* synthetic */ com.ss.ugc.live.b.a.a_.b c;
         final /* synthetic */ RoomContext d;
 
-        a(w.d dVar, SwitchCameraManager switchCameraManager, com.ss.ugc.live.b.a.a.b bVar, RoomContext roomContext) {
-            com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        a(w.d dVar, SwitchCameraManager switchCameraManager, com.ss.ugc.live.b.a.a_.b bVar, RoomContext roomContext) {
+            com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
             this.a = dVar;
             this.b = switchCameraManager;
             this.c = bVar2;
@@ -380,11 +380,11 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
     public static final class b implements DialogInterface.OnClickListener {
         final /* synthetic */ w.d a;
         final /* synthetic */ SwitchCameraManager b;
-        final /* synthetic */ com.ss.ugc.live.b.a.a.b c;
+        final /* synthetic */ com.ss.ugc.live.b.a.a_.b c;
         final /* synthetic */ RoomContext d;
 
-        b(w.d dVar, SwitchCameraManager switchCameraManager, com.ss.ugc.live.b.a.a.b bVar, RoomContext roomContext) {
-            com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        b(w.d dVar, SwitchCameraManager switchCameraManager, com.ss.ugc.live.b.a.a_.b bVar, RoomContext roomContext) {
+            com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
             this.a = dVar;
             this.b = switchCameraManager;
             this.c = bVar2;
@@ -437,9 +437,9 @@ public final class SwitchCameraManager implements ISwitchCameraManager, com.ss.u
 
     public final void d() {
         this.b.dispose();
-        com.ss.ugc.live.b.a.c.d dVar = this.c;
+        com.ss.ugc.live.b.a.c_.d dVar = this.c;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 }

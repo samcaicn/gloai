@@ -66,7 +66,7 @@ public final class AccountAuthorizationNotifyWidget extends LiveWidget implement
         if (com.bytedance.android.livesdk.slideuptip.b.a()) {
             return;
         }
-        com.bytedance.android.livesdk.c a3 = com.bytedance.android.livesdk.c.a();
+        com.bytedance.android.livesdk.c a3 = com.bytedance.android.livesdk.c_.a();
         kotlin.jvm.internal.l.b(a3, "DialogManager.getInstance()");
         if (a3.d()) {
             return;

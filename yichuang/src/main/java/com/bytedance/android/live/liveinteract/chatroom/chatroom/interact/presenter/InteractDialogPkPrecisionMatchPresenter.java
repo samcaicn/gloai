@@ -5,7 +5,7 @@ import com.bytedance.android.live.core.rxutils.autodispose.ac;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.api.LinkPKApi;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.InteractDialogPkPrecisionMatchContract;
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.chatroom.g.a.g;
+import com.bytedance.android.livesdk.chatroom.g_.a_.g;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.SingleConverter;
@@ -23,7 +23,7 @@ public final class InteractDialogPkPrecisionMatchPresenter extends InteractDialo
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/livesdk/chatroom/interact/model/AnchorBattleSettings;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.k$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    static final class a<T> implements Consumer<d<com.bytedance.android.livesdk.chatroom.g.a.a>> {
+    static final class a<T> implements Consumer<d<com.bytedance.android.livesdk.chatroom.g_.a_.a>> {
         a() {
         }
 
@@ -31,11 +31,11 @@ public final class InteractDialogPkPrecisionMatchPresenter extends InteractDialo
             a((d) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(d<com.bytedance.android.livesdk.chatroom.g.a.a> dVar) {
-            com.bytedance.android.livesdk.chatroom.g.a.a aVar;
+        public final void a(d<com.bytedance.android.livesdk.chatroom.g_.a_.a> dVar) {
+            com.bytedance.android.livesdk.chatroom.g_.a_.a aVar;
             g gVar;
             InteractDialogPkPrecisionMatchContract.b a2;
-            if (dVar == null || (aVar = (com.bytedance.android.livesdk.chatroom.g.a.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.g.a.a.class, "com.byted.broadcast.lite")) == null || (gVar = aVar.b) == null || (a2 = InteractDialogPkPrecisionMatchPresenter.a(InteractDialogPkPrecisionMatchPresenter.this)) == null) {
+            if (dVar == null || (aVar = (com.bytedance.android.livesdk.chatroom.g_.a_.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.livesdk.chatroom.g_.a_.a.class, "com.byted.broadcast.lite")) == null || (gVar = aVar.b) == null || (a2 = InteractDialogPkPrecisionMatchPresenter.a(InteractDialogPkPrecisionMatchPresenter.this)) == null) {
                 return;
             }
             a2.a(gVar);
@@ -76,7 +76,7 @@ public final class InteractDialogPkPrecisionMatchPresenter extends InteractDialo
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.InteractDialogPkPrecisionMatchContract.a
     public void a(Room room) {
         l.d(room, "room");
-        LinkPKApi linkPKApi = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+        LinkPKApi linkPKApi = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
         long id = room.getId();
         User owner = room.getOwner();
         l.b(owner, "room.owner");

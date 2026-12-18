@@ -126,7 +126,7 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
                 if (f.this.g != null) {
                     f.this.g.a();
                 } else {
-                    com.bytedance.android.live.core.b.a.c("FloatWindow#LiveGameControlView", "onMenuSizeChanged but listener is null");
+                    com.bytedance.android.live.core.b_.a.c("FloatWindow#LiveGameControlView", "onMenuSizeChanged but listener is null");
                 }
             }
 
@@ -137,7 +137,7 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
                     f.this.g.b(menuItemType, z);
                     return;
                 }
-                com.bytedance.android.live.core.b.a.c("FloatWindow#LiveGameControlView", "onSpecificMenuRemoveOrAdd but listener is null, menuType=" + menuItemType);
+                com.bytedance.android.live.core.b_.a.c("FloatWindow#LiveGameControlView", "onSpecificMenuRemoveOrAdd but listener is null, menuType=" + menuItemType);
             }
 
             @Override // com.bytedance.android.livesdk.broadcast.floatwindow.game.window.adapter.OnMenuBtnListener
@@ -164,7 +164,7 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
     public void h() {
         LiveGameControlMenuListAdapter liveGameControlMenuListAdapter = this.f;
         if (liveGameControlMenuListAdapter == null) {
-            com.bytedance.android.live.core.b.a.e("FloatWindow#LiveGameControlView", "computeControlViewWH mMenuListAdapter is null");
+            com.bytedance.android.live.core.b_.a.e("FloatWindow#LiveGameControlView", "computeControlViewWH mMenuListAdapter is null");
             return;
         }
         int e = e(liveGameControlMenuListAdapter.a());
@@ -305,11 +305,11 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
     private void a(MenuItemType menuItemType, boolean z, boolean z2) {
         LiveGameControlMenuListAdapter liveGameControlMenuListAdapter = this.f;
         if (liveGameControlMenuListAdapter == null) {
-            com.bytedance.android.live.core.b.a.e("FloatWindow#LiveGameControlView", "manageDynamicMenu mMenuListAdapter is null");
+            com.bytedance.android.live.core.b_.a.e("FloatWindow#LiveGameControlView", "manageDynamicMenu mMenuListAdapter is null");
             return;
         }
         if (z) {
-            com.bytedance.android.live.core.b.a.c("FloatWindow#LiveGameControlView", "manageDynamicMenu menuType=" + menuItemType + ", extStatusToShow=" + z + ", isInserted=" + liveGameControlMenuListAdapter.a(menuItemType, z2));
+            com.bytedance.android.live.core.b_.a.c("FloatWindow#LiveGameControlView", "manageDynamicMenu menuType=" + menuItemType + ", extStatusToShow=" + z + ", isInserted=" + liveGameControlMenuListAdapter.a(menuItemType, z2));
             if (menuItemType == MenuItemType.f.a) {
                 FloatWindowEvents.a.b(z2);
                 return;
@@ -324,7 +324,7 @@ public class f extends FrameLayout implements Observer<com.bytedance.ies.sdk.wid
                 return;
             }
         }
-        com.bytedance.android.live.core.b.a.c("FloatWindow#LiveGameControlView", "manageDynamicMenu menuType=" + menuItemType + ", extStatusToShow=" + z + ", isRemoved=" + liveGameControlMenuListAdapter.a(menuItemType));
+        com.bytedance.android.live.core.b_.a.c("FloatWindow#LiveGameControlView", "manageDynamicMenu menuType=" + menuItemType + ", extStatusToShow=" + z + ", isRemoved=" + liveGameControlMenuListAdapter.a(menuItemType));
     }
 
     public void f() {

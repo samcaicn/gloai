@@ -50,7 +50,7 @@ public final class d {
         if (view == null) {
             return a($$Lambda$17BvTptutfDq6VImbwSF4G7wRFY.INSTANCE);
         }
-        return a(com.bytedance.android.live.core.rxutils.autodispose.a.c.a(view));
+        return a(com.bytedance.android.live.core.rxutils.autodispose.a_.c.a(view));
     }
 
     public static <T> f<T> a(ab abVar) {
@@ -82,7 +82,7 @@ public final class d {
 
     public static <T> f<T> a(ab abVar, com.bytedance.android.live.core.rxutils.b<T> bVar) {
         final ab abVar2 = (ab) ZeusTransformUtils.wrapperContextForParams(abVar, ab.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.rxutils.b bVar2 = (com.bytedance.android.live.core.rxutils.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.rxutils.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.core.rxutils.b bVar2 = (com.bytedance.android.live.core.rxutils.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.rxutils.b_.class, "com.byted.broadcast.lite");
         n.a(abVar2, "provider == null");
         return a((CompletableSource) Completable.defer(new Callable() { // from class: com.bytedance.android.live.core.rxutils.autodispose.-$$Lambda$d$MurvZd8p15Ofu7didipqe9cBeNI
             @Override // java.util.concurrent.Callable
@@ -123,7 +123,7 @@ public final class d {
 
         AnonymousClass1(CompletableSource completableSource, com.bytedance.android.live.core.rxutils.b bVar) {
             CompletableSource completableSource2 = (CompletableSource) ZeusTransformUtils.wrapperContextForParams(completableSource, CompletableSource.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.rxutils.b bVar2 = (com.bytedance.android.live.core.rxutils.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.rxutils.b.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.core.rxutils.b bVar2 = (com.bytedance.android.live.core.rxutils.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.rxutils.b_.class, "com.byted.broadcast.lite");
             this.f3426a = completableSource2;
             this.f3427b = bVar2;
         }
@@ -252,7 +252,7 @@ public final class d {
 
     public static <T> f<T> a(CompletableSource completableSource, com.bytedance.android.live.core.rxutils.b<T> bVar) {
         CompletableSource completableSource2 = (CompletableSource) ZeusTransformUtils.wrapperContextForParams(completableSource, CompletableSource.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.rxutils.b bVar2 = (com.bytedance.android.live.core.rxutils.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.rxutils.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.core.rxutils.b bVar2 = (com.bytedance.android.live.core.rxutils.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.rxutils.b_.class, "com.byted.broadcast.lite");
         n.a(completableSource2, "scope == null");
         return new AnonymousClass1(completableSource2, bVar2);
     }

@@ -10,6 +10,6 @@ public final /* synthetic */ class k0 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        CaptureSessionRepository.1.a(this.a);
+        /* TODO: synthetic access removed */ this.a.size();
     }
 }

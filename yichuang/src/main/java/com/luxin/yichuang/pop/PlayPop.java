@@ -59,10 +59,10 @@ public class PlayPop extends BasePopupWindow {
     @BindView(R.id.ll_sel_zfb_pay)
     public LinearLayout llSelZfbPay;
     public double m;
-    public f.v.a.g.b.a n;
+    public f.v_.a.g.b.a n;
     public double o;
     public String p;
-    public final List<f.v.a.g.a> q;
+    public final List<f.v_.a.g.a> q;
     public String r;
     public String s;
     public int t;
@@ -108,7 +108,7 @@ public class PlayPop extends BasePopupWindow {
             if (!TextUtils.isEmpty(PlayPop.this.B)) {
                 double parseDouble = Double.parseDouble(PlayPop.this.B) - PlayPop.this.m;
                 if (parseDouble > 0.0d) {
-                    PlayPop.this.C = f.w.a.m.c.k(parseDouble);
+                    PlayPop.this.C = f.w_.a.m.c.k(parseDouble);
                     if (PlayPop.this.l == 0) {
                         PlayPop playPop = PlayPop.this;
                         playPop.tvPayNum.setText(playPop.C);
@@ -118,7 +118,7 @@ public class PlayPop extends BasePopupWindow {
                     playPop2.C = playPop2.B;
                 }
             }
-            f.w.a.m.a.b("aaax", "OfferNum：" + PlayPop.this.m);
+            f.w_.a.m.a.b("aaax", "OfferNum：" + PlayPop.this.m);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -127,12 +127,12 @@ public class PlayPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.v.a.g.b.b {
+    public class b implements f.v_.a.g.b.b {
         public b() {
         }
 
-        @Override // f.v.a.g.b.b
-        public void g(List<f.v.a.g.a> list, int i) {
+        @Override // f.v_.a.g.b.b
+        public void g(List<f.v_.a.g.a> list, int i) {
             PlayPop playPop = PlayPop.this;
             if (playPop.llSelWxPay == null) {
                 return;
@@ -141,7 +141,7 @@ public class PlayPop extends BasePopupWindow {
             PlayPop.this.q.addAll(list);
             boolean z = false;
             boolean z2 = false;
-            for (f.v.a.g.a aVar : PlayPop.this.q) {
+            for (f.v_.a.g.a aVar : PlayPop.this.q) {
                 if (aVar.a() == 0) {
                     PlayPop.this.llSelZfbPay.setVisibility(0);
                     z = true;
@@ -174,7 +174,7 @@ public class PlayPop extends BasePopupWindow {
                     if (!it.hasNext()) {
                         break;
                     }
-                    f.v.a.g.a aVar2 = (f.v.a.g.a) it.next();
+                    f.v_.a.g.a aVar2 = (f.v_.a.g.a) it.next();
                     if (aVar2.a() == 0) {
                         PlayPop.this.r = aVar2.b();
                         PlayPop.this.n.m(str, PlayPop.this.r);
@@ -187,7 +187,7 @@ public class PlayPop extends BasePopupWindow {
                     if (!it2.hasNext()) {
                         break;
                     }
-                    f.v.a.g.a aVar3 = (f.v.a.g.a) it2.next();
+                    f.v_.a.g.a aVar3 = (f.v_.a.g.a) it2.next();
                     if (aVar3.a() == 1) {
                         String format = new DecimalFormat("0.00").format(((Double.parseDouble(aVar3.c()) / 100.0d) + 1.0d) * PlayPop.this.o);
                         PlayPop.this.r = aVar3.b();
@@ -199,26 +199,26 @@ public class PlayPop extends BasePopupWindow {
             PlayPop.this.n.k();
         }
 
-        @Override // f.v.a.g.b.b
+        @Override // f.v_.a.g.b.b
         public void h(String str) {
             PlayPop.this.k.o();
-            if (f.v.a.e.a.n.equals(PlayPop.this.r) && str != null) {
+            if (f.v_.a.e.a.n.equals(PlayPop.this.r) && str != null) {
                 PlayPop playPop = PlayPop.this;
                 playPop.E0(str, playPop.n.i().toString());
             } else {
-                if (!f.v.a.e.a.o.equals(PlayPop.this.r) || str == null) {
-                    f.v.a.e.a.p.equals(PlayPop.this.r);
+                if (!f.v_.a.e.a.o.equals(PlayPop.this.r) || str == null) {
+                    f.v_.a.e.a.p.equals(PlayPop.this.r);
                     return;
                 }
                 Intent intent = new Intent((Context) PlayPop.this.k, (Class<?>) LibH5PayActivity.class);
-                intent.putExtra(f.v.a.e.a.c, str);
-                PlayPop.this.k.startActivityForResult(intent, f.v.a.e.a.d);
+                intent.putExtra(f.v_.a.e.a.c, str);
+                PlayPop.this.k.startActivityForResult(intent, f.v_.a.e.a.d);
             }
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.v.a.f.c.b {
+    public class c implements f.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -233,10 +233,10 @@ public class PlayPop extends BasePopupWindow {
             @Override // java.lang.Runnable
             public void run() {
                 if (this.a != 1) {
-                    f.w.a.m.b.f(this.b);
+                    f.w_.a.m.b.f(this.b);
                     return;
                 }
-                f.w.a.m.b.f("支付成功");
+                f.w_.a.m.b.f("支付成功");
                 if (PlayPop.this.D != null) {
                     PlayPop.this.D.a();
                 }
@@ -246,7 +246,7 @@ public class PlayPop extends BasePopupWindow {
         public c() {
         }
 
-        @Override // f.v.a.f.c.b
+        @Override // f.v_.a.f.c_.b
         public void a(int i, String str) {
             PlayPop.this.k.runOnUiThread(new a(i, str));
         }
@@ -266,7 +266,7 @@ public class PlayPop extends BasePopupWindow {
 
             @Override // java.lang.Runnable
             public void run() {
-                f.v.a.d.a aVar = new f.v.a.d.a(this.a);
+                f.v_.a.d.a aVar = new f.v_.a.d.a(this.a);
                 aVar.a();
                 String b = aVar.b();
                 if (TextUtils.equals(b, "9000")) {
@@ -275,7 +275,7 @@ public class PlayPop extends BasePopupWindow {
                 } else if (!TextUtils.equals(b, "6001")) {
                     PlayPop.this.F0("支付失败");
                 } else {
-                    f.w.a.m.b.f("取消支付");
+                    f.w_.a.m.b.f("取消支付");
                     PlayPop.this.x0();
                 }
             }
@@ -292,15 +292,15 @@ public class PlayPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.v.a.f.c.a {
+    public class e implements f.v_.a.f.c_.a {
         public e(PlayPop playPop) {
         }
 
-        @Override // f.v.a.f.c.a
+        @Override // f.v_.a.f.c_.a
         public void a(String str) {
         }
 
-        @Override // f.v.a.f.c.a
+        @Override // f.v_.a.f.c_.a
         public void onSuccess(String str) {
         }
     }
@@ -322,10 +322,10 @@ public class PlayPop extends BasePopupWindow {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserOneBean> baseObjectResponse) {
             UserBean data = baseObjectResponse.getData().getData();
-            if (f.w.a.b.b.j().equals(data)) {
+            if (f.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            f.w.a.b.b.N(data);
+            f.w_.a.b.b.N(data);
             PlayPop.this.H0();
         }
 
@@ -380,7 +380,7 @@ public class PlayPop extends BasePopupWindow {
         this.llSelZfbPay.setVisibility(4);
         this.viewLine.setVisibility(4);
         this.llSelWxPay.setVisibility(4);
-        f.v.a.g.b.a aVar = new f.v.a.g.b.a(r0, new b());
+        f.v_.a.g.b.a aVar = new f.v_.a.g.b.a(r0, new b());
         this.n = aVar;
         aVar.h();
     }
@@ -397,20 +397,20 @@ public class PlayPop extends BasePopupWindow {
 
     public final void B0(String str, String str2) {
         if (TextUtils.isEmpty(str)) {
-            f.w.a.m.b.f("业务订单号为空，请重新下单");
+            f.w_.a.m.b.f("业务订单号为空，请重新下单");
             return;
         }
         IWXAPI g2 = CommonApp.g();
         if (g2 == null || !g2.isWXAppInstalled()) {
-            f.w.a.m.b.f("请先安装微信");
+            f.w_.a.m.b.f("请先安装微信");
             return;
         }
         WXLaunchMiniProgram.Req req = new WXLaunchMiniProgram.Req();
-        req.userName = f.w.a.b.a.m;
+        req.userName = f.w_.a.b.a.m;
         req.path = "pages/huifu-entry/index?orderNo=" + Uri.encode(str) + "&orderType=" + Uri.encode(str2) + "&launchId=" + System.currentTimeMillis();
         req.miniprogramType = 0;
         if (!g2.sendReq(req)) {
-            f.w.a.m.b.f("打开微信支付小程序失败，请稍后重试");
+            f.w_.a.m.b.f("打开微信支付小程序失败，请稍后重试");
             return;
         }
         this.p = str;
@@ -421,9 +421,9 @@ public class PlayPop extends BasePopupWindow {
     }
 
     public void C0(int i, int i2, @Nullable Intent intent) {
-        if (i == f.v.a.e.a.d) {
-            if (i2 == f.v.a.e.a.e || i2 == f.v.a.e.a.f413f) {
-                f.v.a.a.f().d(this.n.i().toString(), new c());
+        if (i == f.v_.a.e.a.d) {
+            if (i2 == f.v_.a.e.a.e || i2 == f.v_.a.e.a.f413f) {
+                f.v_.a.a.f().d(this.n.i().toString(), new c());
             }
         }
     }
@@ -443,7 +443,7 @@ public class PlayPop extends BasePopupWindow {
     }
 
     public void F0(String str) {
-        f.w.a.m.b.f(str);
+        f.w_.a.m.b.f(str);
     }
 
     public void G0() {
@@ -451,14 +451,14 @@ public class PlayPop extends BasePopupWindow {
             return;
         }
         if (this.u) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).i2().f(this.k.j()), new f(false));
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.w_.a.f.e_.a().b(f.r_.a.h.d.a_.class)).i2().f(this.k.j()), new f(false));
         } else {
             H0();
         }
     }
 
     public void H0() {
-        f.w.a.m.b.f("支付成功");
+        f.w_.a.m.b.f("支付成功");
         h hVar = this.D;
         if (hVar != null) {
             hVar.a();
@@ -470,7 +470,7 @@ public class PlayPop extends BasePopupWindow {
     }
 
     public void J0(String str) {
-        String k = f.w.a.m.c.k(Double.parseDouble(str));
+        String k = f.w_.a.m.c.k(Double.parseDouble(str));
         this.B = k;
         this.C = k;
         this.tvPayNum.setText(k);
@@ -496,17 +496,17 @@ public class PlayPop extends BasePopupWindow {
     public final void O0(PayTgBean payTgBean, String str) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", f.w.a.b.a.p);
+            jSONObject.put("appid", f.w_.a.b.a.p);
             jSONObject.put("body", str);
             jSONObject.put("total_fee", payTgBean.getPrice());
-            f.w.a.m.a.e("充值金额 vipMoney = " + payTgBean.getPrice());
+            f.w_.a.m.a.e("充值金额 vipMoney = " + payTgBean.getPrice());
             jSONObject.put("out_trade_no", payTgBean.getOrderNo());
             jSONObject.put("notify_url", payTgBean.getNotifyUrl());
-            f.w.a.m.a.e("notify_url" + payTgBean.getNotifyUrl());
+            f.w_.a.m.a.e("notify_url" + payTgBean.getNotifyUrl());
             jSONObject.put("package_name", this.k.getPackageName());
-            jSONObject.put("publickey", f.w.a.b.a.q);
-            jSONObject.put("privatekey", f.w.a.b.a.r);
-            f.w.a.m.a.e("pay_json:" + jSONObject.toString());
+            jSONObject.put("publickey", f.w_.a.b.a.q);
+            jSONObject.put("privatekey", f.w_.a.b.a.r);
+            f.w_.a.m.a.e("pay_json:" + jSONObject.toString());
             this.o = Double.parseDouble(this.n.j(jSONObject.toString()).getString("total_fee"));
             this.n.h();
         } catch (Exception e2) {
@@ -517,7 +517,7 @@ public class PlayPop extends BasePopupWindow {
     public final void P0(PayVipBean payVipBean, String str, double d2) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", f.w.a.b.a.p);
+            jSONObject.put("appid", f.w_.a.b.a.p);
             jSONObject.put("body", str);
             if (this.l != 0 || d2 == 0.0d) {
                 jSONObject.put("total_fee", payVipBean.getSumPrice());
@@ -525,20 +525,20 @@ public class PlayPop extends BasePopupWindow {
                 double parseDouble = Double.parseDouble(payVipBean.getSumPrice()) - d2;
                 if (parseDouble > 0.0d) {
                     jSONObject.put("total_fee", String.valueOf(parseDouble));
-                    f.w.a.m.a.b("aaax", "支付的时候减免了_减免后价格sumPrice：" + parseDouble);
+                    f.w_.a.m.a.b("aaax", "支付的时候减免了_减免后价格sumPrice：" + parseDouble);
                 } else {
                     jSONObject.put("total_fee", payVipBean.getSumPrice());
                 }
             }
-            f.w.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
+            f.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
             jSONObject.put("out_trade_no", payVipBean.getOrderNo());
             this.p = payVipBean.getOrderNo();
             jSONObject.put("notify_url", payVipBean.getNotifyurl());
-            f.w.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
+            f.w_.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
             jSONObject.put("package_name", this.k.getPackageName());
-            jSONObject.put("publickey", f.w.a.b.a.q);
-            jSONObject.put("privatekey", f.w.a.b.a.r);
-            f.w.a.m.a.e("pay_json:" + jSONObject.toString());
+            jSONObject.put("publickey", f.w_.a.b.a.q);
+            jSONObject.put("privatekey", f.w_.a.b.a.r);
+            f.w_.a.m.a.e("pay_json:" + jSONObject.toString());
             this.o = Double.parseDouble(this.n.j(jSONObject.toString()).getString("total_fee"));
             this.n.h();
         } catch (Exception e2) {
@@ -613,7 +613,7 @@ public class PlayPop extends BasePopupWindow {
     public void w0() {
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("ali_pay_jian");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new a());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).h1(ptVipBean), new a());
     }
 
     public Animation x() {
@@ -621,7 +621,7 @@ public class PlayPop extends BasePopupWindow {
     }
 
     public final void x0() {
-        f.v.a.f.b.b(this.s, new e(this));
+        f.v_.a.f.b_.b(this.s, new e(this));
     }
 
     public void y0() {
@@ -632,11 +632,11 @@ public class PlayPop extends BasePopupWindow {
         HashMap hashMap = new HashMap();
         hashMap.put("orderNo", this.p);
         hashMap.put("orderType", this.y);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).k(hashMap).f(this.k.j()), new g(false));
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).k(hashMap).f(this.k.j()), new g(false));
     }
 
     public void z0() {
         this.m = 0.0d;
-        f.w.a.m.a.b("aaax", "initOfferNum：" + this.m);
+        f.w_.a.m.a.b("aaax", "initOfferNum：" + this.m);
     }
 }

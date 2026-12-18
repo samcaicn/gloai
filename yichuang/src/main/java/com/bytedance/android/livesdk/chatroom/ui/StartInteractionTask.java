@@ -78,7 +78,7 @@ public final class StartInteractionTask extends IRoomTask {
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.live.core.b.a.b("gameConfigFetch", th);
+            com.bytedance.android.live.core.b_.a.b("gameConfigFetch", th);
         }
     }
 

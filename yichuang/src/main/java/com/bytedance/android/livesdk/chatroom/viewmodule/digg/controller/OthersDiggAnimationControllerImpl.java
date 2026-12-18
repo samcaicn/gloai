@@ -36,7 +36,7 @@ public final class OthersDiggAnimationControllerImpl extends OthersDiggAnimation
                 OthersDiggAnimationControllerImpl.this.e();
                 return;
             }
-            int a = OthersDiggAnimationControllerImpl.this.b > 1 ? d.a.a(1, Math.min(4, OthersDiggAnimationControllerImpl.this.b)) : 1;
+            int a = OthersDiggAnimationControllerImpl.this.b > 1 ? d.a_.a(1, Math.min(4, OthersDiggAnimationControllerImpl.this.b)) : 1;
             OthersDiggAnimationControllerImpl.this.b -= a;
             for (int i = 0; i < a; i++) {
                 OthersDiggAnimationControllerImpl.this.getA().a().a();

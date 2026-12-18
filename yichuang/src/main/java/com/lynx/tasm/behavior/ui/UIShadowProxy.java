@@ -1054,12 +1054,12 @@ public class UIShadowProxy extends UIGroup<d> {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxUI, com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.animation.b.c getLayoutAnimator() {
+    public com.lynx.tasm.animation.b_.c getLayoutAnimator() {
         return this.a.getLayoutAnimator();
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxUI, com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.animation.c.a getTransitionAnimator() {
+    public com.lynx.tasm.animation.c_.a getTransitionAnimator() {
         return this.a.getTransitionAnimator();
     }
 

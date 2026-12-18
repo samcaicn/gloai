@@ -113,7 +113,7 @@ public abstract class MenuItemType {
         public final void a(com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a aVar) {
             l.d(aVar, "button");
             WeakReference a2 = a(this);
-            if ((a2 != null ? (com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a) ZeusTransformUtils.preCheckCast(a2.get(), com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a.class, "com.byted.broadcast.lite") : null) == aVar) {
+            if ((a2 != null ? (com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a) ZeusTransformUtils.preCheckCast(a2.get(), com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a_.class, "com.byted.broadcast.lite") : null) == aVar) {
                 return;
             }
             b = new WeakReference<>(aVar);
@@ -123,7 +123,7 @@ public abstract class MenuItemType {
         @Override // com.bytedance.android.livesdk.broadcast.lottery.LotteryService.a
         public void a(LotteryInfo lotteryInfo) {
             WeakReference a2 = a(this);
-            com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a aVar = a2 != null ? (com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a) ZeusTransformUtils.preCheckCast(a2.get(), com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a.class, "com.byted.broadcast.lite") : null;
+            com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a aVar = a2 != null ? (com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a) ZeusTransformUtils.preCheckCast(a2.get(), com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a_.class, "com.byted.broadcast.lite") : null;
             if (aVar != null) {
                 if (lotteryInfo == null) {
                     aVar.setChecked(false);
@@ -151,7 +151,7 @@ public abstract class MenuItemType {
         @Override // com.bytedance.android.livesdk.broadcast.lottery.LotteryService.a
         public void a(long j) {
             WeakReference a2 = a(this);
-            com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a aVar = a2 != null ? (com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a) ZeusTransformUtils.preCheckCast(a2.get(), com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a.class, "com.byted.broadcast.lite") : null;
+            com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a aVar = a2 != null ? (com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a) ZeusTransformUtils.preCheckCast(a2.get(), com.bytedance.android.livesdk.broadcast.floatwindow.game.window.d.a_.class, "com.byted.broadcast.lite") : null;
             if (aVar != null) {
                 aVar.setDescText(LotteryService.a(j));
             }

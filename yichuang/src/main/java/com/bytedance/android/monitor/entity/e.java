@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.entity;
 
-import com.bytedance.android.monitor.b.a;
+import com.bytedance.android.monitor.b_.a;
 import com.bytedance.android.monitor.util.g;
 import com.bytedance.applog.server.Api;
 import org.json.JSONObject;
@@ -20,7 +20,7 @@ public class e extends a {
     public long i = 0;
     public long j = 0;
 
-    @Override // com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         com.bytedance.android.monitor.util.e.a(jSONObject, "navigation_id", this.b);
         com.bytedance.android.monitor.util.e.a(jSONObject, "url", this.a);

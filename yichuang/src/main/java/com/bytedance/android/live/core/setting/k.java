@@ -113,12 +113,12 @@ public class k extends com.bytedance.android.live.core.f.a {
         }
 
         @Override // com.bytedance.android.live.core.setting.p
-        public /* synthetic */ void a(com.bytedance.android.live.core.widget.b.a aVar, SettingKey settingKey, int i) {
+        public /* synthetic */ void a(com.bytedance.android.live.core.widget.b_.a aVar, SettingKey settingKey, int i) {
             b2(aVar, (SettingKey) ZeusTransformUtils.preCheckCast(settingKey, SettingKey.class, "com.byted.broadcast.lite"), i);
         }
 
         @Override // com.bytedance.android.live.core.setting.p
-        public /* synthetic */ void b(com.bytedance.android.live.core.widget.b.a aVar, SettingKey settingKey, int i) {
+        public /* synthetic */ void b(com.bytedance.android.live.core.widget.b_.a aVar, SettingKey settingKey, int i) {
             a2(aVar, (SettingKey) ZeusTransformUtils.preCheckCast(settingKey, SettingKey.class, "com.byted.broadcast.lite"), i);
         }
 
@@ -128,13 +128,13 @@ public class k extends com.bytedance.android.live.core.f.a {
         }
 
         /* renamed from: a, reason: avoid collision after fix types in other method */
-        public void a2(com.bytedance.android.live.core.widget.b.a aVar, SettingKey settingKey, int i) {
+        public void a2(com.bytedance.android.live.core.widget.b_.a aVar, SettingKey settingKey, int i) {
             aVar.a(ZeusTransformUtils.mapRes(R.id.title, "id", "title"), n.c(settingKey));
             aVar.a(ZeusTransformUtils.mapRes(R.id.description, "id", "description"), k.a(settingKey));
         }
 
         /* renamed from: b, reason: avoid collision after fix types in other method */
-        public void b2(com.bytedance.android.live.core.widget.b.a aVar, final SettingKey settingKey, final int i) {
+        public void b2(com.bytedance.android.live.core.widget.b_.a aVar, final SettingKey settingKey, final int i) {
             final String[] f = n.f(settingKey);
             if (f != null && f.length > 0) {
                 new AlertDialog.Builder((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.f3577a.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).setTitle(n.d(settingKey)).setSingleChoiceItems(this.f3577a.b(settingKey), -1, new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.core.setting.-$$Lambda$k$1$LU3TOqY-Qflixl6VlDP0h9UhGW4

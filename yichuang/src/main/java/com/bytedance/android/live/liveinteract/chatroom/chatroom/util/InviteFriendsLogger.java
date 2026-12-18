@@ -178,7 +178,7 @@ public final class InviteFriendsLogger {
     }
 
     public final n<String, String> b(boolean z, boolean z2, boolean z3) {
-        if (d.a.a() != null || com.bytedance.android.live.liveinteract.plantform.a.e.b.a() != null) {
+        if (d.a_.a() != null || com.bytedance.android.live.liveinteract.plantform.a.e.b.a() != null) {
             return t.a("function_type", "audience");
         }
         return t.a("function_type", z2 ? "watch" : z ? "ktv" : z3 ? "party" : "radio");

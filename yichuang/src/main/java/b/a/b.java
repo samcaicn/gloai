@@ -35,7 +35,7 @@ public class b {
         return a.f171a;
     }
 
-    public String a(String str) throws b.b.a.a {
+    public String a(String str) throws b.b.a_.a {
         if (str == null) {
             return str;
         }
@@ -43,7 +43,7 @@ public class b {
         return new c(this.f170b, 0, aVar).a(aVar).a();
     }
 
-    public String a(String str, String str2) throws b.b.a.a {
+    public String a(String str, String str2) throws b.b.a_.a {
         if (str2 == null) {
             return str2;
         }
@@ -60,10 +60,10 @@ public class b {
         return a(str2);
     }
 
-    public b.b.a a(File file) throws b.b.a.a {
-        if (ZeusTransformUtils.instanceOf(file, b.b.a.class)) {
-            return (b.b.a) ZeusTransformUtils.preCheckCast(file, b.b.a.class, "com.byted.broadcast.lite");
+    public b.b.a a(File file) throws b.b.a_.a {
+        if (ZeusTransformUtils.instanceOf(file, b.b.a_.class)) {
+            return (b.b.a) ZeusTransformUtils.preCheckCast(file, b.b.a_.class, "com.byted.broadcast.lite");
         }
-        return (b.b.a) ZeusTransformUtils.preCheckCast(new b.b.a(file.getPath()), b.b.a.class, "com.byted.broadcast.lite");
+        return (b.b.a) ZeusTransformUtils.preCheckCast(new b.b.a(file.getPath()), b.b.a_.class, "com.byted.broadcast.lite");
     }
 }

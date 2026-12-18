@@ -26,10 +26,10 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.s0;
-import f.u.a.a.b.c.g;
-import f.w.a.f.h.m;
-import f.w.a.m.i;
+import f.r_.a.d.s0;
+import f.u_.a.a.b.c.g;
+import f.w_.a.f.h_.m;
+import f.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
@@ -53,12 +53,12 @@ public class ShootSceneSonFragment extends BaseFragment {
     public SmartRefreshLayout smartRefreshLayout;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.u.a.a.b.c.e {
+    public class a implements f.u_.a.a.b.c.e {
         public a() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // f.u_.a.a.b.c.e
+        public void c(f.u_.a.a.b.a.f fVar) {
             if (ShootSceneSonFragment.this.h) {
                 ShootSceneSonFragment.this.y();
             }
@@ -70,9 +70,9 @@ public class ShootSceneSonFragment extends BaseFragment {
         public b() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // f.u_.a.a.b.c.g
+        public void a(@NonNull f.u_.a.a.b.a.f fVar) {
+            f.w_.a.m.a.a("onRefresh");
             ShootSceneSonFragment.this.j.removeAllFooterView();
             ShootSceneSonFragment.this.smartRefreshLayout.z(true);
             ShootSceneSonFragment.this.y();
@@ -80,12 +80,12 @@ public class ShootSceneSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.d {
+    public class c implements f.i_.a.a.a.g.d {
         public c() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!f.w_.a.b.b.n()) {
                 LoginActivity.i0(ShootSceneSonFragment.this.e(), 3);
             } else {
                 SceneShootDetailsActivity.x0(ShootSceneSonFragment.this.e(), (PtkListBean) ShootSceneSonFragment.this.j.getItem(i));
@@ -199,7 +199,7 @@ public class ShootSceneSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(f.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -208,8 +208,8 @@ public class ShootSceneSonFragment extends BaseFragment {
         this.smartRefreshLayout.G(new MaterialHeader(e()));
         this.smartRefreshLayout.D(new b());
         RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) this.smartRefreshLayout.getLayoutParams();
-        layoutParams.rightMargin = f.w.a.m.c.i(11.0f);
-        layoutParams.leftMargin = f.w.a.m.c.i(11.0f);
+        layoutParams.rightMargin = f.w_.a.m.c.i(11.0f);
+        layoutParams.leftMargin = f.w_.a.m.c.i(11.0f);
         this.recyclerView.setLayoutManager(new GridLayoutManager(e(), 2));
         this.j = new ShootSceneAdapter(new ArrayList());
         this.recyclerView.setItemAnimator((RecyclerView.ItemAnimator) null);
@@ -232,14 +232,14 @@ public class ShootSceneSonFragment extends BaseFragment {
     public void onDestroy() {
         m.j().f();
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        f.w_.a.m.a.a("onDestroy");
         this.k = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        f.w_.a.m.a.a("onDestroyView");
         this.i = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -254,13 +254,13 @@ public class ShootSceneSonFragment extends BaseFragment {
         if (!this.k) {
             y();
         }
-        f.w.a.m.a.a("onResume");
+        f.w_.a.m.a.a("onResume");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onStop() {
         super.onStop();
-        f.w.a.m.a.a("onStop");
+        f.w_.a.m.a.a("onStop");
     }
 
     @l(threadMode = ThreadMode.MAIN)
@@ -293,7 +293,7 @@ public class ShootSceneSonFragment extends BaseFragment {
     }
 
     public final void y() {
-        f.w.a.m.a.a("getPtkList");
+        f.w_.a.m.a.a("getPtkList");
         if (this.j.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
@@ -302,14 +302,14 @@ public class ShootSceneSonFragment extends BaseFragment {
         if (i == -1) {
             String h = i.h("ptk_zui_jin_sy");
             if (!TextUtils.isEmpty(h)) {
-                materialListRequest.setIds((List) f.w.a.m.f.c().fromJson(h, new d(this).getType()));
+                materialListRequest.setIds((List) f.w_.a.m.f.c().fromJson(h, new d(this).getType()));
             } else {
                 materialListRequest.setIds(new ArrayList());
             }
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).M(materialListRequest).f(b()), new e());
+            f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).M(materialListRequest).f(b()), new e());
             return;
         }
         materialListRequest.setFlot(i);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).p(materialListRequest).f(b()), new f());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).p(materialListRequest).f(b()), new f());
     }
 }

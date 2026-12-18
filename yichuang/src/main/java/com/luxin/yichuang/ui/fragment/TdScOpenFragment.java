@@ -31,7 +31,7 @@ import com.six.common.bean.PayVipBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.paymentVipRequest;
-import f.r.a.d.z;
+import f.r_.a.d.z;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -72,7 +72,7 @@ public class TdScOpenFragment extends BaseFragment {
     public TextView tvXy;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements f.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -126,7 +126,7 @@ public class TdScOpenFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -209,7 +209,7 @@ public class TdScOpenFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -217,7 +217,7 @@ public class TdScOpenFragment extends BaseFragment {
             if (TdScOpenFragment.this.rvOpenType == null) {
                 return;
             }
-            f.w.a.m.b.f("领取成功");
+            f.w_.a.m.b.f("领取成功");
             q.a.a.c.c().l(new z(0));
         }
 
@@ -246,7 +246,7 @@ public class TdScOpenFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            f.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -267,7 +267,7 @@ public class TdScOpenFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.v.a.f.c.b {
+    public class h implements f.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -284,7 +284,7 @@ public class TdScOpenFragment extends BaseFragment {
                 if (this.a == 1) {
                     TdScOpenFragment.this.L();
                 } else {
-                    f.w.a.m.b.f(this.b);
+                    f.w_.a.m.b.f(this.b);
                 }
             }
         }
@@ -292,7 +292,7 @@ public class TdScOpenFragment extends BaseFragment {
         public h() {
         }
 
-        @Override // f.v.a.f.c.b
+        @Override // f.v_.a.f.c_.b
         public void a(int i, String str) {
             TdScOpenFragment.this.c().post(new a(i, str));
         }
@@ -317,7 +317,7 @@ public class TdScOpenFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f("购买成功");
+            f.w_.a.m.b.f("购买成功");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -347,30 +347,30 @@ public class TdScOpenFragment extends BaseFragment {
         this.tvCanUpZtSize.setText("---");
         this.tvTdScTimeOut.setText("---");
         TdScRequest tdScRequest = new TdScRequest();
-        tdScRequest.setUserId(String.valueOf(f.w.a.b.b.i()));
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).X(tdScRequest), new c());
+        tdScRequest.setUserId(String.valueOf(f.w_.a.b.b.i()));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).X(tdScRequest), new c());
     }
 
     public final void F() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).t0(), new b());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).t0(), new b());
     }
 
     public final void H(int i2) {
         m();
         paymentVipRequest paymentviprequest = new paymentVipRequest();
         paymentviprequest.setVipItemId(i2);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).g(paymentviprequest).f(b()), new g());
+        f.w_.a.f.f_.a(((f.w_.a.f.g_.a) f.w_.a.f.e_.a().b(f.w_.a.f.g_.a.class)).g(paymentviprequest).f(b()), new g());
     }
 
     public final void I() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).e(), new f());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).e(), new f());
     }
 
     public final void J() {
         this.tvOpen.setText("--- ");
         if (this.h != null) {
-            this.tvOpen.setText("购买" + this.h.getName() + f.w.a.m.c.k(this.h.getPrice().doubleValue()) + "元");
-            if (this.h.getId() == 2006 && this.i == 0 && f.w.a.b.b.t()) {
+            this.tvOpen.setText("购买" + this.h.getName() + f.w_.a.m.c.k(this.h.getPrice().doubleValue()) + "元");
+            if (this.h.getId() == 2006 && this.i == 0 && f.w_.a.b.b.t()) {
                 this.tvOpen.setText("免费领取");
             }
             if (this.h.getId() < this.i) {
@@ -381,13 +381,13 @@ public class TdScOpenFragment extends BaseFragment {
 
     public final void K(int i2) {
         this.i = i2;
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).O2(), new d(i2));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).O2(), new d(i2));
     }
 
     public final void L() {
         TdScRequest tdScRequest = new TdScRequest();
-        tdScRequest.setUserId(String.valueOf(f.w.a.b.b.i()));
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).X(tdScRequest), new i());
+        tdScRequest.setUserId(String.valueOf(f.w_.a.b.b.i()));
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).X(tdScRequest), new i());
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -404,8 +404,8 @@ public class TdScOpenFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
         SpannableString spannableString = new SpannableString("使用前请先阅读并了解《团队素材服务协议》");
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(R.color.color_467AF1)), 10, 20, 17);
-        spannableString.setSpan(new f.w.a.k.a(e(), "团队素材服务协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
+        spannableString.setSpan(new ForegroundColorSpan(f.w_.a.m.c.p(R.color.color_467AF1)), 10, 20, 17);
+        spannableString.setSpan(new f.w_.a.k.a(e(), "团队素材服务协议", "http://api.ycxj.top/upload/qingquanxieyi.html"), 10, 20, 17);
         this.tvXy.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         this.tvXy.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvXy.setText(spannableString);
@@ -423,14 +423,14 @@ public class TdScOpenFragment extends BaseFragment {
         if (playPop != null) {
             playPop.C0(i2, i3, intent);
         }
-        if (i2 == f.v.a.e.a.q && i3 == f.v.a.e.a.k) {
-            String stringExtra = intent.getStringExtra(f.v.a.e.a.l);
-            if (f.v.a.e.a.g.equals(stringExtra)) {
+        if (i2 == f.v_.a.e.a.q && i3 == f.v_.a.e.a.k) {
+            String stringExtra = intent.getStringExtra(f.v_.a.e.a.l);
+            if (f.v_.a.e.a.g.equals(stringExtra)) {
                 L();
-            } else if (f.v.a.e.a.h.equals(stringExtra)) {
-                f.w.a.m.b.f("支付失败");
+            } else if (f.v_.a.e.a.h.equals(stringExtra)) {
+                f.w_.a.m.b.f("支付失败");
             } else {
-                f.v.a.a.f().d(stringExtra, new h());
+                f.v_.a.a.f().d(stringExtra, new h());
             }
         }
     }
@@ -440,7 +440,7 @@ public class TdScOpenFragment extends BaseFragment {
         if (view.getId() != 2131365098) {
             return;
         }
-        if (!f.w.a.b.b.t()) {
+        if (!f.w_.a.b.b.t()) {
             TdScNoJpOpenTipPop tdScNoJpOpenTipPop = new TdScNoJpOpenTipPop(e());
             tdScNoJpOpenTipPop.e0(new e());
             tdScNoJpOpenTipPop.a0();
@@ -448,11 +448,11 @@ public class TdScOpenFragment extends BaseFragment {
         }
         TdScPackBean tdScPackBean = this.h;
         if (tdScPackBean != null && tdScPackBean.getId() < this.i) {
-            f.w.a.m.b.f("选择的套餐不能低于当前套餐");
+            f.w_.a.m.b.f("选择的套餐不能低于当前套餐");
             return;
         }
         if (!this.checkbox.isChecked()) {
-            f.w.a.m.b.f("请先阅读并且同意团队素材服务协议");
+            f.w_.a.m.b.f("请先阅读并且同意团队素材服务协议");
             return;
         }
         TdScPackBean tdScPackBean2 = this.h;

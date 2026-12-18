@@ -21,7 +21,7 @@ import com.mob.mcl.BusinessMessageListener;
 import com.mob.mcl.MobMCL;
 import com.mob.mcl.TcpStatus;
 import com.mob.mcl.TcpStatusListener;
-import com.mob.mcl.a;
+import com.mob.mcl.a_;
 import com.mob.mgs.OnIdChangeListener;
 import com.mob.tools.network.NetworkHelper;
 import com.mob.tools.utils.ActivityTracker;
@@ -185,7 +185,7 @@ public class h implements d {
                     com.mob.mcl.d.b.a().b(th.getMessage());
                 }
                 try {
-                    HashMap hashMap = (HashMap) com.mob.commons.b.a("sti", (Object) null);
+                    HashMap hashMap = (HashMap) com.mob.commons.b_.a("sti", (Object) null);
                     if (hashMap != null && !hashMap.isEmpty()) {
                         fromJson = new HashMap<>();
                         fromJson.put("code", 200);
@@ -268,7 +268,7 @@ public class h implements d {
                     Bundle bundle;
                     Object obj;
                     Object mpfo = dHResponse.getMpfo(new int[0]);
-                    if (mpfo != null && (a = com.mob.tools.c.a(mpfo, h.this.t.getPackageName())) != null && (bundle = a.metaData) != null && !bundle.isEmpty() && (obj = bundle.get("mob_id_ver")) != null) {
+                    if (mpfo != null && (a = com.mob.tools.c_.a(mpfo, h.this.t.getPackageName())) != null && (bundle = a.metaData) != null && !bundle.isEmpty() && (obj = bundle.get("mob_id_ver")) != null) {
                         hashMap.put("version", String.valueOf(obj));
                     }
                     HashonHelper unused = h.this.p;
@@ -491,13 +491,13 @@ public class h implements d {
             this.s = str2;
         }
         g();
-        ActivityTracker.getInstance(context).addTracker(com.mob.mcl.a.a(new a.C0145a() { // from class: com.mob.mcl.c.h.4
-            @Override // com.mob.mcl.a.C0145a
+        ActivityTracker.getInstance(context).addTracker(com.mob.mcl.a_.a(new a.C0145a() { // from class: com.mob.mcl.c.h.4
+            @Override // com.mob.mcl.a_.C0145a
             public void a() {
                 h.this.k();
             }
 
-            @Override // com.mob.mcl.a.C0145a
+            @Override // com.mob.mcl.a_.C0145a
             public void b() {
                 h.this.k();
             }
@@ -849,7 +849,7 @@ public class h implements d {
                     Bundle bundle2 = new Bundle();
                     bundle2.putString("data", str5);
                     bundle2.putLong("uniqueId", eVar.c);
-                    com.mob.apc.a a7 = com.mob.mcl.a.a.a().a(9004, bundle2, str4, a6);
+                    com.mob.apc.a a7 = com.mob.mcl.a_.a.a().a(9004, bundle2, str4, a6);
                     if (a7 != null && a7.e != null) {
                         a(eVar.c, true);
                     } else {

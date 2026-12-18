@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import com.trello.rxlifecycle2.android.ActivityEvent;
-import f.z.a.b;
+import f.z_.a.b;
 import k.a.x.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -17,7 +17,7 @@ public abstract class RxAppCompatActivity extends AppCompatActivity {
     @NonNull
     @CheckResult
     public final <T> b<T> j() {
-        return f.z.a.d.a.a(this.a);
+        return f.z_.a.d.a_.a(this.a);
     }
 
     @CallSuper

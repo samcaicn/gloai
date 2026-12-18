@@ -16,9 +16,9 @@ import org.json.JSONObject;
 /* compiled from: InstallOptions.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class ai {
-    private final com.bytedance.bdinstall.e.b A;
-    private final com.bytedance.bdinstall.e.c B;
-    private final com.bytedance.bdinstall.e.a C;
+    private final com.bytedance.bdinstall.e_.b A;
+    private final com.bytedance.bdinstall.e_.c B;
+    private final com.bytedance.bdinstall.e_.a C;
     private final ab D;
     private final boolean E;
     private final boolean F;
@@ -39,9 +39,9 @@ public class ai {
     private final boolean U;
     private final boolean V;
     private final boolean W;
-    private final com.bytedance.bdinstall.l.c X;
-    private final com.bytedance.bdinstall.i.b Y;
-    private final com.bytedance.bdinstall.i.b Z;
+    private final com.bytedance.bdinstall.l_.c X;
+    private final com.bytedance.bdinstall.i_.b Y;
+    private final com.bytedance.bdinstall.i_.b Z;
     TelephonyManager a;
     private SharedPreferences aa = null;
     boolean b;
@@ -119,7 +119,7 @@ public class ai {
         this.U = kVar.X;
         this.V = kVar.Y;
         this.X = kVar.Z;
-        com.bytedance.bdinstall.i.b bVar = kVar.aa;
+        com.bytedance.bdinstall.i_.b bVar = kVar.aa;
         this.Y = bVar;
         this.W = kVar.ac;
         this.a = kVar.ab;
@@ -127,7 +127,7 @@ public class ai {
             this.Z = bVar;
             bVar.a(this);
         } else {
-            com.bytedance.bdinstall.i.b bVar2 = new com.bytedance.bdinstall.i.b();
+            com.bytedance.bdinstall.i_.b bVar2 = new com.bytedance.bdinstall.i_.b();
             this.Z = bVar2;
             bVar2.a(this);
         }
@@ -206,21 +206,21 @@ public class ai {
         if (!TextUtils.isEmpty(this.m)) {
             return this.m;
         }
-        return com.bytedance.bdinstall.l.j.a(this.e, this).getString("user_agent", null);
+        return com.bytedance.bdinstall.l_.j.a(this.e, this).getString("user_agent", null);
     }
 
     public String q() {
         if (!TextUtils.isEmpty(this.o)) {
             return this.o;
         }
-        return com.bytedance.bdinstall.l.j.a(this.e, this).getString("app_language", null);
+        return com.bytedance.bdinstall.l_.j.a(this.e, this).getString("app_language", null);
     }
 
     public String r() {
         if (!TextUtils.isEmpty(this.p)) {
             return this.p;
         }
-        return com.bytedance.bdinstall.l.j.a(this.e, this).getString("app_region", null);
+        return com.bytedance.bdinstall.l_.j.a(this.e, this).getString("app_region", null);
     }
 
     public JSONObject s() {
@@ -228,7 +228,7 @@ public class ai {
         if (jSONObject != null) {
             return jSONObject;
         }
-        String string = com.bytedance.bdinstall.l.j.a(this.e, this).getString("app_track", null);
+        String string = com.bytedance.bdinstall.l_.j.a(this.e, this).getString("app_track", null);
         if (string != null) {
             try {
                 return new JSONObject(string);
@@ -357,7 +357,7 @@ public class ai {
         return this.z;
     }
 
-    public com.bytedance.bdinstall.e.b N() {
+    public com.bytedance.bdinstall.e_.b N() {
         return this.A;
     }
 
@@ -369,11 +369,11 @@ public class ai {
         return this.R;
     }
 
-    public com.bytedance.bdinstall.e.a Q() {
+    public com.bytedance.bdinstall.e_.a Q() {
         return this.C;
     }
 
-    public com.bytedance.bdinstall.e.c R() {
+    public com.bytedance.bdinstall.e_.c R() {
         return this.B;
     }
 
@@ -406,14 +406,14 @@ public class ai {
     }
 
     public String Z() {
-        com.bytedance.bdinstall.l.c cVar = this.X;
+        com.bytedance.bdinstall.l_.c cVar = this.X;
         if (cVar != null) {
             return cVar.a();
         }
         return null;
     }
 
-    public com.bytedance.bdinstall.i.b aa() {
+    public com.bytedance.bdinstall.i_.b aa() {
         return this.Z;
     }
 

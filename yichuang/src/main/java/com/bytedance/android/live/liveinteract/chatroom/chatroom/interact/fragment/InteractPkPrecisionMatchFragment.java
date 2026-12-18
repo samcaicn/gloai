@@ -652,7 +652,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.InteractDialogPkPrecisionMatchContract.b
-    public void a(com.bytedance.android.livesdk.chatroom.g.a.g gVar) {
+    public void a(com.bytedance.android.livesdk.chatroom.g_.a_.g gVar) {
         kotlin.jvm.internal.l.d(gVar, "anchorPrecisionMatchSettings");
         com.bytedance.android.livesdk.ao.c cVar = com.bytedance.android.livesdk.ao.b.eP;
         kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.ANCHOR_ACCEPT_PRECISION_MATCH");
@@ -810,7 +810,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                     ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("accept_precision_match", false);
                     Room room = InteractPkPrecisionMatchFragment.this.d;
                     if (room != null) {
-                        LinkPKApi linkPKApi = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                        LinkPKApi linkPKApi = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                         long id = room.getId();
                         User owner = room.getOwner();
                         kotlin.jvm.internal.l.b(owner, "it.owner");
@@ -967,7 +967,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("accept_precision_match", true);
                 Room room = this.d;
                 if (room != null) {
-                    LinkPKApi linkPKApi = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id = room.getId();
                     User owner = room.getOwner();
                     kotlin.jvm.internal.l.b(owner, "it.owner");
@@ -992,7 +992,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap2, Map.class, "com.byted.broadcast.lite")).put("precision_match_prefer_gender", 1);
                 Room room2 = this.d;
                 if (room2 != null) {
-                    LinkPKApi linkPKApi2 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi2 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id2 = room2.getId();
                     User owner2 = room2.getOwner();
                     kotlin.jvm.internal.l.b(owner2, "it.owner");
@@ -1016,7 +1016,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap3, Map.class, "com.byted.broadcast.lite")).put("precision_match_prefer_gender", 2);
                 Room room3 = this.d;
                 if (room3 != null) {
-                    LinkPKApi linkPKApi3 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi3 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id3 = room3.getId();
                     User owner3 = room3.getOwner();
                     kotlin.jvm.internal.l.b(owner3, "it.owner");
@@ -1040,7 +1040,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap4, Map.class, "com.byted.broadcast.lite")).put("precision_match_prefer_gender", 3);
                 Room room4 = this.d;
                 if (room4 != null) {
-                    LinkPKApi linkPKApi4 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi4 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id4 = room4.getId();
                     User owner4 = room4.getOwner();
                     kotlin.jvm.internal.l.b(owner4, "it.owner");
@@ -1064,7 +1064,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap5, Map.class, "com.byted.broadcast.lite")).put("precision_match_frequency", 1);
                 Room room5 = this.d;
                 if (room5 != null) {
-                    LinkPKApi linkPKApi5 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi5 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id5 = room5.getId();
                     User owner5 = room5.getOwner();
                     kotlin.jvm.internal.l.b(owner5, "it.owner");
@@ -1088,7 +1088,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap6, Map.class, "com.byted.broadcast.lite")).put("precision_match_frequency", 2);
                 Room room6 = this.d;
                 if (room6 != null) {
-                    LinkPKApi linkPKApi6 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi6 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id6 = room6.getId();
                     User owner6 = room6.getOwner();
                     kotlin.jvm.internal.l.b(owner6, "it.owner");
@@ -1112,7 +1112,7 @@ public final class InteractPkPrecisionMatchFragment extends InteractDialogPkPrec
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap7, Map.class, "com.byted.broadcast.lite")).put("precision_match_frequency", 3);
                 Room room7 = this.d;
                 if (room7 != null) {
-                    LinkPKApi linkPKApi7 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
+                    LinkPKApi linkPKApi7 = (LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite");
                     long id7 = room7.getId();
                     User owner7 = room7.getOwner();
                     kotlin.jvm.internal.l.b(owner7, "it.owner");

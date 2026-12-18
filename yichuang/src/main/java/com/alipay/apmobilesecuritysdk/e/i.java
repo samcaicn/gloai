@@ -18,7 +18,7 @@ public final class i {
             String str2 = "apdidTokenCache" + str;
             if (f.containsKey(str2)) {
                 String str3 = f.get(str2);
-                if (f.c.c.a.a.a.b.g(str3)) {
+                if (f.c_.c.a.a.a.b.g(str3)) {
                     return str3;
                 }
             }

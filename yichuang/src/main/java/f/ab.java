@@ -20,9 +20,9 @@ public abstract class ab {
     public abstract void writeTo(g.d dVar) throws IOException;
 
     public static ab create(@Nullable v vVar, String str) {
-        Charset charset = f.a.c.f1421e;
+        Charset charset = f.a_.c_.f1421e;
         if (vVar != null && (charset = vVar.c()) == null) {
-            charset = f.a.c.f1421e;
+            charset = f.a_.c_.f1421e;
             vVar = v.a(vVar + "; charset=utf-8");
         }
         return create(vVar, str.getBytes(charset));
@@ -54,7 +54,7 @@ public abstract class ab {
 
     public static ab create(@Nullable final v vVar, final byte[] bArr, final int i, final int i2) {
         Objects.requireNonNull(bArr, "content == null");
-        f.a.c.a(bArr.length, i, i2);
+        f.a_.c_.a(bArr.length, i, i2);
         return new ab() { // from class: f.ab.2
             @Override // f.ab
             @Nullable
@@ -96,7 +96,7 @@ public abstract class ab {
                     sVar = g.l.a(file);
                     dVar2.a(sVar);
                 } finally {
-                    f.a.c.a(sVar);
+                    f.a_.c_.a(sVar);
                 }
             }
         };

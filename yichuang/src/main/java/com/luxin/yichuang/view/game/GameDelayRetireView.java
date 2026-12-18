@@ -13,7 +13,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.GameInfoBean;
-import f.w.a.m.i;
+import f.w_.a.m.i;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class GameDelayRetireView extends LinearLayout {
@@ -81,8 +81,8 @@ public class GameDelayRetireView extends LinearLayout {
 
         @Override // java.lang.Runnable
         public void run() {
-            GameDelayRetireView.this.c = f.r.a.g.b.d;
-            GameDelayRetireView.this.d = f.r.a.g.b.e;
+            GameDelayRetireView.this.c = f.r_.a.g.b.d;
+            GameDelayRetireView.this.d = f.r_.a.g.b.e;
             GameDelayRetireView gameDelayRetireView = GameDelayRetireView.this;
             gameDelayRetireView.setTranslationX(gameDelayRetireView.c);
             GameDelayRetireView gameDelayRetireView2 = GameDelayRetireView.this;
@@ -101,8 +101,8 @@ public class GameDelayRetireView extends LinearLayout {
     public GameDelayRetireView(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         ButterKnife.bind(this, LayoutInflater.from(context).inflate(R.layout.view_game_delay_retire, (ViewGroup) this, true));
-        if (f.r.a.g.b.b.size() > 0) {
-            for (GameInfoBean gameInfoBean : f.r.a.g.b.b) {
+        if (f.r_.a.g.b.b.size() > 0) {
+            for (GameInfoBean gameInfoBean : f.r_.a.g.b.b) {
                 if (TextUtils.equals("yanchituixiu", gameInfoBean.getName())) {
                     this.tv_delay_retire_title.setText(gameInfoBean.getTitle());
                     this.tv_bottom_tip.setText(gameInfoBean.getDesction());
@@ -153,10 +153,10 @@ public class GameDelayRetireView extends LinearLayout {
         this.tv_retire_age.setText(str3);
         this.tv_retire_date.setText(sb2);
         this.tv_delay_date.setText(str2);
-        f.w.a.m.a.b("aaat", "法定退休年龄：" + str3);
-        f.w.a.m.a.b("aaat", "你的退休时间为：" + sb2);
-        f.w.a.m.a.b("aaat", "你将延迟退休：" + str2);
-        f.w.a.m.a.b("aaat", "\n");
+        f.w_.a.m.a.b("aaat", "法定退休年龄：" + str3);
+        f.w_.a.m.a.b("aaat", "你的退休时间为：" + sb2);
+        f.w_.a.m.a.b("aaat", "你将延迟退休：" + str2);
+        f.w_.a.m.a.b("aaat", "\n");
     }
 
     public final void f(int i, int i2, int i3) {
@@ -200,10 +200,10 @@ public class GameDelayRetireView extends LinearLayout {
         this.tv_retire_age2.setText(str3);
         this.tv_retire_date2.setText(sb2);
         this.tv_delay_date2.setText(str2);
-        f.w.a.m.a.b("aaat", "法定退休年龄：" + str3);
-        f.w.a.m.a.b("aaat", "你的退休时间为：" + sb2);
-        f.w.a.m.a.b("aaat", "你将延迟退休：" + str2);
-        f.w.a.m.a.b("aaat", "\n");
+        f.w_.a.m.a.b("aaat", "法定退休年龄：" + str3);
+        f.w_.a.m.a.b("aaat", "你的退休时间为：" + sb2);
+        f.w_.a.m.a.b("aaat", "你将延迟退休：" + str2);
+        f.w_.a.m.a.b("aaat", "\n");
     }
 
     public void g() {
@@ -217,7 +217,7 @@ public class GameDelayRetireView extends LinearLayout {
             int parseInt2 = Integer.parseInt(str2);
             String str5 = "出生年月：" + str4 + str + "-" + str2;
             this.tv_birth_date.setText(str5);
-            f.w.a.m.a.b("aaat", str5);
+            f.w_.a.m.a.b("aaat", str5);
             if (TextUtils.equals("0", str3)) {
                 this.tv_sex.setText("性别：男");
                 this.tv_woman55.setVisibility(8);
@@ -284,8 +284,8 @@ public class GameDelayRetireView extends LinearLayout {
             float r5 = r4.getTranslationY()
             r4.d = r5
             float r0 = r4.c
-            f.r.a.g.b.d = r0
-            f.r.a.g.b.e = r5
+            f.r_.a.g.b.d = r0
+            f.r_.a.g.b.e = r5
             java.lang.StringBuilder r5 = new java.lang.StringBuilder
             r5.<init>()
             float r0 = r4.c
@@ -296,7 +296,7 @@ public class GameDelayRetireView extends LinearLayout {
             r5.append(r0)
             java.lang.String r5 = r5.toString()
             java.lang.String r0 = "game_wz"
-            f.w.a.m.i.m(r0, r5)
+            f.w_.a.m.i.m(r0, r5)
             goto L70
         L64:
             float r0 = r5.getRawX()
@@ -318,14 +318,14 @@ public class GameDelayRetireView extends LinearLayout {
                 if (split.length == 2) {
                     float parseFloat = Float.parseFloat(split[0]);
                     float parseFloat2 = Float.parseFloat(split[1]);
-                    f.r.a.g.b.d = parseFloat;
-                    f.r.a.g.b.e = parseFloat2;
+                    f.r_.a.g.b.d = parseFloat;
+                    f.r_.a.g.b.e = parseFloat2;
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (f.r.a.g.b.d != 0.0f || f.r.a.g.b.e != 0.0f) {
+        if (f.r_.a.g.b.d != 0.0f || f.r_.a.g.b.e != 0.0f) {
             post(new b());
         }
         super.setVisibility(i);

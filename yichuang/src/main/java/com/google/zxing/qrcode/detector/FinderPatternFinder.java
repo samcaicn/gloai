@@ -2,11 +2,11 @@ package com.google.zxing.qrcode.detector;
 
 import com.google.zxing.DecodeHintType;
 import com.google.zxing.NotFoundException;
-import f.m.c.g;
-import f.m.c.h;
-import f.m.c.k.b;
-import f.m.c.r.d.d;
-import f.m.c.r.d.e;
+import f.m_.c.g;
+import f.m_.c.h;
+import f.m_.c.k.b;
+import f.m_.c.r.d.d;
+import f.m_.c.r.d.e;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;

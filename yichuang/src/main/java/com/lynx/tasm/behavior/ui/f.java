@@ -199,7 +199,7 @@ public class f {
                     a aVar = (a) ZeusTransformUtils.preCheckCast(it3.next(), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     LynxBaseUI b = ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxView.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).o().b(aVar.a());
                     if (b != null && b.getEvents() != null && b.getEvents().containsKey("disexposure")) {
-                        ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(b.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b.c(b.getSign(), "disexposure", aVar.b()));
+                        ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(b.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b_.c(b.getSign(), "disexposure", aVar.b()));
                     }
                 }
             }
@@ -221,7 +221,7 @@ public class f {
                     a aVar2 = (a) ZeusTransformUtils.preCheckCast(it5.next(), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     LynxBaseUI b2 = ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxView2.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).o().b(aVar2.a());
                     if (b2 != null && b2.getEvents() != null && b2.getEvents().containsKey("exposure")) {
-                        ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(b2.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b.c(b2.getSign(), "exposure", aVar2.b()));
+                        ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(b2.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b_.c(b2.getSign(), "exposure", aVar2.b()));
                     }
                 }
             }

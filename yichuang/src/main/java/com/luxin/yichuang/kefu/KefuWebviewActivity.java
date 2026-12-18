@@ -31,8 +31,8 @@ import com.luxin.yichuang.bean.KeFuConfigInfoBean;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.e.h;
-import f.r.a.e.i;
+import f.r_.a.e.h;
+import f.r_.a.e.i;
 import java.io.File;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -113,9 +113,9 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
         public boolean onLongClick(View view) {
             WebView.HitTestResult hitTestResult = KefuWebviewActivity.this.webView.getHitTestResult();
             int type = hitTestResult.getType();
-            f.r.a.e.g.b("hitTestResultType: " + type);
+            f.r_.a.e.g.b("hitTestResultType: " + type);
             String extra = hitTestResult.getExtra();
-            f.r.a.e.g.b("hitTestResultExtra: " + extra);
+            f.r_.a.e.g.b("hitTestResultExtra: " + extra);
             if (type == 2) {
                 return true;
             }
@@ -143,8 +143,8 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<KeFuConfigInfoBean> baseObjectResponse) {
             KeFuConfigInfoBean data = baseObjectResponse.getData();
-            String str2 = "https://tb.53kf.com/code/app/" + f.w.a.b.a.s + "/" + data.getStyle() + "?u_cust_id=" + f.w.a.b.b.i() + "&u_cust_name=" + data.getName() + "&device=android";
-            f.w.a.m.a.f("testccc", "url=" + str2);
+            String str2 = "https://tb.53kf.com/code/app/" + f.w_.a.b.a.s + "/" + data.getStyle() + "?u_cust_id=" + f.w_.a.b.b.i() + "&u_cust_name=" + data.getName() + "&device=android";
+            f.w_.a.m.a.f("testccc", "url=" + str2);
             KefuWebviewActivity.this.webView.loadUrl(str2);
         }
 
@@ -213,7 +213,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
     }
 
     public void K() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).m2(), new d());
+        f.w_.a.f.f_.a(((f.r_.a.h.d.a) f.r_.a.h.a.a().b(f.r_.a.h.d.a_.class)).m2(), new d());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -252,7 +252,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
     public final void M() {
         if (Build.VERSION.SDK_INT < 16) {
             try {
-                Intent a2 = f.r.a.e.e.a();
+                Intent a2 = f.r_.a.e.e.a();
                 this.h = a2;
                 startActivityForResult(a2, 1);
                 return;
@@ -268,7 +268,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
             return;
         }
         try {
-            Intent a3 = f.r.a.e.e.a();
+            Intent a3 = f.r_.a.e.e.a();
             this.h = a3;
             startActivityForResult(a3, 1);
         } catch (Exception e3) {
@@ -285,7 +285,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
             return;
         }
         try {
-            String e2 = f.r.a.e.d.e(this);
+            String e2 = f.r_.a.e.d.e(this);
             File file = new File(e2);
             if (!file.exists() && !file.mkdirs()) {
                 Toast.makeText((Context) this, (CharSequence) "拍照失败，无法创建根目录", 0).show();
@@ -298,7 +298,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
             } else {
                 this.g = Uri.fromFile(file2);
             }
-            f.r.a.e.e.c(this, this.g, 2);
+            f.r_.a.e.e.c(this, this.g, 2);
         } catch (Exception e3) {
             e3.printStackTrace();
             Toast.makeText((Context) this, (CharSequence) e3.getLocalizedMessage(), 0).show();
@@ -341,7 +341,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
         builder.setItems(new String[]{"相册", "拍照"}, new e()).show();
     }
 
-    @Override // f.r.a.e.i.a
+    @Override // f.r_.a.e.i.a
     @RequiresApi(api = 21)
     public boolean c(WebView webView, ValueCallback<Uri[]> valueCallback, WebChromeClient.FileChooserParams fileChooserParams) {
         this.j = valueCallback;
@@ -353,7 +353,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
         return true;
     }
 
-    @Override // f.r.a.e.i.a
+    @Override // f.r_.a.e.i.a
     public void i(ValueCallback<Uri> valueCallback, String str) {
         this.i = valueCallback;
         R();
@@ -373,7 +373,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
             return;
         }
         if (i == 1) {
-            Uri b2 = f.r.a.e.e.b(intent, this.h);
+            Uri b2 = f.r_.a.e.e.b(intent, this.h);
             if (b2 == null) {
                 Toast.makeText((Context) this, (CharSequence) "获取图片失败", 0).show();
                 O();
@@ -462,7 +462,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
                     return;
                 }
                 try {
-                    Intent a2 = f.r.a.e.e.a();
+                    Intent a2 = f.r_.a.e.e.a();
                     this.h = a2;
                     startActivityForResult(a2, 1);
                     return;
@@ -493,7 +493,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
                     return;
                 }
                 try {
-                    String e3 = f.r.a.e.d.e(this);
+                    String e3 = f.r_.a.e.d.e(this);
                     File file = new File(e3);
                     if (!file.exists() && !file.mkdirs()) {
                         Toast.makeText((Context) this, (CharSequence) "拍照失败，无法创建根目录", 0).show();
@@ -506,7 +506,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
                     } else {
                         this.g = Uri.fromFile(file2);
                     }
-                    f.r.a.e.e.c(this, this.g, 2);
+                    f.r_.a.e.e.c(this, this.g, 2);
                     return;
                 } catch (Exception e4) {
                     e4.printStackTrace();
@@ -568,7 +568,7 @@ public class KefuWebviewActivity extends BaseActivity implements i.a {
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setLoadsImagesAutomatically(true);
         settings.setDefaultTextEncodingName("utf-8");
-        this.webView.addJavascriptInterface(new f.r.a.e.f(this), "Android");
+        this.webView.addJavascriptInterface(new f.r_.a.e.f(this), "Android");
         this.webView.setWebViewClient(new a());
         this.webView.setWebChromeClient(new i(this));
         this.webView.setDownloadListener(new b());

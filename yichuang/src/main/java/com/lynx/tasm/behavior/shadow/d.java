@@ -10,14 +10,14 @@ public class d implements f {
     private Runnable a;
     private boolean b = false;
     private Handler c = null;
-    private com.lynx.tasm.a.c d;
+    private com.lynx.tasm.a_.c d;
 
     @Override // com.lynx.tasm.behavior.shadow.f
     public void a(Runnable runnable) {
         Runnable runnable2 = (Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.c == null) {
             this.c = new Handler();
-            this.d = new com.lynx.tasm.a.c();
+            this.d = new com.lynx.tasm.a_.c();
         }
         this.d.a();
         if (this.b) {

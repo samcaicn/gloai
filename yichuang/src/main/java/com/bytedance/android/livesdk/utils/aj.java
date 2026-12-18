@@ -34,7 +34,7 @@ public final class aj implements com.facebook.imagepipeline.k.d {
     }
 
     @Override // com.facebook.imagepipeline.k.d
-    public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b.f fVar) {
+    public com.facebook.common.g.a<Bitmap> a(Bitmap bitmap, com.facebook.imagepipeline.b_.f fVar) {
         int i;
         int i2;
         int width = bitmap.getWidth();

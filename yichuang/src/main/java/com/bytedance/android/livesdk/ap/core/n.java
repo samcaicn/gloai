@@ -6,7 +6,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.text.Spannable;
 import android.text.style.ForegroundColorSpan;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.livesdk.widget.b;
+import com.bytedance.android.livesdk.widget.b_;
 import com.bytedance.common.utility.UIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 

@@ -3,7 +3,7 @@ package com.bytedance.android.live.core.e;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.paging.PagedList;
-import com.bytedance.android.live.core.a.g;
+import com.bytedance.android.live.core.a_.g;
 import com.bytedance.android.live.core.rxutils.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.subjects.PublishSubject;
@@ -28,8 +28,8 @@ public class a<T> implements b<T> {
     private MutableLiveData<Integer> i;
     private MutableLiveData<Boolean> j;
 
-    public a(com.bytedance.android.live.core.e.b.a<T> aVar, LiveData<PagedList<T>> liveData) {
-        com.bytedance.android.live.core.e.b.a aVar2 = (com.bytedance.android.live.core.e.b.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.e.b.a.class, "com.byted.broadcast.lite");
+    public a(com.bytedance.android.live.core.e.b_.a<T> aVar, LiveData<PagedList<T>> liveData) {
+        com.bytedance.android.live.core.e.b_.a aVar2 = (com.bytedance.android.live.core.e.b_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.e.b_.a.class, "com.byted.broadcast.lite");
         this.f3321b = aVar2.a();
         this.f3322c = aVar2.b();
         this.d = aVar2.c();

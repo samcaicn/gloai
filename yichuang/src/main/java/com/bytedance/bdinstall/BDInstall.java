@@ -10,7 +10,7 @@ import org.json.JSONObject;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class BDInstall {
-    private static final com.bytedance.bdinstall.a.a sAppLifeCycleListener = new com.bytedance.bdinstall.a.a();
+    private static final com.bytedance.bdinstall.a_.a sAppLifeCycleListener = new com.bytedance.bdinstall.a_.a();
     private static w sDefaultInstance = new j();
 
     public static final boolean isSupportMultiInstance() {
@@ -37,7 +37,7 @@ public final class BDInstall {
         return new j();
     }
 
-    public static com.bytedance.bdinstall.a.a getAppLifeCycleListener() {
+    public static com.bytedance.bdinstall.a_.a getAppLifeCycleListener() {
         return sAppLifeCycleListener;
     }
 
@@ -197,7 +197,7 @@ public final class BDInstall {
         q.a = bool.booleanValue();
     }
 
-    public static com.bytedance.bdinstall.j.d newUserMode() {
+    public static com.bytedance.bdinstall.j_.d newUserMode() {
         return getInstance().l();
     }
 
@@ -228,19 +228,19 @@ public final class BDInstall {
     }
 
     @Deprecated
-    public static void setParamsFilter(com.bytedance.bdinstall.e.c cVar) {
-        getInstance().a((com.bytedance.bdinstall.e.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.bdinstall.e.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    public static void setParamsFilter(com.bytedance.bdinstall.e_.c cVar) {
+        getInstance().a((com.bytedance.bdinstall.e_.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.bdinstall.e_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    public static com.bytedance.bdinstall.e.c getParamsFilter() {
+    public static com.bytedance.bdinstall.e_.c getParamsFilter() {
         return getInstance().p();
     }
 
-    public static void setAdIdConfig(com.bytedance.bdinstall.e.a aVar) {
-        getInstance().a((com.bytedance.bdinstall.e.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.e.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    public static void setAdIdConfig(com.bytedance.bdinstall.e_.a aVar) {
+        getInstance().a((com.bytedance.bdinstall.e_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.e_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    public static com.bytedance.bdinstall.e.a getAdIdConfig() {
+    public static com.bytedance.bdinstall.e_.a getAdIdConfig() {
         return getInstance().q();
     }
 

@@ -23,7 +23,7 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.b.model.LinkApplyType;
 import com.bytedance.android.live.liveinteract.api.b.model.LinkMatchType;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.audio.dialog.ChatRoomDistributeTipsDialog;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAdminService;
 import com.bytedance.android.live.liveinteract.plantform.base.h;
@@ -71,7 +71,7 @@ import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.event.UserProfileEvent;
 import com.bytedance.android.livesdk.chatroom.event.bc;
 import com.bytedance.android.livesdk.chatroom.event.v;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.chatroom.model.LinkmicAudienceSetting;
 import com.bytedance.android.livesdk.chatroom.viewmodel.IVideoTalkRoomSubScene;
 import com.bytedance.android.livesdk.chatroom.viewmodel.SwitchSceneWithPlayModeEvent;
@@ -95,8 +95,8 @@ import com.bytedance.live.datacontext.IConstantNullable;
 import com.bytedance.live.datacontext.IMutableNonNull;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.ies.sdk.widgets.Widget;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableTransformer;
 import io.reactivex.disposables.CompositeDisposable;
@@ -149,7 +149,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     private c mMatchType;
     private boolean mNeedToastWhenDisconnectSuccess;
     private e.b mPushInfoCallback;
-    private com.bytedance.android.live.liveinteract.api.c.f mSeiHelper;
+    private com.bytedance.android.live.liveinteract.api.c_.f mSeiHelper;
     private long mTalkRoomBeginTime;
     private VideoTalkRoomGuestWidget$mUserCallback$1 mUserCallback;
     private IWindowManager mWindowManager;
@@ -215,10 +215,10 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             java.util.HashMap r1 = new java.util.HashMap
             r1.<init>()
             r4.anchorSurfaceMap = r1
-            com.bytedance.android.live.liveinteract.api.c.f r1 = new com.bytedance.android.live.liveinteract.api.c.f
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a.a.a$a> r3 = com.bytedance.android.live.liveinteract.api.data.a.a.a.a.class
+            com.bytedance.android.live.liveinteract.api.c_.f r1 = new com.bytedance.android.live.liveinteract.api.c_.f
+            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a> r3 = com.bytedance.android.live.liveinteract.api.data.a_.a_.a.a.class
             java.lang.Object r2 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r4, r3, r2)
-            com.bytedance.android.live.liveinteract.api.data.a.a.a$a r2 = (com.bytedance.android.live.liveinteract.api.data.a.a.a.a) r2
+            com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a r2 = (com.bytedance.android.live.liveinteract.api.data.a_.a_.a.a) r2
             r1.<init>(r2)
             r4.mSeiHelper = r1
             java.util.ArrayList r1 = new java.util.ArrayList
@@ -476,19 +476,19 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget
-    public com.bytedance.android.livesdk.chatroom.g.e createLiveClient(String str) {
+    public com.bytedance.android.livesdk.chatroom.g_.e createLiveClient(String str) {
         f createVideoTalkView = ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).createVideoTalkView(this.context, str, com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g == 1);
         this.mLinkView = createVideoTalkView;
-        return (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.preCheckCast(createVideoTalkView, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+        return (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.preCheckCast(createVideoTalkView, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IRtcConfigInvocation
-    public void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
-        com.ss.avframework.livestreamv2.c.b.e.b i;
-        com.ss.avframework.livestreamv2.c.b.e.a a;
-        com.ss.avframework.livestreamv2.c.b.e.a a2;
-        com.ss.avframework.livestreamv2.c.b.e.a a3;
-        com.ss.avframework.livestreamv2.c.b.e.a a4;
+    public void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
+        com.ss.avframework.livestreamv2.c_.b_.e_.b i;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a2;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a3;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a4;
         r<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a5;
@@ -907,9 +907,9 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     public void onApplyFailed(Throwable t) {
         ChatMatchWidget chatMatchWidget;
         if (isViewValid()) {
-            if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.live.base.c.b.class)) {
-                au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
-                if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() != 31101 || (chatMatchWidget = this.mChatMatchWidget) == null) {
+            if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.live.base.c_.b.class)) {
+                au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
+                if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() != 31101 || (chatMatchWidget = this.mChatMatchWidget) == null) {
                     return;
                 }
                 ChatMatchWidget.a(chatMatchWidget, null, null, false, false, null, 28, null);
@@ -1076,7 +1076,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
             switchCameraManager.d();
         }
         super.onDestroy();
-        com.bytedance.android.livesdk.chatroom.g.e liveVideoClient = getLiveVideoClient();
+        com.bytedance.android.livesdk.chatroom.g_.e liveVideoClient = getLiveVideoClient();
         if (liveVideoClient != null) {
             liveVideoClient.f();
         }
@@ -1460,11 +1460,11 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onEndSuccess() {
         String str;
-        com.bytedance.android.livesdk.chatroom.g.e liveVideoClient = getLiveVideoClient();
+        com.bytedance.android.livesdk.chatroom.g_.e liveVideoClient = getLiveVideoClient();
         if (liveVideoClient != null) {
             liveVideoClient.f();
         }
-        setLiveVideoClient((com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite"));
+        setLiveVideoClient((com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite"));
         super.onEndSuccess();
         IWindowManager iWindowManager = this.mWindowManager;
         if (iWindowManager != null) {
@@ -1716,14 +1716,14 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     @Override // com.bytedance.android.live.liveinteract.videotalk.presenter.AudioManagerPresenter.IView
     public void onUnSilenceFailed(String toUserId, Throwable e) {
         l.d(toUserId, "toUserId");
-        if (ZeusTransformUtils.instanceOf(e, com.bytedance.android.live.base.c.b.class)) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(e, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(e, com.bytedance.android.live.base.c_.b.class)) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(e, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
         }
         LinkSlardarMonitor.d(toUserId, e);
     }
 
     public void onPause() {
-        com.ss.avframework.livestreamv2.c.j d;
+        com.ss.avframework.livestreamv2.c_.j d;
         RtcManager rtcManager = getRtcManager();
         if (rtcManager != null && rtcManager.getI()) {
             if (!((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).enableCaptureAudioOnBackground(true) && getCurrentSilenceState() == 0) {
@@ -1756,7 +1756,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     }
 
     public void onResume() {
-        com.ss.avframework.livestreamv2.c.j d;
+        com.ss.avframework.livestreamv2.c_.j d;
         RtcManager rtcManager;
         super.onResume();
         IWindowManager iWindowManager = this.mWindowManager;
@@ -2117,7 +2117,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
                     Method dump skipped, instructions count: 289
                     To view this dump add '--comments-level debug' option
                 */
-                throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomGuestWidget$switchCamera$1.onResult(com.bytedance.android.live.liveinteract.plantform.f.b.b, java.lang.Object):void");
+                throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomGuestWidget$switchCamera$1.onResult(com.bytedance.android.live.liveinteract.plantform.f.b_.b, java.lang.Object):void");
             }
         }, Consumer.class, "com.byted.broadcast.lite"));
     }
@@ -2162,7 +2162,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkGuestService
     public boolean isCameraFront() {
-        com.ss.avframework.livestreamv2.c.j d;
+        com.ss.avframework.livestreamv2.c_.j d;
         j.a q;
         f fVar = this.mLinkView;
         return (fVar == null || (d = fVar.d()) == null || (q = d.q()) == null || q.E() != 1) ? false : true;
@@ -2430,7 +2430,7 @@ public final class VideoTalkRoomGuestWidget extends BaseAdminLinkWidget<d> imple
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseGuestLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IRtcInvocation
     public void beforeStartEngine() {
         f fVar;
-        com.ss.avframework.livestreamv2.c.j d;
+        com.ss.avframework.livestreamv2.c_.j d;
         super.beforeStartEngine();
         RtcManager rtcManager = getRtcManager();
         if (rtcManager != null) {

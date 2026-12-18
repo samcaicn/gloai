@@ -74,7 +74,7 @@ public final class LotteryService {
 
         public final Observable<com.bytedance.android.live.network.response.d<GetLotteryResult>> a(Long l) {
             kotlin.jvm.internal.l.d(l, "it");
-            return ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryInfo(this.a, 5);
+            return ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryInfo(this.a, 5);
         }
     }
 
@@ -97,7 +97,7 @@ public final class LotteryService {
 
         public final void a(int i, String str) {
             LotteryService.a.c();
-            com.bytedance.android.live.core.b.a.e("LotteryService", "startAuditPolling failed errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("LotteryService", "startAuditPolling failed errorCode: " + i + ", errMsg: " + str);
         }
     }
 
@@ -120,7 +120,7 @@ public final class LotteryService {
             GetLotteryResult getLotteryResult = (GetLotteryResult) ZeusTransformUtils.preCheckCast(dVar.data, GetLotteryResult.class, "com.byted.broadcast.lite");
             LotteryInfo a2 = getLotteryResult != null ? getLotteryResult.getA() : null;
             if (a2 == null) {
-                com.bytedance.android.live.core.b.a.e("LotteryService", "startAuditPolling failed lotteryInfo is null");
+                com.bytedance.android.live.core.b_.a.e("LotteryService", "startAuditPolling failed lotteryInfo is null");
                 LotteryService.a.c();
                 return;
             }
@@ -161,7 +161,7 @@ public final class LotteryService {
 
         public final Observable<com.bytedance.android.live.network.response.d<GetLotteryUserResult>> a(Long l) {
             kotlin.jvm.internal.l.d(l, "it");
-            return ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryUserInfo(this.a, 11);
+            return ((LotteryRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LotteryRetrofitApi.class), LotteryRetrofitApi.class, "com.byted.broadcast.lite")).fetchLotteryUserInfo(this.a, 11);
         }
     }
 
@@ -184,7 +184,7 @@ public final class LotteryService {
 
         public final void a(int i, String str) {
             LotteryService.a.c();
-            com.bytedance.android.live.core.b.a.e("LotteryService", "fetchLotteryUserInfo failed errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("LotteryService", "fetchLotteryUserInfo failed errorCode: " + i + ", errMsg: " + str);
         }
     }
 
@@ -207,7 +207,7 @@ public final class LotteryService {
             GetLotteryUserResult getLotteryUserResult = (GetLotteryUserResult) ZeusTransformUtils.preCheckCast(dVar.data, GetLotteryUserResult.class, "com.byted.broadcast.lite");
             LotteryInfo a2 = getLotteryUserResult != null ? getLotteryUserResult.getA() : null;
             if (a2 == null) {
-                com.bytedance.android.live.core.b.a.e("LotteryService", "fetchLotteryUserInfo failed lotteryUserInfo is null");
+                com.bytedance.android.live.core.b_.a.e("LotteryService", "fetchLotteryUserInfo failed lotteryUserInfo is null");
                 LotteryService.a.c();
                 return;
             }
@@ -243,7 +243,7 @@ public final class LotteryService {
 
         public final void a(LotteryInfo lotteryInfo) {
             if (lotteryInfo == null) {
-                com.bytedance.android.live.core.b.a.e("LotteryService", "fetchLotteryInfo failed lotteryInfo is null");
+                com.bytedance.android.live.core.b_.a.e("LotteryService", "fetchLotteryInfo failed lotteryInfo is null");
             } else if (lotteryInfo.getStatus() == 4) {
                 LotteryService.a.d(lotteryInfo.getLotteryId());
             } else if (lotteryInfo.getStatus() != 1) {
@@ -272,7 +272,7 @@ public final class LotteryService {
         }
 
         public final void a(int i, String str) {
-            com.bytedance.android.live.core.b.a.e("LotteryService", "fetchLotteryInfo failed errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("LotteryService", "fetchLotteryInfo failed errorCode: " + i + ", errMsg: " + str);
         }
     }
 

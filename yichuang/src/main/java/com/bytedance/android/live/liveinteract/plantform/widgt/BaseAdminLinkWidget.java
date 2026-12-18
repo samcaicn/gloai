@@ -3,7 +3,7 @@ package com.bytedance.android.live.liveinteract.plantform.widgt;
 import android.content.Context;
 import android.text.TextUtils;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.base.c.b;
+import com.bytedance.android.live.base.c_.b;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.o;
@@ -227,7 +227,7 @@ public abstract class BaseAdminLinkWidget<T extends h.c> extends BaseGuestLinkWi
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IAdminLinkListener
-    public void onInviteSuccess(String str, com.bytedance.android.livesdk.chatroom.g.a.o oVar) {
+    public void onInviteSuccess(String str, com.bytedance.android.livesdk.chatroom.g_.a_.o oVar) {
         l.d(str, "uid");
         l.d(oVar, "result");
         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_video_talk_invite_toast, "string", "ttlive_interact_video_talk_invite_toast"));

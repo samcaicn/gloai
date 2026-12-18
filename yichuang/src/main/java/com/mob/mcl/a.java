@@ -3,7 +3,7 @@ package com.mob.mcl;
 import android.app.Activity;
 import android.os.Bundle;
 import android.os.SystemClock;
-import com.mob.mcl.a;
+import com.mob.mcl.a_;
 import com.mob.mcl.b.b;
 import com.mob.tools.network.HttpConnection;
 import com.mob.tools.network.HttpResponseCallback;
@@ -59,7 +59,7 @@ public class a {
                     Bundle bundle = new Bundle();
                     new HashonHelper();
                     bundle.putString("data", HashonHelper.fromHashMap(((b) httpConnection).a()));
-                    com.mob.apc.a.this.e = bundle;
+                    com.mob.apc.a_.this.e = bundle;
                 }
             }
         };

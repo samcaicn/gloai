@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.chatroom.viewmodule.shortterm;
 
-import com.bytedance.android.live.base.model.f;
+import com.bytedance.android.live.base.model.f_;
 import com.bytedance.android.livesdk.chatroom.viewmodule.hybird.IActivityHybridComponent;
 import com.bytedance.android.livesdk.chatroom.viewmodule.jsb.LoadShortTouchMethod;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;

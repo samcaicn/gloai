@@ -3,7 +3,7 @@ package com.alipay.mobilesecuritysdk.face;
 import android.content.Context;
 import com.alipay.apmobilesecuritysdk.a.a;
 import com.alipay.apmobilesecuritysdk.face.APSecuritySdk;
-import f.c.c.a.a.a.b;
+import f.c_.c.a.a.a.b;
 import java.util.HashMap;
 import java.util.Map;
 

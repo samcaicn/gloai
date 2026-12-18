@@ -121,7 +121,7 @@ public final class AutoAuthorizeManager {
                     i.sendMessage(new JSONObject().put("applyNormalCoupon", true), (Function1) null);
                     return;
                 } catch (JSONException unused) {
-                    com.bytedance.android.live.core.b.a.e("AutoAuthorizeManager", "applyNormalCoupon failed");
+                    com.bytedance.android.live.core.b_.a.e("AutoAuthorizeManager", "applyNormalCoupon failed");
                     return;
                 }
             }
