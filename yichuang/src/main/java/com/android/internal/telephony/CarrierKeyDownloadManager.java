@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.app.AlarmManager;
 import android.app.DownloadManager;
 import android.app.KeyguardManager;

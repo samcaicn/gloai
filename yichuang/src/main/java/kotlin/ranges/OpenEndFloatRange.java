@@ -36,9 +36,6 @@ final class OpenEndFloatRange implements OpenEndRange<Float> {
     }
 
     @Override // kotlin.ranges.OpenEndRange
-    public Float getStart() {
-        return Float.valueOf(this._start);
-    }
 
     @Override // kotlin.ranges.OpenEndRange
     /* renamed from: getEndExclusive, reason: avoid collision after fix types in other method */

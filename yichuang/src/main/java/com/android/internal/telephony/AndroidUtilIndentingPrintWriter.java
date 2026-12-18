@@ -1,7 +1,7 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import java.io.PrintWriter;
 import java.io.Writer;
 import java.util.Arrays;

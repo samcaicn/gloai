@@ -16,7 +16,4 @@ public enum ReadableType {
     ByteArray,
     PiperData;
 
-    public static ReadableType valueOf(String str) {
-        return (ReadableType) ZeusTransformUtils.preCheckCast(Enum.valueOf(ReadableType.class, str), ReadableType.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-    }
 }

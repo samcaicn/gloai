@@ -15,9 +15,6 @@ public enum ParallelFailureHandling implements BiFunction<Long, Throwable, Paral
         return this;
     }
 
-    public static ParallelFailureHandling valueOf(String str) {
-        return (ParallelFailureHandling) ZeusTransformUtils.preCheckCast(Enum.valueOf(ParallelFailureHandling.class, str), ParallelFailureHandling.class, "com.byted.broadcast.lite");
-    }
 
     @Override // io.reactivex.functions.BiFunction
     public /* synthetic */ ParallelFailureHandling apply(Long l, Throwable th) throws Exception {

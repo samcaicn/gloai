@@ -45,9 +45,6 @@ public final class LongRange extends LongProgression implements ClosedRange<Long
     }
 
     @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
-    public Long getStart() {
-        return Long.valueOf(getFirst());
-    }
 
     @Override // kotlin.ranges.ClosedRange
     /* renamed from: getEndInclusive, reason: avoid collision after fix types in other method */

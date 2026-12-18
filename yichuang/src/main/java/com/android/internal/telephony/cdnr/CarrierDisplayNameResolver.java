@@ -1,7 +1,7 @@
 package com.android.internal.telephony.cdnr;
 
 import android.R;
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.os.PersistableBundle;

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.satellite.metrics;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.telephony.satellite.SatelliteSessionStats;

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.ContentResolver;
 import android.content.SharedPreferences;
 import android.database.ContentObserver;

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.nitz;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.app.timedetector.TelephonyTimeSuggestion;
 import android.app.timezonedetector.TelephonyTimeZoneSuggestion;
 import com.android.internal.annotations.VisibleForTesting;

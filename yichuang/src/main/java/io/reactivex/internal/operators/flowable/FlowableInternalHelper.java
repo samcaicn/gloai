@@ -257,9 +257,6 @@ public final class FlowableInternalHelper {
     public enum RequestMax implements Consumer<d> {
         INSTANCE;
 
-        public static RequestMax valueOf(String str) {
-            return (RequestMax) ZeusTransformUtils.preCheckCast(Enum.valueOf(RequestMax.class, str), RequestMax.class, "com.byted.broadcast.lite");
-        }
 
         @Override // io.reactivex.functions.Consumer
         public /* synthetic */ void accept(d dVar) throws Exception {

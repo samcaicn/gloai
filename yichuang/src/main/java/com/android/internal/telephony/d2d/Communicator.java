@@ -1,7 +1,7 @@
 package com.android.internal.telephony.d2d;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.telecom.Log;
 import com.android.internal.telephony.PhoneConfigurationManager;
 import com.android.internal.telephony.d2d.TransportProtocol;

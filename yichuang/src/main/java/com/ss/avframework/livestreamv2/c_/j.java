@@ -218,8 +218,5 @@ public abstract class j implements com.ss.avframework.livestreamv2.e {
         SEI,
         METADATA_SEI;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
     }
 }

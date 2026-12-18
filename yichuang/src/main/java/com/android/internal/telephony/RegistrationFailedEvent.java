@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.CellIdentity;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_29_039.dex */

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.uicc.euicc;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Handler;

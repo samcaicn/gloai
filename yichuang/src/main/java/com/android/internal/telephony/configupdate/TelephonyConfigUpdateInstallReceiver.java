@@ -1,7 +1,7 @@
 package com.android.internal.telephony.configupdate;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.content.Context;
 import android.content.Intent;
 import android.os.FileUtils;

@@ -1,7 +1,7 @@
 package com.android.internal.telephony.domainselection;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.net.Uri;
 import android.telephony.DomainSelectionService;
 import android.telephony.EmergencyRegistrationResult;

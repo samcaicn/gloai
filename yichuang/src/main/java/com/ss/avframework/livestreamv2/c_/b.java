@@ -99,9 +99,6 @@ public interface b {
         SEI,
         METADATA_SEI;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Client.java */
@@ -111,8 +108,5 @@ public interface b {
         PERFORMANCE_PROFILE_MID,
         PERFORMANCE_PROFILE_HIGH;
 
-        public static f valueOf(String str) {
-            return (f) ZeusTransformUtils.preCheckCast(Enum.valueOf(f.class, str), f.class, "com.byted.broadcast.lite");
-        }
     }
 }

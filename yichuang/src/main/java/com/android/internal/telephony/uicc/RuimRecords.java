@@ -1,6 +1,6 @@
 package com.android.internal.telephony.uicc;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.content.Context;
 import android.content.res.Resources;

@@ -11,7 +11,4 @@ public enum LazyThreadSafetyMode {
     PUBLICATION,
     NONE;
 
-    public static LazyThreadSafetyMode valueOf(String str) {
-        return (LazyThreadSafetyMode) ZeusTransformUtils.preCheckCast(Enum.valueOf(LazyThreadSafetyMode.class, str), LazyThreadSafetyMode.class, "com.byted.broadcast.lite");
-    }
 }

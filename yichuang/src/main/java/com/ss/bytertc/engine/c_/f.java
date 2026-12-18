@@ -10,9 +10,6 @@ public enum f {
 
     private int c;
 
-    public static f valueOf(String str) {
-        return (f) ZeusTransformUtils.preCheckCast(Enum.valueOf(f.class, str), f.class, "com.byted.broadcast.lite");
-    }
 
     f(int i) {
         this.c = 0;

@@ -573,9 +573,6 @@ public final class i {
         PREPARING,
         PREPARED;
 
-        public static o valueOf(String str) {
-            return (o) ZeusTransformUtils.preCheckCast(Enum.valueOf(o.class, str), o.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: VideoLiveManager.java */
@@ -586,9 +583,6 @@ public final class i {
         PAUSED,
         STOPPED;
 
-        public static c valueOf(String str) {
-            return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: VideoLiveManager.java */

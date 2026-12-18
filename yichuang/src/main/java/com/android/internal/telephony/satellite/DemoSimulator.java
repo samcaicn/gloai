@@ -1,6 +1,6 @@
 package com.android.internal.telephony.satellite;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.Context;
 import android.os.Looper;
 import android.os.Message;

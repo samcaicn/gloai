@@ -2,8 +2,8 @@ package com.android.internal.telephony.subscription;
 
 import android.R;
 import android.annotation.EnforcePermission;
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.annotation.RequiresPermission;
 import android.app.AppOpsManager;
 import android.app.PendingIntent;

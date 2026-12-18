@@ -1,6 +1,6 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.content.Context;
 import android.os.Build;
 import android.os.Handler;

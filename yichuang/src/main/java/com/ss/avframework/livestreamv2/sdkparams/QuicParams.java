@@ -239,19 +239,10 @@ public final class QuicParams {
     }
 
     /* renamed from: A, reason: from getter */
-    public final int getA() {
-        return this.A;
-    }
 
     /* renamed from: B, reason: from getter */
-    public final int getB() {
-        return this.B;
-    }
 
     /* renamed from: C, reason: from getter */
-    public final int getC() {
-        return this.C;
-    }
 
     /* renamed from: D, reason: from getter */
     public final int getD() {

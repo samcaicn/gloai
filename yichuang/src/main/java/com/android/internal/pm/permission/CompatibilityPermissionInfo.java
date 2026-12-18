@@ -1,6 +1,6 @@
 package com.android.internal.pm.permission;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import com.android.internal.util.AnnotationValidations;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_30_039.dex */

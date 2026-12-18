@@ -8,7 +8,4 @@ public enum BackpressureOverflowStrategy {
     DROP_OLDEST,
     DROP_LATEST;
 
-    public static BackpressureOverflowStrategy valueOf(String str) {
-        return (BackpressureOverflowStrategy) ZeusTransformUtils.preCheckCast(Enum.valueOf(BackpressureOverflowStrategy.class, str), BackpressureOverflowStrategy.class, "com.byted.broadcast.lite");
-    }
 }

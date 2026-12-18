@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.content.ComponentName;
 import android.net.Uri;
 import android.os.Bundle;
@@ -67,7 +67,7 @@ public class MissedIncomingCallSmsFilter {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private boolean processSms(@android.annotation.NonNull android.telephony.SmsMessage r19) {
+    private boolean processSms(@androidx.annotation.NonNull android.telephony.SmsMessage r19) {
         /*
             Method dump skipped, instructions count: 234
             To view this dump add '--comments-level debug' option

@@ -1,7 +1,7 @@
 package com.android.internal.telephony.nitz;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.content.Context;
 import android.os.PowerManager;
 import com.android.internal.annotations.VisibleForTesting;

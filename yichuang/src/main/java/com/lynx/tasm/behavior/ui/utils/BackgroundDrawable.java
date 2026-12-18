@@ -105,9 +105,6 @@ public class BackgroundDrawable extends Drawable {
             INNER3,
             OUTER3;
 
-            public static EnumC0161a valueOf(String str) {
-                return (EnumC0161a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0161a.class, str), EnumC0161a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-            }
 
             public float a() {
                 int i = AnonymousClass1.a[ordinal()];

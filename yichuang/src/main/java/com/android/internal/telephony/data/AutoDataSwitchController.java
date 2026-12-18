@@ -1,8 +1,8 @@
 package com.android.internal.telephony.data;
 
 import android.R;
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -681,12 +681,12 @@ public class AutoDataSwitchController extends Handler {
 
     /* JADX WARN: Removed duplicated region for block: B:32:0x0163  */
     /* JADX WARN: Removed duplicated region for block: B:42:0x0189 A[SYNTHETIC] */
-    @android.annotation.NonNull
+    @androidx.annotation.NonNull
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private com.android.internal.telephony.data.AutoDataSwitchController.StabilityEventExtra evaluateAnyCandidateToUse(int r13, @android.annotation.NonNull java.lang.StringBuilder r14) {
+    private com.android.internal.telephony.data.AutoDataSwitchController.StabilityEventExtra evaluateAnyCandidateToUse(int r13, @androidx.annotation.NonNull java.lang.StringBuilder r14) {
         /*
             Method dump skipped, instructions count: 403
             To view this dump add '--comments-level debug' option

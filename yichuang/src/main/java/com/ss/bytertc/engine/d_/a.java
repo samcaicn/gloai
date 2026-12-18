@@ -127,9 +127,6 @@ public class a extends f {
         IN_ROOM,
         DESTORY;
 
-        public static EnumC0043a valueOf(String str) {
-            return (EnumC0043a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0043a.class, str), EnumC0043a.class, "com.byted.broadcast.lite");
-        }
     }
 
     static {

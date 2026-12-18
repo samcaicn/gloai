@@ -26,9 +26,6 @@ public enum NotificationLite {
         return "NotificationLite.Complete";
     }
 
-    public static NotificationLite valueOf(String str) {
-        return (NotificationLite) ZeusTransformUtils.preCheckCast(Enum.valueOf(NotificationLite.class, str), NotificationLite.class, "com.byted.broadcast.lite");
-    }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     static final class ErrorNotification implements Serializable {

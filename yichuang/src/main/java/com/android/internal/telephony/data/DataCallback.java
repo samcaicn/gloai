@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import com.android.internal.annotations.VisibleForTesting;
 import java.util.concurrent.Executor;
 

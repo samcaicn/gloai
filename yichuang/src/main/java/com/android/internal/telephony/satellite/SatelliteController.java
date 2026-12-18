@@ -1,8 +1,8 @@
 package com.android.internal.telephony.satellite;
 
 import android.R;
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -3481,7 +3481,7 @@ public class SatelliteController extends Handler {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private void handleIsSatelliteProvisionedDoneEvent(@android.annotation.NonNull android.os.AsyncResult r6) {
+    private void handleIsSatelliteProvisionedDoneEvent(@androidx.annotation.NonNull android.os.AsyncResult r6) {
         /*
             r5 = this;
             java.lang.Object r0 = r6.userObj

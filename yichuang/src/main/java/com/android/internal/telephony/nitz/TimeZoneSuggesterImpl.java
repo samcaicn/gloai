@@ -1,6 +1,6 @@
 package com.android.internal.telephony.nitz;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.app.timezonedetector.TelephonyTimeZoneSuggestion;
 import android.text.TextUtils;
 import android.timezone.CountryTimeZones;
@@ -29,12 +29,12 @@ public class TimeZoneSuggesterImpl implements NitzStateMachineImpl.TimeZoneSugge
     /* JADX WARN: Removed duplicated region for block: B:13:0x0047  */
     /* JADX WARN: Removed duplicated region for block: B:4:0x0046  */
     @Override // com.android.internal.telephony.nitz.NitzStateMachineImpl.TimeZoneSuggester
-    @android.annotation.NonNull
+    @androidx.annotation.NonNull
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public android.app.timezonedetector.TelephonyTimeZoneSuggestion getTimeZoneSuggestion(int r5, @android.annotation.Nullable java.lang.String r6, @android.annotation.Nullable com.android.internal.telephony.NitzSignal r7) {
+    public android.app.timezonedetector.TelephonyTimeZoneSuggestion getTimeZoneSuggestion(int r5, @androidx.annotation.Nullable java.lang.String r6, @androidx.annotation.Nullable com.android.internal.telephony.NitzSignal r7) {
         /*
             r4 = this;
             if (r7 == 0) goto L43

@@ -1,7 +1,7 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.os.Looper;
 import android.telephony.data.ApnSetting;
 import android.telephony.data.DataProfile;

@@ -53,9 +53,9 @@ public class ActivityCompat extends ContextCompat {
     @RequiresApi(21)
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
     public static class SharedElementCallback21Impl extends android.app.SharedElementCallback {
-        private final SharedElementCallback mCallback;
+        private final androidx.core.app.SharedElementCallback mCallback;
 
-        public SharedElementCallback21Impl(SharedElementCallback sharedElementCallback) {
+        public SharedElementCallback21Impl(androidx.core.app.SharedElementCallback sharedElementCallback) {
             this.mCallback = sharedElementCallback;
         }
 
@@ -91,8 +91,8 @@ public class ActivityCompat extends ContextCompat {
 
         @Override // android.app.SharedElementCallback
         @RequiresApi(23)
-        public void onSharedElementsArrived(List<String> list, List<View> list2, final SharedElementCallback.OnSharedElementsReadyListener onSharedElementsReadyListener) {
-            this.mCallback.onSharedElementsArrived(list, list2, new SharedElementCallback.OnSharedElementsReadyListener() { // from class: androidx.core.app.ActivityCompat.SharedElementCallback21Impl.1
+        public void onSharedElementsArrived(List<String> list, List<View> list2, final androidx.core.app.SharedElementCallback.OnSharedElementsReadyListener onSharedElementsReadyListener) {
+            this.mCallback.onSharedElementsArrived(list, list2, new androidx.core.app.SharedElementCallback.OnSharedElementsReadyListener() { // from class: androidx.core.app.ActivityCompat.SharedElementCallback21Impl.1
                 @Override // androidx.core.app.SharedElementCallback.OnSharedElementsReadyListener
                 public void onSharedElementsReady() {
                     onSharedElementsReadyListener.onSharedElementsReady();
@@ -217,13 +217,13 @@ public class ActivityCompat extends ContextCompat {
         throw new IllegalArgumentException("ID does not reference a View inside this Activity");
     }
 
-    public static void setEnterSharedElementCallback(@NonNull Activity activity, @Nullable SharedElementCallback sharedElementCallback) {
+    public static void setEnterSharedElementCallback(@NonNull Activity activity, @Nullable androidx.core.app.SharedElementCallback sharedElementCallback) {
         if (Build.VERSION.SDK_INT >= 21) {
             activity.setEnterSharedElementCallback(sharedElementCallback != null ? new SharedElementCallback21Impl(sharedElementCallback) : null);
         }
     }
 
-    public static void setExitSharedElementCallback(@NonNull Activity activity, @Nullable SharedElementCallback sharedElementCallback) {
+    public static void setExitSharedElementCallback(@NonNull Activity activity, @Nullable androidx.core.app.SharedElementCallback sharedElementCallback) {
         if (Build.VERSION.SDK_INT >= 21) {
             activity.setExitSharedElementCallback(sharedElementCallback != null ? new SharedElementCallback21Impl(sharedElementCallback) : null);
         }

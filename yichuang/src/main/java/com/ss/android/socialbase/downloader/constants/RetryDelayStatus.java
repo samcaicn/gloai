@@ -9,7 +9,4 @@ public enum RetryDelayStatus {
     DELAY_RETRY_DOWNLOADING,
     DELAY_RETRY_DOWNLOADED;
 
-    public static RetryDelayStatus valueOf(String str) {
-        return (RetryDelayStatus) ZeusTransformUtils.preCheckCast(Enum.valueOf(RetryDelayStatus.class, str), RetryDelayStatus.class, "com.byted.broadcast.lite");
-    }
 }

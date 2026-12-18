@@ -40,14 +40,8 @@ final class ClosedDoubleRange implements ClosedFloatingPointRange<Double> {
     }
 
     @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
-    public Double getStart() {
-        return Double.valueOf(this._start);
-    }
 
     @Override // kotlin.ranges.ClosedRange
-    public Double getEndInclusive() {
-        return Double.valueOf(this._endInclusive);
-    }
 
     public boolean contains(double value) {
         return value >= this._start && value <= this._endInclusive;

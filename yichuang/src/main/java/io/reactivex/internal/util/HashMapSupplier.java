@@ -9,9 +9,6 @@ import java.util.concurrent.Callable;
 public enum HashMapSupplier implements Callable<Map<Object, Object>> {
     INSTANCE;
 
-    public static HashMapSupplier valueOf(String str) {
-        return (HashMapSupplier) ZeusTransformUtils.preCheckCast(Enum.valueOf(HashMapSupplier.class, str), HashMapSupplier.class, "com.byted.broadcast.lite");
-    }
 
     public static <K, V> Callable<Map<K, V>> asCallable() {
         return INSTANCE;

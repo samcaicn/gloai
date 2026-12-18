@@ -1,7 +1,7 @@
 package com.android.internal.telephony.uicc;
 
 import android.R;
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;

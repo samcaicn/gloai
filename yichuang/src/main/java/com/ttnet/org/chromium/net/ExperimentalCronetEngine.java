@@ -297,9 +297,6 @@ public abstract class ExperimentalCronetEngine extends CronetEngine {
     public abstract ExperimentalUrlRequest.Builder newUrlRequestBuilder(String str, UrlRequest.Callback callback, Executor executor);
 
     @Override // com.ttnet.org.chromium.net.CronetEngine
-    public /* synthetic */ UrlRequest.Builder newUrlRequestBuilder(String str, UrlRequest.Callback callback, Executor executor) {
-        return newUrlRequestBuilder(str, callback, (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite"));
-    }
 
     public void notifySwitchToMultiNetwork(boolean z) {
     }

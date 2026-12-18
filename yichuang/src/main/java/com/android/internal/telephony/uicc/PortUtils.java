@@ -1,6 +1,6 @@
 package com.android.internal.telephony.uicc;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import com.android.internal.telephony.uicc.IccCardStatus;
 import com.android.internal.telephony.uicc.IccSlotStatus;
 

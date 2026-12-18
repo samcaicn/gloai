@@ -1,6 +1,6 @@
 package com.android.internal.pm.pkg.component;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.android.internal.util.AnnotationValidations;

@@ -28,9 +28,6 @@ public class c {
         LOG_LEVEL_WARNING,
         LOG_LEVEL_ERROR;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 
     public static void a(b bVar) {

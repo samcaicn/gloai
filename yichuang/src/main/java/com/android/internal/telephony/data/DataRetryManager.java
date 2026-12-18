@@ -1,7 +1,7 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -151,7 +151,7 @@ public class DataRetryManager extends Handler {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public DataRetryRule(@android.annotation.NonNull java.lang.String r12) {
+        public DataRetryRule(@androidx.annotation.NonNull java.lang.String r12) {
             /*
                 Method dump skipped, instructions count: 394
                 To view this dump add '--comments-level debug' option
@@ -196,7 +196,7 @@ public class DataRetryManager extends Handler {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public DataSetupRetryRule(@android.annotation.NonNull java.lang.String r12) {
+        public DataSetupRetryRule(@androidx.annotation.NonNull java.lang.String r12) {
             /*
                 Method dump skipped, instructions count: 258
                 To view this dump add '--comments-level debug' option

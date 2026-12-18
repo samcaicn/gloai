@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.net.Uri;
 import android.os.Bundle;

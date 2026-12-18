@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.Intent;
 import android.database.ContentObserver;
 import android.net.NetworkCapabilities;

@@ -37,9 +37,6 @@ public abstract class a<T> implements c<T> {
         SUCCESS,
         FAILURE;
 
-        public static EnumC0111a valueOf(String str) {
-            return (EnumC0111a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0111a.class, str), EnumC0111a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     @Override // com.facebook.b.c

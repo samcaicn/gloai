@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.Handler;
 import android.os.Message;
 import android.telephony.data.DataCallResponse;

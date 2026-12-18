@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.AsyncResult;
 import android.os.Handler;
 import android.os.HandlerThread;

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.d2d;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import com.android.internal.telephony.d2d.Communicator;
 import java.util.Set;
 

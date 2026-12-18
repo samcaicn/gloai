@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.data.DataProfile;
 import com.android.internal.telephony.common.IOplusCommonFeature;
 import com.android.internal.telephony.common.OplusFeatureList;

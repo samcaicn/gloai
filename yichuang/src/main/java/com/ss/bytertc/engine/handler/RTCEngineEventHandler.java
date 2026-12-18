@@ -14,9 +14,6 @@ public class RTCEngineEventHandler {
         IDLE,
         IN_ROOM;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 
     public RTCEngineEventHandler(com.ss.bytertc.engine.d_.a aVar) {

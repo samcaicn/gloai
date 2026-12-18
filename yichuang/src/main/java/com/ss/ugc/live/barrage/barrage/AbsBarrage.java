@@ -75,9 +75,6 @@ public abstract class AbsBarrage {
         VISIBLE,
         HIDDEN;
 
-        public static d valueOf(String str) {
-            return (d) ZeusTransformUtils.preCheckCast(Enum.valueOf(d.class, str), d.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* JADX WARN: Multi-variable type inference failed */

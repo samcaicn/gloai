@@ -1,6 +1,6 @@
 package com.android.internal.telephony.euicc;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;

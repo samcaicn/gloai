@@ -19,8 +19,5 @@ public class m {
         PX,
         PERCENTAGE;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 }

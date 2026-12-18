@@ -430,9 +430,6 @@ public final class t {
             INVALID_PORT,
             INVALID_HOST;
 
-            public static EnumC0072a valueOf(String str) {
-                return (EnumC0072a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0072a.class, str), EnumC0072a.class, "com.byted.broadcast.lite");
-            }
         }
 
         EnumC0072a a(@Nullable t tVar, String str) {

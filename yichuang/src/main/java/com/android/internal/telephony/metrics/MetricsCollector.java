@@ -1,7 +1,7 @@
 package com.android.internal.telephony.metrics;
 
 import android.R;
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.app.StatsManager;
 import android.content.Context;
 import android.telephony.SubscriptionManager;

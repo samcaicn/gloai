@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import com.android.internal.telephony.d2d.DtmfTransport;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_29_039.dex */

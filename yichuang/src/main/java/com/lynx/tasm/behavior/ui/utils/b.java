@@ -23,9 +23,6 @@ public class b {
         NUMBER,
         PERCENTAGE;
 
-        public static c valueOf(String str) {
-            return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* compiled from: BorderRadius.java */
@@ -41,9 +38,6 @@ public class b {
         BOTTOM_START,
         BOTTOM_END;
 
-        public static EnumC0162b valueOf(String str) {
-            return (EnumC0162b) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0162b.class, str), EnumC0162b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* compiled from: BorderRadius.java */

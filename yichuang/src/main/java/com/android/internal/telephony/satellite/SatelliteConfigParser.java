@@ -1,7 +1,7 @@
 package com.android.internal.telephony.satellite;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.util.Log;
 import com.android.internal.telephony.configupdate.ConfigParser;
 import com.android.internal.telephony.satellite.nano.SatelliteConfigData;

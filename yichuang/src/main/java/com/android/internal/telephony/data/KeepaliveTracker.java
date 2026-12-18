@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.net.KeepalivePacketData;
 import android.net.NattKeepalivePacketData;
 import android.os.AsyncResult;

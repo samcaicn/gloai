@@ -14,9 +14,6 @@ public abstract class l implements k.a.l<e> {
     }
 
     /* JADX WARN: Can't rename method to resolve collision */
-    public void onNext(e eVar) {
-        this.downloadInfo = eVar;
-    }
 
     @Override // k.a.l
     public abstract /* bridge */ /* synthetic */ void onNext(e eVar);

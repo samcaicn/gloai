@@ -46,9 +46,6 @@ public class VideoFrame {
 
             private final int c;
 
-            public static a valueOf(String str) {
-                return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-            }
 
             a(int i) {
                 this.c = i;

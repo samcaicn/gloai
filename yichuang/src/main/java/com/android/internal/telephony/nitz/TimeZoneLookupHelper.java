@@ -1,7 +1,7 @@
 package com.android.internal.telephony.nitz;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.icu.util.TimeZone;
 import android.text.TextUtils;
 import android.timezone.CountryTimeZones;

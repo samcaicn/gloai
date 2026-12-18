@@ -52,8 +52,5 @@ public abstract class ExperimentalUrlRequest extends UrlRequest {
         public abstract Builder setUploadDataProvider(UploadDataProvider uploadDataProvider, Executor executor);
 
         @Override // com.ttnet.org.chromium.net.UrlRequest.Builder
-        public /* synthetic */ UrlRequest.Builder setUploadDataProvider(UploadDataProvider uploadDataProvider, Executor executor) {
-            return setUploadDataProvider(uploadDataProvider, (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite"));
-        }
     }
 }

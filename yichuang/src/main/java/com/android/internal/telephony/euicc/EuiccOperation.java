@@ -1,6 +1,6 @@
 package com.android.internal.telephony.euicc;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.app.PendingIntent;
 import android.os.Binder;
 import android.os.Bundle;

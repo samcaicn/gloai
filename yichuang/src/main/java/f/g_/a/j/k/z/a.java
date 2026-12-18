@@ -126,8 +126,8 @@ public final class a implements ExecutorService {
     /* compiled from: GlideExecutor.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
     public interface c {
-        public static final c a;
-        public static final c b;
+        public static final c a = new C0052a();
+        public static final c b = a;
 
         /* compiled from: GlideExecutor.java */
         /* renamed from: f.g_.a.j.k.z.a$c$a, reason: collision with other inner class name */
@@ -142,11 +142,6 @@ public final class a implements ExecutorService {
             }
         }
 
-        static {
-            C0052a c0052a = new C0052a();
-            a = c0052a;
-            b = c0052a;
-        }
 
         void a(Throwable th);
     }

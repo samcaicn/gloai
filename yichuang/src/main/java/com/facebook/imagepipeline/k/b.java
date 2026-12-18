@@ -217,9 +217,6 @@ public class b {
         SMALL,
         DEFAULT;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* compiled from: ImageRequest.java */
@@ -233,9 +230,6 @@ public class b {
 
         private int e;
 
-        public static EnumC0128b valueOf(String str) {
-            return (EnumC0128b) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0128b.class, str), EnumC0128b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
 
         EnumC0128b(int i) {
             this.e = i;

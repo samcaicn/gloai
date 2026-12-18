@@ -1,7 +1,7 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.hardware.radio.V1_0.AppStatus;
 import android.hardware.radio.V1_0.Carrier;
 import android.hardware.radio.V1_0.CdmaSignalStrength;

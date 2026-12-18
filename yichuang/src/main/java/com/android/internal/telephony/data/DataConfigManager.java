@@ -1,7 +1,7 @@
 package com.android.internal.telephony.data;
 
 import android.R;
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.res.Resources;
 import android.os.Handler;
 import android.os.Looper;

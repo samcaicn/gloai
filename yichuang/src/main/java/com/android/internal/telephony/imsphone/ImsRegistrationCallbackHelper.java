@@ -1,6 +1,6 @@
 package com.android.internal.telephony.imsphone;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.net.Uri;
 import android.telephony.ims.ImsReasonInfo;
 import android.telephony.ims.ImsRegistrationAttributes;

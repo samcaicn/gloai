@@ -1,7 +1,7 @@
 package com.android.internal.telephony;
 
 import android.R;
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.os.Build;
 import android.os.SystemProperties;

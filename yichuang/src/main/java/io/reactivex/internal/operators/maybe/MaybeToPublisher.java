@@ -9,9 +9,6 @@ import org.a.b;
 public enum MaybeToPublisher implements Function<MaybeSource<Object>, b<Object>> {
     INSTANCE;
 
-    public static MaybeToPublisher valueOf(String str) {
-        return (MaybeToPublisher) ZeusTransformUtils.preCheckCast(Enum.valueOf(MaybeToPublisher.class, str), MaybeToPublisher.class, "com.byted.broadcast.lite");
-    }
 
     @Override // io.reactivex.functions.Function
     public /* synthetic */ b<Object> apply(MaybeSource<Object> maybeSource) throws Exception {

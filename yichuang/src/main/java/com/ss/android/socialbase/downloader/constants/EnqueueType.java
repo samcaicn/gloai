@@ -8,7 +8,4 @@ public enum EnqueueType {
     ENQUEUE_HEAD,
     ENQUEUE_TAIL;
 
-    public static EnqueueType valueOf(String str) {
-        return (EnqueueType) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnqueueType.class, str), EnqueueType.class, "com.byted.broadcast.lite");
-    }
 }

@@ -31,9 +31,6 @@ public enum b {
     public final boolean w;
     public final boolean x;
 
-    public static b valueOf(String str) {
-        return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-    }
 
     b(int i, boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
         this.r = i == 1;

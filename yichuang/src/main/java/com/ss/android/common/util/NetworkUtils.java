@@ -1419,9 +1419,6 @@ public class NetworkUtils {
 
         final int nativeInt;
 
-        public static CompressType valueOf(String str) {
-            return (CompressType) ZeusTransformUtils.preCheckCast(Enum.valueOf(CompressType.class, str), CompressType.class, "com.byted.broadcast.lite");
-        }
 
         CompressType(int i) {
             this.nativeInt = i;
@@ -1439,9 +1436,6 @@ public class NetworkUtils {
 
         final int nativeInt;
 
-        public static NetworkType valueOf(String str) {
-            return (NetworkType) ZeusTransformUtils.preCheckCast(Enum.valueOf(NetworkType.class, str), NetworkType.class, "com.byted.broadcast.lite");
-        }
 
         NetworkType(int i) {
             this.nativeInt = i;

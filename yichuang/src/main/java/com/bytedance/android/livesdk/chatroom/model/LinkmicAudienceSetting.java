@@ -23,9 +23,6 @@ public final class LinkmicAudienceSetting {
         UNKOWN,
         ENABLE_DELEGATED_TO_FRIENDS;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* renamed from: a, reason: from getter */
@@ -49,9 +46,6 @@ public final class LinkmicAudienceSetting {
 
         private int value;
 
-        public static LinkmicSettingStatus valueOf(String str) {
-            return (LinkmicSettingStatus) ZeusTransformUtils.preCheckCast(Enum.valueOf(LinkmicSettingStatus.class, str), LinkmicSettingStatus.class, "com.byted.broadcast.lite");
-        }
 
         LinkmicSettingStatus(int i) {
             this.value = i;

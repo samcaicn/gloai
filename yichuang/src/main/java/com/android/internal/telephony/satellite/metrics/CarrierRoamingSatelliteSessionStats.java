@@ -1,6 +1,6 @@
 package com.android.internal.telephony.satellite.metrics;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.CellSignalStrength;
 import android.telephony.CellSignalStrengthLte;
 import android.telephony.NetworkRegistrationInfo;

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.domainselection;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.telephony.Phone;
 import com.android.internal.telephony.data.AccessNetworksManager;

@@ -1,6 +1,6 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.PcoData;
 import android.telephony.ServiceState;
 import android.telephony.data.ApnSetting;

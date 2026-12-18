@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.ContentResolver;
 import android.os.SystemClock;
 import android.os.SystemProperties;

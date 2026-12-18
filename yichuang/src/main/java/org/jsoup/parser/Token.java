@@ -230,10 +230,6 @@ public abstract class Token {
         }
 
         @Override // org.jsoup.parser.Token.i, org.jsoup.parser.Token
-        public /* bridge */ /* synthetic */ Token p() {
-            p();
-            return this;
-        }
 
         public String toString() {
             if (F() && this.n.size() > 0) {

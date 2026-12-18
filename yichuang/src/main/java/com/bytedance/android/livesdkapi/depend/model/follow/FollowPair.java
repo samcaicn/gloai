@@ -26,9 +26,6 @@ public class FollowPair {
         Default,
         FromWeb;
 
-        public static Type valueOf(String str) {
-            return (Type) ZeusTransformUtils.preCheckCast(Enum.valueOf(Type.class, str), Type.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     public String getUserId() {

@@ -1,8 +1,8 @@
 package com.android.internal.telephony;
 
 import android.R;
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.app.ActivityManager;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.content.BroadcastReceiver;
@@ -1241,7 +1241,7 @@ public class GsmCdmaPhone extends Phone {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public com.android.internal.telephony.Connection dial(java.lang.String r24, @android.annotation.NonNull com.android.internal.telephony.PhoneInternalInterface.DialArgs r25, java.util.function.Consumer<com.android.internal.telephony.Phone> r26) throws com.android.internal.telephony.CallStateException {
+    public com.android.internal.telephony.Connection dial(java.lang.String r24, @androidx.annotation.NonNull com.android.internal.telephony.PhoneInternalInterface.DialArgs r25, java.util.function.Consumer<com.android.internal.telephony.Phone> r26) throws com.android.internal.telephony.CallStateException {
         /*
             Method dump skipped, instructions count: 1556
             To view this dump add '--comments-level debug' option
@@ -4108,7 +4108,7 @@ public class GsmCdmaPhone extends Phone {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private void updateVoNrSettings(@android.annotation.NonNull android.os.PersistableBundle r6) {
+    private void updateVoNrSettings(@androidx.annotation.NonNull android.os.PersistableBundle r6) {
         /*
             r5 = this;
             com.android.internal.telephony.IccCard r0 = r5.getIccCard()

@@ -184,9 +184,6 @@ public class c implements Cloneable {
         SCALE_TO_FILL,
         CENTER;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: ImageConfig.java */

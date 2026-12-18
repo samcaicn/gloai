@@ -16,9 +16,6 @@ public class e {
         CHANNEL_STATE_LEAVE_CHANNEL,
         CHANNEL_STATE_LEAVE_CHANNEL_SUCCESS;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 
     public void a() {

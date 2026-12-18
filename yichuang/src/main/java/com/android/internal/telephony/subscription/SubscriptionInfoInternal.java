@@ -1,6 +1,6 @@
 package com.android.internal.telephony.subscription;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.SubscriptionInfo;
 import android.telephony.SubscriptionManager;
 import android.telephony.UiccAccessRule;

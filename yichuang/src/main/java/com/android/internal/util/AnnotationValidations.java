@@ -4,7 +4,7 @@ import android.annotation.AppIdInt;
 import android.annotation.ColorInt;
 import android.annotation.FloatRange;
 import android.annotation.IntRange;
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.annotation.Size;
 import android.annotation.UserIdInt;
 import android.content.Intent;

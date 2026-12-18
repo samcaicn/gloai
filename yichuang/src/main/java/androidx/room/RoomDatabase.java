@@ -184,9 +184,6 @@ public abstract class RoomDatabase {
         TRUNCATE,
         WRITE_AHEAD_LOGGING;
 
-        public static JournalMode valueOf(String str) {
-            return (JournalMode) ZeusTransformUtils.preCheckCast(Enum.valueOf(JournalMode.class, str), JournalMode.class, "com.byted.broadcast.lite");
-        }
 
         JournalMode resolve(Context context) {
             ActivityManager activityManager;

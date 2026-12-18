@@ -1,8 +1,8 @@
 package com.android.internal.telephony.satellite;
 
 import android.R;
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.content.Context;
 import android.content.res.Resources;
 import android.os.Build;

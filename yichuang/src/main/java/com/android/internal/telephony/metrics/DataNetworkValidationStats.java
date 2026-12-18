@@ -1,7 +1,7 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.os.SystemClock;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.telephony.Phone;

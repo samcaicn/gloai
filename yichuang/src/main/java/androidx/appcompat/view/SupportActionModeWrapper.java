@@ -19,17 +19,17 @@ import java.util.ArrayList;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class SupportActionModeWrapper extends android.view.ActionMode {
     public final Context mContext;
-    public final ActionMode mWrappedObject;
+    public final androidx.appcompat.view.ActionMode mWrappedObject;
 
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
-    public static class CallbackWrapper implements ActionMode.Callback {
+    public static class CallbackWrapper implements androidx.appcompat.view.ActionMode.Callback {
         public final Context mContext;
-        public final ActionMode.Callback mWrappedCallback;
+        public final androidx.appcompat.view.ActionMode.Callback mWrappedCallback;
         public final ArrayList<SupportActionModeWrapper> mActionModes = new ArrayList<>();
         public final SimpleArrayMap<Menu, Menu> mMenus = new SimpleArrayMap<>();
 
-        public CallbackWrapper(Context context, ActionMode.Callback callback) {
+        public CallbackWrapper(Context context, androidx.appcompat.view.ActionMode.Callback callback) {
             this.mContext = context;
             this.mWrappedCallback = callback;
         }
@@ -44,7 +44,7 @@ public class SupportActionModeWrapper extends android.view.ActionMode {
             return menuWrapperICS;
         }
 
-        public android.view.ActionMode getActionModeWrapper(ActionMode actionMode) {
+        public android.view.ActionMode getActionModeWrapper(androidx.appcompat.view.ActionMode actionMode) {
             int size = this.mActionModes.size();
             for (int i = 0; i < size; i++) {
                 SupportActionModeWrapper supportActionModeWrapper = this.mActionModes.get(i);
@@ -58,27 +58,27 @@ public class SupportActionModeWrapper extends android.view.ActionMode {
         }
 
         @Override // androidx.appcompat.view.ActionMode.Callback
-        public boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
+        public boolean onActionItemClicked(androidx.appcompat.view.ActionMode actionMode, MenuItem menuItem) {
             return this.mWrappedCallback.onActionItemClicked(getActionModeWrapper(actionMode), new MenuItemWrapperICS(this.mContext, (SupportMenuItem) menuItem));
         }
 
         @Override // androidx.appcompat.view.ActionMode.Callback
-        public boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
+        public boolean onCreateActionMode(androidx.appcompat.view.ActionMode actionMode, Menu menu) {
             return this.mWrappedCallback.onCreateActionMode(getActionModeWrapper(actionMode), getMenuWrapper(menu));
         }
 
         @Override // androidx.appcompat.view.ActionMode.Callback
-        public void onDestroyActionMode(ActionMode actionMode) {
+        public void onDestroyActionMode(androidx.appcompat.view.ActionMode actionMode) {
             this.mWrappedCallback.onDestroyActionMode(getActionModeWrapper(actionMode));
         }
 
         @Override // androidx.appcompat.view.ActionMode.Callback
-        public boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
+        public boolean onPrepareActionMode(androidx.appcompat.view.ActionMode actionMode, Menu menu) {
             return this.mWrappedCallback.onPrepareActionMode(getActionModeWrapper(actionMode), getMenuWrapper(menu));
         }
     }
 
-    public SupportActionModeWrapper(Context context, ActionMode actionMode) {
+    public SupportActionModeWrapper(Context context, androidx.appcompat.view.ActionMode actionMode) {
         this.mContext = context;
         this.mWrappedObject = actionMode;
     }

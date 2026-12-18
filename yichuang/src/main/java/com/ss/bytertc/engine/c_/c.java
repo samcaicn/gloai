@@ -14,9 +14,6 @@ public enum c {
     /* renamed from: e, reason: collision with root package name */
     private int f934e;
 
-    public static c valueOf(String str) {
-        return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-    }
 
     c(int i) {
         this.f934e = 1;

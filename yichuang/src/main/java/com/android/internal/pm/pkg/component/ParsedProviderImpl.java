@@ -1,6 +1,6 @@
 package com.android.internal.pm.pkg.component;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.content.ComponentName;
 import android.content.pm.PathPermission;
 import android.os.Parcel;

@@ -1,7 +1,7 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.os.SystemClock;
 import android.telephony.NetworkRegistrationInfo;
 import android.telephony.ServiceState;
@@ -233,7 +233,7 @@ public class ServiceStateStats extends DataNetworkController.DataNetworkControll
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public static int getBand(@android.annotation.Nullable android.telephony.ServiceState r5) {
+    public static int getBand(@androidx.annotation.Nullable android.telephony.ServiceState r5) {
         /*
             r0 = 0
             if (r5 != 0) goto Lb
@@ -436,7 +436,7 @@ public class ServiceStateStats extends DataNetworkController.DataNetworkControll
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private void writeDataRatAtom(@android.annotation.NonNull android.telephony.ServiceState r12) {
+    private void writeDataRatAtom(@androidx.annotation.NonNull android.telephony.ServiceState r12) {
         /*
             r11 = this;
             int r0 = com.android.internal.telephony.metrics.DataConnectionStateTracker.getActiveDataSubId()

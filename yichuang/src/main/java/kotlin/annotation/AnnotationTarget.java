@@ -24,7 +24,4 @@ public enum AnnotationTarget {
     FILE,
     TYPEALIAS;
 
-    public static AnnotationTarget valueOf(String str) {
-        return (AnnotationTarget) ZeusTransformUtils.preCheckCast(Enum.valueOf(AnnotationTarget.class, str), AnnotationTarget.class, "com.byted.broadcast.lite");
-    }
 }

@@ -1,7 +1,7 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.PersistableBundle;

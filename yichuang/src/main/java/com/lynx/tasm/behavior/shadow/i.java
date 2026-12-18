@@ -13,9 +13,6 @@ public enum i {
 
     private final int d;
 
-    public static i valueOf(String str) {
-        return (i) ZeusTransformUtils.preCheckCast(Enum.valueOf(i.class, str), i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-    }
 
     i(int i) {
         this.d = i;

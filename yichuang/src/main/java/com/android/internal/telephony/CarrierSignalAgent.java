@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
 import android.content.Intent;

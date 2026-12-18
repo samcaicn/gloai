@@ -1,6 +1,6 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.database.Cursor;
 import android.net.Uri;
 import android.provider.Telephony;

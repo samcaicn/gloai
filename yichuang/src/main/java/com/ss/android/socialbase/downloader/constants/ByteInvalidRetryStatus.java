@@ -9,7 +9,4 @@ public enum ByteInvalidRetryStatus {
     BYTE_INVALID_RETRY_STATUS_DOWNLOADING,
     BYTE_INVALID_RETRY_STATUS_DOWNLOADED;
 
-    public static ByteInvalidRetryStatus valueOf(String str) {
-        return (ByteInvalidRetryStatus) ZeusTransformUtils.preCheckCast(Enum.valueOf(ByteInvalidRetryStatus.class, str), ByteInvalidRetryStatus.class, "com.byted.broadcast.lite");
-    }
 }

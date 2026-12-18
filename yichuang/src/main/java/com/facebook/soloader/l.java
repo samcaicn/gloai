@@ -24,9 +24,6 @@ public final class l {
 
         private final String g;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
 
         b(String str) {
             this.g = str;

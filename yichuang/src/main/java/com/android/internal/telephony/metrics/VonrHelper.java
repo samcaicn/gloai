@@ -1,6 +1,6 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.Handler;
 import android.os.HandlerThread;
 import com.android.internal.annotations.VisibleForTesting;

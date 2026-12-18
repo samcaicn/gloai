@@ -1,6 +1,6 @@
 package com.android.internal.telephony.uicc;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.util.ArrayMap;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.telephony.Rlog;

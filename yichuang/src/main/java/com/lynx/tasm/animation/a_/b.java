@@ -69,9 +69,6 @@ public class b {
 
         private final int k;
 
-        public static d valueOf(String str) {
-            return (d) ZeusTransformUtils.preCheckCast(Enum.valueOf(d.class, str), d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
 
         d(int i) {
             this.k = i;
@@ -115,9 +112,6 @@ public class b {
         CANCELED,
         DESTROYED;
 
-        public static e valueOf(String str) {
-            return (e) ZeusTransformUtils.preCheckCast(Enum.valueOf(e.class, str), e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */

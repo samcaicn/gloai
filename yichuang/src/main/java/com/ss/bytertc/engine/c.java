@@ -31,9 +31,6 @@ public class c {
         /* renamed from: e, reason: collision with root package name */
         private int f931e;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
 
         b(int i) {
             this.f931e = i;
@@ -52,9 +49,6 @@ public class c {
         /* renamed from: e, reason: collision with root package name */
         private int f926e;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
 
         a(int i) {
             this.f926e = i;

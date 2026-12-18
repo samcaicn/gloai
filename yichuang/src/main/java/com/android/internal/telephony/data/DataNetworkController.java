@@ -1,7 +1,7 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.app.usage.NetworkStats;
 import android.app.usage.NetworkStatsManager;
 import android.content.BroadcastReceiver;
@@ -1637,7 +1637,7 @@ public class DataNetworkController extends Handler {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private boolean canConnectivityTransportSatisfyNetworkRequest(@android.annotation.NonNull com.android.internal.telephony.data.TelephonyNetworkRequest r6, int r7) {
+    private boolean canConnectivityTransportSatisfyNetworkRequest(@androidx.annotation.NonNull com.android.internal.telephony.data.TelephonyNetworkRequest r6, int r7) {
         /*
             r5 = this;
             r0 = 2

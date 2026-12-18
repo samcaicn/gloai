@@ -8,7 +8,4 @@ public enum ErrorMode {
     BOUNDARY,
     END;
 
-    public static ErrorMode valueOf(String str) {
-        return (ErrorMode) ZeusTransformUtils.preCheckCast(Enum.valueOf(ErrorMode.class, str), ErrorMode.class, "com.byted.broadcast.lite");
-    }
 }

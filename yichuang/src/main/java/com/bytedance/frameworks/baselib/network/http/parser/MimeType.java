@@ -10,7 +10,7 @@ import java.util.Locale;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class MimeType implements Externalizable {
-    private static final String TSPECIALS = "()<>@,;:/[]?=\\"";
+    private static final String TSPECIALS = "()<>@,;:/[]?=\\\"";
     private MimeTypeParameterList parameters;
     private String primaryType;
     private String subType;

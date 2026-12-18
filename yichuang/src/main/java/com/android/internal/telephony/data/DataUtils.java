@@ -1,7 +1,7 @@
 package com.android.internal.telephony.data;
 
-import android.annotation.NonNull;
-import android.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import android.os.SystemClock;
 import android.util.ArrayMap;
 import com.android.internal.telephony.AsyncService;

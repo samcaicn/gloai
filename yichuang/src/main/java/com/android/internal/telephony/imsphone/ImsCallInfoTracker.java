@@ -1,6 +1,6 @@
 package com.android.internal.telephony.imsphone;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.telephony.Call;
 import com.android.internal.telephony.Connection;

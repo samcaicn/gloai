@@ -12,7 +12,4 @@ public enum AnnotationRetention {
     BINARY,
     RUNTIME;
 
-    public static AnnotationRetention valueOf(String str) {
-        return (AnnotationRetention) ZeusTransformUtils.preCheckCast(Enum.valueOf(AnnotationRetention.class, str), AnnotationRetention.class, "com.byted.broadcast.lite");
-    }
 }

@@ -1,6 +1,6 @@
 package com.android.internal.telephony;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.os.SystemClock;
 import android.util.LongArrayQueue;
 import com.android.internal.annotations.VisibleForTesting;

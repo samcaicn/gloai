@@ -31,9 +31,6 @@ public class e extends com.lynx.tasm.behavior.ui.a_.a {
         ToBottomLeft,
         Angle;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     public e(ReadableArray readableArray) {

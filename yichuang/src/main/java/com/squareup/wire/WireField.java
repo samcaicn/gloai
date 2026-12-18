@@ -28,8 +28,5 @@ public @interface WireField {
         ONE_OF,
         PACKED;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 }

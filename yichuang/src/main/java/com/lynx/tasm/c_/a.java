@@ -21,9 +21,6 @@ public class a {
         URL,
         LOCAL;
 
-        public static EnumC0164a valueOf(String str) {
-            return (EnumC0164a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0164a.class, str), EnumC0164a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

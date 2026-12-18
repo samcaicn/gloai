@@ -33,9 +33,6 @@ public class a {
         INTERNAL,
         EXTERNAL;
 
-        public static EnumC0116a valueOf(String str) {
-            return (EnumC0116a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0116a.class, str), EnumC0116a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     public static synchronized a a() {

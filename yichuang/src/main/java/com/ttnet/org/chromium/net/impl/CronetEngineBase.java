@@ -50,9 +50,6 @@ public abstract class CronetEngineBase extends ExperimentalCronetEngine {
     }
 
     @Override // com.ttnet.org.chromium.net.ExperimentalCronetEngine, com.ttnet.org.chromium.net.CronetEngine
-    public /* synthetic */ UrlRequest.Builder newUrlRequestBuilder(String str, UrlRequest.Callback callback, Executor executor) {
-        return newUrlRequestBuilder(str, callback, (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite"));
-    }
 
     @Override // com.ttnet.org.chromium.net.CronetEngine
     public TTWebsocketConnection.Builder newWebsocketConnectionBuilder(TTWebsocketConnection.Callback callback, Executor executor) {

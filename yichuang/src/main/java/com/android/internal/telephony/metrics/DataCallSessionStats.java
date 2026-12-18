@@ -1,6 +1,6 @@
 package com.android.internal.telephony.metrics;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.net.NetworkCapabilities;
 import android.os.SystemClock;
 import android.telephony.ServiceState;

@@ -228,9 +228,6 @@ public final class Functions {
     enum HashSetCallable implements Callable<Set<Object>> {
         INSTANCE;
 
-        public static HashSetCallable valueOf(String str) {
-            return (HashSetCallable) ZeusTransformUtils.preCheckCast(Enum.valueOf(HashSetCallable.class, str), HashSetCallable.class, "com.byted.broadcast.lite");
-        }
 
         @Override // java.util.concurrent.Callable
         public Set<Object> call() throws Exception {
@@ -473,9 +470,6 @@ public final class Functions {
     enum NaturalComparator implements Comparator<Object> {
         INSTANCE;
 
-        public static NaturalComparator valueOf(String str) {
-            return (NaturalComparator) ZeusTransformUtils.preCheckCast(Enum.valueOf(NaturalComparator.class, str), NaturalComparator.class, "com.byted.broadcast.lite");
-        }
 
         @Override // java.util.Comparator
         public int compare(Object obj, Object obj2) {

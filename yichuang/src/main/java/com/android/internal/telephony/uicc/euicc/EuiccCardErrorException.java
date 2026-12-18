@@ -1,6 +1,6 @@
 package com.android.internal.telephony.uicc.euicc;
 
-import android.annotation.Nullable;
+import androidx.annotation.Nullable;
 import com.android.internal.telephony.uicc.asn1.Asn1Node;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;

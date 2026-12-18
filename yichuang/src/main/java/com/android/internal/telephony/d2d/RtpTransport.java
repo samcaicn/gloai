@@ -1,6 +1,6 @@
 package com.android.internal.telephony.d2d;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.net.Uri;
 import android.os.Handler;
 import android.telecom.Log;

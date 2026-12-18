@@ -1,6 +1,6 @@
 package com.android.internal.telephony.d2d;
 
-import android.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.ims.RtpHeaderExtension;
 import android.telephony.ims.RtpHeaderExtensionType;
 import java.util.Set;

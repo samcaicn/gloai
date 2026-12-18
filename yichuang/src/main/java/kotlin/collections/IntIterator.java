@@ -23,7 +23,4 @@ public abstract class IntIterator implements Iterator<Integer>, KMappedMarker {
 
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // java.util.Iterator
-    public final Integer next() {
-        return Integer.valueOf(nextInt());
-    }
 }

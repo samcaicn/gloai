@@ -36,9 +36,6 @@ public class c {
         kLynxEventTypeCustomEvent,
         kLynxEventTypeLayoutEvent;
 
-        public static EnumC0165c valueOf(String str) {
-            return (EnumC0165c) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0165c.class, str), EnumC0165c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     public c(TemplateAssembler templateAssembler) {
