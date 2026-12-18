@@ -21,8 +21,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class at {
     private static final Map<String, String> a = new ConcurrentHashMap();
     private static final Map<String, List<a>> b = new ConcurrentHashMap();
-    private static final com.bytedance.bdinstall.l.r<at> c = new com.bytedance.bdinstall.l.r<at>() { // from class: com.bytedance.bdinstall.at.1
-        @Override // com.bytedance.bdinstall.l.r
+    private static final com.bytedance.bdinstall.l_.r<at> c = new com.bytedance.bdinstall.l_.r<at>() { // from class: com.bytedance.bdinstall.at.1
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public at create(Object... objArr) {
             return new at((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.kickout.a;
+package com.bytedance.android.livesdk.kickout.a_;
 
 /* compiled from: BanTalkEvent.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

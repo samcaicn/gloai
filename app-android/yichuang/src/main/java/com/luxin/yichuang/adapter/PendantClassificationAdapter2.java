@@ -8,7 +8,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.MaterialHotListBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.w.a.m.c;
+import glide.w_.a.m.c;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

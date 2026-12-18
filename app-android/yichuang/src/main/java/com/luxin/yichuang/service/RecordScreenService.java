@@ -17,9 +17,9 @@ import android.os.Build;
 import android.os.IBinder;
 import com.luxin.yichuang.R;
 import com.meicam.sdk.NvsARFaceContext;
-import f.r.a.k.k;
-import f.r.a.k.l;
-import f.w.a.m.e;
+import glide.r_.a.k.k;
+import glide.r_.a.k.l;
+import glide.w_.a.m.e;
 import java.io.File;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
@@ -60,7 +60,7 @@ public class RecordScreenService extends Service {
                     this.b.cancel();
                 } else {
                     RecordScreenService.c(RecordScreenService.this);
-                    f.w.a.m.a.a("ddd:截图失败重试次数：" + RecordScreenService.this.f97f);
+                    glide.w_.a.m.a.a("ddd:截图失败重试次数：" + RecordScreenService.this.f97f);
                     if (RecordScreenService.this.f97f <= 10) {
                         RecordScreenService.this.h(true, this.c);
                     } else {
@@ -71,7 +71,7 @@ public class RecordScreenService extends Service {
                 int[] iArr = this.d;
                 iArr[0] = iArr[0] + 1;
             }
-            f.w.a.m.a.b("ddd", "count[0]" + this.d[0]);
+            glide.w_.a.m.a.b("ddd", "count[0]" + this.d[0]);
             if (this.d[0] > 10) {
                 this.b.cancel();
                 this.c.a("");
@@ -107,7 +107,7 @@ public class RecordScreenService extends Service {
                 ByteBuffer buffer = planes[0].getBuffer();
                 int width = image.getWidth();
                 int height = image.getHeight();
-                f.w.a.m.a.b("ddd", "image width=" + width + ", height=" + height);
+                glide.w_.a.m.a.b("ddd", "image width=" + width + ", height=" + height);
                 int pixelStride = planes[0].getPixelStride();
                 Bitmap createBitmap = Bitmap.createBitmap(width + ((planes[0].getRowStride() - (pixelStride * width)) / pixelStride), height, Bitmap.Config.ARGB_8888);
                 createBitmap.copyPixelsFromBuffer(buffer);
@@ -123,11 +123,11 @@ public class RecordScreenService extends Service {
                     return false;
                 }
                 String str = e.p() + File.separator + "lz_no_save" + System.currentTimeMillis() + ".jpg";
-                f.w.a.m.c.M(createScaledBitmap, str);
+                glide.w_.a.m.c.M(createScaledBitmap, str);
                 createScaledBitmap.recycle();
                 File file = new File(str);
                 int length = (int) (file.length() / NvsARFaceContext.NvsARFaceContextDetectActionCallback.ACTION_TYPE_HAND_SCISSOR);
-                f.w.a.m.a.b("ddd", "图片数据大小：" + length);
+                glide.w_.a.m.a.b("ddd", "图片数据大小：" + length);
                 if (length < 200) {
                     file.delete();
                     if (image != null) {
@@ -139,7 +139,7 @@ public class RecordScreenService extends Service {
                     k();
                     return false;
                 }
-                f.w.a.m.a.b("ddd", "屏幕截图成功!");
+                glide.w_.a.m.a.b("ddd", "屏幕截图成功!");
                 bVar.a(str);
                 if (image != null) {
                     image.close();
@@ -150,7 +150,7 @@ public class RecordScreenService extends Service {
                 k();
                 return true;
             } catch (Exception e) {
-                f.w.a.m.a.b("ddd", "截图出现异常：" + e.toString());
+                glide.w_.a.m.a.b("ddd", "截图出现异常：" + e.toString());
                 if (image != null) {
                     image.close();
                 }
@@ -198,14 +198,14 @@ public class RecordScreenService extends Service {
         if (!z) {
             this.f97f = 0;
         }
-        int y = f.w.a.m.c.y();
-        int x = f.w.a.m.c.x();
+        int y = glide.w_.a.m.c.y();
+        int x = glide.w_.a.m.c.x();
         ImageReader newInstance = ImageReader.newInstance(y, x, 1, 1);
         k();
         StringBuilder sb = new StringBuilder();
         sb.append("mVirtualDisplay是否为空：");
         sb.append(this.b == null);
-        f.w.a.m.a.b("ddd", sb.toString());
+        glide.w_.a.m.a.b("ddd", sb.toString());
         if (this.b == null) {
             this.b = this.a.createVirtualDisplay("screen-mirror", y, x, 1, 16, newInstance.getSurface(), null, null);
         }
@@ -242,7 +242,7 @@ public class RecordScreenService extends Service {
 
     @Override // android.app.Service
     public IBinder onBind(Intent intent) {
-        f.w.a.m.a.b("ddd", "onBind");
+        glide.w_.a.m.a.b("ddd", "onBind");
         try {
             this.a = ((MediaProjectionManager) getSystemService("media_projection")).getMediaProjection(intent.getIntExtra("code", -1), (Intent) intent.getParcelableExtra("data"));
         } catch (Exception e) {
@@ -255,7 +255,7 @@ public class RecordScreenService extends Service {
     public void onCreate() {
         Notification build;
         super.onCreate();
-        f.w.a.m.a.b("ddd", "onCreate");
+        glide.w_.a.m.a.b("ddd", "onCreate");
         if (Build.VERSION.SDK_INT >= 26) {
             ((NotificationManager) getSystemService("notification")).createNotificationChannel(new NotificationChannel("RecordScreenService", "RecordScreenService", 4));
             build = new Notification.Builder(this, "RecordScreenService").setContentTitle("录制服务已开启，请勿关闭应用").setSmallIcon(R.drawable.icon_app_log).setLargeIcon(BitmapFactory.decodeResource(getResources(), R.drawable.icon_app_log)).build();

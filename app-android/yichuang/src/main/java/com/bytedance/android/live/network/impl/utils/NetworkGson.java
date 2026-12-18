@@ -1,8 +1,8 @@
 package com.bytedance.android.live.network.impl.utils;
 
 import com.bytedance.android.live.GsonHelper;
-import com.bytedance.android.live.network.a.c;
-import com.bytedance.android.live.network.a.e;
+import com.bytedance.android.live.network.a_.c;
+import com.bytedance.android.live.network.a_.e;
 import com.bytedance.android.live.network.response.b;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
@@ -44,7 +44,7 @@ public final class NetworkGson {
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final Gson invoke() {
             Gson gson = GsonHelper.get();
-            return GsonHelper.builder().registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(b.class, Type.class, "com.byted.broadcast.lite"), new c(gson)).registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(d.class, Type.class, "com.byted.broadcast.lite"), new e(gson)).registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.response.a.class, Type.class, "com.byted.broadcast.lite"), new com.bytedance.android.live.network.a.b(gson)).registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.response.c.class, Type.class, "com.byted.broadcast.lite"), new com.bytedance.android.live.network.a.d(gson)).create();
+            return GsonHelper.builder().registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(b.class, Type.class, "com.byted.broadcast.lite"), new c(gson)).registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(d.class, Type.class, "com.byted.broadcast.lite"), new e(gson)).registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.response.a_.class, Type.class, "com.byted.broadcast.lite"), new com.bytedance.android.live.network.a_.b(gson)).registerTypeAdapter((Type) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.response.c.class, Type.class, "com.byted.broadcast.lite"), new com.bytedance.android.live.network.a_.d(gson)).create();
         }
     }
 }

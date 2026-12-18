@@ -1,10 +1,10 @@
-package com.ss.avframework.livestreamv2.c.b.d;
+package com.ss.avframework.livestreamv2.c_.b_.d_;
 
 import android.text.TextUtils;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.avframework.livestreamv2.c.b.f;
-import com.ss.avframework.livestreamv2.c.b.g;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.avframework.livestreamv2.c_.b_.f_;
+import com.ss.avframework.livestreamv2.c_.b_.g;
 import com.ss.avframework.livestreamv2.sdkparams.o;
 import com.ss.avframework.utils.AVLog;
 import com.ss.bytertc.engine.live.b;
@@ -21,25 +21,25 @@ import org.json.JSONObject;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class d {
     private final String a;
-    private com.ss.avframework.livestreamv2.c.b.e.b b;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.b b;
     private com.ss.bytertc.engine.e c;
 
     /* renamed from: d, reason: collision with root package name */
     private JSONObject f577d;
 
     /* renamed from: e, reason: collision with root package name */
-    private com.ss.avframework.livestreamv2.c.b.f.b f578e;
+    private com.ss.avframework.livestreamv2.c_.b_.f_.b f578e;
 
     /* renamed from: f, reason: collision with root package name */
     private boolean f579f;
 
     /* renamed from: g, reason: collision with root package name */
-    private com.ss.avframework.livestreamv2.c.b.f.a f580g;
+    private com.ss.avframework.livestreamv2.c_.b_.f_.a f580g;
     private o h;
     private Runnable i;
     private com.ss.bytertc.engine.handler.a j;
-    private com.ss.bytertc.engine.e.d k;
-    private com.ss.avframework.livestreamv2.c.b.a l;
+    private com.ss.bytertc.engine.e_.d k;
+    private com.ss.avframework.livestreamv2.c_.b_.a l;
     private e m;
     private a.g n;
     private g o;
@@ -48,8 +48,8 @@ public class d {
     private b.e r;
     private boolean s;
 
-    public d(com.ss.avframework.livestreamv2.c.b.a aVar, com.ss.avframework.livestreamv2.c.b.e.b bVar, com.ss.bytertc.engine.e eVar, com.ss.avframework.livestreamv2.c.b.f.b bVar2, com.ss.avframework.livestreamv2.c.b.f.a aVar2, o oVar, com.ss.bytertc.engine.handler.a aVar3, com.ss.bytertc.engine.e.d dVar, g gVar, b.e eVar2) {
-        com.ss.avframework.livestreamv2.c.b.f.a aVar4 = (com.ss.avframework.livestreamv2.c.b.f.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.ss.avframework.livestreamv2.c.b.f.a.class, "com.byted.broadcast.lite");
+    public d(com.ss.avframework.livestreamv2.c_.b_.a aVar, com.ss.avframework.livestreamv2.c_.b_.e_.b bVar, com.ss.bytertc.engine.e eVar, com.ss.avframework.livestreamv2.c_.b_.f_.b bVar2, com.ss.avframework.livestreamv2.c_.b_.f_.a aVar2, o oVar, com.ss.bytertc.engine.handler.a aVar3, com.ss.bytertc.engine.e_.d dVar, g gVar, b.e eVar2) {
+        com.ss.avframework.livestreamv2.c_.b_.f_.a aVar4 = (com.ss.avframework.livestreamv2.c_.b_.f_.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.ss.avframework.livestreamv2.c_.b_.f_.a.class, "com.byted.broadcast.lite");
         b.e eVar3 = (b.e) ZeusTransformUtils.wrapperContextForParams(eVar2, b.e.class, "com.byted.broadcast.lite");
         this.a = "StreamMixManager";
         this.f579f = false;
@@ -69,7 +69,7 @@ public class d {
         a(eVar, this.b);
     }
 
-    private void a(com.ss.bytertc.engine.e eVar, com.ss.avframework.livestreamv2.c.b.e.a aVar) {
+    private void a(com.ss.bytertc.engine.e eVar, com.ss.avframework.livestreamv2.c_.b_.e_.a aVar) {
         if (aVar.q() == a.g.SERVER_MIX) {
             this.m = new c(eVar, this);
         } else if (aVar.q() == a.g.RTC_CLIENT_MIX) {
@@ -79,7 +79,7 @@ public class d {
         }
     }
 
-    public com.ss.avframework.livestreamv2.c.b.e.b a() {
+    public com.ss.avframework.livestreamv2.c_.b_.e_.b a() {
         return this.b;
     }
 
@@ -95,12 +95,12 @@ public class d {
         return this.o;
     }
 
-    public com.ss.bytertc.engine.e.d e() {
+    public com.ss.bytertc.engine.e_.d e() {
         return this.k;
     }
 
     public void f() {
-        com.ss.bytertc.engine.e.d k;
+        com.ss.bytertc.engine.e_.d k;
         com.ss.bytertc.engine.live.b a = a(true);
         if (a == null) {
             if (this.b.f() == a.d.ANCHOR && this.b.q() == a.g.SERVER_MIX) {
@@ -126,8 +126,8 @@ public class d {
         }
         int a2 = this.b.r().a();
         int b = this.b.r().b();
-        List<com.ss.avframework.livestreamv2.c.b.e.c> n = this.l.n();
-        com.ss.avframework.livestreamv2.c.b.a aVar = this.l;
+        List<com.ss.avframework.livestreamv2.c_.b_.e_.c> n = this.l.n();
+        com.ss.avframework.livestreamv2.c_.b_.a aVar = this.l;
         if (aVar != null && aVar.k() != null && this.l.k().k() != null && (k = this.l.k().k()) != null && k.f965d != null) {
             String str2 = this.l.k().k().f965d;
             this.q = str2;
@@ -151,7 +151,7 @@ public class d {
         this.f579f = true;
         a(a);
         a.a((JSONObject) null);
-        com.ss.avframework.livestreamv2.c.b.f.b bVar = this.f578e;
+        com.ss.avframework.livestreamv2.c_.b_.f_.b bVar = this.f578e;
         if (bVar != null) {
             bVar.b("enableLiveTranscoding", "" + this + a.toString());
         }
@@ -170,7 +170,7 @@ public class d {
             eVar.a();
         }
         this.f579f = false;
-        com.ss.avframework.livestreamv2.c.b.f.b bVar = this.f578e;
+        com.ss.avframework.livestreamv2.c_.b_.f_.b bVar = this.f578e;
         if (bVar != null) {
             bVar.b("disableLiveTranscoding", "" + this);
         }
@@ -180,7 +180,7 @@ public class d {
         if (this.b.f() == a.d.ANCHOR) {
             if (this.b.q() == a.g.SERVER_MIX || this.b.q() == a.g.RTC_CLIENT_MIX) {
                 this.c.b();
-                com.ss.avframework.livestreamv2.c.b.f.b bVar = this.f578e;
+                com.ss.avframework.livestreamv2.c_.b_.f_.b bVar = this.f578e;
                 if (bVar != null) {
                     bVar.b("disableLiveTranscoding", "" + this);
                 }
@@ -218,14 +218,14 @@ public class d {
         return c0047b;
     }
 
-    public void a(List<com.ss.avframework.livestreamv2.c.b.e.c> list, com.ss.bytertc.engine.live.b bVar) {
+    public void a(List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list, com.ss.bytertc.engine.live.b bVar) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         b.c c = bVar.c();
         b.c.a aVar = new b.c.a();
         aVar.b(c.b()).a(c.a());
         Iterator it = list2.iterator();
         while (it.hasNext()) {
-            com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+            com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
             if (!TextUtils.isEmpty(cVar.b())) {
                 b.c.C0047b a = a(cVar.b(), cVar.d(), cVar.e(), cVar.f(), cVar.g(), cVar.i(), cVar.m() ? 0.0d : 1.0d);
                 a.b(cVar.l() ? 2 : 0).c(1);
@@ -235,14 +235,14 @@ public class d {
         bVar.a(aVar.a());
     }
 
-    public String a(List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
+    public String a(List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         JSONArray jSONArray = new JSONArray();
         if (list2 != null) {
             try {
                 Iterator it = list2.iterator();
                 while (it.hasNext()) {
-                    com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                    com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                     if (cVar != null) {
                         jSONArray.put(new JSONObject().put("uid", cVar.b()).put("left", cVar.d()).put("top", cVar.e()).put("width", cVar.f()).put("height", cVar.g()).put("zOrder", cVar.i()).put("mute", cVar.l()));
                     }
@@ -299,14 +299,14 @@ public class d {
         }
     }
 
-    public boolean a(boolean z, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
-        List<com.ss.avframework.livestreamv2.c.b.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+    public boolean a(boolean z, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
+        List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         AVLog.a(new Object[0]);
         if (this.b.f() == a.d.ANCHOR && this.b.q() != a.g.NONE && this.b.E() != null) {
             String a = this.b.E().a(this.b.r().a(), this.b.r().b(), list2);
             if (list2 != null && !list2.isEmpty()) {
-                if (com.ss.avframework.livestreamv2.c.b.g.a.b() != null) {
-                    com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable(this, list2, a, z) { // from class: com.ss.avframework.livestreamv2.c.b.d.d.1
+                if (com.ss.avframework.livestreamv2.c_.b_.g.a.b() != null) {
+                    com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable(this, list2, a, z) { // from class: com.ss.avframework.livestreamv2.c_.b_.d_.d.1
                         final /* synthetic */ List a;
                         final /* synthetic */ String b;
                         final /* synthetic */ boolean c;
@@ -330,7 +330,7 @@ public class d {
                         }
                     });
                 }
-                com.ss.avframework.livestreamv2.c.b.f.b bVar = this.f578e;
+                com.ss.avframework.livestreamv2.c_.b_.f_.b bVar = this.f578e;
                 if (bVar == null) {
                     return true;
                 }
@@ -341,7 +341,7 @@ public class d {
         return false;
     }
 
-    public com.ss.avframework.livestreamv2.c.b.a j() {
+    public com.ss.avframework.livestreamv2.c_.b_.a j() {
         return this.l;
     }
 }

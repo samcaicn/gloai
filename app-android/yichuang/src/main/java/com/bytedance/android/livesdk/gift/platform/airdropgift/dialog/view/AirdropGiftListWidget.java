@@ -166,7 +166,7 @@ public final class AirdropGiftListWidget extends LiveRecyclableWidget {
         int a2 = cVar.a();
         if (a2 == 1) {
             GiftPage f = cVar.f();
-            int i = f != null ? f.pageType : this.f;
+            int i = f != null ? glide.pageType : this.f;
             a(i, (List<? extends com.bytedance.android.livesdk.gift.platform.business.dialog.ui.a.b<?>>) cVar.e());
             if (i != this.l) {
                 this.j = 0L;
@@ -376,11 +376,11 @@ public final class AirdropGiftListWidget extends LiveRecyclableWidget {
     /* compiled from: AirdropGiftListWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001f\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0012\u0010\u0002\u001a\u0004\u0018\u00010\u00032\u0006\u0010\u0004\u001a\u00020\u0005H\u0016J \u0010\u0006\u001a\u00020\u00072\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\b\u001a\u00020\u00072\u0006\u0010\t\u001a\u00020\u0007H\u0016¨\u0006\n"}, d2 = {"com/bytedance/android/livesdk/gift/platform/airdropgift/dialog/view/AirdropGiftListWidget$attachSnapHelper$snapHelper$1", "Lcom/bytedance/android/livesdk/gift/platform/core/ui/pager/GridPagerSnapHelper;", "findSnapView", "Landroid/view/View;", "layoutManager", "Landroidx/recyclerview/widget/RecyclerView$LayoutManager;", "findTargetSnapPosition", "", "velocityX", "velocityY", "livegift-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class c extends com.bytedance.android.livesdk.gift.platform.core.ui.a.a {
+    public static final class c extends com.bytedance.android.livesdk.gift.platform.core.ui.a_.a {
         c() {
         }
 
-        @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.a, com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+        @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
         public int a(RecyclerView.LayoutManager layoutManager, int i, int i2) {
             l.d(layoutManager, "layoutManager");
             AirdropGiftListWidget.this.h = super.a(layoutManager, i, i2);
@@ -389,7 +389,7 @@ public final class AirdropGiftListWidget extends LiveRecyclableWidget {
             return AirdropGiftListWidget.this.h;
         }
 
-        @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.a, com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+        @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
         public View a(RecyclerView.LayoutManager layoutManager) {
             l.d(layoutManager, "layoutManager");
             View a = super.a(layoutManager);
@@ -405,7 +405,7 @@ public final class AirdropGiftListWidget extends LiveRecyclableWidget {
     }
 
     private final void c() {
-        com.bytedance.android.livesdk.gift.platform.core.ui.a.a aVar = (com.bytedance.android.livesdk.gift.platform.core.ui.a.a) ZeusTransformUtils.preCheckCast(new c(), com.bytedance.android.livesdk.gift.platform.core.ui.a.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.gift.platform.core.ui.a_.a aVar = (com.bytedance.android.livesdk.gift.platform.core.ui.a_.a) ZeusTransformUtils.preCheckCast(new c(), com.bytedance.android.livesdk.gift.platform.core.ui.a_.a.class, "com.byted.broadcast.lite");
         aVar.a(1).b(3).c(15);
         RecyclerView recyclerView = this.b;
         if (recyclerView == null) {

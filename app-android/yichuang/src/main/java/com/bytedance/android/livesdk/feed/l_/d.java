@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.l;
+package com.bytedance.android.livesdk.feed.l_;
 
 import androidx.recyclerview.widget.RecyclerView;
 import com.bytedance.android.live.m.e;

@@ -74,7 +74,7 @@ public abstract class BaseTalkInviteSearchPresenter extends BaseTalkInviteSearch
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteSearchContract.a
     public void search(String input) {
         l.d(input, "input");
-        LinkAnchorApi linkAnchorApi = (LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite");
+        LinkAnchorApi linkAnchorApi = (LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite");
         Room room = this.room;
         ((ac) ZeusTransformUtils.preCheckCast(linkAnchorApi.searchInvite(room != null ? room.getId() : 0L, input).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
     }

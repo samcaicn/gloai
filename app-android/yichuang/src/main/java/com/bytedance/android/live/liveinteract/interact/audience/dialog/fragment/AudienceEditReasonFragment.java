@@ -120,7 +120,7 @@ public final class AudienceEditReasonFragment extends com.bytedance.android.live
             IService a2 = e.a(IInteractService.class);
             l.b(a2, "ServiceManager.getServic…eractService::class.java)");
             final int currentScene = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene();
-            LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
+            LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
             Room f5399b = AudienceEditReasonFragment.this.getF5399b();
             linkAudienceApi.updateApplyReason((f5399b != null ? Long.valueOf(f5399b.getId()) : null).longValue(), currentScene, 2, "").compose((SingleTransformer) ZeusTransformUtils.preCheckCast(j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<Void>>() { // from class: com.bytedance.android.live.liveinteract.interact.audience.InteractAudienceAnchorLog.a.a.b.1
                 public /* synthetic */ void accept(Object obj) {

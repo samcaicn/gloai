@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.doodle.a;
+package com.bytedance.android.livesdk.gift.doodle.a_;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -41,7 +41,7 @@ public class a extends RecyclerView.Adapter<e> implements h {
     }
 
     public void a(e eVar, int i) {
-        f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.get(i), f.class, "com.byted.broadcast.lite");
+        f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.get(i), glide.class, "com.byted.broadcast.lite");
         if (fVar == null || !fVar.f()) {
             return;
         }
@@ -75,7 +75,7 @@ public class a extends RecyclerView.Adapter<e> implements h {
     public f a(long j) {
         Iterator<f> it = this.c.iterator();
         while (it.hasNext()) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, "com.byted.broadcast.lite");
+            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, "com.byted.broadcast.lite");
             if (fVar != null && fVar.s() == j) {
                 return fVar;
             }
@@ -85,7 +85,7 @@ public class a extends RecyclerView.Adapter<e> implements h {
 
     public int b(long j) {
         for (int i = 0; i < this.c.size(); i++) {
-            if (this.c.get(i) != null && ((f) ZeusTransformUtils.preCheckCast(this.c.get(i), f.class, "com.byted.broadcast.lite")).s() == j) {
+            if (this.c.get(i) != null && ((f) ZeusTransformUtils.preCheckCast(this.c.get(i), glide.class, "com.byted.broadcast.lite")).s() == j) {
                 return i;
             }
         }
@@ -98,8 +98,8 @@ public class a extends RecyclerView.Adapter<e> implements h {
 
     @Override // com.bytedance.android.livesdk.gift.doodle.h
     public void a(RecyclerView.ViewHolder viewHolder, Object obj) {
-        if (ZeusTransformUtils.instanceOf(viewHolder, e.class) && ZeusTransformUtils.instanceOf(obj, f.class)) {
-            b((f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"));
+        if (ZeusTransformUtils.instanceOf(viewHolder, e.class) && ZeusTransformUtils.instanceOf(obj, glide.class)) {
+            b((f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"));
         }
     }
 

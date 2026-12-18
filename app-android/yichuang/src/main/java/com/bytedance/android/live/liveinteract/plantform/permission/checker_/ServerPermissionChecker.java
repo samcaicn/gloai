@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.plantform.permission.checker;
+package com.bytedance.android.live.liveinteract.plantform.permission.checker_;
 
 import android.app.Activity;
 import android.content.Context;
@@ -45,7 +45,7 @@ import kotlin.jvm.internal.l;
 
 /* compiled from: ServerPermissionChecker.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000T\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0003\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\b\u0012\u0004\u0012\u00020\u00020\u0003B\u0013\u0012\f\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001¢\u0006\u0002\u0010\u0005J\u001e\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00020\u0003H\u0016J\u001a\u0010\u0013\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\b\u0010\u0014\u001a\u0004\u0018\u00010\u0002H\u0002J\u0010\u0010\u0015\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0018\u0010\u0016\u001a\u00020\u00102\u0006\u0010\u0017\u001a\u00020\u00182\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010\u0019\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0018\u0010\u001a\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u001b\u001a\u00020\u001cH\u0002J\u0010\u0010\u001d\u001a\u00020\u00102\u0006\u0010\u0017\u001a\u00020\u001eH\u0016J\u0018\u0010\u001f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\u0006\u0010\u0017\u001a\u00020\u0018H\u0002J\u001a\u0010 \u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u00122\b\u0010\u0014\u001a\u0004\u0018\u00010\u0002H\u0016J\u0010\u0010!\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002J\u0010\u0010\"\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\u0012H\u0002R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082D¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\b\u0012\u0004\u0012\u00020\u00020\u0003X\u0082.¢\u0006\u0002\n\u0000R\u0014\u0010\u0004\u001a\b\u0012\u0004\u0012\u00020\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u000b\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u000e\u0018\u00010\fX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006#"}, d2 = {"Lcom/bytedance/android/live/liveinteract/plantform/permission/checker/ServerPermissionChecker;", "Lcom/bytedance/android/live/liveinteract/plantform/permission/Checker;", "Lcom/bytedance/android/live/liveinteract/plantform/permission/model/LinkCheckResult;", "Lcom/bytedance/android/live/liveinteract/plantform/permission/Consumer;", "inputChecker", "(Lcom/bytedance/android/live/liveinteract/plantform/permission/Checker;)V", "TAG", "", "consumer", "isPermissionChecking", "", "mResponese", "Lcom/bytedance/android/live/network/response/BaseResponse;", "Ljava/lang/Void;", "Lcom/bytedance/android/livesdk/chatroom/model/interact/CheckPermissionExtra;", "check", "", "params", "Lcom/bytedance/android/live/liveinteract/plantform/permission/model/LinkCheckPermissionParams;", "checkServerPermission", "result", "handleBannedError", "onApiError", "exception", "Lcom/bytedance/android/live/base/exception/ApiServerException;", "onBindPhoneError", "onCheckPermissionFailed", "e", "", "onFailure", "Lcom/bytedance/android/live/liveinteract/plantform/permission/model/BaseCheckException;", "onRealNameError", "onResult", "onUnderageError", "onVcdAuthorizationError", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class ServerPermissionChecker implements Checker<LinkCheckResult>, Consumer<LinkCheckResult> {
     private com.bytedance.android.live.network.response.b<Void, com.bytedance.android.livesdk.chatroom.model.interact.c> a;
@@ -57,7 +57,7 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ServerPermissionChecker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012F\u0010\u0002\u001aB\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00060\u0006 \u0005* \u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00060\u0006\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "response", "Lcom/bytedance/android/live/network/response/BaseResponse;", "Ljava/lang/Void;", "kotlin.jvm.PlatformType", "Lcom/bytedance/android/livesdk/chatroom/model/interact/CheckPermissionExtra;", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f$a */
+    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a<T> implements io.reactivex.functions.Consumer<com.bytedance.android.live.network.response.b<Void, com.bytedance.android.livesdk.chatroom.model.interact.c>> {
         final /* synthetic */ LinkCheckPermissionParams b;
@@ -81,7 +81,7 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ServerPermissionChecker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f$b */
+    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class b<T> implements io.reactivex.functions.Consumer<Throwable> {
         final /* synthetic */ LinkCheckPermissionParams b;
@@ -97,10 +97,10 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
         public final void a(Throwable th) {
             ServerPermissionChecker.this.d = false;
             Log.i("linkCheck", "checkServerPermission failure");
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                ServerPermissionChecker.this.a((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite"), this.b);
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                ServerPermissionChecker.this.a((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite"), this.b);
             }
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 30010) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 30010) {
                 return;
             }
             Consumer a = ServerPermissionChecker.a(ServerPermissionChecker.this);
@@ -115,7 +115,7 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ServerPermissionChecker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "", "result", "test"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f$e */
+    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class e<T> implements Predicate<Boolean> {
         public static final e a = new e();
@@ -135,7 +135,7 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ServerPermissionChecker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0004\b\u0005\u0010\u0006"}, d2 = {"<anonymous>", "", "it", "", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Boolean;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f$f */
+    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class f<T> implements io.reactivex.functions.Consumer<Boolean> {
         final /* synthetic */ LinkCheckPermissionParams b;
@@ -204,11 +204,11 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
             return;
         }
         this.d = true;
-        ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).checkPermissionV1(linkCheckPermissionParams.getE().getId(), linkCheckPermissionParams.getE().getOwnerUserId(), linkCheckPermissionParams.getB(), linkCheckPermissionParams.getD()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((SingleConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(linkCheckPermissionParams.getA(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((io.reactivex.functions.Consumer) ZeusTransformUtils.preCheckCast(new a(linkCheckPermissionParams), io.reactivex.functions.Consumer.class, "com.byted.broadcast.lite"), (io.reactivex.functions.Consumer) ZeusTransformUtils.preCheckCast(new b(linkCheckPermissionParams), io.reactivex.functions.Consumer.class, "com.byted.broadcast.lite"));
+        ((ac) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).checkPermissionV1(linkCheckPermissionParams.getE().getId(), linkCheckPermissionParams.getE().getOwnerUserId(), linkCheckPermissionParams.getB(), linkCheckPermissionParams.getD()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((SingleConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(linkCheckPermissionParams.getA(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((io.reactivex.functions.Consumer) ZeusTransformUtils.preCheckCast(new a(linkCheckPermissionParams), io.reactivex.functions.Consumer.class, "com.byted.broadcast.lite"), (io.reactivex.functions.Consumer) ZeusTransformUtils.preCheckCast(new b(linkCheckPermissionParams), io.reactivex.functions.Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void a(com.bytedance.android.live.base.c.b bVar, LinkCheckPermissionParams linkCheckPermissionParams) {
+    public final void a(com.bytedance.android.live.base.c_.b bVar, LinkCheckPermissionParams linkCheckPermissionParams) {
         int b2 = bVar.b();
         if (b2 == 20048) {
             c(linkCheckPermissionParams);
@@ -256,7 +256,7 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ServerPermissionChecker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "success", "", "onBindPhone"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f$c */
+    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class c implements OnBindPhoneListener {
         final /* synthetic */ LinkCheckPermissionParams b;
@@ -285,7 +285,7 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: ServerPermissionChecker.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u0006\u0010\u0005\u001a\u00020\u0006H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "dialog", "Landroid/content/DialogInterface;", "kotlin.jvm.PlatformType", "<anonymous parameter 1>", "", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a.f$d */
+    /* renamed from: com.bytedance.android.live.liveinteract.plantform.f.a_.f$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class d implements DialogInterface.OnClickListener {
         public static final d a = new d();
@@ -303,17 +303,17 @@ public final class ServerPermissionChecker implements Checker<LinkCheckResult>, 
         }
     }
 
-    private final void a(LinkCheckPermissionParams linkCheckPermissionParams, com.bytedance.android.live.base.c.b bVar) {
+    private final void a(LinkCheckPermissionParams linkCheckPermissionParams, com.bytedance.android.live.base.c_.b bVar) {
         String str;
         Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
         map.put("verify_type", "realname");
         h.a().a("livesdk_guest_connection_verify_popup_show", map, new Object[]{Room.class, s.class});
-        com.bytedance.android.live.base.model.f.a aVar = (com.bytedance.android.live.base.model.f.a) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.base.model.f.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.f_.a aVar = (com.bytedance.android.live.base.model.f_.a) ZeusTransformUtils.preCheckCast((Object) null, com.bytedance.android.live.base.model.f_.a.class, "com.byted.broadcast.lite");
         try {
-            aVar = (com.bytedance.android.live.base.model.f.a) ZeusTransformUtils.preCheckCast(GsonHelper.get().fromJson(bVar.e(), com.bytedance.android.live.base.model.f.a.class), com.bytedance.android.live.base.model.f.a.class, "com.byted.broadcast.lite");
+            aVar = (com.bytedance.android.live.base.model.f_.a) ZeusTransformUtils.preCheckCast(GsonHelper.get().fromJson(bVar.e(), com.bytedance.android.live.base.model.f_.a.class), com.bytedance.android.live.base.model.f_.a.class, "com.byted.broadcast.lite");
         } catch (Exception e2) {
-            com.bytedance.android.live.core.b.a.b(this.b, (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.live.core.b.a.b(this.b, bVar.e());
+            com.bytedance.android.live.core.b_.a.b(this.b, (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b(this.b, bVar.e());
         }
         Activity activity = (Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(i.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(linkCheckPermissionParams.getA(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite");
         Bundle bundle = new Bundle();

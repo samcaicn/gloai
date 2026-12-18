@@ -1,9 +1,9 @@
-package com.facebook.imagepipeline.b;
+package com.facebook.imagepipeline.b_;
 
 import android.graphics.Bitmap;
 import android.graphics.Rect;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.facebook.common.f.h;
+import com.facebook.common.f.h_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: HoneycombBitmapFactory.java */
@@ -20,7 +20,7 @@ public class e extends f {
         this.c = gVar2;
     }
 
-    @Override // com.facebook.imagepipeline.b.f
+    @Override // com.facebook.imagepipeline.b_.f
     public com.facebook.common.g.a<Bitmap> a(int i, int i2, Bitmap.Config config) {
         if (this.d) {
             return c(i, i2, config);
@@ -34,7 +34,7 @@ public class e extends f {
                 if (!((Bitmap) ZeusTransformUtils.preCheckCast(a3.a(), Bitmap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).isMutable()) {
                     com.facebook.common.g.a.c(a3);
                     this.d = true;
-                    com.facebook.common.d.a.c(a, "Immutable bitmap returned by decoder");
+                    com.facebook.common.d.a_.c(a, "Immutable bitmap returned by decoder");
                     return c(i, i2, config);
                 }
                 ((Bitmap) ZeusTransformUtils.preCheckCast(a3.a(), Bitmap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).setHasAlpha(true);

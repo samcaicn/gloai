@@ -21,7 +21,7 @@ import com.luxin.yichuang.adapter.PhoneListAdapter;
 import com.luxin.yichuang.adapter.PreviewAdapter;
 import com.six.common.base.BaseActivity;
 import com.six.common.photos.PhotoBean;
-import f.i.a.a.a.g.d;
+import glide.i_.a.a.a.g.d;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -116,15 +116,15 @@ public class PreviewActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void K() {
-        if (f.w.a.h.d.c() <= 0) {
-            this.tvDone.setText(getString(2131886266, new Object[]{Integer.valueOf(f.w.a.h.d.c()), Integer.valueOf(this.j)}));
+        if (glide.w_.a.h.d.c() <= 0) {
+            this.tvDone.setText(getString(2131886266, new Object[]{Integer.valueOf(glide.w_.a.h.d.c()), Integer.valueOf(this.j)}));
             ScaleAnimation scaleAnimation = new ScaleAnimation(1.0f, 0.0f, 1.0f, 0.0f);
             scaleAnimation.setDuration(210L);
             this.tvDone.startAnimation(scaleAnimation);
             this.tvDone.setVisibility(8);
             return;
         }
-        this.tvDone.setText(getString(2131886266, new Object[]{Integer.valueOf(f.w.a.h.d.c()), Integer.valueOf(this.j)}));
+        this.tvDone.setText(getString(2131886266, new Object[]{Integer.valueOf(glide.w_.a.h.d.c()), Integer.valueOf(this.j)}));
         if (this.tvDone.getVisibility() == 8) {
             this.tvDone.setVisibility(0);
             ScaleAnimation scaleAnimation2 = new ScaleAnimation(0.0f, 1.0f, 0.0f, 1.0f);
@@ -146,8 +146,8 @@ public class PreviewActivity extends BaseActivity {
             if (id != 2131364737) {
                 return;
             }
-            if (f.w.a.h.d.a.size() == 0) {
-                f.w.a.m.b.f("请先选择图片");
+            if (glide.w_.a.h.d.a_.size() == 0) {
+                glide.w_.a.m.b.f("请先选择图片");
                 return;
             }
             Intent intent = new Intent();
@@ -157,19 +157,19 @@ public class PreviewActivity extends BaseActivity {
             return;
         }
         if (((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem())).i) {
-            f.w.a.h.d.g((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem()));
+            glide.w_.a.h.d.g((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem()));
             this.ivPhotoSelect.setBackgroundResource(R.drawable.icon_photo_select_0);
-            if (f.w.a.h.d.d().size() == 0) {
+            if (glide.w_.a.h.d.d().size() == 0) {
                 this.rvPhoto.setVisibility(8);
             }
         } else {
             this.rvPhoto.setVisibility(0);
-            if (f.w.a.h.d.c() >= this.j) {
+            if (glide.w_.a.h.d.c() >= this.j) {
                 return;
             }
-            f.w.a.h.d.a((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem()));
+            glide.w_.a.h.d.a((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem()));
             this.ivPhotoSelect.setBackgroundResource(R.drawable.icon_photo_select_1);
-            this.rvPhoto.scrollToPosition(f.w.a.h.d.d().size() - 1);
+            this.rvPhoto.scrollToPosition(glide.w_.a.h.d.d().size() - 1);
         }
         ((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem())).i = !((PhotoBean) this.g.getItem(this.viewPager.getCurrentItem())).i;
         this.h.notifyDataSetChanged();
@@ -193,13 +193,13 @@ public class PreviewActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void q() {
         List<PhotoBean> arrayList;
-        this.j = f.w.a.h.c.d;
+        this.j = glide.w_.a.h.c.d;
         this.viewPager.setUserInputEnabled(true);
         RecyclerView childAt = this.viewPager.getChildAt(0);
         childAt.getLayoutManager().setItemPrefetchEnabled(false);
         childAt.setItemViewCacheSize(0);
         A();
-        f.w.a.h.b bVar = new f.w.a.h.b();
+        glide.w_.a.h.b bVar = new glide.w_.a.h.b();
         if (TextUtils.isEmpty(this.l)) {
             arrayList = bVar.j();
             this.llBottom.setVisibility(8);
@@ -221,7 +221,7 @@ public class PreviewActivity extends BaseActivity {
         this.viewPager.setAdapter(this.g);
         this.viewPager.registerOnPageChangeCallback(new b());
         this.rvPhoto.setLayoutManager(new LinearLayoutManager(this, 0, false));
-        PhoneListAdapter phoneListAdapter = new PhoneListAdapter(f.w.a.h.d.d());
+        PhoneListAdapter phoneListAdapter = new PhoneListAdapter(glide.w_.a.h.d.d());
         this.h = phoneListAdapter;
         phoneListAdapter.setOnItemClickListener(new c());
         this.rvPhoto.setAdapter(this.h);
@@ -229,7 +229,7 @@ public class PreviewActivity extends BaseActivity {
             this.e.setTitle((this.k + 1) + "/" + this.i, 2131099969);
         }
         this.viewPager.setCurrentItem(this.k, false);
-        if (f.w.a.h.d.d().size() == 0) {
+        if (glide.w_.a.h.d.d().size() == 0) {
             this.rvPhoto.setVisibility(8);
         }
         K();

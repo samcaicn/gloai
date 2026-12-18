@@ -83,12 +83,12 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
             bm.e.b bVar = (bm.e.b) ZeusTransformUtils.preCheckCast(eVar, bm.e.b.class, "com.byted.broadcast.lite");
             if (bVar != null) {
                 GiftStateMachineConfig.f fVar = (GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite");
-                if (l.a(fVar, GiftStateMachineConfig.f.b.a)) {
+                if (l.a(fVar, GiftStateMachineConfig.f.b_.a)) {
                     GiftListViewModelNew.this.e();
-                } else if (l.a(fVar, GiftStateMachineConfig.f.c.a)) {
+                } else if (l.a(fVar, GiftStateMachineConfig.f.c_.a)) {
                     GiftListViewModelNew.this.e();
-                } else if (ZeusTransformUtils.instanceOf(fVar, GiftStateMachineConfig.f.d.class)) {
-                    GiftListViewModelNew.this.a(((GiftStateMachineConfig.f.d) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.d.class, "com.byted.broadcast.lite")).getA());
+                } else if (ZeusTransformUtils.instanceOf(fVar, GiftStateMachineConfig.f.d_.class)) {
+                    GiftListViewModelNew.this.a(((GiftStateMachineConfig.f.d) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.d_.class, "com.byted.broadcast.lite")).getA());
                 }
             }
         }
@@ -169,7 +169,7 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
             r5.<init>(r3)
             r2.f = r5
             com.bytedance.android.livesdk.gift.platform.core.manager.f r3 = com.bytedance.android.livesdk.gift.platform.core.manager.f.a()
-            java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.manager.f$a> r5 = com.bytedance.android.livesdk.gift.platform.core.manager.f.a.class
+            java.lang.Class<com.bytedance.android.livesdk.gift.platform.core.manager.f$a> r5 = com.bytedance.android.livesdk.gift.platform.core.manager.f.a_.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r4, r5, r1)
             com.bytedance.android.livesdk.gift.platform.core.manager.f$a r4 = (com.bytedance.android.livesdk.gift.platform.core.manager.f.a) r4
             r3.a(r4)
@@ -290,7 +290,7 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H\u0016J\u0018\u0010\u0004\u001a\u00020\u00032\u000e\u0010\u0005\u001a\n\u0012\u0004\u0012\u00020\u0007\u0018\u00010\u0006H\u0016¨\u0006\b"}, d2 = {"com/bytedance/android/livesdk/gift/platform/business/dialog/v2/viewmodel/GiftListViewModelNew$mSyncPropListCallback$1", "Lcom/bytedance/android/livesdk/gift/platform/core/manager/PropManager$SyncPropListListener;", "onSyncPropListFailed", "", "onSyncPropListSuccess", "props", "", "Lcom/bytedance/android/livesdk/gift/model/Prop;", "livegift-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.a.l$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class d implements f.a {
+    public static final class d implements glide.a {
         d() {
         }
 
@@ -457,7 +457,7 @@ public final class GiftListViewModelNew extends AbsGiftViewModelNew {
     @Override // com.bytedance.android.livesdk.gift.platform.business.dialog.v2.viewmodel.AbsGiftViewModelNew
     public void c() {
         super.c();
-        com.bytedance.android.livesdk.gift.platform.core.manager.f.a().b((f.a) ZeusTransformUtils.preCheckCast(this.d, f.a.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.livesdk.gift.platform.core.manager.f.a().b((glide.a) ZeusTransformUtils.preCheckCast(this.d, glide.a_.class, "com.byted.broadcast.lite"));
     }
 
     static /* synthetic */ void a(GiftListViewModelNew giftListViewModelNew, List list, boolean z, Function1 function1, int i, Object obj) {

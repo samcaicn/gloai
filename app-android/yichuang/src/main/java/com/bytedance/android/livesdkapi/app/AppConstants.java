@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdkapi.app;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.m.a;
+import com.bytedance.android.live.m.a_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class AppConstants {

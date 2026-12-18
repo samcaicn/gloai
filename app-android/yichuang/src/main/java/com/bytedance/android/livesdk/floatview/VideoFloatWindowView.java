@@ -1045,7 +1045,7 @@ public final class VideoFloatWindowView extends FrameLayout implements IVideoFlo
         if (u() || (room = this.e) == null) {
             return;
         }
-        ((RoomStatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(RoomStatApi.class), RoomStatApi.class, "com.byted.broadcast.lite")).checkRoom(String.valueOf(room.getId())).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(room), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(c.a, Consumer.class, "com.byted.broadcast.lite"));
+        ((RoomStatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(RoomStatApi.class), RoomStatApi.class, "com.byted.broadcast.lite")).checkRoom(String.valueOf(room.getId())).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(room), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(c.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     public final void a(boolean z) {

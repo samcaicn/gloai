@@ -5,7 +5,7 @@ import com.bytedance.android.live.player.utils.PlayerALogger;
 import com.bytedance.android.livesdk.player.LivePlayerService;
 import com.bytedance.android.livesdkapi.model.PlayerConfig;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.ss.videoarch.a.c.c;
+import com.ss.videoarch.a.c_.c;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.e.n;

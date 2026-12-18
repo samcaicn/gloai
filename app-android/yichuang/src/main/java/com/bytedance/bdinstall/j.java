@@ -6,7 +6,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.server.Api;
-import com.bytedance.bdinstall.e.a;
+import com.bytedance.bdinstall.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,20 +20,20 @@ import org.json.JSONObject;
 public class j implements w {
     private static Map<String, j> b = new ConcurrentHashMap();
     private static final AtomicInteger c = new AtomicInteger(0);
-    public final com.bytedance.bdinstall.b.b a;
+    public final com.bytedance.bdinstall.b_.b a;
     private volatile g e;
-    private volatile com.bytedance.bdinstall.e.c f;
+    private volatile com.bytedance.bdinstall.e_.c f;
     private f l;
-    private com.bytedance.bdinstall.l.b m;
+    private com.bytedance.bdinstall.l_.b m;
     private volatile ai d = null;
-    private volatile com.bytedance.bdinstall.e.a g = new a.C0040a();
+    private volatile com.bytedance.bdinstall.e_.a g = new a.C0040a();
     private final al h = new al();
     private final AtomicBoolean i = new AtomicBoolean(false);
     private final AtomicBoolean j = new AtomicBoolean(false);
-    private final com.bytedance.bdinstall.l.i<com.bytedance.bdinstall.j.b> k = new com.bytedance.bdinstall.l.i<com.bytedance.bdinstall.j.b>() { // from class: com.bytedance.bdinstall.j.1
-        @Override // com.bytedance.bdinstall.l.i
+    private final com.bytedance.bdinstall.l_.i<com.bytedance.bdinstall.j_.b> k = new com.bytedance.bdinstall.l_.i<com.bytedance.bdinstall.j_.b>() { // from class: com.bytedance.bdinstall.j_.1
+        @Override // com.bytedance.bdinstall.l_.i
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public com.bytedance.bdinstall.j.b b(Object... objArr) {
+        public com.bytedance.bdinstall.j_.b b(Object... objArr) {
             if (au.b((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
                 aj ajVar = new aj(j.this);
                 ajVar.a((Application) ZeusTransformUtils.preCheckCast((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(au.c((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Application.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
@@ -45,8 +45,8 @@ public class j implements w {
             return aoVar;
         }
     };
-    private final com.bytedance.bdinstall.l.r<ah> n = new com.bytedance.bdinstall.l.r<ah>() { // from class: com.bytedance.bdinstall.j.2
-        @Override // com.bytedance.bdinstall.l.r
+    private final com.bytedance.bdinstall.l_.r<ah> n = new com.bytedance.bdinstall.l_.r<ah>() { // from class: com.bytedance.bdinstall.j_.2
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public ah create(Object... objArr) {
             return new an((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
@@ -73,15 +73,15 @@ public class j implements w {
         return this.l;
     }
 
-    public com.bytedance.bdinstall.l.b c() {
+    public com.bytedance.bdinstall.l_.b c() {
         return this.m;
     }
 
     public j() {
         c.incrementAndGet();
         this.l = new f(this);
-        this.m = new com.bytedance.bdinstall.l.b();
-        this.a = new com.bytedance.bdinstall.b.b();
+        this.m = new com.bytedance.bdinstall.l_.b();
+        this.a = new com.bytedance.bdinstall.b_.b();
     }
 
     private boolean t() {
@@ -101,7 +101,7 @@ public class j implements w {
                     aiVar.a(BDInstall.isMainInstance(this));
                     this.d = aiVar;
                     this.a.a(this.d.b());
-                    com.bytedance.bdinstall.e.c R = aiVar.R();
+                    com.bytedance.bdinstall.e_.c R = aiVar.R();
                     if (R != null) {
                         this.f = R;
                     }
@@ -113,10 +113,10 @@ public class j implements w {
                         as.a(String.valueOf(aiVar.a()), L);
                     }
                     if (aiVar.Y()) {
-                        this.l.a(com.bytedance.bdinstall.l.m.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)));
-                        com.bytedance.bdinstall.l.m.b();
+                        this.l.a(com.bytedance.bdinstall.l_.m.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)));
+                        com.bytedance.bdinstall.l_.m.b();
                     }
-                    ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(aiVar, rVar);
+                    ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(aiVar, rVar);
                     this.i.set(true);
                     if (this.j.get()) {
                         k();
@@ -131,7 +131,7 @@ public class j implements w {
     @Override // com.bytedance.bdinstall.w
     public Map<String, String> d() {
         o oVar;
-        if (!t() || this.d == null || (oVar = (o) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j.e.a(o.class, String.valueOf(this.d.a())), o.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == null) {
+        if (!t() || this.d == null || (oVar = (o) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j_.e.a(o.class, String.valueOf(this.d.a())), o.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == null) {
             return null;
         }
         return oVar.a();
@@ -142,7 +142,7 @@ public class j implements w {
         if (this.d == null) {
             return;
         }
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
         com.bytedance.bdinstall.h.j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this.d);
         com.bytedance.bdinstall.h.j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this.a);
         com.bytedance.bdinstall.h.j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
@@ -154,7 +154,7 @@ public class j implements w {
         if (context == null) {
             return null;
         }
-        return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g();
+        return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g();
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -163,7 +163,7 @@ public class j implements w {
         if (context == null) {
             return;
         }
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(rVar);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(rVar);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -231,7 +231,7 @@ public class j implements w {
         if (acVar2 == null) {
             return;
         }
-        this.a.a(z, new com.bytedance.bdinstall.b.e(acVar2));
+        this.a.a(z, new com.bytedance.bdinstall.b_.e(acVar2));
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -245,7 +245,7 @@ public class j implements w {
         if (uVar2 == null) {
             return;
         }
-        this.a.a(z, new com.bytedance.bdinstall.b.d(uVar2));
+        this.a.a(z, new com.bytedance.bdinstall.b_.d(uVar2));
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -259,7 +259,7 @@ public class j implements w {
         if (iOaidObserver2 == null) {
             return;
         }
-        this.a.a(z, new com.bytedance.bdinstall.b.f(iOaidObserver2));
+        this.a.a(z, new com.bytedance.bdinstall.b_.f(iOaidObserver2));
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -282,7 +282,7 @@ public class j implements w {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         HashMap hashMap = new HashMap();
         hashMap.put(Api.KEY_USER_UNIQUE_ID, str);
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, true);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, true);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -290,7 +290,7 @@ public class j implements w {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         HashMap hashMap = new HashMap();
         hashMap.put("custom", jSONObject);
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, hashMap);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, hashMap);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -299,7 +299,7 @@ public class j implements w {
         HashMap hashMap = new HashMap();
         hashMap.put("app_language", str);
         hashMap.put("app_region", str2);
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, true);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, true);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -311,7 +311,7 @@ public class j implements w {
         }
         HashMap hashMap = new HashMap();
         hashMap.put("user_agent", str);
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, false);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, false);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -323,7 +323,7 @@ public class j implements w {
         }
         HashMap hashMap = new HashMap();
         hashMap.put("app_track", jSONObject == null ? null : jSONObject.toString());
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, false);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context2), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, (Map<String, String>) hashMap, true, false);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -332,7 +332,7 @@ public class j implements w {
         if (context == null) {
             return;
         }
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(account);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(account);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -341,7 +341,7 @@ public class j implements w {
         if (context == null) {
             return null;
         }
-        return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).e();
+        return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).e();
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -351,7 +351,7 @@ public class j implements w {
             return false;
         }
         try {
-            return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(jSONObject);
+            return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(jSONObject);
         } catch (Throwable th) {
             th.printStackTrace();
             return false;
@@ -387,7 +387,7 @@ public class j implements w {
     @Override // com.bytedance.bdinstall.w
     public ah h() {
         if (this.d != null && ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) != null) {
-            return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
+            return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
         }
         q.c("BDInstall#getInstallInfo error, not init yet!");
         return a(s());
@@ -396,7 +396,7 @@ public class j implements w {
     @Override // com.bytedance.bdinstall.w
     public String i() {
         if (this.d != null && ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) != null) {
-            return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c();
+            return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.d.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).c();
         }
         q.c("BDInstall#getDid error, not init yet!");
         ah a = a(s());
@@ -412,7 +412,7 @@ public class j implements w {
         if (context == null) {
             return;
         }
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(ahVar);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(ahVar);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -456,14 +456,14 @@ public class j implements w {
         if (context == null) {
             return false;
         }
-        return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d();
+        return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).d();
     }
 
     @Override // com.bytedance.bdinstall.w
-    public com.bytedance.bdinstall.j.d l() {
-        com.bytedance.bdinstall.j.c cVar;
+    public com.bytedance.bdinstall.j_.d l() {
+        com.bytedance.bdinstall.j_.c cVar;
         Integer u = u();
-        if (u == null || (cVar = (com.bytedance.bdinstall.j.c) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j.e.a(com.bytedance.bdinstall.j.c.class, String.valueOf(u)), com.bytedance.bdinstall.j.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == null) {
+        if (u == null || (cVar = (com.bytedance.bdinstall.j_.c) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j_.e.a(com.bytedance.bdinstall.j_.c.class, String.valueOf(u)), com.bytedance.bdinstall.j_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == null) {
             return null;
         }
         return cVar.c();
@@ -471,9 +471,9 @@ public class j implements w {
 
     @Override // com.bytedance.bdinstall.w
     public boolean m() {
-        com.bytedance.bdinstall.j.c cVar;
+        com.bytedance.bdinstall.j_.c cVar;
         Integer u = u();
-        if (u == null || (cVar = (com.bytedance.bdinstall.j.c) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j.e.a(com.bytedance.bdinstall.j.c.class, String.valueOf(u)), com.bytedance.bdinstall.j.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == null) {
+        if (u == null || (cVar = (com.bytedance.bdinstall.j_.c) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j_.e.a(com.bytedance.bdinstall.j_.c.class, String.valueOf(u)), com.bytedance.bdinstall.j_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == null) {
             return false;
         }
         return cVar.a();
@@ -485,7 +485,7 @@ public class j implements w {
         if (context == null) {
             return false;
         }
-        return ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).f();
+        return ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).f();
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -499,18 +499,18 @@ public class j implements w {
     }
 
     @Override // com.bytedance.bdinstall.w
-    public com.bytedance.bdinstall.e.c p() {
+    public com.bytedance.bdinstall.e_.c p() {
         return this.f;
     }
 
     @Override // com.bytedance.bdinstall.w
-    public void a(com.bytedance.bdinstall.e.c cVar) {
-        this.f = (com.bytedance.bdinstall.e.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.bdinstall.e.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void a(com.bytedance.bdinstall.e_.c cVar) {
+        this.f = (com.bytedance.bdinstall.e_.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.bdinstall.e_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // com.bytedance.bdinstall.w
-    public void a(com.bytedance.bdinstall.e.a aVar) {
-        com.bytedance.bdinstall.e.a aVar2 = (com.bytedance.bdinstall.e.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.e.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void a(com.bytedance.bdinstall.e_.a aVar) {
+        com.bytedance.bdinstall.e_.a aVar2 = (com.bytedance.bdinstall.e_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.e_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (aVar2 == null) {
             return;
         }
@@ -518,7 +518,7 @@ public class j implements w {
     }
 
     @Override // com.bytedance.bdinstall.w
-    public com.bytedance.bdinstall.e.a q() {
+    public com.bytedance.bdinstall.e_.a q() {
         return this.g;
     }
 
@@ -543,7 +543,7 @@ public class j implements w {
         if (context == null) {
             return;
         }
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(rVar);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(rVar);
     }
 
     @Override // com.bytedance.bdinstall.w
@@ -554,13 +554,13 @@ public class j implements w {
         if (context3 == null) {
             return;
         }
-        ((com.bytedance.bdinstall.j.b) ZeusTransformUtils.preCheckCast(this.k.c(context3), com.bytedance.bdinstall.j.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, rVar, j, amVar2);
+        ((com.bytedance.bdinstall.j_.b) ZeusTransformUtils.preCheckCast(this.k.c(context3), com.bytedance.bdinstall.j_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(context2, rVar, j, amVar2);
     }
 
     @Override // com.bytedance.bdinstall.w
     public void a(Context context) {
-        if (com.bytedance.bdinstall.l.m.a() != null) {
-            com.bytedance.bdinstall.l.m.a().d();
+        if (com.bytedance.bdinstall.l_.m.a() != null) {
+            com.bytedance.bdinstall.l_.m.a().d();
         }
     }
 

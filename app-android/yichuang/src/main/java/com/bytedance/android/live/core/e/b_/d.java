@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.e.b;
+package com.bytedance.android.live.core.e.b_;
 
 import androidx.lifecycle.MutableLiveData;
 import androidx.paging.DataSource;
@@ -15,9 +15,9 @@ public class d<CacheKey, V> implements a<V> {
     /* renamed from: a, reason: collision with root package name */
     private static final PagedList.Config f3342a = new PagedList.Config.Builder().setEnablePlaceholders(false).setPageSize(12).setPrefetchDistance(12).build();
     private CacheKey o;
-    private com.bytedance.android.live.core.a.b<CacheKey, V> p;
-    private com.bytedance.android.live.core.a.a<CacheKey, com.bytedance.android.live.base.model.feed.a> q;
-    private com.bytedance.android.live.core.e.c.b<V> s;
+    private com.bytedance.android.live.core.a_.b<CacheKey, V> p;
+    private com.bytedance.android.live.core.a_.a<CacheKey, com.bytedance.android.live.base.model.feed.a> q;
+    private com.bytedance.android.live.core.e.c_.b<V> s;
 
     /* renamed from: b, reason: collision with root package name */
     private MutableLiveData<com.bytedance.android.live.core.d.b> f3343b = new MutableLiveData<>();
@@ -42,8 +42,8 @@ public class d<CacheKey, V> implements a<V> {
         return this;
     }
 
-    public d<CacheKey, V> a(com.bytedance.android.live.core.e.c.b<V> bVar) {
-        this.s = (com.bytedance.android.live.core.e.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.e.c.b.class, "com.byted.broadcast.lite");
+    public d<CacheKey, V> a(com.bytedance.android.live.core.e.c_.b<V> bVar) {
+        this.s = (com.bytedance.android.live.core.e.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.e.c_.b.class, "com.byted.broadcast.lite");
         return this;
     }
 
@@ -52,9 +52,9 @@ public class d<CacheKey, V> implements a<V> {
         return this;
     }
 
-    public d<CacheKey, V> a(com.bytedance.android.live.core.a.b<CacheKey, V> bVar, com.bytedance.android.live.core.a.a<CacheKey, com.bytedance.android.live.base.model.feed.a> aVar) {
-        com.bytedance.android.live.core.a.b<CacheKey, V> bVar2 = (com.bytedance.android.live.core.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.a.b.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.a.a<CacheKey, com.bytedance.android.live.base.model.feed.a> aVar2 = (com.bytedance.android.live.core.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.a.a.class, "com.byted.broadcast.lite");
+    public d<CacheKey, V> a(com.bytedance.android.live.core.a_.b<CacheKey, V> bVar, com.bytedance.android.live.core.a_.a<CacheKey, com.bytedance.android.live.base.model.feed.a> aVar) {
+        com.bytedance.android.live.core.a_.b<CacheKey, V> bVar2 = (com.bytedance.android.live.core.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.core.a_.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.core.a_.a<CacheKey, com.bytedance.android.live.base.model.feed.a> aVar2 = (com.bytedance.android.live.core.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.core.a_.a.class, "com.byted.broadcast.lite");
         this.p = bVar2;
         this.q = aVar2;
         return this;
@@ -64,25 +64,25 @@ public class d<CacheKey, V> implements a<V> {
         return this.o;
     }
 
-    public com.bytedance.android.live.core.a.b<CacheKey, V> j() {
+    public com.bytedance.android.live.core.a_.b<CacheKey, V> j() {
         return this.p;
     }
 
-    public com.bytedance.android.live.core.a.a<CacheKey, com.bytedance.android.live.base.model.feed.a> k() {
+    public com.bytedance.android.live.core.a_.a<CacheKey, com.bytedance.android.live.base.model.feed.a> k() {
         return this.q;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public MutableLiveData<com.bytedance.android.live.core.d.b> a() {
         return this.f3343b;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public MutableLiveData<com.bytedance.android.live.core.d.b> b() {
         return this.f3344c;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public MutableLiveData<com.bytedance.android.live.core.d.b> c() {
         return this.d;
     }
@@ -111,37 +111,37 @@ public class d<CacheKey, V> implements a<V> {
         return this.l;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public MutableLiveData<Boolean> d() {
         return this.e;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public MutableLiveData<Boolean> e() {
         return this.f;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public PublishSubject<Object> f() {
         return this.g;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public PublishSubject<Object> g() {
         return this.h;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public PublishSubject<Object> update() {
         return this.i;
     }
 
-    @Override // com.bytedance.android.live.core.e.b.a
+    @Override // com.bytedance.android.live.core.e.b_.a
     public MutableLiveData<Integer> h() {
         return this.m;
     }
 
-    public com.bytedance.android.live.core.e.c.b<V> o() {
+    public com.bytedance.android.live.core.e.c_.b<V> o() {
         return this.s;
     }
 
@@ -154,10 +154,10 @@ public class d<CacheKey, V> implements a<V> {
     }
 
     public com.bytedance.android.live.core.e.b<V> r() {
-        DataSource.Factory<Long, V> factory = new DataSource.Factory<Long, V>() { // from class: com.bytedance.android.live.core.e.b.d.1
+        DataSource.Factory<Long, V> factory = new DataSource.Factory<Long, V>() { // from class: com.bytedance.android.live.core.e.b_.d.1
             @Override // androidx.paging.DataSource.Factory
             public DataSource<Long, V> create() {
-                return new com.bytedance.android.live.core.e.c.a(d.this);
+                return new com.bytedance.android.live.core.e.c_.a(d.this);
             }
         };
         return new com.bytedance.android.live.core.e.c(this, new LivePagedListBuilder(factory, this.r).setBoundaryCallback(new b(this.e, this.f)).build());

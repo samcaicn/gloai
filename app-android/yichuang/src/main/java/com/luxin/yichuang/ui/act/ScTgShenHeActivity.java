@@ -11,7 +11,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TabFragmentAdapter;
 import com.luxin.yichuang.ui.fragment.MaterialTgShenHeSonFragment;
 import com.six.common.base.BaseActivity;
-import f.w.a.m.c;
+import glide.w_.a.m.c;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

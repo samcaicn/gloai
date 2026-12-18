@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a;
+package com.bytedance.sdk.component.a.b.a_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.component.a.a.e;
@@ -34,11 +34,11 @@ public final class c {
     public static final ab c;
     public static final z d;
     public static final String[] b = new String[0];
-    private static final f i = f.b("efbbbf");
-    private static final f j = f.b("feff");
-    private static final f k = f.b("fffe");
-    private static final f l = f.b("0000ffff");
-    private static final f m = f.b("ffff0000");
+    private static final f i = glide.b("efbbbf");
+    private static final f j = glide.b("feff");
+    private static final f k = glide.b("fffe");
+    private static final f l = glide.b("0000ffff");
+    private static final f m = glide.b("ffff0000");
     public static final Charset e = Charset.forName("UTF-8");
     public static final Charset f = Charset.forName("ISO-8859-1");
     private static final Charset n = Charset.forName("UTF-16BE");
@@ -46,7 +46,7 @@ public final class c {
     private static final Charset p = Charset.forName("UTF-32BE");
     private static final Charset q = Charset.forName("UTF-32LE");
     public static final TimeZone g = TimeZone.getTimeZone("GMT");
-    public static final Comparator<String> h = new Comparator<String>() { // from class: com.bytedance.sdk.component.a.b.a.c.1
+    public static final Comparator<String> h = new Comparator<String>() { // from class: com.bytedance.sdk.component.a.b.a_.c_.1
         @Override // java.util.Comparator
         public /* synthetic */ int compare(String str, String str2) {
             return a((String) ZeusTransformUtils.preCheckCast(str, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str2, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
@@ -166,7 +166,7 @@ public final class c {
     }
 
     public static ThreadFactory a(final String str, final boolean z) {
-        return new ThreadFactory() { // from class: com.bytedance.sdk.component.a.b.a.c.2
+        return new ThreadFactory() { // from class: com.bytedance.sdk.component.a.b.a_.c_.2
             @Override // java.util.concurrent.ThreadFactory
             public Thread newThread(Runnable runnable) {
                 Thread thread = new Thread((Runnable) ZeusTransformUtils.wrapperContextForParams(runnable, Runnable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), "tt_pangle_thread_" + str);
@@ -511,7 +511,7 @@ public final class c {
             r11.<init>()
             throw r11
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a.c.d(java.lang.String, int, int):java.net.InetAddress");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a_.c_.d(java.lang.String, int, int):java.net.InetAddress");
     }
 
     private static boolean a(String str, int i2, int i3, byte[] bArr, int i4) {

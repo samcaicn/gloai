@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.k;
+package com.bytedance.bdinstall.k_;
 
 /* compiled from: ICache.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

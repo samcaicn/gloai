@@ -158,7 +158,7 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
             }
             FragmentActivity fragmentActivity = (FragmentActivity) ZeusTransformUtils.preCheckCast(activity, FragmentActivity.class, "com.byted.broadcast.lite");
             if (fragmentActivity != null) {
-                com.bytedance.android.live.broadcast.api.f.a.a(fragmentActivity, (Function1) ZeusTransformUtils.preCheckCast(new a(), Function1.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(b.a, Function1.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.live.broadcast.api.f.a_.a(fragmentActivity, (Function1) ZeusTransformUtils.preCheckCast(new a(), Function1.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(b.a, Function1.class, "com.byted.broadcast.lite"));
             }
         }
     }
@@ -702,9 +702,9 @@ public final class LiveProfileSettingView extends FrameLayout implements View.On
 
     @Override // com.bytedance.android.livesdk.LiveDialogFragment.a.a.InterfaceC0145a
     public void a(Throwable th) {
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 10001 || ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 400001) {
-                au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 10001 || ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 400001) {
+                au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
                 getMPermissionView().a();
             }
         }

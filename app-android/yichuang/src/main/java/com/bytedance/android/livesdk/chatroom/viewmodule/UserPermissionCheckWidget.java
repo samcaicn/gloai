@@ -70,9 +70,9 @@ public class UserPermissionCheckWidget extends LiveRecyclableWidget {
     /* JADX INFO: Access modifiers changed from: private */
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public void b(Throwable th) {
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            int b = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b();
-            String c = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            int b = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b();
+            String c = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c();
             if (b >= 30001 && b <= 30006) {
                 if (!TextUtils.isEmpty(c)) {
                     au.a(c, 1);

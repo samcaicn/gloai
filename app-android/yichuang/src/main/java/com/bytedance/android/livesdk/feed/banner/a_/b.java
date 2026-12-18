@@ -1,17 +1,17 @@
-package com.bytedance.android.livesdk.feed.banner.a;
+package com.bytedance.android.livesdk.feed.banner.a_;
 
 import android.content.Context;
 import android.view.View;
 import android.view.ViewGroup;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.livesdk.feed.l;
+import com.bytedance.android.livesdk.feed.l_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.List;
 
 /* compiled from: BannerPageAdapter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class b extends com.bytedance.android.live.uikit.viewpager.a {
-    private List<com.bytedance.android.live.base.model.b.a> d;
+    private List<com.bytedance.android.live.base.model.b_.a> d;
     private String e;
     private l f;
 
@@ -31,7 +31,7 @@ public class b extends com.bytedance.android.live.uikit.viewpager.a {
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
             android.content.Context r3 = (android.content.Context) r3
-            java.lang.Class<com.bytedance.android.livesdk.feed.l> r0 = com.bytedance.android.livesdk.feed.l.class
+            java.lang.Class<com.bytedance.android.livesdk.feed.l> r0 = com.bytedance.android.livesdk.feed.l_.class
             java.lang.Object r6 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r6, r0, r1)
             com.bytedance.android.livesdk.feed.l r6 = (com.bytedance.android.livesdk.feed.l) r6
             r2.<init>(r3, r4)
@@ -42,10 +42,10 @@ public class b extends com.bytedance.android.live.uikit.viewpager.a {
             r2.f = r6
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.banner.a.b.<init>(android.content.Context, android.view.LayoutInflater, java.lang.String, com.bytedance.android.livesdk.feed.l):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.banner.a_.b.<init>(android.content.Context, android.view.LayoutInflater, java.lang.String, com.bytedance.android.livesdk.feed.l):void");
     }
 
-    public void a(List<com.bytedance.android.live.base.model.b.a> list) {
+    public void a(List<com.bytedance.android.live.base.model.b_.a> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         this.d.clear();
         if (list2 != null) {
@@ -64,10 +64,10 @@ public class b extends com.bytedance.android.live.uikit.viewpager.a {
         } else {
             aVar = (a) ZeusTransformUtils.preCheckCast(view.getTag(), a.class, "com.byted.broadcast.lite");
         }
-        List<com.bytedance.android.live.base.model.b.a> list = this.d;
+        List<com.bytedance.android.live.base.model.b_.a> list = this.d;
         if (list != null && !list.isEmpty()) {
-            List<com.bytedance.android.live.base.model.b.a> list2 = this.d;
-            aVar.a((com.bytedance.android.live.base.model.b.a) ZeusTransformUtils.preCheckCast(list2.get(i % list2.size()), com.bytedance.android.live.base.model.b.a.class, "com.byted.broadcast.lite"));
+            List<com.bytedance.android.live.base.model.b_.a> list2 = this.d;
+            aVar.a((com.bytedance.android.live.base.model.b_.a) ZeusTransformUtils.preCheckCast(list2.get(i % list2.size()), com.bytedance.android.live.base.model.b_.a.class, "com.byted.broadcast.lite"));
         }
         return view;
     }
@@ -86,7 +86,7 @@ public class b extends com.bytedance.android.live.uikit.viewpager.a {
     }
 
     public int getCount() {
-        List<com.bytedance.android.live.base.model.b.a> list = this.d;
+        List<com.bytedance.android.live.base.model.b_.a> list = this.d;
         if (list == null) {
             return 0;
         }
@@ -96,11 +96,11 @@ public class b extends com.bytedance.android.live.uikit.viewpager.a {
         return this.d.size();
     }
 
-    public com.bytedance.android.live.base.model.b.a a(int i) {
-        List<com.bytedance.android.live.base.model.b.a> list = this.d;
+    public com.bytedance.android.live.base.model.b_.a a(int i) {
+        List<com.bytedance.android.live.base.model.b_.a> list = this.d;
         if (list == null || list.isEmpty() || i < 0) {
             return null;
         }
-        return (com.bytedance.android.live.base.model.b.a) ZeusTransformUtils.preCheckCast(this.d.get(i % this.d.size()), com.bytedance.android.live.base.model.b.a.class, "com.byted.broadcast.lite");
+        return (com.bytedance.android.live.base.model.b_.a) ZeusTransformUtils.preCheckCast(this.d.get(i % this.d.size()), com.bytedance.android.live.base.model.b_.a.class, "com.byted.broadcast.lite");
     }
 }

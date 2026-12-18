@@ -1,4 +1,4 @@
-package com.ss.ugc.live.a.a.d;
+package com.ss.ugc.live.a.a.d_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.File;
@@ -18,9 +18,9 @@ public class f implements com.ss.ugc.live.a.a.a<String>, d<String> {
         this.a = (d) ZeusTransformUtils.wrapperContextForParams(dVar, d.class, "com.byted.broadcast.lite");
     }
 
-    @Override // com.ss.ugc.live.a.a.d.d
+    @Override // com.ss.ugc.live.a.a.d_.d
     public void a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.a<String> aVar) {
-        this.b = (com.ss.ugc.live.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.ugc.live.a.a.a.class, "com.byted.broadcast.lite");
+        this.b = (com.ss.ugc.live.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.ugc.live.a.a.a_.class, "com.byted.broadcast.lite");
         this.a.a(cVar, this);
     }
 
@@ -29,22 +29,22 @@ public class f implements com.ss.ugc.live.a.a.a<String>, d<String> {
         String str2 = null;
         try {
             str2 = str.substring(0, str.lastIndexOf("/"));
-            com.ss.ugc.live.a.a.e.e.a(str, str2);
+            com.ss.ugc.live.a.a.e_.e.a(str, str2);
             com.ss.ugc.live.a.a.a<String> aVar = this.b;
             if (aVar != null) {
                 aVar.a(cVar, (com.ss.ugc.live.a.a.c) str2);
             }
             new File(str).delete();
         } catch (Exception e2) {
-            a(cVar, (com.ss.ugc.live.a.a.c.a) new com.ss.ugc.live.a.a.c.d("unzip exception", e2, cVar));
+            a(cVar, (com.ss.ugc.live.a.a.c_.a) new com.ss.ugc.live.a.a.c_.d("unzip exception", e2, cVar));
             if (str2 != null) {
-                com.ss.ugc.live.a.a.e.b.a(new File(str2));
+                com.ss.ugc.live.a.a.e_.b.a(new File(str2));
             }
         }
     }
 
     @Override // com.ss.ugc.live.a.a.a
-    public void a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.c.a aVar) {
+    public void a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.c_.a aVar) {
         com.ss.ugc.live.a.a.a<String> aVar2 = this.b;
         if (aVar2 == null) {
             return;

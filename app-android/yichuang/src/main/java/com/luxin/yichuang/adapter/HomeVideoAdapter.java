@@ -12,7 +12,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.HomeVideoAdapter;
 import com.luxin.yichuang.bean.HomeVideoBean;
 import com.luxin.yichuang.ui.act.MainActivity;
-import f.g.a.e;
+import glide.g_.a.e;
 import java.util.List;
 import java.util.Random;
 
@@ -84,7 +84,7 @@ public class HomeVideoAdapter extends RecyclerView.Adapter<b> {
             if (TextUtils.isEmpty(MainActivity.X)) {
                 this.g.setImageResource(R.drawable.icon_app_log);
             } else {
-                e i2 = f.g.a.b.u(((RecyclerView.ViewHolder) this).itemView.getContext()).i().Z(R.drawable.icon_app_log).i(R.drawable.icon_app_log);
+                e i2 = glide.g_.a.b.u(((RecyclerView.ViewHolder) this).itemView.getContext()).i().Z(R.drawable.icon_app_log).i(R.drawable.icon_app_log);
                 i2.G0(MainActivity.X);
                 i2.A0(this.g);
             }
@@ -95,15 +95,15 @@ public class HomeVideoAdapter extends RecyclerView.Adapter<b> {
             if (TextUtils.isEmpty(cover1)) {
                 cover1 = homeVideoBean.getCover();
             }
-            f.g.a.b.u(((RecyclerView.ViewHolder) this).itemView.getContext()).t(cover1).i(2131232369).Z(2131232369).A0(this.a);
-            f.g.a.b.u(((RecyclerView.ViewHolder) this).itemView.getContext()).k().E0(Integer.valueOf(R.drawable.icon_look_zb_cunt)).A0(this.f22f);
-            this.a.setOnClickListener(new View.OnClickListener() { // from class: f.r.a.a.a
+            glide.g_.a.b.u(((RecyclerView.ViewHolder) this).itemView.getContext()).t(cover1).i(2131232369).Z(2131232369).A0(this.a);
+            glide.g_.a.b.u(((RecyclerView.ViewHolder) this).itemView.getContext()).k().E0(Integer.valueOf(R.drawable.icon_look_zb_cunt)).A0(this.f22f);
+            this.a.setOnClickListener(new View.OnClickListener() { // from class: glide.r_.a.a.a
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     HomeVideoAdapter.b.this.c(i, view);
                 }
             });
-            this.e.setOnClickListener(new View.OnClickListener() { // from class: f.r.a.a.b
+            this.e.setOnClickListener(new View.OnClickListener() { // from class: glide.r_.a.a.b
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     HomeVideoAdapter.b.this.e(view);

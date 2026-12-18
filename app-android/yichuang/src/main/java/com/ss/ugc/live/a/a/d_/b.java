@@ -1,4 +1,4 @@
-package com.ss.ugc.live.a.a.d;
+package com.ss.ugc.live.a.a.d_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.File;
@@ -18,9 +18,9 @@ public class b implements com.ss.ugc.live.a.a.a<String>, d<String> {
         this.a = (d) ZeusTransformUtils.wrapperContextForParams(dVar, d.class, "com.byted.broadcast.lite");
     }
 
-    @Override // com.ss.ugc.live.a.a.d.d
+    @Override // com.ss.ugc.live.a.a.d_.d
     public void a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.a<String> aVar) {
-        this.b = (com.ss.ugc.live.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.ugc.live.a.a.a.class, "com.byted.broadcast.lite");
+        this.b = (com.ss.ugc.live.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.ugc.live.a.a.a_.class, "com.byted.broadcast.lite");
         this.a.a(cVar, this);
     }
 
@@ -28,9 +28,9 @@ public class b implements com.ss.ugc.live.a.a.a<String>, d<String> {
     public void a2(com.ss.ugc.live.a.a.c cVar, String str) {
         try {
             File file = new File(str);
-            String a = com.ss.ugc.live.a.a.e.a.a(file);
+            String a = com.ss.ugc.live.a.a.e_.a.a(file);
             if (!cVar.e().equals(a)) {
-                a(cVar, (com.ss.ugc.live.a.a.c.a) new com.ss.ugc.live.a.a.c.b(String.format("File %1$s md5 is not equals", str), cVar, a));
+                a(cVar, (com.ss.ugc.live.a.a.c_.a) new com.ss.ugc.live.a.a.c_.b(String.format("File %1$s md5 is not equals", str), cVar, a));
                 file.delete();
             } else {
                 com.ss.ugc.live.a.a.a<String> aVar = this.b;
@@ -39,12 +39,12 @@ public class b implements com.ss.ugc.live.a.a.a<String>, d<String> {
                 }
             }
         } catch (Exception e2) {
-            a(cVar, (com.ss.ugc.live.a.a.c.a) new com.ss.ugc.live.a.a.c.b(String.format("File %1$s md5 error", str), e2, cVar, ""));
+            a(cVar, (com.ss.ugc.live.a.a.c_.a) new com.ss.ugc.live.a.a.c_.b(String.format("File %1$s md5 error", str), e2, cVar, ""));
         }
     }
 
     @Override // com.ss.ugc.live.a.a.a
-    public void a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.c.a aVar) {
+    public void a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.c_.a aVar) {
         com.ss.ugc.live.a.a.a<String> aVar2 = this.b;
         if (aVar2 != null) {
             aVar2.a(cVar, aVar);

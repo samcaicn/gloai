@@ -22,7 +22,7 @@ import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.luxin.yichuang.view.SpeedRecyclerView;
 import com.luxin.yichuang.view.XLinearLayoutManager;
-import f.r.a.p.e0;
+import glide.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -69,7 +69,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            FloatPendantLayersAdapter.this.i(6 + f.w.a.m.f.a(this.a.getUsePendantCustomEntity()));
+            FloatPendantLayersAdapter.this.i(6 + glide.w_.a.m.f.a(this.a.getUsePendantCustomEntity()));
             this.b.getView(R.id.ll_pendant_layers_container).postDelayed(new RunnableC0000a(), 120L);
         }
     }
@@ -85,7 +85,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            f.r.a.p.n.W().A0(this.a.getUsePendantCustomEntity());
+            glide.r_.a.p.n.W().A0(this.a.getUsePendantCustomEntity());
         }
     }
 
@@ -103,7 +103,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
             if (this.a.getUsePendantCustomEntity() != null && this.a.getUsePendantCustomEntity().getIsFullScreen()) {
-                q.a.a.c.c().l(new f.r.a.d.j("全屏挂件不支持跟随人像"));
+                q.a.a.c.c().l(new glide.r_.a.d.j("全屏挂件不支持跟随人像"));
                 return;
             }
             FloatPendantLayersAdapter floatPendantLayersAdapter = FloatPendantLayersAdapter.this;
@@ -149,7 +149,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.i.a.a.a.g.b {
+    public class e implements glide.i_.a.a.a.g.b {
         public final /* synthetic */ FloatPendantLayersInnerAdapter a;
         public final /* synthetic */ PendantTierBean b;
         public final /* synthetic */ String c;
@@ -168,7 +168,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
             }
             BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) this.a.getItem(i);
             FloatPendantLayersAdapter.this.d.put(this.c, Integer.valueOf(i));
-            f.r.a.p.n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(relevancePendantBean), PendantCustomEntity.class));
+            glide.r_.a.p.n.W().A0((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(relevancePendantBean), PendantCustomEntity.class));
         }
     }
 
@@ -185,7 +185,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            f.r.a.p.n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.a.get(FloatPendantLayersAdapter.this.d.get(this.b).intValue())), PendantCustomEntity.class));
+            glide.r_.a.p.n.W().A0((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.a.get(FloatPendantLayersAdapter.this.d.get(this.b).intValue())), PendantCustomEntity.class));
         }
     }
 
@@ -265,12 +265,12 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            FloatPendantLayersAdapter.this.i(6 + f.w.a.m.f.a(this.a.getUsePendantCustomEntity()));
+            FloatPendantLayersAdapter.this.i(6 + glide.w_.a.m.f.a(this.a.getUsePendantCustomEntity()));
             if (!this.a.getUsePendantCustomEntity().getIsVideo()) {
-                f.r.a.p.n.W().W0("当前挂件是图片，不可播放/暂停");
+                glide.r_.a.p.n.W().W0("当前挂件是图片，不可播放/暂停");
             } else {
                 if (!this.a.getUsePendantCustomEntity().isSel()) {
-                    f.r.a.p.n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.a.getUsePendantCustomEntity()), PendantCustomEntity.class));
+                    glide.r_.a.p.n.W().A0((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.a.getUsePendantCustomEntity()), PendantCustomEntity.class));
                     this.b.getView(R.id.ll_pendant_layers_container).postDelayed(new a(), 120L);
                     return;
                 }
@@ -303,7 +303,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            FloatPendantLayersAdapter.this.i(6 + f.w.a.m.f.a(this.a.getUsePendantCustomEntity()));
+            FloatPendantLayersAdapter.this.i(6 + glide.w_.a.m.f.a(this.a.getUsePendantCustomEntity()));
             this.b.getView(R.id.ll_pendant_layers_container).postDelayed(new a(), 120L);
         }
     }
@@ -340,7 +340,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
             e0.a(FloatPendantLayersAdapter.this.a, 90);
             PendantCustomEntity pendantCustomEntity = this.a;
             if (pendantCustomEntity != null && pendantCustomEntity.getIsFullScreen()) {
-                q.a.a.c.c().l(new f.r.a.d.j("全屏挂件不支持跟随人像"));
+                q.a.a.c.c().l(new glide.r_.a.d.j("全屏挂件不支持跟随人像"));
                 return;
             }
             FloatPendantLayersAdapter floatPendantLayersAdapter = FloatPendantLayersAdapter.this;
@@ -354,16 +354,16 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class m implements f.g.a.n.d<Drawable> {
+    public class m implements glide.g_.a.n.d<Drawable> {
         public m(FloatPendantLayersAdapter floatPendantLayersAdapter) {
         }
 
-        public boolean a(@Nullable GlideException glideException, Object obj, f.g.a.n.h.j<Drawable> jVar, boolean z) {
+        public boolean a(@Nullable GlideException glideException, Object obj, glide.g_.a.n.h.j<Drawable> jVar, boolean z) {
             return false;
         }
 
         /* renamed from: c, reason: merged with bridge method [inline-methods] */
-        public boolean b(Drawable drawable, Object obj, f.g.a.n.h.j<Drawable> jVar, DataSource dataSource, boolean z) {
+        public boolean b(Drawable drawable, Object obj, glide.g_.a.n.h.j<Drawable> jVar, DataSource dataSource, boolean z) {
             return false;
         }
     }
@@ -379,7 +379,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            f.r.a.p.n.W().A0(this.a.getUsePendantCustomEntity());
+            glide.r_.a.p.n.W().A0(this.a.getUsePendantCustomEntity());
         }
     }
 
@@ -418,12 +418,12 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
             e0.a(FloatPendantLayersAdapter.this.a, 90);
-            FloatPendantLayersAdapter.this.i(6 + f.w.a.m.f.a(this.a));
+            FloatPendantLayersAdapter.this.i(6 + glide.w_.a.m.f.a(this.a));
             if (!this.a.getIsVideo()) {
-                f.r.a.p.n.W().W0("当前挂件是图片，不可播放/暂停");
+                glide.r_.a.p.n.W().W0("当前挂件是图片，不可播放/暂停");
             } else {
                 if (!this.a.isSel()) {
-                    f.r.a.p.n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.a), PendantCustomEntity.class));
+                    glide.r_.a.p.n.W().A0((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.a), PendantCustomEntity.class));
                     this.b.getView(R.id.ll_pendant_layers_container).postDelayed(new a(), 120L);
                     return;
                 }
@@ -568,7 +568,7 @@ public class FloatPendantLayersAdapter extends BaseQuickAdapter<PendantTierBean,
     public void j(BgBean bgBean) {
         this.b = bgBean;
         this.h = bgBean.isProtect();
-        if (f.r.a.n.d.v) {
+        if (glide.r_.a.n.d.v) {
             for (int i2 = 0; i2 < getData().size(); i2++) {
                 if (TextUtils.equals(((PendantTierBean) getData().get(i2)).getTierName(), "D")) {
                     notifyItemChanged(i2);

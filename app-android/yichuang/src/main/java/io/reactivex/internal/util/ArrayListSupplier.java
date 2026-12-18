@@ -10,9 +10,6 @@ import java.util.concurrent.Callable;
 public enum ArrayListSupplier implements Function<Object, List<Object>>, Callable<List<Object>> {
     INSTANCE;
 
-    public static ArrayListSupplier valueOf(String str) {
-        return (ArrayListSupplier) ZeusTransformUtils.preCheckCast(Enum.valueOf(ArrayListSupplier.class, str), ArrayListSupplier.class, "com.byted.broadcast.lite");
-    }
 
     public static <T> Callable<List<T>> asCallable() {
         return INSTANCE;

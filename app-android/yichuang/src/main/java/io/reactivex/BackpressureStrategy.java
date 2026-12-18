@@ -10,7 +10,4 @@ public enum BackpressureStrategy {
     DROP,
     LATEST;
 
-    public static BackpressureStrategy valueOf(String str) {
-        return (BackpressureStrategy) ZeusTransformUtils.preCheckCast(Enum.valueOf(BackpressureStrategy.class, str), BackpressureStrategy.class, "com.byted.broadcast.lite");
-    }
 }

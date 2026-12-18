@@ -282,7 +282,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
                 ((BottomGuideModel) ZeusTransformUtils.preCheckCast(getViewModel(BottomGuideModel.class), BottomGuideModel.class, "com.byted.broadcast.lite")).a().setValue((Object) null);
             }
         } catch (Exception e2) {
-            com.bytedance.android.live.core.b.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
         }
         this.f.removeCallbacksAndMessages((Object) null);
     }
@@ -338,7 +338,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             JSONObject b2 = b();
             return kotlin.jvm.internal.l.a(b2 != null ? b2.optString("auth_type") : null, "4");
         } catch (JSONException e2) {
-            com.bytedance.android.live.core.b.a.b("[parse ecom params error]", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("[parse ecom params error]", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
             return false;
         }
     }
@@ -349,7 +349,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
             try {
                 return new JSONObject((String) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_live_auth_extra_info", ""), String.class, "com.byted.broadcast.lite")).optLong("auth_reward_gold", 0L) > 0;
             } catch (Throwable th) {
-                com.bytedance.android.live.core.b.a.b("checkGoldCoin", th);
+                com.bytedance.android.live.core.b_.a.b("checkGoldCoin", th);
             }
         }
         return false;
@@ -638,7 +638,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
                         bottomGuideModel.c().setValue(this.a);
                     }
                 } catch (Exception e) {
-                    com.bytedance.android.live.core.b.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+                    com.bytedance.android.live.core.b_.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
                 }
             }
             this.b.j = System.currentTimeMillis();
@@ -675,7 +675,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
         if (individualTaskData.getB() == null || !IndividualTaskManager.a() || IndividualTaskManager.a.c() >= individualTaskData.getA() || com.bytedance.android.livesdk.slideuptip.b.a()) {
             return;
         }
-        com.bytedance.android.livesdk.c a2 = com.bytedance.android.livesdk.c.a();
+        com.bytedance.android.livesdk.c a2 = com.bytedance.android.livesdk.c_.a();
         kotlin.jvm.internal.l.b(a2, "DialogManager.getInstance()");
         if (a2.d()) {
             return;
@@ -790,7 +790,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
                 ((BottomGuideModel) ZeusTransformUtils.preCheckCast(getViewModel(BottomGuideModel.class), BottomGuideModel.class, "com.byted.broadcast.lite")).b().setValue(Long.valueOf(currentTimeMillis + ((Number) ZeusTransformUtils.preCheckCast(value, Number.class, "com.byted.broadcast.lite")).longValue()));
             }
         } catch (Exception e2) {
-            com.bytedance.android.live.core.b.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
         }
         super.onPause();
     }
@@ -815,7 +815,7 @@ public final class BottomGuideWidget extends LiveRecyclableWidget implements Wea
                 this.f.sendMessageDelayed(obtainMessage, longValue);
             }
         } catch (Exception e2) {
-            com.bytedance.android.live.core.b.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("BottomGuideWidget", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
         }
         super.onResume();
     }

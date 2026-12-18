@@ -1,4 +1,4 @@
-package com.bytedance.android.live.textmessage.a;
+package com.bytedance.android.live.textmessage.a_;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -30,11 +30,11 @@ public class b extends RecyclerView.Adapter<c> {
     private WeakReference<RecyclerView> h;
     private boolean f = true;
     private boolean g = false;
-    private View.OnClickListener i = new View.OnClickListener() { // from class: com.bytedance.android.live.textmessage.a.b.1
+    private View.OnClickListener i = new View.OnClickListener() { // from class: com.bytedance.android.live.textmessage.a_.b.1
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a.class)) {
-                ((com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), b.this.d);
+            if (ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a_.class)) {
+                ((com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a_.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), b.this.d);
             }
         }
     };
@@ -97,7 +97,7 @@ public class b extends RecyclerView.Adapter<c> {
                 if (a.getLayoutParams() == null) {
                     a.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
                 }
-                return new f(a, new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$b$yTjcsqV1poVm0V3dLw3aift7jVo
+                return new f(a, new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$b$yTjcsqV1poVm0V3dLw3aift7jVo
                     @Override // com.bytedance.android.live.textmessage.f.a
                     public final Room get() {
                         Room e;
@@ -108,7 +108,7 @@ public class b extends RecyclerView.Adapter<c> {
             case 1:
                 return new com.bytedance.android.live.textmessage.viewholder.a(a(ZeusTransformUtils.mapRes(R.layout.ttlive_room_rich_chat_message_v2, "layout", "ttlive_room_rich_chat_message_v2"), viewGroup), this.i);
             case 3:
-                return new g(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v3, "layout", "ttlive_item_chat_room_message_v3"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$b$5QrcWBjGl7g3x28sNduY-_mTWKU
+                return new g(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v3, "layout", "ttlive_item_chat_room_message_v3"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$b$5QrcWBjGl7g3x28sNduY-_mTWKU
                     @Override // com.bytedance.android.live.textmessage.f.a
                     public final Room get() {
                         Room d;
@@ -121,7 +121,7 @@ public class b extends RecyclerView.Adapter<c> {
                 if (a2.getLayoutParams() == null) {
                     a2.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
                 }
-                return new AudioTextMessageViewHolder(a2, new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$b$iHtWrvgNvMHEyCroMxG33D50_KQ
+                return new AudioTextMessageViewHolder(a2, new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$b$iHtWrvgNvMHEyCroMxG33D50_KQ
                     @Override // com.bytedance.android.live.textmessage.f.a
                     public final Room get() {
                         Room c;

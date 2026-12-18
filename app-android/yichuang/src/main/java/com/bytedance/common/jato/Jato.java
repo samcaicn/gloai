@@ -264,7 +264,7 @@ public class Jato {
 
             @Override // java.lang.Runnable
             public void run() {
-                com.bytedance.common.jato.boost.a.a.a(this.a, Jato.getListener());
+                com.bytedance.common.jato.boost.a_.a.a(this.a, Jato.getListener());
             }
         });
     }
@@ -277,7 +277,7 @@ public class Jato {
         executorService.execute(new Runnable() { // from class: com.bytedance.common.jato.Jato.20
             @Override // java.lang.Runnable
             public void run() {
-                com.bytedance.common.jato.boost.a.a a = com.bytedance.common.jato.boost.a.a.a();
+                com.bytedance.common.jato.boost.a_.a a = com.bytedance.common.jato.boost.a_.a.a();
                 if (a != null) {
                     a.a(j);
                 }
@@ -293,7 +293,7 @@ public class Jato {
         executorService.execute(new Runnable() { // from class: com.bytedance.common.jato.Jato.21
             @Override // java.lang.Runnable
             public void run() {
-                com.bytedance.common.jato.boost.a.a a = com.bytedance.common.jato.boost.a.a.a();
+                com.bytedance.common.jato.boost.a_.a a = com.bytedance.common.jato.boost.a_.a.a();
                 if (a != null) {
                     a.b(j);
                 }
@@ -302,8 +302,8 @@ public class Jato {
     }
 
     public static void releaseBoost() {
-        com.bytedance.common.jato.boost.a.a a;
-        if (!isInited() || sWorkExecutorService == null || (a = com.bytedance.common.jato.boost.a.a.a()) == null) {
+        com.bytedance.common.jato.boost.a_.a a;
+        if (!isInited() || sWorkExecutorService == null || (a = com.bytedance.common.jato.boost.a_.a.a()) == null) {
             return;
         }
         a.b();

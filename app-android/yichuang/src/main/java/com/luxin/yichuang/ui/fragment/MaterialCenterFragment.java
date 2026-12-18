@@ -9,7 +9,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.TabFragmentAdapter;
 import com.luxin.yichuang.ui.act.LmZbActivity;
 import com.six.common.base.BaseFragment;
-import f.w.a.b.c;
+import glide.w_.a.b.c;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -71,12 +71,12 @@ public class MaterialCenterFragment extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment
     public void g() {
-        f.w.a.m.a.b("aaat", "MaterialCenterFragment_initData");
+        glide.w_.a.m.a.b("aaat", "MaterialCenterFragment_initData");
     }
 
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
-        f.w.a.m.a.b("aaat", "MaterialCenterFragment_initView");
+        glide.w_.a.m.a.b("aaat", "MaterialCenterFragment_initView");
         ArrayList arrayList = new ArrayList();
         int i = c.i().h(LmZbActivity.class) != null ? 3 : 2;
         arrayList.add(SceneFragment.D(1));
@@ -116,20 +116,20 @@ public class MaterialCenterFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.b("aaat", "MaterialCenterFragment_onResume");
+        glide.w_.a.m.a.b("aaat", "MaterialCenterFragment_onResume");
     }
 
     public final void r() {
         this.tabCj.setBackgroundResource(R.drawable.shape_cee5fc_r4);
-        this.tabCj.setTextColor(f.w.a.m.c.p(2131099800));
+        this.tabCj.setTextColor(glide.w_.a.m.c.p(2131099800));
         this.tabCjz.setBackgroundResource(R.drawable.shape_cee5fc_r4);
-        this.tabCjz.setTextColor(f.w.a.m.c.p(2131099800));
+        this.tabCjz.setTextColor(glide.w_.a.m.c.p(2131099800));
         this.tabGj.setBackgroundResource(R.drawable.shape_cee5fc_r4);
-        this.tabGj.setTextColor(f.w.a.m.c.p(2131099800));
+        this.tabGj.setTextColor(glide.w_.a.m.c.p(2131099800));
     }
 
     public final void t(TextView textView) {
         textView.setBackgroundResource(R.drawable.shape_319afe_r4);
-        textView.setTextColor(f.w.a.m.c.p(2131099969));
+        textView.setTextColor(glide.w_.a.m.c.p(2131099969));
     }
 }

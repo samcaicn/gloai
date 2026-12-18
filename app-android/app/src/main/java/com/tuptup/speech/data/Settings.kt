@@ -211,4 +211,30 @@ class Settings(ctx: Context) {
         loggedInPlatforms = set.joinToString(",")
         sp.edit().remove("cookies_$name").remove("cookieAt_$name").apply()
     }
+
+    // ---- 局域网评论中继（PC 采集器推评论进来，App 只负责接收）----
+    /** 中继模式总开关：开启后不再需要手机登录任何平台，直接消费局域网服务 */
+    var relayEnabled: Boolean
+        get() = sp.getBoolean("relayEnabled", false)
+        set(v) = sp.edit().putBoolean("relayEnabled", v).apply()
+
+    /** 中继取数方式：sse=等待推送（主通道），poll=定时拉取（兜底/对账） */
+    var relayMode: String
+        get() = sp.getString("relayMode", "sse") ?: "sse"
+        set(v) = sp.edit().putString("relayMode", v).apply()
+
+    /** 中继服务地址，形如 192.168.1.10:18765；界面展示用，同时用于扫描回填 */
+    var relayHost: String
+        get() = sp.getString("relayHost", "") ?: ""
+        set(v) = sp.edit().putString("relayHost", v).apply()
+
+    /** 中继访问密码：默认 123456，可修改 */
+    var relayPassword: String
+        get() = sp.getString("relayPassword", "123456") ?: "123456"
+        set(v) = sp.edit().putString("relayPassword", v).apply()
+
+    /** 最近一次扫描到的候选服务（供界面提示） */
+    var relayLastFound: String
+        get() = sp.getString("relayLastFound", "") ?: ""
+        set(v) = sp.edit().putString("relayLastFound", v).apply()
 }

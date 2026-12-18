@@ -24,15 +24,15 @@ public final class OnlineModelConfig {
     }
 
     public OnlineModelConfig(OnlineTransducerModelConfig onlineTransducerModelConfig, OnlineParaformerModelConfig onlineParaformerModelConfig, OnlineZipformer2CtcModelConfig onlineZipformer2CtcModelConfig, OnlineNeMoCtcModelConfig onlineNeMoCtcModelConfig, String str, int i2, boolean z, String str2, String str3, String str4, String str5) {
-        f.e(onlineTransducerModelConfig, "transducer");
-        f.e(onlineParaformerModelConfig, "paraformer");
-        f.e(onlineZipformer2CtcModelConfig, "zipformer2Ctc");
-        f.e(onlineNeMoCtcModelConfig, "neMoCtc");
-        f.e(str, "tokens");
-        f.e(str2, d.M);
-        f.e(str3, "modelType");
-        f.e(str4, "modelingUnit");
-        f.e(str5, "bpeVocab");
+        glide.e(onlineTransducerModelConfig, "transducer");
+        glide.e(onlineParaformerModelConfig, "paraformer");
+        glide.e(onlineZipformer2CtcModelConfig, "zipformer2Ctc");
+        glide.e(onlineNeMoCtcModelConfig, "neMoCtc");
+        glide.e(str, "tokens");
+        glide.e(str2, d.M);
+        glide.e(str3, "modelType");
+        glide.e(str4, "modelingUnit");
+        glide.e(str5, "bpeVocab");
         this.transducer = onlineTransducerModelConfig;
         this.paraformer = onlineParaformerModelConfig;
         this.zipformer2Ctc = onlineZipformer2CtcModelConfig;
@@ -95,15 +95,15 @@ public final class OnlineModelConfig {
     }
 
     public final OnlineModelConfig copy(OnlineTransducerModelConfig onlineTransducerModelConfig, OnlineParaformerModelConfig onlineParaformerModelConfig, OnlineZipformer2CtcModelConfig onlineZipformer2CtcModelConfig, OnlineNeMoCtcModelConfig onlineNeMoCtcModelConfig, String str, int i2, boolean z, String str2, String str3, String str4, String str5) {
-        f.e(onlineTransducerModelConfig, "transducer");
-        f.e(onlineParaformerModelConfig, "paraformer");
-        f.e(onlineZipformer2CtcModelConfig, "zipformer2Ctc");
-        f.e(onlineNeMoCtcModelConfig, "neMoCtc");
-        f.e(str, "tokens");
-        f.e(str2, d.M);
-        f.e(str3, "modelType");
-        f.e(str4, "modelingUnit");
-        f.e(str5, "bpeVocab");
+        glide.e(onlineTransducerModelConfig, "transducer");
+        glide.e(onlineParaformerModelConfig, "paraformer");
+        glide.e(onlineZipformer2CtcModelConfig, "zipformer2Ctc");
+        glide.e(onlineNeMoCtcModelConfig, "neMoCtc");
+        glide.e(str, "tokens");
+        glide.e(str2, d.M);
+        glide.e(str3, "modelType");
+        glide.e(str4, "modelingUnit");
+        glide.e(str5, "bpeVocab");
         return new OnlineModelConfig(onlineTransducerModelConfig, onlineParaformerModelConfig, onlineZipformer2CtcModelConfig, onlineNeMoCtcModelConfig, str, i2, z, str2, str3, str4, str5);
     }
 
@@ -115,7 +115,7 @@ public final class OnlineModelConfig {
             return false;
         }
         OnlineModelConfig onlineModelConfig = (OnlineModelConfig) obj;
-        return f.a(this.transducer, onlineModelConfig.transducer) && f.a(this.paraformer, onlineModelConfig.paraformer) && f.a(this.zipformer2Ctc, onlineModelConfig.zipformer2Ctc) && f.a(this.neMoCtc, onlineModelConfig.neMoCtc) && f.a(this.tokens, onlineModelConfig.tokens) && this.numThreads == onlineModelConfig.numThreads && this.debug == onlineModelConfig.debug && f.a(this.provider, onlineModelConfig.provider) && f.a(this.modelType, onlineModelConfig.modelType) && f.a(this.modelingUnit, onlineModelConfig.modelingUnit) && f.a(this.bpeVocab, onlineModelConfig.bpeVocab);
+        return glide.a(this.transducer, onlineModelConfig.transducer) && glide.a(this.paraformer, onlineModelConfig.paraformer) && glide.a(this.zipformer2Ctc, onlineModelConfig.zipformer2Ctc) && glide.a(this.neMoCtc, onlineModelConfig.neMoCtc) && glide.a(this.tokens, onlineModelConfig.tokens) && this.numThreads == onlineModelConfig.numThreads && this.debug == onlineModelConfig.debug && glide.a(this.provider, onlineModelConfig.provider) && glide.a(this.modelType, onlineModelConfig.modelType) && glide.a(this.modelingUnit, onlineModelConfig.modelingUnit) && glide.a(this.bpeVocab, onlineModelConfig.bpeVocab);
     }
 
     public final String getBpeVocab() {
@@ -174,7 +174,7 @@ public final class OnlineModelConfig {
     }
 
     public final void setBpeVocab(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.bpeVocab = str;
     }
 
@@ -183,17 +183,17 @@ public final class OnlineModelConfig {
     }
 
     public final void setModelType(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.modelType = str;
     }
 
     public final void setModelingUnit(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.modelingUnit = str;
     }
 
     public final void setNeMoCtc(OnlineNeMoCtcModelConfig onlineNeMoCtcModelConfig) {
-        f.e(onlineNeMoCtcModelConfig, "<set-?>");
+        glide.e(onlineNeMoCtcModelConfig, "<set-?>");
         this.neMoCtc = onlineNeMoCtcModelConfig;
     }
 
@@ -202,27 +202,27 @@ public final class OnlineModelConfig {
     }
 
     public final void setParaformer(OnlineParaformerModelConfig onlineParaformerModelConfig) {
-        f.e(onlineParaformerModelConfig, "<set-?>");
+        glide.e(onlineParaformerModelConfig, "<set-?>");
         this.paraformer = onlineParaformerModelConfig;
     }
 
     public final void setProvider(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.provider = str;
     }
 
     public final void setTokens(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.tokens = str;
     }
 
     public final void setTransducer(OnlineTransducerModelConfig onlineTransducerModelConfig) {
-        f.e(onlineTransducerModelConfig, "<set-?>");
+        glide.e(onlineTransducerModelConfig, "<set-?>");
         this.transducer = onlineTransducerModelConfig;
     }
 
     public final void setZipformer2Ctc(OnlineZipformer2CtcModelConfig onlineZipformer2CtcModelConfig) {
-        f.e(onlineZipformer2CtcModelConfig, "<set-?>");
+        glide.e(onlineZipformer2CtcModelConfig, "<set-?>");
         this.zipformer2Ctc = onlineZipformer2CtcModelConfig;
     }
 

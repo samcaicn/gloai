@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.i;
+package com.bytedance.android.livesdk.feed.i_;
 
 import android.view.View;
 import com.byted.broadcast.lite.R;
@@ -29,7 +29,7 @@ public class h extends com.bytedance.android.live.core.g.a<FeedItem> {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a(com.bytedance.android.livesdk.feed.k.f fVar) {
+    public void a(com.bytedance.android.livesdk.feed.k_.f fVar) {
         HashMap hashMap = new HashMap();
         hashMap.put("event_belong", "live");
         hashMap.put("event_page", "live");
@@ -40,11 +40,11 @@ public class h extends com.bytedance.android.live.core.g.a<FeedItem> {
     }
 
     public void a(FeedItem feedItem, int i) {
-        com.bytedance.android.livesdk.feed.k.i iVar = (com.bytedance.android.livesdk.feed.k.i) ZeusTransformUtils.preCheckCast(feedItem.item, com.bytedance.android.livesdk.feed.k.i.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.k_.i iVar = (com.bytedance.android.livesdk.feed.k_.i) ZeusTransformUtils.preCheckCast(feedItem.item, com.bytedance.android.livesdk.feed.k_.i.class, "com.byted.broadcast.lite");
         this.a.setTitles(iVar.a());
-        this.a.setOnTabClickListener(new LiveTabIndicator.a() { // from class: com.bytedance.android.livesdk.feed.i.-$$Lambda$h$kJhRkXcBw-oetBTioWzaJ0YVpzM
+        this.a.setOnTabClickListener(new LiveTabIndicator.a() { // from class: com.bytedance.android.livesdk.feed.i_.-$$Lambda$h$kJhRkXcBw-oetBTioWzaJ0YVpzM
             @Override // com.bytedance.android.livesdk.feed.ui.LiveTabIndicator.a
-            public final void onTabClick(com.bytedance.android.livesdk.feed.k.f fVar) {
+            public final void onTabClick(com.bytedance.android.livesdk.feed.k_.f fVar) {
                 h.this.a(fVar);
             }
         });
@@ -52,9 +52,9 @@ public class h extends com.bytedance.android.live.core.g.a<FeedItem> {
         hashMap.put("event_belong", "live");
         hashMap.put("event_page", "live");
         hashMap.put("event_type", "show");
-        Iterator<com.bytedance.android.livesdk.feed.k.f> it = iVar.a().iterator();
+        Iterator<com.bytedance.android.livesdk.feed.k_.f> it = iVar.a().iterator();
         while (it.hasNext()) {
-            com.bytedance.android.livesdk.feed.k.f fVar = (com.bytedance.android.livesdk.feed.k.f) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.feed.k.f.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.feed.k_.f fVar = (com.bytedance.android.livesdk.feed.k_.f) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.feed.k_.f.class, "com.byted.broadcast.lite");
             if (fVar.m()) {
                 this.a.a(fVar);
                 String f = fVar.f();

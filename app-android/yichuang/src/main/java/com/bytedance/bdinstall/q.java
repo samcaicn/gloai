@@ -7,7 +7,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class q {
     public static boolean a = false;
-    public static final int b = com.bytedance.bdinstall.l.j.b();
+    public static final int b = com.bytedance.bdinstall.l_.j.b();
     private static ad c;
 
     /* JADX INFO: Access modifiers changed from: package-private */

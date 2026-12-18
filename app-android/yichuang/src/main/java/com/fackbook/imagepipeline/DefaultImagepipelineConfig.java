@@ -47,7 +47,7 @@ public final class DefaultImagepipelineConfig {
     private static final kotlin.g B = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(ab.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private static final kotlin.g C = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(n.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private static final kotlin.g D = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(o.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-    private static final kotlin.g E = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    private static final kotlin.g E = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     private static final kotlin.g F = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(d.a, Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
 
     private final com.facebook.imagepipeline.core.l D() {
@@ -149,7 +149,7 @@ public final class DefaultImagepipelineConfig {
     private final com.facebook.common.f.d T() {
         kotlin.g gVar = s;
         kotlin.c.h hVar = a[16];
-        return (com.facebook.common.f.d) ZeusTransformUtils.preCheckCast(gVar.a(), com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (com.facebook.common.f.d) ZeusTransformUtils.preCheckCast(gVar.a(), com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     private final Integer U() {
@@ -170,10 +170,10 @@ public final class DefaultImagepipelineConfig {
         return (Integer) ZeusTransformUtils.preCheckCast(gVar.a(), Integer.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    private final com.facebook.imagepipeline.b.f X() {
+    private final com.facebook.imagepipeline.b_.f X() {
         kotlin.g gVar = w;
         kotlin.c.h hVar = a[20];
-        return (com.facebook.imagepipeline.b.f) ZeusTransformUtils.preCheckCast(gVar.a(), com.facebook.imagepipeline.b.f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (com.facebook.imagepipeline.b_.f) ZeusTransformUtils.preCheckCast(gVar.a(), com.facebook.imagepipeline.b_.f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     private final ae Y() {
@@ -660,7 +660,7 @@ public final class DefaultImagepipelineConfig {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u0004\u0018\u00010\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/facebook/imagepipeline/bitmaps/PlatformBitmapFactory;", "invoke"}, k = 3, mv = {1, 1, 15})
     /* renamed from: com.fackbook.imagepipeline.a$w */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    static final class w extends kotlin.jvm.internal.m implements Function0<com.facebook.imagepipeline.b.f> {
+    static final class w extends kotlin.jvm.internal.m implements Function0<com.facebook.imagepipeline.b_.f> {
         public static final w a = new w();
 
         w() {
@@ -668,7 +668,7 @@ public final class DefaultImagepipelineConfig {
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.facebook.imagepipeline.b.f invoke() {
+        public final com.facebook.imagepipeline.b_.f invoke() {
             IImagePipelineOutService iImagePipelineOutService = (IImagePipelineOutService) ZeusTransformUtils.preCheckCast(com.ss.android.ugc.aweme.framework.services.e.a().a(IImagePipelineOutService.class), IImagePipelineOutService.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (iImagePipelineOutService != null) {
                 return iImagePipelineOutService.getPlatformBitmapFactory();
@@ -946,7 +946,7 @@ public final class DefaultImagepipelineConfig {
         return W();
     }
 
-    public final com.facebook.imagepipeline.b.f t() {
+    public final com.facebook.imagepipeline.b_.f t() {
         return X();
     }
 

@@ -18,8 +18,8 @@ import com.bytedance.android.livesdkapi.message.Text;
 import com.bytedance.live.datacontext.h;
 import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.ies.sdk.widgets.LiveWidget;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.Disposable;
 import kotlin.Metadata;
@@ -431,9 +431,9 @@ public final class ChatMatchWidget extends LiveWidget implements g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         MutableLiveData<Boolean> b2;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 != null && ZeusTransformUtils.instanceOf(bVar2, bz.class) && ((bz) ZeusTransformUtils.preCheckCast(bVar2, bz.class, "com.byted.broadcast.lite")).c == 2) {
             ChatMatchViewModel chatMatchViewModel = this.c;
             if (chatMatchViewModel == null) {

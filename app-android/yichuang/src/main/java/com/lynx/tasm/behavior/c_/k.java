@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.c;
+package com.lynx.tasm.behavior.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.react.bridge.ReadableMap;
@@ -16,7 +16,7 @@ public class k extends h {
         this.a = readableMap2;
     }
 
-    @Override // com.lynx.tasm.behavior.c.m
+    @Override // com.lynx.tasm.behavior.c_.m
     public void a(com.lynx.tasm.behavior.m mVar) {
         ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(mVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this.a.getMap("keyframes"));
     }

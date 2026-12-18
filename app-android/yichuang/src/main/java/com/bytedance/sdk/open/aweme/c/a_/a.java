@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.aweme.c.a;
+package com.bytedance.sdk.open.aweme.c.a_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.google.gson.annotations.SerializedName;
@@ -20,7 +20,7 @@ public class a {
 
     public static a a(String str) {
         try {
-            return (a) ZeusTransformUtils.preCheckCast(com.bytedance.sdk.open.aweme.f.b.a(str, a.class), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            return (a) ZeusTransformUtils.preCheckCast(com.bytedance.sdk.open.aweme.f.b_.a(str, a.class), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         } catch (Exception unused) {
             return null;
         }
@@ -59,7 +59,7 @@ public class a {
 
     public String c() {
         try {
-            return com.bytedance.sdk.open.aweme.f.b.a(this);
+            return com.bytedance.sdk.open.aweme.f.b_.a(this);
         } catch (Exception unused) {
             return "";
         }

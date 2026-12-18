@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.utils.b;
+package com.bytedance.android.live.core.utils.b_;
 
 import android.content.Context;
 

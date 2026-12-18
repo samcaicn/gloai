@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.b;
+package com.bytedance.android.live.core.b_;
 
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
 

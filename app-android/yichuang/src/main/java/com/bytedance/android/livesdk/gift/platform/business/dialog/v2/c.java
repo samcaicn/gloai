@@ -105,7 +105,7 @@ public class c {
         }
         hashMap.put("gift_column_location", (((i2 - 1) % 4) + 1) + "");
         hashMap.put("gift_row_location", i3 + "");
-        GiftPage h = f.h();
+        GiftPage h = glide.h();
         if (h != null) {
             hashMap.put("tab_name", GiftPage.convertPageTypeToChinese(h.pageType));
         }
@@ -113,7 +113,7 @@ public class c {
         if (jVar.m > 0) {
             HashMap hashMap2 = new HashMap();
             hashMap2.put(Long.valueOf(((g) ZeusTransformUtils.preCheckCast(jVar.r.get(0), g.class, "com.byted.broadcast.lite")).c), Integer.valueOf(findGiftById.getType() == 2 ? 1 : jVar.f()));
-            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("prop_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
             hashMap.put("gift_cnt", String.valueOf(findGiftById.getType() == 2 ? 1 : jVar.f()));
             hashMap.put("money", String.valueOf((findGiftById.getType() == 2 ? 1 : jVar.f()) * findGiftById.e()));
             if (user != null && !user.getId().equals(room.getOwnerUserId())) {
@@ -137,7 +137,7 @@ public class c {
         }
         HashMap hashMap3 = new HashMap();
         hashMap3.put(Long.valueOf(jVar.d()), Integer.valueOf(findGiftById.getType() == 2 ? 1 : jVar.f()));
-        hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap3));
+        hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap3));
         hashMap.put("gift_cnt", String.valueOf(findGiftById.getType() == 2 ? 1 : jVar.f()));
         hashMap.put("money", String.valueOf((findGiftById.getType() == 2 ? 1 : jVar.f()) * findGiftById.e()));
         hashMap.put("request_page", "normal");

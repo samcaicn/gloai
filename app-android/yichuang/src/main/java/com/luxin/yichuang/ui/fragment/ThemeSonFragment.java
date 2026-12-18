@@ -28,8 +28,8 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.s0;
-import f.r.a.n.g.t;
+import glide.r_.a.d.s0;
+import glide.r_.a.n.g.t;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -64,7 +64,7 @@ public class ThemeSonFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            glide.w_.a.m.a.c("onError" + str);
             ThemeSonFragment themeSonFragment = ThemeSonFragment.this;
             if (themeSonFragment.ivLoading == null) {
                 return;
@@ -108,7 +108,7 @@ public class ThemeSonFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            glide.w_.a.m.a.c("onError" + str);
             ThemeSonFragment themeSonFragment = ThemeSonFragment.this;
             if (themeSonFragment.ivLoading == null) {
                 return;
@@ -154,7 +154,7 @@ public class ThemeSonFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            glide.w_.a.m.a.c("onError" + str);
             ThemeSonFragment themeSonFragment = ThemeSonFragment.this;
             if (themeSonFragment.ivLoading == null) {
                 return;
@@ -195,7 +195,7 @@ public class ThemeSonFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            glide.w_.a.m.a.c("onError" + str);
             ThemeSonFragment themeSonFragment = ThemeSonFragment.this;
             if (themeSonFragment.ivLoading == null) {
                 return;
@@ -242,12 +242,12 @@ public class ThemeSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.u.a.a.b.c.e {
+    public class e implements glide.u_.a.a.b.c.e {
         public e() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // glide.u_.a.a.b.c.e
+        public void c(glide.u_.a.a.b.a.f fVar) {
             if (ThemeSonFragment.this.o) {
                 ThemeSonFragment.this.C();
             }
@@ -255,13 +255,13 @@ public class ThemeSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.u.a.a.b.c.g {
+    public class f implements glide.u_.a.a.b.c.g {
         public f() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // glide.u_.a.a.b.c.g
+        public void a(@NonNull glide.u_.a.a.b.a.f fVar) {
+            glide.w_.a.m.a.a("onRefresh");
             ThemeSonFragment.this.m = 1;
             ThemeSonFragment.this.j.removeAllFooterView();
             ThemeSonFragment.this.smartRefreshLayout.z(true);
@@ -270,15 +270,15 @@ public class ThemeSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.i.a.a.a.g.d {
+    public class g implements glide.i_.a.a.a.g.d {
         public g() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!glide.w_.a.b.b.n()) {
                 LoginActivity.i0(ThemeSonFragment.this.e(), 3);
             } else {
-                ScDetailsActivity.O0(ThemeSonFragment.this.e(), 3, f.w.a.m.f.a((LiveThemeBean) ThemeSonFragment.this.j.getData().get(i)));
+                ScDetailsActivity.O0(ThemeSonFragment.this.e(), 3, glide.w_.a.m.f.a((LiveThemeBean) ThemeSonFragment.this.j.getData().get(i)));
             }
         }
     }
@@ -301,7 +301,7 @@ public class ThemeSonFragment extends BaseFragment {
         if (this.j.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).o1().f(b()), new a());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).o1().f(b()), new a());
     }
 
     public final void B() {
@@ -311,7 +311,7 @@ public class ThemeSonFragment extends BaseFragment {
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setPageNum(this.m);
         commonRequest.setPageSize(this.n);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).K2(commonRequest).f(b()), new d());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).K2(commonRequest).f(b()), new d());
     }
 
     public final void C() {
@@ -333,7 +333,7 @@ public class ThemeSonFragment extends BaseFragment {
                     this.smartRefreshLayout.z(false);
                     List<ThemeEntity> c2 = t.a().c();
                     ArrayList arrayList = new ArrayList();
-                    Gson c3 = f.w.a.m.f.c();
+                    Gson c3 = glide.w_.a.m.f.c();
                     Iterator<ThemeEntity> it = c2.iterator();
                     while (it.hasNext()) {
                         arrayList.add(c3.fromJson(it.next().getThemeBeanJson(), LiveThemeBean.class));
@@ -367,11 +367,11 @@ public class ThemeSonFragment extends BaseFragment {
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setLiveType(0);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             commonRequest.setLiveType(1);
         }
         commonRequest.setTypeId(this.h);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).a2(commonRequest).f(b()), new c());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).a2(commonRequest).f(b()), new c());
     }
 
     public final void F(List<LiveThemeBean> list) {
@@ -380,7 +380,7 @@ public class ThemeSonFragment extends BaseFragment {
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setVip(this.h);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).A0(commonRequest).f(b()), new b(list));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).A0(commonRequest).f(b()), new b(list));
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -398,7 +398,7 @@ public class ThemeSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(glide.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -408,8 +408,8 @@ public class ThemeSonFragment extends BaseFragment {
         this.smartRefreshLayout.D(new f());
         if (this.g == 0) {
             FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.smartRefreshLayout.getLayoutParams();
-            layoutParams.leftMargin = f.w.a.m.c.i(6.0f);
-            layoutParams.rightMargin = f.w.a.m.c.i(6.0f);
+            layoutParams.leftMargin = glide.w_.a.m.c.i(6.0f);
+            layoutParams.rightMargin = glide.w_.a.m.c.i(6.0f);
         }
         int i = this.g;
         if (i == 0 || i == 1) {
@@ -442,14 +442,14 @@ public class ThemeSonFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        glide.w_.a.m.a.a("onDestroy");
         this.k = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        glide.w_.a.m.a.a("onDestroyView");
         this.l = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -461,7 +461,7 @@ public class ThemeSonFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.b("aaat", "onResume_isInitLoadData:" + this.k + ",themeTypeName:" + this.i);
+        glide.w_.a.m.a.b("aaat", "onResume_isInitLoadData:" + this.k + ",themeTypeName:" + this.i);
         if (this.k) {
             return;
         }
@@ -479,7 +479,7 @@ public class ThemeSonFragment extends BaseFragment {
         }
         List<ThemeEntity> c2 = t.a().c();
         ArrayList arrayList = new ArrayList();
-        Gson c3 = f.w.a.m.f.c();
+        Gson c3 = glide.w_.a.m.f.c();
         Iterator<ThemeEntity> it = c2.iterator();
         while (it.hasNext()) {
             arrayList.add(c3.fromJson(it.next().getThemeBeanJson(), LiveThemeBean.class));

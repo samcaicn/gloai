@@ -25,10 +25,10 @@ import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.i.a.a.a.g.h;
-import f.r.a.p.p;
-import f.r.a.p.r;
-import f.w.a.f.f;
+import glide.i_.a.a.a.g.h;
+import glide.r_.a.p.p;
+import glide.r_.a.p.r;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +47,7 @@ public class FloatTaibenView extends FrameLayout implements SwipeRefreshLayout.O
     public RecyclerView recyclerView;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.view.FloatTaibenView$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -72,8 +72,8 @@ public class FloatTaibenView extends FrameLayout implements SwipeRefreshLayout.O
             int id = view.getId();
             if (id == 2131362461 || id == 2131364767) {
                 long j = 100;
-                if (f.w.a.b.c.k(CommonApp.e())) {
-                    if (f.w.a.b.c.i().h(MainActivity.class) != null) {
+                if (glide.w_.a.b.c.k(CommonApp.e())) {
+                    if (glide.w_.a.b.c.i().h(MainActivity.class) != null) {
                         MainActivity.C1(FloatTaibenView.this.getBaseAct());
                     }
                     j = 800;
@@ -126,7 +126,7 @@ public class FloatTaibenView extends FrameLayout implements SwipeRefreshLayout.O
         public void d(String str, BaseObjectResponse<LiveTaibenListBean> baseObjectResponse) {
             FloatTaibenView.this.mCSwipeRefreshLayout.setRefreshing(false);
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据获取失败！");
+                glide.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             LiveTaibenListBean data = baseObjectResponse.getData();
@@ -154,16 +154,16 @@ public class FloatTaibenView extends FrameLayout implements SwipeRefreshLayout.O
 
     /* JADX INFO: Access modifiers changed from: private */
     public BaseActivity getBaseAct() {
-        BaseActivity baseActivity = (BaseActivity) f.w.a.b.c.i().j();
-        return baseActivity == null ? (BaseActivity) f.w.a.b.c.i().h(MainActivity.class) : baseActivity;
+        BaseActivity baseActivity = (BaseActivity) glide.w_.a.b.c.i().j();
+        return baseActivity == null ? (BaseActivity) glide.w_.a.b.c.i().h(MainActivity.class) : baseActivity;
     }
 
     private void getUserScript() {
         LiveTaibenRequest liveTaibenRequest = new LiveTaibenRequest();
-        liveTaibenRequest.setUserId(Integer.parseInt(f.w.a.b.b.i()));
+        liveTaibenRequest.setUserId(Integer.parseInt(glide.w_.a.b.b.i()));
         liveTaibenRequest.setPageNum(this.c);
         liveTaibenRequest.setPageSize(20);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w(liveTaibenRequest), new c());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w(liveTaibenRequest), new c());
     }
 
     public final void h() {

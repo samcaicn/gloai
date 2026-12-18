@@ -1,8 +1,8 @@
-package com.ss.avframework.livestreamv2.c.b.f;
+package com.ss.avframework.livestreamv2.c_.b_.f_;
 
 import com.ss.avframework.engine.AudioDeviceModule;
-import com.ss.avframework.livestreamv2.c.c;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.c;
+import com.ss.avframework.livestreamv2.c_.j;
 import org.json.JSONObject;
 
 /* compiled from: LocalUserStatistics.java */
@@ -60,8 +60,8 @@ public class e {
                 int a5 = (int) r.a(3);
                 int a6 = (int) r.a(8);
                 int a7 = (int) r.a(9);
-                com.ss.avframework.livestreamv2.c.c u = jVar.u();
-                if (u != null && (a2 = u.a(com.ss.avframework.livestreamv2.c.h.a)) != null) {
+                com.ss.avframework.livestreamv2.c_.c u = jVar.u();
+                if (u != null && (a2 = u.a(com.ss.avframework.livestreamv2.c_.h.a)) != null) {
                     a7 = (int) a2.a(1);
                 }
                 aVar.v = "" + a3 + "," + a4 + "," + a5 + ",0," + a7 + "," + a6;
@@ -78,7 +78,7 @@ public class e {
                 aVar.p = r.b();
                 aVar.q = r.s();
             }
-            com.ss.avframework.livestreamv2.b.a k = jVar.k();
+            com.ss.avframework.livestreamv2.b_.a k = jVar.k();
             if (k != null) {
                 aVar.s = k.j();
                 JSONObject k2 = k.k();

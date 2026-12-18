@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.lynx.data.entity;
 
-import com.bytedance.android.monitor.b.a;
+import com.bytedance.android.monitor.b_.a;
 import com.bytedance.android.monitor.util.e;
 import kotlin.Metadata;
 import kotlin.jvm.internal.l;
@@ -44,7 +44,7 @@ public final class LynxLifecycleData extends a {
         this.h = z;
     }
 
-    @Override // com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         l.d(jSONObject, "jsonObject");
         b(jSONObject);

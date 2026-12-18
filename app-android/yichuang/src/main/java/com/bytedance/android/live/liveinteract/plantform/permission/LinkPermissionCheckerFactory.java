@@ -1,11 +1,11 @@
 package com.bytedance.android.live.liveinteract.plantform.permission;
 
-import com.bytedance.android.live.liveinteract.plantform.permission.checker.AndroidCameraPermissionChecker;
-import com.bytedance.android.live.liveinteract.plantform.permission.checker.AndroidPermissionChecker;
-import com.bytedance.android.live.liveinteract.plantform.permission.checker.CurrUserLoginChecker;
-import com.bytedance.android.live.liveinteract.plantform.permission.checker.InteractPluginChecker;
-import com.bytedance.android.live.liveinteract.plantform.permission.checker.ServerCameraChecker;
-import com.bytedance.android.live.liveinteract.plantform.permission.checker.ServerPermissionChecker;
+import com.bytedance.android.live.liveinteract.plantform.permission.checker_.AndroidCameraPermissionChecker;
+import com.bytedance.android.live.liveinteract.plantform.permission.checker_.AndroidPermissionChecker;
+import com.bytedance.android.live.liveinteract.plantform.permission.checker_.CurrUserLoginChecker;
+import com.bytedance.android.live.liveinteract.plantform.permission.checker_.InteractPluginChecker;
+import com.bytedance.android.live.liveinteract.plantform.permission.checker_.ServerCameraChecker;
+import com.bytedance.android.live.liveinteract.plantform.permission.checker_.ServerPermissionChecker;
 import com.bytedance.android.live.liveinteract.plantform.permission.model.LinkCheckResult;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livehostapi.foundation.IHostPlugin;

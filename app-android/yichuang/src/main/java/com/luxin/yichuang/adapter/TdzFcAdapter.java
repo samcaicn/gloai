@@ -11,9 +11,9 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.TdzInfoBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.j.k.h;
-import f.w.a.m.e;
+import glide.g_.a.b;
+import glide.g_.a.j.k.h;
+import glide.w_.a.m.e;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -40,9 +40,9 @@ public class TdzFcAdapter extends BaseRecyclerAdapter<TdzInfoBean.FilesDTO> {
         String url = filesDTO.getUrl();
         if (!TextUtils.isEmpty(filesDTO.getUrl())) {
             if (e.v(url)) {
-                f.g.a.e i = b.u(getContext()).i();
+                glide.g_.a.e i = b.u(getContext()).i();
                 i.G0(url);
-                i.q0(new f.g.a.n.e().l(0L).g(h.c).Y(400, 400).Z(2131232369).i(2131232369)).a0(Priority.LOW).A0(imageView);
+                i.q0(new glide.g_.a.n.e().l(0L).g(h.c).Y(400, 400).Z(2131232369).i(2131232369)).a0(Priority.LOW).A0(imageView);
             } else {
                 b.u(getContext()).t(filesDTO.getUrl()).Z(2131232369).i(2131232369).A0(imageView);
             }

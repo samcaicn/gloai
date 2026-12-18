@@ -69,7 +69,7 @@ public final class ShortTermIconFramework extends ViewModel implements IShortTer
             if (this.a.a(this.b)) {
                 IconServiceImpl iconServiceImpl = new IconServiceImpl(this.c);
                 this.a.a.put(this.b, iconServiceImpl);
-                iconServiceImpl.getC().subscribe((Action) ZeusTransformUtils.preCheckCast(new Action() { // from class: com.bytedance.android.livesdk.chatroom.indicator.shortterm.a.f.c.1
+                iconServiceImpl.getC().subscribe((Action) ZeusTransformUtils.preCheckCast(new Action() { // from class: com.bytedance.android.livesdk.chatroom.indicator.shortterm.a.f.c_.1
                     public final void run() {
                         c.this.a.a.remove(c.this.b);
                     }

@@ -97,7 +97,7 @@ public class w implements WeakHandler.IHandler {
                             return;
                         }
                         this.f3689c.f3685b = true;
-                        com.bytedance.android.live.core.b.a.e("ImageDownloader", "download image failed, model=" + this.f3688b);
+                        com.bytedance.android.live.core.b_.a.e("ImageDownloader", "download image failed, model=" + this.f3688b);
                         this.f3689c.f3686c.removeMessages(1);
                         this.f3689c.f3686c.sendEmptyMessage(3);
                     }

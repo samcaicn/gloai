@@ -13,9 +13,9 @@ import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 import com.google.zxing.R;
 import com.scwang.smart.refresh.layout.simple.SimpleComponent;
-import f.u.a.a.b.a.c;
-import f.u.a.a.b.a.f;
-import f.u.a.a.b.b.b;
+import glide.u_.a.a.b.a.c;
+import glide.u_.a.a.b.a.f;
+import glide.u_.a.a.b.b.b;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
 public class BallPulseFooter extends SimpleComponent implements c {
@@ -136,7 +136,7 @@ public class BallPulseFooter extends SimpleComponent implements c {
         this.j = 0L;
         this.k = false;
         this.l = new AccelerateDecelerateInterpolator();
-        setMinimumHeight(f.u.a.a.b.e.b.c(60.0f));
+        setMinimumHeight(glide.u_.a.a.b.e.b.c(60.0f));
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, com.scwang.smart.refresh.footer.ball.R.styleable.BallPulseFooter);
         Paint paint = new Paint();
         this.f = paint;
@@ -155,6 +155,6 @@ public class BallPulseFooter extends SimpleComponent implements c {
             r(obtainStyledAttributes.getColor(i2, 0));
         }
         obtainStyledAttributes.recycle();
-        this.i = f.u.a.a.b.e.b.c(4.0f);
+        this.i = glide.u_.a.a.b.e.b.c(4.0f);
     }
 }

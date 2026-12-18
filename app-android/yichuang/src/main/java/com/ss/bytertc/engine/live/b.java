@@ -45,9 +45,6 @@ public class b {
         /* renamed from: e, reason: collision with root package name */
         private String f1007e;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
 
         a(String str) {
             this.f1007e = "LC";

@@ -40,8 +40,8 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.nicevideoplayer.NiceTextureView;
-import f.r.a.p.a0;
-import f.r.a.p.z;
+import glide.r_.a.p.a0;
+import glide.r_.a.p.z;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -144,7 +144,7 @@ public class ScTgBuyActivity extends BaseActivity {
     public TgScBuyPop w;
     public String y;
     public String z;
-    public List<f.r.a.a.c> x = new ArrayList();
+    public List<glide.r_.a.a.c> x = new ArrayList();
     public int C = 0;
     public int D = 0;
     public List<String> E = new ArrayList();
@@ -154,7 +154,7 @@ public class ScTgBuyActivity extends BaseActivity {
 
         /* renamed from: com.luxin.yichuang.ui.act.ScTgBuyActivity$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0067a extends TypeToken<List<f.r.a.a.c>> {
+        public class C0067a extends TypeToken<List<glide.r_.a.a.c>> {
             public C0067a(a aVar) {
             }
         }
@@ -165,11 +165,11 @@ public class ScTgBuyActivity extends BaseActivity {
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
             ScTgBuyActivity.this.y = ScTgBuyActivity.this.getExternalFilesDir("data_info") + File.separator + "shenhe.txt";
-            String z = f.w.a.m.e.z(ScTgBuyActivity.this.y);
+            String z = glide.w_.a.m.e.z(ScTgBuyActivity.this.y);
             if (TextUtils.isEmpty(z)) {
                 return;
             }
-            List list = (List) f.w.a.m.f.c().fromJson(z, new C0067a(this).getType());
+            List list = (List) glide.w_.a.m.f.c().fromJson(z, new C0067a(this).getType());
             ScTgBuyActivity.this.x.clear();
             ScTgBuyActivity.this.x.addAll(list);
         }
@@ -181,7 +181,7 @@ public class ScTgBuyActivity extends BaseActivity {
         }
 
         public void onVideoSizeChanged(IMediaPlayer iMediaPlayer, int i, int i2, int i3, int i4) {
-            f.w.a.m.a.a("aaat:width:" + i + ",height:" + i2);
+            glide.w_.a.m.a.a("aaat:width:" + i + ",height:" + i2);
             ScTgBuyActivity.this.l.d(i, i2);
         }
     }
@@ -192,7 +192,7 @@ public class ScTgBuyActivity extends BaseActivity {
         }
 
         public boolean onInfo(IMediaPlayer iMediaPlayer, int i, int i2) {
-            f.t.a.f.b("onInfo_what:" + i);
+            glide.t_.a.f.b("onInfo_what:" + i);
             return false;
         }
     }
@@ -212,7 +212,7 @@ public class ScTgBuyActivity extends BaseActivity {
             ScTgBuyActivity scTgBuyActivity2 = ScTgBuyActivity.this;
             scTgBuyActivity2.seekBarTime.setMax((int) scTgBuyActivity2.q);
             ScTgBuyActivity scTgBuyActivity3 = ScTgBuyActivity.this;
-            scTgBuyActivity3.tvVideoTime.setText(f.w.a.m.j.m(scTgBuyActivity3.q));
+            scTgBuyActivity3.tvVideoTime.setText(glide.w_.a.m.j.m(scTgBuyActivity3.q));
             if (this.a) {
                 ScTgBuyActivity.this.u0();
             }
@@ -264,7 +264,7 @@ public class ScTgBuyActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h extends f.w.a.f.h.l {
+    public class h extends glide.w_.a.f.h_.l {
         public final /* synthetic */ PendantCustomEntity a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -290,21 +290,21 @@ public class ScTgBuyActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // glide.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             ScTgBuyActivity.this.o();
-            f.t.a.f.b("onFail:" + th);
+            glide.t_.a.f.b("onFail:" + th);
             var r3 = ScTgBuyActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("下载失败！请在网络通畅的情况下重试。");
+            glide.w_.a.m.b.f("下载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // glide.w_.a.f.h_.l
+        public void onNext(glide.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (eVar.c() <= 0) {
                 return;
@@ -329,12 +329,12 @@ public class ScTgBuyActivity extends BaseActivity {
         public final /* synthetic */ PendantCustomEntity a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends f.w.a.g.e {
+        public class a extends glide.w_.a.g.e {
             public a() {
             }
 
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 var r0 = ScTgBuyActivity.this;
                 r0.l();
@@ -357,9 +357,9 @@ public class ScTgBuyActivity extends BaseActivity {
             MainActivity.T = 0L;
             if (MainActivity.S) {
                 MainActivity.T = this.a.getId().longValue();
-                for (TemplateEntity templateEntity : f.r.a.n.g.s.i().x()) {
+                for (TemplateEntity templateEntity : glide.r_.a.n.g.s.i().x()) {
                     templateEntity.setTemplateIsSel(false);
-                    f.r.a.n.g.s.i().H(templateEntity);
+                    glide.r_.a.n.g.s.i().H(templateEntity);
                 }
                 var r10 = ScTgBuyActivity.this;
                 r10.l();
@@ -371,25 +371,25 @@ public class ScTgBuyActivity extends BaseActivity {
                 sb.append("sh_bai_bg.png");
                 String sb2 = sb.toString();
                 String str2 = absolutePath + str + "sh_hei_bg.png";
-                if (!f.w.a.m.e.q(sb2)) {
+                if (!glide.w_.a.m.e.q(sb2)) {
                     var r2 = ScTgBuyActivity.this;
                     r2.l();
-                    f.w.a.m.e.b(r2, sb2, "bg_sh_bai.png");
+                    glide.w_.a.m.e.b(r2, sb2, "bg_sh_bai.png");
                 }
-                if (!f.w.a.m.e.q(str2)) {
+                if (!glide.w_.a.m.e.q(str2)) {
                     var r22 = ScTgBuyActivity.this;
                     r22.l();
-                    f.w.a.m.e.b(r22, str2, "bg_sh_hei.png");
+                    glide.w_.a.m.e.b(r22, str2, "bg_sh_hei.png");
                 }
                 ArrayList<String> arrayList = new ArrayList();
                 arrayList.add(sb2);
                 arrayList.add(str2);
-                TemplateEntity z = f.r.a.n.g.s.i().z(10086L);
+                TemplateEntity z = glide.r_.a.n.g.s.i().z(10086L);
                 if (z == null) {
                     TemplateEntity templateEntity2 = new TemplateEntity();
                     templateEntity2.setTemplateOrder(1);
                     templateEntity2.setTemplateName("审核挂件场景组");
-                    templateEntity2.setUserId(f.w.a.b.b.i());
+                    templateEntity2.setUserId(glide.w_.a.b.b.i());
                     templateEntity2.setCreateTime(10086L);
                     templateEntity2.setTemplateIsSel(true);
                     ArrayList arrayList2 = new ArrayList();
@@ -402,25 +402,25 @@ public class ScTgBuyActivity extends BaseActivity {
                         bgBean.setBgPath(str3);
                         bgBean.setBgThumbnailUrl(str3);
                         bgBean.setCreteTime(System.currentTimeMillis());
-                        bgBean.setPromptContent(f.w.a.b.a.u);
+                        bgBean.setPromptContent(glide.w_.a.b.a.u);
                         i++;
                         arrayList2.add(bgBean);
                     }
                     templateEntity2.setTemplateThumbnailUrl(((BgBean) arrayList2.get(0)).getBgPath());
                     templateEntity2.setTemplateCoverPath(((BgBean) arrayList2.get(0)).getBgPath());
-                    String a2 = f.w.a.m.f.a(arrayList2);
-                    f.t.a.f.b("AddDefaultTemplateUtil_json:" + a2);
+                    String a2 = glide.w_.a.m.f.a(arrayList2);
+                    glide.t_.a.f.b("AddDefaultTemplateUtil_json:" + a2);
                     templateEntity2.setBgBeanJson(a2);
-                    f.r.a.n.g.s.i().k(templateEntity2);
+                    glide.r_.a.n.g.s.i().k(templateEntity2);
                     z.h(templateEntity2);
                 } else {
                     z.setTemplateIsSel(true);
-                    f.r.a.n.g.s.i().H(z);
+                    glide.r_.a.n.g.s.i().H(z);
                 }
             }
             ScTgBuyActivity scTgBuyActivity = ScTgBuyActivity.this;
             scTgBuyActivity.l();
-            new f.w.a.g.c(scTgBuyActivity).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            new glide.w_.a.g.c(scTgBuyActivity).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         }
     }
 
@@ -437,7 +437,7 @@ public class ScTgBuyActivity extends BaseActivity {
         @Override // java.lang.Thread, java.lang.Runnable
         public void run() {
             FileOutputStream fileOutputStream;
-            f.w.a.m.c.e(this.a);
+            glide.w_.a.m.c.e(this.a);
             FileOutputStream fileOutputStream2 = null;
             try {
                 try {
@@ -451,7 +451,7 @@ public class ScTgBuyActivity extends BaseActivity {
                 }
                 try {
                     fileOutputStream.write(this.b.getBytes());
-                    f.w.a.m.a.b("aaat", "写入txt成功");
+                    glide.w_.a.m.a.b("aaat", "写入txt成功");
                     fileOutputStream.close();
                 } catch (Exception e2) {
                     e = e2;
@@ -479,7 +479,7 @@ public class ScTgBuyActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l extends f.w.a.g.e {
+    public class l extends glide.w_.a.g.e {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -522,7 +522,7 @@ public class ScTgBuyActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             var r1 = ScTgBuyActivity.this;
             r1.l();
@@ -544,19 +544,19 @@ public class ScTgBuyActivity extends BaseActivity {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            f.w.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            glide.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             ScTgBuyActivity.this.C("场景组解压中，当前进度：" + d + "%");
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n implements f.r.a.f.b {
+    public class n implements glide.r_.a.f.b {
         public final /* synthetic */ LiveThemeBean a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements z.f {
             public final /* synthetic */ TemplateEntity a;
-            public final /* synthetic */ f.r.a.n.a b;
+            public final /* synthetic */ glide.r_.a.n.a b;
 
             /* renamed from: com.luxin.yichuang.ui.act.ScTgBuyActivity$n$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -564,15 +564,15 @@ public class ScTgBuyActivity extends BaseActivity {
 
                 /* renamed from: com.luxin.yichuang.ui.act.ScTgBuyActivity$n$a$a$a, reason: collision with other inner class name */
                 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-                public class C0070a implements f.w.a.i.b.a {
+                public class C0070a implements glide.w_.a.i.b.a {
                     public C0070a() {
                     }
 
                     /* JADX WARN: Type inference failed for: r0v18, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
-                    @Override // f.w.a.i.b.a
+                    @Override // glide.w_.a.i.b.a
                     public void affirm() {
                         ScTgBuyActivity.this.E.clear();
-                        ScTgBuyActivity.this.E.add(f.r.a.n.c.l(n.this.a));
+                        ScTgBuyActivity.this.E.add(glide.r_.a.n.c.l(n.this.a));
                         n nVar = n.this;
                         ScTgBuyActivity.this.m0(nVar.a.getName(), ScTgBuyActivity.this.E);
                         var r0 = ScTgBuyActivity.this;
@@ -580,7 +580,7 @@ public class ScTgBuyActivity extends BaseActivity {
                         MaterialThemeActivity.U0(r0, n.this.a);
                     }
 
-                    @Override // f.w.a.i.b.a
+                    @Override // glide.w_.a.i.b.a
                     public void cancel() {
                     }
                 }
@@ -595,9 +595,9 @@ public class ScTgBuyActivity extends BaseActivity {
                     ScTgBuyActivity.this.tvBuy.setText("使用");
                     String m = a.this.b.m();
                     if (TextUtils.isEmpty(m)) {
-                        f.w.a.m.b.f("已将该场景组添加到我的场景组");
+                        glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
                         ScTgBuyActivity.this.E.clear();
-                        ScTgBuyActivity.this.E.add(f.r.a.n.c.l(n.this.a));
+                        ScTgBuyActivity.this.E.add(glide.r_.a.n.c.l(n.this.a));
                         n nVar = n.this;
                         ScTgBuyActivity.this.m0(nVar.a.getName(), ScTgBuyActivity.this.E);
                         var r0 = ScTgBuyActivity.this;
@@ -610,7 +610,7 @@ public class ScTgBuyActivity extends BaseActivity {
                     TipPop tipPop = new TipPop(r2);
                     String str = "此场景组名称本地已存在，将改名为：" + m;
                     int indexOf = str.indexOf(m);
-                    ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099732));
+                    ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099732));
                     SpannableString spannableString = new SpannableString(str);
                     spannableString.setSpan(foregroundColorSpan, indexOf, m.length() + indexOf, 17);
                     tipPop.l0(spannableString);
@@ -622,14 +622,14 @@ public class ScTgBuyActivity extends BaseActivity {
                 }
             }
 
-            public a(TemplateEntity templateEntity, f.r.a.n.a aVar) {
+            public a(TemplateEntity templateEntity, glide.r_.a.n.a aVar) {
                 this.a = templateEntity;
                 this.b = aVar;
             }
 
-            @Override // f.r.a.p.z.f
+            @Override // glide.r_.a.p.z.f
             public void a(HashMap<Object, String> hashMap) {
-                f.r.a.n.g.s.i().H(this.a);
+                glide.r_.a.n.g.s.i().H(this.a);
                 ScTgBuyActivity.this.m().post(new RunnableC0069a());
             }
         }
@@ -638,10 +638,10 @@ public class ScTgBuyActivity extends BaseActivity {
             this.a = liveThemeBean;
         }
 
-        @Override // f.r.a.f.b
+        @Override // glide.r_.a.f.b
         public void a(boolean z) {
-            f.t.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
-            f.r.a.n.a aVar = new f.r.a.n.a();
+            glide.t_.a.f.f("testupdate").d("下载完场景组json为" + this.a.getThemejson(), new Object[0]);
+            glide.r_.a.n.a aVar = new glide.r_.a.n.a();
             aVar.n(true);
             TemplateEntity f2 = aVar.f(this.a, false);
             z.i(f2, new a(f2, aVar));
@@ -660,7 +660,7 @@ public class ScTgBuyActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class p extends f.w.a.f.h.l {
+    public class p extends glide.w_.a.f.h_.l {
         public final /* synthetic */ HashMap a;
         public final /* synthetic */ String b;
         public final /* synthetic */ String c;
@@ -698,26 +698,26 @@ public class ScTgBuyActivity extends BaseActivity {
             ScTgBuyActivity.this.m().post(new a());
             var r0 = ScTgBuyActivity.this;
             r0.l();
-            MaterialDetailsActivity.o0(r0, f.w.a.m.f.a(ScTgBuyActivity.this.v));
+            MaterialDetailsActivity.o0(r0, glide.w_.a.m.f.a(ScTgBuyActivity.this.v));
         }
 
         /* JADX WARN: Type inference failed for: r3v2, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScTgBuyActivity] */
-        @Override // f.w.a.f.h.l
+        @Override // glide.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
-            f.w.a.m.e.e(this.c);
+            glide.w_.a.m.e.e(this.c);
             ScTgBuyActivity.this.o();
-            f.t.a.f.b("onFail:" + th);
+            glide.t_.a.f.b("onFail:" + th);
             var r3 = ScTgBuyActivity.this;
             r3.l();
             if (a0.a(r3)) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // glide.w_.a.f.h_.l
+        public void onNext(glide.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (eVar.c() <= 0) {
                 return;
@@ -744,15 +744,15 @@ public class ScTgBuyActivity extends BaseActivity {
             scTgBuyActivity.A = scTgBuyActivity.t.getUserId();
             ScTgBuyActivity scTgBuyActivity2 = ScTgBuyActivity.this;
             scTgBuyActivity2.p = scTgBuyActivity2.t.getYulanVideo();
-            if (f.w.a.m.e.v(ScTgBuyActivity.this.p)) {
+            if (glide.w_.a.m.e.v(ScTgBuyActivity.this.p)) {
                 ScTgBuyActivity.this.r0();
             } else {
                 ScTgBuyActivity.this.ivCover.setVisibility(0);
                 ScTgBuyActivity scTgBuyActivity3 = ScTgBuyActivity.this;
                 scTgBuyActivity3.l();
-                f.g.a.b.w(scTgBuyActivity3).t(ScTgBuyActivity.this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(ScTgBuyActivity.this.ivCover);
+                glide.g_.a.b.w(scTgBuyActivity3).t(ScTgBuyActivity.this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(ScTgBuyActivity.this.ivCover);
             }
-            if (TextUtils.equals(f.w.a.b.b.i(), ScTgBuyActivity.this.t.getUserId())) {
+            if (TextUtils.equals(glide.w_.a.b.b.i(), ScTgBuyActivity.this.t.getUserId())) {
                 ScTgBuyActivity.this.flUpUserInfo.setVisibility(8);
                 ScTgBuyActivity.this.tvBuyEndTip.setVisibility(8);
                 ScTgBuyActivity.this.ivShuiYin.setVisibility(8);
@@ -762,11 +762,11 @@ public class ScTgBuyActivity extends BaseActivity {
                 ScTgBuyActivity scTgBuyActivity4 = ScTgBuyActivity.this;
                 scTgBuyActivity4.tvTgUserName.setText(scTgBuyActivity4.t.getUserName());
                 ScTgBuyActivity scTgBuyActivity5 = ScTgBuyActivity.this;
-                scTgBuyActivity5.tvTgTime.setText(f.w.a.m.j.c(scTgBuyActivity5.t.getCreateDate()));
+                scTgBuyActivity5.tvTgTime.setText(glide.w_.a.m.j.c(scTgBuyActivity5.t.getCreateDate()));
                 ScTgBuyActivity scTgBuyActivity6 = ScTgBuyActivity.this;
                 scTgBuyActivity6.l();
-                f.g.a.b.w(scTgBuyActivity6).t(ScTgBuyActivity.this.t.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgBuyActivity.this.ivTgUserHead);
-                ScTgBuyActivity.this.tvTgScPrice.setText(f.w.a.m.c.k(ScTgBuyActivity.this.t.getPrice()));
+                glide.g_.a.b.w(scTgBuyActivity6).t(ScTgBuyActivity.this.t.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgBuyActivity.this.ivTgUserHead);
+                ScTgBuyActivity.this.tvTgScPrice.setText(glide.w_.a.m.c.k(ScTgBuyActivity.this.t.getPrice()));
                 ScTgBuyActivity.this.llTgScPrice.setVisibility(0);
                 ScTgBuyActivity.this.flUpUserInfo.setVisibility(0);
                 ScTgBuyActivity.this.tvBuy.setVisibility(0);
@@ -782,7 +782,7 @@ public class ScTgBuyActivity extends BaseActivity {
             scTgBuyActivity9.B = scTgBuyActivity9.t.getPay();
             if (ScTgBuyActivity.this.B > 0) {
                 ScTgBuyActivity.this.tvBuy.setText("下载");
-                if (f.r.a.n.c.t(ScTgBuyActivity.this.t)) {
+                if (glide.r_.a.n.c.t(ScTgBuyActivity.this.t)) {
                     ScTgBuyActivity.this.tvBuy.setText("使用");
                 }
             }
@@ -812,19 +812,19 @@ public class ScTgBuyActivity extends BaseActivity {
                 ScTgBuyActivity.this.tvTimeSizeText.setVisibility(0);
                 ScTgBuyActivity.this.tvTgScTimeSize.setVisibility(0);
                 ScTgBuyActivity scTgBuyActivity2 = ScTgBuyActivity.this;
-                scTgBuyActivity2.tvTgScTimeSize.setText(f.w.a.m.j.m(scTgBuyActivity2.v.getTime()));
+                scTgBuyActivity2.tvTgScTimeSize.setText(glide.w_.a.m.j.m(scTgBuyActivity2.v.getTime()));
             }
             ScTgBuyActivity scTgBuyActivity3 = ScTgBuyActivity.this;
             scTgBuyActivity3.p = scTgBuyActivity3.v.getYulanVideo();
-            if (f.w.a.m.e.v(ScTgBuyActivity.this.p)) {
+            if (glide.w_.a.m.e.v(ScTgBuyActivity.this.p)) {
                 ScTgBuyActivity.this.r0();
             } else {
                 ScTgBuyActivity.this.ivCover.setVisibility(0);
                 ScTgBuyActivity scTgBuyActivity4 = ScTgBuyActivity.this;
                 scTgBuyActivity4.l();
-                f.g.a.b.w(scTgBuyActivity4).t(ScTgBuyActivity.this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(ScTgBuyActivity.this.ivCover);
+                glide.g_.a.b.w(scTgBuyActivity4).t(ScTgBuyActivity.this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(ScTgBuyActivity.this.ivCover);
             }
-            if (TextUtils.equals(f.w.a.b.b.i(), ScTgBuyActivity.this.v.getUserId())) {
+            if (TextUtils.equals(glide.w_.a.b.b.i(), ScTgBuyActivity.this.v.getUserId())) {
                 ScTgBuyActivity.this.flUpUserInfo.setVisibility(8);
                 ScTgBuyActivity.this.tvBuyEndTip.setVisibility(8);
                 ScTgBuyActivity.this.ivShuiYin.setVisibility(8);
@@ -834,11 +834,11 @@ public class ScTgBuyActivity extends BaseActivity {
                 ScTgBuyActivity scTgBuyActivity5 = ScTgBuyActivity.this;
                 scTgBuyActivity5.tvTgUserName.setText(scTgBuyActivity5.v.getUserName());
                 ScTgBuyActivity scTgBuyActivity6 = ScTgBuyActivity.this;
-                scTgBuyActivity6.tvTgTime.setText(f.w.a.m.j.c(scTgBuyActivity6.v.getCreateDate()));
+                scTgBuyActivity6.tvTgTime.setText(glide.w_.a.m.j.c(scTgBuyActivity6.v.getCreateDate()));
                 ScTgBuyActivity scTgBuyActivity7 = ScTgBuyActivity.this;
                 scTgBuyActivity7.l();
-                f.g.a.b.w(scTgBuyActivity7).t(ScTgBuyActivity.this.v.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgBuyActivity.this.ivTgUserHead);
-                ScTgBuyActivity.this.tvTgScPrice.setText(f.w.a.m.c.k(ScTgBuyActivity.this.v.getPrice()));
+                glide.g_.a.b.w(scTgBuyActivity7).t(ScTgBuyActivity.this.v.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgBuyActivity.this.ivTgUserHead);
+                ScTgBuyActivity.this.tvTgScPrice.setText(glide.w_.a.m.c.k(ScTgBuyActivity.this.v.getPrice()));
                 ScTgBuyActivity.this.llTgScPrice.setVisibility(0);
                 ScTgBuyActivity.this.flUpUserInfo.setVisibility(0);
                 ScTgBuyActivity.this.tvBuy.setVisibility(0);
@@ -855,7 +855,7 @@ public class ScTgBuyActivity extends BaseActivity {
             if (ScTgBuyActivity.this.B > 0) {
                 ScTgBuyActivity.this.tvBuy.setText("下载");
                 StringBuilder sb = new StringBuilder();
-                String str2 = f.w.a.b.a.f415f;
+                String str2 = glide.w_.a.b.a.f415f;
                 sb.append(str2);
                 String str3 = File.separator;
                 sb.append(str3);
@@ -869,26 +869,26 @@ public class ScTgBuyActivity extends BaseActivity {
                 sb3.append(r3.getExternalFilesDir("pendant").getAbsolutePath());
                 sb3.append(str3);
                 String sb4 = sb3.toString();
-                BgBean bgBean = (BgBean) f.w.a.m.f.b(ScTgBuyActivity.this.v.getBgJson(), BgBean.class);
+                BgBean bgBean = (BgBean) glide.w_.a.m.f.b(ScTgBuyActivity.this.v.getBgJson(), BgBean.class);
                 HashMap hashMap = new HashMap();
-                hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
-                bgBean.setBgPath(sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
+                hashMap.put(bgBean.getDownloadUrl(), sb2 + glide.w_.a.m.c.q(bgBean.getDownloadUrl()));
+                bgBean.setBgPath(sb2 + glide.w_.a.m.c.q(bgBean.getDownloadUrl()));
                 if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
                     for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                        hashMap.put(productBean.getDownloadUrl(), str4 + f.w.a.m.c.q(productBean.getDownloadUrl()));
-                        productBean.setProductPath(str4 + f.w.a.m.c.q(productBean.getDownloadUrl()));
+                        hashMap.put(productBean.getDownloadUrl(), str4 + glide.w_.a.m.c.q(productBean.getDownloadUrl()));
+                        productBean.setProductPath(str4 + glide.w_.a.m.c.q(productBean.getDownloadUrl()));
                     }
                 }
                 if (bgBean.getRelevancePendantBeanList() != null && bgBean.getRelevancePendantBeanList().size() > 0) {
                     for (BgBean.RelevancePendantBean relevancePendantBean : bgBean.getRelevancePendantBeanList()) {
-                        hashMap.put(relevancePendantBean.getDownloadUrl(), sb4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
-                        relevancePendantBean.setPendantBgPath(sb4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                        hashMap.put(relevancePendantBean.getDownloadUrl(), sb4 + glide.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                        relevancePendantBean.setPendantBgPath(sb4 + glide.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
                     }
                 }
                 boolean z = true;
                 Iterator it = hashMap.entrySet().iterator();
                 while (it.hasNext()) {
-                    if (!f.w.a.m.e.r((String) ((Map.Entry) it.next()).getValue())) {
+                    if (!glide.w_.a.m.e.r((String) ((Map.Entry) it.next()).getValue())) {
                         z = false;
                     }
                 }
@@ -922,11 +922,11 @@ public class ScTgBuyActivity extends BaseActivity {
                 ScTgBuyActivity.this.tvTimeSizeText.setVisibility(0);
                 ScTgBuyActivity.this.tvTgScTimeSize.setVisibility(0);
                 ScTgBuyActivity scTgBuyActivity2 = ScTgBuyActivity.this;
-                scTgBuyActivity2.tvTgScTimeSize.setText(f.w.a.m.j.m(scTgBuyActivity2.u.getTime()));
+                scTgBuyActivity2.tvTgScTimeSize.setText(glide.w_.a.m.j.m(scTgBuyActivity2.u.getTime()));
             }
             ScTgBuyActivity scTgBuyActivity3 = ScTgBuyActivity.this;
             scTgBuyActivity3.p = scTgBuyActivity3.u.getYulanVideo();
-            if (f.w.a.m.e.v(ScTgBuyActivity.this.u.getUrl())) {
+            if (glide.w_.a.m.e.v(ScTgBuyActivity.this.u.getUrl())) {
                 ScTgBuyActivity.this.tvTgScType.setText("视频挂件");
             } else {
                 ScTgBuyActivity.this.tvTgScType.setText("图片挂件");
@@ -934,15 +934,15 @@ public class ScTgBuyActivity extends BaseActivity {
                     ScTgBuyActivity.this.tvTgScType.setText("SVGA挂件");
                 }
             }
-            if (f.w.a.m.e.v(ScTgBuyActivity.this.p)) {
+            if (glide.w_.a.m.e.v(ScTgBuyActivity.this.p)) {
                 ScTgBuyActivity.this.r0();
             } else {
                 ScTgBuyActivity.this.ivCover.setVisibility(0);
                 ScTgBuyActivity scTgBuyActivity4 = ScTgBuyActivity.this;
                 scTgBuyActivity4.l();
-                f.g.a.b.w(scTgBuyActivity4).t(ScTgBuyActivity.this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(ScTgBuyActivity.this.ivCover);
+                glide.g_.a.b.w(scTgBuyActivity4).t(ScTgBuyActivity.this.p).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).Z(2131232369).i(2131232369).A0(ScTgBuyActivity.this.ivCover);
             }
-            if (TextUtils.equals(f.w.a.b.b.i(), ScTgBuyActivity.this.u.getUserId())) {
+            if (TextUtils.equals(glide.w_.a.b.b.i(), ScTgBuyActivity.this.u.getUserId())) {
                 ScTgBuyActivity.this.flUpUserInfo.setVisibility(8);
                 ScTgBuyActivity.this.tvBuyEndTip.setVisibility(8);
                 ScTgBuyActivity.this.ivShuiYin.setVisibility(8);
@@ -952,11 +952,11 @@ public class ScTgBuyActivity extends BaseActivity {
                 ScTgBuyActivity scTgBuyActivity5 = ScTgBuyActivity.this;
                 scTgBuyActivity5.tvTgUserName.setText(scTgBuyActivity5.u.getUserName());
                 ScTgBuyActivity scTgBuyActivity6 = ScTgBuyActivity.this;
-                scTgBuyActivity6.tvTgTime.setText(f.w.a.m.j.c(scTgBuyActivity6.u.getCreateDate()));
+                scTgBuyActivity6.tvTgTime.setText(glide.w_.a.m.j.c(scTgBuyActivity6.u.getCreateDate()));
                 ScTgBuyActivity scTgBuyActivity7 = ScTgBuyActivity.this;
                 scTgBuyActivity7.l();
-                f.g.a.b.w(scTgBuyActivity7).t(ScTgBuyActivity.this.u.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgBuyActivity.this.ivTgUserHead);
-                ScTgBuyActivity.this.tvTgScPrice.setText(f.w.a.m.c.k(ScTgBuyActivity.this.u.getPrice()));
+                glide.g_.a.b.w(scTgBuyActivity7).t(ScTgBuyActivity.this.u.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgBuyActivity.this.ivTgUserHead);
+                ScTgBuyActivity.this.tvTgScPrice.setText(glide.w_.a.m.c.k(ScTgBuyActivity.this.u.getPrice()));
                 ScTgBuyActivity.this.llTgScPrice.setVisibility(0);
                 ScTgBuyActivity.this.flUpUserInfo.setVisibility(0);
                 ScTgBuyActivity.this.tvBuy.setVisibility(0);
@@ -971,13 +971,13 @@ public class ScTgBuyActivity extends BaseActivity {
             scTgBuyActivity10.B = scTgBuyActivity10.u.getPay();
             if (ScTgBuyActivity.this.B > 0) {
                 ScTgBuyActivity.this.tvBuy.setText("加入我的挂件素材库");
-                PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(ScTgBuyActivity.this.u.getPendantJson(), PendantCustomEntity.class);
+                PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.c().fromJson(ScTgBuyActivity.this.u.getPendantJson(), PendantCustomEntity.class);
                 StringBuilder sb = new StringBuilder();
                 var r0 = ScTgBuyActivity.this;
                 r0.l();
                 sb.append(r0.getExternalFilesDir("pendant").getAbsolutePath());
                 sb.append(File.separator);
-                if (!f.w.a.m.e.r(sb.toString() + f.w.a.m.c.q(pendantCustomEntity.getDownloadUrl())) || f.r.a.n.g.n.c().h(pendantCustomEntity.getCreateTime()) == null) {
+                if (!glide.w_.a.m.e.r(sb.toString() + glide.w_.a.m.c.q(pendantCustomEntity.getDownloadUrl())) || glide.r_.a.n.g.n.c().h(pendantCustomEntity.getCreateTime()) == null) {
                     return;
                 }
                 ScTgBuyActivity.this.tvBuy.setText("使用");
@@ -1052,7 +1052,7 @@ public class ScTgBuyActivity extends BaseActivity {
         }
 
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            f.w.a.m.a.b("aaat", "onCompletion");
+            glide.w_.a.m.a.b("aaat", "onCompletion");
             ScTgBuyActivity.this.y0();
         }
     }
@@ -1066,7 +1066,7 @@ public class ScTgBuyActivity extends BaseActivity {
             if (i == -38 || i == Integer.MIN_VALUE || i2 == -38 || i2 == Integer.MIN_VALUE) {
                 return true;
             }
-            f.w.c.d.a("onError ——> STATE_ERROR ———— what：" + i + ", extra: " + i2);
+            glide.w_.c.d.a("onError ——> STATE_ERROR ———— what：" + i + ", extra: " + i2);
             return true;
         }
     }
@@ -1117,27 +1117,27 @@ public class ScTgBuyActivity extends BaseActivity {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(this.r);
         tdzZtRequest.setType(this.s);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).s1(tdzZtRequest).f(k()), new q());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).s1(tdzZtRequest).f(k()), new q());
     }
 
     public final void E0() {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(this.r);
         tdzZtRequest.setType(this.s);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).u2(tdzZtRequest).f(k()), new r());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).u2(tdzZtRequest).f(k()), new r());
     }
 
     public final void F0() {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(this.r);
         tdzZtRequest.setType(this.s);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).F(tdzZtRequest).f(k()), new s());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).F(tdzZtRequest).f(k()), new s());
     }
 
     public final void G0(String str, String str2, LiveThemeBean liveThemeBean) {
         n.a.a.a.c cVar;
         Timer timer;
-        if (f.w.a.m.e.q(str)) {
+        if (glide.w_.a.m.e.q(str)) {
             y(200);
             C("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -1155,17 +1155,17 @@ public class ScTgBuyActivity extends BaseActivity {
                 if (this.ivCover == null) {
                     return;
                 }
-                f.w.a.m.b.f("场景组解压完成");
+                glide.w_.a.m.b.f("场景组解压完成");
                 o();
-                f.w.a.m.e.e(str);
-                if (f.r.a.n.g.t.a().d(liveThemeBean.getId()) == null) {
+                glide.w_.a.m.e.e(str);
+                if (glide.r_.a.n.g.t.a().d(liveThemeBean.getId()) == null) {
                     ThemeEntity themeEntity = new ThemeEntity();
                     themeEntity.setThemeId(liveThemeBean.getId());
                     themeEntity.setThemeName(liveThemeBean.getName());
-                    themeEntity.setThemeBeanJson(f.w.a.m.f.a(liveThemeBean));
-                    f.r.a.n.g.t.a().b(themeEntity);
+                    themeEntity.setThemeBeanJson(glide.w_.a.m.f.a(liveThemeBean));
+                    glide.r_.a.n.g.t.a().b(themeEntity);
                 }
-                f.r.a.h.c.b(new n(liveThemeBean));
+                glide.r_.a.h.c.b(new n(liveThemeBean));
             } catch (Exception e3) {
                 e = e3;
                 timer2 = timer;
@@ -1176,9 +1176,9 @@ public class ScTgBuyActivity extends BaseActivity {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                f.w.a.m.b.f("场景组解压失败！");
+                glide.w_.a.m.b.f("场景组解压失败！");
                 o();
-                f.w.a.m.e.e(str2);
+                glide.w_.a.m.e.e(str2);
             }
         }
     }
@@ -1190,8 +1190,8 @@ public class ScTgBuyActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public final void l0(PendantCustomEntity pendantCustomEntity, boolean z) {
         if (!z) {
-            f.w.a.m.a.b("aaau", "addPendant:" + pendantCustomEntity.getPendantName());
-            f.r.a.n.a.d(pendantCustomEntity, false, true);
+            glide.w_.a.m.a.b("aaau", "addPendant:" + pendantCustomEntity.getPendantName());
+            glide.r_.a.n.a.d(pendantCustomEntity, false, true);
         }
         l();
         PendantIsAddPop pendantIsAddPop = new PendantIsAddPop(this);
@@ -1205,7 +1205,7 @@ public class ScTgBuyActivity extends BaseActivity {
 
     public void m0(String str, List<String> list) {
         boolean z;
-        Iterator<f.r.a.a.c> it = this.x.iterator();
+        Iterator<glide.r_.a.a.c> it = this.x.iterator();
         while (true) {
             if (!it.hasNext()) {
                 z = false;
@@ -1218,14 +1218,14 @@ public class ScTgBuyActivity extends BaseActivity {
         if (z) {
             return;
         }
-        f.r.a.a.c cVar = new f.r.a.a.c();
+        glide.r_.a.a.c cVar = new glide.r_.a.a.c();
         cVar.g(this.r);
         cVar.i(list);
         cVar.h(str);
         cVar.j(this.s);
         cVar.f(this.z);
         this.x.add(0, cVar);
-        H0(this.y, f.w.a.m.f.a(this.x));
+        H0(this.y, glide.w_.a.m.f.a(this.x));
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -1237,9 +1237,9 @@ public class ScTgBuyActivity extends BaseActivity {
     public void n0(HashMap<String, String> hashMap, String str, String str2) {
         File file = new File(str2);
         if (!file.exists() || file.length() <= 0) {
-            f.w.a.m.c.e(str2);
-            f.w.a.f.h.m.j().s(file);
-            f.w.a.f.h.m.j().r(str, new p(hashMap, str, str2));
+            glide.w_.a.m.c.e(str2);
+            glide.w_.a.f.h_.m.j().s(file);
+            glide.w_.a.f.h_.m.j().r(str, new p(hashMap, str, str2));
             return;
         }
         hashMap.remove(str);
@@ -1250,11 +1250,11 @@ public class ScTgBuyActivity extends BaseActivity {
         this.C++;
         C("正在加载\n100%" + ("（" + this.C + "/" + this.D + "）"));
         o();
-        f.w.a.m.b.f("场景下载成功!");
+        glide.w_.a.m.b.f("场景下载成功!");
         m0(this.v.getName(), this.E);
         m().post(new o());
         l();
-        MaterialDetailsActivity.o0(this, f.w.a.m.f.a(this.v));
+        MaterialDetailsActivity.o0(this, glide.w_.a.m.f.a(this.v));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1262,8 +1262,8 @@ public class ScTgBuyActivity extends BaseActivity {
         if (TextUtils.isEmpty(tgGjDetailsBean.getPendantJson())) {
             return;
         }
-        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(tgGjDetailsBean.getPendantJson(), PendantCustomEntity.class);
-        PendantCustomEntity h2 = f.r.a.n.g.n.c().h(pendantCustomEntity.getCreateTime());
+        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.c().fromJson(tgGjDetailsBean.getPendantJson(), PendantCustomEntity.class);
+        PendantCustomEntity h2 = glide.r_.a.n.g.n.c().h(pendantCustomEntity.getCreateTime());
         if (h2 != null) {
             l0(h2, true);
             return;
@@ -1272,7 +1272,7 @@ public class ScTgBuyActivity extends BaseActivity {
         l();
         sb.append(getExternalFilesDir("pendant").getAbsolutePath());
         sb.append(File.separator);
-        String str = sb.toString() + f.w.a.m.c.q(pendantCustomEntity.getDownloadUrl());
+        String str = sb.toString() + glide.w_.a.m.c.q(pendantCustomEntity.getDownloadUrl());
         pendantCustomEntity.setId(null);
         pendantCustomEntity.setServiceId(tgGjDetailsBean.getId());
         pendantCustomEntity.setPendantId((int) tgGjDetailsBean.getId());
@@ -1283,14 +1283,14 @@ public class ScTgBuyActivity extends BaseActivity {
             pendantCustomEntity.setCreateTime(System.currentTimeMillis());
         }
         pendantCustomEntity.setPendantBgPath(str);
-        if (f.w.a.m.e.r(str)) {
+        if (glide.w_.a.m.e.r(str)) {
             l0(pendantCustomEntity, false);
             return;
         }
         File file = new File(str);
-        f.w.a.m.c.e(str);
-        f.w.a.f.h.m.j().s(file);
-        f.w.a.f.h.m.j().r(pendantCustomEntity.getDownloadUrl(), new h(pendantCustomEntity));
+        glide.w_.a.m.c.e(str);
+        glide.w_.a.f.h_.m.j().s(file);
+        glide.w_.a.f.h_.m.j().r(pendantCustomEntity.getDownloadUrl(), new h(pendantCustomEntity));
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -1442,13 +1442,13 @@ public class ScTgBuyActivity extends BaseActivity {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void p0(LiveThemeBean liveThemeBean) {
-        if (!f.r.a.n.c.t(liveThemeBean)) {
+        if (!glide.r_.a.n.c.t(liveThemeBean)) {
             l();
-            new f.w.a.g.c(this).b(new l(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+            new glide.w_.a.g.c(this).b(new l(liveThemeBean), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
             return;
         }
         this.E.clear();
-        this.E.add(f.r.a.n.c.l(liveThemeBean));
+        this.E.add(glide.r_.a.n.c.l(liveThemeBean));
         m0(liveThemeBean.getName(), this.E);
         l();
         MaterialThemeActivity.U0(this, liveThemeBean);
@@ -1492,7 +1492,7 @@ public class ScTgBuyActivity extends BaseActivity {
         niceTextureView.setSurfaceTextureListener(new t());
         this.rlSurface.addView(this.l, new RelativeLayout.LayoutParams(-1, -1));
         this.seekBarTime.setOnSeekBarChangeListener(new u());
-        s0(this.p, f.w.a.f.k.e.c());
+        s0(this.p, glide.w_.a.f.k_.e.c());
         z0();
     }
 
@@ -1502,7 +1502,7 @@ public class ScTgBuyActivity extends BaseActivity {
         }
         this.rlSurface.setKeepScreenOn(true);
         try {
-            if (!f.w.a.m.e.q(str)) {
+            if (!glide.w_.a.m.e.q(str)) {
                 str = MyApp.r().j(str);
             }
             this.g.setDataSource(str);
@@ -1513,10 +1513,10 @@ public class ScTgBuyActivity extends BaseActivity {
                 this.g.setSurface(this.n);
             }
             this.g.prepareAsync();
-            f.w.c.d.a("STATE_PREPARING");
+            glide.w_.c.d.a("STATE_PREPARING");
         } catch (IOException | IllegalStateException e2) {
             e2.printStackTrace();
-            f.w.c.d.b("打开播放器发生错误", e2);
+            glide.w_.c.d.b("打开播放器发生错误", e2);
         }
         this.g.setOnPreparedListener(new d(z));
     }
@@ -1584,7 +1584,7 @@ public class ScTgBuyActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public void w0(TgCjDetailsBean tgCjDetailsBean) {
         StringBuilder sb = new StringBuilder();
-        String str = f.w.a.b.a.f415f;
+        String str = glide.w_.a.b.a.f415f;
         sb.append(str);
         String str2 = File.separator;
         sb.append(str2);
@@ -1597,20 +1597,20 @@ public class ScTgBuyActivity extends BaseActivity {
         sb3.append(getExternalFilesDir("pendant").getAbsolutePath());
         sb3.append(str2);
         String sb4 = sb3.toString();
-        BgBean bgBean = (BgBean) f.w.a.m.f.b(tgCjDetailsBean.getBgJson(), BgBean.class);
+        BgBean bgBean = (BgBean) glide.w_.a.m.f.b(tgCjDetailsBean.getBgJson(), BgBean.class);
         HashMap hashMap = new HashMap();
-        hashMap.put(bgBean.getDownloadUrl(), sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
-        bgBean.setBgPath(sb2 + f.w.a.m.c.q(bgBean.getDownloadUrl()));
+        hashMap.put(bgBean.getDownloadUrl(), sb2 + glide.w_.a.m.c.q(bgBean.getDownloadUrl()));
+        bgBean.setBgPath(sb2 + glide.w_.a.m.c.q(bgBean.getDownloadUrl()));
         if (bgBean.getProductBeanList() != null && bgBean.getProductBeanList().size() > 0) {
             for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                hashMap.put(productBean.getDownloadUrl(), str3 + f.w.a.m.c.q(productBean.getDownloadUrl()));
-                productBean.setProductPath(str3 + f.w.a.m.c.q(productBean.getDownloadUrl()));
+                hashMap.put(productBean.getDownloadUrl(), str3 + glide.w_.a.m.c.q(productBean.getDownloadUrl()));
+                productBean.setProductPath(str3 + glide.w_.a.m.c.q(productBean.getDownloadUrl()));
             }
         }
         if (bgBean.getRelevancePendantBeanList() != null && bgBean.getRelevancePendantBeanList().size() > 0) {
             for (BgBean.RelevancePendantBean relevancePendantBean : bgBean.getRelevancePendantBeanList()) {
-                hashMap.put(relevancePendantBean.getDownloadUrl(), sb4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
-                relevancePendantBean.setPendantBgPath(sb4 + f.w.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                hashMap.put(relevancePendantBean.getDownloadUrl(), sb4 + glide.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
+                relevancePendantBean.setPendantBgPath(sb4 + glide.w_.a.m.c.q(relevancePendantBean.getDownloadUrl()));
             }
         }
         this.E.clear();
@@ -1620,7 +1620,7 @@ public class ScTgBuyActivity extends BaseActivity {
         boolean z = true;
         while (it.hasNext()) {
             String str4 = (String) ((Map.Entry) it.next()).getValue();
-            if (!f.w.a.m.e.r(str4)) {
+            if (!glide.w_.a.m.e.r(str4)) {
                 z = false;
             }
             this.E.add(str4);
@@ -1628,7 +1628,7 @@ public class ScTgBuyActivity extends BaseActivity {
         if (z) {
             m0(tgCjDetailsBean.getName(), this.E);
             l();
-            MaterialDetailsActivity.o0(this, f.w.a.m.f.a(tgCjDetailsBean));
+            MaterialDetailsActivity.o0(this, glide.w_.a.m.f.a(tgCjDetailsBean));
             return;
         }
         y(200);

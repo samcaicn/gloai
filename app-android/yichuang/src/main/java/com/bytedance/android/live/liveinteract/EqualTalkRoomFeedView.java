@@ -13,7 +13,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.af;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.c.f;
+import com.bytedance.android.live.liveinteract.api.c_.f;
 import com.bytedance.android.live.liveinteract.multianchor.g.g;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkAnchorApi;
 import com.bytedance.android.live.liveinteract.plantform.model.i;
@@ -259,7 +259,7 @@ public final class EqualTalkRoomFeedView extends FrameLayout implements IInterac
                 float height2 = r0.getHeight() * width;
                 Float f = EqualTalkRoomFeedView.this.k;
                 l.b(f, "mTopMarginRatio");
-                layoutParams.height = (int) ((height2 * f.floatValue()) - height);
+                layoutParams.height = (int) ((height2 * glide.floatValue()) - height);
             } else {
                 HSImageView hSImageView2 = (HSImageView) ZeusTransformUtils.preCheckCast(EqualTalkRoomFeedView.this.a(ZeusTransformUtils.mapRes(R.id.iv_top_bg, "id", "iv_top_bg")), HSImageView.class, "com.byted.broadcast.lite");
                 l.b(hSImageView2, "iv_top_bg");
@@ -278,7 +278,7 @@ public final class EqualTalkRoomFeedView extends FrameLayout implements IInterac
             long optLong = appData.optLong("timestamp");
             if (optLong != this.f4450b && appData.has("ver")) {
                 this.f4450b = optLong;
-                SeiAppData b2 = f.b(appData);
+                SeiAppData b2 = glide.b(appData);
                 l.b(b2, "createSei(appData)");
                 a(b2);
             }
@@ -288,7 +288,7 @@ public final class EqualTalkRoomFeedView extends FrameLayout implements IInterac
     public void onOnlineListChanged() {
         Disposable subscribe;
         Room room = this.f;
-        if (room == null || (subscribe = ((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 2, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"))) == null) {
+        if (room == null || (subscribe = ((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 2, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"))) == null) {
             return;
         }
         this.h.add(subscribe);

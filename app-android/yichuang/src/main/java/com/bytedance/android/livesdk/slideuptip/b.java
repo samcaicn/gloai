@@ -122,7 +122,7 @@ public class b {
                     c = 1;
                     return;
                 }
-                if (com.bytedance.android.livesdk.b.a().d()) {
+                if (com.bytedance.android.livesdk.b_.a().d()) {
                     c = 1;
                     return;
                 }

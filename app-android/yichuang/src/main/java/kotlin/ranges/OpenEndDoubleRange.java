@@ -36,9 +36,6 @@ final class OpenEndDoubleRange implements OpenEndRange<Double> {
     }
 
     @Override // kotlin.ranges.OpenEndRange
-    public Double getStart() {
-        return Double.valueOf(this._start);
-    }
 
     @Override // kotlin.ranges.OpenEndRange
     /* renamed from: getEndExclusive, reason: avoid collision after fix types in other method */

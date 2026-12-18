@@ -31,7 +31,7 @@ android {
 
 // 反编译源码量大：取消 javac 默认 100 条错误上限，便于一次性收集全部编译错误
 tasks.withType<JavaCompile> {
-    options.compilerArgs.addAll(listOf("-Xmaxerrs", "10000"))
+        options.compilerArgs.addAll(listOf("-Xmaxerrs", "50000"))
 }
 
 dependencies {
@@ -68,4 +68,5 @@ dependencies {
     implementation("log4j:log4j:1.2.17")
     implementation("org.apache.logging.log4j:log4j-api:2.23.1")
     implementation("io.netty:netty-tcnative-classes:2.0.65.Final")
+    implementation("javax.inject:javax.inject:1")
 }

@@ -19,19 +19,19 @@ import java.util.concurrent.Executor;
 /* compiled from: LightenImageRequestBuilder.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class s {
-    public static final s a = new s(new com.bytedance.lighten.a.a.a(Collections.emptyList())).a(Uri.parse(""));
+    public static final s a = new s(new com.bytedance.lighten.a.a_.a(Collections.emptyList())).a(Uri.parse(""));
     private u A;
     private String C;
     private Executor D;
     private k F;
     private ImageView G;
-    private com.bytedance.lighten.a.c.i H;
-    private com.bytedance.lighten.a.c.j I;
-    private com.bytedance.lighten.a.c.l J;
+    private com.bytedance.lighten.a.c_.i H;
+    private com.bytedance.lighten.a.c_.j I;
+    private com.bytedance.lighten.a.c_.l J;
     private boolean K;
     private boolean L;
-    private com.bytedance.lighten.a.a.a M;
-    private com.bytedance.lighten.a.c.d O;
+    private com.bytedance.lighten.a.a_.a M;
+    private com.bytedance.lighten.a.c_.d O;
     private Uri b;
     private Context c;
     private Drawable o;
@@ -69,7 +69,7 @@ public class s {
         this.b = com.bytedance.lighten.a.d.c.a(str);
     }
 
-    public s(com.bytedance.lighten.a.a.a aVar) {
+    public s(com.bytedance.lighten.a.a_.a aVar) {
         this.M = aVar;
     }
 
@@ -210,8 +210,8 @@ public class s {
         p.a(a());
     }
 
-    public void a(com.bytedance.lighten.a.c.i iVar) {
-        com.bytedance.lighten.a.c.i iVar2 = (com.bytedance.lighten.a.c.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.bytedance.lighten.a.c.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void a(com.bytedance.lighten.a.c_.i iVar) {
+        com.bytedance.lighten.a.c_.i iVar2 = (com.bytedance.lighten.a.c_.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.bytedance.lighten.a.c_.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.F == null && this.G == null) {
             throw new IllegalArgumentException("Lighten:needs SmartImageView to display, use with(view)");
         }
@@ -226,7 +226,7 @@ public class s {
         if (this.b != null) {
             return false;
         }
-        com.bytedance.lighten.a.a.a aVar = this.M;
+        com.bytedance.lighten.a.a_.a aVar = this.M;
         if (aVar != null && !aVar.b()) {
             return false;
         }
@@ -250,7 +250,7 @@ public class s {
         return this.N;
     }
 
-    public com.bytedance.lighten.a.c.d f() {
+    public com.bytedance.lighten.a.c_.d f() {
         return this.O;
     }
 
@@ -346,15 +346,15 @@ public class s {
         return this.E;
     }
 
-    public com.bytedance.lighten.a.c.i D() {
+    public com.bytedance.lighten.a.c_.i D() {
         return this.H;
     }
 
-    public com.bytedance.lighten.a.c.j E() {
+    public com.bytedance.lighten.a.c_.j E() {
         return this.I;
     }
 
-    public com.bytedance.lighten.a.c.l F() {
+    public com.bytedance.lighten.a.c_.l F() {
         return this.J;
     }
 
@@ -390,7 +390,7 @@ public class s {
         return this.u;
     }
 
-    public com.bytedance.lighten.a.a.a O() {
+    public com.bytedance.lighten.a.a_.a O() {
         return this.M;
     }
 }

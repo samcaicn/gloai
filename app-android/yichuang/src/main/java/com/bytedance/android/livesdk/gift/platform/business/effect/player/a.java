@@ -107,7 +107,7 @@ public class a {
         t.a().removeCallbacks(this.h);
         ILiveGiftPlayController c = c();
         if (c == null) {
-            com.bytedance.android.live.core.b.a.c("GiftCtlManager", "play gift video fail, because player is null.");
+            com.bytedance.android.live.core.b_.a.c("GiftCtlManager", "play gift video fail, because player is null.");
             return;
         }
         this.j = j;
@@ -145,7 +145,7 @@ public class a {
         boolean e = e();
         ILiveGiftPlayController iLiveGiftPlayController = this.e;
         boolean z = iLiveGiftPlayController != null && iLiveGiftPlayController.isPlaying();
-        com.bytedance.android.live.core.b.a.b("GiftCtlManager", "timer start :message = " + e + ", media-playing = " + z + ", playEnd = " + this.i);
+        com.bytedance.android.live.core.b_.a.b("GiftCtlManager", "timer start :message = " + e + ", media-playing = " + z + ", playEnd = " + this.i);
         if (e || z || !this.i) {
             f();
         } else {
@@ -162,8 +162,8 @@ public class a {
     }
 
     public void a() {
-        com.bytedance.android.live.core.b.a.a(3, "GiftCtlManager", Thread.currentThread().getStackTrace());
-        com.bytedance.android.live.core.b.a.b("GiftCtlManager", "controller release() called with [" + this.e + "]");
+        com.bytedance.android.live.core.b_.a.a(3, "GiftCtlManager", Thread.currentThread().getStackTrace());
+        com.bytedance.android.live.core.b_.a.b("GiftCtlManager", "controller release() called with [" + this.e + "]");
         ILiveGiftPlayController iLiveGiftPlayController = this.e;
         if (iLiveGiftPlayController != null) {
             iLiveGiftPlayController.stopWhenSlideSwitch();

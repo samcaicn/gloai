@@ -37,9 +37,9 @@ public class a {
     private ConcurrentHashMap<Integer, Pair> u = new ConcurrentHashMap<>();
     public String j = null;
     public JSONObject k = null;
-    public Map<String, com.ss.videoarch.strategy.inferenceEngine.c.a.a> l = new LinkedHashMap<String, com.ss.videoarch.strategy.inferenceEngine.c.a.a>() { // from class: com.ss.videoarch.strategy.inferenceEngine.c.a.1
+    public Map<String, com.ss.videoarch.strategy.inferenceEngine.c.a_.a> l = new LinkedHashMap<String, com.ss.videoarch.strategy.inferenceEngine.c.a_.a>() { // from class: com.ss.videoarch.strategy.inferenceEngine.c.a_.1
         @Override // java.util.LinkedHashMap
-        public boolean removeEldestEntry(Map.Entry<String, com.ss.videoarch.strategy.inferenceEngine.c.a.a> entry) {
+        public boolean removeEldestEntry(Map.Entry<String, com.ss.videoarch.strategy.inferenceEngine.c.a_.a> entry) {
             return size() > 20;
         }
     };
@@ -140,7 +140,7 @@ public class a {
         JSONObject jSONObject2;
         double d2;
         String str3;
-        com.ss.videoarch.strategy.inferenceEngine.c.a.a aVar;
+        com.ss.videoarch.strategy.inferenceEngine.c.a_.a aVar;
         int a2 = a(str2);
         if (a2 == 0) {
             return t;
@@ -163,7 +163,7 @@ public class a {
         }
         int optInt = jSONObject2.has("retryTotalCount") ? jSONObject2.optInt("retryTotalCount") : 0;
         int optInt2 = jSONObject2.has("stallTotalCount") ? jSONObject2.optInt("stallTotalCount") : 0;
-        if (optInt != this.f1372e || (str3 = this.j) == null || (aVar = (com.ss.videoarch.strategy.inferenceEngine.c.a.a) ZeusTransformUtils.preCheckCast(this.l.get(str3), com.ss.videoarch.strategy.inferenceEngine.c.a.a.class, "com.byted.broadcast.lite")) == null) {
+        if (optInt != this.f1372e || (str3 = this.j) == null || (aVar = (com.ss.videoarch.strategy.inferenceEngine.c.a_.a) ZeusTransformUtils.preCheckCast(this.l.get(str3), com.ss.videoarch.strategy.inferenceEngine.c.a_.a.class, "com.byted.broadcast.lite")) == null) {
             d2 = 1.0d;
         } else {
             optInt2 = aVar.b;
@@ -205,7 +205,7 @@ public class a {
     }
 
     public void a(JSONObject jSONObject, int i2) {
-        com.ss.videoarch.strategy.inferenceEngine.c.a.a aVar = new com.ss.videoarch.strategy.inferenceEngine.c.a.a();
+        com.ss.videoarch.strategy.inferenceEngine.c.a_.a aVar = new com.ss.videoarch.strategy.inferenceEngine.c.a_.a();
         if (jSONObject != null) {
             aVar.a = jSONObject.optString("sessionId");
             aVar.b = jSONObject.optInt("stallTotalCount");
@@ -240,7 +240,7 @@ public class a {
             Method dump skipped, instructions count: 418
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.strategy.inferenceEngine.c.a.a(java.lang.String, java.lang.String, boolean, com.ss.videoarch.strategy.c.a):org.json.JSONObject");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.strategy.inferenceEngine.c.a_.a(java.lang.String, java.lang.String, boolean, com.ss.videoarch.strategy.c.a):org.json.JSONObject");
     }
 
     private int a(String str) {

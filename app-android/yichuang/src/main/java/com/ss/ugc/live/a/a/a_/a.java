@@ -1,7 +1,7 @@
-package com.ss.ugc.live.a.a.a;
+package com.ss.ugc.live.a.a.a_;
 
 import android.content.Context;
-import com.ss.ugc.live.a.a.c;
+import com.ss.ugc.live.a.a.c_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.File;
 
@@ -17,7 +17,7 @@ public class a implements b {
         this.b = wrapperContext.getDir("gift_resource", 0).getAbsolutePath();
     }
 
-    @Override // com.ss.ugc.live.a.a.a.b
+    @Override // com.ss.ugc.live.a.a.a_.b
     public String a(c cVar) {
         return this.b + File.separator + cVar.a() + File.separator + cVar.e() + File.separator;
     }

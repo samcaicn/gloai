@@ -29,8 +29,8 @@ public class f extends RecyclerView.ViewHolder {
         this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.gift.doodle.f.1
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
-                if (f.this.d != null) {
-                    f.this.d.a(f.this, doodleTemplate);
+                if (glide.this.d != null) {
+                    glide.this.d.a(glide.this, doodleTemplate);
                 }
             }
         });

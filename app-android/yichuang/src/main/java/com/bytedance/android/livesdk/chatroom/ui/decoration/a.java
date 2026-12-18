@@ -92,7 +92,7 @@ public class a extends RecyclerView.Adapter<AbstractC0071a<RoomDecoration>> {
         ImageView a;
         View.OnClickListener b;
 
-        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a.AbstractC0071a
+        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a_.AbstractC0071a
         public /* synthetic */ void a(RoomDecoration roomDecoration) {
             a2((RoomDecoration) ZeusTransformUtils.preCheckCast(roomDecoration, RoomDecoration.class, "com.byted.broadcast.lite"));
         }
@@ -138,7 +138,7 @@ public class a extends RecyclerView.Adapter<AbstractC0071a<RoomDecoration>> {
         ImageView a;
         View.OnClickListener b;
 
-        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a.AbstractC0071a
+        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a_.AbstractC0071a
         public /* synthetic */ void a(RoomDecoration roomDecoration) {
             a2((RoomDecoration) ZeusTransformUtils.preCheckCast(roomDecoration, RoomDecoration.class, "com.byted.broadcast.lite"));
         }

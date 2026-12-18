@@ -93,7 +93,7 @@ public final class InteractionPlayScene extends Scene {
                 sb.append(interactionPlayOpenResp != null ? interactionPlayOpenResp.getA() : null);
                 sb.append(", prompts:");
                 sb.append(interactionPlayOpenResp != null ? interactionPlayOpenResp.getB() : null);
-                com.bytedance.android.live.core.b.a.e("InteractionPlayScene", sb.toString());
+                com.bytedance.android.live.core.b_.a.e("InteractionPlayScene", sb.toString());
                 InteractionPlayScene.this.a(interactionPlayOpenResp != null ? interactionPlayOpenResp.getB() : null, this.b, this.c);
                 return;
             }
@@ -143,7 +143,7 @@ public final class InteractionPlayScene extends Scene {
 
         public final void a(int i, String str) {
             InteractionPlayScene.this.a(str, this.b, this.c);
-            com.bytedance.android.live.core.b.a.e("InteractionPlayScene", "openInteractionPlay error errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("InteractionPlayScene", "openInteractionPlay error errorCode: " + i + ", errMsg: " + str);
             InteractionPlayScene.this.g = false;
         }
     }

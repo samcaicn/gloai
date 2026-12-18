@@ -17,7 +17,7 @@ import butterknife.ButterKnife;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.adapter.GameGoldAdapter;
 import com.luxin.yichuang.bean.GameInfoBean;
-import f.w.a.m.i;
+import glide.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -85,8 +85,8 @@ public class GameOneGoldView extends LinearLayout {
 
         @Override // java.lang.Runnable
         public void run() {
-            GameOneGoldView.this.e = f.r.a.g.b.d;
-            GameOneGoldView.this.f226f = f.r.a.g.b.e;
+            GameOneGoldView.this.e = glide.r_.a.g.b.d;
+            GameOneGoldView.this.f226f = glide.r_.a.g.b.e;
             GameOneGoldView gameOneGoldView = GameOneGoldView.this;
             gameOneGoldView.setTranslationX(gameOneGoldView.e);
             GameOneGoldView gameOneGoldView2 = GameOneGoldView.this;
@@ -122,8 +122,8 @@ public class GameOneGoldView extends LinearLayout {
         super(context, attributeSet, i);
         this.a = new ArrayList();
         ButterKnife.bind(this, LayoutInflater.from(context).inflate(R.layout.view_game_one_gold, (ViewGroup) this, true));
-        if (f.r.a.g.b.b.size() > 0) {
-            Iterator<GameInfoBean> it = f.r.a.g.b.b.iterator();
+        if (glide.r_.a.g.b.b.size() > 0) {
+            Iterator<GameInfoBean> it = glide.r_.a.g.b.b.iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
@@ -149,9 +149,9 @@ public class GameOneGoldView extends LinearLayout {
 
     public final int f(int i, int i2) {
         int nextInt = new Random().nextInt((i - i2) + 1) + i2;
-        f.w.a.m.a.b("aaat", "max:" + i);
-        f.w.a.m.a.b("aaat", "min:" + i2);
-        f.w.a.m.a.b("aaat", "randomNumber:" + nextInt);
+        glide.w_.a.m.a.b("aaat", "max:" + i);
+        glide.w_.a.m.a.b("aaat", "min:" + i2);
+        glide.w_.a.m.a.b("aaat", "randomNumber:" + nextInt);
         return nextInt;
     }
 
@@ -165,7 +165,7 @@ public class GameOneGoldView extends LinearLayout {
                 if (str.length() == 4) {
                     this.tv_gold_end_num.setText(str);
                     this.tv_gold_end_num2.setText("尾号：" + str);
-                    f.w.a.m.a.b("aaat", "info:" + str);
+                    glide.w_.a.m.a.b("aaat", "info:" + str);
                     switch (new Random().nextInt(10) + 1) {
                         case 1:
                             int f2 = f(20000000, 10000000);
@@ -339,8 +339,8 @@ public class GameOneGoldView extends LinearLayout {
             float r5 = r4.getTranslationY()
             r4.f226f = r5
             float r0 = r4.e
-            f.r.a.g.b.d = r0
-            f.r.a.g.b.e = r5
+            glide.r_.a.g.b.d = r0
+            glide.r_.a.g.b.e = r5
             java.lang.StringBuilder r5 = new java.lang.StringBuilder
             r5.<init>()
             float r0 = r4.e
@@ -351,7 +351,7 @@ public class GameOneGoldView extends LinearLayout {
             r5.append(r0)
             java.lang.String r5 = r5.toString()
             java.lang.String r0 = "game_wz"
-            f.w.a.m.i.m(r0, r5)
+            glide.w_.a.m.i.m(r0, r5)
             goto L70
         L64:
             float r0 = r5.getRawX()
@@ -378,14 +378,14 @@ public class GameOneGoldView extends LinearLayout {
                 if (split.length == 2) {
                     float parseFloat = Float.parseFloat(split[0]);
                     float parseFloat2 = Float.parseFloat(split[1]);
-                    f.r.a.g.b.d = parseFloat;
-                    f.r.a.g.b.e = parseFloat2;
+                    glide.r_.a.g.b.d = parseFloat;
+                    glide.r_.a.g.b.e = parseFloat2;
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (f.r.a.g.b.d != 0.0f || f.r.a.g.b.e != 0.0f) {
+        if (glide.r_.a.g.b.d != 0.0f || glide.r_.a.g.b.e != 0.0f) {
             post(new b());
         }
         super.setVisibility(i);

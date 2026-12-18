@@ -1,8 +1,8 @@
 package com.bytedance.android.live.liveinteract.chatroom.chatroom.api;
 
 import com.bytedance.android.live.liveinteract.api.data.LinkAutoMatchModel;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f.a;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f.c;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f_.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f_.c;
 import com.bytedance.android.live.network.response.b;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomLinkInfo;
@@ -44,7 +44,7 @@ public interface LinkPKApi {
     Observable<d<com.bytedance.android.live.liveinteract.api.data.b>> finishMode(@Query("mode") int i, @Query("channel_id") long j);
 
     @GET("/webcast/openapi/linkmic/battle/get_settings/")
-    Single<d<com.bytedance.android.livesdk.chatroom.g.a.a>> getAnchorBattleSetting(@Query("room_id") long j, @Query("open_id") String str, @Query("user_id") String str2, @Query("scene") int i);
+    Single<d<com.bytedance.android.livesdk.chatroom.g_.a_.a>> getAnchorBattleSetting(@Query("room_id") long j, @Query("open_id") String str, @Query("user_id") String str2, @Query("scene") int i);
 
     @GET("/hotsoon/linkmic/v3/battle/mode_get/")
     Observable<d<List<Object>>> getMode(@Query("mode") int i);

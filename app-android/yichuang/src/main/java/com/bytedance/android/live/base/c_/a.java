@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.c;
+package com.bytedance.android.live.base.c_;
 
 /* compiled from: ApiException.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */

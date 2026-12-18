@@ -1,4 +1,4 @@
-package com.lynx.tasm.c;
+package com.lynx.tasm.c_;
 
 import android.util.Pair;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

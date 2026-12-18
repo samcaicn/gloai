@@ -1,4 +1,4 @@
-package io.netty.handler.codec.http.cookie;
+package io.netty.handler.codec.http.cookie_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
 public interface Cookie extends Comparable<Cookie> {

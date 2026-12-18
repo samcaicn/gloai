@@ -1,4 +1,4 @@
-package com.facebook.imagepipeline.b;
+package com.facebook.imagepipeline.b_;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -125,7 +125,7 @@ public abstract class f {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: PlatformBitmapFactory.java */
-    /* renamed from: com.facebook.imagepipeline.b.f$1, reason: invalid class name */
+    /* renamed from: com.facebook.imagepipeline.b_.f$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] a;

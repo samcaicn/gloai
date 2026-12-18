@@ -1,4 +1,4 @@
-package com.bytedance.android.monitor.b;
+package com.bytedance.android.monitor.b_;
 
 import org.json.JSONObject;
 
@@ -12,7 +12,7 @@ public abstract class b extends a {
         this.a = str;
     }
 
-    @Override // com.bytedance.android.monitor.b.a, com.bytedance.android.monitor.b.f
+    @Override // com.bytedance.android.monitor.b_.a, com.bytedance.android.monitor.b_.f
     public JSONObject a() {
         JSONObject a = super.a();
         com.bytedance.android.monitor.util.e.a(a, "event_type", this.a);

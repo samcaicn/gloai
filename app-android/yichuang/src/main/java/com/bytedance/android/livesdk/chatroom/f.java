@@ -234,7 +234,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     private boolean v = false;
     private final IStartLiveManager.IOnStartClickListener Y = new IStartLiveManager.IOnStartClickListener() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$d5wKxFsVXQfZUUa71IA1gIoUroM
         public final void onStartClicked() {
-            f.this.L();
+            glide.this.L();
         }
     };
     private final Handler aa = new Handler(Looper.getMainLooper()) { // from class: com.bytedance.android.livesdk.chatroom.f.1
@@ -244,7 +244,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             if (message.what != 28) {
                 return;
             }
-            f.this.W.startInteraction();
+            glide.this.W.startInteraction();
         }
     };
     private boolean af = false;
@@ -373,7 +373,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         if (a3 != null && d != null) {
             a3.remove("ecom_live_params");
         }
-        com.bytedance.android.live.core.b.a.b("ttlive_room", "LivePlayFragment#onCreate, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
+        com.bytedance.android.live.core.b_.a.b("ttlive_room", "LivePlayFragment#onCreate, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
         com.bytedance.android.livesdk.ao.b.at.setValue("");
         this.ab.put("time", String.valueOf(System.currentTimeMillis() - this.ad));
         this.ab.put("location", "finish live play oncreate");
@@ -418,7 +418,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         IRoomEventHub eventHub = iLivePlayerClient.getEventHub();
         eventHub.getSeiUpdate().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$1cXs21_inwafV78EuVY76W1YoJs
             public final void onChanged(Object obj) {
-                f.this.c((String) obj);
+                glide.this.c((String) obj);
             }
         });
         if (Boolean.TRUE.equals(eventHub.getFirstFrame().getValue())) {
@@ -426,7 +426,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         }
         eventHub.getFirstFrame().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$-hL2UrvBRU2xKrNDVyF6t8rl18Q
             public final void onChanged(Object obj) {
-                f.this.j((Boolean) obj);
+                glide.this.j((Boolean) obj);
             }
         });
     }
@@ -442,47 +442,47 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         LiveZygoteEventHub j = this.X.getJ();
         j.f().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$JywXG3X4xviLV2qEfDLWcPf2kGU
             public final void onChanged(Object obj) {
-                f.this.i((Boolean) obj);
+                glide.this.i((Boolean) obj);
             }
         });
         j.m().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$VO4_oFmTX-dps-ULAxw849VkRAE
             public final void onChanged(Object obj) {
-                f.this.d((String) obj);
+                glide.this.d((String) obj);
             }
         });
         j.e().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$C9eb62n51qllup8t_TgSLV3s4LU
             public final void onChanged(Object obj) {
-                f.this.h((Boolean) obj);
+                glide.this.h((Boolean) obj);
             }
         });
         j.h().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$i1otyI6iXQd9S9USgF8iLgVUMu8
             public final void onChanged(Object obj) {
-                f.this.d((Room) obj);
+                glide.this.d((Room) obj);
             }
         });
         j.i().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$73EWb0XnE_gGFQ2b5uqSTAS1Eyo
             public final void onChanged(Object obj) {
-                f.this.g((Boolean) obj);
+                glide.this.g((Boolean) obj);
             }
         });
         j.r().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$WxTTG5rU5ACKdyShi9-8bGQfGrA
             public final void onChanged(Object obj) {
-                f.this.f((Boolean) obj);
+                glide.this.f((Boolean) obj);
             }
         });
         j.s().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$UjDkHFJ26dxt-omI_REpJ2kAW7k
             public final void onChanged(Object obj) {
-                f.this.e((Boolean) obj);
+                glide.this.e((Boolean) obj);
             }
         });
         j.t().a(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$j6Iq4TsIKIIQI82TMjEG7MW0iaQ
             public final void onChanged(Object obj) {
-                f.this.d((Boolean) obj);
+                glide.this.d((Boolean) obj);
             }
         }, true);
         j.d().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$mJntkMhIwxLVgm1rrFL6Mplhs8A
             public final void onChanged(Object obj) {
-                f.this.c((Boolean) obj);
+                glide.this.c((Boolean) obj);
             }
         });
     }
@@ -494,7 +494,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             a(new RoomControllerCall() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$bOYmbW-rFWH6Org48Tv2gxVBeLk
                 @Override // com.bytedance.android.livesdk.chatroom.utils.RoomControllerCall
                 public final void call(ILiveRoomController iLiveRoomController) {
-                    f.a(iLiveRoomController);
+                    glide.a(iLiveRoomController);
                 }
             });
         } else {
@@ -584,13 +584,13 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             try {
                 j = Long.parseLong(bundle.getString("live.intent.extra.ROOM_ID"));
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.a(4, "LivePlayFragment", e.getStackTrace());
+                com.bytedance.android.live.core.b_.a.a(4, "LivePlayFragment", e.getStackTrace());
             }
         }
         RoomSession a2 = new RoomSession.a().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a(new Function0() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$7PfqQqf4Tx2kHdEmj9sh8s4_Xco
             public final Object invoke() {
                 RoomContext l;
-                l = f.this.l();
+                l = glide.this.l();
                 return l;
             }
         }).a(j).a(bundle.getString("live.intent.extra.USER_ID", "")).a(this.r).a((LifecycleOwner) this).a(getArguments()).a();
@@ -718,7 +718,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         this.ae = view;
-        com.bytedance.android.live.core.b.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
+        com.bytedance.android.live.core.b_.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
         this.w = (HSImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_background_view, "id", "live_background_view")), HSImageView.class, "com.byted.broadcast.lite");
         this.E = view.findViewById(ZeusTransformUtils.mapRes(R.id.live_background_cover, "id", "live_background_cover"));
         this.y = (ViewGroup) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_loading_view_container, "id", "live_loading_view_container")), ViewGroup.class, "com.byted.broadcast.lite");
@@ -736,7 +736,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         } else {
             this.A.setVisibility(8);
         }
-        com.bytedance.android.live.core.b.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated1, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
+        com.bytedance.android.live.core.b_.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated1, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(this.r.b("interaction_layer_margin_top", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (intValue > 0) {
             this.u.a(view.findViewById(ZeusTransformUtils.mapRes(R.id.interaction_layer_top_margin_bg, "id", "interaction_layer_top_margin_bg")));
@@ -745,14 +745,14 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         DouyinLoadingLayout douyinLoadingLayout = new DouyinLoadingLayout((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         this.C = douyinLoadingLayout;
         this.y.addView(douyinLoadingLayout);
-        com.bytedance.android.live.core.b.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated2, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
+        com.bytedance.android.live.core.b_.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated2, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
         this.W.addTask(new StartInteractionTask(this.X, this.D, this.F));
         this.W.addTask(new StopInteractionTask(this.X));
         com.bytedance.ies.sdk.widgets.g a2 = com.bytedance.ies.sdk.widgets.g.a(this, this.ae);
         this.S = a2;
-        a2.a(com.bytedance.android.livesdk.m.a());
+        a2.a(com.bytedance.android.livesdk.m_.a());
         this.S.a(this.r);
-        com.bytedance.android.live.core.b.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated3, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
+        com.bytedance.android.live.core.b_.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#onViewCreated3, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
         k();
         g();
     }
@@ -761,7 +761,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         this.U.a.post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$VXXNvY_vkqljZ8uXcy8PZkszWpo
             @Override // java.lang.Runnable
             public final void run() {
-                f.this.K();
+                glide.this.K();
             }
         });
     }
@@ -783,7 +783,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                 ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).setRequestedOrientation(this.X.getW());
             }
         } catch (Exception unused) {
-            com.bytedance.android.live.core.b.a.c("ttlive_room", "setRequestedOrientation wrong");
+            com.bytedance.android.live.core.b_.a.c("ttlive_room", "setRequestedOrientation wrong");
         }
         this.aj = (TelephonyManager) ZeusTransformUtils.preCheckCast(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(requireContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getSystemService("phone"), TelephonyManager.class, "com.byted.broadcast.lite");
         int checkSelfPermission = Build.VERSION.SDK_INT >= 23 ? ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(requireContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).checkSelfPermission("android.permission.READ_PHONE_STATE") : 0;
@@ -869,7 +869,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         this.t.o();
         if (this.af) {
             this.af = false;
-            com.bytedance.android.live.core.b.a.c("LivePlayFragment.onResume", "restarting detached live room from mix room");
+            com.bytedance.android.live.core.b_.a.c("LivePlayFragment.onResume", "restarting detached live room from mix room");
             H().startRoom("draw");
         }
     }
@@ -922,13 +922,13 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         if (this.X.getZ() != LiveMode.AUDIO) {
             this.T = (LiveGuessDrawPlayWidget) ZeusTransformUtils.preCheckCast(this.S.a(ZeusTransformUtils.mapRes(R.id.draw_guess_container, "id", "draw_guess_container"), LiveGuessDrawPlayWidget.class, false), LiveGuessDrawPlayWidget.class, "com.byted.broadcast.lite");
         }
-        com.bytedance.android.live.core.b.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#prepareWidget, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
+        com.bytedance.android.live.core.b_.a.b("LivePlayFragment", hashCode() + " LivePlayFragment#prepareWidget, roomId=" + this.X.getAl() + ", userId=" + this.X.getAm());
         LivePlayerWidget livePlayerWidget = new LivePlayerWidget(this.X);
         this.U = livePlayerWidget;
         livePlayerWidget.f = new Function0() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$Iu9J5qE8ae8mN1T1C4vJOc9BA_0
             public final Object invoke() {
                 IRoomEngine J;
-                J = f.this.J();
+                J = glide.this.J();
                 return J;
             }
         };
@@ -944,14 +944,14 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                     return new RoomContext();
                 }
             });
-            com.bytedance.android.live.core.b.a.c("LivePlayFragment", "CreateRoomContext this=" + hashCode() + " context=" + ((RoomContext) ZeusTransformUtils.preCheckCast(this.s.a(), RoomContext.class, "com.byted.broadcast.lite")).hashCode());
+            com.bytedance.android.live.core.b_.a.c("LivePlayFragment", "CreateRoomContext this=" + hashCode() + " context=" + ((RoomContext) ZeusTransformUtils.preCheckCast(this.s.a(), RoomContext.class, "com.byted.broadcast.lite")).hashCode());
         }
         return (RoomContext) ZeusTransformUtils.preCheckCast(this.s.a(), RoomContext.class, "com.byted.broadcast.lite");
     }
 
     private void m() {
         if (this.s != null) {
-            com.bytedance.android.live.core.b.a.c("LivePlayFragment", "DisposeRoomContext this=" + hashCode() + " context=" + ((RoomContext) ZeusTransformUtils.preCheckCast(this.s.a(), RoomContext.class, "com.byted.broadcast.lite")).hashCode());
+            com.bytedance.android.live.core.b_.a.c("LivePlayFragment", "DisposeRoomContext this=" + hashCode() + " context=" + ((RoomContext) ZeusTransformUtils.preCheckCast(this.s.a(), RoomContext.class, "com.byted.broadcast.lite")).hashCode());
             ((Disposable) ZeusTransformUtils.preCheckCast(this.s.b(), Disposable.class, "com.byted.broadcast.lite")).dispose();
             this.s = null;
         }
@@ -965,57 +965,57 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         if (!this.v) {
             a(HorizontalPlayEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$jpmZujZn9t8lu6wOKbbrNNSvwng
                 public final void accept(Object obj) {
-                    f.this.a((HorizontalPlayEvent) obj);
+                    glide.this.a((HorizontalPlayEvent) obj);
                 }
             });
             a(y.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$-CZYhSSMCgL6q86aP2M01mfFLeE
                 public final void accept(Object obj) {
-                    f.this.a((y) obj);
+                    glide.this.a((y) obj);
                 }
             });
             a(aa.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$I0dE2n0Xz2tQSZgdslsQUurjxNs
                 public final void accept(Object obj) {
-                    f.this.a((aa) obj);
+                    glide.this.a((aa) obj);
                 }
             });
             a(JumpToOtherRoomEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$U9mzmK0hcaJwGLaBUVucKzTiyR8
                 public final void accept(Object obj) {
-                    f.this.a((JumpToOtherRoomEvent) obj);
+                    glide.this.a((JumpToOtherRoomEvent) obj);
                 }
             });
             a(ac.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$4RTfOkd6dCBzrVZsZps94G1b4I4
                 public final void accept(Object obj) {
-                    f.this.a((ac) obj);
+                    glide.this.a((ac) obj);
                 }
             });
             a(LogEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$VmlDyOR_XMg9eYhPNz6zTagmsT8
                 public final void accept(Object obj) {
-                    f.this.a((LogEvent) obj);
+                    glide.this.a((LogEvent) obj);
                 }
             });
             a(com.bytedance.android.livesdk.chatroom.event.ap.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$eeUK0bJup4rScCUxSc7vjH_dkNg
                 public final void accept(Object obj) {
-                    f.this.a((com.bytedance.android.livesdk.chatroom.event.ap) obj);
+                    glide.this.a((com.bytedance.android.livesdk.chatroom.event.ap) obj);
                 }
             });
             a(LandscapeSpiltAreaShowEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$rFHPqJaJiXfrIQ6k_XZNox8VGeE
                 public final void accept(Object obj) {
-                    f.this.a((LandscapeSpiltAreaShowEvent) obj);
+                    glide.this.a((LandscapeSpiltAreaShowEvent) obj);
                 }
             });
             a(SwitchPlayStatusByNotifyEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$b5ehY1bvoN6FvfOel3Nzzbz-XtM
                 public final void accept(Object obj) {
-                    f.this.a((SwitchPlayStatusByNotifyEvent) obj);
+                    glide.this.a((SwitchPlayStatusByNotifyEvent) obj);
                 }
             });
             a(PauseByNotifyEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$8ejGOS8gFZl-XLQ0nR-q7RpIM8M
                 public final void accept(Object obj) {
-                    f.this.a((PauseByNotifyEvent) obj);
+                    glide.this.a((PauseByNotifyEvent) obj);
                 }
             });
             a(SwitchScreenAndOpenRechargeEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$JSdgG3e4DNoAytVQAbtI6dMrdn0
                 public final void accept(Object obj) {
-                    f.this.a((SwitchScreenAndOpenRechargeEvent) obj);
+                    glide.this.a((SwitchScreenAndOpenRechargeEvent) obj);
                 }
             });
             this.v = true;
@@ -1148,7 +1148,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     public void setRefreshStatusObservable(Object obj) {
         ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(((PublishSubject) ZeusTransformUtils.preCheckCast(obj, PublishSubject.class, "com.byted.broadcast.lite")).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(this)), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$j_0F3YFRMCijMDmIddrueuxkdTA
             public final void accept(Object obj2) {
-                f.this.b((Boolean) obj2);
+                glide.this.b((Boolean) obj2);
             }
         }, com.bytedance.android.live.core.rxutils.j.b());
     }
@@ -1164,7 +1164,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
     public void setScrollStatusObservable(Object obj) {
         ((com.bytedance.android.live.core.rxutils.autodispose.y) ZeusTransformUtils.preCheckCast(((PublishSubject) ZeusTransformUtils.preCheckCast(obj, PublishSubject.class, "com.byted.broadcast.lite")).as(com.bytedance.android.live.core.rxutils.autodispose.d.a(this)), com.bytedance.android.live.core.rxutils.autodispose.y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$xuAul9SxVm_gkXQK2oUKhlsaoz4
             public final void accept(Object obj2) {
-                f.this.a((Boolean) obj2);
+                glide.this.a((Boolean) obj2);
             }
         }, com.bytedance.android.live.core.rxutils.j.b());
     }
@@ -1211,22 +1211,22 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             @Override // com.bytedance.android.livesdk.chatroom.widget.IVideoViewSizeGetter
             public Rect a() {
                 Rect rect = new Rect();
-                f.this.U.a.getRenderView().getSelfView().getGlobalVisibleRect(rect);
+                glide.this.U.a.getRenderView().getSelfView().getGlobalVisibleRect(rect);
                 return rect;
             }
 
             @Override // com.bytedance.android.livesdk.chatroom.widget.IVideoViewSizeGetter
             public int b() {
-                return f.this.X.getZ();
+                return glide.this.X.getZ();
             }
 
             @Override // com.bytedance.android.livesdk.chatroom.widget.IVideoViewSizeGetter
             public Rect c() {
-                if (f.this.getView() == null || f.this.getView().findViewById(ZeusTransformUtils.mapRes(R.id.fragment_container, "id", "fragment_container")) == null) {
+                if (glide.this.getView() == null || glide.this.getView().findViewById(ZeusTransformUtils.mapRes(R.id.fragment_container, "id", "fragment_container")) == null) {
                     return null;
                 }
                 Rect rect = new Rect();
-                f.this.getView().findViewById(ZeusTransformUtils.mapRes(R.id.fragment_container, "id", "fragment_container")).getGlobalVisibleRect(rect);
+                glide.this.getView().findViewById(ZeusTransformUtils.mapRes(R.id.fragment_container, "id", "fragment_container")).getGlobalVisibleRect(rect);
                 return rect;
             }
         });
@@ -1276,22 +1276,22 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         this.G.a(this.r, false, new e.a() { // from class: com.bytedance.android.livesdk.chatroom.f.3
             @Override // com.bytedance.android.live.room.e.a
             public void a(int i) {
-                if (f.this.X.getD() != LiveRoomState.LIVE_STARTED) {
+                if (glide.this.X.getD() != LiveRoomState.LIVE_STARTED) {
                     return;
                 }
                 if (i == 3) {
-                    f.this.X.b(true);
+                    glide.this.X.b(true);
                 } else if (i == 2) {
-                    f.this.X.b(false);
+                    glide.this.X.b(false);
                 }
             }
 
             @Override // com.bytedance.android.live.room.e.a
             public void a(dp dpVar) {
-                if (dpVar == null || f.this.X.getD() != LiveRoomState.LIVE_STARTED) {
+                if (dpVar == null || glide.this.X.getD() != LiveRoomState.LIVE_STARTED) {
                     return;
                 }
-                f.this.a(dpVar);
+                glide.this.a(dpVar);
             }
         }, enterRoomExtra);
         l.c().a(Boolean.valueOf(this.G.h()));
@@ -1302,13 +1302,13 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         childFragmentManager.beginTransaction().add(ZeusTransformUtils.mapRes(R.id.fragment_container, "id", "fragment_container"), this.G.d(), "AbsInteractionFragment").commitAllowingStateLoss();
         this.G.d().getLifecycle().addObserver(new GenericLifecycleObserver() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$QYWaX7-i6joYgq6Zp8PNHB8NK7o
             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
-                f.this.b(lifecycleOwner, event);
+                glide.this.b(lifecycleOwner, event);
             }
         });
         this.G.a(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$i5lwQboV7AJZeg6InSLuOVD5xfU
             @Override // java.lang.Runnable
             public final void run() {
-                f.this.c(room);
+                glide.this.c(room);
             }
         });
         l().t().a(room);
@@ -1338,7 +1338,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
      */
     /* JADX WARN: Code restructure failed: missing block: B:36:0x0187, code lost:
     
-        com.bytedance.android.live.core.b.a.a(4, "LivePlayFragment", r13.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(4, "LivePlayFragment", r13.getStackTrace());
      */
     /* JADX WARN: Removed duplicated region for block: B:28:0x019a  */
     /*
@@ -1626,11 +1626,11 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                 }
                 ((DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.al.h.k().b().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite")).dislikeRoomForDouyin(a2.getId(), a2.getOwner().getId(), a2.getRequestId(), "", this.t.i(), this.t.j(), (String) ZeusTransformUtils.preCheckCast(hashMap.get("ad_id"), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(hashMap.get("value"), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(hashMap.get("log_extra"), String.class, "com.byted.broadcast.lite"), str, 2).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$8Kh-PeKCzx7ZWtd11jCI5C48TQY
                     public final void accept(Object obj) {
-                        f.this.a(yVar, (com.bytedance.android.live.network.response.d) obj);
+                        glide.this.a(yVar, (com.bytedance.android.live.network.response.d) obj);
                     }
                 }, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$baxQJ54ddpY4aD10JTzaM8TZVLs
                     public final void accept(Object obj) {
-                        f.this.b((Throwable) obj);
+                        glide.this.b((Throwable) obj);
                     }
                 });
                 if (H().roomEventListener() != null) {
@@ -1837,7 +1837,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             getView().post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.f.4
                 @Override // java.lang.Runnable
                 public void run() {
-                    f.this.a(((Integer) ZeusTransformUtils.preCheckCast(videoSize.a(), Integer.class, "com.byted.broadcast.lite")).intValue(), ((Integer) ZeusTransformUtils.preCheckCast(videoSize.b(), Integer.class, "com.byted.broadcast.lite")).intValue());
+                    glide.this.a(((Integer) ZeusTransformUtils.preCheckCast(videoSize.a(), Integer.class, "com.byted.broadcast.lite")).intValue(), ((Integer) ZeusTransformUtils.preCheckCast(videoSize.b(), Integer.class, "com.byted.broadcast.lite")).intValue());
                 }
             });
         } else {
@@ -1981,11 +1981,11 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             if (!TTLiveSDKContext.getHostService().g().d()) {
                 this.ao.add(TTLiveSDKContext.getHostService().g().a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), LoginParams.a().setSource("report").build()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$-45kV3FKoNfkwVWN51nR0smv_bQ
                     public final void accept(Object obj) {
-                        f.a((com.bytedance.android.live.base.model.user.h) obj);
+                        glide.a((com.bytedance.android.live.base.model.user.h) obj);
                     }
                 }, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$QDZZMwNNPkSbOsPox3uty54reHM
                     public final void accept(Object obj) {
-                        f.a((Throwable) obj);
+                        glide.a((Throwable) obj);
                     }
                 }));
                 return;
@@ -2090,7 +2090,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             bundle.putString("KEY_CHARGE_REASON", "click");
             this.J = ((IWalletService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IWalletService.class), IWalletService.class, "com.byted.broadcast.lite")).showRechargeDialog((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), bundle, this.r, new com.bytedance.android.live.wallet.c() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$7koSRzyPjcaIbGtHdRAXbSnOwdo
                 public final void onDismiss(DialogInterface dialogInterface) {
-                    f.this.a(showGiftPanel, dialogInterface);
+                    glide.this.a(showGiftPanel, dialogInterface);
                 }
             });
             this.K = null;
@@ -2144,7 +2144,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                         Runnable runnable = new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$PaV8eiEMAHUVqeUOXLgmptwgEjc
                             @Override // java.lang.Runnable
                             public final void run() {
-                                f.this.f(i);
+                                glide.this.f(i);
                             }
                         };
                         if (!this.G.a(runnable, false)) {
@@ -2210,7 +2210,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         aVar.a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_cancel, "string", "ttlive_toutiao_float_window_cancel")));
         aVar.a(new a.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$LGbfPq1eDBbl4MpTOYnDxOKW42I
             public final void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
-                f.this.b(bVar);
+                glide.this.b(bVar);
             }
         });
         arrayList.add(aVar);
@@ -2218,7 +2218,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
         aVar2.a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toutiao_float_window_open_now, "string", "ttlive_toutiao_float_window_open_now")));
         aVar2.a(new a.a() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$dFHi4gVmmtW4Ufc7LWpMRbJvQ2Y
             public final void onAction(com.bytedance.android.uicomponent.modaldialog.CommonAlertDialog bVar) {
-                f.this.a(bVar);
+                glide.this.a(bVar);
             }
         });
         arrayList.add(aVar2);
@@ -2305,7 +2305,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
 
                     @Override // com.bytedance.android.livehostapi.business.depend.floatwindow.IFloatWindowPermissionCallback
                     public void onCancel() {
-                        f.this.W.endRoom(EndReason.USER_CLOSE.INSTANCE);
+                        glide.this.W.endRoom(EndReason.USER_CLOSE.INSTANCE);
                     }
                 });
                 return;
@@ -2343,7 +2343,7 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             Runnable runnable = new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$coBuVhmHXKEpqGMy802ZcSXO7D4
                 @Override // java.lang.Runnable
                 public final void run() {
-                    f.this.c(jumpToOtherRoomEvent);
+                    glide.this.c(jumpToOtherRoomEvent);
                 }
             };
             if (this.G.a(runnable, true)) {
@@ -2426,14 +2426,14 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                         this.L.a(m, new OnBackPressedListener() { // from class: com.bytedance.android.livesdk.chatroom.f.6
                             public boolean onBackPressed() {
                                 com.bytedance.android.livesdk.log.j.b().b("ttlive_room_exit", "user close on end fragment");
-                                f.this.c(8);
+                                glide.this.c(8);
                                 return true;
                             }
                         }, this.t.h(), getArguments());
                         childFragmentManager.beginTransaction().add(ZeusTransformUtils.mapRes(R.id.fragment_container, "id", "fragment_container"), (Fragment) ZeusTransformUtils.preCheckCast(this.L, Fragment.class, "com.byted.broadcast.lite"), "LiveEndFragment").commitAllowingStateLoss();
                         ((Fragment) ZeusTransformUtils.preCheckCast(this.L, Fragment.class, "com.byted.broadcast.lite")).getLifecycle().addObserver(new GenericLifecycleObserver() { // from class: com.bytedance.android.livesdk.chatroom.-$$Lambda$f$T56Nn5I3vmMLudR_BDZnVGy39bc
                             public final void onStateChanged(LifecycleOwner lifecycleOwner, Lifecycle.Event event) {
-                                f.this.a(lifecycleOwner, event);
+                                glide.this.a(lifecycleOwner, event);
                             }
                         });
                     } else {
@@ -2752,13 +2752,13 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
             DrawerLayout.SimpleDrawerListener simpleDrawerListener = new DrawerLayout.SimpleDrawerListener() { // from class: com.bytedance.android.livesdk.chatroom.f.7
                 public void onDrawerOpened(View view) {
                     super.onDrawerOpened(view);
-                    f.this.r.a("DATA_DRAWER_LAYOUT_IS_OPEN", true);
-                    if (f.this.getUserVisibleHint() && f.this.t != null) {
-                        f.this.t.n();
-                        f.this.t.e(f.this.Z);
+                    glide.this.r.a("DATA_DRAWER_LAYOUT_IS_OPEN", true);
+                    if (glide.this.getUserVisibleHint() && glide.this.t != null) {
+                        glide.this.t.n();
+                        glide.this.t.e(glide.this.Z);
                     }
-                    if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(f.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) != null) {
-                        com.bytedance.ies.e.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(f.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a("live.pref.SHOW_ENTRANCE_GUIDE", 3).c();
+                    if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(glide.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) != null) {
+                        com.bytedance.ies.e.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(glide.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).a("live.pref.SHOW_ENTRANCE_GUIDE", 3).c();
                     }
                     com.bytedance.android.livesdk.slideuptip.b.b();
                 }
@@ -2766,13 +2766,13 @@ public class f extends com.bytedance.android.live.core.f.a implements Observer<c
                 public void onDrawerClosed(View view) {
                     com.bytedance.android.livesdk.chatroom.detail.d dVar2;
                     super.onDrawerClosed(view);
-                    f.this.r.a("DATA_DRAWER_LAYOUT_IS_OPEN", false);
-                    if (!f.this.getUserVisibleHint() || (dVar2 = dVar) == null) {
+                    glide.this.r.a("DATA_DRAWER_LAYOUT_IS_OPEN", false);
+                    if (!glide.this.getUserVisibleHint() || (dVar2 = dVar) == null) {
                         return;
                     }
                     dVar2.o();
-                    dVar.f(f.this.Z);
-                    f.this.Z = "";
+                    dVar.f(glide.this.Z);
+                    glide.this.Z = "";
                 }
             };
             this.M = simpleDrawerListener;

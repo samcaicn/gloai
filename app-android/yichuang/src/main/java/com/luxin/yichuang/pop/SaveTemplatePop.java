@@ -14,7 +14,7 @@ public class SaveTemplatePop extends BasePopupWindow {
     public EditText l;
     public TextView m;
     public TextView n;
-    public f.w.a.i.b.a o;
+    public glide.w_.a.i.b.a o;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements View.OnClickListener {
@@ -70,7 +70,7 @@ public class SaveTemplatePop extends BasePopupWindow {
         this.l.setFilters(new InputFilter[]{new InputFilter.LengthFilter(i)});
     }
 
-    public void h0(f.w.a.i.b.a aVar) {
+    public void h0(glide.w_.a.i.b.a aVar) {
         this.o = aVar;
     }
 

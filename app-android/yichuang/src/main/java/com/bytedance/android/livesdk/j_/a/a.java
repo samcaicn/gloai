@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.j.a;
+package com.bytedance.android.livesdk.j_.a;
 
 import android.content.Context;
 import android.view.ViewGroup;
@@ -16,7 +16,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomCart;
 import com.bytedance.android.livesdkapi.message.CommonMessageData;
 import com.bytedance.android.livesdkapi.reactivex.Observer;
-import com.ss.ugc.live.b.a.c.d;
+import com.ss.ugc.live.b.a.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.Disposable;
 import java.lang.ref.WeakReference;
@@ -46,7 +46,7 @@ public class a implements ILiveRoomProvider {
         IECEventParams iECEventParams2 = (IECEventParams) ZeusTransformUtils.wrapperContextForParams(iECEventParams, IECEventParams.class, "com.byted.broadcast.lite");
         ILivePromotionActionListener iLivePromotionActionListener2 = (ILivePromotionActionListener) ZeusTransformUtils.wrapperContextForParams(iLivePromotionActionListener, ILivePromotionActionListener.class, "com.byted.broadcast.lite");
         this.j = new WeakReference<>(aVar);
-        this.a = new IToggle() { // from class: com.bytedance.android.livesdk.j.a.a.1
+        this.a = new IToggle() { // from class: com.bytedance.android.livesdk.j_.a.a.1
             public void hide() {
                 com.bytedance.ies.sdk.widgets.a a = a.this.a();
                 if (a != null) {
@@ -173,7 +173,7 @@ public class a implements ILiveRoomProvider {
         if (loginParams.b() == null && k.a()) {
             throw new IllegalArgumentException("params.getSource should not be null");
         }
-        TTLiveSDKContext.getHostService().g().a(context2, loginParams).subscribe(new io.reactivex.Observer<h>(this, observer2) { // from class: com.bytedance.android.livesdk.j.a.a.2
+        TTLiveSDKContext.getHostService().g().a(context2, loginParams).subscribe(new io.reactivex.Observer<h>(this, observer2) { // from class: com.bytedance.android.livesdk.j_.a.a.2
             final /* synthetic */ Observer a;
             final /* synthetic */ a b;
 

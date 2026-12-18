@@ -71,18 +71,18 @@ public class j {
 
     @Deprecated
     public static <T> ObservableTransformer<T, T> a(Activity activity) {
-        return a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"), com.bytedance.android.live.core.rxutils.b.b.DESTROY);
+        return a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite"), com.bytedance.android.live.core.rxutils.b_.b.DESTROY);
     }
 
     @Deprecated
     public static <T> ObservableTransformer<T, T> a(Fragment fragment) {
-        return a(fragment, com.bytedance.android.live.core.rxutils.b.b.DESTROY);
+        return a(fragment, com.bytedance.android.live.core.rxutils.b_.b.DESTROY);
     }
 
-    public static <T> ObservableTransformer<T, T> a(Activity activity, com.bytedance.android.live.core.rxutils.b.b bVar) {
+    public static <T> ObservableTransformer<T, T> a(Activity activity, com.bytedance.android.live.core.rxutils.b_.b bVar) {
         Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(activity2, AppCompatActivity.class)) {
-            return com.bytedance.android.live.core.rxutils.b.c.a((AppCompatActivity) ZeusTransformUtils.preCheckCast(activity2, AppCompatActivity.class, "com.byted.broadcast.lite")).a((com.bytedance.android.live.core.rxutils.b.c<com.bytedance.android.live.core.rxutils.b.b>) bVar);
+            return com.bytedance.android.live.core.rxutils.b_.c.a((AppCompatActivity) ZeusTransformUtils.preCheckCast(activity2, AppCompatActivity.class, "com.byted.broadcast.lite")).a((com.bytedance.android.live.core.rxutils.b_.c<com.bytedance.android.live.core.rxutils.b_.b>) bVar);
         }
         return new ObservableTransformer() { // from class: com.bytedance.android.live.core.rxutils.-$$Lambda$j$sbzCJefMfL2hDcrQWIJacx4ys7Y
             public final ObservableSource apply(Observable observable) {
@@ -93,8 +93,8 @@ public class j {
         };
     }
 
-    public static <T> ObservableTransformer<T, T> a(Fragment fragment, com.bytedance.android.live.core.rxutils.b.b bVar) {
-        return com.bytedance.android.live.core.rxutils.b.c.a(fragment.getChildFragmentManager()).a((com.bytedance.android.live.core.rxutils.b.c<com.bytedance.android.live.core.rxutils.b.b>) bVar);
+    public static <T> ObservableTransformer<T, T> a(Fragment fragment, com.bytedance.android.live.core.rxutils.b_.b bVar) {
+        return com.bytedance.android.live.core.rxutils.b_.c.a(fragment.getChildFragmentManager()).a((com.bytedance.android.live.core.rxutils.b_.c<com.bytedance.android.live.core.rxutils.b_.b>) bVar);
     }
 
     public static <T, R> R a(Function<T, R> function, T t) {

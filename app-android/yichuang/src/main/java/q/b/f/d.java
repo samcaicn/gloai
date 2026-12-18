@@ -31,7 +31,7 @@ public abstract class d {
             super(0, 1);
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public String toString() {
             return ":last-of-type";
         }
@@ -63,12 +63,12 @@ public abstract class d {
             super(i2, i3);
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public int b(Element element, Element element2) {
             return element2.K0() + 1;
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public String c() {
             return "nth-child";
         }
@@ -101,7 +101,7 @@ public abstract class d {
             super(i2, i3);
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public int b(Element element, Element element2) {
             if (element2.g1() == null) {
                 return 0;
@@ -109,7 +109,7 @@ public abstract class d {
             return element2.g1().C0().size() - element2.K0();
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public String c() {
             return "nth-last-child";
         }
@@ -149,7 +149,7 @@ public abstract class d {
             super(i2, i3);
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public int b(Element element, Element element2) {
             int i2 = 0;
             if (element2.g1() == null) {
@@ -164,7 +164,7 @@ public abstract class d {
             return i2;
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public String c() {
             return "nth-last-of-type";
         }
@@ -194,7 +194,7 @@ public abstract class d {
             super(i2, i3);
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public int b(Element element, Element element2) {
             int i2 = 0;
             if (element2.g1() == null) {
@@ -213,7 +213,7 @@ public abstract class d {
             return i2;
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public String c() {
             return "nth-of-type";
         }
@@ -765,7 +765,7 @@ public abstract class d {
             super(0, 1);
         }
 
-        @Override // q.b.f.d.q
+        @Override // q.b.f.d_.q
         public String toString() {
             return ":first-of-type";
         }

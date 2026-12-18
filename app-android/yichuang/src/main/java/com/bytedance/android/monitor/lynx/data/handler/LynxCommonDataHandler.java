@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.lynx.data.handler;
 
-import com.bytedance.android.monitor.b.a;
+import com.bytedance.android.monitor.b_.a;
 import com.bytedance.android.monitor.lynx.LynxMonitor;
 import com.bytedance.android.monitor.lynx.config.LynxMonitorConfig;
 import com.bytedance.android.monitor.lynx.data.entity.LynxCommonData;
@@ -20,14 +20,14 @@ public final class LynxCommonDataHandler extends AbsMonitorDataHandler<LynxCommo
         return (a) ZeusTransformUtils.preCheckCast(c((LynxView) ZeusTransformUtils.preCheckCast(lynxView, LynxView.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    /* JADX WARN: Type inference failed for: r3v3, types: [com.bytedance.android.monitor.b.a, com.bytedance.android.monitor.lynx.c.a.b] */
+    /* JADX WARN: Type inference failed for: r3v3, types: [com.bytedance.android.monitor.b_.a, com.bytedance.android.monitor.lynx.c.a.b] */
     @Override // com.bytedance.android.monitor.lynx.data.handler.AbsMonitorDataHandler
     /* renamed from: a, reason: avoid collision after fix types in other method */
     public /* synthetic */ LynxCommonData a2(LynxView lynxView) {
         return (a) ZeusTransformUtils.preCheckCast(e(lynxView), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    /* JADX WARN: Type inference failed for: r3v3, types: [com.bytedance.android.monitor.b.a, com.bytedance.android.monitor.lynx.c.a.b] */
+    /* JADX WARN: Type inference failed for: r3v3, types: [com.bytedance.android.monitor.b_.a, com.bytedance.android.monitor.lynx.c.a.b] */
     @Override // com.bytedance.android.monitor.lynx.data.handler.AbsMonitorDataHandler
     public /* synthetic */ LynxCommonData b(LynxView lynxView) {
         return (a) ZeusTransformUtils.preCheckCast(d(lynxView), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);

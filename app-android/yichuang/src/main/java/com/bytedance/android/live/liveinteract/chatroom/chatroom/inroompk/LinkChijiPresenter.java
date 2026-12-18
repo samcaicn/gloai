@@ -9,14 +9,14 @@ import com.bytedance.android.live.liveinteract.api.data.LinkAutoMatchModel;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.InRoomControlWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.LinkChijiWidget;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.chatroom.presenter.n;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.i.a.a.a;
 import com.bytedance.android.livesdk.message.model.t;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;
 import io.reactivex.functions.Consumer;
@@ -67,8 +67,8 @@ public final class LinkChijiPresenter extends n<a> implements Observer<com.byted
         return (Room) ZeusTransformUtils.preCheckCast(this.n.a(), Room.class, "com.byted.broadcast.lite");
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        l.d((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), "message");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        l.d((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), "message");
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -320,7 +320,7 @@ public final class LinkChijiPresenter extends n<a> implements Observer<com.byted
                 User owner = rivalRoom2.getOwner();
                 l.b(owner, "autoMatchModel.rivalRoom.owner");
                 cVar.e = owner.getId();
-                LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
+                LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
                 Room rivalRoom3 = linkAutoMatchModel.getRivalRoom();
                 l.b(rivalRoom3, "autoMatchModel.rivalRoom");
                 long id = rivalRoom3.getId();

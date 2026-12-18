@@ -159,8 +159,8 @@ public class e extends Dialog {
         this.g.setText(this.e);
         b();
         a(com.bytedance.android.livesdk.admin.a.a.class);
-        a(com.bytedance.android.livesdk.kickout.a.a.class);
-        a(com.bytedance.android.livesdk.kickout.a.b.class);
+        a(com.bytedance.android.livesdk.kickout.a_.a.class);
+        a(com.bytedance.android.livesdk.kickout.a_.b.class);
     }
 
     @Override // android.app.Dialog
@@ -173,10 +173,10 @@ public class e extends Dialog {
             public void accept(T t) throws Exception {
                 if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.admin.a.a.class)) {
                     e.this.a((com.bytedance.android.livesdk.admin.a.a) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.admin.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-                } else if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.kickout.a.a.class)) {
-                    e.this.a((com.bytedance.android.livesdk.kickout.a.a) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.kickout.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-                } else if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.kickout.a.b.class)) {
-                    e.this.a((com.bytedance.android.livesdk.kickout.a.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.kickout.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                } else if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.kickout.a_.a.class)) {
+                    e.this.a((com.bytedance.android.livesdk.kickout.a_.a) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.kickout.a_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                } else if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.kickout.a_.b.class)) {
+                    e.this.a((com.bytedance.android.livesdk.kickout.a_.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.kickout.a_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 }
             }
         }));
@@ -231,7 +231,7 @@ public class e extends Dialog {
         }
     }
 
-    public void a(com.bytedance.android.livesdk.kickout.a.b bVar) {
+    public void a(com.bytedance.android.livesdk.kickout.a_.b bVar) {
         com.bytedance.android.livesdk.kickout.c.a aVar;
         if (!this.f || bVar == null || bVar.a() || (aVar = this.v) == null) {
             return;
@@ -239,7 +239,7 @@ public class e extends Dialog {
         aVar.a(bVar.b());
     }
 
-    public void a(com.bytedance.android.livesdk.kickout.a.a aVar) {
+    public void a(com.bytedance.android.livesdk.kickout.a_.a aVar) {
         com.bytedance.android.livesdk.kickout.c.a aVar2;
         if (!this.f || aVar == null || aVar.a() || (aVar2 = this.v) == null) {
             return;

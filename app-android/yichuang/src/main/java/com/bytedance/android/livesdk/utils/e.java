@@ -26,7 +26,7 @@ public class e {
             bVar.a = str;
             return bVar;
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("ttlive_msg", e.getMessage());
+            com.bytedance.android.live.core.b_.a.e("ttlive_msg", e.getMessage());
             return null;
         }
     }
@@ -63,7 +63,7 @@ public class e {
         L30:
             r6 = move-exception
             java.lang.String r6 = r6.getMessage()
-            com.bytedance.android.live.core.b.a.e(r0, r6)
+            com.bytedance.android.live.core.b_.a.e(r0, r6)
             goto L61
         L39:
             r4 = move-exception
@@ -96,7 +96,7 @@ public class e {
             r3 = r1
         L50:
             java.lang.String r4 = r4.getMessage()     // Catch: java.lang.Throwable -> L69
-            com.bytedance.android.live.core.b.a.e(r0, r4)     // Catch: java.lang.Throwable -> L69
+            com.bytedance.android.live.core.b_.a.e(r0, r4)     // Catch: java.lang.Throwable -> L69
             if (r6 == 0) goto L5c
             r6.close()     // Catch: java.io.IOException -> L30
         L5c:
@@ -122,7 +122,7 @@ public class e {
             goto L7f
         L78:
             java.lang.String r6 = r6.getMessage()
-            com.bytedance.android.live.core.b.a.e(r0, r6)
+            com.bytedance.android.live.core.b_.a.e(r0, r6)
         L7f:
             throw r2
         L80:

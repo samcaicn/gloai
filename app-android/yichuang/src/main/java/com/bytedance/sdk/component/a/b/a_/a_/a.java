@@ -1,22 +1,22 @@
-package com.bytedance.sdk.component.a.b.a.a;
+package com.bytedance.sdk.component.a.b.a_.a_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.frameworks.baselib.network.http.util.HttpStatus;
 import com.bytedance.frameworks.baselib.network.http.util.UrlUtils;
 import com.bytedance.sdk.component.a.a.l;
-import com.bytedance.sdk.component.a.a.r;
 import com.bytedance.sdk.component.a.a.s;
-import com.bytedance.sdk.component.a.b.a.a.c;
-import com.bytedance.sdk.component.a.b.a.c.h;
+import com.bytedance.sdk.component.a.b.a_.a_.c;
+import com.bytedance.sdk.component.a.b.a_.c_.h;
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.ab;
-import com.bytedance.sdk.component.a.b.r;
 import com.bytedance.sdk.component.a.b.t;
 import com.bytedance.sdk.component.a.b.w;
 import com.bytedance.sdk.component.a.b.y;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
+import com.bytedance.sdk.component.a.a.r;
+import com.bytedance.sdk.component.a.b.r;
 
 /* compiled from: CacheInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -24,7 +24,7 @@ public final class a implements t {
     final f a;
 
     public a(f fVar) {
-        this.a = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.a = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // com.bytedance.sdk.component.a.b.t
@@ -40,10 +40,10 @@ public final class a implements t {
             fVar2.a(a2);
         }
         if (a != null && aaVar == null) {
-            com.bytedance.sdk.component.a.b.a.c.a(a.h());
+            com.bytedance.sdk.component.a.b.a_.c_.a(a.h());
         }
         if (yVar == null && aaVar == null) {
-            return new aa.a().a(aVar2.a()).a(w.HTTP_1_1).a(HttpStatus.SC_GATEWAY_TIMEOUT).a("Unsatisfiable Request (only-if-cached)").a(com.bytedance.sdk.component.a.b.a.c.c).a(-1L).b(System.currentTimeMillis()).a();
+            return new aa.a().a(aVar2.a()).a(w.HTTP_1_1).a(HttpStatus.SC_GATEWAY_TIMEOUT).a("Unsatisfiable Request (only-if-cached)").a(com.bytedance.sdk.component.a.b.a_.c_.c).a(-1L).b(System.currentTimeMillis()).a();
         }
         if (yVar == null) {
             return aaVar.i().b(a(aaVar)).a();
@@ -60,14 +60,14 @@ public final class a implements t {
                     this.a.update(aaVar, a4);
                     return a4;
                 }
-                com.bytedance.sdk.component.a.b.a.c.a(aaVar.h());
+                com.bytedance.sdk.component.a.b.a_.c_.a(aaVar.h());
             }
             aa a5 = a3.i().b(a(aaVar)).a(a(a3)).a();
             if (this.a != null) {
-                if (com.bytedance.sdk.component.a.b.a.c.e.c(a5) && c.a(a5, yVar)) {
+                if (com.bytedance.sdk.component.a.b.a_.c_.e.c(a5) && c.a(a5, yVar)) {
                     return a(this.a.a(a5), a5);
                 }
-                if (com.bytedance.sdk.component.a.b.a.c.f.a(yVar.b())) {
+                if (com.bytedance.sdk.component.a.b.a_.c_.f.a(yVar.b())) {
                     try {
                         this.a.b(yVar);
                     } catch (IOException unused) {
@@ -77,7 +77,7 @@ public final class a implements t {
             return a5;
         } finally {
             if (a != null) {
-                com.bytedance.sdk.component.a.b.a.c.a(a.h());
+                com.bytedance.sdk.component.a.b.a_.c_.a(a.h());
             }
         }
     }
@@ -92,7 +92,7 @@ public final class a implements t {
         if (bVar2 == null || (a = bVar2.a()) == null) {
             return aaVar;
         }
-        return aaVar.i().a(new h(aaVar.a(UrlUtils.CONTENT_TYPE), aaVar.h().b(), l.a(new s(this, aaVar.h().c(), bVar2, l.a(a)) { // from class: com.bytedance.sdk.component.a.b.a.a.a.1
+        return aaVar.i().a(new h(aaVar.a(UrlUtils.CONTENT_TYPE), aaVar.h().b(), l.a(new s(this, aaVar.h().c(), bVar2, l.a(a)) { // from class: com.bytedance.sdk.component.a.b.a_.a_.a.1
             boolean a;
             final /* synthetic */ com.bytedance.sdk.component.a.a.e b;
             final /* synthetic */ b c;
@@ -139,7 +139,7 @@ public final class a implements t {
 
             @Override // com.bytedance.sdk.component.a.a.s, java.io.Closeable, java.lang.AutoCloseable
             public void close() throws IOException {
-                if (!this.a && !com.bytedance.sdk.component.a.b.a.c.a(this, 100, TimeUnit.MILLISECONDS)) {
+                if (!this.a && !com.bytedance.sdk.component.a.b.a_.c_.a(this, 100, TimeUnit.MILLISECONDS)) {
                     this.a = true;
                     this.c.b();
                 }
@@ -155,14 +155,14 @@ public final class a implements t {
             String a2 = rVar.a(i);
             String b = rVar.b(i);
             if ((!"Warning".equalsIgnoreCase(a2) || !b.startsWith("1")) && (!a(a2) || rVar2.a(a2) == null)) {
-                com.bytedance.sdk.component.a.b.a.a.a.a(aVar, a2, b);
+                com.bytedance.sdk.component.a.b.a_.a_.a.a(aVar, a2, b);
             }
         }
         int a3 = rVar2.a();
         for (int i2 = 0; i2 < a3; i2++) {
             String a4 = rVar2.a(i2);
             if (!"Content-Length".equalsIgnoreCase(a4) && a(a4)) {
-                com.bytedance.sdk.component.a.b.a.a.a.a(aVar, a4, rVar2.b(i2));
+                com.bytedance.sdk.component.a.b.a_.a_.a.a(aVar, a4, rVar2.b(i2));
             }
         }
         return aVar.a();

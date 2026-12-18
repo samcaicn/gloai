@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.ad.b;
+package com.bytedance.android.livesdk.ad.b_;
 
 import android.app.Activity;
 

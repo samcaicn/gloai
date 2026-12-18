@@ -1,4 +1,4 @@
-package com.mob.tools.c;
+package com.mob.tools.c_;
 
 import android.content.Intent;
 import android.os.Looper;
@@ -8,8 +8,8 @@ import com.mob.commons.CSCenter;
 import com.mob.commons.ab;
 import com.mob.commons.l;
 import com.mob.tools.MobLog;
-import com.mob.tools.b.c;
-import com.mob.tools.b.d;
+import com.mob.tools.b_.c;
+import com.mob.tools.b_.d;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -38,7 +38,7 @@ public class a {
         if (TextUtils.isEmpty(str)) {
             return null;
         }
-        com.mob.tools.b.a a2 = a(str);
+        com.mob.tools.b_.a a2 = a(str);
         if ("gmpfis".equals(str)) {
             if (arrayList != null && arrayList.size() == 4) {
                 return a2.b(((Boolean) arrayList.get(0)).booleanValue(), ((Integer) arrayList.get(1)).intValue(), (String) arrayList.get(2), ((Integer) arrayList.get(3)).intValue());
@@ -217,7 +217,7 @@ public class a {
             return a2.N();
         }
         if ("gia".equals(str)) {
-            if (com.mob.commons.b.a(l.a("003fii")) && ab.a().h() != 42) {
+            if (com.mob.commons.b_.a(l.a("003fii")) && ab.a().h() != 42) {
                 if (arrayList != null && arrayList.size() == 1) {
                     return a2.a(((Boolean) arrayList.get(0)).booleanValue(), false);
                 }
@@ -226,7 +226,7 @@ public class a {
             return new ArrayList();
         }
         if ("giafce".equals(str)) {
-            if (com.mob.commons.b.a(l.a("003fii")) && ab.a().h() != 42) {
+            if (com.mob.commons.b_.a(l.a("003fii")) && ab.a().h() != 42) {
                 if (arrayList != null && arrayList.size() == 2) {
                     return a2.a(((Boolean) arrayList.get(0)).booleanValue(), ((Boolean) arrayList.get(1)).booleanValue());
                 }
@@ -235,13 +235,13 @@ public class a {
             return new ArrayList();
         }
         if ("gal".equals(str)) {
-            if (com.mob.commons.b.a(l.a("003fii")) && ab.a().h() != 42) {
+            if (com.mob.commons.b_.a(l.a("003fii")) && ab.a().h() != 42) {
                 return a2.O();
             }
             return new ArrayList();
         }
         if ("gsl".equals(str)) {
-            if (com.mob.commons.b.a(l.a("003fii")) && ab.a().h() != 42) {
+            if (com.mob.commons.b_.a(l.a("003fii")) && ab.a().h() != 42) {
                 return a2.P();
             }
             return new ArrayList();
@@ -469,7 +469,7 @@ public class a {
         return null;
     }
 
-    private static com.mob.tools.b.a a(String str) {
+    private static com.mob.tools.b_.a a(String str) {
         CountDownLatch d2;
         CountDownLatch d3;
         if (TextUtils.isEmpty(str)) {
@@ -506,7 +506,7 @@ public class a {
         return a();
     }
 
-    private static com.mob.tools.b.a a() {
+    private static com.mob.tools.b_.a a() {
         if (d.c()) {
             return c.a(MobSDK.getContext()).e();
         }

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.g;
+package com.bytedance.android.livesdk.chatroom.g_;
 
 /* compiled from: LiveVideoClient.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

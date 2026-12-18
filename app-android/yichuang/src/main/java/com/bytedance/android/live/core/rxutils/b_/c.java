@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.rxutils.b;
+package com.bytedance.android.live.core.rxutils.b_;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentManager;
@@ -44,7 +44,7 @@ public class c<V> {
 
     public <T> ObservableTransformer<T, T> a(V v) {
         a(v, "event == null");
-        return new com.bytedance.android.live.core.rxutils.b.a.b(this.f3475a, v);
+        return new com.bytedance.android.live.core.rxutils.b_.a_.b(this.f3475a, v);
     }
 
     public static <T> T a(T t, String str) {

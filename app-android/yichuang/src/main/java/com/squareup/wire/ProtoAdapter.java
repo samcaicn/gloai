@@ -41,14 +41,14 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public Float c(f.x.a.c cVar) {
+        public Float c(glide.x_.a.c cVar) {
             return Float.valueOf(Float.intBitsToFloat(cVar.i()));
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, Float f) {
-            dVar.h(Float.floatToIntBits(f.floatValue()));
+        public void g(glide.x_.a.d dVar, Float f) {
+            dVar.h(Float.floatToIntBits(glide.floatValue()));
         }
 
         @Override // com.squareup.wire.ProtoAdapter
@@ -66,20 +66,20 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public String c(f.x.a.c cVar) {
+        public String c(glide.x_.a.c cVar) {
             return cVar.k();
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, String str) {
+        public void g(glide.x_.a.d dVar, String str) {
             dVar.k(str);
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: t, reason: merged with bridge method [inline-methods] */
         public int l(String str) {
-            return f.x.a.d.d(str);
+            return glide.x_.a.d.d(str);
         }
     }
 
@@ -91,13 +91,13 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public ByteString c(f.x.a.c cVar) {
+        public ByteString c(glide.x_.a.c cVar) {
             return cVar.h();
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, ByteString byteString) {
+        public void g(glide.x_.a.d dVar, ByteString byteString) {
             dVar.g(byteString);
         }
 
@@ -115,7 +115,7 @@ public abstract class ProtoAdapter<E> {
         }
 
         @Override // com.squareup.wire.ProtoAdapter
-        public /* bridge */ /* synthetic */ void g(f.x.a.d dVar, Object obj) {
+        public /* bridge */ /* synthetic */ void g(glide.x_.a.d dVar, Object obj) {
             s(dVar, (List) obj);
             throw null;
         }
@@ -128,17 +128,17 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public List<E> c(f.x.a.c cVar) {
+        public List<E> c(glide.x_.a.c cVar) {
             return Collections.singletonList(ProtoAdapter.this.c(cVar));
         }
 
-        public void s(f.x.a.d dVar, List<E> list) {
+        public void s(glide.x_.a.d dVar, List<E> list) {
             throw new UnsupportedOperationException("Repeated values can only be encoded with a tag.");
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: t, reason: merged with bridge method [inline-methods] */
-        public void k(f.x.a.d dVar, int i, List<E> list) {
+        public void k(glide.x_.a.d dVar, int i, List<E> list) {
             int size = list.size();
             for (int i2 = 0; i2 < size; i2++) {
                 ProtoAdapter.this.k(dVar, i, list.get(i2));
@@ -169,20 +169,20 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public Integer c(f.x.a.c cVar) {
+        public Integer c(glide.x_.a.c cVar) {
             return Integer.valueOf(cVar.l());
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, Integer num) {
+        public void g(glide.x_.a.d dVar, Integer num) {
             dVar.j(num.intValue());
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: t, reason: merged with bridge method [inline-methods] */
         public int l(Integer num) {
-            return f.x.a.d.a(num.intValue());
+            return glide.x_.a.d.a(num.intValue());
         }
     }
 
@@ -194,13 +194,13 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public Integer c(f.x.a.c cVar) {
+        public Integer c(glide.x_.a.c cVar) {
             return Integer.valueOf(cVar.i());
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, Integer num) {
+        public void g(glide.x_.a.d dVar, Integer num) {
             dVar.h(num.intValue());
         }
 
@@ -219,20 +219,20 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public Long c(f.x.a.c cVar) {
+        public Long c(glide.x_.a.c cVar) {
             return Long.valueOf(cVar.m());
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, Long l) {
+        public void g(glide.x_.a.d dVar, Long l) {
             dVar.n(l.longValue());
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: t, reason: merged with bridge method [inline-methods] */
         public int l(Long l) {
-            return f.x.a.d.f(l.longValue());
+            return glide.x_.a.d.f(l.longValue());
         }
     }
 
@@ -244,13 +244,13 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public Long c(f.x.a.c cVar) {
+        public Long c(glide.x_.a.c cVar) {
             return Long.valueOf(cVar.j());
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, Long l) {
+        public void g(glide.x_.a.d dVar, Long l) {
             dVar.i(l.longValue());
         }
 
@@ -273,18 +273,18 @@ public abstract class ProtoAdapter<E> {
         }
 
         @Override // com.squareup.wire.ProtoAdapter
-        public /* bridge */ /* synthetic */ Object c(f.x.a.c cVar) {
+        public /* bridge */ /* synthetic */ Object c(glide.x_.a.c cVar) {
             r(cVar);
             throw null;
         }
 
-        public Map.Entry<K, V> r(f.x.a.c cVar) {
+        public Map.Entry<K, V> r(glide.x_.a.c cVar) {
             throw new UnsupportedOperationException();
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: s, reason: merged with bridge method [inline-methods] */
-        public void g(f.x.a.d dVar, Map.Entry<K, V> entry) {
+        public void g(glide.x_.a.d dVar, Map.Entry<K, V> entry) {
             this.k.k(dVar, 1, entry.getKey());
             this.l.k(dVar, 2, entry.getValue());
         }
@@ -306,7 +306,7 @@ public abstract class ProtoAdapter<E> {
         }
 
         @Override // com.squareup.wire.ProtoAdapter
-        public /* bridge */ /* synthetic */ void g(f.x.a.d dVar, Object obj) {
+        public /* bridge */ /* synthetic */ void g(glide.x_.a.d dVar, Object obj) {
             s(dVar, (Map) obj);
             throw null;
         }
@@ -319,7 +319,7 @@ public abstract class ProtoAdapter<E> {
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: r, reason: merged with bridge method [inline-methods] */
-        public Map<K, V> c(f.x.a.c cVar) {
+        public Map<K, V> c(glide.x_.a.c cVar) {
             long c = cVar.c();
             K k = null;
             V v = null;
@@ -344,13 +344,13 @@ public abstract class ProtoAdapter<E> {
             throw new IllegalStateException("Map entry with null value");
         }
 
-        public void s(f.x.a.d dVar, Map<K, V> map) {
+        public void s(glide.x_.a.d dVar, Map<K, V> map) {
             throw new UnsupportedOperationException("Repeated values can only be encoded with a tag.");
         }
 
         @Override // com.squareup.wire.ProtoAdapter
         /* renamed from: t, reason: merged with bridge method [inline-methods] */
-        public void k(f.x.a.d dVar, int i, Map<K, V> map) {
+        public void k(glide.x_.a.d dVar, int i, Map<K, V> map) {
             Iterator<Map.Entry<K, V>> it = map.entrySet().iterator();
             while (it.hasNext()) {
                 this.k.k(dVar, i, it.next());
@@ -399,8 +399,8 @@ public abstract class ProtoAdapter<E> {
         }
     }
 
-    public static <E extends f.x.a.f> f.x.a.e<E> o(Class<E> cls) {
-        return new f.x.a.e<>(cls);
+    public static <E extends glide.x_.a.f> glide.x_.a.e<E> o(Class<E> cls) {
+        return new glide.x_.a.e<>(cls);
     }
 
     public static <K, V> ProtoAdapter<Map<K, V>> p(ProtoAdapter<K> protoAdapter, ProtoAdapter<V> protoAdapter2) {
@@ -421,43 +421,43 @@ public abstract class ProtoAdapter<E> {
         return new d(this.a, List.class);
     }
 
-    public abstract E c(f.x.a.c cVar);
+    public abstract E c(glide.x_.a.c cVar);
 
     public final E d(InputStream inputStream) {
-        f.x.a.b.a(inputStream, "stream == null");
+        glide.x_.a.b.a(inputStream, "stream == null");
         return e(k.d(k.k(inputStream)));
     }
 
     public final E e(p.e eVar) {
-        f.x.a.b.a(eVar, "source == null");
-        return c(new f.x.a.c(eVar));
+        glide.x_.a.b.a(eVar, "source == null");
+        return c(new glide.x_.a.c(eVar));
     }
 
     public final E f(byte[] bArr) {
-        f.x.a.b.a(bArr, "bytes == null");
+        glide.x_.a.b.a(bArr, "bytes == null");
         p.c cVar = new p.c();
         cVar.j0(bArr);
         return e(cVar);
     }
 
-    public abstract void g(f.x.a.d dVar, E e2);
+    public abstract void g(glide.x_.a.d dVar, E e2);
 
     public final void h(OutputStream outputStream, E e2) {
-        f.x.a.b.a(e2, "value == null");
-        f.x.a.b.a(outputStream, "stream == null");
+        glide.x_.a.b.a(e2, "value == null");
+        glide.x_.a.b.a(outputStream, "stream == null");
         p.d c2 = k.c(k.g(outputStream));
         i(c2, e2);
         c2.i();
     }
 
     public final void i(p.d dVar, E e2) {
-        f.x.a.b.a(e2, "value == null");
-        f.x.a.b.a(dVar, "sink == null");
-        g(new f.x.a.d(dVar), e2);
+        glide.x_.a.b.a(e2, "value == null");
+        glide.x_.a.b.a(dVar, "sink == null");
+        g(new glide.x_.a.d(dVar), e2);
     }
 
     public final byte[] j(E e2) {
-        f.x.a.b.a(e2, "value == null");
+        glide.x_.a.b.a(e2, "value == null");
         p.c cVar = new p.c();
         try {
             i(cVar, e2);
@@ -467,7 +467,7 @@ public abstract class ProtoAdapter<E> {
         }
     }
 
-    public void k(f.x.a.d dVar, int i2, E e2) {
+    public void k(glide.x_.a.d dVar, int i2, E e2) {
         if (e2 == null) {
             return;
         }
@@ -486,9 +486,9 @@ public abstract class ProtoAdapter<E> {
         }
         int l = l(e2);
         if (this.a == FieldEncoding.LENGTH_DELIMITED) {
-            l += f.x.a.d.e(l);
+            l += glide.x_.a.d.e(l);
         }
-        return l + f.x.a.d.c(i2);
+        return l + glide.x_.a.d.c(i2);
     }
 
     public String q(E e2) {

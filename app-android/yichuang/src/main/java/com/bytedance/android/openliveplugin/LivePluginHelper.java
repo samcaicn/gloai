@@ -15,8 +15,8 @@ import com.bytedance.android.live.base.api.ILiveInitCallback;
 import com.bytedance.android.live.base.api.IOuterLiveRoomService;
 import com.bytedance.android.live.base.api.IOuterLiveService;
 import com.bytedance.android.live.base.api.JavaCallsUtils;
-import com.bytedance.android.live.base.api.callback.CommonCallback;
-import com.bytedance.android.live.base.api.callback.EmptyCallback;
+import com.bytedance.android.live.base.api.callback_.CommonCallback;
+import com.bytedance.android.live.base.api.callback_.EmptyCallback;
 import com.bytedance.android.openliveplugin.stub.logger.TTLogger;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -299,12 +299,12 @@ public class LivePluginHelper {
         try {
             TTLogger.d("callExpandMethod enterCommercePage");
             liveRoomService.callExpandMethod("enterCommercePage", new JSONObject().put("request_page", "order_list"), new CommonCallback<String, String>() { // from class: com.bytedance.android.openliveplugin.LivePluginHelper.7
-                @Override // com.bytedance.android.live.base.api.callback.CommonCallback
+                @Override // com.bytedance.android.live.base.api.callback_.CommonCallback
                 public void onFail(String str) {
                     TTLogger.d("get enterCommercePage fail, error msg = " + str);
                 }
 
-                @Override // com.bytedance.android.live.base.api.callback.CommonCallback
+                @Override // com.bytedance.android.live.base.api.callback_.CommonCallback
                 public void onSuccess(String str) {
                     TTLogger.d("get enterCommercePage success, result = " + str);
                     ((IOuterLiveService) LivePluginHelper.liveRoomService).handleSchema((Context) LivePluginHelper.hostActivity.get(), Uri.parse(str));

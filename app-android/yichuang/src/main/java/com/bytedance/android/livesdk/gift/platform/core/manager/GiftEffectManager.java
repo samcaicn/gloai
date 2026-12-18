@@ -65,9 +65,9 @@ public final class GiftEffectManager {
     }
 
     static {
-        com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.performance.d.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.livesdk.performance.d>() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.b.1
+        com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.performance.d_.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.livesdk.performance.d>() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.b.1
             public /* synthetic */ void accept(Object obj) {
-                a((com.bytedance.android.livesdk.performance.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.performance.d.class, "com.byted.broadcast.lite"));
+                a((com.bytedance.android.livesdk.performance.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.performance.d_.class, "com.byted.broadcast.lite"));
             }
 
             public final void a(com.bytedance.android.livesdk.performance.d dVar) {
@@ -242,7 +242,7 @@ public final class GiftEffectManager {
     private final void a(bb bbVar, Room room) {
         WeakReference<com.bytedance.ies.sdk.widgets.a> weakReference;
         com.bytedance.ies.sdk.widgets.a aVar;
-        if (room != null && GiftManager.inst().getGiftType(bbVar.s()) == com.bytedance.android.live.gift.b.b && bbVar.l() == 1) {
+        if (room != null && GiftManager.inst().getGiftType(bbVar.s()) == com.bytedance.android.live.gift.b_.b && bbVar.l() == 1) {
             CommonMessageData baseMessage = bbVar.getBaseMessage();
             com.bytedance.android.livesdk.gift.platform.business.normal.e.b a2 = new com.bytedance.android.livesdk.gift.platform.business.normal.a.a().a(bbVar, bbVar.s(), room.getOwner(), true);
             l.b(a2, "normalGiftMsg");
@@ -438,7 +438,7 @@ public final class GiftEffectManager {
         if (context == null) {
             l.a();
         }
-        WeakReference<AlertDialog> weakReference2 = new WeakReference<>(new AlertDialog.Builder(context).setCancelable(false).setTitle(ZeusTransformUtils.mapRes(R.string.ttlive_gift_close_effect_title, "string", "ttlive_gift_close_effect_title")).setMessage(ZeusTransformUtils.mapRes(R.string.ttlive_gift_tip_clear_screen_msg, "string", "ttlive_gift_tip_clear_screen_msg")).setNegativeButton(ZeusTransformUtils.mapRes(R.string.ttlive_gift_tip_close_cancel, "string", "ttlive_gift_tip_close_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(e.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).setPositiveButton(ZeusTransformUtils.mapRes(R.string.ttlive_gift_tip_clear_screen_sure, "string", "ttlive_gift_tip_clear_screen_sure"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(f.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).create());
+        WeakReference<AlertDialog> weakReference2 = new WeakReference<>(new AlertDialog.Builder(context).setCancelable(false).setTitle(ZeusTransformUtils.mapRes(R.string.ttlive_gift_close_effect_title, "string", "ttlive_gift_close_effect_title")).setMessage(ZeusTransformUtils.mapRes(R.string.ttlive_gift_tip_clear_screen_msg, "string", "ttlive_gift_tip_clear_screen_msg")).setNegativeButton(ZeusTransformUtils.mapRes(R.string.ttlive_gift_tip_close_cancel, "string", "ttlive_gift_tip_close_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(e.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).setPositiveButton(ZeusTransformUtils.mapRes(R.string.ttlive_gift_tip_clear_screen_sure, "string", "ttlive_gift_tip_clear_screen_sure"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(glide.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).create());
         g = weakReference2;
         if (weakReference2 == null || (alertDialog = (AlertDialog) ZeusTransformUtils.preCheckCast(weakReference2.get(), AlertDialog.class, "com.byted.broadcast.lite")) == null) {
             return;

@@ -25,7 +25,7 @@ public class c {
     /* compiled from: EventEmitter.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public interface b {
-        void a(EnumC0165c enumC0165c, com.lynx.tasm.b.d dVar);
+        void a(EnumC0165c enumC0165c, com.lynx.tasm.b_.d dVar);
     }
 
     /* compiled from: EventEmitter.java */
@@ -36,16 +36,13 @@ public class c {
         kLynxEventTypeCustomEvent,
         kLynxEventTypeLayoutEvent;
 
-        public static EnumC0165c valueOf(String str) {
-            return (EnumC0165c) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0165c.class, str), EnumC0165c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     public c(TemplateAssembler templateAssembler) {
         this.a = templateAssembler;
     }
 
-    public void a(com.lynx.tasm.b.i iVar) {
+    public void a(com.lynx.tasm.b_.i iVar) {
         if (this.a != null) {
             if (this.d != null && "tap".equals(iVar.d())) {
                 this.d.a();
@@ -56,7 +53,7 @@ public class c {
         LLog.e("EventEmitter", "sendTouchEvent event: " + iVar.d() + " failed since mTemplateAssembler is null");
     }
 
-    public void a(com.lynx.tasm.b.b bVar) {
+    public void a(com.lynx.tasm.b_.b bVar) {
         TemplateAssembler templateAssembler = this.a;
         if (templateAssembler != null) {
             templateAssembler.a(bVar);
@@ -66,11 +63,11 @@ public class c {
         a(EnumC0165c.kLynxEventTypeCustomEvent, bVar);
     }
 
-    public void b(com.lynx.tasm.b.b bVar) {
+    public void b(com.lynx.tasm.b_.b bVar) {
         a(bVar);
     }
 
-    public void a(com.lynx.tasm.b.f fVar) {
+    public void a(com.lynx.tasm.b_.f fVar) {
         TemplateAssembler templateAssembler = this.a;
         if (templateAssembler != null) {
             templateAssembler.a(fVar);
@@ -89,8 +86,8 @@ public class c {
         this.b.add(bVar2);
     }
 
-    private void a(final EnumC0165c enumC0165c, final com.lynx.tasm.b.d dVar) {
-        Runnable runnable = new Runnable() { // from class: com.lynx.tasm.c.1
+    private void a(final EnumC0165c enumC0165c, final com.lynx.tasm.b_.d dVar) {
+        Runnable runnable = new Runnable() { // from class: com.lynx.tasm.c_.1
             @Override // java.lang.Runnable
             public void run() {
                 Iterator it = c.this.b.iterator();

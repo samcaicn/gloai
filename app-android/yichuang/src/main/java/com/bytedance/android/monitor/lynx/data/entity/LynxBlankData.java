@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.lynx.data.entity;
 
-import com.bytedance.android.monitor.b.b;
+import com.bytedance.android.monitor.b_.b;
 import com.bytedance.android.monitor.util.e;
 import kotlin.Metadata;
 import kotlin.jvm.internal.l;
@@ -57,7 +57,7 @@ public final class LynxBlankData extends b {
         this.j = i;
     }
 
-    @Override // com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         l.d(jSONObject, "jsonObject");
         e.a(jSONObject, "effective_percentage", Float.valueOf(this.b));

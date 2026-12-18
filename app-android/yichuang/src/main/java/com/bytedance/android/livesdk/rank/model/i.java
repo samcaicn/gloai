@@ -8,7 +8,7 @@ import java.util.List;
 
 /* compiled from: RankItem.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class i implements com.bytedance.android.livesdk.a.a<i> {
+public class i implements com.bytedance.android.livesdk.a_.a<i> {
 
     @SerializedName("user")
     public User a;

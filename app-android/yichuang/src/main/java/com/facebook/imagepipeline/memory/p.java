@@ -10,7 +10,7 @@ public class p {
     private final com.facebook.common.g.c<byte[]> b;
 
     public p(com.facebook.common.f.d dVar, af afVar) {
-        com.facebook.common.f.d dVar2 = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.facebook.common.f.d dVar2 = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         com.facebook.common.internal.h.a(afVar.g > 0);
         this.a = new a(dVar2, afVar, aa.a());
         this.b = new com.facebook.common.g.c<byte[]>() { // from class: com.facebook.imagepipeline.memory.p.1
@@ -34,7 +34,7 @@ public class p {
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static class a extends q {
         public a(com.facebook.common.f.d dVar, af afVar, ag agVar) {
-            super((com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), afVar, (ag) ZeusTransformUtils.wrapperContextForParams(agVar, ag.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            super((com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), afVar, (ag) ZeusTransformUtils.wrapperContextForParams(agVar, ag.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
 
         @Override // com.facebook.imagepipeline.memory.a

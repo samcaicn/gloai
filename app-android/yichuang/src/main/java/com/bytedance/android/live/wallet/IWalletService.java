@@ -73,7 +73,7 @@ public interface IWalletService extends ICJPayWalletService, IHostWallet, ILiveW
 
     void createOrderAndPay(Activity activity, com.bytedance.android.live.wallet.a aVar, c cVar);
 
-    com.bytedance.android.live.wallet.b.a.a getBasePayPresenter(Activity activity, com.bytedance.android.live.wallet.a.a aVar, String str, String str2, int i, com.bytedance.android.live.wallet.b.b.a aVar2);
+    com.bytedance.android.live.wallet.b_.a.a getBasePayPresenter(Activity activity, com.bytedance.android.live.wallet.a_.a aVar, String str, String str2, int i, com.bytedance.android.live.wallet.b_.b.a aVar2);
 
     Dialog getConsumeDialog(Activity activity, Bundle bundle, JSONObject jSONObject, a aVar, String str);
 

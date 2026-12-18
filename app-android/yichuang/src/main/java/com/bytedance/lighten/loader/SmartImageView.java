@@ -17,7 +17,7 @@ import java.lang.ref.WeakReference;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class SmartImageView extends SimpleDraweeView implements com.bytedance.lighten.a.j, com.bytedance.lighten.a.k {
-    private WeakReference<com.bytedance.lighten.a.c.a> a;
+    private WeakReference<com.bytedance.lighten.a.c_.a> a;
     private c b;
     private com.bytedance.lighten.a.r c;
     private String d;
@@ -74,8 +74,8 @@ public class SmartImageView extends SimpleDraweeView implements com.bytedance.li
         }
     }
 
-    public void setAnimationListener(com.bytedance.lighten.a.c.a aVar) {
-        this.a = new WeakReference<>((com.bytedance.lighten.a.c.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.lighten.a.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    public void setAnimationListener(com.bytedance.lighten.a.c_.a aVar) {
+        this.a = new WeakReference<>((com.bytedance.lighten.a.c_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.lighten.a.c_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     public void b() {
@@ -85,11 +85,11 @@ public class SmartImageView extends SimpleDraweeView implements com.bytedance.li
             return;
         }
         r.start();
-        WeakReference<com.bytedance.lighten.a.c.a> weakReference = this.a;
+        WeakReference<com.bytedance.lighten.a.c_.a> weakReference = this.a;
         if (weakReference == null || weakReference.get() == null) {
             return;
         }
-        ((com.bytedance.lighten.a.c.a) ZeusTransformUtils.preCheckCast(this.a.get(), com.bytedance.lighten.a.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
+        ((com.bytedance.lighten.a.c_.a) ZeusTransformUtils.preCheckCast(this.a.get(), com.bytedance.lighten.a.c_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a();
     }
 
     public void c() {
@@ -98,11 +98,11 @@ public class SmartImageView extends SimpleDraweeView implements com.bytedance.li
             return;
         }
         r.stop();
-        WeakReference<com.bytedance.lighten.a.c.a> weakReference = this.a;
+        WeakReference<com.bytedance.lighten.a.c_.a> weakReference = this.a;
         if (weakReference == null || weakReference.get() == null) {
             return;
         }
-        ((com.bytedance.lighten.a.c.a) ZeusTransformUtils.preCheckCast(this.a.get(), com.bytedance.lighten.a.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
+        ((com.bytedance.lighten.a.c_.a) ZeusTransformUtils.preCheckCast(this.a.get(), com.bytedance.lighten.a.c_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
     }
 
     public void setAttached(boolean z) {
@@ -152,8 +152,8 @@ public class SmartImageView extends SimpleDraweeView implements com.bytedance.li
         setController(eVar.o());
     }
 
-    public void setImageDisplayListener(com.bytedance.lighten.a.c.i iVar) {
-        com.bytedance.lighten.a.c.i iVar2 = (com.bytedance.lighten.a.c.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.bytedance.lighten.a.c.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void setImageDisplayListener(com.bytedance.lighten.a.c_.i iVar) {
+        com.bytedance.lighten.a.c_.i iVar2 = (com.bytedance.lighten.a.c_.i) ZeusTransformUtils.wrapperContextForParams(iVar, com.bytedance.lighten.a.c_.i.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         c cVar = this.b;
         if (cVar != null) {
             cVar.a(iVar2);

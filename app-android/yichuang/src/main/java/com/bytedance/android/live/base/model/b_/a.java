@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.model.b;
+package com.bytedance.android.live.base.model.b_;
 
 import com.bytedance.android.live.base.model.ImageModel;
 import com.google.gson.annotations.SerializedName;
@@ -89,7 +89,7 @@ public class a implements com.bytedance.android.live.base.model.d {
         if (this == aVar) {
             return true;
         }
-        if (aVar == null || this.f2165a != aVar.f2165a || !com.bytedance.android.live.base.f.a.a(this.f2166b, aVar.f2166b) || !com.bytedance.android.live.base.f.a.a(this.d, aVar.d) || !com.bytedance.android.live.base.f.a.a(this.g, aVar.g) || !com.bytedance.android.live.base.f.a.a(this.h, aVar.h) || this.f != aVar.f || this.e != aVar.e) {
+        if (aVar == null || this.f2165a != aVar.f2165a || !com.bytedance.android.live.base.f.a_.a(this.f2166b, aVar.f2166b) || !com.bytedance.android.live.base.f.a_.a(this.d, aVar.d) || !com.bytedance.android.live.base.f.a_.a(this.g, aVar.g) || !com.bytedance.android.live.base.f.a_.a(this.h, aVar.h) || this.f != aVar.f || this.e != aVar.e) {
             return false;
         }
         List<String> list = this.f2167c;
@@ -106,10 +106,10 @@ public class a implements com.bytedance.android.live.base.model.d {
             return false;
         }
         for (int i = 0; i < this.f2167c.size(); i++) {
-            if (!com.bytedance.android.live.base.f.a.a((String) ZeusTransformUtils.preCheckCast(this.f2167c.get(i), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(aVar.f2167c.get(i), String.class, "com.byted.broadcast.lite"))) {
+            if (!com.bytedance.android.live.base.f.a_.a((String) ZeusTransformUtils.preCheckCast(this.f2167c.get(i), String.class, "com.byted.broadcast.lite"), (String) ZeusTransformUtils.preCheckCast(aVar.f2167c.get(i), String.class, "com.byted.broadcast.lite"))) {
                 return false;
             }
         }
-        return com.bytedance.android.live.base.f.a.a(this.i, aVar.i);
+        return com.bytedance.android.live.base.f.a_.a(this.i, aVar.i);
     }
 }

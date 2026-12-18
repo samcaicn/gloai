@@ -10,12 +10,12 @@ import com.luxin.yichuang.bean.PtVipBean;
 import com.six.common.act.WebViewActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
+import glide.w_.a.f.f_;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class YqPtVipTipPop extends BasePopupWindow {
-    public f.w.a.i.b.a k;
+    public glide.w_.a.i.b.a k;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a extends BaseObserver<BaseObjectResponse<PtVipBean>> {
@@ -29,7 +29,7 @@ public class YqPtVipTipPop extends BasePopupWindow {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -55,7 +55,7 @@ public class YqPtVipTipPop extends BasePopupWindow {
         return e;
     }
 
-    public void e0(f.w.a.i.b.a aVar) {
+    public void e0(glide.w_.a.i.b.a aVar) {
         this.k = aVar;
     }
 
@@ -65,12 +65,12 @@ public class YqPtVipTipPop extends BasePopupWindow {
         if (id == 2131364299) {
             PtVipBean ptVipBean = new PtVipBean();
             ptVipBean.setKey123("quanyiduibi_yc");
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new a());
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new a());
         } else {
             if (id != 2131364579) {
                 return;
             }
-            f.w.a.i.b.a aVar = this.k;
+            glide.w_.a.i.b.a aVar = this.k;
             if (aVar != null) {
                 aVar.cancel();
             }

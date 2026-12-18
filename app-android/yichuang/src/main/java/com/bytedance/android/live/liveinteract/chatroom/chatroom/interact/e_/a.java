@@ -1,13 +1,13 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_;
 
 import android.text.TextUtils;
 import androidx.core.app.NotificationCompat;
-import com.bytedance.android.live.liveinteract.api.c.e;
+import com.bytedance.android.live.liveinteract.api.c_.e;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdk.utils.bg;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -30,11 +30,11 @@ public class a implements b.g {
     private double f;
     private double g;
     private InterfaceC0120a h;
-    private com.ss.avframework.livestreamv2.c.b.e.a i;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.a i;
     private e j;
 
     /* compiled from: NormalStreamMixer.java */
-    /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public interface InterfaceC0120a {
         boolean a(String str);
@@ -63,29 +63,29 @@ public class a implements b.g {
         this.j = new e();
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b.e.a aVar) {
+    public void a(com.ss.avframework.livestreamv2.c_.b_.e_.a aVar) {
         this.i = aVar;
     }
 
     /* JADX WARN: Type inference failed for: r6v11 */
     /* JADX WARN: Type inference failed for: r6v3 */
     /* JADX WARN: Type inference failed for: r6v4, types: [boolean, int] */
-    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
+    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
         String str;
         String str2;
-        Iterator<com.ss.avframework.livestreamv2.c.b.e.c> it;
-        List<com.ss.avframework.livestreamv2.c.b.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+        Iterator<com.ss.avframework.livestreamv2.c_.b_.e_.c> it;
+        List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         String str3 = com.bytedance.android.live.linkpk.d.h().d;
         String b2 = ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         HashMap hashMap = new HashMap();
         hashMap.put(NotificationCompat.CATEGORY_EVENT, "mixStream");
         hashMap.put("selfInteractId", String.valueOf(str3));
         j.b().a("ttlive_pk", hashMap);
-        Iterator<com.ss.avframework.livestreamv2.c.b.e.c> it2 = list2.iterator();
+        Iterator<com.ss.avframework.livestreamv2.c_.b_.e_.c> it2 = list2.iterator();
         var r6 = 0;
         int i3 = 0;
         while (it2.hasNext()) {
-            com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+            com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
             if (TextUtils.equals(cVar.b(), str3)) {
                 cVar.a(1).b(1.0d, 1.0d).a(0.0d, 0.0d).b((boolean) r6).a(bg.a(b2)).b((int) r6);
                 str = str3;

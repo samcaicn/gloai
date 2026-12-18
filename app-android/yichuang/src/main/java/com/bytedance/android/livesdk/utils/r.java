@@ -15,19 +15,19 @@ import org.json.JSONObject;
 /* compiled from: DouPlusUtil.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class r {
-    public static com.bytedance.android.live.base.model.c.a a(com.bytedance.ies.sdk.widgets.a aVar) {
-        com.bytedance.android.live.base.model.c.a a;
+    public static com.bytedance.android.live.base.model.c_.a a(com.bytedance.ies.sdk.widgets.a aVar) {
+        com.bytedance.android.live.base.model.c_.a a;
         if (aVar != null) {
-            a = (com.bytedance.android.live.base.model.c.a) ZeusTransformUtils.preCheckCast(aVar.b("data_dou_plus_promote_entry", (String) com.bytedance.android.live.base.model.c.a.a()), com.bytedance.android.live.base.model.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            a = (com.bytedance.android.live.base.model.c_.a) ZeusTransformUtils.preCheckCast(aVar.b("data_dou_plus_promote_entry", (String) com.bytedance.android.live.base.model.c_.a.a()), com.bytedance.android.live.base.model.c_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         } else {
-            a = com.bytedance.android.live.base.model.c.a.a();
+            a = com.bytedance.android.live.base.model.c_.a.a();
         }
         boolean z = true;
         if (aVar != null && !((Boolean) ZeusTransformUtils.preCheckCast(aVar.b("data_dou_plus_share_entry_enable", (String) true), Boolean.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).booleanValue()) {
             z = false;
         }
         a.c = z;
-        return (com.bytedance.android.live.base.model.c.a) ZeusTransformUtils.preCheckCast(aVar.b("data_dou_plus_promote_entry", (String) com.bytedance.android.live.base.model.c.a.a()), com.bytedance.android.live.base.model.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (com.bytedance.android.live.base.model.c_.a) ZeusTransformUtils.preCheckCast(aVar.b("data_dou_plus_promote_entry", (String) com.bytedance.android.live.base.model.c_.a.a()), com.bytedance.android.live.base.model.c_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public static boolean b(com.bytedance.ies.sdk.widgets.a aVar) {
@@ -73,7 +73,7 @@ public class r {
                 }
             }
         } catch (JSONException e) {
-            com.bytedance.android.live.core.b.a.b("[build_room_state]", e);
+            com.bytedance.android.live.core.b_.a.b("[build_room_state]", e);
         }
     }
 

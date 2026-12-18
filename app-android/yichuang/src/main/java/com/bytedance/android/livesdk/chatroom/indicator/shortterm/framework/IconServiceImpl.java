@@ -204,7 +204,7 @@ public final class IconServiceImpl<STATE> implements IIconService<STATE>, Dispos
         /* JADX WARN: Multi-variable type inference failed */
         public final void a(Long l) {
             this.a.q = l;
-            long b = kotlin.b.a.b(((float) l.longValue()) / 1000);
+            long b = kotlin.b_.a.b(((float) l.longValue()) / 1000);
             IconTemplate l2 = this.a.getL();
             if (ZeusTransformUtils.instanceOf(l2, ICommonTemplateFeature.class)) {
                 ((ICommonTemplateFeature) ZeusTransformUtils.preCheckCast(l2, ICommonTemplateFeature.class, "com.byted.broadcast.lite")).setLabel((String) ZeusTransformUtils.preCheckCast(this.b.invoke(Long.valueOf(Math.max(b, 0L))), String.class, "com.byted.broadcast.lite"));
@@ -638,7 +638,7 @@ public final class IconServiceImpl<STATE> implements IIconService<STATE>, Dispos
     public Long getCountDownSec() {
         Long q = getQ();
         if (q != null) {
-            return Long.valueOf(kotlin.b.a.b(((float) ((Number) ZeusTransformUtils.preCheckCast(q, Number.class, "com.byted.broadcast.lite")).longValue()) / 1000));
+            return Long.valueOf(kotlin.b_.a.b(((float) ((Number) ZeusTransformUtils.preCheckCast(q, Number.class, "com.byted.broadcast.lite")).longValue()) / 1000));
         }
         return null;
     }
@@ -718,7 +718,7 @@ public final class IconServiceImpl<STATE> implements IIconService<STATE>, Dispos
                 Disposable fromAction = Disposables.fromAction((Action) ZeusTransformUtils.preCheckCast(new e(a2), Action.class, "com.byted.broadcast.lite"));
                 l.b(fromAction, "Disposables.fromAction { entryAnim.end() }");
                 bindModel(fromAction);
-                com.bytedance.android.live.core.utils.c.b(a2, (Function1) ZeusTransformUtils.preCheckCast(new c(this, frameLayout, entryView2, fromAction), Function1.class, "com.byted.broadcast.lite")).start();
+                com.bytedance.android.live.core.utils.c_.b(a2, (Function1) ZeusTransformUtils.preCheckCast(new c(this, frameLayout, entryView2, fromAction), Function1.class, "com.byted.broadcast.lite")).start();
                 boolean z = iconTemplate.getView().getParent() == null;
                 if (z) {
                     ae.a(frameLayout, iconTemplate.getView(), (Integer) null, (Integer) null, Integer.valueOf(((ShortTermIndicatorEvent.InsertionStarted) ZeusTransformUtils.preCheckCast(shortTermIndicatorEvent, ShortTermIndicatorEvent.InsertionStarted.class, "com.byted.broadcast.lite")).getFinalPositionOnScreen().left - iArr[0]), Integer.valueOf(((ShortTermIndicatorEvent.InsertionStarted) ZeusTransformUtils.preCheckCast(shortTermIndicatorEvent, ShortTermIndicatorEvent.InsertionStarted.class, "com.byted.broadcast.lite")).getFinalPositionOnScreen().top - iArr[1]), (Integer) null, (Integer) null, 51, 102, (Object) null);
@@ -727,7 +727,7 @@ public final class IconServiceImpl<STATE> implements IIconService<STATE>, Dispos
                 Disposable fromAction2 = Disposables.fromAction((Action) ZeusTransformUtils.preCheckCast(new f(entryAnimation), Action.class, "com.byted.broadcast.lite"));
                 l.b(fromAction2, "Disposables.fromAction { iconAnim.end() }");
                 bindModel(fromAction2);
-                com.bytedance.android.live.core.utils.c.b(entryAnimation, (Function1) ZeusTransformUtils.preCheckCast(new d(this, z, frameLayout, iconTemplate, fromAction2), Function1.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.live.core.utils.c_.b(entryAnimation, (Function1) ZeusTransformUtils.preCheckCast(new d(this, z, frameLayout, iconTemplate, fromAction2), Function1.class, "com.byted.broadcast.lite"));
                 entryAnimation.start();
                 return;
             }
@@ -783,7 +783,7 @@ public final class IconServiceImpl<STATE> implements IIconService<STATE>, Dispos
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(view, "translationX", a2 - measuredWidth, 0.0f);
         ofFloat.setDuration(300L);
         ofFloat.setInterpolator((TimeInterpolator) ZeusTransformUtils.preCheckCast(new DecelerateInterpolator(), TimeInterpolator.class, "com.byted.broadcast.lite"));
-        AnimatorSet a3 = com.bytedance.android.live.core.utils.c.a(view, new float[]{1.0f, 1.05f, 0.0f});
+        AnimatorSet a3 = com.bytedance.android.live.core.utils.c_.a(view, new float[]{1.0f, 1.05f, 0.0f});
         a3.setStartDelay(j + 300);
         a3.setDuration(250L);
         a3.setInterpolator((TimeInterpolator) ZeusTransformUtils.preCheckCast(new AccelerateDecelerateInterpolator(), TimeInterpolator.class, "com.byted.broadcast.lite"));

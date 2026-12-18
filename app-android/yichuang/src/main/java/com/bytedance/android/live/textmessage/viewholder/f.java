@@ -13,7 +13,7 @@ import android.widget.TextView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.textmessage.f.a;
+import com.bytedance.android.live.textmessage.f.a_;
 import com.bytedance.android.live.textmessage.model.e;
 import com.bytedance.android.live.textmessage.model.l;
 import com.bytedance.android.live.textmessage.model.m;
@@ -54,14 +54,14 @@ public class f extends c {
         this.f = new View.OnClickListener() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$UavmaF__yasOMXF4XczBgItOzEc
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
-                f.b(view2);
+                glide.b(view2);
             }
         };
         this.g = new View.OnLongClickListener() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$j6CJdS82Sizwnvd-g07wjp81-p0
             @Override // android.view.View.OnLongClickListener
             public final boolean onLongClick(View view2) {
                 boolean a;
-                a = f.a(view2);
+                a = glide.a(view2);
                 return a;
             }
         };
@@ -129,7 +129,7 @@ public class f extends c {
             ((e) ZeusTransformUtils.preCheckCast(bVar, e.class, "com.byted.broadcast.lite")).a(this.a, this.d.get(), new b.InterfaceC0062b() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$BO9Rw9dK0unw2psEs5Y8eiIVHRs
                 @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.InterfaceC0062b
                 public final void updateContent(Spannable spannable) {
-                    f.this.a(spannable);
+                    glide.this.a(spannable);
                 }
             });
         }
@@ -137,14 +137,14 @@ public class f extends c {
             ((m) ZeusTransformUtils.preCheckCast(bVar, m.class, "com.byted.broadcast.lite")).a(new b.a() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$R1Jz9owlJUYF3yHIOoH4LwgU1ns
                 @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.a
                 public final void updateBitmap(Bitmap bitmap) {
-                    f.this.b(bVar, bitmap);
+                    glide.this.b(bVar, bitmap);
                 }
             });
         } else if (ZeusTransformUtils.instanceOf(bVar, l.class)) {
             ((l) ZeusTransformUtils.preCheckCast(bVar, l.class, "com.byted.broadcast.lite")).a(new b.a() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$3lOGfgSdakBy6FSXwp6t_pQyF14
                 @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.a
                 public final void updateBitmap(Bitmap bitmap) {
-                    f.this.a(bVar, bitmap);
+                    glide.this.a(bVar, bitmap);
                 }
             });
         }
@@ -155,7 +155,7 @@ public class f extends c {
         bVar.a(x_, new b.a() { // from class: com.bytedance.android.live.textmessage.l.-$$Lambda$f$T9ZOjyFb7Jn0H4KQrsLc-I5Ig9g
             @Override // com.bytedance.android.livesdk.chatroom.textmessage.b.a
             public final void updateBitmap(Bitmap bitmap) {
-                f.this.a(x_, bitmap);
+                glide.this.a(x_, bitmap);
             }
         });
     }

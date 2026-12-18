@@ -604,7 +604,7 @@ public class LiveGiftGroupViewNew extends FrameLayout {
             }
             com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.topbar.a aVar = new com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.topbar.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveGiftGroupViewNew.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
             aVar.setTitle(str);
-            com.bytedance.android.livesdk.b.a().b();
+            com.bytedance.android.livesdk.b_.a().b();
             new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveGiftGroupViewNew.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 4).a(6).b(aVar).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_live_fast_gift_send, "string", "ttlive_live_fast_gift_send"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.topbar.-$$Lambda$LiveGiftGroupViewNew$c$llETtl0bpnbglgD8uCfuMHLNbBY
                 @Override // android.content.DialogInterface.OnClickListener
                 public final void onClick(DialogInterface dialogInterface, int i2) {

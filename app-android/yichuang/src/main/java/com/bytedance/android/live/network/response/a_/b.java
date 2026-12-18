@@ -1,4 +1,4 @@
-package com.bytedance.android.live.network.response.a;
+package com.bytedance.android.live.network.response.a_;
 
 import com.bytedance.android.tools.pbadapter.a.g;
 import com.bytedance.android.tools.pbadapter.a.h;

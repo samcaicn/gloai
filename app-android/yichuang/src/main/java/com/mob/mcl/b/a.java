@@ -47,20 +47,20 @@ public class a {
         /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:16:0x0128 -> B:11:0x0138). Please report as a decompilation issue!!! */
         @Override // com.mob.apc.b.InterfaceC0138b
         public com.mob.apc.a a(String str, com.mob.apc.a aVar, long j) {
-            com.mob.apc.a a = com.mob.mcl.a.a.a().a(str, aVar);
+            com.mob.apc.a a = com.mob.mcl.a_.a.a().a(str, aVar);
             if (a != null) {
                 try {
                     Object obj = a.d;
-                    if (obj != null && (obj instanceof com.mob.mcl.a.b)) {
-                        com.mob.mcl.a.b bVar = (com.mob.mcl.a.b) obj;
+                    if (obj != null && (obj instanceof com.mob.mcl.a_.b)) {
+                        com.mob.mcl.a_.b bVar = (com.mob.mcl.a_.b) obj;
                         NetworkHelper.NetworkTimeOut networkTimeOut = new NetworkHelper.NetworkTimeOut();
                         networkTimeOut.readTimout = bVar.f274f;
                         networkTimeOut.connectionTimeout = bVar.g;
                         if ("POST".equals(bVar.a)) {
                             a.d = null;
-                            a.a(true, bVar.b, com.mob.mcl.a.b.a(bVar.c), new StringPart().append(bVar.d), bVar.e, com.mob.mcl.a.a(bVar.b, a), networkTimeOut);
+                            a.a(true, bVar.b, com.mob.mcl.a_.b.a(bVar.c), new StringPart().append(bVar.d), bVar.e, com.mob.mcl.a_.a(bVar.b, a), networkTimeOut);
                         } else if ("GET".equals(bVar.a)) {
-                            com.mob.mcl.a.a.a().b(a.a(true, bVar.b, null, com.mob.mcl.a.b.a(bVar.c), networkTimeOut), a);
+                            com.mob.mcl.a_.a.a().b(a.a(true, bVar.b, null, com.mob.mcl.a_.b.a(bVar.c), networkTimeOut), a);
                         }
                     } else if (a.a == 9004) {
                         String string = aVar.e.getString("data");
@@ -110,7 +110,7 @@ public class a {
         if (i < 6) {
             boolean isInMainProcess = DH.SyncMtd.isInMainProcess();
             com.mob.mcl.d.b.a().b("tp rgs, main p: " + isInMainProcess);
-            final boolean z = !isInMainProcess && com.mob.mcl.a.a.a().b();
+            final boolean z = !isInMainProcess && com.mob.mcl.a_.a.a().b();
             a(5000, new e<Boolean>() { // from class: com.mob.mcl.b.a.4
                 @Override // com.mob.tools.utils.e
                 public void a(Boolean bool) {
@@ -264,15 +264,15 @@ public class a {
             applicationContext = context.getApplicationContext();
         }
         h.b().a(applicationContext, str, str2);
-        com.mob.mcl.a.a.a().a(applicationContext, new C0147a());
+        com.mob.mcl.a_.a.a().a(applicationContext, new C0147a());
         ab.a().a("use_config", false);
         b(0, 0);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public static void b(final e<Void> eVar) {
-        if (!com.mob.mcl.a.a.a().b()) {
-            com.mob.mcl.a.a.a().a(new e<Void>() { // from class: com.mob.mcl.b.a.9
+        if (!com.mob.mcl.a_.a.a().b()) {
+            com.mob.mcl.a_.a.a().a(new e<Void>() { // from class: com.mob.mcl.b.a.9
                 @Override // com.mob.tools.utils.e
                 public void a(Void r2) {
                     e eVar2 = e.this;
@@ -415,7 +415,7 @@ public class a {
             return null;
         }
         if (h.b().e()) {
-            if (!com.mob.mcl.a.a.a().b()) {
+            if (!com.mob.mcl.a_.a.a().b()) {
                 b(5, 0);
             }
             return a(str, hashMap2, networkTimeOut);
@@ -441,7 +441,7 @@ public class a {
             if (h.b().c()) {
                 HashMap<String, Object> a2 = h.b().a(1004, networkTimeOut.readTimout, a("POST", str, hashMap, stringPart));
                 if (a2 != null) {
-                    httpResponseCallback.onResponse(com.mob.mcl.a.a(new b(a2)));
+                    httpResponseCallback.onResponse(com.mob.mcl.a_.a(new b(a2)));
                     return;
                 } else if (!z) {
                     c.rawPost(str, hashMap, stringPart, i, httpResponseCallback, networkTimeOut);
@@ -453,7 +453,7 @@ public class a {
             httpResponseCallback.onResponse(null);
         } else {
             if (h.b().e()) {
-                if (!com.mob.mcl.a.a.a().b()) {
+                if (!com.mob.mcl.a_.a.a().b()) {
                     b(5, 0);
                 }
                 a(str, hashMap, stringPart, i, httpResponseCallback, networkTimeOut);
@@ -481,7 +481,7 @@ public class a {
             if (h.b().c()) {
                 HashMap<String, Object> a2 = h.b().a(1004, networkTimeOut.readTimout, a("POST", str, hashMap, new StringPart().append(Base64.encodeToString(bArr, 2))));
                 if (a2 != null) {
-                    httpResponseCallback.onResponse(com.mob.mcl.a.a(new b(a2)));
+                    httpResponseCallback.onResponse(com.mob.mcl.a_.a(new b(a2)));
                     return;
                 } else if (!z) {
                     a(str, hashMap, bArr, i, httpResponseCallback, networkTimeOut);
@@ -494,12 +494,12 @@ public class a {
             return;
         }
         if (h.b().e()) {
-            if (!com.mob.mcl.a.a.a().b()) {
+            if (!com.mob.mcl.a_.a.a().b()) {
                 b(5, 0);
             }
-            String a3 = com.mob.mcl.a.a.a().a("POST", str, hashMap, new StringPart().append(Base64.encodeToString(bArr, 2)), i, networkTimeOut);
+            String a3 = com.mob.mcl.a_.a.a().a("POST", str, hashMap, new StringPart().append(Base64.encodeToString(bArr, 2)), i, networkTimeOut);
             if (!TextUtils.isEmpty(a3)) {
-                httpResponseCallback.onResponse(com.mob.mcl.a.a(new b(HashonHelper.fromJson(a3), true)));
+                httpResponseCallback.onResponse(com.mob.mcl.a_.a(new b(HashonHelper.fromJson(a3), true)));
                 return;
             } else {
                 a(str, hashMap, bArr, i, httpResponseCallback, networkTimeOut);
@@ -533,7 +533,7 @@ public class a {
     }
 
     private static String a(String str, HashMap<String, String> hashMap, NetworkHelper.NetworkTimeOut networkTimeOut) {
-        String a2 = com.mob.mcl.a.a.a().a("GET", str, hashMap, null, 0, networkTimeOut);
+        String a2 = com.mob.mcl.a_.a.a().a("GET", str, hashMap, null, 0, networkTimeOut);
         if (!TextUtils.isEmpty(a2)) {
             com.mob.mcl.d.b.a().a("mcl apc");
             return a2;
@@ -544,9 +544,9 @@ public class a {
     }
 
     private static void a(String str, HashMap<String, String> hashMap, StringPart stringPart, int i, HttpResponseCallback httpResponseCallback, NetworkHelper.NetworkTimeOut networkTimeOut) {
-        String a2 = com.mob.mcl.a.a.a().a("POST", str, hashMap, stringPart, i, networkTimeOut);
+        String a2 = com.mob.mcl.a_.a.a().a("POST", str, hashMap, stringPart, i, networkTimeOut);
         if (!TextUtils.isEmpty(a2)) {
-            httpResponseCallback.onResponse(com.mob.mcl.a.a(new b(HashonHelper.fromJson(a2), true)));
+            httpResponseCallback.onResponse(com.mob.mcl.a_.a(new b(HashonHelper.fromJson(a2), true)));
         } else {
             c.rawPost(str, hashMap, stringPart, i, httpResponseCallback, networkTimeOut);
         }

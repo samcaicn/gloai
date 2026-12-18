@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.a;
+package com.bytedance.sdk.component.a.b.a_.a_;
 
 import com.bytedance.common.utility.date.DateDef;
 import com.bytedance.sdk.component.a.b.aa;
@@ -87,7 +87,7 @@ public final class c {
         L6f:
             return r2
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a.a.c.a(com.bytedance.sdk.component.a.b.aa, com.bytedance.sdk.component.a.b.y):boolean");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a_.a_.c.a(com.bytedance.sdk.component.a.b.aa, com.bytedance.sdk.component.a.b.y):boolean");
     }
 
     /* compiled from: CacheStrategy.java */
@@ -120,17 +120,17 @@ public final class c {
                     String a2 = g.a(i);
                     String b = g.b(i);
                     if ("Date".equalsIgnoreCase(a2)) {
-                        this.d = com.bytedance.sdk.component.a.b.a.c.d.a(b);
+                        this.d = com.bytedance.sdk.component.a.b.a_.c_.d.a(b);
                         this.e = b;
                     } else if ("Expires".equalsIgnoreCase(a2)) {
-                        this.h = com.bytedance.sdk.component.a.b.a.c.d.a(b);
+                        this.h = com.bytedance.sdk.component.a.b.a_.c_.d.a(b);
                     } else if (RetrofitUtils.HNAME_LAST_MODIFIED.equalsIgnoreCase(a2)) {
-                        this.f = com.bytedance.sdk.component.a.b.a.c.d.a(b);
+                        this.f = com.bytedance.sdk.component.a.b.a_.c_.d.a(b);
                         this.g = b;
                     } else if (RetrofitUtils.HNAME_ETAG.equalsIgnoreCase(a2)) {
                         this.k = b;
                     } else if ("Age".equalsIgnoreCase(a2)) {
-                        this.l = com.bytedance.sdk.component.a.b.a.c.e.b(b, -1);
+                        this.l = com.bytedance.sdk.component.a.b.a_.c_.e.b(b, -1);
                     }
                 }
             }
@@ -152,7 +152,7 @@ public final class c {
                 return new c(this.b, null);
             }
             com.bytedance.sdk.component.a.b.d f = this.b.f();
-            if (f.a() || a(this.b)) {
+            if (glide.a() || a(this.b)) {
                 return new c(this.b, null);
             }
             com.bytedance.sdk.component.a.b.d l = this.c.l();
@@ -161,13 +161,13 @@ public final class c {
             }
             long d = d();
             long c = c();
-            if (f.c() != -1) {
-                c = Math.min(c, TimeUnit.SECONDS.toMillis(f.c()));
+            if (glide.c() != -1) {
+                c = Math.min(c, TimeUnit.SECONDS.toMillis(glide.c()));
             }
             long j = 0;
-            long millis = f.h() != -1 ? TimeUnit.SECONDS.toMillis(f.h()) : 0L;
-            if (!l.f() && f.g() != -1) {
-                j = TimeUnit.SECONDS.toMillis(f.g());
+            long millis = glide.h() != -1 ? TimeUnit.SECONDS.toMillis(glide.h()) : 0L;
+            if (!l.f() && glide.g() != -1) {
+                j = TimeUnit.SECONDS.toMillis(glide.g());
             }
             if (!l.a()) {
                 long j2 = millis + d;
@@ -194,7 +194,7 @@ public final class c {
                 return new c(this.b, null);
             }
             r.a b = this.b.c().b();
-            com.bytedance.sdk.component.a.b.a.a.a.a(b, str2, str);
+            com.bytedance.sdk.component.a.b.a_.a_.a.a(b, str2, str);
             return new c(this.b.e().a(b.a()).b(), this.c);
         }
 

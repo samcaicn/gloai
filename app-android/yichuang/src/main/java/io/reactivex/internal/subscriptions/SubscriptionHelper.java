@@ -21,9 +21,6 @@ public enum SubscriptionHelper implements d {
     public void request(long j) {
     }
 
-    public static SubscriptionHelper valueOf(String str) {
-        return (SubscriptionHelper) ZeusTransformUtils.preCheckCast(Enum.valueOf(SubscriptionHelper.class, str), SubscriptionHelper.class, "com.byted.broadcast.lite");
-    }
 
     public static boolean validate(d dVar, d dVar2) {
         d dVar3 = (d) ZeusTransformUtils.wrapperContextForParams(dVar, d.class, "com.byted.broadcast.lite");

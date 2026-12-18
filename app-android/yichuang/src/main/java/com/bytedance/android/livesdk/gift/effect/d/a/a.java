@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.effect.d.a;
+package com.bytedance.android.livesdk.gift.effect.d.a_;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -12,7 +12,7 @@ import java.util.Queue;
 public class a {
     private Queue<AnimatorSet> a;
     private boolean b = false;
-    private AnimatorListenerAdapter c = new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.effect.d.a.a.1
+    private AnimatorListenerAdapter c = new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.effect.d.a_.a.1
         @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
         public void onAnimationEnd(Animator animator) {
             a.this.c();

@@ -3,7 +3,7 @@ package com.bytedance.sdk.open.aweme.base;
 import android.os.Bundle;
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.f.d;
+import com.bytedance.sdk.open.aweme.f.d_;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.annotations.SerializedName;

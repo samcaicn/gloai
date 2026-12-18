@@ -15,8 +15,8 @@ public class e {
         T t = (T) ZeusTransformUtils.preCheckCast(a.get(cls), IService.class, "com.byted.broadcast.lite");
         if (t == null) {
             try {
-                if (com.bytedance.android.live.m.a.a.b(cls)) {
-                    iService = (IService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.a.a.a(cls), IService.class, "com.byted.broadcast.lite");
+                if (com.bytedance.android.live.m.a_.a.b(cls)) {
+                    iService = (IService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.a_.a.a(cls), IService.class, "com.byted.broadcast.lite");
                     if (iService != null) {
                         try {
                             a(cls, iService);

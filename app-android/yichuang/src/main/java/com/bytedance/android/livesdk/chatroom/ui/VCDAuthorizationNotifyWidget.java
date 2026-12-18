@@ -72,7 +72,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.live.core.b.a.b("VCDAuthorizationNotifyWidget", "reportTipDismissed fail", th);
+            com.bytedance.android.live.core.b_.a.b("VCDAuthorizationNotifyWidget", "reportTipDismissed fail", th);
         }
     }
 
@@ -149,10 +149,10 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
             return;
         }
         this.h = room.getOwnerUserId();
-        f.b bVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).d;
+        glide.b bVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).d;
         boolean z = true;
         boolean z2 = (bVar == null || !bVar.a || bVar.b) ? false : true;
-        f.c cVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).e;
+        glide.c cVar = ((com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite")).e;
         if (cVar != null) {
             if (!z2 && (!cVar.a || cVar.b)) {
                 z = false;
@@ -160,7 +160,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
             z2 = z;
         }
         if (z2 && !com.bytedance.android.livesdk.slideuptip.b.a()) {
-            com.bytedance.android.livesdk.c a2 = com.bytedance.android.livesdk.c.a();
+            com.bytedance.android.livesdk.c a2 = com.bytedance.android.livesdk.c_.a();
             kotlin.jvm.internal.l.b(a2, "DialogManager.getInstance()");
             if (!a2.d()) {
                 this.c = (com.bytedance.android.livesdk.message.model.f) ZeusTransformUtils.preCheckCast(baseMessage, com.bytedance.android.livesdk.message.model.f.class, "com.byted.broadcast.lite");
@@ -211,7 +211,7 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
     }
 
     private final void a(com.bytedance.android.livesdk.message.model.f fVar) {
-        f.c cVar;
+        glide.c cVar;
         this.e = (a) ZeusTransformUtils.preCheckCast((Object) null, a.class, "com.byted.broadcast.lite");
         if (fVar != null && (cVar = fVar.e) != null) {
             if ((!cVar.b && cVar.a ? cVar : null) != null) {
@@ -268,9 +268,9 @@ public final class VCDAuthorizationNotifyWidget extends LiveWidget implements Ob
         this.d = (a) ZeusTransformUtils.preCheckCast((Object) null, a.class, "com.byted.broadcast.lite");
         com.bytedance.android.livesdk.message.model.f fVar = this.c;
         if (fVar != null) {
-            f.b bVar = fVar.d;
+            glide.b bVar = fVar.d;
             if (bVar != null) {
-                f.b bVar2 = !bVar.b && bVar.a ? bVar : null;
+                glide.b bVar2 = !bVar.b && bVar.a ? bVar : null;
                 if (bVar2 != null) {
                     a aVar = new a(this, 1);
                     IUserService iUserService = (IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite");

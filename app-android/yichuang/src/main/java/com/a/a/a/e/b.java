@@ -1,7 +1,7 @@
 package com.a.a.a.e;
 
 import android.view.View;
-import com.a.a.a.a.e;
+import com.a.a.a.a_.e;
 
 /* compiled from: RefreshFooterWrapper.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */

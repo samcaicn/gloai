@@ -42,7 +42,7 @@ public final class NotifyPKEventMethod extends AbsNotifyPKEventMethod<NotifyPKEv
     public void a(NotifyPKEventParamModel notifyPKEventParamModel, com.bytedance.ies.web.jsbridge2.g gVar) {
         l.d(notifyPKEventParamModel, "params");
         l.d(gVar, "context");
-        com.bytedance.android.live.core.b.a.b("NotifyPKEventMethod", "param: " + notifyPKEventParamModel);
+        com.bytedance.android.live.core.b_.a.b("NotifyPKEventMethod", "param: " + notifyPKEventParamModel);
         Integer f2545a = notifyPKEventParamModel.getF2545a();
         if (f2545a != null && f2545a.intValue() == 1) {
             c.h().G = b(notifyPKEventParamModel.getF2546b());

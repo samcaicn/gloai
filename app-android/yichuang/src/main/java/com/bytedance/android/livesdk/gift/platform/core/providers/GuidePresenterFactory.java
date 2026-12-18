@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.gift.platform.core.providers;
 
-import com.bytedance.android.live.gift.b.a;
+import com.bytedance.android.live.gift.b_.a;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import kotlin.Metadata;
 

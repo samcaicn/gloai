@@ -55,14 +55,14 @@ public class b {
     public static void a(boolean z) {
         synchronized (e) {
             d = z;
-            f.put(a.e, Boolean.valueOf(z));
+            glide.put(a.e, Boolean.valueOf(z));
         }
     }
 
     public static boolean a(String str) {
         boolean booleanValue;
         synchronized (e) {
-            booleanValue = f.containsKey(str) ? f.get(str).booleanValue() : true;
+            booleanValue = glide.containsKey(str) ? glide.get(str).booleanValue() : true;
         }
         return booleanValue;
     }

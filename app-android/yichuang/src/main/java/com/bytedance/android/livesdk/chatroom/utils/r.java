@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livehostapi.business.IHostFeed;
 import com.bytedance.android.livehostapi.platform.IHostAction;
-import com.bytedance.android.livesdk.chatroom.h;
+import com.bytedance.android.livesdk.chatroom.h_;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdk.log.filter.i;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;

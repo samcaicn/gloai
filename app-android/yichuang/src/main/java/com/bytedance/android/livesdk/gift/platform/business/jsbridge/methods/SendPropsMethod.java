@@ -57,9 +57,9 @@ public final class SendPropsMethod extends e<JSONObject, JSONObject> {
         public final void a(Throwable th) {
             JSONObject jSONObject = new JSONObject();
             jSONObject.put("code", 0);
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-                jSONObject.put("code", ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b());
-                jSONObject.put("message", ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+                jSONObject.put("code", ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b());
+                jSONObject.put("message", ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
             }
             SendPropsMethod.this.finishWithResult(jSONObject);
         }

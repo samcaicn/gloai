@@ -37,10 +37,10 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
     public abstract int d(int i);
 
     public a(com.facebook.common.f.d dVar, af afVar, ag agVar) {
-        com.facebook.common.f.d dVar2 = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.facebook.common.f.d dVar2 = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         ag agVar2 = (ag) ZeusTransformUtils.wrapperContextForParams(agVar, ag.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.g = getClass();
-        this.a = (com.facebook.common.f.d) ZeusTransformUtils.preCheckCast(com.facebook.common.internal.h.a(dVar2), com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.a = (com.facebook.common.f.d) ZeusTransformUtils.preCheckCast(com.facebook.common.internal.h.a(dVar2), com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         af afVar2 = (af) ZeusTransformUtils.preCheckCast(com.facebook.common.internal.h.a(afVar), af.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.b = afVar2;
         this.i = (ag) ZeusTransformUtils.preCheckCast(com.facebook.common.internal.h.a(agVar2), ag.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -80,8 +80,8 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
                 this.f.b(d);
                 this.i.a(d);
                 i();
-                if (com.facebook.common.d.a.a(2)) {
-                    com.facebook.common.d.a.a(this.g, "get (reuse) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(a)), Integer.valueOf(c3));
+                if (com.facebook.common.d.a_.a(2)) {
+                    com.facebook.common.d.a_.a(this.g, "get (reuse) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(a)), Integer.valueOf(c3));
                 }
                 return a;
             }
@@ -91,7 +91,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
             }
             this.e.a(d2);
             if (f != null) {
-                f.e();
+                glide.e();
             }
             V v = null;
             try {
@@ -111,8 +111,8 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
                 d();
                 this.i.b(d2);
                 i();
-                if (com.facebook.common.d.a.a(2)) {
-                    com.facebook.common.d.a.a(this.g, "get (alloc) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(c2));
+                if (com.facebook.common.d.a_.a(2)) {
+                    com.facebook.common.d.a_.a(this.g, "get (alloc) (object, size) = (%x, %s)", Integer.valueOf(System.identityHashCode(v)), Integer.valueOf(c2));
                 }
             }
             return v;
@@ -150,7 +150,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
             r5 = 1
             java.lang.Integer r0 = java.lang.Integer.valueOf(r0)     // Catch: java.lang.Throwable -> Lae
             r4[r5] = r0     // Catch: java.lang.Throwable -> Lae
-            com.facebook.common.d.a.c(r2, r3, r4)     // Catch: java.lang.Throwable -> Lae
+            com.facebook.common.d.a_.c(r2, r3, r4)     // Catch: java.lang.Throwable -> Lae
             r7.b(r8)     // Catch: java.lang.Throwable -> Lae
             com.facebook.imagepipeline.memory.ag r8 = r7.i     // Catch: java.lang.Throwable -> Lae
             r8.c(r1)     // Catch: java.lang.Throwable -> Lae
@@ -172,27 +172,27 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
             r2.b(r1)     // Catch: java.lang.Throwable -> Lae
             com.facebook.imagepipeline.memory.ag r2 = r7.i     // Catch: java.lang.Throwable -> Lae
             r2.d(r1)     // Catch: java.lang.Throwable -> Lae
-            boolean r1 = com.facebook.common.d.a.a(r4)     // Catch: java.lang.Throwable -> Lae
+            boolean r1 = com.facebook.common.d.a_.a(r4)     // Catch: java.lang.Throwable -> Lae
             if (r1 == 0) goto La9
             java.lang.Class<?> r1 = r7.g     // Catch: java.lang.Throwable -> Lae
             java.lang.String r2 = "release (reuse) (object, size) = (%x, %s)"
             int r8 = java.lang.System.identityHashCode(r8)     // Catch: java.lang.Throwable -> Lae
             java.lang.Integer r8 = java.lang.Integer.valueOf(r8)     // Catch: java.lang.Throwable -> Lae
             java.lang.Integer r0 = java.lang.Integer.valueOf(r0)     // Catch: java.lang.Throwable -> Lae
-            com.facebook.common.d.a.a(r1, r2, r8, r0)     // Catch: java.lang.Throwable -> Lae
+            com.facebook.common.d.a_.a(r1, r2, r8, r0)     // Catch: java.lang.Throwable -> Lae
             goto La9
         L7e:
             if (r2 == 0) goto L83
             r2.f()     // Catch: java.lang.Throwable -> Lae
         L83:
-            boolean r2 = com.facebook.common.d.a.a(r4)     // Catch: java.lang.Throwable -> Lae
+            boolean r2 = com.facebook.common.d.a_.a(r4)     // Catch: java.lang.Throwable -> Lae
             if (r2 == 0) goto L9c
             java.lang.Class<?> r2 = r7.g     // Catch: java.lang.Throwable -> Lae
             java.lang.String r3 = "release (free) (object, size) = (%x, %s)"
             int r4 = java.lang.System.identityHashCode(r8)     // Catch: java.lang.Throwable -> Lae
             java.lang.Integer r4 = java.lang.Integer.valueOf(r4)     // Catch: java.lang.Throwable -> Lae
             java.lang.Integer r0 = java.lang.Integer.valueOf(r0)     // Catch: java.lang.Throwable -> Lae
-            com.facebook.common.d.a.a(r2, r3, r4, r0)     // Catch: java.lang.Throwable -> Lae
+            com.facebook.common.d.a_.a(r2, r3, r4, r0)     // Catch: java.lang.Throwable -> Lae
         L9c:
             r7.b(r8)     // Catch: java.lang.Throwable -> Lae
             com.facebook.imagepipeline.memory.a$a r8 = r7.e     // Catch: java.lang.Throwable -> Lae
@@ -268,7 +268,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
         ArrayList arrayList = new ArrayList(this.c.size());
         int size = this.c.size();
         for (int i = 0; i < size; i++) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             int i2 = fVar.a;
             int i3 = fVar.b;
             int g = fVar.g();
@@ -291,7 +291,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
                 arrayList = new ArrayList(this.c.size());
                 SparseIntArray sparseIntArray = new SparseIntArray();
                 for (int i2 = 0; i2 < this.c.size(); i2++) {
-                    f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                    f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     if (fVar.b() > 0) {
                         arrayList.add(fVar);
                     }
@@ -304,7 +304,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
         }
         b();
         for (i = 0; i < arrayList.size(); i++) {
-            f fVar2 = (f) ZeusTransformUtils.preCheckCast(arrayList.get(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar2 = (f) ZeusTransformUtils.preCheckCast(arrayList.get(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             while (true) {
                 Object d = fVar2.d();
                 if (d == null) {
@@ -328,12 +328,12 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
         if (min <= 0) {
             return;
         }
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(this.g, "trimToSize: TargetSize = %d; Initial Size = %d; Bytes to free = %d", Integer.valueOf(i), Integer.valueOf(this.e.b + this.f.b), Integer.valueOf(min));
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(this.g, "trimToSize: TargetSize = %d; Initial Size = %d; Bytes to free = %d", Integer.valueOf(i), Integer.valueOf(this.e.b + this.f.b), Integer.valueOf(min));
         }
         i();
         for (int i2 = 0; i2 < this.c.size() && min > 0; i2++) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(this.c.valueAt(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             while (min > 0) {
                 Object d = fVar.d();
                 if (d == null) {
@@ -345,20 +345,20 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
             }
         }
         i();
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(this.g, "trimToSize: TargetSize = %d; Final Size = %d", Integer.valueOf(i), Integer.valueOf(this.e.b + this.f.b));
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(this.g, "trimToSize: TargetSize = %d; Final Size = %d", Integer.valueOf(i), Integer.valueOf(this.e.b + this.f.b));
         }
     }
 
     private synchronized f<V> i(int i) {
-        return (f) ZeusTransformUtils.preCheckCast(this.c.get(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        return (f) ZeusTransformUtils.preCheckCast(this.c.get(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     synchronized f<V> f(int i) {
-        f<V> fVar = (f) ZeusTransformUtils.preCheckCast(this.c.get(i), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f<V> fVar = (f) ZeusTransformUtils.preCheckCast(this.c.get(i), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (fVar == null && this.h) {
-            if (com.facebook.common.d.a.a(2)) {
-                com.facebook.common.d.a.a(this.g, "creating new bucket %s", Integer.valueOf(i));
+            if (com.facebook.common.d.a_.a(2)) {
+                com.facebook.common.d.a_.a(this.g, "creating new bucket %s", Integer.valueOf(i));
             }
             f<V> g = g(i);
             this.c.put(i, g);
@@ -398,8 +398,8 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
     }
 
     private void i() {
-        if (com.facebook.common.d.a.a(2)) {
-            com.facebook.common.d.a.a(this.g, "Used = (%d, %d); Free = (%d, %d)", Integer.valueOf(this.e.a), Integer.valueOf(this.e.b), Integer.valueOf(this.f.a), Integer.valueOf(this.f.b));
+        if (com.facebook.common.d.a_.a(2)) {
+            com.facebook.common.d.a_.a(this.g, "Used = (%d, %d); Free = (%d, %d)", Integer.valueOf(this.e.a), Integer.valueOf(this.e.b), Integer.valueOf(this.f.a), Integer.valueOf(this.f.b));
         }
     }
 
@@ -426,7 +426,7 @@ public abstract class a<V> implements com.facebook.common.f.f<V> {
                 this.a = i2 - 1;
                 this.b = i3 - i;
             } else {
-                com.facebook.common.d.a.d("com.facebook.imagepipeline.memory.BasePool.Counter", "Unexpected decrement of %d. Current numBytes = %d, count = %d", Integer.valueOf(i), Integer.valueOf(this.b), Integer.valueOf(this.a));
+                com.facebook.common.d.a_.d("com.facebook.imagepipeline.memory.BasePool.Counter", "Unexpected decrement of %d. Current numBytes = %d, count = %d", Integer.valueOf(i), Integer.valueOf(this.b), Integer.valueOf(this.a));
             }
         }
 

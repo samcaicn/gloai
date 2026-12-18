@@ -216,7 +216,7 @@ public final class LinkPKLynxTaskInfoWidget extends LinkCrossRoomWidget.SubWidge
         if (((c.f) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.linkpk.c.h().e("data_pk_state"), c.f.class, "com.byted.broadcast.lite")) != c.f.e || this.n || (battleSetting = com.bytedance.android.live.linkpk.c.h().bn) == null || !battleSetting.needHide(battleSetting.getStatusDisplayDuration(), j)) {
             return;
         }
-        com.bytedance.android.live.core.b.a.e("ttlive_pk", "hide lynx in pk penal state  " + battleSetting);
+        com.bytedance.android.live.core.b_.a.e("ttlive_pk", "hide lynx in pk penal state  " + battleSetting);
         ViewGroup viewGroup = this.containerView;
         if (viewGroup != null) {
             viewGroup.removeAllViews();

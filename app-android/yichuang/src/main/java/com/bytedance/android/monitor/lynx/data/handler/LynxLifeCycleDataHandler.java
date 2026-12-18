@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.lynx.data.handler;
 
-import com.bytedance.android.monitor.b.a;
+import com.bytedance.android.monitor.b_.a;
 import com.bytedance.android.monitor.lynx.data.entity.LynxLifecycleData;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.tasm.LynxView;

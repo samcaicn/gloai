@@ -28,10 +28,10 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantClassifyEntity;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
-import f.r.a.d.j;
-import f.r.a.d.w;
-import f.r.a.p.e0;
-import f.r.a.p.n;
+import glide.r_.a.d.j;
+import glide.r_.a.d.w;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.n;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -69,7 +69,7 @@ public class ControllerTieZhiView extends LinearLayout {
     public TextView tvShowLoopDes;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements glide.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -84,12 +84,12 @@ public class ControllerTieZhiView extends LinearLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.d {
+    public class b implements glide.i_.a.a.a.g.d {
         public b() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.a((BgBean.RelevancePendantBean) ControllerTieZhiView.this.d.getItem(i)), PendantCustomEntity.class));
+            n.W().A0((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a((BgBean.RelevancePendantBean) ControllerTieZhiView.this.d.getItem(i)), PendantCustomEntity.class));
         }
     }
 
@@ -183,15 +183,15 @@ public class ControllerTieZhiView extends LinearLayout {
                     q.a.a.c.c().l(new j("没有使用中的贴纸"));
                     return;
                 }
-                f(6 + f.w.a.m.f.a(this.e));
+                f(6 + glide.w_.a.m.f.a(this.e));
                 this.ivBtnPendantSound.postDelayed(new e(), 120L);
                 return;
             case R.id.tv_btn_change_pendant /* 2131364431 */:
                 BgBean.RelevancePendantBean relevancePendantBean = this.e;
                 if (relevancePendantBean != null) {
-                    String a2 = f.w.a.m.f.a(relevancePendantBean);
+                    String a2 = glide.w_.a.m.f.a(relevancePendantBean);
                     f(6 + a2);
-                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(a2, PendantCustomEntity.class);
+                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.c().fromJson(a2, PendantCustomEntity.class);
                     n.W().I0();
                     n.W().V().B(null, pendantCustomEntity, 0);
                     return;
@@ -205,7 +205,7 @@ public class ControllerTieZhiView extends LinearLayout {
                     return;
                 } else {
                     if (relevancePendantBean2 != null) {
-                        n.W().A0((PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(relevancePendantBean2), PendantCustomEntity.class));
+                        n.W().A0((PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(relevancePendantBean2), PendantCustomEntity.class));
                         return;
                     }
                     return;
@@ -216,11 +216,11 @@ public class ControllerTieZhiView extends LinearLayout {
                     q.a.a.c.c().l(new j("没有使用中的贴纸"));
                     return;
                 }
-                if (!f.w.a.m.e.v(relevancePendantBean3.getPendantBgPath())) {
+                if (!glide.w_.a.m.e.v(relevancePendantBean3.getPendantBgPath())) {
                     n.W().W0("当前贴纸是图片，不可播放/暂停");
                     return;
                 }
-                f(6 + f.w.a.m.f.a(this.e));
+                f(6 + glide.w_.a.m.f.a(this.e));
                 this.ivBtnPendantSound.postDelayed(new f(), 120L);
                 return;
             default:
@@ -237,7 +237,7 @@ public class ControllerTieZhiView extends LinearLayout {
             int i = this.b;
             PendantClassifyEntity pendantClassifyEntity = size > i ? this.c.get(i) : null;
             if (pendantClassifyEntity != null && !TextUtils.isEmpty(pendantClassifyEntity.getPendantClassifyListIdsJson())) {
-                for (Long l : new ArrayList((List) f.w.a.m.f.c().fromJson(pendantClassifyEntity.getPendantClassifyListIdsJson(), new d(this).getType()))) {
+                for (Long l : new ArrayList((List) glide.w_.a.m.f.c().fromJson(pendantClassifyEntity.getPendantClassifyListIdsJson(), new d(this).getType()))) {
                     Iterator<BgBean.RelevancePendantBean> it = this.f221f.iterator();
                     while (true) {
                         if (it.hasNext()) {
@@ -263,7 +263,7 @@ public class ControllerTieZhiView extends LinearLayout {
         boolean z = false;
         if (wVar.d() == 19 && !TextUtils.isEmpty(c2)) {
             this.e = null;
-            List list = (List) f.w.a.m.f.c().fromJson(c2, new g(this).getType());
+            List list = (List) glide.w_.a.m.f.c().fromJson(c2, new g(this).getType());
             if (list == null) {
                 list = new ArrayList();
             }
@@ -280,7 +280,7 @@ public class ControllerTieZhiView extends LinearLayout {
                     this.e = relevancePendantBean;
                     this.ivBtnPendantSound.setImageResource(relevancePendantBean.isOpenVoice() ? R.drawable.ic_float_layers_sound_no_bg : R.drawable.icon_float_soud_off);
                     this.tvBtnPendantPausePlay.setText(this.e.isPlay() ? "暂停" : "播放");
-                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.e), PendantCustomEntity.class);
+                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.e), PendantCustomEntity.class);
                     if (pendantCustomEntity != null) {
                         n.W().V().G(pendantCustomEntity);
                     }
@@ -294,7 +294,7 @@ public class ControllerTieZhiView extends LinearLayout {
             return;
         }
         if (wVar.d() == 12 && !TextUtils.isEmpty(c2)) {
-            List<PendantClassifyEntity> list2 = (List) f.w.a.m.f.c().fromJson(c2, new h(this).getType());
+            List<PendantClassifyEntity> list2 = (List) glide.w_.a.m.f.c().fromJson(c2, new h(this).getType());
             if (list2 == null) {
                 list2 = new ArrayList();
             }

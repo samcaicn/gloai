@@ -59,7 +59,7 @@ public final class BaseTalkInviteListContract {
 
         public abstract void onFetchInviteSuccess(List<? extends d> linkPlayerInfos);
 
-        public abstract void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar);
+        public abstract void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar);
 
         public abstract void onInviteFriendSuccess(User user, String inviteeType, String recommendReason);
 

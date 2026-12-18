@@ -29,8 +29,8 @@ import com.luxin.yichuang.bean.CourseStudyBean;
 import com.luxin.yichuang.ui.act.MainActivity;
 import com.six.common.base.BaseActivity;
 import com.six.nicevideoplayer.NiceTextureView;
-import f.r.a.d.m;
-import f.r.a.p.h0.a;
+import glide.r_.a.d.m;
+import glide.r_.a.p.h0.a;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Timer;
@@ -109,7 +109,7 @@ public class PlayVideoPop extends BasePopupWindow {
     public boolean z;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements glide.i_.a.a.a.g.d {
 
         /* renamed from: com.luxin.yichuang.pop.PlayVideoPop$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -117,7 +117,7 @@ public class PlayVideoPop extends BasePopupWindow {
             public C0008a() {
             }
 
-            @Override // f.r.a.p.h0.a.e
+            @Override // glide.r_.a.p.h0.a.e
             public void a(CourseStudyBean courseStudyBean) {
                 PlayVideoPop.this.q = courseStudyBean.getTitle();
                 PlayVideoPop playVideoPop = PlayVideoPop.this;
@@ -135,7 +135,7 @@ public class PlayVideoPop extends BasePopupWindow {
                 PlayVideoPop.this.E0();
             }
             PlayVideoPop.this.y = 0L;
-            f.r.a.p.h0.a.a(((CourseStudyBean.CourseBean) baseQuickAdapter.getData().get(i)).getId(), new C0008a());
+            glide.r_.a.p.h0.a.a(((CourseStudyBean.CourseBean) baseQuickAdapter.getData().get(i)).getId(), new C0008a());
         }
     }
 
@@ -161,7 +161,7 @@ public class PlayVideoPop extends BasePopupWindow {
 
         @Override // android.view.TextureView.SurfaceTextureListener
         public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surfaceTexture, int i, int i2) {
-            f.w.a.m.a.c("onSurfaceTextureAvailable");
+            glide.w_.a.m.a.c("onSurfaceTextureAvailable");
             if (PlayVideoPop.this.u == null) {
                 PlayVideoPop.this.u = surfaceTexture;
                 if (PlayVideoPop.this.v == null) {
@@ -182,7 +182,7 @@ public class PlayVideoPop extends BasePopupWindow {
 
         @Override // android.view.TextureView.SurfaceTextureListener
         public void onSurfaceTextureSizeChanged(@NonNull SurfaceTexture surfaceTexture, int i, int i2) {
-            f.w.a.m.a.c("onSurfaceTextureSizeChanged");
+            glide.w_.a.m.a.c("onSurfaceTextureSizeChanged");
         }
 
         @Override // android.view.TextureView.SurfaceTextureListener
@@ -199,11 +199,11 @@ public class PlayVideoPop extends BasePopupWindow {
             PlayVideoPop playVideoPop = PlayVideoPop.this;
             playVideoPop.m = playVideoPop.k.getDuration();
             PlayVideoPop playVideoPop2 = PlayVideoPop.this;
-            playVideoPop2.tvEndTime.setText(f.w.a.m.j.j(playVideoPop2.m));
+            playVideoPop2.tvEndTime.setText(glide.w_.a.m.j.j(playVideoPop2.m));
             PlayVideoPop playVideoPop3 = PlayVideoPop.this;
             playVideoPop3.seekBarTime.setMax((int) playVideoPop3.m);
             PlayVideoPop.this.l = true;
-            f.w.a.m.a.c("seekTime:" + PlayVideoPop.this.y);
+            glide.w_.a.m.a.c("seekTime:" + PlayVideoPop.this.y);
             PlayVideoPop.this.k.seekTo(PlayVideoPop.this.y);
             if (!PlayVideoPop.this.B) {
                 PlayVideoPop.this.D0();
@@ -220,7 +220,7 @@ public class PlayVideoPop extends BasePopupWindow {
         }
 
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            f.w.a.m.a.c("onCompletion");
+            glide.w_.a.m.a.c("onCompletion");
             if (PlayVideoPop.this.n != null) {
                 PlayVideoPop.this.n.cancel();
                 PlayVideoPop.this.n = null;
@@ -239,7 +239,7 @@ public class PlayVideoPop extends BasePopupWindow {
         }
 
         public boolean onError(IMediaPlayer iMediaPlayer, int i, int i2) {
-            f.w.a.m.a.c("onError");
+            glide.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -260,7 +260,7 @@ public class PlayVideoPop extends BasePopupWindow {
         }
 
         public void onVideoSizeChanged(IMediaPlayer iMediaPlayer, int i, int i2, int i3, int i4) {
-            f.w.a.m.a.c("onVideoSizeChanged");
+            glide.w_.a.m.a.c("onVideoSizeChanged");
             PlayVideoPop.this.t.a(i, i2);
         }
     }
@@ -275,23 +275,23 @@ public class PlayVideoPop extends BasePopupWindow {
             if (i == 0) {
                 PlayVideoPop.this.tvInitTime.setText("00:00");
             } else {
-                PlayVideoPop.this.tvInitTime.setText(f.w.a.m.j.j((int) PlayVideoPop.this.k.getCurrentPosition()));
+                PlayVideoPop.this.tvInitTime.setText(glide.w_.a.m.j.j((int) PlayVideoPop.this.k.getCurrentPosition()));
             }
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStartTrackingTouch(SeekBar seekBar) {
             PlayVideoPop.this.o = true;
-            f.w.a.m.a.c("onStartTrackingTouch");
+            glide.w_.a.m.a.c("onStartTrackingTouch");
         }
 
         @Override // android.widget.SeekBar.OnSeekBarChangeListener
         public void onStopTrackingTouch(SeekBar seekBar) {
-            f.w.a.m.a.c("onStopTrackingTouch");
+            glide.w_.a.m.a.c("onStopTrackingTouch");
             PlayVideoPop.this.o = false;
             PlayVideoPop.this.k.seekTo(seekBar.getProgress());
             PlayVideoPop playVideoPop = PlayVideoPop.this;
-            playVideoPop.tvInitTime.setText(f.w.a.m.j.j(playVideoPop.k.getCurrentPosition()));
+            playVideoPop.tvInitTime.setText(glide.w_.a.m.j.j(playVideoPop.k.getCurrentPosition()));
         }
     }
 
@@ -335,10 +335,10 @@ public class PlayVideoPop extends BasePopupWindow {
         F0();
         this.rlRootView.removeView(this.rlVideo);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-2, -2);
-        layoutParams.height = f.w.a.m.c.i(284.0f);
-        layoutParams.topMargin = f.w.a.m.c.i(18.0f);
-        layoutParams.leftMargin = f.w.a.m.c.i(35.0f);
-        layoutParams.rightMargin = f.w.a.m.c.i(35.0f);
+        layoutParams.height = glide.w_.a.m.c.i(284.0f);
+        layoutParams.topMargin = glide.w_.a.m.c.i(18.0f);
+        layoutParams.leftMargin = glide.w_.a.m.c.i(35.0f);
+        layoutParams.rightMargin = glide.w_.a.m.c.i(35.0f);
         layoutParams.weight = 1.0f;
         this.llVideoInfo.addView(this.rlVideo, 1, layoutParams);
         this.tvScreenState.setText("全屏");
@@ -556,7 +556,7 @@ public class PlayVideoPop extends BasePopupWindow {
                     return;
                 }
             case R.id.tv_share_course /* 2131365361 */:
-                f.w.a.m.c.c("【APP内视频教程】" + this.q + "?【点开学习】" + this.r + "\n(温馨提示：APP教程内可以搜索你想要的内容，让你学习更方便)", "教程链接已复制，您可以\n粘贴分享给您的朋友学习哦。");
+                glide.w_.a.m.c.c("【APP内视频教程】" + this.q + "?【点开学习】" + this.r + "\n(温馨提示：APP教程内可以搜索你想要的内容，让你学习更方便)", "教程链接已复制，您可以\n粘贴分享给您的朋友学习哦。");
                 return;
             case R.id.tv_to_h5_course /* 2131365535 */:
                 MainActivity.C1(i());

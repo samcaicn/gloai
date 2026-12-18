@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.ui.a;
+package com.lynx.tasm.behavior.ui.a_;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
@@ -12,7 +12,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: BackgroundLinearGradientLayer.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class e extends com.lynx.tasm.behavior.ui.a.a {
+public class e extends com.lynx.tasm.behavior.ui.a_.a {
     private double h;
     private b i;
     private boolean j;
@@ -31,9 +31,6 @@ public class e extends com.lynx.tasm.behavior.ui.a.a {
         ToBottomLeft,
         Angle;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     public e(ReadableArray readableArray) {
@@ -60,14 +57,14 @@ public class e extends com.lynx.tasm.behavior.ui.a.a {
             Method dump skipped, instructions count: 672
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.behavior.ui.a.e.setBounds(android.graphics.Rect):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.behavior.ui.a_.e.setBounds(android.graphics.Rect):void");
     }
 
     public b getType() {
         return this.i;
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public void a(boolean z) {
         this.j = z;
     }

@@ -65,7 +65,7 @@ public final class GiftExtraViewModel extends AbsGiftViewModelNew {
                 eVar = null;
             }
             bm.e.b bVar = (bm.e.b) ZeusTransformUtils.preCheckCast(eVar, bm.e.b.class, "com.byted.broadcast.lite");
-            if (bVar == null || !l.a((GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite"), GiftStateMachineConfig.f.b.a)) {
+            if (bVar == null || !l.a((GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite"), GiftStateMachineConfig.f.b_.a)) {
                 return;
             }
             GiftExtraViewModel.this.d();
@@ -387,6 +387,6 @@ public final class GiftExtraViewModel extends AbsGiftViewModelNew {
         if (owner2 != null && (id = owner2.getId()) != null) {
             str2 = id;
         }
-        getC().add(((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).getGiftExtraInfo(sb.toString(), j, bg.a(str), bg.a(str2), ((Room) ZeusTransformUtils.preCheckCast(a2.a(), Room.class, "com.byted.broadcast.lite")).getId()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(this, list4, function12), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite")));
+        getC().add(((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).getGiftExtraInfo(sb.toString(), j, bg.a(str), bg.a(str2), ((Room) ZeusTransformUtils.preCheckCast(a2.a(), Room.class, "com.byted.broadcast.lite")).getId()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(this, list4, function12), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(g.a, Consumer.class, "com.byted.broadcast.lite")));
     }
 }

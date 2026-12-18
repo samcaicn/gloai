@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.aweme.c.a;
+package com.bytedance.sdk.open.aweme.c.a_;
 
 import com.google.gson.annotations.SerializedName;
 import java.util.ArrayList;

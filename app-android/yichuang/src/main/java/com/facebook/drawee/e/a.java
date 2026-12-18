@@ -64,7 +64,7 @@ public class a implements com.facebook.drawee.g.c {
         com.facebook.drawee.d.f fVar = new com.facebook.drawee.d.f(drawableArr);
         this.e = fVar;
         fVar.c(bVar.a());
-        d dVar = new d(f.a(fVar, this.c));
+        d dVar = new d(glide.a(fVar, this.c));
         this.d = dVar;
         dVar.mutate();
         e();
@@ -77,12 +77,12 @@ public class a implements com.facebook.drawee.g.c {
     private Drawable a(Drawable drawable, @Nullable q.b bVar, @Nullable PointF pointF, @Nullable ColorFilter colorFilter) {
         q.b bVar2 = (q.b) ZeusTransformUtils.wrapperContextForParams(bVar, q.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         drawable.setColorFilter(colorFilter);
-        return f.a(drawable, bVar2, pointF);
+        return glide.a(drawable, bVar2, pointF);
     }
 
     @Nullable
     private Drawable d(@Nullable Drawable drawable, @Nullable q.b bVar) {
-        return f.a(f.a(drawable, this.c, this.b), (q.b) ZeusTransformUtils.wrapperContextForParams(bVar, q.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        return glide.a(glide.a(drawable, this.c, this.b), (q.b) ZeusTransformUtils.wrapperContextForParams(bVar, q.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     private void d() {
@@ -153,7 +153,7 @@ public class a implements com.facebook.drawee.g.c {
 
     @Override // com.facebook.drawee.g.c
     public void a(Drawable drawable, float f, boolean z) {
-        Drawable a = f.a(drawable, this.c, this.b);
+        Drawable a = glide.a(drawable, this.c, this.b);
         a.mutate();
         this.f.a(a);
         this.e.b();
@@ -220,7 +220,7 @@ public class a implements com.facebook.drawee.g.c {
         if (drawable == null) {
             this.e.a(i, null);
         } else {
-            g(i).a(f.a(drawable, this.c, this.b));
+            g(i).a(glide.a(drawable, this.c, this.b));
         }
     }
 
@@ -229,7 +229,7 @@ public class a implements com.facebook.drawee.g.c {
         if (ZeusTransformUtils.instanceOf(g, p.class)) {
             return (p) ZeusTransformUtils.preCheckCast(g, p.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
-        return f.a(g, q.b.a);
+        return glide.a(g, q.b.a);
     }
 
     public void a(int i) {
@@ -307,9 +307,9 @@ public class a implements com.facebook.drawee.g.c {
 
     public void a(@Nullable e eVar) {
         this.c = eVar;
-        f.a((com.facebook.drawee.d.c) this.d, eVar);
+        glide.a((com.facebook.drawee.d.c) this.d, eVar);
         for (int i = 0; i < this.e.a(); i++) {
-            f.a(g(i), this.c, this.b);
+            glide.a(g(i), this.c, this.b);
         }
     }
 

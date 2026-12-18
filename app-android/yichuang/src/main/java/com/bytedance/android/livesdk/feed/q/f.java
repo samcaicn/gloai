@@ -6,7 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.core.rxutils.n;
-import com.bytedance.android.livesdk.feed.c.b;
+import com.bytedance.android.livesdk.feed.c_.b;
 import com.bytedance.android.livesdk.feed.repository.IFeedRepository;
 import com.bytedance.common.utility.collection.CollectionUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -17,17 +17,17 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class f extends n {
     private final IFeedRepository a;
-    private final List<com.bytedance.android.livesdk.feed.k.f> b;
+    private final List<com.bytedance.android.livesdk.feed.k_.f> b;
     private final MutableLiveData<Integer> c;
-    private com.bytedance.android.livesdk.feed.k.e d;
+    private com.bytedance.android.livesdk.feed.k_.e d;
     private b.a e;
     private boolean f;
     private String g;
     private boolean h;
 
-    public f(IFeedRepository iFeedRepository, List<com.bytedance.android.livesdk.feed.k.f> list, boolean z) {
+    public f(IFeedRepository iFeedRepository, List<com.bytedance.android.livesdk.feed.k_.f> list, boolean z) {
         IFeedRepository iFeedRepository2 = (IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite");
-        List<com.bytedance.android.livesdk.feed.k.f> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+        List<com.bytedance.android.livesdk.feed.k_.f> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         this.c = new MutableLiveData<>();
         this.f = false;
         this.g = null;
@@ -41,16 +41,16 @@ public class f extends n {
         if (this.d != null) {
             return;
         }
-        this.d = new com.bytedance.android.livesdk.feed.k.e() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$f$AcZFUWDu-QM0campCW62deN-3kk
-            @Override // com.bytedance.android.livesdk.feed.k.e
+        this.d = new com.bytedance.android.livesdk.feed.k_.e() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$f$AcZFUWDu-QM0campCW62deN-3kk
+            @Override // com.bytedance.android.livesdk.feed.k_.e
             public final void onItemFilter(String str, List list, com.bytedance.android.live.base.model.feed.a aVar, boolean z) {
-                f.this.a(str, list, aVar, z);
+                glide.this.a(str, list, aVar, z);
             }
         };
         this.e = new b.a() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$f$NfvG6ZgoDxrz-Cd3BKZH85h5Hqc
-            @Override // com.bytedance.android.livesdk.feed.c.b.a
+            @Override // com.bytedance.android.livesdk.feed.c_.b.a
             public final void onItemRemove(String str) {
-                f.this.b(str);
+                glide.this.b(str);
             }
         };
         this.a.h().a(this.d);
@@ -110,11 +110,11 @@ public class f extends n {
             }
             int i2 = 0;
             boolean z = true;
-            while (i2 < f.size()) {
-                if (((FeedItem) ZeusTransformUtils.preCheckCast(f.get(i2), FeedItem.class, "com.byted.broadcast.lite")).type == 6) {
+            while (i2 < glide.size()) {
+                if (((FeedItem) ZeusTransformUtils.preCheckCast(glide.get(i2), FeedItem.class, "com.byted.broadcast.lite")).type == 6) {
                     if (i2 % 2 == 1) {
                         if (z) {
-                            if (i2 < f.size() - 1) {
+                            if (i2 < glide.size() - 1) {
                                 i = i2 + 1;
                                 Collections.swap(f, i2, i);
                                 i2 = i;
@@ -125,7 +125,7 @@ public class f extends n {
                         z = !z;
                     } else {
                         if (!z) {
-                            if (i2 < f.size() - 1) {
+                            if (i2 < glide.size() - 1) {
                                 i = i2 + 1;
                                 Collections.swap(f, i2, i);
                                 i2 = i;

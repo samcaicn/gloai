@@ -8,20 +8,20 @@ import com.bumptech.glide.Priority;
 import com.bumptech.glide.Registry;
 import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.EncodeStrategy;
-import f.g.a.j.i;
-import f.g.a.j.k.e;
-import f.g.a.j.k.g;
-import f.g.a.j.k.h;
-import f.g.a.j.k.l;
-import f.g.a.j.k.o;
-import f.g.a.j.k.q;
-import f.g.a.j.k.r;
-import f.g.a.j.k.s;
-import f.g.a.j.k.t;
-import f.g.a.j.k.u;
-import f.g.a.j.k.w;
-import f.g.a.j.m.d.k;
-import f.g.a.p.k.a;
+import glide.g_.a.j.i;
+import glide.g_.a.j.k.e;
+import glide.g_.a.j.k.g;
+import glide.g_.a.j.k.h;
+import glide.g_.a.j.k.l;
+import glide.g_.a.j.k.o;
+import glide.g_.a.j.k.q;
+import glide.g_.a.j.k.r;
+import glide.g_.a.j.k.s;
+import glide.g_.a.j.k.t;
+import glide.g_.a.j.k.u;
+import glide.g_.a.j.k.w;
+import glide.g_.a.j.m.d.k;
+import glide.g_.a.p.k.a;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,20 +29,20 @@ import java.util.Map;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.f {
     public DataSource A;
-    public f.g.a.j.j.d<?> B;
-    public volatile f.g.a.j.k.e C;
+    public glide.g_.a.j.j.d<?> B;
+    public volatile glide.g_.a.j.k.e C;
     public volatile boolean D;
     public volatile boolean E;
     public final e d;
     public final Pools.Pool<DecodeJob<?>> e;
-    public f.g.a.d h;
-    public f.g.a.j.c i;
+    public glide.g_.a.d h;
+    public glide.g_.a.j.c i;
     public Priority j;
     public l k;
     public int l;
     public int m;
     public h n;
-    public f.g.a.j.f o;
+    public glide.g_.a.j.f o;
     public b<R> p;
     public int q;
     public Stage r;
@@ -51,12 +51,12 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
     public boolean u;
     public Object v;
     public Thread w;
-    public f.g.a.j.c x;
-    public f.g.a.j.c y;
+    public glide.g_.a.j.c x;
+    public glide.g_.a.j.c y;
     public Object z;
-    public final f.g.a.j.k.f<R> a = new f.g.a.j.k.f<>();
+    public final glide.g_.a.j.k.f<R> a = new glide.g_.a.j.k.f<>();
     public final List<Throwable> b = new ArrayList();
-    public final f.g.a.p.k.c c = f.g.a.p.k.c.a();
+    public final glide.g_.a.p.k.c c = glide.g_.a.p.k.c.a();
     public final d<?> f = new d<>();
     public final f g = new f();
 
@@ -158,8 +158,8 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
     public static class d<Z> {
-        public f.g.a.j.c a;
-        public f.g.a.j.h<Z> b;
+        public glide.g_.a.j.c a;
+        public glide.g_.a.j.h<Z> b;
         public r<Z> c;
 
         public void a() {
@@ -168,13 +168,13 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
             this.c = null;
         }
 
-        public void b(e eVar, f.g.a.j.f fVar) {
-            f.g.a.p.k.b.a("DecodeJob.encode");
+        public void b(e eVar, glide.g_.a.j.f fVar) {
+            glide.g_.a.p.k.b.a("DecodeJob.encode");
             try {
-                eVar.a().a(this.a, new f.g.a.j.k.d(this.b, this.c, fVar));
+                eVar.a().a(this.a, new glide.g_.a.j.k.d(this.b, this.c, fVar));
             } finally {
                 this.c.g();
-                f.g.a.p.k.b.d();
+                glide.g_.a.p.k.b.d();
             }
         }
 
@@ -183,7 +183,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         }
 
         /* JADX WARN: Multi-variable type inference failed */
-        public <X> void d(f.g.a.j.c cVar, f.g.a.j.h<X> hVar, r<X> rVar) {
+        public <X> void d(glide.g_.a.j.c cVar, glide.g_.a.j.h<X> hVar, r<X> rVar) {
             this.a = cVar;
             this.b = hVar;
             this.c = rVar;
@@ -192,7 +192,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
     public interface e {
-        f.g.a.j.k.y.a a();
+        glide.g_.a.j.k.y.a a();
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
@@ -269,7 +269,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         return k == Stage.RESOURCE_CACHE || k == Stage.DATA_CACHE;
     }
 
-    public void a(f.g.a.j.c cVar, Exception exc, f.g.a.j.j.d<?> dVar, DataSource dataSource) {
+    public void a(glide.g_.a.j.c cVar, Exception exc, glide.g_.a.j.j.d<?> dVar, DataSource dataSource) {
         dVar.b();
         GlideException glideException = new GlideException("Fetching data failed", exc);
         glideException.setLoggingDetails(cVar, dataSource, dVar.a());
@@ -283,7 +283,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
     }
 
     @NonNull
-    public f.g.a.p.k.c b() {
+    public glide.g_.a.p.k.c b() {
         return this.c;
     }
 
@@ -292,7 +292,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         this.p.d(this);
     }
 
-    public void d(f.g.a.j.c cVar, Object obj, f.g.a.j.j.d<?> dVar, DataSource dataSource, f.g.a.j.c cVar2) {
+    public void d(glide.g_.a.j.c cVar, Object obj, glide.g_.a.j.j.d<?> dVar, DataSource dataSource, glide.g_.a.j.c cVar2) {
         this.x = cVar;
         this.z = obj;
         this.B = dVar;
@@ -302,18 +302,18 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
             this.s = RunReason.DECODE_DATA;
             this.p.d(this);
         } else {
-            f.g.a.p.k.b.a("DecodeJob.decodeFromRetrievedData");
+            glide.g_.a.p.k.b.a("DecodeJob.decodeFromRetrievedData");
             try {
                 i();
             } finally {
-                f.g.a.p.k.b.d();
+                glide.g_.a.p.k.b.d();
             }
         }
     }
 
     public void e() {
         this.E = true;
-        f.g.a.j.k.e eVar = this.C;
+        glide.g_.a.j.k.e eVar = this.C;
         if (eVar != null) {
             eVar.cancel();
         }
@@ -326,12 +326,12 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         return m == 0 ? this.q - decodeJob.q : m;
     }
 
-    public final <Data> s<R> g(f.g.a.j.j.d<?> dVar, Data data, DataSource dataSource) {
+    public final <Data> s<R> g(glide.g_.a.j.j.d<?> dVar, Data data, DataSource dataSource) {
         if (data == null) {
             return null;
         }
         try {
-            long b2 = f.g.a.p.e.b();
+            long b2 = glide.g_.a.p.e.b();
             s<R> h = h(data, dataSource);
             if (Log.isLoggable("DecodeJob", 2)) {
                 o("Decoded result " + h, b2);
@@ -364,13 +364,13 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         }
     }
 
-    public final f.g.a.j.k.e j() {
+    public final glide.g_.a.j.k.e j() {
         int i = a.b[this.r.ordinal()];
         if (i == 1) {
             return new t(this.a, this);
         }
         if (i == 2) {
-            return new f.g.a.j.k.b(this.a, this);
+            return new glide.g_.a.j.k.b(this.a, this);
         }
         if (i == 3) {
             return new w(this.a, this);
@@ -405,18 +405,18 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
     }
 
     @NonNull
-    public final f.g.a.j.f l(DataSource dataSource) {
-        f.g.a.j.f fVar = this.o;
+    public final glide.g_.a.j.f l(DataSource dataSource) {
+        glide.g_.a.j.f fVar = this.o;
         if (Build.VERSION.SDK_INT < 26) {
             return fVar;
         }
         boolean z = dataSource == DataSource.RESOURCE_DISK_CACHE || this.a.w();
-        f.g.a.j.e eVar = k.i;
+        glide.g_.a.j.e eVar = k.i;
         Boolean bool = (Boolean) fVar.c(eVar);
         if (bool != null && (!bool.booleanValue() || z)) {
             return fVar;
         }
-        f.g.a.j.f fVar2 = new f.g.a.j.f();
+        glide.g_.a.j.f fVar2 = new glide.g_.a.j.f();
         fVar2.d(this.o);
         fVar2.e(eVar, Boolean.valueOf(z));
         return fVar2;
@@ -426,7 +426,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         return this.j.ordinal();
     }
 
-    public DecodeJob<R> n(f.g.a.d dVar, Object obj, l lVar, f.g.a.j.c cVar, int i, int i2, Class<?> cls, Class<R> cls2, Priority priority, h hVar, Map<Class<?>, i<?>> map, boolean z, boolean z2, boolean z3, f.g.a.j.f fVar, b<R> bVar, int i3) {
+    public DecodeJob<R> n(glide.g_.a.d dVar, Object obj, l lVar, glide.g_.a.j.c cVar, int i, int i2, Class<?> cls, Class<R> cls2, Priority priority, h hVar, Map<Class<?>, i<?>> map, boolean z, boolean z2, boolean z3, glide.g_.a.j.f fVar, b<R> bVar, int i3) {
         this.a.u(dVar, obj, cVar, i, i2, hVar, cls, cls2, priority, fVar, map, z, z2, this.d);
         this.h = dVar;
         this.i = cVar;
@@ -453,7 +453,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         StringBuilder sb = new StringBuilder();
         sb.append(str);
         sb.append(" in ");
-        sb.append(f.g.a.p.e.a(j));
+        sb.append(glide.g_.a.p.e.a(j));
         sb.append(", load key: ");
         sb.append(this.k);
         if (str2 != null) {
@@ -497,8 +497,8 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
 
     @Override // java.lang.Runnable
     public void run() {
-        f.g.a.p.k.b.b("DecodeJob#run(model=%s)", this.v);
-        f.g.a.j.j.d<?> dVar = this.B;
+        glide.g_.a.p.k.b.b("DecodeJob#run(model=%s)", this.v);
+        glide.g_.a.j.j.d<?> dVar = this.B;
         try {
             try {
                 try {
@@ -507,14 +507,14 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
                         if (dVar != null) {
                             dVar.b();
                         }
-                        f.g.a.p.k.b.d();
+                        glide.g_.a.p.k.b.d();
                         return;
                     }
                     A();
                     if (dVar != null) {
                         dVar.b();
                     }
-                    f.g.a.p.k.b.d();
+                    glide.g_.a.p.k.b.d();
                 } catch (CallbackException e2) {
                     throw e2;
                 }
@@ -535,7 +535,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
             if (dVar != null) {
                 dVar.b();
             }
-            f.g.a.p.k.b.d();
+            glide.g_.a.p.k.b.d();
             throw th2;
         }
     }
@@ -565,7 +565,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         EncodeStrategy encodeStrategy;
         u cVar;
         Class<?> cls = sVar.get().getClass();
-        f.g.a.j.h hVar = null;
+        glide.g_.a.j.h hVar = null;
         if (dataSource != DataSource.RESOURCE_DISK_CACHE) {
             i r = this.a.r(cls);
             iVar = r;
@@ -583,14 +583,14 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
         } else {
             encodeStrategy = EncodeStrategy.NONE;
         }
-        f.g.a.j.h hVar2 = hVar;
+        glide.g_.a.j.h hVar2 = hVar;
         if (!this.n.d(!this.a.x(this.x), dataSource, encodeStrategy)) {
             return sVar2;
         }
         if (hVar2 != null) {
             int i = a.c[encodeStrategy.ordinal()];
             if (i == 1) {
-                cVar = new f.g.a.j.k.c(this.x, this.i);
+                cVar = new glide.g_.a.j.k.c(this.x, this.i);
             } else if (i == 2) {
                 cVar = new u(this.a.b(), this.x, this.i, this.l, this.m, iVar, cls, this.o);
             } else {
@@ -636,7 +636,7 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
 
     public final void y() {
         this.w = Thread.currentThread();
-        this.t = f.g.a.p.e.b();
+        this.t = glide.g_.a.p.e.b();
         boolean z = false;
         while (!this.E && this.C != null && !(z = this.C.b())) {
             this.r = k(this.r);
@@ -652,8 +652,8 @@ public class DecodeJob<R> implements e.a, Runnable, Comparable<DecodeJob<?>>, a.
     }
 
     public final <Data, ResourceType> s<R> z(Data data, DataSource dataSource, q<Data, ResourceType, R> qVar) {
-        f.g.a.j.f l = l(dataSource);
-        f.g.a.j.j.e l2 = this.h.h().l(data);
+        glide.g_.a.j.f l = l(dataSource);
+        glide.g_.a.j.j.e l2 = this.h.h().l(data);
         try {
             return qVar.a(l2, l, this.l, this.m, new c(dataSource));
         } finally {

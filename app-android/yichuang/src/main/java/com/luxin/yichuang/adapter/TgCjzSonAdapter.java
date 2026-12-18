@@ -10,7 +10,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
+import glide.g_.a.b;
 import java.util.Iterator;
 import java.util.List;
 
@@ -39,7 +39,7 @@ public class TgCjzSonAdapter extends BaseRecyclerAdapter<BgBean> {
         String absolutePath = getContext().getExternalFilesDir("bg_file").getAbsolutePath();
         String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
         String bgPath = bgBean.getBgPath();
-        if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(f.w.a.b.b.i())) {
+        if (!bgPath.contains(absolutePath) && bgPath.contains(absolutePath2) && !bgPath.contains("material/jie_ping") && !bgPath.contains(glide.w_.a.b.b.i())) {
             frameLayout.setVisibility(0);
         }
         Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();

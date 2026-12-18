@@ -178,7 +178,7 @@ public final class VideoTalkPreviewManager extends BaseLinkPreviewManager {
     }
 
     private final void e() {
-        int b2 = (com.bytedance.android.uicomponent.b.b(this.l, this.m.getHeight() > 0 ? this.m.getHeight() : com.bytedance.android.uicomponent.b.a(this.l)) - q) / r;
+        int b2 = (com.bytedance.android.uicomponent.b_.b(this.l, this.m.getHeight() > 0 ? this.m.getHeight() : com.bytedance.android.uicomponent.b_.a(this.l)) - q) / r;
         o = b2;
         p = b2;
         this.h = (BasePreviewAdapter) ZeusTransformUtils.preCheckCast(new VideoTalkGuestAdapter(this.l, 1, ay.b(b2), ay.b(p)), BasePreviewAdapter.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);

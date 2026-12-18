@@ -50,7 +50,7 @@ import org.json.JSONObject;
 /* compiled from: CommonShortTouchWidget.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000z\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\b\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0006\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 52\u00020\u00012\u00020\u0002:\u00015B\u0013\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0002\u0010\u0006J\u0010\u0010\u0014\u001a\u00020\u00152\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0010\u0010\u0018\u001a\u00020\u00152\u0006\u0010\u0019\u001a\u00020\u0017H\u0002J\u0012\u0010\u001a\u001a\u00020\u001b2\b\u0010\u001c\u001a\u0004\u0018\u00010\u0017H\u0002J\u0010\u0010\u001d\u001a\u00020\f2\u0006\u0010\u0016\u001a\u00020\u0017H\u0002J\u0010\u0010\u001e\u001a\u00020\u00152\u0006\u0010\u001f\u001a\u00020\u000bH\u0002J\u0018\u0010 \u001a\u00020\u00152\u0006\u0010!\u001a\u00020\"2\u0006\u0010\u0016\u001a\u00020\"H\u0002J\u0010\u0010#\u001a\u00020\u00152\u0006\u0010\u001f\u001a\u00020\u000bH\u0002J\b\u0010$\u001a\u00020\u0015H\u0016J\b\u0010%\u001a\u00020\u0015H\u0016J\u0010\u0010&\u001a\u00020\u00152\b\u0010!\u001a\u0004\u0018\u00010'J\u0012\u0010(\u001a\u00020\u00152\b\u0010)\u001a\u0004\u0018\u00010*H\u0016J\b\u0010+\u001a\u00020\u0015H\u0016J\b\u0010,\u001a\u00020\u0015H\u0016J$\u0010-\u001a\u00020\u00152\b\u0010\u0019\u001a\u0004\u0018\u00010\u00172\u0006\u0010.\u001a\u00020\u000f2\b\u0010/\u001a\u0004\u0018\u000100H\u0002J\b\u00101\u001a\u00020\"H\u0002J\u0010\u00102\u001a\u00020\u00152\u0006\u0010\u001f\u001a\u00020\u000bH\u0002J\u0010\u00103\u001a\u00020\"2\u0006\u00104\u001a\u00020\"H\u0002R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R*\u0010\t\u001a\u001e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f0\nj\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\f`\rX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0010\u001a\u0004\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0012\u001a\u0004\u0018\u00010\u0013X\u0082\u000e¢\u0006\u0002\n\u0000¨\u00066"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/viewmodule/CommonShortTouchWidget;", "Lcom/bytedance/android/livesdk/chatroom/widget/RoomWidget;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "closeRoomInterceptors", "", "Lcom/bytedance/android/livesdk/callback/CloseRoomInterceptor;", "(Ljava/util/List;)V", "mDisposable", "Lio/reactivex/disposables/Disposable;", "mIconModelMap", "Ljava/util/HashMap;", "", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/shortterm/CommonIconModel;", "Lkotlin/collections/HashMap;", "roomId", "", "stiFramework", "Lcom/bytedance/android/livesdkapi/sti/framework/IShortTermIconFramework;", "stiManager", "Lcom/bytedance/android/livesdkapi/sti/IShortTermIndicatorManager;", "addOrUpdateIconModel", "", "info", "Lcom/bytedance/android/live/base/model/ShortTouchArea;", "checkAndUpdateConfig", "shortTouchArea", "checkShortTouchAreaInfo", "", "shortAreaInfo", "createCommonIconModel", "deleteIconModel", "type", "log", "event", "", "moveIconModel", "onCreate", "onDestroy", "onEvent", "Lcom/bytedance/android/livesdk/chatroom/event/CommonShortTouchEvent;", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "onPause", "onResume", "processInfo", "time", "existInfo", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/shortterm/CommonIconModelExistInfo;", "recordEnterRoomAndCombineParams", "shakeIconModel", "withTrackParamsSuffix", IHostAction.BUNDLE_URL, "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class CommonShortTouchWidget extends RoomWidget implements com.ss.ugc.live.b.a.c.g {
+public final class CommonShortTouchWidget extends RoomWidget implements com.ss.ugc.live.b.a.c_.g {
     public static final a a = new a(null);
     private IShortTermIconFramework b;
     private IShortTermIndicatorManager c;
@@ -97,7 +97,7 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
             }
             Iterator it = ((ShortTouchResponseData) ZeusTransformUtils.preCheckCast(dVar.data, ShortTouchResponseData.class, "com.byted.broadcast.lite")).shortTouchAreas.iterator();
             while (it.hasNext()) {
-                com.bytedance.android.live.base.model.f fVar = (com.bytedance.android.live.base.model.f) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.base.model.f.class, "com.byted.broadcast.lite");
+                com.bytedance.android.live.base.model.f fVar = (com.bytedance.android.live.base.model.f) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.base.model.f_.class, "com.byted.broadcast.lite");
                 IAppLog appLog = BDLiveSdk.appLog();
                 if (appLog != null && appLog.isTob()) {
                     SettingKey<List<Integer>> settingKey = LiveConfigSettingKeys.LIVE_TOB_DISABLE_SHORT_TOUCH_TYPE_LIST;
@@ -165,9 +165,9 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
         RoomContext roomContext2 = this.dataContext;
         this.c = (roomContext2 == null || (k = roomContext2.k()) == null) ? null : (IShortTermIndicatorManager) ZeusTransformUtils.preCheckCast(k.c(), IShortTermIndicatorManager.class, "com.byted.broadcast.lite");
         ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ak.a.a().a(CommonShortTouchEvent.class).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         if (dVar != null) {
-            dVar.a(MessageType.SHORT_TOUCH_AREA_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.SHORT_TOUCH_AREA_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         Object b2 = this.dataCenter.b("data_room_id", 0L);
         kotlin.jvm.internal.l.b(b2, "dataCenter.get(WidgetConstant.DATA_ROOM_ID, 0L)");
@@ -204,9 +204,9 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
         if (disposable != null) {
             disposable.dispose();
         }
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         Iterator<CommonIconModel> it = this.d.values().iterator();
         while (it.hasNext()) {
@@ -218,9 +218,9 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
         super.onDestroy();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         com.bytedance.android.livesdk.provider.a.b a2;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 == null) {
             return;
         }
@@ -457,7 +457,7 @@ public final class CommonShortTouchWidget extends RoomWidget implements com.ss.u
             return;
         }
         fVar.f.a = a(str);
-        String str2 = fVar.f.b;
+        String str2 = fVar.f.b_;
         com.bytedance.android.live.base.model.h hVar3 = fVar.f;
         kotlin.jvm.internal.l.b(str2, "fallback");
         hVar3.b = a(str2);

@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.i;
+package com.bytedance.bdinstall.i_;
 
 import android.content.Context;
 import android.net.wifi.WifiInfo;
@@ -213,6 +213,6 @@ public class b extends a {
         L93:
             throw r2
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.bdinstall.i.b.j():java.lang.String");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.bdinstall.i_.b.j():java.lang.String");
     }
 }

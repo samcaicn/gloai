@@ -37,13 +37,13 @@ import com.ss.android.socialbase.downloader.setting.DownloadSettingValues;
 
 @SuppressLint({"RestrictedApi"})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
-public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, NestedScrollingParent {
-    public static f.u.a.a.b.c.b N0;
-    public static f.u.a.a.b.c.c O0;
-    public static f.u.a.a.b.c.d P0;
+public class SmartRefreshLayout extends ViewGroup implements glide.u_.a.a.b.a.f, NestedScrollingParent {
+    public static glide.u_.a.a.b.c.b N0;
+    public static glide.u_.a.a.b.c.c O0;
+    public static glide.u_.a.a.b.c.d P0;
     public static ViewGroup.MarginLayoutParams Q0 = new ViewGroup.MarginLayoutParams(-1, -1);
     public int[] A;
-    public f.u.a.a.b.a.e A0;
+    public glide.u_.a.a.b.a.e A0;
     public boolean B;
     public RefreshState B0;
     public boolean C;
@@ -81,13 +81,13 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     public int a;
     public boolean a0;
     public int b;
-    public f.u.a.a.b.c.g b0;
+    public glide.u_.a.a.b.c.g b0;
     public int c;
-    public f.u.a.a.b.c.e c0;
+    public glide.u_.a.a.b.c.e c0;
     public int d;
-    public f.u.a.a.b.c.f d0;
+    public glide.u_.a.a.b.c.f d0;
     public int e;
-    public f.u.a.a.b.c.i e0;
+    public glide.u_.a.a.b.c.i e0;
     public int f;
     public int f0;
     public int g;
@@ -101,11 +101,11 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     public float k;
     public int k0;
     public float l;
-    public f.u.a.a.b.b.a l0;
+    public glide.u_.a.a.b.b.a l0;
     public char m;
     public int m0;
     public boolean n;
-    public f.u.a.a.b.b.a n0;
+    public glide.u_.a.a.b.b.a n0;
     public boolean o;
     public int o0;
     public boolean p;
@@ -121,11 +121,11 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     public int u;
     public float u0;
     public int v;
-    public f.u.a.a.b.a.a v0;
+    public glide.u_.a.a.b.a.a v0;
     public int w;
-    public f.u.a.a.b.a.a w0;
+    public glide.u_.a.a.b.a.a w0;
     public Scroller x;
-    public f.u.a.a.b.a.b x0;
+    public glide.u_.a.a.b.a.b x0;
     public VelocityTracker y;
     public Paint y0;
     public Interpolator z;
@@ -219,7 +219,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                 SmartRefreshLayout.this.D0 = System.currentTimeMillis();
                 SmartRefreshLayout.this.x(RefreshState.Refreshing);
                 SmartRefreshLayout smartRefreshLayout = SmartRefreshLayout.this;
-                f.u.a.a.b.c.g gVar = smartRefreshLayout.b0;
+                glide.u_.a.a.b.c.g gVar = smartRefreshLayout.b0;
                 if (gVar != null) {
                     if (this.a) {
                         gVar.a(smartRefreshLayout);
@@ -228,22 +228,22 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                     smartRefreshLayout.p(DownloadErrorCode.ERROR_CRONET_HTTP_ERROR_BASE);
                 }
                 SmartRefreshLayout smartRefreshLayout2 = SmartRefreshLayout.this;
-                f.u.a.a.b.a.a aVar = smartRefreshLayout2.v0;
+                glide.u_.a.a.b.a.a aVar = smartRefreshLayout2.v0;
                 if (aVar != null) {
                     int i = smartRefreshLayout2.k0;
                     aVar.q(smartRefreshLayout2, i, (int) (smartRefreshLayout2.q0 * i));
                 }
                 SmartRefreshLayout smartRefreshLayout3 = SmartRefreshLayout.this;
-                f.u.a.a.b.c.f fVar = smartRefreshLayout3.d0;
-                if (fVar == null || !(smartRefreshLayout3.v0 instanceof f.u.a.a.b.a.d)) {
+                glide.u_.a.a.b.c.f fVar = smartRefreshLayout3.d0;
+                if (fVar == null || !(smartRefreshLayout3.v0 instanceof glide.u_.a.a.b.a.d)) {
                     return;
                 }
                 if (this.a) {
                     fVar.a(smartRefreshLayout3);
                 }
                 SmartRefreshLayout smartRefreshLayout4 = SmartRefreshLayout.this;
-                f.u.a.a.b.c.f fVar2 = smartRefreshLayout4.d0;
-                f.u.a.a.b.a.d dVar = smartRefreshLayout4.v0;
+                glide.u_.a.a.b.c.f fVar2 = smartRefreshLayout4.d0;
+                glide.u_.a.a.b.a.d dVar = smartRefreshLayout4.v0;
                 int i2 = smartRefreshLayout4.k0;
                 fVar2.b(dVar, i2, (int) (smartRefreshLayout4.q0 * i2));
             }
@@ -293,14 +293,14 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         @Override // java.lang.Runnable
         public void run() {
             SmartRefreshLayout smartRefreshLayout = SmartRefreshLayout.this;
-            f.u.a.a.b.c.e eVar = smartRefreshLayout.c0;
+            glide.u_.a.a.b.c.e eVar = smartRefreshLayout.c0;
             if (eVar != null) {
                 eVar.c(smartRefreshLayout);
             } else if (smartRefreshLayout.d0 == null) {
                 smartRefreshLayout.k(DownloadErrorCode.ERROR_CRONET_ERROR_BASE);
             }
             SmartRefreshLayout smartRefreshLayout2 = SmartRefreshLayout.this;
-            f.u.a.a.b.c.f fVar = smartRefreshLayout2.d0;
+            glide.u_.a.a.b.c.f fVar = smartRefreshLayout2.d0;
             if (fVar != null) {
                 fVar.c(smartRefreshLayout2);
             }
@@ -359,10 +359,10 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             SmartRefreshLayout smartRefreshLayout3 = SmartRefreshLayout.this;
             int m = smartRefreshLayout3.v0.m(smartRefreshLayout3, this.d);
             SmartRefreshLayout smartRefreshLayout4 = SmartRefreshLayout.this;
-            f.u.a.a.b.c.f fVar = smartRefreshLayout4.d0;
+            glide.u_.a.a.b.c.f fVar = smartRefreshLayout4.d0;
             if (fVar != null) {
-                f.u.a.a.b.a.d dVar = smartRefreshLayout4.v0;
-                if (dVar instanceof f.u.a.a.b.a.d) {
+                glide.u_.a.a.b.a.d dVar = smartRefreshLayout4.v0;
+                if (dVar instanceof glide.u_.a.a.b.a.d) {
                     fVar.g(dVar, this.d);
                 }
             }
@@ -587,7 +587,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             SmartRefreshLayout smartRefreshLayout3 = SmartRefreshLayout.this;
             smartRefreshLayout3.L0 = null;
             if (Math.abs(smartRefreshLayout3.b) >= Math.abs(this.c)) {
-                int min = Math.min(Math.max((int) f.u.a.a.b.e.b.i(Math.abs(SmartRefreshLayout.this.b - this.c)), 30), 100) * 10;
+                int min = Math.min(Math.max((int) glide.u_.a.a.b.e.b.i(Math.abs(SmartRefreshLayout.this.b - this.c)), 30), 100) * 10;
                 SmartRefreshLayout smartRefreshLayout4 = SmartRefreshLayout.this;
                 smartRefreshLayout4.h(this.c, 0, smartRefreshLayout4.z, min);
             }
@@ -759,7 +759,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                 }
                 smartRefreshLayout2.L0 = null;
                 smartRefreshLayout2.A0.e(0, true);
-                f.u.a.a.b.e.b.d(SmartRefreshLayout.this.x0.j(), (int) (-this.c));
+                glide.u_.a.a.b.e.b.d(SmartRefreshLayout.this.x0.j(), (int) (-this.c));
                 SmartRefreshLayout smartRefreshLayout3 = SmartRefreshLayout.this;
                 if (!smartRefreshLayout3.I0 || f <= 0.0f) {
                     return;
@@ -772,11 +772,11 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
-    public class k implements f.u.a.a.b.a.e {
+    public class k implements glide.u_.a.a.b.a.e {
         public k() {
         }
 
-        public f.u.a.a.b.a.e a() {
+        public glide.u_.a.a.b.a.e a() {
             SmartRefreshLayout smartRefreshLayout = SmartRefreshLayout.this;
             if (smartRefreshLayout.B0 == RefreshState.TwoLevel) {
                 smartRefreshLayout.A0.g(RefreshState.TwoLevelFinish);
@@ -795,7 +795,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             return smartRefreshLayout.h(i, 0, smartRefreshLayout.z, smartRefreshLayout.f);
         }
 
-        public f.u.a.a.b.a.e c(@NonNull f.u.a.a.b.a.a aVar, boolean z) {
+        public glide.u_.a.a.b.a.e c(@NonNull glide.u_.a.a.b.a.a aVar, boolean z) {
             if (aVar.equals(SmartRefreshLayout.this.v0)) {
                 SmartRefreshLayout smartRefreshLayout = SmartRefreshLayout.this;
                 if (!smartRefreshLayout.W) {
@@ -813,7 +813,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         }
 
         @NonNull
-        public f.u.a.a.b.a.f d() {
+        public glide.u_.a.a.b.a.f d() {
             return SmartRefreshLayout.this;
         }
 
@@ -823,15 +823,15 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public f.u.a.a.b.a.e e(int r19, boolean r20) {
+        public glide.u_.a.a.b.a.e e(int r19, boolean r20) {
             /*
                 Method dump skipped, instructions count: 893
                 To view this dump add '--comments-level debug' option
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.scwang.smart.refresh.layout.SmartRefreshLayout.k.e(int, boolean):f.u.a.a.b.a.e");
+            throw new UnsupportedOperationException("Method not decompiled: com.scwang.smart.refresh.layout.SmartRefreshLayout.k.e(int, boolean):glide.u_.a.a.b.a.e");
         }
 
-        public f.u.a.a.b.a.e f(@NonNull f.u.a.a.b.a.a aVar, int i) {
+        public glide.u_.a.a.b.a.e f(@NonNull glide.u_.a.a.b.a.a aVar, int i) {
             SmartRefreshLayout smartRefreshLayout = SmartRefreshLayout.this;
             if (smartRefreshLayout.y0 == null && i != 0) {
                 smartRefreshLayout.y0 = new Paint();
@@ -844,7 +844,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             return this;
         }
 
-        public f.u.a.a.b.a.e g(@NonNull RefreshState refreshState) {
+        public glide.u_.a.a.b.a.e g(@NonNull RefreshState refreshState) {
             switch (a.a[refreshState.ordinal()]) {
                 case 1:
                     SmartRefreshLayout smartRefreshLayout = SmartRefreshLayout.this;
@@ -961,24 +961,24 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         this(context, null);
     }
 
-    public static void setDefaultRefreshFooterCreator(@NonNull f.u.a.a.b.c.b bVar) {
+    public static void setDefaultRefreshFooterCreator(@NonNull glide.u_.a.a.b.c.b bVar) {
         N0 = bVar;
     }
 
-    public static void setDefaultRefreshHeaderCreator(@NonNull f.u.a.a.b.c.c cVar) {
+    public static void setDefaultRefreshHeaderCreator(@NonNull glide.u_.a.a.b.c.c cVar) {
         O0 = cVar;
     }
 
-    public static void setDefaultRefreshInitializer(@NonNull f.u.a.a.b.c.d dVar) {
+    public static void setDefaultRefreshInitializer(@NonNull glide.u_.a.a.b.c.d dVar) {
         P0 = dVar;
     }
 
-    public f.u.a.a.b.a.f A(boolean z) {
+    public glide.u_.a.a.b.a.f A(boolean z) {
         this.B = z;
         return this;
     }
 
-    public f.u.a.a.b.a.f B(boolean z) {
+    public glide.u_.a.a.b.a.f B(boolean z) {
         RefreshState refreshState = this.B0;
         if (refreshState == RefreshState.Refreshing && z) {
             s();
@@ -986,11 +986,11 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             n();
         } else if (this.T != z) {
             this.T = z;
-            f.u.a.a.b.a.c cVar = this.w0;
-            if (cVar instanceof f.u.a.a.b.a.c) {
+            glide.u_.a.a.b.a.c cVar = this.w0;
+            if (cVar instanceof glide.u_.a.a.b.a.c) {
                 if (cVar.c(z)) {
                     this.U = true;
-                    if (this.T && this.H && this.b > 0 && this.w0.getSpinnerStyle() == f.u.a.a.b.b.b.d && u(this.C) && v(this.B, this.v0)) {
+                    if (this.T && this.H && this.b > 0 && this.w0.getSpinnerStyle() == glide.u_.a.a.b.b.b.d && u(this.C) && v(this.B, this.v0)) {
                         this.w0.getView().setTranslationY(this.b);
                     }
                 } else {
@@ -1002,25 +1002,25 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return this;
     }
 
-    public f.u.a.a.b.a.f C(f.u.a.a.b.c.e eVar) {
+    public glide.u_.a.a.b.a.f C(glide.u_.a.a.b.c.e eVar) {
         this.c0 = eVar;
         this.C = this.C || !(this.V || eVar == null);
         return this;
     }
 
-    public f.u.a.a.b.a.f D(f.u.a.a.b.c.g gVar) {
+    public glide.u_.a.a.b.a.f D(glide.u_.a.a.b.c.g gVar) {
         this.b0 = gVar;
         return this;
     }
 
-    public f.u.a.a.b.a.f E(@NonNull f.u.a.a.b.a.c cVar) {
+    public glide.u_.a.a.b.a.f E(@NonNull glide.u_.a.a.b.a.c cVar) {
         F(cVar, 0, 0);
         return this;
     }
 
-    public f.u.a.a.b.a.f F(@NonNull f.u.a.a.b.a.c cVar, int i2, int i3) {
-        f.u.a.a.b.a.a aVar;
-        f.u.a.a.b.a.a aVar2 = this.w0;
+    public glide.u_.a.a.b.a.f F(@NonNull glide.u_.a.a.b.a.c cVar, int i2, int i3) {
+        glide.u_.a.a.b.a.a aVar;
+        glide.u_.a.a.b.a.a aVar2 = this.w0;
         if (aVar2 != null) {
             super.removeView(aVar2.getView());
         }
@@ -1029,7 +1029,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         this.F0 = 0;
         this.U = false;
         this.H0 = false;
-        this.n0 = f.u.a.a.b.b.a.c;
+        this.n0 = glide.u_.a.a.b.b.a_.c;
         this.C = !this.V || this.C;
         if (i2 == 0) {
             i2 = -1;
@@ -1054,21 +1054,21 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return this;
     }
 
-    public f.u.a.a.b.a.f G(@NonNull f.u.a.a.b.a.d dVar) {
+    public glide.u_.a.a.b.a.f G(@NonNull glide.u_.a.a.b.a.d dVar) {
         H(dVar, 0, 0);
         return this;
     }
 
-    public f.u.a.a.b.a.f H(@NonNull f.u.a.a.b.a.d dVar, int i2, int i3) {
-        f.u.a.a.b.a.a aVar;
-        f.u.a.a.b.a.a aVar2 = this.v0;
+    public glide.u_.a.a.b.a.f H(@NonNull glide.u_.a.a.b.a.d dVar, int i2, int i3) {
+        glide.u_.a.a.b.a.a aVar;
+        glide.u_.a.a.b.a.a aVar2 = this.v0;
         if (aVar2 != null) {
             super.removeView(aVar2.getView());
         }
         this.v0 = dVar;
         this.E0 = 0;
         this.G0 = false;
-        this.l0 = f.u.a.a.b.b.a.c;
+        this.l0 = glide.u_.a.a.b.b.a_.c;
         if (i2 == 0) {
             i2 = -1;
         }
@@ -1126,7 +1126,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return false;
     }
 
-    public f.u.a.a.b.a.f a(boolean z) {
+    public glide.u_.a.a.b.a.f a(boolean z) {
         setNestedScrollingEnabled(z);
         return this;
     }
@@ -1185,9 +1185,9 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     public boolean drawChild(Canvas canvas, View view, long j2) {
         Paint paint;
         Paint paint2;
-        f.u.a.a.b.a.b bVar = this.x0;
+        glide.u_.a.a.b.a.b bVar = this.x0;
         View view2 = bVar != null ? bVar.getView() : null;
-        f.u.a.a.b.a.a aVar = this.v0;
+        glide.u_.a.a.b.a.a aVar = this.v0;
         if (aVar != null && aVar.getView() == view) {
             if (!u(this.B) || (!this.I && isInEditMode())) {
                 return true;
@@ -1199,12 +1199,12 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                     paint2.setColor(i2);
                     if (this.v0.getSpinnerStyle().c) {
                         max = view.getBottom();
-                    } else if (this.v0.getSpinnerStyle() == f.u.a.a.b.b.b.d) {
+                    } else if (this.v0.getSpinnerStyle() == glide.u_.a.a.b.b.b.d) {
                         max = view.getBottom() + this.b;
                     }
                     canvas.drawRect(0.0f, view.getTop(), getWidth(), max, this.y0);
                 }
-                if ((this.D && this.v0.getSpinnerStyle() == f.u.a.a.b.b.b.f) || this.v0.getSpinnerStyle().c) {
+                if ((this.D && this.v0.getSpinnerStyle() == glide.u_.a.a.b.b.b.f) || this.v0.getSpinnerStyle().c) {
                     canvas.save();
                     canvas.clipRect(view.getLeft(), view.getTop(), view.getRight(), max);
                     boolean drawChild = super.drawChild(canvas, view, j2);
@@ -1213,7 +1213,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                 }
             }
         }
-        f.u.a.a.b.a.a aVar2 = this.w0;
+        glide.u_.a.a.b.a.a aVar2 = this.w0;
         if (aVar2 != null && aVar2.getView() == view) {
             if (!u(this.C) || (!this.I && isInEditMode())) {
                 return true;
@@ -1225,12 +1225,12 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                     paint.setColor(i3);
                     if (this.w0.getSpinnerStyle().c) {
                         min = view.getTop();
-                    } else if (this.w0.getSpinnerStyle() == f.u.a.a.b.b.b.d) {
+                    } else if (this.w0.getSpinnerStyle() == glide.u_.a.a.b.b.b.d) {
                         min = view.getTop() + this.b;
                     }
                     canvas.drawRect(0.0f, min, getWidth(), view.getBottom(), this.y0);
                 }
-                if ((this.E && this.w0.getSpinnerStyle() == f.u.a.a.b.b.b.f) || this.w0.getSpinnerStyle().c) {
+                if ((this.E && this.w0.getSpinnerStyle() == glide.u_.a.a.b.b.b.f) || this.w0.getSpinnerStyle().c) {
                     canvas.save();
                     canvas.clipRect(view.getLeft(), min, view.getRight(), view.getBottom());
                     boolean drawChild2 = super.drawChild(canvas, view, j2);
@@ -1258,18 +1258,18 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     }
 
     @Nullable
-    public f.u.a.a.b.a.c getRefreshFooter() {
-        f.u.a.a.b.a.c cVar = this.w0;
-        if (cVar instanceof f.u.a.a.b.a.c) {
+    public glide.u_.a.a.b.a.c getRefreshFooter() {
+        glide.u_.a.a.b.a.c cVar = this.w0;
+        if (cVar instanceof glide.u_.a.a.b.a.c) {
             return cVar;
         }
         return null;
     }
 
     @Nullable
-    public f.u.a.a.b.a.d getRefreshHeader() {
-        f.u.a.a.b.a.d dVar = this.v0;
-        if (dVar instanceof f.u.a.a.b.a.d) {
+    public glide.u_.a.a.b.a.d getRefreshHeader() {
+        glide.u_.a.a.b.a.d dVar = this.v0;
+        if (dVar instanceof glide.u_.a.a.b.a.d) {
             return dVar;
         }
         return null;
@@ -1322,17 +1322,17 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return this.Q && (this.K || this.B || this.C);
     }
 
-    public f.u.a.a.b.a.f j() {
+    public glide.u_.a.a.b.a.f j() {
         m(true);
         return this;
     }
 
-    public f.u.a.a.b.a.f k(int i2) {
+    public glide.u_.a.a.b.a.f k(int i2) {
         l(i2, true, false);
         return this;
     }
 
-    public f.u.a.a.b.a.f l(int i2, boolean z, boolean z2) {
+    public glide.u_.a.a.b.a.f l(int i2, boolean z, boolean z2) {
         int i3 = i2 >> 16;
         int i4 = (i2 << 16) >> 16;
         h hVar = new h(i3, z2, z);
@@ -1344,29 +1344,29 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return this;
     }
 
-    public f.u.a.a.b.a.f m(boolean z) {
+    public glide.u_.a.a.b.a.f m(boolean z) {
         l(z ? Math.min(Math.max(0, 300 - ((int) (System.currentTimeMillis() - this.D0))), DownloadSettingValues.DEFAULT_304_MAX_AGE) << 16 : 0, z, false);
         return this;
     }
 
-    public f.u.a.a.b.a.f n() {
+    public glide.u_.a.a.b.a.f n() {
         l(Math.min(Math.max(0, 300 - ((int) (System.currentTimeMillis() - this.D0))), DownloadSettingValues.DEFAULT_304_MAX_AGE) << 16, true, true);
         return this;
     }
 
-    public f.u.a.a.b.a.f o() {
+    public glide.u_.a.a.b.a.f o() {
         r(true);
         return this;
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public void onAttachedToWindow() {
-        f.u.a.a.b.a.a aVar;
-        f.u.a.a.b.c.c cVar;
+        glide.u_.a.a.b.a.a aVar;
+        glide.u_.a.a.b.c.c cVar;
         super.onAttachedToWindow();
         if (!isInEditMode()) {
             if (this.v0 == null && (cVar = O0) != null) {
-                f.u.a.a.b.a.d a2 = cVar.a(getContext(), this);
+                glide.u_.a.a.b.a.d a2 = cVar.a(getContext(), this);
                 if (a2 != null) {
                     G(a2);
                 } else {
@@ -1374,9 +1374,9 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                 }
             }
             if (this.w0 == null) {
-                f.u.a.a.b.c.b bVar = N0;
+                glide.u_.a.a.b.c.b bVar = N0;
                 if (bVar != null) {
-                    f.u.a.a.b.a.c a3 = bVar.a(getContext(), this);
+                    glide.u_.a.a.b.a.c a3 = bVar.a(getContext(), this);
                     if (a3 != null) {
                         E(a3);
                     } else {
@@ -1390,21 +1390,21 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                 int childCount = getChildCount();
                 for (int i2 = 0; i2 < childCount; i2++) {
                     View childAt = getChildAt(i2);
-                    f.u.a.a.b.a.a aVar2 = this.v0;
+                    glide.u_.a.a.b.a.a aVar2 = this.v0;
                     if ((aVar2 == null || childAt != aVar2.getView()) && ((aVar = this.w0) == null || childAt != aVar.getView())) {
-                        this.x0 = new f.u.a.a.b.f.a(childAt);
+                        this.x0 = new glide.u_.a.a.b.f.a(childAt);
                     }
                 }
             }
             if (this.x0 == null) {
-                int c2 = f.u.a.a.b.e.b.c(20.0f);
+                int c2 = glide.u_.a.a.b.e.b.c(20.0f);
                 TextView textView = new TextView(getContext());
                 textView.setTextColor(-39424);
                 textView.setGravity(17);
                 textView.setTextSize(20.0f);
                 textView.setText(R.string.srl_content_empty);
                 super.addView(textView, 0, new LayoutParams(-1, -1));
-                f.u.a.a.b.f.a aVar3 = new f.u.a.a.b.f.a(textView);
+                glide.u_.a.a.b.f.a aVar3 = new glide.u_.a.a.b.f.a(textView);
                 this.x0 = aVar3;
                 aVar3.getView().setPadding(c2, c2, c2, c2);
             }
@@ -1415,31 +1415,31 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             this.x0.d(this.A0, findViewById, findViewById2);
             if (this.b != 0) {
                 x(RefreshState.None);
-                f.u.a.a.b.a.b bVar2 = this.x0;
+                glide.u_.a.a.b.a.b bVar2 = this.x0;
                 this.b = 0;
                 bVar2.e(0, this.s, this.t);
             }
         }
         int[] iArr = this.A;
         if (iArr != null) {
-            f.u.a.a.b.a.a aVar4 = this.v0;
+            glide.u_.a.a.b.a.a aVar4 = this.v0;
             if (aVar4 != null) {
                 aVar4.setPrimaryColors(iArr);
             }
-            f.u.a.a.b.a.a aVar5 = this.w0;
+            glide.u_.a.a.b.a.a aVar5 = this.w0;
             if (aVar5 != null) {
                 aVar5.setPrimaryColors(this.A);
             }
         }
-        f.u.a.a.b.a.b bVar3 = this.x0;
+        glide.u_.a.a.b.a.b bVar3 = this.x0;
         if (bVar3 != null) {
             super.bringChildToFront(bVar3.getView());
         }
-        f.u.a.a.b.a.a aVar6 = this.v0;
+        glide.u_.a.a.b.a.a aVar6 = this.v0;
         if (aVar6 != null && aVar6.getSpinnerStyle().b) {
             super.bringChildToFront(this.v0.getView());
         }
-        f.u.a.a.b.a.a aVar7 = this.w0;
+        glide.u_.a.a.b.a.a aVar7 = this.w0;
         if (aVar7 == null || !aVar7.getSpinnerStyle().b) {
             return;
         }
@@ -1459,11 +1459,11 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             this.M0.cancel();
             this.M0 = null;
         }
-        f.u.a.a.b.a.a aVar = this.v0;
+        glide.u_.a.a.b.a.a aVar = this.v0;
         if (aVar != null && this.B0 == RefreshState.Refreshing) {
             aVar.m(this, false);
         }
-        f.u.a.a.b.a.a aVar2 = this.w0;
+        glide.u_.a.a.b.a.a aVar2 = this.w0;
         if (aVar2 != null && this.B0 == RefreshState.Loading) {
             aVar2.m(this, false);
         }
@@ -1505,7 +1505,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             r8 = 1
             if (r4 >= r0) goto L33
             android.view.View r9 = super.getChildAt(r4)
-            boolean r10 = f.u.a.a.b.e.b.e(r9)
+            boolean r10 = glide.u_.a.a.b.e.b.e(r9)
             if (r10 == 0) goto L24
             if (r6 < r7) goto L21
             if (r4 != r8) goto L24
@@ -1514,7 +1514,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             r6 = 2
             goto L30
         L24:
-            boolean r7 = r9 instanceof f.u.a.a.b.a.a
+            boolean r7 = r9 instanceof glide.u_.a.a.b.a.a
             if (r7 != 0) goto L30
             if (r6 >= r8) goto L30
             if (r4 <= 0) goto L2e
@@ -1529,7 +1529,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             goto Lf
         L33:
             if (r5 < 0) goto L4d
-            f.u.a.a.b.f.a r4 = new f.u.a.a.b.f.a
+            glide.u_.a.a.b.f.a r4 = new glide.u_.a.a.b.f.a
             android.view.View r6 = super.getChildAt(r5)
             r4.<init>(r6)
             r11.x0 = r4
@@ -1557,15 +1557,15 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             if (r4 == r1) goto L8b
             if (r4 == r7) goto L65
             if (r1 != r2) goto L65
-            f.u.a.a.b.a.a r6 = r11.v0
+            glide.u_.a.a.b.a.a r6 = r11.v0
             if (r6 != 0) goto L65
-            boolean r6 = r5 instanceof f.u.a.a.b.a.d
+            boolean r6 = r5 instanceof glide.u_.a.a.b.a.d
             if (r6 == 0) goto L65
             goto L8b
         L65:
             if (r4 == r7) goto L6d
             if (r7 != r2) goto L9a
-            boolean r6 = r5 instanceof f.u.a.a.b.a.c
+            boolean r6 = r5 instanceof glide.u_.a.a.b.a.c
             if (r6 == 0) goto L9a
         L6d:
             boolean r6 = r11.C
@@ -1580,9 +1580,9 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             r6 = 1
         L79:
             r11.C = r6
-            boolean r6 = r5 instanceof f.u.a.a.b.a.c
+            boolean r6 = r5 instanceof glide.u_.a.a.b.a.c
             if (r6 == 0) goto L82
-            f.u.a.a.b.a.c r5 = (f.u.a.a.b.a.c) r5
+            glide.u_.a.a.b.a.c r5 = (glide.u_.a.a.b.a.c) r5
             goto L88
         L82:
             com.scwang.smart.refresh.layout.wrapper.RefreshFooterWrapper r6 = new com.scwang.smart.refresh.layout.wrapper.RefreshFooterWrapper
@@ -1592,9 +1592,9 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             r11.w0 = r5
             goto L9a
         L8b:
-            boolean r6 = r5 instanceof f.u.a.a.b.a.d
+            boolean r6 = r5 instanceof glide.u_.a.a.b.a.d
             if (r6 == 0) goto L92
-            f.u.a.a.b.a.d r5 = (f.u.a.a.b.a.d) r5
+            glide.u_.a.a.b.a.d r5 = (glide.u_.a.a.b.a.d) r5
             goto L98
         L92:
             com.scwang.smart.refresh.layout.wrapper.RefreshHeaderWrapper r6 = new com.scwang.smart.refresh.layout.wrapper.RefreshHeaderWrapper
@@ -1626,7 +1626,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         for (int i7 = 0; i7 < childCount; i7++) {
             View childAt = super.getChildAt(i7);
             if (childAt.getVisibility() != 8 && !"GONE".equals(childAt.getTag(R.id.srl_tag))) {
-                f.u.a.a.b.a.b bVar = this.x0;
+                glide.u_.a.a.b.a.b bVar = this.x0;
                 if (bVar != null && bVar.getView() == childAt) {
                     boolean z2 = isInEditMode() && this.I && u(this.B) && this.v0 != null;
                     View view = this.x0.getView();
@@ -1643,7 +1643,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                     }
                     view.layout(i8, i9, measuredWidth, measuredHeight);
                 }
-                f.u.a.a.b.a.a aVar = this.v0;
+                glide.u_.a.a.b.a.a aVar = this.v0;
                 if (aVar != null && aVar.getView() == childAt) {
                     boolean z3 = isInEditMode() && this.I && u(this.B);
                     View view2 = this.v0.getView();
@@ -1653,31 +1653,31 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
                     int i12 = marginLayoutParams2.topMargin + this.o0;
                     int measuredWidth2 = view2.getMeasuredWidth() + i11;
                     int measuredHeight2 = view2.getMeasuredHeight() + i12;
-                    if (!z3 && this.v0.getSpinnerStyle() == f.u.a.a.b.b.b.d) {
+                    if (!z3 && this.v0.getSpinnerStyle() == glide.u_.a.a.b.b.b.d) {
                         int i13 = this.k0;
                         i12 -= i13;
                         measuredHeight2 -= i13;
                     }
                     view2.layout(i11, i12, measuredWidth2, measuredHeight2);
                 }
-                f.u.a.a.b.a.a aVar2 = this.w0;
+                glide.u_.a.a.b.a.a aVar2 = this.w0;
                 if (aVar2 != null && aVar2.getView() == childAt) {
                     boolean z4 = isInEditMode() && this.I && u(this.C);
                     View view3 = this.w0.getView();
                     ViewGroup.LayoutParams layoutParams3 = view3.getLayoutParams();
                     ViewGroup.MarginLayoutParams marginLayoutParams3 = layoutParams3 instanceof ViewGroup.MarginLayoutParams ? (ViewGroup.MarginLayoutParams) layoutParams3 : Q0;
-                    f.u.a.a.b.b.b spinnerStyle = this.w0.getSpinnerStyle();
+                    glide.u_.a.a.b.b.b spinnerStyle = this.w0.getSpinnerStyle();
                     int i14 = marginLayoutParams3.leftMargin;
                     int measuredHeight3 = (marginLayoutParams3.topMargin + getMeasuredHeight()) - this.p0;
-                    if (this.T && this.U && this.H && this.x0 != null && this.w0.getSpinnerStyle() == f.u.a.a.b.b.b.d && u(this.C)) {
+                    if (this.T && this.U && this.H && this.x0 != null && this.w0.getSpinnerStyle() == glide.u_.a.a.b.b.b.d && u(this.C)) {
                         View view4 = this.x0.getView();
                         ViewGroup.LayoutParams layoutParams4 = view4.getLayoutParams();
                         measuredHeight3 = view4.getMeasuredHeight() + paddingTop + paddingTop + (layoutParams4 instanceof ViewGroup.MarginLayoutParams ? ((ViewGroup.MarginLayoutParams) layoutParams4).topMargin : 0);
                     }
-                    if (spinnerStyle == f.u.a.a.b.b.b.h) {
+                    if (spinnerStyle == glide.u_.a.a.b.b.b.h) {
                         measuredHeight3 = marginLayoutParams3.topMargin - this.p0;
                     } else {
-                        if (!z4 && spinnerStyle != f.u.a.a.b.b.b.g && spinnerStyle != f.u.a.a.b.b.b.f) {
+                        if (!z4 && spinnerStyle != glide.u_.a.a.b.b.b.g && spinnerStyle != glide.u_.a.a.b.b.b.f) {
                             if (spinnerStyle.c && this.b < 0) {
                                 i6 = Math.max(u(this.C) ? -this.b : 0, 0);
                             }
@@ -1746,9 +1746,9 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
 
     @Override // android.view.ViewGroup, android.view.ViewParent
     public void onNestedScroll(@NonNull View view, int i2, int i3, int i4, int i5) {
-        f.u.a.a.b.c.i iVar;
+        glide.u_.a.a.b.c.i iVar;
         ViewParent parent;
-        f.u.a.a.b.c.i iVar2;
+        glide.u_.a.a.b.c.i iVar2;
         boolean dispatchNestedScroll = this.i0.dispatchNestedScroll(i2, i3, i4, i5, this.h0);
         int i6 = i5 + this.h0[1];
         if ((i6 < 0 && ((this.B || this.K) && (this.f0 != 0 || (iVar2 = this.e0) == null || iVar2.a(this.x0.getView())))) || (i6 > 0 && ((this.C || this.K) && (this.f0 != 0 || (iVar = this.e0) == null || iVar.b(this.x0.getView()))))) {
@@ -1792,12 +1792,12 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         this.i0.stopNestedScroll();
     }
 
-    public f.u.a.a.b.a.f p(int i2) {
+    public glide.u_.a.a.b.a.f p(int i2) {
         q(i2, true, Boolean.FALSE);
         return this;
     }
 
-    public f.u.a.a.b.a.f q(int i2, boolean z, Boolean bool) {
+    public glide.u_.a.a.b.a.f q(int i2, boolean z, Boolean bool) {
         int i3 = i2 >> 16;
         int i4 = (i2 << 16) >> 16;
         g gVar = new g(i3, bool, z);
@@ -1809,7 +1809,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return this;
     }
 
-    public f.u.a.a.b.a.f r(boolean z) {
+    public glide.u_.a.a.b.a.f r(boolean z) {
         if (z) {
             q(Math.min(Math.max(0, 300 - ((int) (System.currentTimeMillis() - this.D0))), DownloadSettingValues.DEFAULT_304_MAX_AGE) << 16, true, Boolean.FALSE);
             return this;
@@ -1827,7 +1827,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         }
     }
 
-    public f.u.a.a.b.a.f s() {
+    public glide.u_.a.a.b.a.f s() {
         q(Math.min(Math.max(0, 300 - ((int) (System.currentTimeMillis() - this.D0))), DownloadSettingValues.DEFAULT_304_MAX_AGE) << 16, true, Boolean.TRUE);
         return this;
     }
@@ -1845,7 +1845,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             this.D0 = System.currentTimeMillis();
             this.I0 = true;
             x(refreshState2);
-            f.u.a.a.b.c.e eVar = this.c0;
+            glide.u_.a.a.b.c.e eVar = this.c0;
             if (eVar != null) {
                 if (z) {
                     eVar.c(this);
@@ -1853,20 +1853,20 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             } else if (this.d0 == null) {
                 k(DownloadErrorCode.ERROR_CRONET_ERROR_BASE);
             }
-            f.u.a.a.b.a.a aVar = this.w0;
+            glide.u_.a.a.b.a.a aVar = this.w0;
             if (aVar != null) {
                 int i2 = this.m0;
                 aVar.q(this, i2, (int) (this.r0 * i2));
             }
-            f.u.a.a.b.c.f fVar = this.d0;
-            if (fVar == null || !(this.w0 instanceof f.u.a.a.b.a.c)) {
+            glide.u_.a.a.b.c.f fVar = this.d0;
+            if (fVar == null || !(this.w0 instanceof glide.u_.a.a.b.a.c)) {
                 return;
             }
             if (z) {
                 fVar.c(this);
             }
-            f.u.a.a.b.c.f fVar2 = this.d0;
-            f.u.a.a.b.a.c cVar = this.w0;
+            glide.u_.a.a.b.c.f fVar2 = this.d0;
+            glide.u_.a.a.b.a.c cVar = this.w0;
             int i3 = this.m0;
             fVar2.k(cVar, i3, (int) (this.r0 * i3));
         }
@@ -1879,15 +1879,15 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         if (b2 != null) {
             b2.addListener(bVar);
         }
-        f.u.a.a.b.a.a aVar = this.w0;
+        glide.u_.a.a.b.a.a aVar = this.w0;
         if (aVar != null) {
             int i2 = this.m0;
             aVar.a(this, i2, (int) (this.r0 * i2));
         }
-        f.u.a.a.b.c.f fVar = this.d0;
+        glide.u_.a.a.b.c.f fVar = this.d0;
         if (fVar != null) {
-            f.u.a.a.b.a.c cVar = this.w0;
-            if (cVar instanceof f.u.a.a.b.a.c) {
+            glide.u_.a.a.b.a.c cVar = this.w0;
+            if (cVar instanceof glide.u_.a.a.b.a.c) {
                 int i3 = this.m0;
                 fVar.l(cVar, i3, (int) (this.r0 * i3));
             }
@@ -1904,15 +1904,15 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         if (b2 != null) {
             b2.addListener(cVar);
         }
-        f.u.a.a.b.a.a aVar = this.v0;
+        glide.u_.a.a.b.a.a aVar = this.v0;
         if (aVar != null) {
             int i2 = this.k0;
             aVar.a(this, i2, (int) (this.q0 * i2));
         }
-        f.u.a.a.b.c.f fVar = this.d0;
+        glide.u_.a.a.b.c.f fVar = this.d0;
         if (fVar != null) {
-            f.u.a.a.b.a.d dVar = this.v0;
-            if (dVar instanceof f.u.a.a.b.a.d) {
+            glide.u_.a.a.b.a.d dVar = this.v0;
+            if (dVar instanceof glide.u_.a.a.b.a.d) {
                 int i3 = this.k0;
                 fVar.i(dVar, i3, (int) (this.q0 * i3));
             }
@@ -1957,8 +1957,8 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         return z && !this.M;
     }
 
-    public boolean v(boolean z, @Nullable f.u.a.a.b.a.a aVar) {
-        return z || this.M || aVar == null || aVar.getSpinnerStyle() == f.u.a.a.b.b.b.f;
+    public boolean v(boolean z, @Nullable glide.u_.a.a.b.a.a aVar) {
+        return z || this.M || aVar == null || aVar.getSpinnerStyle() == glide.u_.a.a.b.b.b.f;
     }
 
     public void w(float f2) {
@@ -2045,9 +2045,9 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         if (refreshState2 != refreshState) {
             this.B0 = refreshState;
             this.C0 = refreshState;
-            f.u.a.a.b.a.a aVar = this.v0;
-            f.u.a.a.b.a.a aVar2 = this.w0;
-            f.u.a.a.b.c.f fVar = this.d0;
+            glide.u_.a.a.b.a.a aVar = this.v0;
+            glide.u_.a.a.b.a.a aVar2 = this.w0;
+            glide.u_.a.a.b.c.f fVar = this.d0;
             if (aVar != null) {
                 aVar.p(this, refreshState2, refreshState);
             }
@@ -2152,7 +2152,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         }
     }
 
-    public f.u.a.a.b.a.f z(boolean z) {
+    public glide.u_.a.a.b.a.f z(boolean z) {
         this.V = true;
         this.C = z;
         return this;
@@ -2194,7 +2194,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         this.h0 = new int[2];
         this.i0 = new NestedScrollingChildHelper(this);
         this.j0 = new NestedScrollingParentHelper(this);
-        f.u.a.a.b.b.a aVar = f.u.a.a.b.b.a.c;
+        glide.u_.a.a.b.b.a aVar = glide.u_.a.a.b.b.a_.c;
         this.l0 = aVar;
         this.n0 = aVar;
         this.q0 = 2.5f;
@@ -2217,12 +2217,12 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         this.x = new Scroller(context);
         this.y = VelocityTracker.obtain();
         this.g = context.getResources().getDisplayMetrics().heightPixels;
-        this.z = new f.u.a.a.b.e.b(f.u.a.a.b.e.b.b);
+        this.z = new glide.u_.a.a.b.e.b(glide.u_.a.a.b.e.b.b);
         this.a = viewConfiguration.getScaledTouchSlop();
         this.u = viewConfiguration.getScaledMinimumFlingVelocity();
         this.v = viewConfiguration.getScaledMaximumFlingVelocity();
-        this.m0 = f.u.a.a.b.e.b.c(60.0f);
-        this.k0 = f.u.a.a.b.e.b.c(100.0f);
+        this.m0 = glide.u_.a.a.b.e.b.c(60.0f);
+        this.k0 = glide.u_.a.a.b.e.b.c(100.0f);
         TypedArray obtainStyledAttributes = context.obtainStyledAttributes(attributeSet, R.styleable.SmartRefreshLayout);
         if (!obtainStyledAttributes.hasValue(R.styleable.SmartRefreshLayout_android_clipToPadding)) {
             super.setClipToPadding(false);
@@ -2230,7 +2230,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         if (!obtainStyledAttributes.hasValue(R.styleable.SmartRefreshLayout_android_clipChildren)) {
             super.setClipChildren(false);
         }
-        f.u.a.a.b.c.d dVar = P0;
+        glide.u_.a.a.b.c.d dVar = P0;
         if (dVar != null) {
             dVar.a(context, this);
         }
@@ -2278,8 +2278,8 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
         this.V = this.V || obtainStyledAttributes.hasValue(i2);
         this.W = this.W || obtainStyledAttributes.hasValue(i5);
         this.a0 = this.a0 || obtainStyledAttributes.hasValue(i6);
-        this.l0 = obtainStyledAttributes.hasValue(i3) ? f.u.a.a.b.b.a.i : this.l0;
-        this.n0 = obtainStyledAttributes.hasValue(i4) ? f.u.a.a.b.b.a.i : this.n0;
+        this.l0 = obtainStyledAttributes.hasValue(i3) ? glide.u_.a.a.b.b.a_.i : this.l0;
+        this.n0 = obtainStyledAttributes.hasValue(i4) ? glide.u_.a.a.b.b.a_.i : this.n0;
         int color = obtainStyledAttributes.getColor(R.styleable.SmartRefreshLayout_srlAccentColor, 0);
         int color2 = obtainStyledAttributes.getColor(R.styleable.SmartRefreshLayout_srlPrimaryColor, 0);
         if (color2 != 0) {
@@ -2300,7 +2300,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
     public static class LayoutParams extends ViewGroup.MarginLayoutParams {
         public int a;
-        public f.u.a.a.b.b.b b;
+        public glide.u_.a.a.b.b.b b;
 
         public LayoutParams(Context context, AttributeSet attributeSet) {
             super(context, attributeSet);
@@ -2310,7 +2310,7 @@ public class SmartRefreshLayout extends ViewGroup implements f.u.a.a.b.a.f, Nest
             this.a = obtainStyledAttributes.getColor(R.styleable.SmartRefreshLayout_Layout_layout_srlBackgroundColor, this.a);
             int i = R.styleable.SmartRefreshLayout_Layout_layout_srlSpinnerStyle;
             if (obtainStyledAttributes.hasValue(i)) {
-                this.b = f.u.a.a.b.b.b.i[obtainStyledAttributes.getInt(i, f.u.a.a.b.b.b.d.a)];
+                this.b = glide.u_.a.a.b.b.b.i[obtainStyledAttributes.getInt(i, glide.u_.a.a.b.b.b.d.a)];
             }
             obtainStyledAttributes.recycle();
         }

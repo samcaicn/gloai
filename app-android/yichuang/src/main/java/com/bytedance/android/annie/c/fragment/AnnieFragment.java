@@ -798,7 +798,7 @@ public class AnnieFragment extends HybridFragment implements IShareInfoProvider,
                     if (hybridView == null) {
                         throw new kotlin.u("null cannot be cast to non-null type com.bytedance.android.annie.card.web.base.ISecLinkHandler");
                     }
-                    ((ISecLinkHandler) ZeusTransformUtils.preCheckCast(hybridView, ISecLinkHandler.class, "com.byted.broadcast.lite")).setCallback((com.bytedance.e.c.a.d) ZeusTransformUtils.preCheckCast(new n(), com.bytedance.e.c.a.d.class, "com.byted.broadcast.lite"));
+                    ((ISecLinkHandler) ZeusTransformUtils.preCheckCast(hybridView, ISecLinkHandler.class, "com.byted.broadcast.lite")).setCallback((com.bytedance.e.c.a_.d) ZeusTransformUtils.preCheckCast(new n(), com.bytedance.e.c.a_.d.class, "com.byted.broadcast.lite"));
                 }
             }
         }
@@ -809,7 +809,7 @@ public class AnnieFragment extends HybridFragment implements IShareInfoProvider,
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0016\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u000e\u0010\u0005\u001a\n \u0004*\u0004\u0018\u00010\u00060\u0006H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "webView", "Landroid/webkit/WebView;", "kotlin.jvm.PlatformType", "response", "Lcom/bytedance/webx/seclink/request/CheckUrlResponse;", "onGetSecLinkCheckResult"}, k = 3, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.annie.c.b.a$n */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    public static final class n implements com.bytedance.e.c.a.d {
+    public static final class n implements com.bytedance.e.c.a_.d {
         n() {
         }
 

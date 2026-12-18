@@ -27,7 +27,7 @@ public class f {
     private final w d;
     private final Map<String, String> e;
     private final Map<String, String> f;
-    private com.bytedance.bdinstall.l.m g;
+    private com.bytedance.bdinstall.l_.m g;
 
     public f(w wVar) {
         w wVar2 = (w) ZeusTransformUtils.wrapperContextForParams(wVar, w.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -46,7 +46,7 @@ public class f {
         this.a = abVar2;
     }
 
-    public void a(com.bytedance.bdinstall.l.m mVar) {
+    public void a(com.bytedance.bdinstall.l_.m mVar) {
         this.g = mVar;
     }
 
@@ -78,7 +78,7 @@ public class f {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void a(Context context, boolean z, String str, Map<String, String> map, Level level) {
-        com.bytedance.bdinstall.j.c cVar;
+        com.bytedance.bdinstall.j_.c cVar;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         Map<String, String> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (map2 == null) {
@@ -100,9 +100,9 @@ public class f {
             map2.put("cdid", a);
         }
         HashMap<String, String> hashMap = null;
-        com.bytedance.bdinstall.l.n nVar = r != null ? new com.bytedance.bdinstall.l.n(r) : null;
+        com.bytedance.bdinstall.l_.n nVar = r != null ? new com.bytedance.bdinstall.l_.n(r) : null;
         if (nVar == null && s != 0) {
-            nVar = new com.bytedance.bdinstall.l.n(s);
+            nVar = new com.bytedance.bdinstall.l_.n(s);
         }
         if (nVar != null) {
             String a2 = nVar.a();
@@ -154,18 +154,18 @@ public class f {
                 map2.put("abflag", String.valueOf(n2));
             }
         }
-        if (r != null && (cVar = (com.bytedance.bdinstall.j.c) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j.e.a(com.bytedance.bdinstall.j.c.class, String.valueOf(r.a())), com.bytedance.bdinstall.j.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) != null) {
+        if (r != null && (cVar = (com.bytedance.bdinstall.j_.c) ZeusTransformUtils.preCheckCast(com.bytedance.bdinstall.j_.e.a(com.bytedance.bdinstall.j_.c.class, String.valueOf(r.a())), com.bytedance.bdinstall.j_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) != null) {
             cVar.a(map2);
         }
-        String a3 = com.bytedance.bdinstall.l.w.a(context2);
+        String a3 = com.bytedance.bdinstall.l_.w.a(context2);
         if (!TextUtils.isEmpty(a3)) {
             map2.put("resolution", a3);
         }
-        int b = com.bytedance.bdinstall.l.w.b(context2);
+        int b = com.bytedance.bdinstall.l_.w.b(context2);
         if (b > 0) {
             map2.put("dpi", String.valueOf(b));
         }
-        map2.put("device_type", Build.BRAND.equals("Pico") ? com.bytedance.bdinstall.l.p.c() : Build.MODEL);
+        map2.put("device_type", Build.BRAND.equals("Pico") ? com.bytedance.bdinstall.l_.p.c() : Build.MODEL);
         map2.put("device_brand", Build.BRAND);
         map2.put("language", Locale.getDefault().getLanguage());
         map2.put("os_api", String.valueOf(Build.VERSION.SDK_INT));
@@ -177,7 +177,7 @@ public class f {
             map2.put("os_version", str2);
         } catch (Exception unused) {
         }
-        com.bytedance.bdinstall.l.m mVar = this.g;
+        com.bytedance.bdinstall.l_.m mVar = this.g;
         if (mVar != null) {
             String name = mVar.c().name();
             if (!TextUtils.isEmpty(name)) {
@@ -226,7 +226,7 @@ public class f {
             }
         }
         e.a(b2, context2, r);
-        com.bytedance.bdinstall.e.c p = this.d.p();
+        com.bytedance.bdinstall.e_.c p = this.d.p();
         if (p != null) {
             p.a(map2);
         }
@@ -289,7 +289,7 @@ public class f {
             return (ahVar == null || TextUtils.isEmpty(ahVar.d()) || TextUtils.isEmpty(ahVar.a())) ? false : true;
         }
         boolean z2 = this.b;
-        if (!z2 && (z2 = com.bytedance.bdinstall.l.j.a(context2, aiVar).getBoolean("_install_started_v2", false))) {
+        if (!z2 && (z2 = com.bytedance.bdinstall.l_.j.a(context2, aiVar).getBoolean("_install_started_v2", false))) {
             this.b = true;
         }
         return z2;
@@ -297,10 +297,10 @@ public class f {
 
     private void a(Map<String, String> map) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        map2.put("os", com.bytedance.bdinstall.l.p.D() ? "harmony" : "android");
+        map2.put("os", com.bytedance.bdinstall.l_.p.D() ? "harmony" : "android");
         try {
-            if (com.bytedance.bdinstall.l.p.D()) {
-                map2.put("sub_os_api", String.valueOf(com.bytedance.bdinstall.l.u.a("hw_sc.build.os.apiversion")));
+            if (com.bytedance.bdinstall.l_.p.D()) {
+                map2.put("sub_os_api", String.valueOf(com.bytedance.bdinstall.l_.u.a("hw_sc.build.os.apiversion")));
             }
         } catch (Throwable th) {
             th.printStackTrace();

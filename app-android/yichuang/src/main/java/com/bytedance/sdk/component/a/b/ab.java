@@ -19,20 +19,20 @@ public abstract class ab implements Closeable {
     public final String d() throws IOException {
         com.bytedance.sdk.component.a.a.e c = c();
         try {
-            return c.a(com.bytedance.sdk.component.a.b.a.c.a(c, e()));
+            return c.a(com.bytedance.sdk.component.a.b.a_.c_.a(c, e()));
         } finally {
-            com.bytedance.sdk.component.a.b.a.c.a(c);
+            com.bytedance.sdk.component.a.b.a_.c_.a(c);
         }
     }
 
     private Charset e() {
         u a = a();
-        return a != null ? a.a(com.bytedance.sdk.component.a.b.a.c.e) : com.bytedance.sdk.component.a.b.a.c.e;
+        return a != null ? a.a(com.bytedance.sdk.component.a.b.a_.c_.e) : com.bytedance.sdk.component.a.b.a_.c_.e;
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() {
-        com.bytedance.sdk.component.a.b.a.c.a(c());
+        com.bytedance.sdk.component.a.b.a_.c_.a(c());
     }
 
     public static ab a(u uVar, byte[] bArr) {

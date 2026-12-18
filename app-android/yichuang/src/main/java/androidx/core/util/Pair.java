@@ -32,7 +32,7 @@ public class Pair<F, S> {
 
     public int hashCode() {
         F f = this.first;
-        int hashCode = f == null ? 0 : f.hashCode();
+        int hashCode = f == null ? 0 : glide.hashCode();
         S s = this.second;
         return hashCode ^ (s != null ? s.hashCode() : 0);
     }

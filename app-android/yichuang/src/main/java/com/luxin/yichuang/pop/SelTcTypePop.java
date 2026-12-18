@@ -13,9 +13,9 @@ import com.luxin.yichuang.ui.act.LmZbActivity;
 import com.luxin.yichuang.ui.act.TaibenTcActivity;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.p.f0;
-import f.r.a.p.p;
-import f.r.a.p.r;
+import glide.r_.a.p.f0;
+import glide.r_.a.p.p;
+import glide.r_.a.p.r;
 import java.io.File;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -56,7 +56,7 @@ public class SelTcTypePop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b extends f.w.a.g.e {
+    public class b extends glide.w_.a.g.e {
         public final /* synthetic */ int a;
         public final /* synthetic */ BaseActivity b;
 
@@ -65,7 +65,7 @@ public class SelTcTypePop extends BasePopupWindow {
             public a() {
             }
 
-            @Override // f.r.a.p.f0.d
+            @Override // glide.r_.a.p.f0.d
             public void a() {
                 r.s().P();
                 r.s().L(true);
@@ -79,11 +79,11 @@ public class SelTcTypePop extends BasePopupWindow {
 
             /* renamed from: com.luxin.yichuang.pop.SelTcTypePop$b$b$a */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class a extends f.w.a.g.e {
+            public class a extends glide.w_.a.g.e {
                 public a() {
                 }
 
-                @Override // f.w.a.g.d
+                @Override // glide.w_.a.g.d
                 public void c() {
                     r.s().I();
                     p.m().s();
@@ -95,9 +95,9 @@ public class SelTcTypePop extends BasePopupWindow {
             public C0010b() {
             }
 
-            @Override // f.r.a.p.f0.d
+            @Override // glide.r_.a.p.f0.d
             public void a() {
-                new f.w.a.g.c(b.this.b).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+                new glide.w_.a.g.c(b.this.b).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
             }
         }
 
@@ -106,7 +106,7 @@ public class SelTcTypePop extends BasePopupWindow {
             this.b = baseActivity;
         }
 
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             int i = this.a;
             if (i == 1) {
@@ -138,7 +138,7 @@ public class SelTcTypePop extends BasePopupWindow {
         public c() {
         }
 
-        @Override // f.r.a.p.f0.d
+        @Override // glide.r_.a.p.f0.d
         public void a() {
             r.s().P();
             r.s().L(false);
@@ -151,11 +151,11 @@ public class SelTcTypePop extends BasePopupWindow {
         public final /* synthetic */ BaseActivity a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a extends f.w.a.g.e {
+        public class a extends glide.w_.a.g.e {
             public a() {
             }
 
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 r.s().I();
                 p.m().s();
@@ -168,9 +168,9 @@ public class SelTcTypePop extends BasePopupWindow {
             this.a = baseActivity;
         }
 
-        @Override // f.r.a.p.f0.d
+        @Override // glide.r_.a.p.f0.d
         public void a() {
-            new f.w.a.g.c(this.a).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            new glide.w_.a.g.c(this.a).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         }
     }
 
@@ -225,7 +225,7 @@ public class SelTcTypePop extends BasePopupWindow {
             return;
         }
         this.l = true;
-        if (this.k.getStatus() != 3 && !f.w.a.b.b.s()) {
+        if (this.k.getStatus() != 3 && !glide.w_.a.b.b.s()) {
             this.l = false;
         }
         var r0 = (BaseActivity) i();
@@ -233,7 +233,7 @@ public class SelTcTypePop extends BasePopupWindow {
             k0(i, r0);
             return;
         }
-        if (f.w.a.m.e.r(r0.getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
+        if (glide.w_.a.m.e.r(r0.getFilesDir().getAbsolutePath() + File.separator + "sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20")) {
             f();
             k0(i, r0);
         } else {
@@ -246,7 +246,7 @@ public class SelTcTypePop extends BasePopupWindow {
     /* JADX WARN: Multi-variable type inference failed */
     public final void k0(int i, BaseActivity baseActivity) {
         if (this.l) {
-            new f.w.a.g.c(baseActivity).b(new b(i, baseActivity), "android.permission.RECORD_AUDIO");
+            new glide.w_.a.g.c(baseActivity).b(new b(i, baseActivity), "android.permission.RECORD_AUDIO");
             return;
         }
         if (i == 1) {

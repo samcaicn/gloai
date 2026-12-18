@@ -86,7 +86,7 @@ public final class LiveWsUtils {
     }
 
     @JvmStatic
-    public static final byte[] a(com.ss.ugc.live.b.a.a.d dVar) {
+    public static final byte[] a(com.ss.ugc.live.b.a.a_.d dVar) {
         if (dVar == null) {
             return new byte[1];
         }

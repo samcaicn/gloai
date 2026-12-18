@@ -42,12 +42,12 @@ public class g extends e {
         }
     }
 
-    public g(com.bytedance.android.livesdk.aa.a.a aVar, View view, View view2) {
-        this((com.bytedance.android.livesdk.aa.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.aa.a.a.class, "com.byted.broadcast.lite"), view, view2, 3.0f, 1.0f, -2.0f);
+    public g(com.bytedance.android.livesdk.aa.a_.a aVar, View view, View view2) {
+        this((com.bytedance.android.livesdk.aa.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.aa.a_.a.class, "com.byted.broadcast.lite"), view, view2, 3.0f, 1.0f, -2.0f);
     }
 
-    public g(com.bytedance.android.livesdk.aa.a.a aVar, View view, View view2, float f, float f2, float f3) {
-        super((com.bytedance.android.livesdk.aa.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.aa.a.a.class, "com.byted.broadcast.lite"), view, view2, f3, f, f2);
+    public g(com.bytedance.android.livesdk.aa.a_.a aVar, View view, View view2, float f, float f2, float f3) {
+        super((com.bytedance.android.livesdk.aa.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.aa.a_.a.class, "com.byted.broadcast.lite"), view, view2, f3, f, f2);
     }
 
     @Override // com.bytedance.android.livesdk.aa.e

@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.log.impl.d;
+package com.bytedance.sdk.component.log.impl.d_;
 
 import java.util.Map;
 

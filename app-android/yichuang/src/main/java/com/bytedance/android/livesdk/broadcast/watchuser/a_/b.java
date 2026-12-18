@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.broadcast.watchuser.a;
+package com.bytedance.android.livesdk.broadcast.watchuser.a_;
 
 import android.content.Context;
 import android.text.TextUtils;
@@ -19,16 +19,16 @@ import java.util.List;
 
 /* compiled from: AudienceListAdapter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class b extends com.bytedance.android.livesdk.broadcast.watchuser.a.a<a> {
+public class b extends com.bytedance.android.livesdk.broadcast.watchuser.a_.a<a> {
     private final LayoutInflater a;
     private List<com.bytedance.android.livesdk.rank.model.a> b;
     private RecyclerView c;
 
-    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a.a
+    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a_.a
     public void a(com.bytedance.ies.sdk.widgets.a aVar) {
     }
 
-    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a.a
+    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a_.a
     public void a(boolean z) {
     }
 
@@ -60,7 +60,7 @@ public class b extends com.bytedance.android.livesdk.broadcast.watchuser.a.a<a> 
         return this.b.size();
     }
 
-    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a.a
+    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a_.a
     public void a(List<com.bytedance.android.livesdk.rank.model.a> list) {
         List<com.bytedance.android.livesdk.rank.model.a> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (list2 == null || !b(list2) || list2.equals(this.b)) {
@@ -97,7 +97,7 @@ public class b extends com.bytedance.android.livesdk.broadcast.watchuser.a.a<a> 
         return false;
     }
 
-    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a.a
+    @Override // com.bytedance.android.livesdk.broadcast.watchuser.a_.a
     public void a() {
         this.b.clear();
         notifyDataSetChanged();

@@ -17,7 +17,7 @@ import com.luxin.yichuang.bean.LiveTaibenListBean;
 import com.luxin.yichuang.net.requestBean.LiveTaibenRequest;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
@@ -37,7 +37,7 @@ public class TcSelPop extends BasePopupWindow {
     public RecyclerView rvTc;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -48,7 +48,7 @@ public class TcSelPop extends BasePopupWindow {
             }
             int id = liveTaibenBean.getId();
             if (TcSelPop.this.k.b() == id) {
-                f.w.a.m.b.f("台词已经是选择状态");
+                glide.w_.a.m.b.f("台词已经是选择状态");
                 return;
             }
             TcSelPop.this.n = id;
@@ -74,7 +74,7 @@ public class TcSelPop extends BasePopupWindow {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<LiveTaibenListBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据获取失败！");
+                glide.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             LiveTaibenListBean data = baseObjectResponse.getData();
@@ -131,10 +131,10 @@ public class TcSelPop extends BasePopupWindow {
 
     public final void i0() {
         LiveTaibenRequest liveTaibenRequest = new LiveTaibenRequest();
-        liveTaibenRequest.setUserId(Integer.parseInt(f.w.a.b.b.i()));
+        liveTaibenRequest.setUserId(Integer.parseInt(glide.w_.a.b.b.i()));
         liveTaibenRequest.setPageNum(this.m);
         liveTaibenRequest.setPageSize(200);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w(liveTaibenRequest), new b());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w(liveTaibenRequest), new b());
     }
 
     public void j0(int i) {
@@ -143,8 +143,8 @@ public class TcSelPop extends BasePopupWindow {
             this.llRootView.getLayoutParams().height = -1;
             this.llRootView.requestLayout();
         } else if (i == 1) {
-            this.llRootView.getLayoutParams().width = f.w.a.m.c.y();
-            this.llRootView.getLayoutParams().height = f.w.a.m.c.y();
+            this.llRootView.getLayoutParams().width = glide.w_.a.m.c.y();
+            this.llRootView.getLayoutParams().height = glide.w_.a.m.c.y();
             this.llRootView.requestLayout();
         }
     }

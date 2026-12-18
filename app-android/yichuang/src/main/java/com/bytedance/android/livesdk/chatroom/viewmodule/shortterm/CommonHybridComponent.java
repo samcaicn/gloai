@@ -107,19 +107,19 @@ public final class CommonHybridComponent implements IShortTouchLifeCycle {
                 iActivityHybridComponent.a("H5_visibilityChange", (String) jSONObject);
             }
         } catch (JSONException e) {
-            com.bytedance.android.live.core.b.a.b("CommonHybridComponent", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("CommonHybridComponent", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
         }
     }
 
     public void onResume() {
         IShortTouchLifeCycle.DefaultImpls.onResume(this);
-        com.bytedance.android.live.core.b.a.b("CommonHybridComponent", "on resume");
+        com.bytedance.android.live.core.b_.a.b("CommonHybridComponent", "on resume");
         a(true);
     }
 
     public void onPause() {
         IShortTouchLifeCycle.DefaultImpls.onPause(this);
-        com.bytedance.android.live.core.b.a.b("CommonHybridComponent", "on pause");
+        com.bytedance.android.live.core.b_.a.b("CommonHybridComponent", "on pause");
         a(false);
     }
 }

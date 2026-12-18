@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.k;
+package com.ss.avframework.livestreamv2.k_;
 
 import com.ss.android.ttvecamera.TECameraCapture;
 import com.ss.android.ttvecamera.TECameraSettings;
@@ -196,7 +196,7 @@ public class a {
     }
 
     /* compiled from: PrivacyCertManager.java */
-    /* renamed from: com.ss.avframework.livestreamv2.k.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.avframework.livestreamv2.k_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public static class C0038a {
 

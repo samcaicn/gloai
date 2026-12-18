@@ -46,7 +46,7 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
         if (n.a((CharSequence) ZeusTransformUtils.preCheckCast(eVar.e(), CharSequence.class, "com.byted.broadcast.lite"))) {
             eVar.b("2c8a3fd7a52b1d5d15597b1908169ccd");
         }
-        f.a.a((a) ZeusTransformUtils.preCheckCast(new NetworkUtUidImpl(), a.class, "com.byted.broadcast.lite"));
+        glide.a_.a((a) ZeusTransformUtils.preCheckCast(new NetworkUtUidImpl(), a.class, "com.byted.broadcast.lite"));
         IAppLog appLog = BDLiveSdk.appLog();
         fetchFromNet(application2, eVar, appLog != null ? appLog.getDid() : null, BDLiveSdkSubject.INSTANCE.getIdSubject());
     }
@@ -83,15 +83,15 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
                 if (success) {
                     IAppLog appLog = BDLiveSdk.appLog();
                     if (appLog != null) {
-                        appLog.addCustomHeader("c_ut", f.a.b());
+                        appLog.addCustomHeader("c_ut", glide.a_.b());
                     }
                     IAppLog appLog2 = BDLiveSdk.appLog();
                     if (appLog2 != null) {
-                        appLog2.addCustomHeader("c_uid", f.a.c());
+                        appLog2.addCustomHeader("c_uid", glide.a_.c());
                     }
                     IAppLog appLog3 = BDLiveSdk.appLog();
                     if (appLog3 != null) {
-                        appLog3.addCustomHeader("nature_open_id", f.a.g());
+                        appLog3.addCustomHeader("nature_open_id", glide.a_.g());
                     }
                 }
             }
@@ -104,7 +104,7 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
         };
         if (str != null) {
             if (((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite")).length() > 0) {
-                f.a.a(application2, eVar, str, (com.bytedance.android.dy.saas.b.a) ZeusTransformUtils.preCheckCast((Object) r0, com.bytedance.android.dy.saas.b.a.class, "com.byted.broadcast.lite"));
+                glide.a_.a(application2, eVar, str, (com.bytedance.android.dy.saas.b.a) ZeusTransformUtils.preCheckCast((Object) r0, com.bytedance.android.dy.saas.b.a.class, "com.byted.broadcast.lite"));
                 return;
             }
         }
@@ -138,7 +138,7 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
             }
 
             public final void accept(kotlin.n<String, String> nVar) {
-                f fVar = f.a;
+                f fVar = glide.a_;
                 Application application3 = this.$app;
                 e eVar2 = this.$params;
                 Object a = nVar.a();
@@ -152,7 +152,7 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void loadFromCache(Application application, e eVar) {
-        f.a.a((Context) ZeusTransformUtils.preCheckCast((Application) ZeusTransformUtils.wrapperContextForParams(application, Application.class, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), eVar, (com.bytedance.android.dy.saas.b.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.dy.saas.b.a<Boolean, Throwable>() { // from class: com.bytedance.android.live.saas.middleware.utuid.UtUidInitTask$loadFromCache$1
+        glide.a_.a((Context) ZeusTransformUtils.preCheckCast((Application) ZeusTransformUtils.wrapperContextForParams(application, Application.class, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), eVar, (com.bytedance.android.dy.saas.b.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.dy.saas.b.a<Boolean, Throwable>() { // from class: com.bytedance.android.live.saas.middleware.utuid.UtUidInitTask$loadFromCache$1
             public /* synthetic */ void onError(Object obj) {
                 onError((Throwable) ZeusTransformUtils.preCheckCast(obj, Throwable.class, "com.byted.broadcast.lite"));
             }
@@ -166,15 +166,15 @@ public final class UtUidInitTask implements ISdkInitTask<e> {
                 if (loaded) {
                     IAppLog appLog = BDLiveSdk.appLog();
                     if (appLog != null) {
-                        appLog.addCustomHeader("c_ut", f.a.b());
+                        appLog.addCustomHeader("c_ut", glide.a_.b());
                     }
                     IAppLog appLog2 = BDLiveSdk.appLog();
                     if (appLog2 != null) {
-                        appLog2.addCustomHeader("c_uid", f.a.c());
+                        appLog2.addCustomHeader("c_uid", glide.a_.c());
                     }
                     IAppLog appLog3 = BDLiveSdk.appLog();
                     if (appLog3 != null) {
-                        appLog3.addCustomHeader("nature_open_id", f.a.g());
+                        appLog3.addCustomHeader("nature_open_id", glide.a_.g());
                     }
                 }
             }

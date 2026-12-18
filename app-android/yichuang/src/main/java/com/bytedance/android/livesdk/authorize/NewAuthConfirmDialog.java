@@ -278,7 +278,7 @@ public final class NewAuthConfirmDialog extends com.bytedance.android.livesdk.wi
         sb.append(d2);
         sb.append(" enterFrom:");
         sb.append(loginParams != null ? loginParams.c() : null);
-        com.bytedance.android.live.core.b.a.d("NewAuthGuide", sb.toString());
+        com.bytedance.android.live.core.b_.a.d("NewAuthGuide", sb.toString());
         if (d2 != null) {
             int hashCode = d2.hashCode();
             if (hashCode != -573204857) {

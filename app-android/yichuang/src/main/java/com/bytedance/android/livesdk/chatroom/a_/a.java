@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.a;
+package com.bytedance.android.livesdk.chatroom.a_;
 
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -10,7 +10,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import com.bytedance.android.live.m.c;
 import com.bytedance.android.livesdk.chatroom.f;
-import com.bytedance.android.livesdk.chatroom.h;
+import com.bytedance.android.livesdk.chatroom.h_;
 import com.bytedance.android.livesdk.utils.config.LiveBundleOptUtils;
 import com.bytedance.android.livesdk.widget.LiveVerticalViewPager;
 import com.bytedance.android.livesdk.widget.l;
@@ -32,7 +32,7 @@ public class a extends l {
     public a(FragmentManager fragmentManager, ILiveRoomList iLiveRoomList, LiveVerticalViewPager liveVerticalViewPager) {
         super(fragmentManager);
         ILiveRoomList iLiveRoomList2 = (ILiveRoomList) ZeusTransformUtils.wrapperContextForParams(iLiveRoomList, ILiveRoomList.class, "com.byted.broadcast.lite");
-        ILiveRoomList.Listener listener = new ILiveRoomList.Listener() { // from class: com.bytedance.android.livesdk.chatroom.a.-$$Lambda$GaFazmf3zrTwIXK-SsoWYEOkMpw
+        ILiveRoomList.Listener listener = new ILiveRoomList.Listener() { // from class: com.bytedance.android.livesdk.chatroom.a_.-$$Lambda$GaFazmf3zrTwIXK-SsoWYEOkMpw
             public final void onChange() {
                 a.this.notifyDataSetChanged();
             }

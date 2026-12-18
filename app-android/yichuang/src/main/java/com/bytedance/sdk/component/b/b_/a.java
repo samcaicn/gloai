@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.b.b;
+package com.bytedance.sdk.component.b.b_;
 
 import android.net.Uri;
 import android.text.TextUtils;
@@ -40,7 +40,7 @@ public class a extends b {
         }
     }
 
-    public void a(final com.bytedance.sdk.component.b.a.a aVar) {
+    public void a(final com.bytedance.sdk.component.b.a_.a aVar) {
         y.a aVar2 = new y.a();
         s.a aVar3 = new s.a();
         try {
@@ -70,10 +70,10 @@ public class a extends b {
             a(aVar2);
             aVar2.a(this.g);
             aVar2.a((Object) b());
-            this.c.a(aVar2.a(aVar3.c()).a().b()).a(new f() { // from class: com.bytedance.sdk.component.b.b.a.1
+            this.c.a(aVar2.a(aVar3.c()).a().b()).a(new f() { // from class: com.bytedance.sdk.component.b.b_.a.1
                 @Override // com.bytedance.sdk.component.a.b.f
                 public void a(e eVar, IOException iOException) {
-                    com.bytedance.sdk.component.b.a.a aVar4 = aVar;
+                    com.bytedance.sdk.component.b.a_.a aVar4 = aVar;
                     if (aVar4 != null) {
                         aVar4.onFailure(a.this, iOException);
                     }

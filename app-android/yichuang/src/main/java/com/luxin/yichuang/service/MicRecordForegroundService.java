@@ -105,7 +105,7 @@ public class MicRecordForegroundService extends Service {
             } catch (Exception e2) {
                 e = e2;
                 audioRecord3 = audioRecord;
-                f.w.a.m.a.d("aatt", "AudioThread error: " + e);
+                glide.w_.a.m.a.d("aatt", "AudioThread error: " + e);
                 audioRecord2 = audioRecord3;
                 if (audioRecord3 != null) {
                     if (audioRecord3.getRecordingState() == 3) {
@@ -148,7 +148,7 @@ public class MicRecordForegroundService extends Service {
                         }
                         String text = this.d.getResult(this.e).getText();
                         if (!TextUtils.isEmpty(text) && this.c != null) {
-                            f.w.a.m.a.b("aatt", "text:" + text);
+                            glide.w_.a.m.a.b("aatt", "text:" + text);
                             this.c.b0(text, false);
                         }
                         currentTimeMillis = currentTimeMillis2;
@@ -160,7 +160,7 @@ public class MicRecordForegroundService extends Service {
                         }
                         String text2 = this.d.getResult(this.e).getText();
                         if (!TextUtils.isEmpty(text2) && this.c != null) {
-                            f.w.a.m.a.b("aatt", "终点_finalText:" + text2);
+                            glide.w_.a.m.a.b("aatt", "终点_finalText:" + text2);
                             this.c.b0(text2, true);
                         }
                         this.d.reset(this.e);
@@ -185,14 +185,14 @@ public class MicRecordForegroundService extends Service {
     public void g(OnlineRecognizer onlineRecognizer, OnlineStream onlineStream) {
         this.d = onlineRecognizer;
         this.e = onlineStream;
-        f.w.a.m.a.b("aatt", "setRecognizer");
+        glide.w_.a.m.a.b("aatt", "setRecognizer");
     }
 
     public void h(boolean z) {
         synchronized (this.i) {
             this.b = z;
             if (z) {
-                f.w.a.m.a.b("aatt", "voiceLock.notifyAll():");
+                glide.w_.a.m.a.b("aatt", "voiceLock.notifyAll():");
                 this.i.notifyAll();
             }
         }
@@ -207,7 +207,7 @@ public class MicRecordForegroundService extends Service {
             return;
         }
         this.a = true;
-        Thread thread = new Thread(new Runnable() { // from class: f.r.a.m.a
+        Thread thread = new Thread(new Runnable() { // from class: glide.r_.a.m.a
             @Override // java.lang.Runnable
             public final void run() {
                 MicRecordForegroundService.this.d();
@@ -215,7 +215,7 @@ public class MicRecordForegroundService extends Service {
         }, "AudioRecordThread");
         thread.setPriority(5);
         thread.start();
-        Thread thread2 = new Thread(new Runnable() { // from class: f.r.a.m.b
+        Thread thread2 = new Thread(new Runnable() { // from class: glide.r_.a.m.b
             @Override // java.lang.Runnable
             public final void run() {
                 MicRecordForegroundService.this.f();
@@ -239,7 +239,7 @@ public class MicRecordForegroundService extends Service {
 
     @Override // android.app.Service
     public IBinder onBind(Intent intent) {
-        f.w.a.m.a.b("ddd", "onBind");
+        glide.w_.a.m.a.b("ddd", "onBind");
         return new a();
     }
 
@@ -249,14 +249,14 @@ public class MicRecordForegroundService extends Service {
         b();
         startForeground(2001, a("语音采集中"));
         j();
-        f.w.a.m.a.b("aatt", "onCreate");
+        glide.w_.a.m.a.b("aatt", "onCreate");
     }
 
     @Override // android.app.Service
     public void onDestroy() {
         l();
         super.onDestroy();
-        f.w.a.m.a.b("aatt", "录音服务销毁");
+        glide.w_.a.m.a.b("aatt", "录音服务销毁");
     }
 
     @Override // android.app.Service

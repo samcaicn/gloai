@@ -1,10 +1,10 @@
-package com.lynx.tasm.ui.image.a;
+package com.lynx.tasm.ui.image.a_;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import com.facebook.cache.a.i;
 import com.facebook.drawee.d.q;
-import com.facebook.imagepipeline.b.f;
+import com.facebook.imagepipeline.b_.f;
 import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.image.c;
 import com.lynx.tasm.image.h;
@@ -248,7 +248,7 @@ public class b extends com.facebook.imagepipeline.k.a {
             Method dump skipped, instructions count: 502
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.ui.image.a.b.b(android.graphics.Bitmap, android.graphics.Bitmap):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.ui.image.a_.b.b(android.graphics.Bitmap, android.graphics.Bitmap):void");
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x0139, code lost:
@@ -279,7 +279,7 @@ public class b extends com.facebook.imagepipeline.k.a {
             Method dump skipped, instructions count: 598
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.ui.image.a.b.c(android.graphics.Bitmap, android.graphics.Bitmap):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.ui.image.a_.b.c(android.graphics.Bitmap, android.graphics.Bitmap):void");
     }
 
     private float a(float f2) {

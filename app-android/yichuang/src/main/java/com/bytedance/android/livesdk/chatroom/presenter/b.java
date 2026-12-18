@@ -35,7 +35,7 @@ import org.json.JSONObject;
 
 /* compiled from: AnchorStickerPresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c.g {
+public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c_.g {
     private long f;
     private String g;
     private String h;
@@ -188,7 +188,7 @@ public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c.
     }
 
     public void b(String str) {
-        com.bytedance.android.live.core.b.a.e(a, "setDecoration to server decorations : " + str + ", mIsAnchor: true");
+        com.bytedance.android.live.core.b_.a.e(a, "setDecoration to server decorations : " + str + ", mIsAnchor: true");
         com.bytedance.android.live.core.monitor.f.a("ttlive_anchor_decoration_send_all", 0, new JSONObject());
         HashMap<String, String> a2 = new x().a("deco_list", String.valueOf(str)).a();
         Disposable disposable = this.q;
@@ -205,7 +205,7 @@ public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c.
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void c(Throwable th) throws Exception {
         if (ZeusTransformUtils.instanceOf(th, Exception.class)) {
-            String c = ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) ? ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c() : null;
+            String c = ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) ? ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c() : null;
             if (TextUtils.isEmpty(c)) {
                 c = a(ZeusTransformUtils.mapRes(R.string.ttlive_decoration_update_failed, "string", "ttlive_decoration_update_failed"));
             }
@@ -225,16 +225,16 @@ public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c.
         if (26 == message.what) {
             if (ZeusTransformUtils.instanceOf(message.obj, DecorationTextAuditResult.class)) {
                 a((DecorationTextAuditResult) ZeusTransformUtils.preCheckCast(message.obj, DecorationTextAuditResult.class, "com.byted.broadcast.lite"));
-            } else if (ZeusTransformUtils.instanceOf(message.obj, com.bytedance.android.live.base.c.b.class)) {
-                getViewInterface().a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+            } else if (ZeusTransformUtils.instanceOf(message.obj, com.bytedance.android.live.base.c_.b.class)) {
+                getViewInterface().a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
             } else {
                 getViewInterface().a(a(ZeusTransformUtils.mapRes(R.string.ttlive_decoration_update_text_failed, "string", "ttlive_decoration_update_text_failed")));
             }
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (((com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite")).getMessageType() == MessageType.REMIND && ((dp) ZeusTransformUtils.preCheckCast(bVar2, dp.class, "com.byted.broadcast.lite")).a() == 1 && getViewInterface() != null) {
             this.h = "";
             com.bytedance.android.livesdk.ao.b.aY.setValue(31);
@@ -313,7 +313,7 @@ public class b extends l implements WeakHandler.IHandler, com.ss.ugc.live.b.a.c.
 
     private void l() {
         this.n.a();
-        ((DecorationApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DecorationApi.class), DecorationApi.class, "com.byted.broadcast.lite")).getRoomDecorationList(this.f).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.presenter.-$$Lambda$b$maMAqlZYFPx-IUEGUQGrfWE9-mo
+        ((DecorationApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DecorationApi.class), DecorationApi.class, "com.byted.broadcast.lite")).getRoomDecorationList(this.f).compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.presenter.-$$Lambda$b$maMAqlZYFPx-IUEGUQGrfWE9-mo
             public final void accept(Object obj) {
                 b.this.a((com.bytedance.android.live.network.response.d) obj);
             }

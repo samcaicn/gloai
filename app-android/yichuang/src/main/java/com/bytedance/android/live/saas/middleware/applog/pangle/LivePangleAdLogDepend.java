@@ -2,8 +2,8 @@ package com.bytedance.android.live.saas.middleware.applog.pangle;
 
 import android.content.Context;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
-import com.bytedance.sdk.component.log.impl.c.a;
-import com.bytedance.sdk.component.log.impl.d.d;
+import com.bytedance.sdk.component.log.impl.c_.a_;
+import com.bytedance.sdk.component.log.impl.d_.d;
 import com.bytedance.sdk.component.log.impl.f;
 import com.bytedance.sdk.component.log.impl.g;
 import com.bytedance.sdk.component.log.impl.h;

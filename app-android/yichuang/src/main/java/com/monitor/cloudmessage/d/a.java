@@ -29,17 +29,17 @@ public abstract class a implements b {
             Method dump skipped, instructions count: 258
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.monitor.cloudmessage.d.a.a(com.monitor.cloudmessage.c.a):boolean");
+        throw new UnsupportedOperationException("Method not decompiled: com.monitor.cloudmessage.d.a_.a(com.monitor.cloudmessage.c.a):boolean");
     }
 
     public final boolean a(JSONObject jSONObject, com.monitor.cloudmessage.c.a aVar) {
-        if (!jSONObject.optBoolean("wifiOnly", false) || e.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.monitor.cloudmessage.f.b.a(this.a).c.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
+        if (!jSONObject.optBoolean("wifiOnly", false) || e.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.monitor.cloudmessage.f.b_.a(this.a).c.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             return false;
         }
         com.monitor.cloudmessage.g.b.b bVar = new com.monitor.cloudmessage.g.b.b(this.a, aVar.c, null);
         bVar.a(0);
         bVar.a("4G环境下不执行指令");
-        com.monitor.cloudmessage.g.a.a(bVar);
+        com.monitor.cloudmessage.g.a_.a(bVar);
         return true;
     }
 
@@ -47,14 +47,14 @@ public abstract class a implements b {
         com.monitor.cloudmessage.g.b.b bVar = new com.monitor.cloudmessage.g.b.b(this.a, aVar.c, null);
         bVar.a(3);
         bVar.a(str);
-        com.monitor.cloudmessage.g.a.a(bVar);
+        com.monitor.cloudmessage.g.a_.a(bVar);
     }
 
     public final void a(String str, HashMap<String, String> hashMap, com.monitor.cloudmessage.c.a aVar) {
         com.monitor.cloudmessage.g.b.b bVar = new com.monitor.cloudmessage.g.b.b(this.a, aVar.c, hashMap);
         bVar.a(3);
         bVar.a(str);
-        com.monitor.cloudmessage.g.a.a(bVar);
+        com.monitor.cloudmessage.g.a_.a(bVar);
     }
 
     public final void a(String str) {

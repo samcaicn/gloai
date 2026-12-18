@@ -9,7 +9,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: LiveRoomUserInfoPresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class i extends n<a> implements com.ss.ugc.live.b.a.c.g {
+public class i extends n<a> implements com.ss.ugc.live.b.a.c_.g {
     private Room a;
     private com.bytedance.ies.sdk.widgets.a b;
     private boolean e;
@@ -47,7 +47,7 @@ public class i extends n<a> implements com.ss.ugc.live.b.a.c.g {
         if (getViewInterface() != null) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(a2);
         } else {
-            com.bytedance.android.live.core.b.a.e("UserInfo_Presenter", "view interface is null");
+            com.bytedance.android.live.core.b_.a.e("UserInfo_Presenter", "view interface is null");
         }
         if (this.d != null) {
             this.d.a(MessageType.UPDATE_FAN_TICKET_MESSAGE.getIntType(), this);
@@ -77,8 +77,8 @@ public class i extends n<a> implements com.ss.ugc.live.b.a.c.g {
         return this.e ? 1 : 2;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() != null && ((com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite")).getMessageType() == MessageType.UPDATE_FAN_TICKET_MESSAGE) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a((er) ZeusTransformUtils.preCheckCast(bVar2, er.class, "com.byted.broadcast.lite"));
         }

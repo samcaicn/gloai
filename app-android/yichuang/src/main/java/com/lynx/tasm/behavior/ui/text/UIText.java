@@ -27,7 +27,7 @@ public class UIText extends UIGroup<AndroidText> {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.behavior.a.a hitTest(float f, float f2) {
+    public com.lynx.tasm.behavior.a_.a hitTest(float f, float f2) {
         return this.mView == 0 ? this : b.a(this, f - this.mPaddingLeft, f2 - this.mPaddingTop, this, ((AndroidText) ZeusTransformUtils.preCheckCast(this.mView, AndroidText.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).mTextLayout, b.a((AndroidText) ZeusTransformUtils.preCheckCast(this.mView, AndroidText.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)));
     }
 

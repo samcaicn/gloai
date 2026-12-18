@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.aweme.authorize.b;
+package com.bytedance.sdk.open.aweme.authorize.b_;
 
 import android.app.AlertDialog;
 import android.content.ComponentName;
@@ -35,8 +35,8 @@ import com.bytedance.android.openbroadcast.plugin.auth.AuthWebViewCache;
 import com.bytedance.applog.server.Api;
 import com.bytedance.geckox.interceptors.FullPatchRetryInterceptor;
 import com.bytedance.sdk.open.aweme.authorize.model.Authorization;
-import com.bytedance.sdk.open.aweme.c.a;
-import com.bytedance.sdk.open.aweme.f.g;
+import com.bytedance.sdk.open.aweme.c.a_;
+import com.bytedance.sdk.open.aweme.f.g_;
 import com.bytedance.sdk.open.aweme.init.DouYinSdkContext;
 import com.volcengine.zeus.activity.GeneratePluginActivity;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -46,7 +46,7 @@ import me.ele.lancet.base.annotations.Insert;
 import me.ele.lancet.base.annotations.TargetClass;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public abstract class a extends GeneratePluginActivity implements com.bytedance.sdk.open.aweme.a.a.a {
+public abstract class a extends GeneratePluginActivity implements com.bytedance.sdk.open.aweme.a_.a.a {
     protected WebView d;
     protected Authorization.Request e;
     protected AlertDialog f;
@@ -230,7 +230,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
             try {
                 i = Integer.parseInt(queryParameter4);
             } catch (Exception e2) {
-                com.bytedance.sdk.open.aweme.f.d.d("BaseWebAuthorizeActivity", e2);
+                com.bytedance.sdk.open.aweme.f.d_.d("BaseWebAuthorizeActivity", e2);
             }
         }
         a("", queryParameter2, i);
@@ -279,7 +279,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
         a("", request != null ? request.state : null, i);
     }
 
-    @Override // com.bytedance.sdk.open.aweme.a.a.a
+    @Override // com.bytedance.sdk.open.aweme.a_.a.a
     public void a(Intent intent) {
     }
 
@@ -339,30 +339,30 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // com.bytedance.sdk.open.aweme.a.a.a
-    public void a(com.bytedance.sdk.open.aweme.a.b.a aVar) {
+    @Override // com.bytedance.sdk.open.aweme.a_.a.a
+    public void a(com.bytedance.sdk.open.aweme.a_.b.a aVar) {
         if (ZeusTransformUtils.instanceOf(aVar, Authorization.Request.class)) {
             Authorization.Request request = (Authorization.Request) ZeusTransformUtils.preCheckCast(aVar, Authorization.Request.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             this.e = request;
             request.redirectUri = com.bytedance.geckox.net.Api.SCHEMA_HTTPS + e() + "/oauth/authorize/callback/";
             setRequestedOrientation(-1);
-            com.bytedance.sdk.open.aweme.c.a.b.a(aVar, this.n);
-            com.bytedance.sdk.open.aweme.c.a.a aVar2 = aVar.openExtraData;
+            com.bytedance.sdk.open.aweme.c.a_.b.a(aVar, this.n);
+            com.bytedance.sdk.open.aweme.c.a_.a aVar2 = aVar.openExtraData;
             if (aVar2 != null) {
                 aVar2.a("auth_type", "h5");
             }
         }
     }
 
-    @Override // com.bytedance.sdk.open.aweme.a.a.a
-    public void a(com.bytedance.sdk.open.aweme.a.b.b bVar) {
+    @Override // com.bytedance.sdk.open.aweme.a_.a.a
+    public void a(com.bytedance.sdk.open.aweme.a_.b.b bVar) {
     }
 
-    public abstract void a(Authorization.Request request, com.bytedance.sdk.open.aweme.a.b.b bVar);
+    public abstract void a(Authorization.Request request, com.bytedance.sdk.open.aweme.a_.b.b bVar);
 
     public abstract boolean a();
 
-    public abstract boolean a(Intent intent, com.bytedance.sdk.open.aweme.a.a.a aVar);
+    public abstract boolean a(Intent intent, com.bytedance.sdk.open.aweme.a_.a.a aVar);
 
     public boolean a(String str) {
         String host;
@@ -376,7 +376,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
         if (TextUtils.equals(c(), host)) {
             return true;
         }
-        List<String> list = com.bytedance.sdk.open.aweme.authorize.b.a().a;
+        List<String> list = com.bytedance.sdk.open.aweme.authorize.b_.a().a;
         if (list != null) {
             if (list.contains(host)) {
                 return true;
@@ -385,16 +385,16 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
         return false;
     }
 
-    public boolean a(String str, Authorization.Request request, com.bytedance.sdk.open.aweme.a.b.b bVar) {
+    public boolean a(String str, Authorization.Request request, com.bytedance.sdk.open.aweme.a_.b.b bVar) {
         if (bVar == null || this.p == null || request == null || !bVar.checkArgs()) {
             return false;
         }
         bVar.openExtraData = request.openExtraData;
-        com.bytedance.sdk.open.aweme.c.a.b.a(request);
+        com.bytedance.sdk.open.aweme.c.a_.b.a(request);
         Bundle bundle = new Bundle();
         bVar.toBundle(bundle);
         String packageName = this.p.getPackageName();
-        String a = TextUtils.isEmpty(request.callerLocalEntry) ? com.bytedance.sdk.open.aweme.f.a.a(packageName, str) : request.callerLocalEntry;
+        String a = TextUtils.isEmpty(request.callerLocalEntry) ? com.bytedance.sdk.open.aweme.f.a_.a(packageName, str) : request.callerLocalEntry;
         Intent intent = new Intent();
         intent.setComponent(new ComponentName(packageName, a));
         intent.putExtras(bundle);
@@ -595,7 +595,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
         aVar2.j();
     }
 
-    /* renamed from: com.bytedance.sdk.open.aweme.authorize.b.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.sdk.open.aweme.authorize.b_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public class C0096a extends WebViewClient {
         final /* synthetic */ a a;
@@ -605,7 +605,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
         }
 
         public void a(WebView webView, String str) {
-            com.bytedance.sdk.open.aweme.f.d.a("AuthWebViewClient", "onPageFinished, url=", str);
+            com.bytedance.sdk.open.aweme.f.d_.a("AuthWebViewClient", "onPageFinished, url=", str);
             a aVar = this.a;
             aVar.j = false;
             if (aVar.d != null) {
@@ -621,7 +621,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
         }
 
         public void a(WebView webView, String str, Bitmap bitmap) {
-            com.bytedance.sdk.open.aweme.f.d.a("AuthWebViewClient", "onPageStarted, url=", str);
+            com.bytedance.sdk.open.aweme.f.d_.a("AuthWebViewClient", "onPageStarted, url=", str);
             a aVar = this.a;
             if (aVar.j) {
                 return;
@@ -644,7 +644,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
 
         @Override // android.webkit.WebViewClient
         public void onReceivedError(WebView webView, int i, String str, String str2) {
-            com.bytedance.sdk.open.aweme.f.d.a("AuthWebViewClient", "onReceivedError, errCode=", Integer.valueOf(i), ", description=", str, ", failingUrl=", str2);
+            com.bytedance.sdk.open.aweme.f.d_.a("AuthWebViewClient", "onReceivedError, errCode=", Integer.valueOf(i), ", description=", str, ", failingUrl=", str2);
             a.a(this.a, i);
             a aVar = this.a;
             aVar.b(aVar.c);
@@ -657,13 +657,13 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
             if (url == null && webView != null) {
                 url = webView.getUrl();
             }
-            com.bytedance.sdk.open.aweme.f.d.b("BaseWebAuthorizeActivity", " onReceivedSslError, url=" + url + " error=" + sslError);
+            com.bytedance.sdk.open.aweme.f.d_.b("BaseWebAuthorizeActivity", " onReceivedSslError, url=" + url + " error=" + sslError);
             if (url == null || !this.a.a(url)) {
                 this.a.a(sslErrorHandler, sslError);
                 return;
             }
             try {
-                com.bytedance.sdk.open.aweme.f.d.b("BaseWebAuthorizeActivity", " isTrusted=true, url=" + url);
+                com.bytedance.sdk.open.aweme.f.d_.b("BaseWebAuthorizeActivity", " isTrusted=true, url=" + url);
                 sslErrorHandler.proceed();
             } catch (Exception unused) {
             }
@@ -671,14 +671,14 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
 
         @Override // android.webkit.WebViewClient
         public boolean onRenderProcessGone(WebView webView, RenderProcessGoneDetail renderProcessGoneDetail) {
-            com.bytedance.sdk.open.aweme.f.d.d("BaseWebAuthorizeActivity", "onRenderProcessGone");
+            com.bytedance.sdk.open.aweme.f.d_.d("BaseWebAuthorizeActivity", "onRenderProcessGone");
             webView.reload();
             return true;
         }
 
         @Override // android.webkit.WebViewClient
         public boolean shouldOverrideUrlLoading(WebView webView, String str) {
-            com.bytedance.sdk.open.aweme.f.d.a("AuthWebViewClient", "shouldOverrideUrlLoading, url=", str);
+            com.bytedance.sdk.open.aweme.f.d_.a("AuthWebViewClient", "shouldOverrideUrlLoading, url=", str);
             if (!str.startsWith("intent://")) {
                 if (!this.a.a()) {
                     a aVar = this.a;
@@ -704,7 +704,7 @@ public abstract class a extends GeneratePluginActivity implements com.bytedance.
                     ZeusTransformUtils.startActivity(this.a, parseUri, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 }
             } catch (Throwable th) {
-                com.bytedance.sdk.open.aweme.f.d.d("AuthWebViewClient", th);
+                com.bytedance.sdk.open.aweme.f.d_.d("AuthWebViewClient", th);
             }
             return true;
         }

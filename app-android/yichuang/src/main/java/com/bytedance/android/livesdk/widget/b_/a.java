@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.widget.b;
+package com.bytedance.android.livesdk.widget.b_;
 
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -9,9 +9,9 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public abstract class a implements Parcelable {
     private final Parcelable b;
-    public static final a a = new a() { // from class: com.bytedance.android.livesdk.widget.b.a.1
+    public static final a a = new a() { // from class: com.bytedance.android.livesdk.widget.b_.a.1
     };
-    public static final Parcelable.Creator<a> CREATOR = new Parcelable.ClassLoaderCreator<a>() { // from class: com.bytedance.android.livesdk.widget.b.a.2
+    public static final Parcelable.Creator<a> CREATOR = new Parcelable.ClassLoaderCreator<a>() { // from class: com.bytedance.android.livesdk.widget.b_.a.2
         @Override // android.os.Parcelable.ClassLoaderCreator
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public a createFromParcel(Parcel parcel, ClassLoader classLoader) {

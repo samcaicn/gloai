@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.Pair;
 import com.bytedance.android.live.AbsLiveAppInfo;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.a.a;
+import com.bytedance.android.live.base.a_.a;
 import com.bytedance.android.live.m.d;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;

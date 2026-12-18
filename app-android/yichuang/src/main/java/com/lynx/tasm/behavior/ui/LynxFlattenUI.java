@@ -16,7 +16,7 @@ import java.util.Iterator;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class LynxFlattenUI extends LynxBaseUI {
     private float a;
-    private com.lynx.tasm.e.a.a b;
+    private com.lynx.tasm.e_.a.a b;
     private boolean c;
 
     public boolean a() {
@@ -51,8 +51,8 @@ public class LynxFlattenUI extends LynxBaseUI {
         super((j) ZeusTransformUtils.wrapperContextForParams(jVar, j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), obj);
         this.a = 1.0f;
         this.c = false;
-        if (com.lynx.tasm.e.a.a.a() && a()) {
-            this.b = com.lynx.tasm.e.a.a.b();
+        if (com.lynx.tasm.e_.a.a.a() && a()) {
+            this.b = com.lynx.tasm.e_.a.a.b();
         }
     }
 
@@ -199,7 +199,7 @@ public class LynxFlattenUI extends LynxBaseUI {
         }
     }
 
-    public void a(com.lynx.tasm.e.a.a aVar) {
+    public void a(com.lynx.tasm.e_.a.a aVar) {
         int width = getWidth();
         int height = getHeight();
         int left = getLeft();

@@ -37,7 +37,7 @@ public final class TemplateData {
         ByteBuffer a;
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         TraceEvent.a("TemplateRender.FromMap");
-        if (i() && map2 != null && (a = com.lynx.tasm.a.a.a.a(map2)) != null && a.position() > 0) {
+        if (i() && map2 != null && (a = com.lynx.tasm.a_.a.a.a(map2)) != null && a.position() > 0) {
             long nativeParseData = nativeParseData(a, a.position());
             TraceEvent.b("TemplateRender.FromMap");
             return new TemplateData(nativeParseData, map2);
@@ -79,16 +79,16 @@ public final class TemplateData {
 
     private void h() {
         if (this.b == null) {
-            this.b = this.e ? new com.lynx.tasm.a.b<>() : new HashMap<>();
+            this.b = this.e ? new com.lynx.tasm.a_.b<>() : new HashMap<>();
         }
         if (this.c == null) {
-            this.c = this.e ? new com.lynx.tasm.a.b<>() : new HashMap<>();
+            this.c = this.e ? new com.lynx.tasm.a_.b<>() : new HashMap<>();
         }
     }
 
     public void b() {
         if (this.a == 0) {
-            ByteBuffer a = com.lynx.tasm.a.a.a.a(this.b);
+            ByteBuffer a = com.lynx.tasm.a_.a.a.a(this.b);
             if (a == null || a.position() <= 0) {
                 return;
             }
@@ -99,7 +99,7 @@ public final class TemplateData {
         if (map == null || map.size() == 0 || this.b == null) {
             return;
         }
-        ByteBuffer a2 = com.lynx.tasm.a.a.a.a(this.c);
+        ByteBuffer a2 = com.lynx.tasm.a_.a.a.a(this.c);
         this.b.putAll(this.c);
         this.c.clear();
         long j = this.a;

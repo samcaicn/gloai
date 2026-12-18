@@ -18,7 +18,7 @@ public class a {
         }
         if (TextUtils.isEmpty(b)) {
             SSDKLog.b().a("CheckAppKeyAsynchronously verify the appkey", new Object[0]);
-            k.a(new k.a() { // from class: cn.sharesdk.framework.a.1
+            k.a(new k.a() { // from class: cn.sharesdk.framework.a_.1
                 @Override // cn.sharesdk.framework.utils.k.a
                 public void a() {
                     b.a().b();

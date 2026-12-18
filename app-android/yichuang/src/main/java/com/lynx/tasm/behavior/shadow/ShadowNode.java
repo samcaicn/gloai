@@ -15,7 +15,7 @@ public class ShadowNode extends LayoutNode {
     private String b;
     protected com.lynx.tasm.behavior.j c;
     protected n d;
-    protected Map<String, com.lynx.tasm.b.a> e;
+    protected Map<String, com.lynx.tasm.b_.a> e;
     protected boolean f;
     private ArrayList<ShadowNode> g;
     private ShadowNode h;
@@ -39,7 +39,7 @@ public class ShadowNode extends LayoutNode {
         return (String) ZeusTransformUtils.preCheckCast(com.lynx.tasm.base.b.a(this.b), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    public void a(Map<String, com.lynx.tasm.b.a> map) {
+    public void a(Map<String, com.lynx.tasm.b_.a> map) {
         this.e = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 

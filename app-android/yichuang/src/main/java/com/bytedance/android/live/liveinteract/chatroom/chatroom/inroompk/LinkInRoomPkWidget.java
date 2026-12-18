@@ -10,7 +10,7 @@ import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkPkTaskWidge
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.InRoomControlWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.LinkChijiWidget;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.b;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.InRoomPKAnimationView;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;

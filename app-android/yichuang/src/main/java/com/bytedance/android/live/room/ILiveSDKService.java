@@ -19,13 +19,13 @@ public interface ILiveSDKService extends IService {
 
     j getLottiePlayService();
 
-    com.ss.ugc.live.b.a.c.d getMessageManager(long j, boolean z, Context context);
+    com.ss.ugc.live.b.a.c_.d getMessageManager(long j, boolean z, Context context);
 
     q getXTSDKService();
 
-    void handleRealNameConflict(Activity activity, int i, com.bytedance.android.live.base.model.f.a aVar, Bundle bundle);
+    void handleRealNameConflict(Activity activity, int i, com.bytedance.android.live.base.model.f_.a aVar, Bundle bundle);
 
-    void handleRealNameConflictWithoutDialog(Activity activity, int i, com.bytedance.android.live.base.model.f.a aVar, Bundle bundle);
+    void handleRealNameConflictWithoutDialog(Activity activity, int i, com.bytedance.android.live.base.model.f_.a aVar, Bundle bundle);
 
     h liveCommerceService();
 }

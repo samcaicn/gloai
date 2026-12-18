@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.l;
+package com.bytedance.android.livesdk.feed.l_;
 
 /* compiled from: IFeedVVMonitor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

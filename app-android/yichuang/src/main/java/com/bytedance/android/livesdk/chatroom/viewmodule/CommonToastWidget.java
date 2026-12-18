@@ -69,7 +69,7 @@ public class CommonToastWidget extends LiveWidget {
             parseColor = Color.parseColor(a2);
             parseColor2 = Color.parseColor(a3);
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.a(6, "CommonToastWidget", e.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, "CommonToastWidget", e.getStackTrace());
         }
         int[] iArr = {parseColor, parseColor2};
         if (com.bytedance.android.live.uikit.c.b.a(this.context)) {
@@ -114,7 +114,7 @@ public class CommonToastWidget extends LiveWidget {
                     }
                 }, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$CommonToastWidget$NjSZID3Var9w5Qzo8bMbPAWEymg
                     public final void accept(Object obj) {
-                        com.bytedance.android.live.core.b.a.b("CommonToastWidget", (Throwable) obj);
+                        com.bytedance.android.live.core.b_.a.b("CommonToastWidget", (Throwable) obj);
                     }
                 });
                 return;

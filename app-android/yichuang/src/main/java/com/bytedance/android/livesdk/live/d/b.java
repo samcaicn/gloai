@@ -50,7 +50,7 @@ public class b implements g.b<Gson> {
         Gson create = fieldNamingPolicy2.create();
         fieldNamingPolicy.registerTypeAdapter(com.bytedance.android.live.network.response.b.class, new c(create));
         fieldNamingPolicy.registerTypeAdapter(com.bytedance.android.live.network.response.d.class, new f(create));
-        fieldNamingPolicy.registerTypeAdapter(com.bytedance.android.live.network.response.a.class, new C0171b(create));
+        fieldNamingPolicy.registerTypeAdapter(com.bytedance.android.live.network.response.a_.class, new C0171b(create));
         fieldNamingPolicy.registerTypeAdapter(com.bytedance.android.live.network.response.c.class, new e(create));
         return aVar.a(fieldNamingPolicy.create()).a();
     }
@@ -123,7 +123,7 @@ public class b implements g.b<Gson> {
             JsonObject asJsonObject = jsonElement.getAsJsonObject();
             int asInt = asJsonObject.get("status_code") != null ? asJsonObject.get("status_code").getAsInt() : 0;
             if (asInt == 0) {
-                return (com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(this.a.fromJson(jsonElement, type2), com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite");
+                return (com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(this.a.fromJson(jsonElement, type2), com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite");
             }
             com.bytedance.android.live.network.response.a aVar = new com.bytedance.android.live.network.response.a();
             aVar.a = asInt;

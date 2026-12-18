@@ -89,7 +89,7 @@ public class x {
 
     public static CountDownLatch g() {
         if (!d.getAndSet(true)) {
-            return com.mob.tools.b.c.a(MobSDK.getContext()).a();
+            return com.mob.tools.b_.c.a(MobSDK.getContext()).a();
         }
         return new CountDownLatch(0);
     }
@@ -165,8 +165,8 @@ public class x {
         z.c.execute(new com.mob.tools.utils.i() { // from class: com.mob.commons.x.1
             @Override // com.mob.tools.utils.i
             public void a() {
-                com.mob.tools.c.a.b.set(Boolean.TRUE);
-                com.mob.tools.b.a();
+                com.mob.tools.c_.a.b.set(Boolean.TRUE);
+                com.mob.tools.b_.a();
                 if (!TextUtils.isEmpty("M-")) {
                     Thread.currentThread().setName("M-" + l.a("0042inknjmjh"));
                 }
@@ -185,7 +185,7 @@ public class x {
                 sb.append("init cfg over. py ");
                 sb.append(x.b.get());
                 mobLog.d(sb.toString(), new Object[0]);
-                com.mob.tools.c.a.b.set(Boolean.FALSE);
+                com.mob.tools.c_.a.b.set(Boolean.FALSE);
             }
         });
     }
@@ -203,7 +203,7 @@ public class x {
             new com.mob.tools.utils.j("PY-C") { // from class: com.mob.commons.x.2
                 @Override // com.mob.tools.utils.j
                 public void a() {
-                    com.mob.tools.c.a.b.set(Boolean.TRUE);
+                    com.mob.tools.c_.a.b.set(Boolean.TRUE);
                     MobLog.getInstance().d("g lk st: " + Process.myPid(), new Object[0]);
                     boolean a2 = p.a(p.a(p.g), new o() { // from class: com.mob.commons.x.2.1
                         @Override // com.mob.commons.o
@@ -217,7 +217,7 @@ public class x {
                         }
                     });
                     MobLog.getInstance().d("g lk res: " + a2 + Process.myPid(), new Object[0]);
-                    com.mob.tools.c.a.b.set(Boolean.FALSE);
+                    com.mob.tools.c_.a.b.set(Boolean.FALSE);
                 }
             }.start();
         }

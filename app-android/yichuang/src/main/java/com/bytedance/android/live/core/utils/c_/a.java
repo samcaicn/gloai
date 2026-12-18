@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.utils.c;
+package com.bytedance.android.live.core.utils.c_;
 
 import android.app.Activity;
 import android.app.Dialog;

@@ -41,9 +41,9 @@ public interface IGiftService extends ILiveGiftService {
 
     com.bytedance.android.livesdk.gift.model.c getFastGift();
 
-    Dialog getGiftGuideDialog(Context context, Room room, h hVar, com.bytedance.android.live.gift.b.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
+    Dialog getGiftGuideDialog(Context context, Room room, h hVar, com.bytedance.android.live.gift.b_.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
 
-    com.bytedance.android.live.gift.b.BaseCommentGiftGuideView getGiftGuidePresenter(com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
+    com.bytedance.android.live.gift.b_.BaseCommentGiftGuideView getGiftGuidePresenter(com.bytedance.ies.sdk.widgets.BaseCommentGiftGuideView aVar);
 
     bb getGiftMessage(long j, j jVar, User user);
 

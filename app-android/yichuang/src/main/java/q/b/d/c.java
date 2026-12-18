@@ -14,6 +14,6 @@ public final /* synthetic */ class c implements NodeFilter {
     }
 
     public /* synthetic */ NodeFilter.FilterResult b(m mVar, int i2) {
-        return q.b.f.e.a(this, mVar, i2);
+        return q.b.f.e_.a(this, mVar, i2);
     }
 }

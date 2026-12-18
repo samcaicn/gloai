@@ -111,7 +111,7 @@ public final class ToolbarMoreSecondRedDotManager {
         if (str == null) {
             str = null;
         }
-        com.bytedance.android.live.core.b.a.e("ToolbarMoreSecondRedDotManager", "intSecondRedDotSettingList onlineRedDotStr: " + str);
+        com.bytedance.android.live.core.b_.a.e("ToolbarMoreSecondRedDotManager", "intSecondRedDotSettingList onlineRedDotStr: " + str);
         ArrayList<c> c2 = c(str);
         if (c2 != null) {
             com.bytedance.android.livesdk.ao.c<String> cVar = com.bytedance.android.livesdk.ao.b.cC;
@@ -120,7 +120,7 @@ public final class ToolbarMoreSecondRedDotManager {
             if (str2 == null) {
                 str2 = null;
             }
-            com.bytedance.android.live.core.b.a.e("ToolbarMoreSecondRedDotManager", "intSecondRedDotSettingList localRedDotStr: " + str2);
+            com.bytedance.android.live.core.b_.a.e("ToolbarMoreSecondRedDotManager", "intSecondRedDotSettingList localRedDotStr: " + str2);
             ArrayList<c> c3 = c(str2);
             if (c3 != null) {
                 Iterator<c> it = c2.iterator();
@@ -155,7 +155,7 @@ public final class ToolbarMoreSecondRedDotManager {
             return (ArrayList) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.al.h.k().a().fromJson(str, new d().getType()), ArrayList.class, "com.byted.broadcast.lite");
         } catch (Exception e) {
             e.printStackTrace();
-            com.bytedance.android.live.core.b.a.b("ToolbarMoreSecondRedDotManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("ToolbarMoreSecondRedDotManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
             return null;
         }
     }
@@ -180,7 +180,7 @@ public final class ToolbarMoreSecondRedDotManager {
                 }
             }
             if (a()) {
-                com.bytedance.android.live.core.b.a.e("ToolbarMoreSecondRedDotManager", "intSecondRedDotSettingList sendCommand true: ");
+                com.bytedance.android.live.core.b_.a.e("ToolbarMoreSecondRedDotManager", "intSecondRedDotSettingList sendCommand true: ");
                 al.a().a(ToolbarButton.MORE, (com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.command.j(true), com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a.class, "com.byted.broadcast.lite"));
             }
         }
@@ -188,7 +188,7 @@ public final class ToolbarMoreSecondRedDotManager {
 
     public final boolean a(String str) {
         kotlin.jvm.internal.l.d(str, "key");
-        com.bytedance.android.live.core.b.a.e("ToolbarMoreSecondRedDotManager", "showRedDot key: " + str);
+        com.bytedance.android.live.core.b_.a.e("ToolbarMoreSecondRedDotManager", "showRedDot key: " + str);
         return a(d(str));
     }
 
@@ -249,12 +249,12 @@ public final class ToolbarMoreSecondRedDotManager {
         if (this.b != null) {
             try {
                 String json = GsonHelper.get().toJson(this.b);
-                com.bytedance.android.live.core.b.a.e("ToolbarMoreSecondRedDotManager", "saveRedDotSetting fullInfo: " + json);
+                com.bytedance.android.live.core.b_.a.e("ToolbarMoreSecondRedDotManager", "saveRedDotSetting fullInfo: " + json);
                 com.bytedance.android.livesdk.ao.c<String> cVar = com.bytedance.android.livesdk.ao.b.cC;
                 kotlin.jvm.internal.l.b(cVar, "LivePluginProperties.LIV…COND_REDDOT_LOCAL_SETTING");
                 cVar.setValue(json);
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("ToolbarMoreSecondRedDotManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.live.core.b_.a.b("ToolbarMoreSecondRedDotManager", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
             }
         }
     }

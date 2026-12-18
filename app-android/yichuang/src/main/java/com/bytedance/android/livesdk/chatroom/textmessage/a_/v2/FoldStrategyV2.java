@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.textmessage.a.v2;
+package com.bytedance.android.livesdk.chatroom.textmessage.a_.v2;
 
 import android.animation.Animator;
 import com.bytedance.android.live.core.setting.SettingKey;

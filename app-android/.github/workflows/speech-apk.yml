@@ -101,6 +101,18 @@ jobs:
           ./gradlew :app:assembleRelease -PciRun=$VERSION_CODE --stacktrace > build_release.log 2>&1 \
             || { grep -E '^e: ' build_release.log | head -80 || true; tail -60 build_release.log; exit 1; }
 
+      - name: Diagnose resource duplicates (only on failure)
+        if: failure()
+        shell: bash
+        run: |
+          V="app/build/intermediates/incremental/release/mergeReleaseResources/merged.dir/values/values.xml"
+          if [ -f "$V" ]; then
+            echo "== values.xml size: $(stat -c%s "$V") bytes =="
+            python3 scripts/diag_res_dup.py "$V" || true
+          else
+            echo "merged values.xml 不存在，无法诊断"
+          fi
+
       - name: Collect and verify APK
         shell: bash
         run: |

@@ -9,20 +9,20 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* compiled from: MessageManagerProvider.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class ba {
-    private static LongSparseArray<com.ss.ugc.live.b.a.c.d> a = new LongSparseArray<>(2);
+    private static LongSparseArray<com.ss.ugc.live.b.a.c_.d> a = new LongSparseArray<>(2);
     private static LongSparseArray<com.bytedance.android.livesdk.message.b.c> b = new LongSparseArray<>(2);
     private static long c;
     private static com.bytedance.android.livesdk.message.c d;
 
-    public static com.ss.ugc.live.b.a.c.d a(long j, boolean z, Context context) {
+    public static com.ss.ugc.live.b.a.c_.d a(long j, boolean z, Context context) {
         return a(j, z, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), false, null);
     }
 
-    public static com.ss.ugc.live.b.a.c.d a(long j, boolean z, Context context, boolean z2) {
+    public static com.ss.ugc.live.b.a.c_.d a(long j, boolean z, Context context, boolean z2) {
         return a(j, z, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z2, null);
     }
 
-    public static com.ss.ugc.live.b.a.c.d a(long j, boolean z, Context context, boolean z2, String str) {
+    public static com.ss.ugc.live.b.a.c_.d a(long j, boolean z, Context context, boolean z2, String str) {
         com.bytedance.android.livesdk.message.c cVar;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         c = j;
@@ -38,11 +38,11 @@ public class ba {
         }
         com.bytedance.android.livesdk.message.b.c cVar2 = new com.bytedance.android.livesdk.message.b.c();
         b.put(j, cVar2);
-        com.ss.ugc.live.b.a.a.a b2 = new com.ss.ugc.live.b.a.a.a().a(aVar).a(new com.bytedance.android.livesdk.message.a.b()).a(cVar2).a(new com.bytedance.android.livesdk.message.b.b(j)).a(new com.bytedance.android.livesdk.message.b.d()).a(new com.bytedance.android.livesdk.message.b.a()).c(z).a(false).b(true);
+        com.ss.ugc.live.b.a.a_.a b2 = new com.ss.ugc.live.b.a.a_.a().a(aVar).a(new com.bytedance.android.livesdk.message.a.b()).a(cVar2).a(new com.bytedance.android.livesdk.message.b.b(j)).a(new com.bytedance.android.livesdk.message.b.d()).a(new com.bytedance.android.livesdk.message.b.a()).c(z).a(false).b(true);
         if (cVar != null) {
             b2.a(cVar).a(d);
         }
-        com.ss.ugc.live.b.a.c.d a2 = com.ss.ugc.live.b.a.b.a(b2);
+        com.ss.ugc.live.b.a.c_.d a2 = com.ss.ugc.live.b.a.b_.a(b2);
         a.put(j, a2);
         if (cVar != null) {
             cVar.a(a2);
@@ -52,12 +52,12 @@ public class ba {
     }
 
     @Deprecated
-    public static com.ss.ugc.live.b.a.c.d a() {
-        return (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(a.get(c), com.ss.ugc.live.b.a.c.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public static com.ss.ugc.live.b.a.c_.d a() {
+        return (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(a.get(c), com.ss.ugc.live.b.a.c_.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public static void a(long j) {
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(a.get(j), com.ss.ugc.live.b.a.c.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(a.get(j), com.ss.ugc.live.b.a.c_.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (dVar == null) {
             return;
         }

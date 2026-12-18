@@ -35,7 +35,7 @@ public final class MediaCountWidget extends LiveRecyclableWidget implements IMed
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j

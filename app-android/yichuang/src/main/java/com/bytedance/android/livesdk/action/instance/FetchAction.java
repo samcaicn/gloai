@@ -136,14 +136,14 @@ public class FetchAction extends BaseActionMethod<JSONObject> {
             Iterator<String> keys = jSONObject3.keys();
             while (keys.hasNext()) {
                 String str2 = (String) ZeusTransformUtils.preCheckCast(keys.next(), String.class, "com.byted.broadcast.lite");
-                arrayList.add(new com.ss.android.a.a.b.e(str2, jSONObject3.optString(str2, "")));
+                arrayList.add(new com.ss.android.a.a.b_.e(str2, jSONObject3.optString(str2, "")));
             }
         }
         String filterRequestUrl = ((IBrowserService) ZeusTransformUtils.preCheckCast(e.a(IBrowserService.class), IBrowserService.class, "com.byted.broadcast.lite")).filterRequestUrl(buildUrl);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         Iterator it = arrayList.iterator();
         while (it.hasNext()) {
-            com.ss.android.a.a.b.e eVar = (com.ss.android.a.a.b.e) ZeusTransformUtils.preCheckCast(it.next(), com.ss.android.a.a.b.e.class, "com.byted.broadcast.lite");
+            com.ss.android.a.a.b_.e eVar = (com.ss.android.a.a.b_.e) ZeusTransformUtils.preCheckCast(it.next(), com.ss.android.a.a.b_.e.class, "com.byted.broadcast.lite");
             if (byteArrayOutputStream.size() > 0) {
                 byteArrayOutputStream.write(38);
             }

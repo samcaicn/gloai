@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.k;
+package com.bytedance.android.livesdk.feed.k_;
 
 import com.byted.broadcast.lite.R;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

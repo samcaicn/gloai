@@ -11,7 +11,7 @@ import androidx.core.app.NotificationCompat;
 import com.bytedance.applog.encryptor.EncryptorUtil;
 import com.bytedance.framwork.core.fg.j;
 import com.umeng.analytics.pro.bi;
-import f.h.b.a.c.c;
+import glide.h_.b.a.c.c;
 import java.io.UnsupportedEncodingException;
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -29,18 +29,18 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
-public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
+public class SDKMonitor implements glide.h_.b.a.b.f.b, glide.h_.b.a.b.h.c, glide.h_.b.a.b.i.b {
     public static final String TAG = "ApmInsight";
     public volatile boolean A;
     public volatile boolean C;
     public String G;
     public String H;
     public boolean I;
-    public f.e.a.a.a J;
+    public glide.e_.a.a.a J;
     public Context a;
     public JSONObject b;
-    public f.h.b.a.b.e c;
-    public f.h.b.a.b.b d;
+    public glide.h_.b.a.b.e c;
+    public glide.h_.b.a.b.b d;
     public volatile long g;
     public volatile int h;
     public volatile int i;
@@ -48,7 +48,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public volatile int k;
     public volatile JSONObject l;
     public volatile JSONObject m;
-    public volatile f.h.b.a.a.b n;
+    public volatile glide.h_.b.a.a.b n;
     public volatile int o;
     public volatile int p;
     public volatile List<String> q;
@@ -66,7 +66,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public volatile boolean B = true;
     public List<String> E = new LinkedList();
     public volatile boolean D = false;
-    public f.h.b.a.d.b F = new f.h.b.a.d.b();
+    public glide.h_.b.a.d.b F = new glide.h_.b.a.d.b();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
     public interface ICallback {
@@ -99,14 +99,14 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
                             if (SDKMonitor.this.t() != null) {
                                 a = SDKMonitor.this.t().a(sb, (Map) null).a();
                             } else {
-                                a = com.bytedance.framwork.core.fg.j.a(sb, f.h.b.a.c.c.c(SDKMonitor.this.C()), j.a.GZIP, "application/json; charset=utf-8", false, null).a();
+                                a = com.bytedance.framwork.core.fg.j.a(sb, glide.h_.b.a.c.c.c(SDKMonitor.this.C()), j.a.GZIP, "application/json; charset=utf-8", false, null).a();
                             }
                             if (a != null) {
                                 JSONObject jSONObject = new JSONObject(new String(a));
                                 if (SDKMonitor.this.e) {
-                                    f.h.b.a.b.j.g.a(SDKMonitor.TAG, "SDK origin settings:" + jSONObject.toString());
+                                    glide.h_.b.a.b.j.g.a(SDKMonitor.TAG, "SDK origin settings:" + jSONObject.toString());
                                 }
-                                SDKMonitor.this.x(f.h.b.a.b.d.a.b(f.h.b.a.b.d.a.a(jSONObject, SDKMonitor.this.G), SDKMonitor.this.G));
+                                SDKMonitor.this.x(glide.h_.b.a.b.d.a_.b(glide.h_.b.a.b.d.a_.a(jSONObject, SDKMonitor.this.G), SDKMonitor.this.G));
                                 return;
                             }
                             return;
@@ -394,7 +394,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         String string = sp.getString("monitor_net_config", null);
         this.f = sp.getLong("monitor_configure_refresh_time", 0L);
         boolean z = sp.getInt("monitor_config_update", 0) == 1;
-        f.h.b.a.b.i.a.a().b(this);
+        glide.h_.b.a.b.i.a.a().b(this);
         if (!TextUtils.isEmpty(string)) {
             try {
                 this.D = true;
@@ -427,14 +427,14 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             if (!TextUtils.isEmpty(this.H)) {
                 jSONObject.put("x-auth-token", this.H);
             }
-            f.e.a.a.a aVar = this.J;
+            glide.e_.a.a.a aVar = this.J;
             if (aVar != null && !TextUtils.isEmpty(aVar.b())) {
                 jSONObject.put("user_id", this.J.b());
             }
             if (!TextUtils.isEmpty(this.b.optString("device_id"))) {
                 jSONObject.put("device_id", this.b.optString("device_id"));
             } else {
-                f.e.a.a.a aVar2 = this.J;
+                glide.e_.a.a.a aVar2 = this.J;
                 if (aVar2 != null && !TextUtils.isEmpty(aVar2.a())) {
                     jSONObject.put("device_id", this.J.a());
                 }
@@ -452,8 +452,8 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public final void H() {
-        f.e.a.a.a aVar;
-        f.e.a.a.a aVar2;
+        glide.e_.a.a.a aVar;
+        glide.e_.a.a.a aVar2;
         JSONObject jSONObject = this.b;
         if (jSONObject != null) {
             if (TextUtils.isEmpty(jSONObject.optString("device_id")) && (aVar2 = this.J) != null && !TextUtils.isEmpty(aVar2.a())) {
@@ -473,8 +473,8 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public final void I() {
-        f.e.a.a.a aVar;
-        f.e.a.a.a aVar2;
+        glide.e_.a.a.a aVar;
+        glide.e_.a.a.a aVar2;
         if (TextUtils.isEmpty(this.x.get("device_id")) && (aVar2 = this.J) != null && !TextUtils.isEmpty(aVar2.a())) {
             this.x.put("device_id", this.J.a());
         }
@@ -485,7 +485,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public final void L() {
-        f.h.b.a.c.c.a(new b(this));
+        glide.h_.b.a.c.c.a(new b(this));
     }
 
     public final String N() {
@@ -586,11 +586,11 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public void flushBuffer() {
-        f.h.b.a.b.i.a.a().c(new g());
+        glide.h_.b.a.b.i.a.a().c(new g());
     }
 
     public void flushReport() {
-        f.h.b.a.b.i.a.a().c(new i());
+        glide.h_.b.a.b.i.a.a().c(new i());
     }
 
     public final void g(Context context, JSONObject jSONObject, IGetExtendParams iGetExtendParams) {
@@ -601,8 +601,8 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         this.a = context.getApplicationContext();
         this.b = jSONObject;
         try {
-            f.h.b.a.b.j.c.d(jSONObject, context);
-            f.h.b.a.b.j.c.g(this.b, context);
+            glide.h_.b.a.b.j.c.d(jSONObject, context);
+            glide.h_.b.a.b.j.c.g(this.b, context);
         } catch (Exception unused) {
         }
         try {
@@ -648,10 +648,10 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             this.x.put("app_version", this.b.optString("app_version"));
             this.x.put("sdkmonitor_version", "1.1.8");
             this.x.put("minor_version", "1");
-            f.h.b.a.b.f.c.c(this.G, this);
-            f.h.b.a.b.h.d.c(this.G, this);
+            glide.h_.b.a.b.f.c_.c(this.G, this);
+            glide.h_.b.a.b.h.d.c(this.G, this);
             L();
-            f.h.b.a.b.e eVar = new f.h.b.a.b.e(this.a, this.G);
+            glide.h_.b.a.b.e eVar = new glide.h_.b.a.b.e(this.a, this.G);
             this.c = eVar;
             eVar.a();
             A();
@@ -680,13 +680,13 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public SharedPreferences getSp() {
-        String a2 = f.h.b.a.d.h.a(this.a);
+        String a2 = glide.h_.b.a.d.h.a(this.a);
         return this.a.getSharedPreferences("monitor_config" + this.G + a2, 0);
     }
 
     public String getUrlDomainAndPort() {
         List<String> list = this.E;
-        if (list == null || f.h.b.a.d.f.b(list)) {
+        if (list == null || glide.h_.b.a.d.f.b(list)) {
             return null;
         }
         try {
@@ -718,15 +718,15 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public void j(String str, int i2, JSONObject jSONObject, JSONObject jSONObject2, JSONObject jSONObject3, JSONObject jSONObject4, long j2) {
-        f.h.b.a.b.i.a.a().c(new e(str, i2, jSONObject, jSONObject2, jSONObject3, jSONObject4, j2));
+        glide.h_.b.a.b.i.a.a().c(new e(str, i2, jSONObject, jSONObject2, jSONObject3, jSONObject4, j2));
     }
 
     public void k(String str, JSONObject jSONObject, long j2) {
-        f.h.b.a.b.i.a.a().c(new k(str, jSONObject, j2));
+        glide.h_.b.a.b.i.a.a().c(new k(str, jSONObject, j2));
     }
 
     public void l(List<String> list) {
-        if (list == null || f.h.b.a.d.f.b(list)) {
+        if (list == null || glide.h_.b.a.d.f.b(list)) {
             return;
         }
         this.y.clear();
@@ -738,13 +738,13 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             return;
         }
         if (this.e) {
-            f.h.b.a.b.j.g.a(TAG, "SDK settings:" + jSONObject.toString());
+            glide.h_.b.a.b.j.g.a(TAG, "SDK settings:" + jSONObject.toString());
         }
-        JSONObject a2 = f.h.b.a.d.e.a(jSONObject, f.h.b.a.d.g.a, f.h.b.a.d.g.d);
+        JSONObject a2 = glide.h_.b.a.d.e.a(jSONObject, glide.h_.b.a.d.g.a, glide.h_.b.a.d.g.d);
         if (a2 != null) {
-            JSONObject optJSONObject = a2.optJSONObject(f.h.b.a.d.g.f);
+            JSONObject optJSONObject = a2.optJSONObject(glide.h_.b.a.d.g.f);
             if (optJSONObject != null) {
-                this.g = optJSONObject.optLong(f.h.b.a.d.g.g, 1200L);
+                this.g = optJSONObject.optLong(glide.h_.b.a.d.g.g, 1200L);
             }
             if (this.g < 600) {
                 this.g = 600L;
@@ -752,7 +752,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             if (F()) {
                 return;
             }
-            JSONObject optJSONObject2 = a2.optJSONObject(f.h.b.a.d.g.h);
+            JSONObject optJSONObject2 = a2.optJSONObject(glide.h_.b.a.d.g.h);
             if (optJSONObject2 != null) {
                 ArrayList arrayList = new ArrayList();
                 try {
@@ -800,22 +800,22 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             this.E = null;
             return;
         }
-        JSONObject optJSONObject3 = jSONObject.optJSONObject(f.h.b.a.d.g.b);
+        JSONObject optJSONObject3 = jSONObject.optJSONObject(glide.h_.b.a.d.g.b);
         if (optJSONObject3 != null) {
             this.l = optJSONObject3.optJSONObject("allow_service_name");
             this.m = optJSONObject3.optJSONObject("allow_log_type");
         }
-        JSONObject a3 = f.h.b.a.d.e.a(jSONObject, f.h.b.a.d.g.c, f.h.b.a.d.g.e);
+        JSONObject a3 = glide.h_.b.a.d.e.a(jSONObject, glide.h_.b.a.d.g.c, glide.h_.b.a.d.g.e);
         if (a3 != null) {
             this.o = a3.optInt("enable_api_error_upload", 0);
             this.p = a3.optInt("enable_api_all_upload", 0);
-            this.q = f.h.b.a.d.f.a(a3, "api_block_list");
-            this.r = f.h.b.a.d.f.c(a3, "api_block_list");
-            this.s = f.h.b.a.d.f.a(a3, "api_allow_list");
-            this.t = f.h.b.a.d.f.c(a3, "api_allow_list");
+            this.q = glide.h_.b.a.d.f.a(a3, "api_block_list");
+            this.r = glide.h_.b.a.d.f.c(a3, "api_block_list");
+            this.s = glide.h_.b.a.d.f.a(a3, "api_allow_list");
+            this.t = glide.h_.b.a.d.f.c(a3, "api_allow_list");
         }
         if (this.d == null) {
-            f.h.b.a.b.b bVar = new f.h.b.a.b.b(this.a, this.G);
+            glide.h_.b.a.b.b bVar = new glide.h_.b.a.b.b(this.a, this.G);
             this.d = bVar;
             bVar.b();
         }
@@ -825,9 +825,9 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorApiError(long j2, long j3, String str, String str2, String str3, int i2, JSONObject jSONObject) {
         try {
             if (!this.D) {
-                this.F.f(new f.h.b.a.d.a("api_all", j2, j3, str, str2, str3, i2, jSONObject));
+                this.F.f(new glide.h_.b.a.d.a("api_all", j2, j3, str, str2, str3, i2, jSONObject));
             } else {
-                f.h.b.a.b.i.a.a().c(new d(j2, j3, str, str2, str3, i2, jSONObject));
+                glide.h_.b.a.b.i.a.a().c(new d(j2, j3, str, str2, str3, i2, jSONObject));
             }
         } catch (Throwable unused) {
         }
@@ -836,7 +836,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorCommonLog(String str, JSONObject jSONObject) {
         try {
             if (!this.D) {
-                this.F.j(new f.h.b.a.d.c(str, jSONObject, System.currentTimeMillis()));
+                this.F.j(new glide.h_.b.a.d.c(str, jSONObject, System.currentTimeMillis()));
             } else {
                 k(str, jSONObject, System.currentTimeMillis());
             }
@@ -869,7 +869,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorEvent(String str, JSONObject jSONObject, JSONObject jSONObject2, JSONObject jSONObject3) {
         try {
             if (!this.D) {
-                this.F.k(new f.h.b.a.d.i(str, 0, (JSONObject) null, jSONObject, jSONObject2, jSONObject3, System.currentTimeMillis()));
+                this.F.k(new glide.h_.b.a.d.i(str, 0, (JSONObject) null, jSONObject, jSONObject2, jSONObject3, System.currentTimeMillis()));
             } else {
                 j(str, 0, null, jSONObject, jSONObject2, jSONObject3, System.currentTimeMillis());
             }
@@ -880,9 +880,9 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorSLA(long j2, long j3, String str, String str2, String str3, int i2, JSONObject jSONObject) {
         try {
             if (!this.D) {
-                this.F.f(new f.h.b.a.d.a("api_all", j2, j3, str, str2, str3, i2, jSONObject));
+                this.F.f(new glide.h_.b.a.d.a("api_all", j2, j3, str, str2, str3, i2, jSONObject));
             } else {
-                f.h.b.a.b.i.a.a().c(new c(j2, j3, str, str2, str3, i2, jSONObject));
+                glide.h_.b.a.b.i.a.a().c(new c(j2, j3, str, str2, str3, i2, jSONObject));
             }
         } catch (Throwable unused) {
         }
@@ -916,7 +916,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
                 this.c.c("event_log", "event_log", jSONObject5);
             }
             if (this.e) {
-                f.h.b.a.b.j.g.a(TAG, "SDK event:" + str + " simple:" + getServiceSwitch(str));
+                glide.h_.b.a.b.j.g.a(TAG, "SDK event:" + str + " simple:" + getServiceSwitch(str));
             }
         } catch (Throwable unused) {
         }
@@ -925,7 +925,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorStatusAndDuration(String str, int i2, JSONObject jSONObject, JSONObject jSONObject2) {
         try {
             if (!this.D) {
-                this.F.k(new f.h.b.a.d.i(str, i2, jSONObject, (JSONObject) null, (JSONObject) null, jSONObject2, System.currentTimeMillis()));
+                this.F.k(new glide.h_.b.a.d.i(str, i2, jSONObject, (JSONObject) null, (JSONObject) null, jSONObject2, System.currentTimeMillis()));
             } else {
                 j(str, i2, jSONObject, null, null, jSONObject2, System.currentTimeMillis());
             }
@@ -936,7 +936,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorStatusAndEvent(String str, int i2, JSONObject jSONObject, JSONObject jSONObject2, JSONObject jSONObject3) {
         try {
             if (!this.D) {
-                this.F.k(new f.h.b.a.d.i(str, i2, (JSONObject) null, jSONObject, jSONObject2, jSONObject3, System.currentTimeMillis()));
+                this.F.k(new glide.h_.b.a.d.i(str, i2, (JSONObject) null, jSONObject, jSONObject2, jSONObject3, System.currentTimeMillis()));
             } else {
                 j(str, i2, null, jSONObject, jSONObject2, jSONObject3, System.currentTimeMillis());
             }
@@ -972,7 +972,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
                 this.f = System.currentTimeMillis();
             }
             try {
-                f.h.b.a.b.i.a.a().c(new a());
+                glide.h_.b.a.b.i.a.a().c(new a());
             } catch (Throwable unused) {
             }
         }
@@ -1034,7 +1034,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         if (TextUtils.isEmpty(str)) {
             return false;
         }
-        if (!f.h.b.a.d.f.b(list)) {
+        if (!glide.h_.b.a.d.f.b(list)) {
             Iterator<String> it = list.iterator();
             while (it.hasNext()) {
                 if (str.contains(it.next())) {
@@ -1044,7 +1044,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         }
         try {
             String path = new URI(str).getPath();
-            if (!f.h.b.a.d.f.b(list2)) {
+            if (!glide.h_.b.a.d.f.b(list2)) {
                 Iterator<Pattern> it2 = list2.iterator();
                 while (it2.hasNext()) {
                     if (it2.next().matcher(path).matches()) {
@@ -1057,10 +1057,10 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         return false;
     }
 
-    public f.h.b.a.b.h.e sendLog(String str, byte[] bArr) {
+    public glide.h_.b.a.b.h.e sendLog(String str, byte[] bArr) {
         byte[] a2;
         Map b2;
-        f.h.b.a.b.h.e eVar = new f.h.b.a.b.h.e();
+        glide.h_.b.a.b.h.e eVar = new glide.h_.b.a.b.h.e();
         try {
             String sb = c(str).toString();
             new HashMap();
@@ -1073,11 +1073,11 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
                         sb = sb + "&tt_data=a";
                         hashMap.put("Content-Type", "application/octet-stream;tt-data=a");
                     }
-                    f.h.b.a.a.a b3 = t().b(sb, a3, hashMap);
+                    glide.h_.b.a.a.a b3 = t().b(sb, a3, hashMap);
                     a2 = b3.a();
                     b2 = b3.b();
                 } else {
-                    f.h.b.a.a.a b4 = t().b(sb, bArr, hashMap);
+                    glide.h_.b.a.a.a b4 = t().b(sb, bArr, hashMap);
                     a2 = b4.a();
                     b2 = b4.b();
                 }
@@ -1087,7 +1087,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
                     hashMap2.put("aid", this.G);
                     hashMap2.put("x-auth-token", this.H);
                 }
-                f.h.b.a.a.a a4 = com.bytedance.framwork.core.fg.j.a(sb, bArr, j.a.GZIP, "application/json; charset=utf-8", this.B, hashMap2);
+                glide.h_.b.a.a.a a4 = com.bytedance.framwork.core.fg.j.a(sb, bArr, j.a.GZIP, "application/json; charset=utf-8", this.B, hashMap2);
                 a2 = a4.a();
                 b2 = a4.b();
             }
@@ -1100,7 +1100,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             try {
                 String optString = jSONObject.optString("data");
                 if (!optString.isEmpty()) {
-                    String a5 = f.h.b.a.b.j.a.a(optString.getBytes(), str2);
+                    String a5 = glide.h_.b.a.b.j.a.a(optString.getBytes(), str2);
                     if (!TextUtils.isEmpty(a5)) {
                         jSONObject = new JSONObject(a5);
                     } else {
@@ -1114,7 +1114,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             eVar.b = jSONObject;
             if (this.e) {
                 try {
-                    f.h.b.a.b.j.g.a(TAG, "SDK Send:\nurl:" + str + " \nresponse:" + eVar.a + " \ndata:" + new String(bArr));
+                    glide.h_.b.a.b.j.g.a(TAG, "SDK Send:\nurl:" + str + " \nresponse:" + eVar.a + " \ndata:" + new String(bArr));
                 } catch (Exception unused) {
                 }
             }
@@ -1127,7 +1127,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
             }
             if (this.e) {
                 try {
-                    f.h.b.a.b.j.g.a(TAG, "SDK Send:\nurl:" + str + " \nresponse:" + eVar.a + " \ndata:" + new String(bArr));
+                    glide.h_.b.a.b.j.g.a(TAG, "SDK Send:\nurl:" + str + " \nresponse:" + eVar.a + " \ndata:" + new String(bArr));
                 } catch (Exception unused2) {
                 }
             }
@@ -1143,7 +1143,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         this.e = z;
     }
 
-    public void setDynamicParams(f.e.a.a.a aVar) {
+    public void setDynamicParams(glide.e_.a.a.a aVar) {
     }
 
     public void setStopCollect(boolean z) {
@@ -1161,12 +1161,12 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
         return this.v * 1000;
     }
 
-    public final f.h.b.a.a.b t() {
+    public final glide.h_.b.a.a.b t() {
         return this.n;
     }
 
     public void v(long j2, long j3, String str, String str2, String str3, int i2, JSONObject jSONObject) {
-        f.h.b.a.b.e eVar;
+        glide.h_.b.a.b.e eVar;
         if (this.o == 1 || B(str)) {
             return;
         }
@@ -1179,7 +1179,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public void w(List<String> list) {
-        if (list == null || f.h.b.a.d.f.b(list)) {
+        if (list == null || glide.h_.b.a.d.f.b(list)) {
             return;
         }
         this.E.clear();
@@ -1211,24 +1211,24 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     }
 
     public void flushBuffer(ICallback iCallback) {
-        f.h.b.a.b.i.a.a().c(new h(iCallback));
+        glide.h_.b.a.b.i.a.a().c(new h(iCallback));
     }
 
     public void flushReport(ICallback iCallback) {
-        f.h.b.a.b.i.a.a().c(new j(iCallback));
+        glide.h_.b.a.b.i.a.a().c(new j(iCallback));
     }
 
     public boolean init(Context context, JSONObject jSONObject, IGetExtendParams iGetExtendParams) {
         this.C = true;
         this.a = context.getApplicationContext();
-        f.h.b.a.b.i.a.a().d(new m(context, jSONObject, iGetExtendParams), 5000L);
+        glide.h_.b.a.b.i.a.a().d(new m(context, jSONObject, iGetExtendParams), 5000L);
         return true;
     }
 
     public void monitorEvent(String str, Map<String, String> map, Map<String, Double> map2) {
         try {
             if (!this.D) {
-                this.F.k(new f.h.b.a.d.i(str, 0, (JSONObject) null, new JSONObject(map), new JSONObject(map2), (JSONObject) null, System.currentTimeMillis()));
+                this.F.k(new glide.h_.b.a.d.i(str, 0, (JSONObject) null, new JSONObject(map), new JSONObject(map2), (JSONObject) null, System.currentTimeMillis()));
             } else {
                 j(str, 0, null, new JSONObject(map), new JSONObject(map2), null, System.currentTimeMillis());
             }
@@ -1244,7 +1244,7 @@ public class SDKMonitor implements f.h.b.a.b.f.b, f.h.b.a.b.h.c, f.h.b.a.b.i.b {
     public void monitorEvent(String str, Map<String, String> map, Map<String, Double> map2, JSONObject jSONObject) {
         try {
             if (!this.D) {
-                this.F.k(new f.h.b.a.d.i(str, 0, (JSONObject) null, new JSONObject(map), new JSONObject(map2), jSONObject, System.currentTimeMillis()));
+                this.F.k(new glide.h_.b.a.d.i(str, 0, (JSONObject) null, new JSONObject(map), new JSONObject(map2), jSONObject, System.currentTimeMillis()));
             } else {
                 j(str, 0, null, new JSONObject(map), new JSONObject(map2), jSONObject, System.currentTimeMillis());
             }

@@ -1,16 +1,16 @@
-package com.bytedance.sdk.open.aweme.authorize.a;
+package com.bytedance.sdk.open.aweme.authorize.a_;
 
 import android.os.Bundle;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.a.a.b;
+import com.bytedance.sdk.open.aweme.a_.a.b;
 import com.bytedance.sdk.open.aweme.authorize.model.Authorization;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class a implements b {
-    @Override // com.bytedance.sdk.open.aweme.a.a.b
-    public boolean a(int i, Bundle bundle, com.bytedance.sdk.open.aweme.a.a.a aVar) {
-        com.bytedance.sdk.open.aweme.a.a.a aVar2 = (com.bytedance.sdk.open.aweme.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.open.aweme.a.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    @Override // com.bytedance.sdk.open.aweme.a_.a.b
+    public boolean a(int i, Bundle bundle, com.bytedance.sdk.open.aweme.a_.a.a aVar) {
+        com.bytedance.sdk.open.aweme.a_.a.a aVar2 = (com.bytedance.sdk.open.aweme.a_.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.open.aweme.a_.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (bundle != null && aVar2 != null) {
             if (i == 1) {
                 Authorization.Request request = new Authorization.Request(bundle);
@@ -34,7 +34,7 @@ public class a implements b {
             }
             if (i == 2) {
                 Authorization.Response response = new Authorization.Response(bundle);
-                com.bytedance.sdk.open.aweme.c.a.b.a(response);
+                com.bytedance.sdk.open.aweme.c.a_.b.a(response);
                 if (response.checkArgs()) {
                     aVar2.a(response);
                     return true;

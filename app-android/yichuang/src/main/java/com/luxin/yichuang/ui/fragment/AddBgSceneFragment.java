@@ -34,10 +34,10 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.s0;
-import f.r.a.p.a0;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
+import glide.r_.a.d.s0;
+import glide.r_.a.p.a0;
+import glide.w_.a.f.h_.l;
+import glide.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -70,7 +70,7 @@ public class AddBgSceneFragment extends BaseFragment {
     public final List<Integer> k = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements glide.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -95,7 +95,7 @@ public class AddBgSceneFragment extends BaseFragment {
         }
 
         public void onPageSelected(int i) {
-            f.w.a.m.a.b("aaax", "position:" + i);
+            glide.w_.a.m.a.b("aaax", "position:" + i);
             if (AddBgSceneFragment.this.h.b() != i) {
                 AddBgSceneFragment.this.h.c(i);
                 AddBgSceneFragment.this.h.notifyDataSetChanged();
@@ -104,7 +104,7 @@ public class AddBgSceneFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -113,39 +113,39 @@ public class AddBgSceneFragment extends BaseFragment {
             boolean z = false;
             boolean z2 = true;
             if (id == 2131362668) {
-                if (!f.w.a.b.b.n()) {
+                if (!glide.w_.a.b.b.n()) {
                     LoginActivity.i0(AddBgSceneFragment.this.e(), 3);
                     return;
                 }
                 MaterialHotListBean.HotListBean hotListBean = (MaterialHotListBean.HotListBean) AddBgSceneFragment.this.m.getData().get(i);
                 int vip = hotListBean.getVip();
-                if (vip != 1 ? vip != 2 ? vip != 3 ? vip != 4 ? vip != 5 ? vip != 6 || f.w.a.b.b.w() : f.w.a.b.b.t() : f.w.a.b.b.x() : f.w.a.b.b.y() : f.w.a.b.b.A() : f.w.a.b.b.s()) {
+                if (vip != 1 ? vip != 2 ? vip != 3 ? vip != 4 ? vip != 5 ? vip != 6 || glide.w_.a.b.b.w() : glide.w_.a.b.b.t() : glide.w_.a.b.b.x() : glide.w_.a.b.b.y() : glide.w_.a.b.b.A() : glide.w_.a.b.b.s()) {
                     z = true;
                 }
                 if (z) {
                     AddBgSceneFragment.this.K(hotListBean, true);
                     return;
                 } else {
-                    f.r.a.g.e.j(vip);
+                    glide.r_.a.g.e.j(vip);
                     return;
                 }
             }
             if (id != 2131362795) {
                 return;
             }
-            if (!f.w.a.b.b.n()) {
+            if (!glide.w_.a.b.b.n()) {
                 LoginActivity.i0(AddBgSceneFragment.this.e(), 3);
                 return;
             }
             MaterialHotListBean.HotListBean hotListBean2 = (MaterialHotListBean.HotListBean) AddBgSceneFragment.this.m.getData().get(i);
             int vip2 = hotListBean2.getVip();
-            if (vip2 != 1 ? !(vip2 != 2 ? vip2 != 3 ? vip2 != 4 ? vip2 != 5 ? vip2 != 6 || f.w.a.b.b.w() : f.w.a.b.b.t() : f.w.a.b.b.x() : f.w.a.b.b.y() : f.w.a.b.b.A()) : !f.w.a.b.b.s()) {
+            if (vip2 != 1 ? !(vip2 != 2 ? vip2 != 3 ? vip2 != 4 ? vip2 != 5 ? vip2 != 6 || glide.w_.a.b.b.w() : glide.w_.a.b.b.t() : glide.w_.a.b.b.x() : glide.w_.a.b.b.y() : glide.w_.a.b.b.A()) : !glide.w_.a.b.b.s()) {
                 z2 = false;
             }
             if (z2) {
                 AddBgSceneFragment.this.K(hotListBean2, false);
             } else {
-                f.r.a.g.e.j(vip2);
+                glide.r_.a.g.e.j(vip2);
             }
         }
     }
@@ -191,7 +191,7 @@ public class AddBgSceneFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            glide.w_.a.m.a.c("onError" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -227,7 +227,7 @@ public class AddBgSceneFragment extends BaseFragment {
                 int indexOf = AddBgSceneFragment.this.m.getData().indexOf(g.this.a);
                 if (indexOf != -1 && indexOf != AddBgSceneFragment.this.m.getDownloadPosition()) {
                     AddBgSceneFragment.this.m.setDownloadPosition(indexOf);
-                    f.w.a.m.a.a("index:" + indexOf);
+                    glide.w_.a.m.a.a("index:" + indexOf);
                 }
                 AddBgSceneFragment.this.m.setRingProgress(this.a);
             }
@@ -243,8 +243,8 @@ public class AddBgSceneFragment extends BaseFragment {
                 AddBgSceneFragment.this.m.setDownloadPosition(-1);
                 if (new File(g.this.c).exists()) {
                     q.a.a.c.c().l(new s0());
-                    if (f.r.a.n.c.g(g.this.a.getVideoUrl()) != null) {
-                        f.r.a.d.b bVar = new f.r.a.d.b();
+                    if (glide.r_.a.n.c.g(g.this.a.getVideoUrl()) != null) {
+                        glide.r_.a.d.b bVar = new glide.r_.a.d.b();
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
@@ -285,11 +285,11 @@ public class AddBgSceneFragment extends BaseFragment {
             if (AddBgSceneFragment.this.rvSearchCj == null) {
                 return;
             }
-            f.w.a.m.e.A(this.b, this.c);
+            glide.w_.a.m.e.A(this.b, this.c);
             AddBgSceneFragment.this.c().post(new b());
         }
 
-        @Override // f.w.a.f.h.l
+        @Override // glide.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             AddBgSceneFragment addBgSceneFragment = AddBgSceneFragment.this;
@@ -297,15 +297,15 @@ public class AddBgSceneFragment extends BaseFragment {
                 return;
             }
             addBgSceneFragment.c().post(new c());
-            f.t.a.f.b("onFail:" + th);
+            glide.t_.a.f.b("onFail:" + th);
             if (a0.a(AddBgSceneFragment.this.e())) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // glide.w_.a.f.h_.l
+        public void onNext(glide.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (AddBgSceneFragment.this.rvSearchCj == null || eVar.c() <= 0) {
                 return;
@@ -326,7 +326,7 @@ public class AddBgSceneFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<MaterialHotListBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据获取失败！");
+                glide.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             AddBgSceneFragment addBgSceneFragment = AddBgSceneFragment.this;
@@ -377,17 +377,17 @@ public class AddBgSceneFragment extends BaseFragment {
         @Override // java.lang.Runnable
         public void run() {
             int i;
-            if (f.w.a.b.b.t()) {
+            if (glide.w_.a.b.b.t()) {
                 i = 3;
-            } else if (f.w.a.b.b.s()) {
+            } else if (glide.w_.a.b.b.s()) {
                 AddBgSceneFragment.this.viewPagerCenter.setCurrentItem(1, false);
                 i = 0;
             } else {
-                i = !f.w.a.b.b.A() ? 2 : 0;
-                if (f.w.a.b.b.o()) {
+                i = !glide.w_.a.b.b.A() ? 2 : 0;
+                if (glide.w_.a.b.b.o()) {
                     i = 4;
                 }
-                if (f.w.a.b.b.r()) {
+                if (glide.w_.a.b.b.r()) {
                     i = 5;
                 }
             }
@@ -401,7 +401,7 @@ public class AddBgSceneFragment extends BaseFragment {
 
     public final void D(String str, String str2, MaterialHotListBean.HotListBean hotListBean) {
         File file = new File(str);
-        f.w.a.m.c.e(str);
+        glide.w_.a.m.c.e(str);
         m.j().s(file);
         m.j().r(hotListBean.getVideoUrl(), new g(hotListBean, str, str2));
     }
@@ -409,10 +409,10 @@ public class AddBgSceneFragment extends BaseFragment {
     public final void E() {
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setLiveType(0);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             commonRequest.setLiveType(1);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).y1(commonRequest).f(b()), new h());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).y1(commonRequest).f(b()), new h());
     }
 
     public final void F() {
@@ -441,12 +441,12 @@ public class AddBgSceneFragment extends BaseFragment {
     }
 
     public final void I(MaterialHotListBean.HotListBean hotListBean) {
-        DownloadedSceneEntity a2 = f.r.a.n.g.f.b().a(hotListBean.getId());
+        DownloadedSceneEntity a2 = glide.r_.a.n.g.f.b().a(hotListBean.getId());
         if (a2 == null) {
-            f.r.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
+            glide.r_.a.n.g.f.b().c(new DownloadedSceneEntity(null, hotListBean.getId(), hotListBean.getName(), hotListBean.getPicUrl(), hotListBean.getPicUrlTwo(), hotListBean.getVideoUrl(), hotListBean.getVip(), hotListBean.getIsHot(), hotListBean.getTips(), hotListBean.getSketchUrl(), hotListBean.getFileSize(), hotListBean.getType(), hotListBean.getRemark(), hotListBean.getForePic(), hotListBean.getMaterialTypeId(), hotListBean.getLiveType(), hotListBean.getBgBeanJson()));
         } else {
             a2.setBgBeanJson(hotListBean.getBgBeanJson());
-            f.r.a.n.g.f.b().f(a2);
+            glide.r_.a.n.g.f.b().f(a2);
         }
     }
 
@@ -458,19 +458,19 @@ public class AddBgSceneFragment extends BaseFragment {
         }
         MaterialSearchRequest materialSearchRequest = new MaterialSearchRequest();
         materialSearchRequest.setName(obj);
-        if (f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             materialSearchRequest.setLiveType(1);
         }
         this.rvSearchCj.setVisibility(0);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).l0(materialSearchRequest), new f());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).l0(materialSearchRequest), new f());
     }
 
     public final void K(MaterialHotListBean.HotListBean hotListBean, boolean z) {
         AddBgBean h2;
-        boolean d2 = f.r.a.n.g.f.b().d(hotListBean);
+        boolean d2 = glide.r_.a.n.g.f.b().d(hotListBean);
         String str = hotListBean.getName() + "." + hotListBean.getVideoUrl().split("\\.")[r1.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = f.w.a.b.a.f415f;
+        String str2 = glide.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -500,20 +500,20 @@ public class AddBgSceneFragment extends BaseFragment {
                 return;
             }
         }
-        int i2 = f.r.a.n.c.a;
+        int i2 = glide.r_.a.n.c.a;
         if (i2 == 3 || i2 == 4) {
-            f.r.a.n.c.l.clear();
+            glide.r_.a.n.c.l.clear();
         }
         if (TextUtils.isEmpty(hotListBean.getBgBeanJson())) {
-            h2 = f.r.a.n.c.g(hotListBean.getVideoUrl());
+            h2 = glide.r_.a.n.c.g(hotListBean.getVideoUrl());
             if (h2 == null) {
-                h2 = f.r.a.n.c.g(sb2);
+                h2 = glide.r_.a.n.c.g(sb2);
             }
         } else {
-            h2 = f.r.a.n.c.h(hotListBean.getVideoUrl(), hotListBean.getId());
+            h2 = glide.r_.a.n.c.h(hotListBean.getVideoUrl(), hotListBean.getId());
         }
         if (h2 != null) {
-            f.r.a.n.c.l.remove(h2);
+            glide.r_.a.n.c.l.remove(h2);
         } else {
             TextUtils.isEmpty(hotListBean.getBgBeanJson());
             AddBgBean addBgBean = new AddBgBean();
@@ -523,11 +523,11 @@ public class AddBgSceneFragment extends BaseFragment {
             addBgBean.setAddBgOrQgDownloadPath(hotListBean.getVideoUrl());
             addBgBean.setBgBeanJson(hotListBean.getBgBeanJson());
             addBgBean.setHotListBean(hotListBean);
-            if (!f.r.a.n.c.a(addBgBean)) {
+            if (!glide.r_.a.n.c.a(addBgBean)) {
                 return;
             }
         }
-        q.a.a.c.c().l(new f.r.a.d.b());
+        q.a.a.c.c().l(new glide.r_.a.d.b());
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -569,13 +569,13 @@ public class AddBgSceneFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        glide.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        glide.w_.a.m.a.a("onDestroyView");
         this.l = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {

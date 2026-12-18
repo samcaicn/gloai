@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.log.impl.c.a;
+package com.bytedance.sdk.component.log.impl.c_.a_;
 
 import org.json.JSONObject;
 

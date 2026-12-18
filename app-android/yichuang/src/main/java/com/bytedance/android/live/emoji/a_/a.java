@@ -1,11 +1,11 @@
-package com.bytedance.android.live.emoji.a;
+package com.bytedance.android.live.emoji.a_;
 
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.base.model.d.a;
+import com.bytedance.android.live.base.model.d_.a;
 import com.bytedance.android.live.emoji.e.b;
 import com.bytedance.android.livesdk.utils.bs;
 import com.bytedance.common.utility.Lists;
@@ -26,7 +26,7 @@ public class a extends RecyclerView.Adapter<com.bytedance.android.live.emoji.g.a
     private final LayoutInflater f4175b;
 
     /* renamed from: c, reason: collision with root package name */
-    private final List<com.bytedance.android.live.base.model.d.a> f4176c;
+    private final List<com.bytedance.android.live.base.model.d_.a> f4176c;
     private int d;
     private int e;
     private int f;
@@ -60,8 +60,8 @@ public class a extends RecyclerView.Adapter<com.bytedance.android.live.emoji.g.a
         this.i = (com.bytedance.android.live.emoji.c.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.emoji.c.a.class, "com.byted.broadcast.lite");
     }
 
-    public void a(List<com.bytedance.android.live.base.model.d.a> list) {
-        List<com.bytedance.android.live.base.model.d.a> c2 = c((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
+    public void a(List<com.bytedance.android.live.base.model.d_.a> list) {
+        List<com.bytedance.android.live.base.model.d_.a> c2 = c((List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"));
         this.f4176c.clear();
         if (c2 == null) {
             return;
@@ -69,8 +69,8 @@ public class a extends RecyclerView.Adapter<com.bytedance.android.live.emoji.g.a
         this.f4176c.addAll(c2);
     }
 
-    private List<com.bytedance.android.live.base.model.d.a> c(List<com.bytedance.android.live.base.model.d.a> list) {
-        List<com.bytedance.android.live.base.model.d.a> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+    private List<com.bytedance.android.live.base.model.d_.a> c(List<com.bytedance.android.live.base.model.d_.a> list) {
+        List<com.bytedance.android.live.base.model.d_.a> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         int b2 = b(list2);
         int i = this.f * b2;
         for (int i2 = 1; i2 <= b2; i2++) {
@@ -79,14 +79,14 @@ public class a extends RecyclerView.Adapter<com.bytedance.android.live.emoji.g.a
                 list2.add(i3, new com.bytedance.android.live.emoji.e.a());
             }
         }
-        com.bytedance.android.live.base.model.d.a[] aVarArr = new com.bytedance.android.live.base.model.d.a[i];
+        com.bytedance.android.live.base.model.d_.a[] aVarArr = new com.bytedance.android.live.base.model.d_.a[i];
         int i4 = 0;
         for (int i5 = 0; i5 < i; i5++) {
             aVarArr[i5] = new b();
         }
-        Iterator<com.bytedance.android.live.base.model.d.a> it = list2.iterator();
+        Iterator<com.bytedance.android.live.base.model.d_.a> it = list2.iterator();
         while (it.hasNext()) {
-            com.bytedance.android.live.base.model.d.a aVar = (com.bytedance.android.live.base.model.d.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.base.model.d.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.base.model.d_.a aVar = (com.bytedance.android.live.base.model.d_.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.live.base.model.d_.a.class, "com.byted.broadcast.lite");
             int a2 = a(i4, this.d, this.e);
             i4++;
             if (a2 < i) {
@@ -107,11 +107,11 @@ public class a extends RecyclerView.Adapter<com.bytedance.android.live.emoji.g.a
 
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public int getItemViewType(int i) {
-        return ((com.bytedance.android.live.base.model.d.a) ZeusTransformUtils.preCheckCast(this.f4176c.get(i), com.bytedance.android.live.base.model.d.a.class, "com.byted.broadcast.lite")).getType().ordinal();
+        return ((com.bytedance.android.live.base.model.d_.a) ZeusTransformUtils.preCheckCast(this.f4176c.get(i), com.bytedance.android.live.base.model.d_.a.class, "com.byted.broadcast.lite")).getType().ordinal();
     }
 
     public void a(com.bytedance.android.live.emoji.g.a aVar, int i) {
-        com.bytedance.android.live.base.model.d.a aVar2 = (com.bytedance.android.live.base.model.d.a) ZeusTransformUtils.preCheckCast(this.f4176c.get(i), com.bytedance.android.live.base.model.d.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.d_.a aVar2 = (com.bytedance.android.live.base.model.d_.a) ZeusTransformUtils.preCheckCast(this.f4176c.get(i), com.bytedance.android.live.base.model.d_.a.class, "com.byted.broadcast.lite");
         if (aVar2 == null) {
             return;
         }
@@ -139,7 +139,7 @@ public class a extends RecyclerView.Adapter<com.bytedance.android.live.emoji.g.a
         return (i2 * (i6 - (i3 * i7))) + i7 + (i5 * i4);
     }
 
-    public int b(List<com.bytedance.android.live.base.model.d.a> list) {
+    public int b(List<com.bytedance.android.live.base.model.d_.a> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (Lists.isEmpty(list2)) {
             return 0;

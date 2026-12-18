@@ -603,7 +603,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
             return;
         }
         if (f != null) {
-            f.onClick(view);
+            glide.onClick(view);
             if (ZeusTransformUtils.instanceOf(f, com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.f.class)) {
                 if (((com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.f) ZeusTransformUtils.preCheckCast(f, com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.f.class, "com.byted.broadcast.lite")).a()) {
                     dismiss();
@@ -635,7 +635,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
             getWindow().setNavigationBarColor(-16777216);
         }
         super.show();
-        com.bytedance.android.livesdk.c.a().a("MORE", this);
+        com.bytedance.android.livesdk.c_.a().a("MORE", this);
         this.y = false;
         if (this.a.contains(ToolbarButton.ROOM_INTRO)) {
             n.b c = this.r.c(ToolbarButton.ROOM_INTRO);
@@ -651,7 +651,7 @@ public class z extends com.bytedance.android.livesdk.widget.CommonBottomDialog i
 
     public void dismiss() {
         super.dismiss();
-        com.bytedance.android.livesdk.c.a().a("MORE");
+        com.bytedance.android.livesdk.c_.a().a("MORE");
     }
 
     public void a() {

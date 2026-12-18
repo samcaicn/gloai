@@ -373,7 +373,7 @@ public class LiveAirdropGiftHonorLevelWidget extends LiveWidget {
     }
 
     private void c() {
-        this.u.add(((GradeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GradeApi.class), GradeApi.class, "com.byted.broadcast.lite")).privilegeEntrance(Long.valueOf(this.s.getId()), 0, "").compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.honor.-$$Lambda$LiveAirdropGiftHonorLevelWidget$vyOwLXrPtqovdTYc4uAwqC2fVac
+        this.u.add(((GradeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GradeApi.class), GradeApi.class, "com.byted.broadcast.lite")).privilegeEntrance(Long.valueOf(this.s.getId()), 0, "").compose(com.bytedance.android.live.core.rxutils.j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.view.honor.-$$Lambda$LiveAirdropGiftHonorLevelWidget$vyOwLXrPtqovdTYc4uAwqC2fVac
             public final void accept(Object obj) {
                 LiveAirdropGiftHonorLevelWidget.this.a((d) obj);
             }

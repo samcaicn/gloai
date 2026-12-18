@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.e;
+package com.ss.bytertc.engine.e_;
 
 import android.content.Context;
 import android.media.AudioManager;
@@ -24,10 +24,10 @@ public class g extends PhoneStateListener {
     private Boolean f977e;
 
     /* renamed from: f, reason: collision with root package name */
-    private volatile com.ss.bytertc.engine.c.f f978f;
+    private volatile com.ss.bytertc.engine.c_.f f978f;
 
     /* renamed from: g, reason: collision with root package name */
-    private volatile com.ss.bytertc.engine.c.f f979g;
+    private volatile com.ss.bytertc.engine.c_.f f979g;
     private AtomicInteger h;
 
     public g(Context context, c cVar) {
@@ -97,7 +97,7 @@ public class g extends PhoneStateListener {
                 z = this.c;
             }
         }
-        a(new Runnable() { // from class: com.ss.bytertc.engine.e.-$$Lambda$g$DK-jki0o4ck4zZJq1KQM-svaRD4
+        a(new Runnable() { // from class: com.ss.bytertc.engine.e_.-$$Lambda$g$DK-jki0o4ck4zZJq1KQM-svaRD4
             @Override // java.lang.Runnable
             public final void run() {
                 g.this.a(z);
@@ -107,7 +107,7 @@ public class g extends PhoneStateListener {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void a(boolean z) {
-        this.b.a(z ? com.ss.bytertc.engine.c.c.AUDIO_PLAYBACK_DEVICE_SPEAKERPHONE : com.ss.bytertc.engine.c.c.AUDIO_PLAYBACK_DEVICE_EARPIECE);
+        this.b.a(z ? com.ss.bytertc.engine.c_.c.AUDIO_PLAYBACK_DEVICE_SPEAKERPHONE : com.ss.bytertc.engine.c_.c.AUDIO_PLAYBACK_DEVICE_EARPIECE);
     }
 
     private boolean d() {
@@ -144,8 +144,8 @@ public class g extends PhoneStateListener {
     }
 
     private void f() {
-        this.b.a(com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
-        this.b.b(com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+        this.b.a(com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
+        this.b.b(com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
     }
 
     private void g() {

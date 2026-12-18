@@ -5,7 +5,7 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.core.e.a.b;
+import com.bytedance.android.live.core.e.a_.b;
 import com.bytedance.android.livesdkapi.feed.constant.FeedStyle;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
@@ -15,8 +15,8 @@ import java.util.Map;
 public class b extends com.bytedance.android.livesdk.feed.adapter.a {
     private final FeedStyle b;
 
-    public b(Map<Integer, com.bytedance.android.live.core.g.b> map, com.bytedance.android.livesdk.feed.c.b bVar, FeedStyle feedStyle) {
-        super((Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite"));
+    public b(Map<Integer, com.bytedance.android.live.core.g.b> map, com.bytedance.android.livesdk.feed.c_.b bVar, FeedStyle feedStyle) {
+        super((Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite"));
         this.b = feedStyle;
     }
 
@@ -59,7 +59,7 @@ public class b extends com.bytedance.android.livesdk.feed.adapter.a {
         return ZeusTransformUtils.mapRes(R.layout.ttlive_item_feed_ad, "layout", "ttlive_item_feed_ad");
     }
 
-    public com.bytedance.android.livesdk.feed.c.b y() {
+    public com.bytedance.android.livesdk.feed.c_.b y() {
         return this.a;
     }
 }

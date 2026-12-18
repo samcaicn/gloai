@@ -44,7 +44,7 @@ import kotlin.u;
 public final class FloatMessageBufferQueue {
     public static final a a = new a(null);
     private ArrayDeque<b<?>> c;
-    private com.bytedance.android.live.textmessage.g.a.a<b<?>> d;
+    private com.bytedance.android.live.textmessage.g.a_.a<b<?>> d;
     private final Map<Integer, Long> h;
     private final Map<Integer, n<Long, Integer>> i;
     private final int j;
@@ -77,7 +77,7 @@ public final class FloatMessageBufferQueue {
         this.h = map;
         this.i = (Map) ZeusTransformUtils.preCheckCast(new LinkedHashMap(), Map.class, "com.byted.broadcast.lite");
         if (z) {
-            this.d = new com.bytedance.android.live.textmessage.g.a.a<>(100, (Comparator) ZeusTransformUtils.preCheckCast(new e(), Comparator.class, "com.byted.broadcast.lite"), false);
+            this.d = new com.bytedance.android.live.textmessage.g.a_.a<>(100, (Comparator) ZeusTransformUtils.preCheckCast(new e(), Comparator.class, "com.byted.broadcast.lite"), false);
         } else {
             this.c = new ArrayDeque<>(100);
         }
@@ -188,7 +188,7 @@ public final class FloatMessageBufferQueue {
                 }
             }
             if (this.o) {
-                com.bytedance.android.live.textmessage.g.a.a<b<?>> aVar = this.d;
+                com.bytedance.android.live.textmessage.g.a_.a<b<?>> aVar = this.d;
                 if (aVar == null) {
                     l.c("messageSet");
                 }
@@ -232,7 +232,7 @@ public final class FloatMessageBufferQueue {
 
     public final int a() {
         if (this.o) {
-            com.bytedance.android.live.textmessage.g.a.a<b<?>> aVar = this.d;
+            com.bytedance.android.live.textmessage.g.a_.a<b<?>> aVar = this.d;
             if (aVar == null) {
                 l.c("messageSet");
             }
@@ -248,7 +248,7 @@ public final class FloatMessageBufferQueue {
     public final b<?> b() {
         b<?> pollFirst;
         if (this.o) {
-            com.bytedance.android.live.textmessage.g.a.a<b<?>> aVar = this.d;
+            com.bytedance.android.live.textmessage.g.a_.a<b<?>> aVar = this.d;
             if (aVar == null) {
                 l.c("messageSet");
             }
@@ -282,12 +282,12 @@ public final class FloatMessageBufferQueue {
             return list;
         }
         if (this.o) {
-            com.bytedance.android.live.textmessage.g.a.a<b<?>> aVar = this.d;
+            com.bytedance.android.live.textmessage.g.a_.a<b<?>> aVar = this.d;
             if (aVar == null) {
                 l.c("messageSet");
             }
             d = kotlin.collections.s.d((Collection) ZeusTransformUtils.preCheckCast(aVar, Collection.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.live.textmessage.g.a.a<b<?>> aVar2 = this.d;
+            com.bytedance.android.live.textmessage.g.a_.a<b<?>> aVar2 = this.d;
             if (aVar2 == null) {
                 l.c("messageSet");
             }

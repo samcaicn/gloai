@@ -164,7 +164,7 @@ public abstract class i {
         if (fVar != null) {
             return fVar;
         }
-        f q2 = f.q(str, dVar);
+        f q2 = glide.q(str, dVar);
         this.f587i.put(str, q2);
         return q2;
     }

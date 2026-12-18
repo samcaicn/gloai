@@ -1,4 +1,4 @@
-package com.ss.ugc.live.a.a.b;
+package com.ss.ugc.live.a.a.b_;
 
 /* compiled from: DownloadRequest.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */

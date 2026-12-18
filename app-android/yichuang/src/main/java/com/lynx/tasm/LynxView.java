@@ -190,9 +190,9 @@ public class LynxView extends UIBody.a {
         return 0L;
     }
 
-    @Override // com.lynx.tasm.behavior.ui.UIBody.a, com.lynx.tasm.behavior.ui.a.InterfaceC0156a
+    @Override // com.lynx.tasm.behavior.ui.UIBody.a, com.lynx.tasm.behavior.ui.a_.InterfaceC0156a
     public void bindDrawChildHook(com.lynx.tasm.behavior.ui.a aVar) {
-        com.lynx.tasm.behavior.ui.a aVar2 = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.lynx.tasm.behavior.ui.a aVar2 = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.mRenderkitView != null) {
             return;
         }
@@ -440,7 +440,7 @@ public class LynxView extends UIBody.a {
         return lynxTemplateRender.l();
     }
 
-    public void setTheme(com.lynx.tasm.f.a aVar) {
+    public void setTheme(com.lynx.tasm.f_.a aVar) {
         LynxTemplateRender lynxTemplateRender = this.mLynxTemplateRender;
         if (lynxTemplateRender == null) {
             return;
@@ -456,7 +456,7 @@ public class LynxView extends UIBody.a {
         lynxTemplateRender.a(byteBuffer);
     }
 
-    public com.lynx.tasm.f.a getTheme() {
+    public com.lynx.tasm.f_.a getTheme() {
         LynxTemplateRender lynxTemplateRender = this.mLynxTemplateRender;
         if (lynxTemplateRender == null) {
             return null;
@@ -518,7 +518,7 @@ public class LynxView extends UIBody.a {
         return lynxTemplateRender.h();
     }
 
-    public com.lynx.tasm.behavior.ui.b.b getLynxKryptonHelper() {
+    public com.lynx.tasm.behavior.ui.b_.b getLynxKryptonHelper() {
         LynxTemplateRender lynxTemplateRender = this.mLynxTemplateRender;
         if (lynxTemplateRender == null) {
             return null;
@@ -634,7 +634,7 @@ public class LynxView extends UIBody.a {
             lynxTemplateRender.r();
             this.mLynxTemplateRender.n();
             this.mLynxTemplateRender = null;
-            com.lynx.tasm.behavior.b.b.b().b(this);
+            com.lynx.tasm.behavior.b_.b.b().b(this);
         }
         q qVar = this.mRenderkitView;
         if (qVar != null) {

@@ -46,17 +46,17 @@ public class f extends NativeHandlerThread {
         this.f909g = new Runnable() { // from class: com.ss.avframework.utils.f.1
             @Override // java.lang.Runnable
             public void run() {
-                if (f.this.d() || f.this.i) {
+                if (glide.this.d() || glide.this.i) {
                     return;
                 }
-                synchronized (f.this.l) {
-                    if (!f.this.d()) {
-                        f.this.i = true;
-                        Runnable runnable = f.this.h;
+                synchronized (glide.this.l) {
+                    if (!glide.this.d()) {
+                        glide.this.i = true;
+                        Runnable runnable = glide.this.h;
                         if (runnable != null) {
                             runnable.run();
                         }
-                        f.this.b();
+                        glide.this.b();
                     }
                 }
             }
@@ -81,9 +81,9 @@ public class f extends NativeHandlerThread {
             @Override // java.lang.Runnable
             public void run() {
                 try {
-                    f.super.a(str);
+                    glide.super.a(str);
                 } catch (Exception unused) {
-                    AVLog.b(6, "SafeHandlerThread", "Set name failed.current:" + f.this.getName() + ",new:" + str, null);
+                    AVLog.b(6, "SafeHandlerThread", "Set name failed.current:" + glide.this.getName() + ",new:" + str, null);
                 }
             }
         })) {
@@ -182,7 +182,7 @@ public class f extends NativeHandlerThread {
                 @Override // java.lang.Runnable
                 public void run() {
                     boolean a2;
-                    while (!f.this.f907e) {
+                    while (!glide.this.f907e) {
                         try {
                             Looper.loop();
                         } finally {

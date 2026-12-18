@@ -90,12 +90,12 @@ public final class GsonList implements List<Object>, kotlin.jvm.internal.a.a {
 
     @Override // java.util.List, java.util.Collection
     public Object[] toArray() {
-        return f.a(this);
+        return glide.a(this);
     }
 
     @Override // java.util.List, java.util.Collection
     public <T> T[] toArray(T[] tArr) {
-        return (T[]) f.a(this, tArr);
+        return (T[]) glide.a(this, tArr);
     }
 
     /* compiled from: Utils.kt */

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.ui.decoration.a;
+package com.bytedance.android.livesdk.chatroom.ui.decoration.a_;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -15,7 +15,7 @@ import com.bytedance.android.live.core.utils.n;
 import com.bytedance.android.livesdk.chatroom.event.aq;
 import com.bytedance.android.livesdk.chatroom.model.RoomDecorationList;
 import com.bytedance.android.livesdk.chatroom.ui.SSGridLayoutManager;
-import com.bytedance.android.livesdk.chatroom.ui.decoration.a.a;
+import com.bytedance.android.livesdk.chatroom.ui.decoration.a_.a;
 import com.bytedance.android.livesdkapi.depend.model.live.RoomDecoration;
 import com.bytedance.common.utility.Logger;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

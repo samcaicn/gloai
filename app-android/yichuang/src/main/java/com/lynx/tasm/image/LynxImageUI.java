@@ -77,8 +77,8 @@ public class LynxImageUI extends LynxUI<g> {
         this.a.a(getWidth(), getHeight(), this.mPaddingLeft, this.mPaddingTop, this.mPaddingRight, this.mPaddingBottom, this.mBorderLeftWidth, this.mBorderTopWidth, this.mBorderRightWidth, this.mBorderBottomWidth);
     }
 
-    public void setEvents(Map<String, com.lynx.tasm.b.a> map) {
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
+    public void setEvents(Map<String, com.lynx.tasm.b_.a> map) {
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         super.setEvents(map2);
         this.a.a(map2);
     }

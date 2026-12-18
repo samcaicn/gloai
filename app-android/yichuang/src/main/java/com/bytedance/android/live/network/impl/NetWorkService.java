@@ -5,7 +5,7 @@ import android.util.Log;
 import android.view.View;
 import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.m.e;
-import com.bytedance.android.live.network.a;
+import com.bytedance.android.live.network.a_;
 import com.bytedance.android.live.network.api.INetworkService;
 import com.bytedance.android.live.network.impl.utils.NinePatchUtil;
 import com.bytedance.android.livehostapi.foundation.IHostNetwork;
@@ -41,7 +41,7 @@ class NetWorkService implements INetworkService {
         if (e.a(INetworkService.class) == null) {
             e.a((Class<NetWorkService>) INetworkService.class, this);
             e.a((Class<NetWorkService>) IHostNetwork.class, this);
-            com.bytedance.android.live.network.b.a(new com.bytedance.android.live.network.impl.utils.e());
+            com.bytedance.android.live.network.b_.a(new com.bytedance.android.live.network.impl.utils.e());
             this.mIHostNetwork = iHostNetwork2;
             this.mCommonParamsInterceptor = com.bytedance.android.live.network.impl.interceptor.b.a();
         }
@@ -142,16 +142,16 @@ class NetWorkService implements INetworkService {
     @Override // com.bytedance.android.live.network.api.INetworkService
     public <T> b<T> getProtoDecoder(Class<T> cls) {
         if (LiveSdkInitHelper.isEnableLauncherOpt()) {
-            com.bytedance.android.live.core.b.a.c(TAG, "getProtoDecoder awaitLock start");
+            com.bytedance.android.live.core.b_.a.c(TAG, "getProtoDecoder awaitLock start");
             com.bytedance.android.livesdk.launch.b.a().b();
-            com.bytedance.android.live.core.b.a.c(TAG, "getProtoDecoder awaitLock task finish");
+            com.bytedance.android.live.core.b_.a.c(TAG, "getProtoDecoder awaitLock task finish");
             if (LiveSdkInitHelper.getLiveFeedProtoDecodersLock() != null) {
                 try {
                     LiveSdkInitHelper.getLiveFeedProtoDecodersLock().await();
                 } catch (Exception unused) {
                 }
             }
-            com.bytedance.android.live.core.b.a.c(TAG, "getProtoDecoder awaitLock finish");
+            com.bytedance.android.live.core.b_.a.c(TAG, "getProtoDecoder awaitLock finish");
         }
         b<T> bVar = (b) ZeusTransformUtils.preCheckCast(this.protoDecoderMap.get(cls), b.class, "com.byted.broadcast.lite");
         if (bVar != null) {

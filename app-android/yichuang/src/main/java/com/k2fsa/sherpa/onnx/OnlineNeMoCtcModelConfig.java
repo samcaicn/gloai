@@ -14,7 +14,7 @@ public final class OnlineNeMoCtcModelConfig {
     }
 
     public OnlineNeMoCtcModelConfig(String str) {
-        f.e(str, "model");
+        glide.e(str, "model");
         this.model = str;
     }
 
@@ -34,7 +34,7 @@ public final class OnlineNeMoCtcModelConfig {
     }
 
     public final OnlineNeMoCtcModelConfig copy(String str) {
-        f.e(str, "model");
+        glide.e(str, "model");
         return new OnlineNeMoCtcModelConfig(str);
     }
 
@@ -42,7 +42,7 @@ public final class OnlineNeMoCtcModelConfig {
         if (this == obj) {
             return true;
         }
-        return (obj instanceof OnlineNeMoCtcModelConfig) && f.a(this.model, ((OnlineNeMoCtcModelConfig) obj).model);
+        return (obj instanceof OnlineNeMoCtcModelConfig) && glide.a(this.model, ((OnlineNeMoCtcModelConfig) obj).model);
     }
 
     public final String getModel() {
@@ -54,7 +54,7 @@ public final class OnlineNeMoCtcModelConfig {
     }
 
     public final void setModel(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.model = str;
     }
 

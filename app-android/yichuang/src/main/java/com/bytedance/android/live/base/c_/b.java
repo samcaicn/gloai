@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.c;
+package com.bytedance.android.live.base.c_;
 
 /* compiled from: ApiServerException.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
@@ -64,7 +64,7 @@ public class b extends a {
         return this;
     }
 
-    @Override // com.bytedance.android.live.base.c.a, java.lang.Throwable
+    @Override // com.bytedance.android.live.base.c_.a, java.lang.Throwable
     public String getMessage() {
         return " TYPE = ApiServerException, errorMsg = " + this.f2149a + " extra = " + this.e + " " + super.getMessage();
     }

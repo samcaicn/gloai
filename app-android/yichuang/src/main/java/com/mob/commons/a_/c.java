@@ -1,4 +1,4 @@
-package com.mob.commons.a;
+package com.mob.commons.a_;
 
 import android.os.Handler;
 import android.os.Message;
@@ -10,7 +10,7 @@ import com.mob.commons.v;
 import com.mob.commons.z;
 import com.mob.tools.MDP;
 import com.mob.tools.MobLog;
-import com.mob.tools.b.h;
+import com.mob.tools.b_.h;
 import com.mob.tools.utils.DH;
 import com.mob.tools.utils.HashonHelper;
 import com.mob.tools.utils.ReflectHelper;
@@ -77,7 +77,7 @@ public abstract class c implements Runnable {
     }
 
     public boolean e() {
-        return ((Long) com.mob.commons.b.a(this.c, Long.valueOf(this.e))).longValue() != 0 && f();
+        return ((Long) com.mob.commons.b_.a(this.c, Long.valueOf(this.e))).longValue() != 0 && f();
     }
 
     public final boolean f() {
@@ -100,8 +100,8 @@ public abstract class c implements Runnable {
     }
 
     public boolean i() {
-        boolean a = com.mob.commons.b.a();
-        boolean b = com.mob.commons.b.b();
+        boolean a = com.mob.commons.b_.a();
+        boolean b = com.mob.commons.b_.b();
         if (a && b) {
             boolean e = e();
             MobLog.getInstance().d("slt : " + getClass().getSimpleName() + ", to: " + a + ", conn: " + b + ", " + this.c + ": " + e + ", key: " + a(this.c, (String) 0) + ", gp: " + l() + " , oce " + this.j + " , tt " + this.a, new Object[0]);
@@ -123,7 +123,7 @@ public abstract class c implements Runnable {
         try {
             String str = this.d;
             if (str != null) {
-                return Long.parseLong(String.valueOf(com.mob.commons.b.a(str, Long.valueOf(this.f251f))));
+                return Long.parseLong(String.valueOf(com.mob.commons.b_.a(str, Long.valueOf(this.f251f))));
             }
             return 0L;
         } catch (Throwable th) {
@@ -185,7 +185,7 @@ public abstract class c implements Runnable {
     }
 
     public <T> T a(String str, T t) {
-        return (T) com.mob.commons.b.a(str, t);
+        return (T) com.mob.commons.b_.a(str, t);
     }
 
     public TreeMap<String, Object> b(Object obj) {
@@ -214,7 +214,7 @@ public abstract class c implements Runnable {
 
     public void a(final com.mob.tools.utils.e<HashMap<String, Object>> eVar) {
         if (((Integer) a(com.mob.commons.l.a("002XfmVi"), (String) 0)).intValue() == 1) {
-            DH.requester(MobSDK.getContext()).getPosCommForce(0, 0, true, false).request(new DH.DHResponder() { // from class: com.mob.commons.a.c.1
+            DH.requester(MobSDK.getContext()).getPosCommForce(0, 0, true, false).request(new DH.DHResponder() { // from class: com.mob.commons.a_.c.1
                 @Override // com.mob.tools.utils.DH.DHResponder
                 public void onResponse(DH.DHResponse dHResponse) {
                     List<HashMap<String, Object>> a = c.this.a(dHResponse.getPosCommForce(new int[0]));
@@ -249,7 +249,7 @@ public abstract class c implements Runnable {
             hashMap2.putAll(hashMap);
         }
         if (z) {
-            a(new com.mob.tools.utils.e<HashMap<String, Object>>() { // from class: com.mob.commons.a.c.2
+            a(new com.mob.tools.utils.e<HashMap<String, Object>>() { // from class: com.mob.commons.a_.c.2
                 @Override // com.mob.tools.utils.e
                 public void a(HashMap<String, Object> hashMap3) {
                     hashMap2.put(com.mob.commons.l.a("002ei"), hashMap3);
@@ -266,7 +266,7 @@ public abstract class c implements Runnable {
         if (hashMap == null || v.a(((Long) ResHelper.forceCast(hashMap.get(com.mob.commons.f.a), Long.valueOf(System.currentTimeMillis()))).longValue(), System.currentTimeMillis())) {
             return;
         }
-        DH.requester(MobSDK.getContext()).getPosCommForce(0, 15, false, true).request(new DH.DHResponder() { // from class: com.mob.commons.a.c.3
+        DH.requester(MobSDK.getContext()).getPosCommForce(0, 15, false, true).request(new DH.DHResponder() { // from class: com.mob.commons.a_.c.3
             @Override // com.mob.tools.utils.DH.DHResponder
             public void onResponse(DH.DHResponse dHResponse) {
                 if (dHResponse.getPosCommForce(new int[0]) == null || dHResponse.getPosCommForce(new int[0]).isEmpty()) {
@@ -292,7 +292,7 @@ public abstract class c implements Runnable {
         }
         hashMap2.put(com.mob.commons.l.a("008Ffe=fkhk=fkfh$h"), Long.valueOf(currentTimeMillis));
         if (z) {
-            a(new com.mob.tools.utils.e<HashMap<String, Object>>() { // from class: com.mob.commons.a.c.4
+            a(new com.mob.tools.utils.e<HashMap<String, Object>>() { // from class: com.mob.commons.a_.c.4
                 @Override // com.mob.tools.utils.e
                 public void a(HashMap<String, Object> hashMap3) {
                     hashMap2.put(com.mob.commons.l.a("002ei"), hashMap3);
@@ -353,21 +353,21 @@ public abstract class c implements Runnable {
         final Object invokeInstanceMethod2 = ReflectHelper.invokeInstanceMethod(ReflectHelper.invokeInstanceMethod(obj, com.mob.commons.l.a("009i:fm:fUfegf$ifDhkhk"), str2), com.mob.commons.l.a("009Ggl4hk?je^hkj@fmfe"), str3, String.class);
         HashMap hashMap = new HashMap();
         hashMap.put(com.mob.commons.l.a("004%fefifkfe"), a);
-        hashMap.put(com.mob.commons.l.a("004(fhfmfkfe"), com.mob.tools.b.c.a(MobSDK.getContext()).d().ah());
+        hashMap.put(com.mob.commons.l.a("004(fhfmfkfe"), com.mob.tools.b_.c.a(MobSDK.getContext()).d().ah());
         hashMap.put(com.mob.commons.l.a("010Hhkfegjim0h%flhkfkfmVg"), Integer.valueOf(MobSDK.SDK_VERSION_CODE));
         hashMap.put(com.mob.commons.l.a("006fll,ke0h%ge"), u.a());
         hashMap.put(com.mob.commons.l.a("009fll0gnNheGfl$hk"), MobSDK.getAppSecret());
         hashMap.put(com.mob.commons.l.a("006?fefmfh%fFfkMg"), MobSDK.getDomain().getDomain());
         hashMap.put(com.mob.commons.l.a("010=ghfmflNeh9hm9kkl.hk"), Boolean.valueOf(MobSDK.checkForceHttps()));
         hashMap.put(com.mob.commons.l.a("009CghfmflPehSggWlLffjj"), Boolean.valueOf(MobSDK.checkV6()));
-        hashMap.put(com.mob.commons.l.a("004hehRgk"), Long.valueOf(((Long) com.mob.commons.b.a(com.mob.commons.l.a("004heh0gk"), 5L)).longValue()));
-        hashMap.put(com.mob.commons.l.a("002e<fe"), (String) com.mob.commons.b.a(com.mob.commons.l.a("002e%fe"), com.mob.commons.l.a("006Mjgjgjhjhjhjh")));
+        hashMap.put(com.mob.commons.l.a("004hehRgk"), Long.valueOf(((Long) com.mob.commons.b_.a(com.mob.commons.l.a("004heh0gk"), 5L)).longValue()));
+        hashMap.put(com.mob.commons.l.a("002e<fe"), (String) com.mob.commons.b_.a(com.mob.commons.l.a("002e%fe"), com.mob.commons.l.a("006Mjgjgjhjhjhjh")));
         hashMap.put("usridt", aa.d());
         hashMap.put("mdp", MDP.class.getName());
         final String fromHashMap = HashonHelper.fromHashMap(hashMap);
         ReflectHelper.invokeInstanceMethod(invokeInstanceMethod2, com.mob.commons.l.a("013.hkHhkMhfPeehGhkhkfkhhKih"), Boolean.TRUE);
         com.mob.commons.h.a().a(15);
-        UIHandler.sendEmptyMessage(0, new Handler.Callback() { // from class: com.mob.commons.a.c.5
+        UIHandler.sendEmptyMessage(0, new Handler.Callback() { // from class: com.mob.commons.a_.c.5
             @Override // android.os.Handler.Callback
             public boolean handleMessage(Message message) {
                 try {
@@ -383,7 +383,7 @@ public abstract class c implements Runnable {
     }
 
     public static long a(String str, Long l) {
-        Map map = (Map) com.mob.commons.b.a(com.mob.commons.l.a("005EhkOiNfk]k>hk"), (Object) null);
+        Map map = (Map) com.mob.commons.b_.a(com.mob.commons.l.a("005EhkOiNfk]k>hk"), (Object) null);
         if (map == null) {
             return 0L;
         }

@@ -1,10 +1,10 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import android.os.SystemClock;
 import com.bytedance.android.livesdkapi.depend.live.ILivePlayController;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.throttle.CongestionController;
-import com.bytedance.sdk.component.a.b.a.e.h;
+import com.bytedance.sdk.component.a.b.a_.e.h;
 import com.ss.android.ugc.bytex.pthread.base.proxy.PThreadPoolExecutor;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.Closeable;
@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 /* compiled from: Http2Connection.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class g implements Closeable {
-    static final ExecutorService a = new PThreadPoolExecutor(0, CongestionController.MAX_REQUEST_FREQUENCY_REALTIME, 60, TimeUnit.SECONDS, new SynchronousQueue(), com.bytedance.sdk.component.a.b.a.c.a("OkHttp Http2Connection", true));
+    static final ExecutorService a = new PThreadPoolExecutor(0, CongestionController.MAX_REQUEST_FREQUENCY_REALTIME, 60, TimeUnit.SECONDS, new SynchronousQueue(), com.bytedance.sdk.component.a.b.a_.c_.a("OkHttp Http2Connection", true));
     static final /* synthetic */ boolean s = true;
     final boolean b;
     final b c;
@@ -49,10 +49,10 @@ public final class g implements Closeable {
     /* compiled from: Http2Connection.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static abstract class b {
-        public static final b f = new b() { // from class: com.bytedance.sdk.component.a.b.a.e.g.b.1
-            @Override // com.bytedance.sdk.component.a.b.a.e.g.b
+        public static final b f = new b() { // from class: com.bytedance.sdk.component.a.b.a_.e.g.b.1
+            @Override // com.bytedance.sdk.component.a.b.a_.e.g.b
             public void a(i iVar) throws IOException {
-                iVar.a(com.bytedance.sdk.component.a.b.a.e.b.REFUSED_STREAM);
+                iVar.a(com.bytedance.sdk.component.a.b.a_.e.b.REFUSED_STREAM);
             }
         };
 
@@ -85,7 +85,7 @@ public final class g implements Closeable {
         }
         String str = aVar.b;
         this.e = str;
-        this.t = new PThreadPoolExecutor(0, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), com.bytedance.sdk.component.a.b.a.c.a(com.bytedance.sdk.component.a.b.a.c.a("OkHttp %s Push Observer", str), true));
+        this.t = new PThreadPoolExecutor(0, 1, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), com.bytedance.sdk.component.a.b.a_.c_.a(com.bytedance.sdk.component.a.b.a_.c_.a("OkHttp %s Push Observer", str), true));
         nVar.a(7, ILivePlayController.VIDEO_SIZE_MASK);
         nVar.a(5, 16384);
         this.k = nVar.d();
@@ -110,7 +110,7 @@ public final class g implements Closeable {
         return this.m.c(CongestionController.MAX_REQUEST_FREQUENCY_REALTIME);
     }
 
-    public i a(List<com.bytedance.sdk.component.a.b.a.e.c> list, boolean z) throws IOException {
+    public i a(List<com.bytedance.sdk.component.a.b.a_.e.c> list, boolean z) throws IOException {
         return b(0, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z);
     }
 
@@ -119,7 +119,7 @@ public final class g implements Closeable {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private com.bytedance.sdk.component.a.b.a.e.i b(int r11, java.util.List<com.bytedance.sdk.component.a.b.a.e.c> r12, boolean r13) throws java.io.IOException {
+    private com.bytedance.sdk.component.a.b.a_.e.i b(int r11, java.util.List<com.bytedance.sdk.component.a.b.a_.e.c> r12, boolean r13) throws java.io.IOException {
         /*
             r10 = this;
             java.lang.Class<java.util.List> r0 = java.util.List.class
@@ -128,7 +128,7 @@ public final class g implements Closeable {
             java.util.List r12 = (java.util.List) r12
             r6 = r13 ^ 1
             r4 = 0
-            com.bytedance.sdk.component.a.b.a.e.j r7 = r10.p
+            com.bytedance.sdk.component.a.b.a_.e.j r7 = r10.p
             monitor-enter(r7)
             monitor-enter(r10)     // Catch: java.lang.Throwable -> L74
             boolean r0 = r10.h     // Catch: java.lang.Throwable -> L71
@@ -136,7 +136,7 @@ public final class g implements Closeable {
             int r8 = r10.g     // Catch: java.lang.Throwable -> L71
             int r0 = r8 + 2
             r10.g = r0     // Catch: java.lang.Throwable -> L71
-            com.bytedance.sdk.component.a.b.a.e.i r9 = new com.bytedance.sdk.component.a.b.a.e.i     // Catch: java.lang.Throwable -> L71
+            com.bytedance.sdk.component.a.b.a_.e.i r9 = new com.bytedance.sdk.component.a.b.a_.e.i     // Catch: java.lang.Throwable -> L71
             r0 = r9
             r1 = r8
             r2 = r10
@@ -160,24 +160,24 @@ public final class g implements Closeable {
         L39:
             boolean r0 = r9.b()     // Catch: java.lang.Throwable -> L71
             if (r0 == 0) goto L48
-            java.util.Map<java.lang.Integer, com.bytedance.sdk.component.a.b.a.e.i> r0 = r10.d     // Catch: java.lang.Throwable -> L71
+            java.util.Map<java.lang.Integer, com.bytedance.sdk.component.a.b.a_.e.i> r0 = r10.d     // Catch: java.lang.Throwable -> L71
             java.lang.Integer r1 = java.lang.Integer.valueOf(r8)     // Catch: java.lang.Throwable -> L71
             r0.put(r1, r9)     // Catch: java.lang.Throwable -> L71
         L48:
             monitor-exit(r10)     // Catch: java.lang.Throwable -> L71
             if (r11 != 0) goto L51
-            com.bytedance.sdk.component.a.b.a.e.j r0 = r10.p     // Catch: java.lang.Throwable -> L74
+            com.bytedance.sdk.component.a.b.a_.e.j r0 = r10.p     // Catch: java.lang.Throwable -> L74
             r0.a(r6, r8, r11, r12)     // Catch: java.lang.Throwable -> L74
             goto L5a
         L51:
             boolean r0 = r10.b     // Catch: java.lang.Throwable -> L74
             if (r0 != 0) goto L63
-            com.bytedance.sdk.component.a.b.a.e.j r0 = r10.p     // Catch: java.lang.Throwable -> L74
+            com.bytedance.sdk.component.a.b.a_.e.j r0 = r10.p     // Catch: java.lang.Throwable -> L74
             r0.a(r11, r8, r12)     // Catch: java.lang.Throwable -> L74
         L5a:
             monitor-exit(r7)     // Catch: java.lang.Throwable -> L74
             if (r13 == 0) goto L62
-            com.bytedance.sdk.component.a.b.a.e.j r11 = r10.p
+            com.bytedance.sdk.component.a.b.a_.e.j r11 = r10.p
             r11.b()
         L62:
             return r9
@@ -187,7 +187,7 @@ public final class g implements Closeable {
             r11.<init>(r12)     // Catch: java.lang.Throwable -> L74
             throw r11     // Catch: java.lang.Throwable -> L74
         L6b:
-            com.bytedance.sdk.component.a.b.a.e.a r11 = new com.bytedance.sdk.component.a.b.a.e.a     // Catch: java.lang.Throwable -> L71
+            com.bytedance.sdk.component.a.b.a_.e.a r11 = new com.bytedance.sdk.component.a.b.a_.e.a     // Catch: java.lang.Throwable -> L71
             r11.<init>()     // Catch: java.lang.Throwable -> L71
             throw r11     // Catch: java.lang.Throwable -> L71
         L71:
@@ -199,7 +199,7 @@ public final class g implements Closeable {
             monitor-exit(r7)     // Catch: java.lang.Throwable -> L74
             throw r11
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a.e.g.b(int, java.util.List, boolean):com.bytedance.sdk.component.a.b.a.e.i");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a_.e.g.b(int, java.util.List, boolean):com.bytedance.sdk.component.a.b.a_.e.i");
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:17:0x002f, code lost:
@@ -223,7 +223,7 @@ public final class g implements Closeable {
             r1 = 0
             int r3 = (r12 > r1 ? 1 : (r12 == r1 ? 0 : -1))
             if (r3 != 0) goto Ld
-            com.bytedance.sdk.component.a.b.a.e.j r12 = r8.p
+            com.bytedance.sdk.component.a.b.a_.e.j r12 = r8.p
             r12.a(r10, r9, r11, r0)
             return
         Ld:
@@ -234,7 +234,7 @@ public final class g implements Closeable {
             long r3 = r8.k     // Catch: java.lang.Throwable -> L56 java.lang.InterruptedException -> L58
             int r5 = (r3 > r1 ? 1 : (r3 == r1 ? 0 : -1))
             if (r5 > 0) goto L30
-            java.util.Map<java.lang.Integer, com.bytedance.sdk.component.a.b.a.e.i> r3 = r8.d     // Catch: java.lang.Throwable -> L56 java.lang.InterruptedException -> L58
+            java.util.Map<java.lang.Integer, com.bytedance.sdk.component.a.b.a_.e.i> r3 = r8.d     // Catch: java.lang.Throwable -> L56 java.lang.InterruptedException -> L58
             java.lang.Integer r4 = java.lang.Integer.valueOf(r9)     // Catch: java.lang.Throwable -> L56 java.lang.InterruptedException -> L58
             boolean r3 = r3.containsKey(r4)     // Catch: java.lang.Throwable -> L56 java.lang.InterruptedException -> L58
             if (r3 == 0) goto L28
@@ -248,7 +248,7 @@ public final class g implements Closeable {
         L30:
             long r3 = java.lang.Math.min(r12, r3)     // Catch: java.lang.Throwable -> L56
             int r4 = (int) r3     // Catch: java.lang.Throwable -> L56
-            com.bytedance.sdk.component.a.b.a.e.j r3 = r8.p     // Catch: java.lang.Throwable -> L56
+            com.bytedance.sdk.component.a.b.a_.e.j r3 = r8.p     // Catch: java.lang.Throwable -> L56
             int r3 = r3.c()     // Catch: java.lang.Throwable -> L56
             int r3 = java.lang.Math.min(r4, r3)     // Catch: java.lang.Throwable -> L56
             long r4 = r8.k     // Catch: java.lang.Throwable -> L56
@@ -257,7 +257,7 @@ public final class g implements Closeable {
             r8.k = r4     // Catch: java.lang.Throwable -> L56
             monitor-exit(r8)     // Catch: java.lang.Throwable -> L56
             long r12 = r12 - r6
-            com.bytedance.sdk.component.a.b.a.e.j r4 = r8.p
+            com.bytedance.sdk.component.a.b.a_.e.j r4 = r8.p
             if (r10 == 0) goto L51
             int r5 = (r12 > r1 ? 1 : (r12 == r1 ? 0 : -1))
             if (r5 != 0) goto L51
@@ -281,7 +281,7 @@ public final class g implements Closeable {
         L60:
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a.e.g.a(int, boolean, com.bytedance.sdk.component.a.a.c, long):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a_.e.g.a(int, boolean, com.bytedance.sdk.component.a.a.c, long):void");
     }
 
     void a(long j) {
@@ -292,9 +292,9 @@ public final class g implements Closeable {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void a(final int i, final com.bytedance.sdk.component.a.b.a.e.b bVar) {
-        a.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s stream %d", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.1
-            @Override // com.bytedance.sdk.component.a.b.a.b
+    public void a(final int i, final com.bytedance.sdk.component.a.b.a_.e.b bVar) {
+        a.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s stream %d", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.1
+            @Override // com.bytedance.sdk.component.a.b.a_.b
             public void b() {
                 try {
                     g.this.b(i, bVar);
@@ -305,14 +305,14 @@ public final class g implements Closeable {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void b(int i, com.bytedance.sdk.component.a.b.a.e.b bVar) throws IOException {
+    public void b(int i, com.bytedance.sdk.component.a.b.a_.e.b bVar) throws IOException {
         this.p.a(i, bVar);
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void a(final int i, final long j) {
-        a.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp Window Update %s stream %d", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.2
-            @Override // com.bytedance.sdk.component.a.b.a.b
+        a.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp Window Update %s stream %d", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.2
+            @Override // com.bytedance.sdk.component.a.b.a_.b
             public void b() {
                 try {
                     g.this.p.a(i, j);
@@ -323,8 +323,8 @@ public final class g implements Closeable {
     }
 
     void a(final boolean z, final int i, final int i2, final l lVar) {
-        a.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s ping %08x%08x", new Object[]{this.e, Integer.valueOf(i), Integer.valueOf(i2)}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.3
-            @Override // com.bytedance.sdk.component.a.b.a.b
+        a.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s ping %08x%08x", new Object[]{this.e, Integer.valueOf(i), Integer.valueOf(i2)}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.3
+            @Override // com.bytedance.sdk.component.a.b.a_.b
             public void b() {
                 try {
                     g.this.b(z, i, i2, lVar);
@@ -353,24 +353,24 @@ public final class g implements Closeable {
         this.p.b();
     }
 
-    public void a(com.bytedance.sdk.component.a.b.a.e.b bVar) throws IOException {
+    public void a(com.bytedance.sdk.component.a.b.a_.e.b bVar) throws IOException {
         synchronized (this.p) {
             synchronized (this) {
                 if (this.h) {
                     return;
                 }
                 this.h = true;
-                this.p.a(this.f, bVar, com.bytedance.sdk.component.a.b.a.c.a);
+                this.p.a(this.f, bVar, com.bytedance.sdk.component.a.b.a_.c_.a);
             }
         }
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
     public void close() throws IOException {
-        a(com.bytedance.sdk.component.a.b.a.e.b.NO_ERROR, com.bytedance.sdk.component.a.b.a.e.b.CANCEL);
+        a(com.bytedance.sdk.component.a.b.a_.e.b.NO_ERROR, com.bytedance.sdk.component.a.b.a_.e.b.CANCEL);
     }
 
-    void a(com.bytedance.sdk.component.a.b.a.e.b bVar, com.bytedance.sdk.component.a.b.a.e.b bVar2) throws IOException {
+    void a(com.bytedance.sdk.component.a.b.a_.e.b bVar, com.bytedance.sdk.component.a.b.a_.e.b bVar2) throws IOException {
         i[] iVarArr;
         if (!s && Thread.holdsLock(this)) {
             throw new AssertionError();
@@ -488,14 +488,14 @@ public final class g implements Closeable {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: Http2Connection.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public class c extends com.bytedance.sdk.component.a.b.a.b implements h.b {
+    public class c extends com.bytedance.sdk.component.a.b.a_.b implements h.b {
         final h a;
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
         public void a() {
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
         public void a(int i, int i2, int i3, boolean z) {
         }
 
@@ -504,40 +504,40 @@ public final class g implements Closeable {
             this.a = hVar;
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.b
+        @Override // com.bytedance.sdk.component.a.b.a_.b
         public void b() {
             g gVar;
-            com.bytedance.sdk.component.a.b.a.e.b bVar = com.bytedance.sdk.component.a.b.a.e.b.INTERNAL_ERROR;
-            com.bytedance.sdk.component.a.b.a.e.b bVar2 = com.bytedance.sdk.component.a.b.a.e.b.INTERNAL_ERROR;
+            com.bytedance.sdk.component.a.b.a_.e.b bVar = com.bytedance.sdk.component.a.b.a_.e.b.INTERNAL_ERROR;
+            com.bytedance.sdk.component.a.b.a_.e.b bVar2 = com.bytedance.sdk.component.a.b.a_.e.b.INTERNAL_ERROR;
             try {
                 try {
                     try {
                         this.a.a(this);
                         do {
                         } while (this.a.a(false, (h.b) this));
-                        bVar = com.bytedance.sdk.component.a.b.a.e.b.NO_ERROR;
-                        bVar2 = com.bytedance.sdk.component.a.b.a.e.b.CANCEL;
+                        bVar = com.bytedance.sdk.component.a.b.a_.e.b.NO_ERROR;
+                        bVar2 = com.bytedance.sdk.component.a.b.a_.e.b.CANCEL;
                         gVar = g.this;
                     } catch (IOException unused) {
                     }
                 } catch (IOException unused2) {
-                    bVar = com.bytedance.sdk.component.a.b.a.e.b.PROTOCOL_ERROR;
-                    bVar2 = com.bytedance.sdk.component.a.b.a.e.b.PROTOCOL_ERROR;
+                    bVar = com.bytedance.sdk.component.a.b.a_.e.b.PROTOCOL_ERROR;
+                    bVar2 = com.bytedance.sdk.component.a.b.a_.e.b.PROTOCOL_ERROR;
                     gVar = g.this;
                 }
                 gVar.a(bVar, bVar2);
-                com.bytedance.sdk.component.a.b.a.c.a(this.a);
+                com.bytedance.sdk.component.a.b.a_.c_.a(this.a);
             } catch (Throwable th) {
                 try {
                     g.this.a(bVar, bVar2);
                 } catch (IOException unused3) {
                 }
-                com.bytedance.sdk.component.a.b.a.c.a(this.a);
+                com.bytedance.sdk.component.a.b.a_.c_.a(this.a);
                 throw th;
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
         public void a(boolean z, int i, com.bytedance.sdk.component.a.a.e eVar, int i2) throws IOException {
             com.bytedance.sdk.component.a.a.e eVar2 = (com.bytedance.sdk.component.a.a.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.sdk.component.a.a.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (g.this.d(i)) {
@@ -546,7 +546,7 @@ public final class g implements Closeable {
             }
             i a = g.this.a(i);
             if (a == null) {
-                g.this.a(i, com.bytedance.sdk.component.a.b.a.e.b.PROTOCOL_ERROR);
+                g.this.a(i, com.bytedance.sdk.component.a.b.a_.e.b.PROTOCOL_ERROR);
                 eVar2.h(i2);
             } else {
                 a.a(eVar2, i2);
@@ -556,9 +556,9 @@ public final class g implements Closeable {
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
-        public void a(boolean z, int i, int i2, List<com.bytedance.sdk.component.a.b.a.e.c> list) {
-            List<com.bytedance.sdk.component.a.b.a.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
+        public void a(boolean z, int i, int i2, List<com.bytedance.sdk.component.a.b.a_.e.c> list) {
+            List<com.bytedance.sdk.component.a.b.a_.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (g.this.d(i)) {
                 g.this.a(i, list2, z);
                 return;
@@ -578,15 +578,15 @@ public final class g implements Closeable {
                     final i iVar = new i(i, g.this, false, z, list2);
                     g.this.f = i;
                     g.this.d.put(Integer.valueOf(i), iVar);
-                    g.a.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s stream %d", new Object[]{g.this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.c.1
-                        @Override // com.bytedance.sdk.component.a.b.a.b
+                    g.a.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s stream %d", new Object[]{g.this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.c.1
+                        @Override // com.bytedance.sdk.component.a.b.a_.b
                         public void b() {
                             try {
                                 g.this.c.a(iVar);
                             } catch (IOException e) {
-                                com.bytedance.sdk.component.a.b.a.g.e.b().a(4, "Http2Connection.Listener failure for " + g.this.e, e);
+                                com.bytedance.sdk.component.a.b.a_.g.e.b().a(4, "Http2Connection.Listener failure for " + g.this.e, e);
                                 try {
-                                    iVar.a(com.bytedance.sdk.component.a.b.a.e.b.PROTOCOL_ERROR);
+                                    iVar.a(com.bytedance.sdk.component.a.b.a_.e.b.PROTOCOL_ERROR);
                                 } catch (IOException unused) {
                                 }
                             }
@@ -601,8 +601,8 @@ public final class g implements Closeable {
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
-        public void a(int i, com.bytedance.sdk.component.a.b.a.e.b bVar) {
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
+        public void a(int i, com.bytedance.sdk.component.a.b.a_.e.b bVar) {
             if (g.this.d(i)) {
                 g.this.c(i, bVar);
                 return;
@@ -613,7 +613,7 @@ public final class g implements Closeable {
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
         public void a(boolean z, n nVar) {
             i[] iVarArr;
             long j;
@@ -639,8 +639,8 @@ public final class g implements Closeable {
                         iVarArr = (i[]) g.this.d.values().toArray(new i[g.this.d.size()]);
                     }
                 }
-                g.a.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s settings", g.this.e) { // from class: com.bytedance.sdk.component.a.b.a.e.g.c.2
-                    @Override // com.bytedance.sdk.component.a.b.a.b
+                g.a.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s settings", g.this.e) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.c.2
+                    @Override // com.bytedance.sdk.component.a.b.a_.b
                     public void b() {
                         g.this.c.a(g.this);
                     }
@@ -657,8 +657,8 @@ public final class g implements Closeable {
         }
 
         private void a(final n nVar) {
-            g.a.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s ACK Settings", new Object[]{g.this.e}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.c.3
-                @Override // com.bytedance.sdk.component.a.b.a.b
+            g.a.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s ACK Settings", new Object[]{g.this.e}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.c.3
+                @Override // com.bytedance.sdk.component.a.b.a_.b
                 public void b() {
                     try {
                         g.this.p.a(nVar);
@@ -668,7 +668,7 @@ public final class g implements Closeable {
             });
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
         public void a(boolean z, int i, int i2) {
             if (z) {
                 l c = g.this.c(i);
@@ -681,8 +681,8 @@ public final class g implements Closeable {
             g.this.a(true, i, i2, (l) null);
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
-        public void a(int i, com.bytedance.sdk.component.a.b.a.e.b bVar, com.bytedance.sdk.component.a.a.f fVar) {
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
+        public void a(int i, com.bytedance.sdk.component.a.b.a_.e.b bVar, com.bytedance.sdk.component.a.a.f fVar) {
             i[] iVarArr;
             fVar.g();
             synchronized (g.this) {
@@ -691,13 +691,13 @@ public final class g implements Closeable {
             }
             for (i iVar : iVarArr) {
                 if (iVar.a() > i && iVar.c()) {
-                    iVar.c(com.bytedance.sdk.component.a.b.a.e.b.REFUSED_STREAM);
+                    iVar.c(com.bytedance.sdk.component.a.b.a_.e.b.REFUSED_STREAM);
                     g.this.b(iVar.a());
                 }
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
         public void a(int i, long j) {
             if (i == 0) {
                 synchronized (g.this) {
@@ -714,20 +714,20 @@ public final class g implements Closeable {
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.e.h.b
-        public void a(int i, int i2, List<com.bytedance.sdk.component.a.b.a.e.c> list) {
-            g.this.a(i2, (List<com.bytedance.sdk.component.a.b.a.e.c>) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        @Override // com.bytedance.sdk.component.a.b.a_.e.h.b
+        public void a(int i, int i2, List<com.bytedance.sdk.component.a.b.a_.e.c> list) {
+            g.this.a(i2, (List<com.bytedance.sdk.component.a.b.a_.e.c>) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
     }
 
-    void a(int i, List<com.bytedance.sdk.component.a.b.a.e.c> list) {
+    void a(int i, List<com.bytedance.sdk.component.a.b.a_.e.c> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         synchronized (this) {
             if (this.r.contains(Integer.valueOf(i))) {
-                a(i, com.bytedance.sdk.component.a.b.a.e.b.PROTOCOL_ERROR);
+                a(i, com.bytedance.sdk.component.a.b.a_.e.b.PROTOCOL_ERROR);
             } else {
                 this.r.add(Integer.valueOf(i));
-                this.t.execute(new com.bytedance.sdk.component.a.b.a.b(this, "OkHttp %s Push Request[%s]", new Object[]{this.e, Integer.valueOf(i)}, i, list2) { // from class: com.bytedance.sdk.component.a.b.a.e.g.4
+                this.t.execute(new com.bytedance.sdk.component.a.b.a_.b(this, "OkHttp %s Push Request[%s]", new Object[]{this.e, Integer.valueOf(i)}, i, list2) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.4
                     final /* synthetic */ int a;
                     final /* synthetic */ List c;
                     final /* synthetic */ g d;
@@ -738,11 +738,11 @@ public final class g implements Closeable {
                         this.c = list3;
                     }
 
-                    @Override // com.bytedance.sdk.component.a.b.a.b
+                    @Override // com.bytedance.sdk.component.a.b.a_.b
                     public void b() {
                         if (this.d.i.a(this.a, this.c)) {
                             try {
-                                this.d.p.a(this.a, com.bytedance.sdk.component.a.b.a.e.b.CANCEL);
+                                this.d.p.a(this.a, com.bytedance.sdk.component.a.b.a_.e.b.CANCEL);
                                 synchronized (this.d) {
                                     this.d.r.remove(Integer.valueOf(this.a));
                                 }
@@ -755,8 +755,8 @@ public final class g implements Closeable {
         }
     }
 
-    void a(int i, List<com.bytedance.sdk.component.a.b.a.e.c> list, boolean z) {
-        this.t.execute(new com.bytedance.sdk.component.a.b.a.b(this, "OkHttp %s Push Headers[%s]", new Object[]{this.e, Integer.valueOf(i)}, i, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z) { // from class: com.bytedance.sdk.component.a.b.a.e.g.5
+    void a(int i, List<com.bytedance.sdk.component.a.b.a_.e.c> list, boolean z) {
+        this.t.execute(new com.bytedance.sdk.component.a.b.a_.b(this, "OkHttp %s Push Headers[%s]", new Object[]{this.e, Integer.valueOf(i)}, i, (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), z) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.5
             final /* synthetic */ int a;
             final /* synthetic */ List c;
             final /* synthetic */ boolean d;
@@ -769,12 +769,12 @@ public final class g implements Closeable {
                 this.d = z;
             }
 
-            @Override // com.bytedance.sdk.component.a.b.a.b
+            @Override // com.bytedance.sdk.component.a.b.a_.b
             public void b() {
                 boolean a2 = this.e.i.a(this.a, this.c, this.d);
                 if (a2) {
                     try {
-                        this.e.p.a(this.a, com.bytedance.sdk.component.a.b.a.e.b.CANCEL);
+                        this.e.p.a(this.a, com.bytedance.sdk.component.a.b.a_.e.b.CANCEL);
                     } catch (IOException unused) {
                         return;
                     }
@@ -797,13 +797,13 @@ public final class g implements Closeable {
         if (cVar.b() != j) {
             throw new IOException(cVar.b() + " != " + i2);
         }
-        this.t.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s Push Data[%s]", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.6
-            @Override // com.bytedance.sdk.component.a.b.a.b
+        this.t.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s Push Data[%s]", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.6
+            @Override // com.bytedance.sdk.component.a.b.a_.b
             public void b() {
                 try {
                     boolean a2 = g.this.i.a(i, cVar, i2, z);
                     if (a2) {
-                        g.this.p.a(i, com.bytedance.sdk.component.a.b.a.e.b.CANCEL);
+                        g.this.p.a(i, com.bytedance.sdk.component.a.b.a_.e.b.CANCEL);
                     }
                     if (a2 || z) {
                         synchronized (g.this) {
@@ -816,9 +816,9 @@ public final class g implements Closeable {
         });
     }
 
-    void c(final int i, final com.bytedance.sdk.component.a.b.a.e.b bVar) {
-        this.t.execute(new com.bytedance.sdk.component.a.b.a.b("OkHttp %s Push Reset[%s]", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a.e.g.7
-            @Override // com.bytedance.sdk.component.a.b.a.b
+    void c(final int i, final com.bytedance.sdk.component.a.b.a_.e.b bVar) {
+        this.t.execute(new com.bytedance.sdk.component.a.b.a_.b("OkHttp %s Push Reset[%s]", new Object[]{this.e, Integer.valueOf(i)}) { // from class: com.bytedance.sdk.component.a.b.a_.e.g.7
+            @Override // com.bytedance.sdk.component.a.b.a_.b
             public void b() {
                 g.this.i.a(i, bVar);
                 synchronized (g.this) {

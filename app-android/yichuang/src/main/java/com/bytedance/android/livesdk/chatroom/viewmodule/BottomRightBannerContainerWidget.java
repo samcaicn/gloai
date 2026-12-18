@@ -32,11 +32,11 @@ import kotlin.ab;
 /* compiled from: BottomRightBannerContainerWidget.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u008d\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003*\u0001\u0017\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u00032\b\u0012\u0004\u0012\u00020\u00050\u0004:\u00016B\u0005¢\u0006\u0002\u0010\u0006J\b\u0010\u001b\u001a\u00020\u0014H\u0016J\u0006\u0010\u001c\u001a\u00020\u0010J\u001a\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010 2\b\u0010!\u001a\u0004\u0018\u00010 J\u0012\u0010\"\u001a\u00020\u001e2\b\u0010#\u001a\u0004\u0018\u00010\u0005H\u0016J \u0010$\u001a\u00020\u001e2\u000e\u0010%\u001a\n\u0012\u0006\b\u0001\u0012\u00020'0&2\u0006\u0010(\u001a\u00020\u0010H\u0016J\u001f\u0010)\u001a\u00020\u001e2\u0010\u0010*\u001a\f\u0012\u0006\b\u0001\u0012\u00020,\u0018\u00010+H\u0016¢\u0006\u0002\u0010-J\u001f\u0010.\u001a\u00020\u001e2\u0010\u0010*\u001a\f\u0012\u0006\b\u0001\u0012\u00020,\u0018\u00010+H\u0016¢\u0006\u0002\u0010-J\u0012\u0010/\u001a\u00020\u001e2\b\u00100\u001a\u0004\u0018\u000101H\u0016J\b\u00102\u001a\u00020\u001eH\u0016J\f\u00103\u001a\u00020\u001e*\u000204H\u0002J\f\u00105\u001a\u00020\u001e*\u000204H\u0002R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\u000b\u001a\u00020\fX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0011\u001a\u0004\u0018\u00010\u0012X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0013\u001a\u00020\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\fX\u0082.¢\u0006\u0002\n\u0000R\u0010\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0018R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082.¢\u0006\u0002\n\u0000¨\u00067"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/viewmodule/BottomRightBannerContainerWidget;", "Lcom/bytedance/ies/sdk/widgets/LiveRecyclableWidget;", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/BannerHolder$StateChangeListener;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "Landroidx/lifecycle/Observer;", "Lcom/bytedance/ies/sdk/widgets/KVData;", "()V", "bannerManager", "Lcom/bytedance/android/livesdk/banner/InRoomBannerManager;", "bottomRightBannerHolder", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/BottomRightBannerHolder;", "brBannerContainer", "Landroid/view/ViewGroup;", "contentViewHideController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/BottomRightBannerContainerWidget$ContentViewHideController;", "isPortrait", "", "messageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "originMarginBottom", "", "pkBannerContainer", "pkBannerShowCallback", "com/bytedance/android/livesdk/chatroom/viewmodule/BottomRightBannerContainerWidget$pkBannerShowCallback$1", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/BottomRightBannerContainerWidget$pkBannerShowCallback$1;", "pkTaskBannerHolder", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/PkTaskBannerHolder;", "getLayoutId", "isBannerLoaded", "logTextMessageWidgetAdjust", "", "status", "", "params", "onChanged", "kvData", "onHolderStateChanged", "holder", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/BannerHolder;", "Lcom/bytedance/ies/sdk/widgets/Widget;", "collapsed", "onInit", "args", "", "", "([Ljava/lang/Object;)V", "onLoad", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "onUnload", "lock", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/BottomRightBannerContainerWidget$ContentViewHideController$HideLock;", "unlock", "ContentViewHideController", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, BannerHolder.f, com.ss.ugc.live.b.a.c.g {
+public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, BannerHolder.f, com.ss.ugc.live.b.a.c_.g {
     private BottomRightBannerHolder a;
     private PkTaskBannerHolder b;
     private InRoomBannerManager c;
-    private com.ss.ugc.live.b.a.c.d d;
+    private com.ss.ugc.live.b.a.c_.d d;
     private boolean e;
     private ViewGroup f;
     private ViewGroup g;
@@ -77,7 +77,7 @@ public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget
         }
 
         public /* synthetic */ void accept(Object obj) {
-            a((com.bytedance.android.live.liveinteract.api.b.d.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.liveinteract.api.b.d.a.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.live.liveinteract.api.b.d.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.liveinteract.api.b.d.a_.class, "com.byted.broadcast.lite"));
         }
 
         public final void a(com.bytedance.android.live.liveinteract.api.b.d.a aVar) {
@@ -192,7 +192,7 @@ public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget
 
     public void b(Object[] objArr) {
         this.h.a(this.contentView);
-        com.ss.ugc.live.b.a.c.d dVar = null;
+        com.ss.ugc.live.b.a.c_.d dVar = null;
         InRoomBannerManager inRoomBannerManager = (InRoomBannerManager) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_in_room_banner_manager", (Object) null), InRoomBannerManager.class, "com.byted.broadcast.lite");
         if (inRoomBannerManager != null) {
             com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
@@ -223,10 +223,10 @@ public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget
             com.bytedance.ies.sdk.widgets.h hVar = this.subWidgetManager;
             kotlin.jvm.internal.l.b(hVar, "subWidgetManager");
             bottomRightBannerHolder.a(widget, hVar);
-            ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.live.liveinteract.api.b.d.a.class).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
-            com.ss.ugc.live.b.a.c.d dVar2 = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+            ((y) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.live.liveinteract.api.b.d.a_.class).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
+            com.ss.ugc.live.b.a.c_.d dVar2 = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
             if (dVar2 != null) {
-                dVar2.a(MessageType.BANNER_UPDATE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+                dVar2.a(MessageType.BANNER_UPDATE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
                 dVar = dVar2;
             }
             this.d = dVar;
@@ -247,9 +247,9 @@ public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget
             kotlin.jvm.internal.l.c("pkTaskBannerHolder");
         }
         pkTaskBannerHolder.k();
-        com.ss.ugc.live.b.a.c.d dVar = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar = this.d;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         this.dataCenter.a((Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         this.c = (InRoomBannerManager) ZeusTransformUtils.preCheckCast((Object) null, InRoomBannerManager.class, "com.byted.broadcast.lite");
@@ -268,10 +268,10 @@ public final class BottomRightBannerContainerWidget extends LiveRecyclableWidget
         bottomRightBannerHolder.p();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         com.bytedance.android.livesdk.chatroom.model.i iVar;
         i.a b2;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (!ZeusTransformUtils.instanceOf(bVar2, com.bytedance.android.livesdk.message.model.h.class) || (iVar = ((com.bytedance.android.livesdk.message.model.h) ZeusTransformUtils.preCheckCast(bVar2, com.bytedance.android.livesdk.message.model.h.class, "com.byted.broadcast.lite")).a) == null || (b2 = iVar.b()) == null) {
             return;
         }

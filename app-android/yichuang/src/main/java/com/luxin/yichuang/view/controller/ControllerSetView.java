@@ -33,7 +33,7 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
-import f.r.a.p.e0;
+import glide.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -353,13 +353,13 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                 ControllerSetView.this.k(225);
                 return;
             }
-            ControllerSetView.this.l(6 + f.w.a.m.f.a(pendantCustomEntity));
+            ControllerSetView.this.l(6 + glide.w_.a.m.f.a(pendantCustomEntity));
             ControllerSetView.this.rvVoice.postDelayed(new a(), 120L);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.i.a.a.a.g.b {
+    public class f implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -404,7 +404,7 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                     ControllerSetView.this.k(223);
                     return;
                 }
-                ControllerSetView.this.l(6 + f.w.a.m.f.a(usePendantCustomEntity));
+                ControllerSetView.this.l(6 + glide.w_.a.m.f.a(usePendantCustomEntity));
                 ControllerSetView.this.rvVoice.postDelayed(new a(), 120L);
                 return;
             }
@@ -423,7 +423,7 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                 ControllerSetView.this.k(224);
                 return;
             }
-            ControllerSetView.this.l(6 + f.w.a.m.f.a(usePendantCustomEntity));
+            ControllerSetView.this.l(6 + glide.w_.a.m.f.a(usePendantCustomEntity));
             ControllerSetView.this.rvVoice.postDelayed(new b(), 120L);
         }
     }
@@ -440,7 +440,7 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                 return;
             }
             int i2 = height / 2;
-            f.w.a.m.a.b("aaae", "centerPosition:" + ControllerSetView.this.m);
+            glide.w_.a.m.a.b("aaae", "centerPosition:" + ControllerSetView.this.m);
             if (ControllerSetView.this.o.findViewByPosition(ControllerSetView.this.m) != null) {
                 float bottom = r0.getBottom() - (r0.getHeight() / 2.0f);
                 float f2 = i2;
@@ -450,9 +450,9 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                 } else {
                     recyclerView.scrollBy(0, -abs);
                 }
-                f.w.a.m.a.b("aaae", "centerY:" + i2);
-                f.w.a.m.a.b("aaae", "childCenterY:" + bottom);
-                f.w.a.m.a.b("aaae", "distance:" + abs);
+                glide.w_.a.m.a.b("aaae", "centerY:" + i2);
+                glide.w_.a.m.a.b("aaae", "childCenterY:" + bottom);
+                glide.w_.a.m.a.b("aaae", "distance:" + abs);
             }
         }
 
@@ -465,12 +465,12 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
             int i3 = height / 2;
             int findFirstVisibleItemPosition = ControllerSetView.this.o.findFirstVisibleItemPosition();
             int findLastVisibleItemPosition = ControllerSetView.this.o.findLastVisibleItemPosition();
-            f.w.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
-            f.w.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
+            glide.w_.a.m.a.b("aaac", "firstItemPosition:" + findFirstVisibleItemPosition);
+            glide.w_.a.m.a.b("aaac", "lastItemPosition:" + findLastVisibleItemPosition);
             int i4 = (findLastVisibleItemPosition - findFirstVisibleItemPosition) + 1;
-            f.w.a.m.a.b("aaac", "childCount:" + i4);
+            glide.w_.a.m.a.b("aaac", "childCount:" + i4);
             ControllerSetView.this.m = (i4 / 2) + findFirstVisibleItemPosition;
-            f.w.a.m.a.b("aaac", "centerPosition:" + ControllerSetView.this.m);
+            glide.w_.a.m.a.b("aaac", "centerPosition:" + ControllerSetView.this.m);
             for (int i5 = 0; i5 < i4; i5++) {
                 View findViewByPosition = ControllerSetView.this.o.findViewByPosition(findFirstVisibleItemPosition + i5);
                 if (findViewByPosition != null) {
@@ -893,7 +893,7 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                     }
                 }
                 if (TextUtils.isEmpty(obj)) {
-                    f.w.a.m.b.f("请输入时长");
+                    glide.w_.a.m.b.f("请输入时长");
                     return;
                 }
                 long parseFloat = TextUtils.equals("按素材时长", obj) ? -1L : Float.parseFloat(obj) * 1000.0f;
@@ -909,8 +909,8 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
                 this.llSetBgLoopTime.setVisibility(8);
                 return;
             case R.id.tv_loop_type_time_set /* 2131365025 */:
-                if (!f.w.a.b.b.a && !f.w.a.b.b.f416f) {
-                    q.a.a.c.c().l(new f.r.a.d.j("需要直播端账号开通超级会员才可使用"));
+                if (!glide.w_.a.b.b.a && !glide.w_.a.b.b.f416f) {
+                    q.a.a.c.c().l(new glide.r_.a.d.j("需要直播端账号开通超级会员才可使用"));
                     return;
                 }
                 this.llSetBgLoopTime.setVisibility(0);
@@ -1028,17 +1028,17 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void setLiveCmdEvent(f.r.a.d.w r17) {
+    public void setLiveCmdEvent(glide.r_.a.d.w r17) {
         /*
             Method dump skipped, instructions count: 1786
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.view.controller.ControllerSetView.setLiveCmdEvent(f.r.a.d.w):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.view.controller.ControllerSetView.setLiveCmdEvent(glide.r_.a.d.w):void");
     }
 
     public void setTimeIndex(String str) {
         int indexOf = this.n.indexOf(str);
-        f.w.a.m.a.b("aaat", "time:" + str + ",index:" + indexOf);
+        glide.w_.a.m.a.b("aaat", "time:" + str + ",index:" + indexOf);
         if (indexOf <= 1) {
             return;
         }
@@ -1049,7 +1049,7 @@ public class ControllerSetView extends LinearLayout implements CompoundButton.On
     public void setVisibility(int i2) {
         super.setVisibility(i2);
         this.ivBgLoopTag.setImageResource(R.drawable.icon_menu_s_vip_tag);
-        if (f.w.a.b.b.a || !f.w.a.b.b.f416f) {
+        if (glide.w_.a.b.b.a || !glide.w_.a.b.b.f416f) {
             return;
         }
         this.ivBgLoopTag.setImageResource(R.drawable.icon_new_ty_tag);

@@ -1,4 +1,4 @@
-package com.ss.videoarch.a.d;
+package com.ss.videoarch.a.d_;
 
 import android.content.Context;
 import android.net.NetworkInfo;
@@ -6,8 +6,8 @@ import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
 import com.bytedance.android.openbroadcast.plugin.SystemHookUtils;
-import com.ss.videoarch.a.d.b;
-import com.ss.videoarch.a.d.e;
+import com.ss.videoarch.a.d_.b;
+import com.ss.videoarch.a.d_.e;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.net.Inet6Address;
 import java.net.InetAddress;
@@ -45,10 +45,10 @@ public final class a {
     private int j;
 
     /* compiled from: DnsHelper.java */
-    /* renamed from: com.ss.videoarch.a.d.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.videoarch.a.d_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public interface InterfaceC0055a {
-        void a(String str, String str2, com.ss.videoarch.a.a.a aVar, boolean z);
+        void a(String str, String str2, com.ss.videoarch.a.a_.a aVar, boolean z);
     }
 
     static /* synthetic */ void a(a aVar, String str, List list) {
@@ -77,7 +77,7 @@ public final class a {
     public a(Context context, ExecutorService executorService, com.ss.videoarch.a.d dVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         ExecutorService executorService2 = (ExecutorService) ZeusTransformUtils.wrapperContextForParams(executorService, ExecutorService.class, "com.byted.broadcast.lite");
-        com.ss.videoarch.a.d dVar2 = (com.ss.videoarch.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.videoarch.a.d.class, "com.byted.broadcast.lite");
+        com.ss.videoarch.a.d dVar2 = (com.ss.videoarch.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.videoarch.a.d_.class, "com.byted.broadcast.lite");
         this.f1293f = false;
         this.f1294g = null;
         this.h = false;
@@ -116,34 +116,34 @@ public final class a {
             i = a.getType();
             str2 = SystemHookUtils.getNetExtraInfo(a, "com.byted.broadcast.lite");
         }
-        int c = com.ss.videoarch.a.d.b.a().c();
+        int c = com.ss.videoarch.a.d_.b.a().c();
         boolean z3 = true;
         if (i == -1) {
             Log.d("DnsHelper", "start: NetWork may have some problems");
         } else if (i == c) {
-            String d2 = com.ss.videoarch.a.d.b.a().d();
+            String d2 = com.ss.videoarch.a.d_.b.a().d();
             if (str2 == null ? d2 != null : !(d2 != null && str2.equals(d2))) {
                 z2 = true;
             }
             z3 = z2;
         }
         if (z3) {
-            com.ss.videoarch.a.d.b.a().b();
-            com.ss.videoarch.a.d.b.a().d(str2);
-            com.ss.videoarch.a.d.b.a().a(i);
+            com.ss.videoarch.a.d_.b.a().b();
+            com.ss.videoarch.a.d_.b.a().d(str2);
+            com.ss.videoarch.a.d_.b.a().a(i);
         }
-        b.a a2 = com.ss.videoarch.a.d.b.a().a(str);
+        b.a a2 = com.ss.videoarch.a.d_.b.a().a(str);
         if (a2 != null && System.currentTimeMillis() - a2.b <= this.j && !a2.c) {
             try {
-                list2.addAll(com.ss.videoarch.a.d.b.a().b(str));
+                list2.addAll(com.ss.videoarch.a.d_.b.a().b(str));
             } catch (Exception e2) {
-                com.ss.videoarch.a.a.d.d("DnsHelper", e2.toString());
+                com.ss.videoarch.a.a_.d.d("DnsHelper", e2.toString());
             }
             a(this.f1293f, str, a2.a, null, false);
             return;
         }
         if (!this.b.isShutdown()) {
-            this.f1292e = this.b.submit(new Runnable(this, z, str, list2) { // from class: com.ss.videoarch.a.d.a.1
+            this.f1292e = this.b.submit(new Runnable(this, z, str, list2) { // from class: com.ss.videoarch.a.d_.a.1
                 final /* synthetic */ boolean a;
                 final /* synthetic */ String b;
                 final /* synthetic */ List c;
@@ -182,11 +182,11 @@ public final class a {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a(boolean z, String str, String str2, com.ss.videoarch.a.a.a aVar, boolean z2) {
+    public void a(boolean z, String str, String str2, com.ss.videoarch.a.a_.a aVar, boolean z2) {
         a(z, str, str2, (List<String>) null, aVar, z2);
     }
 
-    private void a(boolean z, String str, String str2, List<String> list, com.ss.videoarch.a.a.a aVar, boolean z2) {
+    private void a(boolean z, String str, String str2, List<String> list, com.ss.videoarch.a.a_.a aVar, boolean z2) {
         InterfaceC0055a interfaceC0055a;
         List<String> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (this.f1293f != z || (interfaceC0055a = this.i) == null) {
@@ -197,22 +197,22 @@ public final class a {
             aVar2.b = System.currentTimeMillis();
             aVar2.a = str2;
             aVar2.c = false;
-            com.ss.videoarch.a.d.b.a().a(str, aVar2);
-            com.ss.videoarch.a.d.b.a().a(str, list2);
+            com.ss.videoarch.a.d_.b.a().a(str, aVar2);
+            com.ss.videoarch.a.d_.b.a().a(str, list2);
         }
         interfaceC0055a.a(str, str2, aVar, z2);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void f(final String str) {
-        e.a(this.c, e(str), this.f1294g, new e.a() { // from class: com.ss.videoarch.a.d.a.2
-            @Override // com.ss.videoarch.a.d.e.a
+        e.a(this.c, e(str), this.f1294g, new e.a() { // from class: com.ss.videoarch.a.d_.a.2
+            @Override // com.ss.videoarch.a.d_.e.a
             public void a(JSONObject jSONObject) {
                 JSONArray optJSONArray = jSONObject.optJSONArray("ips");
                 if (optJSONArray == null || optJSONArray.length() == 0) {
                     HashMap hashMap = new HashMap();
                     hashMap.put("host", str);
-                    a.this.a(true, str, null, new com.ss.videoarch.a.a.a(-100011, "http dns response ip empty", hashMap), true);
+                    a.this.a(true, str, null, new com.ss.videoarch.a.a_.a(-100011, "http dns response ip empty", hashMap), true);
                     return;
                 }
                 String str2 = null;
@@ -224,8 +224,8 @@ public final class a {
                 a.this.a(true, str, str2, null, true);
             }
 
-            @Override // com.ss.videoarch.a.d.e.a
-            public void a(com.ss.videoarch.a.a.a aVar) {
+            @Override // com.ss.videoarch.a.d_.e.a
+            public void a(com.ss.videoarch.a.a_.a aVar) {
                 a.this.a(true, str, null, aVar, true);
             }
         });
@@ -248,21 +248,21 @@ public final class a {
                 }
             }
             if (inetAddress == null) {
-                a(false, str, null, new com.ss.videoarch.a.a.a(-100010, "", null), true);
+                a(false, str, null, new com.ss.videoarch.a.a_.a(-100010, "", null), true);
                 return;
             }
             String hostAddress2 = inetAddress.getHostAddress();
             if (ZeusTransformUtils.instanceOf(inetAddress, Inet6Address.class)) {
                 hostAddress2 = String.format("[%s]", hostAddress2);
             }
-            a(false, str, hostAddress2, list2, (com.ss.videoarch.a.a.a) null, true);
+            a(false, str, hostAddress2, list2, (com.ss.videoarch.a.a_.a) null, true);
         } catch (UnknownHostException e2) {
             Log.e("DnsHelper", "UnknownHostException :" + e2);
             HashMap hashMap = new HashMap();
             hashMap.put("reason", "Unknown host name");
             hashMap.put("host", str);
             hashMap.put("exception", e2.toString());
-            a(false, str, null, new com.ss.videoarch.a.a.a(-100010, "Unknown Host", hashMap), true);
+            a(false, str, null, new com.ss.videoarch.a.a_.a(-100010, "Unknown Host", hashMap), true);
         }
     }
 
@@ -366,7 +366,7 @@ public final class a {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private static com.ss.videoarch.a.d.a.b a(java.lang.String r7, boolean r8) {
+    private static com.ss.videoarch.a.d_.a.b a(java.lang.String r7, boolean r8) {
         /*
             if (r7 == 0) goto L4c
             int r0 = r7.length()
@@ -413,14 +413,14 @@ public final class a {
             if (r4 != r2) goto L46
             r4 = r0
         L46:
-            com.ss.videoarch.a.d.a$b r7 = new com.ss.videoarch.a.d.a$b
+            com.ss.videoarch.a.d_.a$b r7 = new com.ss.videoarch.a.d_.a$b
             r7.<init>(r3, r4, r0)
             return r7
         L4c:
             r7 = 0
             return r7
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.d.a.a(java.lang.String, boolean):com.ss.videoarch.a.d.a$b");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.d_.a.a(java.lang.String, boolean):com.ss.videoarch.a.d_.a$b");
     }
 
     public static boolean d(String str) {
@@ -434,7 +434,7 @@ public final class a {
         if (SystemClock.elapsedRealtime() - k < 300000) {
             return;
         }
-        this.b.submit(new Runnable() { // from class: com.ss.videoarch.a.d.a.3
+        this.b.submit(new Runnable() { // from class: com.ss.videoarch.a.d_.a.3
             @Override // java.lang.Runnable
             public void run() {
                 try {
@@ -442,7 +442,7 @@ public final class a {
                     if (byName != null) {
                         a.this.a = byName.getHostAddress();
                         long unused = a.k = SystemClock.elapsedRealtime();
-                        com.ss.videoarch.a.a.d.a("DnsHelper", "update dns server ip:" + a.this.a);
+                        com.ss.videoarch.a.a_.d.a("DnsHelper", "update dns server ip:" + a.this.a);
                     }
                 } catch (UnknownHostException unused2) {
                 }

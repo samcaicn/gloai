@@ -9,9 +9,9 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.TgScMainBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.e;
-import f.r.a.a.c;
+import glide.g_.a.b;
+import glide.g_.a.e;
+import glide.r_.a.a.c;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -45,7 +45,7 @@ public class TgScShenHeAdapter extends BaseRecyclerAdapter<TgScMainBean> {
         } else if (type == 2) {
             textView.setText("场景");
         } else if (type == 3) {
-            if (f.w.a.m.e.v(tgScMainBean.getUrl())) {
+            if (glide.w_.a.m.e.v(tgScMainBean.getUrl())) {
                 textView.setText("视频挂件");
             } else {
                 textView.setText("图片挂件");

@@ -11,7 +11,7 @@ public class HeifExifUtil {
         if (Build.VERSION.SDK_INT >= 24) {
             return HeifExifUtilAndroidN.a(inputStream);
         }
-        com.facebook.common.d.a.a("HeifExifUtil", "Trying to read Heif Exif information before Android N -> ignoring");
+        com.facebook.common.d.a_.a("HeifExifUtil", "Trying to read Heif Exif information before Android N -> ignoring");
         return 0;
     }
 
@@ -24,7 +24,7 @@ public class HeifExifUtil {
             try {
                 return new ExifInterface(inputStream).getAttributeInt("Orientation", 1);
             } catch (IOException e) {
-                com.facebook.common.d.a.a("HeifExifUtil", "Failed reading Heif Exif orientation -> ignoring", e);
+                com.facebook.common.d.a_.a("HeifExifUtil", "Failed reading Heif Exif orientation -> ignoring", e);
                 return 0;
             }
         }

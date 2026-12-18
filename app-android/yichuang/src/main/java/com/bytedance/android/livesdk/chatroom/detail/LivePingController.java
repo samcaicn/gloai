@@ -82,8 +82,8 @@ public class LivePingController implements IRoomPingController, WeakHandler.IHan
     private void recvPingReplay(Object obj) {
         if (this.mStarted) {
             com.bytedance.android.livesdk.chatroom.helper.f.a(this.interval, obj == null ? "" : obj.toString());
-            if (ZeusTransformUtils.instanceOf(obj, com.bytedance.android.live.base.c.b.class)) {
-                int b = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b();
+            if (ZeusTransformUtils.instanceOf(obj, com.bytedance.android.live.base.c_.b.class)) {
+                int b = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b();
                 Logger.d(TAG, "ping replay api exception, error code: " + b);
                 if (30001 == b || 30003 == b || 30004 == b) {
                     this.mListener.onPingError(b);
@@ -98,8 +98,8 @@ public class LivePingController implements IRoomPingController, WeakHandler.IHan
             }
             if (ZeusTransformUtils.instanceOf(obj, PingResult.class)) {
                 long currentTimeMillis = System.currentTimeMillis();
-                com.bytedance.android.live.core.b.a.a(2, "pingresult", this.gson.toJson(obj));
-                com.bytedance.android.live.core.b.a.a("pingresultCostTime", String.valueOf(System.currentTimeMillis() - currentTimeMillis));
+                com.bytedance.android.live.core.b_.a.a(2, "pingresult", this.gson.toJson(obj));
+                com.bytedance.android.live.core.b_.a.a("pingresultCostTime", String.valueOf(System.currentTimeMillis() - currentTimeMillis));
                 PingResult pingResult = (PingResult) ZeusTransformUtils.preCheckCast(obj, PingResult.class, "com.byted.broadcast.lite");
                 this.interval = pingResult.getNextPingInterval();
                 if (4 == pingResult.getRoomStatus() && pingResult.getRoomId() == this.mRoomId) {

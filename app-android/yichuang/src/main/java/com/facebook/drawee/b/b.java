@@ -354,7 +354,7 @@ public abstract class b<BUILDER extends b<BUILDER, REQUEST, IMAGE, INFO>, REQUES
 
     public void c(com.facebook.drawee.b.a aVar) {
         if (aVar.i() == null) {
-            aVar.a(com.facebook.drawee.f.a.a(this.c));
+            aVar.a(com.facebook.drawee.f.a_.a(this.c));
         }
     }
 
@@ -369,8 +369,5 @@ public abstract class b<BUILDER extends b<BUILDER, REQUEST, IMAGE, INFO>, REQUES
         DISK_CACHE,
         BITMAP_MEMORY_CACHE;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 }

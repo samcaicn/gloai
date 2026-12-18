@@ -10,10 +10,10 @@ import android.widget.FrameLayout;
 import android.widget.RelativeLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import f.r.a.g.e;
-import f.t.a.f;
-import f.w.a.m.c;
-import f.w.a.m.i;
+import glide.r_.a.g.e;
+import glide.t_.a.f;
+import glide.w_.a.m.c;
+import glide.w_.a.m.i;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class FlMarquee extends FrameLayout {
@@ -41,7 +41,7 @@ public class FlMarquee extends FrameLayout {
                 vibrator.vibrate(200L);
                 FlMarquee.this.performHapticFeedback(0, 2);
             }
-            if (f.w.a.b.b.A()) {
+            if (glide.w_.a.b.b.A()) {
                 FlMarquee.this.f169f = true;
             } else {
                 e.l();
@@ -58,10 +58,10 @@ public class FlMarquee extends FrameLayout {
         public void run() {
             FlMarquee flMarquee = FlMarquee.this;
             flMarquee.h = flMarquee.getHeight();
-            f.w.a.m.a.b("ddd", "minShow：" + FlMarquee.this.h);
+            glide.w_.a.m.a.b("ddd", "minShow：" + FlMarquee.this.h);
             int d = i.d("pmd_margin", -1);
-            f.w.a.m.a.b("ddd", "saveMargin：" + d);
-            int i = f.r.a.g.a.b;
+            glide.w_.a.m.a.b("ddd", "saveMargin：" + d);
+            int i = glide.r_.a.g.a.b;
             if (d > i) {
                 d = i - c.i(50.0f);
             }
@@ -97,7 +97,7 @@ public class FlMarquee extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 1) {
-            f.b("dispatchTouchEvent_ACTION_UP");
+            glide.b("dispatchTouchEvent_ACTION_UP");
             this.e.removeCallbacks(this.g);
             this.f169f = false;
         }
@@ -116,7 +116,7 @@ public class FlMarquee extends FrameLayout {
             offsetTopAndBottom((int) f2);
         }
         this.c = getBottom();
-        f.w.a.m.a.b("ddd", "bottom:" + this.c);
+        glide.w_.a.m.a.b("ddd", "bottom:" + this.c);
         RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) getLayoutParams();
         int topMargin = getTopMargin();
         layoutParams.topMargin = topMargin;
@@ -141,7 +141,7 @@ public class FlMarquee extends FrameLayout {
             offsetTopAndBottom(Math.abs(top));
             i4 = this.d - this.h;
         }
-        f.w.a.m.a.b("ddd", "bottomMargin:" + i4);
+        glide.w_.a.m.a.b("ddd", "bottomMargin:" + i4);
         return (this.d - i4) - this.h;
     }
 
@@ -149,7 +149,7 @@ public class FlMarquee extends FrameLayout {
     public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         int action = motionEvent.getAction();
         if (action == 0) {
-            this.d = f.r.a.g.a.b;
+            this.d = glide.r_.a.g.a.b;
             this.a = motionEvent.getX();
             this.b = motionEvent.getY();
             if (this.g == null) {
@@ -158,11 +158,11 @@ public class FlMarquee extends FrameLayout {
             this.e.removeCallbacks(this.g);
             this.e.postDelayed(this.g, 600L);
         } else if (action == 1) {
-            f.b("onInterceptTouchEvent_ACTION_UP");
+            glide.b("onInterceptTouchEvent_ACTION_UP");
             this.e.removeCallbacks(this.g);
             this.f169f = false;
         } else if (action == 2 && Math.abs(motionEvent.getY() - this.b) > Math.abs(motionEvent.getX() - this.a)) {
-            f.b("return true");
+            glide.b("return true");
             return true;
         }
         return super.onInterceptTouchEvent(motionEvent);
@@ -173,16 +173,16 @@ public class FlMarquee extends FrameLayout {
         int action = motionEvent.getAction();
         if (action == 0) {
             this.h = 0;
-            f.b("MoveGroup_MotionEvent.ACTION_DOWN");
+            glide.b("MoveGroup_MotionEvent.ACTION_DOWN");
             this.a = motionEvent.getX();
             this.b = motionEvent.getY();
         } else if (action == 1) {
-            f.b("onTouchEvent_ACTION_UP");
+            glide.b("onTouchEvent_ACTION_UP");
             this.e.removeCallbacks(this.g);
             this.f169f = false;
-            if (f.w.a.b.b.A()) {
+            if (glide.w_.a.b.b.A()) {
                 this.c = getBottom();
-                f.w.a.m.a.b("ddd", "bottom:" + this.c);
+                glide.w_.a.m.a.b("ddd", "bottom:" + this.c);
                 RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) getLayoutParams();
                 int topMargin = getTopMargin();
                 layoutParams.topMargin = topMargin;
@@ -195,7 +195,7 @@ public class FlMarquee extends FrameLayout {
             if (this.h <= 0) {
                 this.h = getHeight();
             }
-            f.b("downY:" + this.b + ",moveY:" + y + ",offY:" + f2);
+            glide.b("downY:" + this.b + ",moveY:" + y + ",offY:" + f2);
             if (f2 > 0.0f && this.d - getTop() > this.h) {
                 offsetTopAndBottom((int) f2);
             }

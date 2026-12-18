@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.api.data.a;
+package com.bytedance.android.live.liveinteract.api.data.a_;
 
 import com.google.gson.annotations.SerializedName;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

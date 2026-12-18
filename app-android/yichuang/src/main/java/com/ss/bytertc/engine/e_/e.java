@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.e;
+package com.ss.bytertc.engine.e_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -16,9 +16,6 @@ public class e {
         CHANNEL_STATE_LEAVE_CHANNEL,
         CHANNEL_STATE_LEAVE_CHANNEL_SUCCESS;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
     }
 
     public void a() {
@@ -31,7 +28,7 @@ public class e {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: RTCChannelState.java */
-    /* renamed from: com.ss.bytertc.engine.e.e$1, reason: invalid class name */
+    /* renamed from: com.ss.bytertc.engine.e_.e$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] a;

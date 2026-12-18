@@ -1,11 +1,11 @@
-package com.ss.avframework.livestreamv2.c.b.f;
+package com.ss.avframework.livestreamv2.c_.b_.f_;
 
 import com.ss.android.socialbase.downloader.constants.MonitorConstants;
 import com.ss.android.ugc.bytex.pthread.base.BuildConfig;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.avframework.livestreamv2.c.b.f.e;
-import com.ss.avframework.livestreamv2.c.b.f.g;
-import com.ss.avframework.livestreamv2.c.b.f.h;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.avframework.livestreamv2.c_.b_.f_.e;
+import com.ss.avframework.livestreamv2.c_.b_.f_.g;
+import com.ss.avframework.livestreamv2.c_.b_.f_.h;
 import com.ss.avframework.utils.AVLog;
 import com.ss.texturerender.TextureRenderKeys;
 import com.ss.ttm.player.MediaFormat;
@@ -21,8 +21,8 @@ import org.json.JSONObject;
 /* compiled from: InteractLogService.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class b {
-    private com.ss.bytertc.engine.e.d a;
-    private com.ss.avframework.livestreamv2.c.b.e.a b;
+    private com.ss.bytertc.engine.e_.d a;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.a b;
     private a c;
 
     /* renamed from: d, reason: collision with root package name */
@@ -63,7 +63,7 @@ public class b {
         return bVar.a((Map<String, h.a>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"));
     }
 
-    public b(com.ss.bytertc.engine.e.d dVar, com.ss.avframework.livestreamv2.c.b.e.a aVar, a aVar2) {
+    public b(com.ss.bytertc.engine.e_.d dVar, com.ss.avframework.livestreamv2.c_.b_.e_.a aVar, a aVar2) {
         a aVar3 = (a) ZeusTransformUtils.wrapperContextForParams(aVar2, a.class, "com.byted.broadcast.lite");
         this.f627d = "";
         this.f628e = "";
@@ -100,7 +100,7 @@ public class b {
         this.q = 0L;
         this.p = 0L;
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.1
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.1
             @Override // java.lang.Runnable
             public void run() {
                 String str4 = "";
@@ -132,7 +132,7 @@ public class b {
 
     public void a() {
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.5
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.5
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("call_join_channel", currentTimeMillis);
@@ -146,7 +146,7 @@ public class b {
 
     private void a(final String str, final long j) {
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.11
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.11
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b(str, currentTimeMillis);
@@ -172,7 +172,7 @@ public class b {
         a("rtc_video_first_frame_stat", this.r);
         a("rtc_audio_first_frame_stat", this.s);
         final long currentTimeMillis2 = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.12
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.12
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("rtc_leave_channel", currentTimeMillis2);
@@ -201,7 +201,7 @@ public class b {
             j = 0;
         }
         final long currentTimeMillis2 = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.2
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.2
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("rtc_leave_channel_callback", currentTimeMillis2);
@@ -220,7 +220,7 @@ public class b {
 
     public void a(final int i, final String str) {
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.3
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.3
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("rtc_occur_error", currentTimeMillis);
@@ -245,7 +245,7 @@ public class b {
         }
         this.m = true;
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.4
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.4
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("rtc_publish_stream", currentTimeMillis);
@@ -309,7 +309,7 @@ public class b {
     }
 
     public void a(e.a aVar, Map<String, h.a> map, g.a aVar2) {
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable(this, System.currentTimeMillis(), aVar, (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"), aVar2) { // from class: com.ss.avframework.livestreamv2.c.b.f.b.6
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable(this, System.currentTimeMillis(), aVar, (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"), aVar2) { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.6
             final /* synthetic */ long a;
             final /* synthetic */ e.a b;
             final /* synthetic */ Map c;
@@ -355,7 +355,7 @@ public class b {
                         }
                         b.put("message", c.toString());
                     }
-                    com.ss.avframework.livestreamv2.c.b.e.a aVar5 = this.f641e.b;
+                    com.ss.avframework.livestreamv2.c_.b_.e_.a aVar5 = this.f641e.b;
                     if (aVar5 != null) {
                         b.put("video_codec", this.f641e.a(aVar5.r().f()));
                     }
@@ -369,7 +369,7 @@ public class b {
 
     public void a(final long[] jArr) {
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.7
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.7
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("interact_connection_time", currentTimeMillis);
@@ -390,7 +390,7 @@ public class b {
 
     public void a(final String str) {
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.8
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.8
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("rtc_update_layout", currentTimeMillis);
@@ -409,7 +409,7 @@ public class b {
 
     public void b(final String str, final String str2) {
         final long currentTimeMillis = System.currentTimeMillis();
-        com.ss.avframework.livestreamv2.c.b.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.f.b.9
+        com.ss.avframework.livestreamv2.c_.b_.g.a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.f_.b.9
             @Override // java.lang.Runnable
             public void run() {
                 JSONObject b = b.this.b("rtc_engine_api_call", currentTimeMillis);
@@ -475,7 +475,7 @@ public class b {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: InteractLogService.java */
-    /* renamed from: com.ss.avframework.livestreamv2.c.b.f.b$10, reason: invalid class name */
+    /* renamed from: com.ss.avframework.livestreamv2.c_.b_.f_.b$10, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public static /* synthetic */ class AnonymousClass10 {
         static final /* synthetic */ int[] a;

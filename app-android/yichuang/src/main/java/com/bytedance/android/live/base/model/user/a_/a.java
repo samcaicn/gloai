@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.model.user.a;
+package com.bytedance.android.live.base.model.user.a_;
 
 import com.bytedance.android.live.base.model.ImageModel;
 

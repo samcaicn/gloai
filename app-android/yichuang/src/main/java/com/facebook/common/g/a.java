@@ -149,7 +149,7 @@ public final class a<T> implements Closeable, Cloneable {
                 if (this.b) {
                     return;
                 }
-                com.facebook.common.d.a.b(a, "Finalized without closing: %x %x (type = %s)", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.c)), this.c.a().getClass().getName());
+                com.facebook.common.d.a_.b(a, "Finalized without closing: %x %x (type = %s)", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.c)), this.c.a().getClass().getName());
                 close();
             }
         } finally {

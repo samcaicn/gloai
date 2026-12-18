@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.f;
+package com.bytedance.android.livesdk.feed.f_;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -59,7 +59,7 @@ public abstract class b extends a {
     public void a(FeedItem feedItem, long j) {
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         Bundle arguments = getArguments();
@@ -69,7 +69,7 @@ public abstract class b extends a {
         setUserVisibleHint(arguments.getBoolean("user_visible"));
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View onCreateView = super.onCreateView(layoutInflater, viewGroup, bundle);
         this.q = onCreateView;
@@ -81,24 +81,24 @@ public abstract class b extends a {
         this.m = (BannerSwipeRefreshLayout) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.swipe_refresh, "id", "swipe_refresh")), BannerSwipeRefreshLayout.class, "com.byted.broadcast.lite");
         ImageView imageView = (ImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.ttlive_feed_start_live, "id", "ttlive_feed_start_live")), ImageView.class, "com.byted.broadcast.lite");
         this.r = imageView;
-        imageView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$53Z1C6_UC7PoODl8k6QR2WCANTs
+        imageView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$53Z1C6_UC7PoODl8k6QR2WCANTs
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 b.this.d(view2);
             }
         });
         if (((Integer) ZeusTransformUtils.preCheckCast(LiveFeedSettings.LIVE_FEED_DOUYIN_START_LIVE_BTN.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() != 0 && TTLiveSDK.hostService().user().isLogin()) {
-            TTLiveSDK.hostService().user().requestLivePermission(new ILivePermissionCallback() { // from class: com.bytedance.android.livesdk.feed.f.b.1
+            TTLiveSDK.hostService().user().requestLivePermission(new ILivePermissionCallback() { // from class: com.bytedance.android.livesdk.feed.f_.b.1
                 @Override // com.bytedance.android.livehostapi.platform.depend.user.ILivePermissionCallback
                 public void onFailed(Throwable th) {
                     com.bytedance.android.livesdk.ao.b.fo.setValue(false);
-                    com.bytedance.android.live.core.b.a.e("BaseTabFeedFragment", th.toString());
+                    com.bytedance.android.live.core.b_.a.e("BaseTabFeedFragment", th.toString());
                 }
 
                 @Override // com.bytedance.android.livehostapi.platform.depend.user.ILivePermissionCallback
                 public void onSuccess(boolean z) {
                     com.bytedance.android.livesdk.ao.b.fo.setValue(Boolean.valueOf(z));
-                    com.bytedance.android.live.core.b.a.e("BaseTabFeedFragment", "Success");
+                    com.bytedance.android.live.core.b_.a.e("BaseTabFeedFragment", "Success");
                     b.this.i();
                     if (z) {
                         com.bytedance.android.livesdk.log.h.a().a(0);
@@ -111,7 +111,7 @@ public abstract class b extends a {
         }
         TextView textView = (TextView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.bt_start_live, "id", "bt_start_live")), TextView.class, "com.byted.broadcast.lite");
         this.s = textView;
-        textView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$6iAU_lTnqlDqvfD2kUVFik8NEdg
+        textView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$6iAU_lTnqlDqvfD2kUVFik8NEdg
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 b.this.c(view2);
@@ -119,13 +119,13 @@ public abstract class b extends a {
         });
         ImageView imageView2 = (ImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.bt_start_live2, "id", "bt_start_live2")), ImageView.class, "com.byted.broadcast.lite");
         this.t = imageView2;
-        imageView2.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$AY59ptIKebHAWleLavgEYfpnOU4
+        imageView2.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$AY59ptIKebHAWleLavgEYfpnOU4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 b.this.b(view2);
             }
         });
-        this.k.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.feed.f.b.2
+        this.k.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.feed.f_.b.2
             public void onScrollStateChanged(RecyclerView recyclerView, int i) {
                 super.onScrollStateChanged(recyclerView, i);
                 if (i != 0) {
@@ -133,7 +133,7 @@ public abstract class b extends a {
                 } else {
                     b.this.a.b(recyclerView);
                 }
-                com.bytedance.android.livesdk.feed.l.a.a().a(i);
+                com.bytedance.android.livesdk.feed.l_.a.a().a(i);
                 com.bytedance.android.live.core.performance.b a = com.bytedance.android.live.core.performance.b.a();
                 String name = c.a.c.name();
                 b bVar = b.this;
@@ -182,17 +182,17 @@ public abstract class b extends a {
         com.bytedance.android.livesdk.log.h.a().a(1);
         this.e = System.currentTimeMillis();
         if (!TTLiveSDK.hostService().user().isLogin()) {
-            TTLiveSDK.hostService().user().login((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), new ILoginCallback() { // from class: com.bytedance.android.livesdk.feed.f.b.3
+            TTLiveSDK.hostService().user().login((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), new ILoginCallback() { // from class: com.bytedance.android.livesdk.feed.f_.b.3
                 @Override // com.bytedance.android.livehostapi.platform.depend.user.ILoginCallback
                 public void onCancel(Throwable th) {
                 }
 
                 @Override // com.bytedance.android.livehostapi.platform.depend.user.ILoginCallback
                 public void onSuccess(com.bytedance.android.live.base.model.user.h hVar) {
-                    TTLiveSDK.hostService().user().requestLivePermission(new ILivePermissionCallback() { // from class: com.bytedance.android.livesdk.feed.f.b.3.1
+                    TTLiveSDK.hostService().user().requestLivePermission(new ILivePermissionCallback() { // from class: com.bytedance.android.livesdk.feed.f_.b.3.1
                         @Override // com.bytedance.android.livehostapi.platform.depend.user.ILivePermissionCallback
                         public void onFailed(Throwable th) {
-                            com.bytedance.android.live.core.b.a.e("BaseTabFeedFragment", th.toString());
+                            com.bytedance.android.live.core.b_.a.e("BaseTabFeedFragment", th.toString());
                             com.bytedance.android.livesdk.ao.b.fo.setValue(false);
                             b.this.i();
                         }
@@ -200,7 +200,7 @@ public abstract class b extends a {
                         @Override // com.bytedance.android.livehostapi.platform.depend.user.ILivePermissionCallback
                         public void onSuccess(boolean z) {
                             com.bytedance.android.livesdk.ao.b.fo.setValue(Boolean.valueOf(z));
-                            com.bytedance.android.live.core.b.a.e("BaseTabFeedFragment", "Success");
+                            com.bytedance.android.live.core.b_.a.e("BaseTabFeedFragment", "Success");
                             b.this.i();
                         }
                     });
@@ -239,9 +239,9 @@ public abstract class b extends a {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public b.a a(b.a aVar) {
-        return aVar.a(new BannerSwipeRefreshLayout.a() { // from class: com.bytedance.android.livesdk.feed.f.b.4
+        return aVar.a(new BannerSwipeRefreshLayout.a() { // from class: com.bytedance.android.livesdk.feed.f_.b.4
             @Override // com.bytedance.android.livesdk.feed.ui.BannerSwipeRefreshLayout.a
             public void a(ViewPager viewPager, View view) {
                 b.this.m.a(viewPager, view);
@@ -254,7 +254,7 @@ public abstract class b extends a {
         });
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public void setUserVisibleHint(boolean z) {
         super.setUserVisibleHint(z);
         if (!z) {
@@ -264,13 +264,13 @@ public abstract class b extends a {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public void onStop() {
         super.onStop();
         u();
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public void onResume() {
         super.onResume();
         t();
@@ -311,7 +311,7 @@ public abstract class b extends a {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public void onViewCreated(View view, Bundle bundle) {
         super.onViewCreated(view, bundle);
         this.a = (com.bytedance.android.livesdk.feed.q.b) ZeusTransformUtils.preCheckCast(ViewModelProviders.of(this, this.j.a(r())).get(com.bytedance.android.livesdk.feed.q.b.class), com.bytedance.android.livesdk.feed.q.b.class, "com.byted.broadcast.lite");
@@ -319,11 +319,11 @@ public abstract class b extends a {
         this.p = (com.bytedance.android.livesdk.feed.q.c) ZeusTransformUtils.preCheckCast(ViewModelProviders.of((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite"), this.o).get(com.bytedance.android.livesdk.feed.q.c.class), com.bytedance.android.livesdk.feed.q.c.class, "com.byted.broadcast.lite");
         h hVar = (h) ZeusTransformUtils.preCheckCast(ViewModelProviders.of(this, this.j).get(h.class), h.class, "com.byted.broadcast.lite");
         this.b = hVar;
-        hVar.d().subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$P12_lr-B-3qm0-g9ihuHxmGi8nQ
+        hVar.d().subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$P12_lr-B-3qm0-g9ihuHxmGi8nQ
             public final void accept(Object obj) {
                 b.this.a(obj);
             }
-        }, new Consumer() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$Ihsz2pkRUIazBG8QUOR5BI8JaQE
+        }, new Consumer() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$Ihsz2pkRUIazBG8QUOR5BI8JaQE
             public final void accept(Object obj) {
                 ((Throwable) obj).printStackTrace();
             }
@@ -346,7 +346,7 @@ public abstract class b extends a {
         return -1L;
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     /* renamed from: a */
     public void b(FeedItem feedItem) {
         super.b(feedItem);
@@ -356,16 +356,16 @@ public abstract class b extends a {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public com.bytedance.android.livesdk.feed.q.e m() {
         g gVar = (g) ZeusTransformUtils.preCheckCast(ViewModelProviders.of(this, this.j.a(r()).a(this)).get(A()), g.class, "com.byted.broadcast.lite");
         this.n = gVar;
-        gVar.c().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$O8_MdWFYh5fbW21WIFy9yjxQf08
+        gVar.c().observe(this, new Observer() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$O8_MdWFYh5fbW21WIFy9yjxQf08
             public final void onChanged(Object obj) {
                 b.this.a((com.bytedance.android.live.core.d.b) obj);
             }
         });
-        this.m.setOnRefreshListener(new b.InterfaceC0030b() { // from class: com.bytedance.android.livesdk.feed.f.-$$Lambda$b$G5kJOf4BnFou4Uuxo68qZSoKJiE
+        this.m.setOnRefreshListener(new b.InterfaceC0030b() { // from class: com.bytedance.android.livesdk.feed.f_.-$$Lambda$b$G5kJOf4BnFou4Uuxo68qZSoKJiE
             @Override // com.bytedance.android.live.uikit.refresh.b.InterfaceC0030b
             public final void onRefresh() {
                 b.this.k();
@@ -388,19 +388,19 @@ public abstract class b extends a {
         return g.class;
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a
+    @Override // com.bytedance.android.livesdk.feed.f_.a
     public RecyclerView.ItemDecoration v() {
         this.k.setPadding(this.k.getPaddingLeft(), this.k.getPaddingTop(), this.k.getPaddingRight(), this.k.getPaddingBottom());
         return new com.bytedance.android.livesdk.feed.ui.a();
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a, com.bytedance.android.livesdk.feed.g
+    @Override // com.bytedance.android.livesdk.feed.f_.a, com.bytedance.android.livesdk.feed.g
     public int K_() {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(LiveFeedSettings.FEED_PRELOAD.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue();
         return intValue <= 1 ? super.K_() : intValue;
     }
 
-    @Override // com.bytedance.android.livesdk.feed.f.a, com.bytedance.android.livesdk.feed.g
+    @Override // com.bytedance.android.livesdk.feed.f_.a, com.bytedance.android.livesdk.feed.g
     public final long c() {
         return r();
     }
@@ -442,7 +442,7 @@ public abstract class b extends a {
         if (i == 0) {
             if (z) {
                 this.c = true;
-                view.animate().setDuration(300L).translationY(a).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.feed.f.b.5
+                view.animate().setDuration(300L).translationY(a).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.feed.f_.b.5
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                     public void onAnimationEnd(Animator animator) {
                         view.setVisibility(8);
@@ -457,7 +457,7 @@ public abstract class b extends a {
             this.c = true;
             view.setVisibility(0);
             view.setTranslationY(a);
-            view.animate().setDuration(300L).translationY(0.0f).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.feed.f.b.6
+            view.animate().setDuration(300L).translationY(0.0f).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.feed.f_.b.6
                 @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animator) {
                     b.this.c = false;

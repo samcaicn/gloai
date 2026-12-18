@@ -4,7 +4,7 @@ import java.util.Set;
 
 @Deprecated
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
-public interface Cookie extends io.netty.handler.codec.http.cookie.Cookie {
+public interface Cookie extends io.netty.handler.codec.http.cookie_.Cookie {
     @Deprecated
     String comment();
 
@@ -41,7 +41,7 @@ public interface Cookie extends io.netty.handler.codec.http.cookie.Cookie {
     @Deprecated
     boolean isDiscard();
 
-    @Override // io.netty.handler.codec.http.cookie.Cookie
+    @Override // io.netty.handler.codec.http.cookie_.Cookie
     @Deprecated
     long maxAge();
 
@@ -57,7 +57,7 @@ public interface Cookie extends io.netty.handler.codec.http.cookie.Cookie {
     @Deprecated
     void setDiscard(boolean z);
 
-    @Override // io.netty.handler.codec.http.cookie.Cookie
+    @Override // io.netty.handler.codec.http.cookie_.Cookie
     @Deprecated
     void setMaxAge(long j2);
 

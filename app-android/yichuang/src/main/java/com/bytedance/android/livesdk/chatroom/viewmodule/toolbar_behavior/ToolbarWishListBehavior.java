@@ -86,7 +86,7 @@ public final class ToolbarWishListBehavior implements n.b {
         if (handler == null) {
             throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.schema.interfaces.IWebViewActionHandler");
         }
-        com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a = ((f) ZeusTransformUtils.preCheckCast(handler, f.class, "com.byted.broadcast.lite")).a(parse);
+        com.bytedance.android.live.browser.webview.fragment.BaseWebDialogFragment a = ((f) ZeusTransformUtils.preCheckCast(handler, glide.class, "com.byted.broadcast.lite")).a(parse);
         if (a != null) {
             try {
                 View view = this.a;

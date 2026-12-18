@@ -1,4 +1,4 @@
-package com.facebook.imagepipeline.b;
+package com.facebook.imagepipeline.b_;
 
 import android.graphics.Bitmap;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -14,7 +14,7 @@ public class a extends f {
         this.a = (com.facebook.imagepipeline.memory.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.imagepipeline.memory.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    @Override // com.facebook.imagepipeline.b.f
+    @Override // com.facebook.imagepipeline.b_.f
     public com.facebook.common.g.a<Bitmap> a(int i, int i2, Bitmap.Config config) {
         Bitmap bitmap = (Bitmap) ZeusTransformUtils.preCheckCast(this.a.a(com.facebook.imageutils.a.a(i, i2, config)), Bitmap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         h.a(bitmap.getAllocationByteCount() >= (i * i2) * com.facebook.imageutils.a.a(config));

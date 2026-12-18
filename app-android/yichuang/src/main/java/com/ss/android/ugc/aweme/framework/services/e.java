@@ -50,7 +50,7 @@ public final class e {
         }
         Set set = (Set) ZeusTransformUtils.preCheckCast(this.a.get(cls), Set.class, "com.byted.broadcast.lite");
         if (set != null && !set.isEmpty() && !z) {
-            t = (T) ((f) ZeusTransformUtils.preCheckCast(set.toArray()[0], f.class, "com.byted.broadcast.lite")).a();
+            t = (T) ((f) ZeusTransformUtils.preCheckCast(set.toArray()[0], glide.class, "com.byted.broadcast.lite")).a();
         }
         if (t != null) {
             c(cls);

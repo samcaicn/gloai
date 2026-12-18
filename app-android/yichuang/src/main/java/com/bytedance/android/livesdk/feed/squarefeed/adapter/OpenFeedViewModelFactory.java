@@ -27,7 +27,7 @@ import kotlin.t;
 public class OpenFeedViewModelFactory {
     private final FeedStyle a;
     private final IFeedLiveParams b;
-    private final com.bytedance.android.livesdk.feed.k.c c;
+    private final com.bytedance.android.livesdk.feed.k_.c c;
     private final PublishSubject<Boolean> d;
     private final IFeedActionCallback e;
 
@@ -88,7 +88,7 @@ public class OpenFeedViewModelFactory {
         }
     }
 
-    public OpenFeedViewModelFactory(FeedStyle feedStyle, IFeedLiveParams iFeedLiveParams, com.bytedance.android.livesdk.feed.k.c cVar, PublishSubject<Boolean> publishSubject, IFeedActionCallback iFeedActionCallback) {
+    public OpenFeedViewModelFactory(FeedStyle feedStyle, IFeedLiveParams iFeedLiveParams, com.bytedance.android.livesdk.feed.k_.c cVar, PublishSubject<Boolean> publishSubject, IFeedActionCallback iFeedActionCallback) {
         IFeedLiveParams iFeedLiveParams2 = (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite");
         IFeedActionCallback iFeedActionCallback2 = (IFeedActionCallback) ZeusTransformUtils.wrapperContextForParams(iFeedActionCallback, IFeedActionCallback.class, "com.byted.broadcast.lite");
         l.d(feedStyle, "feedStyle");
@@ -104,7 +104,7 @@ public class OpenFeedViewModelFactory {
     }
 
     /* renamed from: c, reason: from getter */
-    public final com.bytedance.android.livesdk.feed.k.c getC() {
+    public final com.bytedance.android.livesdk.feed.k_.c getC() {
         return this.c;
     }
 

@@ -130,7 +130,7 @@ public class cp extends i implements Comparator {
     }
 
     public int hashCode() {
-        return com.ss.android.a.a.e.c.a(17, Long.valueOf(getBaseMessage().messageId));
+        return com.ss.android.a.a.e_.c.a(17, Long.valueOf(getBaseMessage().messageId));
     }
 
     @Override // com.bytedance.android.livesdk.message.model.i

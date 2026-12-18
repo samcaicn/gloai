@@ -14,7 +14,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: BottomRightBannerPresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class d extends n<a> implements com.ss.ugc.live.b.a.c.g {
+public class d extends n<a> implements com.ss.ugc.live.b.a.c_.g {
     private final boolean a;
     private Room b;
 
@@ -53,8 +53,8 @@ public class d extends n<a> implements com.ss.ugc.live.b.a.c.g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() == null) {
             return;
         }

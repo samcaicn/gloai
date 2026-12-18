@@ -16,7 +16,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public abstract class e implements View.OnTouchListener, com.bytedance.android.livesdk.aa.a {
     protected final f a;
-    protected final com.bytedance.android.livesdk.aa.a.a b;
+    protected final com.bytedance.android.livesdk.aa.a_.a b;
     protected final d c;
     protected final g d;
     protected final b e;
@@ -327,8 +327,8 @@ public abstract class e implements View.OnTouchListener, com.bytedance.android.l
         }
     }
 
-    public e(com.bytedance.android.livesdk.aa.a.a aVar, View view, View view2, float f2, float f3, float f4) {
-        com.bytedance.android.livesdk.aa.a.a aVar2 = (com.bytedance.android.livesdk.aa.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.aa.a.a.class, "com.byted.broadcast.lite");
+    public e(com.bytedance.android.livesdk.aa.a_.a aVar, View view, View view2, float f2, float f3, float f4) {
+        com.bytedance.android.livesdk.aa.a_.a aVar2 = (com.bytedance.android.livesdk.aa.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.aa.a_.a.class, "com.byted.broadcast.lite");
         this.a = new f();
         this.g = false;
         this.h = new d.a();
@@ -373,7 +373,7 @@ public abstract class e implements View.OnTouchListener, com.bytedance.android.l
     }
 
     @Override // com.bytedance.android.livesdk.aa.a
-    public com.bytedance.android.livesdk.aa.a.a a() {
+    public com.bytedance.android.livesdk.aa.a_.a a() {
         return this.b;
     }
 

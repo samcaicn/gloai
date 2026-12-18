@@ -1,6 +1,6 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_;
 
-import com.ss.avframework.livestreamv2.c.b;
+import com.ss.avframework.livestreamv2.c_.b_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.List;
 
@@ -12,7 +12,7 @@ public class c implements b.g {
     private a f5025a;
 
     /* renamed from: b, reason: collision with root package name */
-    private com.ss.avframework.livestreamv2.c.b.e.a f5026b;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.a f5026b;
 
     /* renamed from: c, reason: collision with root package name */
     private com.bytedance.android.live.liveinteract.plantform.g.b f5027c;
@@ -22,7 +22,7 @@ public class c implements b.g {
     public interface a {
     }
 
-    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
+    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
         return "";
     }
 
@@ -34,7 +34,7 @@ public class c implements b.g {
         bVar.a("rtc_init");
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b.e.a aVar) {
+    public void a(com.ss.avframework.livestreamv2.c_.b_.e_.a aVar) {
         this.f5026b = aVar;
     }
 

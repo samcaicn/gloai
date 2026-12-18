@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.gift.util;
 
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.live.core.monitor.f;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.log.model.s;
@@ -24,7 +24,7 @@ public final class LynxGiftBannerMonitor {
 
     public final void a(String str, Long l) {
         Map a2 = ak.a(new n[]{t.a("uri", String.valueOf(str)), t.a("gift_id", String.valueOf(l))});
-        f.a("ttlive_lynx_gift_banner_click", 0, a2);
+        glide.a("ttlive_lynx_gift_banner_click", 0, a2);
         a.b("ttlive_gift_lynx_banner", "ttlive_lynx_gift_banner_click " + a2);
         h.a().a("livesdk_lynx_gift_banner_click", new Object[]{Room.class, s.class});
     }

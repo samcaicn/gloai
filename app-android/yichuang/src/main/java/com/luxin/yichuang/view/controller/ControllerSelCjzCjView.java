@@ -25,12 +25,12 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.app.CommonApp;
-import f.g.a.e;
-import f.i.a.a.a.g.d;
-import f.r.a.p.e0;
-import f.r.a.p.n;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import glide.g_.a.e;
+import glide.i_.a.a.a.g.d;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.n;
+import glide.w_.a.m.f;
+import glide.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -66,7 +66,7 @@ public class ControllerSelCjzCjView extends LinearLayout {
                 if (d <= 5) {
                     i.k("ykq_sel_cj_cunt", d + 1);
                 }
-                ControllerSelCjzCjView.this.e('i' + f.a(ControllerSelCjzCjView.this.a.getItem(i)));
+                ControllerSelCjzCjView.this.e('i' + glide.a(ControllerSelCjzCjView.this.a.getItem(i)));
             }
             n.W().V().m();
         }
@@ -101,7 +101,7 @@ public class ControllerSelCjzCjView extends LinearLayout {
             return;
         }
         if (!(this.b && this.c == 0)) {
-            e('i' + f.a(this.a.getItem(0)));
+            e('i' + glide.a(this.a.getItem(0)));
         }
         n.W().V().m();
         this.flOneUseShow.setVisibility(8);
@@ -111,7 +111,7 @@ public class ControllerSelCjzCjView extends LinearLayout {
         this.b = z;
         this.c = i;
         this.tvCjzName.setText(templateEntity.getTemplateName());
-        List list = (List) f.c().fromJson(templateEntity.getBgBeanJson(), new b(this).getType());
+        List list = (List) glide.c().fromJson(templateEntity.getBgBeanJson(), new b(this).getType());
         this.a.c(z);
         this.a.b(i);
         this.a.setList(list);
@@ -126,7 +126,7 @@ public class ControllerSelCjzCjView extends LinearLayout {
         BgBean bgBean = (BgBean) this.a.getItem(0);
         this.flOneUseShow.setVisibility(0);
         this.tvCjNameHelp.setText(bgBean.getBgName());
-        e i2 = f.g.a.b.u(CommonApp.e()).i();
+        e i2 = glide.g_.a.b.u(CommonApp.e()).i();
         i2.G0(bgBean.getBgThumbnailUrl());
         i2.Z(2131232369).i(2131232369).A0(this.ivCjCoverHelp);
         i.k("is_show_cj_sel_ykq", 1);

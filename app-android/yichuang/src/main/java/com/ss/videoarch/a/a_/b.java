@@ -1,4 +1,4 @@
-package com.ss.videoarch.a.a;
+package com.ss.videoarch.a.a_;
 
 import android.content.Context;
 import android.net.NetworkInfo;
@@ -39,7 +39,7 @@ import org.json.JSONObject;
 /* compiled from: LiveLoggerService.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class b implements Handler.Callback {
-    private static final String de = "com.ss.videoarch.a.a.b";
+    private static final String de = "com.ss.videoarch.a.a_.b";
     public String A;
     public long B;
     public int C;
@@ -297,7 +297,7 @@ public class b implements Handler.Callback {
     private long eK;
     private long eL;
     private long eM;
-    private org.apache.a.a.a.a eN;
+    private org.apache.a.a.a_.a eN;
     private InetAddress eO;
     private a eP;
     private final long eQ;
@@ -476,7 +476,7 @@ public class b implements Handler.Callback {
     public String z;
 
     public b(i iVar, com.ss.videoarch.a.b bVar, long j, long j2, Context context, int i) {
-        com.ss.videoarch.a.b bVar2 = (com.ss.videoarch.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.videoarch.a.b.class, "com.byted.broadcast.lite");
+        com.ss.videoarch.a.b bVar2 = (com.ss.videoarch.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.videoarch.a.b_.class, "com.byted.broadcast.lite");
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         this.dl = false;
         this.a = SchedulerSupport.NONE;
@@ -896,7 +896,7 @@ public class b implements Handler.Callback {
         this.dh = bVar2;
         this.dj = iVar;
         this.di = new c();
-        org.apache.a.a.a.a aVar = new org.apache.a.a.a.a();
+        org.apache.a.a.a_.a aVar = new org.apache.a.a.a_.a();
         this.eN = aVar;
         aVar.a(10000);
         this.D = j2;
@@ -1359,7 +1359,7 @@ public class b implements Handler.Callback {
             Method dump skipped, instructions count: 1065
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a.b.e(java.lang.String):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a_.b.e(java.lang.String):void");
     }
 
     public void i() {
@@ -2199,11 +2199,11 @@ public class b implements Handler.Callback {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void a(com.ss.videoarch.a.a.a r5) {
+    public void a(com.ss.videoarch.a.a_.a r5) {
         /*
             r4 = this;
             com.ss.videoarch.a.i r0 = r4.dj
-            com.ss.videoarch.a.a.c r1 = r4.di
+            com.ss.videoarch.a.a_.c r1 = r4.di
             r2 = 2
             r0.a(r1, r2)
             org.json.JSONObject r0 = r4.b()
@@ -2224,7 +2224,7 @@ public class b implements Handler.Callback {
         L30:
             org.json.JSONObject r5 = r5.put(r1, r2)     // Catch: org.json.JSONException -> L84
             java.lang.String r1 = "stream_type"
-            com.ss.videoarch.a.a.c r2 = r4.di     // Catch: org.json.JSONException -> L84
+            com.ss.videoarch.a.a_.c r2 = r4.di     // Catch: org.json.JSONException -> L84
             int r2 = r2.bo     // Catch: org.json.JSONException -> L84
             org.json.JSONObject r5 = r5.put(r1, r2)     // Catch: org.json.JSONException -> L84
             java.lang.String r1 = "suggest_format"
@@ -2268,7 +2268,7 @@ public class b implements Handler.Callback {
         L88:
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a.b.a(com.ss.videoarch.a.a.a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a_.b.a(com.ss.videoarch.a.a_.a):void");
     }
 
     public void b(long j, long j2) {
@@ -2302,7 +2302,7 @@ public class b implements Handler.Callback {
             Method dump skipped, instructions count: 224
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a.b.e(int):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a_.b.e(int):void");
     }
 
     public void b(int i, String str) {
@@ -2346,7 +2346,7 @@ public class b implements Handler.Callback {
 
     private void g(boolean z) {
         if (this.I == 1) {
-            com.ss.videoarch.a.b.c.a().a(z ? AVMDLDataLoader.KeyIsLivePlayInfoAudioMixingStart : AVMDLDataLoader.KeyIsLivePlayInfoAudioMixingEnd, this.z, -1);
+            com.ss.videoarch.a.b_.c.a().a(z ? AVMDLDataLoader.KeyIsLivePlayInfoAudioMixingStart : AVMDLDataLoader.KeyIsLivePlayInfoAudioMixingEnd, this.z, -1);
         }
         if (this.L == 1) {
             h.a().a(z ? 1008 : 1009, this.dj.K(), -1L);
@@ -3140,12 +3140,12 @@ public class b implements Handler.Callback {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private org.json.JSONObject a(com.ss.videoarch.a.a.c r18, long r19, long r21, long r23, long r25, boolean r27, long r28) throws org.json.JSONException {
+    private org.json.JSONObject a(com.ss.videoarch.a.a_.c r18, long r19, long r21, long r23, long r25, boolean r27, long r28) throws org.json.JSONException {
         /*
             Method dump skipped, instructions count: 609
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a.b.a(com.ss.videoarch.a.a.c, long, long, long, long, boolean, long):org.json.JSONObject");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.a.a_.b.a(com.ss.videoarch.a.a_.c, long, long, long, long, boolean, long):org.json.JSONObject");
     }
 
     private void K() {
@@ -3212,11 +3212,11 @@ public class b implements Handler.Callback {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void M() {
-        org.apache.a.a.a.a aVar = this.eN;
+        org.apache.a.a.a_.a aVar = this.eN;
         if (aVar == null) {
             return;
         }
-        org.apache.a.a.a.d dVar = null;
+        org.apache.a.a.a_.d dVar = null;
         try {
             aVar.a();
             InetAddress inetAddress = this.eO;
@@ -3392,7 +3392,7 @@ public class b implements Handler.Callback {
     public boolean N() {
         String str;
         int i;
-        NetworkInfo a2 = com.ss.videoarch.a.d.d.a(this.df);
+        NetworkInfo a2 = com.ss.videoarch.a.d_.d.a(this.df);
         if (a2 == null || !a2.isAvailable()) {
             str = null;
             i = -1;
@@ -3614,7 +3614,7 @@ public class b implements Handler.Callback {
             HandlerThread handlerThread = new HandlerThread("DnsHandlerThread");
             this.a = handlerThread;
             handlerThread.start();
-            this.b = new Handler(this.a.getLooper()) { // from class: com.ss.videoarch.a.a.b.a.1
+            this.b = new Handler(this.a.getLooper()) { // from class: com.ss.videoarch.a.a_.b.a.1
                 @Override // android.os.Handler
                 public void handleMessage(Message message) {
                     if (message == null || bVar.E == null || bVar.E.equals("null")) {

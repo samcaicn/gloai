@@ -10,9 +10,9 @@ import com.luxin.yichuang.bean.AddBgBean;
 import com.luxin.yichuang.bean.AddPendantBean;
 import com.luxin.yichuang.bean.TgScMainBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.e;
-import f.r.a.n.b;
-import f.r.a.n.c;
+import glide.g_.a.e;
+import glide.r_.a.n.b;
+import glide.r_.a.n.c;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -56,7 +56,7 @@ public class TgScMainAdapter extends BaseRecyclerAdapter<TgScMainBean> {
         if (this.a) {
             imageView3.setImageResource(R.drawable.icon_tg_buy_tag);
         }
-        e i = f.g.a.b.u(getContext()).i();
+        e i = glide.g_.a.b.u(getContext()).i();
         i.G0(tgScMainBean.getCover());
         i.Z(2131232369).i(2131232369).A0(imageView);
         int type = tgScMainBean.getType();
@@ -67,14 +67,14 @@ public class TgScMainAdapter extends BaseRecyclerAdapter<TgScMainBean> {
         } else if (type == 3) {
             if (tgScMainBean.isSvga()) {
                 textView.setText("SVGA");
-            } else if (f.w.a.m.e.v(tgScMainBean.getUrl())) {
+            } else if (glide.w_.a.m.e.v(tgScMainBean.getUrl())) {
                 textView.setText("视频挂件");
             } else {
                 textView.setText("图片挂件");
             }
         }
         textView2.setText(tgScMainBean.getName());
-        f.g.a.b.u(getContext()).t(tgScMainBean.getHead_image()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(imageView2);
+        glide.g_.a.b.u(getContext()).t(tgScMainBean.getHead_image()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(imageView2);
         textView3.setText(tgScMainBean.getUserName());
     }
 

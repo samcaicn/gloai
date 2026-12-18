@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a;
+package com.bytedance.sdk.component.a.b.a_;
 
 /* compiled from: NamedRunnable.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

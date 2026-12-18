@@ -10,7 +10,7 @@ import org.webrtc.m;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class RTCVideoProcessor {
-    private WeakReference<com.ss.bytertc.engine.d.a> b;
+    private WeakReference<com.ss.bytertc.engine.d_.a> b;
     private WeakReference<b> c;
 
     /* renamed from: f, reason: collision with root package name */
@@ -27,7 +27,7 @@ public class RTCVideoProcessor {
     static class a {
     }
 
-    public RTCVideoProcessor(com.ss.bytertc.engine.d.a aVar) {
+    public RTCVideoProcessor(com.ss.bytertc.engine.d_.a aVar) {
         this.b = new WeakReference<>(aVar);
         HandlerThread handlerThread = new HandlerThread("RTCVideoProcessor");
         handlerThread.start();

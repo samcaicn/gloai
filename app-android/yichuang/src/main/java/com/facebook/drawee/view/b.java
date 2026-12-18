@@ -7,12 +7,12 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.forward.EventForwardLoader;
 import com.facebook.common.internal.g;
 import com.facebook.common.internal.h;
-import com.facebook.drawee.a.b;
 import com.facebook.drawee.d.t;
 import com.facebook.drawee.d.u;
-import com.facebook.drawee.g.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import javax.annotation.Nullable;
+import com.facebook.drawee.a.b;
+import com.facebook.drawee.g.b;
 
 /* compiled from: DraweeHolder.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -86,7 +86,7 @@ public class b<DH extends com.facebook.drawee.g.b> implements u {
         if (this.a) {
             return;
         }
-        com.facebook.common.d.a.b((Class<?>) com.facebook.drawee.a.b.class, "%x: Draw requested for a non-attached controller %x. %s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.e)), toString());
+        com.facebook.common.d.a_.b((Class<?>) com.facebook.drawee.a.b.class, "%x: Draw requested for a non-attached controller %x. %s", Integer.valueOf(System.identityHashCode(this)), Integer.valueOf(System.identityHashCode(this.e)), toString());
         this.b = true;
         this.c = true;
         l();

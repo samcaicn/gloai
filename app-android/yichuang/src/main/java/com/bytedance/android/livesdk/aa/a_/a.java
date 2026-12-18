@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.aa.a;
+package com.bytedance.android.livesdk.aa.a_;
 
 import android.view.View;
 

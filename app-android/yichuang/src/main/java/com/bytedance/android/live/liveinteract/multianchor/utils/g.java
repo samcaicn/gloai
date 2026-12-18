@@ -1,7 +1,7 @@
 package com.bytedance.android.live.liveinteract.multianchor.utils;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.livesdkapi.model.CropSeiData;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;

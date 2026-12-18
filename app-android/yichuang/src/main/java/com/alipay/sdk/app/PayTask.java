@@ -7,17 +7,17 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import com.alipay.sdk.app.PayResultActivity;
-import f.c.b.a.g;
-import f.c.b.a.h;
-import f.c.b.a.i;
-import f.c.b.a.j;
-import f.c.b.c.a;
-import f.c.b.c.c;
-import f.c.b.h.b;
-import f.c.b.j.d;
-import f.c.b.j.e;
-import f.c.b.j.l;
-import f.c.b.j.n;
+import glide.c_.b.a.g;
+import glide.c_.b.a.h;
+import glide.c_.b.a.i;
+import glide.c_.b.a.j;
+import glide.c_.b.c.a;
+import glide.c_.b.c.c;
+import glide.c_.b.h.b;
+import glide.c_.b.j.d;
+import glide.c_.b.j.e;
+import glide.c_.b.j.l;
+import glide.c_.b.j.n;
 import gov.nist.core.Separators;
 import java.net.URLDecoder;
 import java.util.HashMap;
@@ -42,7 +42,7 @@ public class PayTask {
     public Activity f9278a;
 
     /* renamed from: b, reason: collision with root package name */
-    public f.c.b.k.a f9279b;
+    public glide.c_.b.k.a f9279b;
 
     /* renamed from: c, reason: collision with root package name */
     public String f9280c = "wappaygw.alipay.com/service/rest.htm";
@@ -118,8 +118,8 @@ public class PayTask {
     public PayTask(Activity activity) {
         this.f9278a = activity;
         b.a().b(this.f9278a, c.f());
-        f.c.b.a.k.a.a(activity);
-        this.f9279b = new f.c.b.k.a(activity, "去支付宝付款");
+        glide.c_.b.a.k.a.a(activity);
+        this.f9279b = new glide.c_.b.k.a(activity, "去支付宝付款");
     }
 
     public static String f(String str, List<a.C0858a> list, String str2, Activity activity) {
@@ -156,11 +156,11 @@ public class PayTask {
             try {
                 b.a().b(context, c.f());
                 long elapsedRealtime = SystemClock.elapsedRealtime() / 1000;
-                if (elapsedRealtime - f9276h < f.c.b.c.a.l().j()) {
+                if (elapsedRealtime - f9276h < glide.c_.b.c.a.l().j()) {
                     return false;
                 }
                 f9276h = elapsedRealtime;
-                f.c.b.c.a.l().b(context.getApplicationContext());
+                glide.c_.b.c.a.l().b(context.getApplicationContext());
                 return true;
             } catch (Exception e2) {
                 d.b(e2);
@@ -194,7 +194,7 @@ public class PayTask {
         return new h(this);
     }
 
-    public final String b(f.c.b.g.a aVar) {
+    public final String b(glide.c_.b.g.a aVar) {
         String[] f2 = aVar.f();
         Intent intent = new Intent(this.f9278a, (Class<?>) H5PayActivity.class);
         Bundle bundle = new Bundle();
@@ -220,38 +220,38 @@ public class PayTask {
     /* JADX WARN: Code restructure failed: missing block: B:30:0x008c, code lost:
     
         r0 = r6.f();
-        r10 = f.c.b.a.j.b(java.lang.Integer.valueOf(r0[1]).intValue(), r0[0], f.c.b.j.n.B(r0[2]));
+        r10 = glide.c_.b.a.j.b(java.lang.Integer.valueOf(r0[1]).intValue(), r0[0], glide.c_.b.j.n.B(r0[2]));
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public final java.lang.String c(f.c.b.g.a r10, java.lang.String r11) {
+    public final java.lang.String c(glide.c_.b.g.a r10, java.lang.String r11) {
         /*
             Method dump skipped, instructions count: 274
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.alipay.sdk.app.PayTask.c(f.c.b.g.a, java.lang.String):java.lang.String");
+        throw new UnsupportedOperationException("Method not decompiled: com.alipay.sdk.app.PayTask.c(glide.c_.b.g.a, java.lang.String):java.lang.String");
     }
 
     public final String d(String str) {
-        String a2 = new f.c.b.h.a(this.f9278a).a(str);
+        String a2 = new glide.c_.b.h.a(this.f9278a).a(str);
         if (a2.contains("paymethod=\"expressGateway\"")) {
             return k(a2);
         }
-        List<a.C0858a> k2 = f.c.b.c.a.l().k();
-        if (!f.c.b.c.a.l().f77145f || k2 == null) {
+        List<a.C0858a> k2 = glide.c_.b.c.a.l().k();
+        if (!glide.c_.b.c.a.l().f77145f || k2 == null) {
             k2 = i.f77120d;
         }
         if (!n.r(this.f9278a, k2)) {
-            f.c.b.a.k.a.c("biz", "LogCalledH5", "");
+            glide.c_.b.a.k.a.c("biz", "LogCalledH5", "");
             return k(a2);
         }
         e eVar = new e(this.f9278a, a());
         String d2 = eVar.d(a2);
         eVar.g();
         if (TextUtils.equals(d2, "failed") || TextUtils.equals(d2, "scheme_failed")) {
-            f.c.b.a.k.a.c("biz", "LogBindCalledH5", "");
+            glide.c_.b.a.k.a.c("biz", "LogBindCalledH5", "");
             return k(a2);
         }
         if (TextUtils.isEmpty(d2)) {
@@ -260,12 +260,12 @@ public class PayTask {
         if (!d2.contains("{\"isLogin\":\"false\"}")) {
             return d2;
         }
-        f.c.b.a.k.a.c("biz", "LogHkLoginByIntent", "");
+        glide.c_.b.a.k.a.c("biz", "LogHkLoginByIntent", "");
         return f(a2, k2, d2, this.f9278a);
     }
 
     public void dismissLoading() {
-        f.c.b.k.a aVar = this.f9279b;
+        glide.c_.b.k.a aVar = this.f9279b;
         if (aVar != null) {
             aVar.g();
             this.f9279b = null;
@@ -302,7 +302,7 @@ public class PayTask {
     }
 
     public synchronized String fetchTradeToken() {
-        return f.c.b.j.i.a(this.f9278a.getApplicationContext());
+        return glide.c_.b.j.i.a(this.f9278a.getApplicationContext());
     }
 
     public final String g(String str, Map<String, String> map) {
@@ -328,16 +328,16 @@ public class PayTask {
                 return a2;
             }
         }
-        return remove != null ? f.c.b.c.a.l().i() : "";
+        return remove != null ? glide.c_.b.c.a.l().i() : "";
     }
 
     public String getVersion() {
         return "15.6.5";
     }
 
-    public synchronized f.c.b.j.a h5Pay(String str, boolean z) {
-        f.c.b.j.a aVar;
-        aVar = new f.c.b.j.a();
+    public synchronized glide.c_.b.j.a h5Pay(String str, boolean z) {
+        glide.c_.b.j.a aVar;
+        aVar = new glide.c_.b.j.a();
         try {
             String[] split = pay(str, z).split(";");
             HashMap hashMap = new HashMap();
@@ -353,10 +353,10 @@ public class PayTask {
             }
             aVar.c(g(str, hashMap));
             if (TextUtils.isEmpty(aVar.a())) {
-                f.c.b.a.k.a.c("biz", "H5CbUrlEmpty", "");
+                glide.c_.b.a.k.a.c("biz", "H5CbUrlEmpty", "");
             }
         } catch (Throwable th) {
-            f.c.b.a.k.a.d("biz", "H5CbEx", th);
+            glide.c_.b.a.k.a.d("biz", "H5CbEx", th);
             d.b(th);
         }
         return aVar;
@@ -369,9 +369,9 @@ public class PayTask {
             if (TextUtils.isEmpty(optString) || TextUtils.isEmpty(optString2)) {
                 return;
             }
-            f.c.b.i.b.a(b.a().c()).c(optString, optString2);
+            glide.c_.b.i.b.a(b.a().c()).c(optString, optString2);
         } catch (Throwable th) {
-            f.c.b.a.k.a.d("biz", "ParserTidClientKeyEx", th);
+            glide.c_.b.a.k.a.d("biz", "ParserTidClientKeyEx", th);
         }
     }
 
@@ -419,11 +419,11 @@ public class PayTask {
             r7 = this;
             r7.showLoading()
             r0 = 0
-            f.c.b.f.f.d r1 = new f.c.b.f.f.d     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            glide.c_.b.f.f_.d r1 = new glide.c_.b.f.f_.d     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             r1.<init>()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             android.app.Activity r2 = r7.f9278a     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             android.content.Context r2 = r2.getApplicationContext()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
-            f.c.b.f.b r8 = r1.b(r2, r8)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            glide.c_.b.f.b r8 = r1.b(r2, r8)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             org.json.JSONObject r8 = r8.c()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             java.lang.String r1 = "end_code"
             java.lang.String r1 = r8.optString(r1, r0)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
@@ -431,20 +431,20 @@ public class PayTask {
             org.json.JSONObject r2 = r8.optJSONObject(r2)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             java.lang.String r3 = "onload"
             org.json.JSONObject r2 = r2.optJSONObject(r3)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
-            java.util.List r2 = f.c.b.g.a.a(r2)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            java.util.List r2 = glide.c_.b.g.a.a(r2)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             r3 = 0
             r4 = 0
         L2f:
             int r5 = r2.size()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             if (r4 >= r5) goto L4f
             java.lang.Object r5 = r2.get(r4)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
-            f.c.b.g.a r5 = (f.c.b.g.a) r5     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            glide.c_.b.g.a r5 = (glide.c_.b.g.a) r5     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             com.alipay.sdk.protocol.a r5 = r5.d()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             com.alipay.sdk.protocol.a r6 = com.alipay.sdk.protocol.a.Update     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             if (r5 != r6) goto L4c
             java.lang.Object r5 = r2.get(r4)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
-            f.c.b.g.a r5 = (f.c.b.g.a) r5     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
-            f.c.b.g.a.b(r5)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            glide.c_.b.g.a r5 = (glide.c_.b.g.a) r5     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            glide.c_.b.g.a.b(r5)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
         L4c:
             int r4 = r4 + 1
             goto L2f
@@ -455,7 +455,7 @@ public class PayTask {
             int r8 = r2.size()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             if (r3 >= r8) goto La0
             java.lang.Object r8 = r2.get(r3)     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
-            f.c.b.g.a r8 = (f.c.b.g.a) r8     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
+            glide.c_.b.g.a r8 = (glide.c_.b.g.a) r8     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             com.alipay.sdk.protocol.a r4 = r8.d()     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             com.alipay.sdk.protocol.a r5 = com.alipay.sdk.protocol.a.WapPay     // Catch: java.lang.Throwable -> L84 java.io.IOException -> L90
             if (r4 != r5) goto L71
@@ -474,10 +474,10 @@ public class PayTask {
             goto L55
         L84:
             r8 = move-exception
-            f.c.b.j.d.b(r8)     // Catch: java.lang.Throwable -> Lbe
+            glide.c_.b.j.d.b(r8)     // Catch: java.lang.Throwable -> Lbe
             java.lang.String r1 = "biz"
             java.lang.String r2 = "H5PayDataAnalysisError"
-            f.c.b.a.k.a.d(r1, r2, r8)     // Catch: java.lang.Throwable -> Lbe
+            glide.c_.b.a.k.a.d(r1, r2, r8)     // Catch: java.lang.Throwable -> Lbe
             goto La0
         L90:
             r8 = move-exception
@@ -485,7 +485,7 @@ public class PayTask {
             int r0 = r0.a()     // Catch: java.lang.Throwable -> Lbe
             com.alipay.sdk.app.k r0 = com.alipay.sdk.app.k.b(r0)     // Catch: java.lang.Throwable -> Lbe
             java.lang.String r1 = "net"
-            f.c.b.a.k.a.f(r1, r8)     // Catch: java.lang.Throwable -> Lbe
+            glide.c_.b.a.k.a.f(r1, r8)     // Catch: java.lang.Throwable -> Lbe
         La0:
             r7.dismissLoading()
             if (r0 != 0) goto Laf
@@ -496,7 +496,7 @@ public class PayTask {
             int r8 = r0.a()
             java.lang.String r0 = r0.b()
             java.lang.String r1 = ""
-            java.lang.String r8 = f.c.b.a.j.b(r8, r0, r1)
+            java.lang.String r8 = glide.c_.b.a.j.b(r8, r0, r1)
             return r8
         Lbe:
             r8 = move-exception
@@ -525,9 +525,9 @@ public class PayTask {
             i.b("");
         }
         if (str.contains("service=alipay.acquire.mr.ord.createandpay")) {
-            f.c.b.b.a.f77138c = true;
+            glide.c_.b.b.a_.f77138c = true;
         }
-        if (f.c.b.b.a.f77138c) {
+        if (glide.c_.b.b.a_.f77138c) {
             if (str.startsWith("https://wappaygw.alipay.com/home/exterfaceAssign.htm?")) {
                 str = str.substring(str.indexOf("https://wappaygw.alipay.com/home/exterfaceAssign.htm?") + 53);
             } else if (str.startsWith("https://mclient.alipay.com/home/exterfaceAssign.htm?")) {
@@ -536,19 +536,19 @@ public class PayTask {
         }
         try {
             str2 = d(str);
-            f.c.b.j.i.c(this.f9278a.getApplicationContext(), str2);
+            glide.c_.b.j.i.c(this.f9278a.getApplicationContext(), str2);
         } catch (Throwable th) {
             try {
                 String f2 = j.f();
                 d.b(th);
-                f.c.b.c.a.l().b(this.f9278a.getApplicationContext());
+                glide.c_.b.c.a.l().b(this.f9278a.getApplicationContext());
                 dismissLoading();
-                f.c.b.a.k.a.g(this.f9278a.getApplicationContext(), str);
+                glide.c_.b.a.k.a.g(this.f9278a.getApplicationContext(), str);
                 str2 = f2;
             } finally {
-                f.c.b.c.a.l().b(this.f9278a.getApplicationContext());
+                glide.c_.b.c.a.l().b(this.f9278a.getApplicationContext());
                 dismissLoading();
-                f.c.b.a.k.a.g(this.f9278a.getApplicationContext(), str);
+                glide.c_.b.a.k.a.g(this.f9278a.getApplicationContext(), str);
             }
         }
         return str2;
@@ -568,7 +568,7 @@ public class PayTask {
     }
 
     public void showLoading() {
-        f.c.b.k.a aVar = this.f9279b;
+        glide.c_.b.k.a aVar = this.f9279b;
         if (aVar != null) {
             aVar.e();
         }

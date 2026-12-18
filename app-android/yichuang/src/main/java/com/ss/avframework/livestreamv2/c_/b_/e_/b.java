@@ -1,12 +1,12 @@
-package com.ss.avframework.livestreamv2.c.b.e;
+package com.ss.avframework.livestreamv2.c_.b_.e_;
 
 import android.text.TextUtils;
-import com.ss.avframework.livestreamv2.c.b;
+import com.ss.avframework.livestreamv2.c_.b_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: InteractConfig.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public class b extends com.ss.avframework.livestreamv2.c.b.e.a {
+public class b extends com.ss.avframework.livestreamv2.c_.b_.e_.a {
     private String a;
     private b.g b;
     private String c;

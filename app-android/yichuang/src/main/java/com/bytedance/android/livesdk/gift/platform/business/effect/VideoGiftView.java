@@ -117,7 +117,7 @@ public class VideoGiftView extends FrameLayout implements View.OnClickListener {
     }
 
     public void setUserEventListener(f fVar) {
-        this.h = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+        this.h = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
     }
 
     public void a(com.bytedance.android.livesdk.gift.effect.b.a aVar, User user) {
@@ -179,13 +179,13 @@ public class VideoGiftView extends FrameLayout implements View.OnClickListener {
             return;
         }
         User f = aVar.f();
-        this.a.setUserId(f.getId());
-        if (f.getAvatarThumb() != null) {
-            this.a.setAvatarImage(f.getAvatarThumb());
+        this.a.setUserId(glide.getId());
+        if (glide.getAvatarThumb() != null) {
+            this.a.setAvatarImage(glide.getAvatarThumb());
         }
-        this.a.setAvatarBorder(f.getBorder() != null ? f.getBorder().a() : null);
-        if (f.getUserHonor() != null && f.getUserHonor().e() != null) {
-            this.a.setHonorImage(f.getUserHonor().e());
+        this.a.setAvatarBorder(glide.getBorder() != null ? glide.getBorder().a() : null);
+        if (glide.getUserHonor() != null && glide.getUserHonor().e() != null) {
+            this.a.setHonorImage(glide.getUserHonor().e());
         }
         this.a.setUserNameText(a(f));
         if (aVar.k() != null) {

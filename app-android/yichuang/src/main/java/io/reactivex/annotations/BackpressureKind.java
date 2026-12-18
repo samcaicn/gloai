@@ -11,7 +11,4 @@ public enum BackpressureKind {
     ERROR,
     NONE;
 
-    public static BackpressureKind valueOf(String str) {
-        return (BackpressureKind) ZeusTransformUtils.preCheckCast(Enum.valueOf(BackpressureKind.class, str), BackpressureKind.class, "com.byted.broadcast.lite");
-    }
 }

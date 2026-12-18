@@ -52,7 +52,7 @@ import kotlin.jvm.internal.aa;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000¾\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010%\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\"\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\n\u0002\u0010 \n\u0002\b\u0011\n\u0002\u0018\u0002\n\u0002\b\u0018\n\u0002\u0010\u0003\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0012\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u000b\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u0003:\u0002\u0097\u0001B\u001d\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\u0006\u0010\u0006\u001a\u00020\u0007\u0012\u0006\u0010\b\u001a\u00020\t¢\u0006\u0002\u0010\nJ\u0010\u00106\u001a\u0002072\u0006\u00108\u001a\u00020\u0002H\u0002J\u0016\u00109\u001a\u0002072\f\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00020\u001bH\u0016J\b\u0010;\u001a\u000207H\u0016J\u001e\u0010<\u001a\u00020\u00162\f\u0010=\u001a\b\u0012\u0004\u0012\u00020\u00020>2\u0006\u0010?\u001a\u00020\u0002H\u0002J\b\u0010@\u001a\u000207H\u0016J\u000e\u0010A\u001a\u00020\u00162\u0006\u0010B\u001a\u00020\rJ\u001c\u0010C\u001a\u0004\u0018\u00010\u00022\u0006\u0010B\u001a\u00020\r2\b\u0010D\u001a\u0004\u0018\u00010\rH\u0016J\u0012\u0010E\u001a\u00020\t2\b\u0010D\u001a\u0004\u0018\u00010\rH\u0016J\u0012\u0010F\u001a\u00020\r2\b\u0010B\u001a\u0004\u0018\u00010\rH\u0016J\u000e\u0010G\u001a\b\u0012\u0004\u0012\u00020)0\u001aH\u0016J\b\u0010H\u001a\u00020\tH\u0016J\u001c\u0010I\u001a\u0004\u0018\u00010\u00022\u0006\u0010B\u001a\u00020\r2\b\u0010D\u001a\u0004\u0018\u00010\rH\u0016J\u000e\u0010J\u001a\b\u0012\u0004\u0012\u00020\u00020\u001aH\u0016J\u0010\u0010K\u001a\u00020\t2\u0006\u0010B\u001a\u00020\rH\u0016J\u000e\u0010L\u001a\b\u0012\u0004\u0012\u00020\u00020>H\u0016J\b\u0010M\u001a\u00020\tH\u0016J\u000e\u0010N\u001a\b\u0012\u0004\u0012\u00020\u00020>H\u0016J\u0010\u0010O\u001a\u0004\u0018\u00010P2\u0006\u0010D\u001a\u00020\rJ\u0012\u0010Q\u001a\u0004\u0018\u00010P2\u0006\u0010B\u001a\u00020\rH\u0016J\u0010\u0010R\u001a\u00020\r2\b\u0010D\u001a\u0004\u0018\u00010\rJ\u0014\u0010S\u001a\u0004\u0018\u00010P2\b\u0010D\u001a\u0004\u0018\u00010\rH\u0016J\u000e\u0010T\u001a\b\u0012\u0004\u0012\u00020\u00020\u001aH\u0016J\u0010\u0010U\u001a\u00020\t2\u0006\u0010V\u001a\u00020\tH\u0016J\u0010\u0010W\u001a\u00020\u00162\b\u0010D\u001a\u0004\u0018\u00010\rJ\u0018\u0010X\u001a\u00020\u00162\u0006\u0010Y\u001a\u00020\u00022\u0006\u0010Z\u001a\u00020\u0002H\u0002J\u001c\u0010[\u001a\u00020\u00162\b\u0010\\u001a\u0004\u0018\u00010\u00022\b\u0010]\u001a\u0004\u0018\u00010\u0002H\u0002J$\u0010[\u001a\u00020\u00162\u0006\u0010^\u001a\u00020\r2\b\u0010_\u001a\u0004\u0018\u00010\r2\b\u0010]\u001a\u0004\u0018\u00010\u0002H\u0002J\b\u0010`\u001a\u00020\u0016H\u0016J\b\u0010a\u001a\u00020\u0016H\u0002J\u0010\u0010b\u001a\u00020\u00162\u0006\u0010c\u001a\u00020\rH\u0016J\b\u0010d\u001a\u00020!H\u0016J\u000e\u0010e\u001a\u0002072\u0006\u0010f\u001a\u00020\u0002J\u0010\u0010g\u001a\u0002072\u0006\u0010h\u001a\u00020iH\u0002J\b\u0010j\u001a\u000207H\u0002J\u0018\u0010k\u001a\u0002072\u0006\u0010B\u001a\u00020\r2\u0006\u0010l\u001a\u00020!H\u0002J\b\u0010m\u001a\u000207H\u0016J\b\u0010n\u001a\u000207H\u0016J\u0010\u0010o\u001a\u00020\u00162\u0006\u0010p\u001a\u00020qH\u0002J\u0010\u0010r\u001a\u00020\u00162\u0006\u0010p\u001a\u00020qH\u0002J\u0010\u0010s\u001a\u00020\u00162\u0006\u0010p\u001a\u00020qH\u0002J\u0010\u0010t\u001a\u00020\u00162\u0006\u0010p\u001a\u00020qH\u0002J\u0010\u0010u\u001a\u00020\u00162\u0006\u0010p\u001a\u00020qH\u0002J\u0010\u0010v\u001a\u0002072\u0006\u0010p\u001a\u00020wH\u0016J\u0012\u0010x\u001a\u0002072\b\u0010D\u001a\u0004\u0018\u00010\rH\u0016J\u0018\u0010y\u001a\u0002072\u0006\u0010z\u001a\u00020\t2\u0006\u0010{\u001a\u00020\rH\u0016J\u0010\u0010|\u001a\u0002072\u0006\u0010}\u001a\u00020\u0016H\u0016J\u0010\u0010~\u001a\u0002072\u0006\u0010}\u001a\u00020\u0016H\u0002J\b\u0010\u007f\u001a\u000207H\u0016J\u0011\u0010\u0080\u0001\u001a\u0002072\u0006\u0010c\u001a\u00020\rH\u0016J\u0017\u0010\u0081\u0001\u001a\u0002072\f\u0010:\u001a\b\u0012\u0004\u0012\u00020\u00020\u001bH\u0016J\u0019\u0010\u0082\u0001\u001a\u0002072\u0006\u0010B\u001a\u00020\r2\u0006\u0010D\u001a\u00020\rH\u0002J\u0018\u0010\u0083\u0001\u001a\u0002072\r\u0010\u0084\u0001\u001a\b\u0012\u0004\u0012\u00020\u00020\u001aH\u0002J\u000f\u0010\u0085\u0001\u001a\u0002072\u0006\u0010B\u001a\u00020\rJ\u001a\u0010\u0086\u0001\u001a\u0002072\u000f\u0010\u0087\u0001\u001a\n\u0012\u0004\u0012\u00020)\u0018\u00010\u001aH\u0016J\u0019\u0010\u0088\u0001\u001a\u0002072\u000e\u0010\u0089\u0001\u001a\t\u0012\u0005\u0012\u00030\u008a\u00010>H\u0002J#\u0010\u008b\u0001\u001a\u0002072\b\u0010\u008c\u0001\u001a\u00030\u008d\u00012\u000e\u0010\u0089\u0001\u001a\t\u0012\u0005\u0012\u00030\u008a\u00010>H\u0002J\u0019\u0010\u008e\u0001\u001a\u0002072\u000e\u0010\u0089\u0001\u001a\t\u0012\u0005\u0012\u00030\u008a\u00010>H\u0002J\u001b\u0010\u008f\u0001\u001a\u0002072\u0010\u0010\u0090\u0001\u001a\u000b\u0012\u0005\u0012\u00030\u008a\u0001\u0018\u00010>H\u0002J\u001a\u0010\u0091\u0001\u001a\u0002072\u000f\u0010\u0092\u0001\u001a\n\u0012\u0004\u0012\u00020\u0002\u0018\u00010>H\u0002J\t\u0010\u0093\u0001\u001a\u000207H\u0002J%\u0010\u0094\u0001\u001a\u0002072\u0007\u0010\u0095\u0001\u001a\u00020\r2\b\u0010D\u001a\u0004\u0018\u00010\r2\u0007\u0010\u0096\u0001\u001a\u00020\tH\u0016R\u000e\u0010\u000b\u001a\u00020\tX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082D¢\u0006\u0002\n\u0000R\u001c\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u000e\u0010\b\u001a\u00020\tX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0014\u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020\u00160\u0015X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010\u0017\u001a\b\u0012\u0004\u0012\u00020\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010\u0019\u001a\u000e\u0012\n\u0012\b\u0012\u0004\u0012\u00020\u00020\u001b0\u001aX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u001c\u001a\u0010\u0012\u0004\u0012\u00020\r\u0012\u0006\u0012\u0004\u0018\u00010\u00160\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u001d\u001a\b\u0012\u0004\u0012\u00020\u001f0\u001eX\u0082\u0004¢\u0006\u0002\n\u0000R\u001a\u0010 \u001a\u000e\u0012\u0004\u0012\u00020\r\u0012\u0004\u0012\u00020!0\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u0018\u0010\"\u001a\n #*\u0004\u0018\u00010\u00160\u0016X\u0082\u0004¢\u0006\u0004\n\u0002\u0010$R\u000e\u0010%\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010&\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010'\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u0010(\u001a\b\u0012\u0004\u0012\u00020)0\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010*\u001a\u0004\u0018\u00010+X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010,\u001a\b\u0012\u0004\u0012\u00020\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010-\u001a\b\u0012\u0004\u0012\u00020\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010.\u001a\u00020/X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u00100\u001a\b\u0012\u0004\u0012\u00020\u00020\u0018X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00101\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00102\u001a\b\u0012\u0004\u0012\u00020\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u00103\u001a\u00020\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u0014\u00104\u001a\b\u0012\u0004\u0012\u00020\t05X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0098\u0001"}, d2 = {"Lcom/bytedance/android/live/liveinteract/plantform/core/LinkUserInfoCenterV2;", "Lcom/bytedance/android/live/liveinteract/plantform/base/ILinkUserInfoCenter;", "Lcom/bytedance/android/live/liveinteract/plantform/model/LinkPlayerInfo;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "mDataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "linkMicScene", "", "(Lcom/bytedance/android/livesdkapi/depend/model/live/Room;Lcom/bytedance/ies/sdk/widgets/DataCenter;I)V", "MAX_CACHE_SIZE", "TAG", "", "latestRefreshInfo", "Lcom/bytedance/android/live/liveinteract/plantform/core/LinkUserInfoCenterV2$RefreshInfo;", "getLatestRefreshInfo", "()Lcom/bytedance/android/live/liveinteract/plantform/core/LinkUserInfoCenterV2$RefreshInfo;", "setLatestRefreshInfo", "(Lcom/bytedance/android/live/liveinteract/plantform/core/LinkUserInfoCenterV2$RefreshInfo;)V", "mAnimationMap", "", "", "mCachedUserList", "Ljava/util/concurrent/CopyOnWriteArrayList;", "mCallbacks", "", "Lcom/bytedance/android/live/liveinteract/plantform/base/ILinkUserInfoCenter$Callback;", "mGuestStateMap", "mInteractObserver", "Landroidx/lifecycle/Observer;", "Lcom/bytedance/ies/sdk/widgets/KVData;", "mInvitingTsMap", "", "mIsAnchor", "kotlin.jvm.PlatformType", "Ljava/lang/Boolean;", "mIsFetchingOnlineList", "mIsFetchingWaitingList", "mIsValid", "mLockList", "Lcom/bytedance/android/live/liveinteract/multianchor/model/LinkmicPositionItem;", "mMessageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "mOnlineUserList", "mReadUserList", "mSubscriptions", "Lio/reactivex/disposables/CompositeDisposable;", "mWaitingUserList", "maxPreOnlineCount", "preOnlineList", "selfHadBeenPreOnline", "supportLinkMicScene", "", "addCachedGuestInfo", "", "info", "addCallback", "callback", "attach", "containOnTargetUserList", "targetUserList", "", "player", "detach", "getAnimationState", "userId", "getGuestInfo", "interactId", "getGuestLinkType", "getInteractId", "getLockList", "getOnLineCount", "getOnlineGuestInfo", "getOnlineUserList", "getOnlineUserListPosition", "getPreOnlineList", "getPreOnlineListMaxCount", "getUnReadWaitingList", "getUser", "Lcom/bytedance/android/live/base/model/user/User;", "getUserById", "getUserId", "getUserbyInteractId", "getWaitingList", "getWindowStatus", "position", "isGuestForeground", "isPreOnlineUserSame", "user1", "user2", "isSamePerson", "a", "b", "aUserId", "aInteractId", "isSelfHadBeenPreOnline", "isSelfOnPreOnlineList", "isUserBeingInvited", "uid", "latestRefreshTime", "localUpdateOnlineList", "newGuestInfo", "logThrowable", "throwable", "", "notifyPreOnlineListChange", "onAnchorUpdate", "totalScore", "onEnterBackground", "onEnterForeground", "onLinkerEnter", "message", "Lcom/bytedance/android/livesdk/message/model/LinkerMessage;", "onLinkerLeave", "onLinkerLinkedListChange", "onLinkerUpdate", "onLockPositionChange", "onMessage", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "onUserLeave", "queryLinkList", "status", "reqSrc", "queryOnlineList", "isAttached", "queryWaitingList", "readAllWaitingList", "recordInvitingUserTimestamp", "removeCallback", "removeGuestInfo", "removeSelfOnAttach", "playerInfos", "setAnimationStateFinished", "setWindowStatusList", "lockedPositions", "updateAnimationState", "linkUsers", "Lcom/bytedance/android/live/liveinteract/multianchor/model/AnchorLinkUser;", "updateEnterMessage", "enterContent", "Lcom/bytedance/android/livesdkapi/depend/model/live/linker/LinkerEnterContent;", "updateOnlineList", "updatePreOnlineList", "inPreOnlineList", "updatePreOnlineListWithPlayInfo", "newPreOnlineList", "updateReadListAfterWaitingListChanged", "updateSelfSilenceStatus", "targetUserId", "silenceStatus", "RefreshInfo", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.liveinteract.plantform.base.h<com.bytedance.android.live.liveinteract.plantform.model.d>, com.ss.ugc.live.b.a.c.g {
+public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.liveinteract.plantform.base.h<com.bytedance.android.live.liveinteract.plantform.model.d>, com.ss.ugc.live.b.a.c_.g {
     private final String a;
     private final int b;
     private final CopyOnWriteArrayList<com.bytedance.android.live.liveinteract.plantform.model.d> c;
@@ -61,7 +61,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
     private CopyOnWriteArrayList<com.bytedance.android.live.liveinteract.plantform.model.d> f;
     private final CopyOnWriteArrayList<com.bytedance.android.live.liveinteract.plantform.model.d> g;
     private final CopyOnWriteArrayList<com.bytedance.android.live.liveinteract.plantform.model.d> h;
-    private final com.ss.ugc.live.b.a.c.d i;
+    private final com.ss.ugc.live.b.a.c_.d i;
     private boolean j;
     private boolean k;
     private boolean l;
@@ -132,7 +132,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
 
         public final void a(Throwable th) {
             kotlin.jvm.internal.l.d(th, "throwable");
-            com.bytedance.android.live.core.b.a.a(6, LinkUserInfoCenterV2.this.a, th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, LinkUserInfoCenterV2.this.a, th.getStackTrace());
         }
     }
 
@@ -168,7 +168,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
 
         public final void a(Throwable th) {
             kotlin.jvm.internal.l.d(th, "throwable");
-            com.bytedance.android.live.core.b.a.a(6, LinkUserInfoCenterV2.this.a, th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, LinkUserInfoCenterV2.this.a, th.getStackTrace());
         }
     }
 
@@ -390,7 +390,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         this.f = new CopyOnWriteArrayList<>();
         this.g = new CopyOnWriteArrayList<>();
         this.h = new CopyOnWriteArrayList<>();
-        this.i = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        this.i = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.m = (List) ZeusTransformUtils.preCheckCast(new ArrayList(), List.class, "com.byted.broadcast.lite");
         this.n = new CompositeDisposable();
         this.o = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
@@ -483,12 +483,12 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.h
     public void a() {
-        com.ss.ugc.live.b.a.c.d dVar = this.i;
+        com.ss.ugc.live.b.a.c_.d dVar = this.i;
         if (dVar != null) {
-            dVar.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
-            this.i.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
-            this.i.a(MessageType.LINK_MIC_SIGNAL.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
-            this.i.a(MessageType.LINKER_CONTRIBUTE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
+            this.i.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
+            this.i.a(MessageType.LINK_MIC_SIGNAL.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
+            this.i.a(MessageType.LINKER_CONTRIBUTE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         this.y.b("cmd_interact_state_change", this.w);
         this.l = true;
@@ -506,9 +506,9 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         this.c.clear();
         this.m.clear();
         this.p.clear();
-        com.ss.ugc.live.b.a.c.d dVar = this.i;
+        com.ss.ugc.live.b.a.c_.d dVar = this.i;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         this.t = 0;
         this.u = false;
@@ -563,12 +563,12 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void onMessage(com.ss.ugc.live.b.a.a.b r11) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b r11) {
         /*
             Method dump skipped, instructions count: 1100
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.onMessage(com.ss.ugc.live.b.a.a.b):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2.onMessage(com.ss.ugc.live.b.a.a_.b):void");
     }
 
     private final boolean a(ch chVar) {
@@ -989,7 +989,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
             return;
         }
         this.j = true;
-        this.n.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(this.x.getId(), this.x.getOwnerUserId(), 1, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new j(), Consumer.class, "com.byted.broadcast.lite")));
+        this.n.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(this.x.getId(), this.x.getOwnerUserId(), 1, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new j(), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.h
@@ -998,7 +998,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
             return;
         }
         this.k = true;
-        this.n.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getLinkListV2(this.x.getId(), this.x.getOwnerUserId()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new h(), Consumer.class, "com.byted.broadcast.lite")));
+        this.n.add(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getLinkListV2(this.x.getId(), this.x.getOwnerUserId()).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(z), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new h(), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     private final void f(List<com.bytedance.android.live.liveinteract.plantform.model.d> list) {
@@ -1029,8 +1029,8 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
                 }
             }
             if (dVar != null) {
-                com.bytedance.android.live.core.b.a.e("ttlive_link", "removeSelfOnAttach " + dVar.f());
-                this.n.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.x.getId(), "optimize_first_enter_in_list").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(k.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(l.a, Consumer.class, "com.byted.broadcast.lite")));
+                com.bytedance.android.live.core.b_.a.e("ttlive_link", "removeSelfOnAttach " + dVar.f());
+                this.n.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.x.getId(), "optimize_first_enter_in_list").subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(k.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(l.a, Consumer.class, "com.byted.broadcast.lite")));
                 list2.remove(dVar);
             }
         }
@@ -1136,7 +1136,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         fVar.b = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.c = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.d = IHostAction.IBeautyValueChangeService.GENDER_MALE;
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.x.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(c.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"));
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.x.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(c.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"));
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.h
@@ -1148,7 +1148,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
         fVar.b = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.c = IHostAction.IBeautyValueChangeService.GENDER_MALE;
         fVar.d = IHostAction.IBeautyValueChangeService.GENDER_MALE;
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.x.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(e.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(), Consumer.class, "com.byted.broadcast.lite"));
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendSignalV1(this.x.getId(), GsonHelper.get().toJson(fVar), null).subscribeOn(Schedulers.io()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(e.a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(), Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1202,7 +1202,7 @@ public final class LinkUserInfoCenterV2 implements com.bytedance.android.live.li
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, "ttlive_link", th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, "ttlive_link", th.getStackTrace());
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.h

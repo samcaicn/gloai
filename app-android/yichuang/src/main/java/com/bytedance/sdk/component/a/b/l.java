@@ -53,7 +53,7 @@ public final class l {
         if (str.equals(str2)) {
             return true;
         }
-        return str.endsWith(str2) && str.charAt((str.length() - str2.length()) - 1) == '.' && !com.bytedance.sdk.component.a.b.a.c.c(str);
+        return str.endsWith(str2) && str.charAt((str.length() - str2.length()) - 1) == '.' && !com.bytedance.sdk.component.a.b.a_.c_.c(str);
     }
 
     public static l a(s sVar, String str) {
@@ -130,7 +130,7 @@ public final class l {
         if (i8 < 0 || i8 > 59) {
             throw new IllegalArgumentException();
         }
-        GregorianCalendar gregorianCalendar = new GregorianCalendar(com.bytedance.sdk.component.a.b.a.c.g);
+        GregorianCalendar gregorianCalendar = new GregorianCalendar(com.bytedance.sdk.component.a.b.a_.c_.g);
         gregorianCalendar.setLenient(false);
         gregorianCalendar.set(1, i3);
         gregorianCalendar.set(2, i6 - 1);
@@ -175,7 +175,7 @@ public final class l {
         if (str.startsWith(".")) {
             str = str.substring(1);
         }
-        String a2 = com.bytedance.sdk.component.a.b.a.c.a(str);
+        String a2 = com.bytedance.sdk.component.a.b.a_.c_.a(str);
         if (a2 != null) {
             return a2;
         }
@@ -215,7 +215,7 @@ public final class l {
                 sb.append("; max-age=0");
             } else {
                 sb.append("; expires=");
-                sb.append(com.bytedance.sdk.component.a.b.a.c.d.a(new Date(this.g)));
+                sb.append(com.bytedance.sdk.component.a.b.a_.c_.d.a(new Date(this.g)));
             }
         }
         if (!this.m) {

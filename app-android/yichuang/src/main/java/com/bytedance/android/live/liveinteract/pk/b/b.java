@@ -75,8 +75,8 @@ public class b {
         i iVar = new i();
         if (th == null) {
             hashMap.put("invitee_status", IHostAction.IBeautyValueChangeService.GENDER_MALE);
-        } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 31002) {
+        } else if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 31002) {
                 hashMap.put("invitee_status", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
             } else {
                 hashMap.put("invitee_status", IHostAction.IBeautyValueChangeService.GENDER_ALL);

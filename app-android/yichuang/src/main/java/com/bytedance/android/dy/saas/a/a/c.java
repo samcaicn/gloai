@@ -81,7 +81,7 @@ public class c {
             }
             return;
         }
-        f.a(new File(this.f1945b));
+        glide.a(new File(this.f1945b));
         File file = new File(this.f1945b);
         if (!file.exists()) {
             file.mkdirs();
@@ -197,7 +197,7 @@ public class c {
 
                 public void onSuccessed(DownloadInfo downloadInfo) {
                     try {
-                        f.a(new File(downloadInfo.getSavePath(), downloadInfo.getName()).getAbsolutePath(), downloadInfo.getSavePath());
+                        glide.a(new File(downloadInfo.getSavePath(), downloadInfo.getName()).getAbsolutePath(), downloadInfo.getSavePath());
                     } catch (Exception e) {
                         e.printStackTrace();
                     }
@@ -251,7 +251,7 @@ public class c {
             }
             if (z) {
                 try {
-                    f.a(new File(str, str2).getAbsolutePath(), str);
+                    glide.a(new File(str, str2).getAbsolutePath(), str);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -319,7 +319,7 @@ public class c {
             return null;
         }
         try {
-            JSONObject jSONObject = new JSONObject(f.b(file2));
+            JSONObject jSONObject = new JSONObject(glide.b(file2));
             a aVar = new a();
             aVar.f1941a = jSONObject.optLong("appid");
             aVar.f1942b = jSONObject.optLong("webcast_appid");

@@ -133,7 +133,7 @@ public class LiveActionHandlerImpl implements com.bytedance.android.livesdk.sche
         if (SchemaInterceptHandler.a(uri)) {
             Intent intent = new Intent("android.intent.action.VIEW");
             intent.setData(uri);
-            if (e.a.a.a.a.a.a(context2, intent)) {
+            if (e.a.a.a.a_.a.a(context2, intent)) {
                 intent.putExtra(AppConstants.KEY_OPEN_URL, uri.toString());
                 ZeusTransformUtils.startActivity(context2, intent, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             }
@@ -154,7 +154,7 @@ public class LiveActionHandlerImpl implements com.bytedance.android.livesdk.sche
                 com.bytedance.android.live.browser.webview.c f = a2.f(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter2, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
                 String queryParameter3 = uri.getQueryParameter(AppConstants.BUNDLE_ENABLE_SHARE);
                 Objects.requireNonNull(queryParameter3);
-                com.bytedance.android.live.browser.webview.c g = f.g(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
+                com.bytedance.android.live.browser.webview.c g = glide.g(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
                 String queryParameter4 = uri.getQueryParameter(AppConstants.BUNDLE_HIDE_NAV_BAR);
                 Objects.requireNonNull(queryParameter4);
                 com.bytedance.android.live.browser.webview.c b = g.b(bg.c((String) ZeusTransformUtils.preCheckCast(queryParameter4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) == 1);
@@ -180,10 +180,10 @@ public class LiveActionHandlerImpl implements com.bytedance.android.livesdk.sche
             e = e2;
         }
         try {
-            com.bytedance.android.live.core.b.a.c(TAG, "schema: " + baseSchemaModel.toString());
+            com.bytedance.android.live.core.b_.a.c(TAG, "schema: " + baseSchemaModel.toString());
         } catch (Exception e3) {
             e = e3;
-            com.bytedance.android.live.core.b.a.b(TAG, e);
+            com.bytedance.android.live.core.b_.a.b(TAG, e);
             return handler.handle(context2, uri, baseSchemaModel);
         }
         return handler.handle(context2, uri, baseSchemaModel);
@@ -292,8 +292,8 @@ public class LiveActionHandlerImpl implements com.bytedance.android.livesdk.sche
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public static /* synthetic */ void lambda$postReportReason$1(Throwable th) throws Exception {
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a());
             Logger.throwException(th);
         }
     }

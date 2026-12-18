@@ -148,8 +148,8 @@ public final class CoverPickerActivity extends AppCompatActivity {
                 l.d(dVar, "response");
                 f fVar = dVar.data;
                 l.b(fVar, "response.data");
-                ((f) ZeusTransformUtils.preCheckCast(fVar, f.class, "com.byted.broadcast.lite")).a(this.b);
-                CoverPickerActivity.a(b.this.a, (f) ZeusTransformUtils.preCheckCast(dVar.data, f.class, "com.byted.broadcast.lite"));
+                ((f) ZeusTransformUtils.preCheckCast(fVar, glide.class, "com.byted.broadcast.lite")).a(this.b);
+                CoverPickerActivity.a(b.this.a, (f) ZeusTransformUtils.preCheckCast(dVar.data, glide.class, "com.byted.broadcast.lite"));
             }
         }
 
@@ -169,8 +169,8 @@ public final class CoverPickerActivity extends AppCompatActivity {
 
     private final void a(Throwable th) {
         String str = (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, "com.byted.broadcast.lite");
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            str = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).a();
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            str = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).a();
         }
         if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, "com.byted.broadcast.lite"))) {
             str = getString(ZeusTransformUtils.mapRes(R.string.ttlive_photo_upload_failed, "string", "ttlive_photo_upload_failed"));
@@ -213,7 +213,7 @@ public final class CoverPickerActivity extends AppCompatActivity {
         PreSettingsContext a7 = PreSettingsContext.b.a();
         if (a7 != null && (a2 = a7.a()) != null && (preSettingModel = (PreSettingModel) ZeusTransformUtils.preCheckCast(a2.c(), PreSettingModel.class, "com.byted.broadcast.lite")) != null) {
             Map map2 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-            f fVar2 = (f) ZeusTransformUtils.preCheckCast(preSettingModel.a().getValue(), f.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.preCheckCast(preSettingModel.a().getValue(), glide.class, "com.byted.broadcast.lite");
             if (fVar2 != null && (a3 = fVar2.a()) != null && (str = a3.toString()) != null) {
                 str3 = str;
             }

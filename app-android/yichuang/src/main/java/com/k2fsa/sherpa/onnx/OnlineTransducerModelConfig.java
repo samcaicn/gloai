@@ -15,9 +15,9 @@ public final class OnlineTransducerModelConfig {
     }
 
     public OnlineTransducerModelConfig(String str, String str2, String str3) {
-        f.e(str, "encoder");
-        f.e(str2, "decoder");
-        f.e(str3, "joiner");
+        glide.e(str, "encoder");
+        glide.e(str2, "decoder");
+        glide.e(str3, "joiner");
         this.encoder = str;
         this.decoder = str2;
         this.joiner = str3;
@@ -53,9 +53,9 @@ public final class OnlineTransducerModelConfig {
     }
 
     public final OnlineTransducerModelConfig copy(String str, String str2, String str3) {
-        f.e(str, "encoder");
-        f.e(str2, "decoder");
-        f.e(str3, "joiner");
+        glide.e(str, "encoder");
+        glide.e(str2, "decoder");
+        glide.e(str3, "joiner");
         return new OnlineTransducerModelConfig(str, str2, str3);
     }
 
@@ -67,7 +67,7 @@ public final class OnlineTransducerModelConfig {
             return false;
         }
         OnlineTransducerModelConfig onlineTransducerModelConfig = (OnlineTransducerModelConfig) obj;
-        return f.a(this.encoder, onlineTransducerModelConfig.encoder) && f.a(this.decoder, onlineTransducerModelConfig.decoder) && f.a(this.joiner, onlineTransducerModelConfig.joiner);
+        return glide.a(this.encoder, onlineTransducerModelConfig.encoder) && glide.a(this.decoder, onlineTransducerModelConfig.decoder) && glide.a(this.joiner, onlineTransducerModelConfig.joiner);
     }
 
     public final String getDecoder() {
@@ -87,17 +87,17 @@ public final class OnlineTransducerModelConfig {
     }
 
     public final void setDecoder(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.decoder = str;
     }
 
     public final void setEncoder(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.encoder = str;
     }
 
     public final void setJoiner(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.joiner = str;
     }
 

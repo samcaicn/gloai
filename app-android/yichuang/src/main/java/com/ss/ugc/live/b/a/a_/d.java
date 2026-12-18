@@ -1,4 +1,4 @@
-package com.ss.ugc.live.b.a.a;
+package com.ss.ugc.live.b.a.a_;
 
 /* compiled from: PayloadItem.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */

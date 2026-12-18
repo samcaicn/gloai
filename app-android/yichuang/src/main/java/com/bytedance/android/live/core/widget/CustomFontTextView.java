@@ -41,12 +41,12 @@ public class CustomFontTextView extends LiveTextView {
                     }
                 }, new Consumer() { // from class: com.bytedance.android.live.core.widget.-$$Lambda$CustomFontTextView$uSoY8H89PfA_U7z62G7hkZ-1s0c
                     public final void accept(Object obj) {
-                        com.bytedance.android.live.core.b.a.b("CustomFontTextView", (Throwable) obj);
+                        com.bytedance.android.live.core.b_.a.b("CustomFontTextView", (Throwable) obj);
                     }
                 });
             }
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b("font_text_view", th);
+            com.bytedance.android.live.core.b_.a.b("font_text_view", th);
         }
     }
 }

@@ -1,7 +1,7 @@
-package com.ss.ugc.live.b.a.c;
+package com.ss.ugc.live.b.a.c_;
 
 /* compiled from: IInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public interface a {
-    boolean a(com.ss.ugc.live.b.a.a.b bVar);
+    boolean a(com.ss.ugc.live.b.a.a_.b bVar);
 }

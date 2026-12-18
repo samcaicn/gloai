@@ -71,35 +71,35 @@ public class f extends b {
                 int action = motionEvent.getAction();
                 if (action != 0) {
                     if (action == 1) {
-                        f.this.h = motionEvent.getRawX();
-                        f.this.i = motionEvent.getRawY();
-                        f fVar = f.this;
-                        fVar.j = Math.abs(fVar.h - f.this.f) > ((float) f.this.k) || Math.abs(f.this.i - f.this.g) > ((float) f.this.k);
-                        f.this.a(view);
+                        glide.this.h = motionEvent.getRawX();
+                        glide.this.i = motionEvent.getRawY();
+                        f fVar = glide.this;
+                        fVar.j = Math.abs(fVar.h - glide.this.f) > ((float) glide.this.k) || Math.abs(glide.this.i - glide.this.g) > ((float) glide.this.k);
+                        glide.this.a(view);
                     } else if (action == 2) {
                         this.c = motionEvent.getRawX() - this.a;
                         this.d = motionEvent.getRawY() - this.b;
                         if (Math.abs(this.c) > 0.0f || Math.abs(this.d) > 0.0f) {
-                            this.e = (int) (f.this.a.f() + this.c);
-                            this.f = (int) (f.this.a.g() + this.d);
-                            if (f.this.b.t) {
-                                if (this.e < f.this.b.k) {
-                                    this.e = f.this.b.k;
+                            this.e = (int) (glide.this.a.f() + this.c);
+                            this.f = (int) (glide.this.a.g() + this.d);
+                            if (glide.this.b.t) {
+                                if (this.e < glide.this.b.k) {
+                                    this.e = glide.this.b.k;
                                 }
-                                if (this.e > (f.this.n - view.getWidth()) - f.this.b.l) {
-                                    this.e = (f.this.n - f.this.b.l) - view.getWidth();
+                                if (this.e > (glide.this.n - view.getWidth()) - glide.this.b.l) {
+                                    this.e = (glide.this.n - glide.this.b.l) - view.getWidth();
                                 }
-                                if (this.f < f.this.b.m) {
-                                    this.f = f.this.b.m;
+                                if (this.f < glide.this.b.m) {
+                                    this.f = glide.this.b.m;
                                 }
-                                if (this.f > (f.this.o - view.getHeight()) - f.this.b.n) {
-                                    this.f = (f.this.o - f.this.b.n) - view.getHeight();
+                                if (this.f > (glide.this.o - view.getHeight()) - glide.this.b.n) {
+                                    this.f = (glide.this.o - glide.this.b.n) - view.getHeight();
                                 }
                             }
-                            if (f.this.b.j != 5) {
-                                f.this.a.a(this.e, this.f);
-                                if (f.this.b.s != null) {
-                                    f.this.b.s.a(this.e, this.f);
+                            if (glide.this.b.j != 5) {
+                                glide.this.a.a(this.e, this.f);
+                                if (glide.this.b.s != null) {
+                                    glide.this.b.s.a(this.e, this.f);
                                 }
                             }
                         }
@@ -107,17 +107,17 @@ public class f extends b {
                         this.b = motionEvent.getRawY();
                     }
                 } else {
-                    f.this.f = motionEvent.getRawX();
-                    f.this.g = motionEvent.getRawY();
+                    glide.this.f = motionEvent.getRawX();
+                    glide.this.g = motionEvent.getRawY();
                     this.a = motionEvent.getRawX();
                     this.b = motionEvent.getRawY();
-                    f.this.l();
-                    f fVar2 = f.this;
+                    glide.this.l();
+                    f fVar2 = glide.this;
                     fVar2.o = UIUtils.getScreenHeight(fVar2.b.a);
-                    f fVar3 = f.this;
+                    f fVar3 = glide.this;
                     fVar3.n = UIUtils.getScreenWidth(fVar3.b.a);
                 }
-                return f.this.j;
+                return glide.this.j;
             }
         });
     }
@@ -134,9 +134,9 @@ public class f extends b {
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
                         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(valueAnimator.getAnimatedValue("x"), Integer.class, "com.byted.broadcast.lite")).intValue();
                         int intValue2 = ((Integer) ZeusTransformUtils.preCheckCast(valueAnimator.getAnimatedValue("y"), Integer.class, "com.byted.broadcast.lite")).intValue();
-                        f.this.a.a(intValue, intValue2);
-                        if (f.this.b.s != null) {
-                            f.this.b.s.a(intValue, intValue2);
+                        glide.this.a.a(intValue, intValue2);
+                        if (glide.this.b.s != null) {
+                            glide.this.b.s.a(intValue, intValue2);
                         }
                     }
                 });
@@ -161,9 +161,9 @@ public class f extends b {
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
                         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(valueAnimator.getAnimatedValue("x"), Integer.class, "com.byted.broadcast.lite")).intValue();
                         int intValue2 = ((Integer) ZeusTransformUtils.preCheckCast(valueAnimator.getAnimatedValue("y"), Integer.class, "com.byted.broadcast.lite")).intValue();
-                        f.this.a.a(intValue, intValue2);
-                        if (f.this.b.s != null) {
-                            f.this.b.s.a(intValue, intValue2);
+                        glide.this.a.a(intValue, intValue2);
+                        if (glide.this.b.s != null) {
+                            glide.this.b.s.a(intValue, intValue2);
                         }
                     }
                 });
@@ -174,9 +174,9 @@ public class f extends b {
                     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
                         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(valueAnimator.getAnimatedValue(), Integer.class, "com.byted.broadcast.lite")).intValue();
-                        f.this.a.c(intValue);
-                        if (f.this.b.s != null) {
-                            f.this.b.s.a(intValue, f.this.a.g());
+                        glide.this.a.c(intValue);
+                        if (glide.this.b.s != null) {
+                            glide.this.b.s.a(intValue, glide.this.a.g());
                         }
                     }
                 });
@@ -204,11 +204,11 @@ public class f extends b {
         this.c.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.floatwindow.f.5
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
-                f.this.c.removeAllUpdateListeners();
-                f.this.c.removeAllListeners();
-                f.this.c = null;
-                if (f.this.b.s != null) {
-                    f.this.b.s.b();
+                glide.this.c.removeAllUpdateListeners();
+                glide.this.c.removeAllListeners();
+                glide.this.c = null;
+                if (glide.this.b.s != null) {
+                    glide.this.b.s.b();
                 }
             }
         });
@@ -229,11 +229,11 @@ public class f extends b {
         this.d.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.floatwindow.f.6
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
-                f.this.d.removeAllUpdateListeners();
-                f.this.d.removeAllListeners();
-                f.this.d = null;
-                if (f.this.b.s != null) {
-                    f.this.b.s.h();
+                glide.this.d.removeAllUpdateListeners();
+                glide.this.d.removeAllListeners();
+                glide.this.d = null;
+                if (glide.this.b.s != null) {
+                    glide.this.b.s.h();
                 }
             }
         });
@@ -279,7 +279,7 @@ public class f extends b {
             ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.bytedance.android.livesdk.floatwindow.-$$Lambda$f$VCIJfrJop9o_nJRda3JmlSpc4Lw
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    f.this.a(valueAnimator);
+                    glide.this.a(valueAnimator);
                 }
             });
             k();

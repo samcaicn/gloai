@@ -15,8 +15,8 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.GameInfoBean;
 import com.luxin.yichuang.template.db.entity.GameEntity;
 import com.luxin.yichuang.template.db.entity.GamePhoneEntity;
-import f.r.a.n.g.i;
-import f.r.a.n.g.j;
+import glide.r_.a.n.g.i;
+import glide.r_.a.n.g.j;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -70,8 +70,8 @@ public class GamePhoneView extends LinearLayout {
 
         @Override // java.lang.Runnable
         public void run() {
-            GamePhoneView.this.c = f.r.a.g.b.d;
-            GamePhoneView.this.d = f.r.a.g.b.e;
+            GamePhoneView.this.c = glide.r_.a.g.b.d;
+            GamePhoneView.this.d = glide.r_.a.g.b.e;
             GamePhoneView gamePhoneView = GamePhoneView.this;
             gamePhoneView.setTranslationX(gamePhoneView.c);
             GamePhoneView gamePhoneView2 = GamePhoneView.this;
@@ -90,8 +90,8 @@ public class GamePhoneView extends LinearLayout {
     public GamePhoneView(@NonNull Context context, @Nullable AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
         ButterKnife.bind(this, LayoutInflater.from(context).inflate(R.layout.view_game_phone, (ViewGroup) this, true));
-        if (f.r.a.g.b.b.size() > 0) {
-            for (GameInfoBean gameInfoBean : f.r.a.g.b.b) {
+        if (glide.r_.a.g.b.b.size() > 0) {
+            for (GameInfoBean gameInfoBean : glide.r_.a.g.b.b) {
                 if (TextUtils.equals("shoujihaogujia", gameInfoBean.getName())) {
                     this.tv_game_phone_title.setText(gameInfoBean.getTitle());
                     this.tv_bottom_tip.setText(gameInfoBean.getDesction());
@@ -114,7 +114,7 @@ public class GamePhoneView extends LinearLayout {
             if (str.length() != 4) {
                 return "输入有误，请输入四位尾数";
             }
-            f.w.a.m.a.b("aaat", "info:" + str);
+            glide.w_.a.m.a.b("aaat", "info:" + str);
             GamePhoneEntity d = j.b().d(str);
             if (d == null) {
                 return "预测失败";
@@ -192,8 +192,8 @@ public class GamePhoneView extends LinearLayout {
             float r5 = r4.getTranslationY()
             r4.d = r5
             float r0 = r4.c
-            f.r.a.g.b.d = r0
-            f.r.a.g.b.e = r5
+            glide.r_.a.g.b.d = r0
+            glide.r_.a.g.b.e = r5
             java.lang.StringBuilder r5 = new java.lang.StringBuilder
             r5.<init>()
             float r0 = r4.c
@@ -204,7 +204,7 @@ public class GamePhoneView extends LinearLayout {
             r5.append(r0)
             java.lang.String r5 = r5.toString()
             java.lang.String r0 = "game_wz"
-            f.w.a.m.i.m(r0, r5)
+            glide.w_.a.m.i.m(r0, r5)
             goto L70
         L64:
             float r0 = r5.getRawX()
@@ -224,20 +224,20 @@ public class GamePhoneView extends LinearLayout {
     @Override // android.view.View
     public void setVisibility(int i) {
         try {
-            String h = f.w.a.m.i.h("game_wz");
+            String h = glide.w_.a.m.i.h("game_wz");
             if (!TextUtils.isEmpty(h)) {
                 String[] split = h.split("_");
                 if (split.length == 2) {
                     float parseFloat = Float.parseFloat(split[0]);
                     float parseFloat2 = Float.parseFloat(split[1]);
-                    f.r.a.g.b.d = parseFloat;
-                    f.r.a.g.b.e = parseFloat2;
+                    glide.r_.a.g.b.d = parseFloat;
+                    glide.r_.a.g.b.e = parseFloat2;
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-        if (f.r.a.g.b.d != 0.0f || f.r.a.g.b.e != 0.0f) {
+        if (glide.r_.a.g.b.d != 0.0f || glide.r_.a.g.b.e != 0.0f) {
             post(new b());
         }
         super.setVisibility(i);

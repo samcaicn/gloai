@@ -12,7 +12,4 @@ public enum b {
     ALL_SELF,
     DIRECT_SELF;
 
-    public static b valueOf(String str) {
-        return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-    }
 }

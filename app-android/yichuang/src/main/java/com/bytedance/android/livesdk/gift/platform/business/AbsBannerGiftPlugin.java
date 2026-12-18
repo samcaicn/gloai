@@ -213,7 +213,7 @@ public abstract class AbsBannerGiftPlugin extends SimpleGiftPlugin {
     public void a(String str, String str2) {
         Map a2 = ak.a(t.a("uri", String.valueOf(str)));
         com.bytedance.android.live.core.monitor.f.a("ttlive_default_gift_banner_click", 0, a2);
-        com.bytedance.android.live.core.b.a.b("ttlive_default_banner", "ttlive_default_gift_banner_click " + a2);
+        com.bytedance.android.live.core.b_.a.b("ttlive_default_banner", "ttlive_default_gift_banner_click " + a2);
         n[] nVarArr = new n[2];
         Object obj = this.c;
         if (obj == null) {
@@ -241,7 +241,7 @@ public abstract class AbsBannerGiftPlugin extends SimpleGiftPlugin {
             }
             a(str, ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b());
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.a(6, "ttlive_default_banner", "failed to open uri " + str, th);
+            com.bytedance.android.live.core.b_.a.a(6, "ttlive_default_banner", "failed to open uri " + str, th);
         }
     }
 

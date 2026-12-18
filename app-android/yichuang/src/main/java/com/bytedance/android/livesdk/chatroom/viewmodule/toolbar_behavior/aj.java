@@ -175,7 +175,7 @@ public class aj implements n.b, IWebpAnimationView {
     public void playAnimationOnce(ImageModel imageModel) {
         this.c.setController(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(((com.facebook.drawee.backends.pipeline.e) ZeusTransformUtils.preCheckCast(com.facebook.drawee.backends.pipeline.c.a().a(l.c(imageModel)), com.facebook.drawee.backends.pipeline.e.class, "com.byted.broadcast.lite")).a(new com.facebook.drawee.b.c<f>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.aj.2
             public /* synthetic */ void onFinalImageSet(String str, @Nullable Object obj, @Nullable Animatable animatable) {
-                a(str, (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"), (Animatable) ZeusTransformUtils.wrapperContextForParams(animatable, Animatable.class, "com.byted.broadcast.lite"));
+                a(str, (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"), (Animatable) ZeusTransformUtils.wrapperContextForParams(animatable, Animatable.class, "com.byted.broadcast.lite"));
             }
 
             public void a(String str, @Nullable f fVar, @Nullable Animatable animatable) {

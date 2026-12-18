@@ -1,6 +1,6 @@
-package com.ss.avframework.livestreamv2.c.b;
+package com.ss.avframework.livestreamv2.c_.b_;
 
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.ss.avframework.utils.AVLog;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.nio.ByteBuffer;
@@ -11,20 +11,20 @@ import org.json.JSONObject;
 
 /* compiled from: InteractVideoClientFactory.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public class i implements com.ss.avframework.livestreamv2.c.b.h.e, j.c {
+public class i implements com.ss.avframework.livestreamv2.c_.b_.h_.e, j.c {
     private String a = "InteractVideoClientFactory";
     private final ArrayList<j.c> b = new ArrayList<>();
     private List<Object> c = new ArrayList();
 
     /* renamed from: d, reason: collision with root package name */
-    private com.ss.avframework.livestreamv2.c.b.c.a f686d;
+    private com.ss.avframework.livestreamv2.c_.b_.c_.a f686d;
 
-    public i(com.ss.avframework.livestreamv2.c.b.c.a aVar) {
+    public i(com.ss.avframework.livestreamv2.c_.b_.c_.a aVar) {
         this.f686d = aVar;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.h.e
-    public com.ss.avframework.livestreamv2.c.b.h.d a() {
+    @Override // com.ss.avframework.livestreamv2.c_.b_.h_.e
+    public com.ss.avframework.livestreamv2.c_.b_.h_.d a() {
         h hVar;
         AVLog.b(this.a, "Create video client ");
         synchronized (this.b) {
@@ -38,9 +38,9 @@ public class i implements com.ss.avframework.livestreamv2.c.b.h.e, j.c {
         return hVar;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.h.e
-    public void a(com.ss.avframework.livestreamv2.c.b.h.d dVar) {
-        com.ss.avframework.livestreamv2.c.b.h.d dVar2 = (com.ss.avframework.livestreamv2.c.b.h.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.avframework.livestreamv2.c.b.h.d.class, "com.byted.broadcast.lite");
+    @Override // com.ss.avframework.livestreamv2.c_.b_.h_.e
+    public void a(com.ss.avframework.livestreamv2.c_.b_.h_.d dVar) {
+        com.ss.avframework.livestreamv2.c_.b_.h_.d dVar2 = (com.ss.avframework.livestreamv2.c_.b_.h_.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.avframework.livestreamv2.c_.b_.h_.d.class, "com.byted.broadcast.lite");
         AVLog.b(this.a, "Destroy video client ");
         synchronized (this.b) {
             this.b.remove((h) ZeusTransformUtils.preCheckCast((h) ZeusTransformUtils.preCheckCast(dVar2, h.class, "com.byted.broadcast.lite"), h.class, "com.byted.broadcast.lite"));
@@ -68,7 +68,7 @@ public class i implements com.ss.avframework.livestreamv2.c.b.h.e, j.c {
                 return;
             }
         }
-        if (ZeusTransformUtils.instanceOf(obj, ByteBuffer.class) && com.ss.avframework.livestreamv2.k.f.a((ByteBuffer) ZeusTransformUtils.preCheckCast(obj, ByteBuffer.class, "com.byted.broadcast.lite"))) {
+        if (ZeusTransformUtils.instanceOf(obj, ByteBuffer.class) && com.ss.avframework.livestreamv2.k_.f.a((ByteBuffer) ZeusTransformUtils.preCheckCast(obj, ByteBuffer.class, "com.byted.broadcast.lite"))) {
             a(obj);
             return;
         }
@@ -78,10 +78,10 @@ public class i implements com.ss.avframework.livestreamv2.c.b.h.e, j.c {
     private void a(Object obj) {
         boolean z;
         synchronized (this.c) {
-            if (ZeusTransformUtils.instanceOf(obj, ByteBuffer.class) && com.ss.avframework.livestreamv2.k.f.a((ByteBuffer) ZeusTransformUtils.preCheckCast(obj, ByteBuffer.class, "com.byted.broadcast.lite"))) {
+            if (ZeusTransformUtils.instanceOf(obj, ByteBuffer.class) && com.ss.avframework.livestreamv2.k_.f.a((ByteBuffer) ZeusTransformUtils.preCheckCast(obj, ByteBuffer.class, "com.byted.broadcast.lite"))) {
                 for (int i = 0; i < this.c.size(); i++) {
                     Object obj2 = this.c.get(i);
-                    if (ZeusTransformUtils.instanceOf(obj2, ByteBuffer.class) && com.ss.avframework.livestreamv2.k.f.a((ByteBuffer) ZeusTransformUtils.preCheckCast(obj2, ByteBuffer.class, "com.byted.broadcast.lite"))) {
+                    if (ZeusTransformUtils.instanceOf(obj2, ByteBuffer.class) && com.ss.avframework.livestreamv2.k_.f.a((ByteBuffer) ZeusTransformUtils.preCheckCast(obj2, ByteBuffer.class, "com.byted.broadcast.lite"))) {
                         this.c.set(i, obj);
                         z = true;
                         break;

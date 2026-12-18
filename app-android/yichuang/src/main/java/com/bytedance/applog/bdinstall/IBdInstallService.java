@@ -12,7 +12,7 @@ import com.bytedance.bdinstall.ab;
 import com.bytedance.bdinstall.ah;
 import com.bytedance.bdinstall.ai;
 import com.bytedance.bdinstall.am;
-import com.bytedance.bdinstall.j.d;
+import com.bytedance.bdinstall.j_.d;
 import com.bytedance.bdinstall.r;
 import java.util.HashMap;
 import java.util.Map;

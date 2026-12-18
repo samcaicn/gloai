@@ -15,9 +15,9 @@ public final class HomophoneReplacerConfig {
     }
 
     public HomophoneReplacerConfig(String str, String str2, String str3) {
-        f.e(str, "dictDir");
-        f.e(str2, "lexicon");
-        f.e(str3, "ruleFsts");
+        glide.e(str, "dictDir");
+        glide.e(str2, "lexicon");
+        glide.e(str3, "ruleFsts");
         this.dictDir = str;
         this.lexicon = str2;
         this.ruleFsts = str3;
@@ -53,9 +53,9 @@ public final class HomophoneReplacerConfig {
     }
 
     public final HomophoneReplacerConfig copy(String str, String str2, String str3) {
-        f.e(str, "dictDir");
-        f.e(str2, "lexicon");
-        f.e(str3, "ruleFsts");
+        glide.e(str, "dictDir");
+        glide.e(str2, "lexicon");
+        glide.e(str3, "ruleFsts");
         return new HomophoneReplacerConfig(str, str2, str3);
     }
 
@@ -67,7 +67,7 @@ public final class HomophoneReplacerConfig {
             return false;
         }
         HomophoneReplacerConfig homophoneReplacerConfig = (HomophoneReplacerConfig) obj;
-        return f.a(this.dictDir, homophoneReplacerConfig.dictDir) && f.a(this.lexicon, homophoneReplacerConfig.lexicon) && f.a(this.ruleFsts, homophoneReplacerConfig.ruleFsts);
+        return glide.a(this.dictDir, homophoneReplacerConfig.dictDir) && glide.a(this.lexicon, homophoneReplacerConfig.lexicon) && glide.a(this.ruleFsts, homophoneReplacerConfig.ruleFsts);
     }
 
     public final String getDictDir() {
@@ -87,17 +87,17 @@ public final class HomophoneReplacerConfig {
     }
 
     public final void setDictDir(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.dictDir = str;
     }
 
     public final void setLexicon(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.lexicon = str;
     }
 
     public final void setRuleFsts(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.ruleFsts = str;
     }
 

@@ -31,7 +31,7 @@ public final class MessageStyleFormatter {
     private static final kotlin.g j = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(m.a, Function0.class, "com.byted.broadcast.lite"));
     private static final kotlin.g k = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(n.a, Function0.class, "com.byted.broadcast.lite"));
     private static final kotlin.g l = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(e.a, Function0.class, "com.byted.broadcast.lite"));
-    private static final kotlin.g m = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, "com.byted.broadcast.lite"));
+    private static final kotlin.g m = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, "com.byted.broadcast.lite"));
     private static final kotlin.g n = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(g.a, Function0.class, "com.byted.broadcast.lite"));
     private static final Rect o = new Rect(6, 2, 6, 2);
 
@@ -75,7 +75,7 @@ public final class MessageStyleFormatter {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final HashMap<c, b> i() {
-        return (HashMap) ZeusTransformUtils.preCheckCast(f.a(), HashMap.class, "com.byted.broadcast.lite");
+        return (HashMap) ZeusTransformUtils.preCheckCast(glide.a(), HashMap.class, "com.byted.broadcast.lite");
     }
 
     private final a j() {

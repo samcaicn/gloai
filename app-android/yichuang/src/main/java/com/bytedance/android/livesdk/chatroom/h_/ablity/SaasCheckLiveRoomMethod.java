@@ -1,6 +1,6 @@
-package com.bytedance.android.livesdk.chatroom.h.ablity;
+package com.bytedance.android.livesdk.chatroom.h_.ablity;
 
-import com.bytedance.android.live.base.api.callback.CommonCallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.CommonCallbackWrapper;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.live.model.f;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
@@ -26,7 +26,7 @@ import org.json.JSONObject;
 
 /* compiled from: SaasCheckLiveRoomMethod.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u0011\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\u0005¢\u0006\u0002\u0010\u0002J\u0010\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u0006H\u0002J\u001f\u0010\u0007\u001a\u00020\b2\u0012\u0010\t\u001a\n\u0012\u0006\b\u0001\u0012\u00020\u00010\n\"\u00020\u0001¢\u0006\u0002\u0010\u000bJ\u0018\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u00042\u0006\u0010\u000f\u001a\u00020\u0010H\u0002¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/methodchannel/ablity/SaasCheckLiveRoomMethod;", "", "()V", "convertToRoomModel", "Lcom/bytedance/android/livesdk/live/model/ToBeCheckedRoomModel;", "jsonArray", "Lorg/json/JSONArray;", "invoke", "", "args", "", "([Ljava/lang/Object;)Z", "parseJSONObject", "", "roomModel", "jsonObject", "Lorg/json/JSONObject;", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.livesdk.chatroom.h.a.f, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.f, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class SaasCheckLiveRoomMethod {
     public static final a a = new a(null);
@@ -44,7 +44,7 @@ public final class SaasCheckLiveRoomMethod {
 
     /* compiled from: SaasCheckLiveRoomMethod.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001a\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010$\n\u0002\u0010\t\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u001e\u0010\u0002\u001a\u001a\u0012\u0004\u0012\u00020\u0004\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0005\u0012\u0004\u0012\u00020\u00060\u00030\u0003H\n¢\u0006\u0002\b\u0007"}, d2 = {"<anonymous>", "", "map", "", "", "", "Lcom/bytedance/android/livesdkapi/model/UserLiveStatusModel;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.chatroom.h.a.f$b */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.f$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class b extends m implements Function1<Map<Long, ? extends Map<String, ? extends UserLiveStatusModel>>, ab> {
         final /* synthetic */ f a;
@@ -96,7 +96,7 @@ public final class SaasCheckLiveRoomMethod {
 
     /* compiled from: SaasCheckLiveRoomMethod.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\u0003\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "it", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.chatroom.h.a.f$c */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.f$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class c extends m implements Function1<Throwable, ab> {
         final /* synthetic */ CommonCallbackWrapper a;
@@ -115,10 +115,10 @@ public final class SaasCheckLiveRoomMethod {
         public final void a(Throwable th) {
             l.d(th, "it");
             if (ZeusTransformUtils.instanceOf(th, TimeoutException.class)) {
-                com.bytedance.android.live.core.b.a.b("SaasCheckLiveRoomMethod", "timeout");
+                com.bytedance.android.live.core.b_.a.b("SaasCheckLiveRoomMethod", "timeout");
                 this.a.onFail("timeout");
             } else {
-                com.bytedance.android.live.core.b.a.e("SaasCheckLiveRoomMethod", th.getMessage());
+                com.bytedance.android.live.core.b_.a.e("SaasCheckLiveRoomMethod", th.getMessage());
                 this.a.onFail(th.getMessage());
             }
         }
@@ -126,7 +126,7 @@ public final class SaasCheckLiveRoomMethod {
 
     /* compiled from: SaasCheckLiveRoomMethod.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u000e\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0014\u0010\u0003\u001a\u00020\u0004X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006R\u0014\u0010\u0007\u001a\u00020\u0004X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\b\u0010\u0006R\u0014\u0010\t\u001a\u00020\u0004X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u0006R\u0014\u0010\u000b\u001a\u00020\u0004X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u0006R\u0014\u0010\r\u001a\u00020\u0004X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u0006R\u0014\u0010\u000f\u001a\u00020\u0004X\u0086D¢\u0006\b\n\u0000\u001a\u0004\b\u0010\u0010\u0006R\u000e\u0010\u0011\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/methodchannel/ablity/SaasCheckLiveRoomMethod$Companion;", "", "()V", "DISTRIBUTION_SCENE", "", "getDISTRIBUTION_SCENE", "()Ljava/lang/String;", "IS_LIVING", "getIS_LIVING", "LIVE_ROOM_ID", "getLIVE_ROOM_ID", "OPEN_LIVE_ROOM_STATUS", "getOPEN_LIVE_ROOM_STATUS", "OPEN_USER_ID", "getOPEN_USER_ID", "RELATIVE_LOG_ID", "getRELATIVE_LOG_ID", "TAG", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.chatroom.h.a.f$a */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.f$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {
@@ -161,7 +161,7 @@ public final class SaasCheckLiveRoomMethod {
         try {
             Object obj = objArr[1];
             if (obj == null) {
-                throw new u("null cannot be cast to non-null type com.bytedance.android.live.base.api.callback.CommonCallbackWrapper<org.json.JSONArray, kotlin.String>");
+                throw new u("null cannot be cast to non-null type com.bytedance.android.live.base.api.callback_.CommonCallbackWrapper<org.json.JSONArray, kotlin.String>");
             }
             CommonCallbackWrapper commonCallbackWrapper = (CommonCallbackWrapper) ZeusTransformUtils.preCheckCast(obj, CommonCallbackWrapper.class, "com.byted.broadcast.lite");
             try {
@@ -212,12 +212,12 @@ public final class SaasCheckLiveRoomMethod {
                 }
                 throw ((Throwable) ZeusTransformUtils.preCheckCast(new IllegalArgumentException("参数解析异常，第一个参数需要是JSONArray"), Throwable.class, "com.byted.broadcast.lite"));
             } catch (Exception e2) {
-                com.bytedance.android.live.core.b.a.e("SaasCheckLiveRoomMethod", "解析房间参数异常 exception=" + e2);
+                com.bytedance.android.live.core.b_.a.e("SaasCheckLiveRoomMethod", "解析房间参数异常 exception=" + e2);
                 commonCallbackWrapper.onFail("解析房间参数异常 exception=" + e2);
                 return false;
             }
         } catch (Exception e3) {
-            com.bytedance.android.live.core.b.a.e("SaasCheckLiveRoomMethod", "解析Callback参数异常 exception=" + e3);
+            com.bytedance.android.live.core.b_.a.e("SaasCheckLiveRoomMethod", "解析Callback参数异常 exception=" + e3);
             return false;
         }
     }

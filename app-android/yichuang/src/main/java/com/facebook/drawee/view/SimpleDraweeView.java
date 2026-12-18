@@ -212,7 +212,7 @@ public class SimpleDraweeView extends d {
     }
 
     public void setActualImageResource(int i, @Nullable Object obj) {
-        setImageURI(f.a(i), obj);
+        setImageURI(glide.a(i), obj);
     }
 
     @Override // com.facebook.drawee.view.c, android.widget.ImageView

@@ -127,23 +127,23 @@ public class GiftManager {
             com.bytedance.android.livesdk.gift.platform.core.h.a(j, i, f);
         }
 
-        public void a(com.ss.ugc.live.a.a.c.a aVar) {
+        public void a(com.ss.ugc.live.a.a.c_.a aVar) {
             int i;
             try {
                 JSONObject jSONObject = new JSONObject();
                 int i2 = -1;
-                if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.c.class)) {
-                    jSONObject.put("response_code", ((com.ss.ugc.live.a.a.c.c) ZeusTransformUtils.preCheckCast(aVar, com.ss.ugc.live.a.a.c.c.class, "com.byted.broadcast.lite")).a());
+                if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.c.class)) {
+                    jSONObject.put("response_code", ((com.ss.ugc.live.a.a.c_.c) ZeusTransformUtils.preCheckCast(aVar, com.ss.ugc.live.a.a.c_.c.class, "com.byted.broadcast.lite")).a());
                     i = 1;
-                } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.e.class)) {
+                } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.e.class)) {
                     i = 2;
-                } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.b.class)) {
+                } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.b.class)) {
                     i = 3;
-                } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c.d.class)) {
+                } else if (ZeusTransformUtils.instanceOf(aVar, com.ss.ugc.live.a.a.c_.d.class)) {
                     i = 4;
-                } else if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class)) {
+                } else if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class)) {
                     i = 5;
-                    jSONObject.put("downloader_error_code", ((com.bytedance.android.livesdk.gift.platform.core.a.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class, "com.byted.broadcast.lite")).a());
+                    jSONObject.put("downloader_error_code", ((com.bytedance.android.livesdk.gift.platform.core.a_.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class, "com.byted.broadcast.lite")).a());
                 } else {
                     i = -1;
                 }
@@ -164,8 +164,8 @@ public class GiftManager {
                 HashMap hashMap = new HashMap(1);
                 hashMap.put("info", jSONObject.toString());
                 h.a().a("hotsoon_live_gift_resource_download_failed", hashMap, new Object[0]);
-                if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class)) {
-                    i = ((com.bytedance.android.livesdk.gift.platform.core.a.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.gift.platform.core.a.a.class, "com.byted.broadcast.lite")).a();
+                if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class)) {
+                    i = ((com.bytedance.android.livesdk.gift.platform.core.a_.a) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.gift.platform.core.a_.a.class, "com.byted.broadcast.lite")).a();
                 }
                 com.bytedance.android.livesdk.gift.platform.core.h.a(aVar.b(), i2, f, i, aVar.toString());
             } catch (JSONException e) {
@@ -210,7 +210,7 @@ public class GiftManager {
         try {
             return (com.bytedance.android.livesdk.gift.model.c) ZeusTransformUtils.preCheckCast(longSparseArray.get(j), com.bytedance.android.livesdk.gift.model.c.class, "com.byted.broadcast.lite");
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b("GiftManager", "findGiftById LongSparseArray exception: " + e.getMessage());
+            com.bytedance.android.live.core.b_.a.b("GiftManager", "findGiftById LongSparseArray exception: " + e.getMessage());
             return null;
         }
     }
@@ -390,10 +390,10 @@ public class GiftManager {
             final boolean equals = TextUtils.equals(str2, str);
             Observable<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.gift.platform.core.model.c>> observable = null;
             try {
-                observable = ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).syncGiftList(String.valueOf(j), j2, i, str2 != null ? str2 : "", i2, str != null ? str : "");
+                observable = ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).syncGiftList(String.valueOf(j), j2, i, str2 != null ? str2 : "", i2, str != null ? str : "");
             } catch (Throwable th) {
                 th.printStackTrace();
-                com.bytedance.android.live.core.b.a.b("GiftManager", "message: " + th.getMessage());
+                com.bytedance.android.live.core.b_.a.b("GiftManager", "message: " + th.getMessage());
             }
             Observable<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.gift.platform.core.model.c>> observable2 = observable;
             if (observable2 != null) {
@@ -444,7 +444,7 @@ public class GiftManager {
     public static /* synthetic */ void lambda$syncGiftList$3(boolean z, WeakReference weakReference, Throwable th) throws Exception {
         Exception exc = new Exception(th);
         exc.printStackTrace();
-        com.bytedance.android.live.core.b.a.e("GIFT_MANAGER", "syncgiftlist error! " + exc.getMessage());
+        com.bytedance.android.live.core.b_.a.e("GIFT_MANAGER", "syncgiftlist error! " + exc.getMessage());
         if (z) {
             com.bytedance.android.livesdk.gift.platform.core.h.a(exc.getMessage());
         }
@@ -466,7 +466,7 @@ public class GiftManager {
         if (aVar2 == null) {
             return;
         }
-        ((com.bytedance.android.livesdk.utils.c.b) ZeusTransformUtils.preCheckCast(((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).syncXgCoin().compose(j.a()).as(com.bytedance.android.livesdk.utils.c.c.a()), com.bytedance.android.livesdk.utils.c.b.class, "com.byted.broadcast.lite")).a(3L).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$GiftManager$OFNMlGcmRlvsC9sgrATIhplMQ24
+        ((com.bytedance.android.livesdk.utils.c.b) ZeusTransformUtils.preCheckCast(((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).syncXgCoin().compose(j.a()).as(com.bytedance.android.livesdk.utils.c.c.a()), com.bytedance.android.livesdk.utils.c.b.class, "com.byted.broadcast.lite")).a(3L).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$GiftManager$OFNMlGcmRlvsC9sgrATIhplMQ24
             public final void accept(Object obj) {
                 GiftManager.this.lambda$syncXgCoin$4$GiftManager(aVar2, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -491,7 +491,7 @@ public class GiftManager {
     public static /* synthetic */ void lambda$syncXgCoin$5(Throwable th) throws Exception {
         Exception exc = new Exception(th);
         exc.printStackTrace();
-        com.bytedance.android.live.core.b.a.e("GIFT_MANAGER", "sync xg coin error! " + exc.getMessage());
+        com.bytedance.android.live.core.b_.a.e("GIFT_MANAGER", "sync xg coin error! " + exc.getMessage());
     }
 
     public long getXgCoinCache() {
@@ -1046,7 +1046,7 @@ public class GiftManager {
         final User owner = currentRoom.getOwner();
         final long id = currentRoom.getId();
         final long uptimeMillis = SystemClock.uptimeMillis();
-        ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).sendWithComment(j, currentRoom.getId(), owner.getId(), i, 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, currentRoom.getId(), str).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$GiftManager$KyxqSSJ5FOruCTgUcm01DZtj1qI
+        ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).sendWithComment(j, currentRoom.getId(), owner.getId(), i, 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, currentRoom.getId(), str).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$GiftManager$KyxqSSJ5FOruCTgUcm01DZtj1qI
             public final void accept(Object obj) {
                 GiftManager.lambda$sendGiftInternal$14(create, id, owner, j, uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -1100,7 +1100,7 @@ public class GiftManager {
         final User owner = currentRoom.getOwner();
         final long id = currentRoom.getId();
         final long uptimeMillis = SystemClock.uptimeMillis();
-        ((PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite")).sendProp(j, currentRoom.getId(), i, owner.getId(), 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, 0).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$GiftManager$UVfZdEN-OI6a-KqBISTsk0HQU5Y
+        ((PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite")).sendProp(j, currentRoom.getId(), i, owner.getId(), 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, 0).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.platform.core.manager.-$$Lambda$GiftManager$UVfZdEN-OI6a-KqBISTsk0HQU5Y
             public final void accept(Object obj) {
                 GiftManager.lambda$sendPropInternal$16(create, id, owner, j, uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -1174,36 +1174,36 @@ public class GiftManager {
 
     public com.bytedance.android.live.gift.b getGiftType(com.bytedance.android.livesdk.gift.model.c cVar) {
         if (cVar == null) {
-            return com.bytedance.android.live.gift.b.a;
+            return com.bytedance.android.live.gift.b_.a;
         }
         if (cVar.getType() == 10) {
-            return com.bytedance.android.live.gift.b.h;
+            return com.bytedance.android.live.gift.b_.h;
         }
         if (cVar.getType() == 9) {
-            return com.bytedance.android.live.gift.b.g;
+            return com.bytedance.android.live.gift.b_.g;
         }
         if (cVar.getType() == 1) {
-            return com.bytedance.android.live.gift.b.b;
+            return com.bytedance.android.live.gift.b_.b;
         }
         if (cVar.getType() == 5) {
-            return com.bytedance.android.live.gift.b.c;
+            return com.bytedance.android.live.gift.b_.c;
         }
         if (cVar.getType() == 4) {
-            return com.bytedance.android.live.gift.b.d;
+            return com.bytedance.android.live.gift.b_.d;
         }
         if (cVar.getType() == 8) {
-            return com.bytedance.android.live.gift.b.e;
+            return com.bytedance.android.live.gift.b_.e;
         }
         if (cVar.getType() == 2) {
-            return com.bytedance.android.live.gift.b.f;
+            return com.bytedance.android.live.gift.b_.f;
         }
         if (cVar.getType() == 11) {
-            return com.bytedance.android.live.gift.b.i;
+            return com.bytedance.android.live.gift.b_.i;
         }
         if (cVar.getType() == 12) {
-            return com.bytedance.android.live.gift.b.j;
+            return com.bytedance.android.live.gift.b_.j;
         }
-        return com.bytedance.android.live.gift.b.a;
+        return com.bytedance.android.live.gift.b_.a;
     }
 
     private com.bytedance.android.livesdk.ao.c<String> getPropertyByLiveType(int i) {

@@ -1,4 +1,4 @@
-package com.tencent.liteav.base.b;
+package com.tencent.liteav.base.b_;
 
 import android.os.SystemClock;
 

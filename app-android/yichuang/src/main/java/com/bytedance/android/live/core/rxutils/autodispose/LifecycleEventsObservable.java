@@ -82,7 +82,7 @@ class LifecycleEventsObservable extends Observable<Lifecycle.Event> {
         Observer observer2 = (Observer) ZeusTransformUtils.wrapperContextForParams(observer, Observer.class, "com.byted.broadcast.lite");
         ArchLifecycleObserver archLifecycleObserver = new ArchLifecycleObserver(this.f3406a, observer2, this.f3407b);
         observer2.onSubscribe(archLifecycleObserver);
-        if (!com.bytedance.android.live.core.rxutils.autodispose.a.a.a.a()) {
+        if (!com.bytedance.android.live.core.rxutils.autodispose.a_.a.a.a()) {
             observer2.onError(new IllegalStateException("Lifecycles can only be bound to on the main thread!"));
             return;
         }

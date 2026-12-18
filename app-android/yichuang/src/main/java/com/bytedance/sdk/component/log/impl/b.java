@@ -12,7 +12,7 @@ public class b {
     private static volatile List<e> a = new ArrayList();
 
     public static void a(a aVar, Context context) {
-        d.a.a(aVar, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        d.a_.a(aVar, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         com.bytedance.sdk.component.log.impl.b.c.a("init  end");
     }
 
@@ -20,7 +20,7 @@ public class b {
         return a;
     }
 
-    public static void a(com.bytedance.sdk.component.log.impl.c.a aVar) {
-        d.a.a((com.bytedance.sdk.component.log.impl.c.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.component.log.impl.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    public static void a(com.bytedance.sdk.component.log.impl.c_.a aVar) {
+        d.a_.a((com.bytedance.sdk.component.log.impl.c_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.component.log.impl.c_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 }

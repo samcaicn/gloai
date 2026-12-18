@@ -110,7 +110,7 @@ public class m {
     public LynxView a(Context context) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         TraceEvent.a("CreateLynxView");
-        com.lynx.tasm.d.b b = com.lynx.tasm.d.a.a().b();
+        com.lynx.tasm.d_.b b = com.lynx.tasm.d_.a.a().b();
         this.f = b != null && b.b();
         LynxView lynxView = new LynxView(context2, this);
         if (b != null) {

@@ -1,4 +1,4 @@
-package com.facebook.imagepipeline.a.b;
+package com.facebook.imagepipeline.a_.b;
 
 import android.content.Context;
 import android.graphics.Bitmap;

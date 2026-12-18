@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.c;
+package com.lynx.tasm.behavior.c_;
 
 import android.util.Log;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

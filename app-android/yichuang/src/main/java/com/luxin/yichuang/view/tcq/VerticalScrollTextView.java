@@ -39,7 +39,7 @@ import com.k2fsa.sherpa.onnx.OnlineTransducerModelConfig;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.MicRecordForegroundService;
 import com.luxin.yichuang.view.tcq.VerticalScrollTextView;
-import f.r.a.q.y.k;
+import glide.r_.a.q.y.k;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -329,7 +329,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
                             }
                         }
                     }
-                    VerticalScrollTextView.this.post(new Runnable() { // from class: f.r.a.q.y.h
+                    VerticalScrollTextView.this.post(new Runnable() { // from class: glide.r_.a.q.y.h
                         @Override // java.lang.Runnable
                         public final void run() {
                             VerticalScrollTextView.f.this.g();
@@ -511,7 +511,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
         try {
             try {
                 try {
-                    f.w.a.m.a.b("aatt", "initializeSherpa");
+                    glide.w_.a.m.a.b("aatt", "initializeSherpa");
                     K();
                     OnlineRecognizer onlineRecognizer = this.Q;
                     if (onlineRecognizer == null) {
@@ -530,7 +530,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
                         double d2 = 16000;
                         int i = (int) (0.1d * d2);
                         short[] sArr = new short[i];
-                        f.w.a.m.a.b("aatt", "启动线程：——isRecording" + this.O);
+                        glide.w_.a.m.a.b("aatt", "启动线程：——isRecording" + this.O);
                         while (this.O) {
                             if (!this.s) {
                                 synchronized (this.t) {
@@ -668,7 +668,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
     /* renamed from: D, reason: merged with bridge method [inline-methods] */
     public final void M(final float f2) {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            post(new Runnable() { // from class: f.r.a.q.y.e
+            post(new Runnable() { // from class: glide.r_.a.q.y.e
                 @Override // java.lang.Runnable
                 public final void run() {
                     VerticalScrollTextView.this.M(f2);
@@ -696,7 +696,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
             this.L = ofFloat;
             ofFloat.setDuration(min);
             this.L.setInterpolator(new DecelerateInterpolator(1.5f));
-            this.L.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: f.r.a.q.y.b
+            this.L.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: glide.r_.a.q.y.b
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public final void onAnimationUpdate(ValueAnimator valueAnimator2) {
                     VerticalScrollTextView.this.O(valueAnimator2);
@@ -730,7 +730,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
     /* renamed from: F, reason: merged with bridge method [inline-methods] */
     public final void Q() {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            post(new Runnable() { // from class: f.r.a.q.y.j
+            post(new Runnable() { // from class: glide.r_.a.q.y.j
                 @Override // java.lang.Runnable
                 public final void run() {
                     VerticalScrollTextView.this.Q();
@@ -908,7 +908,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
         if (this.s) {
             this.s = false;
         }
-        post(new Runnable() { // from class: f.r.a.q.y.c
+        post(new Runnable() { // from class: glide.r_.a.q.y.c
             @Override // java.lang.Runnable
             public final void run() {
                 VerticalScrollTextView.this.W();
@@ -968,12 +968,12 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
     }
 
     public final void h0() {
-        f.w.a.m.a.b("aatt", "startAudioRecording");
+        glide.w_.a.m.a.b("aatt", "startAudioRecording");
         if (this.O) {
             return;
         }
         this.O = true;
-        Thread thread = new Thread(new Runnable() { // from class: f.r.a.q.y.d
+        Thread thread = new Thread(new Runnable() { // from class: glide.r_.a.q.y.d
             @Override // java.lang.Runnable
             public final void run() {
                 VerticalScrollTextView.this.a0();
@@ -1326,7 +1326,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
 
     public void setCharsPerSecond(float f2) {
         this.j = f2;
-        f.w.a.m.a.b("aatt", "charsPerSecond:" + f2);
+        glide.w_.a.m.a.b("aatt", "charsPerSecond:" + f2);
     }
 
     public void setCurrentRotation(float f2) {
@@ -1337,7 +1337,7 @@ public class VerticalScrollTextView extends TextView implements View.OnTouchList
         this.z = i;
         this.c.setColor(i);
         this.y = z(this.z, 0.4f);
-        post(new Runnable() { // from class: f.r.a.q.y.g
+        post(new Runnable() { // from class: glide.r_.a.q.y.g
             @Override // java.lang.Runnable
             public final void run() {
                 VerticalScrollTextView.this.Y();

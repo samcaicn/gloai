@@ -8,7 +8,7 @@ import android.util.AttributeSet;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.TextView;
 import com.sgl.library.R;
-import f.v.a.h.b;
+import glide.v_.a.h.b;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

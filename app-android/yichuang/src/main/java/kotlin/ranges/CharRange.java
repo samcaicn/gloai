@@ -46,24 +46,12 @@ public final class CharRange extends CharProgression implements ClosedRange<Char
     }
 
     @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
-    public Character getStart() {
-        return Character.valueOf(getFirst());
-    }
 
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // kotlin.ranges.ClosedRange
-    public Character getEndInclusive() {
-        return Character.valueOf(getLast());
-    }
 
     /* JADX WARN: Can't rename method to resolve collision */
     @Override // kotlin.ranges.OpenEndRange
-    public Character getEndExclusive() {
-        if (getLast() == 65535) {
-            throw new IllegalStateException("Cannot return the exclusive upper bound of a range that includes MAX_VALUE.".toString());
-        }
-        return Character.valueOf((char) (getLast() + 1));
-    }
 
     public boolean contains(char value) {
         return l.a((int) getFirst(), (int) value) <= 0 && l.a((int) value, (int) getLast()) <= 0;

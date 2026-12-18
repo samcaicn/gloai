@@ -18,7 +18,7 @@ public final class c {
             try {
                 closeable2.close();
             } catch (Throwable th2) {
-                kotlin.b.a(th, th2);
+                kotlin.b_.a(th, th2);
             }
         }
     }

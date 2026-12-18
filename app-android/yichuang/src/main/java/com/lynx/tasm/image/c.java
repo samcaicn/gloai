@@ -30,7 +30,7 @@ public class c implements Cloneable {
     private int o;
     private int p;
     private a q;
-    private com.lynx.tasm.image.a.a r;
+    private com.lynx.tasm.image.a_.a r;
 
     public float[] a() {
         return this.a;
@@ -168,11 +168,11 @@ public class c implements Cloneable {
         return this.f20f;
     }
 
-    public void a(com.lynx.tasm.image.a.a aVar) {
+    public void a(com.lynx.tasm.image.a_.a aVar) {
         this.r = aVar;
     }
 
-    public com.lynx.tasm.image.a.a r() {
+    public com.lynx.tasm.image.a_.a r() {
         return this.r;
     }
 
@@ -184,9 +184,6 @@ public class c implements Cloneable {
         SCALE_TO_FILL,
         CENTER;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: ImageConfig.java */

@@ -11,7 +11,7 @@ import com.bytedance.android.live.broadcast.api.IBroadcastService;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.o;
-import com.bytedance.android.live.gift.b.c;
+import com.bytedance.android.live.gift.b_.c;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.user.IUserService;
@@ -28,17 +28,17 @@ import com.bytedance.android.livesdk.log.model.u;
 import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.LiveTypeUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.ugc.live.b.a.c.d;
+import com.ss.ugc.live.b.a.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 
 /* compiled from: GiftGuidePresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class b extends com.bytedance.android.live.gift.b.a {
+public class b extends com.bytedance.android.live.gift.b_.a {
     private com.bytedance.ies.sdk.widgets.a a;
     private final Room b;
     private final boolean c;
-    private com.bytedance.android.live.gift.b.b d;
+    private com.bytedance.android.live.gift.b_.b d;
     private d e;
 
     public /* synthetic */ void attachView(com.bytedance.ies.a.a aVar) {
@@ -54,7 +54,7 @@ public class b extends com.bytedance.android.live.gift.b.a {
     public void a(c cVar) {
         super.attachView((c) ZeusTransformUtils.wrapperContextForParams(cVar, c.class, "com.byted.broadcast.lite"));
         this.e = (d) ZeusTransformUtils.preCheckCast(this.a.e("data_message_manager"), d.class, "com.byted.broadcast.lite");
-        this.d = new com.bytedance.android.live.gift.b.b() { // from class: com.bytedance.android.livesdk.gift.guide.b.1
+        this.d = new com.bytedance.android.live.gift.b_.b() { // from class: com.bytedance.android.livesdk.gift.guide.b.1
             public void a() {
                 av avVar = new av(0, "live_detail", "gift_guide");
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_send_failed_insufficient_balance, "string", "ttlive_send_failed_insufficient_balance"));
@@ -107,7 +107,7 @@ public class b extends com.bytedance.android.live.gift.b.a {
                 hashMap.put("action_type", str);
                 HashMap hashMap2 = new HashMap();
                 hashMap2.put(Long.valueOf(jVar.d()), 1);
-                hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+                hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
                 hashMap.put("is_first_consume", String.valueOf(com.bytedance.android.livesdk.at.a.a.a(((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a())));
                 hashMap.put("growth_deepevent", String.valueOf(1));
                 hashMap.put("room_orientation", String.valueOf(!((Boolean) ZeusTransformUtils.preCheckCast(b.this.a.b("data_is_portrait", true), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? 1 : 0));

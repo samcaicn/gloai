@@ -416,7 +416,7 @@ public final class GiftComboViewModelNew extends AbsGiftViewModelNew {
         Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(a2, m.class, "com.byted.broadcast.lite")).getCurrentRoom();
         long id = currentRoom != null ? currentRoom.getId() : 0L;
         CompositeDisposable b2 = getC();
-        PropApi propApi = (PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite");
+        PropApi propApi = (PropApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PropApi.class), PropApi.class, "com.byted.broadcast.lite");
         long j = prop.id;
         User f2 = this.f.f();
         if (f2 == null || (str = f2.getId()) == null) {
@@ -459,7 +459,7 @@ public final class GiftComboViewModelNew extends AbsGiftViewModelNew {
             j = id;
         }
         CompositeDisposable b2 = getC();
-        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
+        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
         User f3 = this.f.f();
         if (f3 == null || (str = f3.getSecUid()) == null) {
             str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
@@ -524,17 +524,17 @@ public final class GiftComboViewModelNew extends AbsGiftViewModelNew {
             com.bytedance.android.livesdk.ah.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), room, findGiftById);
         }
         com.bytedance.ies.sdk.widgets.a aVar2 = this.e;
-        com.ss.ugc.live.b.a.c.d dVar = aVar2 != null ? (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar2.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite") : null;
+        com.ss.ugc.live.b.a.c_.d dVar = aVar2 != null ? (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar2.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite") : null;
         com.bytedance.ies.sdk.widgets.a aVar3 = this.e;
         User user = aVar3 != null ? (User) ZeusTransformUtils.preCheckCast(aVar3.b("data_user_in_room", (Object) null), User.class, "com.byted.broadcast.lite") : null;
         List<bb> b2 = com.bytedance.android.livesdk.gift.platform.core.utils.d.b(id, jVar, this.f.f(), user);
         if (dVar != null) {
             if (Lists.isEmpty(b2)) {
-                dVar.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(id, jVar, this.f.f(), user), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                dVar.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.platform.core.utils.d.a(id, jVar, this.f.f(), user), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             } else {
                 Iterator<bb> it = b2.iterator();
                 while (it.hasNext()) {
-                    dVar.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast((bb) ZeusTransformUtils.preCheckCast(it.next(), bb.class, "com.byted.broadcast.lite"), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                    dVar.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast((bb) ZeusTransformUtils.preCheckCast(it.next(), bb.class, "com.byted.broadcast.lite"), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
                 }
             }
         }

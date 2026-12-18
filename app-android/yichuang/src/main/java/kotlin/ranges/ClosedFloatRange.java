@@ -40,14 +40,8 @@ final class ClosedFloatRange implements ClosedFloatingPointRange<Float> {
     }
 
     @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
-    public Float getStart() {
-        return Float.valueOf(this._start);
-    }
 
     @Override // kotlin.ranges.ClosedRange
-    public Float getEndInclusive() {
-        return Float.valueOf(this._endInclusive);
-    }
 
     public boolean contains(float value) {
         return value >= this._start && value <= this._endInclusive;

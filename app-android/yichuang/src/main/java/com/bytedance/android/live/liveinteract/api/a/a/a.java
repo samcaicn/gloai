@@ -9,7 +9,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: LinkPlayerState.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class a extends com.bytedance.android.livesdk.c.a.a<Integer> {
+public class a extends com.bytedance.android.livesdk.c_.a.a<Integer> {
     private static a i;
 
     /* renamed from: a, reason: collision with root package name */

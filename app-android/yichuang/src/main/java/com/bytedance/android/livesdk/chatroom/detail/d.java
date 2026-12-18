@@ -535,7 +535,7 @@ public class d implements i {
                 this.A = SystemClock.elapsedRealtime() - this.x;
             }
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.c("ttlive_room", "LiveRoomLogger#monitorPageDelay exception, " + e.toString());
+            com.bytedance.android.live.core.b_.a.c("ttlive_room", "LiveRoomLogger#monitorPageDelay exception, " + e.toString());
         }
     }
 

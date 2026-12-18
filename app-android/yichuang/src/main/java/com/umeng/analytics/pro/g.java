@@ -26,7 +26,7 @@ public class g {
         if (d == null && context != null) {
             Context applicationContext = context.getApplicationContext();
             d = applicationContext;
-            b = f.a(applicationContext);
+            b = glide.a(applicationContext);
         }
         return a.a;
     }

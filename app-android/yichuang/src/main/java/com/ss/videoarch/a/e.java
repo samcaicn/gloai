@@ -22,7 +22,7 @@ public class e {
             throw new Exception("Invalid library name.");
         }
         if (aVar != null) {
-            com.ss.videoarch.a.a.d.a(a, "Loading [" + str + "] with external loader " + aVar);
+            com.ss.videoarch.a.a_.d.a(a, "Loading [" + str + "] with external loader " + aVar);
             aVar.a(str);
             return;
         }
@@ -35,7 +35,7 @@ public class e {
             throw new Exception("Invalid library name.");
         }
         if (aVar != null) {
-            com.ss.videoarch.a.a.d.a(a, "Loading [" + str + "] with external loader " + aVar);
+            com.ss.videoarch.a.a_.d.a(a, "Loading [" + str + "] with external loader " + aVar);
             return aVar.a(str, str2);
         }
         System.loadLibrary(str);

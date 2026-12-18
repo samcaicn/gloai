@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.api.c;
+package com.bytedance.android.live.liveinteract.api.c_;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.room.m;
@@ -7,7 +7,7 @@ import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.common.utility.Lists;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,7 +23,7 @@ import org.json.JSONObject;
 public class e {
 
     /* renamed from: a, reason: collision with root package name */
-    private List<com.ss.avframework.livestreamv2.c.b.e.c> f4437a = new ArrayList();
+    private List<com.ss.avframework.livestreamv2.c_.b_.e_.c> f4437a = new ArrayList();
 
     /* renamed from: b, reason: collision with root package name */
     private long f4438b = 0;
@@ -35,15 +35,15 @@ public class e {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public org.json.JSONObject a(java.util.List<com.ss.avframework.livestreamv2.c.b.e.c> r9, com.ss.avframework.livestreamv2.c.b.e.a r10, long r11) {
+    public org.json.JSONObject a(java.util.List<com.ss.avframework.livestreamv2.c_.b_.e_.c> r9, com.ss.avframework.livestreamv2.c_.b_.e_.a r10, long r11) {
         /*
             Method dump skipped, instructions count: 401
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.api.c.e.a(java.util.List, com.ss.avframework.livestreamv2.c.b.e.a, long):org.json.JSONObject");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.api.c_.e.a(java.util.List, com.ss.avframework.livestreamv2.c_.b_.e_.a, long):org.json.JSONObject");
     }
 
-    public static JSONObject b(List<com.ss.avframework.livestreamv2.c.b.e.c> list, com.ss.avframework.livestreamv2.c.b.e.a aVar, long j) {
+    public static JSONObject b(List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list, com.ss.avframework.livestreamv2.c_.b_.e_.a aVar, long j) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         try {
             JSONObject jSONObject = new JSONObject();
@@ -54,7 +54,7 @@ public class e {
             JSONArray jSONArray = new JSONArray();
             Iterator it = list2.iterator();
             while (it.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                 if (cVar.k()) {
                     JSONObject jSONObject2 = new JSONObject();
                     jSONObject2.put("type", cVar.a());
@@ -106,7 +106,7 @@ public class e {
         }
     }
 
-    public static JSONObject a(List<com.ss.avframework.livestreamv2.c.b.e.c> list, com.ss.avframework.livestreamv2.c.b.e.a aVar, Map<String, Integer> map, long j, int i) {
+    public static JSONObject a(List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list, com.ss.avframework.livestreamv2.c_.b_.e_.a aVar, Map<String, Integer> map, long j, int i) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         try {
@@ -119,7 +119,7 @@ public class e {
             JSONArray jSONArray = new JSONArray();
             Iterator it = list2.iterator();
             while (it.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                 if (cVar.k() && (((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.VIDEO_TALK_POS_SEI_ENABLE.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() || map2.containsKey(cVar.b()))) {
                     JSONObject jSONObject2 = new JSONObject();
                     if (!((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.INTERACT_SEI_UID_DISABLE.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
@@ -166,21 +166,21 @@ public class e {
         return a2;
     }
 
-    private boolean a(List<com.ss.avframework.livestreamv2.c.b.e.c> list, List<com.ss.avframework.livestreamv2.c.b.e.c> list2) {
+    private boolean a(List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list2) {
         List list3 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         List list4 = (List) ZeusTransformUtils.wrapperContextForParams(list2, List.class, "com.byted.broadcast.lite");
         if (Lists.isEmpty(list3) || Lists.isEmpty(list4) || list3.size() != list4.size()) {
             return false;
         }
         for (int i = 0; i < list3.size(); i++) {
-            if (!a((com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(list3.get(i), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite"), (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(list4.get(i), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite"))) {
+            if (!a((com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(list3.get(i), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite"), (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(list4.get(i), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite"))) {
                 return false;
             }
         }
         return true;
     }
 
-    private boolean a(com.ss.avframework.livestreamv2.c.b.e.c cVar, com.ss.avframework.livestreamv2.c.b.e.c cVar2) {
+    private boolean a(com.ss.avframework.livestreamv2.c_.b_.e_.c cVar, com.ss.avframework.livestreamv2.c_.b_.e_.c cVar2) {
         return cVar != null && cVar2 != null && TextUtils.equals(cVar.b(), cVar2.b()) && cVar.c() == cVar2.c() && cVar.d() == cVar2.d() && cVar.e() == cVar2.e() && cVar.f() == cVar2.f() && cVar.g() == cVar2.g() && cVar.h() == cVar2.h() && cVar.l() == cVar2.l();
     }
 }

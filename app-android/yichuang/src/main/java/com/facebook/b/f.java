@@ -35,10 +35,10 @@ public class f<T> implements k<c<T>> {
         if (obj == this) {
             return true;
         }
-        if (!ZeusTransformUtils.instanceOf(obj, f.class)) {
+        if (!ZeusTransformUtils.instanceOf(obj, glide.class)) {
             return false;
         }
-        return com.facebook.common.internal.g.a(this.a, ((f) ZeusTransformUtils.preCheckCast(obj, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a);
+        return com.facebook.common.internal.g.a(this.a, ((f) ZeusTransformUtils.preCheckCast(obj, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a);
     }
 
     public String toString() {
@@ -114,20 +114,20 @@ public class f<T> implements k<c<T>> {
 
         @Nullable
         private synchronized k<c<T>> m() {
-            if (a() || this.b >= f.this.a.size()) {
+            if (a() || this.b >= glide.this.a.size()) {
                 return null;
             }
-            List list = f.this.a;
+            List list = glide.this.a;
             int i = this.b;
             this.b = i + 1;
             return (k) ZeusTransformUtils.preCheckCast(list.get(i), k.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
 
         public k<c<T>> k() {
-            if (a() || this.b > f.this.a.size()) {
+            if (a() || this.b > glide.this.a.size()) {
                 return null;
             }
-            return (k) ZeusTransformUtils.preCheckCast(f.this.a.get(this.b - 1), k.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            return (k) ZeusTransformUtils.preCheckCast(glide.this.a.get(this.b - 1), k.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
 
         private synchronized boolean a(c<T> cVar) {

@@ -6,7 +6,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdk.message.model.ee;
 import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 
@@ -33,9 +33,9 @@ public final class MediaCountPresenter extends n<IMediaCountView> implements g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         MessageType messageType;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() == null || bVar2 == null || !ZeusTransformUtils.instanceOf(bVar2, i.class) || (messageType = ((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite")).getMessageType()) == null || c.a[messageType.ordinal()] != 1 || !ZeusTransformUtils.instanceOf(bVar2, ee.class)) {
             return;
         }

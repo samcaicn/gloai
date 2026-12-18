@@ -1,4 +1,4 @@
-package com.ss.videoarch.a.c;
+package com.ss.videoarch.a.c_;
 
 import android.text.TextUtils;
 import org.json.JSONException;

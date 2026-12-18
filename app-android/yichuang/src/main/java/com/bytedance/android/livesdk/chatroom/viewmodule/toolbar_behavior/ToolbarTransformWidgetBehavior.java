@@ -34,7 +34,7 @@ import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.event.m;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Single;
 import io.reactivex.SingleConverter;
@@ -65,7 +65,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
     private com.bytedance.android.livesdk.popup.c e;
     private CompositeDisposable f;
     private m g;
-    private com.ss.ugc.live.b.a.c.d h;
+    private com.ss.ugc.live.b.a.c_.d h;
     private Context i;
     private boolean j;
 
@@ -238,9 +238,9 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         ToolbarBroadcastStatus toolbarBroadcastStatus;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 != null) {
             if (!(bVar2.getIntType() == MessageType.COMMERCE_MESSAGE.getIntType() && ZeusTransformUtils.instanceOf(bVar2, com.bytedance.android.livesdk.message.model.v.class))) {
                 bVar2 = null;
@@ -332,7 +332,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
         if (this.j) {
             a("live_icon_show");
         }
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.h = dVar;
         if (dVar != null) {
             dVar.a(MessageType.COMMERCE_MESSAGE.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
@@ -350,7 +350,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
             return;
         }
         com.bytedance.android.livesdk.ao.c<Boolean> f = LiveAdUtils.f(id);
-        if (l.a(f != null ? (Boolean) ZeusTransformUtils.preCheckCast(f.getValue(), Boolean.class, "com.byted.broadcast.lite") : null, true)) {
+        if (l.a(f != null ? (Boolean) ZeusTransformUtils.preCheckCast(glide.getValue(), Boolean.class, "com.byted.broadcast.lite") : null, true)) {
             return;
         }
         com.bytedance.android.livesdk.ao.c<Boolean> b3 = LiveAdUtils.b(id);
@@ -499,7 +499,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
                 l.b(id, "secId");
                 com.bytedance.android.livesdk.ao.c<Boolean> f = LiveAdUtils.f(id);
                 if (f != null) {
-                    f.setValue(true);
+                    glide.setValue(true);
                 }
             }
         }
@@ -510,7 +510,7 @@ public final class ToolbarTransformWidgetBehavior implements Observer<com.byteda
         l.d(view, "view");
         l.d(aVar, "dataCenter");
         n.b.CC.$default$b(this, view, aVar);
-        com.ss.ugc.live.b.a.c.d dVar = this.h;
+        com.ss.ugc.live.b.a.c_.d dVar = this.h;
         if (dVar != null) {
             dVar.a((g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
         }

@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.widget.b;
+package com.bytedance.android.live.core.widget.b_;
 
 import android.util.SparseArray;
 import android.view.View;

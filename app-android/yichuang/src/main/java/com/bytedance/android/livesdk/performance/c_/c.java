@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.performance.c;
+package com.bytedance.android.livesdk.performance.c_;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -38,19 +38,19 @@ public class c implements a {
         return null;
     }
 
-    @Override // com.bytedance.android.livesdk.performance.c.a
+    @Override // com.bytedance.android.livesdk.performance.c_.a
     public void a(Long l) {
         this.b++;
         this.c += l.longValue();
     }
 
-    @Override // com.bytedance.android.livesdk.performance.c.a
+    @Override // com.bytedance.android.livesdk.performance.c_.a
     public void b(Long l) {
         this.d++;
         this.e += l.longValue();
     }
 
-    @Override // com.bytedance.android.livesdk.performance.c.a
+    @Override // com.bytedance.android.livesdk.performance.c_.a
     public void c(Long l) {
         this.f++;
         this.g += l.longValue();

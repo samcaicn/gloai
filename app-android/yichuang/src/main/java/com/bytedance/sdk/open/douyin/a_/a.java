@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.douyin.a;
+package com.bytedance.sdk.open.douyin.a_;
 
 import android.content.Intent;
 import com.bytedance.sdk.open.aweme.authorize.model.Authorization;
@@ -11,7 +11,7 @@ public interface a {
 
     boolean a(int i, int i2);
 
-    boolean a(Intent intent, com.bytedance.sdk.open.aweme.a.a.a aVar);
+    boolean a(Intent intent, com.bytedance.sdk.open.aweme.a_.a.a aVar);
 
     boolean a(Authorization.Request request);
 

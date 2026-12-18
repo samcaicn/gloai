@@ -19,8 +19,8 @@ import com.luxin.yichuang.ui.act.AddBgMaterialSearchActivity;
 import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.i.a.a.a.g.d;
-import f.w.a.f.f;
+import glide.i_.a.a.a.g.d;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -69,7 +69,7 @@ public class ForegroundFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<ForegroundBean> baseObjectResponse) {
             if (baseObjectResponse.getData() == null) {
-                f.w.a.m.b.f("数据获取失败！");
+                glide.w_.a.m.b.f("数据获取失败！");
                 return;
             }
             ForegroundFragment foregroundFragment = ForegroundFragment.this;
@@ -141,7 +141,7 @@ public class ForegroundFragment extends BaseFragment {
     }
 
     public final void u() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).t().f(b()), new b());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).t().f(b()), new b());
     }
 
     public final void v() {

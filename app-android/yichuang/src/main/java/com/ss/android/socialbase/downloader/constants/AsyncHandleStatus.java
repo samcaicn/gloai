@@ -10,7 +10,4 @@ public enum AsyncHandleStatus {
     ASYNC_HANDLE_DOWNLOADING,
     ASYNC_HANDLE_DOWNLOADED;
 
-    public static AsyncHandleStatus valueOf(String str) {
-        return (AsyncHandleStatus) ZeusTransformUtils.preCheckCast(Enum.valueOf(AsyncHandleStatus.class, str), AsyncHandleStatus.class, "com.byted.broadcast.lite");
-    }
 }

@@ -40,9 +40,9 @@ public final class LiveProfileManageViewPager extends SSViewPager {
         sb.append("manageViewFactory=");
         com.bytedance.android.livesdk.roommanage.g gVar = this.b;
         sb.append(gVar != null ? gVar.toString() : null);
-        com.bytedance.android.live.core.b.a.e("ttlive_room_manage", sb.toString());
+        com.bytedance.android.live.core.b_.a.e("ttlive_room_manage", sb.toString());
         if (this.b == null) {
-            com.bytedance.android.live.core.b.a.b("ttlive_room_manage", (Throwable) ZeusTransformUtils.preCheckCast(new Exception("manageViewFactory is null"), Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("ttlive_room_manage", (Throwable) ZeusTransformUtils.preCheckCast(new Exception("manageViewFactory is null"), Throwable.class, "com.byted.broadcast.lite"));
         }
         com.bytedance.android.livesdk.di.b.a().a(this);
     }

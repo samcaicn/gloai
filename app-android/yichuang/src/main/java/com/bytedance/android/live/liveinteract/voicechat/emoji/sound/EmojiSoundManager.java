@@ -111,11 +111,11 @@ public final class EmojiSoundManager {
         EmojiSound emojiSound = this.e;
         if (l.a(emoji, emojiSound != null ? emojiSound.getEmoji() : null)) {
             if (talkRoomEmojiEvent.getInterceptStopSound()) {
-                com.bytedance.android.live.core.b.a.c("emoji_sound", "intercept stop emoji sound " + talkRoomEmojiEvent.getEmoji().emojiName);
+                com.bytedance.android.live.core.b_.a.c("emoji_sound", "intercept stop emoji sound " + talkRoomEmojiEvent.getEmoji().emojiName);
                 return;
             }
             if (talkRoomEmojiEvent.getState() == 2 || talkRoomEmojiEvent.getState() == 3) {
-                com.bytedance.android.live.core.b.a.c("emoji_sound", "same emoji state=" + talkRoomEmojiEvent.getState() + " of " + talkRoomEmojiEvent.getEmoji().emojiName + " stopAudio");
+                com.bytedance.android.live.core.b_.a.c("emoji_sound", "same emoji state=" + talkRoomEmojiEvent.getState() + " of " + talkRoomEmojiEvent.getEmoji().emojiName + " stopAudio");
                 a();
             }
         }
@@ -132,9 +132,9 @@ public final class EmojiSoundManager {
             if (((Boolean) ZeusTransformUtils.preCheckCast(cVar.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
                 if (b()) {
                     if (byVar.a() && (emojiSound = this.e) != null && !emojiSound.a()) {
-                        com.bytedance.android.live.core.b.a.e("emoji_sound", "stop current sound and play interact emoji sound");
+                        com.bytedance.android.live.core.b_.a.e("emoji_sound", "stop current sound and play interact emoji sound");
                     } else {
-                        com.bytedance.android.live.core.b.a.e("emoji_sound", "current sound is playing, won't play");
+                        com.bytedance.android.live.core.b_.a.e("emoji_sound", "current sound is playing, won't play");
                         return;
                     }
                 }
@@ -147,7 +147,7 @@ public final class EmojiSoundManager {
                 sb.append("play emoji sound ");
                 EmojiSound emojiSound2 = this.e;
                 sb.append(emojiSound2 != null ? emojiSound2.getUrl() : null);
-                com.bytedance.android.live.core.b.a.c("emoji_sound", sb.toString());
+                com.bytedance.android.live.core.b_.a.c("emoji_sound", sb.toString());
                 d();
                 a(this.g);
                 TTVideoEngine tTVideoEngine = this.b;
@@ -226,13 +226,13 @@ public final class EmojiSoundManager {
             if (tTVideoEngine != null) {
                 tTVideoEngine.setListener((VideoEngineListener) ZeusTransformUtils.preCheckCast(new b(), VideoEngineListener.class, "com.byted.broadcast.lite"));
             }
-            com.bytedance.android.live.core.b.a.c("emoji_sound", "init audience TTVideoEngine");
+            com.bytedance.android.live.core.b_.a.c("emoji_sound", "init audience TTVideoEngine");
             this.c = (com.ss.avframework.player.a) ZeusTransformUtils.preCheckCast((Object) null, com.ss.avframework.player.a.class, "com.byted.broadcast.lite");
             return;
         }
         if (z && this.c == null && (bVar = this.i) != null) {
-            com.ss.avframework.livestreamv2.c.j f = bVar.getF();
-            com.ss.avframework.player.a v = f != null ? f.v() : null;
+            com.ss.avframework.livestreamv2.c_.j f = bVar.getF();
+            com.ss.avframework.player.a v = f != null ? glide.v() : null;
             this.c = v;
             if (v != null) {
                 v.a((a.b) ZeusTransformUtils.preCheckCast(new c(), a.b.class, "com.byted.broadcast.lite"));
@@ -241,12 +241,12 @@ public final class EmojiSoundManager {
             if (aVar != null) {
                 aVar.a((a.a) ZeusTransformUtils.preCheckCast(new d(), a.a.class, "com.byted.broadcast.lite"));
             }
-            com.ss.avframework.livestreamv2.c.j f2 = this.i.getF();
+            com.ss.avframework.livestreamv2.c_.j f2 = this.i.getF();
             if (f2 != null) {
                 f2.s();
             }
             this.b = (TTVideoEngine) ZeusTransformUtils.preCheckCast((Object) null, TTVideoEngine.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.b.a.c("emoji_sound", "init anchor AVPlayer");
+            com.bytedance.android.live.core.b_.a.c("emoji_sound", "init anchor AVPlayer");
         }
     }
 

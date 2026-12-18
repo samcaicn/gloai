@@ -139,7 +139,7 @@ public final class RoomContext extends com.bytedance.live.datacontext.DataContex
         return (q) ZeusTransformUtils.preCheckCast(this.l.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(this, com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), a[9]), q.class, "com.byted.broadcast.lite");
     }
 
-    public final r<com.ss.ugc.live.b.a.c.d> RoomContext() {
+    public final r<com.ss.ugc.live.b.a.c_.d> RoomContext() {
         return (r) ZeusTransformUtils.preCheckCast(this.m.a((com.bytedance.live.datacontext.DataContext) ZeusTransformUtils.preCheckCast(this, com.bytedance.live.datacontext.DataContext.class, "com.byted.broadcast.lite"), a[10]), r.class, "com.byted.broadcast.lite");
     }
 
@@ -215,7 +215,7 @@ public final class RoomContext extends com.bytedance.live.datacontext.DataContex
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001*\n\u0012\u0006\u0012\u0004\u0018\u00010\u00030\u0002H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "Lcom/bytedance/live/datacontext/ConstantMemberConfig;", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.chatroom.RoomContext$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class b extends m implements Function1<com.bytedance.live.datacontext.ConstantMemberConfig<com.ss.ugc.live.b.a.c.d>, ab> {
+    static final class b extends m implements Function1<com.bytedance.live.datacontext.ConstantMemberConfig<com.ss.ugc.live.b.a.c_.d>, ab> {
         public static final b a = new b();
 
         b() {
@@ -227,7 +227,7 @@ public final class RoomContext extends com.bytedance.live.datacontext.DataContex
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n\u0012\u0006\u0012\u0004\u0018\u00010\u00040\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/live/datacontext/IConstantMember;", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
         /* renamed from: com.bytedance.android.livesdk.chatroom.RoomContext$b$1, reason: invalid class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-        public static final class AnonymousClass1 extends m implements Function1<p<com.ss.ugc.live.b.a.c.d>, ab> {
+        public static final class AnonymousClass1 extends m implements Function1<p<com.ss.ugc.live.b.a.c_.d>, ab> {
             public static final AnonymousClass1 a = new AnonymousClass1();
 
             AnonymousClass1() {
@@ -239,10 +239,10 @@ public final class RoomContext extends com.bytedance.live.datacontext.DataContex
                 return ab.a;
             }
 
-            public final void a(p<com.ss.ugc.live.b.a.c.d> pVar) {
+            public final void a(p<com.ss.ugc.live.b.a.c_.d> pVar) {
                 p pVar2 = (p) ZeusTransformUtils.wrapperContextForParams(pVar, p.class, "com.byted.broadcast.lite");
                 l.d(pVar2, "it");
-                com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(pVar2.c(), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+                com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(pVar2.c(), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
                 if (dVar != null) {
                     dVar.b();
                 }
@@ -254,7 +254,7 @@ public final class RoomContext extends com.bytedance.live.datacontext.DataContex
             return ab.a;
         }
 
-        public final void a(com.bytedance.live.datacontext.ConstantMemberConfig<com.ss.ugc.live.b.a.c.d> cVar) {
+        public final void a(com.bytedance.live.datacontext.ConstantMemberConfig<com.ss.ugc.live.b.a.c_.d> cVar) {
             l.d(cVar, "$receiver");
             cVar.a((Function1) ZeusTransformUtils.preCheckCast(AnonymousClass1.a, Function1.class, "com.byted.broadcast.lite"));
         }

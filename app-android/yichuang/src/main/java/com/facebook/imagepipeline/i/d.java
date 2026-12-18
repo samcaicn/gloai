@@ -3,7 +3,7 @@ package com.facebook.imagepipeline.i;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.facebook.common.f.h;
+import com.facebook.common.f.h_;
 import com.facebook.imagepipeline.memory.p;
 import com.facebook.imagepipeline.nativecode.DalvikPurgeableDecoder;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewGroup;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.lynx.tasm.behavior.ui.a;
+import com.lynx.tasm.behavior.ui.a_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: AndroidView.java */
@@ -46,9 +46,9 @@ public class a extends ViewGroup implements a.InterfaceC0156a {
         return this.mImpressionId;
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.InterfaceC0156a
+    @Override // com.lynx.tasm.behavior.ui.a_.InterfaceC0156a
     public void bindDrawChildHook(com.lynx.tasm.behavior.ui.a aVar) {
-        this.mDrawChildHook = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.mDrawChildHook = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // android.view.ViewGroup, android.view.View

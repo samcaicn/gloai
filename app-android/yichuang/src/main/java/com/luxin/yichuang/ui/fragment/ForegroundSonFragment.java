@@ -26,12 +26,12 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.s0;
-import f.r.a.p.a0;
-import f.u.a.a.b.a.f;
-import f.u.a.a.b.c.g;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
+import glide.r_.a.d.s0;
+import glide.r_.a.p.a0;
+import glide.u_.a.a.b.a.f;
+import glide.u_.a.a.b.c.g;
+import glide.w_.a.f.h_.l;
+import glide.w_.a.f.h_.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -58,11 +58,11 @@ public class ForegroundSonFragment extends BaseFragment {
     public List<ForegroundBean.ForesDTO> m = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.u.a.a.b.c.e {
+    public class a implements glide.u_.a.a.b.c.e {
         public a() {
         }
 
-        @Override // f.u.a.a.b.c.e
+        @Override // glide.u_.a.a.b.c.e
         public void c(f fVar) {
             if (ForegroundSonFragment.this.j) {
                 ForegroundSonFragment.this.G();
@@ -75,9 +75,9 @@ public class ForegroundSonFragment extends BaseFragment {
         public b() {
         }
 
-        @Override // f.u.a.a.b.c.g
+        @Override // glide.u_.a.a.b.c.g
         public void a(@NonNull f fVar) {
-            f.w.a.m.a.a("onRefresh");
+            glide.w_.a.m.a.a("onRefresh");
             ForegroundSonFragment.this.h = 1;
             ForegroundSonFragment.this.l.removeAllFooterView();
             ForegroundSonFragment.this.smartRefreshLayout.z(true);
@@ -86,40 +86,40 @@ public class ForegroundSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.r.a.f.b {
+        public class a implements glide.r_.a.f.b {
             public final /* synthetic */ ForegroundBean.ForesDTO a;
 
             public a(ForegroundBean.ForesDTO foresDTO) {
                 this.a = foresDTO;
             }
 
-            @Override // f.r.a.f.b
+            @Override // glide.r_.a.f.b
             public void a(boolean z) {
                 if (z) {
                     ForegroundSonFragment.this.J(this.a, true);
                 } else {
-                    f.r.a.g.e.j(0);
+                    glide.r_.a.g.e.j(0);
                 }
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements f.r.a.f.b {
+        public class b implements glide.r_.a.f.b {
             public final /* synthetic */ ForegroundBean.ForesDTO a;
 
             public b(ForegroundBean.ForesDTO foresDTO) {
                 this.a = foresDTO;
             }
 
-            @Override // f.r.a.f.b
+            @Override // glide.r_.a.f.b
             public void a(boolean z) {
                 if (z) {
                     ForegroundSonFragment.this.J(this.a, false);
                 } else {
-                    f.r.a.g.e.j(0);
+                    glide.r_.a.g.e.j(0);
                 }
             }
         }
@@ -130,7 +130,7 @@ public class ForegroundSonFragment extends BaseFragment {
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
             int id = view.getId();
             if (id == 2131362668) {
-                if (!f.w.a.b.b.n()) {
+                if (!glide.w_.a.b.b.n()) {
                     LoginActivity.i0(ForegroundSonFragment.this.e(), 3);
                     return;
                 }
@@ -139,14 +139,14 @@ public class ForegroundSonFragment extends BaseFragment {
                     ForegroundSonFragment.this.J(foresDTO, true);
                     return;
                 } else {
-                    f.r.a.h.c.b(new a(foresDTO));
+                    glide.r_.a.h.c.b(new a(foresDTO));
                     return;
                 }
             }
             if (id != 2131362795) {
                 return;
             }
-            if (!f.w.a.b.b.n()) {
+            if (!glide.w_.a.b.b.n()) {
                 LoginActivity.i0(ForegroundSonFragment.this.e(), 3);
                 return;
             }
@@ -154,7 +154,7 @@ public class ForegroundSonFragment extends BaseFragment {
             if (foresDTO2.getVip() != 1) {
                 ForegroundSonFragment.this.J(foresDTO2, false);
             } else {
-                f.r.a.h.c.b(new b(foresDTO2));
+                glide.r_.a.h.c.b(new b(foresDTO2));
             }
         }
     }
@@ -178,7 +178,7 @@ public class ForegroundSonFragment extends BaseFragment {
                 int indexOf = ForegroundSonFragment.this.l.getData().indexOf(d.this.a);
                 if (indexOf != -1 && indexOf != ForegroundSonFragment.this.l.getDownloadPosition()) {
                     ForegroundSonFragment.this.l.setDownloadPosition(indexOf);
-                    f.w.a.m.a.a("index:" + indexOf);
+                    glide.w_.a.m.a.a("index:" + indexOf);
                 }
                 ForegroundSonFragment.this.l.setRingProgress(this.a);
             }
@@ -194,8 +194,8 @@ public class ForegroundSonFragment extends BaseFragment {
                 ForegroundSonFragment.this.l.setDownloadPosition(-1);
                 if (new File(d.this.c).exists()) {
                     q.a.a.c.c().l(new s0());
-                    if (f.r.a.n.c.g(d.this.a.getFore_url()) != null) {
-                        f.r.a.d.b bVar = new f.r.a.d.b();
+                    if (glide.r_.a.n.c.g(d.this.a.getFore_url()) != null) {
+                        glide.r_.a.d.b bVar = new glide.r_.a.d.b();
                         bVar.b(1);
                         q.a.a.c.c().l(bVar);
                     }
@@ -235,11 +235,11 @@ public class ForegroundSonFragment extends BaseFragment {
             if (ForegroundSonFragment.this.recyclerView == null) {
                 return;
             }
-            f.w.a.m.e.A(this.b, this.c);
+            glide.w_.a.m.e.A(this.b, this.c);
             ForegroundSonFragment.this.c().post(new b());
         }
 
-        @Override // f.w.a.f.h.l
+        @Override // glide.w_.a.f.h_.l
         public void onError(Throwable th) {
             super.onError(th);
             ForegroundSonFragment foregroundSonFragment = ForegroundSonFragment.this;
@@ -247,15 +247,15 @@ public class ForegroundSonFragment extends BaseFragment {
                 return;
             }
             foregroundSonFragment.c().post(new c());
-            f.t.a.f.b("onFail:" + th);
+            glide.t_.a.f.b("onFail:" + th);
             if (a0.a(ForegroundSonFragment.this.e())) {
                 return;
             }
-            f.w.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
+            glide.w_.a.m.b.f("加载失败！请在网络通畅的情况下重试。");
         }
 
-        @Override // f.w.a.f.h.l
-        public void onNext(f.w.a.f.h.e eVar) {
+        @Override // glide.w_.a.f.h_.l
+        public void onNext(glide.w_.a.f.h_.e eVar) {
             super.onNext(eVar);
             if (ForegroundSonFragment.this.recyclerView == null || eVar.c() <= 0) {
                 return;
@@ -291,7 +291,7 @@ public class ForegroundSonFragment extends BaseFragment {
             ForegroundSonFragment.this.smartRefreshLayout.o();
             ForegroundSonFragment.this.smartRefreshLayout.j();
             ForegroundPageBean data = baseObjectResponse.getData();
-            f.t.a.f.f("testhehe").d(data.getList().get(data.getList().size() - 1).getName() + "前景json为:" + data.getList().get(data.getList().size() - 1).getForegroundJson(), new Object[0]);
+            glide.t_.a.f.f("testhehe").d(data.getList().get(data.getList().size() - 1).getName() + "前景json为:" + data.getList().get(data.getList().size() - 1).getForegroundJson(), new Object[0]);
             if (data.isIsFirstPage()) {
                 ForegroundSonFragment.this.l.setList(data.getList());
                 if (data.getList().size() == 0) {
@@ -345,13 +345,13 @@ public class ForegroundSonFragment extends BaseFragment {
 
     public final void F(String str, String str2, ForegroundBean.ForesDTO foresDTO) {
         File file = new File(str);
-        f.w.a.m.c.e(str);
+        glide.w_.a.m.c.e(str);
         m.j().s(file);
         m.j().r(foresDTO.getFore_url(), new d(foresDTO, str, str2));
     }
 
     public final void G() {
-        f.w.a.m.a.a("getMaterialList");
+        glide.w_.a.m.a.a("getMaterialList");
         if (this.g == 0) {
             this.n = true;
             this.smartRefreshLayout.A(false);
@@ -366,7 +366,7 @@ public class ForegroundSonFragment extends BaseFragment {
         commonRequest.setPageSize(this.i);
         commonRequest.setPageNum(this.h);
         commonRequest.setFore_type_id(this.g);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).v2(commonRequest).f(b()), new e());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).v2(commonRequest).f(b()), new e());
     }
 
     public void I() {
@@ -380,7 +380,7 @@ public class ForegroundSonFragment extends BaseFragment {
         String[] split = foresDTO.getFore_url().split("\\.");
         String str = foresDTO.getName() + "." + split[split.length - 1];
         StringBuilder sb = new StringBuilder();
-        String str2 = f.w.a.b.a.f415f;
+        String str2 = glide.w_.a.b.a.f415f;
         sb.append(str2);
         String str3 = File.separator;
         sb.append(str3);
@@ -392,23 +392,23 @@ public class ForegroundSonFragment extends BaseFragment {
         File file = new File(sb2);
         boolean z2 = file.exists() && file.length() > 0;
         if (!z) {
-            AddBgBean g = f.r.a.n.c.g(foresDTO.getFore_url());
+            AddBgBean g = glide.r_.a.n.c.g(foresDTO.getFore_url());
             if (g == null) {
-                g = f.r.a.n.c.g(sb2);
+                g = glide.r_.a.n.c.g(sb2);
             }
             if (g != null) {
-                f.r.a.n.c.l.remove(g);
+                glide.r_.a.n.c.l.remove(g);
             } else {
                 AddBgBean addBgBean = new AddBgBean();
                 addBgBean.setAddBgOrQgLocalPath(sb2);
                 addBgBean.setBgOrQgName(foresDTO.getName());
                 addBgBean.setAddBgOrQgDownloadPath(foresDTO.getFore_url());
                 addBgBean.setForegroundJson(foresDTO.getForegroundJson());
-                if (!f.r.a.n.c.a(addBgBean)) {
+                if (!glide.r_.a.n.c.a(addBgBean)) {
                     return;
                 }
             }
-            q.a.a.c.c().l(new f.r.a.d.b());
+            q.a.a.c.c().l(new glide.r_.a.d.b());
             return;
         }
         if (z2) {
@@ -445,7 +445,7 @@ public class ForegroundSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(glide.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -468,7 +468,7 @@ public class ForegroundSonFragment extends BaseFragment {
         this.g = i;
         if (i == 0) {
             this.m = bundle.getParcelableArrayList("hotListBeans");
-            f.w.a.m.a.c("hotListBean:" + this.m.size());
+            glide.w_.a.m.a.c("hotListBean:" + this.m.size());
         }
     }
 
@@ -476,14 +476,14 @@ public class ForegroundSonFragment extends BaseFragment {
     public void onDestroy() {
         m.j().f();
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        glide.w_.a.m.a.a("onDestroy");
         this.n = false;
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        glide.w_.a.m.a.a("onDestroyView");
         this.k = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -499,12 +499,12 @@ public class ForegroundSonFragment extends BaseFragment {
             this.h = 1;
             G();
         }
-        f.w.a.m.a.a("onResume");
+        glide.w_.a.m.a.a("onResume");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onStop() {
         super.onStop();
-        f.w.a.m.a.a("onStop");
+        glide.w_.a.m.a.a("onStop");
     }
 }

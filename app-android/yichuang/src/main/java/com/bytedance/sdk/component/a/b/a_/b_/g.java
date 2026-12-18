@@ -1,8 +1,8 @@
-package com.bytedance.sdk.component.a.b.a.b;
+package com.bytedance.sdk.component.a.b.a_.b_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.component.a.b.a.b.f;
-import com.bytedance.sdk.component.a.b.a.e.o;
+import com.bytedance.sdk.component.a.b.a_.b_.f;
+import com.bytedance.sdk.component.a.b.a_.e.o;
 import com.bytedance.sdk.component.a.b.ac;
 import com.bytedance.sdk.component.a.b.j;
 import com.bytedance.sdk.component.a.b.p;
@@ -22,7 +22,7 @@ public final class g {
     public final com.bytedance.sdk.component.a.b.a a;
     public final com.bytedance.sdk.component.a.b.e b;
     public final p c;
-    private f.a e;
+    private glide.a e;
     private ac f;
     private final j g;
     private final Object h;
@@ -32,7 +32,7 @@ public final class g {
     private boolean l;
     private boolean m;
     private boolean n;
-    private com.bytedance.sdk.component.a.b.a.c.c o;
+    private com.bytedance.sdk.component.a.b.a_.c_.c o;
 
     public g(j jVar, com.bytedance.sdk.component.a.b.a aVar, com.bytedance.sdk.component.a.b.e eVar, p pVar, Object obj) throws IOException {
         com.bytedance.sdk.component.a.b.e eVar2 = (com.bytedance.sdk.component.a.b.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.sdk.component.a.b.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -44,10 +44,10 @@ public final class g {
         this.h = obj;
     }
 
-    public com.bytedance.sdk.component.a.b.a.c.c a(v vVar, t.a aVar, boolean z) {
+    public com.bytedance.sdk.component.a.b.a_.c_.c a(v vVar, t.a aVar, boolean z) {
         t.a aVar2 = (t.a) ZeusTransformUtils.wrapperContextForParams(aVar, t.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         try {
-            com.bytedance.sdk.component.a.b.a.c.c a2 = a(aVar2.b(), aVar2.c(), aVar2.d(), vVar.r(), z).a(vVar, aVar2, this);
+            com.bytedance.sdk.component.a.b.a_.c_.c a2 = a(aVar2.b(), aVar2.c(), aVar2.d(), vVar.r(), z).a(vVar, aVar2, this);
             synchronized (this.g) {
                 this.o = a2;
             }
@@ -80,7 +80,7 @@ public final class g {
         ac acVar;
         boolean z2;
         boolean z3;
-        f.a aVar;
+        glide.a aVar;
         synchronized (this.g) {
             if (this.m) {
                 throw new IllegalStateException("released");
@@ -104,7 +104,7 @@ public final class g {
                 cVar = null;
             }
             if (cVar2 == null) {
-                com.bytedance.sdk.component.a.b.a.a.a.a(this.g, this.a, this, null);
+                com.bytedance.sdk.component.a.b.a_.a_.a.a(this.g, this.a, this, null);
                 c cVar3 = this.k;
                 if (cVar3 != null) {
                     cVar2 = cVar3;
@@ -118,7 +118,7 @@ public final class g {
             }
             z2 = false;
         }
-        com.bytedance.sdk.component.a.b.a.c.a(f);
+        com.bytedance.sdk.component.a.b.a_.c_.a(f);
         if (cVar != null) {
             this.c.b(this.b, cVar);
         }
@@ -147,7 +147,7 @@ public final class g {
                         break;
                     }
                     ac acVar2 = (ac) ZeusTransformUtils.preCheckCast(c.get(i4), ac.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-                    com.bytedance.sdk.component.a.b.a.a.a.a(this.g, this.a, this, acVar2);
+                    com.bytedance.sdk.component.a.b.a_.a_.a.a(this.g, this.a, this, acVar2);
                     c cVar4 = this.k;
                     if (cVar4 != null) {
                         this.f = acVar2;
@@ -176,13 +176,13 @@ public final class g {
         g().b(cVar2.a());
         synchronized (this.g) {
             this.l = true;
-            com.bytedance.sdk.component.a.b.a.a.a.b(this.g, cVar2);
+            com.bytedance.sdk.component.a.b.a_.a_.a.b(this.g, cVar2);
             if (cVar2.d()) {
-                socket = com.bytedance.sdk.component.a.b.a.a.a.a(this.g, this.a, this);
+                socket = com.bytedance.sdk.component.a.b.a_.a_.a.a(this.g, this.a, this);
                 cVar2 = this.k;
             }
         }
-        com.bytedance.sdk.component.a.b.a.c.a(socket);
+        com.bytedance.sdk.component.a.b.a_.c_.a(socket);
         this.c.a(this.b, cVar2);
         return cVar2;
     }
@@ -198,11 +198,11 @@ public final class g {
         return a(false, false, true);
     }
 
-    public void a(boolean z, com.bytedance.sdk.component.a.b.a.c.c cVar, long j, IOException iOException) {
+    public void a(boolean z, com.bytedance.sdk.component.a.b.a_.c_.c cVar, long j, IOException iOException) {
         c cVar2;
         Socket a2;
         boolean z2;
-        com.bytedance.sdk.component.a.b.a.c.c cVar3 = (com.bytedance.sdk.component.a.b.a.c.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.sdk.component.a.b.a.c.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.bytedance.sdk.component.a.b.a_.c_.c cVar3 = (com.bytedance.sdk.component.a.b.a_.c_.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.bytedance.sdk.component.a.b.a_.c_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.c.b(this.b, j);
         synchronized (this.g) {
             if (cVar3 != null) {
@@ -220,7 +220,7 @@ public final class g {
             }
             throw new IllegalStateException("expected " + this.o + " but was " + cVar3);
         }
-        com.bytedance.sdk.component.a.b.a.c.a(a2);
+        com.bytedance.sdk.component.a.b.a_.c_.a(a2);
         if (cVar2 != null) {
             this.c.b(this.b, cVar2);
         }
@@ -231,8 +231,8 @@ public final class g {
         }
     }
 
-    public com.bytedance.sdk.component.a.b.a.c.c a() {
-        com.bytedance.sdk.component.a.b.a.c.c cVar;
+    public com.bytedance.sdk.component.a.b.a_.c_.c a() {
+        com.bytedance.sdk.component.a.b.a_.c_.c cVar;
         synchronized (this.g) {
             cVar = this.o;
         }
@@ -240,7 +240,7 @@ public final class g {
     }
 
     private d g() {
-        return com.bytedance.sdk.component.a.b.a.a.a.a(this.g);
+        return com.bytedance.sdk.component.a.b.a_.a_.a.a(this.g);
     }
 
     public synchronized c b() {
@@ -257,7 +257,7 @@ public final class g {
                 cVar = null;
             }
         }
-        com.bytedance.sdk.component.a.b.a.c.a(a2);
+        com.bytedance.sdk.component.a.b.a_.c_.a(a2);
         if (cVar != null) {
             this.c.b(this.b, cVar);
         }
@@ -273,7 +273,7 @@ public final class g {
                 cVar = null;
             }
         }
-        com.bytedance.sdk.component.a.b.a.c.a(a2);
+        com.bytedance.sdk.component.a.b.a_.c_.a(a2);
         if (cVar != null) {
             this.c.b(this.b, cVar);
         }
@@ -306,7 +306,7 @@ public final class g {
         b(this.k);
         if (this.k.d.isEmpty()) {
             this.k.e = System.nanoTime();
-            if (com.bytedance.sdk.component.a.b.a.a.a.a(this.g, this.k)) {
+            if (com.bytedance.sdk.component.a.b.a_.a_.a.a(this.g, this.k)) {
                 socket = this.k.b();
                 this.k = null;
                 return socket;
@@ -325,17 +325,17 @@ public final class g {
             cVar = null;
             if (ZeusTransformUtils.instanceOf(iOException, o.class)) {
                 o oVar = (o) ZeusTransformUtils.preCheckCast(iOException, o.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-                if (oVar.a == com.bytedance.sdk.component.a.b.a.e.b.REFUSED_STREAM) {
+                if (oVar.a == com.bytedance.sdk.component.a.b.a_.e.b.REFUSED_STREAM) {
                     this.j++;
                 }
-                if (oVar.a != com.bytedance.sdk.component.a.b.a.e.b.REFUSED_STREAM || this.j > 1) {
+                if (oVar.a != com.bytedance.sdk.component.a.b.a_.e.b.REFUSED_STREAM || this.j > 1) {
                     this.f = null;
                     z = true;
                 }
                 z = false;
             } else {
                 c cVar2 = this.k;
-                if (cVar2 != null && (!cVar2.d() || ZeusTransformUtils.instanceOf(iOException, com.bytedance.sdk.component.a.b.a.e.a.class))) {
+                if (cVar2 != null && (!cVar2.d() || ZeusTransformUtils.instanceOf(iOException, com.bytedance.sdk.component.a.b.a_.e.a.class))) {
                     if (this.k.b == 0) {
                         ac acVar = this.f;
                         if (acVar != null && iOException != null) {
@@ -353,7 +353,7 @@ public final class g {
                 cVar = cVar3;
             }
         }
-        com.bytedance.sdk.component.a.b.a.c.a(a2);
+        com.bytedance.sdk.component.a.b.a_.c_.a(a2);
         if (cVar != null) {
             this.c.b(this.b, cVar);
         }
@@ -397,7 +397,7 @@ public final class g {
     }
 
     public boolean e() {
-        f.a aVar;
+        glide.a aVar;
         return this.f != null || ((aVar = this.e) != null && aVar.a()) || this.i.a();
     }
 

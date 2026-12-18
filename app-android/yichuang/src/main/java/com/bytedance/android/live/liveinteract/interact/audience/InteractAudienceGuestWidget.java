@@ -35,7 +35,7 @@ import com.bytedance.android.live.liveinteract.multianchor.dialog.LinkAlertDialo
 import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
 import com.bytedance.android.live.liveinteract.plantform.d.v;
-import com.bytedance.android.live.liveinteract.plantform.f.b.a;
+import com.bytedance.android.live.liveinteract.plantform.f.b_.a;
 import com.bytedance.android.live.liveinteract.plantform.widgt.BaseAdminLinkWidget;
 import com.bytedance.android.live.liveinteract.utils.LinkUserTalkDurationHelper;
 import com.bytedance.android.livesdk.chatroom.event.y;
@@ -50,7 +50,7 @@ import com.bytedance.android.livesdk.widget.f;
 import com.bytedance.android.livesdk.widget.j;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveMode;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableTransformer;
@@ -219,8 +219,8 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             this.h.add((Disposable) ZeusTransformUtils.preCheckCast(a3.b(), Disposable.class, "com.byted.broadcast.lite"));
             w.d dVar3 = new w.d();
             com.bytedance.ies.sdk.widgets.a aVar2 = this.dataCenter;
-            dVar3.a = aVar2 != null ? (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar2.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite") : null;
-            if (((com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(dVar3.a, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")) != null) {
+            dVar3.a = aVar2 != null ? (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar2.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite") : null;
+            if (((com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(dVar3.a, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")) != null) {
                 this.h.add((Disposable) ZeusTransformUtils.preCheckCast(com.bytedance.c.a.j.a((Function0) ZeusTransformUtils.preCheckCast(new h(dVar3), Function0.class, "com.byted.broadcast.lite")).b(), Disposable.class, "com.byted.broadcast.lite"));
             }
             com.bytedance.android.live.liveinteract.api.a.a.a.a().a((Integer) 0);
@@ -300,7 +300,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public final LinkApplyExpiredContext invoke() {
-            return new LinkApplyExpiredContext((com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.f5366a.a, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite"));
+            return new LinkApplyExpiredContext((com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.f5366a.a, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -358,7 +358,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     public void onResume() {
-        com.ss.avframework.livestreamv2.c.j d2;
+        com.ss.avframework.livestreamv2.c_.j d2;
         super.onResume();
         this.f5357c = false;
         Disposable disposable = this.o;
@@ -386,7 +386,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     }
 
     public void onPause() {
-        com.ss.avframework.livestreamv2.c.j d2;
+        com.ss.avframework.livestreamv2.c_.j d2;
         super.onPause();
         this.f5357c = true;
         com.bytedance.android.live.liveinteract.plantform.d.w rtcManager = getRtcManager();
@@ -472,11 +472,11 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         return ZeusTransformUtils.mapRes(R.layout.ttlive_view_live_interact_guest, "layout", "ttlive_view_live_interact_guest");
     }
 
-    public void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
-        com.ss.avframework.livestreamv2.c.b.e.a a2;
-        com.ss.avframework.livestreamv2.c.b.e.a a3;
-        com.ss.avframework.livestreamv2.c.b.e.a a4;
-        com.ss.avframework.livestreamv2.c.b.e.a a5;
+    public void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a2;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a3;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a4;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a5;
         com.bytedance.android.live.liveinteract.api.a.a.a.a().f4411a = SystemClock.currentThreadTimeMillis();
         int i2 = this.k;
         a.l lVar = new a.l(IBrowserService.DEFAULT_HALF_SCREEN_WIDTH_DP_LANDSCAPE, IBrowserService.DEFAULT_HALF_SCREEN_WIDTH_DP_LANDSCAPE, 15, 360);
@@ -486,7 +486,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         a5.a(a.h.b);
     }
 
-    public com.bytedance.android.livesdk.chatroom.g.e createLiveClient(String str) {
+    public com.bytedance.android.livesdk.chatroom.g_.e createLiveClient(String str) {
         if (this.i == null) {
             this.u.b(com.bytedance.android.live.liveinteract.api.a.a.a.a().g);
             c.a aVar = new c.a();
@@ -495,7 +495,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         }
         com.bytedance.android.live.broadcast.api.c.c cVar = this.i;
         if (cVar != null) {
-            return (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.preCheckCast(cVar, com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+            return (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.preCheckCast(cVar, com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
         }
         throw new u("null cannot be cast to non-null type com.bytedance.android.livesdk.chatroom.interact.LiveVideoClientFactory");
     }
@@ -593,7 +593,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
     public void onFirstRemoteVideoFrame(String interactId, SurfaceView surfaceView, int width, int height) {
         com.bytedance.android.live.liveinteract.plantform.d.w rtcManager;
-        com.ss.avframework.livestreamv2.c.j d2;
+        com.ss.avframework.livestreamv2.c_.j d2;
         com.bytedance.android.live.liveinteract.interact.audience.d dVar;
         super.onFirstRemoteVideoFrame(interactId, surfaceView, width, height);
         long j2 = com.bytedance.android.live.liveinteract.api.a.a.a.a().f4411a;
@@ -741,9 +741,9 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
 
     public void onApplyFailed(Throwable throwable) {
         super.onApplyFailed(throwable);
-        if (ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.base.c.b.class)) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(throwable, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
-            InteractAudienceGuestLog.f5494a.a((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(throwable, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite"), this.u);
+        if (ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.base.c_.b.class)) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(throwable, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
+            InteractAudienceGuestLog.f5494a.a((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(throwable, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite"), this.u);
         } else {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_apply_failed, "string", "ttlive_live_interact_apply_failed"));
         }
@@ -888,10 +888,10 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
     public void d() {
         Context context = this.context;
         kotlin.jvm.internal.l.b(context, "context");
-        f.a d2 = new f.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_be_really_cancel_apply, "string", "ttlive_interact_audience_be_really_cancel_apply")));
+        glide.a d2 = new glide.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_be_really_cancel_apply, "string", "ttlive_interact_audience_be_really_cancel_apply")));
         String a2 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_confirm, "string", "ttlive_confirm"));
         kotlin.jvm.internal.l.b(a2, "ResUtil.getString(R.string.ttlive_confirm)");
-        f.a b2 = d2.b(a2, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new a(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
+        glide.a b2 = d2.b(a2, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new a(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
         String a3 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"));
         kotlin.jvm.internal.l.b(a3, "ResUtil.getString(R.string.ttlive_cancel)");
         b2.a(a3, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(b.f5359a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).f();
@@ -936,14 +936,14 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
         User owner = room != null ? room.getOwner() : null;
         Context context = this.context;
         kotlin.jvm.internal.l.b(context, "context");
-        f.a aVar = new f.a(context);
+        glide.a aVar = new glide.a(context);
         int mapRes = ZeusTransformUtils.mapRes(R.string.ttlive_interact_audience_close_confirm, "string", "ttlive_interact_audience_close_confirm");
         Object[] objArr = new Object[1];
         objArr[0] = owner != null ? owner.getNickName() : "";
-        f.a d2 = aVar.d(an.a(mapRes, objArr));
+        glide.a d2 = aVar.d(an.a(mapRes, objArr));
         String a2 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_disconnect, "string", "ttlive_disconnect"));
         kotlin.jvm.internal.l.b(a2, "ResUtil.getString(R.string.ttlive_disconnect)");
-        f.a b2 = d2.b(a2, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new c(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
+        glide.a b2 = d2.b(a2, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new c(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite"));
         String a3 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"));
         kotlin.jvm.internal.l.b(a3, "ResUtil.getString(R.string.ttlive_cancel)");
         b2.a(a3, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(d.f5361a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).f();
@@ -1018,7 +1018,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
                 return false;
             }
         }
-        new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 4).c(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_player_exit_room_confirm, "string", "ttlive_live_interact_player_exit_room_confirm")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_ok, "string", "ttlive_ok"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new e(this, runnable2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(f.f5364a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).b();
+        new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 4).c(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_player_exit_room_confirm, "string", "ttlive_live_interact_player_exit_room_confirm")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_ok, "string", "ttlive_ok"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new e(this, runnable2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(glide.f5364a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).b();
         return true;
     }
 
@@ -1205,16 +1205,16 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             kotlin.jvm.internal.l.b(context, "ResUtil.getContext()");
         }
-        com.bytedance.android.live.liveinteract.plantform.f.b.b bVar = new com.bytedance.android.live.liveinteract.plantform.f.b.b(context, 1, com.bytedance.android.live.liveinteract.plantform.f.b.d.a, i2, getRoom(), (String) null, 32, (kotlin.jvm.internal.g) null);
+        com.bytedance.android.live.liveinteract.plantform.f.b_.b bVar = new com.bytedance.android.live.liveinteract.plantform.f.b_.b(context, 1, com.bytedance.android.live.liveinteract.plantform.f.b_.d.a, i2, getRoom(), (String) null, 32, (kotlin.jvm.internal.g) null);
         String b3 = ((com.bytedance.android.live.user.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.b.class), com.bytedance.android.live.user.b.class, "com.byted.broadcast.lite")).user().b();
         kotlin.jvm.internal.l.b(b3, "ServiceManager.getServic…ava).user().currentUserId");
         bVar.a(b3);
         if (z3) {
-            b2 = com.bytedance.android.live.liveinteract.plantform.f.c.a(false, 1, (Object) null);
+            b2 = com.bytedance.android.live.liveinteract.plantform.f.c_.a(false, 1, (Object) null);
         } else {
-            b2 = com.bytedance.android.live.liveinteract.plantform.f.c.b();
+            b2 = com.bytedance.android.live.liveinteract.plantform.f.c_.b();
         }
-        b2.a(bVar, (com.bytedance.android.live.liveinteract.plantform.f.b) ZeusTransformUtils.preCheckCast(new p(this, aVar2, z), com.bytedance.android.live.liveinteract.plantform.f.b.class, "com.byted.broadcast.lite"));
+        b2.a(bVar, (com.bytedance.android.live.liveinteract.plantform.f.b) ZeusTransformUtils.preCheckCast(new p(this, aVar2, z), com.bytedance.android.live.liveinteract.plantform.f.b_.class, "com.byted.broadcast.lite"));
     }
 
     /* compiled from: InteractAudienceGuestWidget.kt */
@@ -1238,7 +1238,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             this.f5376c = z;
         }
 
-        public void onFailure(com.bytedance.android.live.liveinteract.plantform.f.b.a aVar) {
+        public void onFailure(com.bytedance.android.live.liveinteract.plantform.f.b_.a aVar) {
             kotlin.jvm.internal.l.d(aVar, "exception");
             com.bytedance.android.live.liveinteract.plantform.b.a aVar2 = this.f5375b;
             if (aVar2 != null) {
@@ -1251,7 +1251,7 @@ public final class InteractAudienceGuestWidget extends BaseAdminLinkWidget<com.b
             }
         }
 
-        public void onResult(com.bytedance.android.live.liveinteract.plantform.f.b.b bVar, Object obj) {
+        public void onResult(com.bytedance.android.live.liveinteract.plantform.f.b_.b bVar, Object obj) {
             kotlin.jvm.internal.l.d(bVar, "params");
             com.bytedance.android.live.liveinteract.plantform.b.a aVar = this.f5375b;
             if (aVar != null) {

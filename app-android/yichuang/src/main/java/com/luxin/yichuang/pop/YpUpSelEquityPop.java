@@ -15,8 +15,8 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.view.NiceImageView;
-import f.w.a.m.e;
-import f.w.a.m.f;
+import glide.w_.a.m.e;
+import glide.w_.a.m.f;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -149,20 +149,20 @@ public class YpUpSelEquityPop extends BasePopupWindow {
     public void j0(TemplateEntity templateEntity) {
         BaseActivity baseActivity = (BaseActivity) i();
         this.tvThemeName.setText(templateEntity.getTemplateName());
-        List list = (List) f.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType());
+        List list = (List) glide.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType());
         this.tvBgCountsDesc.setText("共 " + list.size() + " 个场景");
         for (int i = 0; i < list.size(); i++) {
             if (i == 0) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg1);
+                glide.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg1);
             }
             if (i == 1) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg2);
+                glide.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg2);
             }
             if (i == 2) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg3);
+                glide.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg3);
             }
             if (i == 3) {
-                f.g.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg4);
+                glide.g_.a.b.w(baseActivity).t(((BgBean) list.get(i)).getBgPath()).A0(this.ivImg4);
             }
         }
     }
@@ -172,7 +172,7 @@ public class YpUpSelEquityPop extends BasePopupWindow {
         int id = view.getId();
         if (id == 2131364299) {
             if (this.llSetEquity.getVisibility() == 0 && this.k == 0) {
-                f.w.a.m.b.f("请先设置此场景组的下载权限");
+                glide.w_.a.m.b.f("请先设置此场景组的下载权限");
                 return;
             }
             b bVar = this.m;

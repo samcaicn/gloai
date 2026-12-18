@@ -6,10 +6,10 @@ import com.bytedance.sdk.open.aweme.e.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class b implements com.bytedance.sdk.open.aweme.a.a.b {
-    @Override // com.bytedance.sdk.open.aweme.a.a.b
-    public boolean a(int i, Bundle bundle, com.bytedance.sdk.open.aweme.a.a.a aVar) {
-        com.bytedance.sdk.open.aweme.a.a.a aVar2 = (com.bytedance.sdk.open.aweme.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.open.aweme.a.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+public class b implements com.bytedance.sdk.open.aweme.a_.a.b {
+    @Override // com.bytedance.sdk.open.aweme.a_.a.b
+    public boolean a(int i, Bundle bundle, com.bytedance.sdk.open.aweme.a_.a.a aVar) {
+        com.bytedance.sdk.open.aweme.a_.a.a aVar2 = (com.bytedance.sdk.open.aweme.a_.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.open.aweme.a_.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (bundle != null && aVar2 != null) {
             if (i == 3) {
                 a.C0103a c0103a = new a.C0103a(bundle);
@@ -21,7 +21,7 @@ public class b implements com.bytedance.sdk.open.aweme.a.a.b {
             }
             if (i == 4) {
                 a.b bVar = new a.b(bundle);
-                com.bytedance.sdk.open.aweme.c.a.b.a(bVar);
+                com.bytedance.sdk.open.aweme.c.a_.b.a(bVar);
                 if (bVar.checkArgs()) {
                     aVar2.a(bVar);
                     return true;

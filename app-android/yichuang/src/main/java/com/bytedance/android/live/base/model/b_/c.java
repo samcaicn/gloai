@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.model.b;
+package com.bytedance.android.live.base.model.b_;
 
 import com.google.gson.annotations.SerializedName;
 import java.util.List;

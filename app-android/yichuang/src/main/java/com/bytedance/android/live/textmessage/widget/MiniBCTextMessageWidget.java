@@ -33,7 +33,7 @@ import com.bytedance.android.livesdkapi.message.BaseMessage;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.WeakHandler;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.ugc.live.b.a.a.b;
+import com.ss.ugc.live.b.a.a_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.functions.Consumer;
 import java.util.HashMap;
@@ -41,7 +41,7 @@ import java.util.HashMap;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class MiniBCTextMessageWidget extends RoomRecyclableWidget implements Observer<d>, a, WeakHandler.IHandler {
     private LiveMessageRecyclerView b;
-    private com.bytedance.android.live.textmessage.a.a d;
+    private com.bytedance.android.live.textmessage.a_.a d;
     private SmoothLinearLayoutManager e;
     private com.bytedance.android.live.textmessage.i.a f;
     private com.bytedance.android.live.textmessage.i.d g;
@@ -58,7 +58,7 @@ public class MiniBCTextMessageWidget extends RoomRecyclableWidget implements Obs
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.live.textmessage.api.ITextMessageView
@@ -127,7 +127,7 @@ public class MiniBCTextMessageWidget extends RoomRecyclableWidget implements Obs
         j();
         this.c = null;
         this.b.setItemAnimator(null);
-        com.bytedance.android.live.textmessage.a.a aVar = new com.bytedance.android.live.textmessage.a.a();
+        com.bytedance.android.live.textmessage.a_.a aVar = new com.bytedance.android.live.textmessage.a_.a();
         this.d = aVar;
         this.b.setAdapter(aVar);
         if (this.dataCenter.e("data_room_id") == null) {
@@ -169,7 +169,7 @@ public class MiniBCTextMessageWidget extends RoomRecyclableWidget implements Obs
     }
 
     public void onResume() {
-        com.bytedance.android.live.textmessage.a.a aVar;
+        com.bytedance.android.live.textmessage.a_.a aVar;
         super.onResume();
         LiveMessageRecyclerView liveMessageRecyclerView = this.b;
         if (liveMessageRecyclerView == null || (aVar = this.d) == null) {
@@ -232,7 +232,7 @@ public class MiniBCTextMessageWidget extends RoomRecyclableWidget implements Obs
     public void a(int i, boolean z) {
         this.d.notifyItemRemoved(i);
         if (i != this.d.getItemCount()) {
-            com.bytedance.android.live.textmessage.a.a aVar = this.d;
+            com.bytedance.android.live.textmessage.a_.a aVar = this.d;
             aVar.notifyItemRangeChanged(i, aVar.getItemCount() - i);
         }
         this.b.smoothScrollToPosition(this.d.getItemCount() - 1);

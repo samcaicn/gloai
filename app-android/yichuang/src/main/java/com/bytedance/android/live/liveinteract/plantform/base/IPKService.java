@@ -1,6 +1,6 @@
 package com.bytedance.android.live.liveinteract.plantform.base;
 
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b;
 import com.bytedance.android.live.liveinteract.pk.PKServiceContext;
 import com.bytedance.android.live.liveinteract.pk.PkControlWidget;
 import com.bytedance.android.live.liveinteract.plantform.core.AnchorRtcManager;

@@ -1,7 +1,7 @@
-package com.bytedance.android.live.core.a;
+package com.bytedance.android.live.core.a_;
 
 import android.util.Pair;
-import com.bytedance.android.live.core.a.b;
+import com.bytedance.android.live.core.a_.b;
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.common.utility.Lists;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -47,16 +47,16 @@ public class f<K, V> implements b<K, V> {
     }
 
     public f(Function<K, Integer> function) {
-        this((Function) ZeusTransformUtils.wrapperContextForParams(function, Function.class, "com.byted.broadcast.lite"), new Function4() { // from class: com.bytedance.android.live.core.a.-$$Lambda$f$k16s6jctSOdnkhsra4MW6gd7gkU
+        this((Function) ZeusTransformUtils.wrapperContextForParams(function, Function.class, "com.byted.broadcast.lite"), new Function4() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$f$k16s6jctSOdnkhsra4MW6gd7gkU
             public final Object apply(Object obj, Object obj2, Object obj3, Object obj4) {
                 List a2;
-                a2 = f.a(obj, (List) obj2, (Integer) obj3, (List) obj4);
+                a2 = glide.a(obj, (List) obj2, (Integer) obj3, (List) obj4);
                 return a2;
             }
-        }, new BiFunction() { // from class: com.bytedance.android.live.core.a.-$$Lambda$f$xPoUpNiigUxxfXpwVusXWbpo7sM
+        }, new BiFunction() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$f$xPoUpNiigUxxfXpwVusXWbpo7sM
             public final Object apply(Object obj, Object obj2) {
                 List b2;
-                b2 = f.b(obj, (List) obj2);
+                b2 = glide.b(obj, (List) obj2);
                 return b2;
             }
         });
@@ -74,7 +74,7 @@ public class f<K, V> implements b<K, V> {
         this.f3293b = biFunction2;
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public List<V> a(K k, List<V> list) {
         List<V> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
@@ -84,14 +84,14 @@ public class f<K, V> implements b<K, V> {
         return insert((f<K, V>) k, ((List) ZeusTransformUtils.preCheckCast(this.d.get(Integer.valueOf(intValue)), List.class, "com.byted.broadcast.lite")).size(), (List) list2);
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public List<V> insert(K k, int i, V v) {
         ArrayList arrayList = new ArrayList();
         arrayList.add(v);
         return insert((f<K, V>) k, i, (List) arrayList);
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public synchronized List<V> insert(K k, int i, List<V> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
@@ -115,7 +115,7 @@ public class f<K, V> implements b<K, V> {
         return list5;
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public void delete(K k, int i) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -131,7 +131,7 @@ public class f<K, V> implements b<K, V> {
         }
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public void delete(K k, V v) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -148,7 +148,7 @@ public class f<K, V> implements b<K, V> {
         }
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public V a(K k, g<V> gVar) {
         g gVar2 = (g) ZeusTransformUtils.wrapperContextForParams(gVar, g.class, "com.byted.broadcast.lite");
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
@@ -167,7 +167,7 @@ public class f<K, V> implements b<K, V> {
         return null;
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public List<V> a(K k) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -176,7 +176,7 @@ public class f<K, V> implements b<K, V> {
         return (List) ZeusTransformUtils.preCheckCast(this.d.get(Integer.valueOf(intValue)), List.class, "com.byted.broadcast.lite");
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public V a(K k, int i) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -189,7 +189,7 @@ public class f<K, V> implements b<K, V> {
         return (V) list.get(i);
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public int a(K k, V v) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -198,7 +198,7 @@ public class f<K, V> implements b<K, V> {
         return ((List) ZeusTransformUtils.preCheckCast(this.d.get(Integer.valueOf(intValue)), List.class, "com.byted.broadcast.lite")).indexOf(v);
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public int b(K k) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -207,7 +207,7 @@ public class f<K, V> implements b<K, V> {
         return ((List) ZeusTransformUtils.preCheckCast(this.d.get(Integer.valueOf(intValue)), List.class, "com.byted.broadcast.lite")).size();
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public void c(K k) {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(j.a((Function<K, R>) this.f3292a, k), Integer.class, "com.byted.broadcast.lite")).intValue();
         if (!this.d.containsKey(Integer.valueOf(intValue))) {
@@ -216,7 +216,7 @@ public class f<K, V> implements b<K, V> {
         ((List) ZeusTransformUtils.preCheckCast(this.d.get(Integer.valueOf(intValue)), List.class, "com.byted.broadcast.lite")).clear();
     }
 
-    @Override // com.bytedance.android.live.core.a.b
+    @Override // com.bytedance.android.live.core.a_.b
     public void a() {
         this.d.clear();
     }

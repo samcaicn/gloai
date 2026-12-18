@@ -16,9 +16,9 @@ public final class i {
     public static synchronized String a(String str) {
         synchronized (i.class) {
             String str2 = "apdidTokenCache" + str;
-            if (f.containsKey(str2)) {
-                String str3 = f.get(str2);
-                if (f.c.c.a.a.a.b.g(str3)) {
+            if (glide.containsKey(str2)) {
+                String str3 = glide.get(str2);
+                if (glide.c_.c.a.a.a.b.g(str3)) {
                     return str3;
                 }
             }
@@ -56,10 +56,10 @@ public final class i {
     public static synchronized void a(String str, String str2) {
         synchronized (i.class) {
             String str3 = "apdidTokenCache" + str;
-            if (f.containsKey(str3)) {
-                f.remove(str3);
+            if (glide.containsKey(str3)) {
+                glide.remove(str3);
             }
-            f.put(str3, str2);
+            glide.put(str3, str2);
         }
     }
 
@@ -153,7 +153,7 @@ public final class i {
     }
 
     public static void h() {
-        f.clear();
+        glide.clear();
         a = "";
         b = "";
         d = "";

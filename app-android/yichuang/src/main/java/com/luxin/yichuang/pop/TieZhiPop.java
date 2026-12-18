@@ -35,12 +35,12 @@ import com.luxin.yichuang.view.PendantView;
 import com.luxin.yichuang.view.langsong.LSOLayerTouchViewCustom;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import f.r.a.d.b0;
-import f.r.a.d.p;
-import f.r.a.d.v0;
-import f.r.a.n.g.m;
-import f.r.a.n.g.u;
-import f.r.a.p.e0;
+import glide.r_.a.d.b0;
+import glide.r_.a.d.p;
+import glide.r_.a.d.v0;
+import glide.r_.a.n.g.m;
+import glide.r_.a.n.g.u;
+import glide.r_.a.p.e0;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -54,7 +54,7 @@ public class TieZhiPop extends BasePopupWindow {
 
     @BindView(R.id.fl_no_sel_transitions_container)
     public FrameLayout flNoSelTransitionsContainer;
-    public f.r.a.p.i k;
+    public glide.r_.a.p.i k;
     public TieZhiEntity l;
 
     @BindView(R.id.ll_add_tz)
@@ -111,7 +111,7 @@ public class TieZhiPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements View.OnClickListener {
@@ -129,7 +129,7 @@ public class TieZhiPop extends BasePopupWindow {
             public void onClick(View view) {
                 String a = this.a.a();
                 if (TextUtils.isEmpty(a)) {
-                    f.w.a.m.b.f("贴纸名不能为空");
+                    glide.w_.a.m.b.f("贴纸名不能为空");
                     return;
                 }
                 boolean z = !a.equals(this.b.getPendantName());
@@ -138,7 +138,7 @@ public class TieZhiPop extends BasePopupWindow {
                     z2 = false;
                 }
                 if (!z && !z2) {
-                    f.w.a.m.b.f("贴纸名和贴纸位置都未修改");
+                    glide.w_.a.m.b.f("贴纸名和贴纸位置都未修改");
                     return;
                 }
                 if (!z) {
@@ -151,7 +151,7 @@ public class TieZhiPop extends BasePopupWindow {
                             List data = TieZhiPop.this.p.getData();
                             data.remove(this.b);
                             data.add(this.a.c(), this.b);
-                            Gson c = f.w.a.m.f.c();
+                            Gson c = glide.w_.a.m.f.c();
                             ArrayList arrayList = new ArrayList();
                             Iterator it = data.iterator();
                             while (it.hasNext()) {
@@ -163,11 +163,11 @@ public class TieZhiPop extends BasePopupWindow {
                     }
                     TieZhiPop.this.K0(0);
                     TieZhiPop.this.M0();
-                    TieZhiPop.this.l.setPendantListJson(f.w.a.m.f.a(TieZhiPop.this.m));
+                    TieZhiPop.this.l.setPendantListJson(glide.w_.a.m.f.a(TieZhiPop.this.m));
                     u.a().d(TieZhiPop.this.l);
                 } else {
                     if (TieZhiPop.this.F0(a)) {
-                        f.w.a.m.b.f("该贴纸名已经存在");
+                        glide.w_.a.m.b.f("该贴纸名已经存在");
                         return;
                     }
                     this.b.setPendantName(a);
@@ -181,7 +181,7 @@ public class TieZhiPop extends BasePopupWindow {
                                 List data2 = TieZhiPop.this.p.getData();
                                 data2.remove(this.b);
                                 data2.add(this.a.c(), this.b);
-                                Gson c2 = f.w.a.m.f.c();
+                                Gson c2 = glide.w_.a.m.f.c();
                                 ArrayList arrayList2 = new ArrayList();
                                 Iterator it2 = data2.iterator();
                                 while (it2.hasNext()) {
@@ -194,7 +194,7 @@ public class TieZhiPop extends BasePopupWindow {
                         TieZhiPop.this.K0(0);
                     }
                     TieZhiPop.this.M0();
-                    TieZhiPop.this.l.setPendantListJson(f.w.a.m.f.a(TieZhiPop.this.m));
+                    TieZhiPop.this.l.setPendantListJson(glide.w_.a.m.f.a(TieZhiPop.this.m));
                     u.a().d(TieZhiPop.this.l);
                 }
                 this.a.dismiss();
@@ -202,30 +202,30 @@ public class TieZhiPop extends BasePopupWindow {
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements f.w.a.i.b.a {
+        public class b implements glide.w_.a.i.b.a {
             public final /* synthetic */ BgBean.RelevancePendantBean a;
 
             public b(BgBean.RelevancePendantBean relevancePendantBean) {
                 this.a = relevancePendantBean;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 TieZhiPop.this.m.remove(this.a);
                 TieZhiPop.this.G0();
                 TieZhiPop.this.z0(this.a);
                 TieZhiPop.this.M0();
                 TieZhiPop.this.K0(0);
-                TieZhiPop.this.l.setPendantListJson(f.w.a.m.f.a(TieZhiPop.this.m));
+                TieZhiPop.this.l.setPendantListJson(glide.w_.a.m.f.a(TieZhiPop.this.m));
                 u.a().d(TieZhiPop.this.l);
-                PendantCustomEntity j = f.r.a.n.d.j("T1");
+                PendantCustomEntity j = glide.r_.a.n.d.j("T1");
                 if (j == null || j.getId().longValue() != this.a.getId()) {
                     return;
                 }
                 TieZhiPop.this.n.k(null, j);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -240,18 +240,18 @@ public class TieZhiPop extends BasePopupWindow {
             BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) TieZhiPop.this.p.getItem(i);
             switch (view.getId()) {
                 case R.id.fl_content /* 2131362169 */:
-                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
+                    PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.b(glide.w_.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
                     if (pendantCustomEntity == null) {
                         return;
                     }
                     pendantCustomEntity.setTieZhi(true);
                     pendantCustomEntity.setTier("T1");
-                    TieZhiPop.this.n.k(pendantCustomEntity, f.r.a.n.d.j("T1"));
+                    TieZhiPop.this.n.k(pendantCustomEntity, glide.r_.a.n.d.j("T1"));
                     return;
                 case R.id.tv_full_screen /* 2131364797 */:
                     if (TieZhiPop.this.n != null) {
                         TieZhiPop.this.n.o(relevancePendantBean);
-                        TieZhiPop.this.l.setPendantListJson(f.w.a.m.f.a(TieZhiPop.this.m));
+                        TieZhiPop.this.l.setPendantListJson(glide.w_.a.m.f.a(TieZhiPop.this.m));
                         u.a().d(TieZhiPop.this.l);
                         if (TieZhiPop.this.o != null) {
                             TieZhiPop.this.o.v0("T1");
@@ -283,7 +283,7 @@ public class TieZhiPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.i.a.a.a.g.d {
+    public class d implements glide.i_.a.a.a.g.d {
         public d() {
         }
 
@@ -306,14 +306,14 @@ public class TieZhiPop extends BasePopupWindow {
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void a(int i, int i2) {
-            f.w.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
+            glide.w_.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
             TieZhiPop.this.v = i2;
             TieZhiPop.this.p.notifyItemMoved(i, i2);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void b(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + TieZhiPop.this.u + ",mRvToPosition:" + TieZhiPop.this.v);
+            glide.w_.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + TieZhiPop.this.u + ",mRvToPosition:" + TieZhiPop.this.v);
             if (TieZhiPop.this.u != TieZhiPop.this.v) {
                 BgBean.RelevancePendantBean relevancePendantBean = (BgBean.RelevancePendantBean) TieZhiPop.this.p.getItem(TieZhiPop.this.u);
                 if (TieZhiPop.this.t == 0) {
@@ -325,7 +325,7 @@ public class TieZhiPop extends BasePopupWindow {
                         List data = TieZhiPop.this.p.getData();
                         data.remove(relevancePendantBean);
                         data.add(TieZhiPop.this.v, relevancePendantBean);
-                        Gson c = f.w.a.m.f.c();
+                        Gson c = glide.w_.a.m.f.c();
                         ArrayList arrayList = new ArrayList();
                         Iterator it = data.iterator();
                         while (it.hasNext()) {
@@ -337,7 +337,7 @@ public class TieZhiPop extends BasePopupWindow {
                 }
                 TieZhiPop.this.K0(0);
                 TieZhiPop.this.M0();
-                TieZhiPop.this.l.setPendantListJson(f.w.a.m.f.a(TieZhiPop.this.m));
+                TieZhiPop.this.l.setPendantListJson(glide.w_.a.m.f.a(TieZhiPop.this.m));
                 u.a().d(TieZhiPop.this.l);
             }
             if (viewHolder != null) {
@@ -356,12 +356,12 @@ public class TieZhiPop extends BasePopupWindow {
                 TieZhiPop tieZhiPop = TieZhiPop.this;
                 tieZhiPop.v = tieZhiPop.u;
             }
-            f.w.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + TieZhiPop.this.u + ",mRvToPosition:" + TieZhiPop.this.v);
+            glide.w_.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + TieZhiPop.this.u + ",mRvToPosition:" + TieZhiPop.this.v);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public int d(RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "MyMovementFlags");
+            glide.w_.a.m.a.b("aaat", "MyMovementFlags");
             return ItemTouchHelper.Callback.makeMovementFlags(15, 0);
         }
     }
@@ -410,11 +410,11 @@ public class TieZhiPop extends BasePopupWindow {
                     }
                 }
             }
-            BgBean.RelevancePendantBean relevancePendantBean2 = (BgBean.RelevancePendantBean) f.w.a.m.f.b(f.w.a.m.f.a(this.a), BgBean.RelevancePendantBean.class);
+            BgBean.RelevancePendantBean relevancePendantBean2 = (BgBean.RelevancePendantBean) glide.w_.a.m.f.b(glide.w_.a.m.f.a(this.a), BgBean.RelevancePendantBean.class);
             if (i != -1) {
                 TieZhiPop.this.m.remove(relevancePendantBean);
                 TieZhiPop.this.m.add(i, relevancePendantBean2);
-                TieZhiPop.this.l.setPendantListJson(f.w.a.m.f.a(TieZhiPop.this.m));
+                TieZhiPop.this.l.setPendantListJson(glide.w_.a.m.f.a(TieZhiPop.this.m));
                 u.a().d(TieZhiPop.this.l);
                 TieZhiPop.this.M0();
             }
@@ -423,19 +423,19 @@ public class TieZhiPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j extends f.r.a.p.i {
+    public class j extends glide.r_.a.p.i {
         public j(long j, long j2) {
             super(j, j2);
         }
 
-        @Override // f.r.a.p.i
+        @Override // glide.r_.a.p.i
         public void g() {
-            f.w.a.m.a.f("test888", "onFinish倒计时结束");
-            PendantCustomEntity j = f.r.a.n.d.j("T1");
+            glide.w_.a.m.a.f("test888", "onFinish倒计时结束");
+            PendantCustomEntity j = glide.r_.a.n.d.j("T1");
             int i = 0;
             if (j == null) {
                 if (TieZhiPop.this.n != null) {
-                    TieZhiPop.this.n.k((PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(TieZhiPop.this.m.get(0)), PendantCustomEntity.class), null);
+                    TieZhiPop.this.n.k((PendantCustomEntity) glide.w_.a.m.f.b(glide.w_.a.m.f.a(TieZhiPop.this.m.get(0)), PendantCustomEntity.class), null);
                     return;
                 }
                 return;
@@ -451,24 +451,24 @@ public class TieZhiPop extends BasePopupWindow {
                 }
             } else if (TieZhiPop.this.l.getLoopMode() == 2) {
                 i = TieZhiPop.this.C0(i2);
-                f.w.a.m.a.b("aaae", "随机轮播index:" + i);
+                glide.w_.a.m.a.b("aaae", "随机轮播index:" + i);
             } else {
                 i = i2;
             }
             if (TieZhiPop.this.n != null) {
-                TieZhiPop.this.n.k((PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(TieZhiPop.this.m.get(i)), PendantCustomEntity.class), j);
+                TieZhiPop.this.n.k((PendantCustomEntity) glide.w_.a.m.f.b(glide.w_.a.m.f.a(TieZhiPop.this.m.get(i)), PendantCustomEntity.class), j);
             }
         }
 
-        @Override // f.r.a.p.i
+        @Override // glide.r_.a.p.i
         public void h(long j) {
             StringBuilder sb = new StringBuilder();
             sb.append("倒计时 ");
             long j2 = j / 1000;
             sb.append(j2);
             sb.append("s");
-            f.w.a.m.a.c(sb.toString());
-            f.w.a.m.a.f("test888", "onTick轮播倒计时 " + j2 + "s");
+            glide.w_.a.m.a.c(sb.toString());
+            glide.w_.a.m.a.f("test888", "onTick轮播倒计时 " + j2 + "s");
         }
     }
 
@@ -497,13 +497,13 @@ public class TieZhiPop extends BasePopupWindow {
             str = str + "随机轮播";
         }
         this.tvSetInfo.setText(str);
-        List<BgBean.RelevancePendantBean> list = (List) f.w.a.m.f.c().fromJson(this.l.getPendantListJson(), new b(this).getType());
+        List<BgBean.RelevancePendantBean> list = (List) glide.w_.a.m.f.c().fromJson(this.l.getPendantListJson(), new b(this).getType());
         this.m = list;
         if (list == null) {
             this.m = new ArrayList();
         }
         G0();
-        L0(f.r.a.n.d.j("T1"));
+        L0(glide.r_.a.n.d.j("T1"));
         TemplatePendantAdapter templatePendantAdapter = new TemplatePendantAdapter(new ArrayList());
         this.p = templatePendantAdapter;
         templatePendantAdapter.d(true);
@@ -618,12 +618,12 @@ public class TieZhiPop extends BasePopupWindow {
     }
 
     public void K0(int i2) {
-        PendantCustomEntity j2 = f.r.a.n.d.j("T1");
+        PendantCustomEntity j2 = glide.r_.a.n.d.j("T1");
         for (BgBean.RelevancePendantBean relevancePendantBean : this.m) {
             relevancePendantBean.setSel(false);
             if (j2 != null) {
-                f.w.a.m.a.b("aaav", "relevancePendantBean.isAutoPlay():" + relevancePendantBean.isAutoPlay());
-                f.w.a.m.a.b("aaav", "relevancePendantBean.isPlay():" + relevancePendantBean.isPlay());
+                glide.w_.a.m.a.b("aaav", "relevancePendantBean.isAutoPlay():" + relevancePendantBean.isAutoPlay());
+                glide.w_.a.m.a.b("aaav", "relevancePendantBean.isPlay():" + relevancePendantBean.isPlay());
                 if (relevancePendantBean.getId() == j2.getId().longValue()) {
                     relevancePendantBean.setSel(true);
                     if (i2 != 1) {
@@ -632,7 +632,7 @@ public class TieZhiPop extends BasePopupWindow {
                 }
             }
         }
-        I0('J' + f.w.a.m.f.a(this.m));
+        I0('J' + glide.w_.a.m.f.a(this.m));
     }
 
     public void L0(PendantCustomEntity pendantCustomEntity) {
@@ -665,7 +665,7 @@ public class TieZhiPop extends BasePopupWindow {
         } else {
             str = "/声音已关";
         }
-        f.w.a.m.a.f("testxxx", "relevancePendantBean.getTransitionsSel()=" + pendantCustomEntity.getTransitionsSel() + "relevancePendantBean.getPendantName()=" + pendantCustomEntity.getPendantName());
+        glide.w_.a.m.a.f("testxxx", "relevancePendantBean.getTransitionsSel()=" + pendantCustomEntity.getTransitionsSel() + "relevancePendantBean.getPendantName()=" + pendantCustomEntity.getPendantName());
         if (TextUtils.equals(pendantCustomEntity.getTransitionsSel(), "no_animation")) {
             str2 = "全局动画:";
             transitionsSel = "no_animation";
@@ -784,7 +784,7 @@ public class TieZhiPop extends BasePopupWindow {
         } else {
             PendantClassifyEntity d2 = m.b().d(this.s, 1);
             if (d2 != null && !TextUtils.isEmpty(d2.getPendantClassifyListIdsJson())) {
-                Gson c2 = f.w.a.m.f.c();
+                Gson c2 = glide.w_.a.m.f.c();
                 List list = (List) c2.fromJson(d2.getPendantClassifyListIdsJson(), new f(this).getType());
                 boolean z2 = false;
                 for (Long l : new ArrayList(list)) {
@@ -833,8 +833,8 @@ public class TieZhiPop extends BasePopupWindow {
             tieZhiEntity.setRxUpDown(i2);
             u.a().d(this.l);
             J0();
-            q.a.a.c.c().l(new f.r.a.d.h(null, 6));
-            if (!f.w.a.b.c.i().b(TieZhiLoopActivity.class) || (tieZhiLoopActivity = (TieZhiLoopActivity) f.w.a.b.c.i().h(TieZhiLoopActivity.class)) == null) {
+            q.a.a.c.c().l(new glide.r_.a.d.h(null, 6));
+            if (!glide.w_.a.b.c.i().b(TieZhiLoopActivity.class) || (tieZhiLoopActivity = (TieZhiLoopActivity) glide.w_.a.b.c.i().h(TieZhiLoopActivity.class)) == null) {
                 return;
             }
             tieZhiLoopActivity.M(i2);
@@ -850,7 +850,7 @@ public class TieZhiPop extends BasePopupWindow {
     }
 
     public final void R0() {
-        f.r.a.p.i iVar = this.k;
+        glide.r_.a.p.i iVar = this.k;
         if (iVar != null) {
             iVar.d();
             this.k = null;
@@ -859,7 +859,7 @@ public class TieZhiPop extends BasePopupWindow {
 
     public void a0() {
         super.a0();
-        f.r.a.n.d.e = true;
+        glide.r_.a.n.d.e = true;
         H0();
         M0();
     }
@@ -887,12 +887,12 @@ public class TieZhiPop extends BasePopupWindow {
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.iv_help /* 2131362526 */:
-                f.r.a.h.c.a(f.r.a.h.c.j);
+                glide.r_.a.h.c.a(glide.r_.a.h.c.j);
                 return;
             case R.id.ll_add_tz /* 2131362949 */:
             case R.id.ll_add_tz2 /* 2131362950 */:
                 if (this.n != null) {
-                    f.r.a.n.c.r(new ArrayList());
+                    glide.r_.a.n.c.r(new ArrayList());
                     AddPendantActivity.e0(i());
                     return;
                 }
@@ -901,7 +901,7 @@ public class TieZhiPop extends BasePopupWindow {
                 TieZhiLoopActivity.N(i());
                 return;
             case R.id.tv_btn_transitions_settings /* 2131364548 */:
-                PendantCustomEntity j2 = f.r.a.n.d.j("T1");
+                PendantCustomEntity j2 = glide.r_.a.n.d.j("T1");
                 if (j2 == null) {
                     return;
                 }
@@ -980,7 +980,7 @@ public class TieZhiPop extends BasePopupWindow {
             if (v0Var.a() == 0) {
                 if (TextUtils.equals("T1", v0Var.c())) {
                     R0();
-                    PendantCustomEntity j2 = f.r.a.n.d.j("T1");
+                    PendantCustomEntity j2 = glide.r_.a.n.d.j("T1");
                     if ((this.l.getLoopMode() == 1 || this.l.getLoopMode() == 2) && this.m.size() > 1 && j2 != null) {
                         long loopTime = this.m.get(0).getLoopTime();
                         Iterator<BgBean.RelevancePendantBean> it = this.m.iterator();
@@ -1014,14 +1014,14 @@ public class TieZhiPop extends BasePopupWindow {
                 b2.setTieZhi(true);
                 b2.setTier("T1");
                 long B0 = B0(500000);
-                f.w.a.m.a.b("aaat", "newId：" + B0);
+                glide.w_.a.m.a.b("aaat", "newId：" + B0);
                 b2.setId(Long.valueOf(B0));
-                this.m.add(f.w.a.m.f.b(f.w.a.m.f.a(b2), BgBean.RelevancePendantBean.class));
+                this.m.add(glide.w_.a.m.f.b(glide.w_.a.m.f.a(b2), BgBean.RelevancePendantBean.class));
                 x0(b2);
                 M0();
                 G0();
-                PendantCustomEntity j3 = f.r.a.n.d.j("T1");
-                this.l.setPendantListJson(f.w.a.m.f.a(this.m));
+                PendantCustomEntity j3 = glide.r_.a.n.d.j("T1");
+                this.l.setPendantListJson(glide.w_.a.m.f.a(this.m));
                 u.a().d(this.l);
                 this.n.k(b2, j3);
                 K0(0);
@@ -1048,14 +1048,14 @@ public class TieZhiPop extends BasePopupWindow {
                         break;
                     }
                 }
-                this.l.setPendantListJson(f.w.a.m.f.a(this.m));
+                this.l.setPendantListJson(glide.w_.a.m.f.a(this.m));
                 u.a().d(this.l);
                 M0();
                 return;
             }
             if (v0Var.a() == 7) {
                 this.l = u.a().c();
-                List list = (List) f.w.a.m.f.c().fromJson(this.l.getPendantListJson(), new a(this).getType());
+                List list = (List) glide.w_.a.m.f.c().fromJson(this.l.getPendantListJson(), new a(this).getType());
                 this.m.clear();
                 if (list != null && list.size() > 0) {
                     this.m.addAll(list);
@@ -1071,7 +1071,7 @@ public class TieZhiPop extends BasePopupWindow {
                 }
                 this.tvSetInfo.setText(str);
                 R0();
-                PendantCustomEntity j4 = f.r.a.n.d.j("T1");
+                PendantCustomEntity j4 = glide.r_.a.n.d.j("T1");
                 if (!(this.l.getLoopMode() == 1 || this.l.getLoopMode() == 2) || this.m.size() <= 1) {
                     return;
                 }
@@ -1102,7 +1102,7 @@ public class TieZhiPop extends BasePopupWindow {
             return;
         }
         if (this.t != 0 && (d2 = m.b().d(this.s, 1)) != null) {
-            Gson c2 = f.w.a.m.f.c();
+            Gson c2 = glide.w_.a.m.f.c();
             List list = (List) c2.fromJson(d2.getPendantClassifyListIdsJson(), new g(this).getType());
             if (list == null) {
                 list = new ArrayList();
@@ -1111,7 +1111,7 @@ public class TieZhiPop extends BasePopupWindow {
             d2.setPendantClassifyListIdsJson(c2.toJson(list));
             m.b().i(d2);
         }
-        I0('v' + f.w.a.m.f.a(m.b().g(1)));
+        I0('v' + glide.w_.a.m.f.a(m.b().g(1)));
     }
 
     public final void y0(long j2) {
@@ -1128,7 +1128,7 @@ public class TieZhiPop extends BasePopupWindow {
             }
             PendantClassifyEntity next = it.next();
             if (next != null && !TextUtils.isEmpty(next.getPendantClassifyListIdsJson())) {
-                Gson c2 = f.w.a.m.f.c();
+                Gson c2 = glide.w_.a.m.f.c();
                 List list = (List) c2.fromJson(next.getPendantClassifyListIdsJson(), new h(this).getType());
                 if (list.contains(Long.valueOf(relevancePendantBean.getId()))) {
                     list.remove(Long.valueOf(relevancePendantBean.getId()));
@@ -1138,6 +1138,6 @@ public class TieZhiPop extends BasePopupWindow {
                 }
             }
         }
-        I0('v' + f.w.a.m.f.a(m.b().g(1)));
+        I0('v' + glide.w_.a.m.f.a(m.b().g(1)));
     }
 }

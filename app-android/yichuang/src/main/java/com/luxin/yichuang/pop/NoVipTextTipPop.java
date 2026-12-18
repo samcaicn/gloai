@@ -8,7 +8,7 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.ui.act.VipActivity;
-import f.w.a.b.b;
+import glide.w_.a.b.b;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

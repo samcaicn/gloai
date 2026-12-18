@@ -649,7 +649,7 @@ public final class ChatMatchDialog extends LiveDialogFragment {
                 kotlin.jvm.internal.l.b(imageView3, "ivSuccess");
                 imageView3.setVisibility(8);
                 int d2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d() != 0 ? com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.utils.a.d() : 5;
-                LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
+                LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
                 long id = room.getId();
                 com.bytedance.android.live.linkpk.d h2 = com.bytedance.android.live.linkpk.d.h();
                 kotlin.jvm.internal.l.b(h2, "LinkInRoomDataHolder.inst()");
@@ -731,9 +731,9 @@ public final class ChatMatchDialog extends LiveDialogFragment {
                     if (dialog != null) {
                         dialog.setCanceledOnTouchOutside(true);
                     }
-                    com.bytedance.android.live.core.b.a.c("ChatMatchDialog", "user cancel match.");
+                    com.bytedance.android.live.core.b_.a.c("ChatMatchDialog", "user cancel match.");
                 } else if (e.d().getValue() != null) {
-                    com.bytedance.android.live.core.b.a.c("ChatMatchDialog", "user cancel jump.");
+                    com.bytedance.android.live.core.b_.a.c("ChatMatchDialog", "user cancel jump.");
                     e.q();
                     Dialog dialog2 = ChatMatchDialog.this.getDialog();
                     if (dialog2 != null) {
@@ -748,7 +748,7 @@ public final class ChatMatchDialog extends LiveDialogFragment {
                         k4.a(com.bytedance.android.live.liveinteract.api.b.c.c.b.a());
                     }
                 } else {
-                    com.bytedance.android.live.core.b.a.c("ChatMatchDialog", "user cancel start match.");
+                    com.bytedance.android.live.core.b_.a.c("ChatMatchDialog", "user cancel start match.");
                     ChatMatchViewModel.a(e, ChatMatchDialog.this.getD(), false, 0, 6, null);
                     Dialog dialog3 = ChatMatchDialog.this.getDialog();
                     if (dialog3 != null) {
@@ -774,7 +774,7 @@ public final class ChatMatchDialog extends LiveDialogFragment {
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.live.core.b.a.c("ChatMatchDialog", "user jump.");
+            com.bytedance.android.live.core.b_.a.c("ChatMatchDialog", "user jump.");
             ChatMatchController chatMatchController = ChatMatchDialog.this.q;
             if (chatMatchController != null) {
                 chatMatchController.a();
@@ -1273,7 +1273,7 @@ public final class ChatMatchDialog extends LiveDialogFragment {
             window.setBackgroundDrawable((Drawable) ZeusTransformUtils.preCheckCast(new ColorDrawable(0), Drawable.class, "com.byted.broadcast.lite"));
             window.setGravity(80);
         }
-        setBottomSheetSlideProcessor((g.c) ZeusTransformUtils.preCheckCast(f.a, g.c.class, "com.byted.broadcast.lite"));
+        setBottomSheetSlideProcessor((g.c) ZeusTransformUtils.preCheckCast(glide.a, g.c.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

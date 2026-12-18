@@ -34,7 +34,7 @@ import kotlin.jvm.functions.Function0;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\u000b\n\u0002\b\b\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u00012\u00020\u0003B\r\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u0012\u0010\u0016\u001a\u00020\u00172\b\u0010\u0018\u001a\u0004\u0018\u00010\u0002H\u0016J\b\u0010\u0019\u001a\u00020\u0017H\u0016J\u000e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001dJ\u0015\u0010\u001e\u001a\u00020\u001b2\b\u0010\u001f\u001a\u0004\u0018\u00010\u001b¢\u0006\u0002\u0010 J\u0012\u0010!\u001a\u00020\u00172\b\u0010\"\u001a\u0004\u0018\u00010#H\u0016J\u0016\u0010$\u001a\u00020\u00172\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010%\u001a\u00020\u001bJ\u0006\u0010&\u001a\u00020\u0017R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\fR\u001b\u0010\r\u001a\u00020\u000e8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u000f\u0010\u0010R\u001a\u0010\u0004\u001a\u00020\u0005X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0006¨\u0006'"}, d2 = {"Lcom/bytedance/android/live/liveinteract/pk/PkControlPresenter;", "Lcom/bytedance/android/livesdk/chatroom/presenter/WidgetPresenter;", "Lcom/bytedance/android/live/liveinteract/pk/IPKControlView;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "(Lcom/bytedance/android/livesdkapi/depend/model/live/Room;)V", "mDataHolder", "Lcom/bytedance/android/live/linkpk/LinkCrossRoomDataHolder;", "getMDataHolder", "()Lcom/bytedance/android/live/linkpk/LinkCrossRoomDataHolder;", "setMDataHolder", "(Lcom/bytedance/android/live/linkpk/LinkCrossRoomDataHolder;)V", "mIsAnchor", "", "getMIsAnchor", "()Z", "mIsAnchor$delegate", "Lkotlin/Lazy;", "getMRoom", "()Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "setMRoom", "attachView", "", "t", "detachView", "getRefuseReason", "", "linkerMessage", "Lcom/bytedance/android/livesdk/message/model/LinkerMessage;", "getTipOfReply", "status", "(Ljava/lang/Integer;)I", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "replyRefuseReason", "refuseReason", "startPk", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.live.liveinteract.pk.i, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class PkControlPresenter extends com.bytedance.android.livesdk.chatroom.presenter.n<IPKControlView> implements com.ss.ugc.live.b.a.c.g {
+public final class PkControlPresenter extends com.bytedance.android.livesdk.chatroom.presenter.n<IPKControlView> implements com.ss.ugc.live.b.a.c_.g {
     private com.bytedance.android.live.linkpk.c a;
     private final kotlin.g b;
     private Room e;
@@ -88,28 +88,28 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
     /* renamed from: a, reason: avoid collision after fix types in other method */
     public void a2(IPKControlView iPKControlView) {
         super.a((PkControlPresenter) ZeusTransformUtils.preCheckCast((IPKControlView) ZeusTransformUtils.wrapperContextForParams(iPKControlView, IPKControlView.class, "com.byted.broadcast.lite"), com.bytedance.android.livesdk.chatroom.viewmodule.j.class, "com.byted.broadcast.lite"));
-        com.ss.ugc.live.b.a.c.d dVar = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar = this.d;
         if (dVar != null) {
-            dVar.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar2 = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar2 = this.d;
         if (dVar2 != null) {
-            dVar2.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar3 = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar3 = this.d;
         if (dVar3 != null) {
-            dVar3.a(MessageType.LINK_MIC_BATTLE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar3.a(MessageType.LINK_MIC_BATTLE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.presenter.n
     public void detachView() {
         super.detachView();
-        this.d.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+        this.d.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, ca.class)) {
             int type = ((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).getType();
             if (type == 104) {
@@ -190,7 +190,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
                     com.bytedance.android.livesdk.message.model.i iVar3 = (com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast(a4, com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite");
                     iVar3.setBaseMessage(((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).getBaseMessage());
                     if (this.d != null) {
-                        this.d.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(iVar3, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), true);
+                        this.d.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(iVar3, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), true);
                     }
                     if (!((Boolean) ZeusTransformUtils.preCheckCast(this.c.b("data_hiboard_showing", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue() && ((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).t && ((ca) ZeusTransformUtils.preCheckCast(bVar2, ca.class, "com.byted.broadcast.lite")).B != c.a.g.ordinal()) {
                         au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_pk_win, "string", "ttlive_live_interact_pk_win"));
@@ -209,7 +209,7 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
                 this.a.l = ((br) ZeusTransformUtils.preCheckCast(bVar2, br.class, "com.byted.broadcast.lite")).a.theme;
                 this.a.c = ((br) ZeusTransformUtils.preCheckCast(bVar2, br.class, "com.byted.broadcast.lite")).a.channelId;
                 if (((br) ZeusTransformUtils.preCheckCast(bVar2, br.class, "com.byted.broadcast.lite")).a.startTimeMs == 0) {
-                    com.bytedance.android.live.core.b.a.d("ttlive_pk", GsonHelper.get().toJson(bVar2));
+                    com.bytedance.android.live.core.b_.a.d("ttlive_pk", GsonHelper.get().toJson(bVar2));
                 }
             }
             this.c.a("data_interact_debug_info", new com.bytedance.android.live.liveinteract.api.b.a.b(true, ""));
@@ -247,18 +247,18 @@ public final class PkControlPresenter extends com.bytedance.android.livesdk.chat
         if (this.a.bf) {
             com.bytedance.android.live.liveinteract.plantform.base.g s = g.CC.s();
             if (s == null) {
-                com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "service is null");
+                com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "service is null");
             }
             if (s != null) {
                 if (!s.f(4)) {
                     s.b(4);
-                    com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "not in link_mode");
+                    com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "not in link_mode");
                 }
                 if (this.a.bg || !s.f(4)) {
                     return;
                 }
                 if (!ZeusTransformUtils.instanceOf(s.g(4), LinkCrossRoomWidget.class)) {
-                    com.bytedance.android.live.core.b.a.e("PK_Link_OPT", "not is LinkCrossRoomWidget");
+                    com.bytedance.android.live.core.b_.a.e("PK_Link_OPT", "not is LinkCrossRoomWidget");
                 }
                 LiveWidget g = s.g(4);
                 if (!ZeusTransformUtils.instanceOf(g, LinkCrossRoomWidget.class)) {

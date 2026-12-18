@@ -87,12 +87,12 @@ class h implements ag.a {
                     throw new aa(-1, "Permission denied");
                 }
                 TimeLineEvent.a.a().a(TimeLineEvent.b.aO, xVar.j);
-                if (ZeusTransformUtils.instanceOf(cVar, f.class)) {
+                if (ZeusTransformUtils.instanceOf(cVar, glide.class)) {
                     j.a("Processing stateless call: " + xVar);
                     if (y.a.c() != null) {
-                        ((r) ZeusTransformUtils.preCheckCast(y.a.c(), r.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(xVar, (f) ZeusTransformUtils.preCheckCast(cVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), gVar);
+                        ((r) ZeusTransformUtils.preCheckCast(y.a.c(), r.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(xVar, (f) ZeusTransformUtils.preCheckCast(cVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), gVar);
                     }
-                    return a(xVar, (f) ZeusTransformUtils.preCheckCast(cVar, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), gVar);
+                    return a(xVar, (f) ZeusTransformUtils.preCheckCast(cVar, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), gVar);
                 }
                 if (ZeusTransformUtils.instanceOf(cVar, d.class)) {
                     j.a("Processing raw call: " + xVar);

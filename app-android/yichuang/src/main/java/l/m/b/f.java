@@ -58,7 +58,7 @@ public class f {
     }
 
     public static <T extends Throwable> T g(T t2) {
-        h(t2, f.class.getName());
+        h(t2, glide.class.getName());
         return t2;
     }
 

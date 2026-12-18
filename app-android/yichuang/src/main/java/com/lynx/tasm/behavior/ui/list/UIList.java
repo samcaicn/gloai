@@ -459,13 +459,13 @@ public class UIList extends AbsLynxList<RecyclerView> {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public com.lynx.tasm.behavior.a.a hitTest(float f2, float f3) {
+    public com.lynx.tasm.behavior.a_.a hitTest(float f2, float f3) {
         h hVar;
         if (this.g == null) {
             return this;
         }
         g gVar = this.p;
-        com.lynx.tasm.behavior.a.a a2 = gVar != null ? gVar.a((int) f2, (int) f3) : null;
+        com.lynx.tasm.behavior.a_.a a2 = gVar != null ? gVar.a((int) f2, (int) f3) : null;
         if (a2 != null) {
             return a2;
         }
@@ -567,8 +567,8 @@ public class UIList extends AbsLynxList<RecyclerView> {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public void setEvents(Map<String, com.lynx.tasm.b.a> map) {
-        this.c.a((Map<String, com.lynx.tasm.b.a>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+    public void setEvents(Map<String, com.lynx.tasm.b_.a> map) {
+        this.c.a((Map<String, com.lynx.tasm.b_.a>) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
     @LynxProp(customType = "false", name = "auto-measure")

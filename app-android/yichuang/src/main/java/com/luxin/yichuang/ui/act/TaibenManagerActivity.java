@@ -20,9 +20,9 @@ import com.luxin.yichuang.net.requestBean.LiveTaibenRequest;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import f.r.a.d.p0;
-import f.w.a.f.f;
-import f.w.a.m.i;
+import glide.r_.a.d.p0;
+import glide.w_.a.f.f_;
+import glide.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -46,7 +46,7 @@ public class TaibenManagerActivity extends MyActivity {
     public boolean m = false;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -105,7 +105,7 @@ public class TaibenManagerActivity extends MyActivity {
             }
             ArrayList arrayList = new ArrayList();
             for (LiveTaibenBean liveTaibenBean : baseObjectResponse.getData().getList()) {
-                f.w.a.m.a.c(liveTaibenBean.toString());
+                glide.w_.a.m.a.c(liveTaibenBean.toString());
                 if (liveTaibenBean.getStatus() != 3) {
                     arrayList.add(liveTaibenBean);
                 }
@@ -121,16 +121,16 @@ public class TaibenManagerActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.w.a.i.b.a {
+    public class c implements glide.w_.a.i.b.a {
         public c() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             TaibenManagerActivity.this.h0();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -142,8 +142,8 @@ public class TaibenManagerActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f("删除失败！");
-            f.w.a.m.a.c("onError:" + str);
+            glide.w_.a.m.b.f("删除失败！");
+            glide.w_.a.m.a.c("onError:" + str);
             if (TaibenManagerActivity.this.l.size() > 0) {
                 TaibenManagerActivity.this.h0();
             }
@@ -151,12 +151,12 @@ public class TaibenManagerActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<Object> baseObjectResponse) {
-            f.w.a.m.a.c("onSuccessHaveData:" + str);
+            glide.w_.a.m.a.c("onSuccessHaveData:" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.c("onSuccessNoData:" + str);
+            glide.w_.a.m.a.c("onSuccessNoData:" + str);
             TaibenManagerActivity.this.h0();
         }
     }
@@ -169,7 +169,7 @@ public class TaibenManagerActivity extends MyActivity {
 
     public final void h0() {
         if (this.l.size() <= 0) {
-            f.w.a.m.b.f("删除成功！");
+            glide.w_.a.m.b.f("删除成功！");
             finish();
             q.a.a.c.c().l(new p0());
         } else {
@@ -179,16 +179,16 @@ public class TaibenManagerActivity extends MyActivity {
                     i.k("taiben_recently_edit_id", 1);
                 }
             }
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).Y0(this.l.pop().intValue()), new d());
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).Y0(this.l.pop().intValue()), new d());
         }
     }
 
     public final void i0() {
         LiveTaibenRequest liveTaibenRequest = new LiveTaibenRequest();
-        liveTaibenRequest.setUserId(Integer.parseInt(f.w.a.b.b.i()));
+        liveTaibenRequest.setUserId(Integer.parseInt(glide.w_.a.b.b.i()));
         liveTaibenRequest.setPageNum(this.i);
         liveTaibenRequest.setPageSize(20);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w(liveTaibenRequest), new b());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w(liveTaibenRequest), new b());
     }
 
     public final void j0(int i) {
@@ -227,7 +227,7 @@ public class TaibenManagerActivity extends MyActivity {
             return;
         }
         if (this.l.size() == 0) {
-            f.w.a.m.b.f("您没有选择要删除的台词。");
+            glide.w_.a.m.b.f("您没有选择要删除的台词。");
             return;
         }
         TipPop tipPop = new TipPop(this);

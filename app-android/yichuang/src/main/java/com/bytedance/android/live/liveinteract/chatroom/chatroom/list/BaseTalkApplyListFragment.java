@@ -648,7 +648,7 @@ public class BaseTalkApplyListFragment extends BaseTalkApplyListContract.b {
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkApplyListContract.b
-    public void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar) {
+    public void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar) {
         User owner;
         l.d(bVar, "body");
         LinearLayout linearLayout = this.mEmpty;
@@ -726,9 +726,9 @@ public class BaseTalkApplyListFragment extends BaseTalkApplyListContract.b {
     static final class c implements View.OnClickListener {
 
         /* renamed from: b, reason: collision with root package name */
-        final /* synthetic */ com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b f4681b;
+        final /* synthetic */ com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b f4681b;
 
-        c(com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar) {
+        c(com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar) {
             this.f4681b = bVar;
         }
 
@@ -748,7 +748,7 @@ public class BaseTalkApplyListFragment extends BaseTalkApplyListContract.b {
             map3.put("room_id", String.valueOf(room3 != null ? Long.valueOf(room3.getId()) : null));
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("request_page", "apply");
             Map map4 = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
-            if (com.bytedance.android.live.liveinteract.plantform.a.d.a.a() != null) {
+            if (com.bytedance.android.live.liveinteract.plantform.a.d.a_.a() != null) {
                 str = "audience";
             } else {
                 str = BaseTalkApplyListFragment.this.isEqualOn() ? "party" : "radio";

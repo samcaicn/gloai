@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.j;
+package com.bytedance.bdinstall.j_;
 
 import java.util.Map;
 import org.json.JSONObject;

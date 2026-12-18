@@ -665,7 +665,7 @@ public class ShareSDK {
             public void a() {
                 try {
                     ShareSDK.l();
-                    cn.sharesdk.framework.a.a.e.a().b(z);
+                    cn.sharesdk.framework.a_.a.e.a().b(z);
                 } catch (Throwable th) {
                     SSDKLog.b().a(th);
                 }

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.i;
+package com.bytedance.android.livesdk.feed.i_;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -32,7 +32,7 @@ public class g extends com.bytedance.android.live.core.g.a<FeedItem> {
 
     public void a(FeedItem feedItem, int i) {
         com.bytedance.android.livesdk.feed.banner.a aVar;
-        com.bytedance.android.live.base.model.b.c a = ((com.bytedance.android.livesdk.feed.k.h) ZeusTransformUtils.preCheckCast(feedItem.item, com.bytedance.android.livesdk.feed.k.h.class, "com.byted.broadcast.lite")).a();
+        com.bytedance.android.live.base.model.b_.c a = ((com.bytedance.android.livesdk.feed.k_.h) ZeusTransformUtils.preCheckCast(feedItem.item, com.bytedance.android.livesdk.feed.k_.h.class, "com.byted.broadcast.lite")).a();
         if (a == null || Lists.isEmpty(a.b)) {
             this.a.stopFlipping();
             this.a.setVisibility(8);
@@ -46,7 +46,7 @@ public class g extends com.bytedance.android.live.core.g.a<FeedItem> {
                 aVar = new com.bytedance.android.livesdk.feed.banner.a(inflate, this.b);
                 inflate.setTag(ZeusTransformUtils.mapRes(R.id.ttlive_tag_view_holder, "id", "ttlive_tag_view_holder"), aVar);
             } else {
-                aVar = (com.bytedance.android.livesdk.feed.banner.a) ZeusTransformUtils.preCheckCast(this.a.getChildAt(i2).getTag(ZeusTransformUtils.mapRes(R.id.ttlive_tag_view_holder, "id", "ttlive_tag_view_holder")), com.bytedance.android.livesdk.feed.banner.a.class, "com.byted.broadcast.lite");
+                aVar = (com.bytedance.android.livesdk.feed.banner.a) ZeusTransformUtils.preCheckCast(this.a.getChildAt(i2).getTag(ZeusTransformUtils.mapRes(R.id.ttlive_tag_view_holder, "id", "ttlive_tag_view_holder")), com.bytedance.android.livesdk.feed.banner.a_.class, "com.byted.broadcast.lite");
             }
             aVar.a((com.bytedance.android.live.base.model.live.c) ZeusTransformUtils.preCheckCast(a.b.get(i2), com.bytedance.android.live.base.model.live.c.class, "com.byted.broadcast.lite"));
             i2++;

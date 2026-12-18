@@ -13,7 +13,7 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.behavior.ui.UIBody;
-import com.lynx.tasm.behavior.ui.a;
+import com.lynx.tasm.behavior.ui.a_;
 import com.lynx.tasm.behavior.ui.list.UIList;
 import com.lynx.tasm.behavior.ui.utils.BackgroundDrawable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -326,7 +326,7 @@ public abstract class UIGroup<T extends ViewGroup> extends LynxUI<T> implements 
         return (LynxBaseUI) ZeusTransformUtils.preCheckCast(this.mChildren.get(i), LynxBaseUI.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    public com.lynx.tasm.behavior.a.a findUIWithCustomLayout(float f, float f2, UIGroup uIGroup) {
+    public com.lynx.tasm.behavior.a_.a findUIWithCustomLayout(float f, float f2, UIGroup uIGroup) {
         HashMap hashMap = new HashMap();
         for (int childCount = uIGroup.getChildCount() - 1; childCount >= 0; childCount--) {
             LynxBaseUI childAt = uIGroup.getChildAt(childCount);

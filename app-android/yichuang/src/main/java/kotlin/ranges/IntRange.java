@@ -45,9 +45,6 @@ public final class IntRange extends IntProgression implements ClosedRange<Intege
     }
 
     @Override // kotlin.ranges.ClosedRange, kotlin.ranges.OpenEndRange
-    public Integer getStart() {
-        return Integer.valueOf(getFirst());
-    }
 
     @Override // kotlin.ranges.ClosedRange
     /* renamed from: getEndInclusive, reason: avoid collision after fix types in other method */

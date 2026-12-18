@@ -1,4 +1,4 @@
-package com.lynx.tasm.c;
+package com.lynx.tasm.c_;
 
 import android.util.Pair;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -15,15 +15,12 @@ public class a {
     private d c;
 
     /* compiled from: FontFace.java */
-    /* renamed from: com.lynx.tasm.c.a$a, reason: collision with other inner class name */
+    /* renamed from: com.lynx.tasm.c_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public enum EnumC0164a {
         URL,
         LOCAL;
 
-        public static EnumC0164a valueOf(String str) {
-            return (EnumC0164a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0164a.class, str), EnumC0164a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */

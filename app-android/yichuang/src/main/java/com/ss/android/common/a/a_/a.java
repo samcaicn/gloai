@@ -1,4 +1,4 @@
-package com.ss.android.common.a.a;
+package com.ss.android.common.a.a_;
 
 import java.io.File;
 import java.util.HashSet;
@@ -34,7 +34,7 @@ public class a {
     }
 
     /* compiled from: MultiPart.java */
-    /* renamed from: com.ss.android.common.a.a.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.android.common.a.a_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public class C0005a {
         String a;

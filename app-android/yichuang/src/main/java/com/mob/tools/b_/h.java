@@ -1,4 +1,4 @@
-package com.mob.tools.b;
+package com.mob.tools.b_;
 
 import android.app.AppOpsManager;
 import android.content.Context;
@@ -10,7 +10,7 @@ import android.os.Looper;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
-import com.mob.commons.a.l;
+import com.mob.commons.a_.l;
 import com.mob.commons.s;
 import com.mob.tools.MobLog;
 import com.mob.tools.utils.DH;
@@ -103,7 +103,7 @@ public class h {
         if (!com.mob.commons.d.f() || !com.mob.tools.utils.f.a().a(str) || (i = Build.VERSION.SDK_INT) < 23) {
             return null;
         }
-        com.mob.tools.a.d a3 = com.mob.tools.a.d.a(context);
+        com.mob.tools.a_.d a3 = com.mob.tools.a_.d.a(context);
         if (i >= 31) {
             Object a4 = a3.a(s.a("036de1dcdjdkdidcdl6gKdkKcdi'didk+eIdlfeAdNfiNi:fedk<cdiXdidkVe^gjFf(dedg*f5fiLi") + "$" + s.a("007]fjdgdiVgOdcCf)dj"));
             if (a4 != null) {
@@ -157,7 +157,7 @@ public class h {
                     a3.a(cls, obj, a7, clsArr2, objArr2, (Object[]) null);
                 } catch (Throwable th) {
                     th = th;
-                    com.mob.tools.a.d.a(context).b(context);
+                    com.mob.tools.a_.d.a(context).b(context);
                     parcel.recycle();
                     parcel2.recycle();
                     throw th;
@@ -170,7 +170,7 @@ public class h {
             iBinder.transact(intValue, parcel2, parcel, i3);
             parcel.readException();
             Object readTypedObject = parcel.readTypedObject(a());
-            com.mob.tools.a.d.a(context).b(context);
+            com.mob.tools.a_.d.a(context).b(context);
             parcel.recycle();
             parcel2.recycle();
             return readTypedObject;
@@ -200,7 +200,7 @@ public class h {
         if (!com.mob.commons.d.e() || !com.mob.tools.utils.f.a().a(str) || i2 < 23) {
             return null;
         }
-        com.mob.tools.a.d a4 = com.mob.tools.a.d.a(context);
+        com.mob.tools.a_.d a4 = com.mob.tools.a_.d.a(context);
         final CountDownLatch countDownLatch = new CountDownLatch(1);
         final Object[] objArr = new Object[1];
         if (i2 >= 31) {
@@ -238,7 +238,7 @@ public class h {
                 try {
                     obtain.writeString(str);
                     obtain.writeTypedObject((Parcelable) obj2, i);
-                    Consumer consumer = new Consumer() { // from class: com.mob.tools.b.h.1
+                    Consumer consumer = new Consumer() { // from class: com.mob.tools.b_.h.1
                         @Override // java.util.function.Consumer
                         public void accept(Object obj3) {
                             try {
@@ -288,7 +288,7 @@ public class h {
                                 parcel2 = parcel3;
                                 parcel.recycle();
                                 parcel2.recycle();
-                                com.mob.tools.a.d.a(context).b(context);
+                                com.mob.tools.a_.d.a(context).b(context);
                                 throw th;
                             }
                         }
@@ -301,7 +301,7 @@ public class h {
                         parcel = obtain2;
                         parcel.recycle();
                         parcel2.recycle();
-                        com.mob.tools.a.d.a(context).b(context);
+                        com.mob.tools.a_.d.a(context).b(context);
                         throw th;
                     }
                 } catch (Throwable th3) {
@@ -318,7 +318,7 @@ public class h {
                         HashMap hashMap = new HashMap();
                         final int identityHashCode = System.identityHashCode(hashMap);
                         try {
-                            hashMap.put(s.a("0177dk)eQfedk7cdi0didk%eCed-hde;ej'fKdc"), new ReflectHelper.a<Object[], Object>() { // from class: com.mob.tools.b.h.2
+                            hashMap.put(s.a("0177dk)eQfedk7cdi0didk%eCed-hde;ej'fKdc"), new ReflectHelper.a<Object[], Object>() { // from class: com.mob.tools.b_.h.2
                                 @Override // com.mob.tools.utils.ReflectHelper.a
                                 public Object a(Object[] objArr5) {
                                     if (objArr5 != null) {
@@ -341,7 +341,7 @@ public class h {
                                     return null;
                                 }
                             });
-                            hashMap.put("equals", new ReflectHelper.a<Object[], Object>() { // from class: com.mob.tools.b.h.3
+                            hashMap.put("equals", new ReflectHelper.a<Object[], Object>() { // from class: com.mob.tools.b_.h.3
                                 @Override // com.mob.tools.utils.ReflectHelper.a
                                 public Object a(Object[] objArr5) {
                                     if (objArr5 != null) {
@@ -352,7 +352,7 @@ public class h {
                                     return Boolean.FALSE;
                                 }
                             });
-                            hashMap.put(s.a("008hd*fiShDeddkdc?f"), new ReflectHelper.a<Object[], Object>() { // from class: com.mob.tools.b.h.4
+                            hashMap.put(s.a("008hd*fiShDeddkdc?f"), new ReflectHelper.a<Object[], Object>() { // from class: com.mob.tools.b_.h.4
                                 @Override // com.mob.tools.utils.ReflectHelper.a
                                 public Object a(Object[] objArr5) {
                                     return Integer.valueOf(identityHashCode);
@@ -383,7 +383,7 @@ public class h {
                                 th = th5;
                                 parcel.recycle();
                                 parcel2.recycle();
-                                com.mob.tools.a.d.a(context).b(context);
+                                com.mob.tools.a_.d.a(context).b(context);
                                 throw th;
                             }
                         } catch (Throwable th6) {
@@ -391,7 +391,7 @@ public class h {
                             parcel = obtain2;
                             parcel.recycle();
                             parcel2.recycle();
-                            com.mob.tools.a.d.a(context).b(context);
+                            com.mob.tools.a_.d.a(context).b(context);
                             throw th;
                         }
                     } catch (Throwable th7) {
@@ -409,7 +409,7 @@ public class h {
             Object obj3 = objArr[c];
             parcel.recycle();
             parcel2.recycle();
-            com.mob.tools.a.d.a(context).b(context);
+            com.mob.tools.a_.d.a(context).b(context);
             return obj3;
         } catch (Throwable th9) {
             th = th9;

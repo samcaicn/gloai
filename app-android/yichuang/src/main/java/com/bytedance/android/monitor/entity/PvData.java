@@ -1,6 +1,6 @@
 package com.bytedance.android.monitor.entity;
 
-import com.bytedance.android.monitor.b.b;
+import com.bytedance.android.monitor.b_.b;
 import com.bytedance.android.monitor.util.e;
 import kotlin.Metadata;
 import kotlin.jvm.internal.l;
@@ -18,7 +18,7 @@ public final class PvData extends b {
         this.b = System.currentTimeMillis();
     }
 
-    @Override // com.bytedance.android.monitor.b.a
+    @Override // com.bytedance.android.monitor.b_.a
     public void a(JSONObject jSONObject) {
         l.d(jSONObject, "jsonObject");
         e.a(jSONObject, "invoke_ts", this.b);

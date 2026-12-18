@@ -8,10 +8,10 @@ import com.bytedance.bdinstall.ad;
 import com.bytedance.bdinstall.ae;
 import com.bytedance.bdinstall.af;
 import com.bytedance.bdinstall.ap;
-import com.bytedance.bdinstall.i.b;
-import com.bytedance.bdinstall.l.c;
+import com.bytedance.bdinstall.i_.b;
+import com.bytedance.bdinstall.l_.c;
 import com.bytedance.bdinstall.v;
-import com.bytedance.d.a;
+import com.bytedance.d.a_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
 
@@ -25,7 +25,7 @@ public class InitConfig {
     private boolean mAnonymous;
     private String mAppImei;
     private String mAppName;
-    private volatile com.bytedance.bdinstall.e.b mAppTraitCallback;
+    private volatile com.bytedance.bdinstall.e_.b mAppTraitCallback;
     private BDInstallInitHook mBDInstallInitHook;
     private String mChannel;
     private Map<String, Object> mCommonHeader;
@@ -474,11 +474,11 @@ public class InitConfig {
         return this.mIpcDataChecker;
     }
 
-    public void setAppTraitCallback(com.bytedance.bdinstall.e.b bVar) {
-        this.mAppTraitCallback = (com.bytedance.bdinstall.e.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.bdinstall.e.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void setAppTraitCallback(com.bytedance.bdinstall.e_.b bVar) {
+        this.mAppTraitCallback = (com.bytedance.bdinstall.e_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.bdinstall.e_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    public com.bytedance.bdinstall.e.b getAppTraitCallback() {
+    public com.bytedance.bdinstall.e_.b getAppTraitCallback() {
         return this.mAppTraitCallback;
     }
 

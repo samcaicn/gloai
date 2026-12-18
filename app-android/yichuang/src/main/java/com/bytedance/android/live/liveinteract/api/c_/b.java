@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.api.c;
+package com.bytedance.android.live.liveinteract.api.c_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -7,10 +7,10 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 public class b {
 
     /* renamed from: a, reason: collision with root package name */
-    private com.ss.avframework.livestreamv2.c.b f4433a;
+    private com.ss.avframework.livestreamv2.c_.b f4433a;
 
-    public void a(com.ss.avframework.livestreamv2.c.b bVar) {
-        com.ss.avframework.livestreamv2.c.b bVar2 = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
+    public void a(com.ss.avframework.livestreamv2.c_.b bVar) {
+        com.ss.avframework.livestreamv2.c_.b bVar2 = (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite");
         this.f4433a = bVar2;
         if (bVar2 != null) {
             try {
@@ -21,7 +21,7 @@ public class b {
     }
 
     public void a() {
-        com.ss.avframework.livestreamv2.c.b bVar = this.f4433a;
+        com.ss.avframework.livestreamv2.c_.b bVar = this.f4433a;
         if (bVar != null) {
             bVar.i();
         }

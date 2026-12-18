@@ -76,7 +76,7 @@ public final class LiveRealStartUtils {
                 this.a.a((Room) ZeusTransformUtils.preCheckCast(eVar.b, Room.class, "com.byted.broadcast.lite"));
                 LiveRealStartUtils.a.b();
                 LiveRealStartUtils.a.a(this.b);
-                f.a().i();
+                glide.a().i();
             }
         }
 
@@ -124,10 +124,10 @@ public final class LiveRealStartUtils {
             if (activity2 == null) {
                 return;
             }
-            f a = f.a();
+            f a = glide.a();
             l.b(a, "TrialBroadcastHelper.getInstance()");
             if (a.b() && gVar != null && gVar.c()) {
-                f a2 = f.a();
+                f a2 = glide.a();
                 l.b(a2, "TrialBroadcastHelper.getInstance()");
                 HashMap<String, String> g = a2.g();
                 if (g != null) {
@@ -137,10 +137,10 @@ public final class LiveRealStartUtils {
                     a3.setCanceledOnTouchOutside(false);
                     ((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a(room);
                     a3.show();
-                    f a4 = f.a();
+                    f a4 = glide.a();
                     l.b(a4, "TrialBroadcastHelper.getInstance()");
                     a4.b(false);
-                    f.a().a(false);
+                    glide.a().a(false);
                     ((Map) ZeusTransformUtils.preCheckCast(g, Map.class, "com.byted.broadcast.lite")).put("live_agreement", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
                     ((Map) ZeusTransformUtils.preCheckCast(g, Map.class, "com.byted.broadcast.lite")).put("live_answer", IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
                     ((RoomRetrofitApi) ZeusTransformUtils.preCheckCast(h.k().b().a(RoomRetrofitApi.class), RoomRetrofitApi.class, "com.byted.broadcast.lite")).createRoom(g).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(interfaceC0056a2, a3), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(a3, activity2), Consumer.class, "com.byted.broadcast.lite"));
@@ -155,7 +155,7 @@ public final class LiveRealStartUtils {
         }
 
         private final void a(Room room) {
-            f a = f.a();
+            f a = glide.a();
             l.b(a, "TrialBroadcastHelper.getInstance()");
             if (a.b()) {
                 Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
@@ -163,7 +163,7 @@ public final class LiveRealStartUtils {
                 String idStr = room != null ? room.getIdStr() : "";
                 l.b(idStr, "if (room != null) room.idStr else \"\"");
                 map.put(DefaultLivePlayerActivity.ROOM_ID, idStr);
-                f a2 = f.a();
+                f a2 = glide.a();
                 l.b(a2, "TrialBroadcastHelper.getInstance()");
                 String d2 = a2.d();
                 l.b(d2, "TrialBroadcastHelper.get…ce().trialTimeInSecondStr");
@@ -183,7 +183,7 @@ public final class LiveRealStartUtils {
 
         /* JADX INFO: Access modifiers changed from: private */
         public final void b() {
-            f a = f.a();
+            f a = glide.a();
             l.b(a, "TrialBroadcastHelper.getInstance()");
             Map<String, String> h = a.h();
             if (h != null) {
@@ -194,13 +194,13 @@ public final class LiveRealStartUtils {
 
         private final void a(Dialog dialog, Throwable th, Activity activity) {
             Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
-            f.a().i();
+            glide.a().i();
             ((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a();
             ((a) ZeusTransformUtils.preCheckCast(this, a.class, "com.byted.broadcast.lite")).a(dialog);
-            if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) || activity2 == null) {
+            if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) || activity2 == null) {
                 return;
             }
-            new al.a((Context) ZeusTransformUtils.preCheckCast(activity2, Context.class, "com.byted.broadcast.lite"), 1).a((CharSequence) ZeusTransformUtils.preCheckCast("提示", CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c(), CharSequence.class, "com.byted.broadcast.lite")).a(false).b(false).a((CharSequence) ZeusTransformUtils.preCheckCast("结束试播", CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new d(activity2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a().show();
+            new al.a((Context) ZeusTransformUtils.preCheckCast(activity2, Context.class, "com.byted.broadcast.lite"), 1).a((CharSequence) ZeusTransformUtils.preCheckCast("提示", CharSequence.class, "com.byted.broadcast.lite")).b((CharSequence) ZeusTransformUtils.preCheckCast(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c(), CharSequence.class, "com.byted.broadcast.lite")).a(false).b(false).a((CharSequence) ZeusTransformUtils.preCheckCast("结束试播", CharSequence.class, "com.byted.broadcast.lite"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new d(activity2), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a().show();
         }
 
         /* JADX INFO: Access modifiers changed from: package-private */

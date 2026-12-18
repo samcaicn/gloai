@@ -13,7 +13,7 @@ import java.util.List;
 public interface a extends IService {
     EditText createEmojiEditText(Context context, int i);
 
-    View createEmojiSelectPanel(Context context, boolean z, int i, com.bytedance.android.live.emoji.api.a.a aVar);
+    View createEmojiSelectPanel(Context context, boolean z, int i, com.bytedance.android.live.emoji.api.a_.a aVar);
 
     Spannable parseEmoji(Spannable spannable, int i);
 

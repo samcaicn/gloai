@@ -1,8 +1,8 @@
-package com.ss.avframework.livestreamv2.c.b;
+package com.ss.avframework.livestreamv2.c_.b_;
 
 import android.content.Context;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.ss.avframework.livestreamv2.sdkparams.o;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
@@ -20,7 +20,7 @@ public class f {
     public Context f623d;
 
     /* renamed from: e, reason: collision with root package name */
-    public WeakReference<com.ss.avframework.livestreamv2.c.j> f624e;
+    public WeakReference<com.ss.avframework.livestreamv2.c_.j> f624e;
 
     /* renamed from: f, reason: collision with root package name */
     public int f625f;
@@ -31,7 +31,7 @@ public class f {
     public o i;
     public JSONObject j;
 
-    public f(com.ss.avframework.livestreamv2.c.j jVar) {
+    public f(com.ss.avframework.livestreamv2.c_.j jVar) {
         this.f624e = new WeakReference<>(null);
         this.f625f = 2;
         this.f626g = 44100;
@@ -50,8 +50,8 @@ public class f {
         this.b = (String) ZeusTransformUtils.preCheckCast(o.get(0), String.class, "com.byted.broadcast.lite");
     }
 
-    public com.ss.avframework.livestreamv2.c.j a() {
-        return (com.ss.avframework.livestreamv2.c.j) ZeusTransformUtils.preCheckCast(this.f624e.get(), com.ss.avframework.livestreamv2.c.j.class, "com.byted.broadcast.lite");
+    public com.ss.avframework.livestreamv2.c_.j a() {
+        return (com.ss.avframework.livestreamv2.c_.j) ZeusTransformUtils.preCheckCast(this.f624e.get(), com.ss.avframework.livestreamv2.c_.j.class, "com.byted.broadcast.lite");
     }
 
     public f a(a.g gVar) {

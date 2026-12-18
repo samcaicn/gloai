@@ -13,8 +13,8 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
-import com.bytedance.android.monitor.b.d;
-import com.bytedance.android.monitor.b.h;
+import com.bytedance.android.monitor.b_.d;
+import com.bytedance.android.monitor.b_.h;
 import com.bytedance.android.monitor.executor.MonitorExecutor;
 import com.bytedance.android.monitor.util.MonitorUtils;
 import com.bytedance.android.monitor.util.i;
@@ -107,7 +107,7 @@ public class HybridMonitor {
 
     private void initFileRecord() {
         registerReportInterceptor(new h() { // from class: com.bytedance.android.monitor.HybridMonitor.1
-            @Override // com.bytedance.android.monitor.b.h
+            @Override // com.bytedance.android.monitor.b_.h
             public void a(String str, String str2, String str3, JSONObject jSONObject) {
                 if (HybridMonitor.isOutputFile()) {
                     MonitorUtils.a(str2, jSONObject);

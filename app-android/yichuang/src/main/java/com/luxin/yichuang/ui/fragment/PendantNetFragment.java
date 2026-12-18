@@ -23,7 +23,7 @@ import com.luxin.yichuang.bean.PendantBeanTitle;
 import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +47,7 @@ public class PendantNetFragment extends BaseFragment {
     public ViewPager viewPagerSon;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.d {
+    public class a implements glide.i_.a.a.a.g.d {
         public a() {
         }
 
@@ -175,7 +175,7 @@ public class PendantNetFragment extends BaseFragment {
     }
 
     public final void t() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C2().f(b()), new e());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C2().f(b()), new e());
     }
 
     public final void u(List<PendantBeanTitle> list) {

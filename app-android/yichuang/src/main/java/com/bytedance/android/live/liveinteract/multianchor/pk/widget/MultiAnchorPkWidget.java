@@ -100,7 +100,7 @@ public final class MultiAnchorPkWidget extends RoomWidget implements IPlayWidget
 
         public final void a(List<? extends BattleScorePair> list) {
             List<? extends BattleScorePair> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.b.a.e(MultiAnchorPkDataContext.b.a(), "update score" + String.valueOf(list2));
+            com.bytedance.android.live.core.b_.a.e(MultiAnchorPkDataContext.b.a(), "update score" + String.valueOf(list2));
             MultiAnchorWindowManger multiAnchorWindowManger = MultiAnchorPkWidget.this.d;
             if (multiAnchorWindowManger != null) {
                 if (list2 == null) {
@@ -123,7 +123,7 @@ public final class MultiAnchorPkWidget extends RoomWidget implements IPlayWidget
         }
 
         public final void a(Integer num) {
-            com.bytedance.android.live.core.b.a.e(MultiAnchorPkDataContext.b.a(), "update pkstate" + String.valueOf(num));
+            com.bytedance.android.live.core.b_.a.e(MultiAnchorPkDataContext.b.a(), "update pkstate" + String.valueOf(num));
             MultiAnchorPkWidget.this.a(num);
         }
     }

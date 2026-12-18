@@ -20,7 +20,7 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.FeedUrl;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
-import com.bytedance.android.livesdk.feed.c.b;
+import com.bytedance.android.livesdk.feed.c_.b;
 import com.bytedance.android.livesdk.feed.openui.LiveCoverConfigExtend;
 import com.bytedance.android.livesdk.feed.openui.OpenFeedUiUtil;
 import com.bytedance.android.livesdk.feed.openui.vm.FeedListViewModel;
@@ -199,9 +199,9 @@ public final class LiveListBlock extends FrameLayout implements LifecycleOwner, 
         e() {
         }
 
-        @Override // com.bytedance.android.livesdk.feed.c.b.a
+        @Override // com.bytedance.android.livesdk.feed.c_.b.a
         public final void onItemRemove(final String str) {
-            FeedItem feedItem = (FeedItem) ZeusTransformUtils.preCheckCast(LiveListBlock.this.getFeedViewModel().a((com.bytedance.android.live.core.a.g) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.core.a.g<FeedItem>() { // from class: com.bytedance.android.livesdk.feed.openui.view.c.e.1
+            FeedItem feedItem = (FeedItem) ZeusTransformUtils.preCheckCast(LiveListBlock.this.getFeedViewModel().a((com.bytedance.android.live.core.a_.g) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.core.a_.g<FeedItem>() { // from class: com.bytedance.android.livesdk.feed.openui.view.c.e.1
                 public /* synthetic */ boolean test(Object obj) {
                     return a((FeedItem) ZeusTransformUtils.preCheckCast(obj, FeedItem.class, "com.byted.broadcast.lite"));
                 }
@@ -211,7 +211,7 @@ public final class LiveListBlock extends FrameLayout implements LifecycleOwner, 
                     Room room = feedItem2.getRoom();
                     return l.a(room != null ? String.valueOf(room.getId()) : null, str);
                 }
-            }, com.bytedance.android.live.core.a.g.class, "com.byted.broadcast.lite")), FeedItem.class, "com.byted.broadcast.lite");
+            }, com.bytedance.android.live.core.a_.g.class, "com.byted.broadcast.lite")), FeedItem.class, "com.byted.broadcast.lite");
             if (feedItem != null) {
                 LiveListBlock.this.getFeedViewModel().a(feedItem);
             }
@@ -237,8 +237,8 @@ public final class LiveListBlock extends FrameLayout implements LifecycleOwner, 
 
                 @Override // com.bytedance.android.livesdk.feed.IFeedLiveParams
                 /* renamed from: d */
-                public com.bytedance.android.livesdk.feed.k.f getQ() {
-                    return new com.bytedance.android.livesdk.feed.k.f();
+                public com.bytedance.android.livesdk.feed.k_.f getQ() {
+                    return new com.bytedance.android.livesdk.feed.k_.f();
                 }
 
                 @Override // com.bytedance.android.livesdk.feed.IFeedLiveParams
@@ -342,7 +342,7 @@ public final class LiveListBlock extends FrameLayout implements LifecycleOwner, 
     @Override // android.view.ViewGroup, android.view.View
     public void onDetachedFromWindow() {
         Disposable disposable;
-        com.bytedance.android.livesdk.feed.c.b y;
+        com.bytedance.android.livesdk.feed.c_.b y;
         com.bytedance.android.livesdk.feed.squarefeed.b adapter = getAdapter();
         if (adapter != null && (y = adapter.y()) != null) {
             y.b(this.f);

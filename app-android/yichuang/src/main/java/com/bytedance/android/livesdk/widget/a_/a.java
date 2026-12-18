@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.widget.a;
+package com.bytedance.android.livesdk.widget.a_;
 
 import android.content.Context;
 import android.graphics.Typeface;
@@ -14,7 +14,7 @@ import com.bytedance.android.livesdk.al.g;
 import com.bytedance.android.livesdk.chatroom.model.p;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.log.j;
-import com.bytedance.android.livesdk.widget.a.a;
+import com.bytedance.android.livesdk.widget.a_.a;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.common.utility.Logger;
 import com.ss.android.socialbase.downloader.depend.AbsDownloadListener;
@@ -67,7 +67,7 @@ public class a implements u {
             Logger.e("LiveFontManager", "ensure font directory exists failed");
             return;
         }
-        this.a.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<b>() { // from class: com.bytedance.android.livesdk.widget.a.a.1
+        this.a.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<b>() { // from class: com.bytedance.android.livesdk.widget.a_.a.1
             public void onComplete() {
             }
 
@@ -94,7 +94,7 @@ public class a implements u {
         final String str = ((p) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_CUSTOM_FONT_CONFIG.getValue(), p.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a;
         Logger.d("LiveFontManager", "get font: ");
         if (str == null) {
-            return Single.create(new SingleOnSubscribe() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$54Gwrf2yItl5o7l_4Tf6jN9yRjk
+            return Single.create(new SingleOnSubscribe() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$54Gwrf2yItl5o7l_4Tf6jN9yRjk
                 public final void subscribe(SingleEmitter singleEmitter) {
                     a.a(singleEmitter);
                 }
@@ -106,13 +106,13 @@ public class a implements u {
             return Single.just(bVar.a).observeOn(AndroidSchedulers.mainThread());
         }
         Logger.d("LiveFontManager", "cache not hit, waiting for font ready: " + str);
-        return this.a.filter(new Predicate() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$_1KEZBvZGYYsfhomHK3dOtqwL3U
+        return this.a.filter(new Predicate() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$_1KEZBvZGYYsfhomHK3dOtqwL3U
             public final boolean test(Object obj) {
                 boolean a;
                 a = a.a(str, (a.b) obj);
                 return a;
             }
-        }).map(new Function() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$fVSryhnzrOm7PqN1C5OjzFyOa80
+        }).map(new Function() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$fVSryhnzrOm7PqN1C5OjzFyOa80
             public final Object apply(Object obj) {
                 Typeface typeface;
                 typeface = ((a.b) obj).a;
@@ -141,19 +141,19 @@ public class a implements u {
         if (listFiles == null) {
             d();
         } else {
-            Observable.fromArray(listFiles).subscribeOn(Schedulers.io()).filter(new Predicate() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$rcbBXRSuekIuNuOSU8OMHvyNXWU
+            Observable.fromArray(listFiles).subscribeOn(Schedulers.io()).filter(new Predicate() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$rcbBXRSuekIuNuOSU8OMHvyNXWU
                 public final boolean test(Object obj) {
                     boolean b2;
                     b2 = a.b((File) obj);
                     return b2;
                 }
-            }).map(new Function() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$Td9mXqsjAaOuPqtxKCkMIih_aHA
+            }).map(new Function() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$Td9mXqsjAaOuPqtxKCkMIih_aHA
                 public final Object apply(Object obj) {
                     a.b a;
                     a = a.a((File) obj);
                     return a;
                 }
-            }).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<b>() { // from class: com.bytedance.android.livesdk.widget.a.a.2
+            }).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<b>() { // from class: com.bytedance.android.livesdk.widget.a_.a.2
                 public void onSubscribe(Disposable disposable) {
                 }
 
@@ -231,7 +231,7 @@ public class a implements u {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveFontManager.java */
-    /* renamed from: com.bytedance.android.livesdk.widget.a.a$3, reason: invalid class name */
+    /* renamed from: com.bytedance.android.livesdk.widget.a_.a$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public class AnonymousClass3 extends AbsDownloadListener {
         final /* synthetic */ String a;
@@ -243,7 +243,7 @@ public class a implements u {
         public void onSuccessed(final DownloadInfo downloadInfo) {
             super.onSuccessed(downloadInfo);
             a.this.e = false;
-            Observable observeOn = Observable.fromCallable(new Callable() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$3$W1P_nqupGcAjwuIjGOMnUCWPqg0
+            Observable observeOn = Observable.fromCallable(new Callable() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$3$W1P_nqupGcAjwuIjGOMnUCWPqg0
                 @Override // java.util.concurrent.Callable
                 public final Object call() {
                     Typeface a;
@@ -252,13 +252,13 @@ public class a implements u {
                 }
             }).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread());
             final String str = this.a;
-            observeOn.subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$3$6EYXepKpfw6NXZyxaM-FvwpkhN4
+            observeOn.subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$3$6EYXepKpfw6NXZyxaM-FvwpkhN4
                 public final void accept(Object obj) {
                     a.AnonymousClass3.this.a(str, (Typeface) obj);
                 }
-            }, new Consumer() { // from class: com.bytedance.android.livesdk.widget.a.-$$Lambda$a$3$ytN9LkrP9g4jwzQR_zNbKTqtWlk
+            }, new Consumer() { // from class: com.bytedance.android.livesdk.widget.a_.-$$Lambda$a$3$ytN9LkrP9g4jwzQR_zNbKTqtWlk
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.core.b.a.b("LiveFontManager", "font download succeed with exception!!", (Throwable) obj);
+                    com.bytedance.android.live.core.b_.a.b("LiveFontManager", "font download succeed with exception!!", (Throwable) obj);
                 }
             });
         }
@@ -270,7 +270,7 @@ public class a implements u {
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void a(String str, Typeface typeface) throws Exception {
-            com.bytedance.android.live.core.b.a.b("LiveFontManager", "font download succeed: " + str);
+            com.bytedance.android.live.core.b_.a.b("LiveFontManager", "font download succeed: " + str);
             a.this.a.onNext(new b(str, typeface));
         }
 
@@ -278,7 +278,7 @@ public class a implements u {
             super.onFailed(downloadInfo, baseException);
             Logger.e("LiveFontManager", "font download failed: " + this.a);
             a.this.e = false;
-            com.bytedance.android.live.core.b.a.b("LiveFontManager", baseException);
+            com.bytedance.android.live.core.b_.a.b("LiveFontManager", baseException);
         }
     }
 
@@ -298,7 +298,7 @@ public class a implements u {
     }
 
     /* compiled from: LiveFontManager.java */
-    /* renamed from: com.bytedance.android.livesdk.widget.a.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.livesdk.widget.a_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static final class C0020a implements g.b<u> {
         public g.b.a<u> setup(g.b.a<u> aVar) {

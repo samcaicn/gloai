@@ -8,7 +8,7 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public final class a extends b {
     protected String a;
-    protected com.monitor.cloudmessage.g.a.a b;
+    protected com.monitor.cloudmessage.g.a_.a b;
     protected boolean c;
 
     /* renamed from: d, reason: collision with root package name */
@@ -25,9 +25,9 @@ public final class a extends b {
     public List<String> h;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a(String str, String str2, String str3, com.monitor.cloudmessage.g.a.a aVar, HashMap<String, String> hashMap) {
+    public a(String str, String str2, String str3, com.monitor.cloudmessage.g.a_.a aVar, HashMap<String, String> hashMap) {
         super(str, str3, hashMap);
-        com.monitor.cloudmessage.g.a.a aVar2 = (com.monitor.cloudmessage.g.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.monitor.cloudmessage.g.a.a.class, "com.byted.broadcast.lite");
+        com.monitor.cloudmessage.g.a_.a aVar2 = (com.monitor.cloudmessage.g.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.monitor.cloudmessage.g.a_.a.class, "com.byted.broadcast.lite");
         this.c = true;
         this.f148d = true;
         this.f149e = true;
@@ -41,7 +41,7 @@ public final class a extends b {
         return this.a;
     }
 
-    public final com.monitor.cloudmessage.g.a.a b() {
+    public final com.monitor.cloudmessage.g.a_.a b() {
         return this.b;
     }
 

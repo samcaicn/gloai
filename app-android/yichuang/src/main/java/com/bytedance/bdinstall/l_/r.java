@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 

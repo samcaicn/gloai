@@ -75,19 +75,19 @@ public final class k {
         String[] enabledCipherSuites;
         String[] enabledProtocols;
         if (this.f != null) {
-            enabledCipherSuites = com.bytedance.sdk.component.a.b.a.c.a(h.a, sSLSocket.getEnabledCipherSuites(), this.f);
+            enabledCipherSuites = com.bytedance.sdk.component.a.b.a_.c_.a(h.a, sSLSocket.getEnabledCipherSuites(), this.f);
         } else {
             enabledCipherSuites = sSLSocket.getEnabledCipherSuites();
         }
         if (this.g != null) {
-            enabledProtocols = com.bytedance.sdk.component.a.b.a.c.a(com.bytedance.sdk.component.a.b.a.c.h, sSLSocket.getEnabledProtocols(), this.g);
+            enabledProtocols = com.bytedance.sdk.component.a.b.a_.c_.a(com.bytedance.sdk.component.a.b.a_.c_.h, sSLSocket.getEnabledProtocols(), this.g);
         } else {
             enabledProtocols = sSLSocket.getEnabledProtocols();
         }
         String[] supportedCipherSuites = sSLSocket.getSupportedCipherSuites();
-        int a2 = com.bytedance.sdk.component.a.b.a.c.a(h.a, supportedCipherSuites, "TLS_FALLBACK_SCSV");
+        int a2 = com.bytedance.sdk.component.a.b.a_.c_.a(h.a, supportedCipherSuites, "TLS_FALLBACK_SCSV");
         if (z && a2 != -1) {
-            enabledCipherSuites = com.bytedance.sdk.component.a.b.a.c.a(enabledCipherSuites, supportedCipherSuites[a2]);
+            enabledCipherSuites = com.bytedance.sdk.component.a.b.a_.c_.a(enabledCipherSuites, supportedCipherSuites[a2]);
         }
         return new a(this).a(enabledCipherSuites).b(enabledProtocols).a();
     }
@@ -96,8 +96,8 @@ public final class k {
         if (!this.d) {
             return false;
         }
-        if (this.g == null || com.bytedance.sdk.component.a.b.a.c.b(com.bytedance.sdk.component.a.b.a.c.h, this.g, sSLSocket.getEnabledProtocols())) {
-            return this.f == null || com.bytedance.sdk.component.a.b.a.c.b(h.a, this.f, sSLSocket.getEnabledCipherSuites());
+        if (this.g == null || com.bytedance.sdk.component.a.b.a_.c_.b(com.bytedance.sdk.component.a.b.a_.c_.h, this.g, sSLSocket.getEnabledProtocols())) {
+            return this.f == null || com.bytedance.sdk.component.a.b.a_.c_.b(h.a, this.f, sSLSocket.getEnabledCipherSuites());
         }
         return false;
     }

@@ -323,7 +323,7 @@ public class VideoGiftWidget extends LiveRecyclableWidget implements Observer<d>
         }
         if (c.getResourceType() == 4) {
             if (!TextUtils.isEmpty(aVar.d())) {
-                com.bytedance.android.live.core.b.a.b("VideoGiftWidget", "ConsumeEffectMessage(), giftId = " + aVar.i());
+                com.bytedance.android.live.core.b_.a.b("VideoGiftWidget", "ConsumeEffectMessage(), giftId = " + aVar.i());
                 this.g = true;
                 this.h.a(aVar.b());
                 if (!this.m && !((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.util.a.c().b(GiftConfigKey.KEY_VIDEO_GIFT_ENABLE_LANDSCAPE_EFFECT, false), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {

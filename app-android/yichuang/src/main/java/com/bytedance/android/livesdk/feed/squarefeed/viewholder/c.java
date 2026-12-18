@@ -8,7 +8,7 @@ import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.feed.IFeedLiveParams;
 import com.bytedance.android.livesdk.feed.dislike.a;
-import com.bytedance.android.livesdk.feed.i.b;
+import com.bytedance.android.livesdk.feed.i_.b;
 import com.bytedance.android.livesdk.feed.openui.view.HSLargeLiveCardView;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
@@ -25,24 +25,24 @@ public class c extends b {
     private View y;
     private View z;
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String g() {
         return "live_window";
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public int j() {
         return 1;
     }
 
-    public c(View view, a aVar, com.bytedance.android.livesdk.feed.c.b bVar, com.bytedance.android.livesdk.feed.k.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, IFeedLiveParams iFeedLiveParams) {
-        super(view, aVar, (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite"), cVar, (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite"), publishSubject, publishSubject2, publishSubject3, publishSubject4, (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite"));
+    public c(View view, a aVar, com.bytedance.android.livesdk.feed.c_.b bVar, com.bytedance.android.livesdk.feed.k_.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, IFeedLiveParams iFeedLiveParams) {
+        super(view, aVar, (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite"), cVar, (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite"), publishSubject, publishSubject2, publishSubject3, publishSubject4, (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite"));
         this.y = view.findViewById(ZeusTransformUtils.mapRes(R.id.content_mask, "id", "content_mask"));
         this.z = view.findViewById(ZeusTransformUtils.mapRes(R.id.content_container, "id", "content_container"));
         this.A = (HSLargeLiveCardView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_card, "id", "live_card")), HSLargeLiveCardView.class, "com.byted.broadcast.lite");
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b, com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.b, com.bytedance.android.livesdk.feed.i_.a
     public void a(FeedItem feedItem, final Room room, int i) {
         super.a(feedItem, room, i);
         if (room != null) {
@@ -73,7 +73,7 @@ public class c extends b {
         return b;
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public void a(FeedItem feedItem) {
         Bundle bundle = new Bundle();
         Bundle bundle2 = new Bundle();
@@ -109,7 +109,7 @@ public class c extends b {
         a(feedItem, true, "big_picture", bundle);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String k() {
         return this.l.i();
     }

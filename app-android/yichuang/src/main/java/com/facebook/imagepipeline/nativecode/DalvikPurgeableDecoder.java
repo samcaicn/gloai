@@ -5,7 +5,7 @@ import android.graphics.BitmapFactory;
 import android.graphics.Rect;
 import android.os.Build;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.facebook.common.f.h;
+import com.facebook.common.f.h_;
 import com.facebook.common.internal.m;
 import com.facebook.imagepipeline.i.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

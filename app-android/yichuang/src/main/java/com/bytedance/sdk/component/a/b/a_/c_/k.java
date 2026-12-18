@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.c;
+package com.bytedance.sdk.component.a.b.a_.c_;
 
 import com.bytedance.sdk.component.a.b.w;
 import java.io.IOException;

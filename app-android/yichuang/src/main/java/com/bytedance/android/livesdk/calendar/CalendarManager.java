@@ -86,20 +86,20 @@ public final class CalendarManager implements ICalendarManager {
                 return ICalendarManager.ErrorCode.ArgumentError;
             }
             if (!a(event)) {
-                com.bytedance.android.live.core.b.a.e("CalendarManager", "invalid event params: " + event);
+                com.bytedance.android.live.core.b_.a.e("CalendarManager", "invalid event params: " + event);
                 return ICalendarManager.ErrorCode.ArgumentError;
             }
             if (!getHasFullPermission()) {
-                com.bytedance.android.live.core.b.a.e("CalendarManager", "no calendar permission: read=" + getHasReadPermission() + " write=" + getHasWritePermission());
+                com.bytedance.android.live.core.b_.a.e("CalendarManager", "no calendar permission: read=" + getHasReadPermission() + " write=" + getHasWritePermission());
                 return ICalendarManager.ErrorCode.NoPermission;
             }
             if (a(eventId)) {
-                com.bytedance.android.live.core.b.a.c("CalendarManager", "eventId already exists: " + event);
+                com.bytedance.android.live.core.b_.a.c("CalendarManager", "eventId already exists: " + event);
                 return ICalendarManager.ErrorCode.AlreadyExists;
             }
             long b2 = b();
             if (b2 == 0) {
-                com.bytedance.android.live.core.b.a.e("CalendarManager", "no available local calendar: " + event);
+                com.bytedance.android.live.core.b_.a.e("CalendarManager", "no available local calendar: " + event);
                 return ICalendarManager.ErrorCode.NoAccount;
             }
             ContentValues contentValues = new ContentValues();
@@ -132,7 +132,7 @@ public final class CalendarManager implements ICalendarManager {
             h.a().a("livesdk_system_calendar_build", ak.a(new n[]{t.a("event_id", event.getEventId()), t.a("anchor_id", event.getAnchorId())}), new Object[0]);
             return ICalendarManager.ErrorCode.Success;
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.a(5, "CalendarManager", "failed to add calendar event", th);
+            com.bytedance.android.live.core.b_.a.a(5, "CalendarManager", "failed to add calendar event", th);
             return ICalendarManager.ErrorCode.Unknown;
         }
     }
@@ -153,7 +153,7 @@ public final class CalendarManager implements ICalendarManager {
             }
             return z ? ICalendarManager.ErrorCode.Success : ICalendarManager.ErrorCode.NotFound;
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.a(5, "CalendarManager", "failed to add calendar event", th);
+            com.bytedance.android.live.core.b_.a.a(5, "CalendarManager", "failed to add calendar event", th);
             return ICalendarManager.ErrorCode.Unknown;
         }
     }
@@ -212,7 +212,7 @@ public final class CalendarManager implements ICalendarManager {
                 }
             } catch (Throwable th7) {
                 th = th7;
-                com.bytedance.android.live.core.b.a.a(5, "CalendarManager", "failed to get calendar event, eventId=" + str, th);
+                com.bytedance.android.live.core.b_.a.a(5, "CalendarManager", "failed to get calendar event, eventId=" + str, th);
                 return t.a(ICalendarManager.ErrorCode.Unknown, (Object) null);
             }
         } else {
@@ -391,7 +391,7 @@ public final class CalendarManager implements ICalendarManager {
             if (z) {
                 return (Single) ZeusTransformUtils.preCheckCast(this.a.invoke(), Single.class, "com.byted.broadcast.lite");
             }
-            com.bytedance.android.live.core.b.a.c("CalendarManager", "no permission to add calendar event");
+            com.bytedance.android.live.core.b_.a.c("CalendarManager", "no permission to add calendar event");
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_calendar_no_permission, "string", "ttlive_calendar_no_permission"));
             com.bytedance.android.livesdk.ao.c<Boolean> cVar = com.bytedance.android.livesdk.ao.b.eg;
             l.b(cVar, "LivePluginProperties.CALENDAR_PERMISSION_DENIED");

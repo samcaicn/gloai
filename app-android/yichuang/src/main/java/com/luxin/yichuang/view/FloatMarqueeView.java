@@ -25,10 +25,10 @@ import com.luxin.yichuang.adapter.FloatMarqueeAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.MarqueeTemplateBean;
 import com.luxin.yichuang.service.ControllerService;
-import f.r.a.d.w;
-import f.r.a.p.e0;
-import f.r.a.p.n;
-import f.w.a.m.f;
+import glide.r_.a.d.w;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.n;
+import glide.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
@@ -60,7 +60,7 @@ public class FloatMarqueeView extends FrameLayout {
     public TextView tvBtnMarqueeTop;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -104,7 +104,7 @@ public class FloatMarqueeView extends FrameLayout {
             public void run() {
                 c cVar = c.this;
                 FloatMarqueeView.this.m(cVar.a);
-                f.w.a.m.a.c("ACTION_DOWN_timer.run");
+                glide.w_.a.m.a.c("ACTION_DOWN_timer.run");
             }
         }
 
@@ -148,7 +148,7 @@ public class FloatMarqueeView extends FrameLayout {
             this.tvBtnMarqueeSwitch.setTextColor(Color.parseColor("#ffe1e0e4"));
         }
         String c2 = wVar.c();
-        if (wVar.d() != 11 || TextUtils.isEmpty(c2) || TextUtils.isEmpty(c2) || (list = (List) f.c().fromJson(c2, new b(this).getType())) == null || list.size() <= 0) {
+        if (wVar.d() != 11 || TextUtils.isEmpty(c2) || TextUtils.isEmpty(c2) || (list = (List) glide.c().fromJson(c2, new b(this).getType())) == null || list.size() <= 0) {
             return;
         }
         this.b.clear();
@@ -238,12 +238,12 @@ public class FloatMarqueeView extends FrameLayout {
         int action = motionEvent.getAction();
         if (action == 0) {
             e0.a(view.getContext(), 90);
-            f.w.a.m.a.c("ACTION_DOWN");
+            glide.w_.a.m.a.c("ACTION_DOWN");
             Timer timer = this.d;
             if (timer != null) {
                 timer.cancel();
                 this.d = null;
-                f.w.a.m.a.c("ACTION_DOWN_timer.cancel(),timer = null");
+                glide.w_.a.m.a.c("ACTION_DOWN_timer.cancel(),timer = null");
             }
             Timer timer2 = this.e;
             if (timer2 != null) {
@@ -264,7 +264,7 @@ public class FloatMarqueeView extends FrameLayout {
             if (timer5 != null) {
                 timer5.cancel();
                 this.d = null;
-                f.w.a.m.a.c("ACTION_UP_timer.cancel(),timer = null");
+                glide.w_.a.m.a.c("ACTION_UP_timer.cancel(),timer = null");
             }
         }
         return true;

@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.kickout.api;
 
 import com.bytedance.android.live.network.response.b;
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.kickout.b.a;
+import com.bytedance.android.livesdk.kickout.b_.a;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.retrofit2.http.GET;
 import com.bytedance.retrofit2.http.Query;

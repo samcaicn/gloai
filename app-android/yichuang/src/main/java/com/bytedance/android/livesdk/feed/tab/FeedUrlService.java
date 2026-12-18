@@ -5,7 +5,7 @@ import com.bytedance.android.live.m.e;
 import com.bytedance.android.livehostapi.business.IHostFeed;
 import com.bytedance.android.livehostapi.business.depend.feed.IDrawerFeedAction;
 import com.bytedance.android.livesdk.feed.drawer.IDrawerCategoryService;
-import com.bytedance.android.livesdk.feed.k.f;
+import com.bytedance.android.livesdk.feed.k_.f;
 import com.bytedance.android.livesdk.feed.tab.b.c;
 import com.bytedance.common.utility.Lists;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -39,14 +39,14 @@ public class FeedUrlService implements IHostFeed {
             if (!it.hasNext()) {
                 break;
             }
-            f fVar2 = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, "com.byted.broadcast.lite");
             if (fVar2 != null && fVar2.h() == j) {
                 fVar = fVar2;
                 break;
             }
         }
         if (fVar == null) {
-            fVar = (f) ZeusTransformUtils.preCheckCast(d.get(0), f.class, "com.byted.broadcast.lite");
+            fVar = (f) ZeusTransformUtils.preCheckCast(d.get(0), glide.class, "com.byted.broadcast.lite");
         }
         if (fVar != null) {
             hashMap.put(IHostFeed.KEY_FEED_URL, fVar.c());

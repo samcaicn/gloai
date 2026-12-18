@@ -24,8 +24,8 @@ import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.api.c.f;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.c_.f;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.b.b;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService;
@@ -63,9 +63,9 @@ import com.bytedance.android.livesdkapi.message.CommonMessageData;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
 import com.bytedance.common.utility.Lists;
-import com.ss.avframework.livestreamv2.c.j;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.avframework.livestreamv2.c_.j;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.ObservableConverter;
@@ -606,7 +606,7 @@ public final class VideoCameraRoomWindowManagerV2 implements LifecycleOwner, a.a
         }
         this.isPositionUpdating = true;
         System.currentTimeMillis();
-        this.mCompositeDisposable.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).updateLinkerPosition(this.mRoom.getId(), this.mRoom.getId(), targetPosition, 8).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<LinkerUpdatePositionResult>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.ui.VideoCameraRoomWindowManagerV2$updateLinkerPosition$1
+        this.mCompositeDisposable.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).updateLinkerPosition(this.mRoom.getId(), this.mRoom.getId(), targetPosition, 8).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<LinkerUpdatePositionResult>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.ui.VideoCameraRoomWindowManagerV2$updateLinkerPosition$1
             public /* synthetic */ void accept(Object obj) {
                 accept((com.bytedance.android.live.network.response.d<LinkerUpdatePositionResult>) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
@@ -664,9 +664,9 @@ public final class VideoCameraRoomWindowManagerV2 implements LifecycleOwner, a.a
         TalkRoomLogUtils.b(linkUserInfoCenter.e(((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b()) + 1, (int) targetPosition);
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         int i;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, by.class)) {
             if (((by) ZeusTransformUtils.preCheckCast(bVar2, by.class, "com.byted.broadcast.lite")).b()) {
                 this.emojiSoundManager.a((by) ZeusTransformUtils.preCheckCast(bVar2, by.class, "com.byted.broadcast.lite"));
@@ -758,7 +758,7 @@ public final class VideoCameraRoomWindowManagerV2 implements LifecycleOwner, a.a
         if ((disposable != null && !disposable.isDisposed()) || this.mRoom.getOwner() == null || dVar == null || dVar.a() == null) {
             return;
         }
-        LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
+        LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
         long id = this.mRoom.getId();
         User owner = this.mRoom.getOwner();
         l.b(owner, "mRoom.owner");

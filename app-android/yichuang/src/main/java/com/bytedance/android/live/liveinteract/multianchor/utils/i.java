@@ -7,7 +7,7 @@ import android.content.res.Resources;
 import android.view.Window;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.aq;
-import com.bytedance.android.live.core.utils.b.b;
+import com.bytedance.android.live.core.utils.b_.b;
 import com.bytedance.android.livesdk.padutils.PadConfigUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
@@ -73,16 +73,16 @@ public final class i {
     }
 
     public static final Integer a(int i, Float f) {
-        if (f == null || f.floatValue() <= 0.0f || i == 0) {
+        if (f == null || glide.floatValue() <= 0.0f || i == 0) {
             return null;
         }
-        return Integer.valueOf((int) (i / f.floatValue()));
+        return Integer.valueOf((int) (i / glide.floatValue()));
     }
 
     public static final Integer b(int i, Float f) {
-        if (f == null || f.floatValue() <= 0.0f || i == 0) {
+        if (f == null || glide.floatValue() <= 0.0f || i == 0) {
             return null;
         }
-        return Integer.valueOf((int) (i * f.floatValue()));
+        return Integer.valueOf((int) (i * glide.floatValue()));
     }
 }

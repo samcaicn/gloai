@@ -355,7 +355,7 @@ public class a {
             }
         }
         if (j != -1) {
-            com.bytedance.android.live.core.b.a.c(a, "触发连发特效， 原giftId=" + this.b.i() + ", 触发giftId=" + j);
+            com.bytedance.android.live.core.b_.a.c(a, "触发连发特效， 原giftId=" + this.b.i() + ", 触发giftId=" + j);
             bb bbVar = new bb();
             bbVar.setBaseMessage(this.b.q().getBaseMessage());
             bbVar.a(this.b.q().i());

@@ -103,7 +103,7 @@ public final class LandscapeBarrageFactory {
         if (l.a(b, b2 != null ? b2.getId() : null)) {
             return a(sVar, true, aVar);
         }
-        l.b(((com.bytedance.android.live.emoji.api.a) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.emoji.api.a.class), com.bytedance.android.live.emoji.api.a.class, "com.byted.broadcast.lite")).parseEmojiIndexList((CharSequence) ZeusTransformUtils.preCheckCast(sVar.a(), CharSequence.class, "com.byted.broadcast.lite")), "ServiceManager.getServic…ndexList(message.content)");
+        l.b(((com.bytedance.android.live.emoji.api.a) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.emoji.api.a_.class), com.bytedance.android.live.emoji.api.a_.class, "com.byted.broadcast.lite")).parseEmojiIndexList((CharSequence) ZeusTransformUtils.preCheckCast(sVar.a(), CharSequence.class, "com.byted.broadcast.lite")), "ServiceManager.getServic…ndexList(message.content)");
         if ((!((Collection) ZeusTransformUtils.preCheckCast(r0, Collection.class, "com.byted.broadcast.lite")).isEmpty()) & true) {
             return a(sVar, false, aVar);
         }
@@ -123,7 +123,7 @@ public final class LandscapeBarrageFactory {
             ae.b(view, b.j());
         }
         if (sVar.a() != null) {
-            com.bytedance.android.live.emoji.api.a aVar2 = (com.bytedance.android.live.emoji.api.a) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.emoji.api.a.class), com.bytedance.android.live.emoji.api.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.emoji.api.a aVar2 = (com.bytedance.android.live.emoji.api.a) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.emoji.api.a_.class), com.bytedance.android.live.emoji.api.a_.class, "com.byted.broadcast.lite");
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             CharSequence charSequence = (CharSequence) ZeusTransformUtils.preCheckCast(sVar.a(), CharSequence.class, "com.byted.broadcast.lite");
             l.b(aVar.b(), "danmakuSettingConfig.curBarrageAttrs");

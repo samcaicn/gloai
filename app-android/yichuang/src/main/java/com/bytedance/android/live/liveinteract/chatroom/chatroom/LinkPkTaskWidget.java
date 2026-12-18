@@ -18,7 +18,7 @@ import com.bytedance.android.live.liveinteract.api.BasePkTaskWidget;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.data.LinkAutoMatchModel;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.inroompk.LinkChijiWidget;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.u;
 import com.bytedance.android.livesdk.chatroom.event.be;
 import com.bytedance.android.livesdk.chatroom.viewmodule.j;
@@ -217,22 +217,22 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
         a();
         final JSONObject jSONObject = new JSONObject();
         this.m = new b.a() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkPkTaskWidget.1
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b.a
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b.a
             public boolean a() {
                 return false;
             }
 
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b.a
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b.a
             public boolean a(LinkAutoMatchModel linkAutoMatchModel, boolean z, boolean z2) {
                 return false;
             }
 
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b.a
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b.a
             public boolean a(boolean z) {
                 return false;
             }
 
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b.a
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b.a
             public boolean a(LinkAutoMatchModel linkAutoMatchModel) {
                 if (!LinkPkTaskWidget.this.i.X || LinkPkTaskWidget.this.k == null) {
                     return false;
@@ -241,7 +241,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
                 return false;
             }
 
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b.a
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b.a
             public boolean a(boolean z, boolean z2) {
                 if (LinkPkTaskWidget.this.i.X && LinkPkTaskWidget.this.k != null) {
                     LinkPkTaskWidget.this.k.a();
@@ -254,18 +254,18 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
                 return false;
             }
 
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.b.a
-            public boolean a(com.bytedance.android.live.base.c.b bVar, boolean z) {
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.b.a
+            public boolean a(com.bytedance.android.live.base.c_.b bVar, boolean z) {
                 a(z, true);
                 return false;
             }
         };
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.m);
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(this.m);
     }
 
     public void onDestroy() {
         super.onDestroy();
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().b(this.m);
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().b(this.m);
         IWebViewRecord iWebViewRecord = this.f4515c;
         if (iWebViewRecord != null) {
             iWebViewRecord.e();
@@ -411,7 +411,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
             try {
                 return Integer.parseInt(Uri.parse(str).getQueryParameter("banner_height"));
             } catch (Exception unused) {
-                com.bytedance.android.live.core.b.a.c("webview height translate", "translate wrong");
+                com.bytedance.android.live.core.b_.a.c("webview height translate", "translate wrong");
             }
         }
         return TTCJPayResult.TT_CJ_PAY_CHECKOUT_COUNTER_TRIGGER_FAILED;
@@ -422,7 +422,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
             return;
         }
         if (!((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_is_anchor"), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.b();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.b();
         } else if (com.bytedance.android.live.linkpk.c.h().N == 2) {
             HashMap hashMap = new HashMap();
             hashMap.put("gift_guest_switch_type", ((Boolean) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.eC.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? "on" : "off");
@@ -456,7 +456,7 @@ public class LinkPkTaskWidget extends BasePkTaskWidget implements Observer<com.b
             a();
         }
         if (this.g != null) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a().a(this.g.getId());
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a().a(this.g.getId());
         }
     }
 

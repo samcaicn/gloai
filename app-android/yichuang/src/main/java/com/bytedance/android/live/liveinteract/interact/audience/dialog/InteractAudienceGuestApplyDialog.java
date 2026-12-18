@@ -354,10 +354,10 @@ public final class InteractAudienceGuestApplyDialog extends com.bytedance.androi
             }
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(InteractAudienceGuestApplyDialog.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             l.b(context, "context");
-            f.a d = new f.a(context).d(a2);
+            glide.a d = new glide.a(context).d(a2);
             String a4 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_disconnect, "string", "ttlive_disconnect"));
             l.b(a4, "ResUtil.getString(R.string.ttlive_disconnect)");
-            f.a b2 = d.b(a4, onClickListener);
+            glide.a b2 = d.b(a4, onClickListener);
             String a5 = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"));
             l.b(a5, "ResUtil.getString(R.string.ttlive_cancel)");
             b2.a(a5, onClickListener2).f();

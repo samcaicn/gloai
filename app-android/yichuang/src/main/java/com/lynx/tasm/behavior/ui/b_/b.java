@@ -1,9 +1,9 @@
-package com.lynx.tasm.behavior.ui.b;
+package com.lynx.tasm.behavior.ui.b_;
 
 import android.util.Log;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.tasm.LynxTemplateRender;
-import com.lynx.tasm.behavior.c;
+import com.lynx.tasm.behavior.c_;
 import com.lynx.tasm.l;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.reflect.Constructor;

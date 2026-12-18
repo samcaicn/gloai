@@ -37,8 +37,8 @@ import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import f.r.a.d.r0;
-import f.r.a.n.g.s;
+import glide.r_.a.d.r0;
+import glide.r_.a.n.g.s;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -101,14 +101,14 @@ public class ScTgSelActivity extends BaseActivity {
     public ViewPager viewPager;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.w.a.i.b.a {
+    public class a implements glide.w_.a.i.b.a {
         public final /* synthetic */ List a;
 
         public a(List list) {
             this.a = list;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             ScTgSelActivity.this.tvAffirm.setVisibility(8);
             ScTgSelActivity.this.rvZt.setVisibility(8);
@@ -117,7 +117,7 @@ public class ScTgSelActivity extends BaseActivity {
             ScTgSelActivity.this.e.setTitle(ScTgSelActivity.this.l.getTemplateName());
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -129,7 +129,7 @@ public class ScTgSelActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -156,7 +156,7 @@ public class ScTgSelActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.i.a.a.a.g.b {
+    public class d implements glide.i_.a.a.a.g.b {
         public final /* synthetic */ List a;
         public final /* synthetic */ TemplateAdapter3 b;
 
@@ -171,7 +171,7 @@ public class ScTgSelActivity extends BaseActivity {
                 if (id != 2131362249) {
                     return;
                 }
-                f.w.a.m.b.f("非投稿素材");
+                glide.w_.a.m.b.f("非投稿素材");
             } else {
                 ScTgSelActivity.this.l = (TemplateEntity) this.a.get(i);
                 if (this.b.b() != i) {
@@ -241,7 +241,7 @@ public class ScTgSelActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.i.a.a.a.g.b {
+    public class g implements glide.i_.a.a.a.g.b {
         public g() {
         }
 
@@ -299,7 +299,7 @@ public class ScTgSelActivity extends BaseActivity {
             if (ScTgSelActivity.this.tabLayout.isEnabled()) {
                 View customView = tab.getCustomView();
                 int position = tab.getPosition();
-                f.w.a.m.a.b("aaae", "selTabPosition:" + position);
+                glide.w_.a.m.a.b("aaae", "selTabPosition:" + position);
                 if (position == 1) {
                     ScTgSelActivity.this.viewLineMargin.setVisibility(8);
                 } else {
@@ -383,9 +383,9 @@ public class ScTgSelActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void finish() {
-        f.w.a.h.c.a();
-        f.r.a.n.c.d();
-        f.r.a.n.b.b();
+        glide.w_.a.h.c.a();
+        glide.r_.a.n.c.d();
+        glide.r_.a.n.b.b();
         super.finish();
     }
 
@@ -437,14 +437,14 @@ public class ScTgSelActivity extends BaseActivity {
             }
             if (this.r.size() <= 0) {
                 if (TextUtils.isEmpty(this.o)) {
-                    f.w.a.m.b.f("所有素材都不可投稿");
+                    glide.w_.a.m.b.f("所有素材都不可投稿");
                     return;
                 }
                 if (TextUtils.equals(this.o, "不可分享")) {
-                    f.w.a.m.b.f("所有素材都不可分享");
+                    glide.w_.a.m.b.f("所有素材都不可分享");
                 }
                 if (TextUtils.equals(this.o, "不可上传")) {
-                    f.w.a.m.b.f("所有素材都不可上传");
+                    glide.w_.a.m.b.f("所有素材都不可上传");
                     return;
                 }
                 return;
@@ -471,7 +471,7 @@ public class ScTgSelActivity extends BaseActivity {
                 }
             }
             if ((((float) j2) / 1024.0f) / 1024.0f > 500.0d) {
-                f.w.a.m.b.f("上传的场景组 不能超过500MB");
+                glide.w_.a.m.b.f("上传的场景组 不能超过500MB");
                 return;
             }
             Intent intent = new Intent();
@@ -506,7 +506,7 @@ public class ScTgSelActivity extends BaseActivity {
         switch (c2) {
             case 0:
                 if (this.m == null) {
-                    f.w.a.m.b.f("请先选择需要投稿的场景素材");
+                    glide.w_.a.m.b.f("请先选择需要投稿的场景素材");
                     return;
                 }
                 long length = new File(this.m.getBgPath()).length();
@@ -515,42 +515,42 @@ public class ScTgSelActivity extends BaseActivity {
                     length += new File(it2.next().getPendantBgPath()).length();
                 }
                 if ((((float) length) / 1024.0f) / 1024.0f > 100.0d) {
-                    f.w.a.m.b.f("上传的场景 不能超过100MB");
+                    glide.w_.a.m.b.f("上传的场景 不能超过100MB");
                     return;
                 }
                 Intent intent2 = new Intent();
-                intent2.putExtra("bgBeanJson", f.w.a.m.f.a(this.m));
+                intent2.putExtra("bgBeanJson", glide.w_.a.m.f.a(this.m));
                 setResult(200, intent2);
                 finish();
                 return;
             case 1:
                 if (this.k == null && this.j == null) {
-                    f.w.a.m.b.f("请先选择投稿的挂件素材");
+                    glide.w_.a.m.b.f("请先选择投稿的挂件素材");
                     return;
                 }
                 TgGjSelBean tgGjSelBean = new TgGjSelBean();
                 tgGjSelBean.setAddBgBean(this.k);
                 tgGjSelBean.setAddPendantBean(this.j);
                 if (this.k != null && (((float) new File(r2.getAddBgOrQgLocalPath()).length()) / 1024.0f) / 1024.0f > 50.0d) {
-                    f.w.a.m.b.f("上传的挂件 不能超过50MB");
+                    glide.w_.a.m.b.f("上传的挂件 不能超过50MB");
                     return;
                 }
                 AddPendantBean addPendantBean = this.j;
                 if (addPendantBean != null && addPendantBean.getPendantCustomEntity() != null && (((float) new File(this.j.getPendantCustomEntity().getPendantBgPath()).length()) / 1024.0f) / 1024.0f > 50.0d) {
-                    f.w.a.m.b.f("上传的挂件 不能超过50MB");
+                    glide.w_.a.m.b.f("上传的挂件 不能超过50MB");
                     return;
                 }
                 Intent intent3 = new Intent();
-                intent3.putExtra("tgGjSelBeanJson", f.w.a.m.f.a(tgGjSelBean));
+                intent3.putExtra("tgGjSelBeanJson", glide.w_.a.m.f.a(tgGjSelBean));
                 setResult(200, intent3);
                 finish();
                 return;
             case 2:
                 if (this.l == null) {
-                    f.w.a.m.b.f("请先选择需要投稿的场景组素材");
+                    glide.w_.a.m.b.f("请先选择需要投稿的场景组素材");
                     return;
                 }
-                List<BgBean> list = (List) f.w.a.m.f.c().fromJson(this.l.getBgBeanJson(), new j(this).getType());
+                List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(this.l.getBgBeanJson(), new j(this).getType());
                 l();
                 String absolutePath = getExternalFilesDir("bg_file").getAbsolutePath();
                 String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
@@ -558,12 +558,12 @@ public class ScTgSelActivity extends BaseActivity {
                 int i2 = 0;
                 for (BgBean bgBean2 : list) {
                     String bgPath = bgBean2.getBgPath();
-                    boolean z = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(f.w.a.b.b.i())) ? false : true;
+                    boolean z = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(glide.w_.a.b.b.i())) ? false : true;
                     Iterator<BgBean.RelevancePendantBean> it3 = bgBean2.getRelevancePendantBeanList().iterator();
                     while (true) {
                         if (it3.hasNext()) {
                             String pendantBgPath = it3.next().getPendantBgPath();
-                            if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(f.w.a.b.b.i())) {
+                            if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(glide.w_.a.b.b.i())) {
                                 z = true;
                             }
                         }
@@ -603,7 +603,7 @@ public class ScTgSelActivity extends BaseActivity {
                     }
                 }
                 if ((((float) j3) / 1024.0f) / 1024.0f > 500.0d) {
-                    f.w.a.m.b.f("上传的场景组 不能超过500MB");
+                    glide.w_.a.m.b.f("上传的场景组 不能超过500MB");
                     return;
                 }
                 Intent intent4 = new Intent();
@@ -666,8 +666,8 @@ public class ScTgSelActivity extends BaseActivity {
                     this.rvCj.setAdapter(tgCjMainAdapter);
                     return;
                 case 1:
-                    f.w.a.h.c.c(true, false, true);
-                    f.w.a.h.c.d = 1;
+                    glide.w_.a.h.c.c(true, false, true);
+                    glide.w_.a.h.c.d = 1;
                     this.e.setIvBg(2131099969);
                     this.e.f(0);
                     this.llGj.setVisibility(0);
@@ -701,8 +701,8 @@ public class ScTgSelActivity extends BaseActivity {
                     templateAdapter3.addChildClickViewIds(new int[]{R.id.fl_sc_no_tg, R.id.card_content});
                     templateAdapter3.setOnItemChildClickListener(new d(m, templateAdapter3));
                     this.rvZt.setAdapter(templateAdapter3);
-                    f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U2().f(k()), new e(new ArrayList(), templateAdapter3));
-                    f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w0().f(k()), new f(new ArrayList(), templateAdapter3));
+                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).U2().f(k()), new e(new ArrayList(), templateAdapter3));
+                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w0().f(k()), new f(new ArrayList(), templateAdapter3));
                     this.llZtSon.setVisibility(8);
                     RecyclerView recyclerView2 = this.rvZtSon;
                     l();
@@ -722,7 +722,7 @@ public class ScTgSelActivity extends BaseActivity {
         RecyclerView recyclerView3 = this.rvZtSon;
         l();
         recyclerView3.setLayoutManager(new GridLayoutManager(this, 3));
-        List<BgBean> list = (List) f.w.a.m.f.c().fromJson(this.l.getBgBeanJson(), new b(this).getType());
+        List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(this.l.getBgBeanJson(), new b(this).getType());
         l();
         String absolutePath = getExternalFilesDir("bg_file").getAbsolutePath();
         String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
@@ -730,14 +730,14 @@ public class ScTgSelActivity extends BaseActivity {
         int i2 = 0;
         for (BgBean bgBean : list) {
             String bgPath = bgBean.getBgPath();
-            boolean z = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(f.w.a.b.b.i())) ? false : true;
+            boolean z = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(glide.w_.a.b.b.i())) ? false : true;
             Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();
             while (true) {
                 if (!it.hasNext()) {
                     break;
                 }
                 String pendantBgPath = it.next().getPendantBgPath();
-                if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(f.w.a.b.b.i())) {
+                if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(glide.w_.a.b.b.i())) {
                     z = true;
                     break;
                 }
@@ -786,18 +786,18 @@ public class ScTgSelActivity extends BaseActivity {
     }
 
     @l(threadMode = ThreadMode.MAIN)
-    public void refreshSelPendantEvent(f.r.a.d.f fVar) {
+    public void refreshSelPendantEvent(glide.r_.a.d.f fVar) {
         boolean z;
         this.k = null;
-        if (f.r.a.n.b.c.size() > 0) {
-            this.j = f.r.a.n.b.c.get(0);
+        if (glide.r_.a.n.b.c.size() > 0) {
+            this.j = glide.r_.a.n.b.c.get(0);
             z = false;
         } else {
             this.j = null;
             z = true;
         }
         if (this.i != null) {
-            f.r.a.n.c.l.clear();
+            glide.r_.a.n.c.l.clear();
             this.i.n0();
         }
         AddPendantMyFragment addPendantMyFragment = this.h;
@@ -812,15 +812,15 @@ public class ScTgSelActivity extends BaseActivity {
     }
 
     @l(threadMode = ThreadMode.MAIN)
-    public void refreshSelThemeEvent(f.r.a.d.b bVar) {
+    public void refreshSelThemeEvent(glide.r_.a.d.b bVar) {
         if (bVar.a() == 3) {
             if (this.h != null) {
-                f.r.a.n.b.c.clear();
+                glide.r_.a.n.b.c.clear();
                 this.h.w();
             }
             this.j = null;
-            if (f.r.a.n.c.l.size() > 0) {
-                this.k = f.r.a.n.c.l.get(0);
+            if (glide.r_.a.n.c.l.size() > 0) {
+                this.k = glide.r_.a.n.c.l.get(0);
                 this.tvAffirm.setVisibility(0);
             } else {
                 this.k = null;

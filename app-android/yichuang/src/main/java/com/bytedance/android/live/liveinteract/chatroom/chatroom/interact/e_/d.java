@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
@@ -7,7 +7,7 @@ import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.live.datacontext.DataContexts;
-import com.ss.avframework.livestreamv2.c.b;
+import com.ss.avframework.livestreamv2.c_.b_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -32,7 +32,7 @@ public class d implements b.g {
     Map<String, Integer> f5030a;
     private String g;
     private long h;
-    private com.ss.avframework.livestreamv2.c.b.e.a j;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.a j;
     private a k;
     private com.bytedance.android.live.liveinteract.plantform.g.b l;
 
@@ -55,12 +55,12 @@ public class d implements b.g {
         this.h = com.bytedance.android.live.linkpk.d.h().e();
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b.e.a aVar) {
+    public void a(com.ss.avframework.livestreamv2.c_.b_.e_.a aVar) {
         this.j = aVar;
         this.l.a("rtc_init");
     }
 
-    public String a(int i2, int i3, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
+    public String a(int i2, int i3, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         this.f5030a.clear();
@@ -70,18 +70,18 @@ public class d implements b.g {
         if (m.a.a() != null && !m.a.a().isEngineOn()) {
             Iterator it = list2.iterator();
             while (it.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                 if (TextUtils.equals(cVar.b(), this.g)) {
                     cVar.b(1.0d, 1.0d).a(0.0d, 0.0d).a(1).b(0);
                 }
             }
             this.l.a(list2);
-            return com.bytedance.android.live.liveinteract.api.c.e.a(list2, this.j, this.f5030a, this.h, this.k.getSeiVer()).toString();
+            return com.bytedance.android.live.liveinteract.api.c_.e.a(list2, this.j, this.f5030a, this.h, this.k.getSeiVer()).toString();
         }
         if (((IInteractService) ZeusTransformUtils.preCheckCast(e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).getCurrentScene() == 12) {
             Iterator it2 = list2.iterator();
             while (it2.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.e.c cVar2 = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.e_.c cVar2 = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                 boolean isCameraOpen = this.k.isCameraOpen(cVar2.b());
                 int position = this.k.getPosition(cVar2.b());
                 if (position >= 0) {
@@ -94,7 +94,7 @@ public class d implements b.g {
         } else if (this.k.getSeiVer() == 10) {
             Iterator it3 = list2.iterator();
             while (it3.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.e.c cVar3 = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it3.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.e_.c cVar3 = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it3.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                 if (TextUtils.equals(cVar3.b(), this.g)) {
                     cVar3.b(0.781499981880188d, 0.737500011920929d).a(d2, 0.26249998807907104d).a(1).b(i4);
                 } else {
@@ -103,7 +103,7 @@ public class d implements b.g {
                     if (position2 >= 0) {
                         this.f5030a.put(cVar3.b(), Integer.valueOf(position2));
                         double d4 = 1.0f - ((6 - position2) * 0.12291667f);
-                        com.ss.avframework.livestreamv2.c.b.e.c b2 = cVar3.b(0.218500018119812d, 0.12291666865348816d);
+                        com.ss.avframework.livestreamv2.c_.b_.e_.c b2 = cVar3.b(0.218500018119812d, 0.12291666865348816d);
                         double d5 = isCameraOpen2 ? 0.781499981880188d : 1.0d;
                         if (!isCameraOpen2) {
                             d4 = 1.0d;
@@ -117,7 +117,7 @@ public class d implements b.g {
         } else {
             Iterator it4 = list2.iterator();
             while (it4.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.e.c cVar4 = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it4.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.e_.c cVar4 = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it4.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
                 if (TextUtils.equals(cVar4.b(), this.g)) {
                     cVar4.b(d3, d3).a(0.0d, 0.0d).a(1).b(0);
                 } else {
@@ -132,7 +132,7 @@ public class d implements b.g {
                         if (i5 > 1) {
                             d8 -= (i5 - 1) * f;
                         }
-                        com.ss.avframework.livestreamv2.c.b.e.c b3 = cVar4.b(f5028b, d7);
+                        com.ss.avframework.livestreamv2.c_.b_.e_.c b3 = cVar4.b(f5028b, d7);
                         double d9 = isCameraOpen3 ? d : 1.0d;
                         if (!isCameraOpen3) {
                             d8 = 1.0d;
@@ -144,7 +144,7 @@ public class d implements b.g {
             }
         }
         this.l.a(list2);
-        return com.bytedance.android.live.liveinteract.api.c.e.a(list2, this.j, this.f5030a, this.h, this.k.getSeiVer()).toString();
+        return com.bytedance.android.live.liveinteract.api.c_.e.a(list2, this.j, this.f5030a, this.h, this.k.getSeiVer()).toString();
     }
 
     private static double a(int i2) {
@@ -155,10 +155,10 @@ public class d implements b.g {
         return (i2 % 3) * 0.33333334f;
     }
 
-    public static com.ss.avframework.livestreamv2.c.b.e.c a(int i2, int i3) {
+    public static com.ss.avframework.livestreamv2.c_.b_.e_.c a(int i2, int i3) {
         i iVar = (i) ZeusTransformUtils.preCheckCast(j.a(i.class), i.class, "com.byted.broadcast.lite");
         if (((iVar == null || iVar.r().c() == null) ? 0 : ((com.bytedance.android.livesdk.chatroom.o.b) ZeusTransformUtils.preCheckCast(iVar.r().c(), com.bytedance.android.livesdk.chatroom.o.b.class, "com.byted.broadcast.lite")).a().a()) == 12) {
-            com.ss.avframework.livestreamv2.c.b.e.c cVar = new com.ss.avframework.livestreamv2.c.b.e.c();
+            com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = new com.ss.avframework.livestreamv2.c_.b_.e_.c();
             if (i2 < 0) {
                 return null;
             }
@@ -166,14 +166,14 @@ public class d implements b.g {
             return cVar;
         }
         if (i3 == 10) {
-            com.ss.avframework.livestreamv2.c.b.e.c cVar2 = new com.ss.avframework.livestreamv2.c.b.e.c();
+            com.ss.avframework.livestreamv2.c_.b_.e_.c cVar2 = new com.ss.avframework.livestreamv2.c_.b_.e_.c();
             if (i2 < 0) {
                 return null;
             }
             cVar2.b(0.218500018119812d, 0.12291666865348816d).a(0.781499981880188d, 1.0f - ((6 - i2) * 0.12291667f));
             return cVar2;
         }
-        com.ss.avframework.livestreamv2.c.b.e.c cVar3 = new com.ss.avframework.livestreamv2.c.b.e.c();
+        com.ss.avframework.livestreamv2.c_.b_.e_.c cVar3 = new com.ss.avframework.livestreamv2.c_.b_.e_.c();
         if (i2 < 0) {
             return null;
         }

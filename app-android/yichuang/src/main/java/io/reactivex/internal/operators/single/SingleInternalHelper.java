@@ -21,9 +21,6 @@ public final class SingleInternalHelper {
     public enum NoSuchElementCallable implements Callable<NoSuchElementException> {
         INSTANCE;
 
-        public static NoSuchElementCallable valueOf(String str) {
-            return (NoSuchElementCallable) ZeusTransformUtils.preCheckCast(Enum.valueOf(NoSuchElementCallable.class, str), NoSuchElementCallable.class, "com.byted.broadcast.lite");
-        }
 
         @Override // java.util.concurrent.Callable
         public NoSuchElementException call() throws Exception {
@@ -40,9 +37,6 @@ public final class SingleInternalHelper {
     public enum ToFlowable implements Function<SingleSource, b> {
         INSTANCE;
 
-        public static ToFlowable valueOf(String str) {
-            return (ToFlowable) ZeusTransformUtils.preCheckCast(Enum.valueOf(ToFlowable.class, str), ToFlowable.class, "com.byted.broadcast.lite");
-        }
 
         @Override // io.reactivex.functions.Function
         public /* synthetic */ b apply(SingleSource singleSource) throws Exception {
@@ -106,9 +100,6 @@ public final class SingleInternalHelper {
     public enum ToObservable implements Function<SingleSource, Observable> {
         INSTANCE;
 
-        public static ToObservable valueOf(String str) {
-            return (ToObservable) ZeusTransformUtils.preCheckCast(Enum.valueOf(ToObservable.class, str), ToObservable.class, "com.byted.broadcast.lite");
-        }
 
         @Override // io.reactivex.functions.Function
         public /* synthetic */ Observable apply(SingleSource singleSource) throws Exception {

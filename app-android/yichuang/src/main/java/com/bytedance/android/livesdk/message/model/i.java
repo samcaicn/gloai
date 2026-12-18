@@ -7,7 +7,7 @@ import com.google.gson.annotations.Expose;
 
 /* compiled from: BaseLiveMessage.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public abstract class i extends BaseMessage implements IWSMessage, com.ss.ugc.live.b.a.a.b {
+public abstract class i extends BaseMessage implements IWSMessage, com.ss.ugc.live.b.a.a_.b {
     public static final int MESSAGE_FROM_HOST_FRONTIER = 2;
     public static final int MESSAGE_FROM_HTTP_POLLING = 0;
     public static final int MESSAGE_FROM_ROOM_WS = 1;

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.i;
+package com.bytedance.android.livesdk.feed.i_;
 
 import android.view.View;
 import com.bytedance.android.live.base.model.feed.FeedItem;

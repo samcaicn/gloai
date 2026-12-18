@@ -44,7 +44,7 @@ public class c extends com.bytedance.android.livesdk.common.c implements View.On
     private boolean e;
     private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.b f;
     private j g;
-    private com.ss.avframework.livestreamv2.c.b h;
+    private com.ss.avframework.livestreamv2.c_.b h;
     private ToolbarAudioInteractBehavior i;
     private TextView j;
     private TextView k;
@@ -60,16 +60,16 @@ public class c extends com.bytedance.android.livesdk.common.c implements View.On
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public c(android.content.Context r3, com.bytedance.ies.sdk.widgets.a r4, com.bytedance.android.live.liveinteract.plantform.model.d r5, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.b r6, boolean r7, com.ss.avframework.livestreamv2.c.b r8, com.bytedance.android.live.liveinteract.chatroom.chatroom.ToolbarAudioInteractBehavior r9) {
+    public c(android.content.Context r3, com.bytedance.ies.sdk.widgets.a r4, com.bytedance.android.live.liveinteract.plantform.model.d r5, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.b r6, boolean r7, com.ss.avframework.livestreamv2.c_.b r8, com.bytedance.android.live.liveinteract.chatroom.chatroom.ToolbarAudioInteractBehavior r9) {
         /*
             r2 = this;
             java.lang.Class<android.content.Context> r0 = android.content.Context.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
             android.content.Context r3 = (android.content.Context) r3
-            java.lang.Class<com.ss.avframework.livestreamv2.c.b> r0 = com.ss.avframework.livestreamv2.c.b.class
+            java.lang.Class<com.ss.avframework.livestreamv2.c_.b> r0 = com.ss.avframework.livestreamv2.c_.b_.class
             java.lang.Object r8 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r8, r0, r1)
-            com.ss.avframework.livestreamv2.c.b r8 = (com.ss.avframework.livestreamv2.c.b) r8
+            com.ss.avframework.livestreamv2.c_.b r8 = (com.ss.avframework.livestreamv2.c_.b) r8
             r0 = 1
             r2.<init>(r3, r0)
             java.lang.String r0 = ""
@@ -91,7 +91,7 @@ public class c extends com.bytedance.android.livesdk.common.c implements View.On
             r2.i = r9
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c.<init>(android.content.Context, com.bytedance.ies.sdk.widgets.a, com.bytedance.android.live.liveinteract.plantform.model.d, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.b, boolean, com.ss.avframework.livestreamv2.c.b, com.bytedance.android.live.liveinteract.chatroom.chatroom.e):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c.<init>(android.content.Context, com.bytedance.ies.sdk.widgets.a, com.bytedance.android.live.liveinteract.plantform.model.d, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.b, boolean, com.ss.avframework.livestreamv2.c_.b, com.bytedance.android.live.liveinteract.chatroom.chatroom.e):void");
     }
 
     public c c(String str) {
@@ -241,7 +241,7 @@ public class c extends com.bytedance.android.livesdk.common.c implements View.On
             }
             a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_silence, "string", "ttlive_live_radio_interact_silence"));
             if (this.f.a(false)) {
-                com.ss.avframework.livestreamv2.c.b bVar = this.h;
+                com.ss.avframework.livestreamv2.c_.b bVar = this.h;
                 if (bVar != null) {
                     bVar.a(false);
                 }
@@ -291,7 +291,7 @@ public class c extends com.bytedance.android.livesdk.common.c implements View.On
             a(k.e);
             return;
         }
-        new f.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).d(a2).a(a3, onClickListener).b(a4, new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c.1
+        new glide.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).d(a2).a(a3, onClickListener).b(a4, new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.ui.c.1
             @Override // android.content.DialogInterface.OnClickListener
             public void onClick(DialogInterface dialogInterface, int i) {
                 ((DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite")).dismiss();

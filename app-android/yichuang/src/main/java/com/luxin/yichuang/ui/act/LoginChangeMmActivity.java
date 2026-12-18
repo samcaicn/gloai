@@ -27,7 +27,7 @@ import com.six.common.app.CommonApp;
 import com.six.common.bean.UserInfoBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.p.l;
+import glide.r_.a.p.l;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class LoginChangeMmActivity extends MyActivity {
@@ -152,11 +152,11 @@ public class LoginChangeMmActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.w.a.i.b.a {
+    public class e implements glide.w_.a.i.b.a {
         public e() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LoginChangeMmActivity loginChangeMmActivity = LoginChangeMmActivity.this;
             loginChangeMmActivity.m = true;
@@ -164,7 +164,7 @@ public class LoginChangeMmActivity extends MyActivity {
             LoginChangeMmActivity.this.d0();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -176,8 +176,8 @@ public class LoginChangeMmActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError:" + str);
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.a.c("onError:" + str);
+            glide.w_.a.m.b.f(str);
         }
 
         /* JADX WARN: Type inference failed for: r1v8, types: [com.luxin.yichuang.ui.act.LoginChangeMmActivity, android.content.Context, com.six.common.base.BaseActivity] */
@@ -185,14 +185,14 @@ public class LoginChangeMmActivity extends MyActivity {
         public void d(String str, BaseObjectResponse<UserInfoBean> baseObjectResponse) {
             UserInfoBean data = baseObjectResponse.getData();
             if (data != null && data.getUserInfo() != null) {
-                f.w.a.b.b.O(data.getUser_token());
-                f.w.a.b.b.L(data.getUseCdk());
-                f.w.a.b.b.M(data.getUserInfo().getId());
-                f.w.a.b.b.N(data.getUserInfo());
+                glide.w_.a.b.b.O(data.getUser_token());
+                glide.w_.a.b.b.L(data.getUseCdk());
+                glide.w_.a.b.b.M(data.getUserInfo().getId());
+                glide.w_.a.b.b.N(data.getUserInfo());
                 if (LoginChangeMmActivity.this.j) {
-                    f.w.a.m.b.f("密码修改成功");
+                    glide.w_.a.m.b.f("密码修改成功");
                 } else {
-                    f.w.a.m.b.f("登录成功");
+                    glide.w_.a.m.b.f("登录成功");
                 }
                 var r1 = LoginChangeMmActivity.this;
                 r1.l();
@@ -200,7 +200,7 @@ public class LoginChangeMmActivity extends MyActivity {
                 LoginChangeMmActivity.this.finish();
                 return;
             }
-            f.w.a.m.b.f("登录失败,请重试！");
+            glide.w_.a.m.b.f("登录失败,请重试！");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -219,7 +219,7 @@ public class LoginChangeMmActivity extends MyActivity {
         sYLoginRequest.setPhone(this.etPhone.getText().toString());
         sYLoginRequest.setCode(this.etCode.getText().toString());
         sYLoginRequest.setPwd(this.l);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).j0(sYLoginRequest), new f());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).j0(sYLoginRequest), new f());
     }
 
     public final void e0() {
@@ -253,10 +253,10 @@ public class LoginChangeMmActivity extends MyActivity {
             return;
         }
         if (id != 2131365337) {
-            if (id == 2131365577 && l.d(this.etPhone) && l.a(this.etCode) && f.w.a.m.c.H(this.k)) {
+            if (id == 2131365577 && l.d(this.etPhone) && l.a(this.etCode) && glide.w_.a.m.c.H(this.k)) {
                 if (!TextUtils.equals(this.k, this.l)) {
                     this.tvMmNoYz.setVisibility(0);
-                    f.w.a.m.b.f("两次密码输入不一致");
+                    glide.w_.a.m.b.f("两次密码输入不一致");
                     return;
                 } else {
                     if (this.j) {
@@ -284,7 +284,7 @@ public class LoginChangeMmActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.c("onDestroy");
+        glide.w_.a.m.a.c("onDestroy");
         CountDownTimer countDownTimer = this.h;
         if (countDownTimer != null) {
             countDownTimer.cancel();
@@ -305,26 +305,26 @@ public class LoginChangeMmActivity extends MyActivity {
             this.tvChangeType.setText("设置密码");
         }
         this.tvUseMm.setBackgroundResource(R.drawable.sel_login_btn_un);
-        if (f.w.a.b.c.i().b(SettingActivity.class)) {
+        if (glide.w_.a.b.c.i().b(SettingActivity.class)) {
             this.j = true;
             this.llPrivacy.setVisibility(8);
-            ((LinearLayout.LayoutParams) this.tvUseMm.getLayoutParams()).bottomMargin = f.w.a.m.c.i(65.0f);
-            this.etPhone.setText(f.w.a.b.b.g());
+            ((LinearLayout.LayoutParams) this.tvUseMm.getLayoutParams()).bottomMargin = glide.w_.a.m.c.i(65.0f);
+            this.etPhone.setText(glide.w_.a.b.b.g());
             this.etPhone.setFocusable(false);
             this.etPhone.setFocusableInTouchMode(false);
         } else {
             this.j = false;
-            String str = f.w.a.f.g.a.a;
-            String str2 = f.w.a.f.g.a.b;
+            String str = glide.w_.a.f.g_.a.a;
+            String str2 = glide.w_.a.f.g_.a.b;
             SpannableString spannableString = new SpannableString("已阅读并同意《用户协议》和《隐私政策》");
-            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099838));
-            ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(f.w.a.m.c.p(2131099838));
+            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838));
+            ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838));
             spannableString.setSpan(foregroundColorSpan, 6, 12, 17);
             spannableString.setSpan(foregroundColorSpan2, 13, 19, 17);
             l();
-            spannableString.setSpan(new f.w.a.k.a(this, "用户协议", str), 6, 12, 17);
+            spannableString.setSpan(new glide.w_.a.k.a(this, "用户协议", str), 6, 12, 17);
             l();
-            spannableString.setSpan(new f.w.a.k.a(this, "隐私政策", str2), 13, 19, 17);
+            spannableString.setSpan(new glide.w_.a.k.a(this, "隐私政策", str2), 13, 19, 17);
             this.tvDefaultAgree1.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
             this.tvDefaultAgree1.setMovementMethod(LinkMovementMethod.getInstance());
             this.tvDefaultAgree1.setText(spannableString);

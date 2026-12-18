@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.a;
+package com.bytedance.sdk.component.a.b.a_.a_;
 
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.y;

@@ -6,7 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 import com.chad.library.R;
-import f.i.a.a.a.i.a;
+import glide.i_.a.a.a.i.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
 public class DragAndSwipeCallback extends ItemTouchHelper.Callback {

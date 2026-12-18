@@ -34,8 +34,8 @@ import com.six.common.net.base.BaseObserver;
 import com.tencent.bugly.crashreport.CrashReport;
 import com.tencent.rtmp.TXLiveBase;
 import com.tencent.rtmp.TXLivePushConfig;
-import f.k.a.f;
-import f.w.a.m.i;
+import glide.k_.a.f;
+import glide.w_.a.m.i;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -66,8 +66,8 @@ public class MyApp extends CommonApp {
         @Override // android.content.ServiceConnection
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
             MyApp.this.e = ((ControllerService.g) iBinder).a();
-            f.w.a.m.a.c("bindControllerService");
-            f.r.a.m.d.e().q(MyApp.this.e);
+            glide.w_.a.m.a.c("bindControllerService");
+            glide.r_.a.m.d.e().q(MyApp.this.e);
             q.a.a.c.c().l(MyApp.this.e);
         }
 
@@ -84,8 +84,8 @@ public class MyApp extends CommonApp {
         @Override // android.content.ServiceConnection
         public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
             MyApp.this.e = ((ControllerService.g) iBinder).a();
-            f.w.a.m.a.c("bindControllerService");
-            f.r.a.m.d.e().q(MyApp.this.e);
+            glide.w_.a.m.a.c("bindControllerService");
+            glide.r_.a.m.d.e().q(MyApp.this.e);
             MyApp.this.e.A();
         }
 
@@ -116,8 +116,8 @@ public class MyApp extends CommonApp {
                         str3 = ptVipBean.getValue123();
                     }
                 }
-                f.w.a.m.a.b("aaau", "licenceURL:" + str2);
-                f.w.a.m.a.b("aaau", "licenceKey:" + str3);
+                glide.w_.a.m.a.b("aaau", "licenceURL:" + str2);
+                glide.w_.a.m.a.b("aaau", "licenceKey:" + str3);
                 TXLiveBase.getInstance().setLicence(MyApp.h, str2, str3);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -135,11 +135,11 @@ public class MyApp extends CommonApp {
         }
 
         public void onInitializeFail(int i) {
-            f.w.a.m.a.b("aaax", "onInitializeFail: " + i);
+            glide.w_.a.m.a.b("aaax", "onInitializeFail: " + i);
         }
 
         public void onInitializeSuccess() {
-            f.w.a.m.a.b("aaax", "onInitializeSuccess: ");
+            glide.w_.a.m.a.b("aaax", "onInitializeSuccess: ");
         }
     }
 
@@ -177,7 +177,7 @@ public class MyApp extends CommonApp {
     public void h(Activity activity) {
         super.h(activity);
         if (activity instanceof MainActivity) {
-            q.a.a.c.c().l(new f.r.a.d.a());
+            q.a.a.c.c().l(new glide.r_.a.d.a());
         }
     }
 
@@ -192,7 +192,7 @@ public class MyApp extends CommonApp {
     @Override // com.six.common.app.CommonApp
     public void j() {
         super.j();
-        f.r.a.q.t.a.a().b();
+        glide.r_.a.q.t.a.a().b();
     }
 
     public void n() {
@@ -215,11 +215,11 @@ public class MyApp extends CommonApp {
     public final void p() {
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("License1502");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q(ptVipBean), new d(this));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q(ptVipBean), new d(this));
     }
 
     public ControllerService s() {
-        f.w.a.m.a.c("service:" + this.e);
+        glide.w_.a.m.a.c("service:" + this.e);
         return this.e;
     }
 
@@ -233,7 +233,7 @@ public class MyApp extends CommonApp {
     // 移植裁剪：仅保留开播链路真正需要的最小初始化（LanSong 编辑 SDK + 相芯美颜），
     // 其余第三方（Mob/快手/字节抖音直播/腾讯直播配置/Zeus/Bugly 等）因依赖缺失或隐私合规原因移除。
     public void u(boolean z) {
-        if (f.w.a.b.b.l() && !TextUtils.isEmpty(this.b) && this.b.equals(getPackageName())) {
+        if (glide.w_.a.b.b.l() && !TextUtils.isEmpty(this.b) && this.b.equals(getPackageName())) {
             if (Build.VERSION.SDK_INT >= 23) {
                 LanSoEditor.initSDK(getApplicationContext(), "luxin_LanSongSDK_androidv2.key");
             }

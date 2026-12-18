@@ -1,4 +1,4 @@
-package com.bytedance.android.monitor.b;
+package com.bytedance.android.monitor.b_;
 
 import org.json.JSONObject;
 
@@ -7,7 +7,7 @@ import org.json.JSONObject;
 public abstract class a implements f {
     public abstract void a(JSONObject jSONObject);
 
-    @Override // com.bytedance.android.monitor.b.f
+    @Override // com.bytedance.android.monitor.b_.f
     public JSONObject a() {
         JSONObject jSONObject = new JSONObject();
         a(jSONObject);

@@ -69,11 +69,11 @@ public class ScPtVipActivity extends BaseActivity {
     public List<ScPtVipJhmBean> k = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.act.ScPtVipActivity$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0062a implements f.w.a.i.b.a {
+        public class C0062a implements glide.w_.a.i.b.a {
             public final /* synthetic */ ScPtVipJhmBean a;
             public final /* synthetic */ int b;
 
@@ -82,12 +82,12 @@ public class ScPtVipActivity extends BaseActivity {
                 this.b = i;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 ScPtVipActivity.this.Y(this.a, this.b);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -104,7 +104,7 @@ public class ScPtVipActivity extends BaseActivity {
                     ScPtVipActivity.this.T(scPtVipJhmBean.getCdk(), scPtVipJhmBean.getRemark(), true);
                     return;
                 case R.id.tv_copy /* 2131364635 */:
-                    f.w.a.m.c.b(scPtVipJhmBean.getCdk());
+                    glide.w_.a.m.c.b(scPtVipJhmBean.getCdk());
                     return;
                 case R.id.tv_jh_info_skip /* 2131364913 */:
                     var r5 = ScPtVipActivity.this;
@@ -130,26 +130,26 @@ public class ScPtVipActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.w.a.i.b.a {
+    public class b implements glide.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends BaseObserver<BaseObjectResponse<String>> {
 
             /* renamed from: com.luxin.yichuang.ui.act.ScPtVipActivity$b$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0063a implements f.w.a.i.b.a {
+            public class C0063a implements glide.w_.a.i.b.a {
                 public final /* synthetic */ String a;
 
                 public C0063a(String str) {
                     this.a = str;
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void affirm() {
-                    f.w.a.m.c.b(this.a);
+                    glide.w_.a.m.c.b(this.a);
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void cancel() {
                     ScPtVipActivity.this.W(this.a);
                 }
@@ -160,7 +160,7 @@ public class ScPtVipActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f(str);
+                glide.w_.a.m.b.f(str);
             }
 
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScPtVipActivity] */
@@ -185,20 +185,20 @@ public class ScPtVipActivity extends BaseActivity {
         public b() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
             phoneLoginRequest.setIsYongjiu(0);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).v1(phoneLoginRequest).f(ScPtVipActivity.this.j()), new a());
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).v1(phoneLoginRequest).f(ScPtVipActivity.this.j()), new a());
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.w.a.i.b.a {
+    public class c implements glide.w_.a.i.b.a {
         public final /* synthetic */ ScPtVipJhmMoreTipPop a;
         public final /* synthetic */ String b;
         public final /* synthetic */ boolean c;
@@ -213,7 +213,7 @@ public class ScPtVipActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f(str);
+                glide.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -247,7 +247,7 @@ public class ScPtVipActivity extends BaseActivity {
                         }
                     }
                 }
-                f.w.a.m.b.f(baseObjectResponse.getData());
+                glide.w_.a.m.b.f(baseObjectResponse.getData());
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -261,23 +261,23 @@ public class ScPtVipActivity extends BaseActivity {
             this.c = z;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             String h0 = this.a.h0();
             PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
             phoneLoginRequest.setRemark(h0);
             phoneLoginRequest.setCdk(this.b);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).y2(phoneLoginRequest).f(ScPtVipActivity.this.j()), new a(h0));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).y2(phoneLoginRequest).f(ScPtVipActivity.this.j()), new a(h0));
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
             ScPtVipActivity.this.S();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.i.a.a.a.g.b {
+    public class d implements glide.i_.a.a.a.g.b {
         public d() {
         }
 
@@ -292,7 +292,7 @@ public class ScPtVipActivity extends BaseActivity {
                 if (id != 2131364635) {
                     return;
                 }
-                f.w.a.m.c.b(scPtVipJhmBean.getCdk());
+                glide.w_.a.m.c.b(scPtVipJhmBean.getCdk());
             }
         }
     }
@@ -333,7 +333,7 @@ public class ScPtVipActivity extends BaseActivity {
                 return false;
             }
             if (TextUtils.isEmpty(ScPtVipActivity.this.editSearch.getText().toString())) {
-                f.w.a.m.b.f("请输入搜索内容");
+                glide.w_.a.m.b.f("请输入搜索内容");
                 return true;
             }
             if (ScPtVipActivity.this.g == 0) {
@@ -361,7 +361,7 @@ public class ScPtVipActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -424,7 +424,7 @@ public class ScPtVipActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.w.a.i.b.a {
+    public class j implements glide.w_.a.i.b.a {
         public final /* synthetic */ ScPtVipJhmTipPop a;
         public final /* synthetic */ String b;
 
@@ -434,16 +434,16 @@ public class ScPtVipActivity extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.ScPtVipActivity$j$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0064a implements f.w.a.i.b.a {
+            public class C0064a implements glide.w_.a.i.b.a {
                 public C0064a() {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void affirm() {
                     j.this.a.f();
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -454,7 +454,7 @@ public class ScPtVipActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f(str);
+                glide.w_.a.m.b.f(str);
             }
 
             /* JADX WARN: Type inference failed for: r6v10, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScPtVipActivity] */
@@ -465,9 +465,9 @@ public class ScPtVipActivity extends BaseActivity {
                 String str3 = this.d;
                 SpannableString spannableString = new SpannableString(str2);
                 int indexOf = str2.indexOf(str3);
-                spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, str3.length() + indexOf, 17);
+                spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf, str3.length() + indexOf, 17);
                 int indexOf2 = str2.indexOf("用户登录将自动");
-                spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099696)), indexOf2, indexOf2 + 7, 17);
+                spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099696)), indexOf2, indexOf2 + 7, 17);
                 var r6 = ScPtVipActivity.this;
                 r6.l();
                 TipPop tipPop = new TipPop(r6);
@@ -493,33 +493,33 @@ public class ScPtVipActivity extends BaseActivity {
             this.b = str;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             String e0 = this.a.e0();
             if (TextUtils.isEmpty(e0)) {
-                f.w.a.m.b.f("请输入手机号！");
+                glide.w_.a.m.b.f("请输入手机号！");
                 return;
             }
             if (e0.length() != 11) {
-                f.w.a.m.b.f("请输入正确的手机号！");
+                glide.w_.a.m.b.f("请输入正确的手机号！");
                 return;
             }
             PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
             phoneLoginRequest.setPhone(e0);
             phoneLoginRequest.setCdk(this.b);
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).s0(phoneLoginRequest).f(ScPtVipActivity.this.j()), new a(e0));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).s0(phoneLoginRequest).f(ScPtVipActivity.this.j()), new a(e0));
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.w.a.i.b.a {
+    public class k implements glide.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements glide.w_.a.i.b.a {
             public final /* synthetic */ ScPtVipJhmMoreTipPop a;
 
             /* renamed from: com.luxin.yichuang.ui.act.ScPtVipActivity$k$a$a, reason: collision with other inner class name */
@@ -530,14 +530,14 @@ public class ScPtVipActivity extends BaseActivity {
 
                 @Override // com.six.common.net.base.BaseObserver
                 public void a(int i, String str) {
-                    f.w.a.m.b.f(str);
+                    glide.w_.a.m.b.f(str);
                 }
 
                 @Override // com.six.common.net.base.BaseObserver
                 public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
                     a.this.a.f();
                     ScPtVipActivity.this.S();
-                    f.w.a.m.b.f(baseObjectResponse.getData());
+                    glide.w_.a.m.b.f(baseObjectResponse.getData());
                 }
 
                 @Override // com.six.common.net.base.BaseObserver
@@ -549,17 +549,17 @@ public class ScPtVipActivity extends BaseActivity {
                 this.a = scPtVipJhmMoreTipPop;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 String h0 = this.a.h0();
                 String i0 = this.a.i0();
                 PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
                 phoneLoginRequest.setRemark(h0);
                 phoneLoginRequest.setCdk(i0);
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).b(phoneLoginRequest).f(ScPtVipActivity.this.j()), new C0065a());
+                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).b(phoneLoginRequest).f(ScPtVipActivity.this.j()), new C0065a());
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -568,7 +568,7 @@ public class ScPtVipActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.ScPtVipActivity] */
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             var r1 = ScPtVipActivity.this;
             r1.l();
@@ -579,7 +579,7 @@ public class ScPtVipActivity extends BaseActivity {
             scPtVipJhmMoreTipPop.a0();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -589,11 +589,11 @@ public class ScPtVipActivity extends BaseActivity {
     }
 
     public final void R() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).L2().f(j()), new h());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).L2().f(j()), new h());
     }
 
     public final void S() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).Y().f(j()), new i());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).Y().f(j()), new i());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -705,7 +705,7 @@ public class ScPtVipActivity extends BaseActivity {
         phoneLoginRequest.setCdk(scPtVipJhmBean.getCdk());
         int i3 = (scPtVipJhmBean.getStatus() == 1 || scPtVipJhmBean.getStatus() != 0) ? 0 : 1;
         phoneLoginRequest.setStatus(i3);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).O(phoneLoginRequest).f(j()), new g(scPtVipJhmBean, i3, i2));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).O(phoneLoginRequest).f(j()), new g(scPtVipJhmBean, i3, i2));
     }
 
     @Override // com.six.common.base.BaseActivity

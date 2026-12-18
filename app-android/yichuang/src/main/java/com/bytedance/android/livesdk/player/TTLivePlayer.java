@@ -789,7 +789,7 @@ public final class TTLivePlayer implements Handler.Callback, ITTLivePlayer {
             }
             Uri parse2 = Uri.parse(str);
             kotlin.jvm.internal.l.c(parse2, "Uri.parse(url)");
-            com.ss.videoarch.a.c.d[] dVarArr = {new com.ss.videoarch.a.c.d(parse2.toString(), (String) null, map2 != null ? (String) ZeusTransformUtils.preCheckCast(map2.get(ITTLivePlayer.Headers.INSTANCE.a()), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : "")};
+            com.ss.videoarch.a.c_.d[] dVarArr = {new com.ss.videoarch.a.c_.d(parse2.toString(), (String) null, map2 != null ? (String) ZeusTransformUtils.preCheckCast(map2.get(ITTLivePlayer.Headers.INSTANCE.a()), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : "")};
             com.ss.videoarch.a.i iVar2 = this.a;
             if (iVar2 != null) {
                 iVar2.a(dVarArr);

@@ -64,7 +64,7 @@ public final class DynamicEmojiPresenter extends b<IView> {
     }
 
     public final void getDynamicEmojiList(long roomId) {
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getTalkRoomEmojiList(roomId).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<TalkRoomEmojiListResponse>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$getDynamicEmojiList$1
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getTalkRoomEmojiList(roomId).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<TalkRoomEmojiListResponse>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$getDynamicEmojiList$1
             public /* synthetic */ void accept(Object obj) {
                 accept((d<TalkRoomEmojiListResponse>) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
             }
@@ -98,7 +98,7 @@ public final class DynamicEmojiPresenter extends b<IView> {
         }
         this.mIsEmojiSending = true;
         this.mLastSendEmojiTimestamp = System.currentTimeMillis();
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendTalkRoomEmoji(roomId, emojiId).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<SendTalkRoomEmojiResponse>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$sendDynamicEmoji$1
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).sendTalkRoomEmoji(roomId, emojiId).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<SendTalkRoomEmojiResponse>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$sendDynamicEmoji$1
             public /* synthetic */ void accept(Object obj) {
                 accept((d<SendTalkRoomEmojiResponse>) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
             }
@@ -134,7 +134,7 @@ public final class DynamicEmojiPresenter extends b<IView> {
             return;
         }
         this.mIsSilencing = true;
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).silence(roomId, toUserId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$silence$1
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).silence(roomId, toUserId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$silence$1
             public /* synthetic */ void accept(Object obj) {
                 accept((d<Void>) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
             }
@@ -191,7 +191,7 @@ public final class DynamicEmojiPresenter extends b<IView> {
             return;
         }
         this.mIsUnSilencing = true;
-        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).unSilence(roomId, toUserId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$unSilence$1
+        ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).unSilence(roomId, toUserId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.emoji.DynamicEmojiPresenter$unSilence$1
             public /* synthetic */ void accept(Object obj) {
                 accept((d<Void>) ZeusTransformUtils.preCheckCast(obj, d.class, "com.byted.broadcast.lite"));
             }

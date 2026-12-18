@@ -13,7 +13,7 @@ import com.bytedance.android.live.gift.f;
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveGiftQueueConfig;
-import com.bytedance.android.livesdk.gift.doodle.a.b;
+import com.bytedance.android.livesdk.gift.doodle.a_.b;
 import com.bytedance.android.livesdk.gift.doodle.view.DoodleGiftView;
 import com.bytedance.android.livesdk.gift.platform.core.strategy.c;
 import com.bytedance.android.livesdk.gift.platform.core.ui.GiftUserInfoView;
@@ -29,7 +29,7 @@ import java.util.Queue;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class a extends FrameLayout implements View.OnClickListener, e {
     private b a;
-    private Queue<com.bytedance.android.livesdk.gift.doodle.d.b> b;
+    private Queue<com.bytedance.android.livesdk.gift.doodle.d_.b> b;
     private DoodleGiftView c;
     private GiftUserInfoView d;
     private int e;
@@ -89,8 +89,8 @@ public class a extends FrameLayout implements View.OnClickListener, e {
         giftUserInfoView.setOnClickListener(this);
         DoodleGiftView doodleGiftView = (DoodleGiftView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.doodle_gift_view, "id", "doodle_gift_view")), DoodleGiftView.class, "com.byted.broadcast.lite");
         this.c = doodleGiftView;
-        doodleGiftView.a(DoodleGiftView.a.play).a(new com.bytedance.android.livesdk.gift.doodle.c.a() { // from class: com.bytedance.android.livesdk.gift.doodle.view.a.1
-            @Override // com.bytedance.android.livesdk.gift.doodle.c.a
+        doodleGiftView.a(DoodleGiftView.a.play).a(new com.bytedance.android.livesdk.gift.doodle.c_.a() { // from class: com.bytedance.android.livesdk.gift.doodle.view.a.1
+            @Override // com.bytedance.android.livesdk.gift.doodle.c_.a
             public void a(long j, float f) {
                 a.this.c.setVisibility(0);
                 a.this.f();
@@ -100,7 +100,7 @@ public class a extends FrameLayout implements View.OnClickListener, e {
                 a.this.a(j);
             }
 
-            @Override // com.bytedance.android.livesdk.gift.doodle.c.a
+            @Override // com.bytedance.android.livesdk.gift.doodle.c_.a
             public void a(long j) {
                 if (a.this.c()) {
                     return;
@@ -108,7 +108,7 @@ public class a extends FrameLayout implements View.OnClickListener, e {
                 a.this.b(j);
             }
 
-            @Override // com.bytedance.android.livesdk.gift.doodle.c.a
+            @Override // com.bytedance.android.livesdk.gift.doodle.c_.a
             public void a() {
                 a.this.c.setVisibility(4);
                 a.this.d.setVisibility(4);
@@ -138,19 +138,19 @@ public class a extends FrameLayout implements View.OnClickListener, e {
     }
 
     public void setUserEventListener(f fVar) {
-        this.f = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+        this.f = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
     }
 
     public void a(af afVar) {
         User f = afVar.f();
-        if (f != null && f.getId().equals(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b())) {
+        if (f != null && glide.getId().equals(((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b())) {
             afVar.j = true;
         }
         if (this.l) {
             i.a().a(afVar);
             return;
         }
-        com.bytedance.android.livesdk.gift.doodle.d.b a = this.a.a(afVar);
+        com.bytedance.android.livesdk.gift.doodle.d_.b a = this.a.a(afVar);
         if (a != null) {
             this.b.add(a);
             d();
@@ -169,14 +169,14 @@ public class a extends FrameLayout implements View.OnClickListener, e {
         if (this.b.isEmpty() || this.g) {
             return;
         }
-        com.bytedance.android.livesdk.gift.doodle.d.b bVar = (com.bytedance.android.livesdk.gift.doodle.d.b) ZeusTransformUtils.preCheckCast(this.b.poll(), com.bytedance.android.livesdk.gift.doodle.d.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.gift.doodle.d_.b bVar = (com.bytedance.android.livesdk.gift.doodle.d_.b) ZeusTransformUtils.preCheckCast(this.b.poll(), com.bytedance.android.livesdk.gift.doodle.d_.b.class, "com.byted.broadcast.lite");
         setUserInfo(bVar);
         this.c.a(bVar).a();
         this.g = true;
-        com.bytedance.android.live.core.b.a.c("DoodleAnimationView", "播放涂鸦礼物动画， giftMessageId=" + bVar.h());
+        com.bytedance.android.live.core.b_.a.c("DoodleAnimationView", "播放涂鸦礼物动画， giftMessageId=" + bVar.h());
     }
 
-    private void setUserInfo(com.bytedance.android.livesdk.gift.doodle.d.b bVar) {
+    private void setUserInfo(com.bytedance.android.livesdk.gift.doodle.d_.b bVar) {
         if (c() || bVar.k() == null) {
             return;
         }
@@ -215,7 +215,7 @@ public class a extends FrameLayout implements View.OnClickListener, e {
     }
 
     public void a() {
-        Queue<com.bytedance.android.livesdk.gift.doodle.d.b> queue = this.b;
+        Queue<com.bytedance.android.livesdk.gift.doodle.d_.b> queue = this.b;
         if (queue != null) {
             queue.clear();
         }
@@ -263,7 +263,7 @@ public class a extends FrameLayout implements View.OnClickListener, e {
 
     @Override // com.bytedance.android.livesdk.message.e
     public boolean a(d dVar) {
-        com.bytedance.android.livesdk.gift.doodle.d.b a;
+        com.bytedance.android.livesdk.gift.doodle.d_.b a;
         d dVar2 = (d) ZeusTransformUtils.wrapperContextForParams(dVar, d.class, "com.byted.broadcast.lite");
         if (!ZeusTransformUtils.instanceOf(dVar2, af.class) || (a = this.a.a(dVar2)) == null) {
             return false;
@@ -271,7 +271,7 @@ public class a extends FrameLayout implements View.OnClickListener, e {
         setUserInfo(a);
         this.c.a(a).a();
         this.g = true;
-        com.bytedance.android.live.core.b.a.c("DoodleAnimationView", "播放涂鸦礼物动画， giftMessageId=" + a.h());
+        com.bytedance.android.live.core.b_.a.c("DoodleAnimationView", "播放涂鸦礼物动画， giftMessageId=" + a.h());
         return true;
     }
 }

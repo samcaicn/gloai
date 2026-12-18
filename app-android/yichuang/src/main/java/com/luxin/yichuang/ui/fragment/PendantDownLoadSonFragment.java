@@ -25,10 +25,10 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.r.a.d.b0;
-import f.r.a.d.s0;
-import f.u.a.a.b.c.g;
-import f.w.a.f.h.m;
+import glide.r_.a.d.b0;
+import glide.r_.a.d.s0;
+import glide.u_.a.a.b.c.g;
+import glide.w_.a.f.h_.m;
 import java.util.ArrayList;
 import java.util.List;
 import org.greenrobot.eventbus.ThreadMode;
@@ -83,7 +83,7 @@ public class PendantDownLoadSonFragment extends BaseFragment {
             PendantDownLoadSonFragment.this.smartRefreshLayout.o();
             PendantDownLoadSonFragment.this.smartRefreshLayout.j();
             PendantBean data = baseObjectResponse.getData();
-            f.t.a.f.f("testpendant").d(f.w.a.m.f.a(data), new Object[0]);
+            glide.t_.a.f.f("testpendant").d(glide.w_.a.m.f.a(data), new Object[0]);
             if (data.isIsFirstPage()) {
                 PendantDownLoadSonFragment.this.h.setList(data.getList());
             } else {
@@ -131,7 +131,7 @@ public class PendantDownLoadSonFragment extends BaseFragment {
             PendantDownLoadSonFragment.this.smartRefreshLayout.o();
             PendantDownLoadSonFragment.this.smartRefreshLayout.j();
             PendantBean data = baseObjectResponse.getData();
-            f.t.a.f.f("testpendant").d(f.w.a.m.f.a(data), new Object[0]);
+            glide.t_.a.f.f("testpendant").d(glide.w_.a.m.f.a(data), new Object[0]);
             if (data.isIsFirstPage()) {
                 PendantDownLoadSonFragment.this.h.setList(data.getList());
             } else {
@@ -153,12 +153,12 @@ public class PendantDownLoadSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.u.a.a.b.c.e {
+    public class c implements glide.u_.a.a.b.c.e {
         public c() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // glide.u_.a.a.b.c.e
+        public void c(glide.u_.a.a.b.a.f fVar) {
             if (PendantDownLoadSonFragment.this.k) {
                 PendantDownLoadSonFragment.this.D();
             }
@@ -170,9 +170,9 @@ public class PendantDownLoadSonFragment extends BaseFragment {
         public d() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // glide.u_.a.a.b.c.g
+        public void a(@NonNull glide.u_.a.a.b.a.f fVar) {
+            glide.w_.a.m.a.a("onRefresh");
             PendantDownLoadSonFragment.this.i = 1;
             PendantDownLoadSonFragment.this.h.removeAllFooterView();
             PendantDownLoadSonFragment.this.smartRefreshLayout.z(true);
@@ -181,18 +181,18 @@ public class PendantDownLoadSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.i.a.a.a.g.d {
+    public class e implements glide.i_.a.a.a.g.d {
         public e() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!glide.w_.a.b.b.n()) {
                 LoginActivity.i0(PendantDownLoadSonFragment.this.e(), 3);
                 return;
             }
             PendantDownLoadSonFragment pendantDownLoadSonFragment = PendantDownLoadSonFragment.this;
             pendantDownLoadSonFragment.m = (PendantBean.ListDTO) pendantDownLoadSonFragment.h.getItem(i);
-            ScDetailsActivity.O0(PendantDownLoadSonFragment.this.e(), 1, f.w.a.m.f.a(PendantDownLoadSonFragment.this.m));
+            ScDetailsActivity.O0(PendantDownLoadSonFragment.this.e(), 1, glide.w_.a.m.f.a(PendantDownLoadSonFragment.this.m));
         }
     }
 
@@ -253,18 +253,18 @@ public class PendantDownLoadSonFragment extends BaseFragment {
     }
 
     public final void C() {
-        f.w.a.m.a.a("getNewestPendantList");
+        glide.w_.a.m.a.a("getNewestPendantList");
         if (this.h.getData().size() == 0) {
             this.ivLoading.setVisibility(0);
         }
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setPageNum(this.i);
         commonRequest.setPageSize(this.j);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C0(commonRequest).f(b()), new b());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C0(commonRequest).f(b()), new b());
     }
 
     public final void D() {
-        f.w.a.m.a.a("getPendantList");
+        glide.w_.a.m.a.a("getPendantList");
         int i = this.g;
         if (i == -2) {
             return;
@@ -280,7 +280,7 @@ public class PendantDownLoadSonFragment extends BaseFragment {
         materialListRequest.setTypeId(this.g);
         materialListRequest.setPageNum(this.i);
         materialListRequest.setPageSize(this.j);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h(materialListRequest).f(b()), new a());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h(materialListRequest).f(b()), new a());
     }
 
     public void F(String str) {
@@ -304,7 +304,7 @@ public class PendantDownLoadSonFragment extends BaseFragment {
         this.ivLoading.setVisibility(0);
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setName(str);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C(commonRequest).f(b()), new f());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C(commonRequest).f(b()), new f());
     }
 
     @Override // com.six.common.base.BaseFragment
@@ -322,7 +322,7 @@ public class PendantDownLoadSonFragment extends BaseFragment {
             return;
         }
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(glide.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -360,13 +360,13 @@ public class PendantDownLoadSonFragment extends BaseFragment {
     public void onDestroy() {
         m.j().f();
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        glide.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        glide.w_.a.m.a.a("onDestroyView");
         this.l = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -378,7 +378,7 @@ public class PendantDownLoadSonFragment extends BaseFragment {
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.a("onResume");
+        glide.w_.a.m.a.a("onResume");
         if (this.n) {
             return;
         }

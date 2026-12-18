@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -16,7 +16,7 @@ public class n {
     }
 
     public n(com.bytedance.bdinstall.g gVar) {
-        this.a = (com.bytedance.bdinstall.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.bdinstall.g.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.a = (com.bytedance.bdinstall.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.bdinstall.g_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     public String a() {

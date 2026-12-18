@@ -15,7 +15,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Single;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class RadioViewPresenter extends n<a> implements IUploadAvatarTaskCallback, com.ss.ugc.live.b.a.c.g {
+public class RadioViewPresenter extends n<a> implements IUploadAvatarTaskCallback, com.ss.ugc.live.b.a.c_.g {
     private Context a;
     private Room b;
 
@@ -71,8 +71,8 @@ public class RadioViewPresenter extends n<a> implements IUploadAvatarTaskCallbac
         super.detachView();
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, dw.class)) {
             dw dwVar = (dw) ZeusTransformUtils.preCheckCast(bVar2, dw.class, "com.byted.broadcast.lite");
             int i = (int) dwVar.a;

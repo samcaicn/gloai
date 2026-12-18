@@ -46,7 +46,7 @@ import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.paymentVipRequest;
 import com.six.common.view.MyScrollView;
 import com.six.common.view.NiceImageView;
-import f.r.a.d.u;
+import glide.r_.a.d.u;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -210,7 +210,7 @@ public class VipActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<VipProductBean2> baseObjectResponse) {
             VipActivity.this.t = baseObjectResponse.getData();
-            VipActivity.this.tvPtYhj.setText(f.w.a.m.c.k(VipActivity.this.t.getPrice() - VipActivity.this.t.getReduction()));
+            VipActivity.this.tvPtYhj.setText(glide.w_.a.m.c.k(VipActivity.this.t.getPrice() - VipActivity.this.t.getReduction()));
             VipActivity.this.K0();
         }
 
@@ -227,7 +227,7 @@ public class VipActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             VipActivity.this.o();
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         /* JADX WARN: Removed duplicated region for block: B:20:0x00cc  */
@@ -266,12 +266,12 @@ public class VipActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserOneBean> baseObjectResponse) {
             UserBean data = baseObjectResponse.getData().getData();
-            f.w.a.m.a.c("user:" + data.toString());
-            f.w.a.m.a.c("update:" + (f.w.a.b.b.j().equals(data) ^ true));
-            if (f.w.a.b.b.j().equals(data)) {
+            glide.w_.a.m.a.c("user:" + data.toString());
+            glide.w_.a.m.a.c("update:" + (glide.w_.a.b.b.j().equals(data) ^ true));
+            if (glide.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            f.w.a.b.b.N(data);
+            glide.w_.a.b.b.N(data);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -293,7 +293,7 @@ public class VipActivity extends MyActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -329,7 +329,7 @@ public class VipActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.VipActivity] */
@@ -372,7 +372,7 @@ public class VipActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.v.a.f.c.b {
+    public class f implements glide.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -387,10 +387,10 @@ public class VipActivity extends MyActivity {
             @Override // java.lang.Runnable
             public void run() {
                 if (this.a != 1) {
-                    f.w.a.m.b.f(this.b);
+                    glide.w_.a.m.b.f(this.b);
                     return;
                 }
-                f.w.a.m.b.f("支付成功");
+                glide.w_.a.m.b.f("支付成功");
                 VipActivity.this.C("正在刷新会员信息，请稍后...");
                 VipActivity.this.P();
                 if (VipActivity.this.x != null) {
@@ -402,7 +402,7 @@ public class VipActivity extends MyActivity {
         public f() {
         }
 
-        @Override // f.v.a.f.c.b
+        @Override // glide.v_.a.f.c_.b
         public void a(int i, String str) {
             VipActivity.this.runOnUiThread(new a(i, str));
         }
@@ -446,14 +446,14 @@ public class VipActivity extends MyActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c(str);
+            glide.w_.a.m.a.c(str);
         }
 
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.VipActivity] */
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<VipRetainBean> baseObjectResponse) {
             VipRetainBean data = baseObjectResponse.getData();
-            f.w.a.m.a.c(data.toString());
+            glide.w_.a.m.a.c(data.toString());
             if (data == null) {
                 return;
             }
@@ -474,17 +474,17 @@ public class VipActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class i implements f.i.a.a.a.g.d {
+    public class i implements glide.i_.a.a.a.g.d {
         public i() {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            f.r.a.g.e.f(((VipQyBean) VipActivity.this.w.getItem(i)).getFunction());
+            glide.r_.a.g.e.f(((VipQyBean) VipActivity.this.w.getItem(i)).getFunction());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j implements f.i.a.a.a.g.d {
+    public class j implements glide.i_.a.a.a.g.d {
         public j() {
         }
 
@@ -498,7 +498,7 @@ public class VipActivity extends MyActivity {
                 VipActivity.this.z.d(i);
                 VipActivity.this.viewPager.setCurrentItem(i, true);
                 VipActivity.this.F0();
-                if (f.w.a.m.e.v(vipTopQy.getVideoUrl())) {
+                if (glide.w_.a.m.e.v(vipTopQy.getVideoUrl())) {
                     return;
                 }
                 VipActivity.this.X0();
@@ -518,7 +518,7 @@ public class VipActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l implements f.i.a.a.a.g.d {
+    public class l implements glide.i_.a.a.a.g.d {
         public l() {
         }
 
@@ -562,7 +562,7 @@ public class VipActivity extends MyActivity {
                 VipActivity.this.z.notifyDataSetChanged();
                 VipActivity.this.llVipQyBtn.setVisibility(0);
                 VipActivity.this.F0();
-                if (f.w.a.m.e.v(((VipTopQy) VipActivity.this.y.get(0)).getVideoUrl())) {
+                if (glide.w_.a.m.e.v(((VipTopQy) VipActivity.this.y.get(0)).getVideoUrl())) {
                     return;
                 }
                 VipActivity.this.X0();
@@ -652,7 +652,7 @@ public class VipActivity extends MyActivity {
         @Override // android.os.CountDownTimer
         public void onTick(long j) {
             VipActivity.this.C -= 17;
-            String[] split = f.w.a.m.j.p(VipActivity.this.C).split(":");
+            String[] split = glide.w_.a.m.j.p(VipActivity.this.C).split(":");
             if (split.length == 4) {
                 VipActivity.this.tvHour.setText(split[0]);
                 VipActivity.this.tvMinute.setText(split[1]);
@@ -668,7 +668,7 @@ public class VipActivity extends MyActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void E() {
-        if (this.l || f.w.a.b.b.j().getVipStatus() == 1 || !f.w.a.b.b.n()) {
+        if (this.l || glide.w_.a.b.b.j().getVipStatus() == 1 || !glide.w_.a.b.b.n()) {
             super.E();
         } else {
             M0();
@@ -688,7 +688,7 @@ public class VipActivity extends MyActivity {
             long currentTimeMillis = System.currentTimeMillis();
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
             long time = 86400000 - (currentTimeMillis - simpleDateFormat.parse(simpleDateFormat.format(Long.valueOf(currentTimeMillis))).getTime());
-            f.w.a.m.a.b("aaat", "remainTime:" + time);
+            glide.w_.a.m.a.b("aaat", "remainTime:" + time);
             CountDownTimer countDownTimer = this.m;
             if (countDownTimer != null) {
                 countDownTimer.cancel();
@@ -706,30 +706,30 @@ public class VipActivity extends MyActivity {
     public final void H0() {
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("vip_2activit");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q(ptVipBean).f(k()), new o());
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).R1().f(k()), new p());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q(ptVipBean).f(k()), new o());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).R1().f(k()), new p());
     }
 
     public final void I0() {
         this.llVipQyBtn.setVisibility(8);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).i().f(k()), new m());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).i().f(k()), new m());
     }
 
     public void J0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).i2().f(j()), new c(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(j()), new c(false));
     }
 
     public final void K0() {
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).j().f(k()), new b());
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).j().f(k()), new b());
     }
 
     public final void L0() {
         B();
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).Z1().f(j()), new a());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).Z1().f(j()), new a());
     }
 
     public final void M0() {
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).b(), new h());
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).b(), new h());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -768,38 +768,38 @@ public class VipActivity extends MyActivity {
         linkedHashMap.put("复制场景组", Integer.valueOf(R.drawable.icon_vip_qy_fz_cjz));
         linkedHashMap.put("更多", Integer.valueOf(R.drawable.icon_vip_qy_25gd));
         LinkedHashMap linkedHashMap2 = new LinkedHashMap();
-        linkedHashMap2.put("专属素材", f.r.a.g.e.l);
-        linkedHashMap2.put("高级美颜", f.r.a.g.e.b);
-        linkedHashMap2.put("遥控器", f.r.a.g.e.y);
-        linkedHashMap2.put("半出镜玩法", f.r.a.g.e.E);
-        linkedHashMap2.put("滚动字幕", f.r.a.g.e.c);
-        linkedHashMap2.put("场景数量不限", f.r.a.g.e.s);
-        linkedHashMap2.put("人像效果", f.r.a.g.e.o);
-        linkedHashMap2.put("挂件效果", f.r.a.g.e.o);
-        linkedHashMap2.put("多图层无限制", f.r.a.g.e.k);
-        linkedHashMap2.put("AI无绿幕", f.r.a.g.e.A);
-        linkedHashMap2.put("找素材", f.r.a.g.e.x);
-        linkedHashMap2.put("时钟组件", f.r.a.g.e.g);
-        linkedHashMap2.put("自动换场景", f.r.a.g.e.t);
-        linkedHashMap2.put("人像替身", f.r.a.g.e.P);
-        linkedHashMap2.put("人像位置记忆", f.r.a.g.e.p);
-        linkedHashMap2.put("幻影分身", f.r.a.g.e.e);
-        linkedHashMap2.put("固定贴纸", f.r.a.g.e.h);
-        linkedHashMap2.put("多机位", f.r.a.g.e.j);
-        linkedHashMap2.put("虚实对比", f.r.a.g.e.q);
-        linkedHashMap2.put("场景运镜", f.r.a.g.e.d);
-        linkedHashMap2.put("场景提词", f.r.a.g.e.n);
-        linkedHashMap2.put("素材分享", f.r.a.g.e.M);
-        linkedHashMap2.put("素材导入", f.r.a.g.e.L);
-        linkedHashMap2.put("团队素材", f.r.a.g.e.z);
-        linkedHashMap2.put("氛围音效", f.r.a.g.e.i);
-        linkedHashMap2.put("音乐歌词", f.r.a.g.e.B);
-        linkedHashMap2.put("专属客服", f.r.a.g.e.C);
-        linkedHashMap2.put("飞行轨迹", f.r.a.g.e.f357f);
-        linkedHashMap2.put("素材投稿", f.r.a.g.e.Q);
-        linkedHashMap2.put("脸部特效", f.r.a.g.e.b);
-        linkedHashMap2.put("复制场景组", f.r.a.g.e.S);
-        linkedHashMap2.put("更多", f.r.a.g.e.b);
+        linkedHashMap2.put("专属素材", glide.r_.a.g.e.l);
+        linkedHashMap2.put("高级美颜", glide.r_.a.g.e.b);
+        linkedHashMap2.put("遥控器", glide.r_.a.g.e.y);
+        linkedHashMap2.put("半出镜玩法", glide.r_.a.g.e.E);
+        linkedHashMap2.put("滚动字幕", glide.r_.a.g.e.c);
+        linkedHashMap2.put("场景数量不限", glide.r_.a.g.e.s);
+        linkedHashMap2.put("人像效果", glide.r_.a.g.e.o);
+        linkedHashMap2.put("挂件效果", glide.r_.a.g.e.o);
+        linkedHashMap2.put("多图层无限制", glide.r_.a.g.e.k);
+        linkedHashMap2.put("AI无绿幕", glide.r_.a.g.e.A);
+        linkedHashMap2.put("找素材", glide.r_.a.g.e.x);
+        linkedHashMap2.put("时钟组件", glide.r_.a.g.e.g);
+        linkedHashMap2.put("自动换场景", glide.r_.a.g.e.t);
+        linkedHashMap2.put("人像替身", glide.r_.a.g.e.P);
+        linkedHashMap2.put("人像位置记忆", glide.r_.a.g.e.p);
+        linkedHashMap2.put("幻影分身", glide.r_.a.g.e.e);
+        linkedHashMap2.put("固定贴纸", glide.r_.a.g.e.h);
+        linkedHashMap2.put("多机位", glide.r_.a.g.e.j);
+        linkedHashMap2.put("虚实对比", glide.r_.a.g.e.q);
+        linkedHashMap2.put("场景运镜", glide.r_.a.g.e.d);
+        linkedHashMap2.put("场景提词", glide.r_.a.g.e.n);
+        linkedHashMap2.put("素材分享", glide.r_.a.g.e.M);
+        linkedHashMap2.put("素材导入", glide.r_.a.g.e.L);
+        linkedHashMap2.put("团队素材", glide.r_.a.g.e.z);
+        linkedHashMap2.put("氛围音效", glide.r_.a.g.e.i);
+        linkedHashMap2.put("音乐歌词", glide.r_.a.g.e.B);
+        linkedHashMap2.put("专属客服", glide.r_.a.g.e.C);
+        linkedHashMap2.put("飞行轨迹", glide.r_.a.g.e.f357f);
+        linkedHashMap2.put("素材投稿", glide.r_.a.g.e.Q);
+        linkedHashMap2.put("脸部特效", glide.r_.a.g.e.b);
+        linkedHashMap2.put("复制场景组", glide.r_.a.g.e.S);
+        linkedHashMap2.put("更多", glide.r_.a.g.e.b);
         ArrayList arrayList = new ArrayList();
         for (Map.Entry entry : linkedHashMap.entrySet()) {
             VipQyBean vipQyBean = new VipQyBean();
@@ -851,7 +851,7 @@ public class VipActivity extends MyActivity {
         this.tvQyName.setText(vipTopQy.getName());
         this.tvQyContent.setText(vipTopQy.getDescribe());
         F0();
-        if (f.w.a.m.e.v(vipTopQy.getVideoUrl())) {
+        if (glide.w_.a.m.e.v(vipTopQy.getVideoUrl())) {
             return;
         }
         X0();
@@ -861,7 +861,7 @@ public class VipActivity extends MyActivity {
         B();
         paymentVipRequest paymentviprequest = new paymentVipRequest();
         paymentviprequest.setVipItemId(i2);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).g(paymentviprequest).f(k()), new e(i2));
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).g(paymentviprequest).f(k()), new e(i2));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -872,14 +872,14 @@ public class VipActivity extends MyActivity {
         if (this.ivUserHead == null) {
             return;
         }
-        f.w.a.m.a.c("getUserInfoSuccess:" + z);
+        glide.w_.a.m.a.c("getUserInfoSuccess:" + z);
         o();
         if (!z) {
-            f.w.a.m.b.f("刷新vip信息失败！");
+            glide.w_.a.m.b.f("刷新vip信息失败！");
             return;
         }
-        q.a.a.c.c().l(new f.w.a.d.e());
-        UserBean j2 = f.w.a.b.b.j();
+        q.a.a.c.c().l(new glide.w_.a.d.e());
+        UserBean j2 = glide.w_.a.b.b.j();
         if (j2.getVipStatus() == 1) {
             str = j2.getVipType2() == 4 ? "已激活为金牌会员" : (j2.getVipId() == 138 || j2.getVipId() == 141) ? "已激活为SVIP终身会员" : (j2.getVipId() == 139 || j2.getVipId() == 142) ? "已激活为SVIP年卡会员" : "已激活为SVIP月卡会员";
         } else {
@@ -891,7 +891,7 @@ public class VipActivity extends MyActivity {
         }
         l();
         JhTipPop jhTipPop = new JhTipPop(this);
-        jhTipPop.e0("恭喜您，手机号:" + f.w.a.b.b.j().getPhone() + "\n" + str);
+        jhTipPop.e0("恭喜您，手机号:" + glide.w_.a.b.b.j().getPhone() + "\n" + str);
         jhTipPop.f0(new g());
         jhTipPop.a0();
     }
@@ -909,33 +909,33 @@ public class VipActivity extends MyActivity {
             this.s = 0;
         }
         if (this.n != null) {
-            f.g.a.n.e Y = new f.g.a.n.e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
+            glide.g_.a.n.e Y = new glide.g_.a.n.e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
             int i2 = this.s;
             if (i2 == 2) {
                 l();
-                f.g.a.b.w(this).t(this.n.getJinpai_quanyi()).q0(Y).A0(this.ivSvipQy);
+                glide.g_.a.b.w(this).t(this.n.getJinpai_quanyi()).q0(Y).A0(this.ivSvipQy);
                 this.tvQyTitle.setText("金牌会员权益");
                 this.ivDjsYhj.setImageResource(R.drawable.icon_djs_vip_jp);
-                this.tvHour.setTextColor(f.w.a.m.c.p(2131099822));
+                this.tvHour.setTextColor(glide.w_.a.m.c.p(2131099822));
                 this.tvHour.setBackgroundResource(R.drawable.shape_djs_vip_jp);
-                this.tvMinute.setTextColor(f.w.a.m.c.p(2131099822));
+                this.tvMinute.setTextColor(glide.w_.a.m.c.p(2131099822));
                 this.tvMinute.setBackgroundResource(R.drawable.shape_djs_vip_jp);
-                this.tvS.setTextColor(f.w.a.m.c.p(2131099822));
+                this.tvS.setTextColor(glide.w_.a.m.c.p(2131099822));
                 this.tvS.setBackgroundResource(R.drawable.shape_djs_vip_jp);
-                this.tvMs.setTextColor(f.w.a.m.c.p(2131099822));
+                this.tvMs.setTextColor(glide.w_.a.m.c.p(2131099822));
                 this.tvMs.setBackgroundResource(R.drawable.shape_djs_vip_jp);
             } else if (i2 == 1) {
                 l();
-                f.g.a.b.w(this).t(this.n.getSvipQuanyi()).q0(Y).A0(this.ivSvipQy);
+                glide.g_.a.b.w(this).t(this.n.getSvipQuanyi()).q0(Y).A0(this.ivSvipQy);
                 this.tvQyTitle.setText("SVIP会员专属权益");
                 this.ivDjsYhj.setImageResource(R.drawable.icon_djs_vip);
-                this.tvHour.setTextColor(f.w.a.m.c.p(2131099969));
+                this.tvHour.setTextColor(glide.w_.a.m.c.p(2131099969));
                 this.tvHour.setBackgroundResource(R.drawable.shape_djs_vip);
-                this.tvMinute.setTextColor(f.w.a.m.c.p(2131099969));
+                this.tvMinute.setTextColor(glide.w_.a.m.c.p(2131099969));
                 this.tvMinute.setBackgroundResource(R.drawable.shape_djs_vip);
-                this.tvS.setTextColor(f.w.a.m.c.p(2131099969));
+                this.tvS.setTextColor(glide.w_.a.m.c.p(2131099969));
                 this.tvS.setBackgroundResource(R.drawable.shape_djs_vip);
-                this.tvMs.setTextColor(f.w.a.m.c.p(2131099969));
+                this.tvMs.setTextColor(glide.w_.a.m.c.p(2131099969));
                 this.tvMs.setBackgroundResource(R.drawable.shape_djs_vip);
             } else if (i2 == 0) {
                 this.tvQyTitle.setText("普通VIP会员专属权益");
@@ -950,7 +950,7 @@ public class VipActivity extends MyActivity {
                 this.tvJpBcj.setVisibility(0);
                 if (TextUtils.equals(ptVipBean.getKey123(), "vip_2activit_jinpai_content")) {
                     l();
-                    f.g.a.b.w(this).t(ptVipBean.getValue123()).A0(this.ivTip);
+                    glide.g_.a.b.w(this).t(ptVipBean.getValue123()).A0(this.ivTip);
                 }
                 if (TextUtils.equals(ptVipBean.getKey123(), "vip_2activit_titlejp")) {
                     this.tvUpdateFl.setText(ptVipBean.getValue123());
@@ -958,14 +958,14 @@ public class VipActivity extends MyActivity {
             } else if (vipProductBean2.getId() == 2002) {
                 if (TextUtils.equals(ptVipBean.getKey123(), "vip_2activit_zhishengjinpai_content")) {
                     l();
-                    f.g.a.b.w(this).t(ptVipBean.getValue123()).A0(this.ivTip);
+                    glide.g_.a.b.w(this).t(ptVipBean.getValue123()).A0(this.ivTip);
                 }
                 if (TextUtils.equals(ptVipBean.getKey123(), "vip_2activit_titlejp")) {
                     this.tvUpdateFl.setText(ptVipBean.getValue123());
                 }
             } else if (TextUtils.equals(ptVipBean.getKey123(), "vip_2activit_content")) {
                 l();
-                f.g.a.b.w(this).t(ptVipBean.getValue123()).A0(this.ivTip);
+                glide.g_.a.b.w(this).t(ptVipBean.getValue123()).A0(this.ivTip);
             }
         }
         this.llDjs.setVisibility(0);
@@ -974,7 +974,7 @@ public class VipActivity extends MyActivity {
             if (this.q) {
                 this.tvBuy2.setText("您已经是终身会员");
             }
-            if (f.w.a.b.b.t()) {
+            if (glide.w_.a.b.b.t()) {
                 this.tvBuy2.setText("您已经是金牌会员");
             }
             this.llDjsTitle.setVisibility(8);
@@ -983,14 +983,14 @@ public class VipActivity extends MyActivity {
         }
         if (this.q && this.s == 1) {
             this.tvBuy2.setText("您已经是终身会员");
-            if (f.w.a.b.b.t()) {
+            if (glide.w_.a.b.b.t()) {
                 this.tvBuy2.setText("您已经是金牌会员");
             }
             this.llDjsTitle.setVisibility(8);
             this.llDjs.setVisibility(8);
             return;
         }
-        if (f.w.a.b.b.j().getVipType2() == 4) {
+        if (glide.w_.a.b.b.j().getVipType2() == 4) {
             this.tvBuy2.setText("您已经是金牌会员");
             this.llActivation.setVisibility(8);
             this.llDjsTitle.setVisibility(8);
@@ -998,11 +998,11 @@ public class VipActivity extends MyActivity {
             return;
         }
         if (vipProductBean2.getReduction() == 0) {
-            String k2 = f.w.a.m.c.k(vipProductBean2.getPrice());
+            String k2 = glide.w_.a.m.c.k(vipProductBean2.getPrice());
             this.tvBuy2.setText("立即支付￥" + k2 + "元");
             return;
         }
-        this.tvBuy2.setText("立即支付￥" + f.w.a.m.c.k(vipProductBean2.getPrice() - vipProductBean2.getReduction()) + "元（已减免" + vipProductBean2.getReduction() + "元）");
+        this.tvBuy2.setText("立即支付￥" + glide.w_.a.m.c.k(vipProductBean2.getPrice() - vipProductBean2.getReduction()) + "元（已减免" + vipProductBean2.getReduction() + "元）");
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1012,11 +1012,11 @@ public class VipActivity extends MyActivity {
         String str2 = "会员付费协议";
         String str3 = "http://api.ycxj.top/yc/xieyi/fufeixieyi_yichuang.html";
         if (i2 == 0) {
-            foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099816));
+            foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099816));
         } else if (i2 == 1) {
-            foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099824));
+            foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099824));
         } else if (i2 == 2) {
-            foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099824));
+            foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099824));
             str = "*本产品为虚拟产品，购买后不支持退款开通即表示认可《金牌会员协议》";
             str2 = "金牌会员协议";
             str3 = "http://api.ycxj.top/yc/xieyi/yichuang_Jinpai.html";
@@ -1026,7 +1026,7 @@ public class VipActivity extends MyActivity {
         SpannableString spannableString = new SpannableString(str);
         spannableString.setSpan(foregroundColorSpan, str.indexOf("《"), str.indexOf("》") + 1, 17);
         l();
-        spannableString.setSpan(new f.w.a.k.a(this, str2, str3), str.indexOf("《"), str.indexOf("》") + 1, 17);
+        spannableString.setSpan(new glide.w_.a.k.a(this, str2, str3), str.indexOf("《"), str.indexOf("》") + 1, 17);
         this.tvXy.setHighlightColor(getResources().getColor(2131099961));
         this.tvXy.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvXy.setText(spannableString);
@@ -1042,10 +1042,10 @@ public class VipActivity extends MyActivity {
             return;
         }
         l();
-        f.g.a.e i2 = f.g.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        glide.g_.a.e i2 = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i2.G0(userBean.getHeadImage());
         i2.A0(this.ivUserHead);
-        this.tvUserPhone.setText(f.w.a.b.b.f());
+        this.tvUserPhone.setText(glide.w_.a.b.b.f());
         this.ivVipType.setImageResource(R.drawable.icon_vip_no);
         this.tvUserVipType.setText("");
         if (userBean.getVipStatus() != 1) {
@@ -1102,7 +1102,7 @@ public class VipActivity extends MyActivity {
         this.tvJpVipTab.setText("");
         this.tvJpVipTab.setBackgroundResource(R.drawable.icon_sle_jp_vip_tab);
         this.tvBuy2.setBackgroundResource(R.drawable.shape_buy_jp_vip_bg);
-        this.tvBuy2.setTextColor(f.w.a.m.c.p(2131099822));
+        this.tvBuy2.setTextColor(glide.w_.a.m.c.p(2131099822));
         R0(2);
         Q0(this.u);
         this.ivTip.setVisibility(0);
@@ -1123,7 +1123,7 @@ public class VipActivity extends MyActivity {
         this.tvJpVipTab.setText("金牌会员");
         this.tvJpVipTab.setBackgroundResource(0);
         this.tvBuy2.setBackgroundResource(R.drawable.shape_buy_vip_pt);
-        this.tvBuy2.setTextColor(f.w.a.m.c.p(2131099816));
+        this.tvBuy2.setTextColor(glide.w_.a.m.c.p(2131099816));
         R0(0);
         Q0(this.t);
         this.llDjs.setVisibility(8);
@@ -1145,7 +1145,7 @@ public class VipActivity extends MyActivity {
         this.tvJpVipTab.setText("金牌会员");
         this.tvJpVipTab.setBackgroundResource(0);
         this.tvBuy2.setBackgroundResource(R.drawable.shape_buy_vip_bg);
-        this.tvBuy2.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvBuy2.setTextColor(glide.w_.a.m.c.p(2131099969));
         R0(1);
         Q0(this.v);
         this.ivTip.setVisibility(0);
@@ -1169,22 +1169,22 @@ public class VipActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity
     public void onActivityResult(int i2, int i3, @Nullable Intent intent) {
         super.onActivityResult(i2, i3, intent);
-        f.w.a.m.a.b("aaax", "requestCode:" + i2);
-        f.w.a.m.a.b("aaax", "resultCode:" + i3);
+        glide.w_.a.m.a.b("aaax", "requestCode:" + i2);
+        glide.w_.a.m.a.b("aaax", "resultCode:" + i3);
         PlayPop playPop = this.x;
         if (playPop != null) {
             playPop.C0(i2, i3, intent);
         }
-        if (i2 == f.v.a.e.a.q && i3 == f.v.a.e.a.k) {
-            String stringExtra = intent.getStringExtra(f.v.a.e.a.l);
-            if (f.v.a.e.a.g.equals(stringExtra)) {
-                f.w.a.m.b.f("支付成功");
+        if (i2 == glide.v_.a.e.a.q && i3 == glide.v_.a.e.a.k) {
+            String stringExtra = intent.getStringExtra(glide.v_.a.e.a.l);
+            if (glide.v_.a.e.a.g.equals(stringExtra)) {
+                glide.w_.a.m.b.f("支付成功");
                 C("正在刷新会员信息，请稍后...");
                 P();
-            } else if (f.v.a.e.a.h.equals(stringExtra)) {
-                f.w.a.m.b.f("支付失败");
+            } else if (glide.v_.a.e.a.h.equals(stringExtra)) {
+                glide.w_.a.m.b.f("支付失败");
             } else {
-                f.v.a.a.f().d(stringExtra, new f());
+                glide.v_.a.a.f().d(stringExtra, new f());
             }
         }
     }
@@ -1196,7 +1196,7 @@ public class VipActivity extends MyActivity {
     /* JADX WARN: Multi-variable type inference failed */
     @OnClick({2131362368, R.id.tv_buy2, R.id.ll_activation, R.id.tv_qx_db2, R.id.iv_svip_qy, R.id.tv_pt_vip_tab, R.id.tv_vip_tab, R.id.tv_jp_vip_tab})
     public void onClick(View view) {
-        if (!f.w.a.b.b.n()) {
+        if (!glide.w_.a.b.b.n()) {
             l();
             LoginActivity.i0(this, 3);
             return;
@@ -1209,7 +1209,7 @@ public class VipActivity extends MyActivity {
             case R.id.tv_qx_db2 /* 2131365232 */:
                 PtVipBean ptVipBean = new PtVipBean();
                 ptVipBean.setKey123("quanyiduibi_yc");
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new d());
+                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new d());
                 return;
             case R.id.ll_activation /* 2131362934 */:
                 l();
@@ -1217,36 +1217,36 @@ public class VipActivity extends MyActivity {
                 return;
             case R.id.tv_buy2 /* 2131364559 */:
                 if (this.r && this.s == 0) {
-                    if (f.w.a.b.b.t()) {
-                        f.w.a.m.b.f("您当前已经是金牌会员了，不需要再购买普通VIP");
+                    if (glide.w_.a.b.b.t()) {
+                        glide.w_.a.m.b.f("您当前已经是金牌会员了，不需要再购买普通VIP");
                         return;
                     } else if (this.q) {
-                        f.w.a.m.b.f("您当前已经是终身会员了，不需要再购买普通VIP");
+                        glide.w_.a.m.b.f("您当前已经是终身会员了，不需要再购买普通VIP");
                         return;
                     } else {
-                        f.w.a.m.b.f("您当前已经是普通VIP了，请勿重复购买");
+                        glide.w_.a.m.b.f("您当前已经是普通VIP了，请勿重复购买");
                         return;
                     }
                 }
                 if (this.q && this.s == 1) {
-                    if (f.w.a.b.b.t()) {
-                        f.w.a.m.b.f("您当前已经是金牌会员了，不需要再购买超级SVIP");
+                    if (glide.w_.a.b.b.t()) {
+                        glide.w_.a.m.b.f("您当前已经是金牌会员了，不需要再购买超级SVIP");
                         return;
                     } else {
-                        f.w.a.m.b.f("您当前已经是终身会员了，请勿重复购买");
+                        glide.w_.a.m.b.f("您当前已经是终身会员了，请勿重复购买");
                         return;
                     }
                 }
-                if (f.w.a.b.b.j().getVipType2() == 4) {
-                    f.w.a.m.b.f("您当前已经是金牌会员了，请勿重复购买");
+                if (glide.w_.a.b.b.j().getVipType2() == 4) {
+                    glide.w_.a.m.b.f("您当前已经是金牌会员了，请勿重复购买");
                     return;
                 }
                 if (this.i == null) {
                     L0();
-                    f.w.a.m.b.f("获取VIP信息失败，正在重新获取");
+                    glide.w_.a.m.b.f("获取VIP信息失败，正在重新获取");
                     return;
                 }
-                f.w.a.m.a.c("selItemsBean.getId(): " + this.i.getId());
+                glide.w_.a.m.a.c("selItemsBean.getId(): " + this.i.getId());
                 P0(this.i.getId());
                 return;
             case R.id.tv_jp_vip_tab /* 2131364930 */:
@@ -1286,7 +1286,7 @@ public class VipActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onResume() {
         super.onResume();
-        S0(f.w.a.b.b.j());
+        S0(glide.w_.a.b.b.j());
         PlayPop playPop = this.x;
         if (playPop != null) {
             playPop.y0();
@@ -1302,9 +1302,9 @@ public class VipActivity extends MyActivity {
     public void q() {
         N0();
         A();
-        ((RelativeLayout.LayoutParams) this.ivBack.getLayoutParams()).topMargin = f.w.a.m.c.z();
-        this.rlTopView.getLayoutParams().height = f.w.a.m.c.y();
-        this.llTopZdView.setMinimumHeight((f.w.a.m.c.y() / 4) * 3);
+        ((RelativeLayout.LayoutParams) this.ivBack.getLayoutParams()).topMargin = glide.w_.a.m.c.z();
+        this.rlTopView.getLayoutParams().height = glide.w_.a.m.c.y();
+        this.llTopZdView.setMinimumHeight((glide.w_.a.m.c.y() / 4) * 3);
         this.llDjsTitle.setVisibility(8);
         this.llDjs.setVisibility(8);
         V0();

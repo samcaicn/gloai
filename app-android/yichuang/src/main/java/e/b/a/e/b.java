@@ -52,7 +52,7 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
     public volatile Handler g;
     public d h;
     public e i;
-    public f.d.a.e k;
+    public glide.d_.a.e k;
     public Handler l;
     public long m;
     public e.b.a.e.a n;
@@ -218,7 +218,7 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
         if (!arrayList.isEmpty()) {
             boolean L = this.f276c.b.L();
             e.b.a.g.a aVar = this.t;
-            e.b.a.g.a aVar2 = f.d.a.a.j;
+            e.b.a.g.a aVar2 = glide.d_.a.a.j;
             if ((L && aVar != null) || aVar2 != null) {
                 Iterator<e.b.a.l.b> it = arrayList.iterator();
                 while (it.hasNext()) {
@@ -279,7 +279,7 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
                     e.b.a.l.b next3 = it4.next();
                     z2 |= this.j.e(next3, arrayList2);
                     if (next3 instanceof j) {
-                        z4 = f.g(next3);
+                        z4 = glide.g(next3);
                         z3 = true;
                     }
                     if (Looper.myLooper() == Looper.getMainLooper()) {
@@ -395,7 +395,7 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
                         }
                         Application application = this.b;
                         e.b.a.m.m.a = true;
-                        f.h.a.a.a.f.c.a(new n(application));
+                        glide.h_.a.a.a.f.c_.a(new n(application));
                         r.c("net|worker start", null);
                     }
                 } else {
@@ -525,11 +525,11 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
             case 7:
                 synchronized (this.f277d) {
                     ArrayList<e.b.a.l.b> arrayList = this.f277d;
-                    if (f.p == null) {
-                        f.p = new f.b(r6);
+                    if (glide.p == null) {
+                        glide.p = new glide.b(r6);
                     }
-                    f.p.g(0L);
-                    arrayList.add(f.p);
+                    glide.p.g(0L);
+                    arrayList.add(glide.p);
                 }
                 e(null, false);
                 return true;
@@ -584,7 +584,7 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
                 }
                 h hVar = this.f279f;
                 if (hVar.e("user_unique_id", str)) {
-                    e.a.a.a.a.c(hVar.f297c.f293c, "user_unique_id", str);
+                    e.a.a.a.a_.c(hVar.f297c.f293c, "user_unique_id", str);
                     z = true;
                 }
                 if (z) {
@@ -642,9 +642,9 @@ public class b implements Handler.Callback, Comparator<e.b.a.l.b> {
     }
 
     @NonNull
-    public f.d.a.e j() {
+    public glide.d_.a.e j() {
         if (this.k == null) {
-            f.d.a.e B = this.f276c.b.B();
+            glide.d_.a.e B = this.f276c.b.B();
             this.k = B;
             if (B == null) {
                 this.k = s.a;

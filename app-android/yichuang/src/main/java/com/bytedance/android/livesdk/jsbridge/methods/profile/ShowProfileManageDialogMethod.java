@@ -39,7 +39,7 @@ public final class ShowProfileManageDialogMethod extends f<a, Object> {
         l.d(gVar, "context");
         if (!NetworkUtils.isNetworkAvailable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_core_network_unavailable, "string", "ttlive_core_network_unavailable"));
-            f.terminate();
+            glide.terminate();
         }
         User a2 = aVar.getA();
         if (a2 == null) {

@@ -2518,7 +2518,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
         int size = this.r.size();
         boolean z2 = false;
         for (int i2 = 0; i2 < size; i2++) {
-            ((f) ZeusTransformUtils.preCheckCast(this.r.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(canvas, this, this.F);
+            ((f) ZeusTransformUtils.preCheckCast(this.r.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b(canvas, this, this.F);
         }
         EdgeEffect edgeEffect = this.ah;
         if (edgeEffect == null || edgeEffect.isFinished()) {
@@ -2579,7 +2579,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
         super.onDraw(canvas);
         int size = this.r.size();
         for (int i2 = 0; i2 < size; i2++) {
-            ((f) ZeusTransformUtils.preCheckCast(this.r.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(canvas, this, this.F);
+            ((f) ZeusTransformUtils.preCheckCast(this.r.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(canvas, this, this.F);
         }
     }
 
@@ -2940,7 +2940,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
         int size = this.r.size();
         for (int i2 = 0; i2 < size; i2++) {
             this.m.set(0, 0, 0, 0);
-            ((f) ZeusTransformUtils.preCheckCast(this.r.get(i2), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this.m, view, this, this.F);
+            ((f) ZeusTransformUtils.preCheckCast(this.r.get(i2), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(this.m, view, this, this.F);
             rect.left += this.m.left;
             rect.top += this.m.top;
             rect.right += this.m.right;
@@ -5934,7 +5934,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static class q extends com.bytedance.android.livesdk.widget.b.a {
+    public static class q extends com.bytedance.android.livesdk.widget.b_.a {
         public static final Parcelable.Creator<q> CREATOR = new Parcelable.ClassLoaderCreator<q>() { // from class: com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView.q.1
             @Override // android.os.Parcelable.ClassLoaderCreator
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
@@ -5965,7 +5965,7 @@ public class LiveOuterRecyclerView extends ViewGroup {
             super((Parcelable) ZeusTransformUtils.wrapperContextForParams(parcelable, Parcelable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
 
-        @Override // com.bytedance.android.livesdk.widget.b.a, android.os.Parcelable
+        @Override // com.bytedance.android.livesdk.widget.b_.a, android.os.Parcelable
         public void writeToParcel(Parcel parcel, int i) {
             super.writeToParcel(parcel, i);
             parcel.writeParcelable(this.b, 0);

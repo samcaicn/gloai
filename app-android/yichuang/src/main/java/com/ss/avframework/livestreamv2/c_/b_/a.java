@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.c.b;
+package com.ss.avframework.livestreamv2.c_.b_;
 
 import android.content.Context;
 import android.os.Handler;
@@ -6,16 +6,11 @@ import android.text.TextUtils;
 import android.util.AndroidRuntimeException;
 import android.util.Log;
 import com.ss.android.socialbase.downloader.setting.DownloadSettingKeys;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
-import com.ss.avframework.livestreamv2.c.b.f.e;
-import com.ss.avframework.livestreamv2.k.a;
+import com.ss.avframework.livestreamv2.c_.b_;
 import com.ss.avframework.livestreamv2.sdkparams.o;
 import com.ss.avframework.mixer.VideoMixer;
 import com.ss.avframework.utils.AVLog;
-import com.ss.bytertc.engine.c.e;
 import com.ss.bytertc.engine.h;
-import com.ss.bytertc.engine.handler.a;
 import com.ss.bytertc.engine.utils.c;
 import com.ss.mediakit.medialoader.AVMDLDataLoader;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -28,27 +23,32 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import org.json.JSONException;
 import org.json.JSONObject;
+import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c.b.f.e;
+import com.ss.avframework.livestreamv2.k.a;
+import com.ss.bytertc.engine.c.e;
+import com.ss.bytertc.engine.handler.a;
 
 /* compiled from: ClientImpl.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public class a implements com.ss.avframework.livestreamv2.c.b {
-    private com.ss.avframework.livestreamv2.c.b.f.a A;
-    private com.ss.avframework.livestreamv2.c.b.e.b B;
-    private com.ss.avframework.livestreamv2.c.b.d.d C;
+public class a implements com.ss.avframework.livestreamv2.c_.b {
+    private com.ss.avframework.livestreamv2.c_.b_.f_.a A;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.b B;
+    private com.ss.avframework.livestreamv2.c_.b_.d_.d C;
     private RunnableC0027a D;
     private boolean E;
     private o F;
-    private com.ss.avframework.livestreamv2.c.b.h.e G;
-    private com.ss.avframework.livestreamv2.c.b.a.c H;
-    private com.ss.avframework.livestreamv2.c.b.h.h I;
-    private com.ss.avframework.livestreamv2.c.b.a.e J;
+    private com.ss.avframework.livestreamv2.c_.b_.h_.e G;
+    private com.ss.avframework.livestreamv2.c_.b_.a_.c H;
+    private com.ss.avframework.livestreamv2.c_.b_.h_.h I;
+    private com.ss.avframework.livestreamv2.c_.b_.a_.e J;
     private AtomicLong K;
     private Map<String, Boolean> L;
     private long M;
     private volatile boolean N;
     private int O;
     private b.d P;
-    private com.ss.avframework.livestreamv2.c.b.h.b Q;
+    private com.ss.avframework.livestreamv2.c_.b_.h_.b Q;
     private int R;
     private String S;
     private String T;
@@ -60,19 +60,19 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     private boolean Z;
     public boolean a;
     private b.e aa;
-    private com.ss.avframework.livestreamv2.c.b.c.a ab;
+    private com.ss.avframework.livestreamv2.c_.b_.c_.a ab;
     private com.ss.bytertc.engine.b ac;
     private b.e ad;
     private com.ss.bytertc.engine.handler.a ae;
     private com.ss.bytertc.engine.handler.a af;
-    private com.ss.avframework.livestreamv2.c.b.h.a ag;
-    private com.ss.avframework.livestreamv2.c.b.h.c ah;
-    private com.ss.avframework.livestreamv2.c.b.a.a ai;
+    private com.ss.avframework.livestreamv2.c_.b_.h_.a ag;
+    private com.ss.avframework.livestreamv2.c_.b_.h_.c ah;
+    private com.ss.avframework.livestreamv2.c_.b_.a_.a ai;
     public boolean b;
-    protected com.ss.avframework.livestreamv2.c.b.h.d c;
+    protected com.ss.avframework.livestreamv2.c_.b_.h_.d c;
 
     /* renamed from: d, reason: collision with root package name */
-    protected Map<String, com.ss.avframework.livestreamv2.c.b.h.i> f548d;
+    protected Map<String, com.ss.avframework.livestreamv2.c_.b_.h_.i> f548d;
 
     /* renamed from: e, reason: collision with root package name */
     protected boolean f549e;
@@ -81,8 +81,8 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     protected boolean f550f;
 
     /* renamed from: g, reason: collision with root package name */
-    protected com.ss.avframework.livestreamv2.c.b.a.b f551g;
-    protected com.ss.avframework.livestreamv2.c.b.a.f h;
+    protected com.ss.avframework.livestreamv2.c_.b_.a_.b f551g;
+    protected com.ss.avframework.livestreamv2.c_.b_.a_.f h;
     protected b.InterfaceC0028b i;
     protected int j;
     protected int k;
@@ -98,15 +98,15 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     private final String u;
     private f v;
     private g w;
-    private com.ss.bytertc.engine.e.c x;
-    private com.ss.bytertc.engine.e.d y;
-    private com.ss.avframework.livestreamv2.c.b.f.b z;
+    private com.ss.bytertc.engine.e_.c x;
+    private com.ss.bytertc.engine.e_.d y;
+    private com.ss.avframework.livestreamv2.c_.b_.f_.b z;
 
-    public a(com.ss.bytertc.engine.e.c cVar, com.ss.avframework.livestreamv2.c.b.e.b bVar, com.ss.avframework.livestreamv2.c.b.h.e eVar, com.ss.avframework.livestreamv2.c.b.h.h hVar, com.ss.avframework.livestreamv2.c.b.a.c cVar2, com.ss.avframework.livestreamv2.c.b.a.e eVar2, com.ss.avframework.livestreamv2.c.b.c.a aVar, g gVar) {
-        com.ss.avframework.livestreamv2.c.b.h.e eVar3 = (com.ss.avframework.livestreamv2.c.b.h.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.ss.avframework.livestreamv2.c.b.h.e.class, "com.byted.broadcast.lite");
-        com.ss.avframework.livestreamv2.c.b.h.h hVar2 = (com.ss.avframework.livestreamv2.c.b.h.h) ZeusTransformUtils.wrapperContextForParams(hVar, com.ss.avframework.livestreamv2.c.b.h.h.class, "com.byted.broadcast.lite");
-        com.ss.avframework.livestreamv2.c.b.a.c cVar3 = (com.ss.avframework.livestreamv2.c.b.a.c) ZeusTransformUtils.wrapperContextForParams(cVar2, com.ss.avframework.livestreamv2.c.b.a.c.class, "com.byted.broadcast.lite");
-        com.ss.avframework.livestreamv2.c.b.a.e eVar4 = (com.ss.avframework.livestreamv2.c.b.a.e) ZeusTransformUtils.wrapperContextForParams(eVar2, com.ss.avframework.livestreamv2.c.b.a.e.class, "com.byted.broadcast.lite");
+    public a(com.ss.bytertc.engine.e_.c cVar, com.ss.avframework.livestreamv2.c_.b_.e_.b bVar, com.ss.avframework.livestreamv2.c_.b_.h_.e eVar, com.ss.avframework.livestreamv2.c_.b_.h_.h hVar, com.ss.avframework.livestreamv2.c_.b_.a_.c cVar2, com.ss.avframework.livestreamv2.c_.b_.a_.e eVar2, com.ss.avframework.livestreamv2.c_.b_.c_.a aVar, g gVar) {
+        com.ss.avframework.livestreamv2.c_.b_.h_.e eVar3 = (com.ss.avframework.livestreamv2.c_.b_.h_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.ss.avframework.livestreamv2.c_.b_.h_.e.class, "com.byted.broadcast.lite");
+        com.ss.avframework.livestreamv2.c_.b_.h_.h hVar2 = (com.ss.avframework.livestreamv2.c_.b_.h_.h) ZeusTransformUtils.wrapperContextForParams(hVar, com.ss.avframework.livestreamv2.c_.b_.h_.h.class, "com.byted.broadcast.lite");
+        com.ss.avframework.livestreamv2.c_.b_.a_.c cVar3 = (com.ss.avframework.livestreamv2.c_.b_.a_.c) ZeusTransformUtils.wrapperContextForParams(cVar2, com.ss.avframework.livestreamv2.c_.b_.a_.c.class, "com.byted.broadcast.lite");
+        com.ss.avframework.livestreamv2.c_.b_.a_.e eVar4 = (com.ss.avframework.livestreamv2.c_.b_.a_.e) ZeusTransformUtils.wrapperContextForParams(eVar2, com.ss.avframework.livestreamv2.c_.b_.a_.e.class, "com.byted.broadcast.lite");
         this.u = "ClientImpl";
         this.f548d = new ConcurrentHashMap();
         this.f549e = true;
@@ -128,13 +128,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.Z = true;
         this.s = false;
         this.t = null;
-        this.ac = new com.ss.bytertc.engine.b() { // from class: com.ss.avframework.livestreamv2.c.b.a.7
+        this.ac = new com.ss.bytertc.engine.b() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.7
             private long b = 0;
         };
         this.ad = new AnonymousClass8();
-        this.ae = new com.ss.bytertc.engine.handler.a() { // from class: com.ss.avframework.livestreamv2.c.b.a.9
+        this.ae = new com.ss.bytertc.engine.handler.a() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.9
         };
-        this.af = new com.ss.bytertc.engine.handler.a() { // from class: com.ss.avframework.livestreamv2.c.b.a.10
+        this.af = new com.ss.bytertc.engine.handler.a() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.10
             @Override // com.ss.bytertc.engine.handler.a
             public void a(int i) {
                 AVLog.a(Integer.valueOf(i));
@@ -184,13 +184,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                 c.a(5, "BYTE_RTC", "[" + i2 + "] " + str, th);
             }
         };
-        this.ag = new com.ss.avframework.livestreamv2.c.b.h.a() { // from class: com.ss.avframework.livestreamv2.c.b.a.2
+        this.ag = new com.ss.avframework.livestreamv2.c_.b_.h_.a() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.2
         };
-        this.ah = new com.ss.avframework.livestreamv2.c.b.h.c() { // from class: com.ss.avframework.livestreamv2.c.b.a.3
+        this.ah = new com.ss.avframework.livestreamv2.c_.b_.h_.c() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.3
             long a = 0;
             int b = 0;
         };
-        this.ai = new com.ss.avframework.livestreamv2.c.b.a.a() { // from class: com.ss.avframework.livestreamv2.c.b.a.4
+        this.ai = new com.ss.avframework.livestreamv2.c_.b_.a_.a() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.4
             long a = 0;
             int b = 0;
         };
@@ -208,13 +208,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         cVar.d(bVar.u());
         f(bVar.u());
         this.x.a(this.af);
-        com.ss.bytertc.engine.e.d k = this.x.k();
+        com.ss.bytertc.engine.e_.d k = this.x.k();
         this.y = k;
         this.r = k.f967f;
-        this.z = new com.ss.avframework.livestreamv2.c.b.f.b(this.y, this.B, this.w);
-        com.ss.avframework.livestreamv2.c.b.f.c cVar4 = new com.ss.avframework.livestreamv2.c.b.f.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.B.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.B);
+        this.z = new com.ss.avframework.livestreamv2.c_.b_.f_.b(this.y, this.B, this.w);
+        com.ss.avframework.livestreamv2.c_.b_.f_.c cVar4 = new com.ss.avframework.livestreamv2.c_.b_.f_.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.B.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.B);
         this.A = cVar4;
-        this.C = new com.ss.avframework.livestreamv2.c.b.d.d(this, bVar, cVar, this.z, cVar4, this.F, this.af, this.y, gVar, this.ad);
+        this.C = new com.ss.avframework.livestreamv2.c_.b_.d_.d(this, bVar, cVar, this.z, cVar4, this.F, this.af, this.y, gVar, this.ad);
         this.G = eVar3;
         this.H = cVar3;
         this.I = hVar2;
@@ -228,12 +228,12 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                 this.R = 0;
             }
         }
-        this.Q = new com.ss.avframework.livestreamv2.c.b.h.b();
+        this.Q = new com.ss.avframework.livestreamv2.c_.b_.h_.b();
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$1PeVxDap_wd-4-M1EuyWg2LYZtQ
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$1PeVxDap_wd-4-M1EuyWg2LYZtQ
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.F();
@@ -264,7 +264,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         AVLog.f("ClientImpl", sb.toString());
         if (this.F.f852g && this.v.b() == a.g.SERVER_MIX && this.B.f() == a.d.ANCHOR) {
             AVLog.f("ClientImpl", "start interact with optimize");
-            a.b bVar = new a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$PkupGHAW8x2wCU-DX_T4YGy_G7A
+            a.b bVar = new a.b(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$PkupGHAW8x2wCU-DX_T4YGy_G7A
                 @Override // java.lang.Runnable
                 public final void run() {
                     a.this.G();
@@ -285,9 +285,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.w.b(this);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void b() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$lCixonrWlfTzSuuc2Dq0efkLn54
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$lCixonrWlfTzSuuc2Dq0efkLn54
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.E();
@@ -313,9 +313,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         x();
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void c() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$CMOnkZa038vOEGMj4D82BE3NDTQ
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$CMOnkZa038vOEGMj4D82BE3NDTQ
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.D();
@@ -342,7 +342,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.o = true;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void d() {
         AVLog.e("ClientImpl", "startInteract()" + this);
         this.z.b("startInteract", "" + this + " ,TimeStamp:" + System.currentTimeMillis());
@@ -362,7 +362,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         g();
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void e() {
         q();
         AVLog.e("ClientImpl", "begin release [" + this + "]");
@@ -372,7 +372,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             return;
         }
         this.n = false;
-        com.ss.avframework.livestreamv2.c.j a = this.v.a();
+        com.ss.avframework.livestreamv2.c_.j a = this.v.a();
         if (a != null && a.q() != null) {
             this.w.a(a.q().V(), a.q().W());
         }
@@ -388,7 +388,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         AVLog.f("ClientImpl", sb.toString());
         if (this.F.f852g && this.v.b() == a.g.SERVER_MIX && this.B.f() == a.d.ANCHOR) {
             AVLog.f("ClientImpl", "stop interact with optimize");
-            this.w.a(this, this.B, new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$NsHDWkd8qvkGbyVCCVUK1T5-_c8
+            this.w.a(this, this.B, new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$NsHDWkd8qvkGbyVCCVUK1T5-_c8
                 @Override // java.lang.Runnable
                 public final void run() {
                     a.this.B();
@@ -403,7 +403,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void B() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$IzVSpnbVuKN30WPVs7ajNZsTNSE
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$IzVSpnbVuKN30WPVs7ajNZsTNSE
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.C();
@@ -420,9 +420,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void f() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$PtBAkfj-I2pzOeoe7Sf5zAfBSUA
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$PtBAkfj-I2pzOeoe7Sf5zAfBSUA
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.A();
@@ -440,7 +440,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             this.o = false;
             AVLog.a(new Object[0]);
             this.P = null;
-            this.z = new com.ss.avframework.livestreamv2.c.b.f.b(new com.ss.bytertc.engine.e.d(), new com.ss.avframework.livestreamv2.c.b.e.a(), null);
+            this.z = new com.ss.avframework.livestreamv2.c_.b_.f_.b(new com.ss.bytertc.engine.e_.d(), new com.ss.avframework.livestreamv2.c_.b_.e_.a(), null);
             this.i = null;
             this.ai = null;
             this.ah = null;
@@ -450,20 +450,20 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void g() {
         AVLog.a(new Object[0]);
         boolean f2 = f(true);
         this.z.b("invalidateSei", "" + this + " mixStreamDone: " + f2);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(final JSONObject jSONObject, final b.a aVar) {
         if (jSONObject == null || aVar.ordinal() == 0) {
             return;
         }
         if (this.B.a() != null && Thread.currentThread() != this.B.a().getLooper().getThread()) {
-            this.B.a().post(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.a.1
+            this.B.a().post(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.1
                 @Override // java.lang.Runnable
                 public void run() {
                     a.this.a(jSONObject, aVar);
@@ -488,9 +488,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.C.a(this.U);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$iJ3CKtPwNfp3YQMRwlvdYYu92Bo
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$iJ3CKtPwNfp3YQMRwlvdYYu92Bo
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.l(z);
@@ -502,15 +502,15 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     public /* synthetic */ void l(boolean z) {
         AVLog.a(Boolean.valueOf(z));
         this.z.b("switchAudio", "" + this + ", enable " + z);
-        com.ss.bytertc.engine.e.c cVar = this.x;
+        com.ss.bytertc.engine.e_.c cVar = this.x;
         if (cVar != null) {
-            cVar.a(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+            cVar.a(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void b(final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$4xdIlsN-UY8bda3Xig5699pzsu0
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$4xdIlsN-UY8bda3Xig5699pzsu0
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.k(z);
@@ -522,12 +522,12 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     public /* synthetic */ void k(boolean z) {
         this.q = z;
         this.z.b("muteLocalVideoStream", "mute " + z);
-        this.x.c(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_ON : com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.c(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_ON : com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void c(final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$3GGnFrARbl67UgOu2Is_bt1J9wU
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$3GGnFrARbl67UgOu2Is_bt1J9wU
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.j(z);
@@ -539,11 +539,11 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     public /* synthetic */ void j(boolean z) {
         AVLog.a(Boolean.valueOf(z));
         this.z.b("muteAllRemoteAudioStreams", "" + this + ", mute " + z);
-        this.x.b(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_ON : com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.b(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_ON : com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
     }
 
     public void e(final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$2dnj5WYYYUUDwM5LWEEEsXwzB7A
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$2dnj5WYYYUUDwM5LWEEEsXwzB7A
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.i(z);
@@ -555,12 +555,12 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     public /* synthetic */ void i(boolean z) {
         AVLog.a(Boolean.valueOf(z));
         this.z.b("muteAllRemoteVideoStreams", "" + this + ", mute " + z);
-        this.x.d(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_ON : com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.d(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_ON : com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(final String str, final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$yqaG9fUJ1Hpx5yE0q_mLc10ZaUM
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$yqaG9fUJ1Hpx5yE0q_mLc10ZaUM
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.d(str, z);
@@ -572,13 +572,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     public /* synthetic */ void d(String str, boolean z) {
         AVLog.a(str, Boolean.valueOf(z));
         this.z.b("muteRemoteAudioStream", "" + this + ", interactId " + str + ", mute " + z);
-        this.x.a(str, z ? com.ss.bytertc.engine.c.f.MUTE_STATE_ON : com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.a(str, z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_ON : com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
         f(false);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void b(final String str, final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$Zz-FjiW7G5HWu88ELxE89Ks4-vQ
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$Zz-FjiW7G5HWu88ELxE89Ks4-vQ
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.c(str, z);
@@ -590,13 +590,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     public /* synthetic */ void c(String str, boolean z) {
         AVLog.a(str, Boolean.valueOf(z));
         this.z.b("muteRemoteVideoStream", "" + this + ", interactId " + str + ", mute " + z);
-        this.x.b(str, z ? com.ss.bytertc.engine.c.f.MUTE_STATE_ON : com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.b(str, z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_ON : com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
         f(true);
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void h() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$dQWujYTvVjyz9X_2Dl8wRDd2p-8
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$dQWujYTvVjyz9X_2Dl8wRDd2p-8
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.z();
@@ -610,9 +610,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.x.n();
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void i() {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$mHaFjcNxJnftV3IiG5hPDdf4mjI
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$mHaFjcNxJnftV3IiG5hPDdf4mjI
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.y();
@@ -627,7 +627,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     }
 
     public void a(final a.g gVar) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$jamq91_PiGfLTDcNMp9hb694a8M
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$jamq91_PiGfLTDcNMp9hb694a8M
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.b(gVar);
@@ -645,9 +645,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(final a.e eVar) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.a.6
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.6
             @Override // java.lang.Runnable
             public void run() {
                 a.this.B.a(eVar);
@@ -655,9 +655,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         });
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(final String str) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$yZMT7NfjTh11Y9TDuLLbcCmLXwk
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$yZMT7NfjTh11Y9TDuLLbcCmLXwk
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.i(str);
@@ -675,9 +675,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.y = this.x.k();
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void b(final String str) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$3rsPyRUVc503AK-O0_LgytoGe2A
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$3rsPyRUVc503AK-O0_LgytoGe2A
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.h(str);
@@ -705,7 +705,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             org.json.JSONObject r6 = r6.getJSONObject(r5)     // Catch: org.json.JSONException -> L26
             boolean r7 = r6.isNull(r4)     // Catch: org.json.JSONException -> L26
             if (r7 != 0) goto L26
-            com.ss.avframework.livestreamv2.c.b.g r7 = r10.w     // Catch: org.json.JSONException -> L26
+            com.ss.avframework.livestreamv2.c_.b_.g r7 = r10.w     // Catch: org.json.JSONException -> L26
             if (r7 == 0) goto L26
             org.json.JSONObject r4 = r6.getJSONObject(r4)     // Catch: org.json.JSONException -> L26
             r7.a(r4)     // Catch: org.json.JSONException -> L26
@@ -726,8 +726,8 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             r4.append(r11)
             java.lang.String r4 = r4.toString()
             com.ss.avframework.utils.AVLog.e(r9, r4)
-            com.ss.avframework.livestreamv2.c.b.e.b r4 = r10.B
-            com.ss.avframework.livestreamv2.c.b.e.a$f r4 = r4.r()
+            com.ss.avframework.livestreamv2.c_.b_.e_.b r4 = r10.B
+            com.ss.avframework.livestreamv2.c_.b_.e_.a$f r4 = r4.r()
             r6 = 0
             r7 = 1
             org.json.JSONObject r8 = new org.json.JSONObject     // Catch: java.lang.Exception -> Lb5
@@ -774,15 +774,15 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             r1 = 0
         Lb6:
             if (r1 == 0) goto Led
-            com.ss.avframework.livestreamv2.c.b.e.b r11 = r10.B
-            com.ss.avframework.livestreamv2.c.b.e.a$g r11 = r11.q()
-            com.ss.avframework.livestreamv2.c.b.e.a$g r0 = com.ss.avframework.livestreamv2.c.b.e.a.g.SERVER_MIX
+            com.ss.avframework.livestreamv2.c_.b_.e_.b r11 = r10.B
+            com.ss.avframework.livestreamv2.c_.b_.e_.a$g r11 = r11.q()
+            com.ss.avframework.livestreamv2.c_.b_.e_.a$g r0 = com.ss.avframework.livestreamv2.c_.b_.e_.a.g.SERVER_MIX
             if (r11 != r0) goto Led
             boolean r11 = r10.b
             if (r11 != 0) goto Led
-            com.ss.bytertc.engine.e.c r11 = r10.x
+            com.ss.bytertc.engine.e_.c r11 = r10.x
             r11.b()
-            com.ss.avframework.livestreamv2.c.b.f.b r11 = r10.z
+            com.ss.avframework.livestreamv2.c_.b_.f_.b r11 = r10.z
             java.lang.StringBuilder r0 = new java.lang.StringBuilder
             r0.<init>()
             java.lang.String r1 = ""
@@ -791,20 +791,20 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             java.lang.String r0 = r0.toString()
             java.lang.String r1 = "disableLiveTranscoding"
             r11.b(r1, r0)
-            com.ss.avframework.livestreamv2.c.b.d.d r11 = r10.C
+            com.ss.avframework.livestreamv2.c_.b_.d_.d r11 = r10.C
             r11.f()
-            com.ss.avframework.livestreamv2.c.b.f.b r11 = r10.z
+            com.ss.avframework.livestreamv2.c_.b_.f_.b r11 = r10.z
             r11.a(r6)
         Led:
             r10.f(r7)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.avframework.livestreamv2.c.b.a.h(java.lang.String):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.avframework.livestreamv2.c_.b_.a_.h(java.lang.String):void");
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void c(final String str) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$tuoL3e9WsKfUfUDhVFroWnnuG9M
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$tuoL3e9WsKfUfUDhVFroWnnuG9M
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.g(str);
@@ -828,9 +828,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void d(final boolean z) {
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$JdZ_4EvDFfsuy-KEAFRp5dzX6ug
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$JdZ_4EvDFfsuy-KEAFRp5dzX6ug
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.h(z);
@@ -845,7 +845,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
 
     public void a(final boolean z, final boolean z2) {
         if (this.v != null) {
-            com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$VkZOkMluZzdT-qV8DiS8LCaTDow
+            com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$VkZOkMluZzdT-qV8DiS8LCaTDow
                 @Override // java.lang.Runnable
                 public final void run() {
                     a.this.b(z, z2);
@@ -860,46 +860,46 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.z.b("enableAllRemoteRender", "canRender: " + z + " , enableAllSubscribeRemoteVideo: " + z2 + this + " ,TimeStamp:" + System.currentTimeMillis());
         if (z2) {
             this.f549e = z;
-            Iterator<com.ss.avframework.livestreamv2.c.b.h.i> it = this.f548d.values().iterator();
+            Iterator<com.ss.avframework.livestreamv2.c_.b_.h_.i> it = this.f548d.values().iterator();
             while (it.hasNext()) {
-                com.ss.avframework.livestreamv2.c.b.h.i iVar = (com.ss.avframework.livestreamv2.c.b.h.i) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.h.i.class, "com.byted.broadcast.lite");
+                com.ss.avframework.livestreamv2.c_.b_.h_.i iVar = (com.ss.avframework.livestreamv2.c_.b_.h_.i) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.h_.i.class, "com.byted.broadcast.lite");
                 iVar.a(z);
                 iVar.b();
             }
-            this.x.b(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+            this.x.b(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
             c(!z);
             return;
         }
         this.f549e = z;
-        Iterator<com.ss.avframework.livestreamv2.c.b.h.i> it2 = this.f548d.values().iterator();
+        Iterator<com.ss.avframework.livestreamv2.c_.b_.h_.i> it2 = this.f548d.values().iterator();
         while (it2.hasNext()) {
-            com.ss.avframework.livestreamv2.c.b.h.i iVar2 = (com.ss.avframework.livestreamv2.c.b.h.i) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c.b.h.i.class, "com.byted.broadcast.lite");
+            com.ss.avframework.livestreamv2.c_.b_.h_.i iVar2 = (com.ss.avframework.livestreamv2.c_.b_.h_.i) ZeusTransformUtils.preCheckCast(it2.next(), com.ss.avframework.livestreamv2.c_.b_.h_.i.class, "com.byted.broadcast.lite");
             iVar2.a(z);
             iVar2.b();
         }
-        this.x.d(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+        this.x.d(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
         e(!z);
-        this.x.b(z ? com.ss.bytertc.engine.c.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+        this.x.b(z ? com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
         c(!z);
     }
 
-    public com.ss.bytertc.engine.e.c k() {
+    public com.ss.bytertc.engine.e_.c k() {
         return this.x;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
-    public com.ss.avframework.livestreamv2.c.b.e.a j() {
+    @Override // com.ss.avframework.livestreamv2.c_.b
+    public com.ss.avframework.livestreamv2.c_.b_.e_.a j() {
         return this.B;
     }
 
     /* compiled from: ClientImpl.java */
-    /* renamed from: com.ss.avframework.livestreamv2.c.b.a$8, reason: invalid class name */
+    /* renamed from: com.ss.avframework.livestreamv2.c_.b_.a$8, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     class AnonymousClass8 implements b.e {
-@Override // com.ss.avframework.livestreamv2.c.b.e
-        public void a(com.ss.avframework.livestreamv2.c.b bVar, int i, long j, Object... objArr) {
-            com.ss.avframework.livestreamv2.c.b bVar2 = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
-            Handler b = com.ss.avframework.livestreamv2.c.b.g.a.b();
+@Override // com.ss.avframework.livestreamv2.c_.b_.e
+        public void a(com.ss.avframework.livestreamv2.c_.b bVar, int i, long j, Object... objArr) {
+            com.ss.avframework.livestreamv2.c_.b bVar2 = (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite");
+            Handler b = com.ss.avframework.livestreamv2.c_.b_.g.a.b();
             if (b == null || b.getLooper().getThread() == Thread.currentThread()) {
                 b.e eVar = a.this.aa;
                 if (eVar != null) {
@@ -908,8 +908,8 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                 }
                 return;
             }
-            b.post(new Runnable(this, bVar2, i, j, objArr) { // from class: com.ss.avframework.livestreamv2.c.b.a.8.1
-                final /* synthetic */ com.ss.avframework.livestreamv2.c.b a;
+            b.post(new Runnable(this, bVar2, i, j, objArr) { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.8.1
+                final /* synthetic */ com.ss.avframework.livestreamv2.c_.b a;
                 final /* synthetic */ int b;
                 final /* synthetic */ long c;
 
@@ -920,7 +920,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                 final /* synthetic */ AnonymousClass8 f553e;
 
                 {
-                    com.ss.avframework.livestreamv2.c.b bVar3 = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
+                    com.ss.avframework.livestreamv2.c_.b bVar3 = (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite");
                     this.f553e = this;
                     this.a = bVar3;
                     this.b = i;
@@ -935,13 +935,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             });
         }
 
-        @Override // com.ss.avframework.livestreamv2.c.b.e
-        public void a(com.ss.avframework.livestreamv2.c.b bVar, int i, long j, Exception exc) {
-            com.ss.avframework.livestreamv2.c.b bVar2 = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
-            Handler b = com.ss.avframework.livestreamv2.c.b.g.a.b();
+        @Override // com.ss.avframework.livestreamv2.c_.b_.e
+        public void a(com.ss.avframework.livestreamv2.c_.b bVar, int i, long j, Exception exc) {
+            com.ss.avframework.livestreamv2.c_.b bVar2 = (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite");
+            Handler b = com.ss.avframework.livestreamv2.c_.b_.g.a.b();
             if (b != null && b.getLooper().getThread() != Thread.currentThread()) {
-                b.post(new Runnable(this, bVar2, i, j, exc) { // from class: com.ss.avframework.livestreamv2.c.b.a.8.2
-                    final /* synthetic */ com.ss.avframework.livestreamv2.c.b a;
+                b.post(new Runnable(this, bVar2, i, j, exc) { // from class: com.ss.avframework.livestreamv2.c_.b_.a_.8.2
+                    final /* synthetic */ com.ss.avframework.livestreamv2.c_.b a;
                     final /* synthetic */ int b;
                     final /* synthetic */ long c;
 
@@ -952,7 +952,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                     final /* synthetic */ AnonymousClass8 f555e;
 
                     {
-                        com.ss.avframework.livestreamv2.c.b bVar3 = (com.ss.avframework.livestreamv2.c.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.ss.avframework.livestreamv2.c.b.class, "com.byted.broadcast.lite");
+                        com.ss.avframework.livestreamv2.c_.b bVar3 = (com.ss.avframework.livestreamv2.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.ss.avframework.livestreamv2.c_.b_.class, "com.byted.broadcast.lite");
                         this.f555e = this;
                         this.a = bVar3;
                         this.b = i;
@@ -969,7 +969,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             }
             AVLog.a(Integer.valueOf(i), Long.valueOf(j), exc.toString());
             String str = "code2: " + j + ". Message: " + exc.getMessage() + ". Stack: " + Log.getStackTraceString(exc);
-            com.ss.avframework.livestreamv2.c.b.f.b bVar3 = a.this.z;
+            com.ss.avframework.livestreamv2.c_.b_.f_.b bVar3 = a.this.z;
             if (bVar3 != null) {
                 bVar3.a(i, str);
             }
@@ -980,10 +980,10 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(b.e eVar) {
         final b.e eVar2 = (b.e) ZeusTransformUtils.wrapperContextForParams(eVar, b.e.class, "com.byted.broadcast.lite");
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$hCUR5DoSwf3eHCjeskhRrD__0Ow
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$hCUR5DoSwf3eHCjeskhRrD__0Ow
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.b(eVar2);
@@ -999,7 +999,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     }
 
     /* compiled from: ClientImpl.java */
-    /* renamed from: com.ss.avframework.livestreamv2.c.b.a$5, reason: invalid class name */
+    /* renamed from: com.ss.avframework.livestreamv2.c_.b_.a$5, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     static /* synthetic */ class AnonymousClass5 {
         static final /* synthetic */ int[] a;
@@ -1064,10 +1064,10 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         return this.B.f() == a.d.GUEST;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b
+    @Override // com.ss.avframework.livestreamv2.c_.b
     public void a(b.d dVar) {
         final b.d dVar2 = (b.d) ZeusTransformUtils.wrapperContextForParams(dVar, b.d.class, "com.byted.broadcast.lite");
-        com.ss.avframework.livestreamv2.c.b.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c.b.-$$Lambda$a$jBR-ujy3lmhr97uAivpjhNX8bg8
+        com.ss.avframework.livestreamv2.c_.b_.g.a.a(new Runnable() { // from class: com.ss.avframework.livestreamv2.c_.b_.-$$Lambda$a$jBR-ujy3lmhr97uAivpjhNX8bg8
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.b(dVar2);
@@ -1080,12 +1080,12 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         this.P = (b.d) ZeusTransformUtils.wrapperContextForParams(dVar, b.d.class, "com.byted.broadcast.lite");
     }
 
-    public com.ss.avframework.livestreamv2.c.b.h.h m() {
+    public com.ss.avframework.livestreamv2.c_.b_.h_.h m() {
         return this.I;
     }
 
     private boolean o() {
-        a.C0038a a = com.ss.avframework.livestreamv2.k.a.a().a(1);
+        a.C0038a a = com.ss.avframework.livestreamv2.k_.a.a().a(1);
         if (a == null) {
             return true;
         }
@@ -1101,7 +1101,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     private void p() {
         this.E = false;
         AVLog.e("ClientImpl", "start() " + this);
-        this.z.a(com.ss.bytertc.engine.e.c.h(), com.ss.bytertc.engine.e.c.h());
+        this.z.a(com.ss.bytertc.engine.e_.c.h(), com.ss.bytertc.engine.e_.c.h());
         int a = this.x.a(true);
         if (a < 0) {
             this.ad.a(this, -1, a, new Exception("setClientRole failed"));
@@ -1110,29 +1110,29 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         if (this.B.m() > 0) {
             this.x.a(this.B.m());
         }
-        this.x.a(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-        this.x.b(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.a(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+        this.x.b(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
         w();
         u();
         boolean z = this.B.n() && this.Z;
         AVLog.g("ClientImpl", "LiveRtcEngine.enableLocalAudio(" + z + ")");
         g(z);
-        this.x.a(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-        this.x.b(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.a(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+        this.x.b(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
         if (this.B.getType() == a.h.VIDEO) {
             if (this.G == null) {
                 throw new AndroidRuntimeException("External video capturer should be set.");
             }
-            this.x.c(this.q ? com.ss.bytertc.engine.c.f.MUTE_STATE_ON : com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-            this.x.d(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-            this.x.a(com.ss.bytertc.engine.c.i.VIDEO_SOURCE_TYPE_EXTERNAL);
-            com.ss.avframework.livestreamv2.c.b.h.d a2 = this.G.a();
+            this.x.c(this.q ? com.ss.bytertc.engine.c_.f.MUTE_STATE_ON : com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+            this.x.d(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+            this.x.a(com.ss.bytertc.engine.c_.i.VIDEO_SOURCE_TYPE_EXTERNAL);
+            com.ss.avframework.livestreamv2.c_.b_.h_.d a2 = this.G.a();
             this.c = a2;
             a2.a(this.ah);
         } else {
             AVLog.g("ClientImpl", "LiveRtcEngine.enableLocalVideo(false)");
         }
-        this.x.a(new com.ss.bytertc.engine.e.b((j() == null || j().q() != a.g.CLIENT_MIX) ? 0 : 1), this.af);
+        this.x.a(new com.ss.bytertc.engine.e_.b((j() == null || j().q() != a.g.CLIENT_MIX) ? 0 : 1), this.af);
         a.l h = this.B.h();
         int a3 = this.x.a(Arrays.asList(new com.ss.bytertc.engine.h(h.a(), h.b(), h.e(), h.f(), h.c.SCALE_MODE_FIT_WITH_FILLING.a())));
         if (a3 < 0) {
@@ -1200,7 +1200,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     }
 
     private void r() {
-        com.ss.avframework.livestreamv2.c.b.h.d dVar;
+        com.ss.avframework.livestreamv2.c_.b_.h_.d dVar;
         this.b = true;
         this.o = false;
         AVLog.a(new Object[0]);
@@ -1231,7 +1231,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             }
         }
         this.l.clear();
-        com.ss.avframework.livestreamv2.c.b.a.b bVar = this.f551g;
+        com.ss.avframework.livestreamv2.c_.b_.a_.b bVar = this.f551g;
         if (bVar != null) {
             synchronized (bVar) {
                 this.f551g.a();
@@ -1240,7 +1240,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                 this.f551g = null;
             }
         }
-        com.ss.avframework.livestreamv2.c.b.a.f fVar = this.h;
+        com.ss.avframework.livestreamv2.c_.b_.a_.f fVar = this.h;
         if (fVar != null) {
             synchronized (fVar) {
                 this.h.a();
@@ -1250,8 +1250,8 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         }
         this.i = null;
         u();
-        this.x.a(com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
-        this.x.b(com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+        this.x.a(com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
+        this.x.b(com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
         g(false);
         this.C.g();
         this.C.h();
@@ -1281,7 +1281,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
 
     private void s() {
         this.s = true;
-        com.ss.avframework.livestreamv2.c.j a = this.v.a();
+        com.ss.avframework.livestreamv2.c_.j a = this.v.a();
         if (a == null) {
             return;
         }
@@ -1297,7 +1297,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         return false;
     }
 
-    public List<com.ss.avframework.livestreamv2.c.b.e.c> n() {
+    public List<com.ss.avframework.livestreamv2.c_.b_.e_.c> n() {
         ArrayList arrayList;
         synchronized (this.m) {
             ArrayList arrayList2 = new ArrayList();
@@ -1307,7 +1307,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             Iterator it = arrayList2.iterator();
             while (it.hasNext()) {
                 String str = (String) ZeusTransformUtils.preCheckCast(it.next(), String.class, "com.byted.broadcast.lite");
-                com.ss.avframework.livestreamv2.c.b.e.c a = new com.ss.avframework.livestreamv2.c.b.e.c().a(str).a(d(str));
+                com.ss.avframework.livestreamv2.c_.b_.e_.c a = new com.ss.avframework.livestreamv2.c_.b_.e_.c().a(str).a(d(str));
                 if (e(str) || str.equalsIgnoreCase(this.r)) {
                     arrayList.add(a);
                 }
@@ -1320,15 +1320,15 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         if (!this.f548d.containsKey(str) || this.B.g() != a.e.PK) {
             return true;
         }
-        com.ss.avframework.livestreamv2.c.b.h.i iVar = (com.ss.avframework.livestreamv2.c.b.h.i) ZeusTransformUtils.preCheckCast(this.f548d.get(str), com.ss.avframework.livestreamv2.c.b.h.i.class, "com.byted.broadcast.lite");
+        com.ss.avframework.livestreamv2.c_.b_.h_.i iVar = (com.ss.avframework.livestreamv2.c_.b_.h_.i) ZeusTransformUtils.preCheckCast(this.f548d.get(str), com.ss.avframework.livestreamv2.c_.b_.h_.i.class, "com.byted.broadcast.lite");
         return iVar != null && iVar.c();
     }
 
     private synchronized void t() {
         AVLog.e("ClientImpl", "current video sink wrappers count:" + this.f548d.size() + ",[" + this + "]");
-        Iterator<com.ss.avframework.livestreamv2.c.b.h.i> it = this.f548d.values().iterator();
+        Iterator<com.ss.avframework.livestreamv2.c_.b_.h_.i> it = this.f548d.values().iterator();
         while (it.hasNext()) {
-            com.ss.avframework.livestreamv2.c.b.h.i iVar = (com.ss.avframework.livestreamv2.c.b.h.i) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.h.i.class, "com.byted.broadcast.lite");
+            com.ss.avframework.livestreamv2.c_.b_.h_.i iVar = (com.ss.avframework.livestreamv2.c_.b_.h_.i) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.h_.i.class, "com.byted.broadcast.lite");
             AVLog.g("ClientImpl", "release " + iVar);
             iVar.a();
         }
@@ -1345,7 +1345,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     }
 
     private com.ss.bytertc.engine.h v() {
-        com.ss.bytertc.engine.e.c cVar = this.x;
+        com.ss.bytertc.engine.e_.c cVar = this.x;
         if (cVar != null) {
             return cVar.q();
         }
@@ -1353,7 +1353,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     }
 
     private void w() {
-        com.ss.avframework.livestreamv2.c.b.a.c cVar = this.H;
+        com.ss.avframework.livestreamv2.c_.b_.a_.c cVar = this.H;
         if (cVar != null && this.J != null) {
             int b = cVar.b();
             int c = this.H.c();
@@ -1365,40 +1365,40 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             }
             AVLog.g("ClientImpl", "LiveRtcEngine.setExternalAudioSource(true) and LiveRtcEngine.setExternalAudioSink(true)");
             this.x.a(a(c, b), a(b2, a));
-            com.ss.avframework.livestreamv2.c.b.a.b a2 = this.H.a();
+            com.ss.avframework.livestreamv2.c_.b_.a_.b a2 = this.H.a();
             this.f551g = a2;
             a2.a(this.ai);
-            this.h = new com.ss.avframework.livestreamv2.c.b.a.f(this.J, this.x);
+            this.h = new com.ss.avframework.livestreamv2.c_.b_.a_.f(this.J, this.x);
             return;
         }
         AVLog.g("ClientImpl", "LiveRtcEngine.setExternalAudioSource(false) and LiveRtcEngine.setExternalAudioSink(false)");
         this.x.j();
     }
 
-    private com.ss.bytertc.engine.c.b a(int i, int i2) {
-        com.ss.bytertc.engine.c.d dVar;
-        com.ss.bytertc.engine.c.a aVar = com.ss.bytertc.engine.c.a.AUDIO_CHANNEL_MONO;
+    private com.ss.bytertc.engine.c_.b a(int i, int i2) {
+        com.ss.bytertc.engine.c_.d dVar;
+        com.ss.bytertc.engine.c_.a aVar = com.ss.bytertc.engine.c_.a.AUDIO_CHANNEL_MONO;
         if (i == 1) {
-            aVar = com.ss.bytertc.engine.c.a.AUDIO_CHANNEL_MONO;
+            aVar = com.ss.bytertc.engine.c_.a.AUDIO_CHANNEL_MONO;
         } else if (i == 2) {
-            aVar = com.ss.bytertc.engine.c.a.AUDIO_CHANNEL_STEREO;
+            aVar = com.ss.bytertc.engine.c_.a.AUDIO_CHANNEL_STEREO;
         }
-        com.ss.bytertc.engine.c.d dVar2 = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_8000;
+        com.ss.bytertc.engine.c_.d dVar2 = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_8000;
         if (i2 == 8000) {
-            dVar = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_8000;
+            dVar = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_8000;
         } else if (i2 == 16000) {
-            dVar = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_16000;
+            dVar = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_16000;
         } else if (i2 == 32000) {
-            dVar = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_32000;
+            dVar = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_32000;
         } else if (i2 == 44100) {
-            dVar = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_44100;
+            dVar = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_44100;
         } else if (i2 == 48000) {
-            dVar = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_48000;
+            dVar = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_48000;
         } else {
-            dVar = com.ss.bytertc.engine.c.d.AUDIO_SAMPLE_RATE_44100;
+            dVar = com.ss.bytertc.engine.c_.d.AUDIO_SAMPLE_RATE_44100;
             AVLog.h("ClientImpl", "generateAudioForamt audio sample rate error samples:" + i2);
         }
-        return new com.ss.bytertc.engine.c.b(dVar, aVar);
+        return new com.ss.bytertc.engine.c_.b(dVar, aVar);
     }
 
     private void g(boolean z) {
@@ -1412,9 +1412,9 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
     }
 
     private void x() {
-        this.z.a(com.ss.bytertc.engine.e.c.h(), com.ss.bytertc.engine.e.c.h());
+        this.z.a(com.ss.bytertc.engine.e_.c.h(), com.ss.bytertc.engine.e_.c.h());
         if (this.B.w()) {
-            this.x.a(com.ss.bytertc.engine.c.c.AUDIO_PLAYBACK_DEVICE_SPEAKERPHONE);
+            this.x.a(com.ss.bytertc.engine.c_.c.AUDIO_PLAYBACK_DEVICE_SPEAKERPHONE);
         }
         boolean z = true;
         int a = this.x.a(true);
@@ -1425,25 +1425,25 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
         if (this.B.m() > 0) {
             this.x.a(this.B.m());
         }
-        this.x.a(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-        this.x.b(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
+        this.x.a(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+        this.x.b(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
         w();
         u();
         g(false);
-        this.x.a(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-        this.x.b(this.f549e ? com.ss.bytertc.engine.c.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c.f.MUTE_STATE_ON);
+        this.x.a(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+        this.x.b(this.f549e ? com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF : com.ss.bytertc.engine.c_.f.MUTE_STATE_ON);
         if (this.B.getType() == a.h.VIDEO) {
             if (this.G == null) {
                 throw new AndroidRuntimeException("External video capturer should be set.");
             }
-            this.x.c(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-            this.x.d(com.ss.bytertc.engine.c.f.MUTE_STATE_OFF);
-            this.x.a(com.ss.bytertc.engine.c.i.VIDEO_SOURCE_TYPE_EXTERNAL);
-            com.ss.avframework.livestreamv2.c.b.h.d a2 = this.G.a();
+            this.x.c(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+            this.x.d(com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF);
+            this.x.a(com.ss.bytertc.engine.c_.i.VIDEO_SOURCE_TYPE_EXTERNAL);
+            com.ss.avframework.livestreamv2.c_.b_.h_.d a2 = this.G.a();
             this.c = a2;
             a2.a(this.ah);
         }
-        this.x.a(new com.ss.bytertc.engine.e.b((j() == null || j().q() != a.g.CLIENT_MIX) ? 0 : 1), this.af);
+        this.x.a(new com.ss.bytertc.engine.e_.b((j() == null || j().q() != a.g.CLIENT_MIX) ? 0 : 1), this.af);
         a.l h = this.B.h();
         int a3 = this.x.a(Arrays.asList(new com.ss.bytertc.engine.h(h.a(), h.b(), h.e(), h.f(), h.b.MaintainQuality.a())));
         if (a3 < 0) {
@@ -1479,7 +1479,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: ClientImpl.java */
-    /* renamed from: com.ss.avframework.livestreamv2.c.b.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.avframework.livestreamv2.c_.b_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public class RunnableC0027a implements Runnable {
         final /* synthetic */ a a;
@@ -1497,18 +1497,18 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                 } else {
                     AVLog.a(5, "ClientImpl", "Did not report status,needPublishFrame = " + this.a.o, null, "InteractLogService.onInteractStatus", 10000);
                 }
-                if (!this.b || com.ss.avframework.livestreamv2.c.b.g.a.c() == null) {
+                if (!this.b || com.ss.avframework.livestreamv2.c_.b_.g.a.c() == null) {
                     return;
                 }
-                com.ss.avframework.livestreamv2.c.b.g.a.a(this, this.a.B.p() * 1000);
+                com.ss.avframework.livestreamv2.c_.b_.g.a.a(this, this.a.B.p() * 1000);
             }
         }
 
         private void a(e.a aVar) {
             int i;
-            com.ss.avframework.livestreamv2.c.b.f.i c;
-            com.ss.avframework.livestreamv2.c.b.f.i c2;
-            com.ss.avframework.livestreamv2.c.b.h.d dVar = this.a.c;
+            com.ss.avframework.livestreamv2.c_.b_.f_.i c;
+            com.ss.avframework.livestreamv2.c_.b_.f_.i c2;
+            com.ss.avframework.livestreamv2.c_.b_.h_.d dVar = this.a.c;
             int i2 = 0;
             if (dVar == null || (c2 = dVar.c()) == null) {
                 i = 0;
@@ -1519,7 +1519,7 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
                     i = AVMDLDataLoader.KeyIsEnableEventInfo;
                 }
             }
-            com.ss.avframework.livestreamv2.c.b.a.b bVar = this.a.f551g;
+            com.ss.avframework.livestreamv2.c_.b_.a_.b bVar = this.a.f551g;
             if (bVar != null && (c = bVar.c()) != null) {
                 i2 = (int) (c.a() + 0.5d);
                 aVar.m = c.b();
@@ -1541,13 +1541,13 @@ public class a implements com.ss.avframework.livestreamv2.c.b {
             if (this.b) {
                 this.b = false;
                 if (this.a.B.a() != null) {
-                    com.ss.avframework.livestreamv2.c.b.g.a.c(this);
+                    com.ss.avframework.livestreamv2.c_.b_.g.a.c(this);
                 }
             }
         }
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+    public void a(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
         this.B = bVar;
     }
 

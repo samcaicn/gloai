@@ -12,7 +12,7 @@ import android.view.ViewGroup;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import com.bytedance.android.live.core.utils.ae;
-import com.bytedance.android.live.core.utils.c;
+import com.bytedance.android.live.core.utils.c_;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.sti.framework.ITiltedIconTemplate;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

@@ -17,24 +17,24 @@ import com.LanSongSDK.box.LSOGreenMattingType;
 import com.lansosdk.box.LSOFrameLayout;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.luxin.yichuang.zb.ZbSettingConfig;
-import f.a.c.a1;
-import f.a.c.d0;
-import f.a.c.e0;
-import f.a.c.i0;
-import f.a.c.l0;
-import f.a.c.m0;
-import f.a.c.m1;
-import f.a.c.n0;
-import f.a.c.n1;
-import f.a.c.o;
-import f.a.c.q0;
-import f.a.c.r0;
-import f.a.c.s;
-import f.a.c.s0;
-import f.a.c.u0;
-import f.a.c.v0;
-import f.a.c.x0;
-import f.w.a.m.i;
+import glide.a_.c_.a1;
+import glide.a_.c_.d0;
+import glide.a_.c_.e0;
+import glide.a_.c_.i0;
+import glide.a_.c_.l0;
+import glide.a_.c_.m0;
+import glide.a_.c_.m1;
+import glide.a_.c_.n0;
+import glide.a_.c_.n1;
+import glide.a_.c_.o;
+import glide.a_.c_.q0;
+import glide.a_.c_.r0;
+import glide.a_.c_.s;
+import glide.a_.c_.s0;
+import glide.a_.c_.u0;
+import glide.a_.c_.v0;
+import glide.a_.c_.x0;
+import glide.w_.a.m.i;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -67,7 +67,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
 
         public void onTextureUpdate(int i, int i2) {
             if (LSOSegmentLiveTest.this.d == null) {
-                f.w.a.m.a.a("_onCreateFullScreen:getHeight():" + LSOSegmentLiveTest.this.getHeight());
+                glide.w_.a.m.a.a("_onCreateFullScreen:getHeight():" + LSOSegmentLiveTest.this.getHeight());
                 LSOSegmentLiveTest.this.d = new n1(LSOSegmentLiveTest.this.getContext(), LSOSegmentLiveTest.this.getWidth(), LSOSegmentLiveTest.this.b);
             }
             LSOSegmentLiveTest.this.f241f.onCreate();
@@ -81,7 +81,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
 
         public void onTextureUpdate(int i, int i2) {
             if (LSOSegmentLiveTest.this.d != null) {
-                f.w.a.m.a.a("onPause_onTextureUpdate:getViewHeight():" + LSOSegmentLiveTest.this.getViewHeight());
+                glide.w_.a.m.a.a("onPause_onTextureUpdate:getViewHeight():" + LSOSegmentLiveTest.this.getViewHeight());
                 LSOSegmentLiveTest.this.d.m1(LSOSegmentLiveTest.this.a, LSOSegmentLiveTest.this.b, LSOSegmentLiveTest.this.getSurfaceTexture(), LSOSegmentLiveTest.this.getViewWidth(), LSOSegmentLiveTest.this.b);
             }
         }
@@ -164,8 +164,8 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
 
     public LSOSegmentLiveTest(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        this.a = f.w.a.m.c.y();
-        this.b = f.w.a.m.c.x();
+        this.a = glide.w_.a.m.c.y();
+        this.b = glide.w_.a.m.c.x();
         this.g = false;
         this.h = null;
         this.j = true;
@@ -346,7 +346,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
     }
 
     public void k() {
-        this.b = f.r.a.g.a.b;
+        this.b = glide.r_.a.g.a.b;
         n1 n1Var = this.d;
         if (n1Var != null) {
             n1Var.c();
@@ -356,7 +356,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
     }
 
     public void l() {
-        this.b = f.w.a.m.c.x();
+        this.b = glide.w_.a.m.c.x();
         n1 n1Var = this.d;
         if (n1Var != null) {
             n1Var.c();
@@ -374,7 +374,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
         if (getSurfaceTexture() != null) {
             this.d.b1(this.g);
             if (this.d != null) {
-                f.w.a.m.a.a("start:getViewHeight():" + getViewHeight());
+                glide.w_.a.m.a.a("start:getViewHeight():" + getViewHeight());
                 this.d.W0(getSurfaceTexture(), getViewWidth(), this.b);
                 boolean n1 = this.d.n1();
                 m = n1;
@@ -397,7 +397,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
             return;
         }
         if (this.d == null) {
-            f.w.a.m.a.a("isTextureAvailable() && listener != null_onCreateFullScreen:getHeight():" + getHeight());
+            glide.w_.a.m.a.a("isTextureAvailable() && listener != null_onCreateFullScreen:getHeight():" + getHeight());
             this.d = new n1(getContext(), getWidth(), this.b);
         }
         n0Var.onCreate();
@@ -425,10 +425,10 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
             if (motionEvent2.getX() - motionEvent.getX() > f4 && z) {
                 this.l.a(3);
             }
-            if (motionEvent.getY() - motionEvent2.getY() > f4 && !z && motionEvent.getY() < f.w.a.m.c.x() - f.w.a.m.c.i(60.0f)) {
+            if (motionEvent.getY() - motionEvent2.getY() > f4 && !z && motionEvent.getY() < glide.w_.a.m.c.x() - glide.w_.a.m.c.i(60.0f)) {
                 this.l.a(0);
             }
-            if (motionEvent2.getY() - motionEvent.getY() > f4 && !z && motionEvent.getY() > f.w.a.m.c.i(60.0f)) {
+            if (motionEvent2.getY() - motionEvent.getY() > f4 && !z && motionEvent.getY() > glide.w_.a.m.c.i(60.0f)) {
                 this.l.a(1);
             }
         }
@@ -528,7 +528,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
         long j2;
         float f3;
         float f4;
-        f.w.a.m.a.b("aaav", "setBackGroundPath：" + str);
+        glide.w_.a.m.a.b("aaav", "setBackGroundPath：" + str);
         if (!fileExist(str)) {
             if (e0Var != null) {
                 e0Var.onError("setBackGroundPath error. path is not exist. path" + str);
@@ -540,7 +540,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
         long j3 = 0;
         while (it.hasNext()) {
             float length = ((((float) new File(it.next().getPendantBgPath()).length()) * 1.0f) / 1024.0f) / 1024.0f;
-            f.w.a.m.a.b("aaau", "挂件size:" + length);
+            glide.w_.a.m.a.b("aaau", "挂件size:" + length);
             if (length > 30.0f) {
                 f3 = (float) j3;
                 f4 = 14.0f;
@@ -550,7 +550,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
             }
             j3 = f3 + (length * f4);
         }
-        f.w.a.m.a.b("aaau", "挂件加载预估时间_loadGjPredictTime:" + j3);
+        glide.w_.a.m.a.b("aaau", "挂件加载预估时间_loadGjPredictTime:" + j3);
         if (j3 > 1400) {
             j3 = 1400;
         }
@@ -578,7 +578,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
         try {
             if (!isBitmapSuffix(getFileSuffix(str))) {
                 float length2 = ((((float) new File(str).length()) * 1.0f) / 1024.0f) / 1024.0f;
-                f.w.a.m.a.b("aaau", "切换背景视频文件大小:" + length2 + "MB，路径：" + str);
+                glide.w_.a.m.a.b("aaau", "切换背景视频文件大小:" + length2 + "MB，路径：" + str);
                 long j4 = length2 * (length2 > 20.0f ? 4.0f : 5.0f);
                 if (j4 <= 800) {
                     r17 = j4;
@@ -597,7 +597,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
                 } else {
                     j = j6;
                 }
-                f.w.a.m.a.b("aaau", "延时设置视频_delayedTime:" + j);
+                glide.w_.a.m.a.b("aaau", "延时设置视频_delayedTime:" + j);
                 this.h = str;
                 AudioAttributes build = i.a("is_open_voice_alarm") ? new AudioAttributes.Builder().setUsage(4).setContentType(2).build() : null;
                 if (j <= 0) {
@@ -612,7 +612,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
             }
             try {
                 float length3 = ((((float) new File(str).length()) * 1.0f) / 1024.0f) / 1024.0f;
-                f.w.a.m.a.b("aaau", "切换背景图片文件大小:" + length3 + "MB，路径：" + str);
+                glide.w_.a.m.a.b("aaau", "切换背景图片文件大小:" + length3 + "MB，路径：" + str);
                 long j7 = length3 * (length3 > 20.0f ? 6.0f : 7.0f);
                 long j8 = j3 - (j7 <= 800 ? j7 : 800L);
                 r15 = j8 <= 1000 ? j8 : 1000L;
@@ -629,7 +629,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
                     j2 = r15;
                 }
                 this.h = str;
-                f.w.a.m.a.b("aaau", "延时设置图片_delayedTime:" + j2);
+                glide.w_.a.m.a.b("aaau", "延时设置图片_delayedTime:" + j2);
                 if (j2 <= 0) {
                     this.d.Q0(str, e0Var);
                     return;
@@ -650,7 +650,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
     }
 
     public void setBackGroundPath(String str, float f2, e0 e0Var) {
-        f.w.a.m.a.b("aaav", "setBackGroundPath：" + str);
+        glide.w_.a.m.a.b("aaav", "setBackGroundPath：" + str);
         if (!fileExist(str)) {
             if (e0Var != null) {
                 e0Var.onError("setBackGroundPath error. path is not exist. path" + str);
@@ -694,7 +694,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
         this.d.T0(lSOCameraSizeType);
     }
 
-    public void setFilter(f.a.b.c cVar) {
+    public void setFilter(glide.a_.b_.c cVar) {
         n1 n1Var = this.d;
         if (n1Var != null) {
             n1Var.X0(cVar);
@@ -814,7 +814,7 @@ public class LSOSegmentLiveTest extends LSOFrameLayout implements GestureDetecto
         if (getSurfaceTexture() != null) {
             this.d.b1(this.g);
             if (this.d != null) {
-                f.w.a.m.a.a("start:getViewHeight():" + getViewHeight());
+                glide.w_.a.m.a.a("start:getViewHeight():" + getViewHeight());
                 this.d.W0(getSurfaceTexture(), getViewWidth(), this.b);
                 boolean n1 = this.d.n1();
                 m = n1;

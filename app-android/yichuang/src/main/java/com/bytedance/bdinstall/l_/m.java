@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 import android.content.Context;
 import android.content.Intent;
@@ -49,7 +49,7 @@ public class m {
         d = NetworkUtils.getNetworkType(this.b);
         IntentFilter intentFilter = new IntentFilter();
         intentFilter.addAction("android.net.conn.CONNECTIVITY_CHANGE");
-        a = new PluginBroadcastReceiver() { // from class: com.bytedance.bdinstall.l.m.1
+        a = new PluginBroadcastReceiver() { // from class: com.bytedance.bdinstall.l_.m.1
             public void onReceive(Context context, Intent intent) {
                 NetworkUtils.NetworkType unused = m.d = NetworkUtils.getNetworkType((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(m.this.b, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                 com.bytedance.bdinstall.q.a("NetworkStatusProvider init broadcast receive that network type is " + m.d.name());

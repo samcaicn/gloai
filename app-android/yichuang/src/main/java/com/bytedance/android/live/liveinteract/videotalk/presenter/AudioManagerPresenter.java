@@ -14,8 +14,8 @@ import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.a.b;
 import com.bytedance.ies.sdk.widgets.a;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.CompositeDisposable;
@@ -125,12 +125,12 @@ public final class AudioManagerPresenter extends b<IView> implements g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         IView iView;
         IView iView2;
         IView iView3;
         IView iView4;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         l.d(bVar2, "message");
         if (getViewInterface() == null) {
             return;
@@ -197,7 +197,7 @@ public final class AudioManagerPresenter extends b<IView> implements g {
             return;
         }
         this.mIsSilencing = true;
-        this.mSubscriptions.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).silence(this.mRoom.getId(), toUserId, silenceType).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.presenter.AudioManagerPresenter$silence$1
+        this.mSubscriptions.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).silence(this.mRoom.getId(), toUserId, silenceType).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.presenter.AudioManagerPresenter$silence$1
             public /* synthetic */ void accept(Object obj) {
                 accept((com.bytedance.android.live.network.response.d<Void>) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
@@ -234,7 +234,7 @@ public final class AudioManagerPresenter extends b<IView> implements g {
             return;
         }
         this.mIsUnSilencing = true;
-        this.mSubscriptions.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).unSilence(this.mRoom.getId(), toUserId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.presenter.AudioManagerPresenter$unSilence$1
+        this.mSubscriptions.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).unSilence(this.mRoom.getId(), toUserId).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<Void>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.presenter.AudioManagerPresenter$unSilence$1
             public /* synthetic */ void accept(Object obj) {
                 accept((com.bytedance.android.live.network.response.d<Void>) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
@@ -276,6 +276,6 @@ public final class AudioManagerPresenter extends b<IView> implements g {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void logThrowable(Throwable t) {
-        com.bytedance.android.live.core.b.a.a(6, this.TAG, t.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, this.TAG, t.getStackTrace());
     }
 }

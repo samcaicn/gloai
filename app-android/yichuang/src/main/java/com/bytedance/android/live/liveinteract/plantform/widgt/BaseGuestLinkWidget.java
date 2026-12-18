@@ -25,8 +25,8 @@ import com.bytedance.android.live.liveinteract.videotalk.dialog.InteractBeautyPr
 import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.event.v;
-import com.bytedance.android.livesdk.chatroom.g.d;
-import com.bytedance.android.livesdk.chatroom.g.e;
+import com.bytedance.android.livesdk.chatroom.g_.d;
+import com.bytedance.android.livesdk.chatroom.g_.e;
 import com.bytedance.android.livesdk.chatroom.model.w;
 import com.bytedance.android.livesdk.chatroom.widget.RoomWidget;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
@@ -153,7 +153,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IRtcConfigInvocation
-    public abstract void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar);
+    public abstract void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar);
 
     public BaseGuestLinkWidget(com.bytedance.android.live.linkpk.a aVar) {
         com.bytedance.android.live.linkpk.a aVar2 = (com.bytedance.android.live.linkpk.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite");
@@ -475,7 +475,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
     @Override // com.bytedance.android.live.liveinteract.plantform.core.IGuestLinkListener
     public void onSysKickOut(ch chVar) {
         l.d(chVar, "message");
-        com.bytedance.android.live.liveinteract.api.c.c.a("server_sys_kickout", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), getDataHolder());
+        com.bytedance.android.live.liveinteract.api.c_.c.a("server_sys_kickout", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), getDataHolder());
         leaveChannel("sys_kick_out");
     }
 
@@ -514,7 +514,7 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.ILinkInListener
     public void onJoinFailed(Throwable throwable) {
-        if (!ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.base.c.b.class)) {
+        if (!ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.base.c_.b.class)) {
             SettingKey<Boolean> settingKey = LiveConfigSettingKeys.LIVE_TURN_ON_OPT_ENABLE;
             l.b(settingKey, "LiveConfigSettingKeys.LIVE_TURN_ON_OPT_ENABLE");
             Object value = settingKey.getValue();
@@ -524,9 +524,9 @@ public abstract class BaseGuestLinkWidget<T extends h.c> extends RoomWidget impl
             }
         }
         InteractALogUtils.a("join channel failed", throwable != null ? throwable.getMessage() : null);
-        com.bytedance.android.live.core.d.a aVar = (com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(!ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.core.d.a.class) ? null : throwable, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.core.d.a aVar = (com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(!ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.core.d.a_.class) ? null : throwable, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite");
         au.a(aVar != null ? aVar.c() : null);
-        com.bytedance.android.live.liveinteract.api.c.c.a("join_fail", throwable);
+        com.bytedance.android.live.liveinteract.api.c_.c.a("join_fail", throwable);
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.base.ILinkInListener

@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.log.impl.a;
+package com.bytedance.sdk.component.log.impl.a_;
 
 import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;

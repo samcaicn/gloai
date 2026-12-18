@@ -37,7 +37,7 @@ public final class a {
         String str = ab.a;
         long b2 = a.b(str, -1L);
         if (b2 != -1) {
-            return System.currentTimeMillis() >= b2 + (((Long) com.mob.commons.b.a(m.a("005%babgchKbh"), 2592000L)).longValue() * 1000);
+            return System.currentTimeMillis() >= b2 + (((Long) com.mob.commons.b_.a(m.a("005%babgchKbh"), 2592000L)).longValue() * 1000);
         }
         ab.a().a(str, System.currentTimeMillis());
         return false;
@@ -111,7 +111,7 @@ public final class a {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public com.mob.commons.a.C0139a b() {
+        public com.mob.commons.a_.C0139a b() {
             /*
                 r10 = this;
                 java.lang.String r0 = ":"
@@ -212,7 +212,7 @@ public final class a {
                 r2.d(r0)
                 return r1
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a.b.b():com.mob.commons.a$a");
+            throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a_.b.b():com.mob.commons.a$a");
         }
 
         private String a(long j) {
@@ -318,7 +318,7 @@ public final class a {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public static com.mob.commons.a.c a(java.lang.String r3) {
+        public static com.mob.commons.a_.c a(java.lang.String r3) {
             /*
                 boolean r0 = android.text.TextUtils.isEmpty(r3)
                 r1 = 0
@@ -366,7 +366,7 @@ public final class a {
             L4f:
                 return r1
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a.c.a(java.lang.String):com.mob.commons.a$c");
+            throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a_.c.a(java.lang.String):com.mob.commons.a$c");
         }
 
         public HashMap<String, Object> b() {
@@ -419,10 +419,10 @@ public final class a {
     public void a(final MobProduct mobProduct, final com.mob.tools.utils.e<Void> eVar) {
         MobLog.getInstance().d("di init", new Object[0]);
         DH.RequestBuilder grammaticalGender = DH.requester(MobSDK.getContext()).getAdvertisingID().getCarrier().getMemoryInfo().getSizeInfo().cx().isRooted().getDeviceType().checkPad().getScreenSize().getDetailNetworkTypeForStatic().getODH().getOD().getAppLastUpdateTime().getMIUIVersion().getInnerAppLanguage().getGrammaticalGender();
-        if (((Integer) com.mob.commons.b.a("ndi", 0)).intValue() == 1) {
+        if (((Integer) com.mob.commons.b_.a("ndi", 0)).intValue() == 1) {
             grammaticalGender.getLATime(m.a("028j7ba-bgbj*dgcadg>gd=bd!jebKdgDgLfi6fdbCba6dKbhbj!g-cg(g")).getLATime(m.a("035j@baQbgbj_dgcadg,gdGbd'j^deKbgafeKbgdgAg7bfdg:dgg,bg<cOchdgbjcgbdYe")).getLATime(m.a("028jVba@bgbjOdgcadgNgd6bdYje8bi%a6cfdg0dgg.bg(cSchdgbjbadd")).getLATime(m.a("005j+baYbgb")).getLATime(m.a("012jZba,bgbjDdgcadg*gdKbd")).getLATime(m.a("018j,ba>bgbj[dgcadgIgdMbdMj9bedgCd0bhdg")).getLATime(m.a("045jMba;bgbj'dgcadg8gd:bdHjWbedgMd3bhdg?j*dfOj(dg6dggGbg:cAchdgbfcdbgWcEchOd bh.hQbhbg2cgUbjcgbdPe"));
         }
-        grammaticalGender.request(new DH.DHResponder() { // from class: com.mob.commons.a.1
+        grammaticalGender.request(new DH.DHResponder() { // from class: com.mob.commons.a_.1
             /* JADX WARN: Removed duplicated region for block: B:13:0x008c A[Catch: all -> 0x00a9, Merged into TryCatch #1 {all -> 0x00ac, blocks: (B:3:0x0001, B:4:0x0007, B:28:0x00ab, B:6:0x0008, B:11:0x002e, B:13:0x008c, B:15:0x0092, B:16:0x0094, B:19:0x00a2, B:24:0x009d), top: B:2:0x0001 }] */
             @Override // com.mob.tools.utils.DH.DHResponder
             /*
@@ -433,19 +433,19 @@ public final class a {
                 /*
                     r12 = this;
                     r0 = 0
-                    com.mob.commons.a r1 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> Lac
-                    byte[] r1 = com.mob.commons.a.a(r1)     // Catch: java.lang.Throwable -> Lac
+                    com.mob.commons.a r1 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> Lac
+                    byte[] r1 = com.mob.commons.a_.a(r1)     // Catch: java.lang.Throwable -> Lac
                     monitor-enter(r1)     // Catch: java.lang.Throwable -> Lac
-                    com.mob.commons.a r2 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r2 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
                     java.lang.String r3 = com.mob.commons.e.a     // Catch: java.lang.Throwable -> La9
-                    java.lang.String r2 = com.mob.commons.a.a(r2, r3, r13)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r3 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    java.util.HashMap r3 = com.mob.commons.a.b(r3)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r4 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    boolean r4 = com.mob.commons.a.a(r4, r3, r13)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r5 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    boolean r5 = com.mob.commons.a.c(r5)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r6 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
+                    java.lang.String r2 = com.mob.commons.a_.a(r2, r3, r13)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r3 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    java.util.HashMap r3 = com.mob.commons.a_.b(r3)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r4 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    boolean r4 = com.mob.commons.a_.a(r4, r3, r13)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r5 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    boolean r5 = com.mob.commons.a_.c(r5)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r6 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
                     r7 = 0
                     r8 = 1
                     if (r4 != 0) goto L2d
@@ -457,10 +457,10 @@ public final class a {
                 L2d:
                     r9 = 1
                 L2e:
-                    com.mob.commons.a.a(r6, r9)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r6 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a_.a(r6, r9)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r6 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
                     com.mob.commons.MobProduct r9 = r2     // Catch: java.lang.Throwable -> La9
-                    boolean r6 = com.mob.commons.a.a(r6, r3, r9, r13)     // Catch: java.lang.Throwable -> La9
+                    boolean r6 = com.mob.commons.a_.a(r6, r3, r9, r13)     // Catch: java.lang.Throwable -> La9
                     com.mob.tools.log.NLog r9 = com.mob.tools.MobLog.getInstance()     // Catch: java.lang.Throwable -> La9
                     java.lang.StringBuilder r10 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> La9
                     r10.<init>()     // Catch: java.lang.Throwable -> La9
@@ -482,27 +482,27 @@ public final class a {
                     r10.<init>()     // Catch: java.lang.Throwable -> La9
                     java.lang.String r11 = ", udif:"
                     r10.append(r11)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r11 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    boolean r11 = com.mob.commons.a.d(r11)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r11 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    boolean r11 = com.mob.commons.a_.d(r11)     // Catch: java.lang.Throwable -> La9
                     r10.append(r11)     // Catch: java.lang.Throwable -> La9
                     java.lang.String r10 = r10.toString()     // Catch: java.lang.Throwable -> La9
                     r8[r7] = r10     // Catch: java.lang.Throwable -> La9
                     r9.d(r5, r8)     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a r5 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    boolean r5 = com.mob.commons.a.d(r5)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r5 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    boolean r5 = com.mob.commons.a_.d(r5)     // Catch: java.lang.Throwable -> La9
                     if (r5 == 0) goto L99
                     boolean r5 = android.text.TextUtils.isEmpty(r2)     // Catch: java.lang.Throwable -> La9
                     if (r5 == 0) goto L94
                     java.lang.String r2 = com.mob.commons.e.a     // Catch: java.lang.Throwable -> La9
                 L94:
-                    com.mob.commons.a r5 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a.a(r5, r3, r2, r13)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r5 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a_.a(r5, r3, r2, r13)     // Catch: java.lang.Throwable -> La9
                 L99:
                     if (r4 != 0) goto L9d
                     if (r6 == 0) goto La2
                 L9d:
-                    com.mob.commons.a r13 = com.mob.commons.a.this     // Catch: java.lang.Throwable -> La9
-                    com.mob.commons.a.a(r13, r3)     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a r13 = com.mob.commons.a_.this     // Catch: java.lang.Throwable -> La9
+                    com.mob.commons.a_.a(r13, r3)     // Catch: java.lang.Throwable -> La9
                 La2:
                     monitor-exit(r1)     // Catch: java.lang.Throwable -> La9
                     com.mob.tools.utils.e r13 = r3
@@ -518,7 +518,7 @@ public final class a {
                     r1.a(r0)
                     throw r13
                 */
-                throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a.AnonymousClass1.onResponse(com.mob.tools.utils.DH$DHResponse):void");
+                throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a_.AnonymousClass1.onResponse(com.mob.tools.utils.DH$DHResponse):void");
             }
         });
     }
@@ -545,7 +545,7 @@ public final class a {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        public static com.mob.commons.a.C0139a a(java.lang.String r12) {
+        public static com.mob.commons.a_.C0139a a(java.lang.String r12) {
             /*
                 boolean r0 = android.text.TextUtils.isEmpty(r12)
                 r1 = 0
@@ -642,7 +642,7 @@ public final class a {
             Lae:
                 return r1
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a.C0139a.a(java.lang.String):com.mob.commons.a$a");
+            throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.a_.C0139a.a(java.lang.String):com.mob.commons.a$a");
         }
 
         public HashMap<String, Object> b() {
@@ -691,7 +691,7 @@ public final class a {
         } catch (Throwable th) {
             MobLog.getInstance().w(th);
         }
-        if (!com.mob.commons.b.c()) {
+        if (!com.mob.commons.b_.c()) {
             return null;
         }
         C0139a j = ab.a().j();
@@ -703,7 +703,7 @@ public final class a {
         hashMap.put(m.a("005(bdbiba!de"), DH.SyncMtd.getModel());
         hashMap.put(m.a("007IcdEbag=bibhca"), DH.SyncMtd.getManufacturer());
         hashMap.put("admt", dHResponse.getAdvertisingID());
-        hashMap.put("oamt", com.mob.tools.b.c.a(MobSDK.getContext()).d().ah());
+        hashMap.put("oamt", com.mob.tools.b_.c.a(MobSDK.getContext()).d().ah());
         hashMap.put("btt", Long.valueOf(SystemClock.elapsedRealtime()));
         hashMap.put(m.a("004Hbhbabgba"), y.a().e());
         hashMap.put("v", y.a().b());
@@ -774,7 +774,7 @@ public final class a {
     }
 
     private boolean a(MobProduct mobProduct, HashMap<String, Object> hashMap, DH.DHResponse dHResponse) {
-        if (!com.mob.commons.b.c()) {
+        if (!com.mob.commons.b_.c()) {
             return false;
         }
         HashMap<String, Object> hashMap2 = new HashMap<>();
@@ -816,7 +816,7 @@ public final class a {
     /* JADX INFO: Access modifiers changed from: private */
     public void a(HashMap<String, Object> hashMap, String str, DH.DHResponse dHResponse) {
         try {
-            if (com.mob.commons.b.c()) {
+            if (com.mob.commons.b_.c()) {
                 HashMap hashMap2 = (HashMap) hashMap.get(m.a("010Eba^dNbbbg.ad@ccAc<cdbi"));
                 HashMap hashMap3 = new HashMap();
                 hashMap3.put(m.a("005gFbicf2dc"), ac.a().b());
@@ -861,7 +861,7 @@ public final class a {
                 String str3 = i.a().a("dg") + m.a("006j7babgOcEcdbi");
                 HashMap<String, String> hashMap7 = new HashMap<>();
                 hashMap7.put(m.a("0136cidgBd*bhficcbaJdcg.bg3g;ca"), aa.c());
-                hashMap7.put(m.a("004Bbdbibgba"), com.mob.tools.b.c.a(MobSDK.getContext()).d().ai());
+                hashMap7.put(m.a("004Bbdbibgba"), com.mob.tools.b_.c.a(MobSDK.getContext()).d().ai());
                 if ("200".equals(String.valueOf(HashonHelper.fromJson(networkHelper.httpPostNew(str3, hashMap6, hashMap7, networkTimeOut)).get(m.a("0069dg9gbg;bedg"))))) {
                     ab.a().a(ab.a, System.currentTimeMillis());
                 }
@@ -873,7 +873,7 @@ public final class a {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(final HashMap<String, Object> hashMap) {
-        p.a(p.a(p.c), new o() { // from class: com.mob.commons.a.2
+        p.a(p.a(p.c), new o() { // from class: com.mob.commons.a_.2
             @Override // com.mob.commons.o
             public boolean a(FileLocker fileLocker) {
                 ResHelper.writeToFileNoCompress(a.this.d(), a.b(DH.SyncMtd.getModel(), hashMap));
@@ -910,7 +910,7 @@ public final class a {
             z2 = true;
         }
         Object obj2 = hashMap2.get(m.a("004(biEbVbgba"));
-        String ah = com.mob.tools.b.c.a(MobSDK.getContext()).d().ah();
+        String ah = com.mob.tools.b_.c.a(MobSDK.getContext()).d().ah();
         if ((obj2 != null || TextUtils.isEmpty(ah)) && (obj2 == null || String.valueOf(obj2).equals(ah))) {
             i = 0;
         } else {
@@ -997,7 +997,7 @@ public final class a {
             hashMap2.put("gramgendt", Integer.valueOf(grammaticalGender));
             z = true;
         }
-        if (((Integer) com.mob.commons.b.a("ndi", 0)).intValue() == 1) {
+        if (((Integer) com.mob.commons.b_.a("ndi", 0)).intValue() == 1) {
             String str = (String) hashMap2.get("fsuud");
             LinkedHashMap linkedHashMap = new LinkedHashMap();
             linkedHashMap.put("fbt", Long.valueOf(dHResponse.getLATime(0)));
@@ -1014,7 +1014,7 @@ public final class a {
                 hashMap2.put(m.a("010_baRd^bbbgCad7dacaWhd"), dHResponse.getDeviceType());
                 hashMap2.put(m.a("003hbHba"), Integer.valueOf(dHResponse.checkPad() ? 1 : 0));
                 hashMap2.put(m.a("010Mdg$aBbhZddc4dgbgebWd"), dHResponse.getScreenSize());
-                a = com.mob.commons.b.d.a(MobSDK.getContext());
+                a = com.mob.commons.b_.d.a(MobSDK.getContext());
                 if (a != null && a.size() > 0) {
                     hashMap2.putAll(a);
                 }
@@ -1026,7 +1026,7 @@ public final class a {
         hashMap2.put(m.a("010_baRd^bbbgCad7dacaWhd"), dHResponse.getDeviceType());
         hashMap2.put(m.a("003hbHba"), Integer.valueOf(dHResponse.checkPad() ? 1 : 0));
         hashMap2.put(m.a("010Mdg$aBbhZddc4dgbgebWd"), dHResponse.getScreenSize());
-        a = com.mob.commons.b.d.a(MobSDK.getContext());
+        a = com.mob.commons.b_.d.a(MobSDK.getContext());
         if (a != null) {
             hashMap2.putAll(a);
         }

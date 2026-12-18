@@ -8,7 +8,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.noober.background.drawable.DrawableCreator;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.w.a.m.c;
+import glide.w_.a.m.c;
 import java.util.ArrayList;
 import java.util.List;
 

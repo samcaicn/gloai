@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.d;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.d_;
 
 import android.view.View;
 import androidx.lifecycle.Observer;
@@ -84,7 +84,7 @@ public class a<V extends View> implements Observer<d> {
     }
 
     /* compiled from: ObserverView.java */
-    /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public static final class C0112a<V extends View> {
 
@@ -92,7 +92,7 @@ public class a<V extends View> implements Observer<d> {
         private C0112a<V> f4664a;
 
         /* renamed from: b, reason: collision with root package name */
-        private com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b f4665b;
+        private com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b f4665b;
 
         /* renamed from: c, reason: collision with root package name */
         private com.bytedance.ies.sdk.widgets.a f4666c;
@@ -101,7 +101,7 @@ public class a<V extends View> implements Observer<d> {
         private C0113a f;
 
         /* JADX INFO: Access modifiers changed from: package-private */
-        public C0112a(com.bytedance.ies.sdk.widgets.a aVar, V v, com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b bVar) {
+        public C0112a(com.bytedance.ies.sdk.widgets.a aVar, V v, com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b bVar) {
             this.f4666c = aVar;
             this.d = v;
             this.f4665b = bVar;
@@ -131,7 +131,7 @@ public class a<V extends View> implements Observer<d> {
         }
 
         /* compiled from: ObserverView.java */
-        /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a$a$a, reason: collision with other inner class name */
+        /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
         private static final class C0113a<V extends View, T> {
 

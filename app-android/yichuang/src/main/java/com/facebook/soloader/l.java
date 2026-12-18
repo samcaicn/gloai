@@ -24,9 +24,6 @@ public final class l {
 
         private final String g;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
 
         b(String str) {
             this.g = str;
@@ -57,8 +54,8 @@ public final class l {
 
     public static String[] a(e eVar) throws IOException {
         e eVar2 = (e) ZeusTransformUtils.wrapperContextForParams(eVar, e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (ZeusTransformUtils.instanceOf(eVar2, f.class)) {
-            return a((f) ZeusTransformUtils.preCheckCast(eVar2, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        if (ZeusTransformUtils.instanceOf(eVar2, glide.class)) {
+            return a((f) ZeusTransformUtils.preCheckCast(eVar2, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
         return b(eVar2);
     }

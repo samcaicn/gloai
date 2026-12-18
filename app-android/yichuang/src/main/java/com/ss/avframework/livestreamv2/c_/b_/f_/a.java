@@ -1,9 +1,9 @@
-package com.ss.avframework.livestreamv2.c.b.f;
+package com.ss.avframework.livestreamv2.c_.b_.f_;
 
-import com.ss.avframework.livestreamv2.c.b.f.e;
-import com.ss.avframework.livestreamv2.c.b.f.g;
-import com.ss.avframework.livestreamv2.c.b.f.h;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.b_.f_.e;
+import com.ss.avframework.livestreamv2.c_.b_.f_.g;
+import com.ss.avframework.livestreamv2.c_.b_.f_.h;
+import com.ss.avframework.livestreamv2.c_.j;
 import java.util.Map;
 
 /* compiled from: IInteractStatics.java */

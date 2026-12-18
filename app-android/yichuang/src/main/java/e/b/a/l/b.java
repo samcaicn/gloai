@@ -144,7 +144,7 @@ public abstract class b implements Cloneable {
     }
 
     public String l() {
-        StringBuilder b = e.a.a.a.a.b("sid:");
+        StringBuilder b = e.a.a.a.a_.b("sid:");
         b.append(this.f327d);
         return b.toString();
     }

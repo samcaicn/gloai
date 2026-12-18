@@ -14,7 +14,7 @@ import com.luxin.yichuang.net.requestBean.CommonRequest;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
+import glide.w_.a.f.f_;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -64,7 +64,7 @@ public class YpSetEquityPop extends BasePopupWindow {
             if (YpSetEquityPop.this.flEquity1 == null) {
                 return;
             }
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
             YpSetEquityPop.this.f();
         }
 
@@ -81,7 +81,7 @@ public class YpSetEquityPop extends BasePopupWindow {
             if (ypSetEquityPop.m != null) {
                 YpSetEquityPop.this.m.a(this.d);
             }
-            f.w.a.m.b.f("修改成功");
+            glide.w_.a.m.b.f("修改成功");
             YpSetEquityPop.this.f();
         }
     }
@@ -151,7 +151,7 @@ public class YpSetEquityPop extends BasePopupWindow {
         CommonRequest commonRequest = new CommonRequest();
         commonRequest.setAuth(i);
         commonRequest.setId(this.k.getId());
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).R(commonRequest).f(((BaseActivity) i()).k()), new a(i));
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).R(commonRequest).f(((BaseActivity) i()).k()), new a(i));
     }
 
     @OnClick({R.id.fl_equity1, R.id.fl_equity2, R.id.fl_equity_pt, R.id.fl_equity3, 2131364579, 2131364299})
@@ -164,7 +164,7 @@ public class YpSetEquityPop extends BasePopupWindow {
                 i0(i2);
                 return;
             } else {
-                f.w.a.m.b.f("设置未改变");
+                glide.w_.a.m.b.f("设置未改变");
                 f();
                 return;
             }

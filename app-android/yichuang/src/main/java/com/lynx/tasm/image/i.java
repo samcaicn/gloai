@@ -16,11 +16,11 @@ public class i {
     public i(Executor executor) {
         Executor executor2 = (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite");
         this.a = new LinkedList();
-        this.b = executor2 == null ? f.a() : executor2;
+        this.b = executor2 == null ? glide.a() : executor2;
     }
 
     public i() {
-        this(f.a());
+        this(glide.a());
     }
 
     public void a(Runnable runnable) {

@@ -245,7 +245,7 @@ public final class XgSmallLiveCardView extends RelativeLayout implements ILiveCa
             ((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.iv_card_live_cover, "id", "iv_card_live_cover")), HSImageView.class, "com.byted.broadcast.lite")).setOnLongClickListener((View.OnLongClickListener) ZeusTransformUtils.preCheckCast(new b(), View.OnLongClickListener.class, "com.byted.broadcast.lite"));
             ((ImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.iv_dislike, "id", "iv_dislike")), ImageView.class, "com.byted.broadcast.lite")).setOnClickListener((View.OnClickListener) ZeusTransformUtils.preCheckCast(new c(function12, room), View.OnClickListener.class, "com.byted.broadcast.lite"));
             ((ConstraintLayout) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.dislike_layout, "id", "dislike_layout")), ConstraintLayout.class, "com.byted.broadcast.lite")).setOnClickListener((View.OnClickListener) ZeusTransformUtils.preCheckCast(new d(), View.OnClickListener.class, "com.byted.broadcast.lite"));
-            this.k = com.bytedance.android.livesdk.ak.a.a().a(DrawerItemLongPressEvent.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(room), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"));
+            this.k = com.bytedance.android.livesdk.ak.a.a().a(DrawerItemLongPressEvent.class).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(room), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 

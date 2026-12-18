@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.c.b.a;
+package com.ss.avframework.livestreamv2.c_.b_.a_;
 
 import com.ss.avframework.utils.AVLog;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -21,10 +21,10 @@ public class f {
 
     /* renamed from: g, reason: collision with root package name */
     private e f559g;
-    private com.ss.bytertc.engine.e.c h;
+    private com.ss.bytertc.engine.e_.c h;
     private d i;
 
-    public f(e eVar, com.ss.bytertc.engine.e.c cVar) {
+    public f(e eVar, com.ss.bytertc.engine.e_.c cVar) {
         e eVar2 = (e) ZeusTransformUtils.wrapperContextForParams(eVar, e.class, "com.byted.broadcast.lite");
         this.c = 16000;
         this.f556d = 1;

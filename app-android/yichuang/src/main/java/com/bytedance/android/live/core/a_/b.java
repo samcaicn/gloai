@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.a;
+package com.bytedance.android.live.core.a_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.List;

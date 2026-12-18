@@ -90,7 +90,7 @@ public final class LinkInManager {
 
         public final void a(com.bytedance.android.live.network.response.d<f> dVar) {
             f fVar;
-            if (dVar != null && (fVar = (f) ZeusTransformUtils.preCheckCast(dVar.data, f.class, "com.byted.broadcast.lite")) != null) {
+            if (dVar != null && (fVar = (f) ZeusTransformUtils.preCheckCast(dVar.data, glide.class, "com.byted.broadcast.lite")) != null) {
                 LinkInManager.this.c.bc = fVar.a;
             }
             Iterator it = LinkInManager.this.b.iterator();
@@ -150,14 +150,14 @@ public final class LinkInManager {
     }
 
     public final void a(long j) {
-        com.bytedance.android.live.liveinteract.api.c.c.a("server_join_channel", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.linkpk.a) ZeusTransformUtils.preCheckCast(this.c, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite"));
-        this.a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).joinChannelV3(j, 0, this.e, 0L).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite")));
+        com.bytedance.android.live.liveinteract.api.c_.c.a("server_join_channel", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.linkpk.a) ZeusTransformUtils.preCheckCast(this.c, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite"));
+        this.a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).joinChannelV3(j, 0, this.e, 0L).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a(long j, String str) {
         l.d(str, "reqSrc");
-        com.bytedance.android.live.liveinteract.api.c.c.a("server_leave_channel", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.linkpk.a) ZeusTransformUtils.preCheckCast(this.c, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite"));
-        this.a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).anchorLeave(j, this.e, str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite")));
+        com.bytedance.android.live.liveinteract.api.c_.c.a("server_leave_channel", (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite"), (com.bytedance.android.live.linkpk.a) ZeusTransformUtils.preCheckCast(this.c, com.bytedance.android.live.linkpk.a.class, "com.byted.broadcast.lite"));
+        this.a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).anchorLeave(j, this.e, str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a() {

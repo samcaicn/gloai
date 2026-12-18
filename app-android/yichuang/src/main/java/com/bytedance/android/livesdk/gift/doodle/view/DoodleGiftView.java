@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.view.View;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.livesdk.gift.doodle.d.b;
+import com.bytedance.android.livesdk.gift.doodle.d_.b;
 import com.bytedance.android.livesdk.gift.platform.business.normal.view.NormalGiftView;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
@@ -28,7 +28,7 @@ public class DoodleGiftView extends View {
     private float a;
     private float b;
     private b c;
-    private List<com.bytedance.android.livesdk.gift.doodle.d.a> d;
+    private List<com.bytedance.android.livesdk.gift.doodle.d_.a> d;
     private a e;
     private HashMap<String, Bitmap> f;
     private Paint g;
@@ -44,7 +44,7 @@ public class DoodleGiftView extends View {
     private long q;
     private long r;
     private long s;
-    private com.bytedance.android.livesdk.gift.doodle.c.a t;
+    private com.bytedance.android.livesdk.gift.doodle.c_.a t;
     private boolean u;
     private boolean v;
     private int w;
@@ -112,8 +112,8 @@ public class DoodleGiftView extends View {
         return this;
     }
 
-    public DoodleGiftView a(com.bytedance.android.livesdk.gift.doodle.c.a aVar) {
-        this.t = (com.bytedance.android.livesdk.gift.doodle.c.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.gift.doodle.c.a.class, "com.byted.broadcast.lite");
+    public DoodleGiftView a(com.bytedance.android.livesdk.gift.doodle.c_.a aVar) {
+        this.t = (com.bytedance.android.livesdk.gift.doodle.c_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.gift.doodle.c_.a.class, "com.byted.broadcast.lite");
         return this;
     }
 
@@ -162,8 +162,8 @@ public class DoodleGiftView extends View {
         this.r = size + j;
         this.p = size + j + 300;
         for (int i = 0; i < this.c.b().size(); i++) {
-            ((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(this.c.b().get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).a(i * this.o);
-            a(((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(this.c.b().get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).c());
+            ((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(this.c.b().get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).a(i * this.o);
+            a(((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(this.c.b().get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).c());
         }
     }
 
@@ -182,7 +182,7 @@ public class DoodleGiftView extends View {
         this.u = false;
         this.v = false;
         this.s = 0L;
-        com.bytedance.android.livesdk.gift.doodle.c.a aVar = this.t;
+        com.bytedance.android.livesdk.gift.doodle.c_.a aVar = this.t;
         if (aVar != null) {
             aVar.a(300L, this.k);
         }
@@ -191,7 +191,7 @@ public class DoodleGiftView extends View {
 
     public void a(int i, int i2, String str) {
         if (this.e == a.draw && str != null) {
-            this.d.add(new com.bytedance.android.livesdk.gift.doodle.d.a(i, i2, str));
+            this.d.add(new com.bytedance.android.livesdk.gift.doodle.d_.a(i, i2, str));
             a(str);
             invalidate();
         }
@@ -249,7 +249,7 @@ public class DoodleGiftView extends View {
         if (this.u || (bVar = this.c) == null || bVar.b().isEmpty()) {
             return;
         }
-        List<com.bytedance.android.livesdk.gift.doodle.d.a> b = this.c.b();
+        List<com.bytedance.android.livesdk.gift.doodle.d_.a> b = this.c.b();
         if (this.s <= this.r) {
             a(canvas, b);
         } else {
@@ -265,27 +265,27 @@ public class DoodleGiftView extends View {
         }
     }
 
-    private void a(Canvas canvas, List<com.bytedance.android.livesdk.gift.doodle.d.a> list) {
+    private void a(Canvas canvas, List<com.bytedance.android.livesdk.gift.doodle.d_.a> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         this.w = list2.size();
         for (int i = 0; i < this.w; i++) {
-            Bitmap bitmap = (Bitmap) ZeusTransformUtils.preCheckCast(this.f.get(((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).c()), Bitmap.class, "com.byted.broadcast.lite");
+            Bitmap bitmap = (Bitmap) ZeusTransformUtils.preCheckCast(this.f.get(((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).c()), Bitmap.class, "com.byted.broadcast.lite");
             this.E = bitmap;
             if (bitmap != null) {
-                if (((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).d() > this.s) {
+                if (((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).d() > this.s) {
                     return;
                 }
-                this.x = ((this.h * (((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).a() - this.l)) / this.c.c()) + this.j;
-                this.y = ((this.i * (((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).b() - this.m)) / this.c.d()) + this.k;
+                this.x = ((this.h * (((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).a() - this.l)) / this.c.c()) + this.j;
+                this.y = ((this.i * (((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).b() - this.m)) / this.c.d()) + this.k;
                 this.z = this.x - (this.E.getWidth() / 2);
                 this.A = this.y - (this.E.getHeight() / 2);
                 this.B = a(this.E.getWidth(), this.E.getHeight()) * 0.9f;
                 this.C = NormalGiftView.ALPHA_255;
-                if (!((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).e()) {
-                    long d = this.s - ((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).d();
+                if (!((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).e()) {
+                    long d = this.s - ((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).d();
                     this.F = d;
                     if (d > 60) {
-                        ((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).a(true);
+                        ((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).a(true);
                     } else {
                         this.B = (((float) d) / 60.0f) * this.B;
                         this.C = (int) ((((float) d) / 60.0f) * 255.0f);
@@ -301,20 +301,20 @@ public class DoodleGiftView extends View {
         }
     }
 
-    private void b(Canvas canvas, List<com.bytedance.android.livesdk.gift.doodle.d.a> list) {
+    private void b(Canvas canvas, List<com.bytedance.android.livesdk.gift.doodle.d_.a> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.gift.doodle.c.a aVar = this.t;
+        com.bytedance.android.livesdk.gift.doodle.c_.a aVar = this.t;
         if (aVar != null && !this.v) {
             aVar.a(300L);
             this.v = true;
         }
         this.w = list2.size();
         for (int i = 0; i < this.w; i++) {
-            Bitmap bitmap = (Bitmap) ZeusTransformUtils.preCheckCast(this.f.get(((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).c()), Bitmap.class, "com.byted.broadcast.lite");
+            Bitmap bitmap = (Bitmap) ZeusTransformUtils.preCheckCast(this.f.get(((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).c()), Bitmap.class, "com.byted.broadcast.lite");
             this.E = bitmap;
             if (bitmap != null) {
-                this.x = ((this.h * (((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).a() - this.l)) / this.c.c()) + this.j;
-                this.y = ((this.i * (((com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite")).b() - this.m)) / this.c.d()) + this.k;
+                this.x = ((this.h * (((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).a() - this.l)) / this.c.c()) + this.j;
+                this.y = ((this.i * (((com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(list2.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite")).b() - this.m)) / this.c.d()) + this.k;
                 this.z = this.x - (this.E.getWidth() / 2);
                 this.A = this.y - (this.E.getHeight() / 2);
                 this.F = this.p - this.s;
@@ -338,7 +338,7 @@ public class DoodleGiftView extends View {
         }
         int drawPointNum = getDrawPointNum();
         for (int i = 0; i < drawPointNum; i++) {
-            com.bytedance.android.livesdk.gift.doodle.d.a aVar = (com.bytedance.android.livesdk.gift.doodle.d.a) ZeusTransformUtils.preCheckCast(this.d.get(i), com.bytedance.android.livesdk.gift.doodle.d.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.gift.doodle.d_.a aVar = (com.bytedance.android.livesdk.gift.doodle.d_.a) ZeusTransformUtils.preCheckCast(this.d.get(i), com.bytedance.android.livesdk.gift.doodle.d_.a.class, "com.byted.broadcast.lite");
             Bitmap bitmap = (Bitmap) ZeusTransformUtils.preCheckCast(this.f.get(aVar.c()), Bitmap.class, "com.byted.broadcast.lite");
             if (bitmap != null) {
                 int a2 = aVar.a() - (bitmap.getWidth() / 2);
@@ -358,7 +358,7 @@ public class DoodleGiftView extends View {
 
     private void f() {
         this.c = null;
-        com.bytedance.android.livesdk.gift.doodle.c.a aVar = this.t;
+        com.bytedance.android.livesdk.gift.doodle.c_.a aVar = this.t;
         if (aVar != null) {
             aVar.a();
         }

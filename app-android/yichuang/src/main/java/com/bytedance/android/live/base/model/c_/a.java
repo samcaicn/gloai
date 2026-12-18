@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.model.c;
+package com.bytedance.android.live.base.model.c_;
 
 import java.io.Serializable;
 

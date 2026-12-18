@@ -23,10 +23,10 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.r.a.d.i0;
-import f.r.a.d.s0;
-import f.r.a.n.g.s;
-import f.w.a.f.f;
+import glide.r_.a.d.i0;
+import glide.r_.a.d.s0;
+import glide.r_.a.n.g.s;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -91,7 +91,7 @@ public class TemplateManageActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -122,7 +122,7 @@ public class TemplateManageActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.w.a.i.b.a {
+    public class d implements glide.w_.a.i.b.a {
         public final /* synthetic */ List a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -135,21 +135,21 @@ public class TemplateManageActivity extends BaseActivity {
             this.a = list;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             int i = 0;
             boolean z = false;
             for (TemplateEntity templateEntity : this.a) {
-                if (f.w.a.b.c.i().h(LmZbActivity.class) != null && templateEntity.getTemplateIsSel()) {
+                if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null && templateEntity.getTemplateIsSel()) {
                     z = true;
                 }
                 for (BgBean bgBean : (List) TemplateManageActivity.this.i.fromJson(templateEntity.getBgBeanJson(), new a(this).getType())) {
-                    if (f.r.a.n.c.m(bgBean.getBgPath())) {
-                        f.w.a.m.e.e(bgBean.getBgPath());
+                    if (glide.r_.a.n.c.m(bgBean.getBgPath())) {
+                        glide.w_.a.m.e.e(bgBean.getBgPath());
                     }
                     for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                        if (f.r.a.n.c.m(productBean.getProductPath())) {
-                            f.w.a.m.e.e(productBean.getProductPath());
+                        if (glide.r_.a.n.c.m(productBean.getProductPath())) {
+                            glide.w_.a.m.e.e(productBean.getProductPath());
                         }
                     }
                 }
@@ -162,7 +162,7 @@ public class TemplateManageActivity extends BaseActivity {
             if (TemplateManageActivity.this.h.getData().size() > 0) {
                 while (i < TemplateManageActivity.this.h.getData().size()) {
                     TemplateEntity templateEntity2 = (TemplateEntity) TemplateManageActivity.this.h.getData().get(i);
-                    if (z && i == 0 && f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+                    if (z && i == 0 && glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
                         templateEntity2.setTemplateIsSel(true);
                         i0Var.h(templateEntity2);
                     }
@@ -172,19 +172,19 @@ public class TemplateManageActivity extends BaseActivity {
                 s.i().l(TemplateManageActivity.this.h.getData());
                 TemplateManageActivity.this.h.notifyDataSetChanged();
             } else {
-                new f.r.a.n.a().a(z);
+                new glide.r_.a.n.a().a(z);
                 TemplateEntity r = s.i().r();
-                if (f.w.a.b.c.i().h(LmZbActivity.class) != null && z) {
+                if (glide.w_.a.b.c.i().h(LmZbActivity.class) != null && z) {
                     i0Var.h(r);
                 }
                 TemplateManageActivity.this.N();
-                f.w.a.m.b.f("已经为您重新添加默认场景组~");
+                glide.w_.a.m.b.f("已经为您重新添加默认场景组~");
             }
             q.a.a.c.c().l(i0Var);
             q.a.a.c.c().l(new s0());
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -227,11 +227,11 @@ public class TemplateManageActivity extends BaseActivity {
             }
         }
         if (z) {
-            f.w.a.m.b.f("请至少保留一个可用场景组");
+            glide.w_.a.m.b.f("请至少保留一个可用场景组");
             return;
         }
         if (arrayList.size() == 0) {
-            f.w.a.m.b.f("请至少选中一个场景组");
+            glide.w_.a.m.b.f("请至少选中一个场景组");
             return;
         }
         l();
@@ -305,6 +305,6 @@ public class TemplateManageActivity extends BaseActivity {
         this.e.setIvBg(2131099969);
         this.e.a();
         this.tvSelNum.setText("0个场景组");
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U2().f(k()), new a());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).U2().f(k()), new a());
     }
 }

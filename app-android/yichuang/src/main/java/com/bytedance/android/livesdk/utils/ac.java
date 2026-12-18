@@ -178,7 +178,7 @@ public class ac implements com.bytedance.android.live.room.d {
         Uri f;
         this.t = System.currentTimeMillis();
         if (uri == null) {
-            com.bytedance.android.live.core.b.a.e("ImagePicker", "startCropImageActivity:uri null");
+            com.bytedance.android.live.core.b_.a.e("ImagePicker", "startCropImageActivity:uri null");
             return;
         }
         Intent intent = new Intent("com.android.camera.action.CROP");
@@ -259,7 +259,7 @@ public class ac implements com.bytedance.android.live.room.d {
                             com.bytedance.android.live.core.utils.d.a(ac.this.a, ac.this.c, 40003);
                         }
                         ac.this.a(file.getAbsolutePath(), (String) ZeusTransformUtils.preCheckCast(ac.this.o.remove(ac.this.e), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
-                        com.bytedance.android.live.core.b.a.c("ImagePicker", "startCropImageFragment:onPicked");
+                        com.bytedance.android.live.core.b_.a.c("ImagePicker", "startCropImageFragment:onPicked");
                     }
                 }
 
@@ -274,7 +274,7 @@ public class ac implements com.bytedance.android.live.room.d {
 
                 @Override // com.bytedance.android.livesdk.widget.crop.CropFragment.b
                 public void a(Throwable th) {
-                    com.bytedance.android.live.core.b.a.b("ImagePicker", "cropFragment callback error", th);
+                    com.bytedance.android.live.core.b_.a.b("ImagePicker", "cropFragment callback error", th);
                 }
             });
         }
@@ -394,7 +394,7 @@ public class ac implements com.bytedance.android.live.room.d {
             e = e2;
             fileInputStream2 = fileInputStream;
             e.printStackTrace();
-            com.bytedance.android.live.core.b.a.e("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: Exception:", e));
+            com.bytedance.android.live.core.b_.a.e("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: Exception:", e));
             if (fileInputStream2 != null) {
                 fileInputStream2.close();
             }
@@ -418,7 +418,7 @@ public class ac implements com.bytedance.android.live.room.d {
                 return true;
             }
             a(ZeusTransformUtils.mapRes(R.string.ttlive_picture_too_large, "string", "ttlive_picture_too_large"));
-            com.bytedance.android.live.core.b.a.d("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: too large: MAX_IMAGE_SIZE = %d ,out = %d", 16777216, Integer.valueOf(options.outWidth * options.outHeight)));
+            com.bytedance.android.live.core.b_.a.d("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: too large: MAX_IMAGE_SIZE = %d ,out = %d", 16777216, Integer.valueOf(options.outWidth * options.outHeight)));
             try {
                 fileInputStream.close();
             } catch (IOException unused3) {
@@ -427,7 +427,7 @@ public class ac implements com.bytedance.android.live.room.d {
         }
         h++;
         a(ZeusTransformUtils.mapRes(R.string.ttlive_picture_too_small, "string", "ttlive_picture_too_small"));
-        com.bytedance.android.live.core.b.a.d("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: too small --- minWidth = %d,minHeight = %d,outWidth = %d,outHeight = %d,cropSizeSmallFailCount = %d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(options.outWidth), Integer.valueOf(options.outHeight), Integer.valueOf(h)));
+        com.bytedance.android.live.core.b_.a.d("ImagePicker", String.format(Locale.US, "Cover Size Check failed cause: too small --- minWidth = %d,minHeight = %d,outWidth = %d,outHeight = %d,cropSizeSmallFailCount = %d", Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(options.outWidth), Integer.valueOf(options.outHeight), Integer.valueOf(h)));
         JSONObject jSONObject = new JSONObject();
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "minWidth", i);
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "minHeight", i2);

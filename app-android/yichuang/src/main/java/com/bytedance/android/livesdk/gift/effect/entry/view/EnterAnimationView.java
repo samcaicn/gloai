@@ -57,7 +57,7 @@ public class EnterAnimationView extends FrameLayout {
     }
 
     public void setUserEventListener(f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
         com.bytedance.android.livesdk.gift.effect.entry.c.a aVar = this.a;
         if (aVar != null) {
             aVar.a(fVar2);

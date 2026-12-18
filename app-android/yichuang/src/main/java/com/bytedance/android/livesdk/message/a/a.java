@@ -43,8 +43,8 @@ import com.bytedance.common.utility.Logger;
 import com.bytedance.retrofit2.Call;
 import com.bytedance.retrofit2.SsResponse;
 import com.ss.android.common.util.NetworkUtils;
-import com.ss.ugc.live.b.a.a.e;
-import com.ss.ugc.live.b.a.c.b;
+import com.ss.ugc.live.b.a.a_.e;
+import com.ss.ugc.live.b.a.c_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -57,7 +57,7 @@ import org.json.JSONObject;
 
 /* compiled from: LiveMessageClient.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class a implements com.ss.ugc.live.b.a.c.b {
+public class a implements com.ss.ugc.live.b.a.c_.b {
     private b.a a;
     private boolean b;
     private long c;
@@ -81,7 +81,7 @@ public class a implements com.ss.ugc.live.b.a.c.b {
     private at u = new at();
     private d<LiveWsBridge> v = d.a();
     private p w = new p();
-    private MessageApi f = (MessageApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(MessageApi.class), MessageApi.class, "com.byted.broadcast.lite");
+    private MessageApi f = (MessageApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(MessageApi.class), MessageApi.class, "com.byted.broadcast.lite");
 
     private boolean j() {
         return false;
@@ -93,7 +93,7 @@ public class a implements com.ss.ugc.live.b.a.c.b {
     public void b() {
     }
 
-    public void b(com.ss.ugc.live.b.a.a.d dVar) {
+    public void b(com.ss.ugc.live.b.a.a_.d dVar) {
     }
 
     public void c() {
@@ -157,7 +157,7 @@ public class a implements com.ss.ugc.live.b.a.c.b {
         }
         c(map2);
         if (this.f == null) {
-            this.f = (MessageApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(MessageApi.class), MessageApi.class, "com.byted.broadcast.lite");
+            this.f = (MessageApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(MessageApi.class), MessageApi.class, "com.byted.broadcast.lite");
         }
         b(this.o);
         d("before message api http call");
@@ -179,7 +179,7 @@ public class a implements com.ss.ugc.live.b.a.c.b {
         map2.put("internal_ext", this.i);
     }
 
-    public void a(com.ss.ugc.live.b.a.a.d dVar) {
+    public void a(com.ss.ugc.live.b.a.a_.d dVar) {
         try {
             e a = a(com.bytedance.android.tools.pbadapter.a.d.a(au.a(dVar)), false, true);
             a.k = dVar.a();
@@ -300,7 +300,7 @@ public class a implements com.ss.ugc.live.b.a.c.b {
         ProtoMessageFetchResult protoMessageFetchResult = (ProtoMessageFetchResult) ZeusTransformUtils.preCheckCast(protoDecoder.decode(this.p.a(bVar2)), ProtoMessageFetchResult.class, "com.byted.broadcast.lite");
         if (z) {
             this.x = protoMessageFetchResult.pushServer;
-            com.bytedance.android.live.core.b.a.c("LiveWs", "determinedFetchType: fetchType is " + protoMessageFetchResult.fetchType + ", push server is " + this.x);
+            com.bytedance.android.live.core.b_.a.c("LiveWs", "determinedFetchType: fetchType is " + protoMessageFetchResult.fetchType + ", push server is " + this.x);
         }
         e eVar = new e();
         eVar.a = protoMessageFetchResult.cursor;
@@ -413,11 +413,11 @@ public class a implements com.ss.ugc.live.b.a.c.b {
         an.b(b);
         IHostNetwork iHostNetwork = (IHostNetwork) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IHostNetwork.class), IHostNetwork.class, "com.byted.broadcast.lite");
         this.w.a(i());
-        com.bytedance.android.live.core.b.a.c("LiveWs", "connectToWebSocket: roomWs is " + b + ", push server is " + this.x);
+        com.bytedance.android.live.core.b_.a.c("LiveWs", "connectToWebSocket: roomWs is " + b + ", push server is " + this.x);
         StringBuilder sb = new StringBuilder();
         sb.append("connectToWebSocket: actual ws is ");
         sb.append(a(b, hashMap));
-        com.bytedance.android.live.core.b.a.c("LiveWs", sb.toString());
+        com.bytedance.android.live.core.b_.a.c("LiveWs", sb.toString());
         d("before message ws connect");
         this.v = com.bytedance.android.live.core.utils.a.d.b(iHostNetwork.registerWsChannel(this.e, b, hashMap, this.w));
     }
@@ -565,8 +565,8 @@ public void onReceiveConnectEvent(LiveWsConnectState liveWsConnectState, JSONObj
                     }
                     Logger.d("LiveWs", "CONNECT_FAILED: " + jSONObject.toString());
                     a.this.d("on message ws connect failed");
-                    com.bytedance.android.live.core.b.a.c("LiveWs", "CONNECT_FAILED: " + jSONObject.toString());
-                    com.bytedance.android.live.core.b.a.c("LiveWs", "actual error is " + optString2);
+                    com.bytedance.android.live.core.b_.a.c("LiveWs", "CONNECT_FAILED: " + jSONObject.toString());
+                    com.bytedance.android.live.core.b_.a.c("LiveWs", "actual error is " + optString2);
                     if (!TextUtils.isEmpty(optString2)) {
                         str = optString2;
                     }
@@ -590,7 +590,7 @@ public void onReceiveConnectEvent(LiveWsConnectState liveWsConnectState, JSONObj
         public void onReceiveMsg(LiveWsMessage liveWsMessage) {
             try {
                 if (a.this.a != null) {
-                    com.ss.ugc.live.b.a.a.d dVar = new com.ss.ugc.live.b.a.a.d(liveWsMessage.getPayloadType(), liveWsMessage.getPayload(), au.a(liveWsMessage), liveWsMessage.getLogId(), au.b(liveWsMessage));
+                    com.ss.ugc.live.b.a.a_.d dVar = new com.ss.ugc.live.b.a.a_.d(liveWsMessage.getPayloadType(), liveWsMessage.getPayload(), au.a(liveWsMessage), liveWsMessage.getLogId(), au.b(liveWsMessage));
                     a.this.a.a(dVar);
                     an.a(dVar);
                 }
@@ -642,6 +642,6 @@ public void onReceiveConnectEvent(LiveWsConnectState liveWsConnectState, JSONObj
         if (context == null) {
             return;
         }
-        com.bytedance.android.live.core.b.a.c("LiveWs", str + " network available: " + NetworkUtils.isNetworkAvailable(context) + ", isWifi: " + NetworkUtils.isWifi(context));
+        com.bytedance.android.live.core.b_.a.c("LiveWs", str + " network available: " + NetworkUtils.isNetworkAvailable(context) + ", isWifi: " + NetworkUtils.isWifi(context));
     }
 }

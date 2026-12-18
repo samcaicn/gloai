@@ -15,7 +15,7 @@ import android.opengl.GLES10;
 import android.text.TextUtils;
 import android.view.View;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import com.mob.commons.a.l;
+import com.mob.commons.a_.l;
 import com.mob.commons.v;
 import com.mob.tools.MobLog;
 import com.mob.tools.network.HttpConnection;

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.kickout.b;
+package com.bytedance.android.livesdk.kickout.b_;
 
 import com.bytedance.android.live.base.model.Extra;
 import com.google.gson.annotations.SerializedName;

@@ -138,7 +138,7 @@ public final class AuthRewardTreasureBoxDialog extends Dialog {
         }
         if (i == 4) {
             a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
-            if (f != null && f.a()) {
+            if (f != null && glide.a()) {
                 TextView textView2 = this.e;
                 kotlin.jvm.internal.l.b(textView2, "mainActionBtn");
                 textView2.setText((CharSequence) ZeusTransformUtils.preCheckCast(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getString(ZeusTransformUtils.mapRes(R.string.ttlive_auth_reward_return_get_reward_with_cut_time, "string", "ttlive_auth_reward_return_get_reward_with_cut_time")), CharSequence.class, "com.byted.broadcast.lite"));

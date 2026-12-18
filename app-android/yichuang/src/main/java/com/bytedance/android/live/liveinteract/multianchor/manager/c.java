@@ -1,6 +1,6 @@
 package com.bytedance.android.live.liveinteract.multianchor.manager;
 
-import com.bytedance.android.live.base.c.b;
+import com.bytedance.android.live.base.c_.b;
 
 /* compiled from: IAnchorLinkAutoMatchManager.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */

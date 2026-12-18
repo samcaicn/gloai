@@ -6,7 +6,7 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.server.Api;
 import com.lynx.react.bridge.ReadableMap;
 import com.lynx.react.bridge.ReadableMapKeySetIterator;
-import com.lynx.tasm.b.e;
+import com.lynx.tasm.b_.e;
 import com.lynx.tasm.behavior.LynxProp;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.behavior.q;

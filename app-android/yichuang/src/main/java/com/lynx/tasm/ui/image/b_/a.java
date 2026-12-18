@@ -1,4 +1,4 @@
-package com.lynx.tasm.ui.image.b;
+package com.lynx.tasm.ui.image.b_;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -16,7 +16,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
 import com.facebook.cache.a.i;
-import com.facebook.common.f.j;
+import com.facebook.common.f.j_;
 import com.facebook.drawee.d.q;
 import com.facebook.imagepipeline.core.h;
 import com.lynx.tasm.base.LLog;
@@ -69,7 +69,7 @@ public class a {
     }
 
     /* compiled from: BigImageDrawingHelper.java */
-    /* renamed from: com.lynx.tasm.ui.image.b.a$a, reason: collision with other inner class name */
+    /* renamed from: com.lynx.tasm.ui.image.b_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public static class C0002a {
         public int a;
@@ -166,7 +166,7 @@ public class a {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(final c cVar) {
-        this.c.post(new Runnable() { // from class: com.lynx.tasm.ui.image.b.a.1
+        this.c.post(new Runnable() { // from class: com.lynx.tasm.ui.image.b_.a.1
             @Override // java.lang.Runnable
             public void run() {
                 a.this.b(cVar);
@@ -349,7 +349,7 @@ public class a {
         if (c0002a == null || TextUtils.isEmpty(c0002a.f98f)) {
             return;
         }
-        f.a().b(new Runnable(this, C0002a.a(c0002a), context2, bVar, c0002a) { // from class: com.lynx.tasm.ui.image.b.a.2
+        glide.a().b(new Runnable(this, C0002a.a(c0002a), context2, bVar, c0002a) { // from class: com.lynx.tasm.ui.image.b_.a.2
             final /* synthetic */ C0002a a;
             final /* synthetic */ Context b;
             final /* synthetic */ com.facebook.imagepipeline.k.b c;
@@ -455,8 +455,8 @@ public class a {
         Uri parse = Uri.parse(c0002a.f98f);
         h c2 = com.facebook.drawee.backends.pipeline.c.c();
         com.facebook.imagepipeline.k.c a = com.facebook.imagepipeline.k.c.a(parse);
-        com.lynx.tasm.ui.image.b.b.a(a);
-        c2.b(a.s(), context2).a(new com.facebook.b.b<com.facebook.common.g.a<com.facebook.common.f.h>>() { // from class: com.lynx.tasm.ui.image.b.a.3
+        com.lynx.tasm.ui.image.b_.b.a(a);
+        c2.b(a.s(), context2).a(new com.facebook.b.b<com.facebook.common.g.a<com.facebook.common.f.h>>() { // from class: com.lynx.tasm.ui.image.b_.a.3
             public void onNewResultImpl(com.facebook.b.c<com.facebook.common.g.a<com.facebook.common.f.h>> cVar) {
                 com.facebook.common.g.a aVar;
                 String th;
@@ -465,7 +465,7 @@ public class a {
                     com.facebook.common.g.a b2 = aVar.b();
                     j jVar = null;
                     try {
-                        j jVar2 = new j((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(b2.a(), com.facebook.common.f.h.class, "com.byted.broadcast.lite"));
+                        j jVar2 = new j((com.facebook.common.f.h) ZeusTransformUtils.preCheckCast(b2.a(), com.facebook.common.f.h_.class, "com.byted.broadcast.lite"));
                         try {
                             BitmapRegionDecoder newInstance = BitmapRegionDecoder.newInstance((InputStream) jVar2, false);
                             BitmapFactory.Options options = new BitmapFactory.Options();
@@ -572,7 +572,7 @@ public class a {
         if (cVar2 == null || cVar2.f100d == null) {
             return false;
         }
-        com.lynx.tasm.ui.image.a.b.a((int) c0002a.b, (int) c0002a.c, this.b.f100d.getWidth(), this.b.f100d.getHeight(), c0002a.f97e, c0002a.h, c0002a.i, canvas, this.b.f100d);
+        com.lynx.tasm.ui.image.a_.b.a((int) c0002a.b, (int) c0002a.c, this.b.f100d.getWidth(), this.b.f100d.getHeight(), c0002a.f97e, c0002a.h, c0002a.i, canvas, this.b.f100d);
         return true;
     }
 

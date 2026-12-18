@@ -8,10 +8,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.faceunity.fulivedemo.utils.OnMultiClickListener;
 import com.luxin.yichuang.ui.fragment.AddBgPhotoFragment;
 import com.six.common.base.BaseActivity;
-import f.r.a.n.c;
-import f.w.a.h.d;
-import f.w.a.m.b;
-import f.w.a.m.e;
+import glide.r_.a.n.c;
+import glide.w_.a.h.d;
+import glide.w_.a.m.b;
+import glide.w_.a.m.e;
 import org.greenrobot.eventbus.ThreadMode;
 import q.a.a.l;
 
@@ -37,7 +37,7 @@ public class PhotosActivity extends BaseActivity {
                 PhotosActivity.this.setResult(-1, new Intent());
             } else if (PhotosActivity.this.g == 1) {
                 try {
-                    if (f.w.a.h.c.f418f && e.v(d.a.get(0).b)) {
+                    if (glide.w_.a.h.c.f418f && e.v(d.a_.get(0).b)) {
                         PhotosActivity.this.setResult(-1, new Intent());
                     } else {
                         var r0 = PhotosActivity.this;
@@ -63,7 +63,7 @@ public class PhotosActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void finish() {
-        f.w.a.h.c.a();
+        glide.w_.a.h.c.a();
         super.finish();
     }
 
@@ -86,18 +86,18 @@ public class PhotosActivity extends BaseActivity {
         c.c();
         d.b();
         this.e.f(0);
-        if (f.w.a.h.c.c || f.w.a.h.c.b) {
+        if (glide.w_.a.h.c.c || glide.w_.a.h.c.b) {
             this.e.setTitle("选择照片");
         }
-        if (f.w.a.h.c.a) {
+        if (glide.w_.a.h.c.a) {
             this.e.setTitle("选择视频");
         }
-        if ((f.w.a.h.c.c || f.w.a.h.c.b) && f.w.a.h.c.a) {
+        if ((glide.w_.a.h.c.c || glide.w_.a.h.c.b) && glide.w_.a.h.c.a) {
             this.e.setTitle("选择照片或者视频");
         }
         getSupportFragmentManager().beginTransaction().add(2131362137, AddBgPhotoFragment.m0(0)).commit();
         this.j = (TextView) findViewById(2131364737);
-        this.j.setText("0 / " + f.w.a.h.c.d + " 确认");
+        this.j.setText("0 / " + glide.w_.a.h.c.d + " 确认");
         this.j.setOnClickListener(new a());
     }
 
@@ -107,17 +107,17 @@ public class PhotosActivity extends BaseActivity {
     }
 
     @l(threadMode = ThreadMode.MAIN)
-    public void refreshSelThemeEvent(f.r.a.d.b bVar) {
+    public void refreshSelThemeEvent(glide.r_.a.d.b bVar) {
         if (bVar.a() == 2) {
-            this.j.setText(c.l.size() + " / " + f.w.a.h.c.d + " 确认");
+            this.j.setText(c.l.size() + " / " + glide.w_.a.h.c.d + " 确认");
         }
     }
 
     @Override // com.six.common.base.BaseActivity
     public void v(Intent intent) {
         super.v(intent);
-        this.g = f.w.a.h.c.e;
-        int i = f.w.a.h.c.d;
+        this.g = glide.w_.a.h.c.e;
+        int i = glide.w_.a.h.c.d;
         this.h = intent.getStringExtra("class_name");
         this.i = intent.getBooleanExtra("is_prospect", false);
     }

@@ -1,4 +1,4 @@
-package com.ss.videoarch.a.d;
+package com.ss.videoarch.a.d_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.concurrent.ExecutorService;
@@ -13,7 +13,7 @@ public final class c {
 
     public c(ExecutorService executorService, com.ss.videoarch.a.d dVar) {
         ExecutorService executorService2 = (ExecutorService) ZeusTransformUtils.wrapperContextForParams(executorService, ExecutorService.class, "com.byted.broadcast.lite");
-        com.ss.videoarch.a.d dVar2 = (com.ss.videoarch.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.videoarch.a.d.class, "com.byted.broadcast.lite");
+        com.ss.videoarch.a.d dVar2 = (com.ss.videoarch.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.videoarch.a.d_.class, "com.byted.broadcast.lite");
         this.a = executorService2;
         this.b = dVar2;
     }

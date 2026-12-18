@@ -1,6 +1,6 @@
-package com.bytedance.sdk.component.b.a;
+package com.bytedance.sdk.component.b.a_;
 
-import com.bytedance.sdk.component.b.b.b;
+import com.bytedance.sdk.component.b.b_.b;
 import java.io.IOException;
 
 /* compiled from: NetCallback.java */

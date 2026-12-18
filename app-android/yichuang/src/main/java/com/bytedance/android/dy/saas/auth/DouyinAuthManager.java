@@ -39,7 +39,7 @@ public final class DouyinAuthManager {
         l.d(str, "clientKey");
         f2005b = application2;
         f2006c = str;
-        com.bytedance.sdk.open.douyin.a.a(new com.bytedance.sdk.open.douyin.DouyinAuthManager(str));
+        com.bytedance.sdk.open.douyin.a_.a(new com.bytedance.sdk.open.douyin.DouyinAuthManager(str));
         TokenHelper.f2001a.a((Context) ZeusTransformUtils.preCheckCast(application2, Context.class, "com.byted.broadcast.lite"), str);
     }
 

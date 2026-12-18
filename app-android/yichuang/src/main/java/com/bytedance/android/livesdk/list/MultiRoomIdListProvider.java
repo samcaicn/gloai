@@ -8,7 +8,7 @@ import androidx.lifecycle.OnLifecycleEvent;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.livesdk.chatroom.bl.e;
-import com.bytedance.android.livesdk.chatroom.h;
+import com.bytedance.android.livesdk.chatroom.h_;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.feed.ArgumentsBuilder;
 import com.bytedance.android.livesdkapi.feed.ILiveRoomListProvider;
@@ -69,7 +69,7 @@ public class MultiRoomIdListProvider extends ILiveRoomListProvider implements Li
                 }
             }, new Consumer() { // from class: com.bytedance.android.livesdk.list.-$$Lambda$MultiRoomIdListProvider$Xr29iYXynAGT7bufbXEcq1TNlUc
                 public final void accept(Object obj) {
-                    com.bytedance.android.live.core.b.a.b("MultiRoomIdListProvider", (Throwable) obj);
+                    com.bytedance.android.live.core.b_.a.b("MultiRoomIdListProvider", (Throwable) obj);
                 }
             });
         }

@@ -13,7 +13,7 @@ import com.bytedance.frameworks.baselib.network.http.util.UrlUtils;
 import com.bytedance.retrofit2.client.Header;
 import com.bytedance.retrofit2.client.Request;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.ac;
+import glide.ac;
 import java.net.HttpURLConnection;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -426,11 +426,11 @@ public class StoreRegionManager {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void updateStoreRegionForOkHttp(f.ac r16, java.lang.String r17, byte[] r18) {
+    public void updateStoreRegionForOkHttp(glide.ac r16, java.lang.String r17, byte[] r18) {
         /*
             Method dump skipped, instructions count: 479
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.frameworks.baselib.network.http.storeregion.StoreRegionManager.updateStoreRegionForOkHttp(f.ac, java.lang.String, byte[]):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.frameworks.baselib.network.http.storeregion.StoreRegionManager.updateStoreRegionForOkHttp(glide.ac, java.lang.String, byte[]):void");
     }
 }

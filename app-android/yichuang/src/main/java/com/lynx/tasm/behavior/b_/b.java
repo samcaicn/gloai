@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.b;
+package com.lynx.tasm.behavior.b_;
 
 import android.view.View;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -26,7 +26,7 @@ public class b {
     private volatile boolean g = true;
 
     /* compiled from: HeroTransitionManager.java */
-    /* renamed from: com.lynx.tasm.behavior.b.b$b, reason: collision with other inner class name */
+    /* renamed from: com.lynx.tasm.behavior.b_.b$b, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public interface InterfaceC0154b {
         void a();
@@ -109,7 +109,7 @@ public class b {
             LynxUI lynxUI = (LynxUI) ZeusTransformUtils.preCheckCast(it.next(), LynxUI.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).p().a() == lynxView) {
                 atomicInteger.incrementAndGet();
-                lynxUI.execEnterAnim(new InterfaceC0154b(this, atomicInteger, interfaceC0154b2) { // from class: com.lynx.tasm.behavior.b.b.1
+                lynxUI.execEnterAnim(new InterfaceC0154b(this, atomicInteger, interfaceC0154b2) { // from class: com.lynx.tasm.behavior.b_.b.1
                     final /* synthetic */ AtomicInteger a;
                     final /* synthetic */ InterfaceC0154b b;
                     final /* synthetic */ b c;
@@ -120,7 +120,7 @@ public class b {
                         this.b = interfaceC0154b3;
                     }
 
-                    @Override // com.lynx.tasm.behavior.b.b.InterfaceC0154b
+                    @Override // com.lynx.tasm.behavior.b_.b.InterfaceC0154b
                     public void a() {
                         InterfaceC0154b interfaceC0154b3;
                         if (this.a.decrementAndGet() != 0 || (interfaceC0154b3 = this.b) == null) {
@@ -145,7 +145,7 @@ public class b {
             LynxUI lynxUI = (LynxUI) ZeusTransformUtils.preCheckCast(it.next(), LynxUI.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).p().a() == lynxView) {
                 atomicInteger.incrementAndGet();
-                lynxUI.execExitAnim(new c(this, atomicInteger, cVar2) { // from class: com.lynx.tasm.behavior.b.b.2
+                lynxUI.execExitAnim(new c(this, atomicInteger, cVar2) { // from class: com.lynx.tasm.behavior.b_.b.2
                     final /* synthetic */ AtomicInteger a;
                     final /* synthetic */ c b;
                     final /* synthetic */ b c;
@@ -156,7 +156,7 @@ public class b {
                         this.b = cVar3;
                     }
 
-                    @Override // com.lynx.tasm.behavior.b.b.c
+                    @Override // com.lynx.tasm.behavior.b_.b.c
                     public void a() {
                         c cVar3;
                         if (this.a.decrementAndGet() != 0 || (cVar3 = this.b) == null) {

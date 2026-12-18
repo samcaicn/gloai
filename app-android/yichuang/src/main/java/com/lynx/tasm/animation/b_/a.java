@@ -1,4 +1,4 @@
-package com.lynx.tasm.animation.b;
+package com.lynx.tasm.animation.b_;
 
 import android.graphics.Rect;
 import android.view.animation.Animation;
@@ -28,7 +28,7 @@ public abstract class a {
         if (a != null) {
             a.setDuration(this.a.b());
             a.setStartOffset(this.a.c());
-            a.setInterpolator(com.lynx.tasm.animation.b.a(this.a));
+            a.setInterpolator(com.lynx.tasm.animation.b_.a(this.a));
         }
         return a;
     }

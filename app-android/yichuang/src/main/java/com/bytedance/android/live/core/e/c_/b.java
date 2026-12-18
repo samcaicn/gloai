@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.e.c;
+package com.bytedance.android.live.core.e.c_;
 
 import android.util.Pair;
 import io.reactivex.Observable;

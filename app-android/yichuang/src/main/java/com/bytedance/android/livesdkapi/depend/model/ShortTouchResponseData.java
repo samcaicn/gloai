@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdkapi.depend.model;
 
-import com.bytedance.android.live.base.model.f;
+import com.bytedance.android.live.base.model.f_;
 import com.google.gson.annotations.SerializedName;
 import java.util.List;
 

@@ -80,8 +80,8 @@ public abstract class AbsTask {
         try {
             return ((Task) ZeusTransformUtils.preCheckCast(getClass().getAnnotation(Task.class), Task.class, "com.byted.broadcast.lite")).value();
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("ttlive_sdk_launch_error", getClass().getCanonicalName() + " task getTaskID exception");
-            com.bytedance.android.live.core.b.a.a(6, "ttlive_sdk_launch_error", e.getStackTrace());
+            com.bytedance.android.live.core.b_.a.e("ttlive_sdk_launch_error", getClass().getCanonicalName() + " task getTaskID exception");
+            com.bytedance.android.live.core.b_.a.a(6, "ttlive_sdk_launch_error", e.getStackTrace());
             throw e;
         }
     }

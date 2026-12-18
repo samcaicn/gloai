@@ -96,11 +96,11 @@ public class i extends b {
                 jSONArray3.put(jSONArray4);
             }
             if (length > 0) {
-                f.put("activites", jSONArray3);
+                glide.put("activites", jSONArray3);
             }
             int i2 = com.apm.applog.a.f498b;
             if (i2 > 0) {
-                f.put("launch_from", i2);
+                glide.put("launch_from", i2);
                 com.apm.applog.a.f498b = 0;
             }
             JSONArray jSONArray5 = new JSONArray();

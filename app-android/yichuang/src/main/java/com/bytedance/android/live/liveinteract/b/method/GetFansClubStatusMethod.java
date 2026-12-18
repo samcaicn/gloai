@@ -49,6 +49,6 @@ public final class GetFansClubStatusMethod extends AbsGetFansClubStatusMethod<Js
             str = String.valueOf(data.userFansClubStatus);
         }
         sb.append(str);
-        com.bytedance.android.live.core.b.a.b("GetFansClubStatusMethod", sb.toString());
+        com.bytedance.android.live.core.b_.a.b("GetFansClubStatusMethod", sb.toString());
     }
 }

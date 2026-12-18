@@ -35,7 +35,7 @@ public class d extends a<com.bytedance.android.livesdk.gift.platform.business.di
         countDownTextView.setCountDownListener(new CountDownTextView.a() { // from class: com.bytedance.android.livesdk.gift.platform.business.dialog.v2.v1style.d.1
             public void a(TextView textView) {
                 Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom();
-                f.a().b(currentRoom != null ? currentRoom.getId() : 0L);
+                glide.a().b(currentRoom != null ? currentRoom.getId() : 0L);
             }
         });
     }

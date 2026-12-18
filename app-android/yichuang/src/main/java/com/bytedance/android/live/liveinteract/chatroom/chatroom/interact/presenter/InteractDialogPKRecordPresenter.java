@@ -9,8 +9,8 @@ import com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListene
 import com.bytedance.android.live.liveinteract.plantform.core.ILinkOutListener;
 import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.chatroom.g.a.i;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.i;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdkapi.depend.model.live.BaseUserInfo;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRecord;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleUserInfo;
@@ -157,7 +157,7 @@ public final class InteractDialogPKRecordPresenter extends InteractDialogPkRecor
             this.f5054c = true;
         }
         if (this.f5054c) {
-            ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getBattleRecords(i, i2).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new b(i2), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
+            ((y) ZeusTransformUtils.preCheckCast(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).getBattleRecords(i, i2).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new b(i2), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 

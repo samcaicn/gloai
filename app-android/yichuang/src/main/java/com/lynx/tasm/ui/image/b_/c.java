@@ -1,4 +1,4 @@
-package com.lynx.tasm.ui.image.b;
+package com.lynx.tasm.ui.image.b_;
 
 import android.content.Context;
 import android.net.Uri;

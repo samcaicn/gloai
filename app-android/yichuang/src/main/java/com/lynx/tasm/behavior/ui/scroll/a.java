@@ -22,7 +22,7 @@ import androidx.core.view.NestedScrollingParentHelper;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.react.bridge.ReadableMap;
 import com.lynx.tasm.base.LLog;
-import com.lynx.tasm.behavior.ui.a;
+import com.lynx.tasm.behavior.ui.a_;
 import com.lynx.tasm.behavior.ui.utils.BackgroundDrawable;
 import com.lynx.tasm.utils.h;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -215,9 +215,9 @@ public class a extends ScrollView implements NestedScrollingChild2, NestedScroll
         postDelayed(this.o, 100L);
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.InterfaceC0156a
+    @Override // com.lynx.tasm.behavior.ui.a_.InterfaceC0156a
     public void bindDrawChildHook(com.lynx.tasm.behavior.ui.a aVar) {
-        this.n = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.n = (com.lynx.tasm.behavior.ui.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.lynx.tasm.behavior.ui.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
     @Override // android.widget.ScrollView, android.view.ViewGroup

@@ -46,7 +46,7 @@ import java.util.Set;
 import org.json.JSONObject;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
+public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a_.a, g {
     protected static final int DEFAULT_PERSPECTIVE_FACTOR = 100;
     public static final short OVERFLOW_HIDDEN = 0;
     public static final short OVERFLOW_X = 1;
@@ -72,7 +72,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
     protected g mDrawParent;
     protected a mDrawableCallback;
     private boolean mEnableScrollMonitor;
-    protected Map<String, com.lynx.tasm.b.a> mEvents;
+    protected Map<String, com.lynx.tasm.b_.a> mEvents;
     private String mExposureID;
     private String mExposureScene;
     private float mExtraOffsetX;
@@ -139,7 +139,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
     public void dispatchProperties(q qVar) {
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public boolean dispatchTouch(String str, MotionEvent motionEvent) {
         return false;
     }
@@ -156,11 +156,11 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         return 1;
     }
 
-    public com.lynx.tasm.animation.a.a getKeyframeManager() {
+    public com.lynx.tasm.animation.a_.a getKeyframeManager() {
         return null;
     }
 
-    public com.lynx.tasm.animation.b.c getLayoutAnimator() {
+    public com.lynx.tasm.animation.b_.c getLayoutAnimator() {
         return null;
     }
 
@@ -180,7 +180,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         return 0;
     }
 
-    public com.lynx.tasm.animation.c.a getTransitionAnimator() {
+    public com.lynx.tasm.animation.c_.a getTransitionAnimator() {
         return null;
     }
 
@@ -243,7 +243,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
     public void onDrawingPositionChanged() {
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public void onFocusChanged(boolean z, boolean z2) {
     }
 
@@ -394,7 +394,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         return this.mTagName;
     }
 
-    public void setEvents(Map<String, com.lynx.tasm.b.a> map) {
+    public void setEvents(Map<String, com.lynx.tasm.b_.a> map) {
         this.mEvents = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
@@ -1080,7 +1080,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
             this.mClipToRadius = aVar2.b();
         } else if (type == ReadableType.String) {
             String f = aVar2.f();
-            this.mClipToRadius = f.equalsIgnoreCase("true") || f.equalsIgnoreCase("yes");
+            this.mClipToRadius = glide.equalsIgnoreCase("true") || glide.equalsIgnoreCase("yes");
         }
     }
 
@@ -1381,11 +1381,11 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
     }
 
     private void sendLayoutChangeEvent() {
-        Map<String, com.lynx.tasm.b.a> map = this.mEvents;
+        Map<String, com.lynx.tasm.b_.a> map = this.mEvents;
         if (map == null || !map.containsKey("layoutchange")) {
             return;
         }
-        ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b.b(getSign(), "layoutchange", getPositionInfo()));
+        ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b_.b(getSign(), "layoutchange", getPositionInfo()));
     }
 
     @Deprecated
@@ -1674,20 +1674,20 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         onPropsUpdated();
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public int getSign() {
         return this.mSign;
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
-    public com.lynx.tasm.behavior.a.a parent() {
-        if (ZeusTransformUtils.instanceOf(this.mParent, com.lynx.tasm.behavior.a.a.class)) {
-            return (com.lynx.tasm.behavior.a.a) ZeusTransformUtils.preCheckCast(this.mParent, com.lynx.tasm.behavior.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    @Override // com.lynx.tasm.behavior.a_.a
+    public com.lynx.tasm.behavior.a_.a parent() {
+        if (ZeusTransformUtils.instanceOf(this.mParent, com.lynx.tasm.behavior.a_.a.class)) {
+            return (com.lynx.tasm.behavior.a_.a) ZeusTransformUtils.preCheckCast(this.mParent, com.lynx.tasm.behavior.a_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
         return null;
     }
 
-    public com.lynx.tasm.behavior.a.a hitTest(float f, float f2) {
+    public com.lynx.tasm.behavior.a_.a hitTest(float f, float f2) {
         int size = this.mChildren.size() - 1;
         LynxBaseUI lynxBaseUI = null;
         while (true) {
@@ -1748,8 +1748,8 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         return false;
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
-    public Map<String, com.lynx.tasm.b.a> getEvents() {
+    @Override // com.lynx.tasm.behavior.a_.a
+    public Map<String, com.lynx.tasm.b_.a> getEvents() {
         return this.mEvents;
     }
 
@@ -1757,32 +1757,32 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         return this.userInteractionEnabled;
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public boolean ignoreFocus() {
         return this.mIgnoreFocus;
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public boolean isFocusable() {
         return this.mFocusable;
     }
 
     public boolean isClickable() {
-        Map<String, com.lynx.tasm.b.a> map = this.mEvents;
+        Map<String, com.lynx.tasm.b_.a> map = this.mEvents;
         return map != null && map.containsKey("tap");
     }
 
     public boolean isLongClickable() {
-        Map<String, com.lynx.tasm.b.a> map = this.mEvents;
+        Map<String, com.lynx.tasm.b_.a> map = this.mEvents;
         return map != null && map.containsKey("longpress");
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public void onResponseChain() {
         this.mOnResponceChain = true;
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public void offResponseChain() {
         this.mOnResponceChain = false;
     }
@@ -1791,7 +1791,7 @@ public abstract class LynxBaseUI implements com.lynx.tasm.behavior.a.a, g {
         return this.mOnResponceChain;
     }
 
-    @Override // com.lynx.tasm.behavior.a.a
+    @Override // com.lynx.tasm.behavior.a_.a
     public boolean blockNativeEvent() {
         return this.mBlockNativeEvent;
     }

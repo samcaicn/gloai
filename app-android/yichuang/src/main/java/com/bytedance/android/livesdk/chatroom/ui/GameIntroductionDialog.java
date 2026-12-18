@@ -298,12 +298,12 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 if (pkRival != null) {
                     str = pkRival.getId();
                     kotlin.jvm.internal.l.b(str, "it.id");
-                    com.bytedance.android.live.broadcast.api.game.interactgame.d.a.a(str, "interaction");
+                    com.bytedance.android.live.broadcast.api.game.interactgame.d.a_.a(str, "interaction");
                 }
             }
         }
         str = IHostAction.IBeautyValueChangeService.GENDER_MALE;
-        com.bytedance.android.live.broadcast.api.game.interactgame.d.a.a(str, "interaction");
+        com.bytedance.android.live.broadcast.api.game.interactgame.d.a_.a(str, "interaction");
     }
 
     /* compiled from: GameIntroductionDialog.kt */
@@ -407,7 +407,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
             kotlin.jvm.internal.l.c("videoUrl");
         }
         sb.append(str2);
-        com.bytedance.android.live.core.b.a.c(str, sb.toString());
+        com.bytedance.android.live.core.b_.a.c(str, sb.toString());
         mp.start();
         DouyinLoadingLayout douyinLoadingLayout = (DouyinLoadingLayout) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.douyin_loading_view, "id", "douyin_loading_view")), DouyinLoadingLayout.class, "com.byted.broadcast.lite");
         if (douyinLoadingLayout != null) {
@@ -424,7 +424,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
     public boolean onError(MediaPlayer mp, int what, int extra) {
         kotlin.jvm.internal.l.d(mp, "mp");
         au.a("播放介绍视频失败了[what=" + what + ",extra=" + extra + ']', 1);
-        com.bytedance.android.live.core.b.a.d(this.b, "介绍视频播放失败，[what=" + what + ",extra=" + extra + ']');
+        com.bytedance.android.live.core.b_.a.d(this.b, "介绍视频播放失败，[what=" + what + ",extra=" + extra + ']');
         DouyinLoadingLayout douyinLoadingLayout = (DouyinLoadingLayout) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.douyin_loading_view, "id", "douyin_loading_view")), DouyinLoadingLayout.class, "com.byted.broadcast.lite");
         if (douyinLoadingLayout != null) {
             douyinLoadingLayout.setVisibility(8);
@@ -510,7 +510,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
                 kotlin.jvm.internal.l.c("videoUrl");
             }
             sb.append(str3);
-            com.bytedance.android.live.core.b.a.c(str2, sb.toString());
+            com.bytedance.android.live.core.b_.a.c(str2, sb.toString());
             this.e = mediaPlayer2;
         }
         MediaPlayer mediaPlayer3 = this.e;
@@ -520,7 +520,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
     }
 
     private final void b() {
-        com.bytedance.android.live.broadcast.api.game.interactgame.d dVar = com.bytedance.android.live.broadcast.api.game.interactgame.d.a;
+        com.bytedance.android.live.broadcast.api.game.interactgame.d dVar = com.bytedance.android.live.broadcast.api.game.interactgame.d.a_;
         com.bytedance.android.live.broadcast.api.model.InteractItem kVar = this.d;
         if (kVar == null) {
             kotlin.jvm.internal.l.c("gameItem");
@@ -604,7 +604,7 @@ public final class GameIntroductionDialog extends com.bytedance.android.livesdk.
     /* JADX INFO: Access modifiers changed from: private */
     public final void c() {
         long currentTimeMillis = System.currentTimeMillis() - this.i;
-        com.bytedance.android.live.broadcast.api.game.interactgame.d dVar = com.bytedance.android.live.broadcast.api.game.interactgame.d.a;
+        com.bytedance.android.live.broadcast.api.game.interactgame.d dVar = com.bytedance.android.live.broadcast.api.game.interactgame.d.a_;
         com.bytedance.android.live.broadcast.api.model.InteractItem kVar = this.d;
         if (kVar == null) {
             kotlin.jvm.internal.l.c("gameItem");

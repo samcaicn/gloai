@@ -1,4 +1,4 @@
-package e.a.a.a.a;
+package e.a.a.a.a_;
 
 import android.app.ActivityManager;
 import android.content.Context;

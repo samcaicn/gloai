@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.rxutils.autodispose.b;
+package com.bytedance.android.live.core.rxutils.autodispose.b_;
 
 import com.bytedance.android.live.core.rxutils.autodispose.z;
 

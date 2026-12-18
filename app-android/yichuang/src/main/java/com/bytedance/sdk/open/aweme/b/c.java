@@ -9,7 +9,7 @@ import android.text.TextUtils;
 import com.bytedance.android.livesdkapi.roomplayer.RoomErrorKt;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.open.aweme.b.a;
-import com.bytedance.sdk.open.aweme.f.d;
+import com.bytedance.sdk.open.aweme.f.d_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -44,7 +44,7 @@ public class c {
             d.c("CommonAbilityImpl", "share: checkArgs fail");
             return false;
         }
-        com.bytedance.sdk.open.aweme.c.a.b.a(bVar.a());
+        com.bytedance.sdk.open.aweme.c.a_.b.a(bVar.a());
         c0097a.openExtraData = bVar.a();
         Bundle bundle = new Bundle();
         c0097a.toBundle(bundle);
@@ -61,7 +61,7 @@ public class c {
         intent.putExtras(bundle);
         try {
             ZeusTransformUtils.startActivityForResult(activity2, intent, RoomErrorKt.ERROR_CODE_MEDIA_ERROR, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-            com.bytedance.sdk.open.aweme.d.a.a(bVar.a, "common");
+            com.bytedance.sdk.open.aweme.d.a_.a(bVar.a, "common");
             return true;
         } catch (Exception e) {
             d.c("CommonAbilityImpl", "fail to startActivity", e);

@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.k;
+package com.bytedance.bdinstall.k_;
 
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -28,10 +28,10 @@ public abstract class d implements i {
         boolean b(L l);
     }
 
-    @Override // com.bytedance.bdinstall.k.i
+    @Override // com.bytedance.bdinstall.k_.i
     public abstract String a(String str);
 
-    @Override // com.bytedance.bdinstall.k.i
+    @Override // com.bytedance.bdinstall.k_.i
     public abstract void a(String str, String str2);
 
     public abstract void a(String str, String[] strArr);
@@ -48,28 +48,28 @@ public abstract class d implements i {
     }
 
     public String b(String str, String str2) {
-        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k.d.1
-            @Override // com.bytedance.bdinstall.k.d.a
+        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k_.d.1
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ String a(String str3, String str4, d dVar) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), dVar);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ void a(String str3) {
                 b2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean a(String str3, String str4) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean b(String str3) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public String b() {
                 return d.this.a(Api.KEY_OPEN_UDID);
@@ -98,28 +98,28 @@ public abstract class d implements i {
     }
 
     public String c(String str, String str2) {
-        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k.d.2
-            @Override // com.bytedance.bdinstall.k.d.a
+        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k_.d.2
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ String a(String str3, String str4, d dVar) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), dVar);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ void a(String str3) {
                 b2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean a(String str3, String str4) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean b(String str3) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public String b() {
                 return d.this.a(Api.KEY_C_UDID);
@@ -148,28 +148,28 @@ public abstract class d implements i {
     }
 
     public String d(String str, String str2) {
-        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k.d.3
-            @Override // com.bytedance.bdinstall.k.d.a
+        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k_.d.3
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ String a(String str3, String str4, d dVar) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), dVar);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ void a(String str3) {
                 b2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean a(String str3, String str4) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean b(String str3) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public String b() {
                 return d.this.a("serial_number");
@@ -198,31 +198,31 @@ public abstract class d implements i {
     }
 
     public String[] a(String[] strArr, String[] strArr2) {
-        return (String[]) a(strArr, strArr2, new a<String[]>() { // from class: com.bytedance.bdinstall.k.d.4
-            @Override // com.bytedance.bdinstall.k.d.a
+        return (String[]) a(strArr, strArr2, new a<String[]>() { // from class: com.bytedance.bdinstall.k_.d.4
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public String[] b() {
                 return d.this.b("sim_serial_number");
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
             public boolean b(String[] strArr3) {
                 return strArr3 != null && strArr3.length > 0;
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: b, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
             public void a(String[] strArr3) {
                 d.this.a("sim_serial_number", strArr3);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public String[] a(String[] strArr3, String[] strArr4, d dVar) {
                 return dVar == null ? strArr3 : dVar.a(strArr3, strArr4);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public boolean a(String[] strArr3, String[] strArr4) {
                 if (strArr3 == strArr4) {
                     return true;
@@ -245,28 +245,28 @@ public abstract class d implements i {
     }
 
     public String e(String str, String str2) {
-        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k.d.5
-            @Override // com.bytedance.bdinstall.k.d.a
+        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k_.d.5
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ String a(String str3, String str4, d dVar) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), dVar);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ void a(String str3) {
                 b2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean a(String str3, String str4) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean b(String str3) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public String b() {
                 return d.this.a("udid");
@@ -294,30 +294,30 @@ public abstract class d implements i {
         }), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    @Override // com.bytedance.bdinstall.k.i
+    @Override // com.bytedance.bdinstall.k_.i
     public String f(String str, String str2) {
-        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k.d.6
-            @Override // com.bytedance.bdinstall.k.d.a
+        return (String) ZeusTransformUtils.preCheckCast(a(str, str2, new a<String>() { // from class: com.bytedance.bdinstall.k_.d.6
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ String a(String str3, String str4, d dVar) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), dVar);
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ void a(String str3) {
                 b2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean a(String str3, String str4) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (String) ZeusTransformUtils.preCheckCast(str4, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             public /* synthetic */ boolean b(String str3) {
                 return a2((String) ZeusTransformUtils.preCheckCast(str3, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
 
-            @Override // com.bytedance.bdinstall.k.d.a
+            @Override // com.bytedance.bdinstall.k_.d.a
             /* renamed from: a, reason: merged with bridge method [inline-methods] */
             public String b() {
                 return d.this.a(Api.KEY_DEVICE_ID);

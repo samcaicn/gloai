@@ -1,4 +1,4 @@
-package kotlin.b;
+package kotlin.b_;
 
 import com.ss.ttm.player.MediaPlayer;
 import kotlin.Metadata;

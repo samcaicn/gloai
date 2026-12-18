@@ -14,10 +14,10 @@ import com.luxin.yichuang.pop.SaveTemplatePop;
 import com.luxin.yichuang.ui.fragment.RecordWorksFragment;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.g.a.j.k.h;
-import f.w.a.b.c;
-import f.w.a.m.e;
-import f.w.a.m.j;
+import glide.g_.a.j.k.h;
+import glide.w_.a.b.c;
+import glide.w_.a.m.e;
+import glide.w_.a.m.j;
 import java.io.File;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -35,23 +35,23 @@ public class RecordSavePhotoActivity extends BaseActivity {
     public TextView tvAnew;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.w.a.i.b.a {
+    public class a implements glide.w_.a.i.b.a {
         public a() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             RecordSavePhotoActivity.this.J(false);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
             RecordSavePhotoActivity.this.finish();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.w.a.i.b.a {
+    public class b implements glide.w_.a.i.b.a {
         public final /* synthetic */ SaveTemplatePop a;
         public final /* synthetic */ boolean b;
 
@@ -62,23 +62,23 @@ public class RecordSavePhotoActivity extends BaseActivity {
 
         /* JADX WARN: Type inference failed for: r0v6, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.RecordSavePhotoActivity] */
         /* JADX WARN: Type inference failed for: r1v8, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.RecordSavePhotoActivity] */
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             String f0 = this.a.f0();
             if (TextUtils.isEmpty(f0)) {
-                f.w.a.m.b.f("作品名不能为空");
+                glide.w_.a.m.b.f("作品名不能为空");
                 return;
             }
             String str = e.p() + File.separator + f0 + ".jpg";
             if (RecordSavePhotoActivity.this.I(new File(str).getName())) {
                 if (!e.A(RecordSavePhotoActivity.this.g, str)) {
-                    f.w.a.m.b.f("保存失败");
+                    glide.w_.a.m.b.f("保存失败");
                     return;
                 }
                 var r1 = RecordSavePhotoActivity.this;
                 r1.l();
                 e.B(r1, str);
-                f.w.a.m.b.f("保存成功");
+                glide.w_.a.m.b.f("保存成功");
                 if (this.b) {
                     RecordWorksFragment.l = str;
                 }
@@ -91,7 +91,7 @@ public class RecordSavePhotoActivity extends BaseActivity {
             }
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -110,7 +110,7 @@ public class RecordSavePhotoActivity extends BaseActivity {
         }
         for (File file : listFiles) {
             if (file.getName().equals(str)) {
-                f.w.a.m.b.f("该作品名已存在");
+                glide.w_.a.m.b.f("该作品名已存在");
                 return false;
             }
         }
@@ -182,10 +182,10 @@ public class RecordSavePhotoActivity extends BaseActivity {
         RecordWorksFragment.l = "";
         if (this.h) {
             l();
-            f.g.a.b.w(this).t(this.g).i0(true).g(h.b).A0(this.photoView);
+            glide.g_.a.b.w(this).t(this.g).i0(true).g(h.b).A0(this.photoView);
         } else {
             l();
-            f.g.a.b.w(this).t(this.g).A0(this.photoView);
+            glide.g_.a.b.w(this).t(this.g).A0(this.photoView);
             this.llSave.setVisibility(8);
             this.tvAnew.setVisibility(8);
         }

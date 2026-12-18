@@ -1,8 +1,8 @@
-package com.bytedance.android.live.liveinteract.api.c;
+package com.bytedance.android.live.liveinteract.api.c_;
 
 import android.text.TextUtils;
 import android.util.Log;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.android.livesdkapi.model.SeiCanvas;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
@@ -14,7 +14,7 @@ import org.json.JSONObject;
 
 /* compiled from: LiveSeiHelper.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class f implements com.bytedance.android.live.liveinteract.api.data.a.a.a {
+public class f implements com.bytedance.android.live.liveinteract.api.data.a_.a_.a {
 
     /* renamed from: a, reason: collision with root package name */
     private long f4439a;
@@ -38,29 +38,29 @@ public class f implements com.bytedance.android.live.liveinteract.api.data.a.a.a
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public f(com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a r3, com.bytedance.android.live.liveinteract.api.data.a.a.a.b r4, com.bytedance.android.live.liveinteract.api.data.a.a.a.c r5, com.bytedance.android.live.liveinteract.api.data.a.a.a.d r6) {
+    public f(com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a r3, com.bytedance.android.live.liveinteract.api.data.a_.a_.a.b r4, com.bytedance.android.live.liveinteract.api.data.a_.a_.a.c r5, com.bytedance.android.live.liveinteract.api.data.a_.a_.a.d r6) {
         /*
             r2 = this;
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a.a.a$a> r0 = com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a.class
+            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a> r0 = com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            com.bytedance.android.live.liveinteract.api.data.a.a.a$a r3 = (com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a) r3
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a.a.a$b> r0 = com.bytedance.android.live.liveinteract.api.data.a.a.a.b.class
+            com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a r3 = (com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a) r3
+            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a_.a_.a$b> r0 = com.bytedance.android.live.liveinteract.api.data.a_.a_.a.b.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
-            com.bytedance.android.live.liveinteract.api.data.a.a.a$b r4 = (com.bytedance.android.live.liveinteract.api.data.a.a.a.b) r4
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a.a.a$c> r0 = com.bytedance.android.live.liveinteract.api.data.a.a.a.c.class
+            com.bytedance.android.live.liveinteract.api.data.a_.a_.a$b r4 = (com.bytedance.android.live.liveinteract.api.data.a_.a_.a.b) r4
+            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a_.a_.a$c> r0 = com.bytedance.android.live.liveinteract.api.data.a_.a_.a.c.class
             java.lang.Object r5 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r5, r0, r1)
-            com.bytedance.android.live.liveinteract.api.data.a.a.a$c r5 = (com.bytedance.android.live.liveinteract.api.data.a.a.a.c) r5
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a.a.a$d> r0 = com.bytedance.android.live.liveinteract.api.data.a.a.a.d.class
+            com.bytedance.android.live.liveinteract.api.data.a_.a_.a$c r5 = (com.bytedance.android.live.liveinteract.api.data.a_.a_.a.c) r5
+            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a_.a_.a$d> r0 = com.bytedance.android.live.liveinteract.api.data.a_.a_.a.d.class
             java.lang.Object r6 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r6, r0, r1)
-            com.bytedance.android.live.liveinteract.api.data.a.a.a$d r6 = (com.bytedance.android.live.liveinteract.api.data.a.a.a.d) r6
+            com.bytedance.android.live.liveinteract.api.data.a_.a_.a$d r6 = (com.bytedance.android.live.liveinteract.api.data.a_.a_.a.d) r6
             r2.<init>(r3)
             r2.f4441c = r4
             r2.d = r5
             r2.e = r6
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.api.c.f.<init>(com.bytedance.android.live.liveinteract.api.data.a.a.a$a, com.bytedance.android.live.liveinteract.api.data.a.a.a$b, com.bytedance.android.live.liveinteract.api.data.a.a.a$c, com.bytedance.android.live.liveinteract.api.data.a.a.a$d):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.api.c_.f.<init>(com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a, com.bytedance.android.live.liveinteract.api.data.a_.a_.a$b, com.bytedance.android.live.liveinteract.api.data.a_.a_.a$c, com.bytedance.android.live.liveinteract.api.data.a_.a_.a$d):void");
     }
 
     public static boolean a(JSONObject jSONObject, int i) throws JSONException {
@@ -89,7 +89,7 @@ public class f implements com.bytedance.android.live.liveinteract.api.data.a.a.a
             }
             if (jSONObject.has("interact_video_sei") && this.e != null) {
                 Log.d("interact_sei_debug", str);
-                this.e.a(com.bytedance.android.live.liveinteract.api.data.a.a.a(str));
+                this.e.a(com.bytedance.android.live.liveinteract.api.data.a_.a_.a(str));
                 return;
             }
             if (jSONObject.has("app_data")) {

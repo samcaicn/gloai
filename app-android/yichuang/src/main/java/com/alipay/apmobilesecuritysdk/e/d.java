@@ -7,7 +7,7 @@ import org.json.JSONObject;
 public final class d {
     private static c a(String str) {
         try {
-            if (f.c.c.a.a.a.b.d(str)) {
+            if (glide.c_.c.a.a.a.b.d(str)) {
                 return null;
             }
             JSONObject jSONObject = new JSONObject(str);
@@ -25,8 +25,8 @@ public final class d {
 
     public static synchronized void a(Context context) {
         synchronized (d.class) {
-            com.alipay.apmobilesecuritysdk.f.a.a(context, "vkeyid_profiles_v4", "key_deviceid_v4", "");
-            com.alipay.apmobilesecuritysdk.f.a.a("wxcasxx_v4", "key_wxcasxx_v4", "");
+            com.alipay.apmobilesecuritysdk.f.a_.a(context, "vkeyid_profiles_v4", "key_deviceid_v4", "");
+            com.alipay.apmobilesecuritysdk.f.a_.a("wxcasxx_v4", "key_wxcasxx_v4", "");
         }
     }
 
@@ -40,8 +40,8 @@ public final class d {
                 jSONObject.put("tid", cVar.d);
                 jSONObject.put("utdid", cVar.e);
                 String jSONObject2 = jSONObject.toString();
-                com.alipay.apmobilesecuritysdk.f.a.a(context, "vkeyid_profiles_v4", "key_deviceid_v4", jSONObject2);
-                com.alipay.apmobilesecuritysdk.f.a.a("wxcasxx_v4", "key_wxcasxx_v4", jSONObject2);
+                com.alipay.apmobilesecuritysdk.f.a_.a(context, "vkeyid_profiles_v4", "key_deviceid_v4", jSONObject2);
+                com.alipay.apmobilesecuritysdk.f.a_.a("wxcasxx_v4", "key_wxcasxx_v4", jSONObject2);
             } catch (Exception e) {
                 com.alipay.apmobilesecuritysdk.c.a.a(e);
             }
@@ -50,8 +50,8 @@ public final class d {
 
     public static synchronized c b() {
         synchronized (d.class) {
-            String a = com.alipay.apmobilesecuritysdk.f.a.a("wxcasxx_v4", "key_wxcasxx_v4");
-            if (f.c.c.a.a.a.b.d(a)) {
+            String a = com.alipay.apmobilesecuritysdk.f.a_.a("wxcasxx_v4", "key_wxcasxx_v4");
+            if (glide.c_.c.a.a.a.b.d(a)) {
                 return null;
             }
             return a(a);
@@ -61,9 +61,9 @@ public final class d {
     public static synchronized c b(Context context) {
         c a;
         synchronized (d.class) {
-            String a2 = com.alipay.apmobilesecuritysdk.f.a.a(context, "vkeyid_profiles_v4", "key_deviceid_v4");
-            if (f.c.c.a.a.a.b.d(a2)) {
-                a2 = com.alipay.apmobilesecuritysdk.f.a.a("wxcasxx_v4", "key_wxcasxx_v4");
+            String a2 = com.alipay.apmobilesecuritysdk.f.a_.a(context, "vkeyid_profiles_v4", "key_deviceid_v4");
+            if (glide.c_.c.a.a.a.b.d(a2)) {
+                a2 = com.alipay.apmobilesecuritysdk.f.a_.a("wxcasxx_v4", "key_wxcasxx_v4");
             }
             a = a(a2);
         }
@@ -72,8 +72,8 @@ public final class d {
 
     public static synchronized c c(Context context) {
         synchronized (d.class) {
-            String a = com.alipay.apmobilesecuritysdk.f.a.a(context, "vkeyid_profiles_v4", "key_deviceid_v4");
-            if (f.c.c.a.a.a.b.d(a)) {
+            String a = com.alipay.apmobilesecuritysdk.f.a_.a(context, "vkeyid_profiles_v4", "key_deviceid_v4");
+            if (glide.c_.c.a.a.a.b.d(a)) {
                 return null;
             }
             return a(a);

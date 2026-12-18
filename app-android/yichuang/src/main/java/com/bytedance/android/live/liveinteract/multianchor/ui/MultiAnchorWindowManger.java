@@ -20,7 +20,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.aq;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.multianchor.pk.MultiAnchorPkDataContext;
 import com.bytedance.android.live.liveinteract.multianchor.pk.j;
 import com.bytedance.android.live.liveinteract.multianchor.ui.MultiAnchorWindow;
@@ -85,7 +85,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
     private com.bytedance.android.live.liveinteract.multianchor.f.b K;
     private boolean L;
     public MultiAnchorWindow.b a;
-    private com.bytedance.android.live.liveinteract.api.c.f c;
+    private com.bytedance.android.live.liveinteract.api.c_.f c;
     private ArrayList<MultiAnchorWindow> d;
     private int e;
     private int f;
@@ -237,7 +237,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.live.core.b.a.b("MultiAnchorWindowManager", th);
+            com.bytedance.android.live.core.b_.a.b("MultiAnchorWindowManager", th);
         }
     }
 
@@ -273,7 +273,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
         this.J = aVar;
         this.K = bVar;
         this.L = z;
-        this.c = new com.bytedance.android.live.liveinteract.api.c.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, "com.byted.broadcast.lite"));
+        this.c = new com.bytedance.android.live.liveinteract.api.c_.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, "com.byted.broadcast.lite"));
         this.d = new ArrayList<>();
         this.e = UIUtils.getScreenHeight((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         this.f = UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
@@ -286,7 +286,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
         this.j = i;
         this.k = min * 0.49583333333333335d;
         this.l = i * 0.24557291666666667d;
-        this.m = i * com.bytedance.android.live.liveinteract.multianchor.d.a;
+        this.m = i * com.bytedance.android.live.liveinteract.multianchor.d_.a;
         int i2 = this.j;
         this.n = i2 * 0.40286458333333336d;
         this.o = i2 * 0.49583333333333335d;
@@ -363,7 +363,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
         }
 
         public final int a() {
-            return (int) (((Math.min(UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), UIUtils.getScreenHeight((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) * 16) / 9) * com.bytedance.android.live.liveinteract.multianchor.d.a);
+            return (int) (((Math.min(UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), UIUtils.getScreenHeight((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) * 16) / 9) * com.bytedance.android.live.liveinteract.multianchor.d_.a);
         }
 
         public final int b() {
@@ -392,7 +392,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
             int height = (i * streamUrlExtra.getHeight()) / streamUrlExtra.getWidth();
             this.j = height;
             this.l = height * 0.24557291666666667d;
-            this.m = height * com.bytedance.android.live.liveinteract.multianchor.d.a;
+            this.m = height * com.bytedance.android.live.liveinteract.multianchor.d_.a;
             int i2 = this.j;
             this.n = i2 * 0.40286458333333336d;
             this.o = i2 * 0.49583333333333335d;
@@ -626,7 +626,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
             Object value = settingKey.getValue();
             l.b(value, "LiveConfigSettingKeys.LI…I_ANCHOR_SEI_UPDATE.value");
             if (((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-                ((x) ZeusTransformUtils.preCheckCast(Single.just(str).map((Function) ZeusTransformUtils.preCheckCast(new c(str), Function.class, "com.byted.broadcast.lite")).filter((Predicate) ZeusTransformUtils.preCheckCast(d.a, Predicate.class, "com.byted.broadcast.lite")).as((MaybeConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.v), MaybeConverter.class, "com.byted.broadcast.lite")), x.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"));
+                ((x) ZeusTransformUtils.preCheckCast(Single.just(str).map((Function) ZeusTransformUtils.preCheckCast(new c(str), Function.class, "com.byted.broadcast.lite")).filter((Predicate) ZeusTransformUtils.preCheckCast(d.a, Predicate.class, "com.byted.broadcast.lite")).as((MaybeConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a(this.v), MaybeConverter.class, "com.byted.broadcast.lite")), x.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"));
             }
         }
     }
@@ -637,7 +637,7 @@ public final class MultiAnchorWindowManger extends b.a implements a.a, com.byted
         if (s != null) {
             s.c(64);
         }
-        com.bytedance.android.live.core.b.a.a("ttlive_anchor", "MultiAnchorWindowManger.unloadModule", (Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException(), Throwable.class, "com.byted.broadcast.lite"));
+        com.bytedance.android.live.core.b_.a.a("ttlive_anchor", "MultiAnchorWindowManger.unloadModule", (Throwable) ZeusTransformUtils.preCheckCast(new IllegalStateException(), Throwable.class, "com.byted.broadcast.lite"));
     }
 
     public void onSeiUpdated(SeiAppData sei) {

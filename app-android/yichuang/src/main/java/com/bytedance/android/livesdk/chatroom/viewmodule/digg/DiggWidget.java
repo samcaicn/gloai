@@ -97,7 +97,7 @@ import kotlin.collections.s;
 /* compiled from: DiggWidget.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000è\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010#\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\"\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\t\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0011\n\u0002\u0010\u0000\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 h2\u00020\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00040\u0003:\u0004hijkB\u0005¢\u0006\u0002\u0010\u0005J\b\u0010K\u001a\u00020 H\u0002J\b\u0010L\u001a\u00020\rH\u0016J\n\u0010M\u001a\u0004\u0018\u00010\u0010H\u0002J\u0012\u0010N\u001a\u00020 2\b\u0010O\u001a\u0004\u0018\u00010\u0004H\u0016J\b\u0010P\u001a\u00020 H\u0016J\u0010\u0010Q\u001a\u00020 2\u0006\u0010R\u001a\u00020SH\u0002J\u001f\u0010T\u001a\u00020 2\u0010\u0010U\u001a\f\u0012\u0006\b\u0001\u0012\u00020W\u0018\u00010VH\u0016¢\u0006\u0002\u0010XJ\u001f\u0010Y\u001a\u00020 2\u0010\u0010U\u001a\f\u0012\u0006\b\u0001\u0012\u00020W\u0018\u00010VH\u0016¢\u0006\u0002\u0010XJ\u0012\u0010Z\u001a\u00020 2\b\u0010[\u001a\u0004\u0018\u00010\\H\u0016J\u000e\u0010]\u001a\u00020$2\u0006\u0010R\u001a\u00020^J\b\u0010_\u001a\u00020 H\u0002J\b\u0010`\u001a\u00020 H\u0016J\n\u0010a\u001a\u0004\u0018\u00010\u0010H\u0002J\u000e\u0010b\u001a\u00020 2\u0006\u0010c\u001a\u00020\rJ\u000e\u0010d\u001a\u00020$2\u0006\u0010e\u001a\u00020fJ\b\u0010g\u001a\u00020 H\u0002R\u0016\u0010\u0006\u001a\u0004\u0018\u00010\u00078BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\b\u0010\tR\u000e\u0010\n\u001a\u00020\u000bX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R2\u0010\u000e\u001a&\u0012\f\u0012\n \u0011*\u0004\u0018\u00010\u00100\u0010 \u0011*\u0012\u0012\f\u0012\n \u0011*\u0004\u0018\u00010\u00100\u0010\u0018\u00010\u00120\u000fX\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0013\u001a\b\u0012\u0004\u0012\u00020\u00150\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\u0016\u001a\b\u0012\u0004\u0012\u00020\u00100\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082.¢\u0006\u0002\n\u0000R\u0016\u0010\u001a\u001a\u0004\u0018\u00010\u001b8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b\u001c\u0010\u001dR\u0014\u0010\u001e\u001a\b\u0012\u0004\u0012\u00020 0\u001fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010!\u001a\u00020\"X\u0082.¢\u0006\u0002\n\u0000R\u0011\u0010#\u001a\u00020$8F¢\u0006\u0006\u001a\u0004\b%\u0010&R\u0014\u0010'\u001a\b\u0012\u0004\u0012\u00020\r0\u0014X\u0082\u0004¢\u0006\u0002\n\u0000R\u0012\u0010(\u001a\u00060)R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u0016\u0010*\u001a\u0004\u0018\u00010+8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\b,\u0010-R\u000e\u0010.\u001a\u00020$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010/\u001a\u00020$X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00100\u001a\u000201X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00102\u001a\u0004\u0018\u000103X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00104\u001a\u0004\u0018\u000105X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u00106\u001a\u00020$X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u00107\u001a\u0004\u0018\u000108X\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u00109\u001a\u00020\rX\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b:\u0010;\"\u0004\b<\u0010=R\u000e\u0010>\u001a\u000201X\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010?\u001a\u00060@R\u00020\u0000X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010A\u001a\u00020BX\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010C\u001a\u00020DX\u0082.¢\u0006\u0002\n\u0000R\u0016\u0010E\u001a\u0004\u0018\u00010F8BX\u0082\u0004¢\u0006\u0006\u001a\u0004\bG\u0010HR\u0010\u0010I\u001a\u0004\u0018\u00010JX\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006l"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/DiggWidget;", "Lcom/bytedance/ies/sdk/widgets/LiveRecyclableWidget;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "Landroidx/lifecycle/Observer;", "Lcom/bytedance/ies/sdk/widgets/KVData;", "()V", "avatarAnimationController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/AvatarAnimationControllerImpl;", "getAvatarAnimationController", "()Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/AvatarAnimationControllerImpl;", "bottomSelfDiggView", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/view/BottomSelfDiggView;", "consecutiveDiggCount", "", "customBitmaps", "", "Landroid/graphics/Bitmap;", "kotlin.jvm.PlatformType", "", "customImageModels", "Ljava/util/ArrayList;", "Lcom/bytedance/android/live/base/model/ImageModel;", "defaultBitmaps", "Landroid/util/SparseArray;", "diggBarrageView", "Lcom/ss/ugc/live/barrage/view/BarrageLayout;", "diggCountFlipperLayoutController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/DiggCountFlipperLayoutControllerImpl;", "getDiggCountFlipperLayoutController", "()Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/DiggCountFlipperLayoutControllerImpl;", "diggCountSubject", "Lio/reactivex/subjects/PublishSubject;", "", "diggTapCountView", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/view/DiggTabCountView;", "digging", "", "getDigging", "()Z", "drawableIds", "flowController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/DiggWidget$FlowController;", "heartAnimationController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/HeartAnimationControllerImpl;", "getHeartAnimationController", "()Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/HeartAnimationControllerImpl;", "hideOthersDiggAnimation", "isAnchor", "lastTapMillis", "", "messageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "othersDiggAnimationController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/OthersDiggAnimationControllerImpl;", "portrait", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "roomDiggCount", "getRoomDiggCount", "()I", "setRoomDiggCount", "(I)V", "roomId", "tapController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/DiggWidget$TapController;", "tapLottieContainer", "Landroid/widget/FrameLayout;", "tapView", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/view/DiggTapView;", "thankAnimationController", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/ThankAnimationControllerImpl;", "getThankAnimationController", "()Lcom/bytedance/android/livesdk/chatroom/viewmodule/digg/controller/ThankAnimationControllerImpl;", "timeoutDisposable", "Lio/reactivex/disposables/Disposable;", "fetchCustomResources", "getLayoutId", "obtainRandomIcon", "onChanged", "kvData", "onClear", "onEvent", "event", "Lcom/bytedance/android/livesdk/chatroom/event/LandscapeRootViewChangeEvent;", "onInit", "args", "", "", "([Ljava/lang/Object;)V", "onLoad", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "onScreenTap", "Landroid/view/MotionEvent;", "onSingleRoundFinished", "onUnload", "randomLocalDrawableBitmaps", "setInteractionVisibility", "visibility", "shouldShowTextMessage", "diggMessage", "Lcom/bytedance/android/livesdk/message/model/DiggMessage;", "tryShowFirstReceiveMessage", "Companion", "Controller", "FlowController", "TapController", "livebarrage-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class DiggWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c.g {
+public final class DiggWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c_.g {
     public static final a a = new a(null);
     private static final int y = an.a(85.0f);
     private static final int z = an.a(32.0f);
@@ -114,7 +114,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
     private boolean r;
     private boolean s;
     private Disposable t;
-    private com.ss.ugc.live.b.a.c.d u;
+    private com.ss.ugc.live.b.a.c_.d u;
     private PublishSubject<ab> v;
     private int w;
     private boolean x;
@@ -303,7 +303,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             map2.put("to_user_id", str);
             hashMap.putAll((Map) ZeusTransformUtils.preCheckCast(ar.a.a(DiggWidget.this.q), Map.class, "com.byted.broadcast.lite"));
             com.bytedance.android.livesdk.log.h.a().a("livesdk_like", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{new com.bytedance.android.livesdk.log.model.s(), Room.class, com.bytedance.android.livesdk.log.model.j.a()});
-            return ((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).digg(DiggWidget.this.p, list2.size());
+            return ((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).digg(DiggWidget.this.p, list2.size());
         }
     }
 
@@ -531,10 +531,10 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
         this.s = a2.c();
         Room room = this.q;
         this.p = room != null ? room.getId() : 0L;
-        com.ss.ugc.live.b.a.c.d dVar = null;
-        com.ss.ugc.live.b.a.c.d dVar2 = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = null;
+        com.ss.ugc.live.b.a.c_.d dVar2 = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         if (dVar2 != null) {
-            dVar2.a(MessageType.LIKE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.LIKE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
             dVar = dVar2;
         }
         this.u = dVar;
@@ -598,9 +598,9 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             othersDiggAnimationControllerImpl.c();
         }
         BarrageInternalService.a.a((DiggWidget) ZeusTransformUtils.preCheckCast((Object) null, DiggWidget.class, "com.byted.broadcast.lite"));
-        com.ss.ugc.live.b.a.c.d dVar = this.u;
+        com.ss.ugc.live.b.a.c_.d dVar = this.u;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -617,8 +617,8 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, bk.class) && this.isViewValid) {
             this.w = ((bk) ZeusTransformUtils.preCheckCast(bVar2, bk.class, "com.byted.broadcast.lite")).d;
             Room room = this.q;
@@ -700,7 +700,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
     }
 
     private final void m() {
-        ((y) ZeusTransformUtils.preCheckCast(((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).getIcons(this.p).subscribeOn(Schedulers.io()).flatMap((Function) ZeusTransformUtils.preCheckCast(new e(), Function.class, "com.byted.broadcast.lite")).filter((Predicate) ZeusTransformUtils.preCheckCast(f.a, Predicate.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(h.a, Consumer.class, "com.byted.broadcast.lite"));
+        ((y) ZeusTransformUtils.preCheckCast(((DiggApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DiggApi.class), DiggApi.class, "com.byted.broadcast.lite")).getIcons(this.p).subscribeOn(Schedulers.io()).flatMap((Function) ZeusTransformUtils.preCheckCast(new e(), Function.class, "com.byted.broadcast.lite")).filter((Predicate) ZeusTransformUtils.preCheckCast(glide.a, Predicate.class, "com.byted.broadcast.lite")).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDispose(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(h.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -713,7 +713,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
                 kotlin.jvm.internal.l.b(set, "customBitmaps");
                 return (Bitmap) ZeusTransformUtils.preCheckCast(s.a((Collection) ZeusTransformUtils.preCheckCast(set, Collection.class, "com.byted.broadcast.lite"), (kotlin.random.d) ZeusTransformUtils.preCheckCast(kotlin.random.d.a, kotlin.random.d.class, "com.byted.broadcast.lite")), Bitmap.class, "com.byted.broadcast.lite");
             }
-            if (kotlin.random.d.a.a(0, this.m.size()) - this.m.size() < 0) {
+            if (kotlin.random.d.a_.a(0, this.m.size()) - this.m.size() < 0) {
                 Set<Bitmap> set2 = this.m;
                 kotlin.jvm.internal.l.b(set2, "customBitmaps");
                 return (Bitmap) ZeusTransformUtils.preCheckCast(s.a((Collection) ZeusTransformUtils.preCheckCast(set2, Collection.class, "com.byted.broadcast.lite"), (kotlin.random.d) ZeusTransformUtils.preCheckCast(kotlin.random.d.a, kotlin.random.d.class, "com.byted.broadcast.lite")), Bitmap.class, "com.byted.broadcast.lite");
@@ -779,9 +779,9 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             kotlin.jvm.internal.l.b(cVar2, "LivePluginProperties.DIG…RST_RECEIVE_MESSAGE_SHOWN");
             cVar2.a(true);
             dy a2 = com.bytedance.android.livesdk.chatroom.bl.b.a(this.p, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_digg_first_receive_message, "string", "ttlive_digg_first_receive_message")));
-            com.ss.ugc.live.b.a.c.d dVar = this.u;
+            com.ss.ugc.live.b.a.c_.d dVar = this.u;
             if (dVar != null) {
-                dVar.a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(a2, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+                dVar.a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(a2, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
             }
         }
     }
@@ -856,7 +856,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             PointF pointF2 = new PointF(motionEvent.getRawX() - r0[0], motionEvent.getRawY() - r0[1]);
             DiggTapView a2 = DiggWidget.a(DiggWidget.this);
             AvatarAnimationControllerImpl f = DiggWidget.this.f();
-            if (f == null || (pointF = f.g()) == null) {
+            if (f == null || (pointF = glide.g()) == null) {
                 pointF = new PointF();
             }
             com.bytedance.ies.sdk.widgets.a aVar = DiggWidget.this.dataCenter;
@@ -1125,7 +1125,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             public final void a(Bitmap bitmap) {
                 DiggController a = c.a(c.this);
                 kotlin.jvm.internal.l.b(bitmap, "bitmap");
-                a.a((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new DiggBarrage(bitmap, kotlin.random.d.a.d()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite"), false);
+                a.a((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new DiggBarrage(bitmap, kotlin.random.d.a_.d()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite"), false);
             }
         }
 
@@ -1206,7 +1206,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             }
             for (int i2 = 0; i2 < 10; i2++) {
                 if (DiggABHelper.a.d()) {
-                    int a3 = kotlin.random.d.a.a(-16, 16);
+                    int a3 = kotlin.random.d.a_.a(-16, 16);
                     int a4 = an.a(25.0f);
                     DiggController diggController2 = this.d;
                     if (diggController2 == null) {
@@ -1252,19 +1252,19 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
             Bitmap bitmap2 = this.c;
             if (bitmap2 != null) {
                 if (DiggABHelper.a.d()) {
-                    float a2 = kotlin.random.d.a.a(1, 100);
+                    float a2 = kotlin.random.d.a_.a(1, 100);
                     SettingKey<Float> settingKey = LiveConfigSettingKeys.LIVE_DIGG_ANIM_DENSITY_PERCENT;
                     kotlin.jvm.internal.l.b(settingKey, "LiveConfigSettingKeys.LI…DIGG_ANIM_DENSITY_PERCENT");
                     if (a2 < ((Number) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Number.class, "com.byted.broadcast.lite")).floatValue() * 100) {
                         return;
                     }
-                    float a3 = an.a(34.0f) + (kotlin.random.d.a.a(-32, 32) / 2);
+                    float a3 = an.a(34.0f) + (kotlin.random.d.a_.a(-32, 32) / 2);
                     float a4 = an.a(200.0f);
                     float f2 = 3;
                     DiggWidget.h(DiggWidget.this).a(DiggWidget.this.o, bitmap2, bitmap, new PointF(a3, an.a(192.0f)), new PointF(a3, (2 * a4) / f2), new PointF(a3, an.a(55.0f)), new PointF(a3 + 32, a4 / f2));
                     return;
                 }
-                float a5 = 94.0f - (kotlin.random.d.a.a(2, 6) * 8);
+                float a5 = 94.0f - (kotlin.random.d.a_.a(2, 6) * 8);
                 DiggWidget.h(DiggWidget.this).a(bitmap2, bitmap, new PointF(an.a(94.0f) - (bitmap2.getWidth() / 2), an.a(150.0f)), new PointF(an.a(a5), an.a(150.0f) - (bitmap2.getHeight() / 2)), new PointF(an.a(a5), an.a(40.0f)));
             }
         }
@@ -1284,7 +1284,7 @@ public final class DiggWidget extends LiveRecyclableWidget implements Observer<c
                 if (diggController2 == null) {
                     kotlin.jvm.internal.l.c("diggController");
                 }
-                diggController2.a((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new DiggBarrage(n, kotlin.random.d.a.d()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite"), false);
+                diggController2.a((com.ss.ugc.live.barrage.barrage.AbsBarrage) ZeusTransformUtils.preCheckCast(new DiggBarrage(n, kotlin.random.d.a_.d()), com.ss.ugc.live.barrage.barrage.AbsBarrage.class, "com.byted.broadcast.lite"), false);
             }
         }
     }

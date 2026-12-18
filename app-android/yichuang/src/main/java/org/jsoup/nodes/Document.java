@@ -126,7 +126,7 @@ public class Document extends Element {
     }
 
     public Document(String str) {
-        super(f.q("#root", d.c), str);
+        super(glide.q("#root", d.c), str);
         this.k = new OutputSettings();
         this.m = QuirksMode.noQuirks;
         this.n = false;

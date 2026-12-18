@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 import android.content.Context;
 import android.os.Build;
@@ -14,8 +14,8 @@ import java.util.Locale;
 public class p {
     private static final CharSequence a = "sony";
     private static final CharSequence b = "amigo";
-    private static final r<Boolean> c = new r<Boolean>() { // from class: com.bytedance.bdinstall.l.p.1
-        @Override // com.bytedance.bdinstall.l.r
+    private static final r<Boolean> c = new r<Boolean>() { // from class: com.bytedance.bdinstall.l_.p.1
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public Boolean create(Object... objArr) {
             try {

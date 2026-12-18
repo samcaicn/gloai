@@ -42,7 +42,7 @@ public abstract class BaseEqualLinkWidget<T extends h.c> extends BaseLinkWidget 
 
     public abstract b c();
 
-    public abstract com.bytedance.android.livesdk.chatroom.g.e d();
+    public abstract com.bytedance.android.livesdk.chatroom.g_.e d();
 
     public abstract void g();
 

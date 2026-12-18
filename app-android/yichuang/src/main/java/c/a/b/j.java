@@ -15,7 +15,7 @@ public final /* synthetic */ class j implements AsyncFunction {
         this.b = context;
     }
 
-    public final f.m.b.a.a.a apply(Object obj) {
+    public final glide.m_.b.a.a.a apply(Object obj) {
         return CameraX.j(this.a, this.b, (Void) obj);
     }
 }

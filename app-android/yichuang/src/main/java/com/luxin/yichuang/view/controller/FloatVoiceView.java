@@ -26,11 +26,11 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
-import f.r.a.d.w;
-import f.r.a.p.d0;
-import f.r.a.p.e0;
-import f.r.a.p.n;
-import f.w.a.m.f;
+import glide.r_.a.d.w;
+import glide.r_.a.p.d0;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.n;
+import glide.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -94,13 +94,13 @@ public class FloatVoiceView extends FrameLayout {
                 FloatVoiceView.this.e(225);
                 return;
             }
-            FloatVoiceView.this.f(6 + f.a(pendantCustomEntity));
+            FloatVoiceView.this.f(6 + glide.a(pendantCustomEntity));
             FloatVoiceView.this.rvVoice.postDelayed(new RunnableC0134a(), 120L);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -146,7 +146,7 @@ public class FloatVoiceView extends FrameLayout {
                     FloatVoiceView.this.e(223);
                     return;
                 }
-                FloatVoiceView.this.f(6 + f.a(usePendantCustomEntity));
+                FloatVoiceView.this.f(6 + glide.a(usePendantCustomEntity));
                 FloatVoiceView.this.rvVoice.postDelayed(new a(), 120L);
                 return;
             }
@@ -165,7 +165,7 @@ public class FloatVoiceView extends FrameLayout {
                 FloatVoiceView.this.e(224);
                 return;
             }
-            FloatVoiceView.this.f(6 + f.a(usePendantCustomEntity));
+            FloatVoiceView.this.f(6 + glide.a(usePendantCustomEntity));
             FloatVoiceView.this.rvVoice.postDelayed(new RunnableC0135b(), 120L);
         }
     }
@@ -292,7 +292,7 @@ public class FloatVoiceView extends FrameLayout {
         int d2 = wVar.d();
         int a2 = wVar.a();
         if (d2 == 8 && !TextUtils.isEmpty(c2)) {
-            List<PendantTierBean> list = (List) f.c().fromJson(c2, new d(this).getType());
+            List<PendantTierBean> list = (List) glide.c().fromJson(c2, new d(this).getType());
             if (list == null || list.size() == 0) {
                 return;
             }
@@ -315,7 +315,7 @@ public class FloatVoiceView extends FrameLayout {
             Collections.reverse(this.b);
             sb.reverse();
             d0.a = sb.toString();
-            f.w.a.m.a.b("aaat", "遥控器TierUtils.selBgTierRelation:" + d0.a);
+            glide.w_.a.m.a.b("aaat", "遥控器TierUtils.selBgTierRelation:" + d0.a);
             this.a.notifyDataSetChanged();
         }
         if (wVar.d() == 18 && !TextUtils.isEmpty(c2)) {

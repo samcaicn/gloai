@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.utils.c;
+package com.bytedance.android.live.core.utils.c_;
 
 import android.content.Context;
 import android.os.Build;
@@ -10,7 +10,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: RomUtils.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class b extends e.a.a.a.a.a {
+public class b extends e.a.a.a.a_.a {
     private static String d;
     private static String e;
     private static boolean f;

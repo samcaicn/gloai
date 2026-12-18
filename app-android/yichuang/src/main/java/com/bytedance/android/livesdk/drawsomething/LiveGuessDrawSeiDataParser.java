@@ -132,7 +132,7 @@ public final class LiveGuessDrawSeiDataParser {
 
     private final DrawingSEIData b(byte[] bArr) throws IOException {
         DrawingDataConverter drawingDataConverter = DrawingDataConverter.a;
-        Object a2 = com.bytedance.android.livesdk.drawsomething.a.d.a.a(bArr);
+        Object a2 = com.bytedance.android.livesdk.drawsomething.a.d.a_.a(bArr);
         l.b(a2, "com.bytedance.android.li…Data.ADAPTER.decode(data)");
         return drawingDataConverter.a((com.bytedance.android.livesdk.drawsomething.a.d) ZeusTransformUtils.preCheckCast(a2, com.bytedance.android.livesdk.drawsomething.a.d.class, "com.byted.broadcast.lite"));
     }

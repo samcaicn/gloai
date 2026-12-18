@@ -50,7 +50,7 @@ public class u extends com.bytedance.ies.web.jsbridge2.e<a, JSONObject> {
         if (this.a == null || iUserService == null || iHostContext == null || !iUserService.user().d() || aVar == null) {
             finishWithResult(com.bytedance.android.live.browser.jsbridge.w.a(-1000, "ocr service proxy is unavaliable"));
         } else {
-            com.bytedance.android.live.core.verify.d.a.a(new b.a().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).b(aVar.d.a).c(aVar.d.b).a(aVar.d.c).f(aVar.c).a("recharge".equals(aVar.c)).d(aVar.a).e(aVar.b).b(aVar.e).a(new com.bytedance.android.live.core.verify.a.a() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$u$Xl1oLky17KBdOI1ajZO-RTGhznc
+            com.bytedance.android.live.core.verify.d.a_.a(new b.a().a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).b(aVar.d.a).c(aVar.d.b).a(aVar.d.c).f(aVar.c).a("recharge".equals(aVar.c)).d(aVar.a).e(aVar.b).b(aVar.e).a(new com.bytedance.android.live.core.verify.a.a() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$u$Xl1oLky17KBdOI1ajZO-RTGhznc
                 public final void onVerify(boolean z, Map map) {
                     u.this.b(z, map);
                 }

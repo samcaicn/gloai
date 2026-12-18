@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.e.a;
+package com.bytedance.android.live.core.e.a_;
 
 import android.content.Context;
 import android.database.Observable;
@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.j;
 import com.bytedance.android.live.core.d.b;
-import com.bytedance.android.live.core.e.a.b;
+import com.bytedance.android.live.core.e.a_.b;
 import com.bytedance.android.livesdk.chatroom.ui.DouyinLoadingLayout;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -86,19 +86,19 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
 
     public b(DiffUtil.ItemCallback<T> itemCallback) {
         super(itemCallback);
-        this.f3325b = new Observer() { // from class: com.bytedance.android.live.core.e.a.-$$Lambda$1k4lUkbB4GUyKpusBz9BiTKgTwk
+        this.f3325b = new Observer() { // from class: com.bytedance.android.live.core.e.a_.-$$Lambda$1k4lUkbB4GUyKpusBz9BiTKgTwk
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
                 b.this.submitList((PagedList) obj);
             }
         };
-        this.f3326c = new Observer() { // from class: com.bytedance.android.live.core.e.a.-$$Lambda$b$71fm82ESCTiVKaha8dAv2Yx3YYw
+        this.f3326c = new Observer() { // from class: com.bytedance.android.live.core.e.a_.-$$Lambda$b$71fm82ESCTiVKaha8dAv2Yx3YYw
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
                 b.this.a((com.bytedance.android.live.core.d.b) obj);
             }
         };
-        this.d = new Observer<com.bytedance.android.live.core.d.b>() { // from class: com.bytedance.android.live.core.e.a.b.1
+        this.d = new Observer<com.bytedance.android.live.core.d.b>() { // from class: com.bytedance.android.live.core.e.a_.b.1
             @Override // androidx.lifecycle.Observer
             public /* synthetic */ void onChanged(com.bytedance.android.live.core.d.b bVar) {
                 a((com.bytedance.android.live.core.d.b) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.live.core.d.b.class, "com.byted.broadcast.lite"));
@@ -113,19 +113,19 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
                 bVar2.a(bVar2.h);
             }
         };
-        this.e = new Observer() { // from class: com.bytedance.android.live.core.e.a.-$$Lambda$b$u4Ac3Zlzmof6O2LNwFN9sf98vlk
+        this.e = new Observer() { // from class: com.bytedance.android.live.core.e.a_.-$$Lambda$b$u4Ac3Zlzmof6O2LNwFN9sf98vlk
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
                 b.this.b((Boolean) obj);
             }
         };
-        this.f = new Observer() { // from class: com.bytedance.android.live.core.e.a.-$$Lambda$b$JHCiA30mTMNUXXu9szl-B50hxGY
+        this.f = new Observer() { // from class: com.bytedance.android.live.core.e.a_.-$$Lambda$b$JHCiA30mTMNUXXu9szl-B50hxGY
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
                 b.this.a((Boolean) obj);
             }
         };
-        this.g = new Observer() { // from class: com.bytedance.android.live.core.e.a.-$$Lambda$b$G1h8-av8reyGyNdkleA2zDMvXDA
+        this.g = new Observer() { // from class: com.bytedance.android.live.core.e.a_.-$$Lambda$b$G1h8-av8reyGyNdkleA2zDMvXDA
             @Override // androidx.lifecycle.Observer
             public final void onChanged(Object obj) {
                 b.this.a((Integer) obj);
@@ -244,8 +244,8 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
 
     public void e(RecyclerView.ViewHolder viewHolder, int i) {
         a(viewHolder);
-        if (ZeusTransformUtils.instanceOf(viewHolder, f.class)) {
-            ((f) ZeusTransformUtils.preCheckCast(viewHolder, f.class, "com.byted.broadcast.lite")).a();
+        if (ZeusTransformUtils.instanceOf(viewHolder, glide.class)) {
+            ((f) ZeusTransformUtils.preCheckCast(viewHolder, glide.class, "com.byted.broadcast.lite")).a();
         } else if (ZeusTransformUtils.instanceOf(viewHolder, e.class)) {
             ((e) ZeusTransformUtils.preCheckCast(viewHolder, e.class, "com.byted.broadcast.lite")).a(i() || f() == 0);
         }
@@ -271,8 +271,8 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
     public void onViewRecycled(RecyclerView.ViewHolder viewHolder) {
         if (ZeusTransformUtils.instanceOf(viewHolder, com.bytedance.android.live.core.g.a.class)) {
             ((com.bytedance.android.live.core.g.a) ZeusTransformUtils.preCheckCast(viewHolder, com.bytedance.android.live.core.g.a.class, "com.byted.broadcast.lite")).a();
-        } else if (ZeusTransformUtils.instanceOf(viewHolder, f.class)) {
-            ((f) ZeusTransformUtils.preCheckCast(viewHolder, f.class, "com.byted.broadcast.lite")).b();
+        } else if (ZeusTransformUtils.instanceOf(viewHolder, glide.class)) {
+            ((f) ZeusTransformUtils.preCheckCast(viewHolder, glide.class, "com.byted.broadcast.lite")).b();
         } else if (ZeusTransformUtils.instanceOf(viewHolder, e.class)) {
             ((e) ZeusTransformUtils.preCheckCast(viewHolder, e.class, "com.byted.broadcast.lite")).a();
         }
@@ -467,7 +467,7 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
     }
 
     /* compiled from: PagingAdapter.java */
-    /* renamed from: com.bytedance.android.live.core.e.a.b$b, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.live.core.e.a_.b$b, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     class C0100b extends RecyclerView.AdapterDataObserver {
         C0100b() {
@@ -578,7 +578,7 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
         /* renamed from: c, reason: collision with root package name */
         private com.bytedance.android.live.core.e.d.a f3332c;
 
-        @Override // com.bytedance.android.live.core.e.a.b.f
+        @Override // com.bytedance.android.live.core.e.a_.b.f
         public void b() {
         }
 
@@ -591,9 +591,9 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
             this.f3330a.addView(douyinLoadingLayout);
         }
 
-        @Override // com.bytedance.android.live.core.e.a.b.f
+        @Override // com.bytedance.android.live.core.e.a_.b.f
         public void a() {
-            this.f3332c.b().observeForever(new Observer<com.bytedance.android.live.core.d.b>() { // from class: com.bytedance.android.live.core.e.a.b.c.1
+            this.f3332c.b().observeForever(new Observer<com.bytedance.android.live.core.d.b>() { // from class: com.bytedance.android.live.core.e.a_.b.c.1
                 @Override // androidx.lifecycle.Observer
                 public /* synthetic */ void onChanged(com.bytedance.android.live.core.d.b bVar) {
                     a((com.bytedance.android.live.core.d.b) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.live.core.d.b.class, "com.byted.broadcast.lite"));
@@ -655,7 +655,7 @@ public abstract class b<T> extends PagedListAdapter<T, RecyclerView.ViewHolder> 
                 this.f3336c.setText(ZeusTransformUtils.mapRes(R.string.ttlive_core_load_status_click_retry, "string", "ttlive_core_load_status_click_retry"));
             }
             findViewById.setLayoutParams(layoutParams);
-            this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.core.e.a.-$$Lambda$b$e$WKzfrjNfcOyVRJeq6uX_belJH5M
+            this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.core.e.a_.-$$Lambda$b$e$WKzfrjNfcOyVRJeq6uX_belJH5M
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view) {
                     b.e.this.a(view);

@@ -1,4 +1,4 @@
-package com.bytedance.android.live.wallet.b.a;
+package com.bytedance.android.live.wallet.b_.a;
 
 import com.bytedance.ies.a.a;
 import com.bytedance.ies.a.b;

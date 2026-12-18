@@ -18,7 +18,7 @@ public class c extends a {
 
     public static c a() {
         if (a == null) {
-            a = new c(new f(new FeedLocalDataConfig(), new com.bytedance.android.livesdk.feed.tab.config.d(), (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveFeedContext.appContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getApplicationContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), new n()), new g((FeedTabApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FeedTabApi.class), FeedTabApi.class, "com.byted.broadcast.lite")));
+            a = new c(new f(new FeedLocalDataConfig(), new com.bytedance.android.livesdk.feed.tab.config.d(), (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(LiveFeedContext.appContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getApplicationContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), new n()), new g((FeedTabApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FeedTabApi.class), FeedTabApi.class, "com.byted.broadcast.lite")));
         }
         return a;
     }

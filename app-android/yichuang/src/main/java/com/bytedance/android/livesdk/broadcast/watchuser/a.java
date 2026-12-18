@@ -19,7 +19,7 @@ import com.bytedance.android.livesdk.utils.u;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.common.utility.collection.CollectionUtils;
 import com.bytedance.common.utility.collection.WeakHandler;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -102,11 +102,11 @@ public class a extends n<e> implements WeakHandler.IHandler, g {
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         int i;
         String str;
         String str2;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() == null || bVar2 == null || !ZeusTransformUtils.instanceOf(bVar2, i.class)) {
             return;
         }
@@ -200,7 +200,7 @@ public class a extends n<e> implements WeakHandler.IHandler, g {
     }
 
     private void a(RoomStatsMessage roomStatsMessage) {
-        com.bytedance.android.live.core.b.a.c("WatchUserPresenter", "RoomStatsMessage : " + roomStatsMessage.displayMiddle);
+        com.bytedance.android.live.core.b_.a.c("WatchUserPresenter", "RoomStatsMessage : " + roomStatsMessage.displayMiddle);
         if (roomStatsMessage.displayVersion > this.h) {
             this.h = roomStatsMessage.displayVersion;
             ((e) ZeusTransformUtils.preCheckCast(getViewInterface(), e.class, "com.byted.broadcast.lite")).a(roomStatsMessage.is_hidden, roomStatsMessage.displayValue, roomStatsMessage.displayMiddle, roomStatsMessage.displayLong, roomStatsMessage.h);

@@ -1,4 +1,4 @@
-package cn.sharesdk.framework.a.b;
+package cn.sharesdk.framework.a_.b_;
 
 import android.graphics.Bitmap;
 import android.text.TextUtils;
@@ -68,42 +68,42 @@ public class j extends e {
         }
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public String a() {
         return "[SHR]";
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public void a(long j) {
         r = j;
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public int b() {
         return 5000;
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public int c() {
         return 30;
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public long d() {
         return q;
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public long e() {
         return r;
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public void f() {
         q++;
     }
 
-    @Override // cn.sharesdk.framework.a.b.e
+    @Override // cn.sharesdk.framework.a_.b_.e
     public String toString() {
         String str;
         StringBuilder sb = new StringBuilder(super.toString());

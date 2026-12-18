@@ -27,8 +27,8 @@ import com.luxin.yichuang.ui.act.TemplateManageActivity;
 import com.luxin.yichuang.ui.fragment.TemplateSelFragment2;
 import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.six.common.base.BaseActivity;
-import f.r.a.d.i0;
-import f.r.a.n.g.s;
+import glide.r_.a.d.i0;
+import glide.r_.a.n.g.s;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -107,27 +107,27 @@ public class TheThemeSelectedView extends RelativeLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.r.a.f.b {
+    public class e implements glide.r_.a.f.b {
         public final /* synthetic */ int a;
 
         public e(int i) {
             this.a = i;
         }
 
-        @Override // f.r.a.f.b
+        @Override // glide.r_.a.f.b
         public void a(boolean z) {
-            if (!z && !f.w.a.b.b.o()) {
-                f.r.a.g.e.m();
+            if (!z && !glide.w_.a.b.b.o()) {
+                glide.r_.a.g.e.m();
                 return;
             }
             TemplateEntity templateEntity = new TemplateEntity();
             templateEntity.setIsYanBo(true);
             String f2 = TheThemeSelectedView.this.f(this.a);
-            f.w.a.m.a.b("aaat", "name:" + f2);
+            glide.w_.a.m.a.b("aaat", "name:" + f2);
             templateEntity.setTemplateName(f2);
-            f.w.a.h.c.c(true, false, true);
-            f.w.a.h.c.d = 100;
-            f.r.a.n.c.n(1);
+            glide.w_.a.h.c.c(true, false, true);
+            glide.w_.a.h.c.d = 100;
+            glide.r_.a.n.c.n(1);
             AddThemeBgActivity.n0((Activity) TheThemeSelectedView.this.getContext(), templateEntity);
         }
     }
@@ -252,16 +252,16 @@ public class TheThemeSelectedView extends RelativeLayout {
         switch (view.getId()) {
             case R.id.fl_add_zt /* 2131362140 */:
                 int e2 = (int) s.i().e();
-                if (e2 >= f.w.a.b.b.j) {
-                    f.r.a.h.c.b(new e(e2));
+                if (e2 >= glide.w_.a.b.b.j) {
+                    glide.r_.a.h.c.b(new e(e2));
                     return;
                 }
                 TemplateEntity templateEntity = new TemplateEntity();
                 templateEntity.setIsYanBo(true);
                 templateEntity.setTemplateName(f(e2));
-                f.w.a.h.c.c(true, false, true);
-                f.w.a.h.c.d = 100;
-                f.r.a.n.c.n(1);
+                glide.w_.a.h.c.c(true, false, true);
+                glide.w_.a.h.c.d = 100;
+                glide.r_.a.n.c.n(1);
                 AddThemeBgActivity.n0((Activity) getContext(), templateEntity);
                 return;
             case R.id.fl_zt_gl /* 2131362309 */:
@@ -304,14 +304,14 @@ public class TheThemeSelectedView extends RelativeLayout {
         this.a = fVar;
     }
 
-    public void setISelTemplateCallBack(f.r.a.f.e eVar) {
+    public void setISelTemplateCallBack(glide.r_.a.f.e eVar) {
         TemplateSelFragment2 templateSelFragment2 = this.d;
         if (templateSelFragment2 != null) {
             templateSelFragment2.d0(eVar);
         }
     }
 
-    public void setLmZbManager(f.r.a.g.d dVar, LocusAnimPop locusAnimPop) {
+    public void setLmZbManager(glide.r_.a.g.d dVar, LocusAnimPop locusAnimPop) {
         TemplateSelFragment2 templateSelFragment2 = this.d;
         if (templateSelFragment2 != null) {
             templateSelFragment2.e0(dVar, locusAnimPop);

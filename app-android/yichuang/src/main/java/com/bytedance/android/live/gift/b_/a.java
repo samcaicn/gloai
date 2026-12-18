@@ -1,4 +1,4 @@
-package com.bytedance.android.live.gift.b;
+package com.bytedance.android.live.gift.b_;
 
 import com.bytedance.android.livesdk.message.model.bf;
 

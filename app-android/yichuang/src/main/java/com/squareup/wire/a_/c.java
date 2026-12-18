@@ -1,4 +1,4 @@
-package com.squareup.wire.a;
+package com.squareup.wire.a_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.Serializable;

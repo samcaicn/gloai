@@ -12,7 +12,7 @@ import com.luxin.yichuang.adapter.TabFragmentAdapter;
 import com.luxin.yichuang.ui.fragment.MaterialTgShenHeSonFragment;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.w.a.m.c;
+import glide.w_.a.m.c;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -61,16 +61,16 @@ public class ScTgShenHeOkActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.w.a.i.b.a {
+    public class b implements glide.w_.a.i.b.a {
         public b() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             ScTgShenHeOkActivity.this.g.D();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }

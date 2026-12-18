@@ -18,7 +18,7 @@ import org.json.JSONObject;
 
 /* compiled from: MsgTypeALogInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class c implements com.ss.ugc.live.b.a.c.a {
+public final class c implements com.ss.ugc.live.b.a.c_.a {
     private boolean b;
     private final List<i> a = new ArrayList();
     private final Disposable c = com.bytedance.android.livesdk.utils.c.b.a(3000, 3000, TimeUnit.MILLISECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer<Long>() { // from class: com.bytedance.android.livesdk.message.b.c.1
@@ -38,7 +38,7 @@ public final class c implements com.ss.ugc.live.b.a.c.a {
         }
     });
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
         return false;
     }
 

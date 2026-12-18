@@ -96,8 +96,6 @@ import com.bytedance.sdk.bridge.model.IBridgeContext;
 import com.bytedance.sdk.bridge.annotation.BridgeContext;
 import com.bytedance.sdk.bridge.annotation.BridgeMethod;
 import com.bytedance.sdk.bridge.annotation.BridgeParam;
-import com.bytedance.sdk.bridge.js.c.a;
-import com.ss.android.caijing.cjpay.env.permission.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -112,6 +110,8 @@ import java.util.Set;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import com.bytedance.sdk.bridge.js.c.a;
+import com.ss.android.caijing.cjpay.env.permission.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public class CJJSBModule {

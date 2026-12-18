@@ -370,8 +370,8 @@ public class TopFansLayout extends LinearLayout implements LifecycleObserver, c.
         if (this.e == null || th == null) {
             return;
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
-            com.bytedance.android.live.uikit.c.a.a(this.e, ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
+            com.bytedance.android.live.uikit.c.a.a(this.e, ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
         } else {
             com.bytedance.android.live.uikit.c.a.a(this.e, ZeusTransformUtils.mapRes(R.string.ttlive_live_follow_failed, "string", "ttlive_live_follow_failed"));
         }

@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.feed.squarefeed.vm;
 
-import com.bytedance.android.livesdk.feed.k.c;
+import com.bytedance.android.livesdk.feed.k_.c;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;

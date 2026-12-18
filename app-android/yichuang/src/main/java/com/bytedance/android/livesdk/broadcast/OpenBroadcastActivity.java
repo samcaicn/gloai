@@ -32,7 +32,7 @@ public final class OpenBroadcastActivity extends AppCompatActivity {
 
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        com.bytedance.android.live.core.b.a.b("OpenBroadcastActivity", "OpenBroadcastActivity onCreate");
+        com.bytedance.android.live.core.b_.a.b("OpenBroadcastActivity", "OpenBroadcastActivity onCreate");
         d = (OpenBroadcastActivity) ZeusTransformUtils.preCheckCast(this, OpenBroadcastActivity.class, "com.byted.broadcast.lite");
         setContentView(ZeusTransformUtils.mapRes(R.layout.open_broadcast_activity_layout, "layout", "open_broadcast_activity_layout"));
         OpenPortraitInteractionFragment openPortraitInteractionFragment = new OpenPortraitInteractionFragment();

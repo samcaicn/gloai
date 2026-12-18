@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.rxutils.b.a;
+package com.bytedance.android.live.core.rxutils.b_.a_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;

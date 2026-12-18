@@ -14,10 +14,10 @@ import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.theartofdev.edmodo.cropper.CropImageView;
-import f.g.a.n.h.h;
-import f.w.a.f.d;
-import f.w.a.f.e;
-import f.w.a.f.f;
+import glide.g_.a.n.h.h;
+import glide.w_.a.f.d_;
+import glide.w_.a.f.e_;
+import glide.w_.a.f.f_;
 import java.io.File;
 import o.c0;
 import o.d0;
@@ -36,7 +36,7 @@ public class ImgCropActivity extends BaseActivity {
         }
 
         /* renamed from: h, reason: merged with bridge method [inline-methods] */
-        public void b(@NonNull Bitmap bitmap, @Nullable f.g.a.n.i.b<? super Bitmap> bVar) {
+        public void b(@NonNull Bitmap bitmap, @Nullable glide.g_.a.n.i.b<? super Bitmap> bVar) {
             ImgCropActivity.this.cropImageView.f();
             ImgCropActivity.this.cropImageView.setImageBitmap(bitmap);
         }
@@ -62,7 +62,7 @@ public class ImgCropActivity extends BaseActivity {
         public b() {
         }
 
-        @Override // f.w.a.f.d.b
+        @Override // glide.w_.a.f.d_.b
         public void onProgress(int i) {
             ImgCropActivity.this.m().post(new a(i));
         }
@@ -89,10 +89,10 @@ public class ImgCropActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                f.w.a.m.b.f("修改成功");
-                UserBean j = f.w.a.b.b.j();
+                glide.w_.a.m.b.f("修改成功");
+                UserBean j = glide.w_.a.b.b.j();
                 j.setHeadImage(this.d);
-                f.w.a.b.b.N(j);
+                glide.w_.a.b.b.N(j);
                 ImgCropActivity.this.finish();
             }
         }
@@ -103,7 +103,7 @@ public class ImgCropActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -111,8 +111,8 @@ public class ImgCropActivity extends BaseActivity {
             String data = baseObjectResponse.getData();
             WechatBindRequest wechatBindRequest = new WechatBindRequest();
             wechatBindRequest.setHeadImage(data);
-            wechatBindRequest.setId(Integer.parseInt(f.w.a.b.b.i()));
-            f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).B0(wechatBindRequest).f(ImgCropActivity.this.j()), new a(data));
+            wechatBindRequest.setId(Integer.parseInt(glide.w_.a.b.b.i()));
+            glide.a(((glide.r_.a.h.d.a) e.a().b(glide.r_.a.h.d.a_.class)).B0(wechatBindRequest).f(ImgCropActivity.this.j()), new a(data));
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -125,7 +125,7 @@ public class ImgCropActivity extends BaseActivity {
         if (file.exists()) {
             d dVar = new d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new b());
-            f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).H2(d0.b.c("file", file.getName(), dVar), 5, f.w.a.b.b.i()), new c(false));
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), 5, glide.w_.a.b.b.i()), new c(false));
         }
     }
 
@@ -142,20 +142,20 @@ public class ImgCropActivity extends BaseActivity {
         }
         String str = this.g.split("\\.")[r5.length - 1];
         String absolutePath = getExternalFilesDir("corp_temp").getAbsolutePath();
-        f.w.a.m.e.e(absolutePath);
+        glide.w_.a.m.e.e(absolutePath);
         String str2 = absolutePath + File.separator + System.currentTimeMillis() + "." + str;
         Bitmap croppedImage = this.cropImageView.getCroppedImage();
         if (croppedImage != null) {
-            f.w.a.m.c.N(croppedImage, str2, str);
+            glide.w_.a.m.c.N(croppedImage, str2, str);
             F(str2);
         }
     }
 
     @Override // com.six.common.base.BaseActivity
     public void p() {
-        f.g.a.n.e Y = new f.g.a.n.e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
+        glide.g_.a.n.e Y = new glide.g_.a.n.e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
         l();
-        f.g.a.e i = f.g.a.b.w(this).i();
+        glide.g_.a.e i = glide.g_.a.b.w(this).i();
         i.G0(this.g);
         i.q0(Y).x0(new a());
     }

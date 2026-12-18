@@ -21,7 +21,7 @@ public class c {
     @Nullable
     private Object k;
     private int a = 100;
-    private int c = com.facebook.imagepipeline.a.b.b.b();
+    private int c = com.facebook.imagepipeline.a_.b.b.b();
     private Bitmap.Config h = Bitmap.Config.ARGB_8888;
 
     public c a(b bVar) {

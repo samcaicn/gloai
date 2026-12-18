@@ -5,8 +5,8 @@ import android.os.Build;
 import android.os.Bundle;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
-import f.w.a.g.b;
-import f.w.a.g.d;
+import glide.w_.a.g.b;
+import glide.w_.a.g.d;
 import java.util.ArrayList;
 import java.util.List;
 

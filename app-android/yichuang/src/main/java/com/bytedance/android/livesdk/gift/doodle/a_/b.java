@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.doodle.a;
+package com.bytedance.android.livesdk.gift.doodle.a_;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.base.model.user.User;
@@ -12,14 +12,14 @@ import java.util.List;
 /* compiled from: DoodleGiftMessageAdapter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class b {
-    public com.bytedance.android.livesdk.gift.doodle.d.b a(Object... objArr) {
+    public com.bytedance.android.livesdk.gift.doodle.d_.b a(Object... objArr) {
         af afVar = (af) ZeusTransformUtils.preCheckCast(objArr[0], af.class, "com.byted.broadcast.lite");
         ag j = afVar.j();
         User user = null;
         if (j == null || j.a() == null || j.a().isEmpty()) {
             return null;
         }
-        com.bytedance.android.livesdk.gift.doodle.d.b bVar = new com.bytedance.android.livesdk.gift.doodle.d.b(afVar.getBaseMessage().messageId);
+        com.bytedance.android.livesdk.gift.doodle.d_.b bVar = new com.bytedance.android.livesdk.gift.doodle.d_.b(afVar.getBaseMessage().messageId);
         bVar.a(j.b(), j.c());
         List<ah> a = j.a();
         float a2 = ((ah) ZeusTransformUtils.preCheckCast(a.get(0), ah.class, "com.byted.broadcast.lite")).a();

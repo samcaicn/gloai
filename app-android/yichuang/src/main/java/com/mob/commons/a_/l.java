@@ -1,4 +1,4 @@
-package com.mob.commons.a;
+package com.mob.commons.a_;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -59,7 +59,7 @@ public class l implements Handler.Callback {
         } catch (Throwable th) {
             MobLog.getInstance().d(th);
         }
-        if (!com.mob.commons.b.d()) {
+        if (!com.mob.commons.b_.d()) {
             Message obtain = Message.obtain();
             obtain.copyFrom(message);
             this.b.sendMessageDelayed(obtain, 60000L);

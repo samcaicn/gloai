@@ -12,7 +12,7 @@ import com.bytedance.android.live.room.m;
 import com.bytedance.android.livehostapi.business.depend.share.IShareCallback;
 import com.bytedance.android.livehostapi.business.depend.share.ShareParams;
 import com.bytedance.android.livehostapi.business.depend.share.ShareScene;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.android.livesdk.log.model.j;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdk.log.l;
@@ -134,7 +134,7 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012*\u0010\u0002\u001a&\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004 \u0005*\u0012\u0012\f\u0012\n \u0005*\u0004\u0018\u00010\u00040\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006¨\u0006\u0007"}, d2 = {"<anonymous>", "", "it", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/liveinteract/chatroom/chatroom/model/AnchorFriendsBody;", "kotlin.jvm.PlatformType", "accept", "com/bytedance/android/live/liveinteract/chatroom/chatroom/list/BaseTalkInviteListPresenter$fetchOnlineFriends$1$1"}, k = 3, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.live.liveinteract.chatroom.chatroom.e.j$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-    static final class e<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b>> {
+    static final class e<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b>> {
         e() {
         }
 
@@ -142,10 +142,10 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
             a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b> dVar) {
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar;
+        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b> dVar) {
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar;
             BaseTalkInviteListContract.b access$getMView$p;
-            if (dVar == null || (bVar = (com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b.class, "com.byted.broadcast.lite")) == null || (access$getMView$p = BaseTalkInviteListPresenter.access$getMView$p(BaseTalkInviteListPresenter.this)) == null) {
+            if (dVar == null || (bVar = (com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b.class, "com.byted.broadcast.lite")) == null || (access$getMView$p = BaseTalkInviteListPresenter.access$getMView$p(BaseTalkInviteListPresenter.this)) == null) {
                 return;
             }
             access$getMView$p.onFetchOnlineFriendsSuccess(bVar);
@@ -297,7 +297,7 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
     public void fetchInviteList(boolean isAnchorOrAdmin) {
         Room room = this.room;
         if (room != null) {
-            ((ac) ZeusTransformUtils.preCheckCast(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getInviteList(room.getId(), isAnchorOrAdmin ? (byte) 3 : (byte) 2).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
+            ((ac) ZeusTransformUtils.preCheckCast(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getInviteList(room.getId(), isAnchorOrAdmin ? (byte) 3 : (byte) 2).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new a(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -306,7 +306,7 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
         kotlin.jvm.internal.l.d(dVar, "userInfo");
         Room room = this.room;
         if (room != null) {
-            LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
+            LinkAudienceApi linkAudienceApi = (LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite");
             long id = room.getId();
             User a2 = dVar.a();
             kotlin.jvm.internal.l.b(a2, "userInfo.user");
@@ -329,14 +329,14 @@ public abstract class BaseTalkInviteListPresenter extends BaseTalkInviteListCont
     public void fetchList() {
         Room room = this.room;
         if (room != null) {
-            ((ac) ZeusTransformUtils.preCheckCast(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 1, 1, false).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"));
+            ((ac) ZeusTransformUtils.preCheckCast(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 1, 1, false).as((SingleConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteListContract.a
     public void fetchOnlineFriends() {
         if (this.room != null) {
-            ((y) ZeusTransformUtils.preCheckCast(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAnchorFriends(10L).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(), Consumer.class, "com.byted.broadcast.lite"));
+            ((y) ZeusTransformUtils.preCheckCast(((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAnchorFriends(10L).as((ObservableConverter) ZeusTransformUtils.preCheckCast(autoDisposeWithTransformer(), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(), Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 }

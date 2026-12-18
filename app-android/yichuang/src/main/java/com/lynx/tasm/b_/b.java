@@ -1,4 +1,4 @@
-package com.lynx.tasm.b;
+package com.lynx.tasm.b_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.server.Api;

@@ -114,7 +114,7 @@ public final class AudioTalkBeInvitedDialog extends com.bytedance.android.livesd
             }
             IAudioTalkService a2 = IAudioTalkService.f4577a.a();
             if (a2 != null) {
-                a2.a(f.getId(), str, dq.c.ordinal());
+                a2.a(glide.getId(), str, dq.c.ordinal());
             }
             j.a("oneself", (Boolean) null, 2, (Object) null);
         }
@@ -145,7 +145,7 @@ public final class AudioTalkBeInvitedDialog extends com.bytedance.android.livesd
             AudioTalkBeInvitedDialog.this.i = true;
             IAudioTalkService a2 = IAudioTalkService.f4577a.a();
             if (a2 != null) {
-                a2.a(f.getId(), str, dq.b.ordinal());
+                a2.a(glide.getId(), str, dq.b.ordinal());
             }
             AudioTalkBeInvitedDialog.this.dismiss();
         }
@@ -195,7 +195,7 @@ public final class AudioTalkBeInvitedDialog extends com.bytedance.android.livesd
                 }
                 IAudioTalkService a2 = IAudioTalkService.f4577a.a();
                 if (a2 != null) {
-                    a2.a(f.getId(), str, dq.c.ordinal());
+                    a2.a(glide.getId(), str, dq.c.ordinal());
                 }
                 j.a("overtime", (Boolean) null, 2, (Object) null);
             }

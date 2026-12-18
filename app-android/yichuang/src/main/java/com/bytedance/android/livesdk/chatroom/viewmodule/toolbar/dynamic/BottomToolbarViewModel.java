@@ -45,7 +45,7 @@ import kotlin.jvm.internal.m;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u008a\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010!\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 62\u00020\u00012\u00020\u0002:\u00016B\u0017\u0012\b\u0010\u0003\u001a\u0004\u0018\u00010\u0004\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\u0018\u0010\u0017\u001a\u0004\u0018\u00010\u00182\f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00020\u00180\u001aH\u0002J\u0010\u0010\u001b\u001a\u00020\u001c2\u0006\u0010\u001d\u001a\u00020\u001eH\u0003J,\u0010\u001f\u001a\u00020 2\u0006\u0010!\u001a\u00020\u00142\u001a\u0010\"\u001a\u0016\u0012\u0004\u0012\u00020$\u0012\u0006\u0012\u0004\u0018\u00010%\u0012\u0004\u0012\u00020 0#H\u0002J\u0010\u0010&\u001a\u00020 2\u0006\u0010'\u001a\u00020(H\u0002J\b\u0010)\u001a\u00020 H\u0014J\u0012\u0010*\u001a\u00020 2\b\u0010+\u001a\u0004\u0018\u00010,H\u0016J\u0006\u0010-\u001a\u00020 J\u000e\u0010.\u001a\u00020 2\u0006\u0010!\u001a\u00020\u0014J\u0010\u0010/\u001a\u00020 2\u0006\u00100\u001a\u000201H\u0002J\b\u00102\u001a\u00020 H\u0002J\u0010\u00103\u001a\u00020 2\u0006\u00104\u001a\u00020\u0014H\u0002J\u001a\u00105\u001a\u00020 2\u0006\u0010!\u001a\u00020\u00142\b\u0010\u0019\u001a\u0004\u0018\u00010%H\u0002R\u000e\u0010\b\u001a\u00020\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0003\u001a\u0004\u0018\u00010\u0004X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u001b\u0010\u000e\u001a\u00020\u000f8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0011\u0010\u0012\u001a\u0004\b\u000e\u0010\u0010R\u0010\u0010\u0013\u001a\u0004\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0002\n\u0000¨\u00067"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/dynamic/BottomToolbarViewModel;", "Landroidx/lifecycle/ViewModel;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "context", "Landroid/content/Context;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "(Landroid/content/Context;Lcom/bytedance/ies/sdk/widgets/DataCenter;)V", "cd", "Lio/reactivex/disposables/CompositeDisposable;", "componentConfigManager", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/dynamic/ComponentConfigManager;", "dataManager", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/dynamic/NewToolbarDataManager;", "isAnchor", "", "()Z", "isAnchor$delegate", "Lkotlin/Lazy;", "mRoom", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "toolbarOperateManager", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/dynamic/ToolbarOperateManager;", "checkToolbarDataAndAddMini", "Lcom/bytedance/android/livesdkapi/depend/model/live/ToolbarComponentData;", "toolbarData", "", "createButtonModel", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/dynamic/NewToolbarModel;", "constant", "Lcom/bytedance/android/livesdkapi/room/handler/toolbar/NewToolbarButtonConstants;", "doubleCheckToolbarData", "", "room", "onSuccess", "Lkotlin/Function2;", "", "Lcom/bytedance/android/livesdkapi/depend/model/live/LiveToolbarData;", "logMsgDebugInfo", "msg", "Lcom/bytedance/android/livesdk/message/model/ToolBarControlMessage;", "onCleared", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "onRoomUiDestory", "onRoomUiLoadFinished", "onToolbarEvent", "event", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/dynamic/NewToolbarDataManager$AbsToolbarEvent;", "registerPlaceHold", "updateCommerceData", "it", "updateToolbarDataInRoom", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.a, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class BottomToolbarViewModel extends ViewModel implements com.ss.ugc.live.b.a.c.g {
+public final class BottomToolbarViewModel extends ViewModel implements com.ss.ugc.live.b.a.c_.g {
     public static final a a = new a(null);
     private Room b;
     private final kotlin.g c;
@@ -60,20 +60,20 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "it", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.dynamic.a$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class AnonymousClass1 extends m implements Function1<com.ss.ugc.live.b.a.c.d, ab> {
+    static final class AnonymousClass1 extends m implements Function1<com.ss.ugc.live.b.a.c_.d, ab> {
         AnonymousClass1() {
             super(1);
         }
 
         public /* synthetic */ Object invoke(Object obj) {
-            a((com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(obj, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite"));
+            a((com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(obj, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite"));
             return ab.a;
         }
 
-        public final void a(com.ss.ugc.live.b.a.c.d dVar) {
-            com.ss.ugc.live.b.a.c.d dVar2 = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        public final void a(com.ss.ugc.live.b.a.c_.d dVar) {
+            com.ss.ugc.live.b.a.c_.d dVar2 = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
             l.d(dVar2, "it");
-            dVar2.a(MessageType.TOOLBAR_CONTROL_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(BottomToolbarViewModel.this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.TOOLBAR_CONTROL_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(BottomToolbarViewModel.this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -128,7 +128,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "Double Check Toolbar Data Error: " + th);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "Double Check Toolbar Data Error: " + th);
             this.a.invoke("Double Check Error", this.b.toolbarData);
         }
     }
@@ -171,7 +171,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
                 l.b(th, "it");
                 throw th;
             }
-            com.bytedance.android.live.core.b.a.e("NewToolbarLog", "Action Event Crash.");
+            com.bytedance.android.live.core.b_.a.e("NewToolbarLog", "Action Event Crash.");
         }
     }
 
@@ -211,7 +211,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         public final void a(String str, LiveToolbarData liveToolbarData) {
             List list;
             l.d(str, "from");
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "init toolbar data by " + str);
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "init toolbar data by " + str);
             if (liveToolbarData == null || (list = liveToolbarData.toolbarDataList) == null) {
                 list = (List) ZeusTransformUtils.preCheckCast(new ArrayList(), List.class, "com.byted.broadcast.lite");
             }
@@ -283,7 +283,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
     }
 
     public BottomToolbarViewModel(Context context, com.bytedance.ies.sdk.widgets.a aVar) {
-        r<com.ss.ugc.live.b.a.c.d> i2;
+        r<com.ss.ugc.live.b.a.c_.d> i2;
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         l.d(aVar, "dataCenter");
         this.h = ZeusTransformUtils.wrapperContext(context2, "com.byted.broadcast.lite");
@@ -302,7 +302,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         if (!((Boolean) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             a();
         }
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "ViewModel init finish");
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "ViewModel init finish");
     }
 
     /* compiled from: BottomToolbarViewModel.kt */
@@ -351,7 +351,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         super.onCleared();
         this.e.dispose();
         this.h = ZeusTransformUtils.wrapperContext((Context) ZeusTransformUtils.preCheckCast((Object) null, Context.class, "com.byted.broadcast.lite"), "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", "vm clear finish this is :" + hashCode());
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "vm clear finish this is :" + hashCode());
     }
 
     public final void a(Room room) {
@@ -389,7 +389,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         l.b(value2, "LiveConfigSettingKeys.LI…ADD_RX_CRASH_UPLOAD.value");
         if (((Boolean) ZeusTransformUtils.preCheckCast(value2, Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
             NewToolbarDataManager newToolbarDataManager = this.d;
-            if (newToolbarDataManager != null && (a3 = newToolbarDataManager.a()) != null && (subscribe2 = a3.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"))) != null) {
+            if (newToolbarDataManager != null && (a3 = newToolbarDataManager.a()) != null && (subscribe2 = a3.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"))) != null) {
                 com.bytedance.android.live.core.rxutils.k.a(subscribe2, this.e);
             }
         } else {
@@ -477,9 +477,9 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
         room2.hasCommerceGoods = room.hasCommerceGoods;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         NewToolbarDataManager newToolbarDataManager;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         Log.e("NewToolbarLog", String.valueOf(bVar2));
         if (ZeusTransformUtils.instanceOf(bVar2, en.class)) {
             if (com.bytedance.android.livesdk.utils.k.a() || ToolbarDynamicConfig.a()) {
@@ -537,7 +537,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
             }
         }
         if (ZeusTransformUtils.instanceOf(aVar, NewToolbarDataManager.c.class)) {
-            com.bytedance.android.live.core.b.a.c("NewToolbarLog", "onToolbarEvent:" + aVar.getA() + "-" + aVar.getB());
+            com.bytedance.android.live.core.b_.a.c("NewToolbarLog", "onToolbarEvent:" + aVar.getA() + "-" + aVar.getB());
             int a3 = aVar.getA();
             if (a3 == 100) {
                 this.g.a(((NewToolbarDataManager.c) ZeusTransformUtils.preCheckCast(aVar, NewToolbarDataManager.c.class, "com.byted.broadcast.lite")).c());
@@ -592,7 +592,7 @@ public final class BottomToolbarViewModel extends ViewModel implements com.ss.ug
             sb.append(" ");
             sb.append(enVar.g);
         }
-        com.bytedance.android.live.core.b.a.c("NewToolbarLog", sb.toString());
+        com.bytedance.android.live.core.b_.a.c("NewToolbarLog", sb.toString());
         Log.i("NewToolbarLog", sb.toString());
     }
 }

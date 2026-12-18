@@ -11,7 +11,7 @@ import kotlin.jvm.internal.l;
 
 /* compiled from: ViewModels.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\t\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b&\u0018\u0000*\u0004\b\u0000\u0010\u0001*\u0004\b\u0001\u0010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u00032\b\u0012\u0004\u0012\u0002H\u00020\u0004B\r\u0012\u0006\u0010\u0005\u001a\u00028\u0001¢\u0006\u0002\u0010\u0006J\r\u0010\u0014\u001a\u00028\u0001H\u0016¢\u0006\u0002\u0010\nJ\u000e\u0010\u0015\u001a\b\u0012\u0004\u0012\u00028\u00010\u0016H\u0016J\u0016\u0010\u0017\u001a\u00020\u00182\f\u0010\u0019\u001a\b\u0012\u0004\u0012\u00028\u00000\u001aH\u0016R&\u0010\b\u001a\u00028\u00012\u0006\u0010\u0007\u001a\u00028\u0001@DX\u0084\u000e¢\u0006\u0010\n\u0002\u0010\f\u001a\u0004\b\t\u0010\n\"\u0004\b\u000b\u0010\u0006R\u001c\u0010\r\u001a\u0010\u0012\f\u0012\n \u000f*\u0004\u0018\u00018\u00018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u0012\u0010\u0010\u001a\u00020\u0011X¦\u0004¢\u0006\u0006\u001a\u0004\b\u0012\u0010\u0013¨\u0006\u001b"}, d2 = {"Lcom/bytedance/android/livesdk/arch/mvvm/StatefulViewModel;", "D", "S", "Lcom/bytedance/android/livesdk/arch/mvvm/AbsViewModel;", "Lcom/bytedance/android/livesdk/arch/data/IDataModel;", "initialState", "(Ljava/lang/Object;)V", "value", "currentState", "getCurrentState", "()Ljava/lang/Object;", "setCurrentState", "Ljava/lang/Object;", "stateChangedSubject", "Lio/reactivex/subjects/BehaviorSubject;", "kotlin.jvm.PlatformType", "tag", "", "getTag", "()Ljava/lang/String;", "state", "stateChanged", "Lio/reactivex/Observable;", "subscribe", "Lio/reactivex/disposables/Disposable;", "view", "Lcom/bytedance/android/livesdk/arch/mvvm/IView;", "liveutility_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.livesdk.d.a.g, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.d.a_.g, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public abstract class StatefulViewModel<D, S> extends AbsViewModel<D> {
     private S a;
@@ -43,7 +43,7 @@ public abstract class StatefulViewModel<D, S> extends AbsViewModel<D> {
 
     /* compiled from: ViewModels.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0006\u0010\u0000\u001a\u00020\u0001\"\u0004\b\u0000\u0010\u0002\"\u0004\b\u0001\u0010\u00032\u000e\u0010\u0004\u001a\n \u0005*\u0004\u0018\u0001H\u0003H\u0003H\n¢\u0006\u0004\b\u0006\u0010\u0007"}, d2 = {"<anonymous>", "", "D", "S", "it", "kotlin.jvm.PlatformType", "accept", "(Ljava/lang/Object;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.d.a.g$a */
+    /* renamed from: com.bytedance.android.livesdk.d.a_.g$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class a<T> implements Consumer<S> {
         final /* synthetic */ StatefulViewModel a;

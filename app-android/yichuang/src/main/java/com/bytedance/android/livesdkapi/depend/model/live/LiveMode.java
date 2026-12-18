@@ -35,9 +35,6 @@ public enum LiveMode {
     @SerializedName("logStreamingType")
     public final String logStreamingType;
 
-    public static LiveMode valueOf(String str) {
-        return (LiveMode) ZeusTransformUtils.preCheckCast(Enum.valueOf(LiveMode.class, str), LiveMode.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-    }
 
     public static LiveMode valueOf(int i) {
         if (i >= 0 && i < values().length) {

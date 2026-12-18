@@ -16,10 +16,10 @@ import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import f.w.a.b.c;
-import f.w.a.f.e;
-import f.w.a.f.f;
-import f.w.a.m.d;
+import glide.w_.a.b.c;
+import glide.w_.a.f.e_;
+import glide.w_.a.f.f_;
+import glide.w_.a.m.d;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class LogoffActivity extends BaseActivity {
@@ -54,7 +54,7 @@ public class LogoffActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.w.a.i.b.a {
+    public class b implements glide.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends BaseObserver<BaseObjectResponse<Object>> {
@@ -68,7 +68,7 @@ public class LogoffActivity extends BaseActivity {
                 @Override // java.lang.Runnable
                 public void run() {
                     LogoffActivity.this.o();
-                    f.w.a.b.b.D();
+                    glide.w_.a.b.b.D();
                     c.i().f(MainActivity.class);
                 }
             }
@@ -78,7 +78,7 @@ public class LogoffActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f(str);
+                glide.w_.a.m.b.f(str);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -87,7 +87,7 @@ public class LogoffActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                f.w.a.m.b.f("注销成功");
+                glide.w_.a.m.b.f("注销成功");
                 LogoffActivity.this.C("正在清理账号数据,请稍后...");
                 d.a(new RunnableC0050a());
             }
@@ -96,12 +96,12 @@ public class LogoffActivity extends BaseActivity {
         public b() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
-            f.a(((f.w.a.f.g.a) e.a().b(f.w.a.f.g.a.class)).e().f(LogoffActivity.this.k()), new a());
+            glide.a(((glide.w_.a.f.g_.a) e.a().b(glide.w_.a.f.g_.a.class)).e().f(LogoffActivity.this.k()), new a());
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -130,7 +130,7 @@ public class LogoffActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void p() {
         String str;
-        UserBean j = f.w.a.b.b.j();
+        UserBean j = glide.w_.a.b.b.j();
         if (j.getVipStatus() == 1) {
             if (j.getVipType2() == 4) {
                 str = "金牌会员";
@@ -154,7 +154,7 @@ public class LogoffActivity extends BaseActivity {
         String str2 = "您的账号：" + j.getPhone() + "当前是" + str;
         if (!TextUtils.equals("非会员", str) && !TextUtils.equals("特邀会员", str)) {
             SpannableString spannableString = new SpannableString(str2);
-            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099830));
+            ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099830));
             int indexOf = str2.indexOf(str);
             spannableString.setSpan(foregroundColorSpan, indexOf, str.length() + indexOf, 17);
             this.tvVipInfo.setText(spannableString);
@@ -168,7 +168,7 @@ public class LogoffActivity extends BaseActivity {
     public void q() {
         this.e.setTitle("账户注销");
         SpannableString spannableString = new SpannableString("2.注销后再次登录是一个新的用户（非会员），将与原账号不在关联，再次使用会员功能需重新购买。");
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(R.color.color_349EFD)), 32, 45, 17);
+        spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(R.color.color_349EFD)), 32, 45, 17);
         this.tvTip2.setText(spannableString);
     }
 }

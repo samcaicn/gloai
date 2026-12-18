@@ -208,8 +208,8 @@ public class e implements l {
         if (handler != null) {
             Message obtainMessage = handler.obtainMessage(4);
             Room room = RoomPreloader.getInstance().getRoom(j);
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.a.a.a.c.class) && room != null) {
-                com.bytedance.android.live.a.a.a.c cVar = (com.bytedance.android.live.a.a.a.c) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.a.a.a.c.class, "com.byted.broadcast.lite");
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.a_.a.a.c.class) && room != null) {
+                com.bytedance.android.live.a_.a.a.c cVar = (com.bytedance.android.live.a_.a.a.c) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.a_.a.a.c.class, "com.byted.broadcast.lite");
                 if (cVar.a() == null || cVar.a().extra == 0 || cVar.a().statusCode != 0) {
                     obtainMessage.obj = th;
                 } else {
@@ -286,7 +286,7 @@ public class e implements l {
     }
 
     public void b(Handler handler, final long j, final String str, int i) {
-        com.bytedance.ies.d.a.a.a().a(handler, new Callable() { // from class: com.bytedance.android.livesdk.chatroom.bl.e.1
+        com.bytedance.ies.d.a_.a.a().a(handler, new Callable() { // from class: com.bytedance.android.livesdk.chatroom.bl.e.1
             @Override // java.util.concurrent.Callable
             public Object call() throws Exception {
                 return d.a(j, str);

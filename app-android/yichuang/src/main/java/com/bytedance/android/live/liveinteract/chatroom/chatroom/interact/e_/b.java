@@ -1,11 +1,11 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.liveinteract.api.c.e;
+import com.bytedance.android.live.liveinteract.api.c_.e;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -24,7 +24,7 @@ public class b implements b.g {
     /* renamed from: c, reason: collision with root package name */
     private boolean f5024c = true;
     private boolean d = true;
-    private com.ss.avframework.livestreamv2.c.b.e.a e;
+    private com.ss.avframework.livestreamv2.c_.b_.e_.a e;
     private e f;
 
     public b(a.l lVar) {
@@ -39,12 +39,12 @@ public class b implements b.g {
         this.f = new e();
     }
 
-    public void a(com.ss.avframework.livestreamv2.c.b.e.a aVar) {
+    public void a(com.ss.avframework.livestreamv2.c_.b_.e_.a aVar) {
         this.e = aVar;
     }
 
-    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c.b.e.c> list) {
-        List<com.ss.avframework.livestreamv2.c.b.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+    public String a(int i, int i2, List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list) {
+        List<com.ss.avframework.livestreamv2.c_.b_.e_.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         String str = com.bytedance.android.live.linkpk.c.h().o;
         ((com.bytedance.android.live.user.IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.user.IUserService.class), com.bytedance.android.live.user.IUserService.class, "com.byted.broadcast.lite")).user().b();
         boolean z = com.bytedance.android.live.linkpk.c.h().aA;
@@ -54,10 +54,10 @@ public class b implements b.g {
             list2.clear();
             return e.b(new ArrayList(), this.e, com.bytedance.android.live.linkpk.c.h().f4368c).toString();
         }
-        Iterator<com.ss.avframework.livestreamv2.c.b.e.c> it = list2.iterator();
+        Iterator<com.ss.avframework.livestreamv2.c_.b_.e_.c> it = list2.iterator();
         int i3 = 0;
         while (it.hasNext()) {
-            com.ss.avframework.livestreamv2.c.b.e.c cVar = (com.ss.avframework.livestreamv2.c.b.e.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c.b.e.c.class, "com.byted.broadcast.lite");
+            com.ss.avframework.livestreamv2.c_.b_.e_.c cVar = (com.ss.avframework.livestreamv2.c_.b_.e_.c) ZeusTransformUtils.preCheckCast(it.next(), com.ss.avframework.livestreamv2.c_.b_.e_.c.class, "com.byted.broadcast.lite");
             if (TextUtils.equals(cVar.b(), str) || (str == null && i3 == 0)) {
                 cVar.a(1).b(!this.f5024c ? 1 : 0).b(false);
                 if (list2.size() <= 1) {

@@ -44,14 +44,14 @@ public class b {
         public Element c(Element element, Element element2) {
             this.a = element;
             this.b = null;
-            f.a(this, element2);
+            glide.a(this, element2);
             return this.b;
         }
     }
 
     public static Elements a(final d dVar, final Element element) {
         final Elements elements = new Elements();
-        f.c(new h() { // from class: q.b.f.a
+        glide.c(new h() { // from class: q.b.f.a
             @Override // q.b.f.h
             public final void a(m mVar, int i2) {
                 b.c(d.this, element, elements, mVar, i2);

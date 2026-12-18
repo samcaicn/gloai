@@ -1,4 +1,4 @@
-package com.ss.android.a.a.b;
+package com.ss.android.a.a.b_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -32,7 +32,7 @@ public class e implements com.ss.android.a.a.d, Cloneable {
         if (str != null) {
             length += str.length() + 1;
         }
-        com.ss.android.a.a.e.b bVar = new com.ss.android.a.a.e.b(length);
+        com.ss.android.a.a.e_.b bVar = new com.ss.android.a.a.e_.b(length);
         bVar.a(this.a);
         if (this.b != null) {
             bVar.a("=");
@@ -52,11 +52,11 @@ public class e implements com.ss.android.a.a.d, Cloneable {
             return false;
         }
         e eVar = (e) ZeusTransformUtils.preCheckCast(obj, e.class, "com.byted.broadcast.lite");
-        return this.a.equals(eVar.a) && com.ss.android.a.a.e.c.a(this.b, eVar.b);
+        return this.a.equals(eVar.a) && com.ss.android.a.a.e_.c.a(this.b, eVar.b);
     }
 
     public int hashCode() {
-        return com.ss.android.a.a.e.c.a(com.ss.android.a.a.e.c.a(17, this.a), this.b);
+        return com.ss.android.a.a.e_.c.a(com.ss.android.a.a.e_.c.a(17, this.a), this.b);
     }
 
     public Object clone() throws CloneNotSupportedException {

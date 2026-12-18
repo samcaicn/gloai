@@ -5,7 +5,7 @@ import com.bytedance.android.live.base.api.IBroadcastLocationViewWrapper;
 import com.bytedance.android.live.base.api.IBroadcastPageCallbackWrapper;
 import com.bytedance.android.live.base.api.ILiveOuterBroadcastViewWrapper;
 import com.bytedance.android.live.base.api.IOuterBroadcastServiceWrapper;
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.openbroadcast.broadcast.util.EventReport;
 import com.bytedance.android.openbroadcast.plugin.Reflector;
 import com.bytedance.android.openbroadcast.wrapper.AccountAuthCallbackWrapper;

@@ -92,7 +92,7 @@ public final class TextMessageRVFoldAnimator extends SimpleItemAnimator implemen
     }
 
     private final boolean a(RecyclerView.ViewHolder viewHolder) {
-        return ZeusTransformUtils.instanceOf(viewHolder, f.class) || ZeusTransformUtils.instanceOf(viewHolder, g.class);
+        return ZeusTransformUtils.instanceOf(viewHolder, glide.class) || ZeusTransformUtils.instanceOf(viewHolder, g.class);
     }
 
     public boolean animateRemove(RecyclerView.ViewHolder viewHolder) {

@@ -9,11 +9,11 @@ import com.bytedance.android.live.liveinteract.plantform.a.j;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.core.BaseLinkOutListener;
 import com.bytedance.android.live.liveinteract.plantform.core.LinkOutManager;
-import com.bytedance.android.live.network.b;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
-import com.bytedance.android.livesdk.chatroom.g.a.u;
-import com.bytedance.android.livesdk.chatroom.g.a.w;
-import com.bytedance.android.livesdk.chatroom.g.a.z;
+import com.bytedance.android.live.network.b_;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.u;
+import com.bytedance.android.livesdk.chatroom.g_.a_.w;
+import com.bytedance.android.livesdk.chatroom.g_.a_.z;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.disposables.Disposable;
@@ -61,7 +61,7 @@ public class i extends h.b {
                 if (i.this.mView != null) {
                     ((h.c) ZeusTransformUtils.preCheckCast(i.this.mView, h.c.class, "com.byted.broadcast.lite")).a(room);
                 }
-                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a(room, null, i.this.f5066a);
+                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a(room, null, i.this.f5066a);
                 i.this.f5068c = false;
             }
 
@@ -70,7 +70,7 @@ public class i extends h.b {
                 if (i.this.mView != null) {
                     ((h.c) ZeusTransformUtils.preCheckCast(i.this.mView, h.c.class, "com.byted.broadcast.lite")).a(i.this.f5067b, th);
                 }
-                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a(i.this.f5067b, th, i.this.f5066a);
+                com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a(i.this.f5067b, th, i.this.f5066a);
                 i.this.f5068c = false;
             }
         };

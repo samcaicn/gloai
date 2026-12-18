@@ -1,10 +1,10 @@
-package com.ss.avframework.livestreamv2.c.b.c;
+package com.ss.avframework.livestreamv2.c_.b_.c_;
 
-import com.ss.avframework.livestreamv2.c.b.c;
-import com.ss.avframework.livestreamv2.c.b.f;
-import com.ss.avframework.livestreamv2.c.b.i;
-import com.ss.avframework.livestreamv2.c.b.k;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.b_.c_;
+import com.ss.avframework.livestreamv2.c_.b_.f_;
+import com.ss.avframework.livestreamv2.c_.b_.i;
+import com.ss.avframework.livestreamv2.c_.b_.k;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.ss.avframework.livestreamv2.e;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
@@ -14,7 +14,7 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class a implements j.c, e.b {
     private j a;
-    private com.ss.avframework.livestreamv2.c.b.e c;
+    private com.ss.avframework.livestreamv2.c_.b_.e c;
 
     /* renamed from: f, reason: collision with root package name */
     private f f564f;
@@ -37,7 +37,7 @@ public class a implements j.c, e.b {
     public a(j jVar, f fVar) {
         this.a = jVar;
         this.f564f = fVar;
-        this.c = new com.ss.avframework.livestreamv2.c.b.e(this.f564f);
+        this.c = new com.ss.avframework.livestreamv2.c_.b_.e(this.f564f);
     }
 
     public f a() {
@@ -60,7 +60,7 @@ public class a implements j.c, e.b {
         return this.b;
     }
 
-    public com.ss.avframework.livestreamv2.c.b.e d() {
+    public com.ss.avframework.livestreamv2.c_.b_.e d() {
         return this.c;
     }
 

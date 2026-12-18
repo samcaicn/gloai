@@ -9,8 +9,8 @@ public class h {
     private static String a = "";
 
     public static long a(Context context) {
-        String a2 = f.c.c.a.a.b.a.a(context, "vkeyid_settings", "update_time_interval");
-        if (!f.c.c.a.a.a.b.g(a2)) {
+        String a2 = glide.c_.c.a.a.b.a.a(context, "vkeyid_settings", "update_time_interval");
+        if (!glide.c_.c.a.a.a.b.g(a2)) {
             return com.umeng.analytics.a.a;
         }
         try {
@@ -25,11 +25,11 @@ public class h {
     }
 
     public static void a(Context context, String str, long j) {
-        f.c.c.a.a.b.a.b(context, "vkeyid_settings", "vkey_valid" + str, String.valueOf(j));
+        glide.c_.c.a.a.b.a.b(context, "vkeyid_settings", "vkey_valid" + str, String.valueOf(j));
     }
 
     private static void a(Context context, String str, String str2) {
-        f.c.c.a.a.b.a.b(context, "vkeyid_settings", str, str2);
+        glide.c_.c.a.a.b.a.b(context, "vkeyid_settings", str, str2);
     }
 
     public static void a(Context context, boolean z) {
@@ -37,7 +37,7 @@ public class h {
     }
 
     public static String b(Context context) {
-        return f.c.c.a.a.b.a.a(context, "vkeyid_settings", "last_apdid_env");
+        return glide.c_.c.a.a.b.a.a(context, "vkeyid_settings", "last_apdid_env");
     }
 
     public static void b(Context context, String str) {
@@ -49,12 +49,12 @@ public class h {
     }
 
     public static boolean c(Context context) {
-        String a2 = f.c.c.a.a.b.a.a(context, "vkeyid_settings", "log_switch");
+        String a2 = glide.c_.c.a.a.b.a.a(context, "vkeyid_settings", "log_switch");
         return a2 != null && "1".equals(a2);
     }
 
     public static String d(Context context) {
-        return f.c.c.a.a.b.a.a(context, "vkeyid_settings", "dynamic_key");
+        return glide.c_.c.a.a.b.a.a(context, "vkeyid_settings", "dynamic_key");
     }
 
     public static void d(Context context, String str) {
@@ -62,7 +62,7 @@ public class h {
     }
 
     public static String e(Context context) {
-        return f.c.c.a.a.b.a.a(context, "vkeyid_settings", "apse_degrade");
+        return glide.c_.c.a.a.b.a.a(context, "vkeyid_settings", "apse_degrade");
     }
 
     public static void e(Context context, String str) {
@@ -73,11 +73,11 @@ public class h {
         String str;
         SharedPreferences.Editor edit;
         synchronized (h.class) {
-            if (f.c.c.a.a.a.b.d(a)) {
-                String a2 = f.c.c.a.a.b.e.a(context, "alipay_vkey_random", "random", "");
+            if (glide.c_.c.a.a.a.b.d(a)) {
+                String a2 = glide.c_.c.a.a.b.e.a(context, "alipay_vkey_random", "random", "");
                 a = a2;
-                if (f.c.c.a.a.a.b.d(a2)) {
-                    String a3 = f.c.c.a.a.a.a.b.a(UUID.randomUUID().toString());
+                if (glide.c_.c.a.a.a.b.d(a2)) {
+                    String a3 = glide.c_.c.a.a.a.a.b.a(UUID.randomUUID().toString());
                     a = a3;
                     if (a3 != null && (edit = context.getSharedPreferences("alipay_vkey_random", 0).edit()) != null) {
                         edit.putString("random", a3);
@@ -100,8 +100,8 @@ public class h {
 
     public static long h(Context context, String str) {
         try {
-            String a2 = f.c.c.a.a.b.a.a(context, "vkeyid_settings", "vkey_valid" + str);
-            if (f.c.c.a.a.a.b.d(a2)) {
+            String a2 = glide.c_.c.a.a.b.a.a(context, "vkeyid_settings", "vkey_valid" + str);
+            if (glide.c_.c.a.a.a.b.d(a2)) {
                 return 0L;
             }
             return Long.parseLong(a2);

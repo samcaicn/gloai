@@ -51,7 +51,7 @@ public class p {
         float f = dVar.a / o;
         float f2 = dVar.b / n;
         float max = Math.max(f, f2);
-        com.facebook.common.d.a.a("DownsampleUtil", "Downsample - Specified size: %dx%d, image size: %dx%d ratio: %.1f x %.1f, ratio: %.3f", Integer.valueOf(dVar.a), Integer.valueOf(dVar.b), Integer.valueOf(o), Integer.valueOf(n), Float.valueOf(f), Float.valueOf(f2), Float.valueOf(max));
+        com.facebook.common.d.a_.a("DownsampleUtil", "Downsample - Specified size: %dx%d, image size: %dx%d ratio: %.1f x %.1f, ratio: %.3f", Integer.valueOf(dVar.a), Integer.valueOf(dVar.b), Integer.valueOf(o), Integer.valueOf(n), Float.valueOf(f), Float.valueOf(f2), Float.valueOf(max));
         return max;
     }
 

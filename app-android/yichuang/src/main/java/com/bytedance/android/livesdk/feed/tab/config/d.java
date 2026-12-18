@@ -2,7 +2,7 @@ package com.bytedance.android.livesdk.feed.tab.config;
 
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.network.api.INetworkService;
-import com.bytedance.android.livesdk.feed.k.f;
+import com.bytedance.android.livesdk.feed.k_.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
 import java.util.List;

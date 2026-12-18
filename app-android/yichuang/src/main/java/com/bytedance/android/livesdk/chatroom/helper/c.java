@@ -89,7 +89,7 @@ public class c {
             a(jSONObject, "enter_room_type", this.e);
             a(jSONObject, "slide_opt_enable", Integer.valueOf(((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_ENABLE_SLIDE_OPTIMIZE.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? 1 : 0));
             a(jSONObject, "multi_player_enable", Integer.valueOf(((Boolean) ZeusTransformUtils.preCheckCast(LiveSettingKeys.ENABLE_MULTI_PLAYER.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue() ? 1 : 0));
-            f.a("ttlive_audience_enter_room_feel_time_all", 0, currentTimeMillis, jSONObject);
+            glide.a("ttlive_audience_enter_room_feel_time_all", 0, currentTimeMillis, jSONObject);
         }
     }
 
@@ -178,7 +178,7 @@ public class c {
             hashMap.put("duration", String.valueOf(this.p + a2));
             ((IHostLog) ZeusTransformUtils.preCheckCast(e.a(IHostLog.class), IHostLog.class, "com.byted.broadcast.lite")).logV3("livesdk_slide_loading_time", hashMap);
         }
-        f.a("ttlive_audience_enter_room_full_new_all", 0, a2, h);
+        glide.a("ttlive_audience_enter_room_full_new_all", 0, a2, h);
         this.c.clear();
         this.k = true;
         a = false;

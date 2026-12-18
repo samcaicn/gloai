@@ -236,9 +236,6 @@ public final class ObservableInternalHelper {
     enum MapToInt implements Function<Object, Object> {
         INSTANCE;
 
-        public static MapToInt valueOf(String str) {
-            return (MapToInt) ZeusTransformUtils.preCheckCast(Enum.valueOf(MapToInt.class, str), MapToInt.class, "com.byted.broadcast.lite");
-        }
 
         @Override // io.reactivex.functions.Function
         public Object apply(Object obj) throws Exception {

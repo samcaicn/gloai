@@ -97,7 +97,7 @@ public class GiftWidget extends IGiftWidget implements Observer<com.bytedance.ie
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -352,7 +352,7 @@ public class GiftWidget extends IGiftWidget implements Observer<com.bytedance.ie
 
     private void e() {
         Room currentRoom;
-        com.bytedance.android.live.room.b.a crossRoomGift = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCrossRoomGift();
+        com.bytedance.android.live.room.b_.a crossRoomGift = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCrossRoomGift();
         if (crossRoomGift == null || (currentRoom = ((m) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(m.class), m.class, "com.byted.broadcast.lite")).getCurrentRoom()) == null || crossRoomGift.d() || TextUtils.isEmpty(crossRoomGift.a()) || crossRoomGift.b() == null || crossRoomGift.c() <= 0) {
             return;
         }
@@ -382,10 +382,10 @@ public class GiftWidget extends IGiftWidget implements Observer<com.bytedance.ie
                 bbVar.a(b);
                 this.dataCenter.a("cmd_show_notify_special_gift", bbVar);
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.a(6, a, e.getStackTrace());
+                com.bytedance.android.live.core.b_.a.a(6, a, e.getStackTrace());
             }
         } catch (Exception e2) {
-            com.bytedance.android.live.core.b.a.a(6, a, e2.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, a, e2.getStackTrace());
         }
     }
 
@@ -717,7 +717,7 @@ public class GiftWidget extends IGiftWidget implements Observer<com.bytedance.ie
                     findGiftById = GiftManager.inst().findGiftById(bbVar.g());
                 }
                 if (findGiftById == null) {
-                    com.bytedance.android.live.core.b.a.e(a, "用户本地没有该礼物， giftMessageId = " + bbVar.getMessageId() + ",  giftId = " + bbVar.g() + ", logId = " + bbVar.e());
+                    com.bytedance.android.live.core.b_.a.e(a, "用户本地没有该礼物， giftMessageId = " + bbVar.getMessageId() + ",  giftId = " + bbVar.g() + ", logId = " + bbVar.e());
                     return;
                 }
                 com.bytedance.android.live.gift.b giftType = GiftManager.inst().getGiftType(findGiftById);
@@ -765,42 +765,42 @@ public class GiftWidget extends IGiftWidget implements Observer<com.bytedance.ie
         static final /* synthetic */ int[] a;
 
         static {
-            int[] iArr = new int[com.bytedance.android.live.gift.b.values().length];
+            int[] iArr = new int[com.bytedance.android.live.gift.b_.values().length];
             a = iArr;
             try {
-                iArr[com.bytedance.android.live.gift.b.h.ordinal()] = 1;
+                iArr[com.bytedance.android.live.gift.b_.h.ordinal()] = 1;
             } catch (NoSuchFieldError unused) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.g.ordinal()] = 2;
+                a[com.bytedance.android.live.gift.b_.g.ordinal()] = 2;
             } catch (NoSuchFieldError unused2) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.b.ordinal()] = 3;
+                a[com.bytedance.android.live.gift.b_.b.ordinal()] = 3;
             } catch (NoSuchFieldError unused3) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.c.ordinal()] = 4;
+                a[com.bytedance.android.live.gift.b_.c.ordinal()] = 4;
             } catch (NoSuchFieldError unused4) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.d.ordinal()] = 5;
+                a[com.bytedance.android.live.gift.b_.d.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.i.ordinal()] = 6;
+                a[com.bytedance.android.live.gift.b_.i.ordinal()] = 6;
             } catch (NoSuchFieldError unused6) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.j.ordinal()] = 7;
+                a[com.bytedance.android.live.gift.b_.j.ordinal()] = 7;
             } catch (NoSuchFieldError unused7) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.e.ordinal()] = 8;
+                a[com.bytedance.android.live.gift.b_.e.ordinal()] = 8;
             } catch (NoSuchFieldError unused8) {
             }
             try {
-                a[com.bytedance.android.live.gift.b.f.ordinal()] = 9;
+                a[com.bytedance.android.live.gift.b_.f.ordinal()] = 9;
             } catch (NoSuchFieldError unused9) {
             }
         }

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.a;
+package com.bytedance.android.livesdk.gift.a_;
 
 import com.bytedance.android.live.base.model.user.User;
 

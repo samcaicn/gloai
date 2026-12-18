@@ -132,9 +132,9 @@ public final class LinkUserFollowGuideDialog extends com.bytedance.android.lives
         }
 
         public final void a(Throwable th) {
-            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
+            if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
                 com.bytedance.android.live.liveinteract.api.k kVar = LinkUserFollowGuideDialog.this.f;
-                String c = ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c();
+                String c = ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c();
                 kotlin.jvm.internal.l.b(c, "it.prompt");
                 kVar.a(c);
                 return;

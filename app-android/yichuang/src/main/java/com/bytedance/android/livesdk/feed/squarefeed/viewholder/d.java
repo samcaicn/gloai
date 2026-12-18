@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import android.view.View;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.feed.i.b;
+import com.bytedance.android.livesdk.feed.i_.b;
 import com.bytedance.android.livesdk.feed.openui.view.SimpleLiveView;
 import com.bytedance.android.livesdk.feed.squarefeed.IFeedActionCallback;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
@@ -21,12 +21,12 @@ public class d extends b {
     private SimpleLiveView y;
     private IFeedActionCallback z;
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String g() {
         return "main_tab";
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public int j() {
         return 1;
     }
@@ -36,7 +36,7 @@ public class d extends b {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public d(android.view.View r17, com.bytedance.android.livesdk.feed.k.c r18, io.reactivex.subjects.PublishSubject<java.lang.Boolean> r19, com.bytedance.android.livesdk.feed.IFeedLiveParams r20, com.bytedance.android.livesdk.feed.squarefeed.IFeedActionCallback r21) {
+    public d(android.view.View r17, com.bytedance.android.livesdk.feed.k_.c r18, io.reactivex.subjects.PublishSubject<java.lang.Boolean> r19, com.bytedance.android.livesdk.feed.IFeedLiveParams r20, com.bytedance.android.livesdk.feed.squarefeed.IFeedActionCallback r21) {
         /*
             r16 = this;
             r12 = r16
@@ -81,10 +81,10 @@ public class d extends b {
             r12.z = r15
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.squarefeed.viewholder.d.<init>(android.view.View, com.bytedance.android.livesdk.feed.k.c, io.reactivex.subjects.PublishSubject, com.bytedance.android.livesdk.feed.j, com.bytedance.android.livesdk.feed.squarefeed.e):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.squarefeed.viewholder.d.<init>(android.view.View, com.bytedance.android.livesdk.feed.k_.c, io.reactivex.subjects.PublishSubject, com.bytedance.android.livesdk.feed.j, com.bytedance.android.livesdk.feed.squarefeed.e):void");
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b, com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.b, com.bytedance.android.livesdk.feed.i_.a
     public void a(FeedItem feedItem, final Room room, int i) {
         super.a(feedItem, room, i);
         if (room != null) {
@@ -110,7 +110,7 @@ public class d extends b {
         this.z.a(IFeedActionCallback.b.DISLIKE_ROOM, room);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public void a(FeedItem feedItem) {
         Bundle bundle = new Bundle();
         Bundle bundle2 = new Bundle();
@@ -142,7 +142,7 @@ public class d extends b {
         a(feedItem, true, "big_picture", bundle);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String k() {
         return this.l.g() == FeedType.FOLLOW_FEED ? "homepage_follow" : this.l.g() == FeedType.HOT_FEED ? "live_search_section" : "live_channel";
     }

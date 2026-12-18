@@ -20,10 +20,10 @@ import com.luxin.yichuang.adapter.ClockAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.ClockEntity;
-import f.i.a.a.a.g.d;
-import f.r.a.d.j;
-import f.r.a.d.w;
-import f.w.a.m.f;
+import glide.i_.a.a.a.g.d;
+import glide.r_.a.d.j;
+import glide.r_.a.d.w;
+import glide.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 import q.a.a.c;
@@ -49,7 +49,7 @@ public class ControllerClockView extends LinearLayout {
                 return;
             }
             boolean z = true;
-            if (!f.w.a.b.b.a && !TextUtils.equals(clockName, "无边框白字") && !TextUtils.equals(clockName, "无边框黑字") && (!f.w.a.b.b.d || (!TextUtils.equals(clockName, "常规-蓝色") && !TextUtils.equals(clockName, "常规-金属")))) {
+            if (!glide.w_.a.b.b.a && !TextUtils.equals(clockName, "无边框白字") && !TextUtils.equals(clockName, "无边框黑字") && (!glide.w_.a.b.b.d || (!TextUtils.equals(clockName, "常规-蓝色") && !TextUtils.equals(clockName, "常规-金属")))) {
                 z = false;
             }
             if (z) {
@@ -58,7 +58,7 @@ public class ControllerClockView extends LinearLayout {
                     ControllerClockView.this.c("T");
                     return;
                 }
-                ControllerClockView.this.c('T' + f.a(clockEntity));
+                ControllerClockView.this.c('T' + glide.a(clockEntity));
                 return;
             }
             c.c().l(new j("该时钟需要直播端账号开通SVIP才可以使用！"));
@@ -85,7 +85,7 @@ public class ControllerClockView extends LinearLayout {
     public void setLiveCmdEvent(w wVar) {
         String c = wVar.c();
         if (wVar.d() == 26 && !TextUtils.isEmpty(c)) {
-            List list = (List) f.c().fromJson(c, new b(this).getType());
+            List list = (List) glide.c().fromJson(c, new b(this).getType());
             this.a.clear();
             this.a.addAll(list);
             this.b.notifyDataSetChanged();
@@ -95,7 +95,7 @@ public class ControllerClockView extends LinearLayout {
             if (TextUtils.isEmpty(c)) {
                 this.b.c(null);
             } else {
-                this.b.c((ClockEntity) f.c().fromJson(c, ClockEntity.class));
+                this.b.c((ClockEntity) glide.c().fromJson(c, ClockEntity.class));
             }
             this.b.notifyDataSetChanged();
         }

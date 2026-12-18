@@ -183,7 +183,7 @@ public class Camera2CameraCaptureResult implements CameraCaptureResult {
         }
         Float f = (Float) this.mCaptureResult.get(CaptureResult.LENS_APERTURE);
         if (f != null) {
-            builder.setLensFNumber(f.floatValue());
+            builder.setLensFNumber(glide.floatValue());
         }
         Integer num3 = (Integer) this.mCaptureResult.get(CaptureResult.SENSOR_SENSITIVITY);
         if (num3 != null) {

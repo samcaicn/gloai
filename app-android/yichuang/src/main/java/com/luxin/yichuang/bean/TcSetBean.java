@@ -1,7 +1,7 @@
 package com.luxin.yichuang.bean;
 
 import android.content.Context;
-import f.w.a.m.e;
+import glide.w_.a.m.e;
 import java.io.File;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

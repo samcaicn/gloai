@@ -1,4 +1,4 @@
-package com.mob.commons.b;
+package com.mob.commons.b_;
 
 import android.content.Context;
 import android.text.TextUtils;
@@ -26,7 +26,7 @@ public class d {
                 hashMap2.putAll(a2);
                 hashMap.put(s.a("009AefdidcfiedKdchf"), hashMap2);
             }
-            String ah = com.mob.tools.b.c.a(context).d().ah();
+            String ah = com.mob.tools.b_.c.a(context).d().ah();
             if (!z && TextUtils.isEmpty(ah)) {
                 return null;
             }

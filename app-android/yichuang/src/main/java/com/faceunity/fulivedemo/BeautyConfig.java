@@ -4,10 +4,10 @@ import android.text.TextUtils;
 import cn.sharesdk.onekeyshare.BuildConfig;
 import com.example.faceunitytest.R;
 import com.faceunity.fulivedemo.entity.BeautyParameterModel;
-import f.w.a.b.b;
-import f.w.a.m.a;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import glide.w_.a.b.b;
+import glide.w_.a.m.a;
+import glide.w_.a.m.f;
+import glide.w_.a.m.i;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -556,151 +556,151 @@ public class BeautyConfig implements Serializable {
     public void putFaceMsSkinParamAll(Map<String, Float> map) {
         this.faceMsSkinParams.clear();
         this.faceMsSkinParams.putAll(map);
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putFaceShapeParam(String str, float f2) {
         this.faceShapeParams.put(str, Float.valueOf(f2));
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putFaceShapeParamAll(Map<String, Float> map) {
         this.faceShapeParams.clear();
         this.faceShapeParams.putAll(map);
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putFaceSkinParam(String str, float f2) {
         this.faceSkinParams.put(str, Float.valueOf(f2));
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putFaceSkinParamAll(Map<String, Float> map) {
         this.faceSkinParams.clear();
         this.faceSkinParams.putAll(map);
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putFilterData(String str, float f2) {
         this.filterLevel.put(str, Float.valueOf(f2));
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putMsFaceShapeParam(String str, float f2) {
         this.faceMsShapeParams.put(str, Float.valueOf(f2));
         a.b("aatt", "viewName:" + str);
         a.b("aatt", "value:" + f2);
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putMsFaceShapeParamAll(Map<String, Float> map) {
         this.faceMsShapeParams.clear();
         this.faceMsShapeParams.putAll(map);
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putMsFaceSkinParam(String str, float f2) {
         this.faceMsSkinParams.put(str, Float.valueOf(f2));
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void putMsFilterData(String str, float f2) {
         this.filterMsLevel.put(str, Float.valueOf(f2));
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setMsSelFilterPosition(int i) {
         this.selMsFilterPosition = i;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setOpenBeauty(boolean z) {
         this.isOpenBeauty = z;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setOpenTx(boolean z) {
         this.isOpenTx = z;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelBeautyViewName(String str) {
         this.selBeautyViewName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelFaceShapeViewId(String str) {
         this.selFaceShapeViewName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelFaceSkinViewId(String str) {
         this.selFaceSkinViewName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelFilterPosition(int i) {
         this.selFilterPosition = i;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelJieMaoName(String str) {
         this.selJieMaoName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelKouHongName(String str) {
         this.selKouHongName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelMeiBaiType(int i) {
         this.selMeiBaiType = i;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelMeiFuType(int i) {
         this.selMeiFuType = i;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelMeiMaoName(String str) {
         this.selMeiMaoName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelMsFaceShapeViewId(String str) {
         this.selMsFaceShapeViewName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelMsFaceSkinViewId(String str) {
         this.selMsFaceSkinViewName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelMzTabName(String str) {
         this.selMzTabName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelSaiHongName(String str) {
         this.selSaiHongName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelTxName(String str) {
         this.selTxName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelYanXianName(String str) {
         this.selYanXianName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 
     public void setSelYanYingName(String str) {
         this.selYanYingName = str;
-        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, f.a(this));
+        i.m(BeautyParameterModel.BEAUTY_CONFIG_KEY, glide.a(this));
     }
 }

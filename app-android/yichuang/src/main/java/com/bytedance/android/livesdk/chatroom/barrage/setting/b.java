@@ -18,7 +18,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.LiveUIUtils;
-import com.bytedance.android.livesdk.c;
+import com.bytedance.android.livesdk.c_;
 import com.bytedance.android.livesdk.chatroom.event.ToolbarLandscapeBlockEvent;
 import com.bytedance.android.livesdk.model.BarrageSettingArea;
 import com.bytedance.android.livesdk.model.BarrageSettingFont;

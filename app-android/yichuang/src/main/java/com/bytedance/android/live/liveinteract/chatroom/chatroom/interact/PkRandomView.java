@@ -235,7 +235,7 @@ public final class PkRandomView extends RelativeLayout {
             }
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put(NotificationCompat.CATEGORY_EVENT, "random click");
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a();
             l.b(a2, "AutoMatchManager.inst()");
             map.put("match_state", String.valueOf(a2.c()));
             Room room = PkRandomView.this.d.am;
@@ -271,7 +271,7 @@ public final class PkRandomView extends RelativeLayout {
             }
             Map map = (Map) ZeusTransformUtils.preCheckCast(new HashMap(), Map.class, "com.byted.broadcast.lite");
             map.put(NotificationCompat.CATEGORY_EVENT, "random click");
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.a.a();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a a2 = com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.a.a();
             l.b(a2, "AutoMatchManager.inst()");
             map.put("match_state", String.valueOf(a2.c()));
             Room room = PkRandomView.this.d.am;

@@ -15,7 +15,7 @@ public abstract class n implements com.lynx.tasm.behavior.f {
     }
 
     @Override // com.lynx.tasm.behavior.f
-    public void a(Context context, String str, String str2, float f, float f2, Transformer transformer, f.a aVar) {
+    public void a(Context context, String str, String str2, float f, float f2, Transformer transformer, glide.a aVar) {
     }
 
     public void a(LynxPerfMetric lynxPerfMetric) {

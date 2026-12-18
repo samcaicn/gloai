@@ -48,16 +48,16 @@ public class c {
         }
         ContentValues contentValues = new ContentValues();
         contentValues.put("_display_name", str);
-        if (b.d.a.a()) {
+        if (b.d.a_.a()) {
             contentValues.put("datetaken", Long.valueOf(System.currentTimeMillis()));
         }
         contentValues.put("mime_type", str2);
-        if (b.d.a.a()) {
+        if (b.d.a_.a()) {
             uri = MediaStore.Images.Media.getContentUri("external_primary");
             contentValues.put("relative_path", str3);
         } else {
             Uri uri2 = MediaStore.Images.Media.EXTERNAL_CONTENT_URI;
-            contentValues.put("_data", b.d.a.a(Environment.getExternalStorageDirectory().getPath() + "/" + str3 + "/" + str));
+            contentValues.put("_data", b.d.a_.a(Environment.getExternalStorageDirectory().getPath() + "/" + str3 + "/" + str));
             uri = uri2;
         }
         return ZeusProviderTransform.insert(context2.getContentResolver(), uri, contentValues, "com.byted.broadcast.lite");

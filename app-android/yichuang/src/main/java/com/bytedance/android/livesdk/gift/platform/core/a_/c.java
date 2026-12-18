@@ -1,13 +1,13 @@
-package com.bytedance.android.livesdk.gift.platform.core.a;
+package com.bytedance.android.livesdk.gift.platform.core.a_;
 
-import com.ss.ugc.live.a.a.d.d;
-import com.ss.ugc.live.a.a.d.f;
-import com.ss.ugc.live.a.a.e;
+import com.ss.ugc.live.a.a.d_.d;
+import com.ss.ugc.live.a.a.d_.f;
+import com.ss.ugc.live.a.a.e_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: TTProducerFactory.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class c implements com.ss.ugc.live.a.a.d.a<String> {
+public class c implements com.ss.ugc.live.a.a.d_.a<String> {
     private static d<String> a;
     private static d<String> b;
 
@@ -30,7 +30,7 @@ public class c implements com.ss.ugc.live.a.a.d.a<String> {
         return fVar;
     }
 
-    private d<String> a(com.ss.ugc.live.a.a.a.b bVar) {
-        return new com.ss.ugc.live.a.a.d.b(new b((com.ss.ugc.live.a.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.a.a.a.b.class, "com.byted.broadcast.lite")));
+    private d<String> a(com.ss.ugc.live.a.a.a_.b bVar) {
+        return new com.ss.ugc.live.a.a.d_.b(new b((com.ss.ugc.live.a.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.a.a.a_.b.class, "com.byted.broadcast.lite")));
     }
 }

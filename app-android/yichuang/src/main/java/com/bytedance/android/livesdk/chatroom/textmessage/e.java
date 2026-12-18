@@ -21,7 +21,7 @@ import com.bytedance.android.livesdk.chatroom.model.aj;
 import com.bytedance.android.livesdk.chatroom.ui.ah;
 import com.bytedance.android.livesdk.gift.model.c;
 import com.bytedance.android.livesdk.message.j;
-import com.bytedance.android.livesdk.widget.b;
+import com.bytedance.android.livesdk.widget.b_;
 import com.bytedance.android.livesdkapi.message.PieceType;
 import com.bytedance.android.livesdkapi.message.Text;
 import com.bytedance.android.livesdkapi.message.TextFormat;
@@ -87,12 +87,12 @@ public class e {
                     a(str, (List<TextPiece>) text.getPieces(), arrayList, linkedHashMap, aVar);
                     return (arrayList.size() <= 0 || arrayList.size() != linkedHashMap.size()) ? ajVar : a(arrayList, linkedHashMap, text.getDefaultFormat(), aVar);
                 } catch (Exception e) {
-                    com.bytedance.android.live.core.b.a.a(6, "ttlive_exception", e.getStackTrace());
+                    com.bytedance.android.live.core.b_.a.a(6, "ttlive_exception", e.getStackTrace());
                     StringWriter stringWriter = new StringWriter();
                     e.printStackTrace(new PrintWriter(stringWriter));
                     HashMap hashMap = new HashMap();
                     hashMap.put("stack_trace", stringWriter.toString());
-                    f.a(com.bytedance.android.live.core.c.e.b("ttlive_parse_text_status"), 1, hashMap);
+                    glide.a(com.bytedance.android.live.core.c.e.b("ttlive_parse_text_status"), 1, hashMap);
                     return ajVar;
                 }
             }
@@ -205,7 +205,7 @@ public class e {
         ajVar.a(a);
         if (!CollectionUtils.isEmpty(list2) && map2 != null && !map2.isEmpty()) {
             if (list2.size() != map2.size()) {
-                com.bytedance.android.live.core.b.a.e("I18N_MESSAGE", "parse error! mTarget.size() != mTextPieceMap.size()");
+                com.bytedance.android.live.core.b_.a.e("I18N_MESSAGE", "parse error! mTarget.size() != mTextPieceMap.size()");
                 return ajVar;
             }
             Spannable spannableString = new SpannableString(a((List<String>) list2));

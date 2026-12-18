@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.b;
+package com.bytedance.bdinstall.b_;
 
 import android.os.Looper;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
@@ -23,8 +23,8 @@ public class b {
         this.e = str;
     }
 
-    public <EVENT> void a(boolean z, com.bytedance.bdinstall.b.a<EVENT> aVar) {
-        com.bytedance.bdinstall.b.a<EVENT> aVar2 = (com.bytedance.bdinstall.b.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.b.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public <EVENT> void a(boolean z, com.bytedance.bdinstall.b_.a<EVENT> aVar) {
+        com.bytedance.bdinstall.b_.a<EVENT> aVar2 = (com.bytedance.bdinstall.b_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.b_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (aVar2 == null) {
             return;
         }
@@ -45,15 +45,15 @@ public class b {
         }
     }
 
-    private <EVENT> void a(com.bytedance.bdinstall.b.a<EVENT> aVar, a aVar2, Object obj) {
-        t.c(this.e, new Runnable(this, aVar2, (com.bytedance.bdinstall.b.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.b.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), obj) { // from class: com.bytedance.bdinstall.b.b.1
+    private <EVENT> void a(com.bytedance.bdinstall.b_.a<EVENT> aVar, a aVar2, Object obj) {
+        t.c(this.e, new Runnable(this, aVar2, (com.bytedance.bdinstall.b_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.b_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), obj) { // from class: com.bytedance.bdinstall.b_.b.1
             final /* synthetic */ a a;
-            final /* synthetic */ com.bytedance.bdinstall.b.a b;
+            final /* synthetic */ com.bytedance.bdinstall.b_.a b;
             final /* synthetic */ Object c;
             final /* synthetic */ b d;
 
             {
-                com.bytedance.bdinstall.b.a aVar3 = (com.bytedance.bdinstall.b.a) ZeusTransformUtils.wrapperContextForParams(r5, com.bytedance.bdinstall.b.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                com.bytedance.bdinstall.b_.a aVar3 = (com.bytedance.bdinstall.b_.a) ZeusTransformUtils.wrapperContextForParams(r5, com.bytedance.bdinstall.b_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 this.d = this;
                 this.b = aVar3;
                 this.c = obj;
@@ -61,7 +61,7 @@ public class b {
 
             @Override // java.lang.Runnable
             public void run() {
-                Iterator<com.bytedance.bdinstall.b.a> it = this.a.a().iterator();
+                Iterator<com.bytedance.bdinstall.b_.a> it = this.a.a().iterator();
                 while (it.hasNext()) {
                     if (this.b == it.next()) {
                         this.b.a(this.c);
@@ -99,7 +99,7 @@ public class b {
     public <Event> void b(final Event event) {
         a aVar;
         if (Looper.myLooper() != t.a(this.e)) {
-            t.c(this.e, new Runnable() { // from class: com.bytedance.bdinstall.b.b.2
+            t.c(this.e, new Runnable() { // from class: com.bytedance.bdinstall.b_.b.2
                 @Override // java.lang.Runnable
                 public void run() {
                     b.this.b(event);
@@ -115,9 +115,9 @@ public class b {
             }
         }
         aVar.a = event;
-        Iterator<com.bytedance.bdinstall.b.a> it = aVar.a().iterator();
+        Iterator<com.bytedance.bdinstall.b_.a> it = aVar.a().iterator();
         while (it.hasNext()) {
-            com.bytedance.bdinstall.b.a aVar2 = (com.bytedance.bdinstall.b.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.bdinstall.b.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            com.bytedance.bdinstall.b_.a aVar2 = (com.bytedance.bdinstall.b_.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.bdinstall.b_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (aVar2 != null) {
                 aVar2.a(event);
             }
@@ -129,18 +129,18 @@ public class b {
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static class a {
         Object a;
-        ConcurrentHashMap<com.bytedance.bdinstall.b.a, Object> b;
+        ConcurrentHashMap<com.bytedance.bdinstall.b_.a, Object> b;
 
         private a() {
             this.b = new ConcurrentHashMap<>();
         }
 
-        Set<com.bytedance.bdinstall.b.a> a() {
+        Set<com.bytedance.bdinstall.b_.a> a() {
             return this.b.keySet();
         }
 
-        public void a(com.bytedance.bdinstall.b.a aVar, Object obj) {
-            this.b.put((com.bytedance.bdinstall.b.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.b.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), obj);
+        public void a(com.bytedance.bdinstall.b_.a aVar, Object obj) {
+            this.b.put((com.bytedance.bdinstall.b_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.bdinstall.b_.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), obj);
         }
     }
 }

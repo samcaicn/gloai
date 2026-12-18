@@ -16,10 +16,10 @@ import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.ClockEntity;
 import com.six.common.app.CommonApp;
-import f.i.a.a.a.g.d;
-import f.r.a.g.e;
-import f.r.a.h.c;
-import f.w.a.m.f;
+import glide.i_.a.a.a.g.d;
+import glide.r_.a.g.e;
+import glide.r_.a.h.c;
+import glide.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -50,7 +50,7 @@ public class ClockPop extends BasePopupWindow {
                 return;
             }
             boolean z = true;
-            if (!f.w.a.b.b.s() && !TextUtils.equals(clockName, "无边框白字") && !TextUtils.equals(clockName, "无边框黑字") && (!f.w.a.b.b.o() || (!TextUtils.equals(clockName, "常规-蓝色") && !TextUtils.equals(clockName, "常规-金属")))) {
+            if (!glide.w_.a.b.b.s() && !TextUtils.equals(clockName, "无边框白字") && !TextUtils.equals(clockName, "无边框黑字") && (!glide.w_.a.b.b.o() || (!TextUtils.equals(clockName, "常规-蓝色") && !TextUtils.equals(clockName, "常规-金属")))) {
                 z = false;
             }
             if (!z) {
@@ -70,7 +70,7 @@ public class ClockPop extends BasePopupWindow {
             if (ClockPop.this.l != null) {
                 ClockPop.this.l.a(clockEntity);
             }
-            ClockPop.this.h0('T' + f.a(clockEntity));
+            ClockPop.this.h0('T' + glide.a(clockEntity));
         }
     }
 
@@ -90,25 +90,25 @@ public class ClockPop extends BasePopupWindow {
         N(false);
         l().setFocusable(false);
         U(true);
-        if (f.r.a.n.g.b.d().h("共用位置缩放大小") == null) {
+        if (glide.r_.a.n.g.b.d().h("共用位置缩放大小") == null) {
             ClockEntity clockEntity = new ClockEntity();
             clockEntity.setTranslationX(0.0f);
             clockEntity.setTranslationY(0.0f);
             clockEntity.setScaleRet(1.0f);
             clockEntity.setClockName("共用位置缩放大小");
-            f.r.a.n.g.b.d().e(clockEntity);
-            ClockEntity h = f.r.a.n.g.b.d().h("无边框白字");
-            ClockEntity h2 = f.r.a.n.g.b.d().h("无边框黑字");
+            glide.r_.a.n.g.b.d().e(clockEntity);
+            ClockEntity h = glide.r_.a.n.g.b.d().h("无边框白字");
+            ClockEntity h2 = glide.r_.a.n.g.b.d().h("无边框黑字");
             if (h != null) {
                 h.setProtoHeight(38);
-                f.r.a.n.g.b.d().i(h);
+                glide.r_.a.n.g.b.d().i(h);
             }
             if (h2 != null) {
                 h2.setProtoHeight(38);
-                f.r.a.n.g.b.d().i(h2);
+                glide.r_.a.n.g.b.d().i(h2);
             }
         }
-        List<ClockEntity> g = f.r.a.n.g.b.d().g();
+        List<ClockEntity> g = glide.r_.a.n.g.b.d().g();
         if (g.size() == 0) {
             ArrayList arrayList = new ArrayList();
             arrayList.add("无边框白字");
@@ -209,7 +209,7 @@ public class ClockPop extends BasePopupWindow {
                 str2 = str6;
             }
             list = list2;
-            f.r.a.n.g.b.d().f(list);
+            glide.r_.a.n.g.b.d().f(list);
         } else {
             list = g;
         }
@@ -231,13 +231,13 @@ public class ClockPop extends BasePopupWindow {
 
     public void g0() {
         if (this.k != null) {
-            h0('R' + f.a(this.k.getData()));
+            h0('R' + glide.a(this.k.getData()));
             ClockEntity b2 = this.k.b();
             if (b2 == null) {
                 h0("T");
                 return;
             }
-            h0('T' + f.a(b2));
+            h0('T' + glide.a(b2));
         }
     }
 
@@ -265,7 +265,7 @@ public class ClockPop extends BasePopupWindow {
             h0("T");
             return;
         }
-        ClockEntity clockEntity = (ClockEntity) f.c().fromJson(str, ClockEntity.class);
+        ClockEntity clockEntity = (ClockEntity) glide.c().fromJson(str, ClockEntity.class);
         Iterator it = this.k.getData().iterator();
         while (true) {
             if (!it.hasNext()) {
@@ -292,7 +292,7 @@ public class ClockPop extends BasePopupWindow {
         if (bVar3 != null) {
             bVar3.a(clockEntity);
         }
-        h0('T' + f.a(clockEntity));
+        h0('T' + glide.a(clockEntity));
     }
 
     @OnClick({R.id.tv_fold, R.id.tv_help})

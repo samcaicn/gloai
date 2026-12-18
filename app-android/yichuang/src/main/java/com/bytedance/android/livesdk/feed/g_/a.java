@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.g;
+package com.bytedance.android.livesdk.feed.g_;
 
 import com.bytedance.android.live.base.model.user.l;
 import io.reactivex.Flowable;

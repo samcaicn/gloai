@@ -29,10 +29,10 @@ import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
-import f.r.a.d.w;
-import f.r.a.p.d0;
-import f.r.a.p.e0;
-import f.r.a.p.n;
+import glide.r_.a.d.w;
+import glide.r_.a.p.d0;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.n;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -115,7 +115,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
     public View viewIosHide;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -164,13 +164,13 @@ public class ControllerAnimVoiceView extends LinearLayout {
                 ControllerAnimVoiceView.this.d(225);
                 return;
             }
-            ControllerAnimVoiceView.this.e(6 + f.w.a.m.f.a(pendantCustomEntity));
+            ControllerAnimVoiceView.this.e(6 + glide.w_.a.m.f.a(pendantCustomEntity));
             ControllerAnimVoiceView.this.rvVoice.postDelayed(new a(), 120L);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -215,7 +215,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
                     ControllerAnimVoiceView.this.d(223);
                     return;
                 }
-                ControllerAnimVoiceView.this.e(6 + f.w.a.m.f.a(usePendantCustomEntity));
+                ControllerAnimVoiceView.this.e(6 + glide.w_.a.m.f.a(usePendantCustomEntity));
                 ControllerAnimVoiceView.this.rvVoice.postDelayed(new a(), 120L);
                 return;
             }
@@ -234,7 +234,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
                 ControllerAnimVoiceView.this.d(224);
                 return;
             }
-            ControllerAnimVoiceView.this.e(6 + f.w.a.m.f.a(usePendantCustomEntity));
+            ControllerAnimVoiceView.this.e(6 + glide.w_.a.m.f.a(usePendantCustomEntity));
             ControllerAnimVoiceView.this.rvVoice.postDelayed(new b(), 120L);
         }
     }
@@ -432,7 +432,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
             this.i = Integer.parseInt(c2);
         }
         if (d2 == 15 && !TextUtils.isEmpty(c2)) {
-            BgBean bgBean = (BgBean) f.w.a.m.f.c().fromJson(c2, BgBean.class);
+            BgBean bgBean = (BgBean) glide.w_.a.m.f.c().fromJson(c2, BgBean.class);
             bgBean.getSelTier();
             List<String> d3 = d0.d(bgBean.isYanBo() ? bgBean.getLocusBgTier() : "P");
             ArrayList arrayList = new ArrayList(bgBean.getLocusAnimBeanList());
@@ -464,13 +464,13 @@ public class ControllerAnimVoiceView extends LinearLayout {
                     }
                 }
             }
-            f.w.a.m.a.b("aatt", "locusAnimBeanListP:.size()" + arrayList.size());
-            f.w.a.m.a.b("aatt", "locusAnimBeanListA:.size()" + arrayList2.size());
-            f.w.a.m.a.b("aatt", "locusAnimBeanListB:.size()" + arrayList3.size());
-            f.w.a.m.a.b("aatt", "locusAnimBeanListC:.size()" + arrayList4.size());
-            f.w.a.m.a.b("aatt", "locusAnimBeanListU:.size()" + arrayList5.size());
-            f.w.a.m.a.b("aatt", "locusAnimBeanListV:.size()" + arrayList6.size());
-            f.w.a.m.a.b("aatt", "locusAnimBeanListW:.size()" + arrayList7.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListP:.size()" + arrayList.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListA:.size()" + arrayList2.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListB:.size()" + arrayList3.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListC:.size()" + arrayList4.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListU:.size()" + arrayList5.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListV:.size()" + arrayList6.size());
+            glide.w_.a.m.a.b("aatt", "locusAnimBeanListW:.size()" + arrayList7.size());
             boolean z = arrayList.size() >= 2;
             boolean z2 = arrayList2.size() >= 2;
             boolean z3 = arrayList3.size() >= 2;
@@ -487,7 +487,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
             return;
         }
         if (d2 == 8 && !TextUtils.isEmpty(c2)) {
-            List<PendantTierBean> list = (List) f.w.a.m.f.c().fromJson(c2, new f(this).getType());
+            List<PendantTierBean> list = (List) glide.w_.a.m.f.c().fromJson(c2, new f(this).getType());
             if (list == null || list.size() == 0) {
                 return;
             }
@@ -510,7 +510,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
             Collections.reverse(this.h);
             sb.reverse();
             d0.a = sb.toString();
-            f.w.a.m.a.b("aaat", "遥控器TierUtils.selBgTierRelation:" + d0.a);
+            glide.w_.a.m.a.b("aaat", "遥控器TierUtils.selBgTierRelation:" + d0.a);
             this.d.notifyDataSetChanged();
             this.f204f.clear();
             this.f204f.addAll(list);
@@ -535,8 +535,8 @@ public class ControllerAnimVoiceView extends LinearLayout {
             if (split2.length >= 2) {
                 String str4 = split2[0];
                 String str5 = split2[1];
-                f.w.a.m.a.b("aaac", "portraitAnimGlobal:" + str4);
-                f.w.a.m.a.b("aaac", "pendantAnimGlobal:" + str5);
+                glide.w_.a.m.a.b("aaac", "portraitAnimGlobal:" + str4);
+                glide.w_.a.m.a.b("aaac", "pendantAnimGlobal:" + str5);
                 this.b.e(str4, str5);
                 this.c.e(str4, str5);
             }
@@ -550,7 +550,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
             return;
         }
         if (a2 == 239) {
-            f.w.a.m.a.b("aaac", "ANIM_SWITCH_ON");
+            glide.w_.a.m.a.b("aaac", "ANIM_SWITCH_ON");
             this.a.g(false);
             this.b.f(false);
             this.c.f(false);
@@ -558,7 +558,7 @@ public class ControllerAnimVoiceView extends LinearLayout {
             return;
         }
         if (a2 == 240) {
-            f.w.a.m.a.b("aaac", "ANIM_SWITCH_OFF");
+            glide.w_.a.m.a.b("aaac", "ANIM_SWITCH_OFF");
             this.a.g(true);
             this.b.f(true);
             this.c.f(true);

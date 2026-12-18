@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.utils.b.a;
+package com.bytedance.android.live.core.utils.b_.a_;
 
 import android.content.Context;
 import android.content.res.Configuration;
@@ -11,12 +11,12 @@ import java.util.List;
 
 /* compiled from: Huawei.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class d implements com.bytedance.android.live.core.utils.b.c, com.bytedance.android.live.core.utils.b.d {
+public class d implements com.bytedance.android.live.core.utils.b_.c, com.bytedance.android.live.core.utils.b_.d {
 
     /* renamed from: a, reason: collision with root package name */
     private static final List<String> f3641a = Arrays.asList("RLI-AN00", "TAH-AN00m", "TAH-AN00", "TAH-N29", "TAH-N29m", "RLI-N29", "RHA-AN00m", "RHA-N29m");
 
-    @Override // com.bytedance.android.live.core.utils.b.c
+    @Override // com.bytedance.android.live.core.utils.b_.c
     public boolean a(Context context) {
         try {
             try {
@@ -39,18 +39,18 @@ public class d implements com.bytedance.android.live.core.utils.b.c, com.bytedan
         }
     }
 
-    @Override // com.bytedance.android.live.core.utils.b.d
+    @Override // com.bytedance.android.live.core.utils.b_.d
     public int a(Context context, Configuration configuration) {
         Logger.d(d.class.getSimpleName(), "screenHeightDp:" + configuration.screenHeightDp + " screenWidthDp:" + configuration.screenWidthDp);
         if (!a()) {
             return -1;
         }
         float f = (configuration.screenHeightDp * 1.0f) / configuration.screenWidthDp;
-        com.bytedance.android.live.core.b.a.b("ttlive_ratio", "huawei height " + configuration.screenHeightDp + " width: " + configuration.screenWidthDp);
+        com.bytedance.android.live.core.b_.a.b("ttlive_ratio", "huawei height " + configuration.screenHeightDp + " width: " + configuration.screenWidthDp);
         return (f < 0.75f || f > 1.5f) ? 1 : 0;
     }
 
-    @Override // com.bytedance.android.live.core.utils.b.d
+    @Override // com.bytedance.android.live.core.utils.b_.d
     public boolean a() {
         Logger.d(Build.MODEL);
         return f3641a.contains(Build.MODEL) || b();

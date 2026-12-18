@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.api.c;
+package com.bytedance.android.live.liveinteract.api.c_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.functions.Consumer;
@@ -12,7 +12,7 @@ public class h implements Consumer<Throwable> {
 
     public void a(Throwable th) throws Exception {
         if (th != null) {
-            com.bytedance.android.live.core.b.a.a(6, "RxErrorConsumer", th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, "RxErrorConsumer", th.getStackTrace());
         }
     }
 }

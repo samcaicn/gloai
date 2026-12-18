@@ -1,4 +1,4 @@
-package com.bytedance.android.live.wallet.b.b;
+package com.bytedance.android.live.wallet.b_.b;
 
 import android.content.Context;
 

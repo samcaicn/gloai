@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.performance.d;
+package com.bytedance.android.livesdk.performance.d_;
 
 import com.bytedance.android.livesdk.config.LiveInitSettingKeys;
 import com.bytedance.android.livesdk.performance.PerformanceCacheData;
@@ -57,7 +57,7 @@ public class i {
                 HashMap hashMap = new HashMap();
                 Iterator<com.bytedance.android.livesdk.performance.b> it = this.a.iterator();
                 while (it.hasNext()) {
-                    ((com.bytedance.android.livesdk.performance.b) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.performance.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(hashMap, performanceCacheData);
+                    ((com.bytedance.android.livesdk.performance.b) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.performance.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(hashMap, performanceCacheData);
                 }
                 com.bytedance.android.livesdk.log.h.a().a("livesdk_performance_monitor_base_new", hashMap, new Object[0]);
                 this.b.a(hashMap, performanceCacheData);

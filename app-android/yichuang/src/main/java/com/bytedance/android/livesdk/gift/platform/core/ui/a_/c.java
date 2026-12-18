@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.platform.core.ui.a;
+package com.bytedance.android.livesdk.gift.platform.core.ui.a_;
 
 import android.content.Context;
 import android.util.DisplayMetrics;
@@ -14,7 +14,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 public abstract class c extends RecyclerView.OnFlingListener {
     private Scroller a;
     protected RecyclerView b;
-    private final RecyclerView.OnScrollListener c = new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.a.c.1
+    private final RecyclerView.OnScrollListener c = new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.a_.c.1
         boolean a = false;
 
         public void onScrollStateChanged(RecyclerView recyclerView, int i) {
@@ -104,7 +104,7 @@ public abstract class c extends RecyclerView.OnFlingListener {
 
     public LinearSmoothScroller b(RecyclerView.LayoutManager layoutManager) {
         if (ZeusTransformUtils.instanceOf(layoutManager, RecyclerView.SmoothScroller.ScrollVectorProvider.class)) {
-            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.b.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.a.c.2
+            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.b.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.a_.c.2
                 final /* synthetic */ c a;
 
                 /* JADX WARN: Illegal instructions before constructor call */
@@ -119,7 +119,7 @@ public abstract class c extends RecyclerView.OnFlingListener {
                         r2.<init>(r4)
                         return
                     */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.gift.platform.core.ui.a.c.AnonymousClass2.<init>(com.bytedance.android.livesdk.gift.platform.core.ui.a.c, android.content.Context):void");
+                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.gift.platform.core.ui.a_.c.AnonymousClass2.<init>(com.bytedance.android.livesdk.gift.platform.core.ui.a_.c, android.content.Context):void");
                 }
 
                 public void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {

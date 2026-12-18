@@ -30,11 +30,11 @@ public class d {
     }
 
     private boolean c() {
-        return "0".equals(com.mob.tools.b.b.a(this.a).a(l.a("020WflfmfnhhfmfmZk'fngh@ifUhk_j3fn@iDfmVe2gj!hVfe")));
+        return "0".equals(com.mob.tools.b_.b.a(this.a).a(l.a("020WflfmfnhhfmfmZk'fngh@ifUhk_j3fn@iDfmVe2gj!hVfe")));
     }
 
     private boolean d() {
-        String a = com.mob.tools.b.b.a(this.a).a(l.a("025$flfmfnhhfmfm)kSfnff$hWflfkghfkLh@fehhfmfm3k*hk<kfkh"));
+        String a = com.mob.tools.b_.b.a(this.a).a(l.a("025$flfmfnhhfmfm)kSfnff$hWflfkghfkLh@fehhfmfm3k*hk<kfkh"));
         if (a != null) {
             return TextUtils.equals(a.toLowerCase(), "orange") || TextUtils.equals(a.toLowerCase(), "red");
         }
@@ -42,7 +42,7 @@ public class d {
     }
 
     private boolean e() {
-        String a = com.mob.tools.b.b.a(this.a).a(l.a("027GflfmfnhhfmfmOkAfnffhhfhHhkf5fnfe9h$fffk!ehXfjhkEkfkh"));
+        String a = com.mob.tools.b_.b.a(this.a).a(l.a("027GflfmfnhhfmfmOkAfnffhhfhHhkf5fnfe9h$fffk!ehXfjhkEkfkh"));
         return a != null && TextUtils.equals(l.a("008IfiAgi(fmGe_gj+hBfe"), a.toLowerCase());
     }
 

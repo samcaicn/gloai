@@ -37,10 +37,10 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import f.r.a.n.g.s;
-import f.r.a.n.g.t;
-import f.r.a.p.e0;
-import f.r.a.p.z;
+import glide.r_.a.n.g.s;
+import glide.r_.a.n.g.t;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.z;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -70,7 +70,7 @@ public class TemplateSelFragment extends BaseFragment {
     public final List<TemplateEntity> m = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a extends f.w.a.g.e {
+    public class a extends glide.w_.a.g.e {
 
         /* renamed from: com.luxin.yichuang.ui.fragment.TemplateSelFragment$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -111,7 +111,7 @@ public class TemplateSelFragment extends BaseFragment {
         public a() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             DownloadThemeScenePop downloadThemeScenePop = new DownloadThemeScenePop(TemplateSelFragment.this.e());
             downloadThemeScenePop.z0(TemplateSelFragment.this.j);
@@ -131,7 +131,7 @@ public class TemplateSelFragment extends BaseFragment {
         @Override // java.util.TimerTask, java.lang.Runnable
         public void run() {
             int d = this.a.h().d();
-            f.w.a.m.a.b("aaae", "场景组解压中_进度：" + d);
+            glide.w_.a.m.a.b("aaae", "场景组解压中_进度：" + d);
             TemplateSelFragment.this.n("场景组解压中，当前进度：" + d + "%");
         }
     }
@@ -157,12 +157,12 @@ public class TemplateSelFragment extends BaseFragment {
             this.a = templateEntity;
         }
 
-        @Override // f.r.a.p.z.f
+        @Override // glide.r_.a.p.z.f
         public void a(HashMap<Object, String> hashMap) {
             s.i().H(this.a);
-            f.w.a.m.b.f("已将该场景组添加到我的场景组");
+            glide.w_.a.m.b.f("已将该场景组添加到我的场景组");
             TemplateSelFragment.this.c().post(new a());
-            f.w.a.m.i.j("is_add_sl_zt", true);
+            glide.w_.a.m.i.j("is_add_sl_zt", true);
             TemplateSelFragment.this.j = null;
             TemplateSelFragment.this.d0();
         }
@@ -188,11 +188,11 @@ public class TemplateSelFragment extends BaseFragment {
             if (this.b == 0) {
                 String a = this.c.a();
                 if (TextUtils.isEmpty(a)) {
-                    f.w.a.m.b.f("场景组名不能为空");
+                    glide.w_.a.m.b.f("场景组名不能为空");
                     return;
                 }
                 if (!(true ^ a.equals(this.a.getTemplateName()))) {
-                    f.w.a.m.b.f("场景组名未修改");
+                    glide.w_.a.m.b.f("场景组名未修改");
                     return;
                 }
                 List<TemplateEntity> m = s.i().m();
@@ -200,7 +200,7 @@ public class TemplateSelFragment extends BaseFragment {
                     Iterator<TemplateEntity> it = m.iterator();
                     while (it.hasNext()) {
                         if (it.next().getTemplateName().equals(a)) {
-                            f.w.a.m.b.f("该场景组名已经存在");
+                            glide.w_.a.m.b.f("该场景组名已经存在");
                             return;
                         }
                     }
@@ -210,14 +210,14 @@ public class TemplateSelFragment extends BaseFragment {
             } else {
                 int i = 0;
                 boolean z = this.d != this.c.c();
-                if (!f.w.a.m.i.a("is_add_sl_zt") && TemplateSelFragment.this.j != null) {
+                if (!glide.w_.a.m.i.a("is_add_sl_zt") && TemplateSelFragment.this.j != null) {
                     z = this.d - 1 != this.c.c();
                 }
                 if (!z) {
                     this.c.dismiss();
                     return;
                 }
-                f.w.a.m.b.f("位置调整成功");
+                glide.w_.a.m.b.f("位置调整成功");
                 List<TemplateEntity> m2 = s.i().m();
                 m2.remove(B);
                 m2.add(this.c.c(), B);
@@ -237,7 +237,7 @@ public class TemplateSelFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.w.a.i.b.a {
+    public class e implements glide.w_.a.i.b.a {
         public final /* synthetic */ int a;
         public final /* synthetic */ List b;
 
@@ -252,28 +252,28 @@ public class TemplateSelFragment extends BaseFragment {
             this.b = list;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             TemplateEntity templateEntity = (TemplateEntity) TemplateSelFragment.this.m.get(this.a);
             this.b.remove(templateEntity);
-            for (BgBean bgBean : (List) f.w.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType())) {
-                if (f.r.a.n.c.m(bgBean.getBgPath())) {
-                    f.w.a.m.e.e(bgBean.getBgPath());
+            for (BgBean bgBean : (List) glide.w_.a.m.f.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType())) {
+                if (glide.r_.a.n.c.m(bgBean.getBgPath())) {
+                    glide.w_.a.m.e.e(bgBean.getBgPath());
                 }
                 for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                    if (f.r.a.n.c.m(productBean.getProductPath())) {
-                        f.w.a.m.e.e(productBean.getProductPath());
+                    if (glide.r_.a.n.c.m(productBean.getProductPath())) {
+                        glide.w_.a.m.e.e(productBean.getProductPath());
                     }
                 }
             }
             int i = 0;
-            boolean templateIsSel = f.w.a.b.c.i().h(LmZbActivity.class) != null ? templateEntity.getTemplateIsSel() : false;
+            boolean templateIsSel = glide.w_.a.b.c.i().h(LmZbActivity.class) != null ? templateEntity.getTemplateIsSel() : false;
             s.i().g(templateEntity);
             if (this.b.size() > 0) {
                 while (i < this.b.size()) {
                     TemplateEntity templateEntity2 = (TemplateEntity) this.b.get(i);
-                    f.w.a.m.a.c("changeTemplateEntity:" + templateEntity2.getTemplateName() + "-" + templateEntity2.getTemplateIsSel());
-                    if (templateIsSel && i == 0 && f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+                    glide.w_.a.m.a.c("changeTemplateEntity:" + templateEntity2.getTemplateName() + "-" + templateEntity2.getTemplateIsSel());
+                    if (templateIsSel && i == 0 && glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
                         templateEntity2.setTemplateIsSel(true);
                     }
                     i++;
@@ -281,10 +281,10 @@ public class TemplateSelFragment extends BaseFragment {
                 }
                 s.i().l(this.b);
             } else {
-                new f.r.a.n.a().a(templateIsSel);
+                new glide.r_.a.n.a().a(templateIsSel);
                 s.i().r();
-                f.w.a.b.c.i().h(LmZbActivity.class);
-                f.w.a.m.b.f("已经为您重新添加默认场景组~");
+                glide.w_.a.b.c.i().h(LmZbActivity.class);
+                glide.w_.a.m.b.f("已经为您重新添加默认场景组~");
             }
             TemplateSelFragment.this.d0();
             if (TemplateSelFragment.this.h != null) {
@@ -292,7 +292,7 @@ public class TemplateSelFragment extends BaseFragment {
             }
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -309,7 +309,7 @@ public class TemplateSelFragment extends BaseFragment {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<LiveThemeBean> baseObjectResponse) {
             TemplateSelFragment.this.j = baseObjectResponse.getData();
-            f.w.a.m.a.b("aaae", "topicOne");
+            glide.w_.a.m.a.b("aaae", "topicOne");
             if (TemplateSelFragment.this.k != null) {
                 TemplateSelFragment.this.k.a();
             }
@@ -343,7 +343,7 @@ public class TemplateSelFragment extends BaseFragment {
                 if (TemplateSelFragment.this.editSearch == null) {
                     return;
                 }
-                if (!f.w.a.m.i.a("is_add_sl_zt") && TemplateSelFragment.this.j != null) {
+                if (!glide.w_.a.m.i.a("is_add_sl_zt") && TemplateSelFragment.this.j != null) {
                     TemplateEntity templateEntity = new TemplateEntity();
                     templateEntity.setId(-1L);
                     templateEntity.setTemplateName(TemplateSelFragment.this.j.getName());
@@ -353,7 +353,7 @@ public class TemplateSelFragment extends BaseFragment {
                         bgBean.setBgPath(hotListBean.getPicUrl());
                         arrayList.add(bgBean);
                     }
-                    templateEntity.setBgBeanJson(f.w.a.m.f.a(arrayList));
+                    templateEntity.setBgBeanJson(glide.w_.a.m.f.a(arrayList));
                     this.a.add(0, templateEntity);
                 }
                 TemplateSelFragment.this.m.clear();
@@ -496,12 +496,12 @@ public class TemplateSelFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.pop.TemplateMorePopNew.y
         public void a() {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U2().f(TemplateSelFragment.this.b()), new a());
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).U2().f(TemplateSelFragment.this.b()), new a());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l implements f.i.a.a.a.g.b {
+    public class l implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends TypeToken<List<BgBean>> {
@@ -510,65 +510,65 @@ public class TemplateSelFragment extends BaseFragment {
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class b implements f.w.a.i.b.a {
+        public class b implements glide.w_.a.i.b.a {
             public final /* synthetic */ long a;
 
             public b(long j) {
                 this.a = j;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 ScTgSelActivity.R(TemplateSelFragment.this.e(), "不可分享", this.a);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class c extends f.w.a.g.e {
+        public class c extends glide.w_.a.g.e {
             public c() {
             }
 
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 TemplateSelFragment.this.Y();
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class d extends f.w.a.g.e {
+        public class d extends glide.w_.a.g.e {
             public final /* synthetic */ long a;
 
             public d(long j) {
                 this.a = j;
             }
 
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 CjSelActivity.W(TemplateSelFragment.this.e(), this.a);
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class e extends f.w.a.g.e {
+        public class e extends glide.w_.a.g.e {
             public e() {
             }
 
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 TemplateSelFragment.this.Y();
             }
         }
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class f extends f.w.a.g.e {
+        public class f extends glide.w_.a.g.e {
             public f() {
             }
 
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 LmZbActivity.m6(TemplateSelFragment.this.e());
             }
@@ -580,11 +580,11 @@ public class TemplateSelFragment extends BaseFragment {
             public final /* synthetic */ int b;
 
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class a extends f.w.a.g.e {
+            public class a extends glide.w_.a.g.e {
                 public a() {
                 }
 
-                @Override // f.w.a.g.d
+                @Override // glide.w_.a.g.d
                 public void c() {
                     LmZbActivity.s6(TemplateSelFragment.this.e());
                 }
@@ -634,7 +634,7 @@ public class TemplateSelFragment extends BaseFragment {
                 switch (c) {
                     case 0:
                         if (this.a.getIsShootScene() && TextUtils.equals("魔拍专用场景组", this.a.getTemplateName())) {
-                            f.w.a.m.b.f("该场景组为拍同款专用场景组，不允许删除");
+                            glide.w_.a.m.b.f("该场景组为拍同款专用场景组，不允许删除");
                             return;
                         } else {
                             TemplateSelFragment.this.X(this.a);
@@ -648,25 +648,25 @@ public class TemplateSelFragment extends BaseFragment {
                         return;
                     case 3:
                         if (this.a.getIsShootScene()) {
-                            f.w.a.m.b.f("该场景组为拍同款专用场景组，不允许修改名称");
+                            glide.w_.a.m.b.f("该场景组为拍同款专用场景组，不允许修改名称");
                             return;
                         } else {
                             TemplateSelFragment.this.e0(this.a, 0);
                             return;
                         }
                     case 4:
-                        if (f.w.a.b.c.i().h(ShootSelSceneActivity.class) != null && f.w.a.b.c.i().h(LmZbActivity.class) == null) {
+                        if (glide.w_.a.b.c.i().h(ShootSelSceneActivity.class) != null && glide.w_.a.b.c.i().h(LmZbActivity.class) == null) {
                             for (TemplateEntity templateEntity : s.i().x()) {
                                 templateEntity.setTemplateIsSel(false);
                                 s.i().H(templateEntity);
                             }
                             this.a.setTemplateIsSel(true);
-                            f.w.a.m.i.k("template_quit_sel_bg_index", this.b);
-                            f.w.a.m.i.l("template_quit_sel_id", this.a.getId().longValue());
-                            f.w.a.m.a.b("aaat", "clickTemplateEntity.getServiceId():" + this.a.getServiceId());
+                            glide.w_.a.m.i.k("template_quit_sel_bg_index", this.b);
+                            glide.w_.a.m.i.l("template_quit_sel_id", this.a.getId().longValue());
+                            glide.w_.a.m.a.b("aaat", "clickTemplateEntity.getServiceId():" + this.a.getServiceId());
                             s.i().H(this.a);
                         }
-                        new f.w.a.g.c(TemplateSelFragment.this.e()).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+                        new glide.w_.a.g.c(TemplateSelFragment.this.e()).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
                         return;
                     default:
                         return;
@@ -699,7 +699,7 @@ public class TemplateSelFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void a(int i, int i2) {
-            f.w.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
+            glide.w_.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
             if (TemplateSelFragment.this.j == null || !(i == 0 || i2 == 0)) {
                 TemplateSelFragment.this.o = i2;
                 TemplateSelFragment.this.g.notifyItemMoved(i, i2);
@@ -708,7 +708,7 @@ public class TemplateSelFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void b(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + TemplateSelFragment.this.n + ",mRvToPosition:" + TemplateSelFragment.this.o);
+            glide.w_.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + TemplateSelFragment.this.n + ",mRvToPosition:" + TemplateSelFragment.this.o);
             if (TemplateSelFragment.this.j == null || !(TemplateSelFragment.this.n == 0 || TemplateSelFragment.this.o == 0)) {
                 if (TemplateSelFragment.this.n != TemplateSelFragment.this.o) {
                     TemplateEntity templateEntity = (TemplateEntity) TemplateSelFragment.this.g.getItem(TemplateSelFragment.this.n);
@@ -745,12 +745,12 @@ public class TemplateSelFragment extends BaseFragment {
                 TemplateSelFragment templateSelFragment = TemplateSelFragment.this;
                 templateSelFragment.o = templateSelFragment.n;
             }
-            f.w.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + TemplateSelFragment.this.n + ",mRvToPosition:" + TemplateSelFragment.this.o);
+            glide.w_.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + TemplateSelFragment.this.n + ",mRvToPosition:" + TemplateSelFragment.this.o);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public int d(RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "MyMovementFlags");
+            glide.w_.a.m.a.b("aaat", "MyMovementFlags");
             if (!TextUtils.isEmpty(TemplateSelFragment.this.editSearch.getText().toString())) {
                 return 0;
             }
@@ -762,53 +762,53 @@ public class TemplateSelFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n extends f.w.a.g.e {
+    public class n extends glide.w_.a.g.e {
         public n() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             LmZbActivity.m6(TemplateSelFragment.this.e());
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o implements f.w.a.i.b.a {
+    public class o implements glide.w_.a.i.b.a {
         public o() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             HelpPlayActivity.a0(TemplateSelFragment.this.e(), "http://ycxj.kaolamobi.com/yc/course/Importexportmaterial.mp4", "一键导入场景组 免搭建 教程");
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class p implements f.r.a.f.b {
+    public class p implements glide.r_.a.f.b {
         public final /* synthetic */ int a;
 
         public p(int i) {
             this.a = i;
         }
 
-        @Override // f.r.a.f.b
+        @Override // glide.r_.a.f.b
         public void a(boolean z) {
-            if (!z && !f.w.a.b.b.o()) {
-                f.r.a.g.e.m();
+            if (!z && !glide.w_.a.b.b.o()) {
+                glide.r_.a.g.e.m();
                 return;
             }
             TemplateEntity templateEntity = new TemplateEntity();
             templateEntity.setIsYanBo(true);
             String W = TemplateSelFragment.this.W(this.a);
-            f.w.a.m.a.b("aaat", "name:" + W);
+            glide.w_.a.m.a.b("aaat", "name:" + W);
             templateEntity.setTemplateName(W);
-            f.w.a.h.c.c(true, false, true);
-            f.w.a.h.c.d = 100;
-            f.r.a.n.c.n(1);
+            glide.w_.a.h.c.c(true, false, true);
+            glide.w_.a.h.c.d = 100;
+            glide.r_.a.n.c.n(1);
             AddThemeBgActivity.n0(TemplateSelFragment.this.e(), templateEntity);
         }
     }
@@ -859,7 +859,7 @@ public class TemplateSelFragment extends BaseFragment {
             }
         }
         if (!z) {
-            f.w.a.m.b.f("请保留一个场景组可用！");
+            glide.w_.a.m.b.f("请保留一个场景组可用！");
             return;
         }
         TipPop tipPop = new TipPop(e());
@@ -872,10 +872,10 @@ public class TemplateSelFragment extends BaseFragment {
 
     public void Y() {
         LiveThemeBean liveThemeBean = this.j;
-        if (liveThemeBean == null || f.r.a.n.c.t(liveThemeBean)) {
+        if (liveThemeBean == null || glide.r_.a.n.c.t(liveThemeBean)) {
             return;
         }
-        new f.w.a.g.c(e()).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+        new glide.w_.a.g.c(e()).b(new a(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
     }
 
     public void Z() {
@@ -884,7 +884,7 @@ public class TemplateSelFragment extends BaseFragment {
         if (B != null) {
             templateEntity = B;
         }
-        if (f.w.a.b.c.i().h(ShootSelSceneActivity.class) == null || f.w.a.b.c.i().h(LmZbActivity.class) != null) {
+        if (glide.w_.a.b.c.i().h(ShootSelSceneActivity.class) == null || glide.w_.a.b.c.i().h(LmZbActivity.class) != null) {
             return;
         }
         for (TemplateEntity templateEntity2 : s.i().x()) {
@@ -893,7 +893,7 @@ public class TemplateSelFragment extends BaseFragment {
         }
         templateEntity.setTemplateIsSel(true);
         s.i().H(templateEntity);
-        new f.w.a.g.c(e()).b(new n(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+        new glide.w_.a.g.c(e()).b(new n(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
     }
 
     public final void a0() {
@@ -923,7 +923,7 @@ public class TemplateSelFragment extends BaseFragment {
     }
 
     public synchronized void d0() {
-        f.w.a.m.a.b("aaat", "refreshTemplate");
+        glide.w_.a.m.a.b("aaat", "refreshTemplate");
         new g().start();
     }
 
@@ -941,7 +941,7 @@ public class TemplateSelFragment extends BaseFragment {
         inputMarqueeDialog.k("请输入场景组名称");
         inputMarqueeDialog.j();
         inputMarqueeDialog.r(i3 + 1, this.m.size());
-        if (!f.w.a.m.i.a("is_add_sl_zt") && this.j != null) {
+        if (!glide.w_.a.m.i.a("is_add_sl_zt") && this.j != null) {
             inputMarqueeDialog.r(i3, this.m.size() - 1);
         }
         inputMarqueeDialog.e(i2);
@@ -977,8 +977,8 @@ public class TemplateSelFragment extends BaseFragment {
 
     @Override // com.six.common.base.BaseFragment
     public void g() {
-        if (!f.w.a.m.i.a("is_add_sl_zt")) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).I0().f(b()), new f());
+        if (!glide.w_.a.m.i.a("is_add_sl_zt")) {
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).I0().f(b()), new f());
             return;
         }
         q qVar = this.k;
@@ -994,30 +994,30 @@ public class TemplateSelFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
         a0();
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).U2().f(b()), new h());
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w0().f(b()), new i(new ArrayList()));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).U2().f(b()), new h());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w0().f(b()), new i(new ArrayList()));
         this.editSearch.addTextChangedListener(new j());
     }
 
     public void h0() {
         int e2 = (int) s.i().e();
-        if (e2 >= f.w.a.b.b.j) {
-            f.r.a.h.c.b(new p(e2));
+        if (e2 >= glide.w_.a.b.b.j) {
+            glide.r_.a.h.c.b(new p(e2));
             return;
         }
         TemplateEntity templateEntity = new TemplateEntity();
         templateEntity.setIsYanBo(true);
         templateEntity.setTemplateName(W(e2));
-        f.w.a.h.c.c(true, false, true);
-        f.w.a.h.c.d = 100;
-        f.r.a.n.c.n(1);
+        glide.w_.a.h.c.c(true, false, true);
+        glide.w_.a.h.c.d = 100;
+        glide.r_.a.n.c.n(1);
         AddThemeBgActivity.n0(e(), templateEntity);
     }
 
     public final void i0(String str, String str2, LiveThemeBean liveThemeBean) {
         n.a.a.a.c cVar;
         Timer timer;
-        if (f.w.a.m.e.q(str)) {
+        if (glide.w_.a.m.e.q(str)) {
             l(200);
             n("场景组解压中，当前进度：0%");
             Timer timer2 = null;
@@ -1035,18 +1035,18 @@ public class TemplateSelFragment extends BaseFragment {
                 if (this.recyclerView == null) {
                     return;
                 }
-                f.w.a.m.b.f("场景组解压完成");
+                glide.w_.a.m.b.f("场景组解压完成");
                 f();
-                f.w.a.m.e.e(str);
+                glide.w_.a.m.e.e(str);
                 if (t.a().d(liveThemeBean.getId()) == null) {
                     ThemeEntity themeEntity = new ThemeEntity();
                     themeEntity.setThemeId(liveThemeBean.getId());
                     themeEntity.setThemeName(liveThemeBean.getName());
-                    themeEntity.setThemeBeanJson(f.w.a.m.f.a(liveThemeBean));
+                    themeEntity.setThemeBeanJson(glide.w_.a.m.f.a(liveThemeBean));
                     t.a().b(themeEntity);
                 }
-                f.t.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
-                TemplateEntity f2 = new f.r.a.n.a().f(liveThemeBean, false);
+                glide.t_.a.f.f("testupdate").d("下载完场景组json为" + liveThemeBean.getThemejson(), new Object[0]);
+                TemplateEntity f2 = new glide.r_.a.n.a().f(liveThemeBean, false);
                 z.i(f2, new c(f2));
             } catch (Exception e3) {
                 e = e3;
@@ -1058,9 +1058,9 @@ public class TemplateSelFragment extends BaseFragment {
                 if (timer2 != null) {
                     timer2.cancel();
                 }
-                f.w.a.m.b.f("场景组解压失败！");
+                glide.w_.a.m.b.f("场景组解压失败！");
                 f();
-                f.w.a.m.e.e(str2);
+                glide.w_.a.m.e.e(str2);
             }
         }
     }
@@ -1083,7 +1083,7 @@ public class TemplateSelFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.h.c.a();
+        glide.w_.a.h.c.a();
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment

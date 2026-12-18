@@ -2,7 +2,7 @@ package com.squareup.wire;
 
 import com.squareup.wire.Message;
 import com.squareup.wire.Message.a;
-import f.x.a.d;
+import glide.x_.a.d;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.io.Serializable;

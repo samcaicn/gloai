@@ -41,15 +41,15 @@ import com.faceunity.fulivedemo.utils.OnMultiClickListener;
 import com.google.android.material.tabs.TabLayout;
 import com.six.common.app.CommonApp;
 import com.six.common.pop.TipPop;
-import f.i.a.a.a.g.d;
-import f.t.a.f;
-import f.w.a.f.h.l;
-import f.w.a.f.h.m;
-import f.w.a.m.a;
-import f.w.a.m.b;
-import f.w.a.m.c;
-import f.w.a.m.e;
-import f.w.a.m.i;
+import glide.i_.a.a.a.g.d;
+import glide.t_.a.f;
+import glide.w_.a.f.h_.l;
+import glide.w_.a.f.h_.m;
+import glide.w_.a.m.a;
+import glide.w_.a.m.b;
+import glide.w_.a.m.c;
+import glide.w_.a.m.e;
+import glide.w_.a.m.i;
 import java.io.File;
 import java.util.HashMap;
 import java.util.List;
@@ -241,7 +241,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                     return;
                 }
                 e.A(str, str2);
-                f.w.a.b.c.i().j().m().post(new Runnable() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.15.2
+                glide.w_.a.b.c.i().j().m().post(new Runnable() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.15.2
                     @Override // java.lang.Runnable
                     public void run() {
                         BeautyControlView.this.curDownLoadUrl = BuildConfig.FLAVOR;
@@ -256,7 +256,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                         BeautyControlView.this.txAdapter.setDownloadPosition2(-1);
                         BeautyControlView.this.txAdapter.setSelMzTxName(mzTxBean.getName());
                         BeautyControlView.this.beautyConfig.setSelTxName(mzTxBean.getName());
-                        f.w.b.a.c().m(mzTxBean);
+                        glide.w_.b.a.c().m(mzTxBean);
                         q.a.a.c.c().l(new SelAvtEvent(mzTxBean.getName()));
                     }
                 });
@@ -268,23 +268,23 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                 if (BeautyControlView.this.rvTx == null) {
                     return;
                 }
-                f.w.a.b.c.i().j().m().post(new Runnable() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.15.3
+                glide.w_.a.b.c.i().j().m().post(new Runnable() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.15.3
                     @Override // java.lang.Runnable
                     public void run() {
                         BeautyControlView.this.txAdapter.setDownloadPosition(-1);
                         b.f("下载失败！");
                     }
                 });
-                f.b("onFail:" + th);
+                glide.b("onFail:" + th);
             }
 
-            public void onNext(f.w.a.f.h.e eVar) {
+            public void onNext(glide.w_.a.f.h_.e eVar) {
                 super.onNext(eVar);
                 if (BeautyControlView.this.rvTx == null || eVar.c() <= 0) {
                     return;
                 }
                 final int b = (int) (((eVar.b() * 1.0d) / eVar.c()) * 100.0d);
-                f.w.a.b.c.i().j().m().post(new Runnable() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.15.1
+                glide.w_.a.b.c.i().j().m().post(new Runnable() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.15.1
                     @Override // java.lang.Runnable
                     public void run() {
                         AnonymousClass15 anonymousClass15 = AnonymousClass15.this;
@@ -323,12 +323,12 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             h = BuildConfig.FLAVOR;
         }
         if (!TextUtils.isEmpty(h)) {
-            this.beautyConfig = (BeautyConfig) f.w.a.m.f.b(h, BeautyConfig.class);
+            this.beautyConfig = (BeautyConfig) glide.w_.a.m.f.b(h, BeautyConfig.class);
         }
         if (this.beautyConfig == null) {
             this.beautyConfig = new BeautyConfig();
         }
-        f.w.b.a.c().n(this.beautyConfig, false);
+        glide.w_.b.a.c().n(this.beautyConfig, false);
         MzTxMode mzTxMode = new MzTxMode();
         this.flMyTop = (FrameLayout) findViewById(R.id.fl_my_top);
         this.llMyBottom = (LinearLayout) findViewById(R.id.ll_my_bottom);
@@ -354,26 +354,26 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         final var mzTxAdapter = new MzTxAdapter(mzTxMode.getMeiMaoList());
         mzTxAdapter.setSelMzTxName(this.beautyConfig.getSelMeiMaoName());
         mzTxAdapter.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.1
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 MzTxBean mzTxBean = (MzTxBean) mzTxAdapter.getItem(i);
                 if (TextUtils.equals("无", mzTxBean.getName())) {
                     mzTxAdapter.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelMeiMaoName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().s((MzTxBean) null);
+                    glide.w_.b.a.c().s((MzTxBean) null);
                     return;
                 }
                 if (TextUtils.equals(mzTxAdapter.getSelMzTxName(), mzTxBean.getName())) {
                     mzTxAdapter.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelMeiMaoName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().s((MzTxBean) null);
-                } else if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑眉毛", mzTxBean.getName())) {
+                    glide.w_.b.a.c().s((MzTxBean) null);
+                } else if (!glide.w_.a.b.b.s() && !TextUtils.equals("暗黑眉毛", mzTxBean.getName())) {
                     q.a.a.c.c().l(new OpenVipEvent());
                     return;
                 } else {
                     mzTxAdapter.setSelMzTxName(mzTxBean.getName());
                     BeautyControlView.this.beautyConfig.setSelMeiMaoName(mzTxBean.getName());
-                    f.w.b.a.c().s(mzTxBean);
+                    glide.w_.b.a.c().s(mzTxBean);
                 }
                 if (!TextUtils.isEmpty(BeautyControlView.this.beautyConfig.getSelMeiMaoName())) {
                     BeautyControlView.this.mBeautySeekBar.setVisibility(0);
@@ -391,22 +391,22 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         final var mzTxAdapter2 = new MzTxAdapter(mzTxMode.getJieMaoList());
         mzTxAdapter2.setSelMzTxName(this.beautyConfig.getSelJieMaoName());
         mzTxAdapter2.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.2
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 MzTxBean mzTxBean = (MzTxBean) mzTxAdapter2.getItem(i);
                 if (!TextUtils.equals(mzTxAdapter2.getSelMzTxName(), mzTxBean.getName()) && !TextUtils.equals("无", mzTxBean.getName())) {
-                    if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑睫毛", mzTxBean.getName())) {
+                    if (!glide.w_.a.b.b.s() && !TextUtils.equals("暗黑睫毛", mzTxBean.getName())) {
                         q.a.a.c.c().l(new OpenVipEvent());
                         return;
                     } else {
                         mzTxAdapter2.setSelMzTxName(mzTxBean.getName());
                         BeautyControlView.this.beautyConfig.setSelJieMaoName(mzTxBean.getName());
-                        f.w.b.a.c().o(mzTxBean);
+                        glide.w_.b.a.c().o(mzTxBean);
                     }
                 } else {
                     mzTxAdapter2.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelJieMaoName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().o((MzTxBean) null);
+                    glide.w_.b.a.c().o((MzTxBean) null);
                 }
                 if (!TextUtils.isEmpty(BeautyControlView.this.beautyConfig.getSelJieMaoName())) {
                     BeautyControlView.this.mBeautySeekBar.setVisibility(0);
@@ -424,22 +424,22 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         final var mzTxAdapter3 = new MzTxAdapter(mzTxMode.getYanYingList());
         mzTxAdapter3.setSelMzTxName(this.beautyConfig.getSelYanYingName());
         mzTxAdapter3.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.3
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 MzTxBean mzTxBean = (MzTxBean) mzTxAdapter3.getItem(i);
                 if (!TextUtils.equals(mzTxAdapter3.getSelMzTxName(), mzTxBean.getName()) && !TextUtils.equals("无", mzTxBean.getName())) {
-                    if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑眼影", mzTxBean.getName())) {
+                    if (!glide.w_.a.b.b.s() && !TextUtils.equals("暗黑眼影", mzTxBean.getName())) {
                         q.a.a.c.c().l(new OpenVipEvent());
                         return;
                     } else {
                         mzTxAdapter3.setSelMzTxName(mzTxBean.getName());
                         BeautyControlView.this.beautyConfig.setSelYanYingName(mzTxBean.getName());
-                        f.w.b.a.c().A(mzTxBean);
+                        glide.w_.b.a.c().A(mzTxBean);
                     }
                 } else {
                     mzTxAdapter3.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelYanYingName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().A((MzTxBean) null);
+                    glide.w_.b.a.c().A((MzTxBean) null);
                 }
                 if (!TextUtils.isEmpty(BeautyControlView.this.beautyConfig.getSelYanYingName())) {
                     BeautyControlView.this.mBeautySeekBar.setVisibility(0);
@@ -457,22 +457,22 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         final var mzTxAdapter4 = new MzTxAdapter(mzTxMode.getYanXianList());
         mzTxAdapter4.setSelMzTxName(this.beautyConfig.getSelYanXianName());
         mzTxAdapter4.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.4
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 MzTxBean mzTxBean = (MzTxBean) mzTxAdapter4.getItem(i);
                 if (!TextUtils.equals(mzTxAdapter4.getSelMzTxName(), mzTxBean.getName()) && !TextUtils.equals("无", mzTxBean.getName())) {
-                    if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑眼线", mzTxBean.getName())) {
+                    if (!glide.w_.a.b.b.s() && !TextUtils.equals("暗黑眼线", mzTxBean.getName())) {
                         q.a.a.c.c().l(new OpenVipEvent());
                         return;
                     } else {
                         mzTxAdapter4.setSelMzTxName(mzTxBean.getName());
                         BeautyControlView.this.beautyConfig.setSelYanXianName(mzTxBean.getName());
-                        f.w.b.a.c().y(mzTxBean);
+                        glide.w_.b.a.c().y(mzTxBean);
                     }
                 } else {
                     mzTxAdapter4.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelYanXianName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().y((MzTxBean) null);
+                    glide.w_.b.a.c().y((MzTxBean) null);
                 }
                 if (!TextUtils.isEmpty(BeautyControlView.this.beautyConfig.getSelYanXianName())) {
                     BeautyControlView.this.mBeautySeekBar.setVisibility(0);
@@ -490,22 +490,22 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         final var mzTxAdapter5 = new MzTxAdapter(mzTxMode.getSaiHongList());
         mzTxAdapter5.setSelMzTxName(this.beautyConfig.getSelSaiHongName());
         mzTxAdapter5.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.5
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 MzTxBean mzTxBean = (MzTxBean) mzTxAdapter5.getItem(i);
                 if (!TextUtils.equals(mzTxAdapter5.getSelMzTxName(), mzTxBean.getName()) && !TextUtils.equals("无", mzTxBean.getName())) {
-                    if (!f.w.a.b.b.s() && !TextUtils.equals("烟熏腮红", mzTxBean.getName())) {
+                    if (!glide.w_.a.b.b.s() && !TextUtils.equals("烟熏腮红", mzTxBean.getName())) {
                         q.a.a.c.c().l(new OpenVipEvent());
                         return;
                     } else {
                         mzTxAdapter5.setSelMzTxName(mzTxBean.getName());
                         BeautyControlView.this.beautyConfig.setSelSaiHongName(mzTxBean.getName());
-                        f.w.b.a.c().w(mzTxBean);
+                        glide.w_.b.a.c().w(mzTxBean);
                     }
                 } else {
                     mzTxAdapter5.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelSaiHongName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().w((MzTxBean) null);
+                    glide.w_.b.a.c().w((MzTxBean) null);
                 }
                 if (!TextUtils.isEmpty(BeautyControlView.this.beautyConfig.getSelSaiHongName())) {
                     BeautyControlView.this.mBeautySeekBar.setVisibility(0);
@@ -523,22 +523,22 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         final var mzTxAdapter6 = new MzTxAdapter(mzTxMode.getKouHongList());
         mzTxAdapter6.setSelMzTxName(this.beautyConfig.getSelKouHongName());
         mzTxAdapter6.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.6
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 MzTxBean mzTxBean = (MzTxBean) mzTxAdapter6.getItem(i);
                 if (!TextUtils.equals(mzTxAdapter5.getSelMzTxName(), mzTxBean.getName()) && !TextUtils.equals("无", mzTxBean.getName())) {
-                    if (!f.w.a.b.b.s() && !TextUtils.equals("暗黑口红", mzTxBean.getName())) {
+                    if (!glide.w_.a.b.b.s() && !TextUtils.equals("暗黑口红", mzTxBean.getName())) {
                         q.a.a.c.c().l(new OpenVipEvent());
                         return;
                     } else {
                         mzTxAdapter6.setSelMzTxName(mzTxBean.getName());
                         BeautyControlView.this.beautyConfig.setSelKouHongName(mzTxBean.getName());
-                        f.w.b.a.c().q(mzTxBean);
+                        glide.w_.b.a.c().q(mzTxBean);
                     }
                 } else {
                     mzTxAdapter6.setSelMzTxName(BuildConfig.FLAVOR);
                     BeautyControlView.this.beautyConfig.setSelKouHongName(BuildConfig.FLAVOR);
-                    f.w.b.a.c().q((MzTxBean) null);
+                    glide.w_.b.a.c().q((MzTxBean) null);
                 }
                 if (!TextUtils.isEmpty(BeautyControlView.this.beautyConfig.getSelKouHongName())) {
                     BeautyControlView.this.mBeautySeekBar.setVisibility(0);
@@ -574,7 +574,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             }
         }
         this.txAdapter.setOnItemClickListener(new d() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.7
-            @Override // f.i.a.a.a.g.d
+            @Override // glide.i_.a.a.a.g.d
             public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
                 BeautyControlView.this.selAvt(i, (MzTxBean) BeautyControlView.this.txAdapter.getItem(i));
             }
@@ -723,7 +723,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             @Override // android.widget.CompoundButton.OnCheckedChangeListener
             public void onCheckedChanged(CompoundButton compoundButton, boolean z) {
                 BeautyControlView.this.beautyConfig.setOpenTx(z);
-                f.w.b.a.c().v(z);
+                glide.w_.b.a.c().v(z);
             }
         });
         this.switchBeautyTx.setChecked(this.beautyConfig.isOpenTx());
@@ -737,7 +737,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             @Override // java.lang.Runnable
             public void run() {
                 String selBeautyViewName = BeautyControlView.this.beautyConfig.getSelBeautyViewName();
-                if (!f.w.a.b.b.x() && !f.w.a.b.b.f && TextUtils.equals(selBeautyViewName, "美型")) {
+                if (!glide.w_.a.b.b.x() && !glide.w_.a.b.b.f && TextUtils.equals(selBeautyViewName, "美型")) {
                     BeautyControlView.this.beautyConfig.setSelBeautyViewName("美肤");
                     selBeautyViewName = "美肤";
                 }
@@ -823,7 +823,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             public void onMultiClick(View view) {
                 TipPop tipPop = new TipPop(view.getContext());
                 tipPop.l0(BeautyControlView.this.mContext.getString(R.string.dialog_reset_avatar_model));
-                tipPop.p0(new f.w.a.i.b.a() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.18.1
+                tipPop.p0(new glide.w_.a.i.b.a() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.18.1
                     public void affirm() {
                         BeautyParameterModel.recoverFaceShapeToDefValue();
                         BeautyControlView.this.beautyConfig.putFaceShapeParamAll(new HashMap());
@@ -873,7 +873,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
             public void onMultiClick(View view) {
                 TipPop tipPop = new TipPop(view.getContext());
                 tipPop.l0(BeautyControlView.this.mContext.getString(R.string.dialog_reset_avatar_model));
-                tipPop.p0(new f.w.a.i.b.a() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.16.1
+                tipPop.p0(new glide.w_.a.i.b.a() { // from class: com.faceunity.fulivedemo.ui.control.BeautyControlView.16.1
                     public void affirm() {
                         BeautyParameterModel.recoverFaceSkinToDefValue();
                         BeautyControlView.this.beautyConfig.putFaceSkinParamAll(new HashMap());
@@ -983,7 +983,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                                     return;
                                 }
                                 BeautyControlView.this.beautyConfig.getMzStrengthMap().put(BeautyControlView.this.beautyConfig.getSelKouHongName(), Float.valueOf(max));
-                                f.w.b.a.c().r();
+                                glide.w_.b.a.c().r();
                                 return;
                             case 1:
                                 BeautyControlView.this.rvYanYing.setVisibility(0);
@@ -991,7 +991,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                                     return;
                                 }
                                 BeautyControlView.this.beautyConfig.getMzStrengthMap().put(BeautyControlView.this.beautyConfig.getSelYanYingName(), Float.valueOf(max));
-                                f.w.b.a.c().B();
+                                glide.w_.b.a.c().B();
                                 return;
                             case 2:
                                 BeautyControlView.this.rvMeiMao.setVisibility(0);
@@ -999,7 +999,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                                     return;
                                 }
                                 BeautyControlView.this.beautyConfig.getMzStrengthMap().put(BeautyControlView.this.beautyConfig.getSelMeiMaoName(), Float.valueOf(max));
-                                f.w.b.a.c().t();
+                                glide.w_.b.a.c().t();
                                 return;
                             case 3:
                                 BeautyControlView.this.rvJeiMao.setVisibility(0);
@@ -1007,7 +1007,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                                     return;
                                 }
                                 BeautyControlView.this.beautyConfig.getMzStrengthMap().put(BeautyControlView.this.beautyConfig.getSelJieMaoName(), Float.valueOf(max));
-                                f.w.b.a.c().p();
+                                glide.w_.b.a.c().p();
                                 return;
                             case 4:
                                 BeautyControlView.this.rvYanXian.setVisibility(0);
@@ -1015,7 +1015,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                                     return;
                                 }
                                 BeautyControlView.this.beautyConfig.getMzStrengthMap().put(BeautyControlView.this.beautyConfig.getSelYanXianName(), Float.valueOf(max));
-                                f.w.b.a.c().z();
+                                glide.w_.b.a.c().z();
                                 return;
                             case 5:
                                 BeautyControlView.this.rvSaiHong.setVisibility(0);
@@ -1023,7 +1023,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                                     return;
                                 }
                                 BeautyControlView.this.beautyConfig.getMzStrengthMap().put(BeautyControlView.this.beautyConfig.getSelSaiHongName(), Float.valueOf(max));
-                                f.w.b.a.c().x();
+                                glide.w_.b.a.c().x();
                                 return;
                             default:
                                 return;
@@ -1145,7 +1145,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
     public void selAvt(int i, MzTxBean mzTxBean) {
         if (!TextUtils.equals(this.txAdapter.getSelMzTxName(), mzTxBean.getName()) && !TextUtils.equals("无", mzTxBean.getName())) {
             boolean z = false;
-            if (f.w.a.b.b.s() || TextUtils.equals("花环", mzTxBean.getName()) || (f.w.a.b.b.o() && "眼镜1_鳌拜_大发辫".contains(mzTxBean.getName()))) {
+            if (glide.w_.a.b.b.s() || TextUtils.equals("花环", mzTxBean.getName()) || (glide.w_.a.b.b.o() && "眼镜1_鳌拜_大发辫".contains(mzTxBean.getName()))) {
                 z = true;
             }
             if (!z) {
@@ -1169,7 +1169,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
                 mzTxBean.setResourcesAss(str4);
                 this.txAdapter.setSelMzTxName(mzTxBean.getName());
                 this.beautyConfig.setSelTxName(mzTxBean.getName());
-                f.w.b.a.c().m(mzTxBean);
+                glide.w_.b.a.c().m(mzTxBean);
                 q.a.a.c.c().l(new SelAvtEvent(mzTxBean.getName()));
                 return;
             }
@@ -1184,7 +1184,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         }
         this.txAdapter.setSelMzTxName(BuildConfig.FLAVOR);
         this.beautyConfig.setSelTxName(BuildConfig.FLAVOR);
-        f.w.b.a.c().m((MzTxBean) null);
+        glide.w_.b.a.c().m((MzTxBean) null);
         q.a.a.c.c().l(new SelAvtEvent("无"));
     }
 
@@ -1326,12 +1326,12 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
         }
         int i = R.drawable.icon_vip_mark_zb;
         imageView.setImageResource(i);
-        if (f.w.a.b.b.x()) {
+        if (glide.w_.a.b.b.x()) {
             this.ivVipMark.setVisibility(0);
             return;
         }
         this.ivVipMark.setVisibility(0);
-        if (f.w.a.b.b.f) {
+        if (glide.w_.a.b.b.f) {
             this.ivVipMark.setImageResource(R.drawable.icon_mx_ty);
         } else {
             this.ivVipMark.setImageResource(i);
@@ -1378,7 +1378,7 @@ public class BeautyControlView extends FrameLayout implements TouchStateTextView
     }
 
     private void seekToSeekBar(float f2, int i, int i2) {
-        f.b("value:" + f2);
+        glide.b("value:" + f2);
         this.mBeautySeekBar.setVisibility(0);
         this.tvSeekBarNum.setVisibility(0);
         this.mBeautySeekBar.setMin(i);

@@ -26,7 +26,7 @@ import io.reactivex.disposables.CompositeDisposable;
 import io.reactivex.functions.Consumer;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.bytedance.android.live.gift.f, com.ss.ugc.live.b.a.c.g {
+public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.bytedance.android.live.gift.f, com.ss.ugc.live.b.a.c_.g {
     private com.bytedance.android.livesdk.gift.doodle.view.a a;
     private View b;
     private View c;
@@ -34,7 +34,7 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
     private boolean e;
     private boolean f;
     private boolean g;
-    private com.ss.ugc.live.b.a.c.d h;
+    private com.ss.ugc.live.b.a.c_.d h;
     private c i;
     private CompositeDisposable j = new CompositeDisposable();
 
@@ -72,13 +72,13 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
         this.f = ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_portrait", true), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         this.g = ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         this.dataCenter.a("cmd_clear_gift_message", this).a("data_hiboard_showing", this);
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.h = dVar;
         if (dVar != null) {
             dVar.a(MessageType.DOODLE_GIFT.getIntType(), this);
         }
         a(HorizontalPlayEvent.class);
-        a(com.bytedance.android.livesdk.gift.a.b.class);
+        a(com.bytedance.android.livesdk.gift.a_.b.class);
         a(at.class);
     }
 
@@ -87,8 +87,8 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
             public void accept(T t) throws Exception {
                 if (ZeusTransformUtils.instanceOf(t, HorizontalPlayEvent.class)) {
                     DoodleWidget.this.a((HorizontalPlayEvent) ZeusTransformUtils.preCheckCast(t, HorizontalPlayEvent.class, "com.byted.broadcast.lite"));
-                } else if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.gift.a.b.class)) {
-                    DoodleWidget.this.b((com.bytedance.android.livesdk.gift.a.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.gift.a.b.class, "com.byted.broadcast.lite"));
+                } else if (ZeusTransformUtils.instanceOf(t, com.bytedance.android.livesdk.gift.a_.b.class)) {
+                    DoodleWidget.this.b((com.bytedance.android.livesdk.gift.a_.b) ZeusTransformUtils.preCheckCast(t, com.bytedance.android.livesdk.gift.a_.b.class, "com.byted.broadcast.lite"));
                 } else if (ZeusTransformUtils.instanceOf(t, at.class)) {
                     DoodleWidget.this.a((at) ZeusTransformUtils.preCheckCast(t, at.class, "com.byted.broadcast.lite"));
                 }
@@ -108,7 +108,7 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
             compositeDisposable.clear();
         }
         this.dataCenter.a(this);
-        com.ss.ugc.live.b.a.c.d dVar = this.h;
+        com.ss.ugc.live.b.a.c_.d dVar = this.h;
         if (dVar != null) {
             dVar.a(this);
         }
@@ -145,7 +145,7 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void b(com.bytedance.android.livesdk.gift.a.b bVar) {
+    public void b(com.bytedance.android.livesdk.gift.a_.b bVar) {
         a(bVar);
     }
 
@@ -162,7 +162,7 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
         UIUtils.setViewVisibility(this.c, i);
     }
 
-    public void a(com.bytedance.android.livesdk.gift.a.b bVar) {
+    public void a(com.bytedance.android.livesdk.gift.a_.b bVar) {
         c cVar = this.i;
         if (cVar != null && cVar.isShowing()) {
             this.i.dismiss();
@@ -206,8 +206,8 @@ public class DoodleWidget extends LiveRecyclableWidget implements Observer<com.b
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (!GiftEffectManager.a(bVar2, (Room) null) && ZeusTransformUtils.instanceOf(bVar2, af.class)) {
             a((af) ZeusTransformUtils.preCheckCast(bVar2, af.class, "com.byted.broadcast.lite"));
         }

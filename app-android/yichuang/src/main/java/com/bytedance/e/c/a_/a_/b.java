@@ -1,10 +1,10 @@
-package com.bytedance.e.c.a.a;
+package com.bytedance.e.c.a_.a_;
 
 import android.os.Handler;
 import android.os.Looper;
 import android.webkit.WebView;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.e.c.a.d;
+import com.bytedance.e.c.a_.d;
 import com.bytedance.e.c.e.e;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.concurrent.TimeUnit;
@@ -20,14 +20,14 @@ public class b extends a {
     private d g;
     private boolean c = true;
     private Handler h = new Handler(Looper.getMainLooper());
-    private com.bytedance.e.c.d.a i = new com.bytedance.e.c.d.a() { // from class: com.bytedance.e.c.a.a.b.2
+    private com.bytedance.e.c.d.a i = new com.bytedance.e.c.d.a() { // from class: com.bytedance.e.c.a_.a_.b.2
         @Override // com.bytedance.e.c.d.a
         public void a(final String str, com.bytedance.e.c.d.b bVar) {
             if (bVar != null && b.this.g != null) {
                 b.this.g.a(b.this.a, bVar);
             }
             if (bVar != null && bVar.c()) {
-                b.this.h.post(new Runnable() { // from class: com.bytedance.e.c.a.a.b.2.1
+                b.this.h.post(new Runnable() { // from class: com.bytedance.e.c.a_.a_.b.2.1
                     @Override // java.lang.Runnable
                     public void run() {
                         try {
@@ -53,12 +53,12 @@ public class b extends a {
         this.b = str;
     }
 
-    @Override // com.bytedance.e.c.a.c
+    @Override // com.bytedance.e.c.a_.c
     public void a(d dVar) {
         this.g = (d) ZeusTransformUtils.wrapperContextForParams(dVar, d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    @Override // com.bytedance.e.c.a.c
+    @Override // com.bytedance.e.c.a_.c
     public String a(String str) {
         this.d = str;
         this.f = str;
@@ -70,7 +70,7 @@ public class b extends a {
         return str;
     }
 
-    @Override // com.bytedance.e.c.a.c
+    @Override // com.bytedance.e.c.a_.c
     public void b(String str) {
         com.bytedance.e.c.e.b.a("AsyncSecStrategy", "handleOverrideUrlLoading :" + str);
         try {
@@ -97,12 +97,12 @@ public class b extends a {
         }
     }
 
-    @Override // com.bytedance.e.c.a.c
+    @Override // com.bytedance.e.c.a_.c
     public boolean a() {
         return a(this.a, true);
     }
 
-    @Override // com.bytedance.e.c.a.c
+    @Override // com.bytedance.e.c.a_.c
     public boolean b() {
         if (!a(this.a, false)) {
             return false;
@@ -115,7 +115,7 @@ public class b extends a {
 
     private boolean a(String str, int i) {
         try {
-            com.bytedance.e.c.d.b bVar = (com.bytedance.e.c.d.b) ZeusTransformUtils.preCheckCast(e.a(str, this.b, i, true).get(com.bytedance.e.c.a.c().d(), TimeUnit.MILLISECONDS), com.bytedance.e.c.d.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            com.bytedance.e.c.d.b bVar = (com.bytedance.e.c.d.b) ZeusTransformUtils.preCheckCast(e.a(str, this.b, i, true).get(com.bytedance.e.c.a_.c().d(), TimeUnit.MILLISECONDS), com.bytedance.e.c.d.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             d dVar = this.g;
             if (dVar != null && bVar != null) {
                 dVar.a(this.a, bVar);
@@ -163,7 +163,7 @@ public class b extends a {
     }
 
     private void c(final String str, final int i) {
-        this.h.postDelayed(new Runnable() { // from class: com.bytedance.e.c.a.a.b.1
+        this.h.postDelayed(new Runnable() { // from class: com.bytedance.e.c.a_.a_.b.1
             @Override // java.lang.Runnable
             public void run() {
                 if (str != null && b.this.a != null && str.equals(b.this.e)) {

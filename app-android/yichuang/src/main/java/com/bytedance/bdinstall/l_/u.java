@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

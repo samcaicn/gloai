@@ -14,7 +14,7 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.w.a.f.f;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +26,7 @@ public class HbCjSonFragment extends BaseFragment {
     public RecyclerView recyclerView;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -79,8 +79,8 @@ public class HbCjSonFragment extends BaseFragment {
         this.g.setOnItemChildClickListener(new a());
         this.recyclerView.setAdapter(this.g);
         q();
-        f.w.a.m.a.b("aaae", "当前用户需要显示直播预约");
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).u1().f(b()), new b());
+        glide.w_.a.m.a.b("aaae", "当前用户需要显示直播预约");
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).u1().f(b()), new b());
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment

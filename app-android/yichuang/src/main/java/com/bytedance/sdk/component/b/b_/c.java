@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.b.b;
+package com.bytedance.sdk.component.b.b_;
 
 import android.text.TextUtils;
 import com.bytedance.sdk.component.a.b.aa;
@@ -34,7 +34,7 @@ public class c extends b {
         this.a = z.a(u.a(str), bArr);
     }
 
-    public void a(final com.bytedance.sdk.component.b.a.a aVar) {
+    public void a(final com.bytedance.sdk.component.b.a_.a aVar) {
         y.a aVar2 = new y.a();
         if (TextUtils.isEmpty(this.f)) {
             aVar.onFailure(this, new IOException("Url is Empty"));
@@ -49,10 +49,10 @@ public class c extends b {
             } else {
                 a(aVar2);
                 aVar2.a((Object) b());
-                this.c.a(aVar2.a(this.a).b()).a(new f() { // from class: com.bytedance.sdk.component.b.b.c.1
+                this.c.a(aVar2.a(this.a).b()).a(new f() { // from class: com.bytedance.sdk.component.b.b_.c.1
                     @Override // com.bytedance.sdk.component.a.b.f
                     public void a(e eVar, IOException iOException) {
-                        com.bytedance.sdk.component.b.a.a aVar3 = aVar;
+                        com.bytedance.sdk.component.b.a_.a aVar3 = aVar;
                         if (aVar3 != null) {
                             aVar3.onFailure(c.this, iOException);
                         }

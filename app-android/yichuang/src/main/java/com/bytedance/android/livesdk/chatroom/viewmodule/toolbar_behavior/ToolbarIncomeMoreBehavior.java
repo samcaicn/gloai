@@ -177,7 +177,7 @@ public final class ToolbarIncomeMoreBehavior implements Observer<com.bytedance.i
                 c.a f = new c.a((Activity) ZeusTransformUtils.preCheckCast(context, Activity.class, "com.byted.broadcast.lite")).f(true);
                 String string = ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(ToolbarIncomeMoreBehavior.this.r, "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")).getString(ZeusTransformUtils.mapRes(R.string.ttlive_game_invite_toolbar_waiting_tips, "string", "ttlive_game_invite_toolbar_waiting_tips"));
                 l.b(string, "context.getString(R.stri…ite_toolbar_waiting_tips)");
-                toolbarIncomeMoreBehavior.p = f.b(string).b(3000L).e(false).d(false).F();
+                toolbarIncomeMoreBehavior.p = glide.b(string).b(3000L).e(false).d(false).F();
                 com.bytedance.android.live.core.widget.a.c cVar2 = ToolbarIncomeMoreBehavior.this.p;
                 if (cVar2 != null) {
                     cVar2.b();

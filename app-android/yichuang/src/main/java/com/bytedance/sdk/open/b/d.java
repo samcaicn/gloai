@@ -7,7 +7,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import com.bytedance.android.livesdkapi.depend.model.live.HotsoonAd;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.a;
+import com.bytedance.sdk.open.aweme.a_;
 import com.bytedance.sdk.open.aweme.authorize.model.Authorization;
 import com.bytedance.sdk.open.aweme.b.a;
 import com.bytedance.sdk.open.douyin.ui.DouYinWebAuthorizeActivity;
@@ -26,7 +26,7 @@ public class d {
     protected final com.bytedance.sdk.open.douyin.f e;
     protected final com.bytedance.sdk.open.douyin.e f;
     protected final com.bytedance.sdk.open.aweme.b.c g;
-    private Map<Integer, com.bytedance.sdk.open.aweme.a.a.b> h;
+    private Map<Integer, com.bytedance.sdk.open.aweme.a_.a.b> h;
 
     public d(Activity activity, String str) {
         Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -38,7 +38,7 @@ public class d {
         this.e = new com.bytedance.sdk.open.douyin.f(str);
         this.f = new com.bytedance.sdk.open.douyin.e(str);
         this.g = new com.bytedance.sdk.open.aweme.b.c((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(activity2.getApplicationContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), str);
-        this.h.put(1, new com.bytedance.sdk.open.aweme.authorize.a.a());
+        this.h.put(1, new com.bytedance.sdk.open.aweme.authorize.a_.a());
         this.h.put(2, new com.bytedance.sdk.open.aweme.e.b());
         this.h.put(3, new com.bytedance.sdk.open.aweme.b.b());
     }
@@ -47,17 +47,17 @@ public class d {
         if (i != 1 && i != 2 && i != 3 && i != 4 && i != 5) {
             return false;
         }
-        Iterator<f> it = f.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), enumC0095a).iterator();
+        Iterator<f> it = glide.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), enumC0095a).iterator();
         while (it.hasNext()) {
-            if (((f) ZeusTransformUtils.preCheckCast(it.next(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, i2)) {
+            if (((f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, i2)) {
                 return true;
             }
         }
         return false;
     }
 
-    public boolean a(Intent intent, com.bytedance.sdk.open.aweme.a.a.a aVar) {
-        com.bytedance.sdk.open.aweme.a.a.a aVar2 = (com.bytedance.sdk.open.aweme.a.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.open.aweme.a.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public boolean a(Intent intent, com.bytedance.sdk.open.aweme.a_.a.a aVar) {
+        com.bytedance.sdk.open.aweme.a_.a.a aVar2 = (com.bytedance.sdk.open.aweme.a_.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.sdk.open.aweme.a_.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (aVar2 == null) {
             return false;
         }
@@ -77,10 +77,10 @@ public class d {
         switch (i) {
             case 1:
             case 2:
-                return ((com.bytedance.sdk.open.aweme.a.a.b) ZeusTransformUtils.preCheckCast(this.h.get(1), com.bytedance.sdk.open.aweme.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
+                return ((com.bytedance.sdk.open.aweme.a_.a.b) ZeusTransformUtils.preCheckCast(this.h.get(1), com.bytedance.sdk.open.aweme.a_.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
             case 3:
             case 4:
-                return ((com.bytedance.sdk.open.aweme.a.a.b) ZeusTransformUtils.preCheckCast(this.h.get(2), com.bytedance.sdk.open.aweme.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
+                return ((com.bytedance.sdk.open.aweme.a_.a.b) ZeusTransformUtils.preCheckCast(this.h.get(2), com.bytedance.sdk.open.aweme.a_.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
             case 5:
             case 6:
                 return new c().a(i, extras, aVar2);
@@ -89,20 +89,20 @@ public class d {
                 return new b().a(i, extras, aVar2);
             case 9:
             case 10:
-                return ((com.bytedance.sdk.open.aweme.a.a.b) ZeusTransformUtils.preCheckCast(this.h.get(3), com.bytedance.sdk.open.aweme.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
+                return ((com.bytedance.sdk.open.aweme.a_.a.b) ZeusTransformUtils.preCheckCast(this.h.get(3), com.bytedance.sdk.open.aweme.a_.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
             default:
-                com.bytedance.sdk.open.aweme.f.d.c("DouYinOpenBaseApiImpl", "handleIntent: unknown type " + i);
-                return ((com.bytedance.sdk.open.aweme.a.a.b) ZeusTransformUtils.preCheckCast(this.h.get(1), com.bytedance.sdk.open.aweme.a.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
+                com.bytedance.sdk.open.aweme.f.d_.c("DouYinOpenBaseApiImpl", "handleIntent: unknown type " + i);
+                return ((com.bytedance.sdk.open.aweme.a_.a.b) ZeusTransformUtils.preCheckCast(this.h.get(1), com.bytedance.sdk.open.aweme.a_.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(i, extras, aVar2);
         }
     }
 
     public boolean a(Authorization.Request request, a.EnumC0095a enumC0095a) {
-        com.bytedance.sdk.open.aweme.d.a.a("auth");
+        com.bytedance.sdk.open.aweme.d.a_.a("auth");
         if (request == null) {
             return false;
         }
         com.bytedance.sdk.open.aweme.c.b bVar = new com.bytedance.sdk.open.aweme.c.b(this.a, "opensdk-china-external", "0.2.0.10", "douyinapi.DouYinEntryActivity");
-        com.bytedance.sdk.open.aweme.c.a.b.a(bVar.a(), "auth");
+        com.bytedance.sdk.open.aweme.c.a_.b.a(bVar.a(), "auth");
         if (a(bVar, request, enumC0095a)) {
             return true;
         }
@@ -118,16 +118,16 @@ public class d {
     }
 
     public boolean a(a.C0097a c0097a, a.EnumC0095a enumC0095a) {
-        com.bytedance.sdk.open.aweme.d.a.a("common");
+        com.bytedance.sdk.open.aweme.d.a_.a("common");
         if (c0097a == null) {
             return false;
         }
         com.bytedance.sdk.open.aweme.c.b bVar = new com.bytedance.sdk.open.aweme.c.b(this.a, "opensdk-china-external", "0.2.0.10", "douyinapi.DouYinEntryActivity");
-        com.bytedance.sdk.open.aweme.c.a.b.a(bVar.a(), "common");
+        com.bytedance.sdk.open.aweme.c.a_.b.a(bVar.a(), "common");
         int i = c0097a.b;
-        Iterator<f> it = f.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), enumC0095a).iterator();
+        Iterator<f> it = glide.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), enumC0095a).iterator();
         while (it.hasNext()) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (fVar.a(5, Math.max(com.bytedance.sdk.open.aweme.b.a.a(i), c0097a.d))) {
                 bVar.b = fVar.c(5);
                 bVar.a = fVar.c();
@@ -139,12 +139,12 @@ public class d {
     }
 
     public boolean a(com.bytedance.sdk.open.aweme.c.b bVar, Authorization.Request request, a.EnumC0095a enumC0095a) {
-        Iterator<f> it = f.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), enumC0095a).iterator();
+        Iterator<f> it = glide.a((Context) ZeusTransformUtils.preCheckCast(this.b.get(), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), enumC0095a).iterator();
         while (true) {
             if (!it.hasNext()) {
                 return false;
             }
-            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             boolean a = fVar.a(1, 1);
             if ((!TextUtils.equals(fVar.b(), "douyinLite") || request.isSupportLite) && a) {
                 bVar.b = fVar.c(1);

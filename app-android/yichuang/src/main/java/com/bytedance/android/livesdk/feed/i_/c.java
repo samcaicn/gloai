@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.i;
+package com.bytedance.android.livesdk.feed.i_;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -20,7 +20,7 @@ import com.bytedance.android.livehostapi.business.depend.feed.IHostLiveCircleVie
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.chatroom.ui.SSLinearLayoutManager;
 import com.bytedance.android.livesdk.feed.context.LiveFeedContext;
-import com.bytedance.android.livesdk.feed.i.c;
+import com.bytedance.android.livesdk.feed.i_.c;
 import com.bytedance.android.livesdk.feed.ui.BannerSwipeRefreshLayout;
 import com.bytedance.android.livesdk.open.DefaultLivePlayerActivity;
 import com.bytedance.android.livesdk.utils.LiveTypeUtils;
@@ -57,7 +57,7 @@ public class c extends com.bytedance.android.live.core.g.a<FeedItem> {
         RecyclerView recyclerView = (RecyclerView) ZeusTransformUtils.preCheckCast(this.itemView.findViewById(ZeusTransformUtils.mapRes(R.id.ttlive_item_recyclerview, "id", "ttlive_item_recyclerview")), RecyclerView.class, "com.byted.broadcast.lite");
         this.a = recyclerView;
         recyclerView.setLayoutManager(new SSLinearLayoutManager(this.c, 0, false));
-        this.a.setOnTouchListener(new View.OnTouchListener() { // from class: com.bytedance.android.livesdk.feed.i.-$$Lambda$c$mKss_doeJGva6y1X7NPwxE5GqJw
+        this.a.setOnTouchListener(new View.OnTouchListener() { // from class: com.bytedance.android.livesdk.feed.i_.-$$Lambda$c$mKss_doeJGva6y1X7NPwxE5GqJw
             @Override // android.view.View.OnTouchListener
             public final boolean onTouch(View view2, MotionEvent motionEvent) {
                 boolean a2;
@@ -79,8 +79,8 @@ public class c extends com.bytedance.android.live.core.g.a<FeedItem> {
     }
 
     public void a(FeedItem feedItem, int i) {
-        if (ZeusTransformUtils.instanceOf(feedItem, com.bytedance.android.livesdk.feed.k.d.class)) {
-            this.b = ((com.bytedance.android.livesdk.feed.k.d) ZeusTransformUtils.preCheckCast(feedItem, com.bytedance.android.livesdk.feed.k.d.class, "com.byted.broadcast.lite")).a;
+        if (ZeusTransformUtils.instanceOf(feedItem, com.bytedance.android.livesdk.feed.k_.d.class)) {
+            this.b = ((com.bytedance.android.livesdk.feed.k_.d) ZeusTransformUtils.preCheckCast(feedItem, com.bytedance.android.livesdk.feed.k_.d.class, "com.byted.broadcast.lite")).a;
             this.a.setAdapter(new a());
         }
     }
@@ -165,7 +165,7 @@ public class c extends com.bytedance.android.live.core.g.a<FeedItem> {
 
         b(int i, ViewGroup viewGroup, int i2) {
             super(ZeusTransformUtils.inflate(LayoutInflater.from((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(viewGroup.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), i, viewGroup, false, "com.byted.broadcast.lite"));
-            this.f = new View.OnAttachStateChangeListener() { // from class: com.bytedance.android.livesdk.feed.i.c.b.1
+            this.f = new View.OnAttachStateChangeListener() { // from class: com.bytedance.android.livesdk.feed.i_.c.b.1
                 @Override // android.view.View.OnAttachStateChangeListener
                 public void onViewAttachedToWindow(View view) {
                     b.this.g();
@@ -210,7 +210,7 @@ public class c extends com.bytedance.android.live.core.g.a<FeedItem> {
                     this.e.playAnimation();
                     this.b.addOnAttachStateChangeListener(this.f);
                 }
-                this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.i.-$$Lambda$c$b$eszgYfU8fZJff-0hJT0gSQeQdzQ
+                this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.i_.-$$Lambda$c$b$eszgYfU8fZJff-0hJT0gSQeQdzQ
                     @Override // android.view.View.OnClickListener
                     public final void onClick(View view) {
                         c.b.this.a(feedItem, view);
@@ -237,7 +237,7 @@ public class c extends com.bytedance.android.live.core.g.a<FeedItem> {
                 }
             }
             int max = Math.max(arrayList.indexOf(feedItem.item), 0);
-            LiveRoomListDataSource.instance().setCurrentRoomList(com.bytedance.android.livesdk.feed.h.c.a(arrayList));
+            LiveRoomListDataSource.instance().setCurrentRoomList(com.bytedance.android.livesdk.feed.h_.c.a(arrayList));
             Bundle bundle = new Bundle();
             bundle.putString("enter_from", "live");
             bundle.putString("source", "");

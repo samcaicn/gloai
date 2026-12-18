@@ -22,7 +22,7 @@ public interface m extends ILiveRoomService {
 
     ICalendarManager getCalendarManager(Context context);
 
-    com.bytedance.android.live.room.b.a getCrossRoomGift();
+    com.bytedance.android.live.room.b_.a getCrossRoomGift();
 
     IEnterConfigManager getEnterConfigManager();
 
@@ -44,7 +44,7 @@ public interface m extends ILiveRoomService {
 
     l roomManager();
 
-    com.bytedance.android.live.room.b.a setCrossRoomGift(com.bytedance.android.live.room.b.a aVar);
+    com.bytedance.android.live.room.b_.a setCrossRoomGift(com.bytedance.android.live.room.b_.a aVar);
 
     com.bytedance.android.livesdk.share.a share();
 

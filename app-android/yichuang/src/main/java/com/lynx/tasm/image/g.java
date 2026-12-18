@@ -77,7 +77,7 @@ class g extends View {
         super.onDraw(canvas);
         if (this.f51f && (bVar2 = this.f49d) != null && bVar2.c() != null) {
             if (this.a == null) {
-                this.a = com.lynx.tasm.image.b.c.a();
+                this.a = com.lynx.tasm.image.b_.c.a();
             }
             this.a.a(canvas, this.f49d, this.c);
             return;
@@ -90,7 +90,7 @@ class g extends View {
         }
         if (this.f52g && (bVar = this.f50e) != null && bVar.c() != null) {
             if (this.b == null) {
-                this.b = com.lynx.tasm.image.b.c.b();
+                this.b = com.lynx.tasm.image.b_.c.b();
             }
             this.b.a(canvas, this.f50e, this.c);
         } else {

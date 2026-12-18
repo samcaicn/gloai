@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f_;
 
 import com.google.gson.annotations.SerializedName;
 

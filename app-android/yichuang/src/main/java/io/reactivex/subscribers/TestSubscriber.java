@@ -304,8 +304,5 @@ public class TestSubscriber<T> extends BaseTestConsumer<T, TestSubscriber<T>> im
         public void onSubscribe(d dVar) {
         }
 
-        public static EmptySubscriber valueOf(String str) {
-            return (EmptySubscriber) ZeusTransformUtils.preCheckCast(Enum.valueOf(EmptySubscriber.class, str), EmptySubscriber.class, "com.byted.broadcast.lite");
-        }
     }
 }

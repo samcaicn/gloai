@@ -129,7 +129,7 @@ public class b {
     private static boolean b() {
         g = UMUtils.getSystemProperty(d, "");
         h = UMUtils.getSystemProperty(e, "");
-        return (!TextUtils.isEmpty(g) && !f.equals(g)) && (!TextUtils.isEmpty(h) && !f.equals(h));
+        return (!TextUtils.isEmpty(g) && !glide.equals(g)) && (!TextUtils.isEmpty(h) && !glide.equals(h));
     }
 
     public static void a() {

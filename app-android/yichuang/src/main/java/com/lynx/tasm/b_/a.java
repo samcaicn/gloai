@@ -1,4 +1,4 @@
-package com.lynx.tasm.b;
+package com.lynx.tasm.b_;
 
 import androidx.collection.ArrayMap;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

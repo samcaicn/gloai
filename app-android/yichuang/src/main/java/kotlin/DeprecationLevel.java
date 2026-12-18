@@ -11,7 +11,4 @@ public enum DeprecationLevel {
     ERROR,
     HIDDEN;
 
-    public static DeprecationLevel valueOf(String str) {
-        return (DeprecationLevel) ZeusTransformUtils.preCheckCast(Enum.valueOf(DeprecationLevel.class, str), DeprecationLevel.class, "com.byted.broadcast.lite");
-    }
 }

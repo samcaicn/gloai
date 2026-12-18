@@ -14,15 +14,15 @@ import com.google.gson.reflect.TypeToken;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.TkmBean;
 import com.six.common.base.BaseActivity;
-import f.g.a.n.e;
-import f.r.a.p.m;
+import glide.g_.a.n.e;
+import glide.r_.a.p.m;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class TkmActivity extends BaseActivity {
-    public f.w.a.g.c g;
+    public glide.w_.a.g.c g;
     public String h;
     public List<TkmBean> i = new ArrayList();
 
@@ -71,19 +71,19 @@ public class TkmActivity extends BaseActivity {
             if (!TextUtils.isEmpty(TkmActivity.this.l)) {
                 TkmActivity tkmActivity = TkmActivity.this;
                 tkmActivity.l();
-                f.g.a.b.w(tkmActivity).t(TkmActivity.this.l).q0(i).A0(TkmActivity.this.ivDlsQrCode);
+                glide.g_.a.b.w(tkmActivity).t(TkmActivity.this.l).q0(i).A0(TkmActivity.this.ivDlsQrCode);
             }
             if (TextUtils.isEmpty(TkmActivity.this.m)) {
                 return;
             }
             TkmActivity tkmActivity2 = TkmActivity.this;
             tkmActivity2.l();
-            f.g.a.b.w(tkmActivity2).t(TkmActivity.this.m).q0(i).A0(TkmActivity.this.ivGfQrCode);
+            glide.g_.a.b.w(tkmActivity2).t(TkmActivity.this.m).q0(i).A0(TkmActivity.this.ivGfQrCode);
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c extends f.w.a.g.e {
+    public class c extends glide.w_.a.g.e {
         public final /* synthetic */ int a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -91,12 +91,12 @@ public class TkmActivity extends BaseActivity {
             public a(c cVar) {
             }
 
-            @Override // f.r.a.p.m.b
+            @Override // glide.r_.a.p.m.b
             public void a(boolean z) {
                 if (z) {
-                    f.w.a.m.b.f("听课码海报保存成功！");
+                    glide.w_.a.m.b.f("听课码海报保存成功！");
                 } else {
-                    f.w.a.m.b.f("听课码海报保存失败！");
+                    glide.w_.a.m.b.f("听课码海报保存失败！");
                 }
             }
         }
@@ -106,14 +106,14 @@ public class TkmActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r2v4, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.TkmActivity] */
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             String str = this.a == 1 ? TkmActivity.this.m : TkmActivity.this.l;
             StringBuilder sb = new StringBuilder();
-            sb.append(f.w.a.m.e.i());
+            sb.append(glide.w_.a.m.e.i());
             String str2 = File.separator;
             sb.append(str2);
-            sb.append(f.w.a.m.c.m());
+            sb.append(glide.w_.a.m.c.m());
             sb.append(str2);
             sb.append("听课码");
             sb.append(str2);
@@ -148,13 +148,13 @@ public class TkmActivity extends BaseActivity {
                 if (TextUtils.isEmpty(this.j)) {
                     return;
                 }
-                f.w.a.m.c.b(this.j);
+                glide.w_.a.m.c.b(this.j);
                 return;
             case R.id.tv_copy_gf_tkm /* 2131364638 */:
                 if (TextUtils.isEmpty(this.k)) {
                     return;
                 }
-                f.w.a.m.c.b(this.k);
+                glide.w_.a.m.c.b(this.k);
                 return;
             case R.id.tv_save_dls_tkm /* 2131365283 */:
                 if (TextUtils.isEmpty(this.l)) {
@@ -176,7 +176,7 @@ public class TkmActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void p() {
         l();
-        this.g = new f.w.a.g.c(this);
+        this.g = new glide.w_.a.g.c(this);
         m().postDelayed(new b(), 100L);
     }
 

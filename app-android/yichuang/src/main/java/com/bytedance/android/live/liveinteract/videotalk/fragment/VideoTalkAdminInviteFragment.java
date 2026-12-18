@@ -761,10 +761,10 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
     public final void wannaCancelApply() {
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(requireContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         l.b(context, "requireContext()");
-        f.a d = new f.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_cancel_apply_confirm, "string", "ttlive_live_radio_interact_cancel_apply_confirm")));
+        glide.a d = new glide.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_cancel_apply_confirm, "string", "ttlive_live_radio_interact_cancel_apply_confirm")));
         String a = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_confirm, "string", "ttlive_confirm"));
         l.b(a, "ResUtil.getString(R.string.ttlive_confirm)");
-        f.a b = d.b(a, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkAdminInviteFragment$wannaCancelApply$1
+        glide.a b = d.b(a, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkAdminInviteFragment$wannaCancelApply$1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
                 ((DialogInterface) ZeusTransformUtils.wrapperContextForParams(dialogInterface, DialogInterface.class, "com.byted.broadcast.lite")).dismiss();
@@ -788,10 +788,10 @@ public final class VideoTalkAdminInviteFragment extends VideoTalkDialogContract.
     public final void wannaDisconnect() {
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(requireContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
         l.b(context, "requireContext()");
-        f.a d = new f.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_audience_disconnect_confirm, "string", "ttlive_live_radio_interact_audience_disconnect_confirm")));
+        glide.a d = new glide.a(context).d(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_radio_interact_audience_disconnect_confirm, "string", "ttlive_live_radio_interact_audience_disconnect_confirm")));
         String a = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_interact_confirm_kick_out, "string", "ttlive_live_interact_confirm_kick_out"));
         l.b(a, "ResUtil.getString(R.stri…nteract_confirm_kick_out)");
-        f.a b = d.b(a, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkAdminInviteFragment$wannaDisconnect$1
+        glide.a b = d.b(a, (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.videotalk.fragment.VideoTalkAdminInviteFragment$wannaDisconnect$1
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
                 int i2;

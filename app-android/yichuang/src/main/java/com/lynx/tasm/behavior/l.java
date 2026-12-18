@@ -3,7 +3,7 @@ package com.lynx.tasm.behavior;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.tasm.behavior.ui.LynxBaseUI;
-import com.lynx.tasm.c;
+import com.lynx.tasm.c_;
 import com.lynx.tasm.core.JSProxy;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.ref.WeakReference;
@@ -27,7 +27,7 @@ public class l implements c.b {
     }
 
     public void a(int i, JavaOnlyMap javaOnlyMap) {
-        ((j) ZeusTransformUtils.preCheckCast(this.b.get(), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().b(new com.lynx.tasm.b.b(i, "intersection", javaOnlyMap));
+        ((j) ZeusTransformUtils.preCheckCast(this.b.get(), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().b(new com.lynx.tasm.b_.b(i, "intersection", javaOnlyMap));
     }
 
     public void a(int i, int i2, JavaOnlyMap javaOnlyMap) {
@@ -83,12 +83,12 @@ public class l implements c.b {
      */
     /* JADX WARN: Removed duplicated region for block: B:10:0x0035  */
     /* JADX WARN: Removed duplicated region for block: B:9:0x0034 A[RETURN] */
-    @Override // com.lynx.tasm.c.b
+    @Override // com.lynx.tasm.c_.b
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void a(com.lynx.tasm.c.EnumC0165c r4, com.lynx.tasm.b.d r5) {
+    public void a(com.lynx.tasm.c_.EnumC0165c r4, com.lynx.tasm.b_.d r5) {
         /*
             r3 = this;
             java.util.ArrayList<com.lynx.tasm.behavior.k> r0 = r3.a
@@ -97,14 +97,14 @@ public class l implements c.b {
             return
         L9:
             r0 = 0
-            com.lynx.tasm.c$c r1 = com.lynx.tasm.c.EnumC0165c.kLynxEventTypeLayoutEvent
+            com.lynx.tasm.c$c r1 = com.lynx.tasm.c_.EnumC0165c.kLynxEventTypeLayoutEvent
             r2 = 1
             if (r4 != r1) goto L11
         Lf:
             r0 = 1
             goto L32
         L11:
-            com.lynx.tasm.c$c r1 = com.lynx.tasm.c.EnumC0165c.kLynxEventTypeCustomEvent
+            com.lynx.tasm.c$c r1 = com.lynx.tasm.c_.EnumC0165c.kLynxEventTypeCustomEvent
             if (r4 != r1) goto L32
             java.lang.String r4 = r5.d()
             java.lang.String r5 = "scroll"
@@ -124,7 +124,7 @@ public class l implements c.b {
             r3.a()
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.behavior.l.a(com.lynx.tasm.c$c, com.lynx.tasm.b.d):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.behavior.l.a(com.lynx.tasm.c$c, com.lynx.tasm.b_.d):void");
     }
 
     public void a() {

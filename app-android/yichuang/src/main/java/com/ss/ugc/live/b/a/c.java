@@ -8,7 +8,4 @@ public enum c {
     HTTP,
     WS;
 
-    public static c valueOf(String str) {
-        return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-    }
 }

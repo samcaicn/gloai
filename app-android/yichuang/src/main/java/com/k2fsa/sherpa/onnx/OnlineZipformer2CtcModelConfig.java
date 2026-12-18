@@ -14,7 +14,7 @@ public final class OnlineZipformer2CtcModelConfig {
     }
 
     public OnlineZipformer2CtcModelConfig(String str) {
-        f.e(str, "model");
+        glide.e(str, "model");
         this.model = str;
     }
 
@@ -34,7 +34,7 @@ public final class OnlineZipformer2CtcModelConfig {
     }
 
     public final OnlineZipformer2CtcModelConfig copy(String str) {
-        f.e(str, "model");
+        glide.e(str, "model");
         return new OnlineZipformer2CtcModelConfig(str);
     }
 
@@ -42,7 +42,7 @@ public final class OnlineZipformer2CtcModelConfig {
         if (this == obj) {
             return true;
         }
-        return (obj instanceof OnlineZipformer2CtcModelConfig) && f.a(this.model, ((OnlineZipformer2CtcModelConfig) obj).model);
+        return (obj instanceof OnlineZipformer2CtcModelConfig) && glide.a(this.model, ((OnlineZipformer2CtcModelConfig) obj).model);
     }
 
     public final String getModel() {
@@ -54,7 +54,7 @@ public final class OnlineZipformer2CtcModelConfig {
     }
 
     public final void setModel(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.model = str;
     }
 

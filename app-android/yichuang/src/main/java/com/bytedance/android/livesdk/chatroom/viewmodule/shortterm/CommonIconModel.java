@@ -419,7 +419,7 @@ public class CommonIconModel extends IconModel<Integer> {
             return new IIconModel.EntryView((View) ZeusTransformUtils.preCheckCast(a2, View.class, "com.byted.broadcast.lite"), 500 + this.i.g.e, false, 4, (kotlin.jvm.internal.g) null);
         }
         CommonIconEntryView commonIconEntryView = new CommonIconEntryView((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), null, 0, 6, null);
-        String str = this.i.f.f;
+        String str = this.i.f.f_;
         l.b(str, "info.shortTouchInfo.imageUrl");
         commonIconEntryView.a(str, this.i.f.g);
         return new IIconModel.EntryView((View) ZeusTransformUtils.preCheckCast(commonIconEntryView, View.class, "com.byted.broadcast.lite"), 0L, false, 6, (kotlin.jvm.internal.g) null);
@@ -538,7 +538,7 @@ public class CommonIconModel extends IconModel<Integer> {
             jSONObject2.put("animation_type", fVar.f.j);
             if (fVar.f.k != null) {
                 JSONArray jSONArray = new JSONArray();
-                Iterator it = fVar.f.k.iterator();
+                Iterator it = fVar.f.k_.iterator();
                 while (it.hasNext()) {
                     jSONArray.put((String) ZeusTransformUtils.preCheckCast(it.next(), String.class, "com.byted.broadcast.lite"));
                 }
@@ -798,7 +798,7 @@ public class CommonIconModel extends IconModel<Integer> {
         if (bigCardComponent != null) {
             bigCardComponent.onResume();
         }
-        com.bytedance.android.live.core.b.a.b("CommonIconModel", "on resume");
+        com.bytedance.android.live.core.b_.a.b("CommonIconModel", "on resume");
         a(true);
     }
 
@@ -808,7 +808,7 @@ public class CommonIconModel extends IconModel<Integer> {
         if (bigCardComponent != null) {
             bigCardComponent.onPause();
         }
-        com.bytedance.android.live.core.b.a.b("CommonIconModel", "on pause");
+        com.bytedance.android.live.core.b_.a.b("CommonIconModel", "on pause");
         a(false);
     }
 
@@ -822,7 +822,7 @@ public class CommonIconModel extends IconModel<Integer> {
                 iActivityHybridComponent.a("H5_visibilityChange", (String) jSONObject);
             }
         } catch (JSONException e2) {
-            com.bytedance.android.live.core.b.a.b("CommonIconModel", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.b_.a.b("CommonIconModel", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -833,7 +833,7 @@ public class CommonIconModel extends IconModel<Integer> {
             jSONObject.put("current_time", String.valueOf(br.a()));
             return shortTouchUtils.a(jSONObject);
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b("CommonIconModel", th);
+            com.bytedance.android.live.core.b_.a.b("CommonIconModel", th);
             return null;
         }
     }

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.k;
+package com.bytedance.android.livesdk.feed.k_;
 
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import java.util.List;

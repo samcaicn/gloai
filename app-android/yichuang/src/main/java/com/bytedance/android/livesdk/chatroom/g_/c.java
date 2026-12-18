@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.g;
+package com.bytedance.android.livesdk.chatroom.g_;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -113,7 +113,7 @@ public class c extends a implements e.b {
 
     public c() {
         this.aw = ((Integer) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_COMMENT_SCROLL_INTERACTION.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() > 0;
-        this.ay = new com.bytedance.android.livesdk.l.a() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$c$Y9cDC03MkgsYdXwqbQmSE0-a094
+        this.ay = new com.bytedance.android.livesdk.l.a() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$c$Y9cDC03MkgsYdXwqbQmSE0-a094
             @Override // com.bytedance.android.livesdk.l.a
             public final boolean intercept(Runnable runnable, boolean z) {
                 boolean c;
@@ -121,7 +121,7 @@ public class c extends a implements e.b {
                 return c;
             }
         };
-        this.az = new com.bytedance.android.livesdk.l.a() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$c$UkUPIdHzxlB_2yhCXg3krBUdaZE
+        this.az = new com.bytedance.android.livesdk.l.a() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$c$UkUPIdHzxlB_2yhCXg3krBUdaZE
             @Override // com.bytedance.android.livesdk.l.a
             public final boolean intercept(Runnable runnable, boolean z) {
                 boolean b;
@@ -129,7 +129,7 @@ public class c extends a implements e.b {
                 return b;
             }
         };
-        this.aA = new FragmentDelegateCallback() { // from class: com.bytedance.android.livesdk.chatroom.g.c.7
+        this.aA = new FragmentDelegateCallback() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.7
             @Override // com.bytedance.android.livesdk.chatroom.game.FragmentDelegateCallback
             public Context getContext() {
                 return (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(c.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
@@ -159,7 +159,7 @@ public class c extends a implements e.b {
         return ZeusTransformUtils.inflate(LayoutInflater.from((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), mapRes, viewGroup, false, "com.byted.broadcast.lite");
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void a(View view) {
         super.a(view);
         this.aq = view;
@@ -178,7 +178,7 @@ public class c extends a implements e.b {
         this.ap = findViewById;
         if (findViewById != null) {
             LiveAccessibilityHelper.a(findViewById, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_broadcast_close, "string", "ttlive_live_broadcast_close")));
-            this.ap.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$c$UmlynYkGog5g49CDIqnp8upqtWI
+            this.ap.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$c$UmlynYkGog5g49CDIqnp8upqtWI
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view2) {
                     c.e(view2);
@@ -201,13 +201,13 @@ public class c extends a implements e.b {
         UIUtils.updateLayoutMargin(findViewById, -3, (int) UIUtils.dip2Px((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 102), -3, -3);
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void a(View view, Bundle bundle) {
         IRoomUserInfoService iRoomUserInfoService;
         IRoomUserInfoService iRoomUserInfoService2;
         super.a(view, bundle);
         if (T() == LiveMode.VIDEO || T() == LiveMode.AUDIO) {
-            this.a = ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).createLinkControlWidget(new BaseLinkControlWidget.a() { // from class: com.bytedance.android.livesdk.chatroom.g.c.1
+            this.a = ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).createLinkControlWidget(new BaseLinkControlWidget.a() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.1
                 public Widget a(int i) {
                     switch (i) {
                         case 0:
@@ -316,7 +316,7 @@ public class c extends a implements e.b {
         this.d = (BottomRightRetainConsultWidget) ZeusTransformUtils.preCheckCast(this.C.a(ZeusTransformUtils.mapRes(R.id.bottom_right_retain_consult_container, "id", "bottom_right_retain_consult_container"), BottomRightRetainConsultWidget.class), BottomRightRetainConsultWidget.class, "com.byted.broadcast.lite");
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public Map<ILayoutConstraint, com.bytedance.android.livesdk.room.placeholder.widget.a> z() {
         HashMap hashMap = new HashMap();
         if (this.ax == null) {
@@ -477,7 +477,7 @@ public class c extends a implements e.b {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void a(u uVar) {
         super.a(uVar);
         if (this.U == null) {
@@ -559,13 +559,13 @@ public class c extends a implements e.b {
             if (i == 0) {
                 UIUtils.setViewVisibility(this.H, 0);
                 UIUtils.setViewVisibility(this.ao, 0);
-                this.H.animate().alpha(1.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g.c.2
+                this.H.animate().alpha(1.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.2
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                     public void onAnimationEnd(Animator animator) {
                     }
                 }).start();
                 if (LiveRoomFollowMoveDownUtils.a.b()) {
-                    this.ao.animate().alpha(1.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g.c.3
+                    this.ao.animate().alpha(1.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.3
                         @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                         public void onAnimationEnd(Animator animator) {
                         }
@@ -574,7 +574,7 @@ public class c extends a implements e.b {
                 }
                 return;
             }
-            this.H.animate().alpha(0.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g.c.4
+            this.H.animate().alpha(0.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.4
                 @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animator) {
                     if (i == 8) {
@@ -583,7 +583,7 @@ public class c extends a implements e.b {
                 }
             }).start();
             if (LiveRoomFollowMoveDownUtils.a.b()) {
-                this.ao.animate().alpha(0.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g.c.5
+                this.ao.animate().alpha(0.0f).setDuration(200L).setInterpolator(new com.bytedance.android.live.core.widget.d()).setListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.5
                     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                     public void onAnimationEnd(Animator animator) {
                         if (i == 8) {
@@ -706,7 +706,7 @@ public class c extends a implements e.b {
         bjVar.a(i);
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a
     public void k() {
         if (this.R || this.e.isMediaRoom()) {
             return;
@@ -714,7 +714,7 @@ public class c extends a implements e.b {
         this.ae.a((Widget) this.D);
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a, com.bytedance.android.live.room.e
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a, com.bytedance.android.live.room.e
     public void a(String str) {
         super.a(str);
         if (this.an == null || !U()) {
@@ -723,7 +723,7 @@ public class c extends a implements e.b {
         this.an.a(str);
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void a(boolean z, int i) {
         Logger.d("AbsInteractionFragment", "horizontal=" + z + " videoBottom=" + i);
         super.a(z, i);
@@ -744,7 +744,7 @@ public class c extends a implements e.b {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void l() {
         super.l();
         LiveTicketExpandManager.b.b();
@@ -769,7 +769,7 @@ public class c extends a implements e.b {
     }
 
     private BaseLinkControlWidget d(View view) {
-        return ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).createLinkControlWidget(new BaseLinkControlWidget.a() { // from class: com.bytedance.android.livesdk.chatroom.g.c.6
+        return ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).createLinkControlWidget(new BaseLinkControlWidget.a() { // from class: com.bytedance.android.livesdk.chatroom.g_.c.6
             public Widget a(int i) {
                 if (i != 1) {
                     if (i == 2) {
@@ -816,7 +816,7 @@ public class c extends a implements e.b {
         return gamePortraitInteractionDelegate2;
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void v() {
         super.v();
         if (com.bytedance.android.livesdk.chatroom.e.a().e() && !W().contains(this.az)) {
@@ -852,7 +852,7 @@ public class c extends a implements e.b {
             return false;
         }
         a.a f = com.bytedance.android.livesdk.slideuptip.SlideTaskManager.a.f();
-        if (!(f != null && f.a()) && !TextUtils.equals(String.valueOf(this.e.getId()), CrossRoomCountdownProvider.a.b())) {
+        if (!(f != null && glide.a()) && !TextUtils.equals(String.valueOf(this.e.getId()), CrossRoomCountdownProvider.a.b())) {
             return false;
         }
         if (CrossRoomCountdownProvider.a.c() <= 0 && ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().d()) {

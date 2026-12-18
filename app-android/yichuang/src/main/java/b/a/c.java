@@ -26,7 +26,7 @@ public class c implements b.a {
     }
 
     @Override // b.c.b.a
-    public b.c.a a(b.c.a aVar) throws b.b.a.a {
+    public b.c.a a(b.c.a aVar) throws b.b.a_.a {
         if (this.f173b >= this.f172a.size()) {
             if (aVar.a() == null && aVar.c() != null) {
                 if (aVar.b() != null && !aVar.b().isEmpty()) {
@@ -40,7 +40,7 @@ public class c implements b.a {
         int i = this.d + 1;
         this.d = i;
         if (i > 1) {
-            b.d.a.a(100);
+            b.d.a_.a(100);
             throw new IllegalStateException("FileResolver " + this.f172a.get(this.f173b - 1) + " must call handle() exactly once");
         }
         c cVar = new c(this.f172a, this.f173b + 1, aVar);
@@ -53,13 +53,13 @@ public class c implements b.a {
         b.d.b.a("RealResolverController", sb.toString());
         b.c.a a2 = bVar.a(cVar);
         if (a2 == null) {
-            b.d.a.a(200);
+            b.d.a_.a(200);
             throw new NullPointerException("resolver " + bVar + " returned null");
         }
         if (a2.a() != null) {
             return a2;
         }
-        b.d.a.a(300);
+        b.d.a_.a(300);
         throw new IllegalStateException("resolver " + bVar + " returned a file with no body");
     }
 

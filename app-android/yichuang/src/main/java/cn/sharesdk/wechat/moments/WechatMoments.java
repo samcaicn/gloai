@@ -7,7 +7,7 @@ import cn.sharesdk.framework.InnerShareParams;
 import cn.sharesdk.framework.Platform;
 import cn.sharesdk.framework.PlatformActionListener;
 import cn.sharesdk.framework.ShareSDKCallback;
-import cn.sharesdk.framework.a.b.j;
+import cn.sharesdk.framework.a_.b_.j;
 import cn.sharesdk.framework.authorize.AuthorizeListener;
 import cn.sharesdk.framework.utils.SSDKLog;
 import cn.sharesdk.wechat.friends.Wechat;

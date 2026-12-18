@@ -1,4 +1,4 @@
-package com.bytedance.android.live.emoji.b;
+package com.bytedance.android.live.emoji.b_;
 
 import android.graphics.drawable.Drawable;
 import android.text.Spannable;
@@ -21,7 +21,7 @@ public class a implements b {
     /* renamed from: a, reason: collision with root package name */
     private static final Pattern f4181a = Pattern.compile("\\[[a-zA-Z0-9\\u4e00-\\u9fa5]+\\]");
 
-    @Override // com.bytedance.android.live.emoji.b.b
+    @Override // com.bytedance.android.live.emoji.b_.b
     public List<com.bytedance.android.live.emoji.api.b.a> a(CharSequence charSequence) {
         CharSequence charSequence2 = (CharSequence) ZeusTransformUtils.wrapperContextForParams(charSequence, CharSequence.class, "com.byted.broadcast.lite");
         ArrayList arrayList = new ArrayList();
@@ -38,7 +38,7 @@ public class a implements b {
         return arrayList;
     }
 
-    @Override // com.bytedance.android.live.emoji.b.b
+    @Override // com.bytedance.android.live.emoji.b_.b
     public Spannable a(Spannable spannable, int i) {
         Spannable spannable2 = (Spannable) ZeusTransformUtils.wrapperContextForParams(spannable, Spannable.class, "com.byted.broadcast.lite");
         Iterator<com.bytedance.android.live.emoji.api.b.a> it = a(spannable2).iterator();
@@ -52,7 +52,7 @@ public class a implements b {
         return spannable2;
     }
 
-    @Override // com.bytedance.android.live.emoji.b.b
+    @Override // com.bytedance.android.live.emoji.b_.b
     public SpannableString a(CharSequence charSequence, float f, boolean z) {
         CharSequence charSequence2 = (CharSequence) ZeusTransformUtils.wrapperContextForParams(charSequence, CharSequence.class, "com.byted.broadcast.lite");
         if (charSequence2 == null) {

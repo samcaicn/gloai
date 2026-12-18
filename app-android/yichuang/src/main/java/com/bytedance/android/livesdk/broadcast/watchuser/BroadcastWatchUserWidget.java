@@ -14,7 +14,7 @@ import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.utils.ak;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.broadcast.OpenTransparentHybridActivity;
-import com.bytedance.android.livesdk.broadcast.watchuser.a.b;
+import com.bytedance.android.livesdk.broadcast.watchuser.a_.b;
 import com.bytedance.android.livesdk.chatroom.ui.SSLinearLayoutManager;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.rank.e;
@@ -31,7 +31,7 @@ public class BroadcastWatchUserWidget extends LiveRecyclableWidget implements e,
     private static final String a = "com.bytedance.android.livesdk.broadcast.watchuser.BroadcastWatchUserWidget";
     private Room b;
     private a c;
-    private com.bytedance.android.livesdk.broadcast.watchuser.a.a e;
+    private com.bytedance.android.livesdk.broadcast.watchuser.a_.a e;
     private RecyclerView f;
     private TextView d = null;
     private int g = 0;
@@ -41,7 +41,7 @@ public class BroadcastWatchUserWidget extends LiveRecyclableWidget implements e,
 
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     public void handleMsg(Message message) {
@@ -161,9 +161,9 @@ public class BroadcastWatchUserWidget extends LiveRecyclableWidget implements e,
     }
 
     public void a(boolean z, long j, String str, String str2, int i) {
-        com.bytedance.android.livesdk.broadcast.watchuser.a.a aVar;
+        com.bytedance.android.livesdk.broadcast.watchuser.a_.a aVar;
         if (isViewValid()) {
-            com.bytedance.android.live.core.b.a.c(a, "onNewUserCountAdapter  isHidden : " + z + "  realCount :  " + j + " middleStr :  " + str);
+            com.bytedance.android.live.core.b_.a.c(a, "onNewUserCountAdapter  isHidden : " + z + "  realCount :  " + j + " middleStr :  " + str);
             this.g = (int) j;
             this.d.setText(str);
             this.dataCenter.a("data_member_count", Integer.valueOf(this.g));
@@ -175,7 +175,7 @@ public class BroadcastWatchUserWidget extends LiveRecyclableWidget implements e,
     }
 
     private void b(int i, String str, String str2) {
-        com.bytedance.android.livesdk.broadcast.watchuser.a.a aVar;
+        com.bytedance.android.livesdk.broadcast.watchuser.a_.a aVar;
         if (isViewValid()) {
             if (TextUtils.isEmpty(str)) {
                 str = IHostAction.IBeautyValueChangeService.GENDER_MALE;

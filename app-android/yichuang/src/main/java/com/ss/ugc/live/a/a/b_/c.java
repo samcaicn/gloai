@@ -1,9 +1,9 @@
-package com.ss.ugc.live.a.a.b;
+package com.ss.ugc.live.a.a.b_;
 
 import com.ss.android.ugc.bytex.pthread.base.PThreadExecutorsUtils;
 import com.ss.android.ugc.bytex.thread_rename.base.DefaultThreadFactory;
-import com.ss.ugc.live.a.a.b.b;
-import com.ss.ugc.live.a.a.e.d;
+import com.ss.ugc.live.a.a.b_.b;
+import com.ss.ugc.live.a.a.e_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.IOException;
 import java.net.HttpURLConnection;
@@ -34,18 +34,18 @@ public class c implements b {
         }
     }
 
-    static /* synthetic */ void a(c cVar, com.ss.ugc.live.a.a.b.a aVar, b.a aVar2) {
+    static /* synthetic */ void a(c cVar, com.ss.ugc.live.a.a.b_.a aVar, b.a aVar2) {
         cVar.b(aVar, (b.a) ZeusTransformUtils.wrapperContextForParams(aVar2, b.a.class, "com.byted.broadcast.lite"));
     }
 
-    @Override // com.ss.ugc.live.a.a.b.b
-    public void a(com.ss.ugc.live.a.a.b.a aVar, b.a aVar2) {
+    @Override // com.ss.ugc.live.a.a.b_.b
+    public void a(com.ss.ugc.live.a.a.b_.a aVar, b.a aVar2) {
         b.a aVar3 = (b.a) ZeusTransformUtils.wrapperContextForParams(aVar2, b.a.class, "com.byted.broadcast.lite");
         if (aVar == null || d.a(aVar.a())) {
             aVar3.a(new IllegalArgumentException("request is not valid"), 0);
         } else {
-            this.a.submit(new Runnable(this, aVar, aVar3) { // from class: com.ss.ugc.live.a.a.b.c.1
-                final /* synthetic */ com.ss.ugc.live.a.a.b.a a;
+            this.a.submit(new Runnable(this, aVar, aVar3) { // from class: com.ss.ugc.live.a.a.b_.c.1
+                final /* synthetic */ com.ss.ugc.live.a.a.b_.a a;
                 final /* synthetic */ b.a b;
                 final /* synthetic */ c c;
 
@@ -70,13 +70,13 @@ public class c implements b {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private void b(com.ss.ugc.live.a.a.b.a r7, com.ss.ugc.live.a.a.b.b.a r8) {
+    private void b(com.ss.ugc.live.a.a.b_.a r7, com.ss.ugc.live.a.a.b_.b.a r8) {
         /*
             r6 = this;
-            java.lang.Class<com.ss.ugc.live.a.a.b.b$a> r0 = com.ss.ugc.live.a.a.b.b.a.class
+            java.lang.Class<com.ss.ugc.live.a.a.b_.b$a> r0 = com.ss.ugc.live.a.a.b_.b.a.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r8 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r8, r0, r1)
-            com.ss.ugc.live.a.a.b.b$a r8 = (com.ss.ugc.live.a.a.b.b.a) r8
+            com.ss.ugc.live.a.a.b_.b$a r8 = (com.ss.ugc.live.a.a.b_.b.a) r8
             r0 = 5
             r2 = 0
             java.net.HttpURLConnection r7 = r6.a(r7, r0)     // Catch: java.lang.Throwable -> L39 java.io.IOException -> L3c
@@ -116,12 +116,12 @@ public class c implements b {
             r0 = move-exception
             r7 = r2
         L3e:
-            java.lang.Class<com.ss.ugc.live.a.a.b.c$a> r3 = com.ss.ugc.live.a.a.b.c.a.class
+            java.lang.Class<com.ss.ugc.live.a.a.b_.c$a> r3 = com.ss.ugc.live.a.a.b_.c.a.class
             boolean r3 = com.volcengine.zeus.transform.ZeusTransformUtils.instanceOf(r0, r3)     // Catch: java.lang.Throwable -> L67
             if (r3 == 0) goto L53
-            java.lang.Class<com.ss.ugc.live.a.a.b.c$a> r3 = com.ss.ugc.live.a.a.b.c.a.class
+            java.lang.Class<com.ss.ugc.live.a.a.b_.c$a> r3 = com.ss.ugc.live.a.a.b_.c.a.class
             java.lang.Object r1 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r3, r1)     // Catch: java.lang.Throwable -> L67
-            com.ss.ugc.live.a.a.b.c$a r1 = (com.ss.ugc.live.a.a.b.c.a) r1     // Catch: java.lang.Throwable -> L67
+            com.ss.ugc.live.a.a.b_.c$a r1 = (com.ss.ugc.live.a.a.b_.c.a) r1     // Catch: java.lang.Throwable -> L67
             int r1 = r1.a()     // Catch: java.lang.Throwable -> L67
             goto L54
         L53:
@@ -157,10 +157,10 @@ public class c implements b {
         L7a:
             throw r8
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.ugc.live.a.a.b.c.b(com.ss.ugc.live.a.a.b.a, com.ss.ugc.live.a.a.b.b$a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.ugc.live.a.a.b_.c.b(com.ss.ugc.live.a.a.b_.a, com.ss.ugc.live.a.a.b_.b$a):void");
     }
 
-    private HttpURLConnection a(com.ss.ugc.live.a.a.b.a aVar, int i) throws IOException {
+    private HttpURLConnection a(com.ss.ugc.live.a.a.b_.a aVar, int i) throws IOException {
         String format;
         String a2 = aVar.a();
         HttpURLConnection httpURLConnection = (HttpURLConnection) ZeusTransformUtils.preCheckCast(new URL(a2).openConnection(), HttpURLConnection.class, "com.byted.broadcast.lite");

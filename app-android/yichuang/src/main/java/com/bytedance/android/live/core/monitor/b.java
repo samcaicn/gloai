@@ -24,7 +24,7 @@ public class b {
             jSONObject.put("cold_start_cost_time", currentTimeMillis);
         } catch (JSONException unused) {
         }
-        f.b("ttlive_cold_start_enter_room_all", 0, jSONObject);
+        glide.b("ttlive_cold_start_enter_room_all", 0, jSONObject);
         f3299a = 0L;
     }
 }

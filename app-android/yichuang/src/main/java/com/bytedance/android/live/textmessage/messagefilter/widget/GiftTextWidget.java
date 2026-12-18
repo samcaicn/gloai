@@ -184,8 +184,8 @@ public final class GiftTextWidget extends AbsTextWidget implements Observer<d>, 
         k a2;
         com.bytedance.ies.sdk.widgets.a aVar = this.dataCenter;
         this.c = (aVar == null || (a2 = com.bytedance.android.live.core.utils.l.a(aVar)) == null) ? null : a2.a();
-        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).a(LayoutInflater.from(this.context));
-        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).a(this.c);
+        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).a(LayoutInflater.from(this.context));
+        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).a(this.c);
         MessageFilterViewModel messageFilterViewModel = this.f;
         if (messageFilterViewModel != null && (d = messageFilterViewModel.d()) != null) {
             d.observe((LifecycleOwner) ZeusTransformUtils.preCheckCast(this, LifecycleOwner.class, "com.byted.broadcast.lite"), (Observer) ZeusTransformUtils.preCheckCast(new b(), Observer.class, "com.byted.broadcast.lite"));
@@ -211,7 +211,7 @@ public final class GiftTextWidget extends AbsTextWidget implements Observer<d>, 
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void k() {
-        if (((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() == 0) {
+        if (((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() == 0) {
             View view = this.contentView;
             l.b(view, "contentView");
             ay.a(view);
@@ -227,7 +227,7 @@ public final class GiftTextWidget extends AbsTextWidget implements Observer<d>, 
         View view3 = this.contentView;
         l.b(view3, "contentView");
         ay.c(view3);
-        int itemCount = (((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() * an.a(this.b)) + ((((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1) * an.a(this.a));
+        int itemCount = (((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() * an.a(this.b)) + ((((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(e().a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1) * an.a(this.a));
         if (itemCount > this.e) {
             View view4 = this.contentView;
             l.b(view4, "contentView");
@@ -292,7 +292,7 @@ public final class GiftTextWidget extends AbsTextWidget implements Observer<d>, 
         azVar.a(agVar.j());
         MessageFilterViewModel messageFilterViewModel = this.f;
         if (messageFilterViewModel != null) {
-            messageFilterViewModel.onMessage((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(azVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+            messageFilterViewModel.onMessage((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(azVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
         }
     }
 }

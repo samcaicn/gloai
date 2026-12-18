@@ -1,7 +1,7 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.d;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.d_;
 
 import android.view.View;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashSet;
 import java.util.Iterator;

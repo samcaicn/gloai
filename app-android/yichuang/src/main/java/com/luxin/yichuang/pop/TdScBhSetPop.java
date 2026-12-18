@@ -16,7 +16,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.LiveThemeBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
-import f.w.a.m.f;
+import glide.w_.a.m.f;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
 
@@ -34,7 +34,7 @@ public class TdScBhSetPop extends BasePopupWindow {
 
     @BindView(R.id.iv_cover4)
     public ImageView ivCover4;
-    public f.w.a.i.b.a k;
+    public glide.w_.a.i.b.a k;
     public boolean l;
 
     @BindView(R.id.switch_sc_bh)
@@ -85,22 +85,22 @@ public class TdScBhSetPop extends BasePopupWindow {
         Activity i = i();
         for (int i2 = 0; i2 < liveThemeBean.getList().size(); i2++) {
             if (i2 == 0) {
-                f.g.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover1);
+                glide.g_.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover1);
             }
             if (i2 == 1) {
-                f.g.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover2);
+                glide.g_.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover2);
             }
             if (i2 == 2) {
-                f.g.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover3);
+                glide.g_.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover3);
             }
             if (i2 == 3) {
-                f.g.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover4);
+                glide.g_.a.b.t(i).t(liveThemeBean.getList().get(i2).getPicUrl()).A0(this.ivCover4);
             }
         }
         if (TextUtils.isEmpty(liveThemeBean.getThemejson())) {
             return;
         }
-        List list = (List) f.c().fromJson(((TemplateEntity) f.b(liveThemeBean.getThemejson(), TemplateEntity.class)).getBgBeanJson(), new b(this).getType());
+        List list = (List) glide.c().fromJson(((TemplateEntity) glide.b(liveThemeBean.getThemejson(), TemplateEntity.class)).getBgBeanJson(), new b(this).getType());
         if (list == null || list.size() <= 0) {
             return;
         }
@@ -109,7 +109,7 @@ public class TdScBhSetPop extends BasePopupWindow {
         this.switchScBh.setChecked(isProtect);
     }
 
-    public void g0(f.w.a.i.b.a aVar) {
+    public void g0(glide.w_.a.i.b.a aVar) {
         this.k = aVar;
     }
 
@@ -124,7 +124,7 @@ public class TdScBhSetPop extends BasePopupWindow {
             if (id != 2131364579) {
                 return;
             }
-            f.w.a.i.b.a aVar = this.k;
+            glide.w_.a.i.b.a aVar = this.k;
             if (aVar != null) {
                 aVar.cancel();
             }
@@ -132,12 +132,12 @@ public class TdScBhSetPop extends BasePopupWindow {
             return;
         }
         if (this.l != this.switchScBh.isChecked()) {
-            f.w.a.i.b.a aVar2 = this.k;
+            glide.w_.a.i.b.a aVar2 = this.k;
             if (aVar2 != null) {
                 aVar2.affirm();
             }
         } else {
-            f.w.a.m.b.f("保护状态未改变");
+            glide.w_.a.m.b.f("保护状态未改变");
         }
         f();
     }

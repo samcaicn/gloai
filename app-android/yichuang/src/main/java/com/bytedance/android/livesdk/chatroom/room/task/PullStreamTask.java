@@ -171,7 +171,7 @@ public final class PullStreamTask extends IRoomTask implements LifecycleObserver
 
     private final void a(boolean z, boolean z2) {
         if (kotlin.jvm.internal.l.a((Boolean) ZeusTransformUtils.preCheckCast(this.b.getJ().t().getValue(), Boolean.class, "com.byted.broadcast.lite"), true)) {
-            com.bytedance.android.live.core.b.a.c("pull_stream", "过滤 startPull is true -- " + this.b.getAl());
+            com.bytedance.android.live.core.b_.a.c("pull_stream", "过滤 startPull is true -- " + this.b.getAl());
             return;
         }
         Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.b.getAj(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");

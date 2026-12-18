@@ -11,10 +11,10 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseRecyclerAdapter;
 import com.six.common.photos.PhotoBean;
-import f.g.a.n.e;
-import f.g.a.n.h.h;
-import f.g.a.n.i.b;
-import f.w.a.m.j;
+import glide.g_.a.n.e;
+import glide.g_.a.n.h.h;
+import glide.g_.a.n.i.b;
+import glide.w_.a.m.j;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
@@ -48,10 +48,10 @@ public class PhoneListAdapter extends BaseRecyclerAdapter<PhotoBean> {
         ImageView imageView2 = (ImageView) baseViewHolder.getView(2131362730);
         TextView textView = (TextView) baseViewHolder.getView(R.id.tv_video_time);
         e Y = new e().Y(Integer.MIN_VALUE, Integer.MIN_VALUE);
-        f.g.a.e i = f.g.a.b.u(getContext()).i();
+        glide.g_.a.e i = glide.g_.a.b.u(getContext()).i();
         i.G0(photoBean.b);
         i.q0(Y).x0(new a(this, imageView));
-        if (f.w.a.m.e.v(photoBean.b)) {
+        if (glide.w_.a.m.e.v(photoBean.b)) {
             textView.setVisibility(0);
             MediaPlayer mediaPlayer = new MediaPlayer();
             try {

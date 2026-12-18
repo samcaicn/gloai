@@ -1,6 +1,6 @@
-package com.ss.avframework.livestreamv2.c.b.h;
+package com.ss.avframework.livestreamv2.c_.b_.h_;
 
-import com.ss.avframework.livestreamv2.c.b.b.a;
+import com.ss.avframework.livestreamv2.c_.b_.b_.a;
 import com.ss.avframework.utils.AVLog;
 import com.ss.bytertc.engine.mediaio.IVideoSink;
 

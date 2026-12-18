@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.e.b;
+package com.bytedance.android.live.core.e.b_;
 
 import androidx.lifecycle.MutableLiveData;
 import io.reactivex.subjects.PublishSubject;

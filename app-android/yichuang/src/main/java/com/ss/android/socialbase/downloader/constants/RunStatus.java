@@ -14,7 +14,4 @@ public enum RunStatus {
     RUN_STATUS_END_FOR_FILE_EXIST,
     RUN_STATUS_ALL_CHUNK_RETRY_WITH_RESET;
 
-    public static RunStatus valueOf(String str) {
-        return (RunStatus) ZeusTransformUtils.preCheckCast(Enum.valueOf(RunStatus.class, str), RunStatus.class, "com.byted.broadcast.lite");
-    }
 }

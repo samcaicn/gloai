@@ -57,7 +57,7 @@ public final class MagicGestureActivityAudienceWidget extends LiveRecyclableWidg
         }
 
         public final void a(Long l) {
-            com.bytedance.android.live.core.b.a.e("MagicGestureActivityAudienceWidget", "autoClearMagicClickRect is running ");
+            com.bytedance.android.live.core.b_.a.e("MagicGestureActivityAudienceWidget", "autoClearMagicClickRect is running ");
             MagicGestureActivityAudienceWidget.this.d();
         }
     }
@@ -78,7 +78,7 @@ public final class MagicGestureActivityAudienceWidget extends LiveRecyclableWidg
 
         public final void a(Throwable th) {
             kotlin.jvm.internal.l.d(th, "throwable");
-            com.bytedance.android.live.core.b.a.e("MagicGestureActivityAudienceWidget", th.getMessage());
+            com.bytedance.android.live.core.b_.a.e("MagicGestureActivityAudienceWidget", th.getMessage());
         }
     }
 
@@ -126,7 +126,7 @@ public final class MagicGestureActivityAudienceWidget extends LiveRecyclableWidg
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void d() {
-        com.bytedance.android.live.core.b.a.e("MagicGestureActivityAudienceWidget", "clearMagicClickRect is running ");
+        com.bytedance.android.live.core.b_.a.e("MagicGestureActivityAudienceWidget", "clearMagicClickRect is running ");
         this.b = (Rect) ZeusTransformUtils.preCheckCast((Object) null, Rect.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.f = (String) ZeusTransformUtils.preCheckCast((Object) null, String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
@@ -160,7 +160,7 @@ public final class MagicGestureActivityAudienceWidget extends LiveRecyclableWidg
     }
 
     public final void b() {
-        com.bytedance.android.live.core.b.a.e("MagicGestureActivityAudienceWidget", "magicActivity is running ");
+        com.bytedance.android.live.core.b_.a.e("MagicGestureActivityAudienceWidget", "magicActivity is running ");
         if (this.e.getB() == 1 || this.e.getB() == 2) {
             ILiveService liveService = TTLiveService.getLiveService();
             if (liveService != null) {

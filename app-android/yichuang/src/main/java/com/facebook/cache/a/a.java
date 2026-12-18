@@ -31,8 +31,5 @@ public interface a {
         GENERIC_IO,
         OTHER;
 
-        public static EnumC0114a valueOf(String str) {
-            return (EnumC0114a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0114a.class, str), EnumC0114a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 }

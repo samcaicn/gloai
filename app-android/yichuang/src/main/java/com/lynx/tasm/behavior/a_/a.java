@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.a;
+package com.lynx.tasm.behavior.a_;
 
 import android.view.MotionEvent;
 import java.util.Map;
@@ -10,7 +10,7 @@ public interface a {
 
     boolean dispatchTouch(String str, MotionEvent motionEvent);
 
-    Map<String, com.lynx.tasm.b.a> getEvents();
+    Map<String, com.lynx.tasm.b_.a> getEvents();
 
     int getSign();
 

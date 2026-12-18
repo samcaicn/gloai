@@ -135,12 +135,12 @@ public class am extends Dialog {
     @Override // android.app.Dialog
     public void onStart() {
         super.onStart();
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
     }
 
     @Override // android.app.Dialog
     public void onStop() {
         super.onStop();
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
     }
 }

@@ -108,7 +108,7 @@ public class RoomActionHandler implements com.bytedance.android.livesdk.schema.i
             Room a = com.bytedance.android.livesdk.chatroom.bl.d.a(j, "pre_enter");
             logPushCheckLiveState(a.getOwner(), j, a.getStatus() == 4 ? "live_finish" : "live_on");
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.b("ttlive_push", e);
+            com.bytedance.android.live.core.b_.a.b("ttlive_push", e);
         }
     }
 
@@ -122,7 +122,7 @@ public class RoomActionHandler implements com.bytedance.android.livesdk.schema.i
             try {
                 return (Room) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.al.h.k().a().fromJson(str, Room.class), Room.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("RoomActionHandler", "parseRoomDataFromString failed");
+                com.bytedance.android.live.core.b_.a.b("RoomActionHandler", "parseRoomDataFromString failed");
                 e.printStackTrace();
             }
         }
@@ -312,7 +312,7 @@ public class RoomActionHandler implements com.bytedance.android.livesdk.schema.i
                     spannable = com.bytedance.android.livesdk.chatroom.l.e.a(text.getDefaultPattern(), text);
                 }
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.e("RoomSchemaHandler", e.getMessage());
+                com.bytedance.android.live.core.b_.a.e("RoomSchemaHandler", e.getMessage());
             }
         }
         if (spannable == null || spannable == com.bytedance.android.livesdk.chatroom.l.e.a) {
@@ -410,7 +410,7 @@ public class RoomActionHandler implements com.bytedance.android.livesdk.schema.i
 
     private void jumpToOtherRoom(Room room, c.a aVar, Bundle bundle) {
         JumpToOtherRoomEvent jumpToOtherRoomEvent = new JumpToOtherRoomEvent(aVar.a);
-        Bundle a = com.bytedance.android.livesdk.chatroom.h.a(bundle);
+        Bundle a = com.bytedance.android.livesdk.chatroom.h_.a(bundle);
         if (a == null) {
             a = new Bundle();
         }

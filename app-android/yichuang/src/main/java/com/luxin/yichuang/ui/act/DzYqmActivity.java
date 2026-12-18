@@ -28,7 +28,7 @@ import com.six.common.net.requestBean.paymentVipRequest;
 import com.six.common.pop.TipPop;
 import com.tencent.mm.opensdk.modelbiz.WXLaunchMiniProgram;
 import com.tencent.mm.opensdk.openapi.IWXAPI;
-import f.r.a.p.l;
+import glide.r_.a.p.l;
 import java.util.HashMap;
 import org.json.JSONObject;
 
@@ -75,7 +75,7 @@ public class DzYqmActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.v.a.f.c.b {
+    public class b implements glide.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -90,7 +90,7 @@ public class DzYqmActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 if (this.a != 1) {
-                    f.w.a.m.b.f(this.b);
+                    glide.w_.a.m.b.f(this.b);
                 } else {
                     DzYqmActivity dzYqmActivity = DzYqmActivity.this;
                     dzYqmActivity.Z(false, dzYqmActivity.i.getNew1());
@@ -101,7 +101,7 @@ public class DzYqmActivity extends BaseActivity {
         public b() {
         }
 
-        @Override // f.v.a.f.c.b
+        @Override // glide.v_.a.f.c_.b
         public void a(int i, String str) {
             DzYqmActivity.this.m().post(new a(i, str));
         }
@@ -184,49 +184,49 @@ public class DzYqmActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.w.a.i.b.a {
+    public class f implements glide.w_.a.i.b.a {
         public final /* synthetic */ String a;
 
         public f(String str) {
             this.a = str;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             DzYqmActivity.this.Z(true, this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.w.a.i.b.a {
+    public class g implements glide.w_.a.i.b.a {
         public g() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             DzYqmActivity.this.W();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.w.a.i.b.a {
+    public class h implements glide.w_.a.i.b.a {
         public h() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             DzYqmActivity.this.W();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -238,7 +238,7 @@ public class DzYqmActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -290,17 +290,17 @@ public class DzYqmActivity extends BaseActivity {
         public final /* synthetic */ boolean e;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements glide.w_.a.i.b.a {
             public a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 k kVar = k.this;
                 DzYqmActivity.this.Z(kVar.e, kVar.d);
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -314,7 +314,7 @@ public class DzYqmActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             if (this.e) {
-                f.w.a.m.b.f(str);
+                glide.w_.a.m.b.f(str);
                 return;
             }
             var r2 = DzYqmActivity.this;
@@ -332,10 +332,10 @@ public class DzYqmActivity extends BaseActivity {
                 return;
             }
             if (baseObjectResponse.getData().intValue() == 2) {
-                f.w.a.m.b.f("邀请码修改失败");
+                glide.w_.a.m.b.f("邀请码修改失败");
             } else if (baseObjectResponse.getData().intValue() == 3) {
-                f.w.a.m.b.f("邀请码修改成功");
-                f.w.a.b.b.H(this.d);
+                glide.w_.a.m.b.f("邀请码修改成功");
+                glide.w_.a.b.b.H(this.d);
                 DzYqmActivity.this.tvSpecialCode.setText(this.d);
             }
         }
@@ -357,7 +357,7 @@ public class DzYqmActivity extends BaseActivity {
         HashMap hashMap = new HashMap();
         hashMap.put("orderNo", this.k);
         hashMap.put("orderType", "member");
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).k(hashMap).f(j()), new j(false));
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).k(hashMap).f(j()), new j(false));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -370,7 +370,7 @@ public class DzYqmActivity extends BaseActivity {
             String str2 = str + "此邀请码已被他人占用，请重新选择邀请码";
             SpannableString spannableString = new SpannableString(str2);
             int indexOf = str2.indexOf(str);
-            spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, str.length() + indexOf, 17);
+            spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf, str.length() + indexOf, 17);
             l();
             TipPop tipPop = new TipPop(this);
             tipPop.l0(spannableString);
@@ -384,9 +384,9 @@ public class DzYqmActivity extends BaseActivity {
             String str3 = "您确定将原邀请码" + old + "修改为" + new1 + "吗？";
             SpannableString spannableString2 = new SpannableString(str3);
             int indexOf2 = str3.indexOf(old);
-            spannableString2.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf2, old.length() + indexOf2, 17);
+            spannableString2.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf2, old.length() + indexOf2, 17);
             int indexOf3 = str3.indexOf(new1);
-            spannableString2.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf3, new1.length() + indexOf3, 17);
+            spannableString2.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf3, new1.length() + indexOf3, 17);
             l();
             BuyYqmTipPop buyYqmTipPop = new BuyYqmTipPop(this);
             buyYqmTipPop.e0(spannableString2);
@@ -400,9 +400,9 @@ public class DzYqmActivity extends BaseActivity {
             String str4 = "您已使用过金牌会员特权定制邀请码" + old2 + "，可选择99元/次付费定制新的邀请码" + new12;
             SpannableString spannableString3 = new SpannableString(str4);
             int indexOf4 = str4.indexOf(old2);
-            spannableString3.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf4, old2.length() + indexOf4, 17);
+            spannableString3.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf4, old2.length() + indexOf4, 17);
             int indexOf5 = str4.indexOf(new12);
-            spannableString3.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf5, new12.length() + indexOf5, 17);
+            spannableString3.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf5, new12.length() + indexOf5, 17);
             l();
             BuyYqmTipPop buyYqmTipPop2 = new BuyYqmTipPop(this);
             buyYqmTipPop2.e0(spannableString3);
@@ -415,9 +415,9 @@ public class DzYqmActivity extends BaseActivity {
         String str5 = "您确定将原邀请码" + old3 + "修改为" + new13 + "吗？";
         SpannableString spannableString4 = new SpannableString(str5);
         int indexOf6 = str5.indexOf(old3);
-        spannableString4.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf6, old3.length() + indexOf6, 17);
+        spannableString4.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf6, old3.length() + indexOf6, 17);
         int indexOf7 = str5.indexOf(new13);
-        spannableString4.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf7, new13.length() + indexOf7, 17);
+        spannableString4.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf7, new13.length() + indexOf7, 17);
         l();
         TipPop tipPop2 = new TipPop(this);
         tipPop2.l0(spannableString4);
@@ -432,20 +432,20 @@ public class DzYqmActivity extends BaseActivity {
 
     public final void V(String str) {
         if (TextUtils.isEmpty(str)) {
-            f.w.a.m.b.f("业务订单号为空，请重新下单");
+            glide.w_.a.m.b.f("业务订单号为空，请重新下单");
             return;
         }
         IWXAPI g2 = CommonApp.g();
         if (g2 == null || !g2.isWXAppInstalled()) {
-            f.w.a.m.b.f("请先安装微信");
+            glide.w_.a.m.b.f("请先安装微信");
             return;
         }
         WXLaunchMiniProgram.Req req = new WXLaunchMiniProgram.Req();
-        req.userName = f.w.a.b.a.m;
+        req.userName = glide.w_.a.b.a.m;
         req.path = "pages/huifu-entry/index?orderNo=" + Uri.encode(str) + "&orderType=member&launchId=" + System.currentTimeMillis();
         req.miniprogramType = 0;
         if (!g2.sendReq(req)) {
-            f.w.a.m.b.f("打开微信支付小程序失败，请稍后重试");
+            glide.w_.a.m.b.f("打开微信支付小程序失败，请稍后重试");
         } else {
             this.m = true;
             this.o = System.currentTimeMillis();
@@ -455,29 +455,29 @@ public class DzYqmActivity extends BaseActivity {
     public final void W() {
         paymentVipRequest paymentviprequest = new paymentVipRequest();
         paymentviprequest.setVipItemId(2013);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).g(paymentviprequest).f(k()), new i());
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).g(paymentviprequest).f(k()), new i());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void Y(PayVipBean payVipBean) {
         try {
             JSONObject jSONObject = new JSONObject();
-            jSONObject.put("appid", f.w.a.b.a.p);
+            jSONObject.put("appid", glide.w_.a.b.a.p);
             jSONObject.put("body", "付费定制邀请码");
             jSONObject.put("total_fee", payVipBean.getSumPrice());
-            f.w.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
+            glide.w_.a.m.a.e("充值金额 vipMoney = " + payVipBean.getSumPrice());
             jSONObject.put("out_trade_no", payVipBean.getOrderNo());
             jSONObject.put("notify_url", payVipBean.getNotifyurl());
-            f.w.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
+            glide.w_.a.m.a.e("notify_url" + payVipBean.getNotifyurl());
             jSONObject.put("package_name", getPackageName());
-            jSONObject.put("publickey", f.w.a.b.a.q);
-            jSONObject.put("privatekey", f.w.a.b.a.r);
-            jSONObject.put(f.v.a.e.a.j, true);
+            jSONObject.put("publickey", glide.w_.a.b.a.q);
+            jSONObject.put("privatekey", glide.w_.a.b.a.r);
+            jSONObject.put(glide.v_.a.e.a.j, true);
             this.k = payVipBean.getOrderNo();
             CxYqmBean cxYqmBean = this.i;
             this.l = cxYqmBean == null ? null : cxYqmBean.getNew1();
-            f.w.a.m.a.e("pay_json:" + jSONObject.toString());
-            f.v.a.a f2 = f.v.a.a.f();
+            glide.w_.a.m.a.e("pay_json:" + jSONObject.toString());
+            glide.v_.a.a f2 = glide.v_.a.a.f();
             l();
             f2.h(this, jSONObject.toString());
         } catch (Exception e2) {
@@ -489,7 +489,7 @@ public class DzYqmActivity extends BaseActivity {
         PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
         phoneLoginRequest.setCode(str);
         phoneLoginRequest.setFufeiUpdate(!z ? 1 : 0);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).O1(phoneLoginRequest).f(j()), new k(str, z));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).O1(phoneLoginRequest).f(j()), new k(str, z));
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -500,18 +500,18 @@ public class DzYqmActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void onActivityResult(int i2, int i3, @Nullable Intent intent) {
         super.onActivityResult(i2, i3, intent);
-        if (i2 == f.v.a.e.a.q && i3 == f.v.a.e.a.k && intent != null) {
-            String stringExtra = intent.getStringExtra(f.v.a.e.a.l);
-            if (f.v.a.e.a.i.equals(stringExtra)) {
+        if (i2 == glide.v_.a.e.a.q && i3 == glide.v_.a.e.a.k && intent != null) {
+            String stringExtra = intent.getStringExtra(glide.v_.a.e.a.l);
+            if (glide.v_.a.e.a.i.equals(stringExtra)) {
                 V(this.k);
                 return;
             }
-            if (f.v.a.e.a.g.equals(stringExtra)) {
+            if (glide.v_.a.e.a.g.equals(stringExtra)) {
                 m().post(new a());
-            } else if (f.v.a.e.a.h.equals(stringExtra)) {
-                f.w.a.m.b.f("支付失败");
+            } else if (glide.v_.a.e.a.h.equals(stringExtra)) {
+                glide.w_.a.m.b.f("支付失败");
             } else {
-                f.v.a.a.f().d(stringExtra, new b());
+                glide.v_.a.a.f().d(stringExtra, new b());
             }
         }
     }
@@ -533,7 +533,7 @@ public class DzYqmActivity extends BaseActivity {
                 String obj = this.editInputYqmJp.getText().toString();
                 if (l.b(this.editInputYqmJp)) {
                     phoneLoginRequest.setCode(obj);
-                    f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).T0(phoneLoginRequest).f(j()), new d(obj));
+                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).T0(phoneLoginRequest).f(j()), new d(obj));
                     return;
                 }
                 return;
@@ -542,7 +542,7 @@ public class DzYqmActivity extends BaseActivity {
                 String obj2 = this.editInputYqmPt.getText().toString();
                 if (l.b(this.editInputYqmPt)) {
                     phoneLoginRequest.setCode(obj2);
-                    f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).T0(phoneLoginRequest).f(j()), new e(obj2));
+                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).T0(phoneLoginRequest).f(j()), new e(obj2));
                     return;
                 }
                 return;
@@ -567,7 +567,7 @@ public class DzYqmActivity extends BaseActivity {
         this.e.setTitle("定制邀请码", 2131099969);
         this.e.f(8);
         A();
-        UserBean j2 = f.w.a.b.b.j();
+        UserBean j2 = glide.w_.a.b.b.j();
         if (j2.getVipStatus() != 1) {
             if (j2.getVipType2() == 1) {
                 this.ivVipType.setImageResource(R.drawable.icon_vip_th);
@@ -595,7 +595,7 @@ public class DzYqmActivity extends BaseActivity {
             }
         }
         l();
-        f.g.a.e i2 = f.g.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        glide.g_.a.e i2 = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i2.G0(j2.getHeadImage());
         i2.A0(this.ivUserHead);
         if (TextUtils.isEmpty(j2.getName())) {
@@ -605,7 +605,7 @@ public class DzYqmActivity extends BaseActivity {
         }
         this.tvSpecialCode.setText(j2.getDiscountCode());
         if (this.g) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).D().f(j()), new c());
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).D().f(j()), new c());
         }
     }
 }

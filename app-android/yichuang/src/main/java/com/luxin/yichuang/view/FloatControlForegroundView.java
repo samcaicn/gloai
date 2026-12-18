@@ -28,9 +28,9 @@ import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.view.NiceImageView;
-import f.r.a.d.w;
-import f.r.a.p.e0;
-import f.r.a.p.n;
+import glide.r_.a.d.w;
+import glide.r_.a.p.e0;
+import glide.r_.a.p.n;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Timer;
@@ -184,7 +184,7 @@ public class FloatControlForegroundView extends FrameLayout {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.i.a.a.a.g.b {
+    public class c implements glide.i_.a.a.a.g.b {
         public c() {
         }
 
@@ -219,7 +219,7 @@ public class FloatControlForegroundView extends FrameLayout {
                 i2++;
             }
             BgBean.ProductBean productBean2 = (BgBean.ProductBean) FloatControlForegroundView.this.a.get(FloatControlForegroundView.this.c);
-            FloatControlForegroundView.this.o('m' + f.w.a.m.f.a(productBean2));
+            FloatControlForegroundView.this.o('m' + glide.w_.a.m.f.a(productBean2));
         }
     }
 
@@ -270,7 +270,7 @@ public class FloatControlForegroundView extends FrameLayout {
             public void run() {
                 g gVar = g.this;
                 FloatControlForegroundView.this.p(gVar.a);
-                f.w.a.m.a.c("ACTION_DOWN_timer.run");
+                glide.w_.a.m.a.c("ACTION_DOWN_timer.run");
             }
         }
 
@@ -468,11 +468,11 @@ public class FloatControlForegroundView extends FrameLayout {
                     StringBuilder sb = new StringBuilder();
                     sb.append('m');
                     List<BgBean.ProductBean> list4 = this.a;
-                    sb.append(f.w.a.m.f.a(list4.get(list4.size() - 1)));
+                    sb.append(glide.w_.a.m.f.a(list4.get(list4.size() - 1)));
                     o(sb.toString());
                     return;
                 }
-                o('m' + f.w.a.m.f.a(this.a.get(this.c - 1)));
+                o('m' + glide.w_.a.m.f.a(this.a.get(this.c - 1)));
                 return;
             case R.id.ll_btn_next_foreground /* 2131363030 */:
                 List<BgBean.ProductBean> list5 = this.a;
@@ -480,10 +480,10 @@ public class FloatControlForegroundView extends FrameLayout {
                     return;
                 }
                 if (this.c == this.a.size() - 1) {
-                    o('m' + f.w.a.m.f.a(this.a.get(0)));
+                    o('m' + glide.w_.a.m.f.a(this.a.get(0)));
                     return;
                 }
-                o('m' + f.w.a.m.f.a(this.a.get(this.c + 1)));
+                o('m' + glide.w_.a.m.f.a(this.a.get(this.c + 1)));
                 return;
             case R.id.ll_btn_switch /* 2131363053 */:
             case R.id.tv_btn_foreground_switch /* 2131364459 */:
@@ -518,12 +518,12 @@ public class FloatControlForegroundView extends FrameLayout {
         int action = motionEvent.getAction();
         if (action == 0) {
             e0.a(view.getContext(), 90);
-            f.w.a.m.a.c("ACTION_DOWN");
+            glide.w_.a.m.a.c("ACTION_DOWN");
             Timer timer = this.f172f;
             if (timer != null) {
                 timer.cancel();
                 this.f172f = null;
-                f.w.a.m.a.c("ACTION_DOWN_timer.cancel(),timer = null");
+                glide.w_.a.m.a.c("ACTION_DOWN_timer.cancel(),timer = null");
             }
             Timer timer2 = this.g;
             if (timer2 != null) {
@@ -544,7 +544,7 @@ public class FloatControlForegroundView extends FrameLayout {
             if (timer5 != null) {
                 timer5.cancel();
                 this.f172f = null;
-                f.w.a.m.a.c("ACTION_UP_timer.cancel(),timer = null");
+                glide.w_.a.m.a.c("ACTION_UP_timer.cancel(),timer = null");
             }
         }
         return true;
@@ -595,7 +595,7 @@ public class FloatControlForegroundView extends FrameLayout {
     public void setSelectBgBean(BgBean bgBean) {
         this.e = bgBean;
         this.tvBottomName.setText(bgBean.getBgName());
-        f.g.a.b.u(this.b).t(bgBean.getBgThumbnailUrl()).A0(this.ivImg);
+        glide.g_.a.b.u(this.b).t(bgBean.getBgThumbnailUrl()).A0(this.ivImg);
         this.a.clear();
         List<BgBean.ProductBean> productBeanList = bgBean.getProductBeanList();
         int i = 0;

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.g;
+package com.bytedance.android.livesdk.chatroom.g_;
 
 import com.bytedance.android.live.base.model.user.User;
 import java.util.List;

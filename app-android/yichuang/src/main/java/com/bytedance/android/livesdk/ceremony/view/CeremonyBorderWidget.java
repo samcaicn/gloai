@@ -221,7 +221,7 @@ public final class CeremonyBorderWidget extends RoomWidget {
             l.b(context, "context");
             ceremonyPlayerController3.a(context, a(), filePath, true);
         }
-        this.d = Observable.timer(dynamicBorderModel.getDuration() + 1, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(dynamicBorderModel), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"));
+        this.d = Observable.timer(dynamicBorderModel.getDuration() + 1, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(dynamicBorderModel), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* compiled from: CeremonyBorderWidget.kt */

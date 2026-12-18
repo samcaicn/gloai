@@ -10,7 +10,4 @@ public enum NetworkQuality {
     EXCELLENT,
     UNKNOWN;
 
-    public static NetworkQuality valueOf(String str) {
-        return (NetworkQuality) ZeusTransformUtils.preCheckCast(Enum.valueOf(NetworkQuality.class, str), NetworkQuality.class, "com.byted.broadcast.lite");
-    }
 }

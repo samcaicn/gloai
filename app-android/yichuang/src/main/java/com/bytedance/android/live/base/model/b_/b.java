@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.model.b;
+package com.bytedance.android.live.base.model.b_;
 
 import com.bytedance.android.live.base.model.ImageModel;
 import com.google.gson.annotations.SerializedName;

@@ -54,7 +54,7 @@ public final class ToolbarRechargeRecordBehavior implements n.b {
         final /* synthetic */ f b;
 
         a(ToolbarRechargeRecordBehavior toolbarRechargeRecordBehavior, f fVar) {
-            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
             this.a = toolbarRechargeRecordBehavior;
             this.b = fVar2;
         }

@@ -202,7 +202,7 @@ public final class LiveRoomManager {
 
         public void onCloseClick() {
             this.a.onCloseClick();
-            String str = (String) this.d.a;
+            String str = (String) this.d.a_;
             String str2 = str;
             if (str2 == null || str2.length() == 0) {
                 return;

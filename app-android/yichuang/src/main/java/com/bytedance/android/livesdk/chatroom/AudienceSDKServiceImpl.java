@@ -26,6 +26,6 @@ public final class AudienceSDKServiceImpl implements ILiveAudienceSDKService {
     }
 
     public List<Class<?>> needPreLoadingClasses() {
-        return s.b(new Class[]{g.class, f.class, com.bytedance.android.livesdk.chatroom.ui.a.class, com.bytedance.android.livesdk.chatroom.g.a.class, com.bytedance.android.livesdk.chatroom.g.c.class});
+        return s.b(new Class[]{g.class, glide.class, com.bytedance.android.livesdk.chatroom.ui.a.class, com.bytedance.android.livesdk.chatroom.g_.a_.class, com.bytedance.android.livesdk.chatroom.g_.c.class});
     }
 }

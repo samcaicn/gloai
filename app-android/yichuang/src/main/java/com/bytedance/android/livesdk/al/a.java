@@ -20,7 +20,7 @@ public class a implements c {
     /* JADX INFO: Access modifiers changed from: package-private */
     public void a(g.c cVar) {
         this.a = cVar;
-        a(n.class, new f.a());
+        a(n.class, new glide.a());
         a(com.bytedance.android.livesdk.ae.a.class, new d.a());
         a(com.bytedance.android.livesdk.x.a.a.class, new a.C0042a());
         a(com.bytedance.android.livesdk.ae.b.class, new b.a());

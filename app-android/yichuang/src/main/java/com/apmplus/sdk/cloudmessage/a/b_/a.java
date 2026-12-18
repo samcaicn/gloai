@@ -1,10 +1,10 @@
-package com.apmplus.sdk.cloudmessage.a.b;
+package com.apmplus.sdk.cloudmessage.a.b_;
 
 import android.text.TextUtils;
 import com.apmplus.sdk.cloudmessage.SDKCloudManager;
 import com.apmplus.sdk.cloudmessage.b.d;
 import com.apmplus.sdk.cloudmessage.b.f;
-import com.monitor.cloudmessage.f.b;
+import com.monitor.cloudmessage.f.b_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.File;
 import java.io.IOException;
@@ -19,7 +19,7 @@ import org.json.JSONObject;
 public final class a {
 
     /* compiled from: AlogUploadService.java */
-    /* renamed from: com.apmplus.sdk.cloudmessage.a.b.a$a, reason: collision with other inner class name */
+    /* renamed from: com.apmplus.sdk.cloudmessage.a.b_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public interface InterfaceC0050a {
         void a(boolean z, int i, Exception exc, JSONObject jSONObject);

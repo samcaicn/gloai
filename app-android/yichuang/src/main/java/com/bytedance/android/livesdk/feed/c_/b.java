@@ -1,9 +1,9 @@
-package com.bytedance.android.livesdk.feed.c;
+package com.bytedance.android.livesdk.feed.c_;
 
 import com.bytedance.android.live.base.model.feed.FeedItem;
-import com.bytedance.android.livesdk.feed.h;
-import com.bytedance.android.livesdk.feed.k.c;
-import com.bytedance.android.livesdk.feed.k.e;
+import com.bytedance.android.livesdk.feed.h_;
+import com.bytedance.android.livesdk.feed.k_.c;
+import com.bytedance.android.livesdk.feed.k_.e;
 import java.util.List;
 
 /* compiled from: IFeedDataManager.java */

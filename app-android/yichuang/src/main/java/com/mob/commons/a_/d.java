@@ -1,4 +1,4 @@
-package com.mob.commons.a;
+package com.mob.commons.a_;
 
 import com.mob.commons.s;
 import com.mob.commons.y;
@@ -29,7 +29,7 @@ public class d implements Runnable {
     }
 
     private long c() {
-        return ((Integer) ResHelper.forceCast(com.mob.commons.b.a(s.a("0034djWji"), 300), 300)).intValue() * 1000;
+        return ((Integer) ResHelper.forceCast(com.mob.commons.b_.a(s.a("0034djWji"), 300), 300)).intValue() * 1000;
     }
 
     public void b() {
@@ -55,7 +55,7 @@ public class d implements Runnable {
     @Override // java.lang.Runnable
     public void run() {
         if (this.c.size() > 0) {
-            if (com.mob.commons.b.d() && com.mob.commons.d.j()) {
+            if (com.mob.commons.b_.d() && com.mob.commons.d.j()) {
                 try {
                     long currentTimeMillis = System.currentTimeMillis();
                     Iterator<c> it = this.c.iterator();

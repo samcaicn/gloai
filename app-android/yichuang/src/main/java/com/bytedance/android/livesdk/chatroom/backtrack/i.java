@@ -33,10 +33,10 @@ import java.util.List;
 
 /* compiled from: LiveAnchorBacktrackService.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c.g {
+public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c_.g {
     private String a;
     private com.bytedance.ies.sdk.widgets.a b;
-    private com.ss.ugc.live.b.a.c.d c;
+    private com.ss.ugc.live.b.a.c_.d c;
     private IAnchorBacktrackService.State d = IAnchorBacktrackService.State.IDLE;
     private AnchorBackRecordData e = null;
     private com.bytedance.android.livesdk.message.model.g f = null;
@@ -54,7 +54,7 @@ public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c.g {
     public i(com.bytedance.ies.sdk.widgets.a aVar, String str) {
         this.a = str;
         this.b = aVar;
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.c = dVar;
         dVar.a(MessageType.ANCHOR_BACK_RECORD_MESSAGE.getIntType(), this);
     }
@@ -106,8 +106,8 @@ public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c.g {
         a(IAnchorBacktrackService.State.BACKTRACK_DOING, IAnchorBacktrackService.State.IDLE);
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 == null || bVar2.getIntType() != MessageType.ANCHOR_BACK_RECORD_MESSAGE.getIntType()) {
             return;
         }
@@ -134,10 +134,10 @@ public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c.g {
         if (a(IAnchorBacktrackService.State.BACKTRACK_DONE)) {
             a(IAnchorBacktrackService.State.BACKTRACK_DONE, IAnchorBacktrackService.State.DOWNLOAD);
             ArrayList arrayList = new ArrayList();
-            String[] strArr = new String[this.f.b.size()];
+            String[] strArr = new String[this.f.b_.size()];
             final ArrayList arrayList2 = new ArrayList();
-            for (int i = 0; i < this.f.b.size(); i++) {
-                String str2 = (String) ZeusTransformUtils.preCheckCast(this.f.b.get(i), String.class, "com.byted.broadcast.lite");
+            for (int i = 0; i < this.f.b_.size(); i++) {
+                String str2 = (String) ZeusTransformUtils.preCheckCast(this.f.b_.get(i), String.class, "com.byted.broadcast.lite");
                 String str3 = this.a + File.separator + i + "_" + Uri.parse(str2).getLastPathSegment();
                 arrayList.add(new Pair<>(str2, str3));
                 strArr[i] = str3;
@@ -193,10 +193,10 @@ public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c.g {
         if (a(IAnchorBacktrackService.State.BACKTRACK_DONE)) {
             a(IAnchorBacktrackService.State.BACKTRACK_DONE, IAnchorBacktrackService.State.SAVE_DRAFT);
             ArrayList arrayList = new ArrayList();
-            String[] strArr = new String[this.f.b.size()];
+            String[] strArr = new String[this.f.b_.size()];
             final ArrayList arrayList2 = new ArrayList();
-            for (int i = 0; i < this.f.b.size(); i++) {
-                String str = (String) ZeusTransformUtils.preCheckCast(this.f.b.get(i), String.class, "com.byted.broadcast.lite");
+            for (int i = 0; i < this.f.b_.size(); i++) {
+                String str = (String) ZeusTransformUtils.preCheckCast(this.f.b_.get(i), String.class, "com.byted.broadcast.lite");
                 String str2 = this.a + File.separator + i + "_" + Uri.parse(str).getLastPathSegment();
                 arrayList.add(new Pair<>(str, str2));
                 strArr[i] = str2;
@@ -275,7 +275,7 @@ public class i implements IAnchorBacktrackService, com.ss.ugc.live.b.a.c.g {
         if (gVar == null) {
             return 0L;
         }
-        return gVar.f - this.f.e;
+        return gVar.f - this.f.e_;
     }
 
     public String getM3u8Url() {

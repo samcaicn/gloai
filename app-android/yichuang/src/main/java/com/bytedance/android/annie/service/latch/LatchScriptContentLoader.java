@@ -150,13 +150,13 @@ public final class LatchScriptContentLoader implements LatchOptions.d {
         l.d(context2, "context");
         l.d(aVar, "input");
         l.d(function12, "callback");
-        if (ZeusTransformUtils.instanceOf(aVar, LatchOptions.d.a.C0072a.class)) {
-            a((LatchOptions.d.a.C0072a) ZeusTransformUtils.preCheckCast(aVar, LatchOptions.d.a.C0072a.class, "com.byted.broadcast.lite"), function12);
+        if (ZeusTransformUtils.instanceOf(aVar, LatchOptions.d.a_.C0072a.class)) {
+            a((LatchOptions.d.a_.C0072a) ZeusTransformUtils.preCheckCast(aVar, LatchOptions.d.a_.C0072a.class, "com.byted.broadcast.lite"), function12);
         } else {
-            if (!ZeusTransformUtils.instanceOf(aVar, LatchOptions.d.a.b.class)) {
+            if (!ZeusTransformUtils.instanceOf(aVar, LatchOptions.d.a_.b.class)) {
                 throw new kotlin.l();
             }
-            a((LatchOptions.d.a.b) ZeusTransformUtils.preCheckCast(aVar, LatchOptions.d.a.b.class, "com.byted.broadcast.lite"), function12);
+            a((LatchOptions.d.a_.b) ZeusTransformUtils.preCheckCast(aVar, LatchOptions.d.a_.b.class, "com.byted.broadcast.lite"), function12);
         }
     }
 
@@ -168,7 +168,7 @@ public final class LatchScriptContentLoader implements LatchOptions.d {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    private final void a(com.bytedance.android.latch.LatchOptions.d.a.C0072a r22, kotlin.jvm.functions.Function1<? super java.lang.String, kotlin.ab> r23) {
+    private final void a(com.bytedance.android.latch.LatchOptions.d.a_.C0072a r22, kotlin.jvm.functions.Function1<? super java.lang.String, kotlin.ab> r23) {
         /*
             Method dump skipped, instructions count: 482
             To view this dump add '--comments-level debug' option
@@ -176,7 +176,7 @@ public final class LatchScriptContentLoader implements LatchOptions.d {
         throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.annie.service.latch.LatchScriptContentLoader.a(com.bytedance.android.latch.b$d$a$a, kotlin.jvm.functions.Function1):void");
     }
 
-    private final void a(LatchOptions.d.a.b bVar, Function1<? super String, ab> function1) {
+    private final void a(LatchOptions.d.a_.b bVar, Function1<? super String, ab> function1) {
         Function1 function12 = (Function1) ZeusTransformUtils.wrapperContextForParams(function1, Function1.class, "com.byted.broadcast.lite");
         Uri parse = Uri.parse(bVar.getF2053a());
         l.b(parse, "pageUri");

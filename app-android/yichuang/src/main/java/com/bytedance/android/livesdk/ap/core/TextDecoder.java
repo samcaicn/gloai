@@ -140,7 +140,7 @@ public final class TextDecoder {
                         list4.add(compatibleTextPieceHelper.a(a2, aVar));
                         map2.put(Integer.valueOf(list4.size() - 1), a2);
                     } else if (RenderMonitor.a.b()) {
-                        com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "piece result is null !! pattern " + str + "  index: " + intValue + "  tag " + ((String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite")));
+                        com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "piece result is null !! pattern " + str + "  index: " + intValue + "  tag " + ((String) ZeusTransformUtils.preCheckCast(dVar.a, String.class, "com.byted.broadcast.lite")));
                     }
                     i2--;
                     c = '}';

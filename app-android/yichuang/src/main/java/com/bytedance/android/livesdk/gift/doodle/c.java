@@ -101,8 +101,8 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     private HSImageView D;
     private RecyclerView E;
     private com.bytedance.android.livesdk.popup.c F;
-    private com.bytedance.android.livesdk.gift.doodle.a.a G;
-    private com.bytedance.android.livesdk.gift.doodle.a.c H;
+    private com.bytedance.android.livesdk.gift.doodle.a_.a G;
+    private com.bytedance.android.livesdk.gift.doodle.a_.c H;
     private b I;
     private boolean J;
     private boolean K;
@@ -116,7 +116,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     private boolean S;
     private AnimatorSet T = new AnimatorSet();
     private AnimatorSet U = new AnimatorSet();
-    private com.bytedance.android.livesdk.user.g<com.bytedance.android.live.base.model.user.h> V = new com.bytedance.android.livesdk.user.g<com.bytedance.android.live.base.model.user.h>() { // from class: com.bytedance.android.livesdk.gift.doodle.c.1
+    private com.bytedance.android.livesdk.user.g<com.bytedance.android.live.base.model.user.h> V = new com.bytedance.android.livesdk.user.g<com.bytedance.android.live.base.model.user.h>() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.1
         public /* synthetic */ void onNext(Object obj) {
             a((com.bytedance.android.live.base.model.user.h) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.model.user.h.class, "com.byted.broadcast.lite"));
         }
@@ -299,7 +299,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         this.z = button;
         button.setOnClickListener(this);
         this.s = (RecyclerView) ZeusTransformUtils.preCheckCast(this.j.findViewById(ZeusTransformUtils.mapRes(R.id.gift_list, "id", "gift_list")), RecyclerView.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.gift.doodle.a.a aVar = new com.bytedance.android.livesdk.gift.doodle.a.a(this.a);
+        com.bytedance.android.livesdk.gift.doodle.a_.a aVar = new com.bytedance.android.livesdk.gift.doodle.a_.a(this.a);
         this.G = aVar;
         aVar.a(this);
         this.s.setAdapter(this.G);
@@ -319,12 +319,12 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         hSImageView.setOnClickListener(this);
         this.B = this.j.findViewById(ZeusTransformUtils.mapRes(R.id.template_layout, "id", "template_layout"));
         this.E = (RecyclerView) ZeusTransformUtils.preCheckCast(this.j.findViewById(ZeusTransformUtils.mapRes(R.id.template_recycler, "id", "template_recycler")), RecyclerView.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.gift.doodle.a.c cVar = new com.bytedance.android.livesdk.gift.doodle.a.c(this.a);
+        com.bytedance.android.livesdk.gift.doodle.a_.c cVar = new com.bytedance.android.livesdk.gift.doodle.a_.c(this.a);
         this.H = cVar;
         cVar.a(this);
         this.E.setAdapter(this.H);
         this.E.setLayoutManager(new LinearLayoutManager(this.a, 0, false));
-        this.E.addItemDecoration(new RecyclerView.ItemDecoration() { // from class: com.bytedance.android.livesdk.gift.doodle.c.6
+        this.E.addItemDecoration(new RecyclerView.ItemDecoration() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.6
             public void getItemOffsets(Rect rect, View view2, RecyclerView recyclerView, RecyclerView.State state) {
                 rect.left = an.a(8.0f);
                 if (recyclerView.getChildAdapterPosition(view2) == c.this.H.getItemCount() - 1) {
@@ -353,8 +353,8 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     }
 
     private void b() {
-        com.bytedance.android.livesdk.gift.platform.core.ui.a.a aVar = new com.bytedance.android.livesdk.gift.platform.core.ui.a.a() { // from class: com.bytedance.android.livesdk.gift.doodle.c.7
-            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.a, com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+        com.bytedance.android.livesdk.gift.platform.core.ui.a_.a aVar = new com.bytedance.android.livesdk.gift.platform.core.ui.a_.a() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.7
+            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
             public int a(RecyclerView.LayoutManager layoutManager, int i, int i2) {
                 c.this.P = super.a(layoutManager, i, i2);
                 c cVar = c.this;
@@ -362,7 +362,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
                 return c.this.P;
             }
 
-            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.a, com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+            @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
             public View a(RecyclerView.LayoutManager layoutManager) {
                 View a = super.a(layoutManager);
                 if (a == null) {
@@ -376,7 +376,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         };
         aVar.a(1).b(4);
         aVar.a(this.s);
-        this.s.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.gift.doodle.c.8
+        this.s.addOnScrollListener(new RecyclerView.OnScrollListener() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.8
             public void onScrollStateChanged(RecyclerView recyclerView, int i) {
                 if (i == 0) {
                     return;
@@ -401,7 +401,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     private void c() {
         this.n.setDoodleCanvasBackground(0);
         this.n.setDrawDoodleGiftView(this.m);
-        this.n.setDoodleCanvasListener(new DoodleCanvasView.a() { // from class: com.bytedance.android.livesdk.gift.doodle.c.9
+        this.n.setDoodleCanvasListener(new DoodleCanvasView.a() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.9
             @Override // com.bytedance.android.livesdk.gift.doodle.DoodleCanvasView.a
             public void a(List<g> list, int i, int i2, int i3) {
                 List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
@@ -516,7 +516,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
 
     private void i() {
         if (ZeusTransformUtils.instanceOf(this.j, CustomConstraintLayout.class)) {
-            ((CustomConstraintLayout) ZeusTransformUtils.preCheckCast(this.j, CustomConstraintLayout.class, "com.byted.broadcast.lite")).setDispatchTouchEventCallback(new Runnable() { // from class: com.bytedance.android.livesdk.gift.doodle.c.10
+            ((CustomConstraintLayout) ZeusTransformUtils.preCheckCast(this.j, CustomConstraintLayout.class, "com.byted.broadcast.lite")).setDispatchTouchEventCallback(new Runnable() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.10
                 @Override // java.lang.Runnable
                 public void run() {
                     c.this.f();
@@ -592,7 +592,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         a(false, a(0, 0));
         if (z) {
             n();
-            com.bytedance.android.livesdk.gift.doodle.a.c cVar = this.H;
+            com.bytedance.android.livesdk.gift.doodle.a_.c cVar = this.H;
             if (cVar != null && cVar.b() == null) {
                 a(true);
             }
@@ -698,7 +698,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         if (j == 0 || (b = this.G.b(j)) == -1) {
             return;
         }
-        com.bytedance.android.livesdk.gift.doodle.a.a aVar = this.G;
+        com.bytedance.android.livesdk.gift.doodle.a_.a aVar = this.G;
         aVar.a(aVar.a(j));
         a(b);
         this.s.scrollToPosition((b / 4) * 4);
@@ -738,8 +738,8 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         int a = this.H.a(doodleTemplate.getId());
         if (a != -1) {
             RecyclerView.ViewHolder findViewHolderForAdapterPosition2 = this.E.findViewHolderForAdapterPosition(a);
-            if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition2, f.class)) {
-                ((f) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition2, f.class, "com.byted.broadcast.lite")).a(z);
+            if (ZeusTransformUtils.instanceOf(findViewHolderForAdapterPosition2, glide.class)) {
+                ((f) ZeusTransformUtils.preCheckCast(findViewHolderForAdapterPosition2, glide.class, "com.byted.broadcast.lite")).a(z);
                 a(doodleTemplate);
                 if (z) {
                     a(false);
@@ -802,7 +802,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         ofFloat.setDuration(333L);
         ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this.E, "alpha", 1.0f, 0.0f);
         ofFloat2.setDuration(167L);
-        ofFloat2.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c.11
+        ofFloat2.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.11
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 UIUtils.setViewVisibility(c.this.E, 8);
@@ -815,7 +815,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(this.D, "alpha", 1.0f, 0.0f);
         ofFloat4.setStartDelay(167L);
         ofFloat4.setDuration(166L);
-        ofFloat4.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c.12
+        ofFloat4.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.12
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 UIUtils.setViewVisibility(c.this.D, 8);
@@ -824,7 +824,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(this.C, "alpha", 0.0f, 1.0f);
         ofFloat5.setStartDelay(300L);
         ofFloat5.setDuration(166L);
-        ofFloat5.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c.13
+        ofFloat5.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.13
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
                 UIUtils.setViewVisibility(c.this.C, 0);
@@ -844,7 +844,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         }
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this.C, "alpha", 1.0f, 0.0f);
         ofFloat.setDuration(167L);
-        ofFloat.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c.2
+        ofFloat.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.2
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 UIUtils.setViewVisibility(c.this.C, 8);
@@ -856,7 +856,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(this.D, "alpha", 0.0f, 1.0f);
         ofFloat3.setStartDelay(67L);
         ofFloat3.setDuration(66L);
-        ofFloat3.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c.3
+        ofFloat3.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.3
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
                 UIUtils.setViewVisibility(c.this.D, 0);
@@ -868,7 +868,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(this.E, "alpha", 0.0f, 1.0f);
         ofFloat5.setStartDelay(167L);
         ofFloat5.setDuration(166L);
-        ofFloat5.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c.4
+        ofFloat5.addListener(new AnimatorListenerAdapter() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.4
             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
                 UIUtils.setViewVisibility(c.this.E, 0);
@@ -1027,7 +1027,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
             if (z) {
                 this.L = view.getHeight();
             }
-            view.post(new Runnable() { // from class: com.bytedance.android.livesdk.gift.doodle.c.5
+            view.post(new Runnable() { // from class: com.bytedance.android.livesdk.gift.doodle.c_.5
                 @Override // java.lang.Runnable
                 public void run() {
                     TranslateAnimation translateAnimation = new TranslateAnimation(0.0f, 0.0f, z ? 0.0f : c.this.L, z ? c.this.L : 0.0f);
@@ -1134,7 +1134,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         if (this.M == c.a.OTHER_ANCHORS) {
             id = this.h.getLiveRoomId();
         }
-        ((DoodleGiftApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DoodleGiftApi.class), DoodleGiftApi.class, "com.byted.broadcast.lite")).sendDoodleGift(998L, this.g.getId(), jSONObject.toString(), this.h.getId(), d, id).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.doodle.-$$Lambda$c$rt9mLdV_tpg8mgjwPO1z9Eq42S0
+        ((DoodleGiftApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DoodleGiftApi.class), DoodleGiftApi.class, "com.byted.broadcast.lite")).sendDoodleGift(998L, this.g.getId(), jSONObject.toString(), this.h.getId(), d, id).compose(j.a()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.gift.doodle.-$$Lambda$c$rt9mLdV_tpg8mgjwPO1z9Eq42S0
             public final void accept(Object obj) {
                 c.this.a(bVar, uptimeMillis, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -1187,7 +1187,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
         List<g> a;
         long j = 0;
         long longValue = ((Long) ZeusTransformUtils.preCheckCast(this.f.b("data_gift_group_id", 0L), Long.class, "com.byted.broadcast.lite")).longValue();
-        com.bytedance.android.livesdk.gift.doodle.a.c cVar = this.H;
+        com.bytedance.android.livesdk.gift.doodle.a_.c cVar = this.H;
         if (cVar != null && cVar.b() != null) {
             j = this.H.b().getId();
         }
@@ -1199,10 +1199,10 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
     }
 
     void a(Exception exc) {
-        if (ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.core.gift.b.class) || (ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.base.c.b.class) && ((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(exc, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).b() == 40001)) {
+        if (ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.core.gift.b.class) || (ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.base.c_.b.class) && ((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(exc, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).b() == 40001)) {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_send_failed_insufficient_balance, "string", "ttlive_send_failed_insufficient_balance"));
             v();
-        } else if (ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.base.c.b.class)) {
+        } else if (ZeusTransformUtils.instanceOf(exc, com.bytedance.android.live.base.c_.b.class)) {
             o.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(an.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), exc);
         } else {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_send_gift_fail, "string", "ttlive_send_gift_fail"));
@@ -1269,7 +1269,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
             } else {
                 hashMap2.put(998L, 1);
             }
-            hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a.a(hashMap2));
+            hashMap.put("gift_info", com.bytedance.android.livesdk.gift.d.a_.a(hashMap2));
             hashMap.put("growth_deepevent", String.valueOf(1));
             hashMap.put("template_id", String.valueOf(j2));
             hashMap.put("is_gaming", ((IBroadcastService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IBroadcastService.class), IBroadcastService.class, "com.byted.broadcast.lite")).isPlayingGame() ? IHostAction.IBeautyValueChangeService.GENDER_FEMALE : IHostAction.IBeautyValueChangeService.GENDER_MALE);
@@ -1315,7 +1315,7 @@ public class c extends LiveDialogFragment implements View.OnClickListener, i {
             objArr[6] = com.bytedance.android.livesdk.u.c.j.a();
             a.a("livesdk_send_gift", hashMap, objArr);
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("DoodleGiftDialogFragment", e.toString());
+            com.bytedance.android.live.core.b_.a.e("DoodleGiftDialogFragment", e.toString());
         }
     }
 

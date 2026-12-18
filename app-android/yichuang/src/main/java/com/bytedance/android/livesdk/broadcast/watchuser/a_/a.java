@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.broadcast.watchuser.a;
+package com.bytedance.android.livesdk.broadcast.watchuser.a_;
 
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.ViewHolder;

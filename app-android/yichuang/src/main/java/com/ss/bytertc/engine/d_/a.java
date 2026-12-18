@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.d;
+package com.ss.bytertc.engine.d_;
 
 import android.content.Context;
 import android.media.AudioManager;
@@ -6,14 +6,12 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
 import com.ss.android.socialbase.downloader.constants.MonitorConstants;
-import com.ss.bytertc.base.a.a;
 import com.ss.bytertc.engine.NativeFunctions;
 import com.ss.bytertc.engine.NativePositionAudioRender;
 import com.ss.bytertc.engine.UserInfo;
-import com.ss.bytertc.engine.c.i;
-import com.ss.bytertc.engine.e;
-import com.ss.bytertc.engine.f;
-import com.ss.bytertc.engine.f.d;
+import com.ss.bytertc.engine.c_.i;
+import com.ss.bytertc.engine.e_;
+import com.ss.bytertc.engine.f_;
 import com.ss.bytertc.engine.g;
 import com.ss.bytertc.engine.h;
 import com.ss.bytertc.engine.handler.NativeAudioProcessor;
@@ -28,13 +26,10 @@ import com.ss.bytertc.engine.handler.RTCMetadataObserver;
 import com.ss.bytertc.engine.handler.RTCRemoteEncodedVideoFrameObserver;
 import com.ss.bytertc.engine.handler.RTCVideoFrameObserver;
 import com.ss.bytertc.engine.handler.RTCVideoProcessor;
-import com.ss.bytertc.engine.handler.a;
 import com.ss.bytertc.engine.live.LiveTranscodingObserver;
 import com.ss.bytertc.engine.live.b;
-import com.ss.bytertc.engine.utils.a;
 import com.ss.bytertc.engine.utils.c;
 import com.ss.bytertc.engine.utils.e;
-import com.ss.bytertc.engine.video.d;
 import com.ss.ttm.player.MediaFormat;
 import com.volcengine.zeus.receiver.PluginBroadcastReceiver;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -47,6 +42,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.webrtc.EglBase;
 import org.webrtc.m;
+import com.ss.bytertc.base.a.a;
+import com.ss.bytertc.engine.f.d;
+import com.ss.bytertc.engine.handler.a;
+import com.ss.bytertc.engine.utils.a;
+import com.ss.bytertc.engine.video.d;
 
 /* compiled from: RTCEngineImpl.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
@@ -68,7 +68,7 @@ public class a extends f {
     private RTCExternalVideoEncoderEventHandler L;
     private RTCLocalEncodedVideoFrameObserver M;
     private RTCRemoteEncodedVideoFrameObserver N;
-    private com.ss.bytertc.engine.a.a O;
+    private com.ss.bytertc.engine.a_.a O;
     private boolean P;
     private EglBase Q;
     private HandlerThread R;
@@ -110,7 +110,7 @@ public class a extends f {
     private boolean z;
 
     /* renamed from: d, reason: collision with root package name */
-    private static com.ss.bytertc.engine.f.e f946d = new com.ss.bytertc.engine.f.a();
+    private static com.ss.bytertc.engine.f_.e f946d = new com.ss.bytertc.engine.f_.a();
 
     /* renamed from: e, reason: collision with root package name */
     private static d f947e = new d();
@@ -120,16 +120,13 @@ public class a extends f {
     private static String Z = "";
 
     /* compiled from: RTCEngineImpl.java */
-    /* renamed from: com.ss.bytertc.engine.d.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.bytertc.engine.d_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     enum EnumC0043a {
         IDLE,
         IN_ROOM,
         DESTORY;
 
-        public static EnumC0043a valueOf(String str) {
-            return (EnumC0043a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0043a.class, str), EnumC0043a.class, "com.byted.broadcast.lite");
-        }
     }
 
     static {
@@ -186,19 +183,19 @@ public class a extends f {
         this.ab = null;
         this.ad = null;
         this.ae = null;
-        this.af = new c.b() { // from class: com.ss.bytertc.engine.d.-$$Lambda$a$Cl0h8MccZdHV9JS0KVV5-GMUhbw
+        this.af = new c.b() { // from class: com.ss.bytertc.engine.d_.-$$Lambda$a$Cl0h8MccZdHV9JS0KVV5-GMUhbw
             @Override // com.ss.bytertc.engine.utils.c.b
             public final void onLoggerMessage(c.a aVar2, String str3, Throwable th) {
                 a.this.a(aVar2, str3, th);
             }
         };
-        this.ag = new a.InterfaceC0048a() { // from class: com.ss.bytertc.engine.d.-$$Lambda$a$ppTJ36V6HLGHIBttabY4wh6y0FQ
+        this.ag = new com.ss.bytertc.engine.handler.a.InterfaceC0048a() { // from class: com.ss.bytertc.engine.d_.-$$Lambda$a$ppTJ36V6HLGHIBttabY4wh6y0FQ
             @Override // com.ss.bytertc.engine.utils.a.InterfaceC0048a
             public final void callback(int i2) {
                 a.this.c(i2);
             }
         };
-        this.ah = new a.InterfaceC0041a() { // from class: com.ss.bytertc.engine.d.-$$Lambda$a$a-rWegIy7j_UXQ7lorDuIQ5qOfs
+        this.ah = new com.ss.bytertc.engine.handler.a.InterfaceC0041a() { // from class: com.ss.bytertc.engine.d_.-$$Lambda$a$a-rWegIy7j_UXQ7lorDuIQ5qOfs
             @Override // com.ss.bytertc.base.a.a.InterfaceC0041a
             public final void call(int i2) {
                 a.this.b(i2);
@@ -210,12 +207,12 @@ public class a extends f {
             HandlerThread handlerThread = new HandlerThread("rtc_egl_thread");
             this.R = handlerThread;
             handlerThread.start();
-            com.ss.bytertc.engine.a.a aVar2 = new com.ss.bytertc.engine.a.a();
+            com.ss.bytertc.engine.a_.a aVar2 = new com.ss.bytertc.engine.a_.a();
             this.O = aVar2;
             aVar2.a();
             Handler handler = new Handler(this.R.getLooper());
             this.S = handler;
-            m.a(handler, new Runnable() { // from class: com.ss.bytertc.engine.d.-$$Lambda$a$8h5qi7Ctq1VyVycQ1CuI95XO6v4
+            m.a(handler, new Runnable() { // from class: com.ss.bytertc.engine.d_.-$$Lambda$a$8h5qi7Ctq1VyVycQ1CuI95XO6v4
                 @Override // java.lang.Runnable
                 public final void run() {
                     a.this.b(obj);
@@ -351,14 +348,14 @@ public class a extends f {
         this.m = null;
         this.I.a();
         this.I = null;
-        new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.ss.bytertc.engine.d.-$$Lambda$a$XTcfibb2oKelmIZ6dPHQrf2ew3w
+        new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.ss.bytertc.engine.d_.-$$Lambda$a$XTcfibb2oKelmIZ6dPHQrf2ew3w
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.m();
             }
         });
         com.ss.bytertc.engine.utils.a.a(this.k).a(this.ag).b(this.k);
-        m.a(this.S, new Runnable() { // from class: com.ss.bytertc.engine.d.-$$Lambda$a$IghzeZASiMWRTgHvN0u2y52HVvo
+        m.a(this.S, new Runnable() { // from class: com.ss.bytertc.engine.d_.-$$Lambda$a$IghzeZASiMWRTgHvN0u2y52HVvo
             @Override // java.lang.Runnable
             public final void run() {
                 a.this.l();
@@ -368,7 +365,7 @@ public class a extends f {
         if (handlerThread != null) {
             handlerThread.quit();
         }
-        com.ss.bytertc.engine.a.a aVar = this.O;
+        com.ss.bytertc.engine.a_.a aVar = this.O;
         if (aVar != null) {
             aVar.b();
         }
@@ -411,14 +408,14 @@ public class a extends f {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public static int a(com.ss.bytertc.engine.e.d r3) {
+    public static int a(com.ss.bytertc.engine.e_.d r3) {
         /*
-            boolean r0 = com.ss.bytertc.engine.d.a.c
+            boolean r0 = com.ss.bytertc.engine.d_.a.c
             if (r0 != 0) goto L6
             r3 = -1
             return r3
         L6:
-            int[] r0 = com.ss.bytertc.engine.d.a.AnonymousClass1.a
+            int[] r0 = com.ss.bytertc.engine.d_.a.AnonymousClass1.a
             int r3 = r3.ordinal()
             r3 = r0[r3]
             r0 = 2
@@ -437,7 +434,7 @@ public class a extends f {
             int r3 = com.ss.bytertc.engine.NativeFunctions.nativeSetEnv(r0)
             return r3
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.bytertc.engine.d.a.a(com.ss.bytertc.engine.e$d):int");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.bytertc.engine.d_.a.a(com.ss.bytertc.engine.e$d):int");
     }
 
     public void e() {
@@ -489,7 +486,7 @@ public class a extends f {
     }
 
     public int a(com.ss.bytertc.engine.b bVar) {
-        com.ss.bytertc.engine.b bVar2 = (com.ss.bytertc.engine.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.bytertc.engine.b.class, "com.byted.broadcast.lite");
+        com.ss.bytertc.engine.b bVar2 = (com.ss.bytertc.engine.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.bytertc.engine.b_.class, "com.byted.broadcast.lite");
         this.f949g = new WeakReference<>(bVar2);
         long j = this.D;
         if (j == -1) {
@@ -595,7 +592,7 @@ public class a extends f {
         return ((AudioManager) ZeusTransformUtils.preCheckCast(context.getSystemService(MediaFormat.KEY_AUDIO), AudioManager.class, "com.byted.broadcast.lite")).isSpeakerphoneOn();
     }
 
-    public void a(com.ss.bytertc.engine.c.f fVar) {
+    public void a(com.ss.bytertc.engine.c_.f fVar) {
         c.a("RtcEngineImpl", "muteLocalAudio " + fVar.a());
         long j = this.D;
         if (j == -1) {
@@ -605,7 +602,7 @@ public class a extends f {
         }
     }
 
-    public void b(com.ss.bytertc.engine.c.f fVar) {
+    public void b(com.ss.bytertc.engine.c_.f fVar) {
         c.a("RtcEngineImpl", "muteAllRemoteAudio: " + fVar.a());
         long j = this.D;
         if (j == -1) {
@@ -615,7 +612,7 @@ public class a extends f {
         }
     }
 
-    public void a(String str, com.ss.bytertc.engine.c.f fVar) {
+    public void a(String str, com.ss.bytertc.engine.c_.f fVar) {
         c.a("RtcEngineImpl", "muteRemoteAudio, uid: " + str + " , muted: " + fVar.a());
         long j = this.D;
         if (j == -1) {
@@ -627,8 +624,8 @@ public class a extends f {
         }
     }
 
-    public int b(String str, com.ss.bytertc.engine.c.f fVar) {
-        c.a("RtcEngineImpl", "muteRemoteVideoStream, uid: " + str + " , muted: " + (fVar == com.ss.bytertc.engine.c.f.MUTE_STATE_ON));
+    public int b(String str, com.ss.bytertc.engine.c_.f fVar) {
+        c.a("RtcEngineImpl", "muteRemoteVideoStream, uid: " + str + " , muted: " + (fVar == com.ss.bytertc.engine.c_.f.MUTE_STATE_ON));
         long j = this.D;
         if (j == -1) {
             c.d("RtcEngineImpl", "native engine is invalid, muteRemoteVideo failed.");
@@ -642,7 +639,7 @@ public class a extends f {
         return 0;
     }
 
-    public void c(com.ss.bytertc.engine.c.f fVar) {
+    public void c(com.ss.bytertc.engine.c_.f fVar) {
         c.a("RtcEngineImpl", "muteLocalVideo: " + fVar.toString());
         if (this.D == -1) {
             c.d("RtcEngineImpl", "native engine is invalid, muteLocalVideoStream failed.");
@@ -650,8 +647,8 @@ public class a extends f {
         NativeFunctions.nativeMuteLocalVideo(this.D, fVar.a());
     }
 
-    public int d(com.ss.bytertc.engine.c.f fVar) {
-        c.a("RtcEngineImpl", "muteAllRemoteVideoStreams: " + (fVar == com.ss.bytertc.engine.c.f.MUTE_STATE_ON));
+    public int d(com.ss.bytertc.engine.c_.f fVar) {
+        c.a("RtcEngineImpl", "muteAllRemoteVideoStreams: " + (fVar == com.ss.bytertc.engine.c_.f.MUTE_STATE_ON));
         long j = this.D;
         if (j == -1) {
             c.d("RtcEngineImpl", "native engine is invalid, muteAllRemoteVideoStreams failed.");
@@ -739,7 +736,7 @@ public class a extends f {
         NativeFunctions.nativeUpdateLiveTranscoding(this.D, jSONObject);
     }
 
-    public int a(com.ss.bytertc.engine.c.c cVar) {
+    public int a(com.ss.bytertc.engine.c_.c cVar) {
         c.a("RtcEngineImpl", "setAudioPlaybackDevice: " + cVar.a());
         long j = this.D;
         if (j == -1) {
@@ -750,7 +747,7 @@ public class a extends f {
     }
 
     public int a(List<h> list) {
-        return a((List<h>) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"), d.a.ORIENTATION_MODE_ADAPTIVE);
+        return a((List<h>) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite"), d.a_.ORIENTATION_MODE_ADAPTIVE);
     }
 
     public int a(List<h> list, d.a aVar) {
@@ -759,12 +756,12 @@ public class a extends f {
             c.d("RtcEngineImpl", "native engine is invalid, setVideoResolutions failed.");
             return -1;
         }
-        com.ss.bytertc.engine.c.g.a().a(aVar);
-        a(com.ss.bytertc.engine.c.h.STREAM_INDEX_MAIN, list2);
+        com.ss.bytertc.engine.c_.g.a().a(aVar);
+        a(com.ss.bytertc.engine.c_.h.STREAM_INDEX_MAIN, list2);
         return 0;
     }
 
-    public int a(com.ss.bytertc.engine.c.h hVar, List<h> list) {
+    public int a(com.ss.bytertc.engine.c_.h hVar, List<h> list) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (list2 == null) {
             list2 = new ArrayList();
@@ -777,7 +774,7 @@ public class a extends f {
         Iterator it = list2.iterator();
         while (it.hasNext()) {
             h hVar2 = (h) ZeusTransformUtils.preCheckCast(it.next(), h.class, "com.byted.broadcast.lite");
-            if (hVar == com.ss.bytertc.engine.c.h.STREAM_INDEX_MAIN && !hVar2.a()) {
+            if (hVar == com.ss.bytertc.engine.c_.h.STREAM_INDEX_MAIN && !hVar2.a()) {
                 c.d("RtcEngineImpl", "setVideoResolutions with illegal params");
                 return -2;
             }
@@ -798,7 +795,7 @@ public class a extends f {
     }
 
     /* compiled from: RTCEngineImpl.java */
-    /* renamed from: com.ss.bytertc.engine.d.a$1, reason: invalid class name */
+    /* renamed from: com.ss.bytertc.engine.d_.a$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] a;
@@ -918,7 +915,7 @@ public class a extends f {
         }
     }
 
-    public void a(com.ss.bytertc.engine.c.b bVar, com.ss.bytertc.engine.c.b bVar2) {
+    public void a(com.ss.bytertc.engine.c_.b bVar, com.ss.bytertc.engine.c_.b bVar2) {
         if (this.D == -1) {
             c.d("RtcEngineImpl", "native engine is invalid, enableExternalAudioDevice failed.");
             return;
@@ -972,7 +969,7 @@ public class a extends f {
             }
             f947e.a(c);
             f947e.a(System.currentTimeMillis());
-            f947e.a(com.ss.bytertc.engine.e.a());
+            f947e.a(com.ss.bytertc.engine.e_.a());
         }
         f947e.a();
     }

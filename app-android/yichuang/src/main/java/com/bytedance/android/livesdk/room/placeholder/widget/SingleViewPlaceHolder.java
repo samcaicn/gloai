@@ -112,7 +112,7 @@ public class SingleViewPlaceHolder extends LiveRecyclableWidget implements IExte
     public final Rect b() {
         ViewGroup viewGroup = this.containerView;
         if (viewGroup != null) {
-            return new Rect(kotlin.b.a.a(viewGroup.getX()), kotlin.b.a.a(viewGroup.getY()), viewGroup.getWidth(), viewGroup.getHeight());
+            return new Rect(kotlin.b_.a.a(viewGroup.getX()), kotlin.b_.a.a(viewGroup.getY()), viewGroup.getWidth(), viewGroup.getHeight());
         }
         return new Rect(0, 0, 0, 0);
     }

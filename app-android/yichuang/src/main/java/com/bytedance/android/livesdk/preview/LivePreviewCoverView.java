@@ -29,7 +29,7 @@ import androidx.lifecycle.Observer;
 import com.airbnb.lottie.LottieAnimationView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.GsonHelper;
-import com.bytedance.android.live.base.api.callback.EmptyCallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.EmptyCallbackWrapper;
 import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.base.model.live.DislikeResult;
 import com.bytedance.android.live.base.model.preview.DouyinLabelModel;
@@ -43,7 +43,7 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.live.api.DislikeApi;
@@ -122,7 +122,7 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
     private final RelativeLayout L;
     private ILivePlayerClient M;
     private Room N;
-    private com.bytedance.android.live.liveinteract.api.c.f O;
+    private com.bytedance.android.live.liveinteract.api.c_.f O;
     private final AudioLivePreviewManager P;
     private final VideoTalkPreviewManager Q;
     private boolean R;
@@ -589,7 +589,7 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
 
         public final void a(String str) {
             if (str != null) {
-                com.bytedance.android.live.liveinteract.api.c.f fVar = LivePreviewCoverView.this.O;
+                com.bytedance.android.live.liveinteract.api.c_.f fVar = LivePreviewCoverView.this.O;
                 if (fVar != null) {
                     fVar.a(str);
                 }
@@ -1236,7 +1236,7 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
             LivePreviewCoverView.j(LivePreviewCoverView.this).setVisibility(8);
             Room n = LivePreviewCoverView.this.getN();
             if (n != null) {
-                com.bytedance.android.live.base.b.a aVar = new com.bytedance.android.live.base.b.a();
+                com.bytedance.android.live.base.b_.a aVar = new com.bytedance.android.live.base.b_.a();
                 aVar.b = n.getOwnerUserId();
                 aVar.a = n.getId();
                 aVar.c = true;
@@ -1433,7 +1433,7 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
                 room2.adRawString = this.aC;
             }
         }
-        this.O = new com.bytedance.android.live.liveinteract.api.c.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        this.O = new com.bytedance.android.live.liveinteract.api.c_.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         ILivePlayerClient iLivePlayerClient = this.M;
         if (iLivePlayerClient != null) {
             iLivePlayerClient.release();
@@ -1555,7 +1555,7 @@ public class LivePreviewCoverView extends FrameLayout implements a.a, c.a, ILive
                 }
                 livePlayerView2.getClient().unmute();
             } catch (Exception e2) {
-                com.bytedance.android.live.core.b.a.b("LivePreviewCoverView", "setMute:" + mute, (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.live.core.b_.a.b("LivePreviewCoverView", "setMute:" + mute, (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
         }
     }

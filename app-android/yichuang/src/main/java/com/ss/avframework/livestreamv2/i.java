@@ -36,7 +36,7 @@ public class i {
     private Intent D;
     private Context E;
     protected JSONObject b;
-    protected com.ss.avframework.livestreamv2.f.a c;
+    protected com.ss.avframework.livestreamv2.f_.a c;
     private JSONObject h;
     private boolean j;
     private String k;
@@ -693,7 +693,7 @@ public class i {
         return this;
     }
 
-    public com.ss.avframework.livestreamv2.f.a aG() {
+    public com.ss.avframework.livestreamv2.f_.a aG() {
         return this.c;
     }
 
@@ -906,17 +906,17 @@ public class i {
                 } else if (TextUtils.equals(hVar.Y, "main")) {
                     hVar.X = 2;
                 }
-                if (com.ss.avframework.livestreamv2.k.b.a(hVar.aa, "MediaCodec")) {
+                if (com.ss.avframework.livestreamv2.k_.b.a(hVar.aa, "MediaCodec")) {
                     hVar.Z = 2;
-                } else if (com.ss.avframework.livestreamv2.k.b.a(hVar.aa, "ffmpeg")) {
+                } else if (com.ss.avframework.livestreamv2.k_.b.a(hVar.aa, "ffmpeg")) {
                     hVar.Z = 3;
-                } else if (com.ss.avframework.livestreamv2.k.b.a(hVar.aa, "fdk-aac")) {
+                } else if (com.ss.avframework.livestreamv2.k_.b.a(hVar.aa, "fdk-aac")) {
                     hVar.Z = 1;
                 }
                 if (!TextUtils.isEmpty(hVar.ac)) {
-                    if (com.ss.avframework.livestreamv2.k.b.a(hVar.ac, "AAC-HEv2")) {
+                    if (com.ss.avframework.livestreamv2.k_.b.a(hVar.ac, "AAC-HEv2")) {
                         hVar.ab = 3;
-                    } else if (com.ss.avframework.livestreamv2.k.b.a(hVar.ac, "AAC-HE")) {
+                    } else if (com.ss.avframework.livestreamv2.k_.b.a(hVar.ac, "AAC-HE")) {
                         hVar.ab = 2;
                     } else {
                         hVar.ab = 1;
@@ -966,8 +966,8 @@ public class i {
         this.E = ZeusTransformUtils.wrapperContext(null, "com.byted.broadcast.lite");
         this.A = null;
         this.z = null;
-        this.c = new com.ss.avframework.livestreamv2.f.a() { // from class: com.ss.avframework.livestreamv2.i.1
-            @Override // com.ss.avframework.livestreamv2.f.a
+        this.c = new com.ss.avframework.livestreamv2.f_.a() { // from class: com.ss.avframework.livestreamv2.i.1
+            @Override // com.ss.avframework.livestreamv2.f_.a
             public void a(JSONObject jSONObject) {
             }
         };

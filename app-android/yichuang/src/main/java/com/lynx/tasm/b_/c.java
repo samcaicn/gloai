@@ -1,4 +1,4 @@
-package com.lynx.tasm.b;
+package com.lynx.tasm.b_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -10,7 +10,7 @@ import java.util.Map;
 public class c extends b {
     private Map<String, Object> a;
 
-    @Override // com.lynx.tasm.b.b
+    @Override // com.lynx.tasm.b_.b
     public String b() {
         return "detail";
     }
@@ -31,7 +31,7 @@ public class c extends b {
         this.a.put(str, obj);
     }
 
-    @Override // com.lynx.tasm.b.b
+    @Override // com.lynx.tasm.b_.b
     public Map<String, Object> a() {
         return this.a;
     }

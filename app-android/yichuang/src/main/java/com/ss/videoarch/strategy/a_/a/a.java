@@ -1,4 +1,4 @@
-package com.ss.videoarch.strategy.a.a;
+package com.ss.videoarch.strategy.a_.a;
 
 import android.text.TextUtils;
 import android.util.ArrayMap;
@@ -48,7 +48,7 @@ public class a {
     }
 
     /* compiled from: LiveIOEngine.java */
-    /* renamed from: com.ss.videoarch.strategy.a.a.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.videoarch.strategy.a_.a.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public class C0062a {
         private JSONObject b;
@@ -75,7 +75,7 @@ public class a {
     }
 
     public void a(com.ss.videoarch.strategy.a aVar) {
-        this.c = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+        this.c = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
     }
 
     public void a(String str) {

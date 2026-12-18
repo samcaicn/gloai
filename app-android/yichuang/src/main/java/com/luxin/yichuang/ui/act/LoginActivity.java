@@ -29,10 +29,10 @@ import com.luxin.yichuang.view.MyTabView;
 import com.six.common.app.CommonApp;
 import com.six.common.bean.UserBean;
 import com.six.common.pop.AgreementPop;
-import f.r.a.d.b1;
-import f.r.a.d.d0;
-import f.r.a.p.l;
-import f.w.a.m.i;
+import glide.r_.a.d.b1;
+import glide.r_.a.d.d0;
+import glide.r_.a.p.l;
+import glide.w_.a.m.i;
 import org.greenrobot.eventbus.ThreadMode;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -101,7 +101,7 @@ public class LoginActivity extends MyActivity {
     public TextView tvSendPhone;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public static class a implements f.w.a.i.b.a {
+    public static class a implements glide.w_.a.i.b.a {
         public final /* synthetic */ Context a;
         public final /* synthetic */ int b;
 
@@ -110,14 +110,14 @@ public class LoginActivity extends MyActivity {
             this.b = i;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             Intent intent = new Intent(this.a, (Class<?>) LoginActivity.class);
             intent.putExtra("type", this.b);
             this.a.startActivity(intent);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -209,14 +209,14 @@ public class LoginActivity extends MyActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.w.a.i.b.a {
+    public class f implements glide.w_.a.i.b.a {
         public final /* synthetic */ SYLoginRequest a;
 
         public f(SYLoginRequest sYLoginRequest) {
             this.a = sYLoginRequest;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LoginActivity loginActivity = LoginActivity.this;
             loginActivity.k = true;
@@ -224,20 +224,20 @@ public class LoginActivity extends MyActivity {
             LoginActivity.this.S(this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.w.a.i.b.a {
+    public class g implements glide.w_.a.i.b.a {
         public final /* synthetic */ SYLoginRequest a;
 
         public g(SYLoginRequest sYLoginRequest) {
             this.a = sYLoginRequest;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LoginActivity loginActivity = LoginActivity.this;
             loginActivity.k = true;
@@ -245,13 +245,13 @@ public class LoginActivity extends MyActivity {
             LoginActivity.this.S(this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     public static void i0(Context context, int i) {
-        if (f.w.a.b.b.l()) {
+        if (glide.w_.a.b.b.l()) {
             Intent intent = new Intent(context, (Class<?>) LoginActivity.class);
             intent.putExtra("type", i);
             context.startActivity(intent);
@@ -287,26 +287,26 @@ public class LoginActivity extends MyActivity {
     @Override // com.luxin.yichuang.app.MyActivity
     public void Z(UserBean userBean) {
         super.Z(userBean);
-        f.w.a.m.a.c("wechatLoginSuccess");
-        f.w.a.b.b.N(userBean);
-        f.w.a.m.b.f("登录成功");
+        glide.w_.a.m.a.c("wechatLoginSuccess");
+        glide.w_.a.b.b.N(userBean);
+        glide.w_.a.m.b.f("登录成功");
         l();
         MainActivity.C1(this);
-        q.a.a.c.c().l(new f.w.a.d.e());
+        q.a.a.c.c().l(new glide.w_.a.d.e());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final synchronized void f0(UserBean userBean) {
         if (!this.m) {
             this.m = true;
-            f.w.a.b.b.N(userBean);
+            glide.w_.a.b.b.N(userBean);
             if (i.a("is_show_set_mm") || !TextUtils.isEmpty(userBean.getPwd())) {
-                f.w.a.m.b.f("登录成功");
-                if (!f.w.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
+                glide.w_.a.m.b.f("登录成功");
+                if (!glide.w_.a.b.c.i().b(ShareZtDaoRuActivity.class)) {
                     l();
                     MainActivity.C1(this);
                 }
-                q.a.a.c.c().l(new f.w.a.d.e(2));
+                q.a.a.c.c().l(new glide.w_.a.d.e(2));
             } else {
                 l();
                 LoginSetMmActivity.I(this);
@@ -402,7 +402,7 @@ public class LoginActivity extends MyActivity {
                 return;
             case R.id.tv_phone_login /* 2131365174 */:
                 if (this.l) {
-                    if (l.d(this.etPhoneMm) && f.w.a.m.c.H(this.etCodeMm.getText().toString())) {
+                    if (l.d(this.etPhoneMm) && glide.w_.a.m.c.H(this.etCodeMm.getText().toString())) {
                         SYLoginRequest sYLoginRequest = new SYLoginRequest();
                         sYLoginRequest.setPhone(this.etPhoneMm.getText().toString());
                         sYLoginRequest.setPwd(this.etCodeMm.getText().toString());
@@ -450,7 +450,7 @@ public class LoginActivity extends MyActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.c("onDestroy");
+        glide.w_.a.m.a.c("onDestroy");
         CountDownTimer countDownTimer = this.h;
         if (countDownTimer != null) {
             countDownTimer.cancel();
@@ -481,17 +481,17 @@ public class LoginActivity extends MyActivity {
         if (!TextUtils.isEmpty(this.etPhone.getText().toString())) {
             this.etPhoneMm.setText(this.etPhone.getText().toString());
         }
-        String str = f.w.a.f.g.a.a;
-        String str2 = f.w.a.f.g.a.b;
+        String str = glide.w_.a.f.g_.a.a;
+        String str2 = glide.w_.a.f.g_.a.b;
         SpannableString spannableString = new SpannableString("已阅读并同意《用户协议》和《隐私政策》");
-        ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(f.w.a.m.c.p(2131099838));
-        ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(f.w.a.m.c.p(2131099838));
+        ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838));
+        ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838));
         spannableString.setSpan(foregroundColorSpan, 6, 12, 17);
         spannableString.setSpan(foregroundColorSpan2, 13, 19, 17);
         l();
-        spannableString.setSpan(new f.w.a.k.a(this, "用户协议", str), 6, 12, 17);
+        spannableString.setSpan(new glide.w_.a.k.a(this, "用户协议", str), 6, 12, 17);
         l();
-        spannableString.setSpan(new f.w.a.k.a(this, "隐私政策", str2), 13, 19, 17);
+        spannableString.setSpan(new glide.w_.a.k.a(this, "隐私政策", str2), 13, 19, 17);
         this.tvDefaultAgree1.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         this.tvDefaultAgree1.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvDefaultAgree1.setText(spannableString);

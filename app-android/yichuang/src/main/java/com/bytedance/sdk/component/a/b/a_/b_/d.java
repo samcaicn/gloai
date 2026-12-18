@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.b;
+package com.bytedance.sdk.component.a.b.a_.b_;
 
 import com.bytedance.sdk.component.a.b.ac;
 import java.util.LinkedHashSet;

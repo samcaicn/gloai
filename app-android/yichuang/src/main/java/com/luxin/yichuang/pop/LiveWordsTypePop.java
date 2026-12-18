@@ -15,8 +15,8 @@ import com.luxin.yichuang.adapter.LiveWordsTypePopAdapter;
 import com.luxin.yichuang.bean.LiveWordsTypeBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.i.a.a.a.g.d;
-import f.w.a.f.f;
+import glide.i_.a.a.a.g.d;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 import razerdp.basepopup.BasePopupWindow;
@@ -111,7 +111,7 @@ public class LiveWordsTypePop extends BasePopupWindow {
     }
 
     public void i0() {
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).S0(), new b());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).S0(), new b());
     }
 
     public void j0(c cVar) {

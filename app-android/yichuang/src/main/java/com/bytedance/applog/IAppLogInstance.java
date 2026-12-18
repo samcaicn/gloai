@@ -18,7 +18,7 @@ import com.bytedance.bdinstall.Level;
 import com.bytedance.bdinstall.ab;
 import com.bytedance.bdinstall.ae;
 import com.bytedance.bdinstall.am;
-import com.bytedance.bdinstall.j.d;
+import com.bytedance.bdinstall.j_.d;
 import java.net.Proxy;
 import java.util.HashMap;
 import java.util.List;

@@ -12,8 +12,8 @@ import butterknife.ButterKnife;
 import butterknife.OnClick;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.view.MyVideoView;
-import f.w.a.m.a;
-import f.w.a.m.c;
+import glide.w_.a.m.a;
+import glide.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

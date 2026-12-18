@@ -25,8 +25,8 @@ import q.b.d.m;
 import q.b.d.n;
 import q.b.d.q;
 import q.b.e.f;
-import q.b.f.d;
-import q.b.f.h;
+import q.b.f.d_;
+import q.b.f.h_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_17_035.dex */
 public class Element extends m {
@@ -285,7 +285,7 @@ public class Element extends m {
 
     public String G1() {
         StringBuilder b = c.b();
-        q.b.f.f.c(new q.b.d.a(b), this);
+        q.b.f.f_.c(new q.b.d.a(b), this);
         return c.n(b);
     }
 
@@ -386,7 +386,7 @@ public class Element extends m {
 
     public Elements N0(String str) {
         q.b.b.e.h(str);
-        return q.b.f.b.a(new d.k(str), this);
+        return q.b.f.b_.a(new d.k(str), this);
     }
 
     public boolean O0(String str) {
@@ -555,7 +555,7 @@ public class Element extends m {
     }
 
     public Element k1(String str) {
-        Element element = new Element(f.q(str, n.b(this).j()), k());
+        Element element = new Element(glide.q(str, n.b(this).j()), k());
         j1(element);
         return element;
     }
@@ -653,7 +653,7 @@ public class Element extends m {
     }
 
     public Element u0(String str) {
-        Element element = new Element(f.q(str, n.b(this).j()), k());
+        Element element = new Element(glide.q(str, n.b(this).j()), k());
         s0(element);
         return element;
     }
@@ -694,7 +694,7 @@ public class Element extends m {
 
     public Element x1(String str) {
         q.b.b.e.j(str, "tagName");
-        this.d = f.q(str, n.b(this).j());
+        this.d = glide.q(str, n.b(this).j());
         return this;
     }
 
@@ -705,7 +705,7 @@ public class Element extends m {
 
     public String y1() {
         StringBuilder b = c.b();
-        q.b.f.f.c(new a(this, b), this);
+        q.b.f.f_.c(new a(this, b), this);
         return c.n(b).trim();
     }
 

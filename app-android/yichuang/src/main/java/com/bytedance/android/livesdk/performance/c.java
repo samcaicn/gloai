@@ -57,7 +57,7 @@ public class c {
     }
 
     private void k() {
-        this.a = new PluginBroadcastReceiver() { // from class: com.bytedance.android.livesdk.performance.c.1
+        this.a = new PluginBroadcastReceiver() { // from class: com.bytedance.android.livesdk.performance.c_.1
             public void onReceive(Context context, Intent intent) {
                 if (intent == null) {
                     return;

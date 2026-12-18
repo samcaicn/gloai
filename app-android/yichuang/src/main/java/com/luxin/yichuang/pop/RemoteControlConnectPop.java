@@ -25,12 +25,12 @@ import com.meicam.sdk.NvsMakeupEffectInfo;
 import com.meicam.sdk.NvsStreamingContext;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.d.n;
-import f.r.a.d.y0;
-import f.r.a.m.d;
-import f.r.a.p.g;
-import f.w.a.g.e;
-import f.w.a.m.i;
+import glide.r_.a.d.n;
+import glide.r_.a.d.y0;
+import glide.r_.a.m.d;
+import glide.r_.a.p.g;
+import glide.w_.a.g.e;
+import glide.w_.a.m.i;
 import org.greenrobot.eventbus.ThreadMode;
 import q.a.a.c;
 import q.a.a.l;
@@ -82,16 +82,16 @@ public class RemoteControlConnectPop extends BasePopupWindow {
     public TextView tvWifiSsid;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.w.a.i.b.a {
+    public class a implements glide.w_.a.i.b.a {
         public a() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             RemoteControlConnectPop.this.i().startActivityForResult(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"), 201);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -101,7 +101,7 @@ public class RemoteControlConnectPop extends BasePopupWindow {
         public b() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             RemoteControlConnectPop.this.h0(true);
         }
@@ -129,7 +129,7 @@ public class RemoteControlConnectPop extends BasePopupWindow {
             this.tvWifiNameTip.setText("多机位手机与当前手机 需链接同一WIFI");
         } else {
             g.a(this.tvHelp);
-            this.tvHelp.setText(f.r.a.b.a.a("control_use_course"));
+            this.tvHelp.setText(glide.r_.a.b.a.a("control_use_course"));
             this.tvTitie.setText("等待遥控连接中");
             this.tvQrCodeText.setText("请用遥控手机扫码\n遥控手机->首页-遥控->本机当遥控器->扫码");
             this.tvWifiNameTip.setText("遥控手机与当前手机 需链接同一WIFI");
@@ -172,7 +172,7 @@ public class RemoteControlConnectPop extends BasePopupWindow {
         if (TextUtils.isEmpty(ssid) || "<unknown ssid>".equalsIgnoreCase(ssid)) {
             this.tvWifiSsid.setText("WIFI名称：点击刷新获取");
             if (z) {
-                f.w.a.m.b.f("刷新失败");
+                glide.w_.a.m.b.f("刷新失败");
                 return;
             }
             return;
@@ -181,10 +181,10 @@ public class RemoteControlConnectPop extends BasePopupWindow {
         String str = "WIFI名称：" + replace;
         SpannableString spannableString = new SpannableString(str);
         int indexOf = str.indexOf(replace);
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, replace.length() + indexOf, 17);
+        spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf, replace.length() + indexOf, 17);
         this.tvWifiSsid.setText(spannableString);
         if (z) {
-            f.w.a.m.b.f("刷新成功");
+            glide.w_.a.m.b.f("刷新成功");
         }
     }
 
@@ -196,12 +196,12 @@ public class RemoteControlConnectPop extends BasePopupWindow {
             String str = "IP地址：" + g0;
             SpannableString spannableString = new SpannableString(str);
             int indexOf = str.indexOf(g0);
-            spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, g0.length() + indexOf, 17);
+            spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf, g0.length() + indexOf, 17);
         }
         if (this.m == 0) {
-            b2 = f.m.c.n.a.b("易创相机遥控器提词UID:" + f.w.a.b.b.i() + ";Ip:" + g0() + ";Type:1;TaibenId:" + i.d("taiben_recently_edit_id", 1), 450, 450, null);
+            b2 = glide.m_.c.n.a.b("易创相机遥控器提词UID:" + glide.w_.a.b.b.i() + ";Ip:" + g0() + ";Type:1;TaibenId:" + i.d("taiben_recently_edit_id", 1), 450, 450, null);
         } else {
-            b2 = f.m.c.n.a.b("易创相机遥控器提词UID:" + f.w.a.b.b.i() + ";Ip:" + g0() + ";Type:1;TaibenId:" + i.d("taiben_recently_edit_id", 1) + ";djw", 450, 450, null);
+            b2 = glide.m_.c.n.a.b("易创相机遥控器提词UID:" + glide.w_.a.b.b.i() + ";Ip:" + g0() + ";Type:1;TaibenId:" + i.d("taiben_recently_edit_id", 1) + ";djw", 450, 450, null);
         }
         this.ivQrCode.setImageBitmap(b2);
         if (this.l == 0) {
@@ -271,7 +271,7 @@ public class RemoteControlConnectPop extends BasePopupWindow {
                 k0(1);
                 return;
             case R.id.tv_help /* 2131364870 */:
-                f.r.a.p.h0.a.b(i(), "control_use_course");
+                glide.r_.a.p.h0.a.b(i(), "control_use_course");
                 f();
                 return;
             case R.id.tv_referrer /* 2131365244 */:
@@ -279,7 +279,7 @@ public class RemoteControlConnectPop extends BasePopupWindow {
                     h0(true);
                     return;
                 } else if (f0()) {
-                    new f.w.a.g.c(i()).b(new b(), "android.permission.ACCESS_FINE_LOCATION");
+                    new glide.w_.a.g.c(i()).b(new b(), "android.permission.ACCESS_FINE_LOCATION");
                     return;
                 } else {
                     j0();
@@ -305,12 +305,12 @@ public class RemoteControlConnectPop extends BasePopupWindow {
     }
 
     @l(threadMode = ThreadMode.MAIN)
-    public void soketConnectState(f.r.a.d.l lVar) {
+    public void soketConnectState(glide.r_.a.d.l lVar) {
         lVar.a();
         if (lVar.a() != 3) {
             return;
         }
         f();
-        f.w.a.m.b.f("连接成功!");
+        glide.w_.a.m.b.f("连接成功!");
     }
 }

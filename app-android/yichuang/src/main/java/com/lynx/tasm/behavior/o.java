@@ -61,7 +61,7 @@ public class o extends LayoutContext {
         createShadowNode.c(i);
         createShadowNode.b(str);
         createShadowNode.a(this.a);
-        createShadowNode.a(com.lynx.tasm.b.a.a(readableArray2));
+        createShadowNode.a(com.lynx.tasm.b_.a.a(readableArray2));
         this.e.a(createShadowNode);
         if (!c()) {
             createShadowNode.a(j);

@@ -1,9 +1,9 @@
-package com.bytedance.sdk.component.a.b.a.b;
+package com.bytedance.sdk.component.a.b.a_.b_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.throttle.CongestionController;
 import com.bytedance.sdk.component.a.a.l;
-import com.bytedance.sdk.component.a.b.a.e.g;
+import com.bytedance.sdk.component.a.b.a_.e.g;
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.ac;
 import com.bytedance.sdk.component.a.b.i;
@@ -46,7 +46,7 @@ public final class c extends g.b implements i {
     private Socket j;
     private q k;
     private w l;
-    private com.bytedance.sdk.component.a.b.a.e.g m;
+    private com.bytedance.sdk.component.a.b.a_.e.g m;
     private com.bytedance.sdk.component.a.a.e n;
     private com.bytedance.sdk.component.a.a.d o;
 
@@ -66,20 +66,20 @@ public final class c extends g.b implements i {
             Method dump skipped, instructions count: 314
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a.b.c.a(int, int, int, boolean, com.bytedance.sdk.component.a.b.e, com.bytedance.sdk.component.a.b.p):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a_.b_.c.a(int, int, int, boolean, com.bytedance.sdk.component.a.b.e, com.bytedance.sdk.component.a.b.p):void");
     }
 
     private void a(int i, int i2, int i3, com.bytedance.sdk.component.a.b.e eVar, p pVar) throws IOException {
         com.bytedance.sdk.component.a.b.e eVar2 = (com.bytedance.sdk.component.a.b.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.sdk.component.a.b.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         y f = f();
-        s a = f.a();
+        s a = glide.a();
         for (int i4 = 0; i4 < 21; i4++) {
             a(i, i2, eVar2, pVar);
             f = a(i2, i3, f, a);
             if (f == null) {
                 return;
             }
-            com.bytedance.sdk.component.a.b.a.c.a(this.i);
+            com.bytedance.sdk.component.a.b.a_.c_.a(this.i);
             this.i = null;
             this.o = null;
             this.n = null;
@@ -94,7 +94,7 @@ public final class c extends g.b implements i {
         pVar.a(eVar2, this.h.c(), b);
         this.i.setSoTimeout(i2);
         try {
-            com.bytedance.sdk.component.a.b.a.g.e.b().a(this.i, this.h.c(), i);
+            com.bytedance.sdk.component.a.b.a_.g.e.b().a(this.i, this.h.c(), i);
             try {
                 this.n = l.a(l.b(this.i));
                 this.o = l.a(l.a(this.i));
@@ -122,7 +122,7 @@ public final class c extends g.b implements i {
         pVar.a(eVar2, this.k);
         if (this.l == w.HTTP_2) {
             this.j.setSoTimeout(0);
-            com.bytedance.sdk.component.a.b.a.e.g a = new g.a(true).a(this.j, this.h.a().a().g(), this.n, this.o).a(this).a();
+            com.bytedance.sdk.component.a.b.a_.e.g a = new g.a(true).a(this.j, this.h.a().a().g(), this.n, this.o).a(this).a();
             this.m = a;
             a.c();
         }
@@ -144,27 +144,27 @@ public final class c extends g.b implements i {
         try {
             k a2 = bVar.a(sSLSocket);
             if (a2.d()) {
-                com.bytedance.sdk.component.a.b.a.g.e.b().a(sSLSocket, a.a().g(), a.e());
+                com.bytedance.sdk.component.a.b.a_.g.e.b().a(sSLSocket, a.a().g(), a.e());
             }
             sSLSocket.startHandshake();
             q a3 = q.a(sSLSocket.getSession());
             if (!a.j().verify(a.a().g(), sSLSocket.getSession())) {
                 X509Certificate x509Certificate = (X509Certificate) ZeusTransformUtils.preCheckCast(a3.c().get(0), X509Certificate.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-                throw new SSLPeerUnverifiedException("Hostname " + a.a().g() + " not verified:\n    certificate: " + com.bytedance.sdk.component.a.b.g.a((Certificate) x509Certificate) + "\n    DN: " + x509Certificate.getSubjectDN().getName() + "\n    subjectAltNames: " + com.bytedance.sdk.component.a.b.a.i.e.a(x509Certificate));
+                throw new SSLPeerUnverifiedException("Hostname " + a.a().g() + " not verified:\n    certificate: " + com.bytedance.sdk.component.a.b.g.a((Certificate) x509Certificate) + "\n    DN: " + x509Certificate.getSubjectDN().getName() + "\n    subjectAltNames: " + com.bytedance.sdk.component.a.b.a_.i.e.a(x509Certificate));
             }
             a.k().a(a.a().g(), a3.c());
-            String a4 = a2.d() ? com.bytedance.sdk.component.a.b.a.g.e.b().a(sSLSocket) : null;
+            String a4 = a2.d() ? com.bytedance.sdk.component.a.b.a_.g.e.b().a(sSLSocket) : null;
             this.j = sSLSocket;
             this.n = l.a(l.b(sSLSocket));
             this.o = l.a(l.a(this.j));
             this.k = a3;
             this.l = a4 != null ? w.a(a4) : w.HTTP_1_1;
             if (sSLSocket != null) {
-                com.bytedance.sdk.component.a.b.a.g.e.b().b(sSLSocket);
+                com.bytedance.sdk.component.a.b.a_.g.e.b().b(sSLSocket);
             }
         } catch (AssertionError e2) {
             e = e2;
-            if (!com.bytedance.sdk.component.a.b.a.c.a(e)) {
+            if (!com.bytedance.sdk.component.a.b.a_.c_.a(e)) {
                 throw e;
             }
             throw new IOException(e);
@@ -172,28 +172,28 @@ public final class c extends g.b implements i {
             th = th2;
             sSLSocket2 = sSLSocket;
             if (sSLSocket2 != null) {
-                com.bytedance.sdk.component.a.b.a.g.e.b().b(sSLSocket2);
+                com.bytedance.sdk.component.a.b.a_.g.e.b().b(sSLSocket2);
             }
-            com.bytedance.sdk.component.a.b.a.c.a((Socket) sSLSocket2);
+            com.bytedance.sdk.component.a.b.a_.c_.a((Socket) sSLSocket2);
             throw th;
         }
     }
 
     private y a(int i, int i2, y yVar, s sVar) throws IOException {
-        String str = "CONNECT " + com.bytedance.sdk.component.a.b.a.c.a(sVar, true) + " HTTP/1.1";
+        String str = "CONNECT " + com.bytedance.sdk.component.a.b.a_.c_.a(sVar, true) + " HTTP/1.1";
         while (true) {
-            com.bytedance.sdk.component.a.b.a.d.a aVar = new com.bytedance.sdk.component.a.b.a.d.a(null, null, this.n, this.o);
+            com.bytedance.sdk.component.a.b.a_.d_.a aVar = new com.bytedance.sdk.component.a.b.a_.d_.a(null, null, this.n, this.o);
             this.n.a().a(i, TimeUnit.MILLISECONDS);
             this.o.a().a(i2, TimeUnit.MILLISECONDS);
             aVar.a(yVar.c(), str);
             aVar.b();
             aa a = aVar.a(false).a(yVar).a();
-            long a2 = com.bytedance.sdk.component.a.b.a.c.e.a(a);
+            long a2 = com.bytedance.sdk.component.a.b.a_.c_.e.a(a);
             if (a2 == -1) {
                 a2 = 0;
             }
             com.bytedance.sdk.component.a.a.s b = aVar.b(a2);
-            com.bytedance.sdk.component.a.b.a.c.b(b, CongestionController.MAX_REQUEST_FREQUENCY_REALTIME, TimeUnit.MILLISECONDS);
+            com.bytedance.sdk.component.a.b.a_.c_.b(b, CongestionController.MAX_REQUEST_FREQUENCY_REALTIME, TimeUnit.MILLISECONDS);
             b.close();
             int c = a.c();
             if (c == 200) {
@@ -218,17 +218,17 @@ public final class c extends g.b implements i {
     }
 
     private y f() {
-        return new y.a().a(this.h.a().a()).a("Host", com.bytedance.sdk.component.a.b.a.c.a(this.h.a().a(), true)).a("Proxy-Connection", "Keep-Alive").a("User-Agent", com.bytedance.sdk.component.a.b.a.d.a()).b();
+        return new y.a().a(this.h.a().a()).a("Host", com.bytedance.sdk.component.a.b.a_.c_.a(this.h.a().a(), true)).a("Proxy-Connection", "Keep-Alive").a("User-Agent", com.bytedance.sdk.component.a.b.a_.d_.a()).b();
     }
 
     public boolean a(com.bytedance.sdk.component.a.b.a aVar, ac acVar) {
-        if (this.d.size() >= this.c || this.a || !com.bytedance.sdk.component.a.b.a.a.a.a(this.h.a(), aVar)) {
+        if (this.d.size() >= this.c || this.a || !com.bytedance.sdk.component.a.b.a_.a_.a.a(this.h.a(), aVar)) {
             return false;
         }
         if (aVar.a().g().equals(a().a().a().g())) {
             return true;
         }
-        if (this.m == null || acVar == null || acVar.b().type() != Proxy.Type.DIRECT || this.h.b().type() != Proxy.Type.DIRECT || !this.h.c().equals(acVar.c()) || acVar.a().j() != com.bytedance.sdk.component.a.b.a.i.e.a || !a(aVar.a())) {
+        if (this.m == null || acVar == null || acVar.b().type() != Proxy.Type.DIRECT || this.h.b().type() != Proxy.Type.DIRECT || !this.h.c().equals(acVar.c()) || acVar.a().j() != com.bytedance.sdk.component.a.b.a_.i.e.a || !a(aVar.a())) {
             return false;
         }
         try {
@@ -246,19 +246,19 @@ public final class c extends g.b implements i {
         if (sVar.g().equals(this.h.a().a().g())) {
             return true;
         }
-        return this.k != null && com.bytedance.sdk.component.a.b.a.i.e.a.a(sVar.g(), (X509Certificate) ZeusTransformUtils.preCheckCast(this.k.c().get(0), X509Certificate.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        return this.k != null && com.bytedance.sdk.component.a.b.a_.i.e.a.a(sVar.g(), (X509Certificate) ZeusTransformUtils.preCheckCast(this.k.c().get(0), X509Certificate.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    public com.bytedance.sdk.component.a.b.a.c.c a(v vVar, t.a aVar, g gVar) throws SocketException {
+    public com.bytedance.sdk.component.a.b.a_.c_.c a(v vVar, t.a aVar, g gVar) throws SocketException {
         t.a aVar2 = (t.a) ZeusTransformUtils.wrapperContextForParams(aVar, t.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        com.bytedance.sdk.component.a.b.a.e.g gVar2 = this.m;
+        com.bytedance.sdk.component.a.b.a_.e.g gVar2 = this.m;
         if (gVar2 != null) {
-            return new com.bytedance.sdk.component.a.b.a.e.f(vVar, aVar2, gVar, gVar2);
+            return new com.bytedance.sdk.component.a.b.a_.e.f(vVar, aVar2, gVar, gVar2);
         }
         this.j.setSoTimeout(aVar2.c());
         this.n.a().a(aVar2.c(), TimeUnit.MILLISECONDS);
         this.o.a().a(aVar2.d(), TimeUnit.MILLISECONDS);
-        return new com.bytedance.sdk.component.a.b.a.d.a(vVar, gVar, this.n, this.o);
+        return new com.bytedance.sdk.component.a.b.a_.d_.a(vVar, gVar, this.n, this.o);
     }
 
     @Override // com.bytedance.sdk.component.a.b.i
@@ -294,13 +294,13 @@ public final class c extends g.b implements i {
         return true;
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.e.g.b
-    public void a(com.bytedance.sdk.component.a.b.a.e.i iVar) throws IOException {
-        iVar.a(com.bytedance.sdk.component.a.b.a.e.b.REFUSED_STREAM);
+    @Override // com.bytedance.sdk.component.a.b.a_.e.g.b
+    public void a(com.bytedance.sdk.component.a.b.a_.e.i iVar) throws IOException {
+        iVar.a(com.bytedance.sdk.component.a.b.a_.e.b.REFUSED_STREAM);
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.e.g.b
-    public void a(com.bytedance.sdk.component.a.b.a.e.g gVar) {
+    @Override // com.bytedance.sdk.component.a.b.a_.e.g.b
+    public void a(com.bytedance.sdk.component.a.b.a_.e.g gVar) {
         synchronized (this.g) {
             this.c = gVar.a();
         }

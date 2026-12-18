@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -10,8 +10,8 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* compiled from: Constants.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class a {
-    private static final r<SharedPreferences> a = new r<SharedPreferences>() { // from class: com.bytedance.bdinstall.l.a.1
-        @Override // com.bytedance.bdinstall.l.r
+    private static final r<SharedPreferences> a = new r<SharedPreferences>() { // from class: com.bytedance.bdinstall.l_.a.1
+        @Override // com.bytedance.bdinstall.l_.r
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public SharedPreferences create(Object... objArr) {
             return ((Context) ZeusTransformUtils.preCheckCast(objArr[0], Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getSharedPreferences("ug_install_settings_pref", 0);

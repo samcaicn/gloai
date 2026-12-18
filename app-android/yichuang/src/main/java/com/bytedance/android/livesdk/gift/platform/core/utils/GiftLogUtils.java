@@ -149,7 +149,7 @@ public final class GiftLogUtils {
         String convertPageTypeToChinese = GiftPage.convertPageTypeToChinese(i);
         l.b(convertPageTypeToChinese, "GiftPage.convertPageTypeToChinese(pageType)");
         map.put("tab_name", convertPageTypeToChinese);
-        map.put("tab_location", String.valueOf(f.m() + 1));
+        map.put("tab_location", String.valueOf(glide.m() + 1));
         GiftContext a6 = com.bytedance.android.livesdk.gift.util.a.a();
         if (a6 != null && (v = a6.v()) != null) {
             num2 = (Integer) ZeusTransformUtils.preCheckCast(v.a(), Integer.class, "com.byted.broadcast.lite");
@@ -183,13 +183,13 @@ public final class GiftLogUtils {
             num = Integer.valueOf(rowLocation.getEndRowLocation());
         }
         map.put("end_row_location", String.valueOf(num));
-        GiftPage h = f.h();
+        GiftPage h = glide.h();
         if (h != null) {
             String convertPageTypeToChinese = GiftPage.convertPageTypeToChinese(h.pageType);
             l.b(convertPageTypeToChinese, "GiftPage.convertPageTypeToChinese(pageType)");
             map.put("tab_name", convertPageTypeToChinese);
         }
-        map.put("tab_location", String.valueOf(f.m() + 1));
+        map.put("tab_location", String.valueOf(glide.m() + 1));
         GiftContext a4 = com.bytedance.android.livesdk.gift.util.a.a();
         if (a4 == null || (t = a4.t()) == null || (str = (String) ZeusTransformUtils.preCheckCast(t.a(), String.class, "com.byted.broadcast.lite")) == null) {
             str = "";
@@ -247,7 +247,7 @@ public final class GiftLogUtils {
         String linkAnchorCount = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getLinkAnchorCount();
         l.b(linkAnchorCount, "ServiceManager.getServic…ass.java).linkAnchorCount");
         map.put("anchor_cnt", linkAnchorCount);
-        map.put("is_prop_show", (f.c() != 5 || f.e().size() <= 0) ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
+        map.put("is_prop_show", (glide.c() != 5 || glide.e().size() <= 0) ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
         GiftContext a3 = com.bytedance.android.livesdk.gift.util.a.a();
         map.put("start_row_location", String.valueOf((a3 == null || (s2 = a3.s()) == null || (rowLocation2 = (RowLocation) ZeusTransformUtils.preCheckCast(s2.a(), RowLocation.class, "com.byted.broadcast.lite")) == null) ? null : Integer.valueOf(rowLocation2.getStartRowLocation())));
         GiftContext a4 = com.bytedance.android.livesdk.gift.util.a.a();
@@ -280,7 +280,7 @@ public final class GiftLogUtils {
         l.b(convertPageTypeToChinese2, "GiftPage.convertPageTypeToChinese(fromTabType)");
         map.put("from_tab_name", convertPageTypeToChinese2);
         map.put("is_tab_switch", i3 == i4 ? IHostAction.IBeautyValueChangeService.GENDER_MALE : IHostAction.IBeautyValueChangeService.GENDER_FEMALE);
-        map.put("tab_location", String.valueOf(f.m() + 1));
+        map.put("tab_location", String.valueOf(glide.m() + 1));
         map.put("from_page", String.valueOf(i2 + 1));
         GiftContext a2 = com.bytedance.android.livesdk.gift.util.a.a();
         if (a2 == null || (t = a2.t()) == null || (str3 = (String) ZeusTransformUtils.preCheckCast(t.a(), String.class, "com.byted.broadcast.lite")) == null) {
@@ -300,7 +300,7 @@ public final class GiftLogUtils {
         l.d(str, "vsSeasonID");
         n[] nVarArr = new n[7];
         nVarArr[0] = t.a("tab_name", GiftPage.convertPageTypeToChinese(i));
-        nVarArr[1] = t.a("tab_location", String.valueOf(f.m() + 1));
+        nVarArr[1] = t.a("tab_location", String.valueOf(glide.m() + 1));
         nVarArr[2] = t.a("start_row_location", String.valueOf(intRange.getFirst()));
         nVarArr[3] = t.a("end_row_location", String.valueOf(intRange.getLast()));
         nVarArr[4] = t.a("scroll_rows", String.valueOf((intRange.getLast() - intRange.getFirst()) + 1));
@@ -319,9 +319,9 @@ public final class GiftLogUtils {
         b2.put("user_id", b3);
         b2.put("is_vs", String.valueOf(i3));
         b2.put("vs_season_id", str);
-        b<?> d = f.d();
+        b<?> d = glide.d();
         String str3 = ZeusTransformUtils.instanceOf(d != null ? d.y() : null, Prop.class) ? "prop_id" : "gift_id";
-        b<?> d2 = f.d();
+        b<?> d2 = glide.d();
         b2.put(str3, String.valueOf(d2 != null ? Long.valueOf(d2.s()) : null));
         h.a().a("gift_panel_scroll", b2, new Object[]{new s(), Room.class});
     }
@@ -357,8 +357,8 @@ public final class GiftLogUtils {
         int linkMode = ((IInteractService) ZeusTransformUtils.preCheckCast(a2, IInteractService.class, "com.byted.broadcast.lite")).getLinkMode();
         n[] nVarArr = new n[10];
         nVarArr[0] = t.a("user_id", b2.toString());
-        nVarArr[1] = t.a("tab_name", GiftPage.convertPageTypeToChinese(f.c()));
-        nVarArr[2] = t.a("tab_location", String.valueOf(f.m() + 1));
+        nVarArr[1] = t.a("tab_name", GiftPage.convertPageTypeToChinese(glide.c()));
+        nVarArr[2] = t.a("tab_location", String.valueOf(glide.m() + 1));
         nVarArr[3] = t.a("page_location", String.valueOf((i4 / 8) + i6));
         int[] iArr = c;
         if (i6 == 0) {
@@ -416,8 +416,8 @@ public final class GiftLogUtils {
                 b2.put("anchor_id", room.getOwnerUserId().toString());
                 b2.put(DefaultLivePlayerActivity.ROOM_ID, String.valueOf(room.getId()));
             }
-            b2.put("gift_tab_from", String.valueOf(f.c()));
-            String convertPageTypeToChinese = GiftPage.convertPageTypeToChinese(f.c());
+            b2.put("gift_tab_from", String.valueOf(glide.c()));
+            String convertPageTypeToChinese = GiftPage.convertPageTypeToChinese(glide.c());
             l.b(convertPageTypeToChinese, "GiftPage.convertPageTypeToChinese(getCurrentTab())");
             b2.put("tab_name", convertPageTypeToChinese);
             giftLogUtils.a(room, obj, i, aVar, user, z, b2);
@@ -465,7 +465,7 @@ public final class GiftLogUtils {
                 str4 = str2;
             }
             map2.put("gift_dialog_request_id", str4);
-            map2.put("tab_location", String.valueOf(f.m() + 1));
+            map2.put("tab_location", String.valueOf(glide.m() + 1));
             int i3 = i2 % 8;
             int i4 = i3 == 0 ? 0 : 1;
             map2.put("page_location", String.valueOf((i2 / 8) + i4));
@@ -542,7 +542,7 @@ public final class GiftLogUtils {
             }
             map.put("gift_dialog_request_id", str3);
             map.put("gift_tab_from", String.valueOf(i));
-            map.put("tab_location", String.valueOf(f.m() + 1));
+            map.put("tab_location", String.valueOf(glide.m() + 1));
             int i4 = i3 % 8;
             int i5 = i4 == 0 ? 0 : 1;
             map.put("page_location", String.valueOf((i3 / 8) + i5));
@@ -598,8 +598,8 @@ public final class GiftLogUtils {
         int i6 = i5 == 0 ? 0 : 1;
         n[] nVarArr = new n[10];
         nVarArr[0] = t.a("user_id", b2.toString());
-        nVarArr[1] = t.a("tab_name", GiftPage.convertPageTypeToChinese(f.c()));
-        nVarArr[2] = t.a("tab_location", String.valueOf(f.m() + 1));
+        nVarArr[1] = t.a("tab_name", GiftPage.convertPageTypeToChinese(glide.c()));
+        nVarArr[2] = t.a("tab_location", String.valueOf(glide.m() + 1));
         nVarArr[3] = t.a("page_location", String.valueOf((i4 / 8) + i6));
         int[] iArr = c;
         if (i6 == 0) {
@@ -633,8 +633,8 @@ public final class GiftLogUtils {
         w<String> t;
         n[] nVarArr = new n[4];
         nVarArr[0] = t.a("user_id", ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b().toString());
-        nVarArr[1] = t.a("tab_name", GiftPage.convertPageTypeToChinese(f.c()));
-        nVarArr[2] = t.a("tab_location", String.valueOf(f.m() + 1));
+        nVarArr[1] = t.a("tab_name", GiftPage.convertPageTypeToChinese(glide.c()));
+        nVarArr[2] = t.a("tab_location", String.valueOf(glide.m() + 1));
         GiftContext a2 = com.bytedance.android.livesdk.gift.util.a.a();
         if (a2 == null || (t = a2.t()) == null || (str = (String) ZeusTransformUtils.preCheckCast(t.a(), String.class, "com.byted.broadcast.lite")) == null) {
             str = "";

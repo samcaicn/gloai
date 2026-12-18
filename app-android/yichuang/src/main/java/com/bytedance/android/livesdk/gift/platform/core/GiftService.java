@@ -47,7 +47,7 @@ import com.bytedance.android.livesdkapi.depend.live.gift.ILiveGiftPlayController
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.Widget;
 import com.google.gson.reflect.TypeToken;
-import com.ss.ugc.live.a.a.e;
+import com.ss.ugc.live.a.a.e_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -86,7 +86,7 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
     public void initGiftResourceManager(Context context) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         e.a aVar = new e.a(context2);
-        aVar.a(new com.bytedance.android.livesdk.gift.platform.core.a.c());
+        aVar.a(new com.bytedance.android.livesdk.gift.platform.core.a_.c());
         aVar.a(new com.bytedance.android.livesdk.gift.platform.business.effect.assets.a(context2));
         aVar.b(5);
         aVar.a(((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.gift.util.a.c().b(GiftConfigKey.KEY_CORE_DOWNLOAD_RES_MAX_TASK_COUNT, 3), Integer.class, "com.byted.broadcast.lite")).intValue());
@@ -144,10 +144,10 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
         GiftManager.inst().syncGiftList(eVar, j, i, z, str);
     }
 
-    public Dialog getGiftGuideDialog(Context context, Room room, com.bytedance.android.live.base.model.user.h hVar, com.bytedance.android.live.gift.b.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.a aVar) {
+    public Dialog getGiftGuideDialog(Context context, Room room, com.bytedance.android.live.base.model.user.h hVar, com.bytedance.android.live.gift.b_.b bVar, long j, String str, long j2, String str2, com.bytedance.ies.sdk.widgets.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.base.model.user.h hVar2 = (com.bytedance.android.live.base.model.user.h) ZeusTransformUtils.wrapperContextForParams(hVar, com.bytedance.android.live.base.model.user.h.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.gift.b.b bVar2 = (com.bytedance.android.live.gift.b.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.gift.b.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.gift.b_.b bVar2 = (com.bytedance.android.live.gift.b_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.gift.b_.b.class, "com.byted.broadcast.lite");
         GuideDialogFactory guideDialogFactory = this.mGuideDialogFactory;
         if (guideDialogFactory != null) {
             return guideDialogFactory.a(context2, room, hVar2, bVar2, j, str, j2, str2, aVar);
@@ -163,7 +163,7 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
         }
     }
 
-    public com.bytedance.android.live.gift.b.a getGiftGuidePresenter(com.bytedance.ies.sdk.widgets.a aVar) {
+    public com.bytedance.android.live.gift.b_.a getGiftGuidePresenter(com.bytedance.ies.sdk.widgets.a aVar) {
         GuidePresenterFactory guidePresenterFactory = this.mGuidePresenterFactory;
         if (guidePresenterFactory != null) {
             return guidePresenterFactory.a(aVar);
@@ -212,7 +212,7 @@ public class GiftService implements com.bytedance.android.live.base.c, IGiftCore
     }
 
     public Observable<com.bytedance.android.live.network.response.d<com.bytedance.android.livesdk.gift.model.j>> sendGift(long j, long j2, String str, int i) {
-        return ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).send(j, j2, str, i, 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, j2);
+        return ((GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite")).send(j, j2, str, i, 0, com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1, j2);
     }
 
     public Single<com.bytedance.android.livesdk.gift.model.j> sendGiftInternal(long j, int i, int i2) {

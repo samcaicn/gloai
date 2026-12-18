@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.liveinteract.api.c.f;
+import com.bytedance.android.live.liveinteract.api.c_.f;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkAnchorApi;
 import com.bytedance.android.live.liveinteract.plantform.model.i;
 import com.bytedance.android.live.liveinteract.videotalk.adapter.VideoCameraRoomWindowAdapterV2;
@@ -337,7 +337,7 @@ public final class CameraTalkRoomNewFeedView extends FrameLayout implements IInt
             long optLong = appData.optLong("timestamp");
             if (optLong != this.i && appData.has("ver")) {
                 this.i = optLong;
-                SeiAppData b2 = f.b(appData);
+                SeiAppData b2 = glide.b(appData);
                 l.b(b2, "createSei(appData)");
                 a(b2);
             }
@@ -347,7 +347,7 @@ public final class CameraTalkRoomNewFeedView extends FrameLayout implements IInt
     public void onOnlineListChanged() {
         Room room = this.f4405c;
         if (room != null) {
-            Disposable subscribe = ((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 2, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(c.f4407a, Consumer.class, "com.byted.broadcast.lite"));
+            Disposable subscribe = ((LinkAnchorApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAnchorApi.class), LinkAnchorApi.class, "com.byted.broadcast.lite")).getAllList(room.getId(), room.getOwnerUserId(), 2, 0, false).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(c.f4407a, Consumer.class, "com.byted.broadcast.lite"));
             (subscribe != null ? Boolean.valueOf(this.e.add(subscribe)) : null).booleanValue();
         }
     }

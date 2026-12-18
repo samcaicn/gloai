@@ -2,7 +2,7 @@ package com.bytedance.android.live.saas.middleware.applog.pangle;
 
 import android.content.Context;
 import com.bytedance.android.live.saas.middleware.BDLiveSdk;
-import com.bytedance.sdk.component.b.a;
+import com.bytedance.sdk.component.b.a_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.concurrent.TimeUnit;
 

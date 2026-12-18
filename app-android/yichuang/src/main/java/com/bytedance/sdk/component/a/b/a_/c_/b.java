@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.c;
+package com.bytedance.sdk.component.a.b.a_.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.component.a.a.r;
@@ -23,15 +23,15 @@ public final class b implements t {
         aa a2;
         g gVar = (g) ZeusTransformUtils.preCheckCast((t.a) ZeusTransformUtils.wrapperContextForParams(aVar, t.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), g.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         c g = gVar.g();
-        com.bytedance.sdk.component.a.b.a.b.g f = gVar.f();
-        com.bytedance.sdk.component.a.b.a.b.c cVar = (com.bytedance.sdk.component.a.b.a.b.c) ZeusTransformUtils.preCheckCast(gVar.e(), com.bytedance.sdk.component.a.b.a.b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.bytedance.sdk.component.a.b.a_.b_.g f = gVar.f();
+        com.bytedance.sdk.component.a.b.a_.b_.c cVar = (com.bytedance.sdk.component.a.b.a_.b_.c) ZeusTransformUtils.preCheckCast(gVar.e(), com.bytedance.sdk.component.a.b.a_.b_.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         y a3 = gVar.a();
         long currentTimeMillis = System.currentTimeMillis();
         gVar.h().c(gVar.call());
         g.a(a3);
         gVar.h().a(gVar.call(), a3);
         aa.a aVar2 = null;
-        if (f.c(a3.b()) && a3.d() != null) {
+        if (glide.c(a3.b()) && a3.d() != null) {
             if ("100-continue".equalsIgnoreCase(a3.a("Expect"))) {
                 g.a();
                 gVar.h().e(gVar.call());
@@ -45,7 +45,7 @@ public final class b implements t {
                 a4.close();
                 gVar.h().a(gVar.call(), aVar3.a);
             } else if (!cVar.d()) {
-                f.d();
+                glide.d();
             }
         }
         g.b();
@@ -53,16 +53,16 @@ public final class b implements t {
             gVar.h().e(gVar.call());
             aVar2 = g.a(false);
         }
-        aa a5 = aVar2.a(a3).a(f.b().c()).a(currentTimeMillis).b(System.currentTimeMillis()).a();
+        aa a5 = aVar2.a(a3).a(glide.b().c()).a(currentTimeMillis).b(System.currentTimeMillis()).a();
         gVar.h().a(gVar.call(), a5);
         int c = a5.c();
         if (this.a && c == 101) {
-            a2 = a5.i().a(com.bytedance.sdk.component.a.b.a.c.c).a();
+            a2 = a5.i().a(com.bytedance.sdk.component.a.b.a_.c_.c).a();
         } else {
             a2 = a5.i().a(g.a(a5)).a();
         }
         if ("close".equalsIgnoreCase(a2.a().a("Connection")) || "close".equalsIgnoreCase(a2.a("Connection"))) {
-            f.d();
+            glide.d();
         }
         if ((c != 204 && c != 205) || a2.h().b() <= 0) {
             return a2;

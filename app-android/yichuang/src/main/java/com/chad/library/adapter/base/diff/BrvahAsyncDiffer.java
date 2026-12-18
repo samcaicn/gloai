@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListUpdateCallback;
 import com.bytedance.android.livehostapi.business.IHostShare;
 import com.chad.library.adapter.base.BaseQuickAdapter;
-import f.i.a.a.a.e.b;
+import glide.i_.a.a.a.e.b;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -37,7 +37,7 @@ public final class BrvahAsyncDiffer<T> {
     public final BaseQuickAdapter<T, ?> f46912f;
 
     /* renamed from: g, reason: collision with root package name */
-    public final f.i.a.a.a.e.a<T> f46913g;
+    public final glide.i_.a.a.a.e.a<T> f46913g;
 
     /* compiled from: BrvahAsyncDiffer.kt */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
@@ -48,16 +48,16 @@ public final class BrvahAsyncDiffer<T> {
 
         @Override // java.util.concurrent.Executor
         public void execute(Runnable runnable) {
-            f.f(runnable, IHostShare.ShareType.COMMAND);
+            glide.f(runnable, IHostShare.ShareType.COMMAND);
             this.f46914a.post(runnable);
         }
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r3v1, types: [java.util.concurrent.Executor] */
-    public BrvahAsyncDiffer(BaseQuickAdapter<T, ?> baseQuickAdapter, f.i.a.a.a.e.a<T> aVar) {
-        f.f(baseQuickAdapter, "adapter");
-        f.f(aVar, "config");
+    public BrvahAsyncDiffer(BaseQuickAdapter<T, ?> baseQuickAdapter, glide.i_.a.a.a.e.a<T> aVar) {
+        glide.f(baseQuickAdapter, "adapter");
+        glide.f(aVar, "config");
         this.f46912f = baseQuickAdapter;
         this.f46913g = aVar;
         this.f46907a = new BrvahListUpdateCallback(baseQuickAdapter);

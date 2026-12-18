@@ -589,7 +589,7 @@ public final class LiveBroadcastDialog implements IOuterBroadcastDialog {
             public final void a(boolean z) {
                 if (z) {
                     this.b.b().a("data_live_anchor_game_promote_baned", false);
-                    f.a(this.a, this.c);
+                    glide.a(this.a, this.c);
                 } else {
                     this.c.invoke(false);
                 }

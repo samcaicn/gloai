@@ -105,9 +105,9 @@ public class TTLiveSDKContext {
         if (iHostService2 != null && iHostService2.appContext() != null) {
             initMiddleSdk((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(iHostService2.appContext().context(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
         } else {
-            com.bytedance.android.live.core.b.a.d("TTLiveSDKContext", "init error hostService.appContext() is null");
+            com.bytedance.android.live.core.b_.a.d("TTLiveSDKContext", "init error hostService.appContext() is null");
         }
-        com.bytedance.android.live.base.a.a(new com.bytedance.android.live.base.e.a(iHostService2) { // from class: com.bytedance.android.livesdk.TTLiveSDKContext.1
+        com.bytedance.android.live.base.a_.a(new com.bytedance.android.live.base.e.a(iHostService2) { // from class: com.bytedance.android.livesdk.TTLiveSDKContext.1
             final /* synthetic */ IHostService a;
 
             {
@@ -121,9 +121,9 @@ public class TTLiveSDKContext {
                 return (T) TTLiveSDKContext.getService(cls);
             }
         });
-        com.bytedance.android.live.core.b.a.c("TTLiveSDKContext", "isEnableSettingOpt = " + LiveSdkInitHelper.isEnableSettingOpt());
-        com.bytedance.android.live.core.b.a.c("TTLiveSDKContext", "isEnableServiceOpt = " + LiveSdkInitHelper.isEnableServiceOpt());
-        com.bytedance.android.live.core.b.a.c("TTLiveSDKContext", "isEnableLauncherOpt = " + LiveSdkInitHelper.isEnableLauncherOpt());
+        com.bytedance.android.live.core.b_.a.c("TTLiveSDKContext", "isEnableSettingOpt = " + LiveSdkInitHelper.isEnableSettingOpt());
+        com.bytedance.android.live.core.b_.a.c("TTLiveSDKContext", "isEnableServiceOpt = " + LiveSdkInitHelper.isEnableServiceOpt());
+        com.bytedance.android.live.core.b_.a.c("TTLiveSDKContext", "isEnableLauncherOpt = " + LiveSdkInitHelper.isEnableLauncherOpt());
         if (LiveSdkInitHelper.isEnableSettingOpt()) {
             LiveSdkInitHelper.getLiveExecutor().execute(new Runnable() { // from class: com.bytedance.android.livesdk.TTLiveSDKContext.2
                 @Override // java.lang.Runnable
@@ -206,7 +206,7 @@ public class TTLiveSDKContext {
         if (user == null || !user.getClass().getName().contains("LiveHostUser")) {
             return;
         }
-        com.bytedance.android.live.core.b.a.d("AuthLogger", "use default user means you wont change user out of live in one start.");
+        com.bytedance.android.live.core.b_.a.d("AuthLogger", "use default user means you wont change user out of live in one start.");
     }
 
     public static void initComponents(IHostService iHostService) {
@@ -225,12 +225,12 @@ public class TTLiveSDKContext {
                     }
                 }
             } catch (Exception e2) {
-                com.bytedance.android.live.core.b.a.b("TTLiveSDKContext", "initComponents error", e2);
+                com.bytedance.android.live.core.b_.a.b("TTLiveSDKContext", "initComponents error", e2);
                 try {
-                    com.bytedance.android.live.core.b.a.e("TTLiveSDKContext", "initComponents error reflect success " + ZeusTransformUtils.forName("javax.a.a", "com.byted.broadcast.lite").toString() + ZeusTransformUtils.forName("dagger.internal.c", "com.byted.broadcast.lite").toString() + ZeusTransformUtils.forName("dagger.internal.b", "com.byted.broadcast.lite").toString() + ZeusTransformUtils.forName("com.bytedance.android.live.browser.a.l", "com.byted.broadcast.lite").toString());
+                    com.bytedance.android.live.core.b_.a.e("TTLiveSDKContext", "initComponents error reflect success " + ZeusTransformUtils.forName("javax.a.a", "com.byted.broadcast.lite").toString() + ZeusTransformUtils.forName("dagger.internal.c", "com.byted.broadcast.lite").toString() + ZeusTransformUtils.forName("dagger.internal.b", "com.byted.broadcast.lite").toString() + ZeusTransformUtils.forName("com.bytedance.android.live.browser.a.l", "com.byted.broadcast.lite").toString());
                     return;
                 } catch (Exception e3) {
-                    com.bytedance.android.live.core.b.a.b("TTLiveSDKContext", "initComponents error reflect error", e3);
+                    com.bytedance.android.live.core.b_.a.b("TTLiveSDKContext", "initComponents error reflect error", e3);
                     return;
                 }
             }
@@ -268,18 +268,18 @@ public class TTLiveSDKContext {
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_RechargeService, "com.byted.broadcast.lite"));
         } catch (Exception e5) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.recharge.RechargeService", e5);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.recharge.RechargeService", e5);
         }
         JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_LiveAd, "com.byted.broadcast.lite"));
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_AutoService, "com.byted.broadcast.lite"));
         } catch (Exception e6) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.liveautolite_impl.service.AutoService", e6);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.liveautolite_impl.service.AutoService", e6);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_BroadcastBaseService, "com.byted.broadcast.lite"));
         } catch (Exception e7) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.broadcast.base.BroadcastBaseService", e7);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.broadcast.base.BroadcastBaseService", e7);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_BroadcastService, "com.byted.broadcast.lite"));
@@ -289,70 +289,70 @@ public class TTLiveSDKContext {
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_AudienceSDKService, "com.byted.broadcast.lite"));
         } catch (Exception e8) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.chatroom.AudienceSDKServiceImpl", e8);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.chatroom.AudienceSDKServiceImpl", e8);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_PushStreamService, "com.byted.broadcast.lite"));
         } catch (Exception e9) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.pushstream.PushStreamService", e9);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.pushstream.PushStreamService", e9);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_BroadcastSDKService, "com.byted.broadcast.lite"));
         } catch (Exception e10) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.chatroom.broadcast.BroadcastSDKServiceImpl", e10);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.chatroom.broadcast.BroadcastSDKServiceImpl", e10);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_FloatWindowService, "com.byted.broadcast.lite"));
         } catch (Exception e11) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.floatview.VideoFloatWindowOuterService", e11);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.floatview.VideoFloatWindowOuterService", e11);
         }
         JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_EmojiService, "com.byted.broadcast.lite"));
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_MediaService, "com.byted.broadcast.lite"));
         } catch (Exception e12) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.media.impl.MediaService", e12);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.media.impl.MediaService", e12);
         }
         JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_TextMessageService, "com.byted.broadcast.lite"));
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_LiveBasicAbility, "com.byted.broadcast.lite"));
         } catch (Exception e13) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.ability.LiveBasicAbility", e13);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.ability.LiveBasicAbility", e13);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_IdentityVerifyService, "com.byted.broadcast.lite"));
         } catch (Exception e14) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.verification.impl.IdentityVerifyServiceImpl", e14);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.verification.impl.IdentityVerifyServiceImpl", e14);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_AccountAuthService, "com.byted.broadcast.lite"));
         } catch (Exception e15) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.account.impl.AuthAbilityService", e15);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.livesdk.account.impl.AuthAbilityService", e15);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_InnerAuthRoutine, "com.byted.broadcast.lite"));
         } catch (Exception e16) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.openlive.auth.AuthRoutine", e16);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.openlive.auth.AuthRoutine", e16);
         }
         a.a(IFollowTool.class, CLASS_FollowTool);
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_InternalFollowTool, "com.byted.broadcast.lite"));
         } catch (Exception e17) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", e17.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", e17.getStackTrace());
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_CustomizeTool, "com.byted.broadcast.lite"));
         } catch (Exception e18) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", e18.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", e18.getStackTrace());
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_BroadcastMiniAppService, "com.byted.broadcast.lite"));
         } catch (Exception e19) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.broadcast.miniapp.BroadcastMiniAppService", e19);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.broadcast.miniapp.BroadcastMiniAppService", e19);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_BroadcastMiniAppConstantService, "com.byted.broadcast.lite"));
         } catch (Exception e20) {
-            com.bytedance.android.live.core.b.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.broadcast.miniapp.MiniAppConstantServiceImpl", e20);
+            com.bytedance.android.live.core.b_.a.a(4, "LiveSdkInit", "init class error:com.bytedance.android.live.broadcast.miniapp.MiniAppConstantServiceImpl", e20);
         }
         try {
             JavaCalls.newEmptyInstance(ZeusTransformUtils.forName(CLASS_RecommendControllerService, "com.byted.broadcast.lite"));

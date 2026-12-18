@@ -10,7 +10,7 @@ import java.util.List;
 public class cf extends i {
 
     @SerializedName("settings")
-    public List<com.bytedance.android.livesdk.chatroom.g.a.r> a = new ArrayList();
+    public List<com.bytedance.android.livesdk.chatroom.g_.a_.r> a = new ArrayList();
 
     public cf() {
         this.type = MessageType.LINK_SETTING_NOTIFY_MESSAGE;

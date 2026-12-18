@@ -212,7 +212,7 @@ public class BaseTextShadowNode extends ShadowNode {
         }
         int i = readableArray2.getInt(0);
         if (i == 2) {
-            this.a.v = new com.lynx.tasm.behavior.ui.a.e(readableArray2.getArray(1));
+            this.a.v = new com.lynx.tasm.behavior.ui.a_.e(readableArray2.getArray(1));
             if (this.k) {
                 this.a.v.a(true);
                 return;
@@ -220,7 +220,7 @@ public class BaseTextShadowNode extends ShadowNode {
             return;
         }
         if (i == 3) {
-            this.a.v = new com.lynx.tasm.behavior.ui.a.h(readableArray2.getArray(1));
+            this.a.v = new com.lynx.tasm.behavior.ui.a_.h(readableArray2.getArray(1));
         } else {
             this.a.v = null;
         }

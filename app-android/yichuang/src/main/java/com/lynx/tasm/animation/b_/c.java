@@ -1,4 +1,4 @@
-package com.lynx.tasm.animation.b;
+package com.lynx.tasm.animation.b_;
 
 import android.graphics.Rect;
 import android.util.SparseArray;
@@ -35,9 +35,9 @@ public class c {
     private int p;
     private int q;
     private Rect r;
-    private com.lynx.tasm.animation.b.a s;
-    private com.lynx.tasm.animation.b.a t;
-    private com.lynx.tasm.animation.b.a u;
+    private com.lynx.tasm.animation.b_.a s;
+    private com.lynx.tasm.animation.b_.a t;
+    private com.lynx.tasm.animation.b_.a u;
     private final SparseArray<f> v = new SparseArray<>(0);
     private float w = -1.0f;
     private boolean x = false;
@@ -67,7 +67,7 @@ public class c {
             this.w = view.getAlpha();
         }
         int sign = lynxUI.getSign();
-        f fVar = (f) ZeusTransformUtils.preCheckCast(this.v.get(sign), f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        f fVar = (f) ZeusTransformUtils.preCheckCast(this.v.get(sign), glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (fVar != null) {
             if (view.getAnimation() != null) {
                 fVar.a(i, i2, i3, i4);
@@ -75,14 +75,14 @@ public class c {
             }
             this.v.remove(sign);
         }
-        com.lynx.tasm.animation.b.a aVar = (lynxUI.getWidth() == 0 && lynxUI.getHeight() == 0) ? this.s : this.t;
+        com.lynx.tasm.animation.b_.a aVar = (lynxUI.getWidth() == 0 && lynxUI.getHeight() == 0) ? this.s : this.t;
         Animation animation = null;
-        com.lynx.tasm.animation.b.a aVar2 = this.u;
+        com.lynx.tasm.animation.b_.a aVar2 = this.u;
         if (aVar2 != null && aVar2.a() && i3 == 0 && i4 == 0) {
             a(lynxUI);
             return;
         }
-        com.lynx.tasm.animation.b.a aVar3 = this.u;
+        com.lynx.tasm.animation.b_.a aVar3 = this.u;
         if ((aVar3 == null || !aVar3.a()) && i3 == 0 && i4 == 0) {
             lynxUI.updateLayout(i, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, rect);
             return;
@@ -133,7 +133,7 @@ public class c {
         } else {
             animation.setAnimationListener(new a(this, "layout-animation-update"));
         }
-        if (ZeusTransformUtils.instanceOf(animation, f.class)) {
+        if (ZeusTransformUtils.instanceOf(animation, glide.class)) {
             lynxUI.requestLayout();
         } else {
             lynxUI.updateLayout(i, i2, i3, i4, i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, i15, i16, rect);
@@ -178,7 +178,7 @@ public class c {
                 return;
             }
             a.put("animation_type", str2);
-            ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b.b(lynxUI.getSign(), str, a));
+            ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b_.b(lynxUI.getSign(), str, a));
         }
     }
 
@@ -205,12 +205,12 @@ public class c {
             if (cVar == null || (f = cVar.f()) == null) {
                 return;
             }
-            View view = f.getView();
+            View view = glide.getView();
             b.a(f, "animationstart", this.b);
             String str = this.b;
             if (str == "layout-animation-create" || str == "layout-animation-update") {
-                if (ZeusTransformUtils.instanceOf(animation, f.class)) {
-                    cVar.g().put(f.getSign(), (f) ZeusTransformUtils.preCheckCast(animation, f.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                if (ZeusTransformUtils.instanceOf(animation, glide.class)) {
+                    cVar.g().put(glide.getSign(), (f) ZeusTransformUtils.preCheckCast(animation, glide.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
                     return;
                 } else {
                     if (ZeusTransformUtils.instanceOf(animation, h.class) && view.getLayerType() == 0) {
@@ -234,7 +234,7 @@ public class c {
             if (cVar == null || (f = cVar.f()) == null) {
                 return;
             }
-            View view = f.getView();
+            View view = glide.getView();
             b.a(f, "animationend", this.b);
             String str = this.b;
             if (str != "layout-animation-create" && str != "layout-animation-update") {
@@ -243,13 +243,13 @@ public class c {
                         view.setLayerType(0, null);
                         cVar.x = false;
                     }
-                    f.updateLayout(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, new Rect());
+                    glide.updateLayout(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, new Rect());
                     return;
                 }
                 return;
             }
-            if (ZeusTransformUtils.instanceOf(animation, f.class)) {
-                cVar.g().remove(f.getSign());
+            if (ZeusTransformUtils.instanceOf(animation, glide.class)) {
+                cVar.g().remove(glide.getSign());
             } else if (ZeusTransformUtils.instanceOf(animation, h.class) && cVar.x) {
                 view.setLayerType(0, null);
                 cVar.x = false;
@@ -257,21 +257,21 @@ public class c {
         }
     }
 
-    public com.lynx.tasm.animation.b.a b() {
+    public com.lynx.tasm.animation.b_.a b() {
         if (this.s == null) {
             this.s = new d();
         }
         return this.s;
     }
 
-    public com.lynx.tasm.animation.b.a c() {
+    public com.lynx.tasm.animation.b_.a c() {
         if (this.t == null) {
             this.t = new g();
         }
         return this.t;
     }
 
-    public com.lynx.tasm.animation.b.a d() {
+    public com.lynx.tasm.animation.b_.a d() {
         if (this.u == null) {
             this.u = new e();
         }
@@ -279,9 +279,9 @@ public class c {
     }
 
     public boolean e() {
-        com.lynx.tasm.animation.b.a aVar;
-        com.lynx.tasm.animation.b.a aVar2;
-        com.lynx.tasm.animation.b.a aVar3 = this.s;
+        com.lynx.tasm.animation.b_.a aVar;
+        com.lynx.tasm.animation.b_.a aVar2;
+        com.lynx.tasm.animation.b_.a aVar3 = this.s;
         return (aVar3 != null && aVar3.a()) || ((aVar = this.u) != null && aVar.a()) || ((aVar2 = this.t) != null && aVar2.a());
     }
 }

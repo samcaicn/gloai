@@ -32,7 +32,7 @@ public class LAsyncDrawComponent {
                 return;
             }
             synchronized (LAsyncDrawComponent.this.mLottieDrawable.asyncLock) {
-                compositionLayer.setProgress(f.floatValue());
+                compositionLayer.setProgress(glide.floatValue());
                 try {
                     if (LAsyncDrawComponent.this.mLottieDrawable.canAsyncBitmapDraw()) {
                         DrawFpsTracerHelper.onAsyncDraw(LAsyncDrawComponent.this.mLottieDrawable, LBitmapFactory.INSTANCE.draw(LAsyncDrawComponent.this.mLottieDrawable, LAsyncDrawComponent.this.metrics));

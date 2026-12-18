@@ -145,7 +145,7 @@ public class a implements e {
         if (this.s == null) {
             this.s = new e.a() { // from class: com.ss.optimizer.live.sdk.dns.a.3
                 @Override // com.ss.optimizer.live.sdk.a.e.a
-                public void a(com.ss.optimizer.live.sdk.a.a.a aVar) {
+                public void a(com.ss.optimizer.live.sdk.a.a_.a aVar) {
                     a.this.a(aVar);
                 }
             };
@@ -198,7 +198,7 @@ public class a implements e {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a(com.ss.optimizer.live.sdk.a.a.a aVar) {
+    public void a(com.ss.optimizer.live.sdk.a.a_.a aVar) {
         if (aVar == null || !this.j) {
             return;
         }
@@ -215,14 +215,14 @@ public class a implements e {
             return;
         }
         if (map.size() == 0) {
-            a(new c(), new InterfaceC0050a<com.ss.optimizer.live.sdk.a.a.a>() { // from class: com.ss.optimizer.live.sdk.dns.a.4
+            a(new c(), new InterfaceC0050a<com.ss.optimizer.live.sdk.a.a_.a>() { // from class: com.ss.optimizer.live.sdk.dns.a.4
                 @Override // com.ss.optimizer.live.sdk.dns.a.InterfaceC0050a
-                public /* synthetic */ void call(com.ss.optimizer.live.sdk.a.a.a aVar) {
-                    call2((com.ss.optimizer.live.sdk.a.a.a) ZeusTransformUtils.preCheckCast(aVar, com.ss.optimizer.live.sdk.a.a.a.class, "com.byted.broadcast.lite"));
+                public /* synthetic */ void call(com.ss.optimizer.live.sdk.a.a_.a aVar) {
+                    call2((com.ss.optimizer.live.sdk.a.a_.a) ZeusTransformUtils.preCheckCast(aVar, com.ss.optimizer.live.sdk.a.a_.a.class, "com.byted.broadcast.lite"));
                 }
 
                 /* renamed from: call, reason: avoid collision after fix types in other method */
-                public void call2(com.ss.optimizer.live.sdk.a.a.a aVar) {
+                public void call2(com.ss.optimizer.live.sdk.a.a_.a aVar) {
                     a.this.b(aVar);
                     a.this.c.removeMessages(MainDexIgnore.IGNORE_METHODS_INSTANCE_PARAMETERS_RUNTIME_ANNOTATION);
                     a.this.c.sendEmptyMessageDelayed(MainDexIgnore.IGNORE_METHODS_INSTANCE_PARAMETERS_RUNTIME_ANNOTATION, a.this.l);
@@ -333,14 +333,14 @@ public class a implements e {
                 hVar.b(kVar);
                 a.f(a.this);
                 if (a.this.k != null && a.this.p == a.this.k.size()) {
-                    a.a(a.this, new c(), new InterfaceC0050a<com.ss.optimizer.live.sdk.a.a.a>() { // from class: com.ss.optimizer.live.sdk.dns.a.5.1
+                    a.a(a.this, new c(), new InterfaceC0050a<com.ss.optimizer.live.sdk.a.a_.a>() { // from class: com.ss.optimizer.live.sdk.dns.a.5.1
                         @Override // com.ss.optimizer.live.sdk.dns.a.InterfaceC0050a
-                        public /* synthetic */ void call(com.ss.optimizer.live.sdk.a.a.a aVar) {
-                            call2((com.ss.optimizer.live.sdk.a.a.a) ZeusTransformUtils.preCheckCast(aVar, com.ss.optimizer.live.sdk.a.a.a.class, "com.byted.broadcast.lite"));
+                        public /* synthetic */ void call(com.ss.optimizer.live.sdk.a.a_.a aVar) {
+                            call2((com.ss.optimizer.live.sdk.a.a_.a) ZeusTransformUtils.preCheckCast(aVar, com.ss.optimizer.live.sdk.a.a_.a.class, "com.byted.broadcast.lite"));
                         }
 
                         /* renamed from: call, reason: avoid collision after fix types in other method */
-                        public void call2(com.ss.optimizer.live.sdk.a.a.a aVar) {
+                        public void call2(com.ss.optimizer.live.sdk.a.a_.a aVar) {
                             a.this.b(aVar);
                             a.this.c.removeMessages(MainDexIgnore.IGNORE_METHODS_INSTANCE_PARAMETERS_RUNTIME_ANNOTATION);
                             a.this.c.sendEmptyMessageDelayed(MainDexIgnore.IGNORE_METHODS_INSTANCE_PARAMETERS_RUNTIME_ANNOTATION, a.this.l);
@@ -391,7 +391,7 @@ public class a implements e {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void b(com.ss.optimizer.live.sdk.a.a.a aVar) {
+    public void b(com.ss.optimizer.live.sdk.a.a_.a aVar) {
         if (aVar == null) {
             return;
         }

@@ -1,8 +1,8 @@
-package com.bytedance.bdinstall.l;
+package com.bytedance.bdinstall.l_;
 
 /* compiled from: LocalConstants.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class j extends com.bytedance.bdinstall.l.a {
+public class j extends com.bytedance.bdinstall.l_.a {
 
     /* compiled from: LocalConstants.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

@@ -7,7 +7,7 @@ import kotlin.Metadata;
 /* renamed from: com.bytedance.android.live.broadcast.api.d, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public interface IMsgFilter {
-    boolean a(com.ss.ugc.live.b.a.a.b bVar);
+    boolean a(com.ss.ugc.live.b.a.a_.b bVar);
 
-    boolean b(com.ss.ugc.live.b.a.a.b bVar);
+    boolean b(com.ss.ugc.live.b.a.a_.b bVar);
 }

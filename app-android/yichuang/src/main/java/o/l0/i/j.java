@@ -156,9 +156,9 @@ public final class j implements a0 {
                 return null;
             }
             g0.a h2 = i0Var.V().h();
-            if (f.b(g2)) {
-                boolean d2 = f.d(g2);
-                if (f.c(g2)) {
+            if (glide.b(g2)) {
+                boolean d2 = glide.d(g2);
+                if (glide.c(g2)) {
                     h2.g("GET", null);
                 } else {
                     h2.g(g2, d2 ? i0Var.V().a() : null);

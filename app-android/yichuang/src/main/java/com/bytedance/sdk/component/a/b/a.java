@@ -41,9 +41,9 @@ public final class a {
         Objects.requireNonNull(bVar2, "proxyAuthenticator == null");
         this.d = bVar2;
         Objects.requireNonNull(list3, "protocols == null");
-        this.e = com.bytedance.sdk.component.a.b.a.c.a(list3);
+        this.e = com.bytedance.sdk.component.a.b.a_.c_.a(list3);
         Objects.requireNonNull(list4, "connectionSpecs == null");
-        this.f = com.bytedance.sdk.component.a.b.a.c.a(list4);
+        this.f = com.bytedance.sdk.component.a.b.a_.c_.a(list4);
         Objects.requireNonNull(proxySelector, "proxySelector == null");
         this.g = proxySelector;
         this.h = proxy;
@@ -114,7 +114,7 @@ public final class a {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public boolean a(a aVar) {
-        return this.b.equals(aVar.b) && this.d.equals(aVar.d) && this.e.equals(aVar.e) && this.f.equals(aVar.f) && this.g.equals(aVar.g) && com.bytedance.sdk.component.a.b.a.c.a(this.h, aVar.h) && com.bytedance.sdk.component.a.b.a.c.a(this.i, aVar.i) && com.bytedance.sdk.component.a.b.a.c.a(this.j, aVar.j) && com.bytedance.sdk.component.a.b.a.c.a(this.k, aVar.k) && a().h() == aVar.a().h();
+        return this.b.equals(aVar.b) && this.d.equals(aVar.d) && this.e.equals(aVar.e) && this.f.equals(aVar.f) && this.g.equals(aVar.g) && com.bytedance.sdk.component.a.b.a_.c_.a(this.h, aVar.h) && com.bytedance.sdk.component.a.b.a_.c_.a(this.i, aVar.i) && com.bytedance.sdk.component.a.b.a_.c_.a(this.j, aVar.j) && com.bytedance.sdk.component.a.b.a_.c_.a(this.k, aVar.k) && a().h() == aVar.a().h();
     }
 
     public String toString() {

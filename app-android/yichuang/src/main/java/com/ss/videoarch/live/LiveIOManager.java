@@ -130,7 +130,7 @@ public class LiveIOManager implements Handler.Callback {
     }
 
     public void setListener(int i, f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
         synchronized (this) {
             if (i == 2000) {
                 if (ZeusTransformUtils.instanceOf(fVar2, c.class)) {

@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.c;
+package com.ss.bytertc.engine.c_;
 
 /* compiled from: AudioFormat.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */

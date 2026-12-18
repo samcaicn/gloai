@@ -1,4 +1,4 @@
-package com.mob.tools.a;
+package com.mob.tools.a_;
 
 import android.content.Context;
 import android.os.Build;
@@ -18,7 +18,7 @@ public class d {
             boolean b = b();
             boolean c = c();
             boolean isDREnable = CSCenter.getInstance().isDREnable();
-            int i = com.mob.tools.b.c.a(context).d().ak().targetSdkVersion;
+            int i = com.mob.tools.b_.c.a(context).d().ak().targetSdkVersion;
             int i2 = Build.VERSION.SDK_INT;
             b("3xu: " + b + ", 3xd: " + a2 + ", dre: " + isDREnable + ", obf: " + c + ", tar: " + i + ", api: " + i2);
             if (i >= 30 && i2 >= 30) {
@@ -85,7 +85,7 @@ public class d {
     }
 
     private boolean b() {
-        return ((Integer) com.mob.commons.b.a(C0244r.b("0024cfeh"), 1)).intValue() == 1;
+        return ((Integer) com.mob.commons.b_.a(C0244r.b("0024cfeh"), 1)).intValue() == 1;
     }
 
     public <T> T a(Class cls, Object obj, String str, Class[] clsArr, Object[] objArr, T t) {
@@ -124,6 +124,6 @@ public class d {
     }
 
     private boolean a() {
-        return ((Integer) com.mob.commons.b.a(C0244r.b("0024cbde"), 0)).intValue() == 1;
+        return ((Integer) com.mob.commons.b_.a(C0244r.b("0024cbde"), 0)).intValue() == 1;
     }
 }

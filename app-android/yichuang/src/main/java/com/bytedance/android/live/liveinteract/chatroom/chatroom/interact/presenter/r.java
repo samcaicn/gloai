@@ -17,8 +17,8 @@ import com.bytedance.android.livesdk.message.model.bv;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.ugc.live.b.a.a.b;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.a_.b;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.Disposable;
@@ -238,7 +238,7 @@ public class r extends n<a> implements Observer<d>, g {
 
     private void c() {
         System.currentTimeMillis();
-        ((y) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).battleInvite(this.f.f4368c, false, bq.a.c.ordinal()).as(r()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$r$qZqdOdxyld9JwJEJOdtXVX4GtYY
+        ((y) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).battleInvite(this.f.f4368c, false, bq.a.c.ordinal()).as(r()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$r$qZqdOdxyld9JwJEJOdtXVX4GtYY
             public final void accept(Object obj) {
                 r.this.a((com.bytedance.android.live.network.response.d) obj);
             }
@@ -280,8 +280,8 @@ public class r extends n<a> implements Observer<d>, g {
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void b(Throwable th) throws Exception {
         this.f.x = false;
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class) && !TextUtils.isEmpty(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c())) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class) && !TextUtils.isEmpty(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c())) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
         }
         a(th);
     }

@@ -498,9 +498,6 @@ public abstract class BaseTestConsumer<T, U extends BaseTestConsumer<T, U>> impl
         @Override // java.lang.Runnable
         public abstract void run();
 
-        public static TestWaitStrategy valueOf(String str) {
-            return (TestWaitStrategy) ZeusTransformUtils.preCheckCast(Enum.valueOf(TestWaitStrategy.class, str), TestWaitStrategy.class, "com.byted.broadcast.lite");
-        }
 
         static void sleep(int i) {
             try {

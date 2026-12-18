@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.g;
+package com.bytedance.android.livesdk.chatroom.g_;
 
 import android.app.Dialog;
 import android.content.Context;
@@ -95,7 +95,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
     private com.bytedance.android.live.core.utils.a.d<LandscapeSpiltManager> ao = com.bytedance.android.live.core.utils.a.d.a();
     private boolean as = false;
     private boolean ax = false;
-    private View.OnTouchListener az = new View.OnTouchListener() { // from class: com.bytedance.android.livesdk.chatroom.g.b.1
+    private View.OnTouchListener az = new View.OnTouchListener() { // from class: com.bytedance.android.livesdk.chatroom.g_.b.1
         @Override // android.view.View.OnTouchListener
         public boolean onTouch(View view, MotionEvent motionEvent) {
             if (b.this.ap != null) {
@@ -104,7 +104,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
             return false;
         }
     };
-    private DialogInterface.OnKeyListener aA = new DialogInterface.OnKeyListener() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$b$zKUuMjql-HGI3B4CbktusBuHqxw
+    private DialogInterface.OnKeyListener aA = new DialogInterface.OnKeyListener() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$b$zKUuMjql-HGI3B4CbktusBuHqxw
         @Override // android.content.DialogInterface.OnKeyListener
         public final boolean onKey(DialogInterface dialogInterface, int i, KeyEvent keyEvent) {
             boolean a;
@@ -112,7 +112,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
             return a;
         }
     };
-    private FragmentDelegateCallback aB = new FragmentDelegateCallback() { // from class: com.bytedance.android.livesdk.chatroom.g.b.3
+    private FragmentDelegateCallback aB = new FragmentDelegateCallback() { // from class: com.bytedance.android.livesdk.chatroom.g_.b.3
         @Override // com.bytedance.android.livesdk.chatroom.game.FragmentDelegateCallback
         public FragmentActivity getActivity() {
             return (FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(b.this.getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite");
@@ -142,12 +142,12 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
             ((Boolean) ZeusTransformUtils.preCheckCast(this.y.b("data_is_anchor", false), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         }
         if (com.bytedance.android.livesdk.utils.b.a.a(false)) {
-            a(LandscapeRootViewChangeEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$_PuPjzOxri1Sz-MifMcs-_kfEag
+            a(LandscapeRootViewChangeEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$_PuPjzOxri1Sz-MifMcs-_kfEag
                 public final void accept(Object obj) {
                     b.this.a((LandscapeRootViewChangeEvent) obj);
                 }
             });
-            a(LandscapeSpiltAreaShowEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$JdprooNA8zt5FXIbQR75jL4Orwg
+            a(LandscapeSpiltAreaShowEvent.class, new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$JdprooNA8zt5FXIbQR75jL4Orwg
                 public final void accept(Object obj) {
                     b.this.a((LandscapeSpiltAreaShowEvent) obj);
                 }
@@ -198,7 +198,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
             c.a(ToolbarButton.BLOCK_MEDIA, new ToolbarBlockBehavior());
         }
         if (((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) != null && this.e != null) {
-            ToolbarVideoQualityBehavior toolbarVideoQualityBehavior = new ToolbarVideoQualityBehavior((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.e, B(), new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$b$7qvsGVDXwI132J4QdcWarH3EXWU
+            ToolbarVideoQualityBehavior toolbarVideoQualityBehavior = new ToolbarVideoQualityBehavior((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.e, B(), new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$b$7qvsGVDXwI132J4QdcWarH3EXWU
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view2) {
                     b.this.e(view2);
@@ -208,7 +208,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
                 c.a(ToolbarButton.SWITCH_VIDEO_QUALITY, toolbarVideoQualityBehavior);
             }
         }
-        c.a(ToolbarButton.MORE, new com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.d((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.y, new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.g.-$$Lambda$b$EHkra95UN5N_Z9syfvDyjeqa7IM
+        c.a(ToolbarButton.MORE, new com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.d((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.y, new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.g_.-$$Lambda$b$EHkra95UN5N_Z9syfvDyjeqa7IM
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 b.this.d(view2);
@@ -263,7 +263,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         UIUtils.updateLayoutMargin(findViewById2, i, -3, -3, -3);
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void onResume() {
         super.onResume();
         h.k().j().addRecordStatsChangeListener(this);
@@ -283,7 +283,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         com.bytedance.android.livesdk.log.h.a().a("transverse_screen_duration", hashMap, new Object[]{new s().b("live").f("other").a("live_detail"), Room.class});
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void onDestroy() {
         super.onDestroy();
         if (((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")) == null || ((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getWindow() == null || !ac()) {
@@ -298,7 +298,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         h.k().j().removeRecordStatsChangeListener(this);
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void l() {
         super.l();
         this.as = true;
@@ -454,7 +454,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         }
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void a(View view, Bundle bundle) {
         super.a(view, bundle);
         if (!this.e.isMediaRoom()) {
@@ -491,7 +491,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
                 }
             }
             if (T() == LiveMode.THIRD_PARTY) {
-                this.a = ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).createLinkControlWidget(new BaseLinkControlWidget.a() { // from class: com.bytedance.android.livesdk.chatroom.g.b.2
+                this.a = ((IInteractService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IInteractService.class), IInteractService.class, "com.byted.broadcast.lite")).createLinkControlWidget(new BaseLinkControlWidget.a() { // from class: com.bytedance.android.livesdk.chatroom.g_.b.2
                     public Widget a(int i) {
                         if (i != 1) {
                             if (i == 2) {
@@ -595,7 +595,7 @@ public class b extends a implements View.OnClickListener, View.OnTouchListener, 
         }
     }
 
-    @Override // com.bytedance.android.livesdk.chatroom.g.a, com.bytedance.android.livesdk.chatroom.ui.a
+    @Override // com.bytedance.android.livesdk.chatroom.g_.a, com.bytedance.android.livesdk.chatroom.ui.a
     public void b(View view) {
         super.b(view);
         this.au = view.findViewById(ZeusTransformUtils.mapRes(R.id.live_media_container, "id", "live_media_container"));

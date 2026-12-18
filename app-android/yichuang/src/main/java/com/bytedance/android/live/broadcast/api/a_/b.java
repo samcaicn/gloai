@@ -1,4 +1,4 @@
-package com.bytedance.android.live.broadcast.api.a;
+package com.bytedance.android.live.broadcast.api.a_;
 
 /* compiled from: IStickerMessageManager.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */

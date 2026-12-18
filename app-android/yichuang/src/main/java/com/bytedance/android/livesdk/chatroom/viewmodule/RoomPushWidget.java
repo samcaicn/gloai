@@ -68,7 +68,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -424,7 +424,7 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
                         this.dataCenter.a("cmd_do_send_gift", doSendGiftEvent);
                         return;
                     } catch (JSONException e) {
-                        com.bytedance.android.live.core.b.a.e("RoomPushWidget", "fans club send enableGift error:" + e.getMessage());
+                        com.bytedance.android.live.core.b_.a.e("RoomPushWidget", "fans club send enableGift error:" + e.getMessage());
                         return;
                     }
                 }
@@ -437,14 +437,14 @@ public class RoomPushWidget extends LiveRecyclableWidget implements Observer<com
                 } else {
                     str3 = (String) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_fans_club_audience_url", LiveSettingKeys.LIVE_FANS_GROUP_URL.getValue()), String.class, "com.byted.broadcast.lite");
                 }
-                ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).showFansEntranceDialogForDH(this.context, str3, this.d.getId(), this.d.getOwnerUserId(), z, booleanValue, "", str4, "bottom", r.f(this.dataCenter));
+                ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).showFansEntranceDialogForDH(this.context, str3, this.d.getId(), this.d.getOwnerUserId(), z, booleanValue, "", str4, "bottom", r.f(this.dataCenter));
                 return;
             case 7:
                 com.bytedance.android.livesdk.ak.a.a().a(new am("https://hotsoon.snssdk.com/falcon/live_inroom/page/fans_intro/index.html?show_rule=true", "", 17, 300, 360, 12));
                 return;
             case '\b':
-                if (com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class) != null) {
-                    ((com.bytedance.android.live.c.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c.a.class), com.bytedance.android.live.c.a.class, "com.byted.broadcast.lite")).showJoinFansDialog((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.d, (String) ZeusTransformUtils.preCheckCast(this.dataCenter.e("log_action_type"), String.class, "com.byted.broadcast.lite"), "metoo", ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_portrait", true), Boolean.class, "com.byted.broadcast.lite")).booleanValue(), (Map) null);
+                if (com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class) != null) {
+                    ((com.bytedance.android.live.c_.a) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.live.c_.a.class), com.bytedance.android.live.c_.a.class, "com.byted.broadcast.lite")).showJoinFansDialog((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.d, (String) ZeusTransformUtils.preCheckCast(this.dataCenter.e("log_action_type"), String.class, "com.byted.broadcast.lite"), "metoo", ((Boolean) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_is_portrait", true), Boolean.class, "com.byted.broadcast.lite")).booleanValue(), (Map) null);
                     HashMap hashMap = new HashMap();
                     Room room = this.d;
                     hashMap.put("anchor_id", room != null ? room.getOwnerUserId() : "");

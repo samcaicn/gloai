@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.api.c;
+package com.bytedance.android.live.liveinteract.api.c_;
 
 import android.text.TextUtils;
 import androidx.core.app.NotificationCompat;
@@ -9,7 +9,7 @@ import com.bytedance.android.livesdk.log.j;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
 import com.bytedance.common.utility.Lists;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.List;
@@ -93,8 +93,8 @@ public class c extends com.bytedance.android.live.core.monitor.a {
     private static void a(String str, String str2, Throwable th) {
         int i2;
         String message;
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class)) {
-            com.bytedance.android.live.core.d.a aVar = (com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite");
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class)) {
+            com.bytedance.android.live.core.d.a aVar = (com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite");
             i2 = aVar.b();
             message = aVar.a();
         } else {

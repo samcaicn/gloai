@@ -11,9 +11,9 @@ import com.google.zxing.BarcodeFormat;
 import com.google.zxing.R;
 import com.google.zxing.activity.CaptureActivity;
 import com.ss.android.socialbase.downloader.utils.DownloadExpSwitchCode;
-import f.m.c.f;
-import f.m.c.m.c;
-import f.m.c.s.a;
+import glide.m_.c.f;
+import glide.m_.c.m.c;
+import glide.m_.c.s.a;
 import java.util.Vector;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_16_035.dex */
@@ -37,7 +37,7 @@ public final class CaptureActivityHandler extends Handler {
         cVar.start();
         this.c = State.SUCCESS;
         try {
-            f.m.c.j.c.c().j();
+            glide.m_.c.j.c.c().j();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -46,7 +46,7 @@ public final class CaptureActivityHandler extends Handler {
 
     public void a() {
         this.c = State.DONE;
-        f.m.c.j.c.c().k();
+        glide.m_.c.j.c.c().k();
         Message.obtain(this.b.a(), R.id.quit).sendToTarget();
         try {
             this.b.join();
@@ -59,8 +59,8 @@ public final class CaptureActivityHandler extends Handler {
     public final void b() {
         if (this.c == State.SUCCESS) {
             this.c = State.PREVIEW;
-            f.m.c.j.c.c().i(this.b.a(), R.id.decode);
-            f.m.c.j.c.c().h(this, R.id.auto_focus);
+            glide.m_.c.j.c.c().i(this.b.a(), R.id.decode);
+            glide.m_.c.j.c.c().h(this, R.id.auto_focus);
             this.a.c();
         }
     }
@@ -71,7 +71,7 @@ public final class CaptureActivityHandler extends Handler {
         int i2 = R.id.auto_focus;
         if (i == i2) {
             if (this.c == State.PREVIEW) {
-                f.m.c.j.c.c().h(this, i2);
+                glide.m_.c.j.c.c().h(this, i2);
                 return;
             }
             return;
@@ -90,7 +90,7 @@ public final class CaptureActivityHandler extends Handler {
         }
         if (i == R.id.decode_failed) {
             this.c = State.PREVIEW;
-            f.m.c.j.c.c().i(this.b.a(), R.id.decode);
+            glide.m_.c.j.c.c().i(this.b.a(), R.id.decode);
             return;
         }
         if (i == R.id.return_scan_result) {

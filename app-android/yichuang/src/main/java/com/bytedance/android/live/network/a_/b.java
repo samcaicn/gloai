@@ -1,4 +1,4 @@
-package com.bytedance.android.live.network.a;
+package com.bytedance.android.live.network.a_;
 
 import com.bytedance.android.live.network.response.RequestError;
 import com.google.gson.Gson;
@@ -21,7 +21,7 @@ public class b extends a<com.bytedance.android.live.network.response.a> {
 
     public com.bytedance.android.live.network.response.a a(JsonElement jsonElement, Type type, JsonDeserializationContext jsonDeserializationContext) throws JsonParseException {
         Type type2 = (Type) ZeusTransformUtils.wrapperContextForParams(type, Type.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.network.response.a aVar = (com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(this.a.fromJson(jsonElement, type2), com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.network.response.a aVar = (com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(this.a.fromJson(jsonElement, type2), com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite");
         if (aVar.a != 0) {
             aVar.d = (RequestError) ZeusTransformUtils.preCheckCast(this.a.fromJson(jsonElement.getAsJsonObject().get("data"), RequestError.class), RequestError.class, "com.byted.broadcast.lite");
         }

@@ -1,13 +1,13 @@
-package com.ss.avframework.livestreamv2.c.b;
+package com.ss.avframework.livestreamv2.c_.b_;
 
 import com.ss.avframework.engine.AudioTrack;
-import com.ss.avframework.livestreamv2.c.c;
+import com.ss.avframework.livestreamv2.c_.c;
 import com.ss.avframework.utils.AVLog;
 
 /* compiled from: InteractAudioSink.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-class d implements com.ss.avframework.livestreamv2.c.b.a.d {
-    private com.ss.avframework.livestreamv2.g.a a;
+class d implements com.ss.avframework.livestreamv2.c_.b_.a_.d {
+    private com.ss.avframework.livestreamv2.g_.a a;
     private com.ss.avframework.livestreamv2.c b;
     private c.a c;
 
@@ -35,10 +35,10 @@ class d implements com.ss.avframework.livestreamv2.c.b.a.d {
             return;
         }
         l.a();
-        com.ss.avframework.livestreamv2.g.a j = fVar.a().j();
+        com.ss.avframework.livestreamv2.g_.a j = fVar.a().j();
         this.a = j;
         j.a(this.b.f());
-        com.ss.avframework.livestreamv2.c.c u = this.f566d.a().u();
+        com.ss.avframework.livestreamv2.c_.c u = this.f566d.a().u();
         if (u != null) {
             c.a a = u.a(this.f567e, i, i2, 16);
             this.c = a;
@@ -56,7 +56,7 @@ class d implements com.ss.avframework.livestreamv2.c.b.a.d {
         synchronized (this) {
             com.ss.avframework.livestreamv2.c cVar = this.b;
             if (cVar != null) {
-                com.ss.avframework.livestreamv2.g.a aVar = this.a;
+                com.ss.avframework.livestreamv2.g_.a aVar = this.a;
                 if (aVar != null) {
                     aVar.b(cVar.f());
                     this.a = null;

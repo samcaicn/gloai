@@ -16,8 +16,8 @@ public class FeedItem {
     public String adRawString;
 
     @SerializedName("banner")
-    public com.bytedance.android.live.base.model.b.b bannerContainer;
-    public transient List<com.bytedance.android.live.base.model.b.a> banners;
+    public com.bytedance.android.live.base.model.b_.b bannerContainer;
+    public transient List<com.bytedance.android.live.base.model.b_.a> banners;
 
     @SerializedName("data")
     public Room data;
@@ -38,7 +38,7 @@ public class FeedItem {
     public PlaceHolder placeHolder;
 
     @SerializedName("rank_round_banner")
-    public com.bytedance.android.live.base.model.b.c rankRoundBanner;
+    public com.bytedance.android.live.base.model.b_.c rankRoundBanner;
     public transient boolean repeatDisable;
 
     @SerializedName("rid")
@@ -92,11 +92,11 @@ public class FeedItem {
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        return com.bytedance.android.live.c.a(this.item, ((FeedItem) ZeusTransformUtils.preCheckCast(obj, FeedItem.class, "com.byted.broadcast.lite")).item);
+        return com.bytedance.android.live.c_.a(this.item, ((FeedItem) ZeusTransformUtils.preCheckCast(obj, FeedItem.class, "com.byted.broadcast.lite")).item);
     }
 
     public int hashCode() {
-        return com.bytedance.android.live.c.a(this.item);
+        return com.bytedance.android.live.c_.a(this.item);
     }
 
     public void init() {
@@ -107,7 +107,7 @@ public class FeedItem {
     }
 
     public static FeedItem create(int i, com.bytedance.android.live.base.model.d dVar) {
-        com.bytedance.android.live.base.model.d dVar2 = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.base.model.d.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.d dVar2 = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.base.model.d_.class, "com.byted.broadcast.lite");
         FeedItem feedItem = new FeedItem();
         feedItem.type = i;
         feedItem.item = dVar2;
@@ -115,7 +115,7 @@ public class FeedItem {
     }
 
     public static FeedItem create(int i, com.bytedance.android.live.base.model.d dVar, String str, String str2) {
-        com.bytedance.android.live.base.model.d dVar2 = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.base.model.d.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.base.model.d dVar2 = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.bytedance.android.live.base.model.d_.class, "com.byted.broadcast.lite");
         FeedItem feedItem = new FeedItem();
         feedItem.type = i;
         feedItem.item = dVar2;

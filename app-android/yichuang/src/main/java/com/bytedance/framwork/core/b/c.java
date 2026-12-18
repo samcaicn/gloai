@@ -5,7 +5,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteStatement;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.framwork.core.b.f.f;
+import com.bytedance.framwork.core.b.f.f_;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.File;
 import java.util.Collections;
@@ -52,10 +52,10 @@ public class c {
         this.i = a.a(context2).getWritableDatabase();
     }
 
-    public synchronized void a(String str, List<com.bytedance.framwork.core.b.c.a> list) {
+    public synchronized void a(String str, List<com.bytedance.framwork.core.b.c_.a> list) {
         SQLiteDatabase sQLiteDatabase;
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (this.i != null && !f.a(list2)) {
+        if (this.i != null && !glide.a(list2)) {
             b();
             this.i.beginTransaction();
             try {
@@ -63,7 +63,7 @@ public class c {
                     SQLiteStatement compileStatement = this.i.compileStatement(this.e);
                     Iterator it = list2.iterator();
                     while (it.hasNext()) {
-                        com.bytedance.framwork.core.b.c.a aVar = (com.bytedance.framwork.core.b.c.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.framwork.core.b.c.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                        com.bytedance.framwork.core.b.c_.a aVar = (com.bytedance.framwork.core.b.c_.a) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.framwork.core.b.c_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                         compileStatement.bindString(1, String.valueOf(aVar.b));
                         compileStatement.bindString(2, aVar.c == null ? "" : aVar.c);
                         compileStatement.bindString(3, aVar.d == null ? "" : aVar.d);
@@ -94,7 +94,7 @@ public class c {
         }
     }
 
-    public List<com.bytedance.framwork.core.b.c.a> a(int i, int i2) {
+    public List<com.bytedance.framwork.core.b.c_.a> a(int i, int i2) {
         Cursor cursor = null;
         try {
             Cursor query = this.i.query("monitor_log", d, "aid= ?", new String[]{String.valueOf(i)}, null, null, "_id ASC ", i2 + "");
@@ -102,7 +102,7 @@ public class c {
                 if (query.getCount() != 0) {
                     LinkedList linkedList = new LinkedList();
                     while (query.moveToNext()) {
-                        linkedList.add(new com.bytedance.framwork.core.b.c.a(query.getLong(query.getColumnIndex("_id")), query.getString(query.getColumnIndex("data"))));
+                        linkedList.add(new com.bytedance.framwork.core.b.c_.a(query.getLong(query.getColumnIndex("_id")), query.getString(query.getColumnIndex("data"))));
                     }
                     a(query);
                     return linkedList;

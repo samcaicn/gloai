@@ -34,7 +34,7 @@ public final class c extends com.squareup.wire.b<c, a> {
             return false;
         }
         c cVar = (c) ZeusTransformUtils.preCheckCast(obj, c.class, "com.byted.broadcast.lite");
-        return a().equals(cVar.a()) && com.squareup.wire.a.b.a(this.d, cVar.d) && com.squareup.wire.a.b.a(this.e, cVar.e);
+        return a().equals(cVar.a()) && com.squareup.wire.a_.b.a(this.d, cVar.d) && com.squareup.wire.a_.b.a(this.e, cVar.e);
     }
 
     public int hashCode() {
@@ -99,7 +99,7 @@ public final class c extends com.squareup.wire.b<c, a> {
         }
 
         b() {
-            super(com.squareup.wire.a.c, c.class);
+            super(com.squareup.wire.a_.c, c.class);
         }
 
         public int a(c cVar) {

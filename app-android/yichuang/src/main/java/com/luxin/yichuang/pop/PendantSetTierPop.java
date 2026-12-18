@@ -18,8 +18,8 @@ import com.luxin.yichuang.bean.PendantTierBean;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.PendantCustomEntity;
 import com.six.common.view.NiceImageView;
-import f.r.a.n.d;
-import f.r.a.p.d0;
+import glide.r_.a.n.d;
+import glide.r_.a.p.d0;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -44,7 +44,7 @@ public class PendantSetTierPop extends BasePopupWindow {
     public TextView tvReadyPendantName;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -97,7 +97,7 @@ public class PendantSetTierPop extends BasePopupWindow {
         if (TextUtils.isEmpty(coverUrl)) {
             coverUrl = pendantCustomEntity.getPendantBgPath();
         }
-        f.g.a.b.t(i()).t(coverUrl).A0(this.ivReadyPendant);
+        glide.g_.a.b.t(i()).t(coverUrl).A0(this.ivReadyPendant);
         this.tvReadyPendantName.setText(pendantCustomEntity.getPendantName());
         String str = d.b;
         if (TextUtils.isEmpty(str)) {

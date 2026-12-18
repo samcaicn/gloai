@@ -39,7 +39,7 @@ import com.bytedance.android.livesdkapi.depend.model.live.BattlePrecisionMatcher
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.facebook.drawee.view.SimpleDraweeView;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;
 import io.reactivex.ObservableTransformer;
@@ -78,7 +78,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
     private Room k;
     private BattlePrecisionMatcher l;
     private BattlePrecisionMatcher m;
-    private com.ss.ugc.live.b.a.c.d n;
+    private com.ss.ugc.live.b.a.c_.d n;
     private HashMap o;
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.InteractDialogPkPrecisionMatchInviteContract.b
@@ -254,7 +254,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
         super.onViewCreated(view, savedInstanceState);
         com.bytedance.ies.sdk.widgets.a aVar = this.f5001b;
         ImageModel imageModel = null;
-        com.ss.ugc.live.b.a.c.d dVar = aVar != null ? (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite") : null;
+        com.ss.ugc.live.b.a.c_.d dVar = aVar != null ? (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite") : null;
         this.n = dVar;
         if (dVar != null) {
             dVar.a(MessageType.LINK_MIC_BATTLE_PRECISION_MATCH.getIntType(), (g) ZeusTransformUtils.preCheckCast(this, g.class, "com.byted.broadcast.lite"));
@@ -426,7 +426,7 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_pk_precision_match_dialog_click_reject, "string", "ttlive_interact_pk_precision_match_dialog_click_reject"));
             this.mDataHolder.aN = false;
             this.mDataHolder.m();
-            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d.d.a().b();
+            com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_.d.a().b();
         } else if (i == 1) {
             this.mDataHolder.aN = true;
         }
@@ -689,8 +689,8 @@ public final class InteractPkPrecisionMatchInviteFragment extends InteractDialog
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, bt.class)) {
             a((bt) ZeusTransformUtils.preCheckCast(bVar2, bt.class, "com.byted.broadcast.lite"));
         }

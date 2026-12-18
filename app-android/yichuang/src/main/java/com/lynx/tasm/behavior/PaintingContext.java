@@ -16,7 +16,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class PaintingContext {
     private final m a;
-    private final com.lynx.tasm.behavior.c.a.a b;
+    private final com.lynx.tasm.behavior.c_.a_.a b;
     private boolean c = false;
 
     private native void nativeInvokeCallback(long j, int i, WritableArray writableArray);
@@ -28,7 +28,7 @@ public final class PaintingContext {
         paintingContext.nativeInvokeCallback(j, i, (WritableArray) ZeusTransformUtils.wrapperContextForParams(writableArray, WritableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    public PaintingContext(m mVar, com.lynx.tasm.behavior.c.a.a aVar) {
+    public PaintingContext(m mVar, com.lynx.tasm.behavior.c_.a_.a aVar) {
         this.a = mVar;
         this.b = aVar;
     }
@@ -50,7 +50,7 @@ public final class PaintingContext {
         ReadableMap readableMap2 = (ReadableMap) ZeusTransformUtils.wrapperContextForParams(readableMap, ReadableMap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         ReadableArray readableArray2 = (ReadableArray) ZeusTransformUtils.wrapperContextForParams(readableArray, ReadableArray.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         q qVar = readableMap2 != null ? new q(readableMap2) : null;
-        this.b.a(i, str, qVar, com.lynx.tasm.b.a.a(readableArray2), z);
+        this.b.a(i, str, qVar, com.lynx.tasm.b_.a.a(readableArray2), z);
     }
 
     public void insertNode(int i, int i2, int i3) {

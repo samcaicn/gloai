@@ -40,7 +40,7 @@ import com.bytedance.frameworks.baselib.network.queryfilter.QueryFilterEngine;
 import com.bytedance.geckox.net.Api;
 import com.bytedance.ttnet.TTNetInit;
 import com.bytedance.ttnet.c;
-import com.bytedance.ttnet.f.c;
+import com.bytedance.ttnet.f.c_;
 import com.bytedance.ttnet.utils.TtnetUtil;
 import com.bytedance.ttnet.utils.a;
 import com.volcengine.zeus.receiver.PluginBroadcastReceiver;
@@ -219,7 +219,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
 
             @Override // com.bytedance.common.utility.concurrent.ThreadPlus, java.lang.Runnable
             public void run() {
-                f.b().a();
+                glide.b().a();
             }
         }
 
@@ -343,7 +343,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
                     } catch (Throwable th) {
                         th.printStackTrace();
                     }
-                    f b2 = f.b();
+                    f b2 = glide.b();
                     SsCronetHttpClient.setCronetHttpDnsConfig(b2);
                     SsCronetHttpClient.setCronetBootFailureChecker(b2);
                     com.bytedance.ttnet.c.a(b2);
@@ -371,7 +371,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
             return false;
         }
         if ("x86".equalsIgnoreCase(str) || "x86_64".equalsIgnoreCase(str)) {
-            if (com.bytedance.ttnet.d.a.c()) {
+            if (com.bytedance.ttnet.d.a_.c()) {
                 Logger.d(TAG, "x86 support");
                 return false;
             }
@@ -506,7 +506,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
             return str;
         }
         try {
-            return com.bytedance.ttnet.f.c.d().a(str);
+            return com.bytedance.ttnet.f.c_.d().a(str);
         } catch (Throwable th) {
             th.printStackTrace();
             return str;
@@ -916,8 +916,8 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
         } else {
             jSONObject2 = jSONObject6;
         }
-        if (com.bytedance.ttnet.f.c.d().b() != null) {
-            com.bytedance.ttnet.f.c.d().b().a(jSONObject2, enumC0108c, this.mTncEtag, "", j);
+        if (com.bytedance.ttnet.f.c_.d().b() != null) {
+            com.bytedance.ttnet.f.c_.d().b().a(jSONObject2, enumC0108c, this.mTncEtag, "", j);
         }
         reportShareCookieLog(jSONObject4, "return true");
         return true;
@@ -1167,8 +1167,8 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
                         th.printStackTrace();
                     }
                 }
-                if (com.bytedance.ttnet.f.c.d().b() != null) {
-                    com.bytedance.ttnet.f.c.d().b().b(this.mLastRefreshTime.get());
+                if (com.bytedance.ttnet.f.c_.d().b() != null) {
+                    com.bytedance.ttnet.f.c_.d().b().b(this.mLastRefreshTime.get());
                 }
             } catch (Exception unused) {
             }
@@ -1244,8 +1244,8 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
                 this.mTncHostArrays.clear();
                 this.mTncHostArrays.addAll(Arrays.asList(split));
             }
-            if (com.bytedance.ttnet.f.c.d().b() != null) {
-                com.bytedance.ttnet.f.c.d().b().a(this.mLastRefreshTime.get());
+            if (com.bytedance.ttnet.f.c_.d().b() != null) {
+                com.bytedance.ttnet.f.c_.d().b().a(this.mLastRefreshTime.get());
             }
             int i2 = sharedPreferences.getInt(KEY_DISABLE_FRAMED_TRANSPORT, 0);
             if (i2 > 0) {
@@ -1286,13 +1286,13 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
 
     /* JADX WARN: Code restructure failed: missing block: B:20:0x005d, code lost:
     
-        if (com.bytedance.ttnet.f.c.a(r3.mContext, false, com.bytedance.ttnet.f.c.EnumC0108c.i) != false) goto L22;
+        if (com.bytedance.ttnet.f.c_.a(r3.mContext, false, com.bytedance.ttnet.f.c_.EnumC0108c.i) != false) goto L22;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    void updateConfig(com.bytedance.ttnet.f.c.EnumC0108c r4, boolean r5) {
+    void updateConfig(com.bytedance.ttnet.f.c_.EnumC0108c r4, boolean r5) {
         /*
             r3 = this;
             boolean r0 = com.bytedance.common.utility.Logger.debug()
@@ -1330,7 +1330,7 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
             r5 = 102(0x66, float:1.43E-43)
             android.content.Context r0 = r3.mContext
             r1 = 1
-            boolean r4 = com.bytedance.ttnet.f.c.a(r0, r1, r4)
+            boolean r4 = com.bytedance.ttnet.f.c_.a(r0, r1, r4)
             if (r4 == 0) goto L4e
             goto L5f
         L4e:
@@ -1338,8 +1338,8 @@ public class AppConfig implements WeakHandler.IHandler, ConnectionClassManager.C
             java.lang.String r0 = "tnc reqeust through okhttp failed, fallback to HttpUrlConnection"
             com.bytedance.common.utility.Logger.d(r4, r0)
             android.content.Context r4 = r3.mContext
-            com.bytedance.ttnet.f.c$c r0 = com.bytedance.ttnet.f.c.EnumC0108c.PORTRETRY
-            boolean r4 = com.bytedance.ttnet.f.c.a(r4, r2, r0)
+            com.bytedance.ttnet.f.c$c r0 = com.bytedance.ttnet.f.c_.EnumC0108c.PORTRETRY
+            boolean r4 = com.bytedance.ttnet.f.c_.a(r4, r2, r0)
             if (r4 == 0) goto L61
         L5f:
             r5 = 101(0x65, float:1.42E-43)

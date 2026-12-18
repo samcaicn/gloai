@@ -1,4 +1,4 @@
-package com.bytedance.android.live.emoji.b;
+package com.bytedance.android.live.emoji.b_;
 
 import android.text.Spannable;
 import android.text.SpannableString;

@@ -1,4 +1,4 @@
-package com.lynx.tasm.b;
+package com.lynx.tasm.b_;
 
 import com.bytedance.applog.server.Api;
 import java.util.HashMap;
@@ -27,7 +27,7 @@ public class e extends b {
         this.b = hashMap;
     }
 
-    @Override // com.lynx.tasm.b.b
+    @Override // com.lynx.tasm.b_.b
     public Map<String, Object> a() {
         HashMap<String, Object> hashMap = this.b;
         if (hashMap == null) {
@@ -36,7 +36,7 @@ public class e extends b {
         return hashMap;
     }
 
-    @Override // com.lynx.tasm.b.b
+    @Override // com.lynx.tasm.b_.b
     public String b() {
         String str = this.a;
         return str != null ? str : Api.COL_PARAM;

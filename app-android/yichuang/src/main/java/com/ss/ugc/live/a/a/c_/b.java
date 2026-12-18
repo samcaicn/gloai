@@ -1,4 +1,4 @@
-package com.ss.ugc.live.a.a.c;
+package com.ss.ugc.live.a.a.c_;
 
 /* compiled from: Md5InvalidException.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
@@ -15,7 +15,7 @@ public class b extends a {
         this.a = str2;
     }
 
-    @Override // com.ss.ugc.live.a.a.c.a, java.lang.Throwable
+    @Override // com.ss.ugc.live.a.a.c_.a, java.lang.Throwable
     public String getMessage() {
         return "md5:" + this.a + "\n" + super.getMessage();
     }

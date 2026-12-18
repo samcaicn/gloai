@@ -13,7 +13,7 @@ import com.luxin.yichuang.bean.SoundEffectBean;
 import com.noober.background.drawable.DrawableCreator;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.r.a.p.j;
+import glide.r_.a.p.j;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -30,7 +30,7 @@ public class SoundEffectMaterialCenterAdapter extends BaseRecyclerAdapter<SoundE
 
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            f.w.a.m.a.b("aaxx", "soundEffectBean.getAddPath():" + this.a.getAddPath());
+            glide.w_.a.m.a.b("aaxx", "soundEffectBean.getAddPath():" + this.a.getAddPath());
             if (TextUtils.isEmpty(this.a.getAddPath()) || SoundEffectMaterialCenterAdapter.this.a == null) {
                 return;
             }

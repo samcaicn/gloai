@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.component.a.a.r;
@@ -24,15 +24,15 @@ public final class i {
     final a e;
     final c f;
     final c g;
-    com.bytedance.sdk.component.a.b.a.e.b h;
-    private final List<com.bytedance.sdk.component.a.b.a.e.c> j;
-    private List<com.bytedance.sdk.component.a.b.a.e.c> k;
+    com.bytedance.sdk.component.a.b.a_.e.b h;
+    private final List<com.bytedance.sdk.component.a.b.a_.e.c> j;
+    private List<com.bytedance.sdk.component.a.b.a_.e.c> k;
     private boolean l;
     private final b m;
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public i(int i2, g gVar, boolean z, boolean z2, List<com.bytedance.sdk.component.a.b.a.e.c> list) {
-        List<com.bytedance.sdk.component.a.b.a.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public i(int i2, g gVar, boolean z, boolean z2, List<com.bytedance.sdk.component.a.b.a_.e.c> list) {
+        List<com.bytedance.sdk.component.a.b.a_.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.a = 0L;
         this.f = new c();
         this.g = new c();
@@ -71,8 +71,8 @@ public final class i {
         return this.d.b == ((this.c & 1) == 1);
     }
 
-    public synchronized List<com.bytedance.sdk.component.a.b.a.e.c> d() throws IOException {
-        List<com.bytedance.sdk.component.a.b.a.e.c> list;
+    public synchronized List<com.bytedance.sdk.component.a.b.a_.e.c> d() throws IOException {
+        List<com.bytedance.sdk.component.a.b.a_.e.c> list;
         if (!c()) {
             throw new IllegalStateException("servers cannot read response headers");
         }
@@ -116,19 +116,19 @@ public final class i {
         return this.e;
     }
 
-    public void a(com.bytedance.sdk.component.a.b.a.e.b bVar) throws IOException {
+    public void a(com.bytedance.sdk.component.a.b.a_.e.b bVar) throws IOException {
         if (d(bVar)) {
             this.d.b(this.c, bVar);
         }
     }
 
-    public void b(com.bytedance.sdk.component.a.b.a.e.b bVar) {
+    public void b(com.bytedance.sdk.component.a.b.a_.e.b bVar) {
         if (d(bVar)) {
             this.d.a(this.c, bVar);
         }
     }
 
-    private boolean d(com.bytedance.sdk.component.a.b.a.e.b bVar) {
+    private boolean d(com.bytedance.sdk.component.a.b.a_.e.b bVar) {
         if (!i && Thread.holdsLock(this)) {
             throw new AssertionError();
         }
@@ -147,9 +147,9 @@ public final class i {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public void a(List<com.bytedance.sdk.component.a.b.a.e.c> list) {
+    public void a(List<com.bytedance.sdk.component.a.b.a_.e.c> list) {
         boolean z;
-        List<com.bytedance.sdk.component.a.b.a.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        List<com.bytedance.sdk.component.a.b.a_.e.c> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (!i && Thread.holdsLock(this)) {
             throw new AssertionError();
         }
@@ -201,7 +201,7 @@ public final class i {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public synchronized void c(com.bytedance.sdk.component.a.b.a.e.b bVar) {
+    public synchronized void c(com.bytedance.sdk.component.a.b.a_.e.b bVar) {
         if (this.h == null) {
             this.h = bVar;
             notifyAll();
@@ -279,7 +279,7 @@ public final class i {
                 }
                 if (z3) {
                     eVar2.h(j);
-                    i.this.b(com.bytedance.sdk.component.a.b.a.e.b.FLOW_CONTROL_ERROR);
+                    i.this.b(com.bytedance.sdk.component.a.b.a_.e.b.FLOW_CONTROL_ERROR);
                     return;
                 }
                 if (z) {
@@ -339,7 +339,7 @@ public final class i {
             b2 = b();
         }
         if (z) {
-            a(com.bytedance.sdk.component.a.b.a.e.b.CANCEL);
+            a(com.bytedance.sdk.component.a.b.a_.e.b.CANCEL);
         } else {
             if (b2) {
                 return;
@@ -476,7 +476,7 @@ public final class i {
 
         @Override // com.bytedance.sdk.component.a.a.a
         public void R_() {
-            i.this.b(com.bytedance.sdk.component.a.b.a.e.b.CANCEL);
+            i.this.b(com.bytedance.sdk.component.a.b.a_.e.b.CANCEL);
         }
 
         @Override // com.bytedance.sdk.component.a.a.a

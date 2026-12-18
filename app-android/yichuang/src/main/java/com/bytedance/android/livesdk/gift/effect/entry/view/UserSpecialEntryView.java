@@ -276,16 +276,16 @@ public final class UserSpecialEntryView extends FrameLayout {
         }
 
         public /* synthetic */ void onFinalImageSet(String str, Object obj, Animatable animatable) {
-            a(str, (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"), (Animatable) ZeusTransformUtils.wrapperContextForParams(animatable, Animatable.class, "com.byted.broadcast.lite"));
+            a(str, (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"), (Animatable) ZeusTransformUtils.wrapperContextForParams(animatable, Animatable.class, "com.byted.broadcast.lite"));
         }
 
         public /* synthetic */ void onIntermediateImageSet(String str, Object obj) {
-            a(str, (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite"));
+            a(str, (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite"));
         }
 
         public void a(String str, f fVar, Animatable animatable) {
             int i;
-            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
             int i2 = 0;
             if (fVar2 != null) {
                 i2 = fVar2.a();
@@ -294,11 +294,11 @@ public final class UserSpecialEntryView extends FrameLayout {
                 i = 0;
             }
             if (i2 <= 0 || i <= 0) {
-                com.bytedance.android.live.core.b.a.e("UserSpecialEntryView", "Invalid image info received: (w=" + i2 + ",h=" + i + ')');
+                com.bytedance.android.live.core.b_.a.e("UserSpecialEntryView", "Invalid image info received: (w=" + i2 + ",h=" + i + ')');
                 i2 = 540;
                 i = 32;
             }
-            UserSpecialEntryView.a.a((View) ZeusTransformUtils.preCheckCast(UserSpecialEntryView.this, View.class, "com.byted.broadcast.lite"), kotlin.b.a.a(i2 * (an.a(32.0f) / i)));
+            UserSpecialEntryView.a.a((View) ZeusTransformUtils.preCheckCast(UserSpecialEntryView.this, View.class, "com.byted.broadcast.lite"), kotlin.b_.a.a(i2 * (an.a(32.0f) / i)));
         }
     }
 }

@@ -65,7 +65,7 @@ import org.json.JSONObject;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class l implements f {
     private com.bytedance.android.live.base.model.user.h a;
-    private com.bytedance.android.live.core.a.a<String, com.bytedance.android.live.base.model.user.h> b;
+    private com.bytedance.android.live.core.a_.a<String, com.bytedance.android.live.base.model.user.h> b;
     private IHostUser c;
     private UserApi d;
     private FollowApi e;
@@ -315,7 +315,7 @@ public class l implements f {
         }
         final com.bytedance.android.livesdk.account.a.b bVar = (com.bytedance.android.livesdk.account.a.b) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(com.bytedance.android.livesdk.account.a.b.class), com.bytedance.android.livesdk.account.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (BDLiveSdk.getAppInfo().isDebug() && this.f) {
-            com.bytedance.android.live.core.b.a.e("AuthLogger", "previous auth routine not finished, maybe host do not invoke callback.");
+            com.bytedance.android.live.core.b_.a.e("AuthLogger", "previous auth routine not finished, maybe host do not invoke callback.");
         }
         this.f = true;
         PublishSubject create = PublishSubject.create();
@@ -358,7 +358,7 @@ public class l implements f {
         ILoginCallback iLoginCallback2 = (ILoginCallback) ZeusTransformUtils.wrapperContextForParams(iLoginCallback, ILoginCallback.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.f = false;
         if (!bVar2.shouldTreatAsLoggedIn()) {
-            com.bytedance.android.live.core.b.a.e("AuthLogger", "auth result call success but token not usable");
+            com.bytedance.android.live.core.b_.a.e("AuthLogger", "auth result call success but token not usable");
         }
         iLoginCallback2.onSuccess(new User());
         return ab.a;
@@ -475,7 +475,7 @@ public class l implements f {
                 methodChannelServiceWrapper.invokeMethod("onAuthCallback", hashMap);
             }
         } catch (Throwable th) {
-            com.bytedance.android.live.core.b.a.b("UserCenterLogout", th);
+            com.bytedance.android.live.core.b_.a.b("UserCenterLogout", th);
         }
     }
 
@@ -663,7 +663,7 @@ public class l implements f {
     public l(IHostUser iHostUser) {
         IHostUser iHostUser2 = (IHostUser) ZeusTransformUtils.wrapperContextForParams(iHostUser, IHostUser.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.a = new i();
-        this.b = new com.bytedance.android.live.core.a.c();
+        this.b = new com.bytedance.android.live.core.a_.c();
         this.f = false;
         this.h = PublishProcessor.create();
         this.i = PublishSubject.create();
@@ -673,8 +673,8 @@ public class l implements f {
             return;
         }
         this.c = iHostUser2;
-        this.d = (UserApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(UserApi.class), UserApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        this.e = (FollowApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FollowApi.class), FollowApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.d = (UserApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(UserApi.class), UserApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        this.e = (FollowApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FollowApi.class), FollowApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         iHostUser2.registerCurrentUserUpdateListener(new UserChangedCallbackWrapper() { // from class: com.bytedance.android.livesdk.user.l.1
             public void onUserChangedWithSource(boolean z, String str) {
                 if (z || !"revokeToken".equals(str)) {

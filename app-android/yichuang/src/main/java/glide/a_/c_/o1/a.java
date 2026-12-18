@@ -1,0 +1,6 @@
+package glide.a_.c_.o1;
+
+/* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_11_035.dex */
+public final class a {
+    public int a;
+}

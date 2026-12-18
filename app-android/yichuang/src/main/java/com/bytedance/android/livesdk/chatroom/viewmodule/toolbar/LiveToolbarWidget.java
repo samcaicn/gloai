@@ -44,7 +44,7 @@ import java.util.List;
 import java.util.Map;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class LiveToolbarWidget extends RoomRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c.g {
+public class LiveToolbarWidget extends RoomRecyclableWidget implements Observer<com.bytedance.ies.sdk.widgets.d>, com.ss.ugc.live.b.a.c_.g {
     static final int a = ZeusTransformUtils.mapRes(R.layout.ttlive_view_toolbar_common, "layout", "ttlive_view_toolbar_common");
     protected Map<ExtendedToolbarButton, View> d;
     protected ak e;
@@ -155,7 +155,7 @@ public class LiveToolbarWidget extends RoomRecyclableWidget implements Observer<
         b.a(this.dataCenter);
         AudienceVideoResolutionManager.a(this.dataCenter, b);
         this.dataCenter.a("data_screen_record_is_open", this).a("data_keyboard_status", this).a("cmd_hide_other_toolbar", this).a("data_media_introduction_showing", this).a("data_broadcast_pause_state", this).b("cmd_hide_in_douyin_commerce", this);
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         if (dVar != null) {
             dVar.a(MessageType.TOOLBAR_ITEM_MESSAGE.getIntType(), this);
         }
@@ -463,8 +463,8 @@ public class LiveToolbarWidget extends RoomRecyclableWidget implements Observer<
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, eo.class)) {
             a((eo) ZeusTransformUtils.preCheckCast(bVar2, eo.class, "com.byted.broadcast.lite"));
         }

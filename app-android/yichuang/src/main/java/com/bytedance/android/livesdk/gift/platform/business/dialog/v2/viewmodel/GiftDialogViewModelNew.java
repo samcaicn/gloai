@@ -95,10 +95,10 @@ public final class GiftDialogViewModelNew extends AbsGiftViewModelNew {
             bm.e.b bVar = (bm.e.b) ZeusTransformUtils.preCheckCast(!ZeusTransformUtils.instanceOf(eVar, bm.e.b.class) ? null : eVar, bm.e.b.class, "com.byted.broadcast.lite");
             if (bVar != null) {
                 GiftStateMachineConfig.f fVar = (GiftStateMachineConfig.f) ZeusTransformUtils.preCheckCast(bVar.d(), GiftStateMachineConfig.f.class, "com.byted.broadcast.lite");
-                if (l.a(fVar, GiftStateMachineConfig.f.b.a)) {
+                if (l.a(fVar, GiftStateMachineConfig.f.b_.a)) {
                     GiftDialogViewModelNew.this.e();
-                } else if (ZeusTransformUtils.instanceOf(fVar, GiftStateMachineConfig.f.a.class)) {
-                    GiftDialogViewModelNew.this.a(((GiftStateMachineConfig.f.a) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.a.class, "com.byted.broadcast.lite")).a(), ((GiftStateMachineConfig.f.a) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.a.class, "com.byted.broadcast.lite")).getB());
+                } else if (ZeusTransformUtils.instanceOf(fVar, GiftStateMachineConfig.f.a_.class)) {
+                    GiftDialogViewModelNew.this.a(((GiftStateMachineConfig.f.a) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.a_.class, "com.byted.broadcast.lite")).a(), ((GiftStateMachineConfig.f.a) ZeusTransformUtils.preCheckCast(fVar, GiftStateMachineConfig.f.a_.class, "com.byted.broadcast.lite")).getB());
                 }
                 if (!ZeusTransformUtils.instanceOf((GiftStateMachineConfig.a) ZeusTransformUtils.preCheckCast(eVar.a(), GiftStateMachineConfig.a.class, "com.byted.broadcast.lite"), GiftStateMachineConfig.a.c.class) || (a = com.bytedance.android.livesdk.gift.util.a.a()) == null || (w = a.w()) == null) {
                     return;

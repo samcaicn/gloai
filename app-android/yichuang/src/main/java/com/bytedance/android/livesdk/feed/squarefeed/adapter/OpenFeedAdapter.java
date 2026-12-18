@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.live.core.e.a.b;
+import com.bytedance.android.live.core.e.a_.b;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.feed.constant.FeedStyle;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

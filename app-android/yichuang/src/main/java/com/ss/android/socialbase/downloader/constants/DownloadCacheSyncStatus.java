@@ -8,7 +8,4 @@ public enum DownloadCacheSyncStatus {
     SYNC_START,
     SYNC_SUCCESS;
 
-    public static DownloadCacheSyncStatus valueOf(String str) {
-        return (DownloadCacheSyncStatus) ZeusTransformUtils.preCheckCast(Enum.valueOf(DownloadCacheSyncStatus.class, str), DownloadCacheSyncStatus.class, "com.byted.broadcast.lite");
-    }
 }

@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.multianchor.d;
+package com.bytedance.android.live.liveinteract.multianchor.d_;
 
 import android.content.Context;
 import android.content.DialogInterface;
@@ -66,7 +66,7 @@ public class c extends a.b implements View.OnClickListener {
     private AnchorLinkUserCenter s;
     private t t;
     private List<User> m = new ArrayList();
-    private e u = new e() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.c.1
+    private e u = new e() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.c.1
         public void c(Throwable th, long j) {
         }
 
@@ -77,7 +77,7 @@ public class c extends a.b implements View.OnClickListener {
             c.this.mDialog.dismiss();
         }
     };
-    private b.a v = new b.a() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.c.2
+    private b.a v = new b.a() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.c.2
         public void c(List<com.bytedance.android.live.liveinteract.multianchor.g.e> list) {
             List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
             super.c(list2);
@@ -150,7 +150,7 @@ public class c extends a.b implements View.OnClickListener {
             e.a(this.u);
             AnchorLinkUserCenter f = i.f.a().f();
             this.s = f;
-            f.a((b.b) this.v);
+            glide.a((b.b) this.v);
         }
         this.f = AnimationUtils.loadAnimation((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.anim.ttlive_anchor_link_beinvited_avatar, "anim", "ttlive_anchor_link_beinvited_avatar"));
         this.g = AnimationUtils.loadAnimation((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(R.anim.ttlive_anchor_link_beinvited_avatar_out, "anim", "ttlive_anchor_link_beinvited_avatar_out"));
@@ -183,7 +183,7 @@ public class c extends a.b implements View.OnClickListener {
         }
         this.mDialog.a(false);
         ((a.AbstractC0124a) ZeusTransformUtils.preCheckCast(this.mPresenter, a.AbstractC0124a.class, "com.byted.broadcast.lite")).a(10);
-        com.bytedance.android.live.core.b.a.c("ttlive_anchor", "anchor link invite/apply dialog show, type: " + this.i);
+        com.bytedance.android.live.core.b_.a.c("ttlive_anchor", "anchor link invite/apply dialog show, type: " + this.i);
         return inflate;
     }
 
@@ -204,7 +204,7 @@ public class c extends a.b implements View.OnClickListener {
             this.f5600c.getViewWave().setVisibility(0);
             this.f5600c.getAnimWave().setVisibility(0);
             this.f5600c.getAnimWave().startAnimation(this.h);
-            this.f.setAnimationListener(new Animation.AnimationListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.c.3
+            this.f.setAnimationListener(new Animation.AnimationListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.c.3
                 @Override // android.view.animation.Animation.AnimationListener
                 public void onAnimationRepeat(Animation animation) {
                 }
@@ -221,7 +221,7 @@ public class c extends a.b implements View.OnClickListener {
                     c.this.f5600c.getIvAvatar().startAnimation(c.this.g);
                 }
             });
-            this.g.setAnimationListener(new Animation.AnimationListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.c.4
+            this.g.setAnimationListener(new Animation.AnimationListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.c.4
                 @Override // android.view.animation.Animation.AnimationListener
                 public void onAnimationRepeat(Animation animation) {
                 }
@@ -312,12 +312,12 @@ public class c extends a.b implements View.OnClickListener {
                 if (i != -1) {
                     aVar.b(i);
                 }
-                this.r = aVar.a(false).c(mapRes).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.-$$Lambda$c$_r3y-9lxFt_jvIwJ4QpYHdVQ_N0
+                this.r = aVar.a(false).c(mapRes).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_cancel, "string", "ttlive_cancel"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.-$$Lambda$c$_r3y-9lxFt_jvIwJ4QpYHdVQ_N0
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
                         c.this.a(dialogInterface, i2);
                     }
-                }).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_live_play_close, "string", "ttlive_live_play_close"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.-$$Lambda$c$ZpNDctKfUyMGAygf60M7qbbu5tE
+                }).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_live_play_close, "string", "ttlive_live_play_close"), new DialogInterface.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.-$$Lambda$c$ZpNDctKfUyMGAygf60M7qbbu5tE
                     @Override // android.content.DialogInterface.OnClickListener
                     public final void onClick(DialogInterface dialogInterface, int i2) {
                         c.this.a(str, dialogInterface, i2);

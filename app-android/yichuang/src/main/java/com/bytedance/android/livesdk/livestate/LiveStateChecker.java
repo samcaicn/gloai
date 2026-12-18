@@ -88,6 +88,6 @@ public final class LiveStateChecker implements ILiveStateChecker {
     public void checkAlive(long roomId, ILiveStateChecker.Callback callback) {
         ILiveStateChecker.Callback callback2 = (ILiveStateChecker.Callback) ZeusTransformUtils.wrapperContextForParams(callback, ILiveStateChecker.Callback.class, "com.byted.broadcast.lite");
         l.d(callback2, "callback");
-        ((RoomStatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(RoomStatApi.class), RoomStatApi.class, "com.byted.broadcast.lite")).checkRoom(String.valueOf(roomId)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(roomId, callback2), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(callback2), Consumer.class, "com.byted.broadcast.lite"));
+        ((RoomStatApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(RoomStatApi.class), RoomStatApi.class, "com.byted.broadcast.lite")).checkRoom(String.valueOf(roomId)).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(roomId, callback2), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(callback2), Consumer.class, "com.byted.broadcast.lite"));
     }
 }

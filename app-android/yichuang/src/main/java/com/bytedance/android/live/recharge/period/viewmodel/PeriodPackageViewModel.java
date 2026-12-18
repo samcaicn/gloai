@@ -35,7 +35,7 @@ public final class PeriodPackageViewModel extends ViewModel {
     private final kotlin.g e = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(b.a, Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g f = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(h.a, Function0.class, "com.byted.broadcast.lite"));
     private final kotlin.g g = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(g.a, Function0.class, "com.byted.broadcast.lite"));
-    private final kotlin.g h = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(f.a, Function0.class, "com.byted.broadcast.lite"));
+    private final kotlin.g h = kotlin.h.a((Function0) ZeusTransformUtils.preCheckCast(glide.a, Function0.class, "com.byted.broadcast.lite"));
 
     public final com.bytedance.ies.sdk.widgets.e<PeriodCardResult> a() {
         return (com.bytedance.ies.sdk.widgets.e) ZeusTransformUtils.preCheckCast(this.b.a(), com.bytedance.ies.sdk.widgets.e.class, "com.byted.broadcast.lite");
@@ -233,7 +233,7 @@ public final class PeriodPackageViewModel extends ViewModel {
     }
 
     public final void h() {
-        this.a.add(((PeriodPackageApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PeriodPackageApi.class), PeriodPackageApi.class, "com.byted.broadcast.lite")).getPeriodPackageList().compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite")));
+        this.a.add(((PeriodPackageApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PeriodPackageApi.class), PeriodPackageApi.class, "com.byted.broadcast.lite")).getPeriodPackageList().compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new e(), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a(Activity activity, ChargeDeal chargeDeal, Long l, String str) {

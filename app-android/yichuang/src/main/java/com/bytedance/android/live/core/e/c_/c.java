@@ -1,11 +1,11 @@
-package com.bytedance.android.live.core.e.c;
+package com.bytedance.android.live.core.e.c_;
 
 import android.util.Log;
 import android.util.Pair;
 import androidx.lifecycle.MutableLiveData;
 import androidx.paging.DataSource;
 import androidx.paging.PageKeyedDataSource;
-import com.bytedance.android.live.core.e.b.d;
+import com.bytedance.android.live.core.e.b_.d;
 import com.bytedance.android.livesdk.log.j;
 import com.bytedance.common.utility.Lists;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -26,10 +26,10 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
     protected CacheKey f3348a;
 
     /* renamed from: b, reason: collision with root package name */
-    protected com.bytedance.android.live.core.a.b<CacheKey, V> f3349b;
+    protected com.bytedance.android.live.core.a_.b<CacheKey, V> f3349b;
 
     /* renamed from: c, reason: collision with root package name */
-    protected com.bytedance.android.live.core.a.a<CacheKey, com.bytedance.android.live.base.model.feed.a> f3350c;
+    protected com.bytedance.android.live.core.a_.a<CacheKey, com.bytedance.android.live.base.model.feed.a> f3350c;
     protected MutableLiveData<com.bytedance.android.live.core.d.b> d;
     protected MutableLiveData<com.bytedance.android.live.core.d.b> e;
     protected MutableLiveData<com.bytedance.android.live.core.d.b> f;
@@ -63,25 +63,25 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
         this.h = dVar.e();
         this.i = dVar;
         this.j = dVar.q();
-        a(dVar.g().subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$xZ-s-R0hgkfiO_BL6TEmBmoy7YY
+        a(dVar.g().subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$xZ-s-R0hgkfiO_BL6TEmBmoy7YY
             public final void accept(Object obj) {
                 c.this.a(obj);
             }
-        }, new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
+        }, new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
             public final void accept(Object obj) {
                 ((Throwable) obj).printStackTrace();
             }
         }));
-        a(dVar.f().observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$VAWmsMJHdAsJzWtl0CjwB1-9oS8
+        a(dVar.f().observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$VAWmsMJHdAsJzWtl0CjwB1-9oS8
             public final void accept(Object obj) {
                 c.this.b(dVar, obj);
             }
-        }, new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
+        }, new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$lWHeFLNpgoRF5Mc-qX9gHqhQJaQ
             public final void accept(Object obj) {
                 ((Throwable) obj).printStackTrace();
             }
         }));
-        a(dVar.update().subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$dBg5ygeBf61d4b2hyP7HuLci2_U
+        a(dVar.update().subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$dBg5ygeBf61d4b2hyP7HuLci2_U
             public final void accept(Object obj) {
                 c.this.a(dVar, obj);
             }
@@ -174,11 +174,11 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
             this.e.postValue(com.bytedance.android.live.core.d.b.d);
             this.d.postValue(com.bytedance.android.live.core.d.b.d);
         } else {
-            a(observable.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$hyxGpNntY874cswjG8pr6WNSrkY
+            a(observable.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$hyxGpNntY874cswjG8pr6WNSrkY
                 public final void accept(Object obj) {
                     c.this.a(loadInitialCallback, (Pair) obj);
                 }
-            }, new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$jkakdpAGzaqI9o2Em82xKOXUaVU
+            }, new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$jkakdpAGzaqI9o2Em82xKOXUaVU
                 public final void accept(Object obj) {
                     c.this.a(loadInitialParams, loadInitialCallback, (Throwable) obj);
                 }
@@ -230,14 +230,14 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
         }
         if (d()) {
             a();
-            this.k = new Runnable() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$NmJupUP_19hDvDKyypH-A9LtEIA
+            this.k = new Runnable() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$NmJupUP_19hDvDKyypH-A9LtEIA
                 @Override // java.lang.Runnable
                 public final void run() {
                     c.this.invalidate();
                 }
             };
         } else {
-            this.k = new Runnable() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$4sW4dor1Jm8yh-FNI3NnoCR8fmc
+            this.k = new Runnable() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$4sW4dor1Jm8yh-FNI3NnoCR8fmc
                 @Override // java.lang.Runnable
                 public final void run() {
                     c.this.a(loadInitialParams, loadInitialCallback);
@@ -282,11 +282,11 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
         }
         this.d.postValue(com.bytedance.android.live.core.d.b.f3314c);
         this.k = null;
-        a(a(false, (boolean) loadParams.key, loadParams.requestedLoadSize).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$81JzEaDyPshzbjzsB_N2BP3pYng
+        a(a(false, (boolean) loadParams.key, loadParams.requestedLoadSize).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$81JzEaDyPshzbjzsB_N2BP3pYng
             public final void accept(Object obj) {
                 c.this.a(loadCallback, (Pair) obj);
             }
-        }, new Consumer() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$JoTOi7n1EmfjiQvPJTVlx_DJg5M
+        }, new Consumer() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$JoTOi7n1EmfjiQvPJTVlx_DJg5M
             public final void accept(Object obj) {
                 c.this.a(loadParams, loadCallback, (Throwable) obj);
             }
@@ -305,7 +305,7 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
     public /* synthetic */ void a(final PageKeyedDataSource.LoadParams loadParams, final PageKeyedDataSource.LoadCallback loadCallback, Throwable th) throws Exception {
         j.b().a("ttlive_feed_error", "feed loadmore失败", th);
         this.d.postValue(com.bytedance.android.live.core.d.b.a(th));
-        this.k = new Runnable() { // from class: com.bytedance.android.live.core.e.c.-$$Lambda$c$k_dB6dkx3tclcKypppPc7NFk8Kg
+        this.k = new Runnable() { // from class: com.bytedance.android.live.core.e.c_.-$$Lambda$c$k_dB6dkx3tclcKypppPc7NFk8Kg
             @Override // java.lang.Runnable
             public final void run() {
                 c.this.a(loadParams, loadCallback);
@@ -316,6 +316,6 @@ public abstract class c<DataKey, V, CacheKey> extends PageKeyedDataSource<DataKe
     public List<V> a(List<V> list, com.bytedance.android.live.base.model.feed.a aVar) {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         this.f3350c.a(this.f3348a, aVar);
-        return this.f3349b.a((com.bytedance.android.live.core.a.b<CacheKey, V>) this.f3348a, (List) new ArrayList(list2));
+        return this.f3349b.a((com.bytedance.android.live.core.a_.b<CacheKey, V>) this.f3348a, (List) new ArrayList(list2));
     }
 }

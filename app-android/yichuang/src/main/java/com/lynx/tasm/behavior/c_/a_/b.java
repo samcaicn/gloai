@@ -1,12 +1,12 @@
-package com.lynx.tasm.behavior.c.a;
+package com.lynx.tasm.behavior.c_.a_;
 
 import android.os.ConditionVariable;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.base.TraceEvent;
-import com.lynx.tasm.behavior.c.c;
-import com.lynx.tasm.behavior.c.d;
-import com.lynx.tasm.behavior.c.m;
+import com.lynx.tasm.behavior.c_.c;
+import com.lynx.tasm.behavior.c_.d;
+import com.lynx.tasm.behavior.c_.m;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.n;
 import com.lynx.tasm.utils.k;
@@ -19,7 +19,7 @@ import java.util.Map;
 
 /* compiled from: UIOperationQueueAsyncRender.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class b extends com.lynx.tasm.behavior.c.a.a {
+public class b extends com.lynx.tasm.behavior.c_.a_.a {
     private final List<m> b;
     private final Map<m.a, m> c;
     private final ConditionVariable d;
@@ -52,7 +52,7 @@ public class b extends com.lynx.tasm.behavior.c.a.a {
         this.f = 0;
     }
 
-    @Override // com.lynx.tasm.behavior.c.a.a
+    @Override // com.lynx.tasm.behavior.c_.a_.a
     public void a(m mVar) {
         this.b.add(mVar);
         if (ZeusTransformUtils.instanceOf(mVar, d.class)) {
@@ -62,7 +62,7 @@ public class b extends com.lynx.tasm.behavior.c.a.a {
         }
     }
 
-    @Override // com.lynx.tasm.behavior.c.a.a
+    @Override // com.lynx.tasm.behavior.c_.a_.a
     public void c() {
         if (k.a()) {
             f();
@@ -86,7 +86,7 @@ public class b extends com.lynx.tasm.behavior.c.a.a {
         } else if (i == 2) {
             this.d.open();
         }
-        k.a(new Runnable() { // from class: com.lynx.tasm.behavior.c.a.b.1
+        k.a(new Runnable() { // from class: com.lynx.tasm.behavior.c_.a_.b.1
             @Override // java.lang.Runnable
             public void run() {
                 if (b.this.b()) {
@@ -146,7 +146,7 @@ public class b extends com.lynx.tasm.behavior.c.a.a {
         ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.a.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).f().a(aVar);
     }
 
-    @Override // com.lynx.tasm.behavior.c.a.a
+    @Override // com.lynx.tasm.behavior.c_.a_.a
     public void d() {
         this.f = 0;
         this.e.close();

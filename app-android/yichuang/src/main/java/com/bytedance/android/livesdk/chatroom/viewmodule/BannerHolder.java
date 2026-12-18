@@ -69,7 +69,7 @@ public abstract class BannerHolder<T extends Widget> implements IBannerControlle
     }
 
     public BannerHolder(ViewGroup viewGroup, int i, f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
         kotlin.jvm.internal.l.d(viewGroup, "parentView");
         kotlin.jvm.internal.l.d(fVar2, "stateChangeListener");
         this.k = viewGroup;

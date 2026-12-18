@@ -8,13 +8,13 @@ import android.view.View;
 import android.widget.TextView;
 import com.luxin.yichuang.R;
 import com.six.common.app.CommonApp;
-import f.t.a.f;
-import f.w.a.m.c;
+import glide.t_.a.f;
+import glide.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class LoginAgreementPop extends BasePopupWindow {
-    public f.w.a.i.b.a k;
+    public glide.w_.a.i.b.a k;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
     public class a implements View.OnClickListener {
@@ -59,17 +59,17 @@ public class LoginAgreementPop extends BasePopupWindow {
         TextView textView3 = (TextView) e.findViewById(2131364632);
         TextView textView4 = (TextView) e.findViewById(2131365069);
         String l = c.l();
-        f.b("showAgreementTips:APP_NAME:" + l);
+        glide.b("showAgreementTips:APP_NAME:" + l);
         textView.setText(String.format("欢迎您使用“%s”", l));
-        String str = f.w.a.f.g.a.a;
-        String str2 = f.w.a.f.g.a.b;
+        String str = glide.w_.a.f.g_.a.a;
+        String str2 = glide.w_.a.f.g_.a.b;
         SpannableString spannableString = new SpannableString("我们非常重视您的个人信息和隐私保护。在您使用“易创相机”服务之前，请仔细阅读《用户协议》和《隐私政策》我们将严格按照经您同意的各项条款使用您的个人信息，以便为您提供更好的服务。");
         ForegroundColorSpan foregroundColorSpan = new ForegroundColorSpan(CommonApp.e().getResources().getColor(2131099838));
         ForegroundColorSpan foregroundColorSpan2 = new ForegroundColorSpan(CommonApp.e().getResources().getColor(2131099838));
         spannableString.setSpan(foregroundColorSpan, 38, 44, 17);
         spannableString.setSpan(foregroundColorSpan2, 45, 51, 17);
-        spannableString.setSpan(new f.w.a.k.a(i(), "用户协议", str), 38, 44, 17);
-        spannableString.setSpan(new f.w.a.k.a(i(), "隐私政策", str2), 45, 51, 17);
+        spannableString.setSpan(new glide.w_.a.k.a(i(), "用户协议", str), 38, 44, 17);
+        spannableString.setSpan(new glide.w_.a.k.a(i(), "隐私政策", str2), 45, 51, 17);
         textView2.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         textView2.setMovementMethod(LinkMovementMethod.getInstance());
         textView2.setText(spannableString);
@@ -78,7 +78,7 @@ public class LoginAgreementPop extends BasePopupWindow {
         return e;
     }
 
-    public void f0(f.w.a.i.b.a aVar) {
+    public void f0(glide.w_.a.i.b.a aVar) {
         this.k = aVar;
     }
 }

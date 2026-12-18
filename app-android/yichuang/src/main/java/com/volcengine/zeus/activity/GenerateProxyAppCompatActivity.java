@@ -54,8 +54,8 @@ import androidx.annotation.Keep;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.Lifecycle;
 import com.volcengine.zeus.plugin.Plugin;
-import f.a0.a.c.b;
-import f.a0.a.c.c;
+import glide.a0.a.c.b;
+import glide.a0.a.c.c;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.lang.reflect.Method;
@@ -189,7 +189,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public void finish() {
         GeneratePluginAppCompatActivity generatePluginAppCompatActivity = this.mTargetActivity;
         if (generatePluginAppCompatActivity != null) {
@@ -341,7 +341,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public Intent getIntent() {
         GeneratePluginAppCompatActivity generatePluginAppCompatActivity = this.mTargetActivity;
         if (generatePluginAppCompatActivity != null) {
@@ -420,12 +420,12 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
         return super/*android.app.Activity*/.getParentActivityIntent();
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public Plugin getPlugin() {
         return this.mPlugin;
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public abstract String getPluginPkgName();
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1599,7 +1599,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
         }
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public void setPlugin(Plugin plugin) {
         this.mPlugin = plugin;
     }
@@ -1624,7 +1624,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
         }
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public void setTargetActivity(IPluginActivity iPluginActivity) {
         this.mTargetActivity = (GeneratePluginAppCompatActivity) iPluginActivity;
     }
@@ -1973,7 +1973,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
         super.addContentView(view, layoutParams);
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public void zeusSuperAttachBaseContext(Context context) {
         super.attachBaseContext(context);
     }
@@ -2355,7 +2355,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
         super/*android.app.Activity*/.onContextMenuClosed(menu);
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public void zeusSuperOnCreate(Bundle bundle) {
         super.onCreate(bundle);
     }
@@ -2782,7 +2782,7 @@ public abstract class GenerateProxyAppCompatActivity extends AppCompatActivity i
         super/*android.app.Activity*/.setTaskDescription(taskDescription);
     }
 
-    @Override // f.a0.a.c.b
+    @Override // glide.a0.a.c.b
     public void zeusSuperSetTheme(int i2) {
         super.setTheme(i2);
     }

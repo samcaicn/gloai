@@ -58,7 +58,7 @@ public final class AndroidRZoomImpl implements ZoomControl.ZoomImpl {
             if (f == null) {
                 return;
             }
-            if (this.mPendingZoomRatio == f.floatValue()) {
+            if (this.mPendingZoomRatio == glide.floatValue()) {
                 this.mPendingZoomRatioCompleter.set(null);
                 this.mPendingZoomRatioCompleter = null;
             }

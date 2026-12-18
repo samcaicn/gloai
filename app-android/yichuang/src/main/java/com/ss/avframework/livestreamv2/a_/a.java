@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.a;
+package com.ss.avframework.livestreamv2.a_;
 
 import android.os.Handler;
 import com.ss.avframework.capture.audio.AudioCapturer;
@@ -87,7 +87,7 @@ public class a extends AudioCapturer {
     public void a(final Buffer buffer, final int i, final int i2, final int i3, final long j) {
         Handler handler = this.f519g;
         if (handler != null) {
-            h.a(handler, new Runnable() { // from class: com.ss.avframework.livestreamv2.a.a.1
+            h.a(handler, new Runnable() { // from class: com.ss.avframework.livestreamv2.a_.a.1
                 @Override // java.lang.Runnable
                 public void run() {
                     a.this.nativeOnData(buffer, i, i2, i3, j);

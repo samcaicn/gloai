@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.b;
+package com.bytedance.android.live.base.b_;
 
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -8,7 +8,7 @@ import java.util.List;
 /* compiled from: RoomStatusEvent.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
 public class a implements Parcelable {
-    public static final Parcelable.Creator<a> CREATOR = new Parcelable.Creator<a>() { // from class: com.bytedance.android.live.base.b.a.1
+    public static final Parcelable.Creator<a> CREATOR = new Parcelable.Creator<a>() { // from class: com.bytedance.android.live.base.b_.a.1
         @Override // android.os.Parcelable.Creator
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public a createFromParcel(Parcel parcel) {

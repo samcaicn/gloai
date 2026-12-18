@@ -20,9 +20,6 @@ public enum DisposableHelper implements Disposable {
         return true;
     }
 
-    public static DisposableHelper valueOf(String str) {
-        return (DisposableHelper) ZeusTransformUtils.preCheckCast(Enum.valueOf(DisposableHelper.class, str), DisposableHelper.class, "com.byted.broadcast.lite");
-    }
 
     public static boolean isDisposed(Disposable disposable) {
         return ((Disposable) ZeusTransformUtils.wrapperContextForParams(disposable, Disposable.class, "com.byted.broadcast.lite")) == DISPOSED;

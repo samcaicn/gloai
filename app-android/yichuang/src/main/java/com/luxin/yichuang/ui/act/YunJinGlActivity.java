@@ -17,9 +17,9 @@ import com.luxin.yichuang.template.db.entity.YunJinEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.i.a.a.a.g.b;
-import f.r.a.d.y;
-import f.r.a.n.g.v;
+import glide.i_.a.a.a.g.b;
+import glide.r_.a.d.y;
+import glide.r_.a.n.g.v;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -57,14 +57,14 @@ public class YunJinGlActivity extends BaseActivity {
                 public void onClick(View view) {
                     String a = this.a.a();
                     if (TextUtils.isEmpty(a)) {
-                        f.w.a.m.b.f("运镜名称不能为空");
+                        glide.w_.a.m.b.f("运镜名称不能为空");
                         return;
                     }
                     boolean z = !a.equals(this.b.getYunJinName());
                     Iterator it = YunJinGlActivity.this.h.iterator();
                     while (it.hasNext()) {
                         if (TextUtils.equals(((YunJinEntity) it.next()).getYunJinName(), a)) {
-                            f.w.a.m.b.f("运镜名称已经存在");
+                            glide.w_.a.m.b.f("运镜名称已经存在");
                             return;
                         }
                     }
@@ -110,7 +110,7 @@ public class YunJinGlActivity extends BaseActivity {
                     }
                     YunJinGlActivity.this.g.notifyDataSetChanged();
                     q.a.a.c.c().l(new y(10));
-                    f.w.a.m.b.f("位置调整成功");
+                    glide.w_.a.m.b.f("位置调整成功");
                     C0092a.this.b.f();
                     this.a.dismiss();
                 }
@@ -118,14 +118,14 @@ public class YunJinGlActivity extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.YunJinGlActivity$a$a$c */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class c implements f.w.a.i.b.a {
+            public class c implements glide.w_.a.i.b.a {
                 public final /* synthetic */ YunJinEntity a;
 
                 public c(YunJinEntity yunJinEntity) {
                     this.a = yunJinEntity;
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void affirm() {
                     C0092a.this.b.f();
                     v.e().a(this.a);
@@ -134,7 +134,7 @@ public class YunJinGlActivity extends BaseActivity {
                     q.a.a.c.c().l(new y(10));
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void cancel() {
                 }
             }

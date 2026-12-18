@@ -1,6 +1,6 @@
-package com.bytedance.sdk.component.a.b.a;
+package com.bytedance.sdk.component.a.b.a_;
 
-import com.bytedance.sdk.component.a.b.a.b.g;
+import com.bytedance.sdk.component.a.b.a_.b_.g;
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.ac;
 import com.bytedance.sdk.component.a.b.j;
@@ -16,9 +16,9 @@ public abstract class a {
 
     public abstract int a(aa.a aVar);
 
-    public abstract com.bytedance.sdk.component.a.b.a.b.c a(j jVar, com.bytedance.sdk.component.a.b.a aVar, g gVar, ac acVar);
+    public abstract com.bytedance.sdk.component.a.b.a_.b_.c a(j jVar, com.bytedance.sdk.component.a.b.a aVar, g gVar, ac acVar);
 
-    public abstract com.bytedance.sdk.component.a.b.a.b.d a(j jVar);
+    public abstract com.bytedance.sdk.component.a.b.a_.b_.d a(j jVar);
 
     public abstract Socket a(j jVar, com.bytedance.sdk.component.a.b.a aVar, g gVar);
 
@@ -30,7 +30,7 @@ public abstract class a {
 
     public abstract boolean a(com.bytedance.sdk.component.a.b.a aVar, com.bytedance.sdk.component.a.b.a aVar2);
 
-    public abstract boolean a(j jVar, com.bytedance.sdk.component.a.b.a.b.c cVar);
+    public abstract boolean a(j jVar, com.bytedance.sdk.component.a.b.a_.b_.c cVar);
 
-    public abstract void b(j jVar, com.bytedance.sdk.component.a.b.a.b.c cVar);
+    public abstract void b(j jVar, com.bytedance.sdk.component.a.b.a_.b_.c cVar);
 }

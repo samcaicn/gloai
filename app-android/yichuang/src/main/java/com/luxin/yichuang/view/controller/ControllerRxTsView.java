@@ -21,9 +21,9 @@ import com.luxin.yichuang.adapter.RxTsAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.RxTsEntity;
-import f.r.a.d.w;
-import f.r.a.p.e0;
-import f.w.a.m.f;
+import glide.r_.a.d.w;
+import glide.r_.a.p.e0;
+import glide.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +37,7 @@ public class ControllerRxTsView extends LinearLayout {
     public RecyclerView rvTs;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -51,7 +51,7 @@ public class ControllerRxTsView extends LinearLayout {
                 ControllerRxTsView.this.d("Z02");
                 return;
             }
-            ControllerRxTsView.this.d("Z02" + f.a(rxTsEntity));
+            ControllerRxTsView.this.d("Z02" + glide.a(rxTsEntity));
         }
     }
 
@@ -99,7 +99,7 @@ public class ControllerRxTsView extends LinearLayout {
     public void setLiveCmdEvent(w wVar) {
         String c2 = wVar.c();
         if (wVar.d() == 32 && !TextUtils.isEmpty(c2)) {
-            List list = (List) f.c().fromJson(c2, new b(this).getType());
+            List list = (List) glide.c().fromJson(c2, new b(this).getType());
             this.a.clear();
             this.a.addAll(list);
             RxTsAdapter rxTsAdapter = this.b;
@@ -115,7 +115,7 @@ public class ControllerRxTsView extends LinearLayout {
         if (TextUtils.isEmpty(c2)) {
             this.b.d(null);
         } else {
-            this.b.d((RxTsEntity) f.c().fromJson(c2, RxTsEntity.class));
+            this.b.d((RxTsEntity) glide.c().fromJson(c2, RxTsEntity.class));
         }
     }
 

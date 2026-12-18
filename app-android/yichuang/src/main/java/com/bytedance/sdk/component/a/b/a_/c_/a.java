@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.c;
+package com.bytedance.sdk.component.a.b.a_.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.frameworks.baselib.network.http.impl.SSCookieHandler;
@@ -44,7 +44,7 @@ public final class a implements t {
         }
         boolean z = false;
         if (a.a("Host") == null) {
-            e.a("Host", com.bytedance.sdk.component.a.b.a.c.a(a.a(), false));
+            e.a("Host", com.bytedance.sdk.component.a.b.a_.c_.a(a.a(), false));
         }
         if (a.a("Connection") == null) {
             e.a("Connection", "Keep-Alive");
@@ -58,7 +58,7 @@ public final class a implements t {
             e.a(SSCookieHandler.COOKIE, a(a3));
         }
         if (a.a("User-Agent") == null) {
-            e.a("User-Agent", com.bytedance.sdk.component.a.b.a.d.a());
+            e.a("User-Agent", com.bytedance.sdk.component.a.b.a_.d_.a());
         }
         aa a4 = aVar2.a(e.b());
         e.a(this.a, a.a(), a4.g());

@@ -58,7 +58,7 @@ public class SDKServiceInitTask extends AbsTask {
         TTLiveSDKContext.registerService(IInternalBusinessService.class, new com.bytedance.android.livesdk.provideservices.b());
         TTLiveSDKContext.registerService(ISaaSInternalService.class, new e());
         final p pVar = new p();
-        com.bytedance.android.live.base.a.a(new com.bytedance.android.live.base.e.a() { // from class: com.bytedance.android.livesdk.init.SDKServiceInitTask.1
+        com.bytedance.android.live.base.a_.a(new com.bytedance.android.live.base.e.a() { // from class: com.bytedance.android.livesdk.init.SDKServiceInitTask.1
             public <T> T a(Class<T> cls) {
                 if (cls == IHostMonitor.class) {
                     return (T) SDKServiceInitTask.this.mHostService.monitor();
@@ -72,7 +72,7 @@ public class SDKServiceInitTask extends AbsTask {
         if (k.a()) {
             n.a(true);
         }
-        com.bytedance.android.live.core.b.a(new com.bytedance.android.live.core.a() { // from class: com.bytedance.android.livesdk.init.SDKServiceInitTask.2
+        com.bytedance.android.live.core.b_.a(new com.bytedance.android.live.core.a() { // from class: com.bytedance.android.livesdk.init.SDKServiceInitTask.2
             public Context getContext() {
                 return (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(SDKServiceInitTask.this.mHostService.appContext().context(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite");
             }

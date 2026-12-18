@@ -1766,8 +1766,8 @@ public final class CashExchangeFragment extends LiveDialogFragment implements On
         if (exchangePayDialog != null) {
             exchangePayDialog.dismiss();
         }
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class)) {
-            au.a(((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class)) {
+            au.a(((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).c());
         } else {
             au.a(ZeusTransformUtils.mapRes(R.string.ttlive_cash_exchange_pay_fail, "string", "ttlive_cash_exchange_pay_fail"));
         }

@@ -15,12 +15,12 @@ import com.luxin.yichuang.app.MyActivity;
 import com.luxin.yichuang.net.requestBean.SYLoginRequest;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.d.a1;
-import f.r.a.d.b1;
-import f.r.a.p.l;
-import f.w.a.f.e;
-import f.w.a.f.f;
-import f.w.a.m.b;
+import glide.r_.a.d.a1;
+import glide.r_.a.d.b1;
+import glide.r_.a.p.l;
+import glide.w_.a.f.e_;
+import glide.w_.a.f.f_;
+import glide.w_.a.m.b;
 import org.greenrobot.eventbus.ThreadMode;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -72,7 +72,7 @@ public class BindWxValidateActivity extends MyActivity {
     @Override // com.luxin.yichuang.app.MyActivity
     public void W() {
         super.W();
-        f.w.a.m.a.c("wechatBindSuccess 微信绑定成功");
+        glide.w_.a.m.a.c("wechatBindSuccess 微信绑定成功");
         finish();
     }
 
@@ -109,7 +109,7 @@ public class BindWxValidateActivity extends MyActivity {
             SYLoginRequest sYLoginRequest = new SYLoginRequest();
             sYLoginRequest.setPhone(this.i);
             sYLoginRequest.setCode(this.etCode.getText().toString());
-            f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).t1(sYLoginRequest), new a());
+            glide.a(((glide.r_.a.h.d.a) e.a().b(glide.r_.a.h.d.a_.class)).t1(sYLoginRequest), new a());
         }
     }
 
@@ -125,7 +125,7 @@ public class BindWxValidateActivity extends MyActivity {
 
     @Override // com.luxin.yichuang.app.MyActivity, com.six.common.base.BaseActivity
     public void p() {
-        String g = f.w.a.b.b.g();
+        String g = glide.w_.a.b.b.g();
         this.i = g;
         if (!TextUtils.isEmpty(g) && this.i.length() >= 11) {
             g = this.i.substring(0, 3) + "  " + this.i.substring(3, 7) + "  " + this.i.substring(7, 11);
@@ -145,7 +145,7 @@ public class BindWxValidateActivity extends MyActivity {
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
     public void wxBindEvent(a1 a1Var) {
-        f.w.a.m.a.c("wxBindEvent 微信绑定成功");
+        glide.w_.a.m.a.c("wxBindEvent 微信绑定成功");
         finish();
     }
 

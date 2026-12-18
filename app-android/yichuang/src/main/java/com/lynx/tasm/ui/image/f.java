@@ -23,7 +23,7 @@ public class f extends HandlerThread {
 
     public static f a() {
         if (a == null) {
-            synchronized (f.class) {
+            synchronized (glide.class) {
                 if (a == null) {
                     a = new f();
                 }
@@ -43,7 +43,7 @@ public class f extends HandlerThread {
         new Handler(Looper.getMainLooper()).post(new Runnable() { // from class: com.lynx.tasm.ui.image.f.1
             @Override // java.lang.Runnable
             public void run() {
-                f.this.b();
+                glide.this.b();
             }
         });
     }

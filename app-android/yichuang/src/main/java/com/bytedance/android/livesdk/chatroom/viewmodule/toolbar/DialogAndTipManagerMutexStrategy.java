@@ -69,7 +69,7 @@ public final class DialogAndTipManagerMutexStrategy implements IToolbarBubbleStr
             return;
         }
         Map<IToolbarBubbleManager<?>, Disposable> map = b;
-        Disposable subscribe = com.bytedance.android.livesdk.b.a().b.filter((Predicate) ZeusTransformUtils.preCheckCast(a.a, Predicate.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(iToolbarBubbleManager2), Consumer.class, "com.byted.broadcast.lite"));
+        Disposable subscribe = com.bytedance.android.livesdk.b_.a().b.filter((Predicate) ZeusTransformUtils.preCheckCast(a.a, Predicate.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(iToolbarBubbleManager2), Consumer.class, "com.byted.broadcast.lite"));
         kotlin.jvm.internal.l.b(subscribe, "DialogAndTipManager.getI…er.tryStartNextBubble() }");
         map.put(iToolbarBubbleManager2, subscribe);
     }
@@ -87,19 +87,19 @@ public final class DialogAndTipManagerMutexStrategy implements IToolbarBubbleStr
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.IToolbarBubbleStrategy
     public boolean a(IToolbarBubbleManager.a aVar) {
         kotlin.jvm.internal.l.d((IToolbarBubbleManager.a) ZeusTransformUtils.wrapperContextForParams(aVar, IToolbarBubbleManager.a.class, "com.byted.broadcast.lite"), "info");
-        kotlin.jvm.internal.l.b(com.bytedance.android.livesdk.b.a(), "DialogAndTipManager.getInstance()");
+        kotlin.jvm.internal.l.b(com.bytedance.android.livesdk.b_.a(), "DialogAndTipManager.getInstance()");
         return !r3.d();
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.IToolbarBubbleStrategy
     public void b(IToolbarBubbleManager.a aVar) {
         kotlin.jvm.internal.l.d((IToolbarBubbleManager.a) ZeusTransformUtils.wrapperContextForParams(aVar, IToolbarBubbleManager.a.class, "com.byted.broadcast.lite"), "info");
-        com.bytedance.android.livesdk.b.a().b();
+        com.bytedance.android.livesdk.b_.a().b();
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.IToolbarBubbleStrategy
     public void c(IToolbarBubbleManager.a aVar) {
         kotlin.jvm.internal.l.d((IToolbarBubbleManager.a) ZeusTransformUtils.wrapperContextForParams(aVar, IToolbarBubbleManager.a.class, "com.byted.broadcast.lite"), "info");
-        com.bytedance.android.livesdk.b.a().c();
+        com.bytedance.android.livesdk.b_.a().c();
     }
 }

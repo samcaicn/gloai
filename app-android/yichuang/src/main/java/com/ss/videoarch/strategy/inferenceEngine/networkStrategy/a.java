@@ -4,7 +4,7 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
-import com.ss.videoarch.strategy.b.f;
+import com.ss.videoarch.strategy.b_.f;
 import com.ss.videoarch.strategy.inferenceEngine.networkStrategy.LSPreconnTask;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.lang.reflect.Method;
@@ -105,7 +105,7 @@ public class a {
 
     public void a(Context context, com.ss.videoarch.strategy.a aVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+        com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
         this.f1384g = ZeusTransformUtils.wrapperContext(context2, "com.byted.broadcast.lite");
         this.f1382e = aVar2;
         c();

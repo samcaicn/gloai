@@ -23,8 +23,8 @@ public class t {
 
     public static f a(LiveRecyclableWidget liveRecyclableWidget) {
         b(liveRecyclableWidget);
-        if (ZeusTransformUtils.instanceOf(liveRecyclableWidget, f.class)) {
-            return (f) ZeusTransformUtils.preCheckCast(liveRecyclableWidget, f.class, "com.byted.broadcast.lite");
+        if (ZeusTransformUtils.instanceOf(liveRecyclableWidget, glide.class)) {
+            return (f) ZeusTransformUtils.preCheckCast(liveRecyclableWidget, glide.class, "com.byted.broadcast.lite");
         }
         return null;
     }

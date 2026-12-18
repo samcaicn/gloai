@@ -25,7 +25,7 @@ import java.util.ArrayList;
 
 /* compiled from: GiftPresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class e extends n<a> implements com.ss.ugc.live.b.a.c.g {
+public class e extends n<a> implements com.ss.ugc.live.b.a.c_.g {
     private Disposable a;
     private Room b;
     private boolean e;
@@ -86,8 +86,8 @@ public class e extends n<a> implements com.ss.ugc.live.b.a.c.g {
         });
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() == null) {
             return;
         }
@@ -177,7 +177,7 @@ public class e extends n<a> implements com.ss.ugc.live.b.a.c.g {
         }
         final long uptimeMillis = SystemClock.uptimeMillis();
         int d = com.bytedance.android.livesdk.gift.util.a.b() != null ? com.bytedance.android.livesdk.gift.util.a.b().d() : 1;
-        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
+        GiftRetrofitApi giftRetrofitApi = (GiftRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GiftRetrofitApi.class), GiftRetrofitApi.class, "com.byted.broadcast.lite");
         long id2 = this.b.getId();
         if (user != null) {
             id = user.getId();

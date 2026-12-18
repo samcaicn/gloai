@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_;
 
 import com.bytedance.android.livesdk.message.model.bt;
 

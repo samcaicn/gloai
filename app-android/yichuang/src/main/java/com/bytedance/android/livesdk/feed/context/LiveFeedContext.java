@@ -1,8 +1,8 @@
 package com.bytedance.android.livesdk.feed.context;
 
 import android.content.Context;
-import com.bytedance.android.live.core.b;
-import com.bytedance.android.live.core.b.a;
+import com.bytedance.android.live.core.b_;
+import com.bytedance.android.live.core.b_.a;
 import com.bytedance.android.live.core.setting.n;
 import com.bytedance.android.live.core.utils.v;
 import com.bytedance.android.live.m.e;

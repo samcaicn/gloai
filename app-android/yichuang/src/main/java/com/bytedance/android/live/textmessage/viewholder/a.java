@@ -39,10 +39,10 @@ public class a extends c {
 
     @Override // com.bytedance.android.live.textmessage.viewholder.c
     public void a(b<?> bVar, int i, TextConfig textConfig) {
-        if (ZeusTransformUtils.instanceOf(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a.class)) {
+        if (ZeusTransformUtils.instanceOf(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a_.class)) {
             this.d.setAlpha(1.0f);
             textConfig.a(this.d);
-            com.bytedance.android.livesdk.chatroom.textmessage.a aVar = (com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.chatroom.textmessage.a aVar = (com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a_.class, "com.byted.broadcast.lite");
             if (aVar.k() != null) {
                 l.a(this.a, aVar.k(), this.a.getWidth(), this.a.getHeight());
             } else if (aVar.l() > 0) {

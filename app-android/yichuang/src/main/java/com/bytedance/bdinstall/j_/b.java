@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.j;
+package com.bytedance.bdinstall.j_;
 
 import android.accounts.Account;
 import android.content.Context;

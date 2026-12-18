@@ -219,7 +219,7 @@ public final class AudioLivePreviewManager extends BaseAudioLivePreviewManager {
             if (room2 != null && (imageModel = room2.background) != null) {
                 list = imageModel.mUrls;
             }
-            p.a(new com.bytedance.lighten.a.a.a(list)).a(ContextCompat.getDrawable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getG().getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), ZeusTransformUtils.mapRes(R.drawable.ttlive_bg_audio_live_default_bg, "drawable", "ttlive_bg_audio_live_default_bg"))).a(true).a(Bitmap.Config.ARGB_8888).a((k) ZeusTransformUtils.preCheckCast(this.j, k.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
+            p.a(new com.bytedance.lighten.a.a_.a(list)).a(ContextCompat.getDrawable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getG().getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), ZeusTransformUtils.mapRes(R.drawable.ttlive_bg_audio_live_default_bg, "drawable", "ttlive_bg_audio_live_default_bg"))).a(true).a(Bitmap.Config.ARGB_8888).a((k) ZeusTransformUtils.preCheckCast(this.j, k.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).b();
             return;
         }
         h();

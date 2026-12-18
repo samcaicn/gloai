@@ -36,7 +36,7 @@ public final class AnchorCenterUtil {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u001a\u0010\u0002\u001a\u0016\u0012\u0004\u0012\u00020\u0004 \u0005*\n\u0012\u0004\u0012\u00020\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "objectResponse", "Lcom/bytedance/android/live/network/response/Response;", "Lcom/bytedance/android/live/base/model/verify/CertificationStatus;", "kotlin.jvm.PlatformType", "accept"}, k = 3, mv = {1, 1, 16})
     /* renamed from: com.bytedance.android.livesdk.utils.c$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static final class a<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.base.model.f.a>> {
+    public static final class a<T> implements Consumer<com.bytedance.android.live.network.response.d<com.bytedance.android.live.base.model.f_.a>> {
         final /* synthetic */ FragmentActivity a;
         final /* synthetic */ String b;
         final /* synthetic */ ILiveAnchorCenter c;
@@ -53,8 +53,8 @@ public final class AnchorCenterUtil {
             a((com.bytedance.android.live.network.response.d) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         }
 
-        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.base.model.f.a> dVar) {
-            if (((com.bytedance.android.live.base.model.f.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.base.model.f.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a()) {
+        public final void a(com.bytedance.android.live.network.response.d<com.bytedance.android.live.base.model.f_.a> dVar) {
+            if (((com.bytedance.android.live.base.model.f_.a) ZeusTransformUtils.preCheckCast(dVar.data, com.bytedance.android.live.base.model.f_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a()) {
                 AnchorCenterUtil.a(AnchorCenterUtil.a, (Activity) ZeusTransformUtils.preCheckCast(this.a, Activity.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.b);
                 return;
             }

@@ -105,7 +105,7 @@ public final class TeamPlayApplyScene extends Scene {
                 sb.append(baseGamePlayResp != null ? baseGamePlayResp.getA() : null);
                 sb.append(", prompts:");
                 sb.append(baseGamePlayResp != null ? baseGamePlayResp.getB() : null);
-                com.bytedance.android.live.core.b.a.e("TeamPlayApplyScene", sb.toString());
+                com.bytedance.android.live.core.b_.a.e("TeamPlayApplyScene", sb.toString());
                 AnonymousClass1.a.a(baseGamePlayResp != null ? baseGamePlayResp.getB() : null);
             }
         }
@@ -129,7 +129,7 @@ public final class TeamPlayApplyScene extends Scene {
 
             public final void a(int i, String str) {
                 AnonymousClass1.a.a(str);
-                com.bytedance.android.live.core.b.a.e("TeamPlayApplyScene", "closeTeamPlay error errorCode=" + i + ", errMsg=" + str);
+                com.bytedance.android.live.core.b_.a.e("TeamPlayApplyScene", "closeTeamPlay error errorCode=" + i + ", errMsg=" + str);
             }
         }
 

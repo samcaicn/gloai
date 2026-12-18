@@ -1,4 +1,4 @@
-package com.mob.mcl.a;
+package com.mob.mcl.a_;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -72,7 +72,7 @@ public class a {
         if (!isInMainProcess) {
             arrayList.add(MobSDK.getContext().getPackageName());
         }
-        com.mob.apc.b.a(new e<List<String>>() { // from class: com.mob.mcl.a.a.1
+        com.mob.apc.b.a(new e<List<String>>() { // from class: com.mob.mcl.a_.a.1
             @Override // com.mob.tools.utils.e
             public void a(List<String> list) {
                 Bundle bundle;

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.commerce.b;
+package com.bytedance.android.livesdk.commerce.b_;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -33,7 +33,7 @@ public class a {
         LottieComposition lottieComposition = (LottieComposition) ZeusTransformUtils.preCheckCast(this.a.get(bVar.b), LottieComposition.class, "com.byted.broadcast.lite");
         try {
             if (lottieComposition == null) {
-                ((c) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.livebuild.a.a(c.class), c.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lottieAnimationView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), bVar.d, new OnCompositionLoadedListener() { // from class: com.bytedance.android.livesdk.commerce.b.a.1
+                ((c) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.livebuild.a.a(c.class), c.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lottieAnimationView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), bVar.d, new OnCompositionLoadedListener() { // from class: com.bytedance.android.livesdk.commerce.b_.a.1
                     public void onCompositionLoaded(LottieComposition lottieComposition2) {
                         if (lottieComposition2 == null) {
                             return;
@@ -66,7 +66,7 @@ public class a {
         lottieAnimationView.cancelAnimation();
         lottieAnimationView.setProgress(0.0f);
         try {
-            ((c) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.livebuild.a.a(c.class), c.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lottieAnimationView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), jSONObject, new OnCompositionLoadedListener() { // from class: com.bytedance.android.livesdk.commerce.b.-$$Lambda$a$qZGhBoMLlMzVL7vLRycmmKSlw8M
+            ((c) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.livebuild.a.a(c.class), c.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lottieAnimationView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), jSONObject, new OnCompositionLoadedListener() { // from class: com.bytedance.android.livesdk.commerce.b_.-$$Lambda$a$qZGhBoMLlMzVL7vLRycmmKSlw8M
                 public final void onCompositionLoaded(LottieComposition lottieComposition) {
                     a.a(lottieAnimationView, lottieComposition);
                 }
@@ -92,7 +92,7 @@ public class a {
         if (lottieAnimationView == null || hashMap == null) {
             return;
         }
-        lottieAnimationView.setImageAssetDelegate(new ImageAssetDelegate() { // from class: com.bytedance.android.livesdk.commerce.b.a.2
+        lottieAnimationView.setImageAssetDelegate(new ImageAssetDelegate() { // from class: com.bytedance.android.livesdk.commerce.b_.a.2
             public Bitmap fetchBitmap(LottieImageAsset lottieImageAsset) {
                 Bitmap bitmap;
                 if (lottieImageAsset == null) {

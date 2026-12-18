@@ -93,7 +93,7 @@ public class b implements WeakHandler.IHandler {
 
     public void d() {
         while (!this.n.isEmpty() && ba.a() != null) {
-            ba.a().a((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.preCheckCast(this.n.poll(), com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"));
+            ba.a().a((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.preCheckCast(this.n.poll(), com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -104,8 +104,8 @@ public class b implements WeakHandler.IHandler {
             return;
         }
         if (message.what == 4 && this.q) {
-            if (ZeusTransformUtils.instanceOf(message.obj, com.bytedance.android.live.base.c.b.class)) {
-                com.bytedance.android.live.base.c.b bVar = (com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite");
+            if (ZeusTransformUtils.instanceOf(message.obj, com.bytedance.android.live.base.c_.b.class)) {
+                com.bytedance.android.live.base.c_.b bVar = (com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(message.obj, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite");
                 a(bVar.b(), bVar.a(), bVar.c());
                 return;
             }

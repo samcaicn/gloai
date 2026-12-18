@@ -9,8 +9,8 @@ import androidx.lifecycle.LifecycleRegistry;
 import com.volcengine.zeus.PluginContext;
 import com.volcengine.zeus.Zeus;
 import com.volcengine.zeus.util.FieldUtils;
-import f.a0.a.b;
-import f.a0.a.z.l;
+import glide.a0.a.b;
+import glide.a0.a.z.l;
 import java.lang.reflect.Field;
 
 @Keep
@@ -23,7 +23,7 @@ public class PluginFragmentActivityWrapper extends GenerateFragmentActivityWrapp
         public a() {
         }
 
-        @Override // f.a0.a.b, android.app.Application.ActivityLifecycleCallbacks
+        @Override // glide.a0.a.b, android.app.Application.ActivityLifecycleCallbacks
         public final void onActivityDestroyed(Activity activity) {
             super.onActivityDestroyed(activity);
             if (activity == PluginFragmentActivityWrapper.this.mOriginActivity) {
@@ -52,7 +52,7 @@ public class PluginFragmentActivityWrapper extends GenerateFragmentActivityWrapp
         } catch (IllegalAccessException e2) {
             e2.printStackTrace();
         }
-        f.a0.a.z.b.b(this, activity);
+        glide.a0.a.z.b.b(this, activity);
     }
 
     @Override // com.volcengine.zeus.wrapper.GenerateFragmentActivityWrapper

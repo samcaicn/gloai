@@ -16,8 +16,8 @@ import com.six.common.base.BaseActivity;
 import com.six.common.bean.VipProductBean2;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
-import f.w.a.m.g;
+import glide.w_.a.f.f_;
+import glide.w_.a.m.g;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -59,7 +59,7 @@ public class GoodsShowSharePop extends BasePopupWindow {
                 return;
             }
             if (!TextUtils.isEmpty(upUser.getHeadImage())) {
-                f.g.a.b.t(GoodsShowSharePop.this.i()).t(upUser.getHeadImage()).i(R.drawable.icon_default_user_head).Z(R.drawable.icon_default_user_head).A0(GoodsShowSharePop.this.ivLsHead);
+                glide.g_.a.b.t(GoodsShowSharePop.this.i()).t(upUser.getHeadImage()).i(R.drawable.icon_default_user_head).Z(R.drawable.icon_default_user_head).A0(GoodsShowSharePop.this.ivLsHead);
             }
             if (TextUtils.isEmpty(upUser.getName())) {
                 return;
@@ -88,7 +88,7 @@ public class GoodsShowSharePop extends BasePopupWindow {
                 return;
             }
             goodsShowSharePop.l = baseObjectResponse.getData();
-            f.g.a.b.t(GoodsShowSharePop.this.i()).t(GoodsShowSharePop.this.l.getIcon()).i(2131232369).Z(2131232369).A0(GoodsShowSharePop.this.ivGoodsCover);
+            glide.g_.a.b.t(GoodsShowSharePop.this.i()).t(GoodsShowSharePop.this.l.getIcon()).i(2131232369).Z(2131232369).A0(GoodsShowSharePop.this.ivGoodsCover);
             GoodsShowSharePop goodsShowSharePop2 = GoodsShowSharePop.this;
             goodsShowSharePop2.tvGoodsIntroduce.setText(goodsShowSharePop2.l.getGoods());
             GoodsShowSharePop.this.tvBuyGoodsPrice.setText((GoodsShowSharePop.this.l.getPrice() - GoodsShowSharePop.this.l.getReduction()) + "");
@@ -107,7 +107,7 @@ public class GoodsShowSharePop extends BasePopupWindow {
         W(17);
         P(true);
         T(false);
-        f.r.a.p.g.b(this.tvLook);
+        glide.r_.a.p.g.b(this.tvLook);
         this.tvGoodsIntroduce.setText("--");
         this.tvBuyGoodsPrice.setText("--");
     }
@@ -125,10 +125,10 @@ public class GoodsShowSharePop extends BasePopupWindow {
     public void g0(String str) {
         this.tvLsName.setText("--");
         BaseActivity baseActivity = (BaseActivity) i();
-        if (TextUtils.isEmpty(f.w.a.b.b.j().getUpUserId())) {
+        if (TextUtils.isEmpty(glide.w_.a.b.b.j().getUpUserId())) {
             this.tvLsName.setText("易创官方");
         } else {
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).X1().f(baseActivity.k()), new a());
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).X1().f(baseActivity.k()), new a());
         }
         try {
             if (TextUtils.isEmpty(str) || !str.contains("#yichuang_shop#")) {
@@ -137,7 +137,7 @@ public class GoodsShowSharePop extends BasePopupWindow {
             this.k = Integer.parseInt(str.split("#yichuang_shop#")[r6.length - 1]);
             LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
             linkPromotionRequest.setId(this.k);
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).V2(linkPromotionRequest).f(baseActivity.k()), new b());
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).V2(linkPromotionRequest).f(baseActivity.k()), new b());
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -152,7 +152,7 @@ public class GoodsShowSharePop extends BasePopupWindow {
             if (id != 2131365008) {
                 return;
             }
-            YcMallActivity.t0(i(), f.w.a.m.f.a(this.l));
+            YcMallActivity.t0(i(), glide.w_.a.m.f.a(this.l));
             f();
         }
     }

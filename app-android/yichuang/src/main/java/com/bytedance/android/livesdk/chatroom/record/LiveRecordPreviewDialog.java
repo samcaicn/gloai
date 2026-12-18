@@ -449,7 +449,7 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.live.core.b.a.b("LiveRecordPreviewDialog", "publish video file:" + LiveRecordPreviewDialog.this.d);
+            com.bytedance.android.live.core.b_.a.b("LiveRecordPreviewDialog", "publish video file:" + LiveRecordPreviewDialog.this.d);
             LiveRecordPreviewDialog.this.f();
         }
     }
@@ -465,7 +465,7 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.live.core.b.a.b("LiveRecordPreviewDialog", "save draft file:" + LiveRecordPreviewDialog.this.d);
+            com.bytedance.android.live.core.b_.a.b("LiveRecordPreviewDialog", "save draft file:" + LiveRecordPreviewDialog.this.d);
             LiveRecordPreviewDialog.this.g();
         }
     }
@@ -481,7 +481,7 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
 
         @Override // android.view.View.OnClickListener
         public final void onClick(View view) {
-            com.bytedance.android.live.core.b.a.b("LiveRecordPreviewDialog", "save local file:" + LiveRecordPreviewDialog.this.d);
+            com.bytedance.android.live.core.b_.a.b("LiveRecordPreviewDialog", "save local file:" + LiveRecordPreviewDialog.this.d);
             LiveRecordPreviewDialog.this.e();
         }
     }
@@ -702,7 +702,7 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
                 this.j = (MediaPlayer) ZeusTransformUtils.preCheckCast((Object) null, MediaPlayer.class, "com.byted.broadcast.lite");
                 Logger.e("LiveRecordPreviewDialog", e2.toString());
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_record_video_play_failed, "string", "ttlive_live_record_video_play_failed"));
-                com.bytedance.android.live.core.b.a.b("LiveRecordPreviewDialog", "surfaceChanged-exception", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.live.core.b_.a.b("LiveRecordPreviewDialog", "surfaceChanged-exception", (Throwable) ZeusTransformUtils.preCheckCast(e2, Throwable.class, "com.byted.broadcast.lite"));
             }
         }
     }
@@ -737,7 +737,7 @@ public final class LiveRecordPreviewDialog extends LiveDialogFragment implements
 
     public boolean onError(MediaPlayer mp, int what, int extra) {
         MediaPlayer mediaPlayer = (MediaPlayer) ZeusTransformUtils.wrapperContextForParams(mp, MediaPlayer.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.b.a.e("LiveRecordPreviewDialog", "MediaPlayer onError, what = " + what + " extra = " + extra + " ,fileExist=" + q.a(this.d));
+        com.bytedance.android.live.core.b_.a.e("LiveRecordPreviewDialog", "MediaPlayer onError, what = " + what + " extra = " + extra + " ,fileExist=" + q.a(this.d));
         if (mediaPlayer != null) {
             mediaPlayer.release();
         }

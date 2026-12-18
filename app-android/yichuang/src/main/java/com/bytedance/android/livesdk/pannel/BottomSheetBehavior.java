@@ -157,7 +157,7 @@ public final class BottomSheetBehavior<V extends View> extends SheetBaseBehavior
                 }
                 if (BottomSheetBehavior.this.f() != null) {
                     WeakReference<V> f = BottomSheetBehavior.this.f();
-                    if ((f != null ? (View) ZeusTransformUtils.preCheckCast(f.get(), View.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : null) == child) {
+                    if ((f != null ? (View) ZeusTransformUtils.preCheckCast(glide.get(), View.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME) : null) == child) {
                         return true;
                     }
                 }

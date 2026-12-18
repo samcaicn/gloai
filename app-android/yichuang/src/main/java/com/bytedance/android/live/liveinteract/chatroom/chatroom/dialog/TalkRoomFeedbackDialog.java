@@ -24,13 +24,13 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.liveinteract.api.FeedbackApi;
 import com.bytedance.android.live.liveinteract.api.FeedbackDialogListener;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.api.b.b.a.a;
+import com.bytedance.android.live.liveinteract.api.b.b.a_.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.widget.TalkRoomFeedbackView;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.livesdk.rank.model.TalkRoomFeedbackIssues;
 import com.bytedance.android.livesdk.log.model.s;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.ObservableConverter;
 import io.reactivex.android.schedulers.AndroidSchedulers;
@@ -461,7 +461,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
     public final void b() {
         Room room = this.d;
         if (room != null) {
-            ((FeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FeedbackApi.class), FeedbackApi.class, "com.byted.broadcast.lite")).getFeedbackType(room.getId(), room.getId(), this.f, this.g).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
+            ((FeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FeedbackApi.class), FeedbackApi.class, "com.byted.broadcast.lite")).getFeedbackType(room.getId(), room.getId(), this.f, this.g).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(), Consumer.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -591,7 +591,7 @@ public final class TalkRoomFeedbackDialog extends com.bytedance.android.livesdk.
         String jSONObject2 = jSONObject.toString();
         kotlin.jvm.internal.l.b(jSONObject2, "extra.toString()");
         map.put("extra_str", jSONObject2);
-        ((y) ZeusTransformUtils.preCheckCast(((FeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FeedbackApi.class), FeedbackApi.class, "com.byted.broadcast.lite")).feedback(map).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new j(f5328b, selectedSubTag), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(k.f4657a, Consumer.class, "com.byted.broadcast.lite"));
+        ((y) ZeusTransformUtils.preCheckCast(((FeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FeedbackApi.class), FeedbackApi.class, "com.byted.broadcast.lite")).feedback(map).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new j(f5328b, selectedSubTag), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(k.f4657a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

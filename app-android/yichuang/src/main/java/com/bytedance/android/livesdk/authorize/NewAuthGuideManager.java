@@ -10,7 +10,7 @@ import android.net.Uri;
 import android.view.View;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.api.callback.CallbackWrapper;
+import com.bytedance.android.live.base.api.callback_.CallbackWrapper;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.TypeDelegationPrefs;
@@ -82,7 +82,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
     }
 
     private final void b(long j2) {
-        f.a(this, a[3], Long.valueOf(j2));
+        glide.a(this, a[3], Long.valueOf(j2));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -114,7 +114,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final long f() {
-        return ((Number) ZeusTransformUtils.preCheckCast(f.a(this, a[3]), Number.class, "com.byted.broadcast.lite")).longValue();
+        return ((Number) ZeusTransformUtils.preCheckCast(glide.a(this, a[3]), Number.class, "com.byted.broadcast.lite")).longValue();
     }
 
     private final void f(int i2) {
@@ -327,7 +327,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
         }
 
         public final void a(Boolean bool) {
-            com.bytedance.android.live.core.b.a.c("NewAuthGuide", "showGuideDialog hasConfirm:" + bool);
+            com.bytedance.android.live.core.b_.a.c("NewAuthGuide", "showGuideDialog hasConfirm:" + bool);
             kotlin.jvm.internal.l.b(bool, "hasConfirmDialog");
             if (bool.booleanValue()) {
                 NewAuthGuideManager.a(NewAuthGuideManager.b, this.a, (String) null, (GuideBarThresholdConfig) null);
@@ -402,7 +402,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
 
     public final boolean a(LiveWidget liveWidget, GuideBarThresholdConfig guideBarThresholdConfig, GuideBarThresholdConfig guideBarThresholdConfig2) {
         kotlin.jvm.internal.l.d(liveWidget, "widget");
-        com.bytedance.android.live.core.b.a.c("NewAuthGuide", "handleGuideBar " + guideBarThresholdConfig);
+        com.bytedance.android.live.core.b_.a.c("NewAuthGuide", "handleGuideBar " + guideBarThresholdConfig);
         if (f() == 0) {
             b(System.currentTimeMillis());
         }
@@ -444,7 +444,7 @@ public final class NewAuthGuideManager extends av implements IAuthGuideService {
 
     private final void b(Context context, GuideBarThresholdConfig guideBarThresholdConfig) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.b.a.c("NewAuthGuide", "showDefaultAuthDialog");
+        com.bytedance.android.live.core.b_.a.c("NewAuthGuide", "showDefaultAuthDialog");
         LoginParams build = LoginParams.a().setSource("guide").build();
         com.bytedance.android.livesdk.log.filter.i a2 = com.bytedance.android.livesdk.log.h.a().a(LoginParams.class);
         if (!ZeusTransformUtils.instanceOf(a2, s.class)) {

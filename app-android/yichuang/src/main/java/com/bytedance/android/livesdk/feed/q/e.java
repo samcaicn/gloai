@@ -9,8 +9,8 @@ public class e extends a {
     private boolean n;
     private boolean o;
 
-    public e(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.g gVar, com.bytedance.android.livesdk.feed.g.a aVar) {
-        super((IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.android.livesdk.feed.g.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.g.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.g.a.class, "com.byted.broadcast.lite"));
+    public e(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.g gVar, com.bytedance.android.livesdk.feed.g_.a aVar) {
+        super((IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.android.livesdk.feed.g_.class, "com.byted.broadcast.lite"), (com.bytedance.android.livesdk.feed.g_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.g_.a.class, "com.byted.broadcast.lite"));
     }
 
     @Override // com.bytedance.android.livesdk.feed.q.a

@@ -19,8 +19,8 @@ import com.six.common.base.BaseFragment;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.view.NoDataView;
-import f.i.a.a.a.g.d;
-import f.w.a.f.f;
+import glide.i_.a.a.a.g.d;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,7 +41,7 @@ public class HomeZbExampleSonFragment extends BaseFragment {
         }
 
         public void onItemClick(@NonNull BaseQuickAdapter<?, ?> baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!glide.w_.a.b.b.n()) {
                 LoginActivity.i0(HomeZbExampleSonFragment.this.e(), 3);
                 return;
             }
@@ -151,13 +151,13 @@ public class HomeZbExampleSonFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment, com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroy() {
         super.onDestroy();
-        f.w.a.m.a.a("onDestroy");
+        glide.w_.a.m.a.a("onDestroy");
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxFragment
     public void onDestroyView() {
         super.onDestroyView();
-        f.w.a.m.a.a("onDestroyView");
+        glide.w_.a.m.a.a("onDestroyView");
         this.i = true;
         View view = this.f307f;
         if (view == null || view.getParent() == null) {
@@ -193,12 +193,12 @@ public class HomeZbExampleSonFragment extends BaseFragment {
     public void w() {
         HomeZbExampleRequest homeZbExampleRequest = new HomeZbExampleRequest();
         homeZbExampleRequest.setSmollId(this.h);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).u0(homeZbExampleRequest).f(b()), new c());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).u0(homeZbExampleRequest).f(b()), new c());
     }
 
     public void x() {
         HomeZbExampleRequest homeZbExampleRequest = new HomeZbExampleRequest();
         homeZbExampleRequest.setIndustryId(this.h);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).f2(homeZbExampleRequest).f(b()), new b());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).f2(homeZbExampleRequest).f(b()), new b());
     }
 }

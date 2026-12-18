@@ -13,7 +13,7 @@ import com.bytedance.applog.util.RomUtils;
 import com.bytedance.applog.util.TLog;
 import com.bytedance.applog.util.Utils;
 import com.bytedance.bdinstall.ai;
-import com.bytedance.bdinstall.l.u;
+import com.bytedance.bdinstall.l_.u;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Collections;
 import java.util.HashSet;

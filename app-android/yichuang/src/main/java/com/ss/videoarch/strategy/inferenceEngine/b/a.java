@@ -151,7 +151,7 @@ public class a {
         this.z = -1;
         this.A = 5000L;
         this.B = dVar2;
-        ThreadPoolExecutor c2 = com.ss.videoarch.strategy.b.c.a().c();
+        ThreadPoolExecutor c2 = com.ss.videoarch.strategy.b_.c.a().c();
         if (c2 == null) {
             PThreadPoolExecutor pThreadPoolExecutor = new PThreadPoolExecutor(1, 2, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue(), new b());
             this.D = pThreadPoolExecutor;
@@ -245,7 +245,7 @@ public class a {
         return jSONObject2;
     }
 
-    private void a(com.ss.videoarch.strategy.b.a.a aVar) {
+    private void a(com.ss.videoarch.strategy.b_.a_.a aVar) {
         this.O = aVar.i;
         if (aVar.c != -1) {
             this.f1357d = aVar.c;
@@ -266,7 +266,7 @@ public class a {
         }
     }
 
-    public void a(com.ss.videoarch.strategy.b.a.a aVar, String str) {
+    public void a(com.ss.videoarch.strategy.b_.a_.a aVar, String str) {
         this.L = true;
         if (aVar != null) {
             if (this.M == null) {

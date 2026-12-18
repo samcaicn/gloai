@@ -18,7 +18,7 @@ import com.faceunity.param.CartoonFilterParam;
 import com.faceunity.param.HairParam;
 import com.faceunity.param.MakeupParamHelper;
 import com.faceunity.wrapper.faceunity;
-import f.w.a.b.b;
+import glide.w_.a.b.b;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;

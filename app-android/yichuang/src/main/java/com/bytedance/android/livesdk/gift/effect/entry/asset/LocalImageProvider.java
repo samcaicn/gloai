@@ -105,21 +105,21 @@ public final class LocalImageProvider {
 
         public final void a() {
             if (this.a.isEmpty()) {
-                com.bytedance.android.live.core.b.a.e("LocalImageProvider", "Failed to fetch resource " + this.b.getUri());
+                com.bytedance.android.live.core.b_.a.e("LocalImageProvider", "Failed to fetch resource " + this.b.getUri());
                 this.c.b(this.b);
                 return;
             }
             String str = (String) ZeusTransformUtils.preCheckCast(this.a.remove(0), String.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.b.a.c("LocalImageProvider", "Trying alternative " + str + " of resource " + this.b.getUri());
+            com.bytedance.android.live.core.b_.a.c("LocalImageProvider", "Trying alternative " + str + " of resource " + this.b.getUri());
             com.facebook.drawee.backends.pipeline.c.c().d(com.facebook.imagepipeline.k.b.a(str), (Object) null).a((e) ZeusTransformUtils.preCheckCast(this, e.class, "com.byted.broadcast.lite"), (Executor) ZeusTransformUtils.preCheckCast(i.b(), Executor.class, "com.byted.broadcast.lite"));
         }
 
         public void onFailureImpl(com.facebook.b.c<Void> cVar) {
             com.facebook.b.c cVar2 = (com.facebook.b.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.facebook.b.c.class, "com.byted.broadcast.lite");
             if (cVar2 != null && cVar2.f() != null) {
-                com.bytedance.android.live.core.b.a.a("LocalImageProvider", "Alternative failed", cVar2.f());
+                com.bytedance.android.live.core.b_.a.a("LocalImageProvider", "Alternative failed", cVar2.f());
             } else {
-                com.bytedance.android.live.core.b.a.d("LocalImageProvider", "Alternative failed");
+                com.bytedance.android.live.core.b_.a.d("LocalImageProvider", "Alternative failed");
             }
             a();
         }
@@ -130,7 +130,7 @@ public final class LocalImageProvider {
                 l.a();
             }
             if (cVar2.b()) {
-                com.bytedance.android.live.core.b.a.c("LocalImageProvider", "Resource " + this.b.getUri() + " fetched from network");
+                com.bytedance.android.live.core.b_.a.c("LocalImageProvider", "Resource " + this.b.getUri() + " fetched from network");
                 this.c.a(this.b);
             }
         }

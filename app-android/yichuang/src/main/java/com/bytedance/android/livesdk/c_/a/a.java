@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.c.a;
+package com.bytedance.android.livesdk.c_.a;
 
 import android.os.Looper;
 import com.bytedance.android.livesdkapi.base.Observer;
@@ -81,7 +81,7 @@ public abstract class a<T> {
 
     private void b() {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            com.bytedance.android.live.core.b.a.a(6, "ttlive_talk_room", Thread.currentThread().getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, "ttlive_talk_room", Thread.currentThread().getStackTrace());
         }
     }
 }

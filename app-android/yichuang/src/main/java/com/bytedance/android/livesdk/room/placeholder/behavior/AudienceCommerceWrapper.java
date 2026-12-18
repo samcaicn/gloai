@@ -89,7 +89,7 @@ public final class AudienceCommerceWrapper extends ExternalButtonBehaviorWrapper
         if (view2 == null) {
             l.c("itemView");
         }
-        f.a(view2, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toolbar_commerce_more, "string", "ttlive_toolbar_commerce_more")), true);
+        glide.a(view2, an.a(ZeusTransformUtils.mapRes(R.string.ttlive_toolbar_commerce_more, "string", "ttlive_toolbar_commerce_more")), true);
     }
 
     private final void a() {
@@ -174,7 +174,7 @@ public final class AudienceCommerceWrapper extends ExternalButtonBehaviorWrapper
         } else {
             b();
             al.a().b(ToolbarButton.COMMERCE.extended());
-            com.bytedance.android.live.core.b.a.c("AudienceCommerceWrapper", "dismiss commerce icon");
+            com.bytedance.android.live.core.b_.a.c("AudienceCommerceWrapper", "dismiss commerce icon");
         }
     }
 }

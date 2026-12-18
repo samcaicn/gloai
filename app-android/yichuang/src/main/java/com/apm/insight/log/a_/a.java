@@ -1,4 +1,4 @@
-package com.apm.insight.log.a;
+package com.apm.insight.log.a_;
 
 import android.content.Context;
 import android.text.TextUtils;
@@ -20,7 +20,7 @@ public final class a {
     /* renamed from: c, reason: collision with root package name */
     private static final int f752c = e.f765a.a();
     private static final int d = c.f760b.a();
-    private static final int e = f.f769b.a();
+    private static final int e = glide.f769b.a();
     private static final int f = EnumC0047a.f754b.a();
     private static final ArrayList<String> g = new ArrayList<>();
     private static boolean h = false;
@@ -63,9 +63,9 @@ public final class a {
 
     private static native long v();
 
-    public static synchronized void a(com.apm.insight.log.a.e eVar) {
+    public static synchronized void a(com.apm.insight.log.a_.e eVar) {
         synchronized (a.class) {
-            com.apm.insight.log.a.e eVar2 = (com.apm.insight.log.a.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.apm.insight.log.a.e.class, "com.byted.broadcast.lite");
+            com.apm.insight.log.a_.e eVar2 = (com.apm.insight.log.a_.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.apm.insight.log.a_.e.class, "com.byted.broadcast.lite");
             if (h) {
                 return;
             }
@@ -177,7 +177,7 @@ public final class a {
                 return new File[0];
             }
         }
-        return com.apm.insight.log.a.b.a(this.k, this.o, this.p, j, j2, -1);
+        return com.apm.insight.log.a_.b.a(this.k, this.o, this.p, j, j2, -1);
     }
 
     public final File[] a(String str, long j, long j2) {
@@ -185,7 +185,7 @@ public final class a {
     }
 
     public final File[] a(String str, String str2, long j, long j2) {
-        return com.apm.insight.log.a.b.a(this.k, str, str2, j, j2, -1);
+        return com.apm.insight.log.a_.b.a(this.k, str, str2, j, j2, -1);
     }
 
     public final File[] a(boolean z, long j, long j2, int i) {
@@ -199,11 +199,11 @@ public final class a {
                 return new File[0];
             }
         }
-        return com.apm.insight.log.a.b.a(this.k, r0, null, j, j2, i);
+        return com.apm.insight.log.a_.b.a(this.k, r0, null, j, j2, i);
     }
 
     public static HashMap<String, String> d() {
-        return com.apm.insight.log.a.b.a();
+        return com.apm.insight.log.a_.b.a();
     }
 
     public final long e() {
@@ -330,7 +330,7 @@ public final class a {
 
     /* JADX WARN: $VALUES field not found */
     /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* renamed from: com.apm.insight.log.a.a$a, reason: collision with other inner class name */
+    /* renamed from: com.apm.insight.log.a_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public static final class EnumC0047a {
 

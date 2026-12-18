@@ -1,4 +1,4 @@
-package com.bytedance.android.monitor.b;
+package com.bytedance.android.monitor.b_;
 
 import org.json.JSONObject;
 

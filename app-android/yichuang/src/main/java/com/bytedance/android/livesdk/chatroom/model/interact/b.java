@@ -20,7 +20,7 @@ public class b {
     public boolean c;
 
     @SerializedName("settings")
-    public List<com.bytedance.android.livesdk.chatroom.g.a.r> d = new ArrayList();
+    public List<com.bytedance.android.livesdk.chatroom.g_.a_.r> d = new ArrayList();
 
     @SerializedName("intimate_chat_only_accept_follower_apply")
     public boolean e;
@@ -42,14 +42,14 @@ public class b {
     }
 
     private String a() {
-        List<com.bytedance.android.livesdk.chatroom.g.a.r> list = this.d;
+        List<com.bytedance.android.livesdk.chatroom.g_.a_.r> list = this.d;
         if (list == null || list.isEmpty()) {
             return "";
         }
         StringBuilder sb = new StringBuilder("{");
-        Iterator<com.bytedance.android.livesdk.chatroom.g.a.r> it = this.d.iterator();
+        Iterator<com.bytedance.android.livesdk.chatroom.g_.a_.r> it = this.d.iterator();
         while (it.hasNext()) {
-            sb.append(((com.bytedance.android.livesdk.chatroom.g.a.r) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.chatroom.g.a.r.class, "com.byted.broadcast.lite")).toString());
+            sb.append(((com.bytedance.android.livesdk.chatroom.g_.a_.r) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.chatroom.g_.a_.r.class, "com.byted.broadcast.lite")).toString());
             sb.append(";");
         }
         sb.append("}");

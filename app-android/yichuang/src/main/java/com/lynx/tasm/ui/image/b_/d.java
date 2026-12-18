@@ -1,4 +1,4 @@
-package com.lynx.tasm.ui.image.b;
+package com.lynx.tasm.ui.image.b_;
 
 import com.facebook.imagepipeline.core.h;
 import com.facebook.imagepipeline.core.l;

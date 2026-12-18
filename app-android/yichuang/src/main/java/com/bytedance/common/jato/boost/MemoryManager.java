@@ -8,7 +8,7 @@ public class MemoryManager {
 
     public static void a(int i, int i2, boolean z, boolean z2) {
         if (d.a()) {
-            d.a.a.a();
+            d.a_.a.a();
             nativePagePreFault(i, i2, z, z2);
         }
     }

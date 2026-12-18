@@ -11,7 +11,7 @@ public class c {
     private d.a c;
 
     public c(long j, long j2, d.a aVar) {
-        d.a aVar2 = (d.a) ZeusTransformUtils.wrapperContextForParams(aVar, d.a.class, "com.byted.broadcast.lite");
+        d.a aVar2 = (d.a) ZeusTransformUtils.wrapperContextForParams(aVar, d.a_.class, "com.byted.broadcast.lite");
         this.a = j;
         this.b = j2;
         this.c = aVar2;

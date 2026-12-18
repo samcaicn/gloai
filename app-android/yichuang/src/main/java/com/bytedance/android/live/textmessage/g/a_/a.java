@@ -1,4 +1,4 @@
-package com.bytedance.android.live.textmessage.g.a;
+package com.bytedance.android.live.textmessage.g.a_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Comparator;

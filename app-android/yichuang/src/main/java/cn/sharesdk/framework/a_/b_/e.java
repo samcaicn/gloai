@@ -1,4 +1,4 @@
-package cn.sharesdk.framework.a.b;
+package cn.sharesdk.framework.a_.b_;
 
 import com.mob.MobSDK;
 

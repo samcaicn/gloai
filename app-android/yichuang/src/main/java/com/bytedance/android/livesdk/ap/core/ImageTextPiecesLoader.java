@@ -209,7 +209,7 @@ public final class ImageTextPiecesLoader implements Disposable {
             map.put("error_msg", (failObject != null ? failObject.error : null) != null ? failObject.error.getMessage() : "");
             j.b().c("ttlive_msg", map);
             if (RenderMonitor.a.b()) {
-                com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "rend async failed for : " + ((ImageModel) ZeusTransformUtils.preCheckCast(this.e.a, ImageModel.class, "com.byted.broadcast.lite")));
+                com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "rend async failed for : " + ((ImageModel) ZeusTransformUtils.preCheckCast(this.e.a, ImageModel.class, "com.byted.broadcast.lite")));
             }
             ImageTextPiecesLoader.this.a(this.b, null);
         }

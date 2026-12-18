@@ -65,7 +65,7 @@ public final class BaseTalkApplyListContract {
 
         public abstract void onFetchOldApplySuccess(List<? extends d> linkPlayerInfos);
 
-        public abstract void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar);
+        public abstract void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar);
 
         public abstract void onSendCallFail(Throwable throwable);
 

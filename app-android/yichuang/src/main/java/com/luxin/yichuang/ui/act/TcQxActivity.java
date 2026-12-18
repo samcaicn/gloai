@@ -18,12 +18,12 @@ import com.luxin.yichuang.bean.PtVipBean;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.p.f0;
-import f.r.a.p.h0.g;
-import f.r.a.p.r;
-import f.w.a.f.f;
-import f.w.a.g.c;
-import f.w.a.g.e;
+import glide.r_.a.p.f0;
+import glide.r_.a.p.h0.g;
+import glide.r_.a.p.r;
+import glide.w_.a.f.f_;
+import glide.w_.a.g.c;
+import glide.w_.a.g.e;
 import java.util.Iterator;
 import java.util.List;
 
@@ -75,7 +75,7 @@ public class TcQxActivity extends BaseActivity {
             }
             TcQxActivity tcQxActivity = TcQxActivity.this;
             tcQxActivity.l();
-            f.g.a.b.w(tcQxActivity).t(str2).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).A0(TcQxActivity.this.ivHelp);
+            glide.g_.a.b.w(tcQxActivity).t(str2).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).k(DecodeFormat.PREFER_RGB_565).A0(TcQxActivity.this.ivHelp);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -88,7 +88,7 @@ public class TcQxActivity extends BaseActivity {
         public b() {
         }
 
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             TcQxActivity.this.tvLyQx.setText("已开启");
             TcQxActivity.this.tvLyQx.setTextColor(Color.parseColor("#A3A3A3"));
@@ -176,7 +176,7 @@ public class TcQxActivity extends BaseActivity {
             this.tvXfQx.setTextColor(Color.parseColor("#FFFFFF"));
             this.tvXfQx.setBackgroundResource(R.drawable.shape_349efd_r4);
         }
-        if (f.w.a.g.b.c("android.permission.RECORD_AUDIO")) {
+        if (glide.w_.a.g.b.c("android.permission.RECORD_AUDIO")) {
             this.tvLyQx.setText("已开启");
             this.tvLyQx.setTextColor(Color.parseColor("#A3A3A3"));
             this.tvLyQx.setBackgroundResource(0);
@@ -206,7 +206,7 @@ public class TcQxActivity extends BaseActivity {
     public void p() {
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("fuzuliucheng");
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q(ptVipBean).f(k()), new a());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q(ptVipBean).f(k()), new a());
     }
 
     @Override // com.six.common.base.BaseActivity

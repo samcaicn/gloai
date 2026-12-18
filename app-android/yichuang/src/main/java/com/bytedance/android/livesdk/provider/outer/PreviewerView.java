@@ -13,7 +13,7 @@ import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.ay;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.livesdk.preview.audio.AudioLivePreviewManager;
 import com.bytedance.android.livesdk.preview.video.VideoTalkPreviewManager;
 import com.bytedance.android.livesdk.utils.aj;
@@ -57,7 +57,7 @@ public class PreviewerView extends FrameLayout implements a.a {
     private AudioLivePreviewManager f;
     private VideoTalkPreviewManager g;
     private boolean h;
-    private com.bytedance.android.live.liveinteract.api.c.f i;
+    private com.bytedance.android.live.liveinteract.api.c_.f i;
     private Room j;
     private boolean k;
     private boolean l;
@@ -118,7 +118,7 @@ public class PreviewerView extends FrameLayout implements a.a {
 
         public final void a(String str) {
             if (str != null) {
-                com.bytedance.android.live.liveinteract.api.c.f fVar = PreviewerView.this.i;
+                com.bytedance.android.live.liveinteract.api.c_.f fVar = PreviewerView.this.i;
                 if (fVar != null) {
                     fVar.a(str);
                 }
@@ -379,7 +379,7 @@ public class PreviewerView extends FrameLayout implements a.a {
         l.d(room, "room");
         this.j = room;
         if (room != null) {
-            this.i = new com.bytedance.android.live.liveinteract.api.c.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+            this.i = new com.bytedance.android.live.liveinteract.api.c_.f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             Context context = (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             l.b(context, "context");
             this.d = new LivePlayerView(context, new LivePlayerConfig(ILivePlayerScene.INSTANCE.scene("smooth_preview"), String.valueOf(room.getId()), null, false, null, false, false, IRenderView.RenderViewType.KEEP_TEXTURE_RENDER_VIEW, false, 0, false, 1916, null));

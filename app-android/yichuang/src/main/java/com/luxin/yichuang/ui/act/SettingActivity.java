@@ -32,7 +32,7 @@ import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
-import f.r.a.d.n0;
+import glide.r_.a.d.n0;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -99,21 +99,21 @@ public class SettingActivity extends BaseActivity {
     public List<List<List<String>>> j = new ArrayList();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.act.SettingActivity$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0074a implements f.w.a.i.b.a {
+        public class C0074a implements glide.w_.a.i.b.a {
             public C0074a() {
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 SettingActivity settingActivity = SettingActivity.this;
                 settingActivity.X(settingActivity.l.getId());
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -136,9 +136,9 @@ public class SettingActivity extends BaseActivity {
                 case R.id.ll_address_root /* 2131362953 */:
                     if (SettingActivity.this.n) {
                         Intent intent = new Intent();
-                        intent.putExtra("selAddressInfoBeanJson", f.w.a.m.f.a(SettingActivity.this.l));
+                        intent.putExtra("selAddressInfoBeanJson", glide.w_.a.m.f.a(SettingActivity.this.l));
                         if (SettingActivity.this.m != null) {
-                            intent.putExtra("defaultAddressInfoBeanJson", f.w.a.m.f.a(SettingActivity.this.m));
+                            intent.putExtra("defaultAddressInfoBeanJson", glide.w_.a.m.f.a(SettingActivity.this.m));
                         }
                         SettingActivity.this.setResult(124, intent);
                         SettingActivity.this.finish();
@@ -215,7 +215,7 @@ public class SettingActivity extends BaseActivity {
             if (SettingActivity.this.tvArea == null) {
                 return;
             }
-            f.w.a.m.b.f("地址删除成功");
+            glide.w_.a.m.b.f("地址删除成功");
             SettingActivity.this.a0(0);
         }
     }
@@ -241,7 +241,7 @@ public class SettingActivity extends BaseActivity {
             if (SettingActivity.this.tvArea == null) {
                 return;
             }
-            f.w.a.m.b.f("设置默认地址成功");
+            glide.w_.a.m.b.f("设置默认地址成功");
             SettingActivity.this.a0(0);
             SettingActivity.this.m = this.d;
         }
@@ -271,9 +271,9 @@ public class SettingActivity extends BaseActivity {
                 return;
             }
             if (i == 1) {
-                f.w.a.m.b.f("地址添加成功");
+                glide.w_.a.m.b.f("地址添加成功");
             } else if (i == 2) {
-                f.w.a.m.b.f("地址修改成功");
+                glide.w_.a.m.b.f("地址修改成功");
             }
             SettingActivity.this.llMeAddress.setVisibility(0);
             SettingActivity.this.llAddAddressRootView.setVisibility(8);
@@ -292,7 +292,7 @@ public class SettingActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.w.a.i.b.a {
+    public class g implements glide.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -308,20 +308,20 @@ public class SettingActivity extends BaseActivity {
         public g() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
-            f.w.a.m.i.j("key_is_agree_protocol", false);
-            f.w.a.b.b.D();
+            glide.w_.a.m.i.j("key_is_agree_protocol", false);
+            glide.w_.a.b.b.D();
             SettingActivity.this.m().postDelayed(new a(), 300L);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.f.a.d.d {
+    public class h implements glide.f_.a_.d.d {
         public h() {
         }
 
@@ -337,7 +337,7 @@ public class SettingActivity extends BaseActivity {
             }
             String replace = str.replace("其他", "");
             SettingActivity.this.tvArea.setText(replace);
-            f.w.a.m.a.b("aaat", replace);
+            glide.w_.a.m.a.b("aaat", replace);
         }
     }
 
@@ -363,7 +363,7 @@ public class SettingActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void e(String str) {
-                f.w.a.m.b.f("修改成功");
+                glide.w_.a.m.b.f("修改成功");
                 SettingActivity.this.g = this.d;
                 SettingActivity settingActivity = SettingActivity.this;
                 settingActivity.tvYcName.setText(settingActivity.g);
@@ -378,24 +378,24 @@ public class SettingActivity extends BaseActivity {
         public void onClick(View view) {
             String a2 = this.a.a();
             if (TextUtils.isEmpty(a2)) {
-                f.w.a.m.b.f("昵称不能为空");
+                glide.w_.a.m.b.f("昵称不能为空");
                 return;
             }
             WechatBindRequest wechatBindRequest = new WechatBindRequest();
             wechatBindRequest.setName(a2);
-            wechatBindRequest.setId(Integer.parseInt(f.w.a.b.b.i()));
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).z1(wechatBindRequest).f(SettingActivity.this.j()), new a(a2));
+            wechatBindRequest.setId(Integer.parseInt(glide.w_.a.b.b.i()));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).z1(wechatBindRequest).f(SettingActivity.this.j()), new a(a2));
             this.a.dismiss();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class j extends f.w.a.g.e {
+    public class j extends glide.w_.a.g.e {
         public j() {
         }
 
         /* JADX WARN: Type inference failed for: r0v0, types: [com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SettingActivity, android.app.Activity] */
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             var r0 = SettingActivity.this;
             r0.l();
@@ -404,25 +404,25 @@ public class SettingActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.w.a.i.b.a {
+    public class k implements glide.w_.a.i.b.a {
         public final /* synthetic */ String a;
 
         public k(SettingActivity settingActivity, String str) {
             this.a = str;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
-            f.w.a.m.c.b(this.a);
+            glide.w_.a.m.c.b(this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l implements f.w.a.i.b.a {
+    public class l implements glide.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -438,14 +438,14 @@ public class SettingActivity extends BaseActivity {
         public l() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
-            f.w.a.b.b.D();
-            f.w.a.m.b.f("退出成功");
+            glide.w_.a.b.b.D();
+            glide.w_.a.m.b.f("退出成功");
             SettingActivity.this.m().postDelayed(new a(), 300L);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -470,9 +470,9 @@ public class SettingActivity extends BaseActivity {
                 return;
             }
             Intent intent = new Intent();
-            intent.putExtra("selAddressInfoBeanJson", f.w.a.m.f.a(baseObjectResponse.getData()));
+            intent.putExtra("selAddressInfoBeanJson", glide.w_.a.m.f.a(baseObjectResponse.getData()));
             if (SettingActivity.this.m != null) {
-                intent.putExtra("defaultAddressInfoBeanJson", f.w.a.m.f.a(SettingActivity.this.m));
+                intent.putExtra("defaultAddressInfoBeanJson", glide.w_.a.m.f.a(SettingActivity.this.m));
             }
             SettingActivity.this.setResult(124, intent);
             SettingActivity.this.finish();
@@ -504,7 +504,7 @@ public class SettingActivity extends BaseActivity {
         linkPromotionRequest.setPhone(str2);
         linkPromotionRequest.setPcc(str3);
         linkPromotionRequest.setAddress(str4);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).z0(linkPromotionRequest).f(k()), new m());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).z0(linkPromotionRequest).f(k()), new m());
     }
 
     public final void W() {
@@ -525,7 +525,7 @@ public class SettingActivity extends BaseActivity {
     public final void X(int i2) {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setId(i2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).e0(linkPromotionRequest).f(k()), new c());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).e0(linkPromotionRequest).f(k()), new c());
     }
 
     public boolean Y() {
@@ -553,7 +553,7 @@ public class SettingActivity extends BaseActivity {
     }
 
     public final void a0(int i2) {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).q0().f(k()), new e(i2));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).q0().f(k()), new e(i2));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -579,7 +579,7 @@ public class SettingActivity extends BaseActivity {
 
     public final void d0(String str) {
         l();
-        f.g.a.e i2 = f.g.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        glide.g_.a.e i2 = glide.g_.a.b.w(this).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i2.G0(str);
         i2.A0(this.ivYcHead);
     }
@@ -587,7 +587,7 @@ public class SettingActivity extends BaseActivity {
     public final void e0(AddressInfoBean addressInfoBean) {
         LinkPromotionRequest linkPromotionRequest = new LinkPromotionRequest();
         linkPromotionRequest.setId(addressInfoBean.getId());
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).g(linkPromotionRequest).f(k()), new d(addressInfoBean));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).g(linkPromotionRequest).f(k()), new d(addressInfoBean));
     }
 
     public final void h0(int i2, String str, String str2, String str3, String str4) {
@@ -597,7 +597,7 @@ public class SettingActivity extends BaseActivity {
         linkPromotionRequest.setPhone(str2);
         linkPromotionRequest.setPcc(str3);
         linkPromotionRequest.setAddress(str4);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).Q1(linkPromotionRequest).f(k()), new b());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).Q1(linkPromotionRequest).f(k()), new b());
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -612,13 +612,13 @@ public class SettingActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     @OnClick({R.id.rl_about_me, R.id.rl_emil, R.id.rl_to_user_agreement, R.id.rl_to_privacy, R.id.rl_set_mm, R.id.tv_login_out, R.id.rl_login_out, R.id.rl_zt_bf, R.id.rl_to_me_info, R.id.rl_to_sdk, R.id.tv_ba, R.id.rl_td_ty, R.id.tv_skip_bind, R.id.tv_skip_change_yc_name, R.id.tv_skip_change_yc_head, R.id.rl_harvest_address, R.id.ll_add_address, R.id.tv_save_address, R.id.tv_area, R.id.iv_sy_tc_banner, R.id.rl_ch_ys})
     public void onClick(View view) {
-        if (f.w.a.m.c.F().booleanValue()) {
+        if (glide.w_.a.m.c.F().booleanValue()) {
             return;
         }
         switch (view.getId()) {
             case R.id.iv_sy_tc_banner /* 2131362766 */:
-                boolean z = !f.w.a.m.i.a("close_sy_tc_banner");
-                f.w.a.m.i.j("close_sy_tc_banner", z);
+                boolean z = !glide.w_.a.m.i.a("close_sy_tc_banner");
+                glide.w_.a.m.i.j("close_sy_tc_banner", z);
                 q.a.a.c.c().l(new n0());
                 if (z) {
                     this.ivSyTcBanner.setImageResource(R.drawable.icon_tc_banner_hide);
@@ -693,7 +693,7 @@ public class SettingActivity extends BaseActivity {
                 return;
             case R.id.rl_to_privacy /* 2131363899 */:
                 l();
-                WebViewActivity.d0(this, "隐私政策", f.w.a.f.g.a.b, true);
+                WebViewActivity.d0(this, "隐私政策", glide.w_.a.f.g_.a.b, true);
                 return;
             case R.id.rl_to_sdk /* 2131363900 */:
                 l();
@@ -701,21 +701,21 @@ public class SettingActivity extends BaseActivity {
                 return;
             case R.id.rl_to_user_agreement /* 2131363901 */:
                 l();
-                WebViewActivity.d0(this, "用户协议", f.w.a.f.g.a.a, true);
+                WebViewActivity.d0(this, "用户协议", glide.w_.a.f.g_.a.a, true);
                 return;
             case R.id.rl_zt_bf /* 2131363910 */:
-                UserBean j2 = f.w.a.b.b.j();
+                UserBean j2 = glide.w_.a.b.b.j();
                 if (j2.getVipType2() != 4 && j2.getVipId() != 138 && j2.getVipId() != 141) {
-                    f.r.a.g.e.d(f.r.a.g.e.f0);
+                    glide.r_.a.g.e.d(glide.r_.a.g.e.f0);
                     return;
                 } else {
                     l();
-                    new f.w.a.g.c(this).b(new j(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
+                    new glide.w_.a.g.c(this).b(new j(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE");
                     return;
                 }
             case R.id.tv_area /* 2131364347 */:
                 b0();
-                f.f.a.b.a aVar = new f.f.a.b.a(this, new h());
+                glide.f_.a_.b_.a aVar = new glide.f_.a_.b_.a(this, new h());
                 aVar.h("城市选择");
                 aVar.c(-16777216);
                 aVar.g(-16777216);
@@ -723,7 +723,7 @@ public class SettingActivity extends BaseActivity {
                 aVar.e(2.5f);
                 aVar.d(9);
                 aVar.f(false);
-                f.f.a.f.b a2 = aVar.a();
+                glide.f_.a_.f.b a2 = aVar.a();
                 a2.z(this.h, this.i, this.j);
                 a2.u();
                 return;
@@ -734,26 +734,26 @@ public class SettingActivity extends BaseActivity {
             case R.id.tv_save_address /* 2131365281 */:
                 String obj = this.editName.getText().toString();
                 if (TextUtils.isEmpty(obj)) {
-                    f.w.a.m.b.f("请输入收货人名称");
+                    glide.w_.a.m.b.f("请输入收货人名称");
                     return;
                 }
                 String obj2 = this.editPhone.getText().toString();
                 if (TextUtils.isEmpty(obj2)) {
-                    f.w.a.m.b.f("请输入收货人手机号码");
+                    glide.w_.a.m.b.f("请输入收货人手机号码");
                     return;
                 }
                 if (obj2.length() != 11) {
-                    f.w.a.m.b.f("请输入正确的手机号！");
+                    glide.w_.a.m.b.f("请输入正确的手机号！");
                     return;
                 }
                 String charSequence = this.tvArea.getText().toString();
                 if (TextUtils.isEmpty(charSequence)) {
-                    f.w.a.m.b.f("请选择收货人区域");
+                    glide.w_.a.m.b.f("请选择收货人区域");
                     return;
                 }
                 String obj3 = this.editDetailedAddress.getText().toString();
                 if (TextUtils.isEmpty(charSequence)) {
-                    f.w.a.m.b.f("请输入收货人详细地址");
+                    glide.w_.a.m.b.f("请输入收货人详细地址");
                     return;
                 }
                 if (!TextUtils.equals(this.e.getTitle(), "修改收货地址")) {
@@ -763,7 +763,7 @@ public class SettingActivity extends BaseActivity {
                     h0(this.l.getId(), obj, obj2, charSequence, obj3);
                     return;
                 } else {
-                    f.w.a.m.b.f("地址未发生变化");
+                    glide.w_.a.m.b.f("地址未发生变化");
                     return;
                 }
             case R.id.tv_skip_bind /* 2131365385 */:
@@ -771,9 +771,9 @@ public class SettingActivity extends BaseActivity {
                 BindWxValidateActivity.b0(this);
                 return;
             case R.id.tv_skip_change_yc_head /* 2131365386 */:
-                f.w.a.h.c.c(false, false, true);
-                f.w.a.h.c.b(1, 1);
-                f.w.a.h.c.h = true;
+                glide.w_.a.h.c.c(false, false, true);
+                glide.w_.a.h.c.b(1, 1);
+                glide.w_.a.h.c.h = true;
                 l();
                 PhotosActivity.I(this, ImgCropActivity.class.getName());
                 return;
@@ -797,7 +797,7 @@ public class SettingActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onResume() {
         super.onResume();
-        UserBean j2 = f.w.a.b.b.j();
+        UserBean j2 = glide.w_.a.b.b.j();
         if (TextUtils.isEmpty(j2.getOpenid()) || TextUtils.isEmpty(j2.getWechatNike())) {
             this.tvBindWx.setText("未绑定提现微信");
             this.tvWxName.setVisibility(8);
@@ -817,11 +817,11 @@ public class SettingActivity extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // com.six.common.base.BaseActivity
     public void p() {
-        if (f.w.a.b.b.m()) {
+        if (glide.w_.a.b.b.m()) {
             this.rlZtBf.setVisibility(8);
         }
         this.rlTdTy.setVisibility(8);
-        if (f.w.a.b.b.t()) {
+        if (glide.w_.a.b.b.t()) {
             this.rlTdTy.setVisibility(0);
         }
         if (this.n) {
@@ -847,7 +847,7 @@ public class SettingActivity extends BaseActivity {
 
     @Override // com.six.common.base.BaseActivity
     public void q() {
-        if (f.w.a.m.i.a("close_sy_tc_banner")) {
+        if (glide.w_.a.m.i.a("close_sy_tc_banner")) {
             this.ivSyTcBanner.setImageResource(R.drawable.icon_tc_banner_hide);
         } else {
             this.ivSyTcBanner.setImageResource(R.drawable.icon_tc_banner_show);

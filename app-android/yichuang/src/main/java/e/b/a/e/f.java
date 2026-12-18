@@ -22,7 +22,7 @@ public class f {
     public static long o;
     public static b p;
     public final e.b.a.e.b a;
-    public final f.d.a.a b;
+    public final glide.d_.a.a b;
 
     /* renamed from: c, reason: collision with root package name */
     public j f283c;
@@ -52,7 +52,7 @@ public class f {
 
     public f(e.b.a.e.b bVar) {
         this.a = bVar;
-        this.b = f.d.a.a.i(bVar.f279f.a());
+        this.b = glide.d_.a.a.i(bVar.f279f.a());
     }
 
     public static boolean g(e.b.a.l.b bVar) {
@@ -102,7 +102,7 @@ public class f {
         this.f286f = 0L;
         if (z) {
             Calendar calendar = Calendar.getInstance();
-            StringBuilder b2 = e.a.a.a.a.b(BuildConfig.FLAVOR);
+            StringBuilder b2 = e.a.a.a.a_.b(BuildConfig.FLAVOR);
             b2.append(calendar.get(1));
             b2.append(calendar.get(2));
             b2.append(calendar.get(5));
@@ -141,10 +141,10 @@ public class f {
             hVar.p = 0;
             arrayList.add(hVar);
         }
-        if (f.d.a.a.f839f <= 0) {
-            f.d.a.a.f839f = 6;
+        if (glide.d_.a.a.f839f <= 0) {
+            glide.d_.a.a.f839f = 6;
         }
-        StringBuilder b3 = e.a.a.a.a.b("startSession, ");
+        StringBuilder b3 = e.a.a.a.a_.b("startSession, ");
         b3.append(this.i ? "fg" : "bg");
         b3.append(", ");
         b3.append(this.f285e);
@@ -154,7 +154,7 @@ public class f {
 
     public Map<String, String> c() {
         try {
-            return f.d.a.a.i(this.a.f276c.e()).k();
+            return glide.d_.a.a.i(this.a.f276c.e()).k();
         } catch (Throwable unused) {
             return null;
         }

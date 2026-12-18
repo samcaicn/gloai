@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.ad.a;
+package com.bytedance.android.livesdk.ad.a_;
 
 import android.content.Context;
 import android.media.AudioRecord;
@@ -6,7 +6,7 @@ import android.media.AudioRecord;
 /* compiled from: AudioRecorderChecker.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class a implements d {
-    @Override // com.bytedance.android.livesdk.ad.a.d
+    @Override // com.bytedance.android.livesdk.ad.a_.d
     public boolean a(Context context, String str) {
         return a();
     }

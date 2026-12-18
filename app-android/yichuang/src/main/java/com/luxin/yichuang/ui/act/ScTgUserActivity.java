@@ -18,7 +18,7 @@ import com.luxin.yichuang.ui.fragment.MaterialVipTgUserFragment;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.w.a.f.f;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -61,7 +61,7 @@ public class ScTgUserActivity extends BaseActivity {
         public void onTabSelected(TabLayout.Tab tab) {
             if (ScTgUserActivity.this.tabLayout.isEnabled()) {
                 View customView = tab.getCustomView();
-                f.w.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
+                glide.w_.a.m.a.b("aaae", "selTabPosition:" + tab.getPosition());
                 if (customView == null) {
                     tab.setCustomView(R.layout.tab_text_layout);
                 }
@@ -108,7 +108,7 @@ public class ScTgUserActivity extends BaseActivity {
             }
             ScTgUserActivity scTgUserActivity2 = ScTgUserActivity.this;
             scTgUserActivity2.l();
-            f.g.a.b.w(scTgUserActivity2).t(ScTgUserActivity.this.h.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgUserActivity.this.ivTgUserTx);
+            glide.g_.a.b.w(scTgUserActivity2).t(ScTgUserActivity.this.h.getHeadImage()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(ScTgUserActivity.this.ivTgUserTx);
             ScTgUserActivity.this.tvTgNum.setText(ScTgUserActivity.this.h.getCount() + "个素材");
             ScTgUserActivity scTgUserActivity3 = ScTgUserActivity.this;
             scTgUserActivity3.tvTgUserName.setText(scTgUserActivity3.h.getName());
@@ -137,7 +137,7 @@ public class ScTgUserActivity extends BaseActivity {
             if (ScTgUserActivity.this.tvTgUserName == null) {
                 return;
             }
-            f.w.a.m.b.f("关注成功");
+            glide.w_.a.m.b.f("关注成功");
             ScTgUserActivity.this.llGz.setVisibility(8);
             ScTgUserActivity.this.tvNoGz.setVisibility(0);
         }
@@ -161,7 +161,7 @@ public class ScTgUserActivity extends BaseActivity {
             if (ScTgUserActivity.this.tvTgUserName == null) {
                 return;
             }
-            f.w.a.m.b.f("关注已取消");
+            glide.w_.a.m.b.f("关注已取消");
             ScTgUserActivity.this.llGz.setVisibility(0);
             ScTgUserActivity.this.tvNoGz.setVisibility(8);
         }
@@ -184,14 +184,14 @@ public class ScTgUserActivity extends BaseActivity {
         if (id == 2131363157) {
             TgScRequest tgScRequest = new TgScRequest();
             tgScRequest.setUserId(this.g);
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).r1(tgScRequest).f(k()), new c());
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).r1(tgScRequest).f(k()), new c());
         } else {
             if (id != 2131365075) {
                 return;
             }
             TgScRequest tgScRequest2 = new TgScRequest();
             tgScRequest2.setUserId(this.g);
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).x2(tgScRequest2).f(k()), new d());
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).x2(tgScRequest2).f(k()), new d());
         }
     }
 
@@ -199,7 +199,7 @@ public class ScTgUserActivity extends BaseActivity {
     public void p() {
         TgScRequest tgScRequest = new TgScRequest();
         tgScRequest.setUserId(this.g);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).S2(tgScRequest).f(k()), new b());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).S2(tgScRequest).f(k()), new b());
     }
 
     /* JADX WARN: Multi-variable type inference failed */

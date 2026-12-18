@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.c;
+package com.bytedance.sdk.component.a.b.a_.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -11,13 +11,13 @@ import java.util.Locale;
 /* compiled from: HttpDate.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class d {
-    private static final ThreadLocal<DateFormat> a = new ThreadLocal<DateFormat>() { // from class: com.bytedance.sdk.component.a.b.a.c.d.1
+    private static final ThreadLocal<DateFormat> a = new ThreadLocal<DateFormat>() { // from class: com.bytedance.sdk.component.a.b.a_.c_.d.1
         @Override // java.lang.ThreadLocal
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public DateFormat initialValue() {
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.US);
             simpleDateFormat.setLenient(false);
-            simpleDateFormat.setTimeZone(com.bytedance.sdk.component.a.b.a.c.g);
+            simpleDateFormat.setTimeZone(com.bytedance.sdk.component.a.b.a_.c_.g);
             return simpleDateFormat;
         }
     };
@@ -47,7 +47,7 @@ public final class d {
                 DateFormat dateFormat = dateFormatArr[i];
                 if (dateFormat == null) {
                     dateFormat = new SimpleDateFormat(b[i], Locale.US);
-                    dateFormat.setTimeZone(com.bytedance.sdk.component.a.b.a.c.g);
+                    dateFormat.setTimeZone(com.bytedance.sdk.component.a.b.a_.c_.g);
                     dateFormatArr[i] = dateFormat;
                 }
                 parsePosition.setIndex(0);

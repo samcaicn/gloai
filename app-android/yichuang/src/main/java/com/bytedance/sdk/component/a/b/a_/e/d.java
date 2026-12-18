@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import com.bytedance.android.livesdkapi.app.AppConstants;
 import com.bytedance.android.livesdkapi.roomplayer.RoomErrorKt;
@@ -133,7 +133,7 @@ public final class d {
                 this.e.add(d.a[i]);
                 return;
             }
-            int c = c(i - d.a.length);
+            int c = c(i - d.a_.length);
             if (c >= 0) {
                 c[] cVarArr = this.a;
                 if (c <= cVarArr.length - 1) {
@@ -168,11 +168,11 @@ public final class d {
             if (g(i)) {
                 return d.a[i].g;
             }
-            return this.a[c(i - d.a.length)].g;
+            return this.a[c(i - d.a_.length)].g;
         }
 
         private boolean g(int i) {
-            return i >= 0 && i <= d.a.length - 1;
+            return i >= 0 && i <= d.a_.length - 1;
         }
 
         private void a(int i, c cVar) {
@@ -363,9 +363,9 @@ public final class d {
                 if (num != null) {
                     i = num.intValue() + 1;
                     if (i > 1 && i < 8) {
-                        if (com.bytedance.sdk.component.a.b.a.c.a(d.a[i - 1].h, fVar)) {
+                        if (com.bytedance.sdk.component.a.b.a_.c_.a(d.a[i - 1].h, fVar)) {
                             i2 = i;
-                        } else if (com.bytedance.sdk.component.a.b.a.c.a(d.a[i].h, fVar)) {
+                        } else if (com.bytedance.sdk.component.a.b.a_.c_.a(d.a[i].h, fVar)) {
                             i2 = i;
                             i++;
                         }
@@ -383,12 +383,12 @@ public final class d {
                         if (i5 >= length) {
                             break;
                         }
-                        if (com.bytedance.sdk.component.a.b.a.c.a(this.c[i5].g, f)) {
-                            if (com.bytedance.sdk.component.a.b.a.c.a(this.c[i5].h, fVar)) {
-                                i = d.a.length + (i5 - this.d);
+                        if (com.bytedance.sdk.component.a.b.a_.c_.a(this.c[i5].g, f)) {
+                            if (com.bytedance.sdk.component.a.b.a_.c_.a(this.c[i5].h, fVar)) {
+                                i = d.a_.length + (i5 - this.d);
                                 break;
                             } else if (i2 == -1) {
-                                i2 = (i5 - this.d) + d.a.length;
+                                i2 = (i5 - this.d) + d.a_.length;
                             }
                         }
                         i5++;
@@ -401,7 +401,7 @@ public final class d {
                     a(f);
                     a(fVar);
                     a(cVar);
-                } else if (f.a(c.a) && !c.f.equals(f)) {
+                } else if (glide.a(c.a) && !c.f.equals(f)) {
                     a(i2, 15, 0);
                     a(fVar);
                 } else {

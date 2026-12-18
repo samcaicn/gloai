@@ -3,7 +3,7 @@ package com.apmplus.sdk.cloudmessage;
 import android.os.Handler;
 import com.apmplus.sdk.cloudmessage.a.c;
 import com.bytedance.android.live.base.api.push.model.PushUIConfigWrapper;
-import com.monitor.cloudmessage.a;
+import com.monitor.cloudmessage.a_;
 import com.monitor.cloudmessage.config.SDKCloudInitConfig;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -37,10 +37,10 @@ public class SDKCloud {
     }
 
     public void uploadVlog(long j, long j2) {
-        com.apmplus.sdk.cloudmessage.a.a.a(j, j2, null, this.f895a.getAid());
+        com.apmplus.sdk.cloudmessage.a.a_.a(j, j2, null, this.f895a.getAid());
     }
 
     public void uploadVlog(long j, long j2, c cVar) {
-        com.apmplus.sdk.cloudmessage.a.a.a(j, j2, (c) ZeusTransformUtils.wrapperContextForParams(cVar, c.class, "com.byted.broadcast.lite"), this.f895a.getAid());
+        com.apmplus.sdk.cloudmessage.a.a_.a(j, j2, (c) ZeusTransformUtils.wrapperContextForParams(cVar, c.class, "com.byted.broadcast.lite"), this.f895a.getAid());
     }
 }

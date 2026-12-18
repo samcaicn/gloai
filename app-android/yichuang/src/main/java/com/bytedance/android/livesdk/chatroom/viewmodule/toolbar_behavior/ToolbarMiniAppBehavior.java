@@ -81,11 +81,11 @@ import org.json.JSONObject;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000y\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0005\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010%\n\u0002\u0010\u000e\n\u0002\b\u000e\n\u0002\u0018\u0002\n\u0002\b\t*\u0001\u0016\u0018\u0000 C2\u00020\u00012\u00020\u00022\b\u0012\u0004\u0012\u00020\u00040\u0003:\u0001CB\r\u0012\u0006\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\b\u0010\"\u001a\u00020#H\u0002J\b\u0010$\u001a\u00020#H\u0002J\b\u0010%\u001a\u00020#H\u0002JT\u0010&\u001a\u0004\u0018\u00010\t2\b\u0010\u0005\u001a\u0004\u0018\u00010\u00062\b\u0010'\u001a\u0004\u0018\u00010!2\b\u0010(\u001a\u0004\u0018\u00010)2\u0014\u0010*\u001a\u0010\u0012\u0004\u0012\u00020,\u0012\u0004\u0012\u00020,\u0018\u00010+2\u0014\u0010-\u001a\u0010\u0012\u0004\u0012\u00020,\u0012\u0004\u0012\u00020,\u0018\u00010+H\u0002J\b\u0010.\u001a\u00020#H\u0002J\b\u0010/\u001a\u00020#H\u0002J\u0012\u00100\u001a\u00020\u00102\b\u0010\r\u001a\u0004\u0018\u00010\u000eH\u0002J\b\u00101\u001a\u00020\u0010H\u0002J\u0012\u00102\u001a\u00020#2\b\u0010\u001a\u001a\u0004\u0018\u00010\u001bH\u0002J\u0012\u00103\u001a\u00020#2\b\u00104\u001a\u0004\u0018\u00010\u0004H\u0016J\u0010\u00105\u001a\u00020#2\u0006\u00106\u001a\u00020\tH\u0016J\u0018\u00107\u001a\u00020#2\u0006\u00108\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0012\u00109\u001a\u00020#2\b\u0010:\u001a\u0004\u0018\u00010;H\u0016J\u0006\u0010<\u001a\u00020#J\u0018\u0010=\u001a\u00020#2\u0006\u00108\u001a\u00020\t2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u001c\u0010>\u001a\u00020#2\b\u0010\b\u001a\u0004\u0018\u00010\t2\b\u0010'\u001a\u0004\u0018\u00010!H\u0002J\u0010\u0010?\u001a\u00020#2\u0006\u0010@\u001a\u00020\u001eH\u0002J\b\u0010A\u001a\u00020#H\u0002J\b\u0010B\u001a\u00020#H\u0002R\u0010\u0010\b\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u0005\u001a\u00020\u0006X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\n\u0010\u000b\"\u0004\b\f\u0010\u0007R\u0010\u0010\r\u001a\u0004\u0018\u00010\u000eX\u0082\u000e¢\u0006\u0002\n\u0000R\u001a\u0010\u000f\u001a\u00020\u0010X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0011\"\u0004\b\u0012\u0010\u0013R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u00020\u0016X\u0082\u0004¢\u0006\u0004\n\u0002\u0010\u0017R\u0010\u0010\u0018\u001a\u0004\u0018\u00010\u0019X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001a\u001a\u0004\u0018\u00010\u001bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u001c\u001a\u0004\u0018\u00010\tX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001d\u001a\u00020\u001eX\u0082D¢\u0006\u0002\n\u0000R\u000e\u0010\u001f\u001a\u00020\u0010X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010 \u001a\u0004\u0018\u00010!X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006D"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar_behavior/ToolbarMiniAppBehavior;", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar/IToolbarManager$IToolbarBehavior;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "Landroidx/lifecycle/Observer;", "Lcom/bytedance/ies/sdk/widgets/KVData;", "context", "Landroid/content/Context;", "(Landroid/content/Context;)V", "cardView", "Landroid/view/View;", "getContext", "()Landroid/content/Context;", "setContext", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "isFold", "", "()Z", "setFold", "(Z)V", "itemView", "mHandler", "com/bytedance/android/livesdk/chatroom/viewmodule/toolbar_behavior/ToolbarMiniAppBehavior$mHandler$1", "Lcom/bytedance/android/livesdk/chatroom/viewmodule/toolbar_behavior/ToolbarMiniAppBehavior$mHandler$1;", "messageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "rootView", "saveStampInfoMsg", "", "show", "stampInfo", "Lcom/bytedance/android/livesdkapi/broadcast/StampInfo;", "clickMiniApp", "", "commitCardRemove", "fetchStampInfo", "getPlayerMiniAppCard", "miniAppCardModel", "closeClickListener", "Landroid/view/View$OnClickListener;", "liveParams", "", "", "logPrams", "hideFastGift", "hideMiniAppBroadcast", "isAudioMode", "isBroadcast", "logAnchorEntranceShow", "onChanged", "kvData", "onClick", v.a, "onLoad", "view", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "onParentUnload", "onUnload", "rebindPlayerMiniAppCard", "setItemVisible", "visible", "showMiniAppBroadcast", "showReplaceDialog", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.livesdk.chatroom.viewmodule.d.x, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.sdk.widgets.d>, n.b, com.ss.ugc.live.b.a.c.g {
+public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.sdk.widgets.d>, n.b, com.ss.ugc.live.b.a.c_.g {
     public static final a a = new a(null);
     private Room b;
     private final int c;
-    private com.ss.ugc.live.b.a.c.d d;
+    private com.ss.ugc.live.b.a.c_.d d;
     private com.bytedance.ies.sdk.widgets.a e;
     private View f;
     private StampInfo g;
@@ -447,21 +447,21 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         }
         View view2 = this.f;
         this.h = (view2 == null || (rootView = view2.getRootView()) == null) ? null : rootView.findViewById(ZeusTransformUtils.mapRes(R.id.animation_layer, "id", "animation_layer"));
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.d = dVar;
         if (dVar != null) {
-            dVar.a(MessageType.STAMP_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.STAMP_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
         if (b()) {
             return;
         }
-        com.ss.ugc.live.b.a.c.d dVar2 = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar2 = this.d;
         if (dVar2 != null) {
-            dVar2.a(MessageType.IN_ROOM_BANNER_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.IN_ROOM_BANNER_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar3 = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar3 = this.d;
         if (dVar3 != null) {
-            dVar3.a(MessageType.D_H5_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar3.a(MessageType.D_H5_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -485,11 +485,11 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         IBroadcastMiniAppService iBroadcastMiniAppService;
         kotlin.jvm.internal.l.d(view, "view");
         kotlin.jvm.internal.l.d(aVar, "dataCenter");
-        com.ss.ugc.live.b.a.c.d dVar = this.d;
+        com.ss.ugc.live.b.a.c_.d dVar = this.d;
         if (dVar != null) {
-            dVar.a((com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        this.d = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast((Object) null, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        this.d = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast((Object) null, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         aVar.a((Observer) ZeusTransformUtils.preCheckCast(this, Observer.class, "com.byted.broadcast.lite"));
         g();
         this.i = (View) ZeusTransformUtils.preCheckCast((Object) null, View.class, "com.byted.broadcast.lite");
@@ -675,7 +675,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         }
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         String str;
         String valueOf;
         String id;
@@ -688,7 +688,7 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         String id3;
         String idStr;
         String ownerUserId;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, StampMessage.class)) {
             if ((((StampMessage) ZeusTransformUtils.preCheckCast(bVar2, StampMessage.class, "com.byted.broadcast.lite")).stamps == null || ((StampMessage) ZeusTransformUtils.preCheckCast(bVar2, StampMessage.class, "com.byted.broadcast.lite")).stamps.isEmpty()) && !b()) {
                 a(8);
@@ -1096,10 +1096,10 @@ public final class ToolbarMiniAppBehavior implements Observer<com.bytedance.ies.
         Observable filter;
         Observable compose;
         com.bytedance.ies.sdk.widgets.a aVar = this.e;
-        if (kotlin.jvm.internal.l.a(aVar != null ? (Boolean) ZeusTransformUtils.preCheckCast(aVar.b("cmd_commerce_ad_show", false), Boolean.class, "com.byted.broadcast.lite") : null, true) || (room = this.b) == null || (stampInfo = ((ILiveMiniAppApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(ILiveMiniAppApi.class), ILiveMiniAppApi.class, "com.byted.broadcast.lite")).getStampInfo(String.valueOf(room.getId()))) == null || (filter = stampInfo.filter((Predicate) ZeusTransformUtils.preCheckCast(e.a, Predicate.class, "com.byted.broadcast.lite"))) == null || (compose = filter.compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite"))) == null) {
+        if (kotlin.jvm.internal.l.a(aVar != null ? (Boolean) ZeusTransformUtils.preCheckCast(aVar.b("cmd_commerce_ad_show", false), Boolean.class, "com.byted.broadcast.lite") : null, true) || (room = this.b) == null || (stampInfo = ((ILiveMiniAppApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(ILiveMiniAppApi.class), ILiveMiniAppApi.class, "com.byted.broadcast.lite")).getStampInfo(String.valueOf(room.getId()))) == null || (filter = stampInfo.filter((Predicate) ZeusTransformUtils.preCheckCast(e.a, Predicate.class, "com.byted.broadcast.lite"))) == null || (compose = filter.compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite"))) == null) {
             return;
         }
-        compose.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(f.a, Consumer.class, "com.byted.broadcast.lite"));
+        compose.subscribe((Consumer) ZeusTransformUtils.preCheckCast(new d(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(glide.a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     private final boolean a(com.bytedance.ies.sdk.widgets.a aVar) {

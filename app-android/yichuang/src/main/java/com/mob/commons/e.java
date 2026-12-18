@@ -44,7 +44,7 @@ public final class e {
     }
 
     public static String a(Context context) {
-        return com.mob.tools.b.c.a(context).d().ai();
+        return com.mob.tools.b_.c.a(context).d().ai();
     }
 
     public static synchronized String a(MobProduct mobProduct) {

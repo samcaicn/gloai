@@ -1,13 +1,13 @@
-package com.bytedance.android.livesdk.chatroom.g;
+package com.bytedance.android.livesdk.chatroom.g_;
 
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.j;
 
 /* compiled from: LiveVideoClientFactory.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public interface e {
 
     /* compiled from: LiveVideoClientFactory.java */
-    /* renamed from: com.bytedance.android.livesdk.chatroom.g.e$-CC, reason: invalid class name */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.g_.e$-CC, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public final /* synthetic */ class CC {
         public static void $default$b(e eVar, boolean z) {
@@ -25,7 +25,7 @@ public interface e {
         }
     }
 
-    com.ss.avframework.livestreamv2.c.b a(com.ss.avframework.livestreamv2.c.b.e.b bVar);
+    com.ss.avframework.livestreamv2.c_.b a(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar);
 
     void b(boolean z);
 

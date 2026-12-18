@@ -17,7 +17,7 @@ import com.bytedance.android.live.broadcast.api.model.InteractID;
 import com.bytedance.android.live.broadcast.api.model.InteractItem;
 import com.bytedance.android.live.m.e;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
-import com.ss.avframework.livestreamv2.c.d;
+import com.ss.avframework.livestreamv2.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.subjects.BehaviorSubject;

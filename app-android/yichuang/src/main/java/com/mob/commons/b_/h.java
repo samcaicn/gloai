@@ -1,4 +1,4 @@
-package com.mob.commons.b;
+package com.mob.commons.b_;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -266,7 +266,7 @@ public abstract class h {
         L62:
             throw r4
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.b.h.a(java.lang.String, android.os.IBinder, java.lang.String, int):int");
+        throw new UnsupportedOperationException("Method not decompiled: com.mob.commons.b_.h.a(java.lang.String, android.os.IBinder, java.lang.String, int):int");
     }
 
     private b a(Context context, Intent intent) {

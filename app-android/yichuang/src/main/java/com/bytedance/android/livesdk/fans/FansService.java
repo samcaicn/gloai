@@ -19,7 +19,7 @@ import com.bytedance.android.live.room.m;
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.android.livesdk.LiveDialogFragment;
 import com.bytedance.android.livesdk.TTLiveSDKContext;
-import com.bytedance.android.livesdk.c;
+import com.bytedance.android.livesdk.c_;
 import com.bytedance.android.livesdk.config.FansClubLynxUrlConfig;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.message.model.eb;
@@ -44,7 +44,7 @@ import java.util.Set;
 import org.json.JSONObject;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class FansService implements com.bytedance.android.live.c.a {
+public class FansService implements com.bytedance.android.live.c_.a {
     public static final String FAN_RANK_LIST_REQUEST = "rank_list_anima";
     private static final String TAG = "FansService";
     private static String sFansClubRequestPage = "";
@@ -52,7 +52,7 @@ public class FansService implements com.bytedance.android.live.c.a {
     private LiveDialogFragment mFansClubDialogFragment;
 
     public FansService() {
-        e.a((Class<FansService>) com.bytedance.android.live.c.a.class, this);
+        e.a((Class<FansService>) com.bytedance.android.live.c_.a.class, this);
     }
 
     public void setLiveContext(Context context) {
@@ -130,7 +130,7 @@ public class FansService implements com.bytedance.android.live.c.a {
         }
         Context context3 = context2;
         if (context3 == null || j == 0 || TextUtils.isEmpty(str2) || TextUtils.isEmpty(str) || TTLiveSDKContext.getHostService() == null || TTLiveSDKContext.getHostService().g() == null) {
-            com.bytedance.android.live.core.b.a.b(TAG, "show fans dialog params error!");
+            com.bytedance.android.live.core.b_.a.b(TAG, "show fans dialog params error!");
             return;
         }
         boolean z8 = false;

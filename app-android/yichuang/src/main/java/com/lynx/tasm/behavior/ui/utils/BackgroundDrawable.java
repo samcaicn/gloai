@@ -49,7 +49,7 @@ public class BackgroundDrawable extends Drawable {
     private final Paint t;
     private int u;
     private int v;
-    private com.lynx.tasm.behavior.ui.a.d w;
+    private com.lynx.tasm.behavior.ui.a_.d w;
     private b x;
     private final com.lynx.tasm.behavior.j y;
     private int z;
@@ -105,9 +105,6 @@ public class BackgroundDrawable extends Drawable {
             INNER3,
             OUTER3;
 
-            public static EnumC0161a valueOf(String str) {
-                return (EnumC0161a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0161a.class, str), EnumC0161a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-            }
 
             public float a() {
                 int i = AnonymousClass1.a[ordinal()];
@@ -226,7 +223,7 @@ public class BackgroundDrawable extends Drawable {
         this.w = null;
         this.y = jVar2;
         this.A = f;
-        this.w = new com.lynx.tasm.behavior.ui.a.d(jVar2, this, f);
+        this.w = new com.lynx.tasm.behavior.ui.a_.d(jVar2, this, f);
         this.b = new g();
         if (jVar2.s().c()) {
             this.a = new g(d.MEIDIUM.a());
@@ -339,7 +336,7 @@ public class BackgroundDrawable extends Drawable {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     public void a(Bitmap.Config config) {
-        com.lynx.tasm.behavior.ui.a.d dVar = this.w;
+        com.lynx.tasm.behavior.ui.a_.d dVar = this.w;
         if (dVar == null) {
             return;
         }

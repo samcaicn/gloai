@@ -2,7 +2,7 @@ package com.bytedance.android.livesdkapi.business;
 
 import android.content.Context;
 import com.bytedance.android.live.base.IService;
-import com.bytedance.android.live.base.model.c.a;
+import com.bytedance.android.live.base.model.c_.a;
 import com.bytedance.android.livesdkapi.base.Observer;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

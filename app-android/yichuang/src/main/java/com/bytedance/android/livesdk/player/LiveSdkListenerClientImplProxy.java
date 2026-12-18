@@ -114,7 +114,7 @@ public final class LiveSdkListenerClientImplProxy implements com.ss.videoarch.a.
         }
     }
 
-    public void onError(com.ss.videoarch.a.a.a aVar) {
+    public void onError(com.ss.videoarch.a.a_.a aVar) {
         LivePlayerClient livePlayerClient = (LivePlayerClient) ZeusTransformUtils.preCheckCast(this.a.get(), LivePlayerClient.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (livePlayerClient != null) {
             livePlayerClient.onError(aVar);

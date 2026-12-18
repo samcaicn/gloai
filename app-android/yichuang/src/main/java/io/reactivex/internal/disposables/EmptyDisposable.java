@@ -35,9 +35,6 @@ public enum EmptyDisposable implements QueueDisposable<Object> {
         return i & 2;
     }
 
-    public static EmptyDisposable valueOf(String str) {
-        return (EmptyDisposable) ZeusTransformUtils.preCheckCast(Enum.valueOf(EmptyDisposable.class, str), EmptyDisposable.class, "com.byted.broadcast.lite");
-    }
 
     @Override // io.reactivex.disposables.Disposable
     public boolean isDisposed() {

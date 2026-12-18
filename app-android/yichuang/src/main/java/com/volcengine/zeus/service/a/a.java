@@ -11,8 +11,8 @@ import com.volcengine.zeus.Zeus;
 import com.volcengine.zeus.log.ZeusLogger;
 import com.volcengine.zeus.plugin.Plugin;
 import com.volcengine.zeus.plugin.PluginManager;
-import f.a0.a.h;
-import f.a0.a.m;
+import glide.a0.a.h;
+import glide.a0.a.m;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -25,7 +25,7 @@ public class a extends h.a {
     public final HashMap<ComponentName, IBinder> b = new HashMap<>();
     public final HashMap<ComponentName, b> c = new HashMap<>();
     public final C0005a<Intent> d = new C0005a<>();
-    public final HashMap<ComponentName, f.a0.a.y.a> e = new HashMap<>();
+    public final HashMap<ComponentName, glide.a0.a.y.a> e = new HashMap<>();
 
     /* renamed from: f, reason: collision with root package name */
     public final HashSet<ComponentName> f2f = new HashSet<>();
@@ -216,15 +216,15 @@ public class a extends h.a {
         return f1h;
     }
 
-    public static f.a0.a.y.a r(Intent intent, String str) {
-        f.a0.a.y.a s2 = s(intent, str);
+    public static glide.a0.a.y.a r(Intent intent, String str) {
+        glide.a0.a.y.a s2 = s(intent, str);
         if (s2 != null) {
             s2.onCreate();
         }
         return s2;
     }
 
-    public static f.a0.a.y.a s(Intent intent, String str) {
+    public static glide.a0.a.y.a s(Intent intent, String str) {
         boolean z;
         ComponentName component = intent.getComponent();
         Plugin plugin = PluginManager.getInstance().getPlugin(str);
@@ -235,7 +235,7 @@ public class a extends h.a {
             z = false;
         }
         try {
-            f.a0.a.y.a aVar = (f.a0.a.y.a) plugin.mClassLoader.loadClass(component.getClassName()).newInstance();
+            glide.a0.a.y.a aVar = (glide.a0.a.y.a) plugin.mClassLoader.loadClass(component.getClassName()).newInstance();
             aVar.attach(plugin);
             return aVar;
         } catch (Exception e3) {
@@ -245,7 +245,7 @@ public class a extends h.a {
         }
     }
 
-    @Override // f.a0.a.h
+    @Override // glide.a0.a.h
     public final ComponentName a(Intent intent, String str) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return p(intent, str);
@@ -259,7 +259,7 @@ public class a extends h.a {
         return null;
     }
 
-    @Override // f.a0.a.h
+    @Override // glide.a0.a.h
     public final boolean b(Intent intent, String str) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             m().j(intent.getComponent());
@@ -269,7 +269,7 @@ public class a extends h.a {
         return true;
     }
 
-    @Override // f.a0.a.h
+    @Override // glide.a0.a.h
     public final void c(m mVar) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             n(mVar);
@@ -278,7 +278,7 @@ public class a extends h.a {
         }
     }
 
-    @Override // f.a0.a.h
+    @Override // glide.a0.a.h
     public final boolean d(Intent intent, m mVar, int i2, String str) {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return k(intent, mVar, str);
@@ -298,13 +298,13 @@ public class a extends h.a {
     public final synchronized boolean k(Intent intent, m mVar, String str) {
         ComponentName component = intent.getComponent();
         if (!this.e.containsKey(component)) {
-            f.a0.a.y.a r2 = r(intent, str);
+            glide.a0.a.y.a r2 = r(intent, str);
             if (r2 == null) {
                 return false;
             }
             this.e.put(component, r2);
         }
-        f.a0.a.y.a aVar = this.e.get(component);
+        glide.a0.a.y.a aVar = this.e.get(component);
         if (!this.b.containsKey(component)) {
             this.b.put(component, aVar.onBind(intent));
         }
@@ -335,7 +335,7 @@ public class a extends h.a {
                 Intent remove = this.d.remove(mVar);
                 if (bVar.size() == 0) {
                     this.c.remove(componentName);
-                    f.a0.a.y.a aVar = this.e.get(componentName);
+                    glide.a0.a.y.a aVar = this.e.get(componentName);
                     if (aVar != null) {
                         aVar.onUnbind(remove);
                     }
@@ -364,14 +364,14 @@ public class a extends h.a {
     public final synchronized ComponentName p(Intent intent, String str) {
         ComponentName component = intent.getComponent();
         if (!this.e.containsKey(component)) {
-            f.a0.a.y.a r2 = r(intent, str);
+            glide.a0.a.y.a r2 = r(intent, str);
             if (r2 == null) {
                 return component;
             }
             this.e.put(component, r2);
             this.f2f.add(component);
         }
-        f.a0.a.y.a aVar = this.e.get(component);
+        glide.a0.a.y.a aVar = this.e.get(component);
         if (aVar != null) {
             aVar.onStartCommand(intent, 0, 0);
         }
@@ -379,7 +379,7 @@ public class a extends h.a {
     }
 
     public final void q(ComponentName componentName) {
-        f.a0.a.y.a remove = this.e.remove(componentName);
+        glide.a0.a.y.a remove = this.e.remove(componentName);
         this.f3g.remove(componentName);
         this.b.remove(componentName);
         this.f2f.remove(componentName);

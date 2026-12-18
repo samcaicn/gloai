@@ -131,7 +131,7 @@ public class LiveAdServiceImpl implements ILiveAdService {
         }
         sb.append(str);
         sb.append(LiveAdConstants.cardCount);
-        Disposable subscribe = ((ILiveAdApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(ILiveAdApi.class), ILiveAdApi.class, "com.byted.broadcast.lite")).getCardCount(sb.toString(), cardCountRequest.getSecUid(), cardCountRequest.getRoomId()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"));
+        Disposable subscribe = ((ILiveAdApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(ILiveAdApi.class), ILiveAdApi.class, "com.byted.broadcast.lite")).getCardCount(sb.toString(), cardCountRequest.getSecUid(), cardCountRequest.getRoomId()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…wable)\n                })");
         return subscribe;
     }
@@ -149,7 +149,7 @@ public class LiveAdServiceImpl implements ILiveAdService {
         }
         sb.append(str);
         sb.append(LiveAdConstants.cardRemove);
-        Disposable subscribe = ((ILiveAdApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(ILiveAdApi.class), ILiveAdApi.class, "com.byted.broadcast.lite")).commitCardSwitch(sb.toString(), cardSwitchRequest.getSecUid(), cardSwitchRequest.getRoomId()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"));
+        Disposable subscribe = ((ILiveAdApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(ILiveAdApi.class), ILiveAdApi.class, "com.byted.broadcast.lite")).commitCardSwitch(sb.toString(), cardSwitchRequest.getSecUid(), cardSwitchRequest.getRoomId()).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(iLiveAdNetWorkCallback), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…wable)\n                })");
         return subscribe;
     }

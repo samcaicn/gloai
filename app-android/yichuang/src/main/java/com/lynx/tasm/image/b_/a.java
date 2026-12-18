@@ -1,4 +1,4 @@
-package com.lynx.tasm.image.b;
+package com.lynx.tasm.image.b_;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -22,9 +22,9 @@ public class a extends com.lynx.tasm.image.e {
             super.b(canvas, bVar, cVar);
             return;
         }
-        if (ZeusTransformUtils.instanceOf(canvas, com.lynx.tasm.image.a.class)) {
+        if (ZeusTransformUtils.instanceOf(canvas, com.lynx.tasm.image.a_.class)) {
             super.b(canvas, bVar, cVar);
-            com.lynx.tasm.image.a aVar = (com.lynx.tasm.image.a) ZeusTransformUtils.preCheckCast(canvas, com.lynx.tasm.image.a.class, "com.byted.broadcast.lite");
+            com.lynx.tasm.image.a aVar = (com.lynx.tasm.image.a) ZeusTransformUtils.preCheckCast(canvas, com.lynx.tasm.image.a_.class, "com.byted.broadcast.lite");
             try {
                 h.d().blur(aVar.a(), (int) ((h * aVar.b()) + 0.5f));
                 return;

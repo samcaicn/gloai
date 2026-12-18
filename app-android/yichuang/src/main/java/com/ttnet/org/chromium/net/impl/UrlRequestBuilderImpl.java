@@ -174,21 +174,4 @@ public class UrlRequestBuilderImpl extends ExperimentalUrlRequest.Builder {
         return setUploadDataProvider(uploadDataProvider, (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite"));
     }
 
-    @Override // com.ttnet.org.chromium.net.ExperimentalUrlRequest.Builder, com.ttnet.org.chromium.net.UrlRequest.Builder
-    public /* synthetic */ UrlRequest.Builder setUploadDataProvider(UploadDataProvider uploadDataProvider, Executor executor) {
-        return setUploadDataProvider(uploadDataProvider, (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite"));
-    }
-
-    @Override // com.ttnet.org.chromium.net.ExperimentalUrlRequest.Builder, com.ttnet.org.chromium.net.UrlRequest.Builder
-    public UrlRequestBuilderImpl setUploadDataProvider(UploadDataProvider uploadDataProvider, Executor executor) {
-        Executor executor2 = (Executor) ZeusTransformUtils.wrapperContextForParams(executor, Executor.class, "com.byted.broadcast.lite");
-        Objects.requireNonNull(uploadDataProvider, "Invalid UploadDataProvider.");
-        Objects.requireNonNull(executor2, "Invalid UploadDataProvider Executor.");
-        if (this.mMethod == null) {
-            this.mMethod = "POST";
-        }
-        this.mUploadDataProvider = uploadDataProvider;
-        this.mUploadDataProviderExecutor = executor2;
-        return this;
-    }
 }

@@ -36,7 +36,7 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.photos.PhotoBean;
 import com.six.common.pop.TipPop;
-import f.w.a.f.d;
+import glide.w_.a.f.d_;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -143,7 +143,7 @@ public class TdScMeFragment extends BaseFragment {
         public a() {
         }
 
-        @Override // f.w.a.f.d.b
+        @Override // glide.w_.a.f.d_.b
         public void onProgress(int i) {
             TdScMeFragment.this.c().post(new RunnableC0119a(i));
         }
@@ -157,7 +157,7 @@ public class TdScMeFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -190,7 +190,7 @@ public class TdScMeFragment extends BaseFragment {
             if (TdScMeFragment.this.tvTdzInfoSq == null) {
                 return;
             }
-            f.w.a.m.b.f("风采添加成功");
+            glide.w_.a.m.b.f("风采添加成功");
             TdScMeFragment.this.R();
         }
     }
@@ -213,7 +213,7 @@ public class TdScMeFragment extends BaseFragment {
             if (TdScMeFragment.this.tvTdzInfoSq == null) {
                 return;
             }
-            f.w.a.m.b.f("删除成功");
+            glide.w_.a.m.b.f("删除成功");
             TdScMeFragment.this.R();
         }
     }
@@ -225,7 +225,7 @@ public class TdScMeFragment extends BaseFragment {
 
         @Override // com.luxin.yichuang.view.MyLL.a
         public void a() {
-            f.w.a.m.a.b("aaat", "向左滑");
+            glide.w_.a.m.a.b("aaat", "向左滑");
             int selectedTabPosition = TdScMeFragment.this.tabLayout.getSelectedTabPosition();
             if (selectedTabPosition < 4) {
                 int i = selectedTabPosition + 1;
@@ -276,22 +276,22 @@ public class TdScMeFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.i.a.a.a.g.b {
+    public class g implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class a implements f.w.a.i.b.a {
+        public class a implements glide.w_.a.i.b.a {
             public final /* synthetic */ TdzInfoBean.FilesDTO a;
 
             public a(TdzInfoBean.FilesDTO filesDTO) {
                 this.a = filesDTO;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 TdScMeFragment.this.O(this.a.getId());
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }
@@ -326,7 +326,7 @@ public class TdScMeFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class h implements f.i.a.a.a.g.b {
+    public class h implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements YpSetPop.f {
@@ -344,7 +344,7 @@ public class TdScMeFragment extends BaseFragment {
 
                 @Override // com.six.common.net.base.BaseObserver
                 public void a(int i, String str) {
-                    f.w.a.m.a.c("onError" + str);
+                    glide.w_.a.m.a.c("onError" + str);
                     TdScMeFragment.this.f();
                 }
 
@@ -418,7 +418,7 @@ public class TdScMeFragment extends BaseFragment {
                     TdScMeFragment.this.m();
                     TdzZtRequest tdzZtRequest = new TdzZtRequest();
                     tdzZtRequest.setId(i);
-                    f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).j(tdzZtRequest).f(TdScMeFragment.this.b()), new C0120a());
+                    glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).j(tdzZtRequest).f(TdScMeFragment.this.b()), new C0120a());
                     return;
                 }
                 this.a.n0(this.d);
@@ -466,7 +466,7 @@ public class TdScMeFragment extends BaseFragment {
             }
             int id = view.getId();
             if (id == 2131362531) {
-                f.w.a.m.b.f("请点击【设置】按钮修改展示状态");
+                glide.w_.a.m.b.f("请点击【设置】按钮修改展示状态");
                 return;
             }
             if (id != 2131362891) {
@@ -521,7 +521,7 @@ public class TdScMeFragment extends BaseFragment {
                 TdScMeFragment tdScMeFragment = TdScMeFragment.this;
                 if (tdScMeFragment.rvTdzFc != null && (lineCount = tdScMeFragment.tvTdzInfoSq.getLineCount()) > 0) {
                     int ellipsisCount = TdScMeFragment.this.tvTdzInfoSq.getLayout().getEllipsisCount(lineCount - 1);
-                    f.w.a.m.a.b("aaat", "ellipsisCount:" + ellipsisCount);
+                    glide.w_.a.m.a.b("aaat", "ellipsisCount:" + ellipsisCount);
                     if (ellipsisCount > 0) {
                         TdScMeFragment.this.ivZkSq.setVisibility(0);
                     }
@@ -534,7 +534,7 @@ public class TdScMeFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -547,10 +547,10 @@ public class TdScMeFragment extends BaseFragment {
             while (it.hasNext()) {
                 arrayList.add(new PhotoBean(it.next().getUrl()));
             }
-            f.w.a.h.b.e(arrayList);
+            glide.w_.a.h.b.e(arrayList);
             TdScMeFragment.this.g.setList(baseObjectResponse.getData().getFiles());
             TdzInfoBean data = baseObjectResponse.getData();
-            f.g.a.b.w(TdScMeFragment.this.e()).t(data.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(TdScMeFragment.this.ivTdzTx);
+            glide.g_.a.b.w(TdScMeFragment.this.e()).t(data.getTouXiang()).Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head).A0(TdScMeFragment.this.ivTdzTx);
             TdScMeFragment.this.tvTdScSizeSurplus.setText(data.getSize() + "MB");
             TdScMeFragment.this.tvTdScTimeOut.setText(data.getTimeout());
             TdScMeFragment.this.tvTdzName.setText(data.getNickName());
@@ -591,7 +591,7 @@ public class TdScMeFragment extends BaseFragment {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.c("onError" + str);
+            glide.w_.a.m.a.c("onError" + str);
             TdScMeFragment tdScMeFragment = TdScMeFragment.this;
             if (tdScMeFragment.rvZt == null) {
                 return;
@@ -655,7 +655,7 @@ public class TdScMeFragment extends BaseFragment {
             if (TdScMeFragment.this.tvTdzInfoSq == null) {
                 return;
             }
-            f.w.a.m.b.f("简介修改成功");
+            glide.w_.a.m.b.f("简介修改成功");
             this.d.dismiss();
             TdScMeFragment.this.R();
         }
@@ -672,28 +672,28 @@ public class TdScMeFragment extends BaseFragment {
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setBianpaiAuthId(this.k);
         tdScRequest.setUrl(str);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).L0(tdScRequest), new c());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).L0(tdScRequest), new c());
     }
 
     public final void O(int i2) {
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setId(i2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).T1(tdScRequest), new d());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).T1(tdScRequest), new d());
     }
 
     public final void P(String str, TdzInfoSetDialog tdzInfoSetDialog) {
         if (TextUtils.equals(str, this.l)) {
-            f.w.a.m.b.f("简介未改变");
+            glide.w_.a.m.b.f("简介未改变");
             return;
         }
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setId(this.k);
         tdScRequest.setJianjie(str);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).s(tdScRequest), new m(tdzInfoSetDialog));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).s(tdScRequest), new m(tdzInfoSetDialog));
     }
 
     public final void Q() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).W().f(b()), new k());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).W().f(b()), new k());
     }
 
     public final void R() {
@@ -711,12 +711,12 @@ public class TdScMeFragment extends BaseFragment {
         }
         this.ivZkSq.setVisibility(8);
         TdScRequest tdScRequest = new TdScRequest();
-        tdScRequest.setUserId(String.valueOf(f.w.a.b.b.i()));
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).X(tdScRequest), new j());
+        tdScRequest.setUserId(String.valueOf(glide.w_.a.b.b.i()));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).X(tdScRequest), new j());
     }
 
     public final void S() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).t0(), new i());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).t0(), new i());
     }
 
     public void U() {
@@ -766,9 +766,9 @@ public class TdScMeFragment extends BaseFragment {
     public final void W(String str) {
         File file = new File(str);
         if (file.exists()) {
-            f.w.a.f.d dVar = new f.w.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+            glide.w_.a.f.d dVar = new glide.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new a());
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).H2(d0.b.c("file", file.getName(), dVar), 3, f.w.a.b.b.i()), new b(false));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), 3, glide.w_.a.b.b.i()), new b(false));
         }
     }
 
@@ -823,10 +823,10 @@ public class TdScMeFragment extends BaseFragment {
             if (i2 == 5) {
                 S();
             }
-        } else if (intent != null && f.r.a.n.c.l.size() > 0) {
+        } else if (intent != null && glide.r_.a.n.c.l.size() > 0) {
             List data = this.g.getData();
             TdzInfoBean.FilesDTO filesDTO = new TdzInfoBean.FilesDTO();
-            filesDTO.setUrl(f.r.a.n.c.l.get(0).getAddBgOrQgLocalPath());
+            filesDTO.setUrl(glide.r_.a.n.c.l.get(0).getAddBgOrQgLocalPath());
             data.add(0, filesDTO);
             this.g.setDownloadPosition(0);
             this.g.notifyDataSetChanged();
@@ -859,12 +859,12 @@ public class TdScMeFragment extends BaseFragment {
                 return;
             case R.id.ll_add_fc /* 2131362943 */:
                 if (this.g.getData().size() >= 5) {
-                    f.w.a.m.b.f("最多只能上传5个");
+                    glide.w_.a.m.b.f("最多只能上传5个");
                     return;
                 }
-                f.w.a.h.c.c(true, false, true);
-                f.w.a.h.c.b(1, 0);
-                f.w.a.h.c.h = true;
+                glide.w_.a.h.c.c(true, false, true);
+                glide.w_.a.h.c.b(1, 0);
+                glide.w_.a.h.c.h = true;
                 PhotosActivity.I(e(), CloudDiskActivity.class.getName());
                 return;
             case R.id.tv_more_type /* 2131365051 */:

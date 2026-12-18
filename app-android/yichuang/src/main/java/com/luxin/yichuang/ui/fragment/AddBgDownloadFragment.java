@@ -18,8 +18,8 @@ import com.luxin.yichuang.template.db.entity.DownloadedSceneEntity;
 import com.six.common.base.BaseFragment;
 import com.six.common.photos.PhotoBean;
 import com.six.common.view.NoDataView;
-import f.r.a.n.g.e;
-import f.r.a.n.g.f;
+import glide.r_.a.n.g.e;
+import glide.r_.a.n.g.f;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
@@ -42,7 +42,7 @@ public class AddBgDownloadFragment extends BaseFragment {
     public RecyclerView rvPhotos;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -93,22 +93,22 @@ public class AddBgDownloadFragment extends BaseFragment {
             String bgPath;
             AddBgDownloadFragment.this.m = false;
             if (AddBgDownloadFragment.this.g == 1) {
-                List<DownloadedSceneEntity> e = f.b().e();
-                f.w.a.m.a.f("testhehe", "downloadedSceneEntities.size()=" + e.size());
+                List<DownloadedSceneEntity> e = glide.b().e();
+                glide.w_.a.m.a.f("testhehe", "downloadedSceneEntities.size()=" + e.size());
                 HashMap hashMap = new HashMap();
                 for (DownloadedSceneEntity downloadedSceneEntity : e) {
                     hashMap.put(Integer.valueOf(downloadedSceneEntity.getId()), downloadedSceneEntity);
                 }
-                f.w.a.m.a.b("testhehe", "map.size()=" + hashMap.size());
+                glide.w_.a.m.a.b("testhehe", "map.size()=" + hashMap.size());
                 Iterator it = hashMap.keySet().iterator();
                 while (it.hasNext()) {
                     DownloadedSceneEntity downloadedSceneEntity2 = (DownloadedSceneEntity) hashMap.get((Integer) it.next());
-                    f.t.a.f.f("testhehe").d("entity=" + f.w.a.m.f.a(downloadedSceneEntity2), new Object[0]);
+                    glide.t_.a.f.f("testhehe").d("entity=" + glide.w_.a.m.f.a(downloadedSceneEntity2), new Object[0]);
                     String[] split = downloadedSceneEntity2.getVideoUrl().split("\\.");
                     if (TextUtils.isEmpty(downloadedSceneEntity2.getBgBeanJson())) {
                         String str = downloadedSceneEntity2.getName() + "." + split[split.length - 1];
                         StringBuilder sb = new StringBuilder();
-                        sb.append(f.w.a.b.a.f415f);
+                        sb.append(glide.w_.a.b.a.f415f);
                         String str2 = File.separator;
                         sb.append(str2);
                         sb.append("template_material");
@@ -116,7 +116,7 @@ public class AddBgDownloadFragment extends BaseFragment {
                         sb.append(str);
                         bgPath = sb.toString();
                     } else {
-                        bgPath = ((BgBean) f.w.a.m.f.b(downloadedSceneEntity2.getBgBeanJson(), BgBean.class)).getBgPath();
+                        bgPath = ((BgBean) glide.w_.a.m.f.b(downloadedSceneEntity2.getBgBeanJson(), BgBean.class)).getBgPath();
                     }
                     File file = new File(bgPath);
                     if (file.exists()) {
@@ -125,16 +125,16 @@ public class AddBgDownloadFragment extends BaseFragment {
                 }
             }
             ArrayList arrayList = new ArrayList();
-            arrayList.add(f.w.a.b.a.h);
+            arrayList.add(glide.w_.a.b.a.h);
             if (AddBgDownloadFragment.this.g == 2) {
-                arrayList.add(f.w.a.b.a.f415f);
+                arrayList.add(glide.w_.a.b.a.f415f);
                 List<DownloadForegroundEntity> d = e.b().d();
                 if (d != null && d.size() > 0) {
                     for (DownloadForegroundEntity downloadForegroundEntity : d) {
                         String productPath = downloadForegroundEntity.getProductPath();
                         File file2 = new File(productPath);
                         if (file2.exists() && file2.length() > 0) {
-                            if (f.w.a.m.e.v(productPath)) {
+                            if (glide.w_.a.m.e.v(productPath)) {
                                 MediaMetadataRetriever mediaMetadataRetriever2 = null;
                                 try {
                                     try {
@@ -151,10 +151,10 @@ public class AddBgDownloadFragment extends BaseFragment {
                                     int parseInt = Integer.parseInt(mediaMetadataRetriever.extractMetadata(18));
                                     int parseInt2 = Integer.parseInt(mediaMetadataRetriever.extractMetadata(19));
                                     long parseLong = Long.parseLong(mediaMetadataRetriever.extractMetadata(9));
-                                    f.w.a.m.a.b("aaa", "fileName:" + file2.getName());
-                                    f.w.a.m.a.b("aaa", "width:" + parseInt);
-                                    f.w.a.m.a.b("aaa", "height:" + parseInt2);
-                                    f.w.a.m.a.b("aaa", "duration:" + parseLong);
+                                    glide.w_.a.m.a.b("aaa", "fileName:" + file2.getName());
+                                    glide.w_.a.m.a.b("aaa", "width:" + parseInt);
+                                    glide.w_.a.m.a.b("aaa", "height:" + parseInt2);
+                                    glide.w_.a.m.a.b("aaa", "duration:" + parseLong);
                                     PhotoBean photoBean = new PhotoBean(downloadForegroundEntity.getName(), file2.getAbsolutePath(), file2.lastModified(), parseInt, parseInt2, file2.length(), parseLong, "video");
                                     photoBean.n = downloadForegroundEntity.getForegroundJson();
                                     AddBgDownloadFragment.this.k.add(photoBean);
@@ -239,10 +239,10 @@ public class AddBgDownloadFragment extends BaseFragment {
                 int parseInt = Integer.parseInt(mediaMetadataRetriever2.extractMetadata(18));
                 int parseInt2 = Integer.parseInt(mediaMetadataRetriever2.extractMetadata(19));
                 long parseLong = Long.parseLong(mediaMetadataRetriever2.extractMetadata(9));
-                f.w.a.m.a.b("aaa", "fileName:" + file.getName());
-                f.w.a.m.a.b("aaa", "width:" + parseInt);
-                f.w.a.m.a.b("aaa", "height:" + parseInt2);
-                f.w.a.m.a.b("aaa", "duration:" + parseLong);
+                glide.w_.a.m.a.b("aaa", "fileName:" + file.getName());
+                glide.w_.a.m.a.b("aaa", "width:" + parseInt);
+                glide.w_.a.m.a.b("aaa", "height:" + parseInt2);
+                glide.w_.a.m.a.b("aaa", "duration:" + parseLong);
                 float f2 = ((float) parseInt2) * 1.0f;
                 if (this.g != 1) {
                     i = parseInt2;
@@ -269,7 +269,7 @@ public class AddBgDownloadFragment extends BaseFragment {
                     }
                 } else {
                     i = parseInt2;
-                    PhotoBean photoBean3 = new PhotoBean(((BgBean) f.w.a.m.f.b(downloadedSceneEntity.getBgBeanJson(), BgBean.class)).getBgName(), file.getAbsolutePath(), file.lastModified(), parseInt, parseInt2, file.length(), parseLong, "video");
+                    PhotoBean photoBean3 = new PhotoBean(((BgBean) glide.w_.a.m.f.b(downloadedSceneEntity.getBgBeanJson(), BgBean.class)).getBgName(), file.getAbsolutePath(), file.lastModified(), parseInt, parseInt2, file.length(), parseLong, "video");
                     photoBean3.m = downloadedSceneEntity.getBgBeanJson();
                     photoBean3.o = downloadedSceneEntity.getVip();
                     this.i.add(photoBean3);
@@ -333,7 +333,7 @@ public class AddBgDownloadFragment extends BaseFragment {
 
     public final void F(File file, DownloadedSceneEntity downloadedSceneEntity) {
         if (file.length() > 0) {
-            if (f.w.a.m.e.v(file.getAbsolutePath())) {
+            if (glide.w_.a.m.e.v(file.getAbsolutePath())) {
                 A(file, downloadedSceneEntity);
             } else {
                 if (file.getAbsolutePath().contains(".temp")) {
@@ -390,7 +390,7 @@ public class AddBgDownloadFragment extends BaseFragment {
 
     public final Pair<Integer, Integer> z(File file, DownloadedSceneEntity downloadedSceneEntity) {
         int i;
-        f.w.a.m.a.f("testhehe", "getImageWidthHeight中sceneFileList.size()=" + this.i.size());
+        glide.w_.a.m.a.f("testhehe", "getImageWidthHeight中sceneFileList.size()=" + this.i.size());
         BitmapFactory.Options options = new BitmapFactory.Options();
         options.inJustDecodeBounds = true;
         BitmapFactory.decodeFile(file.getAbsolutePath(), options);
@@ -409,7 +409,7 @@ public class AddBgDownloadFragment extends BaseFragment {
         float f2 = i3 * 1.0f;
         if (this.g == 1) {
             if (downloadedSceneEntity != null && !TextUtils.isEmpty(downloadedSceneEntity.getBgBeanJson())) {
-                PhotoBean photoBean = new PhotoBean(((BgBean) f.w.a.m.f.b(downloadedSceneEntity.getBgBeanJson(), BgBean.class)).getBgName(), file.getAbsolutePath(), file.lastModified(), i2, i3, file.length(), 0L, "image");
+                PhotoBean photoBean = new PhotoBean(((BgBean) glide.w_.a.m.f.b(downloadedSceneEntity.getBgBeanJson(), BgBean.class)).getBgName(), file.getAbsolutePath(), file.lastModified(), i2, i3, file.length(), 0L, "image");
                 photoBean.m = downloadedSceneEntity.getBgBeanJson();
                 photoBean.o = downloadedSceneEntity.getVip();
                 this.i.add(photoBean);
@@ -432,7 +432,7 @@ public class AddBgDownloadFragment extends BaseFragment {
                 this.i.add(photoBean3);
             }
         }
-        f.w.a.m.a.f("testhehe", "getImageWidthHeight执行完sceneFileList.size()=" + this.i.size());
+        glide.w_.a.m.a.f("testhehe", "getImageWidthHeight执行完sceneFileList.size()=" + this.i.size());
         return new Pair<>(Integer.valueOf(i2), Integer.valueOf(i3));
     }
 }

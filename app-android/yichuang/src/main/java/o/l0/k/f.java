@@ -38,12 +38,12 @@ public final class f implements Closeable {
 
         public final void a() {
             int i2 = this.d;
-            int O = f.O(this.a);
+            int O = glide.O(this.a);
             this.e = O;
             this.b = O;
             byte readByte = (byte) (this.a.readByte() & 255);
             this.c = (byte) (this.a.readByte() & 255);
-            Logger logger = f.e;
+            Logger logger = glide.e_;
             if (logger.isLoggable(Level.FINE)) {
                 logger.fine(c.b(true, this.d, this.b, readByte, this.c));
             }

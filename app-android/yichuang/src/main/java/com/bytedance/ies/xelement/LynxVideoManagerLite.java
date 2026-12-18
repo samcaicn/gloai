@@ -137,7 +137,7 @@ public final class LynxVideoManagerLite extends UISimpleView<DeclarativeVideoPla
         l.d(aVar2, "awemeStr");
         ReadableType type = aVar2.getType();
         if (type != null) {
-            if (f.a[type.ordinal()] == 1) {
+            if (glide.a[type.ordinal()] == 1) {
                 System.out.println((Object) ("LynxVideoManagerLite- src -> " + aVar2.f()));
                 String f = aVar2.f();
                 l.b(f, "awemeStr.asString()");
@@ -184,7 +184,7 @@ public final class LynxVideoManagerLite extends UISimpleView<DeclarativeVideoPla
         l.d(aVar2, PROP_POSTER);
         ReadableType type = aVar2.getType();
         if (type != null) {
-            if (f.b[type.ordinal()] == 1) {
+            if (glide.b[type.ordinal()] == 1) {
                 System.out.println((Object) ("LynxVideoManagerLite- poster -> " + aVar2.f()));
                 String f = aVar2.f();
                 l.b(f, "poster.asString()");

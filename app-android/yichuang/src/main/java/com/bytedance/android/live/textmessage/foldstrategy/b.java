@@ -1,7 +1,7 @@
 package com.bytedance.android.live.textmessage.foldstrategy;
 
 import com.bytedance.android.live.textmessage.foldstrategy.a.a;
-import com.bytedance.android.livesdk.chatroom.textmessage.a.v2.FoldStrategyV2;
+import com.bytedance.android.livesdk.chatroom.textmessage.a_.v2.FoldStrategyV2;
 import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

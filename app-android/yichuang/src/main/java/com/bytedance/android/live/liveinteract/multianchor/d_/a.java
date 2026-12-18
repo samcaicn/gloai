@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.multianchor.d;
+package com.bytedance.android.live.liveinteract.multianchor.d_;
 
 import android.content.Context;
 import android.os.Bundle;
@@ -31,9 +31,9 @@ import com.bytedance.android.live.liveinteract.plantform.a.g;
 import com.bytedance.android.live.liveinteract.plantform.ui.LinkNoScrollViewPager;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
-import com.bytedance.android.livesdk.f;
-import com.bytedance.android.livesdk.u.c.s;
-import com.bytedance.android.livesdk.u.h;
+import com.bytedance.android.livesdk.LiveAccessibilityHelper;
+import com.bytedance.android.livesdk.log.model.s;
+import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.utils.br;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.util.JavaCalls;
@@ -95,7 +95,7 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
         LinkNoScrollViewPager linkNoScrollViewPager = (LinkNoScrollViewPager) ZeusTransformUtils.preCheckCast(inflate.findViewById(ZeusTransformUtils.mapRes(R.id.vp, "id", "vp")), LinkNoScrollViewPager.class, "com.byted.broadcast.lite");
         this.f5588b = linkNoScrollViewPager;
         linkNoScrollViewPager.setScrollEnable(this);
-        this.f5588b.setAdapter(new FragmentStatePagerAdapter(getFragmentManager()) { // from class: com.bytedance.android.live.liveinteract.multianchor.d.a.1
+        this.f5588b.setAdapter(new FragmentStatePagerAdapter(getFragmentManager()) { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.1
             @Override // androidx.viewpager.widget.PagerAdapter
             public int getCount() {
                 return 2;
@@ -118,7 +118,7 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
             }
         });
         c();
-        this.f5588b.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.a.2
+        this.f5588b.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.2
             @Override // androidx.viewpager.widget.ViewPager.SimpleOnPageChangeListener, androidx.viewpager.widget.ViewPager.OnPageChangeListener
             public void onPageSelected(int i) {
                 super.onPageSelected(i);
@@ -199,14 +199,14 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
         this.k.setupWithViewPager(this.f5588b);
         this.k.getTabAt(0).setText(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_container_pk, "string", "ttlive_interact_anchor_container_pk")));
         this.k.getTabAt(1).setText(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_interact_anchor_container_anchor, "string", "ttlive_interact_anchor_container_anchor")));
-        f.a(this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")), an.a(ZeusTransformUtils.mapRes(R.string.ttlive_setting, "string", "ttlive_setting")));
-        this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")).setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.a.3
+        glide.a(this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")), an.a(ZeusTransformUtils.mapRes(R.string.ttlive_setting, "string", "ttlive_setting")));
+        this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.set, "id", "set")).setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 a.this.mDialog.a(com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.fragment.a.a(a.this.mDialog));
             }
         });
-        this.k.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.a.4
+        this.k.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.4
             public void onTabReselected(TabLayout.Tab tab) {
             }
 
@@ -226,7 +226,7 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
         });
         Object field = JavaCalls.getField(this.k.getTabAt(0), "view");
         if (ZeusTransformUtils.instanceOf(field, View.class)) {
-            ((View) ZeusTransformUtils.preCheckCast(field, View.class, "com.byted.broadcast.lite")).setOnTouchListener(new View.OnTouchListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.a.5
+            ((View) ZeusTransformUtils.preCheckCast(field, View.class, "com.byted.broadcast.lite")).setOnTouchListener(new View.OnTouchListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.5
                 @Override // android.view.View.OnTouchListener
                 public boolean onTouch(View view, MotionEvent motionEvent) {
                     if (motionEvent.getAction() == 1) {
@@ -248,14 +248,14 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
                 }
             });
         }
-        this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.feedback, "id", "feedback")).setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.a.6
+        this.f5589c.findViewById(ZeusTransformUtils.mapRes(R.id.feedback, "id", "feedback")).setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.a.6
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
                 PkFeedbackDialog.a(false, ((com.bytedance.android.live.room.m) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.live.room.m.class), com.bytedance.android.live.room.m.class, "com.byted.broadcast.lite")).getCurrentRoom(), PkFeedbackDialog.f4617b, a.this.h, null).show(((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(a.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), PkFeedbackDialog.f4616a);
                 a.this.mDialog.dismiss();
             }
         });
-        this.f.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.-$$Lambda$a$ZAuBj7myakJ3fQybR7YgndlByzA
+        this.f.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.-$$Lambda$a$ZAuBj7myakJ3fQybR7YgndlByzA
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
                 a.this.a(view);
@@ -273,11 +273,11 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
             hashMap.put("accept_precision_match", true);
             Room room = (Room) ZeusTransformUtils.preCheckCast(this.h.b("data_room", (Object) null), Room.class, "com.byted.broadcast.lite");
             if (room != null) {
-                ((ac) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).updateAnchorBattleSetting(room.getId(), room.getOwner().getSecUid(), 6, hashMap).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.-$$Lambda$a$yym4-NXqSgEj6e8FlRXI80DOjxY
+                ((ac) ZeusTransformUtils.preCheckCast(((LinkPKApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkPKApi.class), LinkPKApi.class, "com.byted.broadcast.lite")).updateAnchorBattleSetting(room.getId(), room.getOwner().getSecUid(), 6, hashMap).as(autoDisposeWithTransformer()), ac.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.-$$Lambda$a$yym4-NXqSgEj6e8FlRXI80DOjxY
                     public final void accept(Object obj) {
                         a.this.a((com.bytedance.android.live.network.response.d) obj);
                     }
-                }, new Consumer() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.-$$Lambda$a$VPjwE5xlPApTYmfdZc7Xip6bGPk
+                }, new Consumer() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.-$$Lambda$a$VPjwE5xlPApTYmfdZc7Xip6bGPk
                     public final void accept(Object obj) {
                         a.this.a((Throwable) obj);
                     }
@@ -375,7 +375,7 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
         }
         this.g.setImageResource(ZeusTransformUtils.mapRes(R.drawable.ttlive_ic_pk_precision_match_bells_off, "drawable", "ttlive_ic_pk_precision_match_bells_off"));
         if (((Integer) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.eS.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue() == 1) {
-            this.g.postDelayed(new Runnable() { // from class: com.bytedance.android.live.liveinteract.multianchor.d.-$$Lambda$a$Uw96bEzvVEpbLIF5t8pZRuNBVoI
+            this.g.postDelayed(new Runnable() { // from class: com.bytedance.android.live.liveinteract.multianchor.d_.-$$Lambda$a$Uw96bEzvVEpbLIF5t8pZRuNBVoI
                 @Override // java.lang.Runnable
                 public final void run() {
                     a.this.g();
@@ -386,6 +386,6 @@ public class a extends b.AbstractC0119b<b.a> implements Observer<com.bytedance.i
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void g() {
-        com.bytedance.android.live.liveinteract.plantform.g.m.a(this.g, "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_bells_off_swing.webp");
+        com.bytedance.android.live.liveinteract.plantform.utils.m.a(this.g, "http://sf1-dycdn-tos.pstatp.com/obj/live-android/pk_precision_match_bells_off_swing.webp");
     }
 }

@@ -1,4 +1,4 @@
-package com.ss.videoarch.strategy.b;
+package com.ss.videoarch.strategy.b_;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -14,12 +14,12 @@ public class e {
     private final f f1341d;
 
     /* renamed from: e, reason: collision with root package name */
-    private final com.ss.videoarch.strategy.b.a f1342e;
+    private final com.ss.videoarch.strategy.b_.a f1342e;
     private final Set<a> b = new HashSet();
     private final Handler c = new Handler(Looper.getMainLooper());
 
     /* renamed from: f, reason: collision with root package name */
-    private com.ss.videoarch.strategy.b.a.a f1343f = null;
+    private com.ss.videoarch.strategy.b_.a_.a f1343f = null;
 
     /* renamed from: g, reason: collision with root package name */
     private boolean f1344g = false;
@@ -31,7 +31,7 @@ public class e {
     /* compiled from: LSSettingsApi.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public interface a {
-        void a(com.ss.videoarch.strategy.b.a.a aVar, String str);
+        void a(com.ss.videoarch.strategy.b_.a_.a aVar, String str);
     }
 
     static /* synthetic */ int c(e eVar) {
@@ -41,7 +41,7 @@ public class e {
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
-    public e(f fVar, com.ss.videoarch.strategy.b.a aVar) {
+    public e(f fVar, com.ss.videoarch.strategy.b_.a aVar) {
         this.f1341d = fVar;
         this.f1342e = aVar;
     }
@@ -59,7 +59,7 @@ public class e {
             return;
         }
         this.f1344g = true;
-        this.f1341d.a(new Runnable() { // from class: com.ss.videoarch.strategy.b.e.1
+        this.f1341d.a(new Runnable() { // from class: com.ss.videoarch.strategy.b_.e.1
             /* JADX WARN: Removed duplicated region for block: B:16:0x005c  */
             @Override // java.lang.Runnable
             /*
@@ -72,15 +72,15 @@ public class e {
                     r0 = -1
                     com.ss.videoarch.strategy.inferenceEngine.b.a r2 = com.ss.videoarch.strategy.LiveStrategyManager.mDnsOptimizer     // Catch: java.lang.Exception -> L4d
                     if (r2 == 0) goto L17
-                    com.ss.videoarch.strategy.b.e r2 = com.ss.videoarch.strategy.b.e.this     // Catch: java.lang.Exception -> L4d
+                    com.ss.videoarch.strategy.b_.e r2 = com.ss.videoarch.strategy.b_.e.this     // Catch: java.lang.Exception -> L4d
                     com.ss.videoarch.strategy.inferenceEngine.b.a r3 = com.ss.videoarch.strategy.LiveStrategyManager.mDnsOptimizer     // Catch: java.lang.Exception -> L4d
-                    com.ss.videoarch.strategy.b.e r4 = com.ss.videoarch.strategy.b.e.this     // Catch: java.lang.Exception -> L4d
+                    com.ss.videoarch.strategy.b_.e r4 = com.ss.videoarch.strategy.b_.e.this     // Catch: java.lang.Exception -> L4d
                     boolean r4 = r4.a     // Catch: java.lang.Exception -> L4d
                     java.lang.String r5 = r2     // Catch: java.lang.Exception -> L4d
                     java.lang.String r3 = r3.a(r4, r5)     // Catch: java.lang.Exception -> L4d
-                    com.ss.videoarch.strategy.b.e.a(r2, r3)     // Catch: java.lang.Exception -> L4d
+                    com.ss.videoarch.strategy.b_.e.a(r2, r3)     // Catch: java.lang.Exception -> L4d
                 L17:
-                    com.ss.videoarch.strategy.b.e r2 = com.ss.videoarch.strategy.b.e.this     // Catch: java.lang.Exception -> L4d
+                    com.ss.videoarch.strategy.b_.e r2 = com.ss.videoarch.strategy.b_.e.this     // Catch: java.lang.Exception -> L4d
                     boolean r2 = r2.a     // Catch: java.lang.Exception -> L4d
                     if (r2 == 0) goto L2b
                     com.ss.videoarch.strategy.inferenceEngine.b.a r2 = com.ss.videoarch.strategy.LiveStrategyManager.mDnsOptimizer     // Catch: java.lang.Exception -> L4d
@@ -93,13 +93,13 @@ public class e {
                 L2b:
                     r2 = r0
                 L2c:
-                    com.ss.videoarch.strategy.b.a.a r4 = new com.ss.videoarch.strategy.b.a.a     // Catch: java.lang.Exception -> L48
-                    com.ss.videoarch.strategy.b.e r5 = com.ss.videoarch.strategy.b.e.this     // Catch: java.lang.Exception -> L48
-                    com.ss.videoarch.strategy.b.a r5 = com.ss.videoarch.strategy.b.e.b(r5)     // Catch: java.lang.Exception -> L48
+                    com.ss.videoarch.strategy.b_.a_.a r4 = new com.ss.videoarch.strategy.b_.a_.a     // Catch: java.lang.Exception -> L48
+                    com.ss.videoarch.strategy.b_.e r5 = com.ss.videoarch.strategy.b_.e.this     // Catch: java.lang.Exception -> L48
+                    com.ss.videoarch.strategy.b_.a r5 = com.ss.videoarch.strategy.b_.e.b(r5)     // Catch: java.lang.Exception -> L48
                     java.lang.String r6 = "/api/neptune/v3/sdk/PackLiveSDK"
-                    com.ss.videoarch.strategy.b.e r7 = com.ss.videoarch.strategy.b.e.this     // Catch: java.lang.Exception -> L48
-                    java.lang.String r8 = com.ss.videoarch.strategy.b.e.a(r7)     // Catch: java.lang.Exception -> L48
-                    java.lang.String r7 = com.ss.videoarch.strategy.b.e.b(r7, r8)     // Catch: java.lang.Exception -> L48
+                    com.ss.videoarch.strategy.b_.e r7 = com.ss.videoarch.strategy.b_.e.this     // Catch: java.lang.Exception -> L48
+                    java.lang.String r8 = com.ss.videoarch.strategy.b_.e.a(r7)     // Catch: java.lang.Exception -> L48
+                    java.lang.String r7 = com.ss.videoarch.strategy.b_.e.b(r7, r8)     // Catch: java.lang.Exception -> L48
                     org.json.JSONObject r5 = r5.a(r6, r7)     // Catch: java.lang.Exception -> L48
                     r4.<init>(r5)     // Catch: java.lang.Exception -> L48
                     goto L56
@@ -119,11 +119,11 @@ public class e {
                     r4 = r2
                     r2 = r9
                 L56:
-                    com.ss.videoarch.strategy.b.e r5 = com.ss.videoarch.strategy.b.e.this
+                    com.ss.videoarch.strategy.b_.e r5 = com.ss.videoarch.strategy.b_.e.this
                     boolean r5 = r5.a
                     if (r5 == 0) goto L7f
                     if (r4 == 0) goto L76
-                    com.ss.videoarch.strategy.b.e r5 = com.ss.videoarch.strategy.b.e.this
+                    com.ss.videoarch.strategy.b_.e r5 = com.ss.videoarch.strategy.b_.e.this
                     r6 = 0
                     r5.a = r6
                     com.ss.videoarch.strategy.inferenceEngine.b.a r5 = com.ss.videoarch.strategy.LiveStrategyManager.mDnsOptimizer
@@ -143,14 +143,14 @@ public class e {
                     r1 = -1
                     r0.w = r1
                 L7f:
-                    com.ss.videoarch.strategy.b.e r0 = com.ss.videoarch.strategy.b.e.this
-                    android.os.Handler r0 = com.ss.videoarch.strategy.b.e.f(r0)
-                    com.ss.videoarch.strategy.b.e$1$1 r1 = new com.ss.videoarch.strategy.b.e$1$1
+                    com.ss.videoarch.strategy.b_.e r0 = com.ss.videoarch.strategy.b_.e.this
+                    android.os.Handler r0 = com.ss.videoarch.strategy.b_.e.f(r0)
+                    com.ss.videoarch.strategy.b_.e$1$1 r1 = new com.ss.videoarch.strategy.b_.e$1$1
                     r1.<init>()
                     r0.post(r1)
                     return
                 */
-                throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.strategy.b.e.AnonymousClass1.run():void");
+                throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.strategy.b_.e.AnonymousClass1.run():void");
             }
         });
     }
@@ -186,8 +186,8 @@ public class e {
         L23:
             r4 = r0
         L24:
-            com.ss.videoarch.strategy.b.a.a r6 = new com.ss.videoarch.strategy.b.a.a     // Catch: java.lang.Exception -> L38
-            com.ss.videoarch.strategy.b.a r7 = r13.f1342e     // Catch: java.lang.Exception -> L38
+            com.ss.videoarch.strategy.b_.a_.a r6 = new com.ss.videoarch.strategy.b_.a_.a     // Catch: java.lang.Exception -> L38
+            com.ss.videoarch.strategy.b_.a r7 = r13.f1342e     // Catch: java.lang.Exception -> L38
             java.lang.String r8 = "/api/neptune/v3/sdk/PackLiveSDK"
             java.lang.String r9 = r13.j     // Catch: java.lang.Exception -> L38
             java.lang.String r9 = r13.b(r9)     // Catch: java.lang.Exception -> L38
@@ -244,7 +244,7 @@ public class e {
             return
         L7c:
             r15.removeCallbacksAndMessages(r2)
-            com.ss.videoarch.strategy.b.e$2 r0 = new com.ss.videoarch.strategy.b.e$2
+            com.ss.videoarch.strategy.b_.e$2 r0 = new com.ss.videoarch.strategy.b_.e$2
             r0.<init>()
             r1 = 10000(0x2710, double:4.9407E-320)
             r15.postDelayed(r0, r1)
@@ -252,29 +252,29 @@ public class e {
         L8a:
             r13.h = r8
             r13.f1343f = r6
-            java.util.Set<com.ss.videoarch.strategy.b.e$a> r15 = r13.b
+            java.util.Set<com.ss.videoarch.strategy.b_.e$a> r15 = r13.b
             java.util.Iterator r15 = r15.iterator()
         L94:
             boolean r0 = r15.hasNext()
             if (r0 == 0) goto Lae
             java.lang.Object r0 = r15.next()
-            java.lang.Class<com.ss.videoarch.strategy.b.e$a> r1 = com.ss.videoarch.strategy.b.e.a.class
+            java.lang.Class<com.ss.videoarch.strategy.b_.e$a> r1 = com.ss.videoarch.strategy.b_.e.a.class
             java.lang.String r2 = "com.byted.broadcast.lite"
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
-            com.ss.videoarch.strategy.b.e$a r0 = (com.ss.videoarch.strategy.b.e.a) r0
-            com.ss.videoarch.strategy.b.a.a r1 = r13.f1343f
+            com.ss.videoarch.strategy.b_.e$a r0 = (com.ss.videoarch.strategy.b_.e.a) r0
+            com.ss.videoarch.strategy.b_.a_.a r1 = r13.f1343f
             r0.a(r1, r14)
             goto L94
         Lae:
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.strategy.b.e.a(java.lang.String, android.os.Handler):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.videoarch.strategy.b_.e.a(java.lang.String, android.os.Handler):void");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void a(long j, final String str) {
         this.c.removeCallbacksAndMessages(null);
-        this.c.postDelayed(new Runnable() { // from class: com.ss.videoarch.strategy.b.e.3
+        this.c.postDelayed(new Runnable() { // from class: com.ss.videoarch.strategy.b_.e.3
             @Override // java.lang.Runnable
             public void run() {
                 e.this.a(str);

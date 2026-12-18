@@ -16,8 +16,8 @@ import com.luxin.yichuang.bean.HomeVideoBean;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.i.a.a.a.g.d;
-import f.w.a.f.f;
+import glide.i_.a.a.a.g.d;
+import glide.w_.a.f.f_;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,7 +43,7 @@ public class HomeVideoAllActivity extends BaseActivity {
             HomeVideoBean homeVideoBean = (HomeVideoBean) HomeVideoAllActivity.this.i.getItem(i);
             String title = homeVideoBean.getTitle();
             String video = homeVideoBean.getVideo();
-            if (TextUtils.isEmpty(homeVideoBean.getTxt()) || f.r.a.n.d.t) {
+            if (TextUtils.isEmpty(homeVideoBean.getTxt()) || glide.r_.a.n.d.t) {
                 var r0 = HomeVideoAllActivity.this;
                 r0.l();
                 HomeVideoPlayActivity.j0(r0, title, video, homeVideoBean.getId());
@@ -66,7 +66,7 @@ public class HomeVideoAllActivity extends BaseActivity {
             HomeVideoBean homeVideoBean = (HomeVideoBean) HomeVideoAllActivity.this.h.getItem(i);
             String title = homeVideoBean.getTitle();
             String video = homeVideoBean.getVideo();
-            if (TextUtils.isEmpty(homeVideoBean.getTxt()) || f.r.a.n.d.t) {
+            if (TextUtils.isEmpty(homeVideoBean.getTxt()) || glide.r_.a.n.d.t) {
                 var r0 = HomeVideoAllActivity.this;
                 r0.l();
                 HomeVideoPlayActivity.j0(r0, title, video, homeVideoBean.getId());
@@ -116,8 +116,8 @@ public class HomeVideoAllActivity extends BaseActivity {
     }
 
     public final void J() {
-        if (f.w.a.b.b.n()) {
-            f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).H1().f(k()), new c());
+        if (glide.w_.a.b.b.n()) {
+            glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).H1().f(k()), new c());
         }
     }
 

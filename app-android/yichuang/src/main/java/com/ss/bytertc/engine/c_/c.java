@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.c;
+package com.ss.bytertc.engine.c_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -14,9 +14,6 @@ public enum c {
     /* renamed from: e, reason: collision with root package name */
     private int f934e;
 
-    public static c valueOf(String str) {
-        return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-    }
 
     c(int i) {
         this.f934e = 1;
@@ -28,7 +25,7 @@ public enum c {
     }
 
     /* compiled from: AudioPlaybackDevice.java */
-    /* renamed from: com.ss.bytertc.engine.c.c$1, reason: invalid class name */
+    /* renamed from: com.ss.bytertc.engine.c_.c$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] a;

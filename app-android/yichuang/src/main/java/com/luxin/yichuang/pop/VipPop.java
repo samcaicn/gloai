@@ -25,7 +25,7 @@ import com.six.common.base.BaseActivity;
 import com.six.common.bean.UserBean;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.r.a.p.g;
+import glide.r_.a.p.g;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -68,12 +68,12 @@ public class VipPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f("会员相关信息请求出错");
+            glide.w_.a.m.b.f("会员相关信息请求出错");
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<List<VipFunctionBean>> baseObjectResponse) {
-            f.r.a.g.e.a(baseObjectResponse.getData());
+            glide.r_.a.g.e.a(baseObjectResponse.getData());
             VipPop.this.k0(this.d);
         }
 
@@ -83,7 +83,7 @@ public class VipPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements glide.i_.a.a.a.g.b {
         public final /* synthetic */ VipFunctionAdapter a;
 
         public b(VipFunctionAdapter vipFunctionAdapter) {
@@ -180,7 +180,7 @@ public class VipPop extends BasePopupWindow {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -199,7 +199,7 @@ public class VipPop extends BasePopupWindow {
         P(true);
         T(true);
         Q(context.getResources().getColor(2131099698));
-        UserBean j = f.w.a.b.b.j();
+        UserBean j = glide.w_.a.b.b.j();
         if (j.getVipStatus() == 1) {
             if (j.getVipType2() == 4) {
                 this.ivVipType.setImageResource(R.drawable.icon_jp_hur);
@@ -229,7 +229,7 @@ public class VipPop extends BasePopupWindow {
                 this.ivVipType.setImageResource(R.drawable.icon_vip_pt);
             }
         }
-        f.g.a.e i = f.g.a.b.t(i()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+        glide.g_.a.e i = glide.g_.a.b.t(i()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
         i.G0(j.getHeadImage());
         i.A0(this.ivUserHead);
         if (!TextUtils.isEmpty(j.getName())) {
@@ -237,8 +237,8 @@ public class VipPop extends BasePopupWindow {
         } else {
             this.tvUserName.setText("尾号：" + j0(j.getPhone()));
         }
-        if (f.r.a.g.e.a.size() == 0) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).H0(), new a(str));
+        if (glide.r_.a.g.e.a.size() == 0) {
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).H0(), new a(str));
         } else {
             k0(str);
         }
@@ -246,7 +246,7 @@ public class VipPop extends BasePopupWindow {
 
     public void a0() {
         super.a0();
-        f.w.a.m.a.b("aaat", "showPopupWindow");
+        glide.w_.a.m.a.b("aaat", "showPopupWindow");
     }
 
     public View b() {
@@ -261,7 +261,7 @@ public class VipPop extends BasePopupWindow {
 
     public final void k0(String str) {
         VipFunctionBean vipFunctionBean;
-        ArrayList arrayList = new ArrayList(f.r.a.g.e.a);
+        ArrayList arrayList = new ArrayList(glide.r_.a.g.e.a);
         Iterator it = arrayList.iterator();
         while (true) {
             if (!it.hasNext()) {
@@ -283,12 +283,12 @@ public class VipPop extends BasePopupWindow {
         arrayList2.addAll(arrayList);
         arrayList2.addAll(arrayList);
         arrayList2.addAll(arrayList);
-        f.r.a.l.a aVar = new f.r.a.l.a();
+        glide.r_.a.l.a aVar = new glide.r_.a.l.a();
         aVar.d = 0.8f;
         aVar.e = 0.4f;
         aVar.b = 2;
         aVar.c = arrayList2.size() - 1;
-        aVar.a = f.w.a.m.c.i(27.0f);
+        aVar.a = glide.w_.a.m.c.i(27.0f);
         aVar.g = Align.RIGHT;
         VipFunctionAdapter vipFunctionAdapter = new VipFunctionAdapter(arrayList2);
         vipFunctionAdapter.addChildClickViewIds(new int[]{R.id.ll_open_close_voice});
@@ -303,7 +303,7 @@ public class VipPop extends BasePopupWindow {
     }
 
     public final void l0(VipFunctionAdapter vipFunctionAdapter) {
-        f.w.a.m.a.b("aaat", "SCROLL_STATE_IDLE_停止滚动:" + this.k);
+        glide.w_.a.m.a.b("aaat", "SCROLL_STATE_IDLE_停止滚动:" + this.k);
         FrameLayout frameLayout = this.m;
         if (frameLayout != null) {
             frameLayout.removeAllViews();
@@ -316,7 +316,7 @@ public class VipPop extends BasePopupWindow {
         }
         VipFunctionBean vipFunctionBean = (VipFunctionBean) vipFunctionAdapter.getItem(i);
         this.tvVipTip.setText(vipFunctionBean.getDesction());
-        f.w.a.m.a.b("aaat", "SCROLL_STATE_IDLE_停止滚动:" + vipFunctionBean.getName());
+        glide.w_.a.m.a.b("aaat", "SCROLL_STATE_IDLE_停止滚动:" + vipFunctionBean.getName());
         if (vipFunctionBean.getType() == 2) {
             FrameLayout frameLayout2 = (FrameLayout) vipFunctionAdapter.getViewByPosition(this.k, R.id.fl_videoPlayView);
             this.m = frameLayout2;
@@ -351,7 +351,7 @@ public class VipPop extends BasePopupWindow {
             case R.id.tv_look_vip_qy /* 2131365016 */:
                 PtVipBean ptVipBean = new PtVipBean();
                 ptVipBean.setKey123("quanyiduibi_yc");
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new f());
+                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new f());
                 return;
             case R.id.tv_look_vip_type /* 2131365017 */:
                 VipActivity.W0(i());

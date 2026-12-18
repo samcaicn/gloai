@@ -227,19 +227,19 @@ public final class AudienceResolutionPickerDialog extends com.bytedance.android.
                 r3.a = r5
                 android.view.ViewGroup$MarginLayoutParams r5 = new android.view.ViewGroup$MarginLayoutParams
                 r0 = 1107296256(0x42000000, float:32.0)
-                float r0 = com.bytedance.android.uicomponent.b.a(r4, r0)
+                float r0 = com.bytedance.android.uicomponent.b_.a(r4, r0)
                 int r0 = (int) r0
                 r2 = -1
                 r5.<init>(r2, r0)
                 r0 = 1097859072(0x41700000, float:15.0)
-                float r0 = com.bytedance.android.uicomponent.b.a(r4, r0)
+                float r0 = com.bytedance.android.uicomponent.b_.a(r4, r0)
                 int r0 = (int) r0
                 r5.bottomMargin = r0
                 r0 = 1082130432(0x40800000, float:4.0)
-                float r2 = com.bytedance.android.uicomponent.b.a(r4, r0)
+                float r2 = com.bytedance.android.uicomponent.b_.a(r4, r0)
                 int r2 = (int) r2
                 r5.leftMargin = r2
-                float r4 = com.bytedance.android.uicomponent.b.a(r4, r0)
+                float r4 = com.bytedance.android.uicomponent.b_.a(r4, r0)
                 int r4 = (int) r4
                 r5.rightMargin = r4
                 java.lang.Class<android.view.ViewGroup$LayoutParams> r4 = android.view.ViewGroup.LayoutParams.class

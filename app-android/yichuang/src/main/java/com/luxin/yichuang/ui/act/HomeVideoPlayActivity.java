@@ -34,8 +34,8 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.paymentVipRequest;
 import com.six.common.pop.TipPop;
-import f.r.a.p.c0;
-import f.r.a.p.m;
+import glide.r_.a.p.c0;
+import glide.r_.a.p.m;
 import java.io.File;
 import java.util.HashMap;
 import java.util.List;
@@ -140,7 +140,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         /* JADX WARN: Type inference failed for: r1v0, types: [com.luxin.yichuang.ui.act.HomeVideoPlayActivity, android.content.Context, com.six.common.base.BaseActivity] */
@@ -181,7 +181,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.v.a.f.c.b {
+    public class b implements glide.v_.a.f.c_.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -196,10 +196,10 @@ public class HomeVideoPlayActivity extends BaseActivity {
             @Override // java.lang.Runnable
             public void run() {
                 if (this.a != 1) {
-                    f.w.a.m.b.f(this.b);
+                    glide.w_.a.m.b.f(this.b);
                     return;
                 }
-                f.w.a.m.b.f("支付成功");
+                glide.w_.a.m.b.f("支付成功");
                 HomeVideoPlayActivity.this.C("正在刷新会员信息，请稍后...");
                 HomeVideoPlayActivity.this.c0();
             }
@@ -208,7 +208,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
         public b() {
         }
 
-        @Override // f.v.a.f.c.b
+        @Override // glide.v_.a.f.c_.b
         public void a(int i, String str) {
             HomeVideoPlayActivity.this.runOnUiThread(new a(i, str));
         }
@@ -227,12 +227,12 @@ public class HomeVideoPlayActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<UserOneBean> baseObjectResponse) {
             UserBean data = baseObjectResponse.getData().getData();
-            f.w.a.m.a.c("user:" + data.toString());
-            f.w.a.m.a.c("update:" + (f.w.a.b.b.j().equals(data) ^ true));
-            if (f.w.a.b.b.j().equals(data)) {
+            glide.w_.a.m.a.c("user:" + data.toString());
+            glide.w_.a.m.a.c("update:" + (glide.w_.a.b.b.j().equals(data) ^ true));
+            if (glide.w_.a.b.b.j().equals(data)) {
                 return;
             }
-            f.w.a.b.b.N(data);
+            glide.w_.a.b.b.N(data);
             HomeVideoPlayActivity.this.i0();
             HomeVideoPlayActivity homeVideoPlayActivity = HomeVideoPlayActivity.this;
             homeVideoPlayActivity.h0(homeVideoPlayActivity.l);
@@ -267,10 +267,10 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 return;
             }
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "权益图片_内容：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "权益图片_内容：" + value123);
             HomeVideoPlayActivity homeVideoPlayActivity = HomeVideoPlayActivity.this;
             homeVideoPlayActivity.l();
-            f.g.a.b.w(homeVideoPlayActivity).t(value123).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(HomeVideoPlayActivity.this.ivQy);
+            glide.g_.a.b.w(homeVideoPlayActivity).t(value123).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(HomeVideoPlayActivity.this.ivQy);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -297,10 +297,10 @@ public class HomeVideoPlayActivity extends BaseActivity {
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
-            f.w.a.m.a.b("getConfigNew", "普通会员权益图片_内容：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "普通会员权益图片_内容：" + value123);
             HomeVideoPlayActivity homeVideoPlayActivity = HomeVideoPlayActivity.this;
             homeVideoPlayActivity.l();
-            f.g.a.b.w(homeVideoPlayActivity).t(value123).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(HomeVideoPlayActivity.this.ivQyPt);
+            glide.g_.a.b.w(homeVideoPlayActivity).t(value123).Y(Integer.MIN_VALUE, Integer.MIN_VALUE).A0(HomeVideoPlayActivity.this.ivQyPt);
             HomeVideoPlayActivity.this.ivQyPt.setVisibility(0);
             HomeVideoPlayActivity.this.flByPtVip.setVisibility(0);
             HomeVideoPlayActivity.this.b0();
@@ -327,7 +327,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 return;
             }
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "文案_内容：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "文案_内容：" + value123);
             HomeVideoPlayActivity.this.tvBuyVipTip.setText(value123);
         }
 
@@ -390,12 +390,12 @@ public class HomeVideoPlayActivity extends BaseActivity {
             public void onPageStarted(WebView webView, String str, Bitmap bitmap) {
                 super.onPageStarted(webView, str, bitmap);
                 HomeVideoPlayActivity.this.u = str;
-                f.w.a.m.a.b("aaat", "onPageStarted_startUrl:" + HomeVideoPlayActivity.this.u);
+                glide.w_.a.m.a.b("aaat", "onPageStarted_startUrl:" + HomeVideoPlayActivity.this.u);
             }
 
             @Override // android.webkit.WebViewClient
             public boolean shouldOverrideUrlLoading(WebView webView, String str) {
-                f.w.a.m.a.b("aaat", "shouldOverrideUrlLoading_url:" + str);
+                glide.w_.a.m.a.b("aaat", "shouldOverrideUrlLoading_url:" + str);
                 if (TextUtils.isEmpty(str)) {
                     return false;
                 }
@@ -419,15 +419,15 @@ public class HomeVideoPlayActivity extends BaseActivity {
         public class b extends BaseObserver<BaseObjectResponse<InvitationInfoBean>> {
 
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class a implements f.w.a.i.b.a {
+            public class a implements glide.w_.a.i.b.a {
                 public a(b bVar) {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void affirm() {
                 }
 
-                @Override // f.w.a.i.b.a
+                @Override // glide.w_.a.i.b.a
                 public void cancel() {
                 }
             }
@@ -438,7 +438,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f(str);
+                glide.w_.a.m.b.f(str);
             }
 
             /* JADX WARN: Type inference failed for: r0v1, types: [com.luxin.yichuang.ui.act.HomeVideoPlayActivity, android.content.Context, com.six.common.base.BaseActivity] */
@@ -446,7 +446,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
             public void d(String str, BaseObjectResponse<InvitationInfoBean> baseObjectResponse) {
                 InvitationInfoBean data = baseObjectResponse.getData();
                 if (data == null) {
-                    f.w.a.m.b.f("查看失败");
+                    glide.w_.a.m.b.f("查看失败");
                     return;
                 }
                 var r0 = HomeVideoPlayActivity.this;
@@ -494,7 +494,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 r8.append(r7)
                 java.lang.String r8 = r8.toString()
                 java.lang.String r0 = "getConfigNew"
-                f.w.a.m.a.b(r0, r8)
+                glide.w_.a.m.a.b(r0, r8)
                 boolean r8 = android.text.TextUtils.isEmpty(r7)
                 r0 = 0
                 r1 = 1
@@ -565,17 +565,17 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 r1 = 0
             Lc0:
                 if (r1 != 0) goto Le4
-                f.w.a.f.e r7 = f.w.a.f.e.a()
-                java.lang.Class<f.r.a.h.d.a> r8 = f.r.a.h.d.a.class
+                glide.w_.a.f.e r7 = glide.w_.a.f.e_.a()
+                java.lang.Class<glide.r_.a.h.d.a> r8 = glide.r_.a.h.d.a_.class
                 java.lang.Object r7 = r7.b(r8)
-                f.r.a.h.d.a r7 = (f.r.a.h.d.a) r7
+                glide.r_.a.h.d.a r7 = (glide.r_.a.h.d.a) r7
                 k.a.g r7 = r7.k1()
                 com.luxin.yichuang.ui.act.HomeVideoPlayActivity r8 = com.luxin.yichuang.ui.act.HomeVideoPlayActivity.this
-                f.z.a.b r8 = r8.k()
+                glide.z_.a.b r8 = r8.k()
                 k.a.g r7 = r7.f(r8)
                 com.luxin.yichuang.ui.act.HomeVideoPlayActivity$i$b r8 = new com.luxin.yichuang.ui.act.HomeVideoPlayActivity$i$b
                 r8.<init>(r0)
-                f.w.a.f.f.a(r7, r8)
+                glide.w_.a.f.f_.a(r7, r8)
             Le4:
                 return
             */
@@ -605,7 +605,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
             HomeVideoPlayActivity.this.j = baseObjectResponse.getData().getKfUrl();
             HomeVideoPlayActivity homeVideoPlayActivity = HomeVideoPlayActivity.this;
             homeVideoPlayActivity.l();
-            f.g.a.b.w(homeVideoPlayActivity).t(HomeVideoPlayActivity.this.j).A0(HomeVideoPlayActivity.this.ivQrCode);
+            glide.g_.a.b.w(homeVideoPlayActivity).t(HomeVideoPlayActivity.this.j).A0(HomeVideoPlayActivity.this.ivQrCode);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -614,19 +614,19 @@ public class HomeVideoPlayActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k extends f.w.a.g.e {
+    public class k extends glide.w_.a.g.e {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements m.b {
             public a(k kVar) {
             }
 
-            @Override // f.r.a.p.m.b
+            @Override // glide.r_.a.p.m.b
             public void a(boolean z) {
                 if (z) {
-                    f.w.a.m.b.f("二维码保存成功！");
+                    glide.w_.a.m.b.f("二维码保存成功！");
                 } else {
-                    f.w.a.m.b.f("二维码保存失败！");
+                    glide.w_.a.m.b.f("二维码保存失败！");
                 }
             }
         }
@@ -635,11 +635,11 @@ public class HomeVideoPlayActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r0v0, types: [com.luxin.yichuang.ui.act.HomeVideoPlayActivity, android.content.Context, com.six.common.base.BaseActivity] */
-        @Override // f.w.a.g.d
+        @Override // glide.w_.a.g.d
         public void c() {
             var r0 = HomeVideoPlayActivity.this;
             r0.l();
-            f.r.a.p.m.c(r0, HomeVideoPlayActivity.this.j, f.r.a.p.m.a() + "客服二维码.png", new a(this));
+            glide.r_.a.p.m.c(r0, HomeVideoPlayActivity.this.j, glide.r_.a.p.m.a() + "客服二维码.png", new a(this));
         }
     }
 
@@ -651,7 +651,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -702,7 +702,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
 
         @JavascriptInterface
         public void setTitleName(String str) {
-            f.w.a.m.a.b("aaat", "titleName:" + str);
+            glide.w_.a.m.a.b("aaat", "titleName:" + str);
             if (TextUtils.isEmpty(str)) {
                 return;
             }
@@ -731,31 +731,31 @@ public class HomeVideoPlayActivity extends BaseActivity {
     }
 
     public final void b0() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).Z1().f(j()), new h(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).Z1().f(j()), new h(false));
     }
 
     public void c0() {
         this.llBuyVip.setVisibility(8);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).i2().f(j()), new c(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).i2().f(j()), new c(false));
     }
 
     public final void d0() {
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).j().f(k()), new l(false));
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).j().f(k()), new l(false));
     }
 
     public final void e0(String str) {
         if (TextUtils.isEmpty(this.u)) {
             HashMap hashMap = new HashMap();
-            String c2 = f.w.a.b.b.c();
+            String c2 = glide.w_.a.b.b.c();
             if (TextUtils.isEmpty(c2)) {
                 this.webView.loadUrl(str);
                 return;
             }
             hashMap.put("equipmentToken", c2);
-            hashMap.put("userToken", f.w.a.b.b.k());
-            String str2 = str + "?userToken=" + f.w.a.b.b.k() + "&equipmentToken=" + c2;
+            hashMap.put("userToken", glide.w_.a.b.b.k());
+            String str2 = str + "?userToken=" + glide.w_.a.b.b.k() + "&equipmentToken=" + c2;
             this.webView.loadUrl(str2, hashMap);
-            f.t.a.f.b("url:" + str2);
+            glide.t_.a.f.b("url:" + str2);
         }
     }
 
@@ -766,13 +766,13 @@ public class HomeVideoPlayActivity extends BaseActivity {
         }
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("wdtdz_tz_kg_yc");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new i(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new i(false));
     }
 
     @Override // com.six.common.base.BaseActivity
     public void finish() {
         this.r.put(this.h, Long.valueOf(this.myVideoView.getSavePlayTime()));
-        k0(this.s, f.w.a.m.f.a(this.r));
+        k0(this.s, glide.w_.a.m.f.a(this.r));
         super.finish();
     }
 
@@ -780,7 +780,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
         B();
         paymentVipRequest paymentviprequest = new paymentVipRequest();
         paymentviprequest.setVipItemId(i2);
-        f.w.a.f.f.a(((f.w.a.f.g.a) f.w.a.f.e.a().b(f.w.a.f.g.a.class)).g(paymentviprequest).f(k()), new a(i2));
+        glide.w_.a.f.f_.a(((glide.w_.a.f.g_.a) glide.w_.a.f.e_.a().b(glide.w_.a.f.g_.a.class)).g(paymentviprequest).f(k()), new a(i2));
     }
 
     public final void h0(VipProductBean2 vipProductBean2) {
@@ -813,7 +813,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
     }
 
     public final void i0() {
-        UserBean j2 = f.w.a.b.b.j();
+        UserBean j2 = glide.w_.a.b.b.j();
         if (!TextUtils.isEmpty(j2.getUpUserId())) {
             this.ivLxLsBtn.setVisibility(0);
         }
@@ -831,7 +831,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
         } else if (j2.getVipId() == 138 || j2.getVipId() == 141) {
             this.o = true;
         }
-        if (f.r.a.n.d.t) {
+        if (glide.r_.a.n.d.t) {
             this.flVipBuy.setVisibility(8);
             this.tvVipBuy.setVisibility(8);
             this.ivShare.setVisibility(8);
@@ -840,7 +840,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
             this.ivKfBtn.setVisibility(0);
         }
         if (z && TextUtils.isEmpty(this.j)) {
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).P2(), new j(false));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).P2(), new j(false));
         }
     }
 
@@ -853,7 +853,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
     public final void k0(java.lang.String r4, java.lang.String r5) {
         /*
             r3 = this;
-            f.w.a.m.c.e(r4)
+            glide.w_.a.m.c.e(r4)
             java.io.File r0 = new java.io.File
             r0.<init>(r4)
             r4 = 0
@@ -864,7 +864,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
             r1.write(r4)     // Catch: java.lang.Exception -> L21 java.lang.Throwable -> L38
             java.lang.String r4 = "aaat"
             java.lang.String r5 = "写入txt成功"
-            f.w.a.m.a.b(r4, r5)     // Catch: java.lang.Exception -> L21 java.lang.Throwable -> L38
+            glide.w_.a.m.a.b(r4, r5)     // Catch: java.lang.Exception -> L21 java.lang.Throwable -> L38
             r1.close()     // Catch: java.lang.Exception -> L33
             goto L37
         L21:
@@ -912,16 +912,16 @@ public class HomeVideoPlayActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void onActivityResult(int i2, int i3, @Nullable Intent intent) {
         super.onActivityResult(i2, i3, intent);
-        if (i2 == f.v.a.e.a.q && i3 == f.v.a.e.a.k) {
-            String stringExtra = intent.getStringExtra(f.v.a.e.a.l);
-            if (f.v.a.e.a.g.equals(stringExtra)) {
-                f.w.a.m.b.f("支付成功");
+        if (i2 == glide.v_.a.e.a.q && i3 == glide.v_.a.e.a.k) {
+            String stringExtra = intent.getStringExtra(glide.v_.a.e.a.l);
+            if (glide.v_.a.e.a.g.equals(stringExtra)) {
+                glide.w_.a.m.b.f("支付成功");
                 C("正在刷新会员信息，请稍后...");
                 c0();
-            } else if (f.v.a.e.a.h.equals(stringExtra)) {
-                f.w.a.m.b.f("支付失败");
+            } else if (glide.v_.a.e.a.h.equals(stringExtra)) {
+                glide.w_.a.m.b.f("支付失败");
             } else {
-                f.v.a.a.f().d(stringExtra, new b());
+                glide.v_.a.a.f().d(stringExtra, new b());
             }
         }
     }
@@ -961,10 +961,10 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 return;
             case R.id.iv_share /* 2131362737 */:
                 String str = "老师正在讲课\n请复制此消息  打开[易创相机APP] \n现在参与学习#YiChuang#" + this.i;
-                f.w.a.b.a.d = str;
+                glide.w_.a.b.a.d = str;
                 l();
                 c0.f(this, str, "com.tencent.mm");
-                f.w.a.m.c.b(str);
+                glide.w_.a.m.c.b(str);
                 return;
             case R.id.tv_buy_close /* 2131364560 */:
                 this.llBuyVip.setVisibility(8);
@@ -972,53 +972,53 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 return;
             case R.id.tv_buy_jp /* 2131364565 */:
                 if (this.p) {
-                    f.w.a.m.b.f("您当前已经是金牌会员了，请勿重复购买");
+                    glide.w_.a.m.b.f("您当前已经是金牌会员了，请勿重复购买");
                     return;
                 }
                 if (this.l == null) {
                     d0();
-                    f.w.a.m.b.f("获取VIP信息失败，正在重新获取");
+                    glide.w_.a.m.b.f("获取VIP信息失败，正在重新获取");
                     return;
                 }
-                f.w.a.m.a.c("jpItemsBean.getId(): " + this.l.getId());
+                glide.w_.a.m.a.c("jpItemsBean.getId(): " + this.l.getId());
                 g0(this.l.getId());
                 return;
             case R.id.tv_buy_pt_vip /* 2131364568 */:
                 if (this.p) {
-                    f.w.a.m.b.f("您当前已经是金牌会员了，不需要再购买超级SVIP");
+                    glide.w_.a.m.b.f("您当前已经是金牌会员了，不需要再购买超级SVIP");
                     return;
                 }
                 if (this.o) {
-                    f.w.a.m.b.f("您当前已经是终身会员了，请勿重复购买");
+                    glide.w_.a.m.b.f("您当前已经是终身会员了，请勿重复购买");
                     return;
                 }
                 if (this.n) {
-                    f.w.a.m.b.f("您当前已经是普通VIP了，请勿重复购买");
+                    glide.w_.a.m.b.f("您当前已经是普通VIP了，请勿重复购买");
                     return;
                 }
                 if (this.k == null) {
                     b0();
-                    f.w.a.m.b.f("获取VIP信息失败，正在重新获取");
+                    glide.w_.a.m.b.f("获取VIP信息失败，正在重新获取");
                     return;
                 }
-                f.w.a.m.a.c("ptItemsBean.getId(): " + this.k.getId());
+                glide.w_.a.m.a.c("ptItemsBean.getId(): " + this.k.getId());
                 g0(this.k.getId());
                 return;
             case R.id.tv_buy_yj /* 2131364573 */:
                 if (this.p) {
-                    f.w.a.m.b.f("您当前已经是金牌会员了，不需要再购买超级SVIP");
+                    glide.w_.a.m.b.f("您当前已经是金牌会员了，不需要再购买超级SVIP");
                     return;
                 }
                 if (this.o) {
-                    f.w.a.m.b.f("您当前已经是终身会员了，请勿重复购买");
+                    glide.w_.a.m.b.f("您当前已经是终身会员了，请勿重复购买");
                     return;
                 }
                 if (this.m == null) {
                     d0();
-                    f.w.a.m.b.f("获取VIP信息失败，正在重新获取");
+                    glide.w_.a.m.b.f("获取VIP信息失败，正在重新获取");
                     return;
                 }
-                f.w.a.m.a.c("yjItemsBean.getId(): " + this.m.getId());
+                glide.w_.a.m.a.c("yjItemsBean.getId(): " + this.m.getId());
                 g0(this.m.getId());
                 return;
             case R.id.tv_kf_close /* 2131364939 */:
@@ -1031,7 +1031,7 @@ public class HomeVideoPlayActivity extends BaseActivity {
                 return;
             case R.id.tv_save_qr_code /* 2131365289 */:
                 l();
-                new f.w.a.g.c(this).b(new k(), "android.permission.WRITE_EXTERNAL_STORAGE");
+                new glide.w_.a.g.c(this).b(new k(), "android.permission.WRITE_EXTERNAL_STORAGE");
                 return;
             default:
                 return;
@@ -1057,10 +1057,10 @@ public class HomeVideoPlayActivity extends BaseActivity {
     @Override // com.six.common.base.BaseActivity
     public void p() {
         Long l2;
-        String z = f.w.a.m.e.z(this.s);
+        String z = glide.w_.a.m.e.z(this.s);
         if (!TextUtils.isEmpty(z)) {
-            this.r.putAll((Map) f.w.a.m.f.c().fromJson(z, new d(this).getType()));
-            f.w.a.m.a.b("aaat", "playInfoMap.size():" + this.r.size());
+            this.r.putAll((Map) glide.w_.a.m.f.c().fromJson(z, new d(this).getType()));
+            glide.w_.a.m.a.b("aaat", "playInfoMap.size():" + this.r.size());
         }
         this.myVideoView.setLooping(true);
         C("正在加载，请稍后...");
@@ -1068,19 +1068,19 @@ public class HomeVideoPlayActivity extends BaseActivity {
         if (this.r.size() > 0 && (l2 = this.r.get(this.h)) != null) {
             this.myVideoView.setPlayTime(l2.longValue());
             if (l2.longValue() > 0) {
-                f.w.a.m.b.f("继续上次未完成的学习");
+                glide.w_.a.m.b.f("继续上次未完成的学习");
             }
         }
         d0();
         PtVipBean ptVipBean = new PtVipBean();
         ptVipBean.setKey123("vipquanyi");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean).f(j()), new e(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean).f(j()), new e(false));
         PtVipBean ptVipBean2 = new PtVipBean();
         ptVipBean2.setKey123("putongquanyi");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean2).f(j()), new f(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean2).f(j()), new f(false));
         PtVipBean ptVipBean3 = new PtVipBean();
         ptVipBean3.setKey123("title_abc");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean3).f(j()), new g(false));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean3).f(j()), new g(false));
     }
 
     /* JADX WARN: Multi-variable type inference failed */

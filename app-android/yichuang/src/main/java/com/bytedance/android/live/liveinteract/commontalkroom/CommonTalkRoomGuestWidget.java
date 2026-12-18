@@ -5,18 +5,18 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.byted.broadcast.lite.R;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.widget.HSImageView;
-import com.bytedance.android.live.liveinteract.api.c.f;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.c_.f;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.plantform.a.h;
 import com.bytedance.android.live.liveinteract.plantform.core.LinkUserInfoCenterV2;
 import com.bytedance.android.live.liveinteract.plantform.model.d;
 import com.bytedance.android.live.liveinteract.plantform.widgt.BaseAdminLinkWidget;
 import com.bytedance.android.livesdk.chatroom.event.bc;
-import com.bytedance.android.livesdk.chatroom.g.e;
+import com.bytedance.android.livesdk.chatroom.g_.e;
 import com.bytedance.android.livesdk.config.LiveSettingKeys;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.model.SeiAppData;
-import com.ss.avframework.livestreamv2.c.b.e.b;
+import com.ss.avframework.livestreamv2.c_.b_.e_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 import kotlin.jvm.internal.l;
@@ -52,12 +52,12 @@ public final class CommonTalkRoomGuestWidget extends BaseAdminLinkWidget<d> impl
         return "a100.a100.a178";
     }
 
-    @Override // com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a
+    @Override // com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a
     public boolean isVersionSupported(int ver) {
         return true;
     }
 
-    @Override // com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a
+    @Override // com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a
     public void onSeiUpdated(SeiAppData sei) {
     }
 
@@ -80,10 +80,10 @@ public final class CommonTalkRoomGuestWidget extends BaseAdminLinkWidget<d> impl
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r1, r2)
             com.bytedance.android.live.linkpk.a r0 = (com.bytedance.android.live.linkpk.a) r0
             r3.<init>(r0)
-            com.bytedance.android.live.liveinteract.api.c.f r0 = new com.bytedance.android.live.liveinteract.api.c.f
-            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a.a.a$a> r1 = com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a.class
+            com.bytedance.android.live.liveinteract.api.c_.f r0 = new com.bytedance.android.live.liveinteract.api.c_.f
+            java.lang.Class<com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a> r1 = com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a.class
             java.lang.Object r1 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r1, r2)
-            com.bytedance.android.live.liveinteract.api.data.a.a.a$a r1 = (com.bytedance.android.live.liveinteract.api.data.a.a.a.InterfaceC0110a) r1
+            com.bytedance.android.live.liveinteract.api.data.a_.a_.a$a r1 = (com.bytedance.android.live.liveinteract.api.data.a_.a_.a.InterfaceC0110a) r1
             r0.<init>(r1)
             r3.f5349c = r0
             return

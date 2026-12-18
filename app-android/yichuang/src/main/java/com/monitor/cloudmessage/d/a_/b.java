@@ -1,8 +1,8 @@
-package com.monitor.cloudmessage.d.a;
+package com.monitor.cloudmessage.d.a_;
 
 import android.content.Context;
 import android.text.TextUtils;
-import com.monitor.cloudmessage.a.d;
+import com.monitor.cloudmessage.a_.d;
 import com.monitor.cloudmessage.c.c;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.annotations.SchedulerSupport;
@@ -13,7 +13,7 @@ import org.json.JSONObject;
 
 /* compiled from: TemplateMessageHandler.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public final class b extends com.monitor.cloudmessage.d.a implements com.monitor.cloudmessage.g.a.a {
+public final class b extends com.monitor.cloudmessage.d.a implements com.monitor.cloudmessage.g.a_.a {
     public d b;
     private File c = null;
 
@@ -22,7 +22,7 @@ public final class b extends com.monitor.cloudmessage.d.a implements com.monitor
         return SchedulerSupport.CUSTOM;
     }
 
-    @Override // com.monitor.cloudmessage.g.a.a
+    @Override // com.monitor.cloudmessage.g.a_.a
     public final List<String> b() {
         ArrayList arrayList = new ArrayList(1);
         File file = this.c;
@@ -53,13 +53,13 @@ public final class b extends com.monitor.cloudmessage.d.a implements com.monitor
             if (TextUtils.isEmpty(b)) {
                 b = "{\"result\" : \"no one handle it.\"}";
             }
-            File a2 = com.monitor.cloudmessage.e.a.a.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.monitor.cloudmessage.f.b.a(this.a).c.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), b);
+            File a2 = com.monitor.cloudmessage.e.a.a.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.monitor.cloudmessage.f.b_.a(this.a).c.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), b);
             if (a2 == null) {
                 a("template文件生成异常", aVar);
                 return true;
             }
             this.c = a2;
-            com.monitor.cloudmessage.g.a.a(new com.monitor.cloudmessage.g.b.a(this.a, jSONObject.optString("fileContentType", "template_file_type"), aVar.c, this, a.c));
+            com.monitor.cloudmessage.g.a_.a(new com.monitor.cloudmessage.g.b.a(this.a, jSONObject.optString("fileContentType", "template_file_type"), aVar.c, this, a.c));
         } else {
             a(a.b, a.c, aVar);
         }

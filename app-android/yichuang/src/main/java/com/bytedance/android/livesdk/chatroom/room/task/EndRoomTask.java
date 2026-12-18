@@ -105,7 +105,7 @@ public final class EndRoomTask extends IRoomTask {
     }
 
     private final void a(EndReason endReason, String str) {
-        com.ss.ugc.live.b.a.c.d dVar;
+        com.ss.ugc.live.b.a.c_.d dVar;
         this.e.getJ().d().setValue(true);
         if (kotlin.jvm.internal.l.a(endReason, EndReason.ENTER_FAILED.INSTANCE) || kotlin.jvm.internal.l.a(endReason, EndReason.PLAYER_ERROR.INSTANCE) || kotlin.jvm.internal.l.a(endReason, EndReason.AUDIENCE_BAN.INSTANCE)) {
             com.bytedance.android.livesdk.log.j.b().b("ttlive_room", "end room task " + this.e.getAl() + ", exit room");
@@ -181,7 +181,7 @@ public final class EndRoomTask extends IRoomTask {
         if (kotlin.jvm.internal.l.a(endReason, EndReason.PING_LOST_FOCUS.INSTANCE) || kotlin.jvm.internal.l.a(endReason, EndReason.BACKGROUND_TIMEOUT.INSTANCE)) {
             IRoomTaskGraph.DefaultImpls.start$default(getTaskGraph(), StopInteractionTask.class, (Map) null, 2, (Object) null);
             com.bytedance.ies.sdk.widgets.a an = this.e.getAn();
-            if (an != null && (dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(an.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")) != null) {
+            if (an != null && (dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(an.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")) != null) {
                 com.bytedance.ies.sdk.widgets.a an2 = this.e.getAn();
                 if (an2 != null) {
                     an2.a("data_room_text_message_presenter", (Object) null);
@@ -353,13 +353,13 @@ public final class EndRoomTask extends IRoomTask {
             if (r1 == 0) goto Lc8
             java.lang.String r3 = "host_room_status_event"
             android.os.Parcelable r4 = r1.getParcelableExtra(r3)
-            java.lang.Class<com.bytedance.android.live.base.b.a> r5 = com.bytedance.android.live.base.b.a.class
+            java.lang.Class<com.bytedance.android.live.base.b_.a> r5 = com.bytedance.android.live.base.b_.a.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r4, r5, r2)
-            com.bytedance.android.live.base.b.a r4 = (com.bytedance.android.live.base.b.a) r4
+            com.bytedance.android.live.base.b_.a r4 = (com.bytedance.android.live.base.b_.a) r4
             if (r4 == 0) goto L6a
             goto L6f
         L6a:
-            com.bytedance.android.live.base.b.a r4 = new com.bytedance.android.live.base.b.a
+            com.bytedance.android.live.base.b_.a r4 = new com.bytedance.android.live.base.b_.a
             r4.<init>()
         L6f:
             r4.c = r8
@@ -430,7 +430,7 @@ public final class EndRoomTask extends IRoomTask {
             }
             this.e.a(false);
         }
-        com.ss.ugc.live.b.a.c.d a2 = ba.a();
+        com.ss.ugc.live.b.a.c_.d a2 = ba.a();
         if (a2 != null) {
             com.bytedance.ies.sdk.widgets.a an = this.e.getAn();
             if (an != null) {

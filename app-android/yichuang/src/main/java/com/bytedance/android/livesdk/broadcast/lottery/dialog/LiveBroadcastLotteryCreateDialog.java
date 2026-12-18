@@ -41,7 +41,7 @@ import kotlin.jvm.internal.z;
 
 /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0090\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0010 \n\u0002\b\u0007\n\u0002\u0010\r\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\r\n\u0002\u0018\u0002\n\u0002\b\f\u0018\u0000 \\2\u00020\u0001:\u0001\\B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u001a\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u00152\b\b\u0001\u0010\u0016\u001a\u00020\u0017H\u0002J\b\u0010\u0018\u001a\u00020\u0019H\u0002J\b\u0010\u001a\u001a\u00020\u0019H\u0002J\b\u0010\u001b\u001a\u00020\u0019H\u0002JT\u0010\u001c\u001a\u00020\u00192\u0006\u0010\u001d\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u001f2\b\u0010 \u001a\u0004\u0018\u00010\u00052\u0006\u0010!\u001a\u00020\"2#\u0010#\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0005¢\u0006\f\b%\u0012\b\b&\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u00190$H\u0002¢\u0006\u0002\u0010(JT\u0010\u001c\u001a\u00020\u00192\u0006\u0010)\u001a\u00020\u00172\u0006\u0010\u001e\u001a\u00020\u001f2\b\u0010*\u001a\u0004\u0018\u00010\u00052\u0006\u0010!\u001a\u00020\"2#\u0010#\u001a\u001f\u0012\u0015\u0012\u0013\u0018\u00010\u0005¢\u0006\f\b%\u0012\b\b&\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u00190$H\u0002¢\u0006\u0002\u0010+J0\u0010,\u001a\u00020\u00192\f\u0010-\u001a\b\u0012\u0004\u0012\u00020\u00170.2\u000e\u0010/\u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010.2\b\u00100\u001a\u0004\u0018\u00010\u001fH\u0002J.\u00101\u001a\u00020\u00192\u0006\u00102\u001a\u00020\u00152\f\u00103\u001a\b\u0012\u0004\u0012\u00020\u00170.2\u000e\u0010/\u001a\n\u0012\u0004\u0012\u00020\u0017\u0018\u00010.H\u0002J\b\u00104\u001a\u00020\u001fH\u0002J\u0010\u00105\u001a\u0002062\u0006\u00107\u001a\u00020\u001fH\u0002J\u0012\u00108\u001a\u00020\u00192\b\u00109\u001a\u0004\u0018\u00010:H\u0014J\u0010\u0010;\u001a\u00020\u00192\u0006\u0010<\u001a\u00020\bH\u0014J\u0017\u0010=\u001a\u00020\u00192\b\u0010'\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0002\u0010>J\u0010\u0010?\u001a\u00020\u00192\u0006\u0010@\u001a\u00020\rH\u0002J\u0010\u0010A\u001a\u00020\u00192\u0006\u0010B\u001a\u00020CH\u0002J\u0010\u0010D\u001a\u00020\u00192\u0006\u0010@\u001a\u00020\u000fH\u0002J\u0017\u0010E\u001a\u00020\u00192\b\u0010'\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0002\u0010>J\u0017\u0010F\u001a\u00020\u00192\b\u0010G\u001a\u0004\u0018\u00010\u0005H\u0002¢\u0006\u0002\u0010>JJ\u0010H\u001a\u00020\u00192\b\u0010I\u001a\u0004\u0018\u00010\u00052\u0006\u0010J\u001a\u00020\u00052\u0006\u0010K\u001a\u00020\u00052!\u0010L\u001a\u001d\u0012\u0013\u0012\u00110\u0005¢\u0006\f\b%\u0012\b\b&\u0012\u0004\b\b('\u0012\u0004\u0012\u00020\u00190$H\u0002¢\u0006\u0002\u0010MJ\u0010\u0010N\u001a\u00020\u00192\u0006\u0010B\u001a\u00020CH\u0002J\u0018\u0010O\u001a\u00020\u00192\u0006\u0010P\u001a\u00020Q2\u0006\u0010R\u001a\u00020\u0013H\u0002J\b\u0010S\u001a\u00020\u0019H\u0002JI\u0010T\u001a\u00020Q*\u00020\u00152\u0006\u0010U\u001a\u0002062\u0006\u0010V\u001a\u00020\b2\b\b\u0002\u0010W\u001a\u00020\b2!\u0010X\u001a\u001d\u0012\u0013\u0012\u00110Q¢\u0006\f\b%\u0012\b\b&\u0012\u0004\b\b(Y\u0012\u0004\u0012\u00020\u00190$H\u0002J\f\u0010Z\u001a\u00020\u0019*\u00020QH\u0002J\f\u0010[\u001a\u00020\u0019*\u00020QH\u0002R\u000e\u0010\u0007\u001a\u00020\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u000e\u001a\u00020\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0010\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0011\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006]"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog;", "Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/BaseBroadcastLotteryDialog;", "context", "Landroid/content/Context;", "roomId", "", "(Landroid/content/Context;J)V", "canCreateLottery", "", "diamondCount", "fansLevel", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/MemberType$Fans;", "joinType", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/JoinType;", "memberType", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/MemberType;", "peopleCount", "time", "addTopRightButton", "Landroid/view/View;", "dialogBtnGroup", "Landroid/view/ViewGroup;", "resId", "", "addTopRightButtons", "", "createLottery", "fetchLotteryConfig", "fillButtonGroup", "parent", "format", "", "defaultOptionOrNull", "optionConfig", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/CustomizableOption;", "setCount", "Lkotlin/Function1;", "Lkotlin/ParameterName;", "name", "count", "(Landroid/view/ViewGroup;Ljava/lang/String;Ljava/lang/Long;Lcom/bytedance/android/livesdk/broadcast/lottery/model/CustomizableOption;Lkotlin/jvm/functions/Function1;)V", "viewId", "defaultOption", "(ILjava/lang/String;Ljava/lang/Long;Lcom/bytedance/android/livesdk/broadcast/lottery/model/CustomizableOption;Lkotlin/jvm/functions/Function1;)V", "fillJoinTypeGroup", "lotteryConditionTypes", "", "defaultConditionTypes", "defaultCommand", "fillMemberTypeGroup", "fansLevelGroup", "userConditionTypes", "getLotteryConditions", "getTextWithWriteIcon", "", "text", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onOrientationChanged", "isPortrait", "setDiamondCount", "(Ljava/lang/Long;)V", "setJoinType", "type", "setLotteryConfig", "lotteryConfig", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryConfig;", "setMemberType", "setPeopleCount", "setTime", "minute", "showNumberInputDialog", "currentCount", "lowerLimit", "upperLimit", "onConfirm", "(Ljava/lang/Long;JJLkotlin/jvm/functions/Function1;)V", "showTitleTipView", "showTokenInputDialog", "tokenInput", "Landroid/widget/TextView;", "tokenClear", "updateDiamondTotal", "addButton", "btnText", "selected", "repeatable", "onClickListener", "button", "select", "unselect", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLotteryDialog {
     public static final a b = new a(null);
@@ -57,7 +57,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"fetchFailed", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$g */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class g extends kotlin.jvm.internal.m implements Function0<ab> {
         g() {
@@ -67,7 +67,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
         /* JADX INFO: Access modifiers changed from: package-private */
         /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$g$1, reason: invalid class name */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$g$1, reason: invalid class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class AnonymousClass1 extends kotlin.jvm.internal.m implements Function0<ab> {
             AnonymousClass1() {
@@ -97,7 +97,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "lotteryConfig", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryConfig;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$h */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class h extends kotlin.jvm.internal.m implements Function1<LotteryConfig, ab> {
         final /* synthetic */ g b;
@@ -111,7 +111,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
         /* JADX INFO: Access modifiers changed from: package-private */
         /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$h$1, reason: invalid class name */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$h$1, reason: invalid class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class AnonymousClass1 extends kotlin.jvm.internal.m implements Function0<ab> {
             AnonymousClass1() {
@@ -137,7 +137,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
             LiveBroadcastLotteryCreateDialog.this.a(false);
             if (lotteryConfig == null) {
                 this.b.a();
-                com.bytedance.android.live.core.b.a.e("LiveBroadcastLotteryCreateDialog", "fetchLotteryConfig failed lotteryConfig is null");
+                com.bytedance.android.live.core.b_.a.e("LiveBroadcastLotteryCreateDialog", "fetchLotteryConfig failed lotteryConfig is null");
             } else {
                 LiveBroadcastLotteryCreateDialog.this.a("发起福袋", (Function0<ab>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(), Function0.class, "com.byted.broadcast.lite"));
                 LiveBroadcastLotteryCreateDialog.this.a(lotteryConfig);
@@ -148,7 +148,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "button", "Landroid/widget/TextView;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$k */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$k */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class k extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ LiveBroadcastLotteryCreateDialog a;
@@ -169,7 +169,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
         /* JADX INFO: Access modifiers changed from: package-private */
         /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "count", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$k$1, reason: invalid class name */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$k$1, reason: invalid class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class AnonymousClass1 extends kotlin.jvm.internal.m implements Function1<Long, ab> {
             final /* synthetic */ Long b;
@@ -219,7 +219,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "lotteryInfo", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfo;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$e */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class e extends kotlin.jvm.internal.m implements Function1<LotteryInfo, ab> {
         e() {
@@ -235,7 +235,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
             LiveBroadcastLotteryCreateDialog.this.a(false);
             if (lotteryInfo == null) {
                 au.b("福袋发起失败");
-                com.bytedance.android.live.core.b.a.e("LiveBroadcastLotteryCreateDialog", "createLottery failed lotteryInfo is null");
+                com.bytedance.android.live.core.b_.a.e("LiveBroadcastLotteryCreateDialog", "createLottery failed lotteryInfo is null");
             } else {
                 if (lotteryInfo.getStatus() == 5) {
                     au.b("福袋审核未通过");
@@ -253,7 +253,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "errorCode", "", "errMsg", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$f */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class f extends kotlin.jvm.internal.m implements Function2<Integer, String, ab> {
         f() {
@@ -270,14 +270,14 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
             String str2 = i > 0 ? str : "福袋发起失败";
             au.b(str2);
             FloatWindowEvents.a.a(str2);
-            com.bytedance.android.live.core.b.a.e("LiveBroadcastLotteryCreateDialog", "createLottery failed errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("LiveBroadcastLotteryCreateDialog", "createLottery failed errorCode: " + i + ", errMsg: " + str);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "errorCode", "", "errMsg", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$i */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$i */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class i extends kotlin.jvm.internal.m implements Function2<Integer, String, ab> {
         final /* synthetic */ g b;
@@ -296,14 +296,14 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
         public final void a(int i, String str) {
             LiveBroadcastLotteryCreateDialog.this.a(false);
             this.b.a();
-            com.bytedance.android.live.core.b.a.e("LiveBroadcastLotteryCreateDialog", "fetchLotteryConfig failed errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("LiveBroadcastLotteryCreateDialog", "fetchLotteryConfig failed errorCode: " + i + ", errMsg: " + str);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004¨\u0006\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/widget/TextView;", "invoke", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$fillButtonGroup$1$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$j */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$j */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class j extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ long a;
@@ -341,7 +341,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004¨\u0006\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/widget/TextView;", "invoke", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$fillJoinTypeGroup$2$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$l */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$l */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class l extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ ViewGroup b;
@@ -383,7 +383,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004¨\u0006\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/widget/TextView;", "invoke", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$fillJoinTypeGroup$2$2"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$m */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$m */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class m extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ ViewGroup b;
@@ -417,7 +417,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004¨\u0006\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/widget/TextView;", "invoke", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$fillMemberTypeGroup$3$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$p */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$p */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class p extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ w.a b;
@@ -450,7 +450,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004¨\u0006\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/widget/TextView;", "invoke", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$fillMemberTypeGroup$3$2"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$q */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$q */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class q extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ w.a b;
@@ -482,7 +482,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "it", "Landroid/widget/TextView;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$r */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$r */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class r extends kotlin.jvm.internal.m implements Function1<TextView, ab> {
         final /* synthetic */ ViewGroup b;
@@ -508,7 +508,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0004\b\u0004\u0010\u0005"}, d2 = {"<anonymous>", "", "count", "", "invoke", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$s */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$s */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class s extends kotlin.jvm.internal.m implements Function1<Long, ab> {
         s() {
@@ -528,7 +528,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0004\b\u0004\u0010\u0005"}, d2 = {"<anonymous>", "", "count", "", "invoke", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$t */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$t */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class t extends kotlin.jvm.internal.m implements Function1<Long, ab> {
         t() {
@@ -548,7 +548,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0004\b\u0004\u0010\u0005"}, d2 = {"<anonymous>", "", "count", "", "invoke", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$u */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$u */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class u extends kotlin.jvm.internal.m implements Function1<Long, ab> {
         final /* synthetic */ ViewGroup b;
@@ -578,7 +578,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0004\b\u0004\u0010\u0005"}, d2 = {"<anonymous>", "", "count", "", "invoke", "(Ljava/lang/Long;)V"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$v */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$v */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class v extends kotlin.jvm.internal.m implements Function1<Long, ab> {
         v() {
@@ -598,7 +598,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "input", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$w */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$w */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class w extends kotlin.jvm.internal.m implements Function1<String, Boolean> {
         final /* synthetic */ long a;
@@ -640,7 +640,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$x */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$x */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class x extends kotlin.jvm.internal.m implements Function0<ab> {
         public static final x a = new x();
@@ -661,7 +661,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "input", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$y */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$y */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class y extends kotlin.jvm.internal.m implements Function1<String, Boolean> {
         final /* synthetic */ TextView b;
@@ -701,7 +701,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
 
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0005"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$Companion;", "", "()V", "TAG", "", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$a */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {
@@ -921,7 +921,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$n */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$n */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class n implements View.OnClickListener {
         final /* synthetic */ TextView b;
@@ -946,7 +946,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$o */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$o */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class o implements View.OnClickListener {
         final /* synthetic */ TextView b;
@@ -989,7 +989,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$c */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class c implements View.OnClickListener {
         c() {
@@ -1006,7 +1006,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$d */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class d implements View.OnClickListener {
         d() {
@@ -1086,7 +1086,7 @@ public final class LiveBroadcastLotteryCreateDialog extends BaseBroadcastLottery
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryCreateDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005¨\u0006\u0006"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryCreateDialog$addButton$buttonTv$1$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.c$b */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.c$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class b implements View.OnClickListener {
         final /* synthetic */ TextView a;

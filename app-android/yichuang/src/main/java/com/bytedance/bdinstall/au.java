@@ -177,7 +177,7 @@ public class au {
             return;
         }
         try {
-            synchronized (com.bytedance.bdinstall.f.m.class) {
+            synchronized (com.bytedance.bdinstall.f_.m.class) {
                 Iterator<String> keys = jSONObject2.keys();
                 while (keys.hasNext()) {
                     String str = (String) ZeusTransformUtils.preCheckCast(keys.next(), String.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);

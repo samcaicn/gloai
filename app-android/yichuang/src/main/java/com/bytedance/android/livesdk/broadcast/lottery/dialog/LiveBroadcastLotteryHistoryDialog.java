@@ -35,7 +35,7 @@ import kotlin.u;
 
 /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\u0018\u0000 \u00122\u00020\u0001:\u0004\u0012\u0013\u0014\u0015B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\b\u0010\u0007\u001a\u00020\bH\u0002J\u0012\u0010\t\u001a\u00020\b2\b\u0010\n\u001a\u0004\u0018\u00010\u000bH\u0014J\u0010\u0010\f\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u000eH\u0014J\u0012\u0010\u000f\u001a\u00020\b2\b\u0010\u0010\u001a\u0004\u0018\u00010\u0011H\u0002R\u0010\u0010\u0005\u001a\u0004\u0018\u00010\u0006X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006\u0016"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog;", "Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/BaseBroadcastLotteryDialog;", "context", "Landroid/content/Context;", "(Landroid/content/Context;)V", "spanSizeLookup", "Lcom/bytedance/android/livesdk/widget/recyclerview/GridLayoutManager$SpanSizeLookup;", "fetchLotteryHistory", "", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onOrientationChanged", "isPortrait", "", "setLotteryInfo", "lotteryInfoResult", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfoResult;", "Companion", "LotteryHistoryAdapter", "LotteryHistoryFooterViewHolder", "LotteryHistoryItemViewHolder", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotteryDialog {
     public static final a b = new a(null);
@@ -44,7 +44,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "errorCode", "", "errMsg", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$f */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class f extends m implements Function2<Integer, String, ab> {
         f() {
@@ -54,7 +54,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
         /* JADX INFO: Access modifiers changed from: package-private */
         /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$f$1, reason: invalid class name */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$f$1, reason: invalid class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class AnonymousClass1 extends m implements Function0<ab> {
             AnonymousClass1() {
@@ -79,14 +79,14 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
         public final void a(int i, String str) {
             LiveBroadcastLotteryHistoryDialog.this.a(false);
             LiveBroadcastLotteryHistoryDialog.this.a((Function0<ab>) ZeusTransformUtils.preCheckCast(new AnonymousClass1(), Function0.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.live.core.b.a.e("LiveBroadcastLotteryHistoryDialog", "fetchLotteryHistory failed errorCode: " + i + ", errMsg: " + str);
+            com.bytedance.android.live.core.b_.a.e("LiveBroadcastLotteryHistoryDialog", "fetchLotteryHistory failed errorCode: " + i + ", errMsg: " + str);
         }
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "lotteryInfoResult", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfoResult;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$e */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class e extends m implements Function1<LotteryInfoResult, ab> {
         e() {
@@ -108,7 +108,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$h */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class h extends m implements Function0<ab> {
         h() {
@@ -127,7 +127,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0005"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$Companion;", "", "()V", "TAG", "", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$a */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {
@@ -174,7 +174,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\b\u0003\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005¨\u0006\u0006"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick", "com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$onCreate$1$1"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$g */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class g implements View.OnClickListener {
         g() {
@@ -223,7 +223,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0013\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0010\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u0003H\u0016¨\u0006\u0005"}, d2 = {"com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$setLotteryInfo$spanSizeLookup$1", "Lcom/bytedance/android/livesdk/widget/recyclerview/GridLayoutManager$SpanSizeLookup;", "getSpanSize", "", "position", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$i */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$i */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class i extends i.c {
         final /* synthetic */ b b;
@@ -249,7 +249,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000P\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0000\b\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001B\u0005¢\u0006\u0002\u0010\u0003J\u0010\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010J\b\u0010\u0011\u001a\u00020\u0007H\u0016J\u0010\u0010\u0012\u001a\u00020\u00072\u0006\u0010\u0013\u001a\u00020\u0007H\u0016J\b\u0010\u0014\u001a\u00020\u000eH\u0002J\b\u0010\u0015\u001a\u00020\u000eH\u0002J\u0010\u0010\u0016\u001a\u00020\u000e2\u0006\u0010\u0017\u001a\u00020\u0018H\u0016J\u0018\u0010\u0019\u001a\u00020\u000e2\u0006\u0010\u001a\u001a\u00020\u00022\u0006\u0010\u0013\u001a\u00020\u0007H\u0016J\u0018\u0010\u001b\u001a\u00020\u00022\u0006\u0010\u001c\u001a\u00020\u001d2\u0006\u0010\u001e\u001a\u00020\u0007H\u0016J\u0014\u0010\u001f\u001a\u00020\u000e2\f\u0010\b\u001a\b\u0012\u0004\u0012\u00020\n0 R\u000e\u0010\u0004\u001a\u00020\u0005X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\b\u001a\u0012\u0012\u0004\u0012\u00020\n0\tj\b\u0012\u0004\u0012\u00020\n`\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\f\u001a\u00020\u0007X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006!"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$LotteryHistoryAdapter;", "Lcom/bytedance/android/livesdk/widget/recyclerview/ViewTypeAdapter;", "Lcom/bytedance/android/livesdk/widget/recyclerview/ViewTypeAdapter$ViewTypeHolder;", "()V", "hasMore", "", "loadingStatus", "", "lotteries", "Ljava/util/ArrayList;", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfo;", "Lkotlin/collections/ArrayList;", "offset", "addLotteryInfo", "", "lotteryInfoResult", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfoResult;", "getItemCount", "getItemViewType", "position", "loadMoreLotteryInfo", "notifyLoadMoreStatusChanged", "onAttachedToRecyclerView", "recyclerView", "Lcom/bytedance/android/livesdk/widget/recyclerview/LiveOuterRecyclerView;", "onBindViewTypeHolder", "holder", "onCreateViewTypeHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "setLotteryInfo", "", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$b */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class b extends v<v.b> {
         private int a;
@@ -260,7 +260,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
         /* JADX INFO: Access modifiers changed from: package-private */
         /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "lotteryInfoResult", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfoResult;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$b$a */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$b$a */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class a extends m implements Function1<LotteryInfoResult, ab> {
             a() {
@@ -281,7 +281,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
         /* JADX INFO: Access modifiers changed from: package-private */
         /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0000\u0010\u0000\u001a\u00020\u00012\u0006\u0010\u0002\u001a\u00020\u00032\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005H\n¢\u0006\u0002\b\u0006"}, d2 = {"<anonymous>", "", "errorCode", "", "errMsg", "", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$b$b, reason: collision with other inner class name */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$b$b, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class C0047b extends m implements Function2<Integer, String, ab> {
             C0047b() {
@@ -296,7 +296,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
             public final void a(int i, String str) {
                 b.this.d = -1;
                 b.this.e();
-                com.bytedance.android.live.core.b.a.e("LiveBroadcastLotteryHistoryDialog", "loadMoreLotteryHistory failed errorCode: " + i + ", errMsg: " + str);
+                com.bytedance.android.live.core.b_.a.e("LiveBroadcastLotteryHistoryDialog", "loadMoreLotteryHistory failed errorCode: " + i + ", errMsg: " + str);
             }
         }
 
@@ -310,7 +310,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
         /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001d\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0000*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0007H\u0016¨\u0006\b"}, d2 = {"com/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$LotteryHistoryAdapter$onAttachedToRecyclerView$1", "Lcom/bytedance/android/livesdk/widget/recyclerview/LiveOuterRecyclerView$OnScrollListener;", "onScrollStateChanged", "", "recyclerView", "Lcom/bytedance/android/livesdk/widget/recyclerview/LiveOuterRecyclerView;", "newState", "", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$b$c */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$b$c */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class c extends LiveOuterRecyclerView.l {
             c() {
@@ -398,7 +398,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001a\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0002\u0018\u00002\u00020\u0001B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004R\u0014\u0010\u0005\u001a\u00020\u0006X\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\b¨\u0006\t"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$LotteryHistoryFooterViewHolder;", "Lcom/bytedance/android/livesdk/widget/recyclerview/ViewTypeAdapter$ViewTypeHolder;", "parent", "Landroid/view/ViewGroup;", "(Landroid/view/ViewGroup;)V", "rootView", "Landroid/widget/TextView;", "getRootView", "()Landroid/widget/TextView;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$c */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     private static final class c extends v.b {
         private final TextView a;
@@ -428,7 +428,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
     /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u00000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\b\u0002\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\r\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004J\u0010\u0010\r\u001a\u00020\u000e2\b\u0010\u000f\u001a\u0004\u0018\u00010\u0010R\u000e\u0010\u0005\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0007\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000R\u0014\u0010\b\u001a\u00020\tX\u0096\u0004¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u000e\u0010\f\u001a\u00020\u0006X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$LotteryHistoryItemViewHolder;", "Lcom/bytedance/android/livesdk/widget/recyclerview/ViewTypeAdapter$ViewTypeHolder;", "parent", "Landroid/view/ViewGroup;", "(Landroid/view/ViewGroup;)V", "dateTv", "Landroid/widget/TextView;", "luckyTv", "rootView", "Landroid/view/View;", "getRootView", "()Landroid/view/View;", "titleTv", "bind", "", "data", "Lcom/bytedance/android/livesdk/broadcast/lottery/model/LotteryInfo;", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$d */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     private static final class d extends v.b {
         public static final a a = new a(null);
@@ -478,7 +478,7 @@ public final class LiveBroadcastLotteryHistoryDialog extends BaseBroadcastLotter
 
         /* compiled from: LiveBroadcastLotteryHistoryDialog.kt */
         @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0005"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/LiveBroadcastLotteryHistoryDialog$LotteryHistoryItemViewHolder$Companion;", "", "()V", "DATE_FORMAT", "Ljava/text/SimpleDateFormat;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.e$d$a */
+        /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.e$d$a */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class a {
             private a() {

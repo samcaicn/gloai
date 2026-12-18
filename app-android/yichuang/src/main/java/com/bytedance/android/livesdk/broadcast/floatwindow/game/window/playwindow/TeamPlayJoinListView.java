@@ -82,15 +82,15 @@ public final class TeamPlayJoinListView extends com.a.a.a.a {
             r4.d(r0)
             com.bytedance.android.livesdk.broadcast.view.a r0 = new com.bytedance.android.livesdk.broadcast.view.a
             r0.<init>(r5)
-            java.lang.Class<com.a.a.a.a.f> r2 = com.a.a.a.a.f.class
+            java.lang.Class<com.a.a.a.a_.f> r2 = com.a.a.a.a_.f.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r2, r1)
-            com.a.a.a.a.f r0 = (com.a.a.a.a.f) r0
+            com.a.a.a.a_.f r0 = (com.a.a.a.a_.f) r0
             r4.a(r0)
             com.bytedance.android.livesdk.broadcast.view.d r0 = new com.bytedance.android.livesdk.broadcast.view.d
             r0.<init>(r5)
-            java.lang.Class<com.a.a.a.a.e> r2 = com.a.a.a.a.e.class
+            java.lang.Class<com.a.a.a.a_.e> r2 = com.a.a.a.a_.e.class
             java.lang.Object r0 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r0, r2, r1)
-            com.a.a.a.a.e r0 = (com.a.a.a.a.e) r0
+            com.a.a.a.a_.e r0 = (com.a.a.a.a_.e) r0
             r4.a(r0)
             com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView r0 = new com.bytedance.android.livesdk.widget.recyclerview.LiveOuterRecyclerView
             r0.<init>(r5)
@@ -171,7 +171,7 @@ public final class TeamPlayJoinListView extends com.a.a.a.a {
             ArrayList<TeamPlayUser> arrayList = this.aT;
             ArrayList<TeamPlayUser> arrayList2 = new ArrayList<>((Collection<? extends TeamPlayUser>) ZeusTransformUtils.preCheckCast(list, Collection.class, "com.byted.broadcast.lite"));
             this.aT = arrayList2;
-            com.bytedance.android.livesdk.widget.recyclerview.f.a((f.a) ZeusTransformUtils.preCheckCast(new g(arrayList, arrayList2), f.a.class, "com.byted.broadcast.lite")).a((LiveOuterRecyclerView.a) ZeusTransformUtils.preCheckCast(this.aQ, LiveOuterRecyclerView.a.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.livesdk.widget.recyclerview.f.a((glide.a) ZeusTransformUtils.preCheckCast(new g(arrayList, arrayList2), glide.a_.class, "com.byted.broadcast.lite")).a((LiveOuterRecyclerView.a) ZeusTransformUtils.preCheckCast(this.aQ, LiveOuterRecyclerView.a.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -179,7 +179,7 @@ public final class TeamPlayJoinListView extends com.a.a.a.a {
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0019\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\b\n\u0002\b\u0005*\u0001\u0000\b\n\u0018\u00002\u00020\u0001J\u0018\u0010\u0002\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005H\u0016J\u0018\u0010\u0007\u001a\u00020\u00032\u0006\u0010\u0004\u001a\u00020\u00052\u0006\u0010\u0006\u001a\u00020\u0005H\u0016J\b\u0010\b\u001a\u00020\u0005H\u0016J\b\u0010\t\u001a\u00020\u0005H\u0016¨\u0006\n"}, d2 = {"com/bytedance/android/livesdk/broadcast/floatwindow/game/window/playwindow/TeamPlayJoinListView$setUsers$1", "Lcom/bytedance/android/livesdk/widget/recyclerview/DiffUtil$Callback;", "areContentsTheSame", "", "oldItemPosition", "", "newItemPosition", "areItemsTheSame", "getNewListSize", "getOldListSize", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.broadcast.floatwindow.game.window.b.k$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static final class g extends f.a {
+    public static final class g extends glide.a {
         final /* synthetic */ ArrayList a;
         final /* synthetic */ ArrayList b;
 

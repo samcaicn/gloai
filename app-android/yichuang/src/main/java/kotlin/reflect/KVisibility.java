@@ -13,7 +13,4 @@ public enum KVisibility {
     INTERNAL,
     PRIVATE;
 
-    public static KVisibility valueOf(String str) {
-        return (KVisibility) ZeusTransformUtils.preCheckCast(Enum.valueOf(KVisibility.class, str), KVisibility.class, "com.byted.broadcast.lite");
-    }
 }

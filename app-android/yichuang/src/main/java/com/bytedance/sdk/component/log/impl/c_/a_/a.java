@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.log.impl.c.a;
+package com.bytedance.sdk.component.log.impl.c_.a_;
 
 import android.text.TextUtils;
 import com.bytedance.applog.server.Api;
@@ -7,7 +7,7 @@ import org.json.JSONObject;
 
 /* compiled from: AdLogEvent.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public class a implements com.bytedance.sdk.component.log.impl.c.a {
+public class a implements com.bytedance.sdk.component.log.impl.c_.a {
     protected JSONObject a;
     private b b;
     private byte c;
@@ -25,7 +25,7 @@ public class a implements com.bytedance.sdk.component.log.impl.c.a {
         this.a = jSONObject;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public b a() {
         return this.b;
     }
@@ -37,7 +37,7 @@ public class a implements com.bytedance.sdk.component.log.impl.c.a {
         return this.k;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public synchronized JSONObject g() {
         b bVar;
         if (this.a == null && (bVar = this.b) != null) {
@@ -46,12 +46,12 @@ public class a implements com.bytedance.sdk.component.log.impl.c.a {
         return this.a;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void a(JSONObject jSONObject) {
         this.a = jSONObject;
     }
 
-    public static com.bytedance.sdk.component.log.impl.c.a c(String str) {
+    public static com.bytedance.sdk.component.log.impl.c_.a c(String str) {
         try {
             JSONObject jSONObject = new JSONObject(str);
             int optInt = jSONObject.optInt("type");
@@ -69,57 +69,57 @@ public class a implements com.bytedance.sdk.component.log.impl.c.a {
         }
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public byte b() {
         return this.j;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public String c() {
         return this.i;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public byte d() {
         return this.c;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void a(byte b) {
         this.c = b;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void a(String str) {
         this.i = str;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void b(String str) {
         this.h = str;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void a(long j) {
         this.e = j;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public long h() {
         return this.e;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void b(long j) {
         this.f = j;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public long i() {
         return this.f;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void c(long j) {
         this.g = j;
     }
@@ -128,17 +128,17 @@ public class a implements com.bytedance.sdk.component.log.impl.c.a {
         return this.h;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public void b(byte b) {
         this.d = b;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public byte e() {
         return this.d;
     }
 
-    @Override // com.bytedance.sdk.component.log.impl.c.a
+    @Override // com.bytedance.sdk.component.log.impl.c_.a
     public String f() {
         if (TextUtils.isEmpty(this.i)) {
             return null;

@@ -8,16 +8,16 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import f.g.a.b;
-import f.g.a.f;
-import f.g.a.k.l;
+import glide.g_.a.b;
+import glide.g_.a.f;
+import glide.g_.a.k.l;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_15_035.dex */
 public class SupportRequestManagerFragment extends Fragment {
-    public final f.g.a.k.a a;
+    public final glide.g_.a.k.a a;
     public final l b;
     public final Set<SupportRequestManagerFragment> c;
 
@@ -53,7 +53,7 @@ public class SupportRequestManagerFragment extends Fragment {
     }
 
     public SupportRequestManagerFragment() {
-        this(new f.g.a.k.a());
+        this(new glide.g_.a.k.a());
     }
 
     @Nullable
@@ -87,7 +87,7 @@ public class SupportRequestManagerFragment extends Fragment {
     }
 
     @NonNull
-    public f.g.a.k.a c() {
+    public glide.g_.a.k.a c() {
         return this.a;
     }
 
@@ -208,7 +208,7 @@ public class SupportRequestManagerFragment extends Fragment {
 
     @SuppressLint({"ValidFragment"})
     @VisibleForTesting
-    public SupportRequestManagerFragment(@NonNull f.g.a.k.a aVar) {
+    public SupportRequestManagerFragment(@NonNull glide.g_.a.k.a aVar) {
         this.b = new a();
         this.c = new HashSet();
         this.a = aVar;

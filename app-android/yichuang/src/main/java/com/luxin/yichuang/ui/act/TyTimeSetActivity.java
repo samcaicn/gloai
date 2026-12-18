@@ -189,26 +189,26 @@ public class TyTimeSetActivity extends BaseActivity {
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             View findViewById = radioGroup.findViewById(i);
             if (findViewById != null && findViewById.isPressed()) {
-                TyTimeSetActivity.this.rbGnPtVip3.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbGnPtVip5.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbGnPtVip7.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbGnPtVip15.setTextColor(f.w.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnPtVip3.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnPtVip5.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnPtVip7.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnPtVip15.setTextColor(glide.w_.a.m.c.p(2131099808));
                 switch (i) {
                     case R.id.rb_gn_pt_vip15 /* 2131363721 */:
                         TyTimeSetActivity.this.i = 15;
-                        TyTimeSetActivity.this.rbGnPtVip15.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnPtVip15.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_gn_pt_vip3 /* 2131363722 */:
                         TyTimeSetActivity.this.i = 3;
-                        TyTimeSetActivity.this.rbGnPtVip3.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnPtVip3.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_gn_pt_vip5 /* 2131363723 */:
                         TyTimeSetActivity.this.i = 5;
-                        TyTimeSetActivity.this.rbGnPtVip5.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnPtVip5.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_gn_pt_vip7 /* 2131363724 */:
                         TyTimeSetActivity.this.i = 7;
-                        TyTimeSetActivity.this.rbGnPtVip7.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnPtVip7.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                 }
                 TyTimeSetActivity.this.tvGnPtVipTyDay.setText(TyTimeSetActivity.this.i + "天");
@@ -225,26 +225,26 @@ public class TyTimeSetActivity extends BaseActivity {
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             View findViewById = radioGroup.findViewById(i);
             if (findViewById != null && findViewById.isPressed()) {
-                TyTimeSetActivity.this.rbGnTyVip3.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbGnTyVip5.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbGnTyVip7.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbGnTyVip15.setTextColor(f.w.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnTyVip3.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnTyVip5.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnTyVip7.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbGnTyVip15.setTextColor(glide.w_.a.m.c.p(2131099808));
                 switch (i) {
                     case R.id.rb_gn_ty_vip15 /* 2131363725 */:
                         TyTimeSetActivity.this.j = 15;
-                        TyTimeSetActivity.this.rbGnTyVip15.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnTyVip15.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_gn_ty_vip3 /* 2131363726 */:
                         TyTimeSetActivity.this.j = 3;
-                        TyTimeSetActivity.this.rbGnTyVip3.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnTyVip3.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_gn_ty_vip5 /* 2131363727 */:
                         TyTimeSetActivity.this.j = 5;
-                        TyTimeSetActivity.this.rbGnTyVip5.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnTyVip5.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_gn_ty_vip7 /* 2131363728 */:
                         TyTimeSetActivity.this.j = 7;
-                        TyTimeSetActivity.this.rbGnTyVip7.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbGnTyVip7.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                 }
                 TyTimeSetActivity.this.tvGnTyVipTyDay.setText(TyTimeSetActivity.this.j + "天");
@@ -261,17 +261,17 @@ public class TyTimeSetActivity extends BaseActivity {
         public void onCheckedChanged(RadioGroup radioGroup, int i) {
             View findViewById = radioGroup.findViewById(i);
             if (findViewById != null && findViewById.isPressed()) {
-                TyTimeSetActivity.this.rbAutoSq.setTextColor(f.w.a.m.c.p(2131099808));
-                TyTimeSetActivity.this.rbSdSq.setTextColor(f.w.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbAutoSq.setTextColor(glide.w_.a.m.c.p(2131099808));
+                TyTimeSetActivity.this.rbSdSq.setTextColor(glide.w_.a.m.c.p(2131099808));
                 if (i == 2131363694) {
                     TyTimeSetActivity.this.m = 0;
-                    TyTimeSetActivity.this.rbAutoSq.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbAutoSq.setTextColor(glide.w_.a.m.c.p(2131099838));
                 } else {
                     if (i != 2131363766) {
                         return;
                     }
                     TyTimeSetActivity.this.m = 1;
-                    TyTimeSetActivity.this.rbSdSq.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbSdSq.setTextColor(glide.w_.a.m.c.p(2131099838));
                 }
             }
         }
@@ -284,7 +284,7 @@ public class TyTimeSetActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -293,7 +293,7 @@ public class TyTimeSetActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.b.f("设置体验期成功");
+            glide.w_.a.m.b.f("设置体验期成功");
         }
     }
 
@@ -310,7 +310,7 @@ public class TyTimeSetActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<PtVipBean> baseObjectResponse) {
             String value123 = baseObjectResponse.getData().getValue123();
-            f.w.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
+            glide.w_.a.m.a.b("getConfigNew", "会员权益对比_链接：" + value123);
             if (TextUtils.isEmpty(value123)) {
                 return;
             }
@@ -467,19 +467,19 @@ public class TyTimeSetActivity extends BaseActivity {
                 switch (i) {
                     case R.id.rb_dao_ru_ty_vip15 /* 2131363706 */:
                         TyTimeSetActivity.this.k = 15;
-                        TyTimeSetActivity.this.rbDaoRuTyVip15.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuTyVip15.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_dao_ru_ty_vip3 /* 2131363707 */:
                         TyTimeSetActivity.this.k = 3;
-                        TyTimeSetActivity.this.rbDaoRuTyVip3.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuTyVip3.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_dao_ru_ty_vip5 /* 2131363709 */:
                         TyTimeSetActivity.this.k = 5;
-                        TyTimeSetActivity.this.rbDaoRuTyVip5.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuTyVip5.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_dao_ru_ty_vip7 /* 2131363710 */:
                         TyTimeSetActivity.this.k = 7;
-                        TyTimeSetActivity.this.rbDaoRuTyVip7.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuTyVip7.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                 }
                 TyTimeSetActivity.this.tvDaoRuTyVipTyDay.setText(TyTimeSetActivity.this.k + "天");
@@ -504,11 +504,11 @@ public class TyTimeSetActivity extends BaseActivity {
                     }
                     TyTimeSetActivity.this.k = 10000;
                     TyTimeSetActivity.this.tvDaoRuTyVipTyDay.setText("不限时间");
-                    TyTimeSetActivity.this.rbDaoRuPtVipBx.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbDaoRuPtVipBx.setTextColor(glide.w_.a.m.c.p(2131099838));
                     return;
                 }
                 TyTimeSetActivity.this.k = 30;
-                TyTimeSetActivity.this.rbDaoRuPtVip30.setTextColor(f.w.a.m.c.p(2131099838));
+                TyTimeSetActivity.this.rbDaoRuPtVip30.setTextColor(glide.w_.a.m.c.p(2131099838));
                 TyTimeSetActivity.this.tvDaoRuTyVipTyDay.setText(TyTimeSetActivity.this.k + "天");
             }
         }
@@ -528,19 +528,19 @@ public class TyTimeSetActivity extends BaseActivity {
                 switch (i) {
                     case R.id.rb_dao_ru_pt_vip15 /* 2131363700 */:
                         TyTimeSetActivity.this.l = 15;
-                        TyTimeSetActivity.this.rbDaoRuPtVip15.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuPtVip15.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_dao_ru_pt_vip3 /* 2131363701 */:
                         TyTimeSetActivity.this.l = 3;
-                        TyTimeSetActivity.this.rbDaoRuPtVip3.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuPtVip3.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_dao_ru_pt_vip5 /* 2131363703 */:
                         TyTimeSetActivity.this.l = 5;
-                        TyTimeSetActivity.this.rbDaoRuPtVip5.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuPtVip5.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_dao_ru_pt_vip7 /* 2131363704 */:
                         TyTimeSetActivity.this.l = 7;
-                        TyTimeSetActivity.this.rbDaoRuPtVip7.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbDaoRuPtVip7.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                 }
                 TyTimeSetActivity.this.tvDaoRuPtVipTyDay.setText(TyTimeSetActivity.this.l + "天");
@@ -565,11 +565,11 @@ public class TyTimeSetActivity extends BaseActivity {
                     }
                     TyTimeSetActivity.this.l = 10000;
                     TyTimeSetActivity.this.tvDaoRuPtVipTyDay.setText("不限时间");
-                    TyTimeSetActivity.this.rbDaoRuPtVipBx.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbDaoRuPtVipBx.setTextColor(glide.w_.a.m.c.p(2131099838));
                     return;
                 }
                 TyTimeSetActivity.this.l = 30;
-                TyTimeSetActivity.this.rbDaoRuPtVip30.setTextColor(f.w.a.m.c.p(2131099838));
+                TyTimeSetActivity.this.rbDaoRuPtVip30.setTextColor(glide.w_.a.m.c.p(2131099838));
                 TyTimeSetActivity.this.tvDaoRuPtVipTyDay.setText(TyTimeSetActivity.this.l + "天");
             }
         }
@@ -589,19 +589,19 @@ public class TyTimeSetActivity extends BaseActivity {
                 switch (i) {
                     case R.id.rb_sc_pt_vip15 /* 2131363754 */:
                         TyTimeSetActivity.this.g = 15;
-                        TyTimeSetActivity.this.rbScPtVip15.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScPtVip15.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_sc_pt_vip3 /* 2131363755 */:
                         TyTimeSetActivity.this.g = 3;
-                        TyTimeSetActivity.this.rbScPtVip3.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScPtVip3.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_sc_pt_vip5 /* 2131363757 */:
                         TyTimeSetActivity.this.g = 5;
-                        TyTimeSetActivity.this.rbScPtVip5.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScPtVip5.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_sc_pt_vip7 /* 2131363758 */:
                         TyTimeSetActivity.this.g = 7;
-                        TyTimeSetActivity.this.rbScPtVip7.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScPtVip7.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                 }
                 TyTimeSetActivity.this.tvScPtVipTyDay.setText(TyTimeSetActivity.this.g + "天");
@@ -622,15 +622,15 @@ public class TyTimeSetActivity extends BaseActivity {
                 TyTimeSetActivity.this.Z();
                 if (i == 2131363756) {
                     TyTimeSetActivity.this.g = 30;
-                    TyTimeSetActivity.this.rbScPtVip30.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbScPtVip30.setTextColor(glide.w_.a.m.c.p(2131099838));
                     TyTimeSetActivity.this.tvScPtVipTyDay.setText(TyTimeSetActivity.this.g + "天");
                 } else if (i == 2131363759) {
                     TyTimeSetActivity.this.g = 10000;
                     TyTimeSetActivity.this.tvScPtVipTyDay.setText("不限时间");
-                    TyTimeSetActivity.this.rbScPtVipBx.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbScPtVipBx.setTextColor(glide.w_.a.m.c.p(2131099838));
                 }
-                f.w.a.m.a.b("aaat", "rbScPtVip30.isChecked():" + TyTimeSetActivity.this.rbScPtVip30.isChecked());
-                f.w.a.m.a.b("aaat", "rbScPtVipBx.isChecked():" + TyTimeSetActivity.this.rbScPtVipBx.isChecked());
+                glide.w_.a.m.a.b("aaat", "rbScPtVip30.isChecked():" + TyTimeSetActivity.this.rbScPtVip30.isChecked());
+                glide.w_.a.m.a.b("aaat", "rbScPtVipBx.isChecked():" + TyTimeSetActivity.this.rbScPtVipBx.isChecked());
             }
         }
     }
@@ -649,19 +649,19 @@ public class TyTimeSetActivity extends BaseActivity {
                 switch (i) {
                     case R.id.rb_sc_ty_vip15 /* 2131363760 */:
                         TyTimeSetActivity.this.h = 15;
-                        TyTimeSetActivity.this.rbScTyVip15.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScTyVip15.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_sc_ty_vip3 /* 2131363761 */:
                         TyTimeSetActivity.this.h = 3;
-                        TyTimeSetActivity.this.rbScTyVip3.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScTyVip3.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_sc_ty_vip5 /* 2131363763 */:
                         TyTimeSetActivity.this.h = 5;
-                        TyTimeSetActivity.this.rbScTyVip5.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScTyVip5.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                     case R.id.rb_sc_ty_vip7 /* 2131363764 */:
                         TyTimeSetActivity.this.h = 7;
-                        TyTimeSetActivity.this.rbScTyVip7.setTextColor(f.w.a.m.c.p(2131099838));
+                        TyTimeSetActivity.this.rbScTyVip7.setTextColor(glide.w_.a.m.c.p(2131099838));
                         break;
                 }
                 TyTimeSetActivity.this.tvScTyVipTyDay.setText(TyTimeSetActivity.this.h + "天");
@@ -686,11 +686,11 @@ public class TyTimeSetActivity extends BaseActivity {
                     }
                     TyTimeSetActivity.this.h = 10000;
                     TyTimeSetActivity.this.tvScTyVipTyDay.setText("不限时间");
-                    TyTimeSetActivity.this.rbScTyVipBx.setTextColor(f.w.a.m.c.p(2131099838));
+                    TyTimeSetActivity.this.rbScTyVipBx.setTextColor(glide.w_.a.m.c.p(2131099838));
                     return;
                 }
                 TyTimeSetActivity.this.h = 30;
-                TyTimeSetActivity.this.rbScTyVip30.setTextColor(f.w.a.m.c.p(2131099838));
+                TyTimeSetActivity.this.rbScTyVip30.setTextColor(glide.w_.a.m.c.p(2131099838));
                 TyTimeSetActivity.this.tvScTyVipTyDay.setText(TyTimeSetActivity.this.h + "天");
             }
         }
@@ -701,39 +701,39 @@ public class TyTimeSetActivity extends BaseActivity {
     }
 
     public final void X() {
-        this.rbDaoRuPtVip3.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuPtVip5.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuPtVip7.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuPtVip15.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuPtVip30.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuPtVipBx.setTextColor(f.w.a.m.c.p(2131099808));
+        this.rbDaoRuPtVip3.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuPtVip5.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuPtVip7.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuPtVip15.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuPtVip30.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuPtVipBx.setTextColor(glide.w_.a.m.c.p(2131099808));
     }
 
     public final void Y() {
-        this.rbDaoRuTyVip3.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuTyVip5.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuTyVip7.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuTyVip15.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuTyVip30.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbDaoRuTyVipBx.setTextColor(f.w.a.m.c.p(2131099808));
+        this.rbDaoRuTyVip3.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuTyVip5.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuTyVip7.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuTyVip15.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuTyVip30.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbDaoRuTyVipBx.setTextColor(glide.w_.a.m.c.p(2131099808));
     }
 
     public final void Z() {
-        this.rbScPtVip3.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScPtVip5.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScPtVip7.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScPtVip15.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScPtVip30.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScPtVipBx.setTextColor(f.w.a.m.c.p(2131099808));
+        this.rbScPtVip3.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScPtVip5.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScPtVip7.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScPtVip15.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScPtVip30.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScPtVipBx.setTextColor(glide.w_.a.m.c.p(2131099808));
     }
 
     public final void a0() {
-        this.rbScTyVip3.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScTyVip5.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScTyVip7.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScTyVip15.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScTyVip30.setTextColor(f.w.a.m.c.p(2131099808));
-        this.rbScTyVipBx.setTextColor(f.w.a.m.c.p(2131099808));
+        this.rbScTyVip3.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScTyVip5.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScTyVip7.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScTyVip15.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScTyVip30.setTextColor(glide.w_.a.m.c.p(2131099808));
+        this.rbScTyVipBx.setTextColor(glide.w_.a.m.c.p(2131099808));
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -750,7 +750,7 @@ public class TyTimeSetActivity extends BaseActivity {
             }
             PtVipBean ptVipBean = new PtVipBean();
             ptVipBean.setKey123("quanyiduibi_yc");
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).h1(ptVipBean), new e());
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).h1(ptVipBean), new e());
             return;
         }
         SetTimeOutBean setTimeOutBean = new SetTimeOutBean();
@@ -761,12 +761,12 @@ public class TyTimeSetActivity extends BaseActivity {
         setTimeOutBean.setDaoruTimeOutTy(this.k);
         setTimeOutBean.setDaoruTimeOutPt(this.l);
         setTimeOutBean.setSwitch1(this.m);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).w2(setTimeOutBean).f(k()), new d(this));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).w2(setTimeOutBean).f(k()), new d(this));
     }
 
     @Override // com.six.common.base.BaseActivity
     public void p() {
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).P().f(k()), new f());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).P().f(k()), new f());
         this.rgDaoRuTyVip1.setOnCheckedChangeListener(new g());
         this.rgDaoRuTyVip2.setOnCheckedChangeListener(new h());
         this.rgDaoRuPtVip1.setOnCheckedChangeListener(new i());

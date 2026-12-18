@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.performance.b;
+package com.bytedance.android.livesdk.performance.b_;
 
 import com.bytedance.android.live.core.utils.t;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
@@ -7,9 +7,9 @@ import com.bytedance.android.livesdk.log.h;
 import com.bytedance.android.livesdk.performance.LivePerformanceManager;
 import com.bytedance.android.livesdk.performance.LiveRoomNumberCounter;
 import com.bytedance.android.livesdk.performance.PerformanceCacheData;
-import com.bytedance.android.livesdk.performance.b.a;
-import com.bytedance.android.livesdk.performance.c.b;
-import com.bytedance.android.livesdk.performance.c.c;
+import com.bytedance.android.livesdk.performance.b_.a;
+import com.bytedance.android.livesdk.performance.c_.b;
+import com.bytedance.android.livesdk.performance.c_.c;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.bytedance.android.livesdkapi.performance.IStallCallback;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;
@@ -27,7 +27,7 @@ public class a {
     private volatile boolean c = false;
     private long d = -1;
     private PerformanceCacheData e = new PerformanceCacheData();
-    private Runnable f = new Runnable() { // from class: com.bytedance.android.livesdk.performance.b.a.1
+    private Runnable f = new Runnable() { // from class: com.bytedance.android.livesdk.performance.b_.a.1
         @Override // java.lang.Runnable
         public void run() {
             if (a.this.c) {
@@ -39,7 +39,7 @@ public class a {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LoadStallManager.java */
-    /* renamed from: com.bytedance.android.livesdk.performance.b.a$2, reason: invalid class name */
+    /* renamed from: com.bytedance.android.livesdk.performance.b_.a$2, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public class AnonymousClass2 implements IStallCallback {
         @Override // com.bytedance.android.livesdkapi.performance.IStallCallback
@@ -51,7 +51,7 @@ public class a {
             a.this.e.a(d, jSONObject);
             a.this.e.f(a.this.a.b());
             a.this.e.a(currentTimeMillis);
-            a.this.b.runOnUIThread(new Runnable() { // from class: com.bytedance.android.livesdk.performance.b.-$$Lambda$a$2$2tseXADjdSZ_q2dC-l1_zb7hpFA
+            a.this.b.runOnUIThread(new Runnable() { // from class: com.bytedance.android.livesdk.performance.b_.-$$Lambda$a$2$2tseXADjdSZ_q2dC-l1_zb7hpFA
                 @Override // java.lang.Runnable
                 public final void run() {
                     a.AnonymousClass2.this.a(currentTimeMillis);

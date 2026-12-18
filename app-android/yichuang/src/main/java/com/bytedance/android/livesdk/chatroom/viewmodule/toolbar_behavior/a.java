@@ -66,7 +66,7 @@ import com.bytedance.android.livesdkapi.model.RecreationItem;
 import com.bytedance.android.livesdkapi.util.url.UrlBuilder;
 import com.bytedance.common.utility.Lists;
 import com.bytedance.ies.sdk.widgets.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.Single;
@@ -127,7 +127,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
     private RecreationItem s;
     private r t;
     private ai u;
-    private com.ss.ugc.live.b.a.c.d v;
+    private com.ss.ugc.live.b.a.c_.d v;
     private Room w;
     private eq x;
     private Disposable y;
@@ -482,14 +482,14 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
         RecreationItem a = ao.a(2L);
         this.r = a;
         if (a != null) {
-            com.bytedance.android.live.core.b.a.c("ToolbarMoreBehavior", "load drive");
+            com.bytedance.android.live.core.b_.a.c("ToolbarMoreBehavior", "load drive");
             this.t = new r(this.r);
             al.b().a(ToolbarButton.DRIVE, this.t);
         }
         RecreationItem a2 = ao.a(1L);
         this.s = a2;
         if (a2 != null) {
-            com.bytedance.android.live.core.b.a.c("ToolbarMoreBehavior", "load turn table");
+            com.bytedance.android.live.core.b_.a.c("ToolbarMoreBehavior", "load turn table");
             this.u = new ai(this.s);
             al.b().a(ToolbarButton.TURNTABLE_V2, this.u);
             return;
@@ -498,7 +498,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
     }
 
     private void k() {
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.c.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.c.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.v = dVar;
         if (dVar != null) {
             dVar.a(MessageType.DRIVE_GIFT_MESSAGE.getIntType(), this);
@@ -511,7 +511,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
     }
 
     private void l() {
-        this.o.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.h.class).compose(j.a()).subscribe(new Consumer<com.bytedance.android.livesdk.TobGoldBoxHelper.h>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.a.1
+        this.o.add(com.bytedance.android.livesdk.ak.a.a().a(com.bytedance.android.livesdk.TobGoldBoxHelper.h.class).compose(j.a()).subscribe(new Consumer<com.bytedance.android.livesdk.TobGoldBoxHelper.h>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.1
             public /* synthetic */ void accept(Object obj) throws Exception {
                 a((com.bytedance.android.livesdk.TobGoldBoxHelper.h) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.livesdk.TobGoldBoxHelper.h.class, "com.byted.broadcast.lite"));
             }
@@ -542,8 +542,8 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
         ((com.bytedance.android.livesdk.schema.interfaces.b) ZeusTransformUtils.preCheckCast(e.a(com.bytedance.android.livesdk.schema.interfaces.b.class), com.bytedance.android.livesdk.schema.interfaces.b.class, "com.byted.broadcast.lite")).handle(this.h, Uri.parse(new UrlBuilder(str).build()));
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, ak.class) && bVar2.getIntType() == MessageType.DRIVE_GIFT_MESSAGE.getIntType()) {
             ak akVar = (ak) ZeusTransformUtils.preCheckCast(bVar2, ak.class, "com.byted.broadcast.lite");
             if (akVar.a().longValue() <= 0 || TextUtils.isEmpty(akVar.b())) {
@@ -590,7 +590,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
         if (disposable != null && !disposable.isDisposed()) {
             this.y.dispose();
         }
-        this.y = com.bytedance.android.livesdk.utils.c.b.a(1L, 1L, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer<Long>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.a.2
+        this.y = com.bytedance.android.livesdk.utils.c.b.a(1L, 1L, TimeUnit.SECONDS).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer<Long>() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.2
             public /* synthetic */ void accept(Object obj) throws Exception {
                 a((Long) ZeusTransformUtils.preCheckCast(obj, Long.class, "com.byted.broadcast.lite"));
             }
@@ -615,7 +615,7 @@ public abstract class a implements Observer<d>, n.c, ILiveRecordService.RecordSt
         if (compositeDisposable != null) {
             compositeDisposable.clear();
         }
-        com.ss.ugc.live.b.a.c.d dVar = this.v;
+        com.ss.ugc.live.b.a.c_.d dVar = this.v;
         if (dVar != null) {
             dVar.a(this);
         }

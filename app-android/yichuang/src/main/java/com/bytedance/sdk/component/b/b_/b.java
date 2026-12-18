@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.b.b;
+package com.bytedance.sdk.component.b.b_;
 
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

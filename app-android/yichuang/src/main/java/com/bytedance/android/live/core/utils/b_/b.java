@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.utils.b;
+package com.bytedance.android.live.core.utils.b_;
 
 import android.content.Context;
 import android.content.res.Configuration;
@@ -13,9 +13,9 @@ import java.util.Map;
 public class b {
 
     /* renamed from: a, reason: collision with root package name */
-    static Map<String, d> f3643a = new HashMap<String, d>() { // from class: com.bytedance.android.live.core.utils.b.b.1
+    static Map<String, d> f3643a = new HashMap<String, d>() { // from class: com.bytedance.android.live.core.utils.b_.b.1
         {
-            put("HUAWEI", new com.bytedance.android.live.core.utils.b.a.d());
+            put("HUAWEI", new com.bytedance.android.live.core.utils.b_.a_.d());
         }
     };
 

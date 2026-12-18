@@ -47,7 +47,7 @@ public final class LiveRecordPublishProgressWidget extends LiveRecyclableWidget 
 
     public void onChange(ILiveRecordService.PublishStatus status, int progress) {
         l.d(status, "status");
-        int i = f.a[status.ordinal()];
+        int i = glide.a[status.ordinal()];
         if (i == 1) {
             b();
         } else if (i == 2) {
@@ -58,12 +58,12 @@ public final class LiveRecordPublishProgressWidget extends LiveRecyclableWidget 
         } else if (i == 4) {
             a(progress);
         }
-        com.bytedance.android.live.core.b.a.e("LiveRecordPublishProgressWidget", "publish video status:" + status.name() + " progress:" + progress);
+        com.bytedance.android.live.core.b_.a.e("LiveRecordPublishProgressWidget", "publish video status:" + status.name() + " progress:" + progress);
     }
 
     public void onChange(ILiveRecordService.RecordStatus status) {
         l.d(status, "status");
-        if (f.b[status.ordinal()] == 1) {
+        if (glide.b[status.ordinal()] == 1) {
             TextView textView = this.b;
             if (textView != null) {
                 textView.setVisibility(8);

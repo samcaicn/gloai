@@ -33,12 +33,12 @@ public class i {
         this.a = imagePipelineConfigLazySet;
         com.facebook.common.k.b e = imagePipelineConfigLazySet.y().e();
         if (e != null) {
-            a(e, this.a.y(), new com.facebook.imagepipeline.b.d(s()));
+            a(e, this.a.y(), new com.facebook.imagepipeline.b_.d(s()));
         } else {
             if (this.a.y() == null || !this.a.y().b() || !com.facebook.common.k.c.a || (a2 = com.facebook.common.k.c.a()) == null) {
                 return;
             }
-            a(a2, this.a.y(), new com.facebook.imagepipeline.b.d(s()));
+            a(a2, this.a.y(), new com.facebook.imagepipeline.b_.d(s()));
         }
     }
 
@@ -90,7 +90,7 @@ public class i {
         this.a.a(aVar.n == null ? b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aVar.e, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) : aVar.n);
         ImagePipelineConfigLazySet imagePipelineConfigLazySet3 = this.a;
         if (aVar.o == null) {
-            dVar = com.facebook.common.f.e.a();
+            dVar = com.facebook.common.f.e_.a();
         } else {
             dVar = aVar.o;
         }
@@ -141,9 +141,9 @@ public class i {
         this.a.c(Boolean.valueOf(aVar.C));
         com.facebook.common.k.b e = this.a.y().e();
         if (e != null) {
-            a(e, this.a.y(), new com.facebook.imagepipeline.b.d(s()));
+            a(e, this.a.y(), new com.facebook.imagepipeline.b_.d(s()));
         } else if (this.a.y().b() && com.facebook.common.k.c.a && (a2 = com.facebook.common.k.c.a()) != null) {
-            a(a2, this.a.y(), new com.facebook.imagepipeline.b.d(s()));
+            a(a2, this.a.y(), new com.facebook.imagepipeline.b_.d(s()));
         }
         if (com.facebook.imagepipeline.l.b.b()) {
             com.facebook.imagepipeline.l.b.a();
@@ -365,7 +365,7 @@ public class i {
         @Nullable
         private Integer p;
         private af q;
-        private com.facebook.imagepipeline.b.f r;
+        private com.facebook.imagepipeline.b_.f r;
         private ae s;
         private com.facebook.imagepipeline.e.e t;
         private Set<com.facebook.imagepipeline.h.c> u;
@@ -413,7 +413,7 @@ public class i {
         }
 
         public a a(com.facebook.common.f.d dVar) {
-            this.o = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            this.o = (com.facebook.common.f.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.facebook.common.f.d_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             return this;
         }
 

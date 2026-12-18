@@ -6,9 +6,9 @@ import com.bytedance.android.live.liveinteract.videotalk.emoji.model.SendTalkRoo
 import com.bytedance.android.live.liveinteract.videotalk.emoji.model.TalkRoomEmojiListResponse;
 import com.bytedance.android.live.network.response.b;
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.chatroom.g.a.i;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
-import com.bytedance.android.livesdk.chatroom.g.a.x;
+import com.bytedance.android.livesdk.chatroom.g_.a_.i;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.x;
 import com.bytedance.android.livesdk.chatroom.model.interact.LinkerUpdatePositionResult;
 import com.bytedance.android.livesdk.chatroom.model.interact.c;
 import com.bytedance.android.livesdk.chatroom.model.interact.f;
@@ -125,10 +125,10 @@ public interface LinkApi {
     Observable<d<Void>> reportStartLinkStatus(@Field("vendor") String str, @Field("status") int i, @Field("err_code") int i2);
 
     @GET("/webcast/openapi/linkmic/rivals/")
-    Observable<b<x, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f.c>> rivalsList(@Query("rivals_type") int i, @Query("use_last_recommend_result") boolean z);
+    Observable<b<x, com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.f_.c>> rivalsList(@Query("rivals_type") int i, @Query("use_last_recommend_result") boolean z);
 
     @GET("/webcast/openapi/battle/rivals/recommend/")
-    Observable<d<com.bytedance.android.livesdk.chatroom.g.a.w>> searchRankRecommendRivals(@Query("entrance") int i, @Query("tab_name") String str, @Query("reuse_last_recommend") boolean z, @Query("tab_type") int i2);
+    Observable<d<com.bytedance.android.livesdk.chatroom.g_.a_.w>> searchRankRecommendRivals(@Query("entrance") int i, @Query("tab_name") String str, @Query("reuse_last_recommend") boolean z, @Query("tab_type") int i2);
 
     @GET("/webcast/openapi/linkmic/rivals/search/")
     Observable<d<com.bytedance.android.livesdk.chatroom.model.interact.i>> searchRivals(@Query("query_word") String str, @Query("offset") int i, @Query("count") int i2, @Query("search_id") String str2);

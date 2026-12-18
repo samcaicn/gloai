@@ -78,12 +78,12 @@ public final class LynxViewLifeCycleDelegate implements ILynxViewLifeCycleDelega
             d(lynxView);
             LynxLifecycleData f = f(lynxView);
             if (Build.VERSION.SDK_INT >= 19 && f != null) {
-                f.a(lynxView.isAttachedToWindow());
+                glide.a(lynxView.isAttachedToWindow());
             }
             if (lynxView.getVisibility() != 0 || f == null) {
                 return;
             }
-            f.b(true);
+            glide.b(true);
         }
     }
 
@@ -189,7 +189,7 @@ public final class LynxViewLifeCycleDelegate implements ILynxViewLifeCycleDelega
         if (g(lynxView)) {
             LynxLifecycleData f = f(lynxView);
             if (f != null) {
-                f.b(System.currentTimeMillis());
+                glide.b(System.currentTimeMillis());
             }
             LynxMonitorConfig a2 = LynxMonitor.a.a().getB().a(lynxView);
             if (a2 == null || !a2.getD() || !a().b || (!l.a(a2.getE(), "detect_when_load_success")) || LynxMonitor.a.a().a(str, "blank")) {
@@ -207,7 +207,7 @@ public final class LynxViewLifeCycleDelegate implements ILynxViewLifeCycleDelega
         if (g(lynxView)) {
             LynxLifecycleData f = f(lynxView);
             if (f != null) {
-                f.c(System.currentTimeMillis());
+                glide.c(System.currentTimeMillis());
             }
             h(lynxView);
         }

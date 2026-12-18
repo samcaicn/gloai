@@ -297,9 +297,9 @@ public final class AirdropGiftDialogFragment extends LiveDialogFragment implemen
         }
         i iVar = this.d;
         if (iVar != null) {
-            ViewModel viewModel = ViewModelProviders.of((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).get(f.class);
+            ViewModel viewModel = ViewModelProviders.of((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).get(glide.class);
             l.b(viewModel, "ViewModelProviders.of(co…istViewModel::class.java)");
-            f fVar = (f) ZeusTransformUtils.preCheckCast(viewModel, f.class, "com.byted.broadcast.lite");
+            f fVar = (f) ZeusTransformUtils.preCheckCast(viewModel, glide.class, "com.byted.broadcast.lite");
             fVar.a(this.f);
             iVar.a((com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.a) ZeusTransformUtils.preCheckCast(fVar, com.bytedance.android.livesdk.gift.platform.airdropgift.dialog.a.a.class, "com.byted.broadcast.lite"));
             ViewModel viewModel2 = ViewModelProviders.of((FragmentActivity) ZeusTransformUtils.preCheckCast(context, FragmentActivity.class, "com.byted.broadcast.lite")).get(h.class);

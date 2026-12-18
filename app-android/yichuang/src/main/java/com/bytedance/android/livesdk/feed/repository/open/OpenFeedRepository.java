@@ -56,7 +56,7 @@ public final class OpenFeedRepository implements IOpenFeedRepository {
         }
 
         public /* synthetic */ Object apply(Object obj) {
-            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a.class, "com.byted.broadcast.lite"));
+            return a((com.bytedance.android.live.network.response.a) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.a_.class, "com.byted.broadcast.lite"));
         }
 
         public final Pair<List<OpenRoom>, com.bytedance.android.live.base.model.feed.a> a(com.bytedance.android.live.network.response.a<FeedItem, com.bytedance.android.live.base.model.feed.a> aVar) {
@@ -166,8 +166,8 @@ public final class OpenFeedRepository implements IOpenFeedRepository {
             str3 = "";
         }
         String str4 = this.d;
-        String a3 = f.a(str3, str4 != null ? str4 : "", this.e);
-        Disposable subscribe = ((FeedApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(FeedApi.class), FeedApi.class, "com.byted.broadcast.lite")).feed(a3, this.b, str2, a2, map).map((Function) ZeusTransformUtils.preCheckCast(new a(), Function.class, "com.byted.broadcast.lite")).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(this, feedLoadingCallback, a3), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(feedLoadingCallback), Consumer.class, "com.byted.broadcast.lite"));
+        String a3 = glide.a(str3, str4 != null ? str4 : "", this.e);
+        Disposable subscribe = ((FeedApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(FeedApi.class), FeedApi.class, "com.byted.broadcast.lite")).feed(a3, this.b, str2, a2, map).map((Function) ZeusTransformUtils.preCheckCast(new a(), Function.class, "com.byted.broadcast.lite")).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new b(this, feedLoadingCallback, a3), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new c(feedLoadingCallback), Consumer.class, "com.byted.broadcast.lite"));
         l.b(subscribe, "LiveClient.get().getServ…ed(it)\n                })");
         this.a = subscribe;
     }

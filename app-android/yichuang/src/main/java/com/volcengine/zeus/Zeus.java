@@ -12,13 +12,13 @@ import com.volcengine.zeus.plugin.Plugin;
 import com.volcengine.zeus.plugin.PluginManager;
 import com.volcengine.zeus.util.FieldUtils;
 import com.volcengine.zeus.util.MethodUtils;
-import f.a0.a.f;
-import f.a0.a.h;
-import f.a0.a.j.g;
-import f.a0.a.k.e;
-import f.a0.a.r;
-import f.a0.a.w.b;
-import f.a0.a.x.a;
+import glide.a0.a.f;
+import glide.a0.a.h;
+import glide.a0.a.j.g;
+import glide.a0.a.k.e;
+import glide.a0.a.r;
+import glide.a0.a.w.b;
+import glide.a0.a.x.a;
 import java.util.HashMap;
 import java.util.List;
 
@@ -52,11 +52,11 @@ public class Zeus {
         g a2 = g.a();
         if (h.e.c(getAppApplication())) {
             if (!GlobalParam.getInstance().autoFetch()) {
-                f.a0.a.j.h.b().c(str);
+                glide.a0.a.j.h.b().c(str);
                 return;
             }
-            f.a0.a.j.h.b().d(str);
-            f.a0.a.j.h.b().c(str);
+            glide.a0.a.j.h.b().d(str);
+            glide.a0.a.j.h.b().c(str);
             if (a2.f76272a.contains(str)) {
                 return;
             }
@@ -66,7 +66,7 @@ public class Zeus {
 
     public static Application getAppApplication() {
         if (sApplication == null) {
-            f.a();
+            glide.a();
             try {
                 sApplication = (Application) MethodUtils.invokeMethod(h.b.a(), "getApplication", new Object[0]);
             } catch (Throwable unused) {
@@ -113,7 +113,7 @@ public class Zeus {
     }
 
     public static String getZeusDid() {
-        return f.a0.a.z.g.a();
+        return glide.a0.a.z.g.a();
     }
 
     public static boolean hasInit() {
@@ -186,7 +186,7 @@ public class Zeus {
     }
 
     public static boolean syncInstallPlugin(String str, String str2) {
-        f.a0.a.g b2 = a.b();
+        glide.a0.a.g b2 = a.b();
         if (b2 == null) {
             return false;
         }

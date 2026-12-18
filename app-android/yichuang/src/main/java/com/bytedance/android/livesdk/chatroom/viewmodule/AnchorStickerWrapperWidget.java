@@ -448,7 +448,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
             kotlin.jvm.internal.l.b(b2, "decorationText");
             map.put("words", b2);
             if (kotlin.e.n.a((CharSequence) ZeusTransformUtils.preCheckCast(b2, CharSequence.class, "com.byted.broadcast.lite"))) {
-                com.bytedance.android.live.core.b.a.d(o, "sticker show text sticker usage, empty content, aborting");
+                com.bytedance.android.live.core.b_.a.d(o, "sticker show text sticker usage, empty content, aborting");
                 return;
             }
         }
@@ -479,7 +479,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
                 String b2 = f().b(roomDecoration);
                 kotlin.jvm.internal.l.b(b2, "text");
                 if (kotlin.e.n.a((CharSequence) ZeusTransformUtils.preCheckCast(b2, CharSequence.class, "com.byted.broadcast.lite"))) {
-                    com.bytedance.android.live.core.b.a.d(o, "reportEffectiveUseLogger text sticker empty content, aborting");
+                    com.bytedance.android.live.core.b_.a.d(o, "reportEffectiveUseLogger text sticker empty content, aborting");
                     return;
                 }
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("words", b2);
@@ -564,7 +564,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
     }
 
     private final void e(boolean z) {
-        com.bytedance.android.live.core.b.a.e(o, "onDecorationVisibleChanged visible: " + z + ", mIsAnchor: true");
+        com.bytedance.android.live.core.b_.a.e(o, "onDecorationVisibleChanged visible: " + z + ", mIsAnchor: true");
         if (isViewValid()) {
             if (z) {
                 Iterator<? extends RoomDecoration> it = this.k.iterator();
@@ -801,7 +801,7 @@ public final class AnchorStickerWrapperWidget extends StickerWrapperWidget imple
                     i = R.style.ttlive_decorate_dialog_land;
                     str = "ttlive_decorate_dialog_land";
                 }
-                new com.bytedance.android.livesdk.chatroom.ui.decoration.a.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnchorStickerWrapperWidget.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(i, "style", str), AnchorStickerWrapperWidget.this.h).show();
+                new com.bytedance.android.livesdk.chatroom.ui.decoration.a_.b((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(AnchorStickerWrapperWidget.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ZeusTransformUtils.mapRes(i, "style", str), AnchorStickerWrapperWidget.this.h).show();
                 return;
             }
             if (ZeusTransformUtils.instanceOf(AnchorStickerWrapperWidget.this.context, FragmentActivity.class)) {

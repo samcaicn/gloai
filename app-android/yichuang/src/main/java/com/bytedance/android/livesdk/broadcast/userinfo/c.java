@@ -8,7 +8,7 @@ import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.ss.alog.middleware.ALogService;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: LiveRoomUserInfoPresenter.java */
@@ -51,7 +51,7 @@ public class c extends n<a> implements g {
         if (getViewInterface() != null) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a(a2);
         } else {
-            com.bytedance.android.live.core.b.a.e("UserInfo_Presenter", "view interface is null");
+            com.bytedance.android.live.core.b_.a.e("UserInfo_Presenter", "view interface is null");
         }
         if (this.d != null) {
             this.d.a(MessageType.UPDATE_FAN_TICKET_MESSAGE.getIntType(), this);
@@ -81,8 +81,8 @@ public class c extends n<a> implements g {
         return this.e ? 1 : 2;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (getViewInterface() != null && ((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite")).getMessageType() == MessageType.UPDATE_FAN_TICKET_MESSAGE) {
             ((a) ZeusTransformUtils.preCheckCast(getViewInterface(), a.class, "com.byted.broadcast.lite")).a((er) ZeusTransformUtils.preCheckCast(bVar2, er.class, "com.byted.broadcast.lite"));
         }

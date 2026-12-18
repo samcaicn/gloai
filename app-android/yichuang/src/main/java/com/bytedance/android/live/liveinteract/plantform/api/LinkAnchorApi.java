@@ -6,8 +6,8 @@ import com.bytedance.android.live.liveinteract.plantform.model.g;
 import com.bytedance.android.live.liveinteract.plantform.model.i;
 import com.bytedance.android.live.network.response.b;
 import com.bytedance.android.live.network.response.d;
-import com.bytedance.android.livesdk.chatroom.g.a.e;
-import com.bytedance.android.livesdk.chatroom.g.a.o;
+import com.bytedance.android.livesdk.chatroom.g_.a_.e;
+import com.bytedance.android.livesdk.chatroom.g_.a_.o;
 import com.bytedance.retrofit2.http.GET;
 import com.bytedance.retrofit2.http.Query;
 import com.bytedance.retrofit2.http.QueryMap;
@@ -30,7 +30,7 @@ public interface LinkAnchorApi {
     Single<d<i>> getAllList(@Query("room_id") long j, @Query("anchor_open_id") String str, @Query("link_status") int i, @Query("link_type") int i2, @Query("enable_pagination") boolean z);
 
     @GET("/webcast/openapi/linkmic_audience/list_friends/")
-    Observable<d<com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b>> getAnchorFriends(@Query("count") long j);
+    Observable<d<com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b>> getAnchorFriends(@Query("count") long j);
 
     @GET("/webcast/openapi/linkmic/get_settings/")
     Single<d<e>> getAnchorLinkSetting(@Query("room_id") long j, @Query("open_id") String str);

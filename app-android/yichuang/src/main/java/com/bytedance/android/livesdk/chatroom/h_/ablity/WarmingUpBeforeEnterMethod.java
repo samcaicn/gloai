@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.h.ablity;
+package com.bytedance.android.livesdk.chatroom.h_.ablity;
 
 import android.os.SystemClock;
 import com.bytedance.android.live.m.e;
@@ -22,7 +22,7 @@ import kotlin.p;
 
 /* compiled from: WarmingUpBeforeEnterMethod.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u00008\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010%\n\u0002\u0010\t\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\u0018\u0000 \u00112\u00020\u0001:\u0001\u0011B\u0005¢\u0006\u0002\u0010\u0002J\u0006\u0010\u0006\u001a\u00020\u0007J,\u0010\b\u001a\b\u0012\u0002\b\u0003\u0018\u00010\t2\b\u0010\n\u001a\u0004\u0018\u00010\u000b2\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000e0\rH\u0003J\u001c\u0010\u000f\u001a\u00020\u00102\u0012\u0010\f\u001a\u000e\u0012\u0004\u0012\u00020\u000b\u0012\u0004\u0012\u00020\u000e0\rH\u0002R\u0016\u0010\u0003\u001a\n \u0005*\u0004\u0018\u00010\u00040\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/methodchannel/ablity/WarmingUpBeforeEnterMethod;", "", "()V", "classLoader", "Ljava/lang/ClassLoader;", "kotlin.jvm.PlatformType", "invoke", "", "loadClass", "Ljava/lang/Class;", "fullName", "", "timeCost", "", "", "printStatistic", "", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.livesdk.chatroom.h.a.j, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.j, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public final class WarmingUpBeforeEnterMethod {
     public static final a a = new a(null);
@@ -44,7 +44,7 @@ public final class WarmingUpBeforeEnterMethod {
 
     /* compiled from: WarmingUpBeforeEnterMethod.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "run"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.chatroom.h.a.j$b */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.j$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class b implements Runnable {
         final /* synthetic */ WarmingUpBeforeEnterMethod a;
@@ -64,7 +64,7 @@ public final class WarmingUpBeforeEnterMethod {
         @Override // java.lang.Runnable
         public final void run() {
             Field[] declaredFields;
-            com.bytedance.android.live.core.b.a.c("WarmingUpBeforeEnterMethod", "start in " + Thread.currentThread());
+            com.bytedance.android.live.core.b_.a.c("WarmingUpBeforeEnterMethod", "start in " + Thread.currentThread());
             List list = this.b;
             l.b(list, "classes");
             Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(list, Iterable.class, "com.byted.broadcast.lite")).iterator();
@@ -89,7 +89,7 @@ public final class WarmingUpBeforeEnterMethod {
                     }
                 }
             }
-            com.bytedance.android.live.core.b.a.c("WarmingUpBeforeEnterMethod", "yao, warming up: " + this.c.size() + " classes, " + (SystemClock.uptimeMillis() - this.d) + "ms in total");
+            com.bytedance.android.live.core.b_.a.c("WarmingUpBeforeEnterMethod", "yao, warming up: " + this.c.size() + " classes, " + (SystemClock.uptimeMillis() - this.d) + "ms in total");
             WarmingUpBeforeEnterMethod.a(this.a, this.c);
         }
     }
@@ -128,13 +128,13 @@ public final class WarmingUpBeforeEnterMethod {
         Iterator it2 = map3.entrySet().iterator();
         while (it2.hasNext()) {
             Map.Entry entry2 = (Map.Entry) ZeusTransformUtils.preCheckCast(it2.next(), Map.Entry.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.b.a.a("WarmingUpBeforeEnterMethod", "Load " + ((String) ZeusTransformUtils.preCheckCast(entry2.getKey(), String.class, "com.byted.broadcast.lite")) + " cost " + ((Number) ZeusTransformUtils.preCheckCast(entry2.getValue(), Number.class, "com.byted.broadcast.lite")).longValue() + " us");
+            com.bytedance.android.live.core.b_.a.a("WarmingUpBeforeEnterMethod", "Load " + ((String) ZeusTransformUtils.preCheckCast(entry2.getKey(), String.class, "com.byted.broadcast.lite")) + " cost " + ((Number) ZeusTransformUtils.preCheckCast(entry2.getValue(), Number.class, "com.byted.broadcast.lite")).longValue() + " us");
         }
     }
 
     /* compiled from: WarmingUpBeforeEnterMethod.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u000e\u0010\u0003\u001a\u00020\u0004X\u0082T¢\u0006\u0002\n\u0000¨\u0006\u0005"}, d2 = {"Lcom/bytedance/android/livesdk/chatroom/methodchannel/ablity/WarmingUpBeforeEnterMethod$Companion;", "", "()V", "TAG", "", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.chatroom.h.a.j$a */
+    /* renamed from: com.bytedance.android.livesdk.chatroom.h_.a.j$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {

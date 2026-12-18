@@ -34,7 +34,7 @@ public abstract class AbsTextWidget extends LiveRecyclableWidget {
     private final int e = 100;
     private final int f = 100;
     private final int g = 300;
-    private g<? extends com.bytedance.android.live.textmessage.a.b> h = h.a((Function0) ZeusTransformUtils.preCheckCast(b.a, Function0.class, "com.byted.broadcast.lite"));
+    private g<? extends com.bytedance.android.live.textmessage.a_.b> h = h.a((Function0) ZeusTransformUtils.preCheckCast(b.a, Function0.class, "com.byted.broadcast.lite"));
     private g<? extends SmoothLinearLayoutManager> i = h.a((Function0) ZeusTransformUtils.preCheckCast(new a(), Function0.class, "com.byted.broadcast.lite"));
     private ListScrollState k = ListScrollState.NORMAL;
     private ScrollType o = ScrollType.NO_SCROLL;
@@ -58,7 +58,7 @@ public abstract class AbsTextWidget extends LiveRecyclableWidget {
     /* compiled from: AbsTextWidget.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "Lcom/bytedance/android/live/textmessage/adapter/MessageListAdapter;", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class b extends m implements Function0<com.bytedance.android.live.textmessage.a.b> {
+    static final class b extends m implements Function0<com.bytedance.android.live.textmessage.a_.b> {
         public static final b a = new b();
 
         b() {
@@ -66,12 +66,12 @@ public abstract class AbsTextWidget extends LiveRecyclableWidget {
         }
 
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
-        public final com.bytedance.android.live.textmessage.a.b invoke() {
-            return new com.bytedance.android.live.textmessage.a.b();
+        public final com.bytedance.android.live.textmessage.a_.b invoke() {
+            return new com.bytedance.android.live.textmessage.a_.b();
         }
     }
 
-    public final g<com.bytedance.android.live.textmessage.a.b> e() {
+    public final g<com.bytedance.android.live.textmessage.a_.b> e() {
         return this.h;
     }
 
@@ -247,42 +247,42 @@ public abstract class AbsTextWidget extends LiveRecyclableWidget {
         if (ListScrollState.NORMAL == listScrollState) {
             d(0);
             ((SmoothLinearLayoutManager) ZeusTransformUtils.preCheckCast(this.i.a(), SmoothLinearLayoutManager.class, "com.byted.broadcast.lite")).a(1.0f);
-            d().smoothScrollToPosition(((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
-            this.l = ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1;
+            d().smoothScrollToPosition(((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
+            this.l = ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1;
         }
     }
 
     public final void a(com.bytedance.android.livesdk.chatroom.textmessage.b<i> bVar) {
         l.d(bVar, "newMessage");
-        if (((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() >= this.a) {
-            ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).b().subList(0, this.b).clear();
+        if (((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() >= this.a) {
+            ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).b().subList(0, this.b).clear();
             c(this.b);
         }
-        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).b().add(bVar);
-        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).notifyItemInserted(((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
+        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).b().add(bVar);
+        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).notifyItemInserted(((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
         d(this.j + 1);
         if (this.j >= 300) {
             this.k = ListScrollState.NORMAL;
             d(0);
             ((SmoothLinearLayoutManager) ZeusTransformUtils.preCheckCast(this.i.a(), SmoothLinearLayoutManager.class, "com.byted.broadcast.lite")).a(1.0f);
-            d().smoothScrollToPosition(((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
-            this.l = ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1;
+            d().smoothScrollToPosition(((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
+            this.l = ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1;
         }
         if (ListScrollState.NORMAL == this.k || this.m) {
             this.m = true;
-            d().smoothScrollToPosition(((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
-            this.l = ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - 1;
+            d().smoothScrollToPosition(((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1);
+            this.l = ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - 1;
         }
     }
 
     public final void c(int i) {
-        if (i < ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount()) {
-            ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).notifyItemRangeRemoved(0, i);
+        if (i < ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount()) {
+            ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).notifyItemRangeRemoved(0, i);
         }
     }
 
     public final void a(long j) {
-        List<com.bytedance.android.livesdk.chatroom.textmessage.b> b2 = ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).b();
+        List<com.bytedance.android.livesdk.chatroom.textmessage.b> b2 = ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).b();
         l.b(b2, "messageAdapter.value.messages");
         int size = ((Collection) ZeusTransformUtils.preCheckCast(b2, Collection.class, "com.byted.broadcast.lite")).size();
         while (true) {
@@ -290,15 +290,15 @@ public abstract class AbsTextWidget extends LiveRecyclableWidget {
             if (size < 0) {
                 return;
             }
-            com.bytedance.android.livesdk.chatroom.textmessage.b bVar = (com.bytedance.android.livesdk.chatroom.textmessage.b) ZeusTransformUtils.preCheckCast(((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).b().get(size), com.bytedance.android.livesdk.chatroom.textmessage.b.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.chatroom.textmessage.b bVar = (com.bytedance.android.livesdk.chatroom.textmessage.b) ZeusTransformUtils.preCheckCast(((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).b().get(size), com.bytedance.android.livesdk.chatroom.textmessage.b.class, "com.byted.broadcast.lite");
             if ((bVar != null ? bVar.t() : null) != null) {
                 i t = bVar.t();
                 l.b(t, "tempMsg.message");
                 if (j == t.getMessageId()) {
-                    ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).b().remove(size);
-                    ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).notifyItemRemoved(size);
-                    if (size != ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount()) {
-                        ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).notifyItemRangeChanged(size, ((com.bytedance.android.live.textmessage.a.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a.b.class, "com.byted.broadcast.lite")).getItemCount() - size);
+                    ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).b().remove(size);
+                    ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).notifyItemRemoved(size);
+                    if (size != ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount()) {
+                        ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).notifyItemRangeChanged(size, ((com.bytedance.android.live.textmessage.a_.b) ZeusTransformUtils.preCheckCast(this.h.a(), com.bytedance.android.live.textmessage.a_.b.class, "com.byted.broadcast.lite")).getItemCount() - size);
                     }
                 }
             }

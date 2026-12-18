@@ -1,4 +1,4 @@
-package com.ss.ugc.live.b.a.a;
+package com.ss.ugc.live.b.a.a_;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

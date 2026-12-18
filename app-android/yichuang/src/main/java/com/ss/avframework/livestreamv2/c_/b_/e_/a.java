@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.c.b.e;
+package com.ss.avframework.livestreamv2.c_.b_.e_;
 
 import android.content.Context;
 import android.opengl.EGLContext;
@@ -6,7 +6,7 @@ import android.os.Handler;
 import android.text.TextUtils;
 import com.ss.android.socialbase.downloader.BuildConfig;
 import com.ss.android.ugc.dex.maindexslimming.annotation.MainDexIgnore;
-import com.ss.bytertc.engine.e;
+import com.ss.bytertc.engine.e_;
 import com.ss.ttm.player.MediaPlayer;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.annotations.SchedulerSupport;
@@ -313,9 +313,6 @@ public class a {
         /* renamed from: e, reason: collision with root package name */
         private int f608e;
 
-        public static i valueOf(String str) {
-            return (i) ZeusTransformUtils.preCheckCast(Enum.valueOf(i.class, str), i.class, "com.byted.broadcast.lite");
-        }
 
         i(int i) {
             this.f608e = i;
@@ -337,9 +334,6 @@ public class a {
         ANCHOR,
         GUEST;
 
-        public static d valueOf(String str) {
-            return (d) ZeusTransformUtils.preCheckCast(Enum.valueOf(d.class, str), d.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
@@ -348,9 +342,6 @@ public class a {
         AUDIO,
         VIDEO;
 
-        public static h valueOf(String str) {
-            return (h) ZeusTransformUtils.preCheckCast(Enum.valueOf(h.class, str), h.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
@@ -375,9 +366,6 @@ public class a {
         private int p;
         private String q;
 
-        public static e valueOf(String str) {
-            return (e) ZeusTransformUtils.preCheckCast(Enum.valueOf(e.class, str), e.class, "com.byted.broadcast.lite");
-        }
 
         e(int i, String str) {
             this.p = i;
@@ -396,9 +384,6 @@ public class a {
         H264,
         BYTEVC1;
 
-        public static j valueOf(String str) {
-            return (j) ZeusTransformUtils.preCheckCast(Enum.valueOf(j.class, str), j.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
@@ -408,9 +393,6 @@ public class a {
         MAIN,
         HIGH;
 
-        public static k valueOf(String str) {
-            return (k) ZeusTransformUtils.preCheckCast(Enum.valueOf(k.class, str), k.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
@@ -421,21 +403,15 @@ public class a {
         SAMPLE_RATE_44K,
         SAMPLE_RATE_48K;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
-    /* renamed from: com.ss.avframework.livestreamv2.c.b.e.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.avframework.livestreamv2.c_.b_.e_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public enum EnumC0030a {
         LC,
         HE;
 
-        public static EnumC0030a valueOf(String str) {
-            return (EnumC0030a) ZeusTransformUtils.preCheckCast(Enum.valueOf(EnumC0030a.class, str), EnumC0030a.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
@@ -444,9 +420,6 @@ public class a {
         SURFACE_VIEW,
         TEXTURE_VIEW;
 
-        public static m valueOf(String str) {
-            return (m) ZeusTransformUtils.preCheckCast(Enum.valueOf(m.class, str), m.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: Config.java */
@@ -464,9 +437,6 @@ public class a {
         /* renamed from: f, reason: collision with root package name */
         private String f605f;
 
-        public static g valueOf(String str) {
-            return (g) ZeusTransformUtils.preCheckCast(Enum.valueOf(g.class, str), g.class, "com.byted.broadcast.lite");
-        }
 
         g(int i, String str) {
             this.f604e = i;
@@ -491,9 +461,6 @@ public class a {
         /* renamed from: e, reason: collision with root package name */
         private int f593e;
 
-        public static c valueOf(String str) {
-            return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-        }
 
         c(int i) {
             this.f593e = i;
@@ -755,10 +722,10 @@ public class a {
             if (!TextUtils.isEmpty(str)) {
                 long j = this.p;
                 if (j != 0) {
-                    str = com.ss.avframework.livestreamv2.k.d.a(str, "pri", String.valueOf(j));
+                    str = com.ss.avframework.livestreamv2.k_.d.a(str, "pri", String.valueOf(j));
                 }
             }
-            return (TextUtils.isEmpty(str) || TextUtils.isEmpty(q())) ? str : com.ss.avframework.livestreamv2.k.d.a(str, "_session_id", q());
+            return (TextUtils.isEmpty(str) || TextUtils.isEmpty(q())) ? str : com.ss.avframework.livestreamv2.k_.d.a(str, "_session_id", q());
         }
 
         public f a(String str) {
@@ -788,7 +755,7 @@ public class a {
 
         private String c(String str) {
             try {
-                String a = com.ss.avframework.livestreamv2.k.d.a(str);
+                String a = com.ss.avframework.livestreamv2.k_.d.a(str);
                 int lastIndexOf = a.lastIndexOf(47) + 1;
                 int indexOf = a.indexOf(63, lastIndexOf);
                 if (indexOf < 0) {
@@ -802,7 +769,7 @@ public class a {
     }
 
     /* compiled from: Config.java */
-    /* renamed from: com.ss.avframework.livestreamv2.c.b.e.a$1, reason: invalid class name */
+    /* renamed from: com.ss.avframework.livestreamv2.c_.b_.e_.a$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] a;

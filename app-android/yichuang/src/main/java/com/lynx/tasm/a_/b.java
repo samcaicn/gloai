@@ -1,4 +1,4 @@
-package com.lynx.tasm.a;
+package com.lynx.tasm.a_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -56,7 +56,7 @@ public class b<K, V> extends ConcurrentHashMap<K, V> {
 
     @Override // java.util.concurrent.ConcurrentHashMap, java.util.AbstractMap, java.util.Map
     public Set<Map.Entry<K, V>> entrySet() {
-        return new Set<Map.Entry<K, V>>(this, super.entrySet()) { // from class: com.lynx.tasm.a.b.1
+        return new Set<Map.Entry<K, V>>(this, super.entrySet()) { // from class: com.lynx.tasm.a_.b.1
             final /* synthetic */ Set a;
             final /* synthetic */ b b;
 
@@ -92,7 +92,7 @@ public class b<K, V> extends ConcurrentHashMap<K, V> {
 
             @Override // java.util.Set, java.util.Collection, java.lang.Iterable
             public Iterator<Map.Entry<K, V>> iterator() {
-                return new Iterator<Map.Entry<K, V>>(this, this.a.iterator()) { // from class: com.lynx.tasm.a.b.1.1
+                return new Iterator<Map.Entry<K, V>>(this, this.a.iterator()) { // from class: com.lynx.tasm.a_.b.1.1
                     final /* synthetic */ Iterator a;
                     final /* synthetic */ AnonymousClass1 b;
 
@@ -110,7 +110,7 @@ public class b<K, V> extends ConcurrentHashMap<K, V> {
                     @Override // java.util.Iterator
                     /* renamed from: a, reason: merged with bridge method [inline-methods] */
                     public Map.Entry<K, V> next() {
-                        return new Map.Entry<K, V>(this, (Map.Entry) ZeusTransformUtils.preCheckCast(this.a.next(), Map.Entry.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.lynx.tasm.a.b.1.1.1
+                        return new Map.Entry<K, V>(this, (Map.Entry) ZeusTransformUtils.preCheckCast(this.a.next(), Map.Entry.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) { // from class: com.lynx.tasm.a_.b.1.1.1
                             final /* synthetic */ Map.Entry a;
                             final /* synthetic */ C01481 b;
 

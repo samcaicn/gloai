@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.platform.core.ui.a;
+package com.bytedance.android.livesdk.gift.platform.core.ui.a_;
 
 import android.content.Context;
 import android.graphics.PointF;
@@ -38,7 +38,7 @@ public class a extends c {
         return this;
     }
 
-    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
     public int[] a(RecyclerView.LayoutManager layoutManager, View view) {
         int[] iArr = new int[2];
         if (layoutManager.canScrollHorizontally()) {
@@ -92,7 +92,7 @@ public class a extends c {
         return 0;
     }
 
-    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
     public View a(RecyclerView.LayoutManager layoutManager) {
         if (layoutManager.canScrollVertically()) {
             return a(layoutManager, c(layoutManager));
@@ -135,7 +135,7 @@ public class a extends c {
         return view;
     }
 
-    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
     public int a(RecyclerView.LayoutManager layoutManager, int i, int i2) {
         int position;
         PointF computeScrollVectorForPosition;
@@ -179,10 +179,10 @@ public class a extends c {
         return view;
     }
 
-    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a.c
+    @Override // com.bytedance.android.livesdk.gift.platform.core.ui.a_.c
     public LinearSmoothScroller b(RecyclerView.LayoutManager layoutManager) {
         if (ZeusTransformUtils.instanceOf(layoutManager, RecyclerView.SmoothScroller.ScrollVectorProvider.class)) {
-            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.b.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.a.a.1
+            return new LinearSmoothScroller(this, (Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.b.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) { // from class: com.bytedance.android.livesdk.gift.platform.core.ui.a_.a.1
                 final /* synthetic */ a a;
 
                 public PointF computeScrollVectorForPosition(int i) {
@@ -201,7 +201,7 @@ public class a extends c {
                         r2.<init>(r4)
                         return
                     */
-                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.gift.platform.core.ui.a.a.AnonymousClass1.<init>(com.bytedance.android.livesdk.gift.platform.core.ui.a.a, android.content.Context):void");
+                    throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.gift.platform.core.ui.a_.a.AnonymousClass1.<init>(com.bytedance.android.livesdk.gift.platform.core.ui.a_.a, android.content.Context):void");
                 }
 
                 public void onTargetFound(View view, RecyclerView.State state, RecyclerView.SmoothScroller.Action action) {

@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.g.a;
+package com.bytedance.android.livesdk.chatroom.g_.a_;
 
 import com.bytedance.android.livesdkapi.depend.model.live.BattleRivalTag;
 import com.bytedance.android.livesdkapi.depend.model.live.BattleStarActivityGradeMedal;

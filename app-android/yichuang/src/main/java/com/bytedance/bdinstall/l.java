@@ -45,7 +45,7 @@ public final class l {
         if (context2 == null || aiVar == null) {
             return null;
         }
-        at.a(context2).a(aiVar.b(), "cdid", new at.a() { // from class: com.bytedance.bdinstall.l.1
+        at.a(context2).a(aiVar.b(), "cdid", new at.a() { // from class: com.bytedance.bdinstall.l_.1
             @Override // com.bytedance.bdinstall.at.a
             public void a(String str, String str2) {
                 l.a.put(str2, str);
@@ -59,15 +59,15 @@ public final class l {
         if (aiVar == null) {
             return null;
         }
-        SharedPreferences a2 = com.bytedance.bdinstall.l.j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), aiVar);
+        SharedPreferences a2 = com.bytedance.bdinstall.l_.j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), aiVar);
         String string = a2.getString("cdid", null);
         if (!TextUtils.isEmpty(string)) {
             return string;
         }
         if (aiVar.o()) {
-            str = com.bytedance.bdinstall.l.j.a();
+            str = com.bytedance.bdinstall.l_.j.a();
         } else {
-            str = com.bytedance.bdinstall.l.j.a() + "_" + aiVar.a();
+            str = com.bytedance.bdinstall.l_.j.a() + "_" + aiVar.a();
         }
         SharedPreferences sharedPreferences = ((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(aiVar.getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getSharedPreferences(str, 0);
         String string2 = sharedPreferences.getString("cdid", null);
@@ -87,11 +87,11 @@ public final class l {
             return;
         }
         a.remove(aiVar.b());
-        com.bytedance.bdinstall.l.j.a(context2, aiVar).edit().remove("cdid").apply();
+        com.bytedance.bdinstall.l_.j.a(context2, aiVar).edit().remove("cdid").apply();
         if (aiVar.o()) {
-            str = com.bytedance.bdinstall.l.j.a();
+            str = com.bytedance.bdinstall.l_.j.a();
         } else {
-            str = com.bytedance.bdinstall.l.j.a() + "_" + aiVar.a();
+            str = com.bytedance.bdinstall.l_.j.a() + "_" + aiVar.a();
         }
         SharedPreferences sharedPreferences = context2.getSharedPreferences(str, 0);
         if (sharedPreferences.contains("cdid")) {
@@ -104,7 +104,7 @@ public final class l {
         if (context2 == null) {
             return null;
         }
-        SharedPreferences sharedPreferences = context2.getSharedPreferences(com.bytedance.bdinstall.l.j.a(), 0);
+        SharedPreferences sharedPreferences = context2.getSharedPreferences(com.bytedance.bdinstall.l_.j.a(), 0);
         String string = sharedPreferences.getString("cdid", null);
         if (!TextUtils.isEmpty(string)) {
             return string;

@@ -121,7 +121,7 @@ public final class SVGAParser {
 
         @Override // java.lang.Runnable
         public final void run() {
-            f.q.b.j.f.c.a.e("SVGAParser", "================ " + this.a + " parser complete ================");
+            glide.q_.b.j.f.c_.a.e("SVGAParser", "================ " + this.a + " parser complete ================");
             c cVar = this.b;
             if (cVar != null) {
                 cVar.b(this.c);
@@ -153,7 +153,7 @@ public final class SVGAParser {
     }
 
     public final void A(InputStream inputStream, String str) {
-        f.q.b.j.f.c.a.e("SVGAParser", "================ unzip prepare ================");
+        glide.q_.b.j.f.c_.a.e("SVGAParser", "================ unzip prepare ================");
         File b2 = SVGACache.c.b(str);
         b2.mkdirs();
         try {
@@ -187,7 +187,7 @@ public final class SVGAParser {
                                         }
                                         h hVar = h.a;
                                         l.l.a.a(fileOutputStream, (Throwable) null);
-                                        f.q.b.j.f.c.a.b("SVGAParser", "================ unzip complete ================");
+                                        glide.q_.b.j.f.c_.a.b("SVGAParser", "================ unzip complete ================");
                                         zipInputStream.closeEntry();
                                     } finally {
                                     }
@@ -205,7 +205,7 @@ public final class SVGAParser {
             } finally {
             }
         } catch (Exception e2) {
-            f.q.b.j.f.c cVar = f.q.b.j.f.c.a;
+            glide.q_.b.j.f.c cVar = glide.q_.b.j.f.c_.a;
             cVar.b("SVGAParser", "================ unzip error ================");
             cVar.c("SVGAParser", "error", e2);
             SVGACache sVGACache = SVGACache.c;
@@ -219,7 +219,7 @@ public final class SVGAParser {
 
     public final void p(String str, c cVar, String str2) {
         FileInputStream fileInputStream;
-        f.q.b.j.f.c cVar2 = f.q.b.j.f.c.a;
+        glide.q_.b.j.f.c cVar2 = glide.q_.b.j.f.c_.a;
         cVar2.e("SVGAParser", "================ decode " + str2 + " from cache ================");
         StringBuilder sb = new StringBuilder();
         sb.append("decodeFromCacheKey called with cacheKey : ");
@@ -249,7 +249,7 @@ public final class SVGAParser {
                     } finally {
                     }
                 } catch (Exception e2) {
-                    f.q.b.j.f.c.a.c("SVGAParser", "binary change to entity fail", e2);
+                    glide.q_.b.j.f.c_.a.c("SVGAParser", "binary change to entity fail", e2);
                     b2.delete();
                     file.delete();
                     throw e2;
@@ -273,7 +273,7 @@ public final class SVGAParser {
                             int read = fileInputStream.read(bArr, 0, 2048);
                             if (read == -1) {
                                 JSONObject jSONObject = new JSONObject(byteArrayOutputStream.toString());
-                                f.q.b.j.f.c.a.e("SVGAParser", "spec change to entity success");
+                                glide.q_.b.j.f.c_.a.e("SVGAParser", "spec change to entity success");
                                 v(new SVGAVideoEntity(jSONObject, b2, this.d, this.e), cVar, str2);
                                 h hVar2 = h.a;
                                 l.l.a.a(byteArrayOutputStream, (Throwable) null);
@@ -291,7 +291,7 @@ public final class SVGAParser {
                     }
                 }
             } catch (Exception e3) {
-                f.q.b.j.f.c.a.c("SVGAParser", str2 + " movie.spec change to entity fail", e3);
+                glide.q_.b.j.f.c_.a.c("SVGAParser", str2 + " movie.spec change to entity fail", e3);
                 b2.delete();
                 file2.delete();
                 throw e3;
@@ -305,20 +305,20 @@ public final class SVGAParser {
         l.m.b.f.f(inputStream, "inputStream");
         l.m.b.f.f(str, "cacheKey");
         if (this.c == null) {
-            f.q.b.j.f.c.a.b("SVGAParser", "在配置 SVGAParser context 前, 无法解析 SVGA 文件。");
+            glide.q_.b.j.f.c_.a.b("SVGAParser", "在配置 SVGAParser context 前, 无法解析 SVGA 文件。");
             return;
         }
-        f.q.b.j.f.c.a.e("SVGAParser", "================ decode " + str2 + " from input stream ================");
+        glide.q_.b.j.f.c_.a.e("SVGAParser", "================ decode " + str2 + " from input stream ================");
         h.execute(new SVGAParser$decodeFromInputStream$1(this, inputStream, str, cVar, str2, dVar, z));
     }
 
     public final void r(String str, c cVar, d dVar) {
         l.m.b.f.f(str, "fullPath");
         if (this.c == null) {
-            f.q.b.j.f.c.a.b("SVGAParser", "在配置 SVGAParser context 前, 无法解析 SVGA 文件。");
+            glide.q_.b.j.f.c_.a.b("SVGAParser", "在配置 SVGAParser context 前, 无法解析 SVGA 文件。");
             return;
         }
-        f.q.b.j.f.c cVar2 = f.q.b.j.f.c.a;
+        glide.q_.b.j.f.c cVar2 = glide.q_.b.j.f.c_.a;
         cVar2.e("SVGAParser", "================ decode " + str + " from sdcard ================");
         if (!new File(str).exists()) {
             cVar2.e("SVGAParser", "文件不存在 " + str);
@@ -371,7 +371,7 @@ public final class SVGAParser {
 
     public final void w(Exception exc, c cVar, String str) {
         exc.printStackTrace();
-        f.q.b.j.f.c cVar2 = f.q.b.j.f.c.a;
+        glide.q_.b.j.f.c cVar2 = glide.q_.b.j.f.c_.a;
         cVar2.b("SVGAParser", "================ " + str + " parser error ================");
         StringBuilder sb = new StringBuilder();
         sb.append(str);

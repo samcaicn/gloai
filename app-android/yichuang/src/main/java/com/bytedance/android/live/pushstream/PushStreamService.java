@@ -12,7 +12,7 @@ import com.bytedance.android.live.pushstream.monitor.PushStreamMonitorReport;
 import com.bytedance.android.live.pushstream.report.IPushStreamReport;
 import com.bytedance.android.live.pushstream.report.NewPushStreamReporter;
 import com.bytedance.android.live.pushstream.utils.PushStreamHelper;
-import com.bytedance.android.livesdk.chatroom.g.e;
+import com.bytedance.android.livesdk.chatroom.g_.e;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -77,14 +77,14 @@ public final class PushStreamService implements IPushStreamService {
     }
 
     @Override // com.bytedance.android.live.pushstream.IPushStreamService
-    public com.ss.avframework.livestreamv2.c.b createGuestClient(Context context, com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+    public com.ss.avframework.livestreamv2.c_.b createGuestClient(Context context, com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
         h a = new h.a((Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite")).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_stream_project_key, "string", "ttlive_stream_project_key"))).a((com.bytedance.android.live.pushstream.c.a) ZeusTransformUtils.preCheckCast(new PushStreamLogUploader(), com.bytedance.android.live.pushstream.c.a.class, "com.byted.broadcast.lite")).a((com.bytedance.android.live.pushstream.c.b) ZeusTransformUtils.preCheckCast(new PushStreamLoggerImpl(), com.bytedance.android.live.pushstream.c.b.class, "com.byted.broadcast.lite")).a(0).a((com.bytedance.android.live.pushstream.monitor.a) ZeusTransformUtils.preCheckCast(new PushStreamMonitorReport(), com.bytedance.android.live.pushstream.monitor.a.class, "com.byted.broadcast.lite")).a(true).a();
         l.b(a, "streamConfig");
         return createLiveStreamWithConfig(a).a(bVar);
     }
 
-    public com.bytedance.android.livesdk.chatroom.g.e createGuestAudioFactory(Context context) {
-        return (com.bytedance.android.livesdk.chatroom.g.e) ZeusTransformUtils.preCheckCast(new b(this, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite")), com.bytedance.android.livesdk.chatroom.g.e.class, "com.byted.broadcast.lite");
+    public com.bytedance.android.livesdk.chatroom.g_.e createGuestAudioFactory(Context context) {
+        return (com.bytedance.android.livesdk.chatroom.g_.e) ZeusTransformUtils.preCheckCast(new b(this, (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite")), com.bytedance.android.livesdk.chatroom.g_.e.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.live.pushstream.IPushStreamService
@@ -115,7 +115,7 @@ public final class PushStreamService implements IPushStreamService {
         com.bytedance.android.live.pushstream.b bVar2 = (com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite");
         l.d(surfaceView, "surfaceView");
         l.d(bVar2, "liveStream");
-        return (com.bytedance.android.live.pushstream.a.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.pushstream.a.b(surfaceView, bVar2), com.bytedance.android.live.pushstream.a.a.class, "com.byted.broadcast.lite");
+        return (com.bytedance.android.live.pushstream.a.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.live.pushstream.a.b(surfaceView, bVar2), com.bytedance.android.live.pushstream.a.a_.class, "com.byted.broadcast.lite");
     }
 
     @Override // com.bytedance.android.live.pushstream.IPushStreamService
@@ -129,26 +129,26 @@ public final class PushStreamService implements IPushStreamService {
     /* compiled from: PushStreamService.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u001e\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\b\u0086\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\u0002\u0010\u0004J\u0012\u0010\u0005\u001a\u0004\u0018\u00010\u00062\u0006\u0010\u0007\u001a\u00020\bH\u0016R\u0010\u0010\u0002\u001a\u0004\u0018\u00010\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\t"}, d2 = {"Lcom/bytedance/android/live/pushstream/PushStreamService$GuestAudioFactory;", "Lcom/bytedance/android/livesdk/chatroom/interact/LiveVideoClientFactory;", "mContext", "Landroid/content/Context;", "(Lcom/bytedance/android/live/pushstream/PushStreamService;Landroid/content/Context;)V", "create", "Lcom/ss/avframework/livestreamv2/core/Client;", "config", "Lcom/ss/avframework/livestreamv2/core/interact/model/InteractConfig;", "livepushstream-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public final class b implements com.bytedance.android.livesdk.chatroom.g.e {
+    public final class b implements com.bytedance.android.livesdk.chatroom.g_.e {
         final /* synthetic */ PushStreamService a;
         private final Context b;
 
-        @Override // com.bytedance.android.livesdk.chatroom.g.e
+        @Override // com.bytedance.android.livesdk.chatroom.g_.e
         public /* synthetic */ void b(boolean z) {
             e.CC.$default$b(this, z);
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.g.e
-        public /* synthetic */ com.ss.avframework.livestreamv2.c.j d() {
+        @Override // com.bytedance.android.livesdk.chatroom.g_.e
+        public /* synthetic */ com.ss.avframework.livestreamv2.c_.j d() {
             return e.CC.$default$d(this);
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.g.e
+        @Override // com.bytedance.android.livesdk.chatroom.g_.e
         public /* synthetic */ com.bytedance.android.live.pushstream.b e() {
             return e.CC.$default$e(this);
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.g.e
+        @Override // com.bytedance.android.livesdk.chatroom.g_.e
         public /* synthetic */ void f() {
             e.CC.$default$f(this);
         }
@@ -159,8 +159,8 @@ public final class PushStreamService implements IPushStreamService {
             this.b = ZeusTransformUtils.wrapperContext(context2, "com.byted.broadcast.lite");
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.g.e
-        public com.ss.avframework.livestreamv2.c.b a(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+        @Override // com.bytedance.android.livesdk.chatroom.g_.e
+        public com.ss.avframework.livestreamv2.c_.b a(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
             l.d(bVar, "config");
             h a = new h.a(this.b).a(an.a(ZeusTransformUtils.mapRes(R.string.ttlive_stream_project_key, "string", "ttlive_stream_project_key"))).a((com.bytedance.android.live.pushstream.c.a) ZeusTransformUtils.preCheckCast(new PushStreamLogUploader(), com.bytedance.android.live.pushstream.c.a.class, "com.byted.broadcast.lite")).a((com.bytedance.android.live.pushstream.c.b) ZeusTransformUtils.preCheckCast(new PushStreamLoggerImpl(), com.bytedance.android.live.pushstream.c.b.class, "com.byted.broadcast.lite")).a(0).a((com.bytedance.android.live.pushstream.monitor.a) ZeusTransformUtils.preCheckCast(new PushStreamMonitorReport(), com.bytedance.android.live.pushstream.monitor.a.class, "com.byted.broadcast.lite")).a(true).a();
             PushStreamService pushStreamService = this.a;

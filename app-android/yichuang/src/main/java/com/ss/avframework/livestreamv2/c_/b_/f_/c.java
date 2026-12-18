@@ -1,10 +1,10 @@
-package com.ss.avframework.livestreamv2.c.b.f;
+package com.ss.avframework.livestreamv2.c_.b_.f_;
 
 import android.content.Context;
-import com.ss.avframework.livestreamv2.c.b.f.e;
-import com.ss.avframework.livestreamv2.c.b.f.g;
-import com.ss.avframework.livestreamv2.c.b.f.h;
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.b_.f_.e;
+import com.ss.avframework.livestreamv2.c_.b_.f_.g;
+import com.ss.avframework.livestreamv2.c_.b_.f_.h;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
 
@@ -24,7 +24,7 @@ public class c implements a {
     /* renamed from: f, reason: collision with root package name */
     private final boolean f645f;
 
-    public c(Context context, com.ss.avframework.livestreamv2.c.b.e.b bVar) {
+    public c(Context context, com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
         Context context2 = (Context) ZeusTransformUtils.wrapperContextForParams(context, Context.class, "com.byted.broadcast.lite");
         this.f643d = bVar.H();
         boolean I = bVar.I();
@@ -40,7 +40,7 @@ public class c implements a {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public e.a a(j jVar) {
         e eVar = this.a;
         if (eVar != null) {
@@ -49,7 +49,7 @@ public class c implements a {
         return null;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public g.a b() {
         g gVar = this.c;
         if (gVar != null) {
@@ -58,7 +58,7 @@ public class c implements a {
         return null;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public Map<String, h.a> a() {
         h hVar = this.b;
         if (hVar != null) {
@@ -74,7 +74,7 @@ public class c implements a {
         return null;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public void c() {
         d f2 = f();
         if (f2 != null) {
@@ -82,7 +82,7 @@ public class c implements a {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public void d() {
         d f2 = f();
         if (f2 != null) {
@@ -90,7 +90,7 @@ public class c implements a {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public void e() {
         d f2 = f();
         if (f2 != null) {
@@ -98,7 +98,7 @@ public class c implements a {
         }
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.f.a
+    @Override // com.ss.avframework.livestreamv2.c_.b_.f_.a
     public void a(long[] jArr) {
         d f2 = f();
         if (f2 != null) {

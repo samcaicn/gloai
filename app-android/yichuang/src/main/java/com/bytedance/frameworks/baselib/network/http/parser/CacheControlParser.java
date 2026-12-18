@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class CacheControlParser {
-    private static final String REGEX = "\\s*([\\w\\-]+)\\s*(=)?\\s*(\\d+|\\\"([^\"\\\\]*(\\\\.[^\"\\\\]*)*)+\\\")?\\s*";
+    private static final String REGEX = "\\s*([\\w\\-]+)\\s*(=)?\\s*(\\d+|\\\\\"([^\"\\\\]*(\\\\.[^\"\\\\]*)*)+\\\\\")?\\s*";
     private static final Pattern pattern = Pattern.compile(REGEX);
     private HashMap<Directive, String> values = new HashMap<>();
 

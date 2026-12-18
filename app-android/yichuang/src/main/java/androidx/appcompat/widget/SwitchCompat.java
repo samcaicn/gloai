@@ -89,7 +89,7 @@ public class SwitchCompat extends CompoundButton {
 
         @Override // android.util.Property
         public void set(SwitchCompat switchCompat, Float f) {
-            switchCompat.setThumbPosition(f.floatValue());
+            switchCompat.setThumbPosition(glide.floatValue());
         }
     };
     private static final int[] CHECKED_STATE_SET = {R.attr.state_checked};

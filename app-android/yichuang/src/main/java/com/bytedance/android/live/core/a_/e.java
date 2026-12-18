@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.a;
+package com.bytedance.android.live.core.a_;
 
 import android.util.Pair;
 import com.bytedance.android.live.core.rxutils.j;
@@ -37,7 +37,7 @@ public class e<K, V> implements a<K, V> {
     }
 
     public e(long j) {
-        this(new BiFunction() { // from class: com.bytedance.android.live.core.a.-$$Lambda$e$G6FOQKRWvYme61dE0HTWCd940-o
+        this(new BiFunction() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$e$G6FOQKRWvYme61dE0HTWCd940-o
             public final Object apply(Object obj, Object obj2) {
                 Boolean c2;
                 c2 = e.c(obj, obj2);
@@ -52,13 +52,13 @@ public class e<K, V> implements a<K, V> {
     }
 
     public e(BiFunction<K, V, Boolean> biFunction, final long j) {
-        this($$Lambda$xBoVn13SZCoHoSge6MbRGOW0ytw.INSTANCE, (BiFunction) ZeusTransformUtils.wrapperContextForParams(biFunction, BiFunction.class, "com.byted.broadcast.lite"), new Function3() { // from class: com.bytedance.android.live.core.a.-$$Lambda$e$VqBvZb3gkvFOQ0eAnRhCq2Pg3-A
+        this($$Lambda$xBoVn13SZCoHoSge6MbRGOW0ytw.INSTANCE, (BiFunction) ZeusTransformUtils.wrapperContextForParams(biFunction, BiFunction.class, "com.byted.broadcast.lite"), new Function3() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$e$VqBvZb3gkvFOQ0eAnRhCq2Pg3-A
             public final Object apply(Object obj, Object obj2, Object obj3) {
                 Boolean a2;
                 a2 = e.a(j, obj, obj2, (Long) obj3);
                 return a2;
             }
-        }, new BiFunction() { // from class: com.bytedance.android.live.core.a.-$$Lambda$e$4MlEzI6wtuJs5IWRGNl_aJWD_no
+        }, new BiFunction() { // from class: com.bytedance.android.live.core.a_.-$$Lambda$e$4MlEzI6wtuJs5IWRGNl_aJWD_no
             public final Object apply(Object obj, Object obj2) {
                 Object b2;
                 b2 = e.b(obj, obj2);
@@ -85,7 +85,7 @@ public class e<K, V> implements a<K, V> {
         this.d = biFunction4;
     }
 
-    @Override // com.bytedance.android.live.core.a.a
+    @Override // com.bytedance.android.live.core.a_.a
     public void a(K k, V v) {
         Object obj;
         if (((Boolean) ZeusTransformUtils.preCheckCast(j.a(this.f3290b, k, v), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
@@ -107,12 +107,12 @@ public class e<K, V> implements a<K, V> {
         }
     }
 
-    @Override // com.bytedance.android.live.core.a.a
+    @Override // com.bytedance.android.live.core.a_.a
     public void delete(K k) {
         this.e.remove(j.a((Function<K, R>) this.f3289a, k));
     }
 
-    @Override // com.bytedance.android.live.core.a.a
+    @Override // com.bytedance.android.live.core.a_.a
     public V a(K k) {
         Pair pair = (Pair) ZeusTransformUtils.preCheckCast(this.e.get(j.a((Function<K, R>) this.f3289a, k)), Pair.class, "com.byted.broadcast.lite");
         if (pair == null || ((Boolean) ZeusTransformUtils.preCheckCast(j.a(this.f3291c, k, pair.first, pair.second), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {

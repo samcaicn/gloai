@@ -10,8 +10,8 @@ import com.bytedance.android.livesdk.message.model.i;
 import com.bytedance.android.livesdk.message.model.s;
 import com.bytedance.android.livesdk.utils.ba;
 import com.bytedance.android.livesdkapi.depend.message.MessageType;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -71,9 +71,9 @@ public class a implements g {
         this.b.add((InterfaceC0058a) ZeusTransformUtils.wrapperContextForParams(interfaceC0058a, InterfaceC0058a.class, "com.byted.broadcast.lite"));
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         User a;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (a()) {
             int i = AnonymousClass1.a[((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite")).getMessageType().ordinal()];
             if (i == 1) {

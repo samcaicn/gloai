@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.a;
+package com.bytedance.android.live.core.a_;
 
 /* compiled from: Cache.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */

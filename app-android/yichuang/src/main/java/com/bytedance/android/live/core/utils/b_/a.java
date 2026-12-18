@@ -1,14 +1,14 @@
-package com.bytedance.android.live.core.utils.b;
+package com.bytedance.android.live.core.utils.b_;
 
 import android.app.Activity;
 import android.content.Context;
 import android.os.Build;
 import android.util.Log;
 import android.view.View;
-import com.bytedance.android.live.core.utils.b.a.e;
-import com.bytedance.android.live.core.utils.b.a.f;
-import com.bytedance.android.live.core.utils.b.a.g;
-import com.bytedance.android.live.core.utils.b.a.h;
+import com.bytedance.android.live.core.utils.b_.a_.e;
+import com.bytedance.android.live.core.utils.b_.a_.f;
+import com.bytedance.android.live.core.utils.b_.a_.g;
+import com.bytedance.android.live.core.utils.b_.a_.h;
 import com.ss.alog.middleware.ALogService;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
@@ -20,22 +20,22 @@ import java.util.Map;
 public class a {
 
     /* renamed from: a, reason: collision with root package name */
-    static Map<String, c> f3638a = new HashMap<String, c>() { // from class: com.bytedance.android.live.core.utils.b.a.1
+    static Map<String, c> f3638a = new HashMap<String, c>() { // from class: com.bytedance.android.live.core.utils.b_.a_.1
         {
             put("OPPO", new e());
             put("VIVO", new g());
-            put("HISENSE", new com.bytedance.android.live.core.utils.b.a.b());
-            put("HUAWEI", new com.bytedance.android.live.core.utils.b.a.d());
+            put("HISENSE", new com.bytedance.android.live.core.utils.b_.a_.b());
+            put("HUAWEI", new com.bytedance.android.live.core.utils.b_.a_.d());
             put("XIAOMI", new h());
-            put("ASUS", new com.bytedance.android.live.core.utils.b.a.a());
+            put("ASUS", new com.bytedance.android.live.core.utils.b_.a_.a());
             put("ONEPLUS", new f());
         }
     };
 
     /* renamed from: b, reason: collision with root package name */
-    static Map<String, c> f3639b = new HashMap<String, c>() { // from class: com.bytedance.android.live.core.utils.b.a.2
+    static Map<String, c> f3639b = new HashMap<String, c>() { // from class: com.bytedance.android.live.core.utils.b_.a_.2
         {
-            put("HONOR", new com.bytedance.android.live.core.utils.b.a.c());
+            put("HONOR", new com.bytedance.android.live.core.utils.b_.a_.c());
         }
     };
 

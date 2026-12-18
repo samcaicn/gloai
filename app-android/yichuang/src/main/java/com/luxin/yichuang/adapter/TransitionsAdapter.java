@@ -8,8 +8,8 @@ import android.widget.TextView;
 import com.chad.library.adapter.base.BaseQuickAdapter;
 import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
-import f.r.a.d.j;
-import f.r.a.p.x;
+import glide.r_.a.d.j;
+import glide.r_.a.p.x;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -30,7 +30,7 @@ public class TransitionsAdapter extends BaseQuickAdapter<String, BaseViewHolder>
             if (TransitionsAdapter.this.e) {
                 q.a.a.c.c().l(new j("该动画限时体验已到期！请先在直播端开通SVIP！"));
             } else {
-                f.r.a.g.e.n("动画体验");
+                glide.r_.a.g.e.n("动画体验");
             }
         }
     }
@@ -303,7 +303,7 @@ public class TransitionsAdapter extends BaseQuickAdapter<String, BaseViewHolder>
             TextView textView3 = (TextView) baseViewHolder.getView(R.id.tv_p_skip_location);
             textView3.setVisibility(8);
             if (str.equals("skip_location_1") || str.equals("skip_location_2")) {
-                textView3.setText(f.r.a.b.b.a(str));
+                textView3.setText(glide.r_.a.b.b.a(str));
                 textView3.setVisibility(0);
                 imageView.setImageResource(R.color.bg_3F3764);
                 baseViewHolder.setText(2131364696, "移动缩放");
@@ -472,16 +472,16 @@ public class TransitionsAdapter extends BaseQuickAdapter<String, BaseViewHolder>
     }
 
     public final void c(TextView textView, View view, String str) {
-        if (!f.w.a.b.b.a && !f.w.a.b.b.c && !f.w.a.b.b.b) {
+        if (!glide.w_.a.b.b.a && !glide.w_.a.b.b.c && !glide.w_.a.b.b.b) {
             textView.setVisibility(0);
-            if (f.w.a.b.b.f416f) {
+            if (glide.w_.a.b.b.f416f) {
                 textView.setText("限时体验中");
             } else {
                 textView.setText("体验已到期");
                 view.setVisibility(0);
             }
         }
-        if (TextUtils.equals(str, "移动缩放") && f.w.a.b.b.d) {
+        if (TextUtils.equals(str, "移动缩放") && glide.w_.a.b.b.d) {
             textView.setVisibility(8);
             view.setVisibility(8);
         }

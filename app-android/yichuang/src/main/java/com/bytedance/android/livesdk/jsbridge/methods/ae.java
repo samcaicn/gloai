@@ -28,14 +28,14 @@ public class ae extends com.bytedance.ies.web.jsbridge2.f<a, Object> {
         }
         ((ILiveDouPlusService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(ILiveDouPlusService.class), ILiveDouPlusService.class, "com.byted.broadcast.lite")).showDouPlusLiveEntry(currentRoom.author().getId(), currentRoom.getId(), aVar.b, new Observer() { // from class: com.bytedance.android.livesdk.jsbridge.methods.-$$Lambda$ae$ZJf1hpOTEapJe6670M2kNnABJz0
             public final void onChanged(Object obj) {
-                ae.this.a(gVar, aVar, iLiveDouPlusService, (com.bytedance.android.live.base.model.c.a) obj);
+                ae.this.a(gVar, aVar, iLiveDouPlusService, (com.bytedance.android.live.base.model.c_.a) obj);
             }
         });
         return null;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void a(com.bytedance.ies.web.jsbridge2.g gVar, a aVar, ILiveDouPlusService iLiveDouPlusService, com.bytedance.android.live.base.model.c.a aVar2) {
+    public /* synthetic */ void a(com.bytedance.ies.web.jsbridge2.g gVar, a aVar, ILiveDouPlusService iLiveDouPlusService, com.bytedance.android.live.base.model.c_.a aVar2) {
         ILiveDouPlusService iLiveDouPlusService2 = (ILiveDouPlusService) ZeusTransformUtils.wrapperContextForParams(iLiveDouPlusService, ILiveDouPlusService.class, "com.byted.broadcast.lite");
         if (aVar2 == null || !aVar2.a) {
             if (NetworkUtils.isNetworkAvailable((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(gVar.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"))) {

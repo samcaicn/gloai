@@ -9,13 +9,13 @@ import androidx.paging.PagedList;
 import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.live.base.model.media.IPlayable;
-import com.bytedance.android.live.core.a.g;
-import com.bytedance.android.live.core.e.b.d;
+import com.bytedance.android.live.core.a_.g;
+import com.bytedance.android.live.core.e.b_.d;
 import com.bytedance.android.live.core.feed.FeedApi;
 import com.bytedance.android.live.core.rxutils.j;
 import com.bytedance.android.live.core.utils.ab;
 import com.bytedance.android.livesdk.feed.a;
-import com.bytedance.android.livesdk.feed.k.c;
+import com.bytedance.android.livesdk.feed.k_.c;
 import com.bytedance.android.livesdk.feed.repository.FeedRepository;
 import com.bytedance.android.livesdk.feed.repository.IFeedRepository;
 import com.bytedance.android.livesdk.feed.setting.LiveFeedSettings;
@@ -43,21 +43,21 @@ import java.util.concurrent.TimeUnit;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public class FeedRepository extends BaseFeedRepository implements com.bytedance.android.livesdk.feed.a, IFeedRepository {
     protected final FeedApi a;
-    protected final com.bytedance.android.live.core.a.a<c, com.bytedance.android.live.base.model.feed.a> b;
+    protected final com.bytedance.android.live.core.a_.a<c, com.bytedance.android.live.base.model.feed.a> b;
     protected IFeedRepository.a c;
-    protected com.bytedance.android.livesdk.feed.k.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k.b> d;
+    protected com.bytedance.android.livesdk.feed.k_.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k_.b> d;
     protected PublishSubject<Object> e;
     protected PublishSubject<String> f;
     protected PublishSubject<List<ImageModel>> g;
     protected PublishSubject<Pair<String, String>> h;
     protected PublishSubject<String> i;
-    protected final com.bytedance.android.livesdk.feed.g.a j;
+    protected final com.bytedance.android.livesdk.feed.g_.a j;
     protected com.bytedance.android.live.core.e.b<FeedItem> k;
     protected int l;
-    protected final com.bytedance.android.live.core.a.a<Long, Integer> m;
-    protected com.bytedance.android.livesdk.feed.c.b n;
+    protected final com.bytedance.android.live.core.a_.a<Long, Integer> m;
+    protected com.bytedance.android.livesdk.feed.c_.b n;
     private a r;
-    private com.bytedance.android.livesdk.feed.d.a s;
+    private com.bytedance.android.livesdk.feed.d_.a s;
     private String t;
     private boolean u;
 
@@ -69,34 +69,34 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public FeedRepository(com.bytedance.android.livesdk.feed.c.b r3, com.bytedance.android.live.core.feed.FeedApi r4, com.bytedance.android.live.core.a.a<com.bytedance.android.livesdk.feed.k.c, com.bytedance.android.live.base.model.feed.a> r5, com.bytedance.android.live.core.a.b<com.bytedance.android.livesdk.feed.k.c, com.bytedance.android.live.base.model.feed.FeedItem> r6, com.bytedance.android.live.core.a.a<java.lang.Long, java.lang.Integer> r7, com.bytedance.android.livesdk.feed.g.a r8, com.bytedance.android.livesdk.feed.l.b r9, com.bytedance.android.livesdk.feed.d.a r10) {
+    public FeedRepository(com.bytedance.android.livesdk.feed.c_.b r3, com.bytedance.android.live.core.feed.FeedApi r4, com.bytedance.android.live.core.a_.a<com.bytedance.android.livesdk.feed.k_.c, com.bytedance.android.live.base.model.feed.a> r5, com.bytedance.android.live.core.a_.b<com.bytedance.android.livesdk.feed.k_.c, com.bytedance.android.live.base.model.feed.FeedItem> r6, com.bytedance.android.live.core.a_.a<java.lang.Long, java.lang.Integer> r7, com.bytedance.android.livesdk.feed.g_.a r8, com.bytedance.android.livesdk.feed.l_.b r9, com.bytedance.android.livesdk.feed.d_.a r10) {
         /*
             r2 = this;
-            java.lang.Class<com.bytedance.android.livesdk.feed.c.b> r0 = com.bytedance.android.livesdk.feed.c.b.class
+            java.lang.Class<com.bytedance.android.livesdk.feed.c_.b> r0 = com.bytedance.android.livesdk.feed.c_.b.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            com.bytedance.android.livesdk.feed.c.b r3 = (com.bytedance.android.livesdk.feed.c.b) r3
+            com.bytedance.android.livesdk.feed.c_.b r3 = (com.bytedance.android.livesdk.feed.c_.b) r3
             java.lang.Class<com.bytedance.android.live.core.feed.FeedApi> r0 = com.bytedance.android.live.core.feed.FeedApi.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
             com.bytedance.android.live.core.feed.FeedApi r4 = (com.bytedance.android.live.core.feed.FeedApi) r4
-            java.lang.Class<com.bytedance.android.live.core.a.a> r0 = com.bytedance.android.live.core.a.a.class
+            java.lang.Class<com.bytedance.android.live.core.a_.a> r0 = com.bytedance.android.live.core.a_.a.class
             java.lang.Object r5 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r5, r0, r1)
-            com.bytedance.android.live.core.a.a r5 = (com.bytedance.android.live.core.a.a) r5
-            java.lang.Class<com.bytedance.android.live.core.a.b> r0 = com.bytedance.android.live.core.a.b.class
+            com.bytedance.android.live.core.a_.a r5 = (com.bytedance.android.live.core.a_.a) r5
+            java.lang.Class<com.bytedance.android.live.core.a_.b> r0 = com.bytedance.android.live.core.a_.b.class
             java.lang.Object r6 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r6, r0, r1)
-            com.bytedance.android.live.core.a.b r6 = (com.bytedance.android.live.core.a.b) r6
-            java.lang.Class<com.bytedance.android.live.core.a.a> r0 = com.bytedance.android.live.core.a.a.class
+            com.bytedance.android.live.core.a_.b r6 = (com.bytedance.android.live.core.a_.b) r6
+            java.lang.Class<com.bytedance.android.live.core.a_.a> r0 = com.bytedance.android.live.core.a_.a.class
             java.lang.Object r7 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r7, r0, r1)
-            com.bytedance.android.live.core.a.a r7 = (com.bytedance.android.live.core.a.a) r7
-            java.lang.Class<com.bytedance.android.livesdk.feed.g.a> r0 = com.bytedance.android.livesdk.feed.g.a.class
+            com.bytedance.android.live.core.a_.a r7 = (com.bytedance.android.live.core.a_.a) r7
+            java.lang.Class<com.bytedance.android.livesdk.feed.g_.a> r0 = com.bytedance.android.livesdk.feed.g_.a.class
             java.lang.Object r8 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r8, r0, r1)
-            com.bytedance.android.livesdk.feed.g.a r8 = (com.bytedance.android.livesdk.feed.g.a) r8
-            java.lang.Class<com.bytedance.android.livesdk.feed.l.b> r0 = com.bytedance.android.livesdk.feed.l.b.class
+            com.bytedance.android.livesdk.feed.g_.a r8 = (com.bytedance.android.livesdk.feed.g_.a) r8
+            java.lang.Class<com.bytedance.android.livesdk.feed.l_.b> r0 = com.bytedance.android.livesdk.feed.l_.b.class
             java.lang.Object r9 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r9, r0, r1)
-            com.bytedance.android.livesdk.feed.l.b r9 = (com.bytedance.android.livesdk.feed.l.b) r9
-            java.lang.Class<com.bytedance.android.livesdk.feed.d.a> r0 = com.bytedance.android.livesdk.feed.d.a.class
+            com.bytedance.android.livesdk.feed.l_.b r9 = (com.bytedance.android.livesdk.feed.l_.b) r9
+            java.lang.Class<com.bytedance.android.livesdk.feed.d_.a> r0 = com.bytedance.android.livesdk.feed.d_.a.class
             java.lang.Object r10 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r10, r0, r1)
-            com.bytedance.android.livesdk.feed.d.a r10 = (com.bytedance.android.livesdk.feed.d.a) r10
+            com.bytedance.android.livesdk.feed.d_.a r10 = (com.bytedance.android.livesdk.feed.d_.a) r10
             r2.<init>(r3, r9, r6)
             io.reactivex.subjects.PublishSubject r6 = io.reactivex.subjects.PublishSubject.create()
             r2.e = r6
@@ -125,7 +125,7 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
             r2.a(r3)
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.repository.FeedRepository.<init>(com.bytedance.android.livesdk.feed.c.b, com.bytedance.android.live.core.feed.FeedApi, com.bytedance.android.live.core.a.a, com.bytedance.android.live.core.a.b, com.bytedance.android.live.core.a.a, com.bytedance.android.livesdk.feed.g.a, com.bytedance.android.livesdk.feed.l.b, com.bytedance.android.livesdk.feed.d.a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.repository.FeedRepository.<init>(com.bytedance.android.livesdk.feed.c_.b, com.bytedance.android.live.core.feed.FeedApi, com.bytedance.android.live.core.a_.a, com.bytedance.android.live.core.a_.b, com.bytedance.android.live.core.a_.a, com.bytedance.android.livesdk.feed.g_.a, com.bytedance.android.livesdk.feed.l_.b, com.bytedance.android.livesdk.feed.d_.a):void");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -134,7 +134,7 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
     }
 
     @Override // com.bytedance.android.livesdk.feed.repository.IFeedRepository
-    public com.bytedance.android.livesdk.feed.k.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k.b> a(String str, Map<String, Object> map) {
+    public com.bytedance.android.livesdk.feed.k_.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k_.b> a(String str, Map<String, Object> map) {
         this.r = new a(str, this.a, this.j, this.n, this.h, this, this.i, this.f, o(), new a.InterfaceC0108a() { // from class: com.bytedance.android.livesdk.feed.repository.-$$Lambda$FeedRepository$kAPzoCfnKCYoz5ez4eqE8b-J0Bc
             @Override // com.bytedance.android.livesdk.feed.repository.FeedRepository.a.InterfaceC0108a
             public final void onItemGet(List list, boolean z) {
@@ -142,7 +142,7 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
             }
         }, this.s, this.c.a(), this.g, (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite"));
         com.bytedance.android.live.core.e.b<FeedItem> r = new d().a(this.r).a(this.c.a()).a(this.p, this.b).a(new PagedList.Config.Builder().setEnablePlaceholders(false).setPageSize(c()).setInitialLoadSizeHint(c()).setPrefetchDistance(d()).build()).r();
-        this.d = new com.bytedance.android.livesdk.feed.k.a<>(r, new com.bytedance.android.livesdk.feed.k.b());
+        this.d = new com.bytedance.android.livesdk.feed.k_.a<>(r, new com.bytedance.android.livesdk.feed.k_.b());
         this.k = r;
         r.c().observeForever(new Observer() { // from class: com.bytedance.android.livesdk.feed.repository.-$$Lambda$FeedRepository$9WGU7bUq3om_MZAwvI4gIqdaaiY
             public final void onChanged(Object obj) {
@@ -167,7 +167,7 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
     }
 
     @Override // com.bytedance.android.livesdk.feed.repository.BaseFeedRepository, com.bytedance.android.livesdk.feed.repository.IFeedRepository
-    public com.bytedance.android.livesdk.feed.k.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k.b> query() {
+    public com.bytedance.android.livesdk.feed.k_.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k_.b> query() {
         return this.d;
     }
 
@@ -271,7 +271,7 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
     }
 
     @Override // com.bytedance.android.livesdk.feed.repository.IFeedRepository
-    public com.bytedance.android.livesdk.feed.c.b h() {
+    public com.bytedance.android.livesdk.feed.c_.b h() {
         return this.n;
     }
 
@@ -302,7 +302,7 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    public static class a implements com.bytedance.android.live.core.e.c.b<FeedItem> {
+    public static class a implements com.bytedance.android.live.core.e.c_.b<FeedItem> {
         PublishSubject<String> a;
         PublishSubject<String> b;
         private int c;
@@ -311,11 +311,11 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
         private FeedApi f;
         private String g;
         private String h;
-        private com.bytedance.android.livesdk.feed.g.a i;
+        private com.bytedance.android.livesdk.feed.g_.a i;
         private InterfaceC0108a j;
-        private com.bytedance.android.livesdk.feed.c.b k;
+        private com.bytedance.android.livesdk.feed.c_.b k;
         private long l;
-        private com.bytedance.android.livesdk.feed.d.a m;
+        private com.bytedance.android.livesdk.feed.d_.a m;
         private c n;
         private com.bytedance.android.livesdk.feed.a o;
         private PublishSubject<List<ImageModel>> p;
@@ -332,13 +332,13 @@ public class FeedRepository extends BaseFeedRepository implements com.bytedance.
         public static /* synthetic */ void a(Throwable th) throws Exception {
         }
 
-        a(String str, FeedApi feedApi, com.bytedance.android.livesdk.feed.g.a aVar, com.bytedance.android.livesdk.feed.c.b bVar, PublishSubject<Pair<String, String>> publishSubject, com.bytedance.android.livesdk.feed.a aVar2, PublishSubject<String> publishSubject2, PublishSubject<String> publishSubject3, String str2, InterfaceC0108a interfaceC0108a, com.bytedance.android.livesdk.feed.d.a aVar3, c cVar, PublishSubject<List<ImageModel>> publishSubject4, Map<String, Object> map) {
+        a(String str, FeedApi feedApi, com.bytedance.android.livesdk.feed.g_.a aVar, com.bytedance.android.livesdk.feed.c_.b bVar, PublishSubject<Pair<String, String>> publishSubject, com.bytedance.android.livesdk.feed.a aVar2, PublishSubject<String> publishSubject2, PublishSubject<String> publishSubject3, String str2, InterfaceC0108a interfaceC0108a, com.bytedance.android.livesdk.feed.d_.a aVar3, c cVar, PublishSubject<List<ImageModel>> publishSubject4, Map<String, Object> map) {
             FeedApi feedApi2 = (FeedApi) ZeusTransformUtils.wrapperContextForParams(feedApi, FeedApi.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.feed.g.a aVar4 = (com.bytedance.android.livesdk.feed.g.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.g.a.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.feed.c.b bVar2 = (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.feed.g_.a aVar4 = (com.bytedance.android.livesdk.feed.g_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.g_.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.feed.c_.b bVar2 = (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite");
             com.bytedance.android.livesdk.feed.a aVar5 = (com.bytedance.android.livesdk.feed.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.a.class, "com.byted.broadcast.lite");
             InterfaceC0108a interfaceC0108a2 = (InterfaceC0108a) ZeusTransformUtils.wrapperContextForParams(interfaceC0108a, InterfaceC0108a.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.feed.d.a aVar6 = (com.bytedance.android.livesdk.feed.d.a) ZeusTransformUtils.wrapperContextForParams(aVar3, com.bytedance.android.livesdk.feed.d.a.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.feed.d_.a aVar6 = (com.bytedance.android.livesdk.feed.d_.a) ZeusTransformUtils.wrapperContextForParams(aVar3, com.bytedance.android.livesdk.feed.d_.a.class, "com.byted.broadcast.lite");
             Map<String, Object> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
             this.g = "enter_auto";
             this.h = "feed_loadmore";

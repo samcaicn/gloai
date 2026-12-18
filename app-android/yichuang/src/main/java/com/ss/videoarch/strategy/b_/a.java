@@ -1,4 +1,4 @@
-package com.ss.videoarch.strategy.b;
+package com.ss.videoarch.strategy.b_;
 
 import android.text.TextUtils;
 import android.util.Pair;

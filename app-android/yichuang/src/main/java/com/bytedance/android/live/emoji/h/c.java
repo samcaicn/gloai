@@ -19,11 +19,11 @@ public class c extends ConstraintLayout implements com.bytedance.android.live.em
     private RecyclerView f4207a;
 
     /* renamed from: b, reason: collision with root package name */
-    private com.bytedance.android.live.emoji.a.a f4208b;
+    private com.bytedance.android.live.emoji.a_.a f4208b;
 
     /* renamed from: c, reason: collision with root package name */
     private RtlViewPagerShower f4209c;
-    private com.bytedance.android.live.emoji.api.a.a d;
+    private com.bytedance.android.live.emoji.api.a_.a d;
     private int e;
     private int f;
     private int g;
@@ -54,8 +54,8 @@ public class c extends ConstraintLayout implements com.bytedance.android.live.em
         throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.emoji.h.c.<init>(android.content.Context):void");
     }
 
-    public void setOnEmojiSelectListener(com.bytedance.android.live.emoji.api.a.a aVar) {
-        this.d = (com.bytedance.android.live.emoji.api.a.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.emoji.api.a.a.class, "com.byted.broadcast.lite");
+    public void setOnEmojiSelectListener(com.bytedance.android.live.emoji.api.a_.a aVar) {
+        this.d = (com.bytedance.android.live.emoji.api.a_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.live.emoji.api.a_.a.class, "com.byted.broadcast.lite");
     }
 
     private int getLayoutResource() {
@@ -77,7 +77,7 @@ public class c extends ConstraintLayout implements com.bytedance.android.live.em
     private void a() {
         this.f4207a = (RecyclerView) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.list, "id", "list")), RecyclerView.class, "com.byted.broadcast.lite");
         this.f4209c = (RtlViewPagerShower) ZeusTransformUtils.preCheckCast(findViewById(ZeusTransformUtils.mapRes(R.id.pager_bottom_shower, "id", "pager_bottom_shower")), RtlViewPagerShower.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.emoji.a.a aVar = new com.bytedance.android.live.emoji.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.i, this.j, this.h, this.l);
+        com.bytedance.android.live.emoji.a_.a aVar = new com.bytedance.android.live.emoji.a_.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), this.i, this.j, this.h, this.l);
         this.f4208b = aVar;
         aVar.a(this);
         this.f4207a.setAdapter(this.f4208b);
@@ -90,11 +90,11 @@ public class c extends ConstraintLayout implements com.bytedance.android.live.em
     }
 
     private void b() {
-        a(com.bytedance.android.live.emoji.a.a().b());
+        a(com.bytedance.android.live.emoji.a_.a().b());
     }
 
-    private void a(List<com.bytedance.android.live.base.model.d.a> list) {
-        List<com.bytedance.android.live.base.model.d.a> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
+    private void a(List<com.bytedance.android.live.base.model.d_.a> list) {
+        List<com.bytedance.android.live.base.model.d_.a> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (Lists.isEmpty(list2)) {
             return;
         }
@@ -151,7 +151,7 @@ public class c extends ConstraintLayout implements com.bytedance.android.live.em
     }
 
     @Override // com.bytedance.android.live.emoji.c.a
-    public void a(com.bytedance.android.live.base.model.d.a aVar) {
+    public void a(com.bytedance.android.live.base.model.d_.a aVar) {
         if (aVar == null || this.d == null) {
             return;
         }

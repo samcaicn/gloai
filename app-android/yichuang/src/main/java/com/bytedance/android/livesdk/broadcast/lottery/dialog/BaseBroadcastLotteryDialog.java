@@ -26,7 +26,7 @@ import kotlin.u;
 
 /* compiled from: BaseBroadcastLotteryDialog.kt */
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000h\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0010\u000b\n\u0002\b\t\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0005\n\u0002\u0010\r\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\b&\u0018\u0000 B2\u00020\u0001:\u0001BB\u000f\b\u0016\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0002\u0010\u0004B\u0017\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0001\u0010\u0005\u001a\u00020\u0006¢\u0006\u0002\u0010\u0007J\b\u0010%\u001a\u00020&H\u0004J\b\u0010'\u001a\u00020&H\u0015J\b\u0010(\u001a\u00020&H\u0004J\u0012\u0010)\u001a\u00020&2\b\u0010*\u001a\u0004\u0018\u00010+H\u0002J\u0012\u0010,\u001a\u00020&2\b\u0010-\u001a\u0004\u0018\u00010.H\u0014J\u0010\u0010/\u001a\u00020&2\u0006\u00100\u001a\u00020\u001cH\u0014J\b\u00101\u001a\u00020&H\u0014J\u0012\u00102\u001a\u00020&2\b\u00103\u001a\u0004\u0018\u000104H\u0016J\u001e\u00105\u001a\u00020&2\u0006\u00106\u001a\u0002072\f\u00108\u001a\b\u0012\u0004\u0012\u00020&09H\u0004J\u001f\u0010:\u001a\u0002H;\"\b\b\u0000\u0010;*\u00020\u00142\u0006\u0010<\u001a\u0002H;H\u0004¢\u0006\u0002\u0010=J\u0010\u0010:\u001a\u00020\u00142\u0006\u0010>\u001a\u00020\u0006H\u0004J\u0010\u0010?\u001a\u00020&2\u0006\u0010@\u001a\u000207H\u0004J\u0016\u0010A\u001a\u00020&2\f\u00108\u001a\b\u0012\u0004\u0012\u00020&09H\u0004R\u001b\u0010\b\u001a\u00020\t8DX\u0084\u0084\u0002¢\u0006\f\n\u0004\b\f\u0010\r\u001a\u0004\b\n\u0010\u000bR\u001b\u0010\u000e\u001a\u00020\u000f8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u0012\u0010\r\u001a\u0004\b\u0010\u0010\u0011R\u001b\u0010\u0013\u001a\u00020\u00148DX\u0084\u0084\u0002¢\u0006\f\n\u0004\b\u0017\u0010\r\u001a\u0004\b\u0015\u0010\u0016R\u001b\u0010\u0018\u001a\u00020\u000f8BX\u0082\u0084\u0002¢\u0006\f\n\u0004\b\u001a\u0010\r\u001a\u0004\b\u0019\u0010\u0011R\u001a\u0010\u001b\u001a\u00020\u001cX\u0084\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u001b\u0010\u001d\"\u0004\b\u001e\u0010\u001fR\u001a\u0010 \u001a\u00020\u0006X\u0084\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\"\"\u0004\b#\u0010$¨\u0006C"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/BaseBroadcastLotteryDialog;", "Landroid/app/Dialog;", "context", "Landroid/content/Context;", "(Landroid/content/Context;)V", "themeResId", "", "(Landroid/content/Context;I)V", "bottomBtn", "Landroid/widget/TextView;", "getBottomBtn", "()Landroid/widget/TextView;", "bottomBtn$delegate", "Lkotlin/Lazy;", "bottomBtnGroup", "Landroid/view/ViewGroup;", "getBottomBtnGroup", "()Landroid/view/ViewGroup;", "bottomBtnGroup$delegate", "closeBtn", "Landroid/view/View;", "getCloseBtn", "()Landroid/view/View;", "closeBtn$delegate", "errorGroup", "getErrorGroup", "errorGroup$delegate", "isNetworkFetching", "", "()Z", "setNetworkFetching", "(Z)V", "orientation", "getOrientation", "()I", "setOrientation", "(I)V", "checkOrientation", "", "close", "hideBottomBtn", "onConfigurationChanged", "newConfig", "Landroid/content/res/Configuration;", "onCreate", "savedInstanceState", "Landroid/os/Bundle;", "onOrientationChanged", "isPortrait", "onStart", "setTitle", IHostAction.BUNDLE_TITLE, "", "showBottomBtn", "text", "", "onClick", "Lkotlin/Function0;", "showContentLayout", "T", "contentView", "(Landroid/view/View;)Landroid/view/View;", "layoutId", "showEmpty", "emptyText", "showLoadingError", "Companion", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-/* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a, reason: from Kotlin metadata */
+/* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public abstract class BaseBroadcastLotteryDialog extends Dialog {
     public static final a a = new a(null);
@@ -72,28 +72,28 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
             java.lang.String r0 = "context"
             kotlin.jvm.internal.l.d(r3, r0)
             r2.<init>(r3, r4)
-            com.bytedance.android.livesdk.broadcast.d.a.a$e r3 = new com.bytedance.android.livesdk.broadcast.d.a.a$e
+            com.bytedance.android.livesdk.broadcast.d.a_.a$e r3 = new com.bytedance.android.livesdk.broadcast.d.a_.a$e
             r3.<init>()
             java.lang.Class<kotlin.jvm.functions.Function0> r4 = kotlin.jvm.functions.Function0.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
             kotlin.jvm.functions.Function0 r3 = (kotlin.jvm.functions.Function0) r3
             kotlin.g r3 = kotlin.h.a(r3)
             r2.b = r3
-            com.bytedance.android.livesdk.broadcast.d.a.a$d r3 = new com.bytedance.android.livesdk.broadcast.d.a.a$d
+            com.bytedance.android.livesdk.broadcast.d.a_.a$d r3 = new com.bytedance.android.livesdk.broadcast.d.a_.a$d
             r3.<init>()
             java.lang.Class<kotlin.jvm.functions.Function0> r4 = kotlin.jvm.functions.Function0.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
             kotlin.jvm.functions.Function0 r3 = (kotlin.jvm.functions.Function0) r3
             kotlin.g r3 = kotlin.h.a(r3)
             r2.c = r3
-            com.bytedance.android.livesdk.broadcast.d.a.a$c r3 = new com.bytedance.android.livesdk.broadcast.d.a.a$c
+            com.bytedance.android.livesdk.broadcast.d.a_.a$c r3 = new com.bytedance.android.livesdk.broadcast.d.a_.a$c
             r3.<init>()
             java.lang.Class<kotlin.jvm.functions.Function0> r4 = kotlin.jvm.functions.Function0.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
             kotlin.jvm.functions.Function0 r3 = (kotlin.jvm.functions.Function0) r3
             kotlin.g r3 = kotlin.h.a(r3)
             r2.e = r3
-            com.bytedance.android.livesdk.broadcast.d.a.a$b r3 = new com.bytedance.android.livesdk.broadcast.d.a.a$b
+            com.bytedance.android.livesdk.broadcast.d.a_.a$b r3 = new com.bytedance.android.livesdk.broadcast.d.a_.a$b
             r3.<init>()
             java.lang.Class<kotlin.jvm.functions.Function0> r4 = kotlin.jvm.functions.Function0.class
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
@@ -131,7 +131,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002¢\u0006\u0002\u0010\u0002R\u0011\u0010\u0003\u001a\u00020\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u0005\u0010\u0006¨\u0006\u0007"}, d2 = {"Lcom/bytedance/android/livesdk/broadcast/lottery/dialog/BaseBroadcastLotteryDialog$Companion;", "", "()V", "TYPEFACE_500", "Landroid/graphics/Typeface;", "getTYPEFACE_500", "()Landroid/graphics/Typeface;", "livesdk_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$a */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$a */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class a {
         private a() {
@@ -154,7 +154,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "Landroid/view/ViewGroup;", "kotlin.jvm.PlatformType", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$e */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$e */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class e extends m implements Function0<ViewGroup> {
         e() {
@@ -169,7 +169,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "Landroid/view/View;", "kotlin.jvm.PlatformType", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$d */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$d */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class d extends m implements Function0<View> {
         d() {
@@ -193,7 +193,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "Landroid/view/ViewGroup;", "kotlin.jvm.PlatformType", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$c */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$c */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class c extends m implements Function0<ViewGroup> {
         c() {
@@ -208,7 +208,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\n\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\n \u0002*\u0004\u0018\u00010\u00010\u0001H\n¢\u0006\u0002\b\u0003"}, d2 = {"<anonymous>", "Landroid/widget/TextView;", "kotlin.jvm.PlatformType", "invoke"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$b */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$b */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class b extends m implements Function0<TextView> {
         b() {
@@ -246,7 +246,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0018\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\b\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u00032\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\u00062\u0006\u0010\t\u001a\u00020\u00062\u0006\u0010\n\u001a\u00020\u00062\u0006\u0010\u000b\u001a\u00020\u00062\u0006\u0010\f\u001a\u00020\u00062\u0006\u0010\r\u001a\u00020\u0006H\n¢\u0006\u0002\b\u000e"}, d2 = {"<anonymous>", "", "<anonymous parameter 0>", "Landroid/view/View;", "kotlin.jvm.PlatformType", "<anonymous parameter 1>", "", "<anonymous parameter 2>", "<anonymous parameter 3>", "<anonymous parameter 4>", "<anonymous parameter 5>", "<anonymous parameter 6>", "<anonymous parameter 7>", "<anonymous parameter 8>", "onLayoutChange"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$f */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$f */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class f implements View.OnLayoutChangeListener {
         f() {
@@ -265,7 +265,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
 
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$g */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$g */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     static final class g implements View.OnClickListener {
         g() {
@@ -337,7 +337,7 @@ public abstract class BaseBroadcastLotteryDialog extends Dialog {
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: BaseBroadcastLotteryDialog.kt */
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u0010\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0010\u0000\u001a\u00020\u00012\u000e\u0010\u0002\u001a\n \u0004*\u0004\u0018\u00010\u00030\u0003H\n¢\u0006\u0002\b\u0005"}, d2 = {"<anonymous>", "", "it", "Landroid/view/View;", "kotlin.jvm.PlatformType", "onClick"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
-    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a.a$h */
+    /* renamed from: com.bytedance.android.livesdk.broadcast.d.a_.a$h */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public static final class h implements View.OnClickListener {
         final /* synthetic */ Function0 a;

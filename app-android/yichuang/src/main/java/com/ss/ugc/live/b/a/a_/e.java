@@ -1,4 +1,4 @@
-package com.ss.ugc.live.b.a.a;
+package com.ss.ugc.live.b.a.a_;
 
 import android.text.TextUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

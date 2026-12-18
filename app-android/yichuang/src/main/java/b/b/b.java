@@ -13,11 +13,11 @@ public class b {
     /* renamed from: a, reason: collision with root package name */
     private static final b.a.b f176a = b.a.b.a();
 
-    public static a a(String str) throws IOException, b.b.a.a {
+    public static a a(String str) throws IOException, b.b.a_.a {
         return new a(str);
     }
 
-    public static boolean delete(File file) throws b.b.a.a {
+    public static boolean delete(File file) throws b.b.a_.a {
         return f176a.a(file).delete();
     }
 
@@ -63,15 +63,15 @@ public class b {
                     } catch (Throwable th) {
                         th = th;
                         fileInputStream = fileInputStream2;
-                        b.d.a.a(fileInputStream);
-                        b.d.a.a(fileOutputStream);
+                        b.d.a_.a(fileInputStream);
+                        b.d.a_.a(fileOutputStream);
                         throw th;
                     }
                 }
                 fileOutputStream.flush();
                 fileOutputStream.getFD().sync();
-                b.d.a.a(fileInputStream2);
-                b.d.a.a(fileOutputStream);
+                b.d.a_.a(fileInputStream2);
+                b.d.a_.a(fileOutputStream);
                 if (a2.length() != a3.length()) {
                     throw new IOException("Failed to copy full contents from->" + a2 + " to->" + a3);
                 }

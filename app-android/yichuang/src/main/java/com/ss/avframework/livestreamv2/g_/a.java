@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.g;
+package com.ss.avframework.livestreamv2.g_;
 
 import com.ss.avframework.engine.AudioTrack;
 
@@ -27,7 +27,7 @@ public interface a {
     void b(AudioTrack audioTrack);
 
     /* compiled from: IRecorderManager.java */
-    /* renamed from: com.ss.avframework.livestreamv2.g.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.avframework.livestreamv2.g_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public static class C0034a {
         public int b;

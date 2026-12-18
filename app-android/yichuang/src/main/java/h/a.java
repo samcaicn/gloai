@@ -11,7 +11,7 @@ public class a {
         if (a.equals(Locale.US)) {
             strArr = c.a;
         } else if (a.equals(Locale.TRADITIONAL_CHINESE)) {
-            strArr = d.a;
+            strArr = d.a_;
         }
         return (i2 <= 0 || i2 >= strArr.length) ? b(1) : strArr[i2];
     }

@@ -73,7 +73,7 @@ public class a extends Converter.Factory {
             return a(type2, annotationArr, retrofit);
         }
         final Class cls = (Class) ZeusTransformUtils.preCheckCast(rawType, Class.class, "com.byted.broadcast.lite");
-        if (cls != d.class && cls != c.class && cls != b.class && cls != com.bytedance.android.live.network.response.a.class) {
+        if (cls != d.class && cls != c.class && cls != b.class && cls != com.bytedance.android.live.network.response.a_.class) {
             return a(type2, annotationArr, retrofit);
         }
         String str = null;
@@ -131,7 +131,7 @@ public class a extends Converter.Factory {
             if (r3 == 0) goto Lc9
             java.io.InputStream r1 = r1.in()
             com.bytedance.android.tools.pbadapter.a.g r1 = r13.a(r1)
-            com.bytedance.android.live.network.response.a.b r3 = com.bytedance.android.live.network.response.a.b.a(r1)
+            com.bytedance.android.live.network.response.a_.b r3 = com.bytedance.android.live.network.response.a_.b.a(r1)
             byte[] r4 = r3.b
             if (r4 == 0) goto L3e
             byte[] r4 = r3.b
@@ -147,7 +147,7 @@ public class a extends Converter.Factory {
             r7 = 0
             if (r0 != r4) goto L53
             r0 = r15[r7]     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
-            com.bytedance.android.live.network.response.a.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
+            com.bytedance.android.live.network.response.a_.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             com.bytedance.android.live.network.response.d r0 = r13.a(r0, r1, r3)     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
         L51:
             r10 = r5
@@ -156,7 +156,7 @@ public class a extends Converter.Factory {
             java.lang.Class<com.bytedance.android.live.network.response.c> r4 = com.bytedance.android.live.network.response.c.class
             if (r0 != r4) goto L62
             r0 = r15[r7]     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
-            com.bytedance.android.live.network.response.a.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
+            com.bytedance.android.live.network.response.a_.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             com.bytedance.android.live.network.response.c r0 = r13.b(r0, r1, r3)     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
         L5f:
             r10 = r0
@@ -168,13 +168,13 @@ public class a extends Converter.Factory {
             if (r0 != r4) goto L72
             r0 = r15[r7]     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             r4 = r15[r8]     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
-            com.bytedance.android.live.network.response.a.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
+            com.bytedance.android.live.network.response.a_.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             com.bytedance.android.live.network.response.b r0 = r13.a(r0, r4, r1, r3)     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             goto L51
         L72:
             r0 = r15[r7]     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             r4 = r15[r8]     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
-            com.bytedance.android.live.network.response.a.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
+            com.bytedance.android.live.network.response.a_.a r3 = r3.a     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             com.bytedance.android.live.network.response.a r0 = r13.b(r0, r4, r1, r3)     // Catch: java.lang.Exception -> Lc0 java.io.IOException -> Lc7
             goto L5f
         L7d:
@@ -239,7 +239,7 @@ public class a extends Converter.Factory {
     /* JADX WARN: Type inference failed for: r6v2, types: [T, java.lang.Object] */
     /* JADX WARN: Type inference failed for: r6v3, types: [T, java.lang.Object] */
     /* JADX WARN: Type inference failed for: r8v7, types: [T, java.lang.Object] */
-    private d a(Class cls, g gVar, com.bytedance.android.live.network.response.a.a aVar) throws Exception {
+    private d a(Class cls, g gVar, com.bytedance.android.live.network.response.a_.a aVar) throws Exception {
         d dVar = new d();
         dVar.statusCode = aVar.a;
         var extra = new Extra();
@@ -271,7 +271,7 @@ public class a extends Converter.Factory {
     }
 
     /* JADX WARN: Type inference failed for: r1v1, types: [R extends com.bytedance.android.live.base.model.Extra, com.bytedance.android.live.base.model.Extra] */
-    private c b(Class cls, g gVar, com.bytedance.android.live.network.response.a.a aVar) throws Exception {
+    private c b(Class cls, g gVar, com.bytedance.android.live.network.response.a_.a aVar) throws Exception {
         c cVar = new c();
         cVar.a = aVar.a;
         var extra = new Extra();
@@ -304,7 +304,7 @@ public class a extends Converter.Factory {
     /* JADX WARN: Type inference failed for: r7v11, types: [T, java.lang.Object] */
     /* JADX WARN: Type inference failed for: r7v2, types: [R extends com.bytedance.android.live.base.model.Extra, com.bytedance.android.live.base.model.Extra] */
     /* JADX WARN: Type inference failed for: r7v3, types: [T, java.lang.Object] */
-    private b a(Class cls, Class cls2, g gVar, com.bytedance.android.live.network.response.a.a aVar) throws Exception {
+    private b a(Class cls, Class cls2, g gVar, com.bytedance.android.live.network.response.a_.a aVar) throws Exception {
         b bVar = new b();
         bVar.statusCode = aVar.a;
         if (aVar.a != 0) {
@@ -341,7 +341,7 @@ public class a extends Converter.Factory {
     }
 
     /* JADX WARN: Type inference failed for: r8v2, types: [R extends com.bytedance.android.live.base.model.Extra, com.bytedance.android.live.base.model.Extra] */
-    private com.bytedance.android.live.network.response.a b(Class cls, Class cls2, g gVar, com.bytedance.android.live.network.response.a.a aVar) throws Exception {
+    private com.bytedance.android.live.network.response.a b(Class cls, Class cls2, g gVar, com.bytedance.android.live.network.response.a_.a aVar) throws Exception {
         com.bytedance.android.live.network.response.a aVar2 = new com.bytedance.android.live.network.response.a();
         aVar2.a = aVar.a;
         if (aVar.a == 0) {
@@ -412,11 +412,11 @@ public class a extends Converter.Factory {
         return this.b.responseBodyConverter((Type) ZeusTransformUtils.wrapperContextForParams(type, Type.class, "com.byted.broadcast.lite"), annotationArr, retrofit);
     }
 
-    private static void a(Extra extra, com.bytedance.android.live.network.response.a.a aVar) {
+    private static void a(Extra extra, com.bytedance.android.live.network.response.a_.a aVar) {
         extra.now = aVar.e;
     }
 
-    private static RequestError a(com.bytedance.android.live.network.response.a.a aVar) {
+    private static RequestError a(com.bytedance.android.live.network.response.a_.a aVar) {
         RequestError requestError = new RequestError();
         requestError.message = aVar.b;
         requestError.prompts = aVar.c;
@@ -424,7 +424,7 @@ public class a extends Converter.Factory {
         return requestError;
     }
 
-    private static <T extends Extra> T a(com.bytedance.android.live.network.response.a.a aVar, Class<T> cls) {
+    private static <T extends Extra> T a(com.bytedance.android.live.network.response.a_.a aVar, Class<T> cls) {
         if (TextUtils.isEmpty(aVar.f)) {
             return null;
         }

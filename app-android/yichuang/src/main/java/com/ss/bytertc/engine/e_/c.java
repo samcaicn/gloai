@@ -1,11 +1,11 @@
-package com.ss.bytertc.engine.e;
+package com.ss.bytertc.engine.e_;
 
 import android.content.Context;
 import android.telephony.TelephonyManager;
 import android.util.Base64;
 import com.ss.bytertc.engine.UserInfo;
-import com.ss.bytertc.engine.e;
-import com.ss.bytertc.engine.e.e;
+import com.ss.bytertc.engine.e_;
+import com.ss.bytertc.engine.e_.e;
 import com.ss.bytertc.engine.h;
 import com.ss.ttm.player.MediaPlayer;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -19,7 +19,7 @@ import org.json.JSONObject;
 
 /* compiled from: LiveRTCEngine.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engine.e.a {
+public class c extends com.ss.bytertc.engine.d_.a implements com.ss.bytertc.engine.e_.a {
     private Context A;
     private String B;
     private int b;
@@ -51,8 +51,8 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
     private ScheduledExecutorService t;
     private Thread u;
     private e v;
-    private com.ss.bytertc.engine.c.f w;
-    private com.ss.bytertc.engine.c.f x;
+    private com.ss.bytertc.engine.c_.f w;
+    private com.ss.bytertc.engine.c_.f x;
     private g y;
     private f z;
 
@@ -91,23 +91,23 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
             r12 = 2
             r7.f962f = r12
             r7.f963g = r11
-            com.ss.bytertc.engine.h r12 = com.ss.bytertc.engine.e.c.a.a
+            com.ss.bytertc.engine.h r12 = com.ss.bytertc.engine.e_.c.a.a
             r7.h = r12
             r12 = 0
             r7.i = r12
-            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e.c.a.b
+            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e_.c.a.b
             r7.j = r1
-            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e.c.a.c
+            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e_.c.a.c
             r7.k = r1
-            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e.c.a.a
+            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e_.c.a.a
             r7.l = r1
-            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e.c.a.a
+            com.ss.bytertc.engine.h r1 = com.ss.bytertc.engine.e_.c.a.a
             r7.m = r1
             r7.n = r12
             java.util.concurrent.ConcurrentSkipListSet r1 = new java.util.concurrent.ConcurrentSkipListSet
             r1.<init>()
             r7.o = r1
-            com.ss.bytertc.engine.e.d r1 = new com.ss.bytertc.engine.e.d
+            com.ss.bytertc.engine.e_.d r1 = new com.ss.bytertc.engine.e_.d
             r1.<init>()
             r7.p = r1
             r1 = 5
@@ -116,28 +116,28 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
             r1.<init>()
             r7.r = r1
             r7.s = r11
-            com.ss.bytertc.engine.e.e r11 = new com.ss.bytertc.engine.e.e
+            com.ss.bytertc.engine.e_.e r11 = new com.ss.bytertc.engine.e_.e
             r11.<init>()
             r7.v = r11
-            com.ss.bytertc.engine.c.f r11 = com.ss.bytertc.engine.c.f.MUTE_STATE_OFF
+            com.ss.bytertc.engine.c_.f r11 = com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF
             r7.w = r11
-            com.ss.bytertc.engine.c.f r11 = com.ss.bytertc.engine.c.f.MUTE_STATE_OFF
+            com.ss.bytertc.engine.c_.f r11 = com.ss.bytertc.engine.c_.f.MUTE_STATE_OFF
             r7.x = r11
             r7.z = r12
             r7.a(r10)
             r7.d(r9)
             android.content.Context r9 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContext(r8, r0)
             r7.A = r9
-            com.ss.bytertc.engine.e.g r9 = new com.ss.bytertc.engine.e.g
+            com.ss.bytertc.engine.e_.g r9 = new com.ss.bytertc.engine.e_.g
             r9.<init>(r8, r7)
             r7.y = r9
-            com.ss.bytertc.engine.e.-$$Lambda$c$fZoSW5elXZk_i4PIrhCW9tsF3kU r8 = new com.ss.bytertc.engine.e.-$$Lambda$c$fZoSW5elXZk_i4PIrhCW9tsF3kU
+            com.ss.bytertc.engine.e_.-$$Lambda$c$fZoSW5elXZk_i4PIrhCW9tsF3kU r8 = new com.ss.bytertc.engine.e_.-$$Lambda$c$fZoSW5elXZk_i4PIrhCW9tsF3kU
             r8.<init>()
             java.util.concurrent.ScheduledExecutorService r8 = com.ss.android.ugc.bytex.pthread.base.PThreadExecutorsUtils.newSingleThreadScheduledExecutor(r8)
             r7.t = r8
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.ss.bytertc.engine.e.c.<init>(android.content.Context, java.lang.String, com.ss.bytertc.engine.handler.a, java.lang.Object, org.json.JSONObject):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.ss.bytertc.engine.e_.c.<init>(android.content.Context, java.lang.String, com.ss.bytertc.engine.handler.a, java.lang.Object, org.json.JSONObject):void");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -193,30 +193,30 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         return 0;
     }
 
-    @Override // com.ss.bytertc.engine.d.a
-    public void a(com.ss.bytertc.engine.c.f fVar) {
+    @Override // com.ss.bytertc.engine.d_.a
+    public void a(com.ss.bytertc.engine.c_.f fVar) {
         this.w = fVar;
         super.a(fVar);
     }
 
-    @Override // com.ss.bytertc.engine.d.a
-    public void b(com.ss.bytertc.engine.c.f fVar) {
+    @Override // com.ss.bytertc.engine.d_.a
+    public void b(com.ss.bytertc.engine.c_.f fVar) {
         this.x = fVar;
         super.b(fVar);
     }
 
-    @Override // com.ss.bytertc.engine.d.a
+    @Override // com.ss.bytertc.engine.d_.a
     public void a(com.ss.bytertc.engine.handler.a aVar) {
         f fVar = new f(aVar, this);
         this.z = fVar;
         super.a((com.ss.bytertc.engine.handler.a) fVar);
     }
 
-    public com.ss.bytertc.engine.c.f l() {
+    public com.ss.bytertc.engine.c_.f l() {
         return this.w;
     }
 
-    public com.ss.bytertc.engine.c.f m() {
+    public com.ss.bytertc.engine.c_.f m() {
         return this.x;
     }
 
@@ -225,7 +225,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         if (scheduledExecutorService == null || scheduledExecutorService.isShutdown()) {
             return;
         }
-        this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e.-$$Lambda$c$pqbOeScGsvg5J1IYA5FJ0NBgtzQ
+        this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e_.-$$Lambda$c$pqbOeScGsvg5J1IYA5FJ0NBgtzQ
             @Override // java.lang.Runnable
             public final void run() {
                 c.this.v();
@@ -248,7 +248,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         if (scheduledExecutorService == null || scheduledExecutorService.isShutdown()) {
             return;
         }
-        this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e.-$$Lambda$c$aQgZQqDA-K_6tduHxqsDShyKaiE
+        this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e_.-$$Lambda$c$aQgZQqDA-K_6tduHxqsDShyKaiE
             @Override // java.lang.Runnable
             public final void run() {
                 c.this.u();
@@ -266,7 +266,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         telephonyManager.listen(this.y, 0);
     }
 
-    @Override // com.ss.bytertc.engine.d.a
+    @Override // com.ss.bytertc.engine.d_.a
     public void d() {
         this.i = null;
         this.p.a();
@@ -344,7 +344,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         return a(this.p.a, this.p.f965d, new UserInfo(this.p.f967f, ""), e.b.CHANNEL_PROFILE_LIVE_BROADCASTING);
     }
 
-    @Override // com.ss.bytertc.engine.d.a, com.ss.bytertc.engine.e
+    @Override // com.ss.bytertc.engine.d_.a, com.ss.bytertc.engine.e
     public void a(com.ss.bytertc.engine.live.b bVar, com.ss.bytertc.engine.live.a aVar) {
         com.ss.bytertc.engine.live.a aVar2 = (com.ss.bytertc.engine.live.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.bytertc.engine.live.a.class, "com.byted.broadcast.lite");
         if (this.p.h > 0 && bVar != null && bVar.a() != null) {
@@ -353,7 +353,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         super.a(bVar, aVar2);
     }
 
-    @Override // com.ss.bytertc.engine.d.a, com.ss.bytertc.engine.e
+    @Override // com.ss.bytertc.engine.d_.a, com.ss.bytertc.engine.e
     public void a(com.ss.bytertc.engine.live.b bVar) {
         if (this.p.h > 0 && bVar != null && bVar.a() != null) {
             bVar.a().c(this.p.h);
@@ -361,7 +361,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         super.a(bVar);
     }
 
-    @Override // com.ss.bytertc.engine.d.a
+    @Override // com.ss.bytertc.engine.d_.a
     public int a(List<h> list) {
         List<h> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
         if (this.b == 0) {
@@ -370,7 +370,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
         return 0;
     }
 
-    @Override // com.ss.bytertc.engine.d.a
+    @Override // com.ss.bytertc.engine.d_.a
     public int g() {
         if (this.v.c() == e.a.CHANNEL_STATE_LEAVE_CHANNEL) {
             return -1;
@@ -423,7 +423,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
             f fVar = this.z;
             final com.ss.bytertc.engine.handler.a a2 = fVar != null ? fVar.a() : null;
             if (a2 != null) {
-                this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e.-$$Lambda$c$X56ibj-FcfMR6ep5RsFAvYXRW4k
+                this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e_.-$$Lambda$c$X56ibj-FcfMR6ep5RsFAvYXRW4k
                     @Override // java.lang.Runnable
                     public final void run() {
                         com.ss.bytertc.engine.handler.a.this.a(8303);
@@ -440,7 +440,7 @@ public class c extends com.ss.bytertc.engine.d.a implements com.ss.bytertc.engin
                 if (str2 == null) {
                     this.B = optJSONObject.optString("rtc_app_id");
                 } else if (!str2.equals(optJSONObject.optString("rtc_app_id"))) {
-                    this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e.-$$Lambda$c$rvsXVcmavgrsnWeKgeMZzzUsZUE
+                    this.t.execute(new Runnable() { // from class: com.ss.bytertc.engine.e_.-$$Lambda$c$rvsXVcmavgrsnWeKgeMZzzUsZUE
                         @Override // java.lang.Runnable
                         public final void run() {
                             c.this.t();

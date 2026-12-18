@@ -39,7 +39,7 @@ public abstract class f {
             @Override // com.lynx.b.e
             public void b(Uri uri2, com.lynx.d.b<Bitmap> bVar2) {
                 e eVar2;
-                if (f.this.mDestroyed || (eVar2 = eVar) == null) {
+                if (glide.this.mDestroyed || (eVar2 = eVar) == null) {
                     return;
                 }
                 eVar2.a(uri, bVar2);
@@ -48,7 +48,7 @@ public abstract class f {
             @Override // com.lynx.b.e
             public void c(Uri uri2, com.lynx.d.b<Bitmap> bVar2) {
                 e eVar2;
-                if (f.this.mDestroyed || (eVar2 = eVar) == null) {
+                if (glide.this.mDestroyed || (eVar2 = eVar) == null) {
                     return;
                 }
                 eVar2.update(uri, bVar2);
@@ -57,7 +57,7 @@ public abstract class f {
             @Override // com.lynx.b.e
             public void c(Uri uri2, Throwable th) {
                 e eVar2;
-                if (f.this.mDestroyed || (eVar2 = eVar) == null) {
+                if (glide.this.mDestroyed || (eVar2 = eVar) == null) {
                     return;
                 }
                 eVar2.a(uri, th);
@@ -66,7 +66,7 @@ public abstract class f {
             @Override // com.lynx.b.e
             public void d(Uri uri2, Throwable th) {
                 e eVar2;
-                if (f.this.mDestroyed || (eVar2 = eVar) == null) {
+                if (glide.this.mDestroyed || (eVar2 = eVar) == null) {
                     return;
                 }
                 eVar2.d(uri, th);

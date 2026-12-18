@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import androidx.core.view.InputDeviceCompat;
 import androidx.exifinterface.media.ExifInterface;
 import com.bumptech.glide.load.ImageHeaderParser;
-import f.g.a.p.i;
+import glide.g_.a.p.i;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -250,14 +250,14 @@ public final class DefaultImageHeaderParser implements ImageHeaderParser {
     }
 
     @Override // com.bumptech.glide.load.ImageHeaderParser
-    public int c(@NonNull InputStream inputStream, @NonNull f.g.a.j.k.x.b bVar) {
+    public int c(@NonNull InputStream inputStream, @NonNull glide.g_.a.j.k.x.b bVar) {
         i.d(inputStream);
         c cVar = new c(inputStream);
         i.d(bVar);
         return e(cVar, bVar);
     }
 
-    public final int e(Reader reader, f.g.a.j.k.x.b bVar) {
+    public final int e(Reader reader, glide.g_.a.j.k.x.b bVar) {
         try {
             int a2 = reader.a();
             if (!g(a2)) {

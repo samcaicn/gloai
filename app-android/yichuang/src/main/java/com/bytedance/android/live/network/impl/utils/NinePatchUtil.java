@@ -60,7 +60,7 @@ public final class NinePatchUtil {
                 l.b(httpResponse, "response");
                 return BitmapFactory.decodeStream((InputStream) ZeusTransformUtils.preCheckCast(new ByteArrayInputStream(httpResponse.getBody()), InputStream.class, "com.byted.broadcast.lite"));
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.a(6, "NinePatchUtil", e.getStackTrace());
+                com.bytedance.android.live.core.b_.a.a(6, "NinePatchUtil", e.getStackTrace());
                 Logger.e("NinePatchUtil", e.getMessage());
                 return null;
             }
@@ -91,10 +91,10 @@ public final class NinePatchUtil {
             Rect a = NinePatchUtil.a.a(bitmap != null ? bitmap.getNinePatchChunk() : null);
             if (bitmap == null || bitmap.getNinePatchChunk() == null || a == null) {
                 if (bitmap != null) {
-                    com.bytedance.android.live.core.b.a.e("NinePatchUtil", "downloaded bitmap is null.");
+                    com.bytedance.android.live.core.b_.a.e("NinePatchUtil", "downloaded bitmap is null.");
                     return;
                 } else {
-                    com.bytedance.android.live.core.b.a.e("NinePatchUtil", "no ninepatch chunk found in bitmap.");
+                    com.bytedance.android.live.core.b_.a.e("NinePatchUtil", "no ninepatch chunk found in bitmap.");
                     return;
                 }
             }
@@ -131,7 +131,7 @@ public final class NinePatchUtil {
 
         public final void a(Throwable th) {
             l.b(th, "throwable");
-            com.bytedance.android.live.core.b.a.a(6, "NinePatchUtil", th.getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, "NinePatchUtil", th.getStackTrace());
         }
     }
 

@@ -22,7 +22,7 @@ import androidx.annotation.Nullable;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.ClockEntity;
 import com.meicam.sdk.NvsMakeupEffectInfo;
-import f.a.c.v;
+import glide.a_.c_.v;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class MoveGroup2 extends View {
@@ -124,7 +124,7 @@ public class MoveGroup2 extends View {
         @Override // java.lang.Runnable
         public void run() {
             Vibrator vibrator;
-            if (!MoveGroup2.this.s(this.a, this.b) || f.r.a.n.d.d || (vibrator = (Vibrator) MoveGroup2.this.getContext().getSystemService("vibrator")) == null) {
+            if (!MoveGroup2.this.s(this.a, this.b) || glide.r_.a.n.d.d || (vibrator = (Vibrator) MoveGroup2.this.getContext().getSystemService("vibrator")) == null) {
                 return;
             }
             vibrator.vibrate(200L);
@@ -383,7 +383,7 @@ public class MoveGroup2 extends View {
         int action = motionEvent.getAction();
         float x2 = motionEvent.getX();
         float y2 = motionEvent.getY();
-        if (!this.u || (!TextUtils.isEmpty(f.r.a.n.d.f375f) && !f.r.a.n.d.f375f.equals("前景") && f.r.a.n.d.d)) {
+        if (!this.u || (!TextUtils.isEmpty(glide.r_.a.n.d.f375f) && !glide.r_.a.n.d.f375f.equals("前景") && glide.r_.a.n.d.d)) {
             return false;
         }
         int i = action & NvsMakeupEffectInfo.MAKEUP_EFFECT_CUSTOM_ENABLED_FLAG_ALL;
@@ -487,12 +487,12 @@ public class MoveGroup2 extends View {
                 clockEntity.setScaleRet(this.o);
                 this.t.setTranslationX(this.p);
                 this.t.setTranslationY(this.q);
-                f.r.a.n.g.b.d().i(this.t);
+                glide.r_.a.n.g.b.d().i(this.t);
             }
             this.h = false;
         }
-        f.w.a.m.a.b("aaae", "upDx:" + this.p);
-        f.w.a.m.a.b("aaae", "upDy:" + this.q);
+        glide.w_.a.m.a.b("aaae", "upDx:" + this.p);
+        glide.w_.a.m.a.b("aaae", "upDy:" + this.q);
         return false;
     }
 
@@ -525,7 +525,7 @@ public class MoveGroup2 extends View {
     public void setClockBean(ClockEntity clockEntity) {
         this.g = false;
         invalidate();
-        ClockEntity h = f.r.a.n.g.b.d().h("共用位置缩放大小");
+        ClockEntity h = glide.r_.a.n.g.b.d().h("共用位置缩放大小");
         if (h != null) {
             this.t = h;
         } else {

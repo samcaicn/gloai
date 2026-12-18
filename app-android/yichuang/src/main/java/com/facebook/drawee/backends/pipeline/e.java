@@ -3,13 +3,13 @@ package com.facebook.drawee.backends.pipeline;
 import android.content.Context;
 import android.net.Uri;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.facebook.drawee.b.b;
 import com.facebook.imagepipeline.common.RotationOptions;
 import com.facebook.imagepipeline.core.h;
-import com.facebook.imagepipeline.k.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Set;
 import javax.annotation.Nullable;
+import com.facebook.drawee.b.b;
+import com.facebook.imagepipeline.k.b;
 
 /* compiled from: PipelineDraweeControllerBuilder.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

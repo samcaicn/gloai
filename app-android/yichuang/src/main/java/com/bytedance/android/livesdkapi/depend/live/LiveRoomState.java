@@ -13,7 +13,4 @@ public enum LiveRoomState {
     LIVE_FINISHED,
     DETACHED;
 
-    public static LiveRoomState valueOf(String str) {
-        return (LiveRoomState) ZeusTransformUtils.preCheckCast(Enum.valueOf(LiveRoomState.class, str), LiveRoomState.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-    }
 }

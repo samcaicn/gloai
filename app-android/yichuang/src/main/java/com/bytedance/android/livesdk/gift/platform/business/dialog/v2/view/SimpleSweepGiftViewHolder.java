@@ -174,7 +174,7 @@ public abstract class SimpleSweepGiftViewHolder extends n {
         public void fail(IHostFrescoHelper.BitmapDataSource failObject) {
             GiftIconMaskView f = SimpleSweepGiftViewHolder.this.f();
             if (f != null) {
-                f.setVisibility(8);
+                glide.setVisibility(8);
             }
         }
     }

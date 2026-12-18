@@ -63,7 +63,7 @@ public class d extends b {
     private ViewGroup y;
     private ViewGroup z;
 
-    @Override // com.bytedance.android.livesdk.feed.drawerfeed.b.b, com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.drawerfeed.b.b, com.bytedance.android.livesdk.feed.i_.a
     public String g() {
         return "drawer_cover";
     }
@@ -73,7 +73,7 @@ public class d extends b {
         return "";
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public int j() {
         return 2;
     }
@@ -88,9 +88,9 @@ public class d extends b {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public d(View view, com.bytedance.android.livesdk.feed.dislike.a aVar, com.bytedance.android.livesdk.feed.c.b bVar, com.bytedance.android.livesdk.feed.k.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, ViewGroup viewGroup, Map<String, String> map, IFeedLiveParams iFeedLiveParams) {
+    public d(View view, com.bytedance.android.livesdk.feed.dislike.a aVar, com.bytedance.android.livesdk.feed.c_.b bVar, com.bytedance.android.livesdk.feed.k_.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, ViewGroup viewGroup, Map<String, String> map, IFeedLiveParams iFeedLiveParams) {
         super(view, aVar, r3, cVar, r5, r6, publishSubject, publishSubject2, publishSubject3, publishSubject4, r16);
-        com.bytedance.android.livesdk.feed.c.b bVar2 = (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.c_.b bVar2 = (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite");
         com.bytedance.android.livesdk.feed.repository.a aVar3 = (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite");
         ILiveRoomListDataSource iLiveRoomListDataSource2 = (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite");
         Map<String, String> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
@@ -125,7 +125,7 @@ public class d extends b {
         UIUtils.setViewVisibility(this.H, 0);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b, com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.b, com.bytedance.android.livesdk.feed.i_.a
     public void a(FeedItem feedItem, Room room, int i) {
         super.a(feedItem, room, i);
         a(this.r, 8);
@@ -160,7 +160,7 @@ public class d extends b {
         });
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public void a(Room room, Map<String, String> map) {
         Map<String, String> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         if (map2 != null) {
@@ -326,7 +326,7 @@ public class d extends b {
         if (room == null || room.getOwner() == null) {
             return;
         }
-        ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(f.q().a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(a(this.itemView), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")), k.b.class, "com.byted.broadcast.lite")).a((int) room.getOwner().getFollowInfo().getFollowStatus()), k.b.class, "com.byted.broadcast.lite")).a(room.getId()), k.b.class, "com.byted.broadcast.lite")).a(room.getOwnerUserId()), k.b.class, "com.byted.broadcast.lite")).e()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<FollowPair>() { // from class: com.bytedance.android.livesdk.feed.drawerfeed.b.d.2
+        ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(((k.b) ZeusTransformUtils.preCheckCast(glide.q().a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(a(this.itemView), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite")), k.b.class, "com.byted.broadcast.lite")).a((int) room.getOwner().getFollowInfo().getFollowStatus()), k.b.class, "com.byted.broadcast.lite")).a(room.getId()), k.b.class, "com.byted.broadcast.lite")).a(room.getOwnerUserId()), k.b.class, "com.byted.broadcast.lite")).e()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Observer<FollowPair>() { // from class: com.bytedance.android.livesdk.feed.drawerfeed.b.d.2
             public void onComplete() {
             }
 
@@ -379,7 +379,7 @@ public class d extends b {
         o.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.itemView.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), th);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public void a(ImageModel imageModel, Room room) {
         a(imageModel.getWidth(), imageModel.getHeight());
         super.a(imageModel, room);
@@ -394,7 +394,7 @@ public class d extends b {
         ((com.facebook.drawee.e.a) ZeusTransformUtils.preCheckCast(this.o.getHierarchy(), com.facebook.drawee.e.a.class, "com.byted.broadcast.lite")).a(c);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public void a(FeedItem feedItem) {
         b(feedItem);
         Bundle bundle = new Bundle();
@@ -449,7 +449,7 @@ public class d extends b {
         this.o.setLayoutParams(layoutParams);
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.b
+    @Override // com.bytedance.android.livesdk.feed.i_.b
     public void a(ImageModel imageModel) {
         if (imageModel == null) {
             a(0, 0);
@@ -535,7 +535,7 @@ public class d extends b {
         h.a().a("livesdk_click_trans_layer", hashMap, new Object[]{Room.class});
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public String k() {
         IEnterConfigManager.a a2;
         IEnterConfigManager.a a3;

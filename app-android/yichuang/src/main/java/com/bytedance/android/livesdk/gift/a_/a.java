@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.a;
+package com.bytedance.android.livesdk.gift.a_;
 
 /* compiled from: GiftDoodlePointEvent.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

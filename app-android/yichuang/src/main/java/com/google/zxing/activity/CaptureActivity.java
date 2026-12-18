@@ -34,9 +34,9 @@ import com.google.zxing.R;
 import com.google.zxing.decoding.CaptureActivityHandler;
 import com.google.zxing.view.ViewfinderView;
 import com.ss.android.socialbase.downloader.utils.DownloadExpSwitchCode;
-import f.m.c.f;
-import f.m.c.k.i;
-import f.m.c.m.e;
+import glide.m_.c.f;
+import glide.m_.c.k.i;
+import glide.m_.c.m.e;
 import java.io.IOException;
 import java.util.Hashtable;
 import java.util.Vector;
@@ -153,7 +153,7 @@ public class CaptureActivity extends Activity implements SurfaceHolder.Callback 
 
     public final void h(SurfaceHolder surfaceHolder) {
         try {
-            f.m.c.j.c.c().g(surfaceHolder);
+            glide.m_.c.j.c.c().g(surfaceHolder);
             if (this.a == null) {
                 this.a = new CaptureActivityHandler(this, this.e, this.f);
             }
@@ -186,7 +186,7 @@ public class CaptureActivity extends Activity implements SurfaceHolder.Callback 
         Bitmap decodeFile = BitmapFactory.decodeFile(str, options);
         this.m = decodeFile;
         try {
-            return new f.m.c.r.a().a(new f.m.c.b(new i(new f.m.c.m.f(decodeFile))), hashtable);
+            return new glide.m_.c.r.a().a(new glide.m_.c.b(new i(new glide.m_.c.m.f(decodeFile))), hashtable);
         } catch (ChecksumException e) {
             e.printStackTrace();
             return null;
@@ -242,7 +242,7 @@ public class CaptureActivity extends Activity implements SurfaceHolder.Callback 
         super.onCreate(bundle);
         setContentView(R.layout.activity_scanner);
         k(true);
-        f.m.c.j.c.f(getApplication());
+        glide.m_.c.j.c.f(getApplication());
         this.b = (ViewfinderView) findViewById(R.id.viewfinder_content);
         ImageView imageView = (ImageView) findViewById(R.id.scanner_toolbar_back);
         this.c = imageView;
@@ -275,7 +275,7 @@ public class CaptureActivity extends Activity implements SurfaceHolder.Callback 
             captureActivityHandler.a();
             this.a = null;
         }
-        f.m.c.j.c.c().b();
+        glide.m_.c.j.c.c().b();
     }
 
     @Override // android.app.Activity

@@ -9,7 +9,7 @@ import com.ss.texturerender.TextureRenderManager;
 import com.ss.texturerender.VideoSurface;
 import com.ss.texturerender.effect.EffectConfig;
 import com.ss.ttm.player.MediaPlayer;
-import com.ss.videoarch.strategy.b.f;
+import com.ss.videoarch.strategy.b_.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.annotations.SchedulerSupport;
 import java.util.ArrayList;
@@ -69,7 +69,7 @@ public class a {
     private int J = -1;
 
     public void a(com.ss.videoarch.strategy.a aVar) {
-        com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a.class, "com.byted.broadcast.lite");
+        com.ss.videoarch.strategy.a aVar2 = (com.ss.videoarch.strategy.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.videoarch.strategy.a_.class, "com.byted.broadcast.lite");
         if (aVar2 == null) {
             return;
         }
@@ -105,7 +105,7 @@ public class a {
         this.m = true;
     }
 
-    public void a(com.ss.videoarch.strategy.b.a.a aVar) {
+    public void a(com.ss.videoarch.strategy.b_.a_.a aVar) {
         JSONObject jSONObject;
         if (aVar == null || (jSONObject = aVar.a) == null) {
             return;

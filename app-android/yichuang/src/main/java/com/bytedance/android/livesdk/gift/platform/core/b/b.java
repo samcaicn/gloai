@@ -47,10 +47,10 @@ public class b implements com.bytedance.android.livesdk.message.c {
         @Override // com.bytedance.android.livesdk.gift.platform.core.manager.d.a
         public void a(long j) {
             b.this.b(j);
-            com.bytedance.android.live.core.b.a.e("GiftInterceptor", "can't find giftId = " + j);
+            com.bytedance.android.live.core.b_.a.e("GiftInterceptor", "can't find giftId = " + j);
         }
     };
-    private com.ss.ugc.live.b.a.c.d g;
+    private com.ss.ugc.live.b.a.c_.d g;
     private String h;
 
     @Override // com.bytedance.android.livesdk.message.c
@@ -66,8 +66,8 @@ public class b implements com.bytedance.android.livesdk.message.c {
     }
 
     @Override // com.bytedance.android.livesdk.message.c
-    public void a(com.ss.ugc.live.b.a.c.d dVar) {
-        this.g = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+    public void a(com.ss.ugc.live.b.a.c_.d dVar) {
+        this.g = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -92,9 +92,9 @@ public class b implements com.bytedance.android.livesdk.message.c {
         }
     }
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
         com.bytedance.android.livesdk.message.c cVar;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (TextUtils.isEmpty(this.h)) {
             this.h = ((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b();
         }
@@ -115,9 +115,9 @@ public class b implements com.bytedance.android.livesdk.message.c {
         }
         if (ZeusTransformUtils.instanceOf(bVar2, bb.class)) {
             bb bbVar2 = (bb) ZeusTransformUtils.preCheckCast(bVar2, bb.class, "com.byted.broadcast.lite");
-            com.bytedance.android.live.core.b.a.c("GiftInterceptor", "收到 GiftMessage: " + bbVar2.toString());
+            com.bytedance.android.live.core.b_.a.c("GiftInterceptor", "收到 GiftMessage: " + bbVar2.toString());
             if (bbVar2.i() == null) {
-                com.bytedance.android.live.core.b.a.e("GiftInterceptor", "giftMessage#fromUser is null! messageId = " + bbVar2.getMessageId());
+                com.bytedance.android.live.core.b_.a.e("GiftInterceptor", "giftMessage#fromUser is null! messageId = " + bbVar2.getMessageId());
                 return true;
             }
             if (bbVar2.s() != null || e.a(IGiftService.class) == null || ((IGiftService) ZeusTransformUtils.preCheckCast(e.a(IGiftService.class), IGiftService.class, "com.byted.broadcast.lite")).findGiftById(bbVar2.g()) != null) {
@@ -131,7 +131,7 @@ public class b implements com.bytedance.android.livesdk.message.c {
         if (ZeusTransformUtils.instanceOf(bVar2, ar.class)) {
             ar arVar2 = (ar) ZeusTransformUtils.preCheckCast(bVar2, ar.class, "com.byted.broadcast.lite");
             if (arVar2.g == null) {
-                com.bytedance.android.live.core.b.a.e("GiftInterceptor", "freeCellGiftMessage#mUser is null! messageId = " + arVar2.getMessageId());
+                com.bytedance.android.live.core.b_.a.e("GiftInterceptor", "freeCellGiftMessage#mUser is null! messageId = " + arVar2.getMessageId());
                 return true;
             }
         } else if (bVar2 != null && this.a.containsKey(bVar2.getClass()) && (cVar = (com.bytedance.android.livesdk.message.c) ZeusTransformUtils.preCheckCast(this.a.get(bVar2.getClass()), com.bytedance.android.livesdk.message.c.class, "com.byted.broadcast.lite")) != null) {

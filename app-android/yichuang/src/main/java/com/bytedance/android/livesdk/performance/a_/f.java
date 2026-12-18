@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.performance.a;
+package com.bytedance.android.livesdk.performance.a_;
 
 import com.bytedance.android.livesdk.config.LiveInitSettingKeys;
 import com.bytedance.android.livesdk.performance.PerformanceCacheData;
@@ -42,7 +42,7 @@ public class f {
             HashMap hashMap = new HashMap();
             Iterator<com.bytedance.android.livesdk.performance.b> it = this.a.iterator();
             while (it.hasNext()) {
-                ((com.bytedance.android.livesdk.performance.b) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.performance.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(hashMap, performanceCacheData);
+                ((com.bytedance.android.livesdk.performance.b) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.performance.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(hashMap, performanceCacheData);
             }
             com.bytedance.android.livesdk.log.h.a().a("livesdk_performance_monitor_base", hashMap, new Object[0]);
             this.c.a(hashMap, performanceCacheData.getB());
@@ -54,7 +54,7 @@ public class f {
             HashMap hashMap = new HashMap();
             Iterator<com.bytedance.android.livesdk.performance.b> it = this.b.iterator();
             while (it.hasNext()) {
-                ((com.bytedance.android.livesdk.performance.b) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.performance.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(hashMap, performanceCacheData);
+                ((com.bytedance.android.livesdk.performance.b) ZeusTransformUtils.preCheckCast(it.next(), com.bytedance.android.livesdk.performance.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a(hashMap, performanceCacheData);
             }
             com.bytedance.android.livesdk.log.h.a().a("livesdk_performance_monitor_fps", hashMap, new Object[0]);
             this.c.b(hashMap, performanceCacheData.getB());

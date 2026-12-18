@@ -44,7 +44,7 @@ public class b implements ICommerceLiveRoomProvider {
         IECEventParams iECEventParams2 = (IECEventParams) ZeusTransformUtils.wrapperContextForParams(iECEventParams, IECEventParams.class, "com.byted.broadcast.lite");
         ILivePromotionActionListener iLivePromotionActionListener2 = (ILivePromotionActionListener) ZeusTransformUtils.wrapperContextForParams(iLivePromotionActionListener, ILivePromotionActionListener.class, "com.byted.broadcast.lite");
         this.j = new WeakReference<>(aVar);
-        this.a = new IToggle() { // from class: com.bytedance.android.livesdk.commerce.b.1
+        this.a = new IToggle() { // from class: com.bytedance.android.livesdk.commerce.b_.1
             public void hide() {
                 com.bytedance.ies.sdk.widgets.a a = b.this.a();
                 if (a != null) {
@@ -147,9 +147,9 @@ public class b implements ICommerceLiveRoomProvider {
     }
 
     public boolean insertLegalMessage(long j, String str) {
-        com.ss.ugc.live.b.a.c.d dVar;
+        com.ss.ugc.live.b.a.c_.d dVar;
         com.bytedance.ies.sdk.widgets.a a = a();
-        if (a == null || (dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(a.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite")) == null) {
+        if (a == null || (dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(a.b("data_message_manager", (Object) null), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite")) == null) {
             return false;
         }
         try {

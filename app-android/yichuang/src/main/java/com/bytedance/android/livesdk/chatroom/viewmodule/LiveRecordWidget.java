@@ -141,7 +141,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
 
         @Override // com.bytedance.android.livesdk.chatroom.widget.i.a
         public void a(Object obj) {
-            com.bytedance.android.live.core.b.a.e("LiveRecordWidget", "onSaveFailure:" + obj);
+            com.bytedance.android.live.core.b_.a.e("LiveRecordWidget", "onSaveFailure:" + obj);
         }
     };
 
@@ -396,7 +396,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
         com.bytedance.android.livesdk.al.h.k().j().setRecordStatus(ILiveRecordService.RecordStatus.FINISH);
         m();
         this.m = null;
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
     }
 
     private boolean j() {
@@ -421,13 +421,13 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
             public final void run() {
                 LiveRecordWidget.z();
             }
-        }).a(new com.bytedance.android.livesdk.ad.b.f() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.LiveRecordWidget.2
-            @Override // com.bytedance.android.livesdk.ad.b.f
+        }).a(new com.bytedance.android.livesdk.ad.b_.f() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.LiveRecordWidget.2
+            @Override // com.bytedance.android.livesdk.ad.b_.f
             public void a(String... strArr) {
                 LiveRecordWidget.this.n();
             }
 
-            @Override // com.bytedance.android.livesdk.ad.b.f
+            @Override // com.bytedance.android.livesdk.ad.b_.f
             public void b(String... strArr) {
                 LiveRecordWidget.a("android.permission.WRITE_EXTERNAL_STORAGE", bv.a.e, null, "cancel");
             }
@@ -450,7 +450,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
     public class AnonymousClass3 implements a.b {
 @Override // com.bytedance.android.livesdk.ai.a.b
         public void a() {
-            com.bytedance.android.live.core.b.a.b("LiveRecordWidget", "start record");
+            com.bytedance.android.live.core.b_.a.b("LiveRecordWidget", "start record");
             if (LiveRecordWidget.this.q != null) {
                 LiveRecordWidget.this.q.a();
             }
@@ -458,7 +458,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
 
         @Override // com.bytedance.android.livesdk.ai.a.b
         public void b() {
-            com.bytedance.android.live.core.b.a.b("LiveRecordWidget", "record started");
+            com.bytedance.android.live.core.b_.a.b("LiveRecordWidget", "record started");
             if (LiveRecordWidget.this.q != null) {
                 LiveRecordWidget.this.q.b();
             }
@@ -483,7 +483,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
 
         @Override // com.bytedance.android.livesdk.ai.a.b
         public void a(String str) {
-            com.bytedance.android.live.core.b.a.b("LiveRecordWidget", "record stoped");
+            com.bytedance.android.live.core.b_.a.b("LiveRecordWidget", "record stoped");
             com.bytedance.android.livesdk.al.h.k().j().addNeedDeleteVideoPath(str);
             if (LiveRecordWidget.this.q != null) {
                 LiveRecordWidget.this.q.a(str);
@@ -492,7 +492,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
 
         @Override // com.bytedance.android.livesdk.ai.a.b
         public void a(final int i, Exception exc) {
-            com.bytedance.android.live.core.b.a.e("LiveRecordWidget", "recorderError     errorCode：" + i + "，e：" + exc.toString());
+            com.bytedance.android.live.core.b_.a.e("LiveRecordWidget", "recorderError     errorCode：" + i + "，e：" + exc.toString());
             LiveRecordWidget.this.g.post(new Runnable() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.-$$Lambda$LiveRecordWidget$3$TxKbfXQtMJcth5K3kXJ2TQMwBQY
                 @Override // java.lang.Runnable
                 public final void run() {
@@ -637,7 +637,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
             this.h.a(b);
             this.i = 0;
             try {
-                com.bytedance.android.live.core.b.a.b("LiveRecordWidget", "call startRecord");
+                com.bytedance.android.live.core.b_.a.b("LiveRecordWidget", "call startRecord");
                 this.h.a(this.m);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -649,7 +649,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
     public void b(boolean z) {
         boolean z2;
         if (isViewValid()) {
-            com.bytedance.android.livesdk.c.a().b();
+            com.bytedance.android.livesdk.c_.a().b();
             o();
             com.bytedance.android.livesdk.record.a aVar = this.h;
             if (aVar != null) {
@@ -659,7 +659,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
             if (!z || q.a(this.m)) {
                 z2 = z;
             } else {
-                com.bytedance.android.live.core.b.a.e("LiveRecordWidget", "stopRecord, but file is not exit");
+                com.bytedance.android.live.core.b_.a.e("LiveRecordWidget", "stopRecord, but file is not exit");
                 au.a(ZeusTransformUtils.mapRes(R.string.ttlive_live_record_unknown_failed, "string", "ttlive_live_record_unknown_failed"));
                 z2 = false;
             }
@@ -695,10 +695,10 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
                                 com.bytedance.android.livesdk.al.h.k().j().setRecordStatus(ILiveRecordService.RecordStatus.PREVIEW);
                                 Fragment findFragmentByTag = ((FragmentActivity) ZeusTransformUtils.preCheckCast(LiveRecordWidget.this.context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager().findFragmentByTag(IRecordDialog.class.getSimpleName());
                                 if (findFragmentByTag != null && findFragmentByTag.isAdded()) {
-                                    com.bytedance.android.live.core.b.a.e("LiveRecordWidget", "Fragment " + findFragmentByTag + " already added.");
+                                    com.bytedance.android.live.core.b_.a.e("LiveRecordWidget", "Fragment " + findFragmentByTag + " already added.");
                                     return;
                                 }
-                                com.bytedance.android.live.core.b.a.e("LiveRecordWidget", "Show record share dialog " + LiveRecordWidget.this.l);
+                                com.bytedance.android.live.core.b_.a.e("LiveRecordWidget", "Show record share dialog " + LiveRecordWidget.this.l);
                                 LiveRecordWidget.this.l.show(((FragmentActivity) ZeusTransformUtils.preCheckCast(LiveRecordWidget.this.context, FragmentActivity.class, "com.byted.broadcast.lite")).getSupportFragmentManager(), IRecordDialog.class.getSimpleName());
                             }
                         }
@@ -716,7 +716,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
     }
 
     public void c() {
-        com.bytedance.android.livesdk.c.a().b();
+        com.bytedance.android.livesdk.c_.a().b();
         if (this.f && !com.bytedance.android.livesdk.s.a.a.a("broadcast_has_used_record", false)) {
             com.bytedance.android.livesdk.s.a.a.b("broadcast_has_used_record", true);
         }
@@ -747,7 +747,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
     }
 
     private void o() {
-        com.bytedance.android.livesdk.c.a().c();
+        com.bytedance.android.livesdk.c_.a().c();
         if (!this.R) {
             al.a().a(ToolbarButton.RECORD, 0);
             al.a().a(ToolbarButton.RECORD_LANDSCAPE, new com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.command.a(true));
@@ -877,7 +877,7 @@ public class LiveRecordWidget extends LiveRecyclableWidget implements DialogInte
         DisplayMetrics a = an.a((Activity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(com.bytedance.android.live.core.utils.i.a(this.context), "com.byted.broadcast.lite"), Activity.class, "com.byted.broadcast.lite"));
         float f = (this.y * 1.0f) / a.heightPixels;
         RectF rectF = new RectF((rect.left * f) / (this.x * 1.0f), (rect.top * f) / (this.y * 1.0f), (rect.right * f) / (this.x * 1.0f), (rect.bottom * f) / (this.y * 1.0f));
-        com.bytedance.android.live.core.b.a.b("LiveRecordWidget", "rect:" + rect + " rectF:" + rectF + " zoom:" + f + " height:" + a.heightPixels + " width:" + a.widthPixels + " vWidth:" + this.x + " vHeight:" + this.y);
+        com.bytedance.android.live.core.b_.a.b("LiveRecordWidget", "rect:" + rect + " rectF:" + rectF + " zoom:" + f + " height:" + a.heightPixels + " width:" + a.widthPixels + " vWidth:" + this.x + " vHeight:" + this.y);
         return rectF;
     }
 

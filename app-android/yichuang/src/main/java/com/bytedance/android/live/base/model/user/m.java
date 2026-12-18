@@ -8,7 +8,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: UserHonor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
-public class m implements com.bytedance.android.live.base.model.user.a.b {
+public class m implements com.bytedance.android.live.base.model.user.a_.b {
 
     /* renamed from: a, reason: collision with root package name */
     long f2292a;
@@ -45,52 +45,52 @@ public class m implements com.bytedance.android.live.base.model.user.a.b {
         return this.k;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public long b() {
         return this.f2292a;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public long c() {
         return this.f2293b;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public long d() {
         return this.f2294c;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public ImageModel e() {
         return this.d;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public int f() {
         return this.e;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public String g() {
         return this.f;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public long h() {
         return this.g;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public long i() {
         return this.h;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public ImageModel j() {
         return this.i;
     }
 
-    @Override // com.bytedance.android.live.base.model.user.a.b
+    @Override // com.bytedance.android.live.base.model.user.a_.b
     public ImageModel k() {
         return this.j;
     }
@@ -100,8 +100,8 @@ public class m implements com.bytedance.android.live.base.model.user.a.b {
         return imageModel != null ? imageModel : this.m;
     }
 
-    private void b(com.bytedance.android.live.base.model.user.a.b bVar) {
-        com.bytedance.android.live.base.model.user.a.b bVar2 = (com.bytedance.android.live.base.model.user.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.base.model.user.a.b.class, "com.byted.broadcast.lite");
+    private void b(com.bytedance.android.live.base.model.user.a_.b bVar) {
+        com.bytedance.android.live.base.model.user.a_.b bVar2 = (com.bytedance.android.live.base.model.user.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.base.model.user.a_.b.class, "com.byted.broadcast.lite");
         this.f2292a = bVar2.b();
         this.f2293b = bVar2.c();
         this.f2294c = bVar2.d();
@@ -114,8 +114,8 @@ public class m implements com.bytedance.android.live.base.model.user.a.b {
         this.j = bVar2.k();
     }
 
-    public static m a(com.bytedance.android.live.base.model.user.a.b bVar) {
-        com.bytedance.android.live.base.model.user.a.b bVar2 = (com.bytedance.android.live.base.model.user.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.base.model.user.a.b.class, "com.byted.broadcast.lite");
+    public static m a(com.bytedance.android.live.base.model.user.a_.b bVar) {
+        com.bytedance.android.live.base.model.user.a_.b bVar2 = (com.bytedance.android.live.base.model.user.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.base.model.user.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 == null) {
             return null;
         }

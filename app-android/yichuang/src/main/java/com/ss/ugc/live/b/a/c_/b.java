@@ -1,4 +1,4 @@
-package com.ss.ugc.live.b.a.c;
+package com.ss.ugc.live.b.a.c_;
 
 import java.util.Map;
 
@@ -11,24 +11,24 @@ public interface b {
     public interface a {
         void a();
 
-        void a(com.ss.ugc.live.b.a.a.d dVar);
+        void a(com.ss.ugc.live.b.a.a_.d dVar);
 
-        void a(com.ss.ugc.live.b.a.a.e eVar);
+        void a(com.ss.ugc.live.b.a.a_.e eVar);
 
         void a(Exception exc);
 
         void b();
 
-        void b(com.ss.ugc.live.b.a.a.e eVar);
+        void b(com.ss.ugc.live.b.a.a_.e eVar);
 
-        void c(com.ss.ugc.live.b.a.a.e eVar);
+        void c(com.ss.ugc.live.b.a.a_.e eVar);
     }
 
     void a();
 
     void a(long j);
 
-    void a(com.ss.ugc.live.b.a.a.d dVar);
+    void a(com.ss.ugc.live.b.a.a_.d dVar);
 
     void a(a aVar);
 
@@ -40,7 +40,7 @@ public interface b {
 
     void b();
 
-    void b(com.ss.ugc.live.b.a.a.d dVar);
+    void b(com.ss.ugc.live.b.a.a_.d dVar);
 
     void b(Map<String, String> map);
 

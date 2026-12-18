@@ -9,7 +9,7 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.VipTopQy;
 import com.luxin.yichuang.view.VideoView4;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.w.a.m.e;
+import glide.w_.a.m.e;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -65,17 +65,17 @@ public class VipQyTopAdapter extends BaseRecyclerAdapter<VipTopQy> {
 
     /* renamed from: b, reason: merged with bridge method [inline-methods] */
     public void convert(BaseViewHolder baseViewHolder, VipTopQy vipTopQy) {
-        f.w.a.m.a.b("aaa", "holder.getAdapterPosition():" + baseViewHolder.getAdapterPosition());
+        glide.w_.a.m.a.b("aaa", "holder.getAdapterPosition():" + baseViewHolder.getAdapterPosition());
         ImageView imageView = (ImageView) baseViewHolder.getView(R.id.iv_video_cover);
         FrameLayout frameLayout = (FrameLayout) baseViewHolder.getView(R.id.fl_videoPlayView);
         if (e.v(vipTopQy.getVideoUrl())) {
             if (!TextUtils.isEmpty(vipTopQy.getCoverUrl())) {
-                f.g.a.b.u(getContext()).t(vipTopQy.getCoverUrl()).A0(imageView);
+                glide.g_.a.b.u(getContext()).t(vipTopQy.getCoverUrl()).A0(imageView);
             }
         } else if (!TextUtils.isEmpty(vipTopQy.getVideoUrl())) {
-            f.g.a.b.u(getContext()).t(vipTopQy.getVideoUrl()).A0(imageView);
+            glide.g_.a.b.u(getContext()).t(vipTopQy.getVideoUrl()).A0(imageView);
         } else if (!TextUtils.isEmpty(vipTopQy.getCoverUrl())) {
-            f.g.a.b.u(getContext()).t(vipTopQy.getCoverUrl()).A0(imageView);
+            glide.g_.a.b.u(getContext()).t(vipTopQy.getCoverUrl()).A0(imageView);
         }
         if (this.b == baseViewHolder.getAdapterPosition() && e.v(vipTopQy.getVideoUrl())) {
             frameLayout.removeAllViews();

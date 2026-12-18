@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.c;
+package com.lynx.tasm.behavior.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.react.bridge.JavaOnlyMap;
@@ -19,14 +19,14 @@ public final class q extends f {
         this.b = z;
     }
 
-    @Override // com.lynx.tasm.behavior.c.f, com.lynx.tasm.behavior.c.m
+    @Override // com.lynx.tasm.behavior.c_.f, com.lynx.tasm.behavior.c_.m
     public void a(m mVar) {
         JavaOnlyMap javaOnlyMap = (JavaOnlyMap) ZeusTransformUtils.preCheckCast(((q) ZeusTransformUtils.preCheckCast(mVar, q.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a, JavaOnlyMap.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         javaOnlyMap.merge(this.a);
         this.a = javaOnlyMap;
     }
 
-    @Override // com.lynx.tasm.behavior.c.m
+    @Override // com.lynx.tasm.behavior.c_.m
     public void a(com.lynx.tasm.behavior.m mVar) {
         int b = b();
         boolean z = this.b;

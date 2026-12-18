@@ -1,4 +1,4 @@
-package com.lynx.tasm.behavior.ui.a;
+package com.lynx.tasm.behavior.ui.a_;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;
@@ -19,29 +19,29 @@ public abstract class a extends c {
     protected int[] e = null;
     protected float[] f = null;
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public void a(int i, int i2) {
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public boolean a() {
         return true;
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public void d() {
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public void e() {
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public int b() {
         return this.b;
     }
 
-    @Override // com.lynx.tasm.behavior.ui.a.c
+    @Override // com.lynx.tasm.behavior.ui.a_.c
     public int c() {
         return this.c;
     }

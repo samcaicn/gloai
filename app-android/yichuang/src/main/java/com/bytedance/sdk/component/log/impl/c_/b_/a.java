@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.log.impl.c.b;
+package com.bytedance.sdk.component.log.impl.c_.b_;
 
 /* compiled from: PolicyConfig.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */

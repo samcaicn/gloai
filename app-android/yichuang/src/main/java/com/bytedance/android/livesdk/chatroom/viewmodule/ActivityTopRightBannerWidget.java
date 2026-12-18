@@ -71,7 +71,7 @@ public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implement
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
     public /* synthetic */ void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, j_(), th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, j_(), th.getStackTrace());
     }
 
     @Override // com.bytedance.android.livesdk.chatroom.viewmodule.j
@@ -470,7 +470,7 @@ public class ActivityTopRightBannerWidget extends LiveRecyclableWidget implement
             jSONObject.put("code", 0);
             a("top_right_banner_status", jSONObject);
         } catch (JSONException e) {
-            com.bytedance.android.live.core.b.a.b("ActivityTopRightBannerWidget", e);
+            com.bytedance.android.live.core.b_.a.b("ActivityTopRightBannerWidget", e);
         }
     }
 

@@ -17,7 +17,7 @@ import com.bytedance.android.live.core.utils.au;
 import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.a;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService;
 import com.bytedance.android.live.liveinteract.plantform.base.h;
@@ -44,7 +44,7 @@ import com.bytedance.android.live.user.IUserService;
 import com.bytedance.android.livesdk.ao.c;
 import com.bytedance.android.livesdk.chatroom.RoomContext;
 import com.bytedance.android.livesdk.chatroom.event.bc;
-import com.bytedance.android.livesdk.chatroom.g.e;
+import com.bytedance.android.livesdk.chatroom.g_.e;
 import com.bytedance.android.livesdk.chatroom.model.interact.r;
 import com.bytedance.android.livesdk.chatroom.model.w;
 import com.bytedance.android.livesdk.chatroom.viewmodel.IVideoTalkRoomSubScene;
@@ -64,8 +64,8 @@ import com.bytedance.android.livesdkapi.model.LinkAudioInviteGuideConfig;
 import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.common.utility.Logger;
 import com.bytedance.ies.sdk.widgets.Widget;
-import com.ss.avframework.livestreamv2.c.b;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.SingleObserver;
 import io.reactivex.SingleTransformer;
@@ -111,7 +111,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     private int mPermitPosition;
     private int mReadWaitingListNum;
     private long mStartTime;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d mStreamMixer;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d mStreamMixer;
     private r mSwitchSceneResponse;
     private int mSwitchToScene;
     private VideoTalkRoomAnchorWidget$mUserCallback$1 mUserCallback;
@@ -199,13 +199,13 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public VideoTalkRoomAnchorWidget(com.bytedance.android.livesdk.chatroom.g.e r3, com.bytedance.android.live.pushstream.b r4, com.bytedance.android.live.linkpk.a r5) {
+    public VideoTalkRoomAnchorWidget(com.bytedance.android.livesdk.chatroom.g_.e r3, com.bytedance.android.live.pushstream.b r4, com.bytedance.android.live.linkpk.a r5) {
         /*
             r2 = this;
-            java.lang.Class<com.bytedance.android.livesdk.chatroom.g.e> r0 = com.bytedance.android.livesdk.chatroom.g.e.class
+            java.lang.Class<com.bytedance.android.livesdk.chatroom.g_.e> r0 = com.bytedance.android.livesdk.chatroom.g_.e.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
-            com.bytedance.android.livesdk.chatroom.g.e r3 = (com.bytedance.android.livesdk.chatroom.g.e) r3
+            com.bytedance.android.livesdk.chatroom.g_.e r3 = (com.bytedance.android.livesdk.chatroom.g_.e) r3
             java.lang.Class<com.bytedance.android.live.pushstream.b> r0 = com.bytedance.android.live.pushstream.b.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
             com.bytedance.android.live.pushstream.b r4 = (com.bytedance.android.live.pushstream.b) r4
@@ -240,7 +240,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
             r2.mLastKickoutUserId = r3
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget.<init>(com.bytedance.android.livesdk.chatroom.g.e, com.bytedance.android.live.pushstream.b, com.bytedance.android.live.linkpk.a):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget.<init>(com.bytedance.android.livesdk.chatroom.g_.e, com.bytedance.android.live.pushstream.b, com.bytedance.android.live.linkpk.a):void");
     }
 
     public final h<com.bytedance.android.live.liveinteract.plantform.model.d> getMLinkUserCenter() {
@@ -497,21 +497,21 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseAnchorLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IRtcConfigInvocation
-    public void updateConfig(com.ss.avframework.livestreamv2.c.b.e.b bVar) {
-        com.ss.avframework.livestreamv2.c.b.e.b a;
-        com.ss.avframework.livestreamv2.c.b.e.b i;
-        com.ss.avframework.livestreamv2.c.b.e.a a2;
-        com.ss.avframework.livestreamv2.c.b.e.a a3;
-        com.ss.avframework.livestreamv2.c.b.e.a a4;
-        com.ss.avframework.livestreamv2.c.b.e.a a5;
-        com.ss.avframework.livestreamv2.c.b.e.a a6;
-        com.ss.avframework.livestreamv2.c.b.e.a d;
-        com.ss.avframework.livestreamv2.c.b.e.a e;
-        com.ss.avframework.livestreamv2.c.b.e.a a7;
+    public void updateConfig(com.ss.avframework.livestreamv2.c_.b_.e_.b bVar) {
+        com.ss.avframework.livestreamv2.c_.b_.e_.b a;
+        com.ss.avframework.livestreamv2.c_.b_.e_.b i;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a2;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a3;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a4;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a5;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a6;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a d;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a e;
+        com.ss.avframework.livestreamv2.c_.b_.e_.a a7;
         com.bytedance.live.datacontext.IConstantNullable<IVideoTalkRoomSubScene> r;
         IVideoTalkRoomSubScene iVideoTalkRoomSubScene;
         SwitchSceneWithPlayModeEvent a8;
-        this.mStreamMixer = new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d((d.a) ZeusTransformUtils.preCheckCast(this, d.a.class, "com.byted.broadcast.lite"));
+        this.mStreamMixer = new com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d((d.a) ZeusTransformUtils.preCheckCast(this, d.a_.class, "com.byted.broadcast.lite"));
         com.bytedance.android.live.linkpk.d h = com.bytedance.android.live.linkpk.d.h();
         l.b(h, "LinkInRoomDataHolder.inst()");
         a.e eVar = com.bytedance.android.livesdk.config.link.b.a(true, h.j()) ? a.e.e : a.e.d;
@@ -522,7 +522,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         if (bVar != null && (a = bVar.a((b.g) ZeusTransformUtils.preCheckCast(this.mStreamMixer, b.g.class, "com.byted.broadcast.lite"))) != null) {
             StreamUrl streamUrl = getRoom().getStreamUrl();
             l.b(streamUrl, "room.streamUrl");
-            com.ss.avframework.livestreamv2.c.b.e.b h2 = a.h(streamUrl.getRtmpPushUrl());
+            com.ss.avframework.livestreamv2.c_.b_.e_.b h2 = a.h(streamUrl.getRtmpPushUrl());
             if (h2 != null && (i = h2.i("#1F212C")) != null && (a2 = i.a(eVar)) != null && (a3 = a2.a(a.m.b)) != null && (a4 = a3.a(300)) != null && (a5 = a4.a(a.d.a)) != null && (a6 = a5.a(a.h.b)) != null && (d = a6.d(getSeiVer())) != null && (e = d.e(true)) != null && (a7 = e.a(getVideoQuality())) != null) {
                 a7.a(a.h.b);
             }
@@ -539,9 +539,9 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
             l.b(value, "LiveConfigSettingKeys.TA…ROOM_RTC_SEI_ENABLE.value");
             bVar.a(((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue());
         }
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d dVar = this.mStreamMixer;
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d dVar = this.mStreamMixer;
         if (dVar != null) {
-            dVar.a((com.ss.avframework.livestreamv2.c.b.e.a) ZeusTransformUtils.preCheckCast(bVar, com.ss.avframework.livestreamv2.c.b.e.a.class, "com.byted.broadcast.lite"));
+            dVar.a((com.ss.avframework.livestreamv2.c_.b_.e_.a) ZeusTransformUtils.preCheckCast(bVar, com.ss.avframework.livestreamv2.c_.b_.e_.a.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -661,7 +661,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     }
 
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseAnchorLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IAdminLinkListener
-    public void onInviteSuccess(String str, com.bytedance.android.livesdk.chatroom.g.a.o oVar) {
+    public void onInviteSuccess(String str, com.bytedance.android.livesdk.chatroom.g_.a_.o oVar) {
         l.d(str, "uid");
         l.d(oVar, "result");
         super.onInviteSuccess(str, oVar);
@@ -676,8 +676,8 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     public void onInviteFailed(String uid, Throwable throwable) {
         l.d(uid, "uid");
         super.onInviteFailed(uid, throwable);
-        if (((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(!ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.base.c.b.class) ? null : throwable, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")) != null) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(throwable, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(!ZeusTransformUtils.instanceOf(throwable, com.bytedance.android.live.base.c_.b.class) ? null : throwable, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")) != null) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(throwable, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
         }
     }
 
@@ -842,7 +842,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
             return;
         }
         this.switching = true;
-        this.compositeDisposable.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).switchScene(getRoom().getId(), getRoom().getId(), bVar.a, toScene).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<r>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget$switchScene$2
+        this.compositeDisposable.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).switchScene(getRoom().getId(), getRoom().getId(), bVar.a, toScene).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<r>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.widget.VideoTalkRoomAnchorWidget$switchScene$2
             public /* synthetic */ void accept(Object obj) {
                 accept((com.bytedance.android.live.network.response.d<r>) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
@@ -1247,7 +1247,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     @Override // com.bytedance.android.live.liveinteract.plantform.widgt.BaseAnchorLinkWidget, com.bytedance.android.live.liveinteract.plantform.core.IRtcListener
     public void onEndSuccess() {
         super.onEndSuccess();
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d dVar = this.mStreamMixer;
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d dVar = this.mStreamMixer;
         if (dVar != null) {
             dVar.a();
         }
@@ -1260,7 +1260,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
             aVar.a("cmd_audience_turn_off_engine", false);
         }
         super.onEndFailed(code, exception);
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d dVar = this.mStreamMixer;
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d dVar = this.mStreamMixer;
         if (dVar != null) {
             dVar.a();
         }
@@ -1366,7 +1366,7 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
         if (switchCameraManager != null) {
             switchCameraManager.d();
         }
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e.d dVar = this.mStreamMixer;
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.e_.d dVar = this.mStreamMixer;
         if (dVar != null) {
             dVar.a();
         }
@@ -1455,8 +1455,8 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
     @Override // com.bytedance.android.live.liveinteract.videotalk.presenter.AudioManagerPresenter.IView
     public void onUnSilenceFailed(String toUserId, Throwable e) {
         l.d(toUserId, "toUserId");
-        if (ZeusTransformUtils.instanceOf(e, com.bytedance.android.live.base.c.b.class)) {
-            au.a(((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(e, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite")).c());
+        if (ZeusTransformUtils.instanceOf(e, com.bytedance.android.live.base.c_.b.class)) {
+            au.a(((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(e, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite")).c());
         }
     }
 
@@ -1583,8 +1583,8 @@ public final class VideoTalkRoomAnchorWidget extends BaseAnchorLinkWidget<d> imp
                 jSONObject.put("value", 1);
                 jSONArray.put(jSONObject);
                 ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("incremental_update", jSONArray);
-                ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).updateSetting(getRoom().getId(), (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((SingleObserver) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.user.g(), SingleObserver.class, "com.byted.broadcast.lite"));
-                com.bytedance.android.live.core.b.a.c("ttlive_link", "update setting when finish");
+                ((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).updateSetting(getRoom().getId(), (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((SingleObserver) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.user.g(), SingleObserver.class, "com.byted.broadcast.lite"));
+                com.bytedance.android.live.core.b_.a.c("ttlive_link", "update setting when finish");
             }
         }
     }

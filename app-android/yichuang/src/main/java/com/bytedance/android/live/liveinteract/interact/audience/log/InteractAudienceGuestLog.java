@@ -111,7 +111,7 @@ public final class InteractAudienceGuestLog {
         h.a().a("livesdk_guest_connection_apply", (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"), new Object[]{Room.class, s.class});
     }
 
-    public final void a(com.bytedance.android.live.base.c.b bVar, AudienceLogParams audienceLogParams) {
+    public final void a(com.bytedance.android.live.base.c_.b bVar, AudienceLogParams audienceLogParams) {
         l.d(bVar, "throwable");
         l.d(audienceLogParams, "logParams");
         HashMap<String, String> hashMap = new HashMap<>();

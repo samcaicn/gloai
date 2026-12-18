@@ -8,7 +8,7 @@ import com.alipay.apmobilesecuritysdk.e.h;
 import com.alipay.apmobilesecuritysdk.e.i;
 import com.alipay.apmobilesecuritysdk.otherid.UmidSdkWrapper;
 import com.alipay.apmobilesecuritysdk.otherid.UtdidWrapper;
-import f.c.c.a.a.a.b;
+import glide.c_.c.a.a.a.b;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -112,7 +112,7 @@ public class APSecuritySdk {
         hashMap.put("appKeyClient", "");
         hashMap.put("appchannel", "");
         hashMap.put("rpcVersion", "8");
-        com.alipay.apmobilesecuritysdk.f.b.a().a(new Runnable() { // from class: com.alipay.apmobilesecuritysdk.face.APSecuritySdk.1
+        com.alipay.apmobilesecuritysdk.f.b_.a().a(new Runnable() { // from class: com.alipay.apmobilesecuritysdk.face.APSecuritySdk.1
             @Override // java.lang.Runnable
             public void run() {
                 new a(APSecuritySdk.this.b).a(hashMap);

@@ -4,10 +4,10 @@ import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.frameworks.baselib.network.http.impl.SSCookieHandler;
 import com.bytedance.frameworks.baselib.network.http.util.URIUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.aa;
-import f.ac;
-import f.s;
-import f.u;
+import glide.aa;
+import glide.ac;
+import glide.s_;
+import glide.u_;
 import java.io.IOException;
 import java.net.CookieHandler;
 import java.net.URI;
@@ -68,7 +68,7 @@ public class OkHttp3CookieInterceptor implements u {
                                 sb.append(str3);
                                 i++;
                             }
-                            f.b(str2, sb.toString());
+                            glide.b(str2, sb.toString());
                         }
                     }
                 }
@@ -77,7 +77,7 @@ public class OkHttp3CookieInterceptor implements u {
             th.printStackTrace();
         }
         try {
-            a = f.c();
+            a = glide.c();
         } catch (Throwable th2) {
             th2.printStackTrace();
         }

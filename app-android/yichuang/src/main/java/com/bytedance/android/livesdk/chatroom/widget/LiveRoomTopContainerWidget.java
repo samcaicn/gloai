@@ -71,7 +71,7 @@ public class LiveRoomTopContainerWidget extends LiveRecyclableWidget {
         try {
             enableSubWidgetManager();
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("LiveRoomTopContainerWidget", e.getMessage());
+            com.bytedance.android.live.core.b_.a.e("LiveRoomTopContainerWidget", e.getMessage());
         }
         d();
         Iterator<a> it = this.c.iterator();

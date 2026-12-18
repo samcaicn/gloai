@@ -115,7 +115,7 @@ public final class DiggController extends com.ss.ugc.live.barrage.controller.Abs
         if (this.g > (l() ? 0.2f : 0.32f)) {
             long j = 0;
             if (l()) {
-                float a2 = d.a.a(1, 100);
+                float a2 = d.a_.a(1, 100);
                 SettingKey<Float> settingKey = LiveConfigSettingKeys.LIVE_DIGG_ANIM_DENSITY_PERCENT_OTHER;
                 l.b(settingKey, "LiveConfigSettingKeys.LI…NIM_DENSITY_PERCENT_OTHER");
                 if (a2 < ((Number) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Number.class, "com.byted.broadcast.lite")).floatValue() * 100) {

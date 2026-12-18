@@ -27,7 +27,7 @@ import com.bytedance.android.livesdk.chatroom.OuterLiveRoomServiceImpl;
 import com.bytedance.android.livesdk.chatroom.api.RoomRetrofitApi;
 import com.bytedance.android.livesdk.chatroom.utils.q;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
-import com.bytedance.android.livesdk.j;
+import com.bytedance.android.livesdk.j_;
 import com.bytedance.android.livesdk.log.AuthLogHelper;
 import com.bytedance.android.livesdk.preview.LivePreviewCoverView;
 import com.bytedance.android.livesdk.preview.LivePurePreviewView;
@@ -208,7 +208,7 @@ public class c implements ILiveService {
         if (iCheckRoomStatusCallback2 == null) {
             return;
         }
-        ((RoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(RoomRetrofitApi.class), RoomRetrofitApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getRoomInfoByScene(j, str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.provideservices.-$$Lambda$c$ZZnwvRwZwIsnfx4jzj52-1oRCNQ
+        ((RoomRetrofitApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(RoomRetrofitApi.class), RoomRetrofitApi.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getRoomInfoByScene(j, str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.livesdk.provideservices.-$$Lambda$c$ZZnwvRwZwIsnfx4jzj52-1oRCNQ
             public final void accept(Object obj) {
                 c.a(ICheckRoomStatusCallback.this, (com.bytedance.android.live.network.response.d) obj);
             }

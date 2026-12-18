@@ -168,7 +168,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
 
         public final void a(com.bytedance.android.live.network.response.d<q> dVar) {
             if (dVar != null) {
-                com.bytedance.android.live.core.b.a.b("ApplyPop", "count : " + ((q) ZeusTransformUtils.preCheckCast(dVar.data, q.class, "com.byted.broadcast.lite")).a);
+                com.bytedance.android.live.core.b_.a.b("ApplyPop", "count : " + ((q) ZeusTransformUtils.preCheckCast(dVar.data, q.class, "com.byted.broadcast.lite")).a);
             }
         }
     }
@@ -191,7 +191,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
         }
 
         public final void a(Throwable th) {
-            com.bytedance.android.live.core.b.a.b("ttlive_link", th);
+            com.bytedance.android.live.core.b_.a.b("ttlive_link", th);
         }
     }
 
@@ -466,7 +466,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
             if (view2 != null) {
                 ay.a(view2, this.t);
             }
-            if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h.class)) {
+            if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h.class)) {
                 f();
             }
         } else {
@@ -686,7 +686,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
             l.b(a2, "ServiceManager.getServic…IRoomService::class.java)");
             Room currentRoom = ((m) ZeusTransformUtils.preCheckCast(a2, m.class, "com.byted.broadcast.lite")).getCurrentRoom();
             if (currentRoom != null) {
-                ((ac) ZeusTransformUtils.preCheckCast(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).showApplyPopupSuccess(currentRoom.getId(), 1L).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).as((SingleConverter) ZeusTransformUtils.preCheckCast(c(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(c.f4790a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f4791a, Consumer.class, "com.byted.broadcast.lite"));
+                ((ac) ZeusTransformUtils.preCheckCast(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).showApplyPopupSuccess(currentRoom.getId(), 1L).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).as((SingleConverter) ZeusTransformUtils.preCheckCast(c(), SingleConverter.class, "com.byted.broadcast.lite")), ac.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(c.f4790a, Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(d.f4791a, Consumer.class, "com.byted.broadcast.lite"));
                 return;
             }
             return;
@@ -696,7 +696,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
                 al.a().b(ToolbarButton.GAME_GUESS.extended());
                 if (this.y == 0) {
                     this.y = -1;
-                    al.a().a(ToolbarButton.INTERACTION, (com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h(false), com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a.class, "com.byted.broadcast.lite"));
+                    al.a().a(ToolbarButton.INTERACTION, (com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h(false), com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a.class, "com.byted.broadcast.lite"));
                     return;
                 }
                 return;
@@ -714,7 +714,7 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
                 l.a();
             }
             this.y = valueOf.intValue();
-            al.a().a(ToolbarButton.INTERACTION, (com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h(true), com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a.class, "com.byted.broadcast.lite"));
+            al.a().a(ToolbarButton.INTERACTION, (com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a) ZeusTransformUtils.preCheckCast(new com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h(true), com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -816,12 +816,12 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
     public void a(com.bytedance.android.livesdk.chatroom.viewmodule.toolbar.a aVar) {
         l.d(aVar, "command");
         boolean t = getT();
-        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.l.class)) {
-            a(((com.bytedance.android.livesdk.chatroom.viewmodule.d.a.l) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.l.class, "com.byted.broadcast.lite")).a(), aVar);
+        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.l.class)) {
+            a(((com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.l) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.l.class, "com.byted.broadcast.lite")).a(), aVar);
             return;
         }
-        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h.class)) {
-            this.r = ((com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.h.class, "com.byted.broadcast.lite")).a();
+        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h.class)) {
+            this.r = ((com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.h.class, "com.byted.broadcast.lite")).a();
             a(t ? 0 : 8, aVar);
             if (this.r && t) {
                 com.bytedance.ies.sdk.widgets.a aVar2 = this.f;
@@ -838,8 +838,8 @@ public final class ToolbarVideoInteractBehavior implements Observer<com.bytedanc
             }
             return;
         }
-        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.g.class)) {
-            this.s = ((com.bytedance.android.livesdk.chatroom.viewmodule.d.a.g) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a.g.class, "com.byted.broadcast.lite")).a() == 0;
+        if (ZeusTransformUtils.instanceOf(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.g.class)) {
+            this.s = ((com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.g) ZeusTransformUtils.preCheckCast(aVar, com.bytedance.android.livesdk.chatroom.viewmodule.d.a_.g.class, "com.byted.broadcast.lite")).a() == 0;
             a(t ? 0 : 8, aVar);
         }
     }

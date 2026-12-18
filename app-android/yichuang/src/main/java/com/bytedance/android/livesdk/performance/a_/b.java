@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.performance.a;
+package com.bytedance.android.livesdk.performance.a_;
 
 import com.bytedance.android.livesdk.performance.PerformanceCacheData;
 import com.bytedance.android.livesdkapi.service.IPerformanceManager;

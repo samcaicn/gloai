@@ -1,16 +1,16 @@
-package com.ss.avframework.livestreamv2.c.b;
+package com.ss.avframework.livestreamv2.c_.b_;
 
-import com.ss.avframework.livestreamv2.c.j;
+import com.ss.avframework.livestreamv2.c_.j;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import org.json.JSONObject;
 
 /* compiled from: InteractVideoClient.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-class h implements com.ss.avframework.livestreamv2.c.b.h.d, j.c {
+class h implements com.ss.avframework.livestreamv2.c_.b_.h_.d, j.c {
     private static int i;
     private static int j;
     private static int k;
-    private com.ss.avframework.livestreamv2.c.b.h.c b;
+    private com.ss.avframework.livestreamv2.c_.b_.h_.c b;
     private boolean c;
     private String a = "InteractVideoClient";
 
@@ -26,7 +26,7 @@ class h implements com.ss.avframework.livestreamv2.c.b.h.d, j.c {
     /* renamed from: g, reason: collision with root package name */
     private int f675g = 0;
     private int h = 0;
-    private com.ss.avframework.livestreamv2.c.b.f.i l = new com.ss.avframework.livestreamv2.c.b.f.i(1000);
+    private com.ss.avframework.livestreamv2.c_.b_.f_.i l = new com.ss.avframework.livestreamv2.c_.b_.f_.i(1000);
 
     private void d() {
     }
@@ -35,25 +35,25 @@ class h implements com.ss.avframework.livestreamv2.c.b.h.d, j.c {
     public void a(JSONObject jSONObject) {
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.h.d
-    public void a(com.ss.avframework.livestreamv2.c.b.h.c cVar) {
-        this.b = (com.ss.avframework.livestreamv2.c.b.h.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.ss.avframework.livestreamv2.c.b.h.c.class, "com.byted.broadcast.lite");
+    @Override // com.ss.avframework.livestreamv2.c_.b_.h_.d
+    public void a(com.ss.avframework.livestreamv2.c_.b_.h_.c cVar) {
+        this.b = (com.ss.avframework.livestreamv2.c_.b_.h_.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.ss.avframework.livestreamv2.c_.b_.h_.c.class, "com.byted.broadcast.lite");
         this.c = false;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.h.d
+    @Override // com.ss.avframework.livestreamv2.c_.b_.h_.d
     public void a() {
         this.c = false;
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.h.d
+    @Override // com.ss.avframework.livestreamv2.c_.b_.h_.d
     public void b() {
         this.b = null;
         d();
     }
 
-    @Override // com.ss.avframework.livestreamv2.c.b.h.d
-    public com.ss.avframework.livestreamv2.c.b.f.i c() {
+    @Override // com.ss.avframework.livestreamv2.c_.b_.h_.d
+    public com.ss.avframework.livestreamv2.c_.b_.f_.i c() {
         return this.l;
     }
 }

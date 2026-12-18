@@ -43,8 +43,8 @@ import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NiceImageView;
-import f.r.a.d.g0;
-import f.w.a.f.d;
+import glide.r_.a.d.g0;
+import glide.w_.a.f.d_;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -204,7 +204,7 @@ public class ScTgActivity extends BaseActivity {
         public a0() {
         }
 
-        @Override // f.w.a.f.d.b
+        @Override // glide.w_.a.f.d_.b
         public void onProgress(int i) {
             ScTgActivity.this.tvTg.post(new a(i));
         }
@@ -228,14 +228,14 @@ public class ScTgActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f("上传效果图失败");
+            glide.w_.a.m.b.f("上传效果图失败");
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
             ScTgActivity.this.k = baseObjectResponse.getData();
             ScTgActivity.this.l.put(ScTgActivity.this.j, ScTgActivity.this.k);
-            f.w.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + ScTgActivity.this.k);
+            glide.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + ScTgActivity.this.k);
             ScTgActivity.this.o0(this.d, this.e);
         }
 
@@ -267,7 +267,7 @@ public class ScTgActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             ScTgActivity.this.z = false;
-            f.w.a.m.b.f("校验失败");
+            glide.w_.a.m.b.f("校验失败");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -301,7 +301,7 @@ public class ScTgActivity extends BaseActivity {
                     }
                 }
             }
-            this.f130f.setBgBeanJson(f.w.a.m.f.a(this.d));
+            this.f130f.setBgBeanJson(glide.w_.a.m.f.a(this.d));
             if (this.e.size() == 0) {
                 ScTgActivity.this.r0(this.e, this.f130f, this.d);
                 return;
@@ -328,7 +328,7 @@ public class ScTgActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             ScTgActivity.this.z = false;
-            f.w.a.m.b.f("校验失败");
+            glide.w_.a.m.b.f("校验失败");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -392,7 +392,7 @@ public class ScTgActivity extends BaseActivity {
 
                 @Override // java.lang.Runnable
                 public void run() {
-                    int size = (ScTgActivity.this.q - f.this.e.size()) + 1;
+                    int size = (ScTgActivity.this.q - glide.this.e.size()) + 1;
                     ScTgActivity.this.C("正在上传 请稍后\n(" + size + "/" + ScTgActivity.this.q + ")" + this.a + "%");
                 }
             }
@@ -400,7 +400,7 @@ public class ScTgActivity extends BaseActivity {
             public a() {
             }
 
-            @Override // f.w.a.f.d.b
+            @Override // glide.w_.a.f.d_.b
             public void onProgress(int i) {
                 ScTgActivity.this.tvTg.post(new RunnableC0066a(i));
             }
@@ -413,16 +413,16 @@ public class ScTgActivity extends BaseActivity {
 
             @Override // com.six.common.net.base.BaseObserver
             public void a(int i, String str) {
-                f.w.a.m.b.f("上传挂件文件失败");
+                glide.w_.a.m.b.f("上传挂件文件失败");
             }
 
             @Override // com.six.common.net.base.BaseObserver
             public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
                 String data = baseObjectResponse.getData();
-                f.this.d.setDownloadUrl(data);
-                f fVar = f.this;
+                glide.this.d.setDownloadUrl(data);
+                f fVar = glide.this;
                 ScTgActivity.this.v0(fVar.d);
-                f.w.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + data);
+                glide.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + data);
             }
 
             @Override // com.six.common.net.base.BaseObserver
@@ -438,7 +438,7 @@ public class ScTgActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             ScTgActivity.this.z = false;
-            f.w.a.m.b.f("校验失败");
+            glide.w_.a.m.b.f("校验失败");
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -460,9 +460,9 @@ public class ScTgActivity extends BaseActivity {
             ScTgActivity.this.q = this.e.size();
             File file = new File(this.d.getPendantBgPath());
             if (file.exists()) {
-                f.w.a.f.d dVar = new f.w.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+                glide.w_.a.f.d dVar = new glide.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
                 dVar.l(new a());
-                f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).H2(d0.b.c("file", file.getName(), dVar), 2, f.w.a.b.b.i()), new b());
+                glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), 2, glide.w_.a.b.b.i()), new b());
             }
         }
 
@@ -494,7 +494,7 @@ public class ScTgActivity extends BaseActivity {
             this.a = list;
         }
 
-        @Override // f.w.a.f.d.b
+        @Override // glide.w_.a.f.d_.b
         public void onProgress(int i) {
             ScTgActivity.this.tvTg.post(new a(i));
         }
@@ -522,7 +522,7 @@ public class ScTgActivity extends BaseActivity {
         public void a(int i, String str) {
             this.h.add(this.d);
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 ScTgActivity.this.r0(this.h, this.f133f, this.g);
             } else {
@@ -533,7 +533,7 @@ public class ScTgActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
             String data = baseObjectResponse.getData();
-            f.w.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + data);
+            glide.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + data);
             Object obj = this.d;
             if (obj instanceof BgBean) {
                 ((BgBean) obj).setDownloadUrl(data);
@@ -543,11 +543,11 @@ public class ScTgActivity extends BaseActivity {
                 ((BgBean.RelevancePendantBean) obj).setDownloadUrl(data);
             }
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() != 0) {
                 ScTgActivity.this.s0(this.e, this.f133f, this.g);
             } else {
-                this.f133f.setBgBeanJson(f.w.a.m.f.a(this.g));
+                this.f133f.setBgBeanJson(glide.w_.a.m.f.a(this.g));
                 ScTgActivity.this.r0(this.h, this.f133f, this.g);
             }
         }
@@ -556,7 +556,7 @@ public class ScTgActivity extends BaseActivity {
         public void e(String str) {
             this.h.add(this.d);
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 ScTgActivity.this.r0(this.h, this.f133f, this.g);
             } else {
@@ -588,7 +588,7 @@ public class ScTgActivity extends BaseActivity {
             this.a = list;
         }
 
-        @Override // f.w.a.f.d.b
+        @Override // glide.w_.a.f.d_.b
         public void onProgress(int i) {
             ScTgActivity.this.tvTg.post(new a(i));
         }
@@ -612,7 +612,7 @@ public class ScTgActivity extends BaseActivity {
         public void a(int i, String str) {
             this.f134f.add(this.d);
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 ScTgActivity.this.q0(this.f134f);
             } else {
@@ -623,7 +623,7 @@ public class ScTgActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
             String data = baseObjectResponse.getData();
-            f.w.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + data);
+            glide.w_.a.m.a.f("testaaa", "走进了onSuccessHaveData：" + data);
             Object obj = this.d;
             if (obj instanceof BgBean) {
                 ((BgBean) obj).setDownloadUrl(data);
@@ -633,7 +633,7 @@ public class ScTgActivity extends BaseActivity {
                 ((BgBean.RelevancePendantBean) obj).setDownloadUrl(data);
             }
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 ScTgActivity.this.q0(this.f134f);
             } else {
@@ -645,7 +645,7 @@ public class ScTgActivity extends BaseActivity {
         public void e(String str) {
             this.f134f.add(this.d);
             this.e.remove(this.d);
-            f.w.a.m.a.f("testaaa", "剩余" + this.e.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + this.e.size());
             if (this.e.size() == 0) {
                 ScTgActivity.this.q0(this.f134f);
             } else {
@@ -665,7 +665,7 @@ public class ScTgActivity extends BaseActivity {
             if (length == 0) {
                 ScTgActivity.this.tvInputTitleCunt.setTextColor(Color.parseColor("#9F9F9F"));
             } else {
-                ScTgActivity.this.tvInputTitleCunt.setTextColor(f.w.a.m.c.p(2131099838));
+                ScTgActivity.this.tvInputTitleCunt.setTextColor(glide.w_.a.m.c.p(2131099838));
             }
             ScTgActivity.this.tvInputTitleCunt.setText(String.valueOf(length));
         }
@@ -680,7 +680,7 @@ public class ScTgActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class l implements f.w.a.i.b.a {
+    public class l implements glide.w_.a.i.b.a {
         public final /* synthetic */ List a;
         public final /* synthetic */ TemplateEntity b;
         public final /* synthetic */ List c;
@@ -691,12 +691,12 @@ public class ScTgActivity extends BaseActivity {
             this.c = list2;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             ScTgActivity.this.s0(this.a, this.b, this.c);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
             ScTgActivity scTgActivity = ScTgActivity.this;
             scTgActivity.g0(scTgActivity.o);
@@ -711,7 +711,7 @@ public class ScTgActivity extends BaseActivity {
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
             ScTgActivity.this.z = false;
-            f.w.a.m.a.f("testaaa", "onError=" + str);
+            glide.w_.a.m.a.f("testaaa", "onError=" + str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -720,26 +720,26 @@ public class ScTgActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.f("testaaa", "onSuccessNoData=" + str);
-            f.w.a.m.b.f("投稿成功");
+            glide.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+            glide.w_.a.m.b.f("投稿成功");
             ScTgActivity.this.finish();
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class n implements f.w.a.i.b.a {
+    public class n implements glide.w_.a.i.b.a {
         public final /* synthetic */ List a;
 
         public n(List list) {
             this.a = list;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             ScTgActivity.this.t0(this.a);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
             ScTgActivity scTgActivity = ScTgActivity.this;
             scTgActivity.f0(scTgActivity.n);
@@ -756,22 +756,22 @@ public class ScTgActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.f("testaaa", "onError=" + str);
+            glide.w_.a.m.a.f("testaaa", "onError=" + str);
             ScTgActivity.this.z = false;
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void d(String str, BaseObjectResponse<String> baseObjectResponse) {
-            TemplateEntity templateEntity = (TemplateEntity) f.w.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
-            f.w.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
+            TemplateEntity templateEntity = (TemplateEntity) glide.w_.a.m.f.b(baseObjectResponse.getData(), TemplateEntity.class);
+            glide.w_.a.m.a.f("testaaa", "data.getServiceId()=" + templateEntity.getServiceId());
             ScTgActivity.this.w0(templateEntity, this.d);
-            f.w.a.m.b.f("投稿成功");
+            glide.w_.a.m.b.f("投稿成功");
             ScTgActivity.this.finish();
         }
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+            glide.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
         }
     }
 
@@ -800,7 +800,7 @@ public class ScTgActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.a.f("testaaa", "onError=" + str);
+            glide.w_.a.m.a.f("testaaa", "onError=" + str);
             ScTgActivity.this.z = false;
         }
 
@@ -810,8 +810,8 @@ public class ScTgActivity extends BaseActivity {
 
         @Override // com.six.common.net.base.BaseObserver
         public void e(String str) {
-            f.w.a.m.a.f("testaaa", "onSuccessNoData=" + str);
-            f.w.a.m.b.f("投稿成功");
+            glide.w_.a.m.a.f("testaaa", "onSuccessNoData=" + str);
+            glide.w_.a.m.b.f("投稿成功");
             ScTgActivity.this.finish();
         }
     }
@@ -849,7 +849,7 @@ public class ScTgActivity extends BaseActivity {
             if (length == 0) {
                 ScTgActivity.this.tvScMsTextCunt.setTextColor(Color.parseColor("#9F9F9F"));
             } else {
-                ScTgActivity.this.tvScMsTextCunt.setTextColor(f.w.a.m.c.p(2131099838));
+                ScTgActivity.this.tvScMsTextCunt.setTextColor(glide.w_.a.m.c.p(2131099838));
             }
             ScTgActivity.this.tvScMsTextCunt.setText(String.valueOf(length));
         }
@@ -940,7 +940,7 @@ public class ScTgActivity extends BaseActivity {
             ScTgActivity scTgActivity2 = ScTgActivity.this;
             scTgActivity2.tvTgScName.setText(scTgActivity2.u.getName());
             if (!TextUtils.isEmpty(ScTgActivity.this.u.getTopicJson())) {
-                List list = (List) f.w.a.m.f.c().fromJson(((TemplateEntity) f.w.a.m.f.b(ScTgActivity.this.u.getTopicJson(), TemplateEntity.class)).getBgBeanJson(), new a(this).getType());
+                List list = (List) glide.w_.a.m.f.c().fromJson(((TemplateEntity) glide.w_.a.m.f.b(ScTgActivity.this.u.getTopicJson(), TemplateEntity.class)).getBgBeanJson(), new a(this).getType());
                 if (list.size() > 0) {
                     ScTgActivity.this.x = ((BgBean) list.get(0)).isProtect();
                     ScTgActivity scTgActivity3 = ScTgActivity.this;
@@ -953,7 +953,7 @@ public class ScTgActivity extends BaseActivity {
             arrayList.add(ScTgActivity.this.ivTgCjz2);
             arrayList.add(ScTgActivity.this.ivTgCjz3);
             arrayList.add(ScTgActivity.this.ivTgCjz4);
-            f.g.a.n.e i = new f.g.a.n.e().Z(2131099969).i(2131232369);
+            glide.g_.a.n.e i = new glide.g_.a.n.e().Z(2131099969).i(2131232369);
             if (list2.size() > 1) {
                 ScTgActivity.this.ivTgCjGj.setVisibility(8);
                 ScTgActivity.this.ivTgCjz1.setVisibility(0);
@@ -965,7 +965,7 @@ public class ScTgActivity extends BaseActivity {
                         if (i2 < list2.size()) {
                             ScTgActivity scTgActivity4 = ScTgActivity.this;
                             scTgActivity4.l();
-                            f.g.a.b.w(scTgActivity4).t(list2.get(i2).getPicUrl()).q0(i).A0((ImageView) arrayList.get(i2));
+                            glide.g_.a.b.w(scTgActivity4).t(list2.get(i2).getPicUrl()).q0(i).A0((ImageView) arrayList.get(i2));
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
@@ -975,7 +975,7 @@ public class ScTgActivity extends BaseActivity {
                 ScTgActivity.this.ivTgCjGj.setVisibility(0);
                 ScTgActivity scTgActivity5 = ScTgActivity.this;
                 scTgActivity5.l();
-                f.g.a.b.w(scTgActivity5).t(list2.get(0).getPicUrl()).q0(i).A0(ScTgActivity.this.ivTgCjGj);
+                glide.g_.a.b.w(scTgActivity5).t(list2.get(0).getPicUrl()).q0(i).A0(ScTgActivity.this.ivTgCjGj);
             }
             ScTgActivity.this.llSelTgSc.setVisibility(8);
             ScTgActivity.this.rlYetSelTgSc.setVisibility(0);
@@ -985,7 +985,7 @@ public class ScTgActivity extends BaseActivity {
             ScTgActivity.this.editScPrice.setText(ScTgActivity.this.u.getPrice() + "");
             ScTgActivity scTgActivity7 = ScTgActivity.this;
             scTgActivity7.l();
-            f.g.a.b.w(scTgActivity7).t(ScTgActivity.this.u.getCover()).Z(2131232369).i(2131232369).A0(ScTgActivity.this.ivXgCover);
+            glide.g_.a.b.w(scTgActivity7).t(ScTgActivity.this.u.getCover()).Z(2131232369).i(2131232369).A0(ScTgActivity.this.ivXgCover);
             ScTgActivity.this.flClickUpload.setVisibility(8);
             ScTgActivity.this.flSelXg.setVisibility(0);
             ScTgActivity scTgActivity8 = ScTgActivity.this;
@@ -1019,7 +1019,7 @@ public class ScTgActivity extends BaseActivity {
         public void d(String str, BaseObjectResponse<TgCjGjMainDetailsBean> baseObjectResponse) {
             ScTgActivity.this.v = baseObjectResponse.getData();
             if (!TextUtils.isEmpty(ScTgActivity.this.v.getBgJson())) {
-                BgBean bgBean = (BgBean) f.w.a.m.f.c().fromJson(ScTgActivity.this.v.getBgJson(), BgBean.class);
+                BgBean bgBean = (BgBean) glide.w_.a.m.f.c().fromJson(ScTgActivity.this.v.getBgJson(), BgBean.class);
                 ScTgActivity.this.x = bgBean.isProtect();
                 ScTgActivity scTgActivity = ScTgActivity.this;
                 scTgActivity.switchOpenProtect.setChecked(scTgActivity.x);
@@ -1060,11 +1060,11 @@ public class ScTgActivity extends BaseActivity {
             } else {
                 ScTgActivity scTgActivity7 = ScTgActivity.this;
                 scTgActivity7.l();
-                f.g.a.b.w(scTgActivity7).t(str2).Z(2131232369).i(2131232369).A0(ScTgActivity.this.ivTgCjGj);
+                glide.g_.a.b.w(scTgActivity7).t(str2).Z(2131232369).i(2131232369).A0(ScTgActivity.this.ivTgCjGj);
             }
             ScTgActivity scTgActivity8 = ScTgActivity.this;
             scTgActivity8.l();
-            f.g.a.b.w(scTgActivity8).t(ScTgActivity.this.v.getCover()).Z(2131232369).i(2131232369).A0(ScTgActivity.this.ivXgCover);
+            glide.g_.a.b.w(scTgActivity8).t(ScTgActivity.this.v.getCover()).Z(2131232369).i(2131232369).A0(ScTgActivity.this.ivXgCover);
             ScTgActivity.this.flClickUpload.setVisibility(8);
             ScTgActivity.this.flSelXg.setVisibility(0);
             ScTgActivity scTgActivity9 = ScTgActivity.this;
@@ -1113,7 +1113,7 @@ public class ScTgActivity extends BaseActivity {
             g0Var.g(ScTgActivity.this.s);
             g0Var.k(ScTgActivity.this.r);
             q.a.a.c.c().l(g0Var);
-            f.w.a.m.b.f("修改投稿素材成功");
+            glide.w_.a.m.b.f("修改投稿素材成功");
             ScTgActivity.this.finish();
         }
     }
@@ -1137,7 +1137,7 @@ public class ScTgActivity extends BaseActivity {
         PendantCustomEntity pendantCustomEntity = new PendantCustomEntity();
         String addBgOrQgLocalPath = this.i.getAddBgOrQgLocalPath();
         pendantCustomEntity.setPendantBgPath(addBgOrQgLocalPath);
-        if (f.w.a.m.e.v(addBgOrQgLocalPath)) {
+        if (glide.w_.a.m.e.v(addBgOrQgLocalPath)) {
             MediaPlayer mediaPlayer = new MediaPlayer();
             try {
                 mediaPlayer.setDataSource(addBgOrQgLocalPath);
@@ -1168,7 +1168,7 @@ public class ScTgActivity extends BaseActivity {
         pendantCustomEntity.setIsOpenVoice(true);
         pendantCustomEntity.setStrength(30);
         pendantCustomEntity.setChromaticAberration(70);
-        pendantCustomEntity.setUserId(f.w.a.b.b.i());
+        pendantCustomEntity.setUserId(glide.w_.a.b.b.i());
         pendantCustomEntity.setCreateTime(System.currentTimeMillis());
         return pendantCustomEntity;
     }
@@ -1193,17 +1193,17 @@ public class ScTgActivity extends BaseActivity {
     }
 
     public final void f0(BgBean bgBean) {
-        f.w.a.m.a.f("testhehe", "走了上传场景");
-        f.t.a.f.f("testupdate").d("上传的场景json为" + f.w.a.m.f.a(bgBean), new Object[0]);
+        glide.w_.a.m.a.f("testhehe", "走了上传场景");
+        glide.t_.a.f.f("testupdate").d("上传的场景json为" + glide.w_.a.m.f.a(bgBean), new Object[0]);
         C("请稍后...");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).T(bgBean).f(k()), new s());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).T(bgBean).f(k()), new s());
     }
 
     public final void g0(TemplateEntity templateEntity) {
-        f.w.a.m.a.f("testhehe", "走了上传场景组");
-        f.t.a.f.f("testupdate").d("上传的场景组json为" + f.w.a.m.f.a(templateEntity), new Object[0]);
+        glide.w_.a.m.a.f("testhehe", "走了上传场景组");
+        glide.t_.a.f.f("testupdate").d("上传的场景组json为" + glide.w_.a.m.f.a(templateEntity), new Object[0]);
         C("请稍后...");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).N(templateEntity).f(k()), new o(templateEntity));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).N(templateEntity).f(k()), new o(templateEntity));
     }
 
     public void h0(String str) {
@@ -1217,7 +1217,7 @@ public class ScTgActivity extends BaseActivity {
         } else {
             this.llSelGjKtType.setVisibility(0);
             l();
-            f.g.a.b.w(this).t(str).Z(2131232369).i(2131232369).A0(this.ivTgCjGj);
+            glide.g_.a.b.w(this).t(str).Z(2131232369).i(2131232369).A0(this.ivTgCjGj);
         }
         this.ivTgCjGj.setVisibility(0);
         this.llSelTgSc.setVisibility(8);
@@ -1247,11 +1247,11 @@ public class ScTgActivity extends BaseActivity {
         }
         if (this.x == this.switchOpenProtect.isChecked() && TextUtils.equals(str, name) && TextUtils.equals(str2, describe) && TextUtils.equals(yulanVideo, this.k) && d2 == price) {
             this.z = false;
-            f.w.a.m.b.f("未发现修改内容");
+            glide.w_.a.m.b.f("未发现修改内容");
             return;
         }
         C("请稍后...");
-        f.w.a.m.a.b("aaat", "xgPathUpUrl:" + this.k);
+        glide.w_.a.m.a.b("aaat", "xgPathUpUrl:" + this.k);
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(this.s);
         tdzZtRequest.setType(this.r);
@@ -1261,14 +1261,14 @@ public class ScTgActivity extends BaseActivity {
         tdzZtRequest.setIosPrice(this.t);
         tdzZtRequest.setDescribe(str2);
         tdzZtRequest.setProtect(this.switchOpenProtect.isChecked());
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).R2(tdzZtRequest).f(k()), new z(str, d2));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).R2(tdzZtRequest).f(k()), new z(str, d2));
     }
 
     public final void m0() {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(this.s);
         tdzZtRequest.setType(this.r);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).m0(tdzZtRequest).f(k()), new x());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).m0(tdzZtRequest).f(k()), new x());
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -1280,7 +1280,7 @@ public class ScTgActivity extends BaseActivity {
         TdzZtRequest tdzZtRequest = new TdzZtRequest();
         tdzZtRequest.setId(this.s);
         tdzZtRequest.setType(this.r);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).k(tdzZtRequest).f(k()), new y());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).k(tdzZtRequest).f(k()), new y());
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
@@ -1305,24 +1305,24 @@ public class ScTgActivity extends BaseActivity {
     public void onActivityResult(int i2, int i3, @Nullable Intent intent) {
         super.onActivityResult(i2, i3, intent);
         if (i2 != 100) {
-            if (i2 != 2 || intent == null || f.r.a.n.c.l.size() <= 0) {
+            if (i2 != 2 || intent == null || glide.r_.a.n.c.l.size() <= 0) {
                 return;
             }
             int i4 = this.p;
             if (i4 == 1) {
-                this.j = f.r.a.n.c.l.get(0).getAddBgOrQgLocalPath();
+                this.j = glide.r_.a.n.c.l.get(0).getAddBgOrQgLocalPath();
                 this.flClickUpload.setVisibility(8);
                 this.flSelXg.setVisibility(0);
                 l();
-                f.g.a.b.w(this).t(this.j).Z(2131232369).i(2131232369).A0(this.ivXgCover);
+                glide.g_.a.b.w(this).t(this.j).Z(2131232369).i(2131232369).A0(this.ivXgCover);
                 return;
             }
             if (i4 == 0) {
-                String addBgOrQgLocalPath = f.r.a.n.c.l.get(0).getAddBgOrQgLocalPath();
+                String addBgOrQgLocalPath = glide.r_.a.n.c.l.get(0).getAddBgOrQgLocalPath();
                 this.m = addBgOrQgLocalPath;
                 h0(addBgOrQgLocalPath);
                 String name = new File(this.m).getName();
-                String k2 = f.w.a.m.e.k(this.m);
+                String k2 = glide.w_.a.m.e.k(this.m);
                 if (!TextUtils.isEmpty(k2)) {
                     name = name.replace(k2, "");
                 }
@@ -1343,7 +1343,7 @@ public class ScTgActivity extends BaseActivity {
         }
         String stringExtra = intent.getStringExtra("tgGjSelBeanJson");
         if (!TextUtils.isEmpty(stringExtra)) {
-            TgGjSelBean tgGjSelBean = (TgGjSelBean) f.w.a.m.f.c().fromJson(stringExtra, TgGjSelBean.class);
+            TgGjSelBean tgGjSelBean = (TgGjSelBean) glide.w_.a.m.f.c().fromJson(stringExtra, TgGjSelBean.class);
             this.i = tgGjSelBean.getAddBgBean();
             this.h = tgGjSelBean.getAddPendantBean();
             AddBgBean addBgBean = this.i;
@@ -1351,7 +1351,7 @@ public class ScTgActivity extends BaseActivity {
                 String addBgOrQgLocalPath2 = addBgBean.getAddBgOrQgLocalPath();
                 h0(addBgOrQgLocalPath2);
                 String name2 = new File(addBgOrQgLocalPath2).getName();
-                String k3 = f.w.a.m.e.k(addBgOrQgLocalPath2);
+                String k3 = glide.w_.a.m.e.k(addBgOrQgLocalPath2);
                 if (!TextUtils.isEmpty(k3)) {
                     name2 = name2.replace(k3, "");
                 }
@@ -1374,24 +1374,24 @@ public class ScTgActivity extends BaseActivity {
         }
         long longExtra = intent.getLongExtra("cjzId", 0L);
         if (longExtra != 0) {
-            TemplateEntity B = f.r.a.n.g.s.i().B(Long.valueOf(longExtra));
+            TemplateEntity B = glide.r_.a.n.g.s.i().B(Long.valueOf(longExtra));
             this.o = B;
             if (B != null) {
-                List<BgBean> list = (List) f.w.a.m.f.c().fromJson(this.o.getBgBeanJson(), new a(this).getType());
+                List<BgBean> list = (List) glide.w_.a.m.f.c().fromJson(this.o.getBgBeanJson(), new a(this).getType());
                 ArrayList arrayList = new ArrayList();
                 l();
                 String absolutePath = getExternalFilesDir("bg_file").getAbsolutePath();
                 String absolutePath2 = CommonApp.e().getExternalFilesDir(null).getAbsolutePath();
                 for (BgBean bgBean : list) {
                     String bgPath = bgBean.getBgPath();
-                    boolean z2 = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(f.w.a.b.b.i())) ? false : true;
+                    boolean z2 = (bgPath.contains(absolutePath) || !bgPath.contains(absolutePath2) || bgPath.contains("material/jie_ping") || bgPath.contains(glide.w_.a.b.b.i())) ? false : true;
                     Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();
                     while (true) {
                         if (!it.hasNext()) {
                             break;
                         }
                         String pendantBgPath = it.next().getPendantBgPath();
-                        if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(f.w.a.b.b.i())) {
+                        if (pendantBgPath.contains(absolutePath2) && !pendantBgPath.contains("xc_cp_") && !pendantBgPath.contains(glide.w_.a.b.b.i())) {
                             z2 = true;
                             break;
                         }
@@ -1400,7 +1400,7 @@ public class ScTgActivity extends BaseActivity {
                         arrayList.add(bgBean);
                     }
                 }
-                this.o.setBgBeanJson(f.w.a.m.f.a(arrayList));
+                this.o.setBgBeanJson(glide.w_.a.m.f.a(arrayList));
                 this.editScTitle.setText(this.o.getTemplateName());
                 this.tvTgScName.setText(this.o.getTemplateName());
                 ArrayList arrayList2 = new ArrayList();
@@ -1408,7 +1408,7 @@ public class ScTgActivity extends BaseActivity {
                 arrayList2.add(this.ivTgCjz2);
                 arrayList2.add(this.ivTgCjz3);
                 arrayList2.add(this.ivTgCjz4);
-                f.g.a.n.e i5 = new f.g.a.n.e().Z(2131099969).i(2131232369);
+                glide.g_.a.n.e i5 = new glide.g_.a.n.e().Z(2131099969).i(2131232369);
                 List list2 = (List) new Gson().fromJson(this.o.getBgBeanJson(), new b(this).getType());
                 if (list2.size() > 1) {
                     this.ivTgCjGj.setVisibility(8);
@@ -1420,7 +1420,7 @@ public class ScTgActivity extends BaseActivity {
                         try {
                             if (i6 < list2.size()) {
                                 l();
-                                f.g.a.b.w(this).t(((BgBean) list2.get(i6)).getBgPath()).q0(i5).A0((ImageView) arrayList2.get(i6));
+                                glide.g_.a.b.w(this).t(((BgBean) list2.get(i6)).getBgPath()).q0(i5).A0((ImageView) arrayList2.get(i6));
                             }
                         } catch (Exception e2) {
                             e2.printStackTrace();
@@ -1429,7 +1429,7 @@ public class ScTgActivity extends BaseActivity {
                 } else {
                     this.ivTgCjGj.setVisibility(0);
                     l();
-                    f.g.a.b.w(this).t(((BgBean) list2.get(0)).getBgPath()).q0(i5).A0(this.ivTgCjGj);
+                    glide.g_.a.b.w(this).t(((BgBean) list2.get(0)).getBgPath()).q0(i5).A0(this.ivTgCjGj);
                 }
                 this.llSelTgSc.setVisibility(8);
                 this.rlYetSelTgSc.setVisibility(0);
@@ -1439,7 +1439,7 @@ public class ScTgActivity extends BaseActivity {
         if (TextUtils.isEmpty(stringExtra2)) {
             return;
         }
-        BgBean bgBean2 = (BgBean) f.w.a.m.f.c().fromJson(stringExtra2, BgBean.class);
+        BgBean bgBean2 = (BgBean) glide.w_.a.m.f.c().fromJson(stringExtra2, BgBean.class);
         this.n = bgBean2;
         if (bgBean2 != null) {
             h0(bgBean2.getBgPath());
@@ -1517,17 +1517,17 @@ public class ScTgActivity extends BaseActivity {
         new ArrayList();
         new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        float x2 = f.w.a.m.c.x();
+        float x2 = glide.w_.a.m.c.x();
         bgBean.setYunJinDownloadJson(bgBean.getYunJinEntityJson());
         bgBean.setFenShenDownloadJson(bgBean.getFenShenJson());
         if (bgBean.getBgType() == 1) {
             bgBean.setBgType(0);
         }
-        bgBean.setScreenWidth(f.w.a.m.c.y());
+        bgBean.setScreenWidth(glide.w_.a.m.c.y());
         bgBean.setScreenHeight(x2);
         bgBean.setServiceId(0L);
         bgBean.setUpdGjAutoShow(2);
-        if (f.w.a.m.e.v(bgBean.getBgPath())) {
+        if (glide.w_.a.m.e.v(bgBean.getBgPath())) {
             MediaPlayer mediaPlayer = new MediaPlayer();
             try {
                 mediaPlayer.setDataSource(bgBean.getBgPath());
@@ -1550,7 +1550,7 @@ public class ScTgActivity extends BaseActivity {
         if (relevancePendantBeanList != null && relevancePendantBeanList.size() > 0) {
             for (BgBean.RelevancePendantBean relevancePendantBean : relevancePendantBeanList) {
                 relevancePendantBean.setServiceId(0L);
-                relevancePendantBean.setScreenWidth(f.w.a.m.c.y());
+                relevancePendantBean.setScreenWidth(glide.w_.a.m.c.y());
                 relevancePendantBean.setScreenHeight(x2);
                 if (TextUtils.isEmpty(relevancePendantBean.getDownloadUrl())) {
                     arrayList.add(relevancePendantBean);
@@ -1565,7 +1565,7 @@ public class ScTgActivity extends BaseActivity {
         C("请稍后...");
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setFiles(arrayList2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).b0(tdScRequest), new e(bgBean, arrayList));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b0(tdScRequest), new e(bgBean, arrayList));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1587,9 +1587,9 @@ public class ScTgActivity extends BaseActivity {
             this.llSelGjKtType.setVisibility(8);
         }
         SpannableString spannableString = new SpannableString("我已阅读并同意《易创相机用户投稿服务协议》");
-        spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), 7, 21, 17);
+        spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), 7, 21, 17);
         l();
-        spannableString.setSpan(new f.w.a.k.a(this, "用户投稿服务协议", "http://api.ycxj.top/orther/com/sucaixieyi.html"), 7, 21, 17);
+        spannableString.setSpan(new glide.w_.a.k.a(this, "用户投稿服务协议", "http://api.ycxj.top/orther/com/sucaixieyi.html"), 7, 21, 17);
         this.tvXy.setHighlightColor(CommonApp.e().getResources().getColor(2131099961));
         this.tvXy.setMovementMethod(LinkMovementMethod.getInstance());
         this.tvXy.setText(spannableString);
@@ -1651,19 +1651,19 @@ public class ScTgActivity extends BaseActivity {
         }
         File file = new File(str);
         if (file.exists()) {
-            f.w.a.f.d dVar = new f.w.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+            glide.w_.a.f.d dVar = new glide.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new g(list));
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).H2(d0.b.c("file", file.getName(), dVar), i2, f.w.a.b.b.i()), new h(obj, list, templateEntity, list2, arrayList));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), i2, glide.w_.a.b.b.i()), new h(obj, list, templateEntity, list2, arrayList));
             return;
         }
         if ((obj instanceof BgBean.ProductBean) && str.startsWith("http")) {
             ((BgBean.ProductBean) obj).setDownloadUrl(str);
             list.remove(obj);
-            f.w.a.m.a.f("testaaa", "剩余" + list.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + list.size());
             if (list.size() != 0) {
                 s0(list, templateEntity, list2);
             } else {
-                templateEntity.setBgBeanJson(f.w.a.m.f.a(list2));
+                templateEntity.setBgBeanJson(glide.w_.a.m.f.a(list2));
                 r0(arrayList, templateEntity, list2);
             }
         }
@@ -1692,15 +1692,15 @@ public class ScTgActivity extends BaseActivity {
         }
         File file = new File(str);
         if (file.exists()) {
-            f.w.a.f.d dVar = new f.w.a.f.d(h0.c(c0.d("multipart/form-data"), file));
+            glide.w_.a.f.d dVar = new glide.w_.a.f.d(h0.c(c0.d("multipart/form-data"), file));
             dVar.l(new i(list));
-            f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.b.a().b(f.r.a.h.d.a.class)).H2(d0.b.c("file", file.getName(), dVar), i2, f.w.a.b.b.i()), new j(obj, list, arrayList));
+            glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.b.a().b(glide.r_.a.h.d.a_.class)).H2(d0.b.c("file", file.getName(), dVar), i2, glide.w_.a.b.b.i()), new j(obj, list, arrayList));
             return;
         }
         if ((obj instanceof BgBean.ProductBean) && str.startsWith("http")) {
             ((BgBean.ProductBean) obj).setDownloadUrl(str);
             list.remove(obj);
-            f.w.a.m.a.f("testaaa", "剩余" + list.size());
+            glide.w_.a.m.a.f("testaaa", "剩余" + list.size());
             if (list.size() == 0) {
                 q0(arrayList);
             } else {
@@ -1723,7 +1723,7 @@ public class ScTgActivity extends BaseActivity {
         C("请稍后...");
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setFiles(arrayList2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).b0(tdScRequest), new f(pendantCustomEntity, arrayList));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b0(tdScRequest), new f(pendantCustomEntity, arrayList));
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -1743,7 +1743,7 @@ public class ScTgActivity extends BaseActivity {
     }
 
     public void v0(PendantCustomEntity pendantCustomEntity) {
-        if (f.w.a.m.e.v(pendantCustomEntity.getPendantBgPath())) {
+        if (glide.w_.a.m.e.v(pendantCustomEntity.getPendantBgPath())) {
             long videoTime = pendantCustomEntity.getVideoTime();
             if (videoTime <= 1) {
                 MediaPlayer mediaPlayer = new MediaPlayer();
@@ -1758,10 +1758,10 @@ public class ScTgActivity extends BaseActivity {
                 pendantCustomEntity.setTime(videoTime);
             }
         }
-        f.w.a.m.a.f("testhehe", "走了上传挂件");
-        f.t.a.f.f("testupdate").d("上传的挂件json为" + f.w.a.m.f.a(pendantCustomEntity), new Object[0]);
+        glide.w_.a.m.a.f("testhehe", "走了上传挂件");
+        glide.t_.a.f.f("testupdate").d("上传的挂件json为" + glide.w_.a.m.f.a(pendantCustomEntity), new Object[0]);
         C("请稍后...");
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).l1(pendantCustomEntity).f(k()), new m());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).l1(pendantCustomEntity).f(k()), new m());
     }
 
     public TemplateEntity w0(TemplateEntity templateEntity, TemplateEntity templateEntity2) {
@@ -1780,7 +1780,7 @@ public class ScTgActivity extends BaseActivity {
             }
             i2++;
         }
-        TemplateEntity B = f.r.a.n.g.s.i().B(templateEntity2.getId());
+        TemplateEntity B = glide.r_.a.n.g.s.i().B(templateEntity2.getId());
         List list2 = (List) new Gson().fromJson(B.getBgBeanJson(), new r(this).getType());
         ArrayList arrayList = new ArrayList(list2);
         for (int i4 = 0; i4 < arrayList.size(); i4++) {
@@ -1798,10 +1798,10 @@ public class ScTgActivity extends BaseActivity {
             }
         }
         B.setServiceId(templateEntity.getServiceId());
-        B.setBgBeanJson(f.w.a.m.f.a(list2));
+        B.setBgBeanJson(glide.w_.a.m.f.a(list2));
         B.setZtType(1);
-        B.setUserId(f.w.a.b.b.i());
-        f.r.a.n.g.s.i().H(B);
+        B.setUserId(glide.w_.a.b.b.i());
+        glide.r_.a.n.g.s.i().H(B);
         return B;
     }
 
@@ -1809,7 +1809,7 @@ public class ScTgActivity extends BaseActivity {
         List<BgBean> list = (List) new Gson().fromJson(templateEntity.getBgBeanJson(), new c(this).getType());
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        float x2 = f.w.a.m.c.x();
+        float x2 = glide.w_.a.m.c.x();
         if (list.size() > 0) {
             for (BgBean bgBean : list) {
                 bgBean.setYunJinDownloadJson(bgBean.getYunJinEntityJson());
@@ -1818,7 +1818,7 @@ public class ScTgActivity extends BaseActivity {
                 if (bgBean.getBgType() == 1) {
                     bgBean.setBgType(0);
                 }
-                bgBean.setScreenWidth(f.w.a.m.c.y());
+                bgBean.setScreenWidth(glide.w_.a.m.c.y());
                 bgBean.setScreenHeight(x2);
                 bgBean.setServiceId(0L);
                 bgBean.setProtect(this.switchOpenProtect.isChecked());
@@ -1835,7 +1835,7 @@ public class ScTgActivity extends BaseActivity {
                 if (relevancePendantBeanList != null && relevancePendantBeanList.size() > 0) {
                     for (BgBean.RelevancePendantBean relevancePendantBean : relevancePendantBeanList) {
                         relevancePendantBean.setServiceId(0L);
-                        relevancePendantBean.setScreenWidth(f.w.a.m.c.y());
+                        relevancePendantBean.setScreenWidth(glide.w_.a.m.c.y());
                         relevancePendantBean.setScreenHeight(x2);
                         if (TextUtils.isEmpty(relevancePendantBean.getDownloadUrl())) {
                             arrayList.add(relevancePendantBean);
@@ -1852,6 +1852,6 @@ public class ScTgActivity extends BaseActivity {
         C("请稍后...");
         TdScRequest tdScRequest = new TdScRequest();
         tdScRequest.setFiles(arrayList2);
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).b0(tdScRequest), new d(list, arrayList, templateEntity));
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).b0(tdScRequest), new d(list, arrayList, templateEntity));
     }
 }

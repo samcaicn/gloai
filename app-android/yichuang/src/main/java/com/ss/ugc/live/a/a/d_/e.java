@@ -1,13 +1,13 @@
-package com.ss.ugc.live.a.a.d;
+package com.ss.ugc.live.a.a.d_;
 
 /* compiled from: ProducerFactory.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class e implements a<String> {
     private static d<String> a;
     private static d<String> b;
-    private com.ss.ugc.live.a.a.b.b c = new com.ss.ugc.live.a.a.b.c();
+    private com.ss.ugc.live.a.a.b_.b c = new com.ss.ugc.live.a.a.b_.c();
 
-    @Override // com.ss.ugc.live.a.a.d.a
+    @Override // com.ss.ugc.live.a.a.d_.a
     public d<String> a(com.ss.ugc.live.a.a.c cVar, com.ss.ugc.live.a.a.e eVar) {
         if (!cVar.g()) {
             d<String> dVar = b;

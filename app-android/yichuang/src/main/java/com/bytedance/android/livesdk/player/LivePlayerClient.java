@@ -211,7 +211,7 @@ public class LivePlayerClient implements ILivePlayerClient, com.ss.videoarch.a.b
         public final void a() {
             SurfaceTexture f = LivePlayerClient.this.getPlayerContext().getF();
             if (f != null) {
-                f.release();
+                glide.release();
             }
             Surface g = LivePlayerClient.this.getPlayerContext().getG();
             if (g != null) {
@@ -346,12 +346,12 @@ public class LivePlayerClient implements ILivePlayerClient, com.ss.videoarch.a.b
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\b\n\u0000\n\u0002\u0010\u0002\n\u0000\u0010\u0000\u001a\u00020\u0001H\n¢\u0006\u0002\b\u0002"}, d2 = {"<anonymous>", "", "invoke"}, k = 3, mv = {1, 4, 1})
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     static final class m extends kotlin.jvm.internal.m implements Function0<kotlin.ab> {
-        final /* synthetic */ com.ss.videoarch.a.a.a b;
+        final /* synthetic */ com.ss.videoarch.a.a_.a b;
         final /* synthetic */ String c;
         final /* synthetic */ String d;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        m(com.ss.videoarch.a.a.a aVar, String str, String str2) {
+        m(com.ss.videoarch.a.a_.a aVar, String str, String str2) {
             super(0);
             this.b = aVar;
             this.c = str;
@@ -755,7 +755,7 @@ public class LivePlayerClient implements ILivePlayerClient, com.ss.videoarch.a.b
         Objects.requireNonNull(eventHub, "null cannot be cast to non-null type com.bytedance.android.livesdk.player.PlayerEventHub");
         LivePlayerContext livePlayerContext = new LivePlayerContext(context, null, null, null, null, null, (PlayerEventHub) ZeusTransformUtils.preCheckCast(eventHub, PlayerEventHub.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (ILivePlayerClient) ZeusTransformUtils.preCheckCast(this, ILivePlayerClient.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), 62, null);
         this.playerContext = livePlayerContext;
-        LivePlayerBuilder a2 = new LivePlayerBuilder((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), livePlayerContext, (ILivePlayerClient) ZeusTransformUtils.preCheckCast(this, ILivePlayerClient.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a((com.ss.videoarch.a.b) ZeusTransformUtils.preCheckCast(new LiveSdkListenerClientImplProxy(new WeakReference(this)), com.ss.videoarch.a.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+        LivePlayerBuilder a2 = new LivePlayerBuilder((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), livePlayerContext, (ILivePlayerClient) ZeusTransformUtils.preCheckCast(this, ILivePlayerClient.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).a((com.ss.videoarch.a.b) ZeusTransformUtils.preCheckCast(new LiveSdkListenerClientImplProxy(new WeakReference(this)), com.ss.videoarch.a.b_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
         a2.getJ().a(a2);
         kotlin.ab abVar = kotlin.ab.a;
         this.playerBuilder = a2;
@@ -1593,7 +1593,7 @@ public class LivePlayerClient implements ILivePlayerClient, com.ss.videoarch.a.b
         com.bytedance.android.livesdk.player.utils.c.a(0L, true, false, (Function0) ZeusTransformUtils.preCheckCast(new q(resolution), Function0.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), 5, null);
     }
 
-    public void onError(com.ss.videoarch.a.a.a aVar) {
+    public void onError(com.ss.videoarch.a.a_.a aVar) {
         String obj;
         String str;
         if (aVar != null) {

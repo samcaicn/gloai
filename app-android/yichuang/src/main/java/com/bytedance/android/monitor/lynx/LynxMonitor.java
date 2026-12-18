@@ -89,7 +89,7 @@ public final class LynxMonitor implements ContainerStandardAction {
         }
 
         public final void a() {
-            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
+            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b_.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
         }
     }
 
@@ -187,7 +187,7 @@ public final class LynxMonitor implements ContainerStandardAction {
         }
 
         public final void a() {
-            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
+            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b_.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
         }
     }
 
@@ -216,7 +216,7 @@ public final class LynxMonitor implements ContainerStandardAction {
         }
 
         public final void a() {
-            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
+            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b_.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
         }
     }
 
@@ -246,7 +246,7 @@ public final class LynxMonitor implements ContainerStandardAction {
         }
 
         public final void a() {
-            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
+            LynxMonitor.a(LynxMonitor.this, this.b, this.c, (com.bytedance.android.monitor.b_.b) ZeusTransformUtils.preCheckCast(this.d, com.bytedance.android.monitor.b_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.e, (ContainerInfo) null, 16, (Object) null);
         }
     }
 
@@ -439,7 +439,7 @@ public final class LynxMonitor implements ContainerStandardAction {
     /* JADX INFO: Access modifiers changed from: private */
     public final void a(LynxCommonData lynxCommonData, ContainerCommon containerCommon, ContainerInfo containerInfo, LynxPerfData lynxPerfData, LynxLifecycleData lynxLifecycleData, LynxMonitorConfig lynxMonitorConfig) {
         lynxPerfData.a(lynxLifecycleData);
-        a(lynxCommonData, containerCommon, (com.bytedance.android.monitor.b.b) ZeusTransformUtils.preCheckCast(lynxPerfData, com.bytedance.android.monitor.b.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), lynxMonitorConfig, containerInfo);
+        a(lynxCommonData, containerCommon, (com.bytedance.android.monitor.b_.b) ZeusTransformUtils.preCheckCast(lynxPerfData, com.bytedance.android.monitor.b_.b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), lynxMonitorConfig, containerInfo);
     }
 
     public final void a(LynxView lynxView, PvData pvData) {
@@ -512,14 +512,14 @@ public final class LynxMonitor implements ContainerStandardAction {
         }
     }
 
-    static /* synthetic */ void a(LynxMonitor lynxMonitor, LynxCommonData lynxCommonData, ContainerCommon containerCommon, com.bytedance.android.monitor.b.b bVar, LynxMonitorConfig lynxMonitorConfig, ContainerInfo containerInfo, int i2, Object obj) {
+    static /* synthetic */ void a(LynxMonitor lynxMonitor, LynxCommonData lynxCommonData, ContainerCommon containerCommon, com.bytedance.android.monitor.b_.b bVar, LynxMonitorConfig lynxMonitorConfig, ContainerInfo containerInfo, int i2, Object obj) {
         if ((i2 & 16) != 0) {
             containerInfo = (ContainerInfo) ZeusTransformUtils.preCheckCast((Object) null, ContainerInfo.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
         lynxMonitor.a(lynxCommonData, containerCommon, bVar, lynxMonitorConfig, containerInfo);
     }
 
-    private final void a(LynxCommonData lynxCommonData, ContainerCommon containerCommon, com.bytedance.android.monitor.b.b bVar, LynxMonitorConfig lynxMonitorConfig, ContainerInfo containerInfo) {
+    private final void a(LynxCommonData lynxCommonData, ContainerCommon containerCommon, com.bytedance.android.monitor.b_.b bVar, LynxMonitorConfig lynxMonitorConfig, ContainerInfo containerInfo) {
         a(new LynxMonitorReportData((com.bytedance.android.monitor.entity.e) ZeusTransformUtils.preCheckCast(lynxCommonData, com.bytedance.android.monitor.entity.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), bVar, containerCommon, containerInfo), lynxMonitorConfig);
     }
 
@@ -529,7 +529,7 @@ public final class LynxMonitor implements ContainerStandardAction {
             lynxMonitorReportData.a(lynxMonitorConfig.getA());
             com.bytedance.android.monitor.webview.a g2 = lynxMonitorConfig.getG();
             if (g2 != null) {
-                com.bytedance.android.monitor.b.a((com.bytedance.android.monitor.b.g) ZeusTransformUtils.preCheckCast(lynxMonitorReportData, com.bytedance.android.monitor.b.g.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), g2);
+                com.bytedance.android.monitor.b_.a((com.bytedance.android.monitor.b_.g) ZeusTransformUtils.preCheckCast(lynxMonitorReportData, com.bytedance.android.monitor.b_.g.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), g2);
                 if (!this.i || (aVar = this.j) == null) {
                     return;
                 }

@@ -1,4 +1,4 @@
-package com.lynx.tasm.b;
+package com.lynx.tasm.b_;
 
 import android.graphics.Rect;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

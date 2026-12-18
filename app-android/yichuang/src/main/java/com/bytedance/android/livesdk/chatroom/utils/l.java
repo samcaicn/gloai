@@ -22,8 +22,8 @@ import com.bytedance.common.utility.concurrent.TTExecutors;
 import com.facebook.b.c;
 import com.facebook.b.f;
 import com.facebook.common.b.i;
-import com.facebook.common.f.h;
-import com.facebook.common.f.j;
+import com.facebook.common.f.h_;
+import com.facebook.common.f.j_;
 import com.facebook.drawee.backends.pipeline.e;
 import com.facebook.drawee.view.SimpleDraweeView;
 import com.facebook.imagepipeline.d.b;
@@ -213,7 +213,7 @@ public class l {
         if (arrayList.isEmpty()) {
             return null;
         }
-        return f.a(arrayList).a();
+        return glide.a(arrayList).a();
     }
 
     public static com.facebook.imagepipeline.k.b[] c(ImageModel imageModel) {

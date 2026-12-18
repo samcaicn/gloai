@@ -36,9 +36,6 @@ public enum EmptySubscription implements QueueSubscription<Object> {
         return "EmptySubscription";
     }
 
-    public static EmptySubscription valueOf(String str) {
-        return (EmptySubscription) ZeusTransformUtils.preCheckCast(Enum.valueOf(EmptySubscription.class, str), EmptySubscription.class, "com.byted.broadcast.lite");
-    }
 
     @Override // org.a.d
     public void request(long j) {

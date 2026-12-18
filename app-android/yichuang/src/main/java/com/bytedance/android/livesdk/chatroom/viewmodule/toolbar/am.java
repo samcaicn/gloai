@@ -54,13 +54,13 @@ public class am {
 
     private void c() {
         String str = (String) ZeusTransformUtils.preCheckCast(LiveSettingKeys.LIVE_GROUP_TOOLBAR_RED_DOT_SETTING.getValue(), String.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.b.a.e("ToolbarMoreRedDotManager", "intRedDotSettingList onlineRedDotStr: " + str);
+        com.bytedance.android.live.core.b_.a.e("ToolbarMoreRedDotManager", "intRedDotSettingList onlineRedDotStr: " + str);
         ArrayList<a> c = c(str);
         if (c == null || c.size() == 0) {
             return;
         }
         String str2 = (String) ZeusTransformUtils.preCheckCast(com.bytedance.android.livesdk.ao.b.cB.getValue(), String.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.b.a.e("ToolbarMoreRedDotManager", "intRedDotSettingList localRedDotStr: " + str2);
+        com.bytedance.android.live.core.b_.a.e("ToolbarMoreRedDotManager", "intRedDotSettingList localRedDotStr: " + str2);
         ArrayList<a> c2 = c(str2);
         if (c2 != null && c2.size() > 0) {
             Iterator<a> it = c.iterator();
@@ -87,7 +87,7 @@ public class am {
             }.getType()), ArrayList.class, "com.byted.broadcast.lite");
         } catch (Exception e) {
             e.printStackTrace();
-            com.bytedance.android.live.core.b.a.b("ToolbarMoreRedDotManager", e);
+            com.bytedance.android.live.core.b_.a.b("ToolbarMoreRedDotManager", e);
             return null;
         }
     }
@@ -113,13 +113,13 @@ public class am {
             }
         }
         if (b()) {
-            com.bytedance.android.live.core.b.a.e("ToolbarMoreRedDotManager", "intRedDotSettingList sendCommand true: ");
+            com.bytedance.android.live.core.b_.a.e("ToolbarMoreRedDotManager", "intRedDotSettingList sendCommand true: ");
             al.a().a(ToolbarButton.MORE, new com.bytedance.android.livesdk.chatroom.viewmodule.toolbar_behavior.command.j(true));
         }
     }
 
     public boolean a(String str) {
-        com.bytedance.android.live.core.b.a.e("ToolbarMoreRedDotManager", "showRedDot key: " + str);
+        com.bytedance.android.live.core.b_.a.e("ToolbarMoreRedDotManager", "showRedDot key: " + str);
         return a(d(str));
     }
 
@@ -179,10 +179,10 @@ public class am {
         if (this.a != null) {
             try {
                 String json = GsonHelper.get().toJson(this.a);
-                com.bytedance.android.live.core.b.a.e("ToolbarMoreRedDotManager", "saveRedDotSetting fullInfo: " + json);
+                com.bytedance.android.live.core.b_.a.e("ToolbarMoreRedDotManager", "saveRedDotSetting fullInfo: " + json);
                 com.bytedance.android.livesdk.ao.b.cB.setValue(json);
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("ToolbarMoreRedDotManager", e);
+                com.bytedance.android.live.core.b_.a.b("ToolbarMoreRedDotManager", e);
             }
         }
     }

@@ -23,22 +23,22 @@ public class g extends e {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public g(com.bytedance.android.livesdk.feed.repository.IFeedRepository r3, com.bytedance.android.livesdk.feed.g r4, com.bytedance.android.livesdk.feed.repository.a r5, com.bytedance.android.livesdk.feed.g.a r6, com.bytedance.android.livesdk.feed.m r7, long r8) {
+    public g(com.bytedance.android.livesdk.feed.repository.IFeedRepository r3, com.bytedance.android.livesdk.feed.g r4, com.bytedance.android.livesdk.feed.repository.a r5, com.bytedance.android.livesdk.feed.g_.a r6, com.bytedance.android.livesdk.feed.m r7, long r8) {
         /*
             r2 = this;
             java.lang.Class<com.bytedance.android.livesdk.feed.repository.IFeedRepository> r0 = com.bytedance.android.livesdk.feed.repository.IFeedRepository.class
             java.lang.String r1 = "com.byted.broadcast.lite"
             java.lang.Object r3 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r3, r0, r1)
             com.bytedance.android.livesdk.feed.repository.IFeedRepository r3 = (com.bytedance.android.livesdk.feed.repository.IFeedRepository) r3
-            java.lang.Class<com.bytedance.android.livesdk.feed.g> r0 = com.bytedance.android.livesdk.feed.g.class
+            java.lang.Class<com.bytedance.android.livesdk.feed.g> r0 = com.bytedance.android.livesdk.feed.g_.class
             java.lang.Object r4 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r4, r0, r1)
             com.bytedance.android.livesdk.feed.g r4 = (com.bytedance.android.livesdk.feed.g) r4
             java.lang.Class<com.bytedance.android.livesdk.feed.repository.a> r0 = com.bytedance.android.livesdk.feed.repository.a.class
             java.lang.Object r5 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r5, r0, r1)
             com.bytedance.android.livesdk.feed.repository.a r5 = (com.bytedance.android.livesdk.feed.repository.a) r5
-            java.lang.Class<com.bytedance.android.livesdk.feed.g.a> r0 = com.bytedance.android.livesdk.feed.g.a.class
+            java.lang.Class<com.bytedance.android.livesdk.feed.g_.a> r0 = com.bytedance.android.livesdk.feed.g_.a.class
             java.lang.Object r6 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r6, r0, r1)
-            com.bytedance.android.livesdk.feed.g.a r6 = (com.bytedance.android.livesdk.feed.g.a) r6
+            com.bytedance.android.livesdk.feed.g_.a r6 = (com.bytedance.android.livesdk.feed.g_.a) r6
             java.lang.Class<com.bytedance.android.livesdk.feed.m> r0 = com.bytedance.android.livesdk.feed.m.class
             java.lang.Object r7 = com.volcengine.zeus.transform.ZeusTransformUtils.wrapperContextForParams(r7, r0, r1)
             com.bytedance.android.livesdk.feed.m r7 = (com.bytedance.android.livesdk.feed.m) r7
@@ -48,7 +48,7 @@ public class g extends e {
             r2.p = r7
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.q.g.<init>(com.bytedance.android.livesdk.feed.repository.IFeedRepository, com.bytedance.android.livesdk.feed.g, com.bytedance.android.livesdk.feed.repository.a, com.bytedance.android.livesdk.feed.g.a, com.bytedance.android.livesdk.feed.m, long):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.livesdk.feed.q.g.<init>(com.bytedance.android.livesdk.feed.repository.IFeedRepository, com.bytedance.android.livesdk.feed.g, com.bytedance.android.livesdk.feed.repository.a, com.bytedance.android.livesdk.feed.g_.a, com.bytedance.android.livesdk.feed.m, long):void");
     }
 
     @Override // com.bytedance.android.livesdk.feed.q.a
@@ -76,8 +76,8 @@ public class g extends e {
     }
 
     @Override // com.bytedance.android.livesdk.feed.q.a
-    public com.bytedance.android.livesdk.feed.k.c r() {
-        return com.bytedance.android.livesdk.feed.k.c.a(p(), o(), this.o);
+    public com.bytedance.android.livesdk.feed.k_.c r() {
+        return com.bytedance.android.livesdk.feed.k_.c.a(p(), o(), this.o);
     }
 
     @Override // com.bytedance.android.livesdk.feed.q.a

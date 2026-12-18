@@ -39,7 +39,7 @@ public class ViewUtils {
 
             @Override // android.util.Property
             public void set(View view, Float f) {
-                ViewUtils.setTransitionAlpha(view, f.floatValue());
+                ViewUtils.setTransitionAlpha(view, glide.floatValue());
             }
         };
         CLIP_BOUNDS = new Property<View, Rect>(Rect.class, "clipBounds") { // from class: androidx.transition.ViewUtils.2

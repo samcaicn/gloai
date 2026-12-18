@@ -55,7 +55,7 @@ import com.bytedance.android.livesdkapi.message.CommonMessageData;
 import com.bytedance.android.livesdkapi.message.Text;
 import com.bytedance.android.livesdkapi.util.TextScrollConfigUtils;
 import com.bytedance.common.utility.Lists;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
@@ -71,7 +71,7 @@ import java.util.Set;
 
 /* compiled from: TextMessagePresenter.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class d extends b<com.bytedance.android.live.textmessage.widget.a> implements com.bytedance.android.a.a, IModelLifeCircle, com.ss.android.ugc.a.a.a.a, com.ss.ugc.live.b.a.c.e, g {
+public class d extends b<com.bytedance.android.live.textmessage.widget.a> implements com.bytedance.android.a_.a, IModelLifeCircle, com.ss.android.ugc.a.a.a.a, com.ss.ugc.live.b.a.c_.e, g {
     private static final int B = ((Integer) ZeusTransformUtils.preCheckCast(LiveSettingKeys.HOT_LIVE_MESSAGE_SIZE.getValue(), Integer.class, "com.byted.broadcast.lite")).intValue();
     private AutoStatisticsMessageTypeHelper A;
     private boolean C;
@@ -362,10 +362,10 @@ public class d extends b<com.bytedance.android.live.textmessage.widget.a> implem
         arrayList.addAll(list2);
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         CommonMessageData commonMessageData;
         af afVar;
-        i iVar = (i) ZeusTransformUtils.preCheckCast((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), i.class, "com.byted.broadcast.lite");
+        i iVar = (i) ZeusTransformUtils.preCheckCast((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), i.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(iVar, az.class) && ((az) ZeusTransformUtils.preCheckCast(iVar, az.class, "com.byted.broadcast.lite")).g()) {
             return;
         }
@@ -549,7 +549,7 @@ public class d extends b<com.bytedance.android.live.textmessage.widget.a> implem
         if (bVar.C() != 0 || (wsMethod = iVar.getMessageType().getWsMethod()) == null || this.G.contains(wsMethod)) {
             return;
         }
-        com.bytedance.android.live.core.b.a.d("TextMessagePresenter", "The message loss priority_score field " + wsMethod);
+        com.bytedance.android.live.core.b_.a.d("TextMessagePresenter", "The message loss priority_score field " + wsMethod);
         this.G.add(wsMethod);
     }
 
@@ -746,8 +746,8 @@ public class d extends b<com.bytedance.android.live.textmessage.widget.a> implem
         this.q = false;
     }
 
-    public void a(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void a(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, i.class)) {
             h(z.a((i) ZeusTransformUtils.preCheckCast(bVar2, i.class, "com.byted.broadcast.lite"), this.v));
         }

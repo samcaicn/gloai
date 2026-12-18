@@ -346,7 +346,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
 
     private final void c() {
         CompositeDisposable compositeDisposable = this.k;
-        GradeApi gradeApi = (GradeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(GradeApi.class), GradeApi.class, "com.byted.broadcast.lite");
+        GradeApi gradeApi = (GradeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(GradeApi.class), GradeApi.class, "com.byted.broadcast.lite");
         Room room = this.j;
         compositeDisposable.add(gradeApi.privilegeEntrance(Long.valueOf(room != null ? room.getId() : 0L), Integer.valueOf(this.n), "saas").compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new h(), Consumer.class, "com.byted.broadcast.lite")));
     }
@@ -548,7 +548,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
         if (imageView3 == null) {
             kotlin.jvm.internal.l.c("mBtnSweepImg");
         }
-        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(imageView3, "translationX", com.bytedance.android.uicomponent.b.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), -52.0f), com.bytedance.android.uicomponent.b.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 52.0f));
+        ObjectAnimator ofFloat = ObjectAnimator.ofFloat(imageView3, "translationX", com.bytedance.android.uicomponent.b_.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), -52.0f), com.bytedance.android.uicomponent.b_.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 52.0f));
         ofFloat.setDuration(j2);
         ofFloat.setInterpolator((TimeInterpolator) ZeusTransformUtils.preCheckCast(PathInterpolatorCompat.create(0.0f, 0.0f, 0.58f, 1.0f), TimeInterpolator.class, "com.byted.broadcast.lite"));
         ofFloat.addListener((Animator.AnimatorListener) ZeusTransformUtils.preCheckCast(new k(j2, z, i2), Animator.AnimatorListener.class, "com.byted.broadcast.lite"));
@@ -860,7 +860,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
         Map map = (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite");
         com.bytedance.android.live.base.model.user.h a2 = user.a();
         kotlin.jvm.internal.l.b(a2, "user.currentUser");
-        com.bytedance.android.live.base.model.user.a.b userHonor = a2.getUserHonor();
+        com.bytedance.android.live.base.model.user.a_.b userHonor = a2.getUserHonor();
         map.put("privilege_level", String.valueOf(userHonor != null ? userHonor.f() : 0));
         PrivilegeEntranceInfo privilegeEntranceInfo = this.o;
         if (privilegeEntranceInfo != null) {
@@ -881,7 +881,7 @@ public final class LiveGiftTopDetailWidget extends LiveRecyclableWidget {
     }
 
     private final void b(int i2) {
-        com.bytedance.android.live.base.model.user.a.b userHonor;
+        com.bytedance.android.live.base.model.user.a_.b userHonor;
         com.bytedance.android.live.base.model.user.h a2 = ((IUserService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().a();
         String str = i2 == 2 ? "livesdk_limitedprivilege_entrance_click" : "livesdk_limitedprivilege_entrance_show";
         kotlin.n[] nVarArr = new kotlin.n[3];

@@ -1,26 +1,26 @@
-package com.ss.ugc.live.b.a.b;
+package com.ss.ugc.live.b.a.b_;
 
-import com.ss.ugc.live.b.a.a.b;
-import com.ss.ugc.live.b.a.a.c;
-import com.ss.ugc.live.b.a.c.f;
+import com.ss.ugc.live.b.a.a_.b;
+import com.ss.ugc.live.b.a.a_.c;
+import com.ss.ugc.live.b.a.c_.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Map;
 
 /* compiled from: DeduplicateInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-public class a implements com.ss.ugc.live.b.a.c.a {
+public class a implements com.ss.ugc.live.b.a.c_.a {
     private final f a;
     private Map<Long, Object> b;
     private Map<Long, C0053a> c;
 
     public a(f fVar) {
-        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+        f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
         this.b = new c(512);
         this.c = new c(512);
         this.a = fVar2;
     }
 
-    @Override // com.ss.ugc.live.b.a.c.a
+    @Override // com.ss.ugc.live.b.a.c_.a
     public boolean a(b bVar) {
         b bVar2 = (b) ZeusTransformUtils.wrapperContextForParams(bVar, b.class, "com.byted.broadcast.lite");
         int generalMessageType = bVar2.getGeneralMessageType();
@@ -52,7 +52,7 @@ public class a implements com.ss.ugc.live.b.a.c.a {
     }
 
     /* compiled from: DeduplicateInterceptor.java */
-    /* renamed from: com.ss.ugc.live.b.a.b.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.ugc.live.b.a.b_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     private static class C0053a {
         public final int a;

@@ -1,4 +1,4 @@
-package com.lynx.tasm.image.b;
+package com.lynx.tasm.image.b_;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -33,7 +33,7 @@ public class b extends com.lynx.tasm.image.e {
         com.lynx.d.b<Bitmap> bVar2 = null;
         try {
             c.a o = cVar.o();
-            if (o != null && ZeusTransformUtils.instanceOf(canvas, com.lynx.tasm.image.a.class)) {
+            if (o != null && ZeusTransformUtils.instanceOf(canvas, com.lynx.tasm.image.a_.class)) {
                 int i = cVar.i();
                 int j = cVar.j();
                 if ((i - cVar.c()) - cVar.e() > 0 && (j - cVar.d()) - cVar.f() > 0) {
@@ -48,7 +48,7 @@ public class b extends com.lynx.tasm.image.e {
                     this.a.setColorFilter(new PorterDuffColorFilter(o.c(), PorterDuff.Mode.SRC_IN));
                     canvas.drawBitmap((Bitmap) ZeusTransformUtils.preCheckCast(bVar2.c(), Bitmap.class, "com.byted.broadcast.lite"), o.a(), o.b(), this.a);
                     try {
-                        h.d().blur(((com.lynx.tasm.image.a) ZeusTransformUtils.preCheckCast(canvas, com.lynx.tasm.image.a.class, "com.byted.broadcast.lite")).a(), (int) ((o.d() * ((com.lynx.tasm.image.a) ZeusTransformUtils.preCheckCast(canvas, com.lynx.tasm.image.a.class, "com.byted.broadcast.lite")).b()) + 0.5f));
+                        h.d().blur(((com.lynx.tasm.image.a) ZeusTransformUtils.preCheckCast(canvas, com.lynx.tasm.image.a_.class, "com.byted.broadcast.lite")).a(), (int) ((o.d() * ((com.lynx.tasm.image.a) ZeusTransformUtils.preCheckCast(canvas, com.lynx.tasm.image.a_.class, "com.byted.broadcast.lite")).b()) + 0.5f));
                     } catch (Exception e2) {
                         LLog.e("LynxImage", "blur failed:" + e2.getMessage());
                     }

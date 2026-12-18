@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.bdinstall.ai;
-import com.bytedance.bdinstall.l.j;
+import com.bytedance.bdinstall.l_.j;
 import com.bytedance.bdinstall.q;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 

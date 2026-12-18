@@ -5,7 +5,7 @@ package com.ss.ugc.live.a.a;
 public interface a<T> {
     void a(c cVar, int i);
 
-    void a(c cVar, com.ss.ugc.live.a.a.c.a aVar);
+    void a(c cVar, com.ss.ugc.live.a.a.c_.a aVar);
 
     void a(c cVar, T t);
 }

@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.d;
+package com.ss.avframework.livestreamv2.d_;
 
 import com.ss.avframework.effect.b;
 import com.ss.avframework.engine.AudioDeviceModule;
@@ -28,7 +28,7 @@ public interface e {
     }
 
     /* compiled from: IFilterManager.java */
-    /* renamed from: com.ss.avframework.livestreamv2.d.e$e, reason: collision with other inner class name */
+    /* renamed from: com.ss.avframework.livestreamv2.d_.e$e, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public interface InterfaceC0032e extends b.c {
     }

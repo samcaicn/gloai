@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.a;
+package com.bytedance.android.live.core.a_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.Iterator;
@@ -38,7 +38,7 @@ public class c<K, V> implements a<K, V> {
         }
     }
 
-    @Override // com.bytedance.android.live.core.a.a
+    @Override // com.bytedance.android.live.core.a_.a
     public final V a(K k) {
         synchronized (this) {
             V v = this.f3285a.get(k);
@@ -49,7 +49,7 @@ public class c<K, V> implements a<K, V> {
         }
     }
 
-    @Override // com.bytedance.android.live.core.a.a
+    @Override // com.bytedance.android.live.core.a_.a
     public final void a(K k, V v) {
         synchronized (this) {
             V put = this.f3285a.put(k, v);
@@ -62,7 +62,7 @@ public class c<K, V> implements a<K, V> {
         }
     }
 
-    @Override // com.bytedance.android.live.core.a.a
+    @Override // com.bytedance.android.live.core.a_.a
     public final void delete(K k) {
         synchronized (this) {
             V remove = this.f3285a.remove(k);

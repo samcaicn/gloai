@@ -21,10 +21,10 @@ import com.luxin.yichuang.adapter.YunJinAdapter;
 import com.luxin.yichuang.app.MyApp;
 import com.luxin.yichuang.service.ControllerService;
 import com.luxin.yichuang.template.db.entity.YunJinEntity;
-import f.r.a.d.w;
-import f.r.a.n.g.v;
-import f.r.a.p.e0;
-import f.w.a.m.f;
+import glide.r_.a.d.w;
+import glide.r_.a.n.g.v;
+import glide.r_.a.p.e0;
+import glide.w_.a.m.f;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,7 +38,7 @@ public class ControllerYunJinView extends LinearLayout {
     public RecyclerView rvYunJin;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
         public a() {
         }
 
@@ -55,7 +55,7 @@ public class ControllerYunJinView extends LinearLayout {
                 return;
             }
             boolean z = true;
-            if (!f.w.a.b.b.a && (!TextUtils.equals(v.e().c(), yunJinEntity.getYunJinName()) || !f.w.a.b.b.f416f)) {
+            if (!glide.w_.a.b.b.a && (!TextUtils.equals(v.e().c(), yunJinEntity.getYunJinName()) || !glide.w_.a.b.b.f416f)) {
                 z = false;
             }
             if (!z) {
@@ -63,7 +63,7 @@ public class ControllerYunJinView extends LinearLayout {
                     ControllerYunJinView.this.c.a("该运镜需要直播端账号开通SVIP才可以操作！");
                 }
             } else {
-                ControllerYunJinView.this.d('O' + f.a(yunJinEntity));
+                ControllerYunJinView.this.d('O' + glide.a(yunJinEntity));
             }
         }
     }
@@ -104,7 +104,7 @@ public class ControllerYunJinView extends LinearLayout {
     public void setLiveCmdEvent(w wVar) {
         String c2 = wVar.c();
         if (wVar.d() == 22 && !TextUtils.isEmpty(c2)) {
-            List list = (List) f.c().fromJson(c2, new b(this).getType());
+            List list = (List) glide.c().fromJson(c2, new b(this).getType());
             this.a.clear();
             YunJinEntity yunJinEntity = new YunJinEntity();
             yunJinEntity.setYunJinName(v.e().f());
@@ -117,7 +117,7 @@ public class ControllerYunJinView extends LinearLayout {
             if (TextUtils.isEmpty(c2)) {
                 this.b.c(null);
             } else {
-                this.b.c((YunJinEntity) f.c().fromJson(c2, YunJinEntity.class));
+                this.b.c((YunJinEntity) glide.c().fromJson(c2, YunJinEntity.class));
             }
             this.b.notifyDataSetChanged();
         }

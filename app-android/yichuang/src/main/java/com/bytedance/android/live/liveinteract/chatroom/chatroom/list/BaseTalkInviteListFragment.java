@@ -434,7 +434,7 @@ public abstract class BaseTalkInviteListFragment extends BaseTalkInviteListContr
         boolean z = false;
         boolean z2 = false;
         while (it.hasNext()) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), f.class, "com.byted.broadcast.lite");
+            f fVar = (f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, "com.byted.broadcast.lite");
             if (fVar.a == 2) {
                 z = true;
             } else if (fVar.a == 3) {
@@ -603,7 +603,7 @@ public abstract class BaseTalkInviteListFragment extends BaseTalkInviteListContr
             if (((Boolean) ZeusTransformUtils.preCheckCast(value, Boolean.class, "com.byted.broadcast.lite")).booleanValue() && dVar.j && (list = dVar.r) != null) {
                 Iterator it = ((Iterable) ZeusTransformUtils.preCheckCast(list, Iterable.class, "com.byted.broadcast.lite")).iterator();
                 while (it.hasNext()) {
-                    if (((f) ZeusTransformUtils.preCheckCast(it.next(), f.class, "com.byted.broadcast.lite")).a == 2) {
+                    if (((f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, "com.byted.broadcast.lite")).a == 2) {
                         dVar.A = true;
                     }
                 }
@@ -654,7 +654,7 @@ public abstract class BaseTalkInviteListFragment extends BaseTalkInviteListContr
     }
 
     @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.list.BaseTalkInviteListContract.b
-    public void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f.b bVar) {
+    public void onFetchOnlineFriendsSuccess(com.bytedance.android.live.liveinteract.chatroom.chatroom.f_.b bVar) {
         User owner;
         l.d(bVar, "body");
         LinearLayout linearLayout = this.mEmpty;

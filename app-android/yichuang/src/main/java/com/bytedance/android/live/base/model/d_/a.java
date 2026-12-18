@@ -1,4 +1,4 @@
-package com.bytedance.android.live.base.model.d;
+package com.bytedance.android.live.base.model.d_;
 
 import android.graphics.drawable.Drawable;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -19,7 +19,7 @@ public class a {
     private EnumC0075a e = EnumC0075a.SmallEmoji;
 
     /* compiled from: BaseEmoji.java */
-    /* renamed from: com.bytedance.android.live.base.model.d.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.live.base.model.d_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_8_035.dex */
     public enum EnumC0075a {
         DummyEmoji,

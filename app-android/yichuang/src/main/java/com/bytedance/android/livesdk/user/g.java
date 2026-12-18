@@ -22,9 +22,9 @@ public class g<T> implements Observer<T>, SingleObserver<T> {
     }
 
     public void onError(Throwable th) {
-        com.bytedance.android.live.core.b.a.b("LiveEmptyObserver", th);
-        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class)) {
-            com.bytedance.android.live.core.b.a.e("LiveEmptyObserver", "ApiServerException thrown, url: " + ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g());
+        com.bytedance.android.live.core.b_.a.b("LiveEmptyObserver", th);
+        if (ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class)) {
+            com.bytedance.android.live.core.b_.a.e("LiveEmptyObserver", "ApiServerException thrown, url: " + ((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).g());
         }
     }
 }

@@ -241,7 +241,7 @@ public class c implements Handler.Callback, Comparator<ca.da.ca.ia.b> {
                 this.i = fVar;
                 this.q.add(fVar);
                 c();
-                if (this.f.f.getInt("version_code", 0) == this.f.h() && TextUtils.equals(this.f322c.e.getString("channel", ""), this.f322c.d())) {
+                if (this.f.f_.getInt("version_code", 0) == this.f.h() && TextUtils.equals(this.f322c.e.getString("channel", ""), this.f322c.d())) {
                     if (this.f322c.f336b.M()) {
                         try {
                             SharedPreferences sharedPreferences = this.f321b.getSharedPreferences("sp_filter_name", 0);

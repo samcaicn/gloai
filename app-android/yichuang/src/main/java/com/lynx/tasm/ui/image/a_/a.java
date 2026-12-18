@@ -1,10 +1,10 @@
-package com.lynx.tasm.ui.image.a;
+package com.lynx.tasm.ui.image.a_;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import com.facebook.cache.a.i;
-import com.facebook.imagepipeline.b.f;
+import com.facebook.imagepipeline.b_.f;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: BackgroundImagePostprocessor.java */

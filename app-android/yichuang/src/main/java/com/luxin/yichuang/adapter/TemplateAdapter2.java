@@ -13,8 +13,8 @@ import com.luxin.yichuang.R;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.n.e;
-import f.w.a.b.b;
+import glide.g_.a.n.e;
+import glide.w_.a.b.b;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -73,7 +73,7 @@ public class TemplateAdapter2 extends BaseRecyclerAdapter<TemplateEntity> {
                     if (i2 >= list.size()) {
                         ((ImageView) arrayList.get(i2)).setImageResource(2131099688);
                     } else {
-                        f.g.a.b.u(getContext()).t(((BgBean) list.get(i2)).getBgPath()).q0(i).A0((ImageView) arrayList.get(i2));
+                        glide.g_.a.b.u(getContext()).t(((BgBean) list.get(i2)).getBgPath()).q0(i).A0((ImageView) arrayList.get(i2));
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -81,7 +81,7 @@ public class TemplateAdapter2 extends BaseRecyclerAdapter<TemplateEntity> {
             }
         } else {
             view.setVisibility(8);
-            f.g.a.b.u(getContext()).t(((BgBean) list.get(0)).getBgPath()).q0(i).A0(imageView);
+            glide.g_.a.b.u(getContext()).t(((BgBean) list.get(0)).getBgPath()).q0(i).A0(imageView);
             imageView.setVisibility(0);
         }
         if (this.a == baseViewHolder.getAdapterPosition()) {

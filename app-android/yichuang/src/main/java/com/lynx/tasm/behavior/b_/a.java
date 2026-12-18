@@ -1,11 +1,9 @@
-package com.lynx.tasm.behavior.b;
+package com.lynx.tasm.behavior.b_;
 
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.lynx.tasm.animation.a.b;
-import com.lynx.tasm.behavior.b.b;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.behavior.ui.LynxUI;
 import com.lynx.tasm.behavior.ui.UIBody;
@@ -13,6 +11,8 @@ import com.lynx.tasm.behavior.ui.UIGroup;
 import com.lynx.tasm.utils.k;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
+import com.lynx.tasm.animation.a.b;
+import com.lynx.tasm.behavior.b.b;
 
 /* compiled from: HeroAnimOwner.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
@@ -28,14 +28,14 @@ public class a {
     private UIGroup d = null;
     private volatile boolean j = false;
     private volatile boolean k = false;
-    private HashMap<String, b.c> l = new HashMap<>();
+    private HashMap<String, com.lynx.tasm.behavior.b_.b.c> l = new HashMap<>();
 
     public a(LynxUI lynxUI) {
         this.a = lynxUI;
     }
 
     private <T extends View> void c(String str) {
-        View a = b.b().a(str, this.a);
+        View a = com.lynx.tasm.behavior.b_.b.b().a(str, this.a);
         UIBody.a a2 = ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(this.a.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).p().a();
         if (a2 != null) {
             View view = this.a.getView();
@@ -76,7 +76,7 @@ public class a {
                     a.getLocationInWindow(iArr);
                     marginLayoutParams.setMargins(iArr[0], iArr[1], 0, 0);
                     viewGroup.addView(view, marginLayoutParams);
-                    k.a(new Runnable() { // from class: com.lynx.tasm.behavior.b.a.1
+                    k.a(new Runnable() { // from class: com.lynx.tasm.behavior.b_.a.1
                         @Override // java.lang.Runnable
                         public void run() {
                             a.this.a.setAnimation(a.this.e);
@@ -87,7 +87,7 @@ public class a {
                 }
                 return;
             }
-            k.a(new Runnable() { // from class: com.lynx.tasm.behavior.b.a.2
+            k.a(new Runnable() { // from class: com.lynx.tasm.behavior.b_.a.2
                 @Override // java.lang.Runnable
                 public void run() {
                     a.this.a.setAnimation(a.this.e);
@@ -100,7 +100,7 @@ public class a {
     }
 
     public void a(String str) {
-        b.c cVar = (b.c) ZeusTransformUtils.preCheckCast(this.l.get(str), b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.lynx.tasm.behavior.b_.b.c cVar = (com.lynx.tasm.behavior.b_.b.c) ZeusTransformUtils.preCheckCast(this.l.get(str), com.lynx.tasm.behavior.b_.b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (cVar != null) {
             cVar.a(str);
             this.l.remove(str);
@@ -125,7 +125,7 @@ public class a {
 
     public void a() {
         com.lynx.tasm.animation.a aVar;
-        if (!b.b().a() || e() || (aVar = this.g) == null) {
+        if (!com.lynx.tasm.behavior.b_.b.b().a() || e() || (aVar = this.g) == null) {
             return;
         }
         this.a.setAnimation(aVar);
@@ -136,7 +136,7 @@ public class a {
 
     public void b() {
         com.lynx.tasm.animation.a aVar;
-        if (!b.b().a() || e() || (aVar = this.h) == null) {
+        if (!com.lynx.tasm.behavior.b_.b.b().a() || e() || (aVar = this.h) == null) {
             return;
         }
         this.a.setAnimation(aVar);
@@ -175,23 +175,23 @@ public class a {
         }
     }
 
-    public void a(b.c cVar) {
+    public void a(com.lynx.tasm.behavior.b_.b.c cVar) {
         com.lynx.tasm.animation.a aVar;
-        b.c cVar2 = (b.c) ZeusTransformUtils.wrapperContextForParams(cVar, b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (!b.b().a() || e() || (aVar = this.f) == null) {
+        com.lynx.tasm.behavior.b_.b.c cVar2 = (com.lynx.tasm.behavior.b_.b.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.lynx.tasm.behavior.b_.b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        if (!com.lynx.tasm.behavior.b_.b.b().a() || e() || (aVar = this.f) == null) {
             return;
         }
-        this.l.put(aVar.a(), new b.c(this, cVar2) { // from class: com.lynx.tasm.behavior.b.a.3
-            final /* synthetic */ b.c a;
+        this.l.put(aVar.a(), new com.lynx.tasm.behavior.b_.b.c(this, cVar2) { // from class: com.lynx.tasm.behavior.b_.a.3
+            final /* synthetic */ com.lynx.tasm.behavior.b_.b.c a;
             final /* synthetic */ a b;
 
             {
-                b.c cVar3 = (b.c) ZeusTransformUtils.wrapperContextForParams(cVar2, b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                com.lynx.tasm.behavior.b_.b.c cVar3 = (com.lynx.tasm.behavior.b_.b.c) ZeusTransformUtils.wrapperContextForParams(cVar2, com.lynx.tasm.behavior.b_.b.c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                 this.b = this;
                 this.a = cVar3;
             }
 
-            @Override // com.lynx.tasm.animation.a.b.c
+            @Override // com.lynx.tasm.animation.a_.b.c
             public void a(String str) {
                 this.b.l.remove(str);
                 View view = this.b.a.getView();
@@ -199,7 +199,7 @@ public class a {
                 if (parent != null) {
                     ((ViewGroup) ZeusTransformUtils.preCheckCast(parent, ViewGroup.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).removeView(view);
                 }
-                b.c cVar3 = this.a;
+                com.lynx.tasm.behavior.b_.b.c cVar3 = this.a;
                 if (cVar3 != null) {
                     cVar3.a();
                 }
@@ -217,30 +217,30 @@ public class a {
         }
     }
 
-    public void a(b.InterfaceC0154b interfaceC0154b) {
+    public void a(com.lynx.tasm.behavior.b_.b.InterfaceC0154b interfaceC0154b) {
         com.lynx.tasm.animation.a aVar;
-        b.InterfaceC0154b interfaceC0154b2 = (b.InterfaceC0154b) ZeusTransformUtils.wrapperContextForParams(interfaceC0154b, b.InterfaceC0154b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        if (!b.b().a() || e() || (aVar = this.e) == null) {
+        com.lynx.tasm.behavior.b_.b.InterfaceC0154b interfaceC0154b2 = (com.lynx.tasm.behavior.b_.b.InterfaceC0154b) ZeusTransformUtils.wrapperContextForParams(interfaceC0154b, com.lynx.tasm.behavior.b_.b.InterfaceC0154b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        if (!com.lynx.tasm.behavior.b_.b.b().a() || e() || (aVar = this.e) == null) {
             return;
         }
         if (this.i != null) {
             this.j = true;
             c(this.i);
-            this.l.put(this.e.a(), new b.c(this, interfaceC0154b2) { // from class: com.lynx.tasm.behavior.b.a.4
-                final /* synthetic */ b.InterfaceC0154b a;
+            this.l.put(this.e.a(), new com.lynx.tasm.behavior.b_.b.c(this, interfaceC0154b2) { // from class: com.lynx.tasm.behavior.b_.a.4
+                final /* synthetic */ com.lynx.tasm.behavior.b_.b.InterfaceC0154b a;
                 final /* synthetic */ a b;
 
                 {
-                    b.InterfaceC0154b interfaceC0154b3 = (b.InterfaceC0154b) ZeusTransformUtils.wrapperContextForParams(interfaceC0154b2, b.InterfaceC0154b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+                    com.lynx.tasm.behavior.b_.b.InterfaceC0154b interfaceC0154b3 = (com.lynx.tasm.behavior.b_.b.InterfaceC0154b) ZeusTransformUtils.wrapperContextForParams(interfaceC0154b2, com.lynx.tasm.behavior.b_.b.InterfaceC0154b.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
                     this.b = this;
                     this.a = interfaceC0154b3;
                 }
 
-                @Override // com.lynx.tasm.animation.a.b.c
+                @Override // com.lynx.tasm.animation.a_.b.c
                 public void a(String str) {
                     this.b.l.remove(str);
                     this.b.c();
-                    b.InterfaceC0154b interfaceC0154b3 = this.a;
+                    com.lynx.tasm.behavior.b_.b.InterfaceC0154b interfaceC0154b3 = this.a;
                     if (interfaceC0154b3 != null) {
                         interfaceC0154b3.a();
                     }
@@ -261,6 +261,6 @@ public class a {
 
     public void b(String str) {
         this.i = str;
-        b.b().a(this.a, str);
+        com.lynx.tasm.behavior.b_.b.b().a(this.a, str);
     }
 }

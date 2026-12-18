@@ -1,4 +1,4 @@
-package com.lynx.tasm.ui.image.a;
+package com.lynx.tasm.ui.image.a_;
 
 import com.lynx.react.bridge.ReadableMap;
 import com.volcengine.zeus.transform.ZeusTransformUtils;

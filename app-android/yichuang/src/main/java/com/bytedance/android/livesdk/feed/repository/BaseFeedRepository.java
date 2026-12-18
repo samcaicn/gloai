@@ -8,7 +8,7 @@ import androidx.lifecycle.OnLifecycleEvent;
 import com.bytedance.android.live.base.model.feed.FeedItem;
 import com.bytedance.android.livehostapi.TTLiveSDK;
 import com.bytedance.android.livesdk.feed.a;
-import com.bytedance.android.livesdk.feed.l.c;
+import com.bytedance.android.livesdk.feed.l_.c;
 import com.bytedance.common.utility.NetworkUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
@@ -18,18 +18,18 @@ import io.reactivex.subjects.PublishSubject;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public abstract class BaseFeedRepository implements com.bytedance.android.livesdk.feed.a, b<FeedItem> {
-    private com.bytedance.android.livesdk.feed.c.b a;
+    private com.bytedance.android.livesdk.feed.c_.b a;
     private final CompositeDisposable b;
     private PublishSubject<a> c;
     private PublishSubject<a> d;
     private c e;
-    protected com.bytedance.android.livesdk.feed.l.b o;
-    protected final com.bytedance.android.live.core.a.b<com.bytedance.android.livesdk.feed.k.c, FeedItem> p;
+    protected com.bytedance.android.livesdk.feed.l_.b o;
+    protected final com.bytedance.android.live.core.a_.b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> p;
     protected com.bytedance.android.live.core.e.b<FeedItem> q;
 
-    public abstract com.bytedance.android.livesdk.feed.k.c j();
+    public abstract com.bytedance.android.livesdk.feed.k_.c j();
 
-    public abstract com.bytedance.android.livesdk.feed.k.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k.b> query();
+    public abstract com.bytedance.android.livesdk.feed.k_.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k_.b> query();
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public enum a {
@@ -42,10 +42,10 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
         }
     }
 
-    public BaseFeedRepository(com.bytedance.android.livesdk.feed.c.b bVar, com.bytedance.android.livesdk.feed.l.b bVar2, com.bytedance.android.live.core.a.b<com.bytedance.android.livesdk.feed.k.c, FeedItem> bVar3) {
-        com.bytedance.android.livesdk.feed.c.b bVar4 = (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.feed.l.b bVar5 = (com.bytedance.android.livesdk.feed.l.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.bytedance.android.livesdk.feed.l.b.class, "com.byted.broadcast.lite");
-        com.bytedance.android.live.core.a.b<com.bytedance.android.livesdk.feed.k.c, FeedItem> bVar6 = (com.bytedance.android.live.core.a.b) ZeusTransformUtils.wrapperContextForParams(bVar3, com.bytedance.android.live.core.a.b.class, "com.byted.broadcast.lite");
+    public BaseFeedRepository(com.bytedance.android.livesdk.feed.c_.b bVar, com.bytedance.android.livesdk.feed.l_.b bVar2, com.bytedance.android.live.core.a_.b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> bVar3) {
+        com.bytedance.android.livesdk.feed.c_.b bVar4 = (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.l_.b bVar5 = (com.bytedance.android.livesdk.feed.l_.b) ZeusTransformUtils.wrapperContextForParams(bVar2, com.bytedance.android.livesdk.feed.l_.b.class, "com.byted.broadcast.lite");
+        com.bytedance.android.live.core.a_.b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> bVar6 = (com.bytedance.android.live.core.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar3, com.bytedance.android.live.core.a_.b.class, "com.byted.broadcast.lite");
         this.b = new CompositeDisposable();
         this.c = PublishSubject.create();
         this.d = PublishSubject.create();
@@ -89,7 +89,7 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
         cVar.a();
         if (enumC0094a == a.EnumC0094a.REFRESH) {
             this.c.onNext(a.START);
-            com.bytedance.android.livesdk.feed.l.b bVar = this.o;
+            com.bytedance.android.livesdk.feed.l_.b bVar = this.o;
             if (bVar != null) {
                 bVar.a(j().a(), TextUtils.equals(str, "enter_auto"));
                 return;
@@ -102,7 +102,7 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
             if (cVar2 != null) {
                 cVar2.a();
             }
-            com.bytedance.android.livesdk.feed.l.b bVar2 = this.o;
+            com.bytedance.android.livesdk.feed.l_.b bVar2 = this.o;
             if (bVar2 != null) {
                 bVar2.a(j().a());
             }
@@ -113,7 +113,7 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
     public void a(a.EnumC0094a enumC0094a, String str, com.bytedance.android.live.base.model.feed.a aVar) {
         if (enumC0094a == a.EnumC0094a.REFRESH) {
             this.c.onNext(a.SUCCESS);
-            com.bytedance.android.livesdk.feed.l.b bVar = this.o;
+            com.bytedance.android.livesdk.feed.l_.b bVar = this.o;
             if (bVar != null) {
                 bVar.a(j().a(), 1, null, 0L, TextUtils.equals(str, "enter_auto"), aVar != null ? aVar.a : 0L);
             }
@@ -126,7 +126,7 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
         }
         if (enumC0094a == a.EnumC0094a.LOAD_MORE) {
             this.d.onNext(a.SUCCESS);
-            com.bytedance.android.livesdk.feed.l.b bVar2 = this.o;
+            com.bytedance.android.livesdk.feed.l_.b bVar2 = this.o;
             if (bVar2 != null) {
                 bVar2.a(j().a(), 1, null, 0L, aVar != null ? aVar.a : 0L);
             }
@@ -141,7 +141,7 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
     public void a(a.EnumC0094a enumC0094a, String str, Throwable th) {
         if (enumC0094a == a.EnumC0094a.REFRESH) {
             this.c.onNext(a.FAIL);
-            com.bytedance.android.livesdk.feed.l.b bVar = this.o;
+            com.bytedance.android.livesdk.feed.l_.b bVar = this.o;
             if (bVar != null) {
                 bVar.a(j().a(), 0, null, 0L, TextUtils.equals(str, "enter_auto"), 0L);
             }
@@ -153,7 +153,7 @@ public abstract class BaseFeedRepository implements com.bytedance.android.livesd
         }
         if (enumC0094a == a.EnumC0094a.LOAD_MORE) {
             this.d.onNext(a.FAIL);
-            com.bytedance.android.livesdk.feed.l.b bVar2 = this.o;
+            com.bytedance.android.livesdk.feed.l_.b bVar2 = this.o;
             if (bVar2 != null) {
                 bVar2.a(j().a(), 0, null, 0L, 0L);
             }

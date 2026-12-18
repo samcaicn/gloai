@@ -6,8 +6,8 @@ import androidx.annotation.Nullable;
 import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
-import f.g.a.n.e;
+import glide.g_.a.b;
+import glide.g_.a.n.e;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -24,7 +24,7 @@ public class ZbReservationVideoAdapter extends BaseRecyclerAdapter<String> {
             b.u(getContext()).t(str).q0(new e().Z(2131232369).i(2131232369)).A0(imageView);
         }
         imageView2.setVisibility(8);
-        if (f.w.a.m.e.v(str)) {
+        if (glide.w_.a.m.e.v(str)) {
             imageView2.setVisibility(0);
         }
     }

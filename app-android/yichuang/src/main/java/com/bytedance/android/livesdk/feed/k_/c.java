@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.k;
+package com.bytedance.android.livesdk.feed.k_;
 
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -15,7 +15,7 @@ public class c implements Parcelable {
     private static final Integer c = 1;
     private static final Integer d = 0;
     private static final Integer e = 31;
-    public static final Parcelable.Creator<c> CREATOR = new Parcelable.Creator<c>() { // from class: com.bytedance.android.livesdk.feed.k.c.1
+    public static final Parcelable.Creator<c> CREATOR = new Parcelable.Creator<c>() { // from class: com.bytedance.android.livesdk.feed.k_.c.1
         @Override // android.os.Parcelable.Creator
         /* renamed from: a, reason: merged with bridge method [inline-methods] */
         public c createFromParcel(Parcel parcel) {

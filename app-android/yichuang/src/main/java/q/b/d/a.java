@@ -14,6 +14,6 @@ public final /* synthetic */ class a implements q.b.f.h {
 
     @Override // q.b.f.h
     public /* synthetic */ void b(m mVar, int i2) {
-        q.b.f.g.a(this, mVar, i2);
+        q.b.f.g_.a(this, mVar, i2);
     }
 }

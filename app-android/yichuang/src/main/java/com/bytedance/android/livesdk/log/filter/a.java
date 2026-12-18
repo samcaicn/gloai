@@ -20,7 +20,7 @@ public abstract class a<T> implements i<T> {
     public void a(Map<String, String> map) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (!b()) {
-            com.bytedance.android.live.core.b.a.e("ttlive_log", "thread exception, current thread: " + Thread.currentThread().toString() + ", id: " + Thread.currentThread().getId());
+            com.bytedance.android.live.core.b_.a.e("ttlive_log", "thread exception, current thread: " + Thread.currentThread().toString() + ", id: " + Thread.currentThread().getId());
         }
         map2.putAll(this.a);
     }
@@ -29,7 +29,7 @@ public abstract class a<T> implements i<T> {
     public void a(Map<String, String> map, T t) {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (!b()) {
-            com.bytedance.android.live.core.b.a.e("ttlive_log", "thread exception, current thread: " + Thread.currentThread().toString() + ", id: " + Thread.currentThread().getId());
+            com.bytedance.android.live.core.b_.a.e("ttlive_log", "thread exception, current thread: " + Thread.currentThread().toString() + ", id: " + Thread.currentThread().getId());
         }
         map2.putAll(this.a);
     }
@@ -42,7 +42,7 @@ public abstract class a<T> implements i<T> {
     @Override // com.bytedance.android.livesdk.log.filter.i
     public void a(String str, String str2) {
         if (!b()) {
-            com.bytedance.android.live.core.b.a.e("ttlive_log", "thread exception, current thread: " + Thread.currentThread().toString() + ", id: " + Thread.currentThread().getId());
+            com.bytedance.android.live.core.b_.a.e("ttlive_log", "thread exception, current thread: " + Thread.currentThread().toString() + ", id: " + Thread.currentThread().getId());
         }
         this.a.put(str, str2);
     }
@@ -54,7 +54,7 @@ public abstract class a<T> implements i<T> {
 
     private boolean b() {
         if (Looper.myLooper() != Looper.getMainLooper()) {
-            com.bytedance.android.live.core.b.a.a(6, "ttlive_log", Thread.currentThread().getStackTrace());
+            com.bytedance.android.live.core.b_.a.a(6, "ttlive_log", Thread.currentThread().getStackTrace());
         }
         return Looper.myLooper() == Looper.getMainLooper();
     }

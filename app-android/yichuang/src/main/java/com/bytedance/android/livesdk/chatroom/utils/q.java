@@ -131,10 +131,10 @@ public class q {
             if (iLiveCallback2 != null) {
                 iLiveCallback2.onFailed(a.d);
             }
-            f.a("ttlive_feed_enter_all", 2, jSONObject);
+            glide.a("ttlive_feed_enter_all", 2, jSONObject);
             return;
         }
-        f.a("ttlive_feed_enter_all", 0, jSONObject);
+        glide.a("ttlive_feed_enter_all", 0, jSONObject);
         EnterConfig enterConfig = null;
         if (enterForTaskModel != null) {
             enterConfig = new EnterConfig();
@@ -185,9 +185,9 @@ public class q {
             iLiveCallback2.onFailed(a.d);
         }
         com.bytedance.android.live.core.monitor.a.a(jSONObject, "error_msg", th.toString());
-        f.a("ttlive_feed_enter_all", 1, jSONObject);
-        f.a("ttlive_feed_enter_error", 1, jSONObject);
-        com.bytedance.android.live.core.b.a.b("NewFeedStyleEntranceUtils", th);
+        glide.a("ttlive_feed_enter_all", 1, jSONObject);
+        glide.a("ttlive_feed_enter_error", 1, jSONObject);
+        com.bytedance.android.live.core.b_.a.b("NewFeedStyleEntranceUtils", th);
     }
 
     private static String a(String str, EnterForTaskModel enterForTaskModel) {
@@ -353,7 +353,7 @@ public class q {
         }
         a2.putSparseParcelableArray("live.intent.extra.MORE_BUNDLE", sparseArray);
         if (feedItem != null && ZeusTransformUtils.instanceOf(feedItem.item, Room.class) && !TextUtils.isEmpty(feedItem.adRawString) && ((Boolean) ZeusTransformUtils.preCheckCast(LiveConfigSettingKeys.LIVE_HANDLE_AD_IN_NewFeedStyleEntranceUtils.getValue(), Boolean.class, "com.byted.broadcast.lite")).booleanValue()) {
-            d.a.a(a2, (Room) ZeusTransformUtils.preCheckCast(feedItem.item, Room.class, "com.byted.broadcast.lite"));
+            d.a_.a(a2, (Room) ZeusTransformUtils.preCheckCast(feedItem.item, Room.class, "com.byted.broadcast.lite"));
         }
         if (aVar != null) {
             a2.putBoolean("live.intent.extra.HAS_MORE", aVar.hasMore);
@@ -391,7 +391,7 @@ public class q {
                     buildRoomArgs.putString("live_reason", feedItem.liveReason);
                 }
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("NewFeedStyleEntranceUtils", e);
+                com.bytedance.android.live.core.b_.a.b("NewFeedStyleEntranceUtils", e);
             }
         }
         return buildRoomArgs;

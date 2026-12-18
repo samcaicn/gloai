@@ -15,7 +15,7 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* compiled from: InterpolatorFactory.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class b {
-    private static final SparseArray<BaseInterpolator> a = new SparseArray<BaseInterpolator>() { // from class: com.lynx.tasm.animation.b.1
+    private static final SparseArray<BaseInterpolator> a = new SparseArray<BaseInterpolator>() { // from class: com.lynx.tasm.animation.b_.1
         {
             put(0, new LinearInterpolator());
             put(1, new AccelerateInterpolator());

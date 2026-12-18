@@ -1,4 +1,4 @@
-package com.bytedance.android.live.textmessage.a;
+package com.bytedance.android.live.textmessage.a_;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -31,11 +31,11 @@ public class a extends RecyclerView.Adapter<c> {
     private WeakReference<RecyclerView> f;
     private final TextConfig g;
     private boolean d = true;
-    private View.OnClickListener h = new View.OnClickListener() { // from class: com.bytedance.android.live.textmessage.a.a.1
+    private View.OnClickListener h = new View.OnClickListener() { // from class: com.bytedance.android.live.textmessage.a_.a.1
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a.class)) {
-                ((com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), a.this.c);
+            if (ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a_.class)) {
+                ((com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a_.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), a.this.c);
             }
         }
     };
@@ -87,7 +87,7 @@ public class a extends RecyclerView.Adapter<c> {
     public c onCreateViewHolder(ViewGroup viewGroup, int i) {
         if (i == 0) {
             if (this.e) {
-                return new g(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v3, "layout", "ttlive_item_chat_room_message_v3"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$a$mW_pd66JNgilv8tNKihspKJFrig
+                return new g(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v3, "layout", "ttlive_item_chat_room_message_v3"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$a$mW_pd66JNgilv8tNKihspKJFrig
                     @Override // com.bytedance.android.live.textmessage.f.a
                     public final Room get() {
                         Room d;
@@ -96,7 +96,7 @@ public class a extends RecyclerView.Adapter<c> {
                     }
                 });
             }
-            return new f(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v2, "layout", "ttlive_item_chat_room_message_v2"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$a$iXGuVgGX3rRbim9-W1gpxIHTyJk
+            return new f(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v2, "layout", "ttlive_item_chat_room_message_v2"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$a$iXGuVgGX3rRbim9-W1gpxIHTyJk
                 @Override // com.bytedance.android.live.textmessage.f.a
                 public final Room get() {
                     Room c;
@@ -109,7 +109,7 @@ public class a extends RecyclerView.Adapter<c> {
             return new com.bytedance.android.live.textmessage.viewholder.a(a(ZeusTransformUtils.mapRes(R.layout.ttlive_room_rich_chat_message_v2, "layout", "ttlive_room_rich_chat_message_v2"), viewGroup), this.h);
         }
         if (i == 2) {
-            return new f(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v2, "layout", "ttlive_item_chat_room_message_v2"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$a$J0otVY6-lF7-CeozJtoQqbI8Gzw
+            return new f(a(ZeusTransformUtils.mapRes(R.layout.ttlive_item_chat_room_message_v2, "layout", "ttlive_item_chat_room_message_v2"), viewGroup), new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$a$J0otVY6-lF7-CeozJtoQqbI8Gzw
                 @Override // com.bytedance.android.live.textmessage.f.a
                 public final Room get() {
                     Room b;
@@ -128,7 +128,7 @@ public class a extends RecyclerView.Adapter<c> {
         if (a.getLayoutParams() == null) {
             a.setLayoutParams(new RecyclerView.LayoutParams(-1, -2));
         }
-        return new AudioTextMessageViewHolder(a, new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a.-$$Lambda$a$A9qlCO3hLW433kmdIlh2WLxpxt8
+        return new AudioTextMessageViewHolder(a, new com.bytedance.android.live.textmessage.f.a() { // from class: com.bytedance.android.live.textmessage.a_.-$$Lambda$a$A9qlCO3hLW433kmdIlh2WLxpxt8
             @Override // com.bytedance.android.live.textmessage.f.a
             public final Room get() {
                 Room a2;

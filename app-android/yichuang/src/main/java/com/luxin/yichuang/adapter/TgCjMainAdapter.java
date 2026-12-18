@@ -15,7 +15,7 @@ import com.luxin.yichuang.pop.ScTgBhTipPop;
 import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.w.a.m.f;
+import glide.w_.a.m.f;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -30,7 +30,7 @@ public class TgCjMainAdapter extends BaseRecyclerAdapter<TemplateEntity> {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements glide.i_.a.a.a.g.b {
         public final /* synthetic */ TgCjSonAdapter a;
         public final /* synthetic */ TemplateEntity b;
 
@@ -50,7 +50,7 @@ public class TgCjMainAdapter extends BaseRecyclerAdapter<TemplateEntity> {
                 if (id != 2131362795) {
                     return;
                 }
-                if (TextUtils.equals(TgCjMainAdapter.this.e(), f.a(this.b))) {
+                if (TextUtils.equals(TgCjMainAdapter.this.e(), glide.a(this.b))) {
                     TgCjMainAdapter.this.b = null;
                     if (TgCjMainAdapter.this.a != null) {
                         TgCjMainAdapter.this.a.a(null);
@@ -80,7 +80,7 @@ public class TgCjMainAdapter extends BaseRecyclerAdapter<TemplateEntity> {
         TextView textView = (TextView) baseViewHolder.getView(R.id.tv_theme_name);
         TextView textView2 = (TextView) baseViewHolder.getView(R.id.tv_bg_num);
         RecyclerView view = baseViewHolder.getView(R.id.recycler_view);
-        List list = (List) f.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType());
+        List list = (List) glide.c().fromJson(templateEntity.getBgBeanJson(), new a(this).getType());
         textView.setText(templateEntity.getTemplateName());
         textView2.setText("共" + list.size() + "个场景");
         view.setLayoutManager(new LinearLayoutManager(getContext(), 0, false));
@@ -93,7 +93,7 @@ public class TgCjMainAdapter extends BaseRecyclerAdapter<TemplateEntity> {
 
     public String e() {
         BgBean bgBean = this.b;
-        return bgBean == null ? "" : f.a(bgBean);
+        return bgBean == null ? "" : glide.a(bgBean);
     }
 
     public void f(c cVar) {

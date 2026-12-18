@@ -33,9 +33,6 @@ public enum c {
         return (i & 15790320) == 0;
     }
 
-    public static c valueOf(String str) {
-        return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-    }
 
     /* compiled from: BorderStyle.java */
     /* renamed from: com.lynx.tasm.behavior.ui.utils.c$1, reason: invalid class name */

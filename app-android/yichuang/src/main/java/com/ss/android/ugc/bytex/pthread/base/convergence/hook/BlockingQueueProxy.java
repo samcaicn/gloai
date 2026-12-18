@@ -174,11 +174,11 @@ public final class BlockingQueueProxy<E> implements BlockingQueue<E> {
 
     @Override // java.util.Collection
     public Object[] toArray() {
-        return f.a(this);
+        return glide.a(this);
     }
 
     @Override // java.util.Collection
     public <T> T[] toArray(T[] tArr) {
-        return (T[]) f.a(this, tArr);
+        return (T[]) glide.a(this, tArr);
     }
 }

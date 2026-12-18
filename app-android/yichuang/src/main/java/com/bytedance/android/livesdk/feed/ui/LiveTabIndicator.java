@@ -10,7 +10,7 @@ import android.view.ViewParent;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import com.byted.broadcast.lite.R;
-import com.bytedance.android.livesdk.feed.k.f;
+import com.bytedance.android.livesdk.feed.k_.f;
 import com.bytedance.android.livesdkapi.view.ISupportNestedScrollViewPager;
 import com.bytedance.common.utility.UIUtils;
 import com.bytedance.common.utility.collection.CollectionUtils;
@@ -82,7 +82,7 @@ public class LiveTabIndicator extends HorizontalScrollView {
             }
             this.e = list2;
             for (int i = 0; i < list2.size(); i++) {
-                f fVar = (f) ZeusTransformUtils.preCheckCast(list2.get(i), f.class, "com.byted.broadcast.lite");
+                f fVar = (f) ZeusTransformUtils.preCheckCast(list2.get(i), glide.class, "com.byted.broadcast.lite");
                 if (i == 0 && this.c) {
                     this.d.put(Long.valueOf(fVar.h()), true);
                     this.c = false;
@@ -163,15 +163,15 @@ public class LiveTabIndicator extends HorizontalScrollView {
         int childCount = this.a.getChildCount();
         for (int i = 0; i < childCount; i++) {
             com.bytedance.android.livesdk.feed.tab.c.a aVar = (com.bytedance.android.livesdk.feed.tab.c.a) ZeusTransformUtils.preCheckCast(this.a.getChildAt(i), com.bytedance.android.livesdk.feed.tab.c.a.class, "com.byted.broadcast.lite");
-            long h = ((f) ZeusTransformUtils.preCheckCast(this.e.get(i), f.class, "com.byted.broadcast.lite")).h();
+            long h = ((f) ZeusTransformUtils.preCheckCast(this.e.get(i), glide.class, "com.byted.broadcast.lite")).h();
             if (h == fVar.h()) {
                 aVar.setChecked(true);
                 this.d.put(Long.valueOf(h), true);
-                ((f) ZeusTransformUtils.preCheckCast(this.e.get(i), f.class, "com.byted.broadcast.lite")).a(true);
+                ((f) ZeusTransformUtils.preCheckCast(this.e.get(i), glide.class, "com.byted.broadcast.lite")).a(true);
             } else {
                 aVar.setChecked(false);
                 this.d.put(Long.valueOf(h), false);
-                ((f) ZeusTransformUtils.preCheckCast(this.e.get(i), f.class, "com.byted.broadcast.lite")).a(false);
+                ((f) ZeusTransformUtils.preCheckCast(this.e.get(i), glide.class, "com.byted.broadcast.lite")).a(false);
             }
         }
     }
@@ -181,7 +181,7 @@ public class LiveTabIndicator extends HorizontalScrollView {
         for (int i2 = 0; i2 < childCount; i2++) {
             if (i2 != i) {
                 ((com.bytedance.android.livesdk.feed.tab.c.a) ZeusTransformUtils.preCheckCast(this.a.getChildAt(i2), com.bytedance.android.livesdk.feed.tab.c.a.class, "com.byted.broadcast.lite")).setChecked(false);
-                f fVar = (f) ZeusTransformUtils.preCheckCast(this.e.get(i2), f.class, "com.byted.broadcast.lite");
+                f fVar = (f) ZeusTransformUtils.preCheckCast(this.e.get(i2), glide.class, "com.byted.broadcast.lite");
                 fVar.a(false);
                 this.d.put(Long.valueOf(fVar.h()), false);
             }
@@ -192,7 +192,7 @@ public class LiveTabIndicator extends HorizontalScrollView {
         if (this.e.size() == 1) {
             TextPaint textPaint = new TextPaint();
             textPaint.setTextSize(ZeusTransformUtils.getResources(this, "com.byted.broadcast.lite").getDisplayMetrics().scaledDensity * 16.0f);
-            int screenWidth = (int) ((UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) - textPaint.measureText(((f) ZeusTransformUtils.preCheckCast(this.e.get(0), f.class, "com.byted.broadcast.lite")).e())) / 2.0f);
+            int screenWidth = (int) ((UIUtils.getScreenWidth((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite")) - textPaint.measureText(((f) ZeusTransformUtils.preCheckCast(this.e.get(0), glide.class, "com.byted.broadcast.lite")).e())) / 2.0f);
             return new int[]{screenWidth, screenWidth};
         }
         int dip2Px = (int) UIUtils.dip2Px((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 16.0f);
@@ -207,7 +207,7 @@ public class LiveTabIndicator extends HorizontalScrollView {
             Iterator<f> it = this.e.iterator();
             int i = 0;
             while (it.hasNext()) {
-                float measureText = textPaint.measureText(((f) ZeusTransformUtils.preCheckCast(it.next(), f.class, "com.byted.broadcast.lite")).e());
+                float measureText = textPaint.measureText(((f) ZeusTransformUtils.preCheckCast(it.next(), glide.class, "com.byted.broadcast.lite")).e());
                 float f = i;
                 if (measureText <= dip2Px) {
                     measureText = dip2Px;

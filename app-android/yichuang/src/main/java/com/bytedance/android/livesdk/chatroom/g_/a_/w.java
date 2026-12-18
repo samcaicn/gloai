@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.g.a;
+package com.bytedance.android.livesdk.chatroom.g_.a_;
 
 import com.google.gson.annotations.SerializedName;
 import java.util.List;

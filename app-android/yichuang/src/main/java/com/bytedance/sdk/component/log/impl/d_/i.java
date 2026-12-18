@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.log.impl.d;
+package com.bytedance.sdk.component.log.impl.d_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.geckox.Constants;

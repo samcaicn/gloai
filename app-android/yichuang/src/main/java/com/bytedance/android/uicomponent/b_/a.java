@@ -1,4 +1,4 @@
-package com.bytedance.android.uicomponent.b;
+package com.bytedance.android.uicomponent.b_;
 
 import android.graphics.PointF;
 import android.view.animation.Interpolator;

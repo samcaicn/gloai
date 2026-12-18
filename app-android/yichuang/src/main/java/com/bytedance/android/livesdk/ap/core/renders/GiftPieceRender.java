@@ -63,11 +63,11 @@ public final class GiftPieceRender extends PieceRender {
                     }
                     com.bytedance.android.livesdk.ap.core.n.a((Spannable) ZeusTransformUtils.preCheckCast(spannableString, Spannable.class, "com.byted.broadcast.lite"), BitmapFactory.decodeFile(imageFilePath), a2, i2, d, d);
                 } else if (RenderMonitor.a.b()) {
-                    com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "rend gift failed, gift is null, id : " + giftId);
+                    com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "rend gift failed, gift is null, id : " + giftId);
                 }
             } else {
                 if (RenderMonitor.a.b()) {
-                    com.bytedance.android.live.core.b.a.c("ttlive_render_engine", "rend gift faild, gif service null");
+                    com.bytedance.android.live.core.b_.a.c("ttlive_render_engine", "rend gift faild, gif service null");
                 }
                 return null;
             }

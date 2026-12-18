@@ -1,7 +1,7 @@
-package com.bytedance.android.live.core.e.c;
+package com.bytedance.android.live.core.e.c_;
 
 import android.util.Pair;
-import com.bytedance.android.live.core.e.b.d;
+import com.bytedance.android.live.core.e.b_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import java.util.List;
@@ -11,7 +11,7 @@ import java.util.List;
 public class a<CacheKey, V> extends c<Long, V, CacheKey> {
     private final b<V> i;
 
-    @Override // com.bytedance.android.live.core.e.c.c
+    @Override // com.bytedance.android.live.core.e.c_.c
     public /* synthetic */ Observable a(boolean z, Long l, int i) {
         return a2(z, (Long) ZeusTransformUtils.preCheckCast(l, Long.class, "com.byted.broadcast.lite"), i);
     }
@@ -26,7 +26,7 @@ public class a<CacheKey, V> extends c<Long, V, CacheKey> {
         return this.i.a(z, l, i);
     }
 
-    @Override // com.bytedance.android.live.core.e.c.c
+    @Override // com.bytedance.android.live.core.e.c_.c
     /* renamed from: a, reason: merged with bridge method [inline-methods] */
     public Long b(com.bytedance.android.live.base.model.feed.a aVar) {
         if (aVar == null || !aVar.hasMore) {

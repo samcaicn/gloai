@@ -2,7 +2,7 @@ package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contr
 
 import android.view.View;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.contract.b;
-import com.bytedance.android.livesdk.chatroom.g.a.g;
+import com.bytedance.android.livesdk.chatroom.g_.a_.g;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;

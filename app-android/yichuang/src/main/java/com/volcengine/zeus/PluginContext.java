@@ -15,9 +15,9 @@ import com.volcengine.zeus.plugin.Plugin;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import com.volcengine.zeus.util.FieldUtils;
 import com.volcengine.zeus.wrapper.PluginApplicationWrapper;
-import f.a0.a.e.b.a;
-import f.a0.a.l;
-import f.a0.a.w.c;
+import glide.a0.a.e.b.a;
+import glide.a0.a.l;
+import glide.a0.a.w.c;
 
 @Keep
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_12_035.dex */
@@ -125,7 +125,7 @@ public class PluginContext extends l {
         return this.mPlugin.mPkgName;
     }
 
-    @Override // f.a0.a.l
+    @Override // glide.a0.a.l
     public String getPluginPkg() {
         return this.mPlugin.mPkgName;
     }

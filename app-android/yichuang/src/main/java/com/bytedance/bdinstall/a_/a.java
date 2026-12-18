@@ -1,10 +1,10 @@
-package com.bytedance.bdinstall.a;
+package com.bytedance.bdinstall.a_;
 
 import android.app.Activity;
 import android.app.Application;
 import android.os.Bundle;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.bdinstall.a.b;
+import com.bytedance.bdinstall.a_.b;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: AppLifeCycleListener.java */
@@ -63,7 +63,7 @@ public class a implements Application.ActivityLifecycleCallbacks, b {
         }
     }
 
-    @Override // com.bytedance.bdinstall.a.b
+    @Override // com.bytedance.bdinstall.a_.b
     public boolean a() {
         return this.b;
     }
@@ -76,12 +76,12 @@ public class a implements Application.ActivityLifecycleCallbacks, b {
         this.b = true;
     }
 
-    @Override // com.bytedance.bdinstall.a.b
+    @Override // com.bytedance.bdinstall.a_.b
     public void a(b.a aVar) {
         this.d = (b.a) ZeusTransformUtils.wrapperContextForParams(aVar, b.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
     }
 
-    @Override // com.bytedance.bdinstall.a.b
+    @Override // com.bytedance.bdinstall.a_.b
     public boolean b() {
         return this.c;
     }

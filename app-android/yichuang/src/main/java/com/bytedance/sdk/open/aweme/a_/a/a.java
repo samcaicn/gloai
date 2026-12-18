@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.aweme.a.a;
+package com.bytedance.sdk.open.aweme.a_.a;
 
 import android.content.Intent;
 
@@ -6,7 +6,7 @@ import android.content.Intent;
 public interface a {
     void a(Intent intent);
 
-    void a(com.bytedance.sdk.open.aweme.a.b.a aVar);
+    void a(com.bytedance.sdk.open.aweme.a_.b.a aVar);
 
-    void a(com.bytedance.sdk.open.aweme.a.b.b bVar);
+    void a(com.bytedance.sdk.open.aweme.a_.b.b bVar);
 }

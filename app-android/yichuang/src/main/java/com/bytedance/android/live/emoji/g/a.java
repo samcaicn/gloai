@@ -24,7 +24,7 @@ public class a extends RecyclerView.ViewHolder {
         this.f4201a = (HSImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.emoji_icon, "id", "emoji_icon")), HSImageView.class, "com.byted.broadcast.lite");
     }
 
-    public void a(final com.bytedance.android.live.base.model.d.a aVar) {
+    public void a(final com.bytedance.android.live.base.model.d_.a aVar) {
         if (aVar == null) {
             return;
         }
@@ -41,11 +41,11 @@ public class a extends RecyclerView.ViewHolder {
                 a.this.a(aVar, view);
             }
         });
-        f.a(this.itemView, aVar.c());
+        glide.a(this.itemView, aVar.c());
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void a(com.bytedance.android.live.base.model.d.a aVar, View view) {
+    public /* synthetic */ void a(com.bytedance.android.live.base.model.d_.a aVar, View view) {
         com.bytedance.android.live.emoji.c.a aVar2 = this.f4202b;
         if (aVar2 != null) {
             aVar2.a(aVar);

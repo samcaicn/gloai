@@ -11,9 +11,9 @@ import kotlin.Metadata;
 public interface IAwemeEmojiProxy extends IService {
     Drawable getRealDrawable(String emojiText);
 
-    List<com.bytedance.android.live.base.model.d.a> getRecommendEmojiList();
+    List<com.bytedance.android.live.base.model.d_.a> getRecommendEmojiList();
 
-    List<com.bytedance.android.live.base.model.d.a> loadAllBaseEmoji();
+    List<com.bytedance.android.live.base.model.d_.a> loadAllBaseEmoji();
 
     void preloadOnlineEmoji();
 

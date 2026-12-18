@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.e;
+package com.ss.bytertc.engine.e_;
 
 /* compiled from: LiveRTCExtInfo.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */

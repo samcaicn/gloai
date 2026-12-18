@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.e;
+package com.bytedance.bdinstall.e_;
 
 import java.util.Map;
 

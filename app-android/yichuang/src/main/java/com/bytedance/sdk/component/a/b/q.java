@@ -50,13 +50,13 @@ public final class q {
         } catch (SSLPeerUnverifiedException unused2) {
         }
         if (certificateArr != null) {
-            emptyList = com.bytedance.sdk.component.a.b.a.c.a(certificateArr);
+            emptyList = com.bytedance.sdk.component.a.b.a_.c_.a(certificateArr);
         } else {
             emptyList = Collections.emptyList();
         }
         Certificate[] localCertificates = sSLSession2.getLocalCertificates();
         if (localCertificates != null) {
-            emptyList2 = com.bytedance.sdk.component.a.b.a.c.a(localCertificates);
+            emptyList2 = com.bytedance.sdk.component.a.b.a_.c_.a(localCertificates);
         } else {
             emptyList2 = Collections.emptyList();
         }

@@ -1,11 +1,9 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.frameworks.baselib.network.http.util.UrlUtils;
-import com.bytedance.sdk.component.a.a.r;
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.ab;
-import com.bytedance.sdk.component.a.b.r;
 import com.bytedance.sdk.component.a.b.t;
 import com.bytedance.sdk.component.a.b.v;
 import com.bytedance.sdk.component.a.b.w;
@@ -17,10 +15,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
+import com.bytedance.sdk.component.a.a.r;
+import com.bytedance.sdk.component.a.b.r;
 
 /* compiled from: Http2Codec.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
+public final class f implements com.bytedance.sdk.component.a.b.a_.c_.c {
     private static final com.bytedance.sdk.component.a.a.f b;
     private static final com.bytedance.sdk.component.a.a.f c;
     private static final com.bytedance.sdk.component.a.a.f d;
@@ -31,7 +31,7 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
     private static final com.bytedance.sdk.component.a.a.f i;
     private static final List<com.bytedance.sdk.component.a.a.f> j;
     private static final List<com.bytedance.sdk.component.a.a.f> k;
-    final com.bytedance.sdk.component.a.b.a.b.g a;
+    final com.bytedance.sdk.component.a.b.a_.b_.g a;
     private final v l;
     private final t.a m;
     private final g n;
@@ -54,11 +54,11 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
         h = a8;
         com.bytedance.sdk.component.a.a.f a9 = com.bytedance.sdk.component.a.a.f.a("upgrade");
         i = a9;
-        j = com.bytedance.sdk.component.a.b.a.c.a(a2, a3, a4, a5, a7, a6, a8, a9, c.c, c.d, c.e, c.f);
-        k = com.bytedance.sdk.component.a.b.a.c.a(a2, a3, a4, a5, a7, a6, a8, a9);
+        j = com.bytedance.sdk.component.a.b.a_.c_.a(a2, a3, a4, a5, a7, a6, a8, a9, c.c, c.d, c.e, c.f);
+        k = com.bytedance.sdk.component.a.b.a_.c_.a(a2, a3, a4, a5, a7, a6, a8, a9);
     }
 
-    public f(v vVar, t.a aVar, com.bytedance.sdk.component.a.b.a.b.g gVar, g gVar2) {
+    public f(v vVar, t.a aVar, com.bytedance.sdk.component.a.b.a_.b_.g gVar, g gVar2) {
         t.a aVar2 = (t.a) ZeusTransformUtils.wrapperContextForParams(aVar, t.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         this.l = vVar;
         this.m = aVar2;
@@ -66,12 +66,12 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
         this.n = gVar2;
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public r a(y yVar, long j2) {
         return this.o.h();
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public void a(y yVar) throws IOException {
         if (this.o != null) {
             return;
@@ -82,20 +82,20 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
         this.o.f().a(this.m.d(), TimeUnit.MILLISECONDS);
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public void a() throws IOException {
         this.n.b();
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public void b() throws IOException {
         this.o.h().close();
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public aa.a a(boolean z) throws IOException {
         aa.a a2 = a(this.o.d());
-        if (z && com.bytedance.sdk.component.a.b.a.a.a.a(a2) == 100) {
+        if (z && com.bytedance.sdk.component.a.b.a_.a_.a.a(a2) == 100) {
             return null;
         }
         return a2;
@@ -105,7 +105,7 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
         com.bytedance.sdk.component.a.b.r c2 = yVar.c();
         ArrayList arrayList = new ArrayList(c2.a() + 4);
         arrayList.add(new c(c.c, yVar.b()));
-        arrayList.add(new c(c.d, com.bytedance.sdk.component.a.b.a.c.i.a(yVar.a())));
+        arrayList.add(new c(c.d, com.bytedance.sdk.component.a.b.a_.c_.i.a(yVar.a())));
         String a2 = yVar.a("Host");
         if (a2 != null) {
             arrayList.add(new c(c.f, a2));
@@ -125,7 +125,7 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
         List list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         r.a aVar = new r.a();
         int size = list2.size();
-        com.bytedance.sdk.component.a.b.a.c.k kVar = null;
+        com.bytedance.sdk.component.a.b.a_.c_.k kVar = null;
         for (int i2 = 0; i2 < size; i2++) {
             c cVar = (c) ZeusTransformUtils.preCheckCast(list2.get(i2), c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             if (cVar == null) {
@@ -137,9 +137,9 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
                 com.bytedance.sdk.component.a.a.f fVar = cVar.g;
                 String a2 = cVar.h.a();
                 if (fVar.equals(c.b)) {
-                    kVar = com.bytedance.sdk.component.a.b.a.c.k.a("HTTP/1.1 " + a2);
+                    kVar = com.bytedance.sdk.component.a.b.a_.c_.k.a("HTTP/1.1 " + a2);
                 } else if (!k.contains(fVar)) {
-                    com.bytedance.sdk.component.a.b.a.a.a.a(aVar, fVar.a(), a2);
+                    com.bytedance.sdk.component.a.b.a_.a_.a.a(aVar, fVar.a(), a2);
                 }
             }
         }
@@ -149,10 +149,10 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
         return new aa.a().a(w.HTTP_2).a(kVar.b).a(kVar.c).a(aVar.a());
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public ab a(aa aaVar) throws IOException {
         this.a.c.f(this.a.b);
-        return new com.bytedance.sdk.component.a.b.a.c.h(aaVar.a(UrlUtils.CONTENT_TYPE), com.bytedance.sdk.component.a.b.a.c.e.a(aaVar), com.bytedance.sdk.component.a.a.l.a(new a(this, this.o.g())));
+        return new com.bytedance.sdk.component.a.b.a_.c_.h(aaVar.a(UrlUtils.CONTENT_TYPE), com.bytedance.sdk.component.a.b.a_.c_.e.a(aaVar), com.bytedance.sdk.component.a.a.l.a(new a(this, this.o.g())));
     }
 
     /* compiled from: Http2Codec.java */
@@ -167,7 +167,7 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
             Code decompiled incorrectly, please refer to instructions dump.
             To view partially-correct add '--show-bad-code' argument
         */
-        a(com.bytedance.sdk.component.a.b.a.e.f r3, com.bytedance.sdk.component.a.a.s r4) {
+        a(com.bytedance.sdk.component.a.b.a_.e.f r3, com.bytedance.sdk.component.a.a.s r4) {
             /*
                 r2 = this;
                 java.lang.Class<com.bytedance.sdk.component.a.a.s> r0 = com.bytedance.sdk.component.a.a.s.class
@@ -182,7 +182,7 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
                 r2.b = r3
                 return
             */
-            throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a.e.f.a.<init>(com.bytedance.sdk.component.a.b.a.e.f, com.bytedance.sdk.component.a.a.s):void");
+            throw new UnsupportedOperationException("Method not decompiled: com.bytedance.sdk.component.a.b.a_.e.f.a_.<init>(com.bytedance.sdk.component.a.b.a_.e.f, com.bytedance.sdk.component.a.a.s):void");
         }
 
         @Override // com.bytedance.sdk.component.a.a.h, com.bytedance.sdk.component.a.a.s
@@ -210,7 +210,7 @@ public final class f implements com.bytedance.sdk.component.a.b.a.c.c {
                 return;
             }
             this.a = true;
-            this.c.a.a(false, (com.bytedance.sdk.component.a.b.a.c.c) this.c, this.b, iOException);
+            this.c.a.a(false, (com.bytedance.sdk.component.a.b.a_.c_.c) this.c, this.b, iOException);
         }
     }
 }

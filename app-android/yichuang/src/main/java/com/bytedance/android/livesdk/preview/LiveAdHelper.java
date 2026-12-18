@@ -60,7 +60,7 @@ public final class LiveAdHelper {
 
     private final boolean a(String str, HashMap<String, String> hashMap) {
         if (TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(str, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME))) {
-            com.bytedance.android.live.core.b.a.c("LiveAdHelper", "configAdLiveSdkInfoExtra: liveSDKInfoExtra is empty");
+            com.bytedance.android.live.core.b_.a.c("LiveAdHelper", "configAdLiveSdkInfoExtra: liveSDKInfoExtra is empty");
             Log.i("LiveAdHelper", "configAdLiveSdkInfoExtra: liveSDKInfoExtra is empty");
             return false;
         }
@@ -79,11 +79,11 @@ public final class LiveAdHelper {
                 }
                 return true;
             }
-            com.bytedance.android.live.core.b.a.c("LiveAdHelper", "configAdLiveSdkInfoExtra: check liveSDKInfoExtra");
+            com.bytedance.android.live.core.b_.a.c("LiveAdHelper", "configAdLiveSdkInfoExtra: check liveSDKInfoExtra");
             Log.i("LiveAdHelper", "configAdLiveSdkInfoExtra: empty=> channel=" + TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(optString, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) + "; extra=" + TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(optString2, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) + "; createId=" + TextUtils.isEmpty((CharSequence) ZeusTransformUtils.preCheckCast(optString3, CharSequence.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)));
             return false;
         } catch (Exception e) {
-            com.bytedance.android.live.core.b.a.e("LiveAdHelper", "configAdLiveSdkInfoExtra - crash - " + e.getMessage());
+            com.bytedance.android.live.core.b_.a.e("LiveAdHelper", "configAdLiveSdkInfoExtra - crash - " + e.getMessage());
             return false;
         }
     }
@@ -145,7 +145,7 @@ public final class LiveAdHelper {
             try {
                 return a.a(str);
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("LiveAdHelper", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
+                com.bytedance.android.live.core.b_.a.b("LiveAdHelper", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
             }
         }
         return null;

@@ -25,8 +25,8 @@ import com.ss.ttm.player.AudioProcessor;
 import com.ss.ttm.player.MediaPlayer;
 import com.ss.ttm.player.NativeAudioProcessor;
 import com.ss.ttm.player.TTPlayerConfiger;
-import com.ss.videoarch.a.d;
-import com.ss.videoarch.a.f.a;
+import com.ss.videoarch.a.d_;
+import com.ss.videoarch.a.f_.a;
 import com.ss.videoarch.strategy.LiveStrategyManager;
 import com.ttnet.org.chromium.base.TimeUtils;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -63,12 +63,12 @@ public final class i {
     private static int cz = 200;
     private static boolean dl = false;
     private static JSONObject dm;
-    private final com.ss.videoarch.a.d.a A;
-    private final com.ss.videoarch.a.f.a B;
-    private final com.ss.videoarch.a.e.b C;
-    private final com.ss.videoarch.a.c.a D;
+    private final com.ss.videoarch.a.d_.a A;
+    private final com.ss.videoarch.a.f_.a B;
+    private final com.ss.videoarch.a.e_.b C;
+    private final com.ss.videoarch.a.c_.a D;
     private MediaPlayer E;
-    private com.ss.videoarch.a.d.c F;
+    private com.ss.videoarch.a.d_.c F;
     private SurfaceHolder G;
     private p H;
     private Surface I;
@@ -516,7 +516,7 @@ public final class i {
     private int q;
     private String r;
     private final Handler s;
-    private com.ss.videoarch.a.a.b t;
+    private com.ss.videoarch.a.a_.b t;
     private final Context u;
     private final com.ss.videoarch.a.d v;
     private final com.ss.videoarch.a.b w;
@@ -573,9 +573,6 @@ public final class i {
         PREPARING,
         PREPARED;
 
-        public static o valueOf(String str) {
-            return (o) ZeusTransformUtils.preCheckCast(Enum.valueOf(o.class, str), o.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: VideoLiveManager.java */
@@ -586,9 +583,6 @@ public final class i {
         PAUSED,
         STOPPED;
 
-        public static c valueOf(String str) {
-            return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-        }
     }
 
     /* compiled from: VideoLiveManager.java */
@@ -620,7 +614,7 @@ public final class i {
     private i(a aVar) {
         this.q = 0;
         this.s = new Handler(Looper.myLooper());
-        this.D = new com.ss.videoarch.a.c.a();
+        this.D = new com.ss.videoarch.a.c_.a();
         this.H = null;
         this.M = null;
         this.a = false;
@@ -1054,26 +1048,26 @@ public final class i {
             this.gl = ((Integer) ZeusTransformUtils.preCheckCast(cVar.a("live_sdk_should_report_session_stop", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
             this.gB = ((Integer) ZeusTransformUtils.preCheckCast(cVar.a("live_sdk_enable_use_live_threadpool", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         }
-        com.ss.videoarch.a.a.b bVar2 = new com.ss.videoarch.a.a.b(this, bVar, aVar.p, aVar.o, wrapperContext, this.gl);
+        com.ss.videoarch.a.a_.b bVar2 = new com.ss.videoarch.a.a_.b(this, bVar, aVar.p, aVar.o, wrapperContext, this.gl);
         this.t = bVar2;
         bVar2.n(aVar.f1313d);
         if (this.gB == 1 && aVar.s != null) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "use live threadpool");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "use live threadpool");
             this.gC = aVar.s;
             this.t.cw = 1;
         } else {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "create new threadpool");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "create new threadpool");
             this.gC = new PThreadPoolExecutor(1, 3, 60L, TimeUnit.SECONDS, new LinkedBlockingDeque(), new m() { // from class: com.ss.videoarch.a.i.1
             });
         }
-        this.B = new com.ss.videoarch.a.f.a(new l(this), aVar.i, aVar.o, this.t);
-        this.C = new com.ss.videoarch.a.e.b(wrapperContext, null);
+        this.B = new com.ss.videoarch.a.f_.a(new l(this), aVar.i, aVar.o, this.t);
+        this.C = new com.ss.videoarch.a.e_.b(wrapperContext, null);
         boolean z = aVar.f1316g;
         this.et = z;
         this.t.R = z;
         com.ss.videoarch.a.d dVar = aVar.f1314e;
         this.v = dVar;
-        com.ss.videoarch.a.d.a aVar2 = new com.ss.videoarch.a.d.a(wrapperContext, this.gC, dVar);
+        com.ss.videoarch.a.d_.a aVar2 = new com.ss.videoarch.a.d_.a(wrapperContext, this.gC, dVar);
         this.A = aVar2;
         aVar2.b();
         this.z = aVar.j;
@@ -1091,10 +1085,10 @@ public final class i {
     public void a(SurfaceHolder surfaceHolder) {
         SurfaceHolder surfaceHolder2 = (SurfaceHolder) ZeusTransformUtils.wrapperContextForParams(surfaceHolder, SurfaceHolder.class, "com.byted.broadcast.lite");
         o("setSurfaceHolder");
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setSurfaceHolder: " + surfaceHolder2);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setSurfaceHolder: " + surfaceHolder2);
         this.w.onReportALog(4, "setSurfaceHolder: " + surfaceHolder2);
         if (this.G != null && this.H != null) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "remove callback:" + this.H + ", surfaceholder:" + surfaceHolder2 + ", mSurface:" + this.I + ", mSurfaceHolder:" + this.G);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "remove callback:" + this.H + ", surfaceholder:" + surfaceHolder2 + ", mSurface:" + this.I + ", mSurfaceHolder:" + this.G);
             this.H.a();
             this.G.removeCallback(this.H);
             this.H = null;
@@ -1117,17 +1111,17 @@ public final class i {
     public void a(Surface surface) {
         VideoSurface videoSurface;
         o("setSurface");
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setSurface: " + surface);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setSurface: " + surface);
         this.w.onReportALog(4, "setSurface: " + surface);
         this.I = surface;
         if (surface != null && (videoSurface = this.M) != null && this.L != null) {
             videoSurface.updateRenderSurface(surface);
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "update render surface " + surface);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "update render surface " + surface);
         }
         if (this.E != null) {
             this.t.ad = System.currentTimeMillis();
             if (this.N == 1 && this.M != null) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "setSurface texturerender");
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setSurface texturerender");
                 this.t.ah = true;
                 this.E.setSurface(this.M);
             } else {
@@ -1140,7 +1134,7 @@ public final class i {
     public void b(Surface surface) {
         VideoSurface videoSurface;
         o("setSurface");
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setExtraSurface: " + surface);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setExtraSurface: " + surface);
         this.w.onReportALog(4, "setExtraSurface: " + surface);
         this.J = surface;
         if (surface == null || (videoSurface = this.M) == null || this.L == null) {
@@ -1152,7 +1146,7 @@ public final class i {
     public void b(SurfaceHolder surfaceHolder) {
         SurfaceHolder surfaceHolder2 = (SurfaceHolder) ZeusTransformUtils.wrapperContextForParams(surfaceHolder, SurfaceHolder.class, "com.byted.broadcast.lite");
         o("setSurface");
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setExtraSurfaceHolder: " + surfaceHolder2);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setExtraSurfaceHolder: " + surfaceHolder2);
         this.w.onReportALog(4, "setExtraSurfaceHolder: " + surfaceHolder2);
         this.K = surfaceHolder2;
         if (surfaceHolder2 == null || this.M == null || this.L == null) {
@@ -1165,7 +1159,7 @@ public final class i {
 
     public Map<String, String> b() {
         HashMap hashMap = new HashMap();
-        com.ss.videoarch.a.a.b bVar = this.t;
+        com.ss.videoarch.a.a_.b bVar = this.t;
         long j2 = 0;
         if (bVar != null && bVar.aW > 0) {
             if (!this.cE && this.E != null) {
@@ -1194,8 +1188,8 @@ public final class i {
         this.t.d(this.cY);
     }
 
-    public void a(com.ss.videoarch.a.c.d[] dVarArr) {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setPlayUrls, sdkParam:" + dVarArr[0].c);
+    public void a(com.ss.videoarch.a.c_.d[] dVarArr) {
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setPlayUrls, sdkParam:" + dVarArr[0].c);
         o("setPlayURLS");
         this.D.a(dVarArr);
         this.ew = 0;
@@ -1206,17 +1200,17 @@ public final class i {
     }
 
     public boolean a(String str) {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "playResolution:" + str);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "playResolution:" + str);
         o("playResolution");
         if (this.ac == c.PAUSED && this.M != null) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "resume texturerender");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "resume texturerender");
             this.M.pause(false);
         }
         if (this.D.k() != 2 || this.ab != o.PREPARED) {
             return false;
         }
         if (this.bQ.equals(str)) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "playResolution: same res=" + str);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "playResolution: same res=" + str);
             return true;
         }
         this.B.d();
@@ -1229,7 +1223,7 @@ public final class i {
         if (this.aQ.equals("abr_bb_4live") || (this.aQ.equals("rad") && !str.equals("auto"))) {
             String a2 = this.D.a(this.bQ.equals("auto") ? this.D.a() : this.bQ, this.bT, this.bS);
             if (TextUtils.isEmpty(a2)) {
-                com.ss.videoarch.a.a.d.c("VideoLiveManager", "" + str + " playUrl not exist");
+                com.ss.videoarch.a.a_.d.c("VideoLiveManager", "" + str + " playUrl not exist");
                 return false;
             }
             ba();
@@ -1249,10 +1243,10 @@ public final class i {
     public void b(String str) {
         JSONObject jSONObject;
         if (this.hL) {
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", " is preloading now, should not call setStreamInfo");
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", " is preloading now, should not call setStreamInfo");
             return;
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setStreamInfo:" + str);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setStreamInfo:" + str);
         this.t.ae = str;
         this.hA = str;
         if (e(str)) {
@@ -1269,7 +1263,7 @@ public final class i {
             return;
         }
         j("setStreamInfo");
-        this.D.a(new com.ss.videoarch.a.c.c(jSONObject));
+        this.D.a(new com.ss.videoarch.a.c_.c(jSONObject));
         this.ew = 1;
         aq();
     }
@@ -1293,7 +1287,7 @@ public final class i {
     }
 
     private void aq() {
-        com.ss.videoarch.a.c.a aVar = this.D;
+        com.ss.videoarch.a.c_.a aVar = this.D;
         if (aVar == null) {
             return;
         }
@@ -1330,21 +1324,21 @@ public final class i {
         int i = -1;
         if (this.h == 1 && this.bx == 1) {
             i = ((Integer) ZeusTransformUtils.preCheckCast(LiveStrategyManager.inst().getConfigAndStrategyByKeyInt(0, 17, -1, null), Integer.class, "com.byted.broadcast.lite")).intValue();
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "strategy udpProbeResult:" + i);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "strategy udpProbeResult:" + i);
         }
         this.t.cV = i;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "udpProbeResult:" + i);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "udpProbeResult:" + i);
         ar();
         if (f2 != null) {
             if (f2.equals("cmaf") && !this.dC) {
                 try {
-                    com.ss.videoarch.a.e.a("ttmcmaf");
+                    com.ss.videoarch.a.e_.a("ttmcmaf");
                     this.dC = true;
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "cmaf lib is load success");
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "cmaf lib is load success");
                 } catch (Throwable unused) {
                     this.D.a(1);
                     this.dC = false;
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "cmaf lib is load failed. change default format");
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "cmaf lib is load failed. change default format");
                     str = "flv";
                 }
             }
@@ -1423,41 +1417,41 @@ public final class i {
             return true;
         } catch (Throwable th) {
             th.printStackTrace();
-            com.ss.videoarch.a.a.d.d("VideoLiveManager", "fail msg:" + th.getMessage());
+            com.ss.videoarch.a.a_.d.d("VideoLiveManager", "fail msg:" + th.getMessage());
             return false;
         }
     }
 
     private boolean au() {
-        com.ss.videoarch.a.a.d.c("VideoLiveManager", "begin rts plugin load");
+        com.ss.videoarch.a.a_.d.c("VideoLiveManager", "begin rts plugin load");
         String[] strArr = {"bytenn", "lens", "byteaudio", "volcenginertc", "byterts"};
         boolean z = false;
         for (int i = 0; i < 5; i++) {
             try {
                 String str = strArr[i];
-                boolean a2 = com.ss.videoarch.a.e.a(str, "m.l.plugin.veffect_engine");
+                boolean a2 = com.ss.videoarch.a.e_.a(str, "m.l.plugin.veffect_engine");
                 Object[] objArr = new Object[2];
                 objArr[0] = str;
                 objArr[1] = a2 ? "true" : "false";
-                com.ss.videoarch.a.a.d.c("VideoLiveManager", String.format("after load %s:loadSuccess %s", objArr));
+                com.ss.videoarch.a.a_.d.c("VideoLiveManager", String.format("after load %s:loadSuccess %s", objArr));
                 if (!a2) {
                     return false;
                 }
             } catch (Throwable th) {
                 th.printStackTrace();
-                com.ss.videoarch.a.a.d.d("VideoLiveManager", "fail msg:" + th.getMessage());
+                com.ss.videoarch.a.a_.d.d("VideoLiveManager", "fail msg:" + th.getMessage());
             }
         }
         z = true;
-        com.ss.videoarch.a.a.d.c("VideoLiveManager", "end rts plugin load, result:" + z);
+        com.ss.videoarch.a.a_.d.c("VideoLiveManager", "end rts plugin load, result:" + z);
         return z;
     }
 
     private void av() {
-        com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "rtsStartFailed()");
+        com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "rtsStartFailed()");
         this.fA = 0;
         this.fB = 0;
-        com.ss.videoarch.a.c.a aVar = this.D;
+        com.ss.videoarch.a.c_.a aVar = this.D;
         if (aVar != null) {
             aVar.b(1);
         }
@@ -1485,24 +1479,24 @@ public final class i {
             if (h2 == null || h2.equals(this.bW)) {
                 if ((this.bU.equals("quic") || this.bU.equals("quicu") || this.bU.equals("h2") || this.bU.equals("h2q") || this.bU.equals("h2qu")) && !this.dD) {
                     try {
-                        com.ss.videoarch.a.e.a("ttmcmaf");
+                        com.ss.videoarch.a.e_.a("ttmcmaf");
                     } catch (Throwable th) {
                         th.printStackTrace();
                     }
                     try {
-                        com.ss.videoarch.a.e.a("ttffmpeg");
+                        com.ss.videoarch.a.e_.a("ttffmpeg");
                     } catch (Throwable th2) {
                         th2.printStackTrace();
                     }
                     try {
-                        com.ss.videoarch.a.e.a("ttquic");
+                        com.ss.videoarch.a.e_.a("ttquic");
                         this.dD = true;
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "ttquic lib is load success");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ttquic lib is load success");
                         this.t.a(1);
                     } catch (Throwable unused) {
                         str = this.bX;
                         this.dD = false;
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "ttquic lib is load failed. change default protocol");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ttquic lib is load failed. change default protocol");
                         this.t.a(0);
                     }
                 }
@@ -1584,9 +1578,9 @@ public final class i {
         L5c:
             com.ss.optimizer.live.sdk.dns.e r2 = r7.cR
             if (r2 == 0) goto L79
-            com.ss.videoarch.a.a.b r4 = r7.t
+            com.ss.videoarch.a.a_.b r4 = r7.t
             int r4 = r4.f()
-            com.ss.videoarch.a.a.b r5 = r7.t
+            com.ss.videoarch.a.a_.b r5 = r7.t
             int r5 = r5.e()
             java.lang.Object r0 = r2.a(r0, r1, r4, r5)
             java.lang.Class<org.json.JSONObject> r1 = org.json.JSONObject.class
@@ -1605,7 +1599,7 @@ public final class i {
             if (r6 != 0) goto L95
             java.lang.String r0 = "flv"
             r7.bT = r0
-            com.ss.videoarch.a.a.b r1 = r7.t
+            com.ss.videoarch.a.a_.b r1 = r7.t
             java.lang.String r2 = "avph"
             r1.b(r2, r0)
         L95:
@@ -1628,7 +1622,7 @@ public final class i {
             java.lang.String r0 = "AudioOnly"
             java.lang.String r1 = "VideoOnly"
             java.lang.String r2 = "IsEnable"
-            com.ss.videoarch.a.c.a r3 = r6.D
+            com.ss.videoarch.a.c_.a r3 = r6.D
             java.lang.String r4 = r6.bQ
             java.lang.String r5 = r6.bS
             java.lang.String r3 = r3.a(r4, r5)
@@ -1747,7 +1741,7 @@ public final class i {
     }
 
     public void b(boolean z) {
-        com.ss.videoarch.a.a.b bVar = this.t;
+        com.ss.videoarch.a.a_.b bVar = this.t;
         if (bVar != null) {
             if (bVar.s() && !z) {
                 this.t.ce = System.currentTimeMillis();
@@ -1772,22 +1766,22 @@ public final class i {
         this.E.setOnCompletionListener(new d(this));
         this.E.setOnExternInfoListener(new f(this));
         this.E.setOnVideoSizeChangedListener(new C0059i(this));
-        if (ZeusTransformUtils.instanceOf(this.E, com.ss.videoarch.a.e.a.class)) {
+        if (ZeusTransformUtils.instanceOf(this.E, com.ss.videoarch.a.e_.a.class)) {
             this.bM = new com.ss.videoarch.a.g(this);
             try {
                 Class forName = ZeusTransformUtils.forName("com.ss.ttm.player.FrameMetadataListener", "com.byted.broadcast.lite");
                 this.bL = Proxy.newProxyInstance(forName.getClassLoader(), new Class[]{forName}, this.bM);
-                ((com.ss.videoarch.a.e.a) ZeusTransformUtils.preCheckCast(this.E, com.ss.videoarch.a.e.a.class, "com.byted.broadcast.lite")).a(this.bL);
+                ((com.ss.videoarch.a.e_.a) ZeusTransformUtils.preCheckCast(this.E, com.ss.videoarch.a.e_.a.class, "com.byted.broadcast.lite")).a(this.bL);
             } catch (Throwable th) {
                 th.printStackTrace();
                 Log.e("VideoLiveManager", "reflect failed, " + th.toString());
             }
         }
-        if (this.gd == null || !ZeusTransformUtils.instanceOf(this.E, com.ss.videoarch.a.e.a.class)) {
+        if (this.gd == null || !ZeusTransformUtils.instanceOf(this.E, com.ss.videoarch.a.e_.a.class)) {
             return;
         }
-        ((com.ss.videoarch.a.e.a) ZeusTransformUtils.preCheckCast(this.E, com.ss.videoarch.a.e.a.class, "com.byted.broadcast.lite")).a(this.gd);
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "configPlayerEventHandler setAudioProcess " + this.gd);
+        ((com.ss.videoarch.a.e_.a) ZeusTransformUtils.preCheckCast(this.E, com.ss.videoarch.a.e_.a.class, "com.byted.broadcast.lite")).a(this.gd);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "configPlayerEventHandler setAudioProcess " + this.gd);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:171:0x05e5  */
@@ -1850,10 +1844,10 @@ public final class i {
             return;
         }
         this.ao = optJSONObject.optBoolean("enable") ? 1 : 0;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setRtsHWDecodeParams mHardwareRTCDecodeEnable:" + this.ao);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setRtsHWDecodeParams mHardwareRTCDecodeEnable:" + this.ao);
         boolean z = this.an == 1 && this.ao == 1;
         if (!z) {
-            com.ss.videoarch.a.a.d.c("VideoLiveManager", "setRtsHWDecodeParams turn oes off");
+            com.ss.videoarch.a.a_.d.c("VideoLiveManager", "setRtsHWDecodeParams turn oes off");
             this.ap = 0;
         }
         try {
@@ -1929,37 +1923,37 @@ public final class i {
             this.aP = ((Boolean) ZeusTransformUtils.preCheckCast(this.y.a("live_enable_resolution_degrade", Boolean.FALSE), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
             this.ba = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_stall_count_thres_for_degrade", 4), Integer.class, "com.byted.broadcast.lite")).intValue();
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "mEnableResolutionAutoDegrade:" + this.aP + " mStallCountThresOfResolutionDegrade:" + this.ba);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "mEnableResolutionAutoDegrade:" + this.aP + " mStallCountThresOfResolutionDegrade:" + this.ba);
         this.Y = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_open_mdl_enable", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         StringBuilder sb = new StringBuilder();
         sb.append("enable mdl:");
         sb.append(this.Y);
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", sb.toString());
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", sb.toString());
         this.dv = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_enable_tcp_fast_open", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "enable tfo:" + this.dv);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "enable tfo:" + this.dv);
         this.dw = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_enable_check_packet_corrupt", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         this.er = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_enable_flv_abr", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         this.et = ((Boolean) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_http_dns_enabled", Boolean.FALSE), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         this.eu = (String) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_http_dns_server_host", "null"), String.class, "com.byted.broadcast.lite");
         this.t.R = this.et;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "enable http dns:" + this.et + " http dns server: " + this.eu);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "enable http dns:" + this.et + " http dns server: " + this.eu);
         this.t.E = (String) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_ntp_server_name", "null"), String.class, "com.byted.broadcast.lite");
         this.ev = ((Boolean) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_cancel_sdk_dns_fail_retry", Boolean.FALSE), Boolean.class, "com.byted.broadcast.lite")).booleanValue();
         this.cO = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_enable_close_play_retry", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         this.eE = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_optimize_backup_enabled", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "enable optimize backup ip:" + this.eE);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "enable optimize backup ip:" + this.eE);
         this.ez = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_stall_retry_instantly_enabled", 1), Integer.class, "com.byted.broadcast.lite")).intValue();
         this.eG = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_audio_volume_balance_enable", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         this.eH = ((Float) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_audio_volume_balance_pregain", Float.valueOf(-1.0f)), Float.class, "com.byted.broadcast.lite")).floatValue();
         this.eI = ((Float) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_audio_volume_balance_threshold", Float.valueOf(-1.0f)), Float.class, "com.byted.broadcast.lite")).floatValue();
         this.eJ = ((Float) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_audio_volume_balance_ratio", Float.valueOf(-1.0f)), Float.class, "com.byted.broadcast.lite")).floatValue();
         this.eK = ((Float) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_audio_volume_balance_predelay", Float.valueOf(-1.0f)), Float.class, "com.byted.broadcast.lite")).floatValue();
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "audio balance:" + this.eG + "," + this.eH + "," + this.eI + "," + this.eJ + "," + this.eK);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "audio balance:" + this.eG + "," + this.eH + "," + this.eI + "," + this.eJ + "," + this.eK);
         this.eN = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_enable_sei_pts_synced", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         StringBuilder sb2 = new StringBuilder();
         sb2.append("enable sei pts sync:");
         sb2.append(this.eN);
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", sb2.toString());
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", sb2.toString());
         this.i = ((Long) ZeusTransformUtils.preCheckCast(this.y.a("stall_retry_time_interval_manager", 10000L), Long.class, "com.byted.broadcast.lite")).longValue();
         this.eO = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_enable_decode_multi_sei", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
         this.m = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_enable_radiolive_disable_render", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
@@ -1992,11 +1986,11 @@ public final class i {
             } catch (JSONException e2) {
                 this.dy = null;
                 e2.printStackTrace();
-                com.ss.videoarch.a.a.d.d("VideoLiveManager", "strategy settings invalid");
+                com.ss.videoarch.a.a_.d.d("VideoLiveManager", "strategy settings invalid");
             }
         }
         this.ge = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_sdk_bytevc1_software_decode_forbiden", Integer.valueOf(this.ge)), Integer.class, "com.byted.broadcast.lite")).intValue();
-        com.ss.videoarch.a.a.d.a("VideoLiveManager", "live_sdk_bytevc1_software_decode_forbiden:" + this.ge);
+        com.ss.videoarch.a.a_.d.a("VideoLiveManager", "live_sdk_bytevc1_software_decode_forbiden:" + this.ge);
     }
 
     private void aD() {
@@ -2005,7 +1999,7 @@ public final class i {
         JSONObject optJSONObject2;
         JSONObject optJSONObject3;
         int optInt;
-        com.ss.videoarch.a.a.b bVar;
+        com.ss.videoarch.a.a_.b bVar;
         JSONObject jSONObject;
         JSONObject jSONObject2;
         JSONObject jSONObject3;
@@ -2446,7 +2440,7 @@ public final class i {
                     if (optJSONObject2.has("FallbackThreshold")) {
                         int optInt7 = optJSONObject2.optInt("FallbackThreshold");
                         this.fD = optInt7;
-                        com.ss.videoarch.a.a.b bVar2 = this.t;
+                        com.ss.videoarch.a.a_.b bVar2 = this.t;
                         if (bVar2 != null) {
                             bVar2.bs = optInt7;
                         }
@@ -2496,7 +2490,7 @@ public final class i {
                     if (optJSONObject2.has("PlayingLogInterval")) {
                         int optInt8 = optJSONObject2.optInt("PlayingLogInterval");
                         this.fR = optInt8;
-                        com.ss.videoarch.a.a.b bVar3 = this.t;
+                        com.ss.videoarch.a.a_.b bVar3 = this.t;
                         if (bVar3 != null) {
                             bVar3.d(optInt8);
                         }
@@ -2516,7 +2510,7 @@ public final class i {
                     if (optJSONObject2.has("RtcProfileParameter") && (optJSONObject3 = optJSONObject2.optJSONObject("RtcProfileParameter")) != null) {
                         optJSONObject3.put("enable_preload", 1);
                         this.fW = optJSONObject3.toString();
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "mRtcEnginePlayProfileParams:" + this.fW);
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "mRtcEnginePlayProfileParams:" + this.fW);
                     }
                     if (optJSONObject2.has("RtcPluginPath")) {
                         this.fY = optJSONObject2.optString("RtcPluginPath");
@@ -2654,7 +2648,7 @@ public final class i {
                     this.t.F = optInt10;
                     if (this.cV == 1 && (cVar = this.y) != null) {
                         this.t.H = ((Long) ZeusTransformUtils.preCheckCast(cVar.a("time_diff_server_and_client", 0L), Long.class, "com.byted.broadcast.lite")).longValue();
-                        com.ss.videoarch.a.a.d.a("ntp", "time_diff:" + this.t.H);
+                        com.ss.videoarch.a.a_.d.a("ntp", "time_diff:" + this.t.H);
                     }
                 }
                 if (jSONObject4.has("NoSyncReportMinDuration")) {
@@ -2750,7 +2744,7 @@ public final class i {
     private void b(JSONObject jSONObject) {
         int aE = aE();
         if (aE == -1) {
-            com.ss.videoarch.a.a.d.a("VideoLiveManager", "network_connect_type: " + aE + ", can't get network type from TTNet_NQE_INFO module");
+            com.ss.videoarch.a.a_.d.a("VideoLiveManager", "network_connect_type: " + aE + ", can't get network type from TTNet_NQE_INFO module");
             return;
         }
         try {
@@ -2759,9 +2753,9 @@ public final class i {
             if (optInt < -60000 || optInt > 0) {
                 this.bm = -1;
             }
-            com.ss.videoarch.a.a.d.a("VideoLiveManager", "network_connect_type: " + aE + ", and abr_pts is set as" + this.bm);
+            com.ss.videoarch.a.a_.d.a("VideoLiveManager", "network_connect_type: " + aE + ", and abr_pts is set as" + this.bm);
         } catch (JSONException e2) {
-            com.ss.videoarch.a.a.d.a("VideoLiveManager", "_configWithAdaptiveGopCacheForCmaf failed");
+            com.ss.videoarch.a.a_.d.a("VideoLiveManager", "_configWithAdaptiveGopCacheForCmaf failed");
             e2.printStackTrace();
         }
     }
@@ -2890,7 +2884,7 @@ public final class i {
                 }
                 if (jSONObject.has("EnableLowLatencyFLV")) {
                     this.dx = jSONObject.optInt("EnableLowLatencyFLV");
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "enable low latency:" + this.dx + " stallTotalCount:" + this.t.f() + " retryTotalCount:" + this.t.e());
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "enable low latency:" + this.dx + " stallTotalCount:" + this.t.f() + " retryTotalCount:" + this.t.e());
                     int i = this.dx;
                     if (i == 1 && this.h == 1 && this.fu == 1) {
                         c(this.dy);
@@ -2906,7 +2900,7 @@ public final class i {
                     }
                     c(this.dy);
                     this.dr = ((Long) ZeusTransformUtils.preCheckCast(this.cR.a("live_start_play_buffer_thres", Long.valueOf(this.dr), this.t.f(), this.t.e()), Long.class, "com.byted.broadcast.lite")).longValue();
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "start_play_buffer: " + this.dr + " fast_open_gop_cache:" + cJ);
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "start_play_buffer: " + this.dr + " fast_open_gop_cache:" + cJ);
                 }
             } catch (JSONException e2) {
                 e2.printStackTrace();
@@ -2916,7 +2910,7 @@ public final class i {
 
     private void aG() {
         String configAndStrategyBundle = LiveStrategyManager.inst().getConfigAndStrategyBundle(0, "liveplayer");
-        com.ss.videoarch.a.a.d.c("VideoLiveManager", "livePlayerSettingsBundle: " + configAndStrategyBundle);
+        com.ss.videoarch.a.a_.d.c("VideoLiveManager", "livePlayerSettingsBundle: " + configAndStrategyBundle);
         if (configAndStrategyBundle != null) {
             try {
                 JSONObject jSONObject = new JSONObject(configAndStrategyBundle);
@@ -3029,7 +3023,7 @@ public final class i {
         if (TextUtils.isEmpty(this.fr) || TextUtils.isEmpty(this.fs) || this.fs.equals(this.bQ) || (mediaPlayer = this.E) == null || (stringOption = mediaPlayer.getStringOption(MediaPlayer.MEDIA_PLAYER_OPTION_GET_RES_HEADERS)) == null) {
             return;
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "responseHeaders: " + stringOption);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "responseHeaders: " + stringOption);
         String str = null;
         for (String str2 : stringOption.split("\r\n")) {
             if (str2.startsWith("X-Has-Token: ")) {
@@ -3055,12 +3049,12 @@ public final class i {
                 this.fr = "/" + this.fr;
             }
             String str3 = a2.substring(0, a2.indexOf(substring2)) + this.fr;
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "sending 'POST' request to URL : " + str3);
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "httpBody: " + jSONObject);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "sending 'POST' request to URL : " + str3);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "httpBody: " + jSONObject);
             d.a b2 = this.v.b(str3, jSONObject.toString());
             if (b2 != null) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "response: " + b2.a);
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "code: " + b2.f1289d);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "response: " + b2.a);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "code: " + b2.f1289d);
                 this.t.bI = b2.f1289d;
                 if (b2.f1289d == 200 && b2.a.has("code")) {
                     this.t.bI = b2.a.optInt("code");
@@ -3081,7 +3075,7 @@ public final class i {
         }
         boolean z2 = false;
         if (this.bQ.equals("auto") && (!this.aQ.equals("abr_bb_4live") || !this.aP)) {
-            com.ss.videoarch.a.a.d.c("VideoLiveManager", "ABR configuration is lost");
+            com.ss.videoarch.a.a_.d.c("VideoLiveManager", "ABR configuration is lost");
             String a2 = this.D.a();
             this.bQ = a2;
             if (TextUtils.isEmpty(a2)) {
@@ -3103,7 +3097,7 @@ public final class i {
                         }
                         if (TextUtils.isEmpty(this.aU) || !this.D.d(a3, this.aU, this.bS) || !this.D.c(this.aU)) {
                             this.aW = false;
-                            com.ss.videoarch.a.a.d.b("VideoLiveManager", "not switch to lower res because external res is lower than target res");
+                            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "not switch to lower res because external res is lower than target res");
                         } else {
                             this.aY = true;
                             this.t.ax = true;
@@ -3114,7 +3108,7 @@ public final class i {
                             if (!this.D.d(this.bQ, a3, this.bS) || !this.D.c(a3)) {
                                 this.aW = false;
                                 a3 = this.bQ;
-                                com.ss.videoarch.a.a.d.b("VideoLiveManager", "use external res because external res is lower than target res");
+                                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "use external res because external res is lower than target res");
                             } else {
                                 this.aU = this.bQ;
                                 this.aZ = true;
@@ -3122,7 +3116,7 @@ public final class i {
                             }
                         } else {
                             this.aW = false;
-                            com.ss.videoarch.a.a.d.b("VideoLiveManager", "low res start play not work because external res is auto");
+                            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "low res start play not work because external res is auto");
                         }
                     }
                 }
@@ -3138,7 +3132,7 @@ public final class i {
                 this.bQ = this.D.a();
                 this.aQ = "rad";
                 this.aP = false;
-                com.ss.videoarch.a.a.d.c("VideoLiveManager", "ABR code not same");
+                com.ss.videoarch.a.a_.d.c("VideoLiveManager", "ABR code not same");
                 this.t.bF = 1;
                 z = false;
             }
@@ -3146,7 +3140,7 @@ public final class i {
                 this.bQ = this.D.a();
                 this.aQ = "rad";
                 this.aP = false;
-                com.ss.videoarch.a.a.d.c("VideoLiveManager", "ABR vbitrate is abnormal");
+                com.ss.videoarch.a.a_.d.c("VideoLiveManager", "ABR vbitrate is abnormal");
                 this.t.bE = 1;
             } else {
                 z2 = z;
@@ -3286,7 +3280,7 @@ public final class i {
                 }
             }
             if (TextUtils.isEmpty(str3)) {
-                com.ss.videoarch.a.a.d.c("VideoLiveManager", str3 + " not found");
+                com.ss.videoarch.a.a_.d.c("VideoLiveManager", str3 + " not found");
             }
         }
     }
@@ -3294,16 +3288,16 @@ public final class i {
     private void aL() {
         JSONObject optJSONObject;
         if (!e(this.hA)) {
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "not rts room info");
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "not rts room info");
             return;
         }
         if (this.hC) {
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "already configured");
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "already configured");
             return;
         }
-        com.ss.videoarch.a.c.a aVar = new com.ss.videoarch.a.c.a();
+        com.ss.videoarch.a.c_.a aVar = new com.ss.videoarch.a.c_.a();
         try {
-            aVar.a(new com.ss.videoarch.a.c.c(new JSONObject(this.hA)));
+            aVar.a(new com.ss.videoarch.a.c_.c(new JSONObject(this.hA)));
             JSONObject jSONObject = new JSONObject(aVar.d(this.bQ, this.bS));
             if (!jSONObject.has("LLSConfig") || (optJSONObject = jSONObject.optJSONObject("LLSConfig")) == null) {
                 return;
@@ -3311,26 +3305,26 @@ public final class i {
             if (optJSONObject.has("RtsOn32BitOff")) {
                 this.fS = optJSONObject.optInt("RtsOn32BitOff");
             }
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "mRtcPlayOn32PlatformOff:" + this.fS);
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "mRtcPlayOn32PlatformOff:" + this.fS);
             if (optJSONObject.has("EnableRtsSDK")) {
                 this.fB = optJSONObject.optInt("EnableRtsSDK");
             }
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "mEnableNewRtcPlay:" + this.fB);
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "mEnableNewRtcPlay:" + this.fB);
             if (optJSONObject.has("EnableRtsPluginLoad")) {
                 this.q = optJSONObject.optInt("EnableRtsPluginLoad");
             }
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "mEnableRtsPluginLoad:" + this.q);
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "mEnableRtsPluginLoad:" + this.q);
             if (optJSONObject.has("EnableRtsOffScreen")) {
                 this.hz = optJSONObject.optInt("EnableRtsOffScreen") != 0;
             }
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "mRtcEnableTextureRender:" + this.hz);
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "mRtcEnableTextureRender:" + this.hz);
             if (optJSONObject.has("EnablePreload")) {
                 this.hB = optJSONObject.optInt("EnablePreload") != 0;
             }
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", "mRtcEnablePreload:" + this.hB);
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", "mRtcEnablePreload:" + this.hB);
             this.hC = true;
         } catch (Exception e2) {
-            com.ss.videoarch.a.a.d.d("RTS_PLAYER_LOG", "fail msg:" + e2.getMessage());
+            com.ss.videoarch.a.a_.d.d("RTS_PLAYER_LOG", "fail msg:" + e2.getMessage());
         }
     }
 
@@ -3480,7 +3474,7 @@ public final class i {
             str2 = "set drm verify license request info" + str;
             g(str);
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setStringOption " + str2);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setStringOption " + str2);
     }
 
     public String b(int i, String str) {
@@ -3493,7 +3487,7 @@ public final class i {
         } else if (i == 65) {
             str = this.aQ;
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "getStringOption: " + str);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "getStringOption: " + str);
         return str;
     }
 
@@ -3828,13 +3822,13 @@ public final class i {
                         if (this.O == 1 && this.j) {
                             this.f1310e = 1;
                             videoSurface.setSuperResolutionMode(1);
-                            com.ss.videoarch.a.a.d.b("VideoLiveManager", "SUPER_RES_OPEN");
+                            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "SUPER_RES_OPEN");
                             break;
                         }
                     } else {
                         this.f1310e = 0;
                         videoSurface.setSuperResolutionMode(0);
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "SUPER_RES_CLOSE");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "SUPER_RES_CLOSE");
                         break;
                     }
                 }
@@ -3925,12 +3919,12 @@ public final class i {
                     if (i2 == 1 && this.gE) {
                         this.gD = 1;
                         videoSurface2.setIntOption(16, 1);
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "open sharpen mode");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "open sharpen mode");
                         break;
                     } else {
                         this.gD = 0;
                         videoSurface2.setIntOption(16, 0);
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "close sharpen mode");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "close sharpen mode");
                         break;
                     }
                 }
@@ -4004,7 +3998,7 @@ public final class i {
                     break;
                 }
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setIntOption " + str);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setIntOption " + str);
     }
 
     public long a(int i, long j2) {
@@ -4047,13 +4041,13 @@ public final class i {
             this.gd = nativeAudioProcessor;
             ((NativeAudioProcessor) ZeusTransformUtils.preCheckCast(nativeAudioProcessor, NativeAudioProcessor.class, "com.byted.broadcast.lite")).setNativeWrapper(j2);
             if (this.E != null && this.gd != null) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "setAudioProcess " + this.gd);
-                if (ZeusTransformUtils.instanceOf(this.E, com.ss.videoarch.a.e.a.class)) {
-                    ((com.ss.videoarch.a.e.a) ZeusTransformUtils.preCheckCast(this.E, com.ss.videoarch.a.e.a.class, "com.byted.broadcast.lite")).a(this.gd);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setAudioProcess " + this.gd);
+                if (ZeusTransformUtils.instanceOf(this.E, com.ss.videoarch.a.e_.a.class)) {
+                    ((com.ss.videoarch.a.e_.a) ZeusTransformUtils.preCheckCast(this.E, com.ss.videoarch.a.e_.a.class, "com.byted.broadcast.lite")).a(this.gd);
                 }
             }
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setLongOptin " + str);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setLongOptin " + str);
     }
 
     public void a(int i, float f2) {
@@ -4083,7 +4077,7 @@ public final class i {
                 this.t.h = f2;
             }
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setFloatOption " + str);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setFloatOption " + str);
     }
 
     private void g(String str) {
@@ -4127,8 +4121,8 @@ public final class i {
             }
         }
         if (this.E == null) {
-            this.E = com.ss.videoarch.a.e.a.a(this.u, this.ay);
-            com.ss.videoarch.a.b.c.a().a(this.E);
+            this.E = com.ss.videoarch.a.e_.a.a(this.u, this.ay);
+            com.ss.videoarch.a.b_.c.a().a(this.E);
             if (this.E.getPlayerType() != 1 && this.E.getPlayerType() != 2) {
                 this.an = 0;
                 this.da = 0;
@@ -4144,13 +4138,13 @@ public final class i {
         }
         this.A.a(this.et, this.eu);
         if (this.F == null) {
-            this.F = new com.ss.videoarch.a.d.c(this.gC, this.v);
+            this.F = new com.ss.videoarch.a.d_.c(this.gC, this.v);
         }
         this.C.a(this.E);
     }
 
     public void g() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "pause -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "pause -- " + this.hb);
         o("pause");
         MediaPlayer mediaPlayer = this.E;
         if (mediaPlayer == null || !mediaPlayer.isPlaying()) {
@@ -4171,8 +4165,8 @@ public final class i {
 
     private void aP() {
         String str;
-        com.ss.videoarch.a.d.a aVar;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "play -- " + this.hb);
+        com.ss.videoarch.a.d_.a aVar;
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "play -- " + this.hb);
         this.w.onReportALog(4, "play start -- " + this.hb);
         o("play");
         if (this.ac == c.PLAYED) {
@@ -4182,11 +4176,11 @@ public final class i {
                     return;
                 }
                 this.hO = true;
-                com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", String.format("[%d]%s", Integer.valueOf(this.hb), "real play()"));
+                com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", String.format("[%d]%s", Integer.valueOf(this.hb), "real play()"));
                 if (this.E.getLongOption(MediaPlayer.MEDIA_PLAYER_OPTION_RTC_PRELOAD_RESULT, 0L) != 0) {
-                    com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", String.format("[%d]%s", Integer.valueOf(this.hb), "prepareAsync()"));
+                    com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", String.format("[%d]%s", Integer.valueOf(this.hb), "prepareAsync()"));
                     this.E.prepareAsync();
-                    com.ss.videoarch.a.a.b bVar = this.t;
+                    com.ss.videoarch.a.a_.b bVar = this.t;
                     if (bVar != null && (aVar = this.A) != null) {
                         bVar.a(this.bO ? this.bN : this.r, aVar.c());
                     }
@@ -4199,7 +4193,7 @@ public final class i {
             return;
         }
         if (this.ac == c.PAUSED) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "resume -- " + this.hb);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "resume -- " + this.hb);
             this.w.onReportALog(4, "play resume -- " + this.hb);
             this.ac = c.PLAYED;
             MediaPlayer mediaPlayer2 = this.E;
@@ -4213,7 +4207,7 @@ public final class i {
             }
             return;
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "play");
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "play");
         k();
         aC();
         if (this.D.k() == 2) {
@@ -4230,7 +4224,7 @@ public final class i {
                 this.gO = j2;
                 if (j2 != null) {
                     this.O = j2.optInt("Enabled");
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "enable texture sr: " + this.O);
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "enable texture sr: " + this.O);
                     if (this.O == 1) {
                         this.b = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_stream_strategy_enable_dynamic_sr", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
                         this.c = ((Integer) ZeusTransformUtils.preCheckCast(this.y.a("live_stream_strategy_enable_sr_asyncinit", 0), Integer.class, "com.byted.broadcast.lite")).intValue();
@@ -4256,7 +4250,7 @@ public final class i {
         this.br = -1L;
         this.bs = -1L;
         String str2 = null;
-        com.ss.videoarch.a.c.a aVar2 = this.D;
+        com.ss.videoarch.a.c_.a aVar2 = this.D;
         if (aVar2 != null) {
             if (aVar2.k() == 1 && this.D.i() != null) {
                 str2 = this.D.i().a;
@@ -4273,25 +4267,25 @@ public final class i {
                 }
                 if (this.dP) {
                     try {
-                        com.ss.videoarch.a.e.a("ttmcmaf");
+                        com.ss.videoarch.a.e_.a("ttmcmaf");
                     } catch (Throwable th) {
                         th.printStackTrace();
                     }
                     try {
-                        com.ss.videoarch.a.e.a("ttffmpeg");
+                        com.ss.videoarch.a.e_.a("ttffmpeg");
                     } catch (Throwable th2) {
                         th2.printStackTrace();
                     }
                     try {
-                        com.ss.videoarch.a.e.a("ttquic");
+                        com.ss.videoarch.a.e_.a("ttquic");
                         this.dD = true;
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "ttquic lib is load success");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ttquic lib is load success");
                         this.t.a(1);
                         str = "quic";
                     } catch (Throwable unused) {
                         String str4 = this.bX;
                         this.dD = false;
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "ttquic lib is load failed. change default protocol");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ttquic lib is load failed. change default protocol");
                         this.t.a(0);
                         str = str4;
                     }
@@ -4318,7 +4312,7 @@ public final class i {
             this.t.a(this.bU, this.bX, this.bV);
             this.t.o();
             this.t.z = this.dA + "." + System.currentTimeMillis();
-            com.ss.videoarch.a.a.b bVar2 = this.t;
+            com.ss.videoarch.a.a_.b bVar2 = this.t;
             bVar2.A = bVar2.z;
             this.t.y = this.D.e();
             this.t.av = this.bQ;
@@ -4332,7 +4326,7 @@ public final class i {
         } else {
             HashMap hashMap = new HashMap();
             hashMap.put("url", "no playurl found while play");
-            this.B.a(new com.ss.videoarch.a.a.a(-100002, "playURL is null", hashMap), this.ae);
+            this.B.a(new com.ss.videoarch.a.a_.a(-100002, "playURL is null", hashMap), this.ae);
         }
         if (this.cM == 1) {
             aR();
@@ -4342,14 +4336,14 @@ public final class i {
 
     private void h(String str) {
         if (this.ab == o.PREPARED && this.E != null) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "_play resume -- " + this.hb);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_play resume -- " + this.hb);
             String str2 = this.aM;
             if (str2 != null) {
                 this.t.a(str2, false);
             }
             this.E.start();
         } else if (this.ab == o.IDLE || this.E == null) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "_play start -- " + this.hb);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_play start -- " + this.hb);
             aO();
             this.ab = o.INITIALIZED;
             if (this.bO && !TextUtils.isEmpty(this.bN)) {
@@ -4374,7 +4368,7 @@ public final class i {
     }
 
     public void i() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "stop -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "stop -- " + this.hb);
         c(false);
         this.w.onReportALog(4, "stop start -- " + this.hb);
         o("stop");
@@ -4385,7 +4379,7 @@ public final class i {
     }
 
     private void a(boolean z, String str) {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "_stop -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_stop -- " + this.hb);
         if (this.ac != c.PLAYED && this.ac != c.PAUSED) {
             this.t.l(str);
             this.w.onReportALog(6, "illegal call: " + str + " -- " + this.hb);
@@ -4418,9 +4412,9 @@ public final class i {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aQ() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "_stopPlayer -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_stopPlayer -- " + this.hb);
         if (this.E != null && (this.ab == o.PREPARED || this.ab == o.PREPARING)) {
-            com.ss.videoarch.a.a.b bVar = this.t;
+            com.ss.videoarch.a.a_.b bVar = this.t;
             if (bVar != null) {
                 bVar.u();
                 this.t.v();
@@ -4437,7 +4431,7 @@ public final class i {
             }
         }
         if (this.aa && this.bt != null) {
-            com.ss.videoarch.a.b.c.a().a(AVMDLDataLoader.KeyIsLiveSetTaskFinish, this.bt, 0);
+            com.ss.videoarch.a.b_.c.a().a(AVMDLDataLoader.KeyIsLiveSetTaskFinish, this.bt, 0);
         }
         if (this.gr && this.hc != null) {
             if (this.t.s()) {
@@ -4448,18 +4442,18 @@ public final class i {
             }
             com.ss.videoarch.live.h.a().b(this.hc, null);
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "prepareState: " + this.ab + " to: " + o.INITIALIZED + " -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "prepareState: " + this.ab + " to: " + o.INITIALIZED + " -- " + this.hb);
         this.ab = o.INITIALIZED;
     }
 
     private void i(String str) {
         VideoSurface videoSurface;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "_stopLiveManager -- " + this.hb);
-        com.ss.videoarch.a.d.c cVar = this.F;
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_stopLiveManager -- " + this.hb);
+        com.ss.videoarch.a.d_.c cVar = this.F;
         if (cVar != null) {
             cVar.a();
         }
-        com.ss.videoarch.a.d.a aVar = this.A;
+        com.ss.videoarch.a.d_.a aVar = this.A;
         if (aVar != null) {
             aVar.a();
         }
@@ -4645,7 +4639,7 @@ public final class i {
     }
 
     public void j() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "reset -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "reset -- " + this.hb);
         o("reset");
         if (this.E == null) {
             return;
@@ -4684,7 +4678,7 @@ public final class i {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void aT() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "_resetPlayer -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_resetPlayer -- " + this.hb);
         MediaPlayer mediaPlayer = this.E;
         if (mediaPlayer != null) {
             mediaPlayer.reset();
@@ -4693,7 +4687,7 @@ public final class i {
     }
 
     private void j(String str) {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "_reset -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_reset -- " + this.hb);
         aQ();
         aT();
         i(str);
@@ -4719,11 +4713,11 @@ public final class i {
             }
         }
         int c2 = c();
-        com.ss.videoarch.a.a.b bVar = this.t;
+        com.ss.videoarch.a.a_.b bVar = this.t;
         if (bVar != null) {
             bVar.h(c2);
         }
-        com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", String.format("[%d] setPreloadingState(%s) preload state:%d", Integer.valueOf(this.hb), String.valueOf(z), Integer.valueOf(c2)));
+        com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", String.format("[%d] setPreloadingState(%s) preload state:%d", Integer.valueOf(this.hb), String.valueOf(z), Integer.valueOf(c2)));
         com.ss.videoarch.a.b bVar2 = this.w;
         if (bVar2 != null) {
             bVar2.onReportALog(4, String.format("[%d] setPreloadingState(%s)", Integer.valueOf(this.hb), String.valueOf(z)));
@@ -4732,7 +4726,7 @@ public final class i {
 
     public String l() {
         if (TextUtils.isEmpty(this.hD)) {
-            this.hD = com.ss.videoarch.a.d.d.b(this.u) + "";
+            this.hD = com.ss.videoarch.a.d_.d.b(this.u) + "";
         }
         return this.hD;
     }
@@ -4742,7 +4736,7 @@ public final class i {
     }
 
     public void n() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "release start -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "release start -- " + this.hb);
         c(false);
         this.w.onReportALog(4, "release start -- " + this.hb);
         o("release");
@@ -4762,7 +4756,7 @@ public final class i {
         this.t.o();
         this.ab = o.IDLE;
         this.ac = c.IDLE;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "release end");
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "release end");
         this.hc = null;
         com.ss.videoarch.a.h hVar = this.hG;
         if (hVar != null) {
@@ -4778,7 +4772,7 @@ public final class i {
     public void o() {
         c(false);
         this.w.onReportALog(4, "releaseAsync start -- " + this.hb);
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "releaseAsync -- " + this.hb);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "releaseAsync -- " + this.hb);
         o("releaseAsync");
         if (this.ac == c.PLAYED || this.ac == c.PAUSED) {
             a(false, "releaseAsync");
@@ -4799,7 +4793,7 @@ public final class i {
         this.ab = o.IDLE;
         this.ac = c.IDLE;
         com.ss.videoarch.a.g.a.a(new k(mediaPlayer2));
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "releaseAsync end");
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "releaseAsync end");
         this.w.onReportALog(4, "releaseAsync end -- " + this.hb);
     }
 
@@ -4854,7 +4848,7 @@ public final class i {
             return 0;
         }
         int intOption = mediaPlayer.getIntOption(MediaPlayer.MEDIA_PLAYER_OPTION_STREAM_VOICE_DB_VALUE, 0);
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "get voice db: " + intOption);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "get voice db: " + intOption);
         return intOption;
     }
 
@@ -4879,7 +4873,7 @@ public final class i {
 
     public void b(Boolean bool) {
         MediaPlayer mediaPlayer;
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setDisableVideoRender: " + bool);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setDisableVideoRender: " + bool);
         this.t.bN = bool.booleanValue() ? 1 : 0;
         if (this.m != 1 || (mediaPlayer = this.E) == null) {
             return;
@@ -4905,7 +4899,7 @@ public final class i {
     }
 
     public JSONObject A() {
-        com.ss.videoarch.a.a.b bVar = this.t;
+        com.ss.videoarch.a.a_.b bVar = this.t;
         if (bVar == null) {
             return null;
         }
@@ -4916,11 +4910,11 @@ public final class i {
         if (bundle == null) {
             return;
         }
-        com.ss.videoarch.a.a.d.a("VideoLiveManager", "setTextureRenderEffect: " + bundle);
+        com.ss.videoarch.a.a_.d.a("VideoLiveManager", "setTextureRenderEffect: " + bundle);
         this.w.onReportALog(4, "setTextureRenderEffect: " + bundle);
         if (bundle.containsKey(TextureRenderKeys.KEY_IS_EFFECT_TYPE)) {
             int i = bundle.getInt(TextureRenderKeys.KEY_IS_EFFECT_TYPE);
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "set effect type: " + i);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "set effect type: " + i);
             if (i == 10) {
                 this.o = 1;
                 if (bundle.containsKey(TextureRenderKeys.KEY_IS_STRENGTH_FLOAT)) {
@@ -4944,7 +4938,7 @@ public final class i {
         if (videoSurface != null) {
             videoSurface.setEffect(bundle);
             if (bundle.containsKey(TextureRenderKeys.KEY_IS_ACTION) && bundle.getInt(TextureRenderKeys.KEY_IS_ACTION) == 19) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "force draw");
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "force draw");
                 this.M.setIntOption(25, 1);
                 return;
             }
@@ -5015,7 +5009,7 @@ public final class i {
         return this.hc;
     }
 
-    public void a(com.ss.videoarch.a.a.c cVar) {
+    public void a(com.ss.videoarch.a.a_.c cVar) {
         MediaPlayer mediaPlayer;
         if (cVar == null || (mediaPlayer = this.E) == null) {
             return;
@@ -5054,7 +5048,7 @@ public final class i {
         cVar.ad = this.E.getLongOption(45, 0L);
     }
 
-    public void b(com.ss.videoarch.a.a.c cVar) {
+    public void b(com.ss.videoarch.a.a_.c cVar) {
         MediaPlayer mediaPlayer;
         if (cVar == null || (mediaPlayer = this.E) == null) {
             return;
@@ -5082,7 +5076,7 @@ public final class i {
         return -1;
     }
 
-    public void a(com.ss.videoarch.a.a.c cVar, int i) {
+    public void a(com.ss.videoarch.a.a_.c cVar, int i) {
         MediaPlayer mediaPlayer;
         long j2;
         long j3;
@@ -5110,11 +5104,11 @@ public final class i {
                 String stringOption2 = this.E.getStringOption(MediaPlayer.MEDIA_PLAYER_OPTION_CMAF_AUDIO_REQUEST_LOG);
                 if (!TextUtils.isEmpty(stringOption)) {
                     cVar.I = stringOption;
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "cmafVideoRequestLog: " + cVar.I);
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "cmafVideoRequestLog: " + cVar.I);
                 }
                 if (!TextUtils.isEmpty(stringOption2)) {
                     cVar.J = stringOption2;
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "cmafAudioRequestLog: " + cVar.J);
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "cmafAudioRequestLog: " + cVar.J);
                 }
             }
             if (!TextUtils.isEmpty(this.bX) && (this.bX.equals("quic") || this.bX.equals("quicu"))) {
@@ -5258,7 +5252,7 @@ public final class i {
                     cVar.aR = (int) com.ss.videoarch.live.h.a().a(this.hc, 1105);
                     cVar.aQ = (int) com.ss.videoarch.live.h.a().a(this.hc, 1106);
                     cVar.aP = (int) com.ss.videoarch.live.h.a().a(this.hc, 1107);
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "liveio quicOpenResult: " + cVar.aR + ", quicCHLOCount:" + cVar.aQ + ", quicConfigCached: " + cVar.aP);
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "liveio quicOpenResult: " + cVar.aR + ", quicCHLOCount:" + cVar.aQ + ", quicConfigCached: " + cVar.aP);
                 }
             }
             if (10 == i) {
@@ -5317,11 +5311,11 @@ public final class i {
                 String stringOption8 = this.E.getStringOption(MediaPlayer.MEDIA_PLAYER_OPTION_CMAF_AUDIO_REQUEST_LOG);
                 if (!TextUtils.isEmpty(stringOption7)) {
                     cVar.I = stringOption7;
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "cmafVideoRequestLog: " + cVar.I);
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "cmafVideoRequestLog: " + cVar.I);
                 }
                 if (!TextUtils.isEmpty(stringOption8)) {
                     cVar.J = stringOption8;
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "cmafAudioRequestLog: " + cVar.J);
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "cmafAudioRequestLog: " + cVar.J);
                 }
             }
             if (!TextUtils.isEmpty(this.bX) && (this.bX.equals("quic") || this.bX.equals("quicu"))) {
@@ -5381,7 +5375,7 @@ public final class i {
         return mediaPlayer.getStringOption(MediaPlayer.MEDIA_PLAYER_OPTION_AVUNSYNC_INFO);
     }
 
-    private void c(com.ss.videoarch.a.a.c cVar) {
+    private void c(com.ss.videoarch.a.a_.c cVar) {
         String str = cVar.bn;
         if (TextUtils.isEmpty(str)) {
             return;
@@ -5415,7 +5409,7 @@ public final class i {
             }
             int optInt = jSONObject.optInt("video_framerate_decoder_input");
             int optInt2 = jSONObject.optInt("video_framerate_decoder_output");
-            com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", String.format("[%d]->[%d,%d]->[%d]->[%d,%d]", Integer.valueOf(jSONObject.optInt("recv_rtp_interval")), Integer.valueOf(jSONObject.optInt("frame_buffer_in_interval")), Integer.valueOf(jSONObject.optInt("frame_buffer_out_interval")), Integer.valueOf(jSONObject.optInt("nextframe_invoke_interval")), Integer.valueOf(optInt), Integer.valueOf(optInt2)));
+            com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", String.format("[%d]->[%d,%d]->[%d]->[%d,%d]", Integer.valueOf(jSONObject.optInt("recv_rtp_interval")), Integer.valueOf(jSONObject.optInt("frame_buffer_in_interval")), Integer.valueOf(jSONObject.optInt("frame_buffer_out_interval")), Integer.valueOf(jSONObject.optInt("nextframe_invoke_interval")), Integer.valueOf(optInt), Integer.valueOf(optInt2)));
         } catch (Exception unused) {
         }
     }
@@ -5656,7 +5650,7 @@ public final class i {
         }
     }
 
-    private void d(com.ss.videoarch.a.a.c cVar) {
+    private void d(com.ss.videoarch.a.a_.c cVar) {
         String stringOption = this.E.getStringOption(MediaPlayer.MEDIA_PLAYER_OPTION_GET_RES_HEADERS);
         if (stringOption == null) {
             return;
@@ -5722,7 +5716,7 @@ public final class i {
         }
         if (!z) {
             String str = "proxy not support format: " + this.bT + ", protocol: " + this.bX + ", liveio support quic: " + this.ho + " ,abr: " + this.aP + ", session id invalid: " + TextUtils.isEmpty(this.bt) + ", liveio version: " + this.t.cj;
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", str);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", str);
             this.t.ch = str;
         }
         return z;
@@ -5730,31 +5724,31 @@ public final class i {
 
     private String a(String str, String str2, String str3, Map<String, String> map) {
         Map<String, String> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "prepareProxy play url: " + str + ", host: " + str3 + ", ip: " + str2);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "prepareProxy play url: " + str + ", host: " + str3 + ", ip: " + str2);
         if (this.gq == 1 && this.gs == 1) {
             this.t.cj = com.ss.videoarch.live.h.a().b(AVMDLDataLoader.KeyIsSetAlogFuncPtr);
         }
         if (O() && !TextUtils.isEmpty(str) && !TextUtils.isEmpty(str3)) {
-            boolean z = !TextUtils.isEmpty(str2) ? !com.ss.videoarch.a.d.a.a(str2) : false;
-            String a2 = com.ss.videoarch.a.d.a.a(str, str3, z);
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "prepareProxy proxy url: " + a2);
+            boolean z = !TextUtils.isEmpty(str2) ? !com.ss.videoarch.a.d_.a.a(str2) : false;
+            String a2 = com.ss.videoarch.a.d_.a.a(str, str3, z);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "prepareProxy proxy url: " + a2);
             if (this.gt == 1 && (this.bX.equals("quic") || this.bX.equals("quicu"))) {
                 this.gt = 0;
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "enable liveio:" + this.gq + " enable liveio play:" + this.gs + " enable p2p: " + this.gt);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "enable liveio:" + this.gq + " enable liveio play:" + this.gs + " enable p2p: " + this.gt);
             if (this.gq == 1 && this.gs == 1) {
                 return a(a2, str2, map2, z);
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "live mdl enable_from_sdk:" + this.Y + " enable_from_app:" + com.ss.videoarch.a.b.c.a().a(AVMDLDataLoader.KeyIsLiveLoaderEnable) + " is_running:" + com.ss.videoarch.a.b.c.a().b());
-            if (this.Y == 1 && com.ss.videoarch.a.b.c.a().a(AVMDLDataLoader.KeyIsLiveLoaderEnable) == 1 && !com.ss.videoarch.a.d.a.b(str2) && com.ss.videoarch.a.b.c.a().b() && this.Z) {
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "live mdl enable_from_sdk:" + this.Y + " enable_from_app:" + com.ss.videoarch.a.b_.c.a().a(AVMDLDataLoader.KeyIsLiveLoaderEnable) + " is_running:" + com.ss.videoarch.a.b_.c.a().b());
+            if (this.Y == 1 && com.ss.videoarch.a.b_.c.a().a(AVMDLDataLoader.KeyIsLiveLoaderEnable) == 1 && !com.ss.videoarch.a.d_.a.b(str2) && com.ss.videoarch.a.b_.c.a().b() && this.Z) {
                 if (this.bP != -1) {
-                    com.ss.videoarch.a.b.c.a().a(59, this.bP);
+                    com.ss.videoarch.a.b_.c.a().a(59, this.bP);
                 }
                 this.aa = true;
                 a(new n(this, this.bt, false));
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "setup mdl play cache sync runner of :" + this.bt);
-                String a3 = com.ss.videoarch.a.b.c.a().a(a2, Boolean.valueOf(this.Z));
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "proxyUrl: " + a3);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setup mdl play cache sync runner of :" + this.bt);
+                String a3 = com.ss.videoarch.a.b_.c.a().a(a2, Boolean.valueOf(this.Z));
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "proxyUrl: " + a3);
                 if (a3 != null && !a3.isEmpty()) {
                     map2.put("Stream-Type", "live");
                     String str4 = this.bt;
@@ -5779,9 +5773,9 @@ public final class i {
                         if (str5 != null) {
                             jSONObject.put("traceId", str5);
                         }
-                        com.ss.videoarch.a.b.c.a().a(AVMDLDataLoader.KeyIsLiveSetPrepareTask, jSONObject.toString());
+                        com.ss.videoarch.a.b_.c.a().a(AVMDLDataLoader.KeyIsLiveSetPrepareTask, jSONObject.toString());
                     } catch (Exception unused) {
-                        com.ss.videoarch.a.a.d.c("VideoLiveManager", "set play info to mdl failed");
+                        com.ss.videoarch.a.a_.d.c("VideoLiveManager", "set play info to mdl failed");
                     }
                     return a3;
                 }
@@ -5794,12 +5788,12 @@ public final class i {
         Map map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, "com.byted.broadcast.lite");
         if (!this.gp) {
             this.t.ch = "liveio protocol register fail";
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "liveio protocol register fail");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "liveio protocol register fail");
             return null;
         }
         if (!com.ss.videoarch.live.h.a().d()) {
             this.t.ch = "liveio not running";
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "liveio not running");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "liveio not running");
             return null;
         }
         String a2 = com.ss.videoarch.live.h.a().a(str);
@@ -5846,10 +5840,10 @@ public final class i {
                 this.t.cg = 1;
             }
             a(new n(this, this.hc, true));
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "setup liveio play cache sync runner of :" + this.hc);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setup liveio play cache sync runner of :" + this.hc);
             return a2;
         } catch (Exception unused) {
-            com.ss.videoarch.a.a.d.c("VideoLiveManager", "prepare play info to liveio failed");
+            com.ss.videoarch.a.a_.d.c("VideoLiveManager", "prepare play info to liveio failed");
             this.t.ch = "liveio prepare fail";
             return null;
         }
@@ -5896,7 +5890,7 @@ public final class i {
 
     private String c(String str, String str2) {
         String replaceAll;
-        if (this.hh == 0 || str.isEmpty() || !TextUtils.equals(this.bX, "quic") || com.ss.videoarch.a.d.a.a(str)) {
+        if (this.hh == 0 || str.isEmpty() || !TextUtils.equals(this.bX, "quic") || com.ss.videoarch.a.d_.a.a(str)) {
             return null;
         }
         if (this.bZ.equals("tls")) {
@@ -5907,7 +5901,7 @@ public final class i {
             replaceAll = str2.replaceAll("httpq", "http");
         }
         String a2 = a(replaceAll, "");
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "QuicIPv6Degrade, fallbackURL: " + a2);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "QuicIPv6Degrade, fallbackURL: " + a2);
         this.aL = a2;
         this.t.f("ipv6 degrade");
         this.t.cT = 1;
@@ -6088,7 +6082,7 @@ public final class i {
         if (this.hg != 1) {
             return str;
         }
-        if ((!TextUtils.equals(this.bX, "quic") && !TextUtils.equals(this.bX, "quicu") && !TextUtils.equals(this.bX, "h2q") && !TextUtils.equals(this.bX, "h2qu")) || com.ss.videoarch.a.d.a.a(str)) {
+        if ((!TextUtils.equals(this.bX, "quic") && !TextUtils.equals(this.bX, "quicu") && !TextUtils.equals(this.bX, "h2q") && !TextUtils.equals(this.bX, "h2qu")) || com.ss.videoarch.a.d_.a.a(str)) {
             return str;
         }
         if (z) {
@@ -6100,8 +6094,8 @@ public final class i {
             Iterator<String> it = list.iterator();
             while (it.hasNext()) {
                 str2 = (String) ZeusTransformUtils.preCheckCast(it.next(), String.class, "com.byted.broadcast.lite");
-                if (com.ss.videoarch.a.d.a.a(str2)) {
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "quic not support ipv6: " + str + ", fallback ipv4: " + str2);
+                if (com.ss.videoarch.a.d_.a.a(str2)) {
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "quic not support ipv6: " + str + ", fallback ipv4: " + str2);
                     break;
                 }
                 it.remove();
@@ -6118,10 +6112,10 @@ public final class i {
         if (this.bR == -1) {
             int i = 0;
             while (true) {
-                if (i >= com.ss.videoarch.a.f.a.length) {
+                if (i >= com.ss.videoarch.a.f_.a.length) {
                     break;
                 }
-                if (com.ss.videoarch.a.f.a[i].equals(a3)) {
+                if (com.ss.videoarch.a.f_.a[i].equals(a3)) {
                     this.bR = i;
                     break;
                 }
@@ -6129,21 +6123,21 @@ public final class i {
             }
         }
         int i2 = this.bR + 1;
-        while (i2 < com.ss.videoarch.a.f.a.length && !this.D.d(com.ss.videoarch.a.f.a[i2])) {
+        while (i2 < com.ss.videoarch.a.f_.a.length && !this.D.d(com.ss.videoarch.a.f_.a[i2])) {
             i2++;
         }
-        if (i2 >= com.ss.videoarch.a.f.a.length) {
+        if (i2 >= com.ss.videoarch.a.f_.a.length) {
             return false;
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "abrDegradeResolution, resolution: " + com.ss.videoarch.a.f.a[i2] + ", auto defalut resolution: " + this.D.a());
-        if (this.D.a().equals(com.ss.videoarch.a.f.a[i2]) || (a2 = this.D.a(com.ss.videoarch.a.f.a[i2], this.bT, this.bS)) == null) {
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "abrDegradeResolution, resolution: " + com.ss.videoarch.a.f_.a[i2] + ", auto defalut resolution: " + this.D.a());
+        if (this.D.a().equals(com.ss.videoarch.a.f_.a[i2]) || (a2 = this.D.a(com.ss.videoarch.a.f_.a[i2], this.bT, this.bS)) == null) {
             return false;
         }
         String str = this.aL;
         this.aL = a2;
         this.bR = i2;
-        this.D.e(com.ss.videoarch.a.f.a[i2]);
-        this.t.aA = com.ss.videoarch.a.f.a[i2];
+        this.D.e(com.ss.videoarch.a.f_.a[i2]);
+        this.t.aA = com.ss.videoarch.a.f_.a[i2];
         bb();
         this.t.a(str, this.aL, "auto_" + this.t.aB + "_to_" + this.bQ, -100015);
         this.t.c(this.aL);
@@ -6162,10 +6156,10 @@ public final class i {
         if (this.bR == -1) {
             int i = 0;
             while (true) {
-                if (i >= com.ss.videoarch.a.f.a.length) {
+                if (i >= com.ss.videoarch.a.f_.a.length) {
                     break;
                 }
-                if (com.ss.videoarch.a.f.a[i].equals(this.bQ)) {
+                if (com.ss.videoarch.a.f_.a[i].equals(this.bQ)) {
                     this.bR = i;
                     break;
                 }
@@ -6173,18 +6167,18 @@ public final class i {
             }
         }
         int i2 = this.bR + 1;
-        while (i2 < com.ss.videoarch.a.f.a.length && !this.D.d(com.ss.videoarch.a.f.a[i2])) {
+        while (i2 < com.ss.videoarch.a.f_.a.length && !this.D.d(com.ss.videoarch.a.f_.a[i2])) {
             i2++;
         }
-        if (i2 >= com.ss.videoarch.a.f.a.length || (a2 = this.D.a(com.ss.videoarch.a.f.a[i2], this.bT, this.bS)) == null) {
+        if (i2 >= com.ss.videoarch.a.f_.a.length || (a2 = this.D.a(com.ss.videoarch.a.f_.a[i2], this.bT, this.bS)) == null) {
             return false;
         }
         String str = this.aL;
         this.aL = a2;
         this.bR = i2;
         bb();
-        com.ss.videoarch.a.a.b bVar = this.t;
-        String str2 = com.ss.videoarch.a.f.a[i2];
+        com.ss.videoarch.a.a_.b bVar = this.t;
+        String str2 = com.ss.videoarch.a.f_.a[i2];
         this.bQ = str2;
         bVar.av = str2;
         this.t.a(str, this.aL, "auto_" + this.t.aB + "_to_" + this.bQ, -100015);
@@ -6355,7 +6349,7 @@ public final class i {
     }
 
     private void o(String str) {
-        com.ss.videoarch.a.a.b bVar;
+        com.ss.videoarch.a.a_.b bVar;
         if (this.dB != 1 || Looper.myLooper() == Looper.getMainLooper() || (bVar = this.t) == null) {
             return;
         }
@@ -6415,14 +6409,14 @@ public final class i {
     }
 
     public void U() {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "setupTextureRender");
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setupTextureRender");
         TextureRenderManager manager = TextureRenderManager.getManager();
         this.L = manager;
         if (manager == null) {
             this.N = 0;
             this.O = 0;
             this.n = 0;
-            com.ss.videoarch.a.a.d.d("VideoLiveManager", "couldn't get rendererManager");
+            com.ss.videoarch.a.a_.d.d("VideoLiveManager", "couldn't get rendererManager");
             return;
         }
         V();
@@ -6489,11 +6483,11 @@ public final class i {
                         VideoSurface genAvaiableSurface = i.this.L.genAvaiableSurface(effectConfig, 1);
                         if (genAvaiableSurface != null) {
                             if (i.this.O == 1 && i.this.c == 0) {
-                                com.ss.videoarch.a.a.d.b("VideoLiveManager", "init sr");
+                                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "init sr");
                                 genAvaiableSurface.setEffect(bundle);
                             }
                             if (i.this.n == 1) {
-                                com.ss.videoarch.a.a.d.b("VideoLiveManager", "init sharpen");
+                                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "init sharpen");
                                 genAvaiableSurface.setEffect(bundle);
                                 genAvaiableSurface.setFloatOption(11, i.this.gJ);
                                 genAvaiableSurface.setFloatOption(12, i.this.gK);
@@ -6513,11 +6507,11 @@ public final class i {
         } else {
             EffectConfig effectConfig2 = new EffectConfig();
             if (this.o == 1) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "setEffectOpen gaussian blur");
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setEffectOpen gaussian blur");
                 effectConfig2.setEffectOpen(10, 1);
             }
             if (this.p == 1) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "setEffectOpen lut filter");
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "setEffectOpen lut filter");
                 effectConfig2.setEffectOpen(2, 1);
             }
             this.M = this.L.genAvaiableSurface(effectConfig2, 1);
@@ -6527,18 +6521,18 @@ public final class i {
             this.O = 0;
             this.n = 0;
             this.W = this.L.getTextureError();
-            com.ss.videoarch.a.a.d.d("VideoLiveManager", "genOffscreenSurface failed = " + this.W);
+            com.ss.videoarch.a.a_.d.d("VideoLiveManager", "genOffscreenSurface failed = " + this.W);
             return;
         }
         while (!this.he.isEmpty()) {
             Bundle bundle2 = (Bundle) ZeusTransformUtils.preCheckCast(this.he.poll(), Bundle.class, "com.byted.broadcast.lite");
             if (bundle2 != null) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "init effect: " + bundle2.getInt(TextureRenderKeys.KEY_IS_EFFECT_TYPE));
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "init effect: " + bundle2.getInt(TextureRenderKeys.KEY_IS_EFFECT_TYPE));
                 this.M.setEffect(bundle2);
             }
         }
         this.M.ignoreSRResolutionCheck(true);
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "get texture surface = " + this.M);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "get texture surface = " + this.M);
         W();
     }
 
@@ -6546,7 +6540,7 @@ public final class i {
         TextureRenderLog.setOnLogListener(new TextureRenderLog.OnLogListener() { // from class: com.ss.videoarch.a.i.5
             @Override // com.ss.texturerender.TextureRenderLog.OnLogListener
             public int log(String str, String str2) {
-                com.ss.videoarch.a.a.d.b(str, str2);
+                com.ss.videoarch.a.a_.d.b(str, str2);
                 i.this.w.onReportALog(4, str2);
                 return 0;
             }
@@ -6572,7 +6566,7 @@ public final class i {
                                 i.this.t.a(currentTimeMillis, i.cy, true, true);
                                 i.this.w.onVideoRenderStall((int) currentTimeMillis);
                             } else {
-                                com.ss.videoarch.a.a.d.b("VideoLiveManager", "last is backgroud, not report render stall");
+                                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "last is backgroud, not report render stall");
                                 i.this.gS = false;
                             }
                         }
@@ -6581,7 +6575,7 @@ public final class i {
                 }
                 if (!i.this.gi) {
                     if (!i.this.ae && i.this.E.getLongOption(77, -1L) != -1 && i.this.E.getLongOption(77, -1L) != 0) {
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "ondraw first frame");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ondraw first frame");
                         i.this.ae = true;
                         i.this.t.a(0L, i.this.cT);
                         i.this.t.a();
@@ -6592,7 +6586,7 @@ public final class i {
                         }
                     }
                 } else if (!i.this.gh && i.this.E.getLongOption(77, -1L) != -1 && i.this.E.getLongOption(77, -1L) != 0) {
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "ondraw first frame, not report");
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ondraw first frame, not report");
                     i.this.gh = true;
                     i.this.t.bU = System.currentTimeMillis();
                 }
@@ -6640,9 +6634,9 @@ public final class i {
             return;
         }
         if (this.M != null) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "release texturesurface");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "release texturesurface");
             if (this.J != null) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "release extraRenderSurface");
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "release extraRenderSurface");
                 this.M.setExtraRenderSurface(this.J, 2);
             }
             this.M.release();
@@ -6653,14 +6647,14 @@ public final class i {
     }
 
     public void c(Surface surface) {
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "destroy surface: " + surface + ", mSurface: " + this.I);
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "destroy surface: " + surface + ", mSurface: " + this.I);
         this.w.onReportALog(4, "destroy surface: " + surface + ", mSurface: " + this.I);
         Surface surface2 = this.I;
         if (surface2 == surface || surface2 == null) {
             VideoSurface videoSurface = this.M;
             if (videoSurface != null && this.L != null) {
                 videoSurface.updateRenderSurface(null);
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "destroySurface texturerender surface");
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "destroySurface texturerender surface");
                 this.w.onReportALog(4, "destroySurface texturerender surface");
             } else {
                 MediaPlayer mediaPlayer = this.E;
@@ -6671,7 +6665,7 @@ public final class i {
             this.I = null;
             return;
         }
-        com.ss.videoarch.a.a.d.b("VideoLiveManager", "doesn't destroySurface");
+        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "doesn't destroySurface");
         this.w.onReportALog(4, "doesn't destroySurface");
     }
 
@@ -6704,7 +6698,7 @@ public final class i {
         this.t.aW += longOption;
         long j2 = this.t.aV;
         if (!this.t.aU) {
-            com.ss.videoarch.a.a.b bVar = this.t;
+            com.ss.videoarch.a.a_.b bVar = this.t;
             bVar.aV = longOption - bVar.c();
             this.t.aU = true;
         } else {
@@ -6713,7 +6707,7 @@ public final class i {
     }
 
     private void bb() {
-        com.ss.videoarch.a.a.b bVar;
+        com.ss.videoarch.a.a_.b bVar;
         if (this.ac == c.IDLE || (bVar = this.t) == null) {
             return;
         }
@@ -6745,7 +6739,7 @@ public final class i {
         }
         long e2 = this.D.e(this.aU, this.bS);
         if (e2 > 0) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "_doSmoothSwitchRes to expectBitRate: " + e2);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "_doSmoothSwitchRes to expectBitRate: " + e2);
             this.E.setIntOption(MediaPlayer.MEDIA_PLAYER_OPTION_ABR_EXPECT_BITRATE, (int) e2);
             this.t.bR = 1;
             this.t.c(this.D.a(this.aU, this.bT, this.bS));
@@ -6781,7 +6775,7 @@ public final class i {
                 return;
             }
             if (iVar.aj()) {
-                com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", String.format("[%d] onPrepared", Integer.valueOf(iVar.hb)));
+                com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", String.format("[%d] onPrepared", Integer.valueOf(iVar.hb)));
             }
             Log.d("VideoLiveManager", "preparing:" + iVar.ab);
             iVar.t.h();
@@ -6807,16 +6801,16 @@ public final class i {
         @Override // com.ss.ttm.player.MediaPlayer.OnErrorListener
         public boolean onError(MediaPlayer mediaPlayer, int i, int i2) {
             MediaPlayer mediaPlayer2 = (MediaPlayer) ZeusTransformUtils.wrapperContextForParams(mediaPlayer, MediaPlayer.class, "com.byted.broadcast.lite");
-            com.ss.videoarch.a.a.d.d("VideoLiveManager", "onError " + i);
+            com.ss.videoarch.a.a_.d.d("VideoLiveManager", "onError " + i);
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar != null && iVar.E != null) {
                 if (!iVar.hL || !iVar.aj()) {
                     if (i != 0) {
                         iVar.t.e(i);
                     }
-                    iVar.w.onError(new com.ss.videoarch.a.a.a(i, "player on error", null));
+                    iVar.w.onError(new com.ss.videoarch.a.a_.a(i, "player on error", null));
                     if ((i == -499978 || i == -499977 || i == -499899 || i == -499898 || i == -499897 || i == -499896 || i == -499894 || i == -499893 || i == -499892) && iVar.hk == 1 && !iVar.aZ()) {
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "switch to origin because of decode error");
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "switch to origin because of decode error");
                         iVar.t.cS = 1;
                         iVar.bQ = "origin";
                     }
@@ -6839,9 +6833,9 @@ public final class i {
                     hashMap.put("internalCode", Integer.valueOf(i));
                     hashMap.put("internalExtra", Integer.valueOf(i2));
                     hashMap.put("playerType", Integer.valueOf(mediaPlayer2.getPlayerType()));
-                    iVar.B.a(new com.ss.videoarch.a.a.a(-100003, "player on error", hashMap), iVar.ae);
+                    iVar.B.a(new com.ss.videoarch.a.a_.a(-100003, "player on error", hashMap), iVar.ae);
                 } else {
-                    com.ss.videoarch.a.a.d.c("RTS_PLAYER_LOG", String.format("[%d]%s", Integer.valueOf(iVar.hb), "player preloading error happens ,so rts fallback to flv"));
+                    com.ss.videoarch.a.a_.d.c("RTS_PLAYER_LOG", String.format("[%d]%s", Integer.valueOf(iVar.hb), "player preloading error happens ,so rts fallback to flv"));
                     iVar.hw = true;
                     iVar.c(false);
                     iVar.j();
@@ -6905,12 +6899,12 @@ public final class i {
 
         @Override // com.ss.ttm.player.MediaPlayer.OnCompletionListener
         public void onCompletion(MediaPlayer mediaPlayer) {
-            com.ss.videoarch.a.a.d.a("VideoLiveManager", "player complete");
+            com.ss.videoarch.a.a_.d.a("VideoLiveManager", "player complete");
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
                 return;
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onCompletion");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onCompletion");
             iVar.w.onCompletion();
             iVar.t.e(-100009);
             iVar.eF = false;
@@ -6934,7 +6928,7 @@ public final class i {
                 iVar.n(iVar.aI);
                 return;
             }
-            iVar.B.a(new com.ss.videoarch.a.a.a(-100009, "live stream dry up, push stream may occur error", new HashMap()), iVar.ae);
+            iVar.B.a(new com.ss.videoarch.a.a_.a(-100009, "live stream dry up, push stream may occur error", new HashMap()), iVar.ae);
         }
     }
 
@@ -6950,7 +6944,7 @@ public final class i {
 
         @Override // com.ss.ttm.player.MediaPlayer.OnExternInfoListener
         public void onExternInfo(MediaPlayer mediaPlayer, int i, String str) {
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onExternInfo, what:" + i + ",message:" + str);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onExternInfo, what:" + i + ",message:" + str);
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
                 return;
@@ -6963,25 +6957,25 @@ public final class i {
                 iVar.dq = System.currentTimeMillis();
                 if (str.startsWith("JSON")) {
                     str = str.substring(4);
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "new sei:" + str);
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "new sei:" + str);
                 }
                 iVar.t.e(str);
                 iVar.w.onSeiUpdate(str);
                 return;
             }
             if (33 == i) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "recved spspps:" + str);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "recved spspps:" + str);
                 iVar.t.g(str);
                 return;
             }
             if (40 == i) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "recved rtc trace info:" + str);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "recved rtc trace info:" + str);
                 iVar.w.onReportALog(4, str);
                 iVar.t.h(str);
                 return;
             }
             if (43 == i) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "recved rtc event notify:" + str);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "recved rtc event notify:" + str);
                 iVar.t.i(str);
                 return;
             }
@@ -6992,7 +6986,7 @@ public final class i {
                 try {
                     int parseInt = Integer.parseInt(str.substring(14, 15));
                     String substring = str.substring(16);
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "rtc log level: " + parseInt + ", rtc log: " + substring);
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "rtc log level: " + parseInt + ", rtc log: " + substring);
                     iVar.w.onReportALog(parseInt, substring);
                     return;
                 } catch (NumberFormatException e2) {
@@ -7001,12 +6995,12 @@ public final class i {
                 }
             }
             if (59 == i) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "quicu drop log: " + str);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "quicu drop log: " + str);
                 iVar.t.j(str);
                 return;
             }
             if (63 == i) {
-                com.ss.videoarch.a.a.d.b("VideoLiveManager", "ALog report : " + str);
+                com.ss.videoarch.a.a_.d.b("VideoLiveManager", "ALog report : " + str);
                 if (str == null || iVar.w == null) {
                     return;
                 }
@@ -7030,7 +7024,7 @@ public final class i {
         public void onVideoSizeChanged(MediaPlayer mediaPlayer, int i, int i2) {
             int i3;
             int i4;
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onVideoSizeChanged: , width: " + i + ", height: " + i2);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onVideoSizeChanged: , width: " + i + ", height: " + i2);
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
                 return;
@@ -7070,7 +7064,7 @@ public final class i {
                                 iVar.a(75, 0);
                             }
                         }
-                        com.ss.videoarch.a.a.d.b("VideoLiveManager", "media support sr: " + iVar.j);
+                        com.ss.videoarch.a.a_.d.b("VideoLiveManager", "media support sr: " + iVar.j);
                     }
                 }
             }
@@ -7104,7 +7098,7 @@ public final class i {
             this.a = new WeakReference<>(iVar);
         }
 
-        @Override // com.ss.videoarch.a.f.a.InterfaceC0057a
+        @Override // com.ss.videoarch.a.f_.a.InterfaceC0057a
         public void a(boolean z) {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
@@ -7118,7 +7112,7 @@ public final class i {
             if (iVar.aN()) {
                 iVar.t.aI = 2;
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onRetryResetPlayer " + z);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onRetryResetPlayer " + z);
             if (!iVar.ag) {
                 iVar.ag = true;
                 iVar.t.a(iVar.E.getLongOption(MediaPlayer.MEDIA_PLAYER_OPTION_WAIT_TIME_AFTER_FIRST_FRAME, 0L));
@@ -7136,7 +7130,7 @@ public final class i {
                     str = iVar.D.a(iVar.bQ.equals("auto") ? iVar.ad() : iVar.bQ, iVar.bT, iVar.bS);
                 }
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "retry url: " + str);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "retry url: " + str);
             iVar.t.c(str);
             iVar.cU = System.currentTimeMillis();
             iVar.t.bY = System.currentTimeMillis();
@@ -7148,13 +7142,13 @@ public final class i {
             }
         }
 
-        @Override // com.ss.videoarch.a.f.a.InterfaceC0057a
+        @Override // com.ss.videoarch.a.f_.a.InterfaceC0057a
         public void a() {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
                 return;
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onRetryNextPlayURL");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onRetryNextPlayURL");
             iVar.ba();
             iVar.t.k();
             iVar.T();
@@ -7180,19 +7174,19 @@ public final class i {
             }
         }
 
-        @Override // com.ss.videoarch.a.f.a.InterfaceC0057a
-        public void a(com.ss.videoarch.a.a.a aVar) {
+        @Override // com.ss.videoarch.a.f_.a.InterfaceC0057a
+        public void a(com.ss.videoarch.a.a_.a aVar) {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
                 return;
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onReportOutToApplication");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onReportOutToApplication");
             iVar.w.onError(aVar);
             iVar.F.a();
             iVar.B.d();
         }
 
-        @Override // com.ss.videoarch.a.f.a.InterfaceC0057a
+        @Override // com.ss.videoarch.a.f_.a.InterfaceC0057a
         public void b() {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
@@ -7200,7 +7194,7 @@ public final class i {
             }
             iVar.t.n();
             iVar.cE = true;
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onRTCFallBack");
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onRTCFallBack");
             iVar.aQ();
             iVar.fC = 1;
             iVar.t.bq = 1;
@@ -7221,7 +7215,7 @@ public final class i {
             } else if (iVar.D.k() == 2) {
                 str = iVar.D.a(iVar.bQ.equals("auto") ? iVar.ad() : iVar.bQ, iVar.bT, iVar.bS);
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "onRTCFallBack url: " + str + ",mCurrentRetryCount:" + iVar.fQ);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "onRTCFallBack url: " + str + ",mCurrentRetryCount:" + iVar.fQ);
             iVar.t.c(str);
             if (iVar.ab == o.PREPARED) {
                 iVar.n(str);
@@ -7275,14 +7269,14 @@ public final class i {
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: VideoLiveManager.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
-    public static final class h implements com.ss.videoarch.a.b.b {
+    public static final class h implements com.ss.videoarch.a.b_.b {
         private final WeakReference<i> a;
 
         public h(i iVar) {
             this.a = new WeakReference<>(iVar);
         }
 
-        @Override // com.ss.videoarch.a.b.b
+        @Override // com.ss.videoarch.a.b_.b
         public void a(int i, String str) {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
@@ -7291,7 +7285,7 @@ public final class i {
             iVar.t.c(i, str);
         }
 
-        @Override // com.ss.videoarch.a.b.b
+        @Override // com.ss.videoarch.a.b_.b
         public void b(int i, String str) {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             if (iVar == null || iVar.E == null) {
@@ -7300,7 +7294,7 @@ public final class i {
             iVar.t.b(i, str);
         }
 
-        @Override // com.ss.videoarch.a.b.b
+        @Override // com.ss.videoarch.a.b_.b
         public long a(int i, long j) {
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.a.get(), i.class, "com.byted.broadcast.lite");
             return (iVar == null || iVar.E == null || i != 0) ? j : iVar.t.a(i, j);
@@ -7315,7 +7309,7 @@ public final class i {
 
         public p(i iVar) {
             this.b = new WeakReference<>(iVar);
-            com.ss.videoarch.a.a.d.b("TTLiveSurfaceCallback", "new surface callback:" + this);
+            com.ss.videoarch.a.a_.d.b("TTLiveSurfaceCallback", "new surface callback:" + this);
         }
 
         public void a() {
@@ -7325,7 +7319,7 @@ public final class i {
         @Override // android.view.SurfaceHolder.Callback
         public void surfaceCreated(SurfaceHolder surfaceHolder) {
             SurfaceHolder surfaceHolder2 = (SurfaceHolder) ZeusTransformUtils.wrapperContextForParams(surfaceHolder, SurfaceHolder.class, "com.byted.broadcast.lite");
-            com.ss.videoarch.a.a.d.b("TTLiveSurfaceCallback", "surfaceCreated, " + surfaceHolder2);
+            com.ss.videoarch.a.a_.d.b("TTLiveSurfaceCallback", "surfaceCreated, " + surfaceHolder2);
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.b.get(), i.class, "com.byted.broadcast.lite");
             if (iVar != null) {
                 iVar.a(surfaceHolder2.getSurface());
@@ -7335,7 +7329,7 @@ public final class i {
         @Override // android.view.SurfaceHolder.Callback
         public void surfaceChanged(SurfaceHolder surfaceHolder, int i, int i2, int i3) {
             String str = "surfaceChanged, " + ((SurfaceHolder) ZeusTransformUtils.wrapperContextForParams(surfaceHolder, SurfaceHolder.class, "com.byted.broadcast.lite")) + ", pixel format: " + i + ", width: " + i2 + ", height: " + i3;
-            com.ss.videoarch.a.a.d.b("TTLiveSurfaceCallback", str);
+            com.ss.videoarch.a.a_.d.b("TTLiveSurfaceCallback", str);
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.b.get(), i.class, "com.byted.broadcast.lite");
             if (iVar != null) {
                 iVar.w.onReportALog(4, str);
@@ -7345,7 +7339,7 @@ public final class i {
         @Override // android.view.SurfaceHolder.Callback
         public void surfaceDestroyed(SurfaceHolder surfaceHolder) {
             SurfaceHolder surfaceHolder2 = (SurfaceHolder) ZeusTransformUtils.wrapperContextForParams(surfaceHolder, SurfaceHolder.class, "com.byted.broadcast.lite");
-            com.ss.videoarch.a.a.d.b("TTLiveSurfaceCallback", "surfaceDestroyed, " + surfaceHolder2);
+            com.ss.videoarch.a.a_.d.b("TTLiveSurfaceCallback", "surfaceDestroyed, " + surfaceHolder2);
             i iVar = (i) ZeusTransformUtils.preCheckCast(this.b.get(), i.class, "com.byted.broadcast.lite");
             if (iVar != null) {
                 iVar.w.onReportALog(4, "surfaceDestroyed, " + surfaceHolder2);
@@ -7397,11 +7391,11 @@ public final class i {
                         return;
                     }
                     if (!this.b || i.this.gt != 1) {
-                        com.ss.videoarch.a.b.c.a().a(AVMDLDataLoader.KeyIsPlayInfoCurrentBuffer, iVar.bt, (int) a);
+                        com.ss.videoarch.a.b_.c.a().a(AVMDLDataLoader.KeyIsPlayInfoCurrentBuffer, iVar.bt, (int) a);
                     } else {
                         com.ss.videoarch.live.h.a().a(1002, iVar.hc, (int) a);
                     }
-                    com.ss.videoarch.a.a.d.a("VideoLiveManager", "sync play cache:" + a + "(ms) with session id:" + iVar.bt);
+                    com.ss.videoarch.a.a_.d.a("VideoLiveManager", "sync play cache:" + a + "(ms) with session id:" + iVar.bt);
                     if (a > 5000) {
                         a(500L);
                     } else {
@@ -7419,7 +7413,7 @@ public final class i {
             long longOption = iVar.E.getLongOption(73, -1L);
             long longOption2 = iVar.E.getLongOption(MediaPlayer.MEDIA_PLAYER_OPTION_BASEPLAYER_AUDIO_BUFLEN, -1L);
             long longOption3 = iVar.E.getLongOption(MediaPlayer.MEDIA_PLAYER_OPTION_AUDIO_DECODER_BUFLEN, -1L);
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "audioFormaterBuff: " + longOption + ", audioPlayerBuff: " + longOption2 + ", audioDecoderBuff: " + longOption3);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "audioFormaterBuff: " + longOption + ", audioPlayerBuff: " + longOption2 + ", audioDecoderBuff: " + longOption3);
             long j = longOption >= 0 ? longOption + 0 : 0L;
             if (longOption2 >= 0) {
                 j += longOption2;
@@ -7427,7 +7421,7 @@ public final class i {
             if (longOption3 >= 0) {
                 j += longOption3;
             }
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "audioBuff: " + j);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "audioBuff: " + j);
             if (j >= 0) {
                 return j;
             }
@@ -7497,7 +7491,7 @@ public final class i {
         }
 
         public a a(com.ss.videoarch.a.b bVar) {
-            this.b = (com.ss.videoarch.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.videoarch.a.b.class, "com.byted.broadcast.lite");
+            this.b = (com.ss.videoarch.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.videoarch.a.b_.class, "com.byted.broadcast.lite");
             return this;
         }
 
@@ -7507,7 +7501,7 @@ public final class i {
         }
 
         public a a(com.ss.videoarch.a.d dVar) {
-            this.f1314e = (com.ss.videoarch.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.videoarch.a.d.class, "com.byted.broadcast.lite");
+            this.f1314e = (com.ss.videoarch.a.d) ZeusTransformUtils.wrapperContextForParams(dVar, com.ss.videoarch.a.d_.class, "com.byted.broadcast.lite");
             return this;
         }
 
@@ -7532,7 +7526,7 @@ public final class i {
         }
 
         public a a(com.ss.videoarch.a.c cVar) {
-            this.f1315f = (com.ss.videoarch.a.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.ss.videoarch.a.c.class, "com.byted.broadcast.lite");
+            this.f1315f = (com.ss.videoarch.a.c) ZeusTransformUtils.wrapperContextForParams(cVar, com.ss.videoarch.a.c_.class, "com.byted.broadcast.lite");
             return this;
         }
 
@@ -7563,11 +7557,11 @@ public final class i {
         public void run() {
             if (this.a != null) {
                 try {
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", "MyReleaseRunnable release");
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", "MyReleaseRunnable release");
                     this.a.release();
                     this.a = null;
                 } catch (Exception e2) {
-                    com.ss.videoarch.a.a.d.b("VideoLiveManager", e2.toString());
+                    com.ss.videoarch.a.a_.d.b("VideoLiveManager", e2.toString());
                 }
             }
         }
@@ -7660,7 +7654,7 @@ public final class i {
             this.b = com.ss.videoarch.live.h.a().a(i.this.hc, 1101);
             this.c = com.ss.videoarch.live.h.a().a(i.this.hc, 1102);
             this.f1317d = com.ss.videoarch.live.h.a().a(i.this.hc, 1103);
-            com.ss.videoarch.a.a.d.b("VideoLiveManager", "liveio playerDNSTimestamp: " + this.b + ", tcpConnectTimestamp: " + this.c + ", tcpFirstPacketTimestamp: " + this.f1317d);
+            com.ss.videoarch.a.a_.d.b("VideoLiveManager", "liveio playerDNSTimestamp: " + this.b + ", tcpConnectTimestamp: " + this.c + ", tcpFirstPacketTimestamp: " + this.f1317d);
         }
 
         long b() {

@@ -2,7 +2,7 @@ package com.bytedance.android.livesdkapi.message;
 
 import android.os.SystemClock;
 import com.google.gson.annotations.SerializedName;
-import com.ss.ugc.live.b.a.a.b;
+import com.ss.ugc.live.b.a.a_.b;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public abstract class BaseMessage implements b {

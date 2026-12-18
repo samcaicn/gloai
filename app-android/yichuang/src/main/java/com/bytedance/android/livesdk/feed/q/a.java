@@ -32,12 +32,12 @@ public class a extends com.bytedance.android.live.core.e.d.a<FeedItem> {
     protected String j;
     protected Map<String, Object> k;
     protected String l;
-    protected com.bytedance.android.livesdk.feed.k.c m;
-    private com.bytedance.android.livesdk.feed.k.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k.b> n;
-    private com.bytedance.android.livesdk.feed.k.b o;
+    protected com.bytedance.android.livesdk.feed.k_.c m;
+    private com.bytedance.android.livesdk.feed.k_.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k_.b> n;
+    private com.bytedance.android.livesdk.feed.k_.b o;
     private int p;
     private int q;
-    private com.bytedance.android.livesdk.feed.g.a r;
+    private com.bytedance.android.livesdk.feed.g_.a r;
     private long s;
     private MutableLiveData<h.a> t;
 
@@ -51,10 +51,10 @@ public class a extends com.bytedance.android.live.core.e.d.a<FeedItem> {
         return false;
     }
 
-    public a(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.g gVar, com.bytedance.android.livesdk.feed.g.a aVar) {
+    public a(IFeedRepository iFeedRepository, com.bytedance.android.livesdk.feed.g gVar, com.bytedance.android.livesdk.feed.g_.a aVar) {
         IFeedRepository iFeedRepository2 = (IFeedRepository) ZeusTransformUtils.wrapperContextForParams(iFeedRepository, IFeedRepository.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.feed.g gVar2 = (com.bytedance.android.livesdk.feed.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.android.livesdk.feed.g.class, "com.byted.broadcast.lite");
-        com.bytedance.android.livesdk.feed.g.a aVar2 = (com.bytedance.android.livesdk.feed.g.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.g.a.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.g gVar2 = (com.bytedance.android.livesdk.feed.g) ZeusTransformUtils.wrapperContextForParams(gVar, com.bytedance.android.livesdk.feed.g_.class, "com.byted.broadcast.lite");
+        com.bytedance.android.livesdk.feed.g_.a aVar2 = (com.bytedance.android.livesdk.feed.g_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.bytedance.android.livesdk.feed.g_.a.class, "com.byted.broadcast.lite");
         this.b = new MutableLiveData<>();
         this.c = new MutableLiveData<>();
         this.d = new MutableLiveData<>();
@@ -79,7 +79,7 @@ public class a extends com.bytedance.android.live.core.e.d.a<FeedItem> {
     public void k() {
         this.a.a(new IFeedRepository.a() { // from class: com.bytedance.android.livesdk.feed.q.a.1
             @Override // com.bytedance.android.livesdk.feed.repository.IFeedRepository.a
-            public com.bytedance.android.livesdk.feed.k.c a() {
+            public com.bytedance.android.livesdk.feed.k_.c a() {
                 return a.this.q();
             }
 
@@ -97,10 +97,10 @@ public class a extends com.bytedance.android.live.core.e.d.a<FeedItem> {
 
     public void l() {
         try {
-            com.bytedance.android.livesdk.feed.k.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k.b> a = this.a.a(o(), y());
+            com.bytedance.android.livesdk.feed.k_.a<com.bytedance.android.live.core.e.b<FeedItem>, com.bytedance.android.livesdk.feed.k_.b> a = this.a.a(o(), y());
             this.n = a;
-            this.i = (com.bytedance.android.live.core.e.b) ZeusTransformUtils.preCheckCast(a.a, com.bytedance.android.live.core.e.b.class, "com.byted.broadcast.lite");
-            com.bytedance.android.livesdk.feed.k.b bVar = (com.bytedance.android.livesdk.feed.k.b) ZeusTransformUtils.preCheckCast(this.n.b, com.bytedance.android.livesdk.feed.k.b.class, "com.byted.broadcast.lite");
+            this.i = (com.bytedance.android.live.core.e.b) ZeusTransformUtils.preCheckCast(a.a, com.bytedance.android.live.core.e.b_.class, "com.byted.broadcast.lite");
+            com.bytedance.android.livesdk.feed.k_.b bVar = (com.bytedance.android.livesdk.feed.k_.b) ZeusTransformUtils.preCheckCast(this.n.b, com.bytedance.android.livesdk.feed.k_.b.class, "com.byted.broadcast.lite");
             this.o = bVar;
             bVar.a.observeForever(new Observer() { // from class: com.bytedance.android.livesdk.feed.q.-$$Lambda$a$TIM7igEZAcBxxem-AJNo2GxeDhQ
                 public final void onChanged(Object obj) {
@@ -198,14 +198,14 @@ public class a extends com.bytedance.android.live.core.e.d.a<FeedItem> {
         return this.l;
     }
 
-    public com.bytedance.android.livesdk.feed.k.c q() {
+    public com.bytedance.android.livesdk.feed.k_.c q() {
         if (this.m == null) {
             this.m = r();
         }
         return this.m;
     }
 
-    public void a(com.bytedance.android.livesdk.feed.k.c cVar) {
+    public void a(com.bytedance.android.livesdk.feed.k_.c cVar) {
         this.m = cVar;
     }
 
@@ -219,8 +219,8 @@ public class a extends com.bytedance.android.live.core.e.d.a<FeedItem> {
         this.l = str2;
     }
 
-    public com.bytedance.android.livesdk.feed.k.c r() {
-        return com.bytedance.android.livesdk.feed.k.c.a(this.l, o(), this.s);
+    public com.bytedance.android.livesdk.feed.k_.c r() {
+        return com.bytedance.android.livesdk.feed.k_.c.a(this.l, o(), this.s);
     }
 
     public LiveData<Integer> s() {

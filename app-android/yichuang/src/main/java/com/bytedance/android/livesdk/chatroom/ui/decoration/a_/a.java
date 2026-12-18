@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.chatroom.ui.decoration.a;
+package com.bytedance.android.livesdk.chatroom.ui.decoration.a_;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -137,7 +137,7 @@ public class a extends RecyclerView.Adapter<AbstractC0072a<RoomDecoration>> {
         public void a2(RoomDecoration roomDecoration) {
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a.a.AbstractC0072a
+        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a_.a.AbstractC0072a
         public /* synthetic */ void a(RoomDecoration roomDecoration) {
             a2((RoomDecoration) ZeusTransformUtils.preCheckCast(roomDecoration, RoomDecoration.class, "com.byted.broadcast.lite"));
         }
@@ -155,7 +155,7 @@ public class a extends RecyclerView.Adapter<AbstractC0072a<RoomDecoration>> {
         public void a2(RoomDecoration roomDecoration) {
         }
 
-        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a.a.AbstractC0072a
+        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a_.a.AbstractC0072a
         public /* synthetic */ void a(RoomDecoration roomDecoration) {
             a2((RoomDecoration) ZeusTransformUtils.preCheckCast(roomDecoration, RoomDecoration.class, "com.byted.broadcast.lite"));
         }
@@ -172,7 +172,7 @@ public class a extends RecyclerView.Adapter<AbstractC0072a<RoomDecoration>> {
         ImageView a;
         View.OnClickListener b;
 
-        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a.a.AbstractC0072a
+        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a_.a.AbstractC0072a
         public /* synthetic */ void a(RoomDecoration roomDecoration) {
             a2((RoomDecoration) ZeusTransformUtils.preCheckCast(roomDecoration, RoomDecoration.class, "com.byted.broadcast.lite"));
         }
@@ -202,8 +202,8 @@ public class a extends RecyclerView.Adapter<AbstractC0072a<RoomDecoration>> {
                         if (bitmap == null) {
                             return;
                         }
-                        f.this.a.setImageBitmap(bitmap.copy(Bitmap.Config.ARGB_8888, false));
-                        f.this.itemView.setOnClickListener(f.this.b);
+                        glide.this.a.setImageBitmap(bitmap.copy(Bitmap.Config.ARGB_8888, false));
+                        glide.this.itemView.setOnClickListener(glide.this.b);
                     }
                 });
             }
@@ -218,7 +218,7 @@ public class a extends RecyclerView.Adapter<AbstractC0072a<RoomDecoration>> {
         ImageView a;
         View.OnClickListener b;
 
-        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a.a.AbstractC0072a
+        @Override // com.bytedance.android.livesdk.chatroom.ui.decoration.a_.a.AbstractC0072a
         public /* synthetic */ void a(RoomDecoration roomDecoration) {
             a2((RoomDecoration) ZeusTransformUtils.preCheckCast(roomDecoration, RoomDecoration.class, "com.byted.broadcast.lite"));
         }

@@ -1,6 +1,6 @@
-package com.bytedance.android.livesdk.chatroom.g.a;
+package com.bytedance.android.livesdk.chatroom.g_.a_;
 
-import com.bytedance.android.livesdk.chatroom.g.a.c;
+import com.bytedance.android.livesdk.chatroom.g_.a_.c;
 import com.bytedance.android.livesdkapi.depend.model.live.Room;
 import com.google.gson.annotations.SerializedName;
 import java.util.HashMap;

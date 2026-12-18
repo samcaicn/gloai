@@ -1,6 +1,6 @@
 package com.bytedance.android.livesdk.admin.api;
 
-import com.bytedance.android.live.network.response.a;
+import com.bytedance.android.live.network.response.a_;
 import com.bytedance.android.live.network.response.d;
 import com.bytedance.android.livesdk.admin.b.b;
 import com.bytedance.retrofit2.http.Field;

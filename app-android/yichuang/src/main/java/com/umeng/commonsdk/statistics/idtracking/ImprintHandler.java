@@ -53,8 +53,8 @@ public class ImprintHandler implements FileLockCallback {
         synchronized (g) {
             try {
                 int i = 0;
-                if (f.containsKey(str)) {
-                    ArrayList<UMImprintChangeCallback> arrayList = f.get(str);
+                if (glide.containsKey(str)) {
+                    ArrayList<UMImprintChangeCallback> arrayList = glide.get(str);
                     int size = arrayList.size();
                     ULog.i("--->>> addCallback: before add: callbacks size is: " + size);
                     while (i < size) {
@@ -79,7 +79,7 @@ public class ImprintHandler implements FileLockCallback {
                     }
                     arrayList2.add(uMImprintChangeCallback);
                     ULog.i("--->>> addCallback: after add: callbacks size is: " + arrayList2.size());
-                    f.put(str, arrayList2);
+                    glide.put(str, arrayList2);
                 }
             } catch (Throwable th) {
                 UMCrashManager.reportCrash(k, th);
@@ -93,8 +93,8 @@ public class ImprintHandler implements FileLockCallback {
         }
         synchronized (g) {
             try {
-                if (f.containsKey(str)) {
-                    ArrayList<UMImprintChangeCallback> arrayList = f.get(str);
+                if (glide.containsKey(str)) {
+                    ArrayList<UMImprintChangeCallback> arrayList = glide.get(str);
                     if (uMImprintChangeCallback != null && arrayList.size() > 0) {
                         int size = arrayList.size();
                         ULog.i("--->>> removeCallback: before remove: callbacks size is: " + size);
@@ -113,7 +113,7 @@ public class ImprintHandler implements FileLockCallback {
                         ULog.i("--->>> removeCallback: after remove: callbacks size is: " + arrayList.size());
                         if (arrayList.size() == 0) {
                             ULog.i("--->>> removeCallback: remove key from map: key = " + str);
-                            f.remove(str);
+                            glide.remove(str);
                         }
                     }
                 }
@@ -177,7 +177,7 @@ public class ImprintHandler implements FileLockCallback {
                     arrayList3.add(key);
                 }
                 synchronized (g) {
-                    if (!TextUtils.isEmpty(key) && f.containsKey(key) && (arrayList2 = f.get(key)) != null) {
+                    if (!TextUtils.isEmpty(key) && glide.containsKey(key) && (arrayList2 = glide.get(key)) != null) {
                         for (int i = 0; i < arrayList2.size(); i++) {
                             arrayList2.get(i).onImprintValueChanged(key, str);
                         }
@@ -187,7 +187,7 @@ public class ImprintHandler implements FileLockCallback {
         }
         for (String str2 : arrayList3) {
             synchronized (g) {
-                if (!TextUtils.isEmpty(str2) && f.containsKey(str2) && (arrayList = f.get(str2)) != null) {
+                if (!TextUtils.isEmpty(str2) && glide.containsKey(str2) && (arrayList = glide.get(str2)) != null) {
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         arrayList.get(i2).onImprintValueChanged(str2, null);
                     }
@@ -390,9 +390,9 @@ public class ImprintHandler implements FileLockCallback {
                 for (Map.Entry<String, String> entry : hashMap.entrySet()) {
                     String key = entry.getKey();
                     String value = entry.getValue();
-                    if (!TextUtils.isEmpty(key) && f.containsKey(key)) {
+                    if (!TextUtils.isEmpty(key) && glide.containsKey(key)) {
                         ULog.i("--->>> target imprint key is: " + key + "; value is: " + value);
-                        ArrayList<UMImprintChangeCallback> arrayList = f.get(key);
+                        ArrayList<UMImprintChangeCallback> arrayList = glide.get(key);
                         if (arrayList != null) {
                             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                                 arrayList.get(i2).onImprintValueChanged(key, value);
@@ -412,7 +412,7 @@ public class ImprintHandler implements FileLockCallback {
             try {
                 if (o.containsKey(str)) {
                     UMRTLog.i(UMRTLog.RTLOG_TAG, "--->>> unregistPreProcessCallback: unregist [" + str + "] success.");
-                    f.remove(str);
+                    glide.remove(str);
                 } else {
                     UMRTLog.i(UMRTLog.RTLOG_TAG, "--->>> unregistPreProcessCallback: can't find [" + str + "], pls regist first.");
                 }
@@ -583,7 +583,7 @@ public class ImprintHandler implements FileLockCallback {
                 if (i == 0) {
                     c2.put(entry.getKey(), entry.getValue());
                     synchronized (g) {
-                        if (!TextUtils.isEmpty(key) && f.containsKey(key) && f.get(key) != null) {
+                        if (!TextUtils.isEmpty(key) && glide.containsKey(key) && glide.get(key) != null) {
                             map.put(key, str);
                         }
                     }
@@ -593,7 +593,7 @@ public class ImprintHandler implements FileLockCallback {
             } else {
                 String key2 = entry.getKey();
                 synchronized (g) {
-                    if (!TextUtils.isEmpty(key2) && f.containsKey(key2) && (arrayList = f.get(key2)) != null) {
+                    if (!TextUtils.isEmpty(key2) && glide.containsKey(key2) && (arrayList = glide.get(key2)) != null) {
                         while (i < arrayList.size()) {
                             arrayList.get(i).onImprintValueChanged(key2, null);
                             i++;

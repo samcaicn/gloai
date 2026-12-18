@@ -1,4 +1,4 @@
-package com.mob.commons.a;
+package com.mob.commons.a_;
 
 import com.mob.commons.ab;
 import com.mob.tools.MobLog;
@@ -38,7 +38,7 @@ public class a extends c {
         }
     }
 
-    @Override // com.mob.commons.a.c
+    @Override // com.mob.commons.a_.c
     public void a() {
         if (d == null) {
             d = new HashMap<>();
@@ -59,7 +59,7 @@ public class a extends c {
         m();
     }
 
-    @Override // com.mob.commons.a.c
+    @Override // com.mob.commons.a_.c
     public void b() {
         long longValue = ((Long) a(d(), (String) 0L)).longValue();
         if (longValue <= 0 || longValue >= 604800) {

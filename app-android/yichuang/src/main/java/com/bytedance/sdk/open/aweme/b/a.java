@@ -8,7 +8,7 @@ public class a {
 
     /* renamed from: com.bytedance.sdk.open.aweme.b.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static class C0097a extends com.bytedance.sdk.open.aweme.a.b.a {
+    public static class C0097a extends com.bytedance.sdk.open.aweme.a_.b.a {
         public String a;
         public int b;
         public String c;
@@ -21,7 +21,7 @@ public class a {
             fromBundle(bundle);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public boolean checkArgs() {
             if (this.b <= 0) {
                 return false;
@@ -29,7 +29,7 @@ public class a {
             return super.checkArgs();
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public void fromBundle(Bundle bundle) {
             super.fromBundle(bundle);
             this.a = bundle.getString("_aweme_open_sdk_params_ability_state");
@@ -37,12 +37,12 @@ public class a {
             this.c = bundle.getString("__aweme_open_sdk_params_ability_data");
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public int getType() {
             return 9;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.a
+        @Override // com.bytedance.sdk.open.aweme.a_.b.a
         public void toBundle(Bundle bundle) {
             super.toBundle(bundle);
             bundle.putString("_bytedance_params_type_caller_package", this.callerPackage);
@@ -53,7 +53,7 @@ public class a {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-    public static class b extends com.bytedance.sdk.open.aweme.a.b.b {
+    public static class b extends com.bytedance.sdk.open.aweme.a_.b.b {
         public String a;
         public int b;
 
@@ -64,19 +64,19 @@ public class a {
             fromBundle(bundle);
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public void fromBundle(Bundle bundle) {
             super.fromBundle(bundle);
             this.a = bundle.getString("_aweme_open_sdk_params_ability_state");
             this.b = bundle.getInt("__aweme_open_sdk_params_ability_type");
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public int getType() {
             return 10;
         }
 
-        @Override // com.bytedance.sdk.open.aweme.a.b.b
+        @Override // com.bytedance.sdk.open.aweme.a_.b.b
         public void toBundle(Bundle bundle) {
             super.toBundle(bundle);
             bundle.putString("_aweme_open_sdk_params_ability_state", this.a);

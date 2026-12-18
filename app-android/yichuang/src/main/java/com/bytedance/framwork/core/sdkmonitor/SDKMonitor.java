@@ -294,7 +294,7 @@ public class SDKMonitor implements com.bytedance.framwork.core.e.b.b {
     }
 
     private SharedPreferences getSp() {
-        String a2 = f.a(this.mContext);
+        String a2 = glide.a(this.mContext);
         return this.mContext.getSharedPreferences("monitor_config" + this.mAid + a2, 0);
     }
 

@@ -28,9 +28,6 @@ public class h {
         /* renamed from: e, reason: collision with root package name */
         private int f991e;
 
-        public static c valueOf(String str) {
-            return (c) ZeusTransformUtils.preCheckCast(Enum.valueOf(c.class, str), c.class, "com.byted.broadcast.lite");
-        }
 
         c(int i) {
             this.f991e = i;
@@ -56,9 +53,6 @@ public class h {
         /* renamed from: d, reason: collision with root package name */
         private int f985d;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
 
         a(int i) {
             this.f985d = i;
@@ -76,9 +70,6 @@ public class h {
         /* renamed from: d, reason: collision with root package name */
         private int f993d;
 
-        public static d valueOf(String str) {
-            return (d) ZeusTransformUtils.preCheckCast(Enum.valueOf(d.class, str), d.class, "com.byted.broadcast.lite");
-        }
 
         d(int i) {
             this.f993d = i;
@@ -97,9 +88,6 @@ public class h {
         /* renamed from: e, reason: collision with root package name */
         private int f988e;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
 
         b(int i) {
             this.f988e = i;

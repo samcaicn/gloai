@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdk.chatroom.utils;
 
 import android.graphics.drawable.Drawable;
-import com.bytedance.android.live.core.a.c;
+import com.bytedance.android.live.core.a_.c;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: GifDrawableManager.java */

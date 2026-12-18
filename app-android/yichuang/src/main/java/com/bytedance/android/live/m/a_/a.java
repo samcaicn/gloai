@@ -1,4 +1,4 @@
-package com.bytedance.android.live.m.a;
+package com.bytedance.android.live.m.a_;
 
 import com.bytedance.android.live.base.IService;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -70,13 +70,13 @@ public class a {
     }
 
     /* compiled from: ServiceProvider.java */
-    /* renamed from: com.bytedance.android.live.m.a.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.android.live.m.a_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
     public interface InterfaceC0015a<T> {
         C0016a<T> setup(C0016a<T> c0016a);
 
         /* compiled from: ServiceProvider.java */
-        /* renamed from: com.bytedance.android.live.m.a.a$a$a, reason: collision with other inner class name */
+        /* renamed from: com.bytedance.android.live.m.a_.a$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
         public static final class C0016a<R> {
             volatile R a;

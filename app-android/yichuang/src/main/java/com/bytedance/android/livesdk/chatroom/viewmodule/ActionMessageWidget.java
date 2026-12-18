@@ -18,19 +18,19 @@ import java.util.ArrayDeque;
 import java.util.Queue;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class ActionMessageWidget extends LiveWidget implements com.ss.ugc.live.b.a.c.g {
+public class ActionMessageWidget extends LiveWidget implements com.ss.ugc.live.b.a.c_.g {
     private Room a;
     private long b;
     private Queue<com.bytedance.android.livesdk.chatroom.textmessage.b> c;
     private AnimatorSet e;
     private ViewGroup f;
-    private com.ss.ugc.live.b.a.c.d g;
+    private com.ss.ugc.live.b.a.c_.d g;
     private boolean d = false;
     private View.OnClickListener h = new View.OnClickListener() { // from class: com.bytedance.android.livesdk.chatroom.viewmodule.ActionMessageWidget.1
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a.class)) {
-                ((com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ActionMessageWidget.this.a);
+            if (ZeusTransformUtils.instanceOf(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a_.class)) {
+                ((com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(view.getTag(), com.bytedance.android.livesdk.chatroom.textmessage.a_.class, "com.byted.broadcast.lite")).a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(view.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), ActionMessageWidget.this.a);
             }
         }
     };
@@ -45,7 +45,7 @@ public class ActionMessageWidget extends LiveWidget implements com.ss.ugc.live.b
         this.a = (Room) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_room"), Room.class, "com.byted.broadcast.lite");
         this.c = new ArrayDeque();
         this.f = (ViewGroup) ZeusTransformUtils.preCheckCast(this.contentView.getParent(), ViewGroup.class, "com.byted.broadcast.lite");
-        com.ss.ugc.live.b.a.c.d dVar = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.c_.d dVar = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.g = dVar;
         if (dVar != null) {
             dVar.a(MessageType.LUCKY_BOX.getIntType(), this);
@@ -55,7 +55,7 @@ public class ActionMessageWidget extends LiveWidget implements com.ss.ugc.live.b
 
     public void onDestroy() {
         super.onDestroy();
-        com.ss.ugc.live.b.a.c.d dVar = this.g;
+        com.ss.ugc.live.b.a.c_.d dVar = this.g;
         if (dVar != null) {
             dVar.a(this);
         }
@@ -75,8 +75,8 @@ public class ActionMessageWidget extends LiveWidget implements com.ss.ugc.live.b
         this.e = null;
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.bytedance.android.livesdk.message.model.i iVar = (com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast((com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite"), com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.bytedance.android.livesdk.message.model.i iVar = (com.bytedance.android.livesdk.message.model.i) ZeusTransformUtils.preCheckCast((com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite"), com.bytedance.android.livesdk.message.model.i.class, "com.byted.broadcast.lite");
         if (a(iVar)) {
             return;
         }
@@ -105,8 +105,8 @@ public class ActionMessageWidget extends LiveWidget implements com.ss.ugc.live.b
             return;
         }
         com.bytedance.android.livesdk.chatroom.textmessage.b bVar = (com.bytedance.android.livesdk.chatroom.textmessage.b) ZeusTransformUtils.preCheckCast(this.c.poll(), com.bytedance.android.livesdk.chatroom.textmessage.b.class, "com.byted.broadcast.lite");
-        if (ZeusTransformUtils.instanceOf(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a.class)) {
-            com.bytedance.android.livesdk.chatroom.textmessage.a aVar = (com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a.class, "com.byted.broadcast.lite");
+        if (ZeusTransformUtils.instanceOf(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a_.class)) {
+            com.bytedance.android.livesdk.chatroom.textmessage.a aVar = (com.bytedance.android.livesdk.chatroom.textmessage.a) ZeusTransformUtils.preCheckCast(bVar, com.bytedance.android.livesdk.chatroom.textmessage.a_.class, "com.byted.broadcast.lite");
             View aVar2 = new com.bytedance.android.livesdk.widget.a(this.context);
             aVar2.setY(this.f.getHeight());
             aVar2.setAbsActionMessage(aVar);

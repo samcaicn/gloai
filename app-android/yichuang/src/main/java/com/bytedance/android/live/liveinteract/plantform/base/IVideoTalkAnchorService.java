@@ -8,7 +8,7 @@ import com.bytedance.android.livesdk.message.model.DailyRankMessage;
 import com.bytedance.live.datacontext.DataContext;
 import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.live.datacontext.IConstantNullable;
-import com.ss.avframework.livestreamv2.c.b.e.a;
+import com.ss.avframework.livestreamv2.c_.b_.e_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import kotlin.Metadata;
 

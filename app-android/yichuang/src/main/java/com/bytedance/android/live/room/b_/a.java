@@ -1,4 +1,4 @@
-package com.bytedance.android.live.room.b;
+package com.bytedance.android.live.room.b_;
 
 import com.bytedance.android.live.base.model.user.User;
 

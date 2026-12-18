@@ -17,7 +17,7 @@ public interface b {
 
     void onCompletion();
 
-    void onError(com.ss.videoarch.a.a.a aVar);
+    void onError(com.ss.videoarch.a.a_.a aVar);
 
     void onFirstFrame(boolean z);
 

@@ -50,7 +50,7 @@ public final class EndMicRoomTask extends IRoomTask {
         Boolean bool = (Boolean) ZeusTransformUtils.preCheckCast(obj, Boolean.class, "com.byted.broadcast.lite");
         IMicRoomService iMicRoomService = (IMicRoomService) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.m.e.a(IMicRoomService.class), IMicRoomService.class, "com.byted.broadcast.lite");
         if (iMicRoomService != null && iMicRoomService.isLoyalAudience()) {
-            com.bytedance.android.live.core.b.a.e("EndMicRoomTask", "mic room: loyal audience end room");
+            com.bytedance.android.live.core.b_.a.e("EndMicRoomTask", "mic room: loyal audience end room");
             getTaskGraph().start(EndRoomTask.class, ak.a(t.a("key_end_reason", new EndReason.LIVE_END_NO_INTERCEPT(bool != null ? bool.booleanValue() : true))));
             return;
         }
@@ -74,7 +74,7 @@ public final class EndMicRoomTask extends IRoomTask {
             l = Long.valueOf(officialChannelInfo.backupRoomId);
         }
         sb.append(l);
-        com.bytedance.android.live.core.b.a.e("EndMicRoomTask", sb.toString());
+        com.bytedance.android.live.core.b_.a.e("EndMicRoomTask", sb.toString());
         getTaskGraph().start(EndRoomTask.class, ak.a(t.a("key_end_reason", new EndReason.LIVE_END_NO_INTERCEPT(bool != null ? bool.booleanValue() : true))));
     }
 

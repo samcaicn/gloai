@@ -1,4 +1,4 @@
-package com.ss.android.a.a.e;
+package com.ss.android.a.a.e_;
 
 /* compiled from: CharArrayBuffer.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
@@ -84,10 +84,10 @@ public final class b {
         if (i > i2) {
             throw new IndexOutOfBoundsException();
         }
-        while (i < i2 && com.ss.android.a.a.d.a.a(this.a[i])) {
+        while (i < i2 && com.ss.android.a.a.d.a_.a(this.a[i])) {
             i++;
         }
-        while (i2 > i && com.ss.android.a.a.d.a.a(this.a[i2 - 1])) {
+        while (i2 > i && com.ss.android.a.a.d.a_.a(this.a[i2 - 1])) {
             i2--;
         }
         return new String(this.a, i, i2 - i);

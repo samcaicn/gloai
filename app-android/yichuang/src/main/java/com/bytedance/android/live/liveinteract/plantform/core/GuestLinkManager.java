@@ -37,8 +37,8 @@ import kotlin.jvm.internal.l;
 @Metadata(bv = {1, 0, 3}, d1 = {"\u0000~\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\t\n\u0002\b\u0004\u0018\u00002\u00020\u0001B\u0015\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005¢\u0006\u0002\u0010\u0006J\u000e\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0012J:\u0010\u001d\u001a\u00020\u001b2\u0006\u0010\u001e\u001a\u00020\u001f2\u0006\u0010 \u001a\u00020\u001f2\u0006\u0010!\u001a\u00020\u001f2\b\b\u0002\u0010\"\u001a\u00020#2\b\b\u0002\u0010$\u001a\u00020\f2\u0006\u0010%\u001a\u00020&J\u0006\u0010'\u001a\u00020\u001bJ\u000e\u0010(\u001a\u00020\u001b2\u0006\u0010)\u001a\u00020&J\u0006\u0010*\u001a\u00020\u001bJ\u0006\u0010+\u001a\u00020\u001bJ\u0010\u0010,\u001a\u00020\u001b2\b\b\u0002\u0010)\u001a\u00020&J\u0010\u0010-\u001a\u00020\u001b2\u0006\u0010.\u001a\u00020/H\u0002J\u0012\u00100\u001a\u00020\u001b2\b\u00101\u001a\u0004\u0018\u000102H\u0016J\u000e\u00103\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u0012J&\u00104\u001a\u00020\u001b2\u0006\u00105\u001a\u0002062\u0006\u00107\u001a\u00020&2\u0006\u00108\u001a\u00020\u001f2\u0006\u00109\u001a\u00020\u001fR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u0007\u0010\bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\t\u0010\nR\u000e\u0010\u000b\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\r\u001a\u00020\u000eX\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u000f\u001a\u00020\fX\u0082\u000e¢\u0006\u0002\n\u0000R\u001e\u0010\u0010\u001a\u0012\u0012\u0004\u0012\u00020\u00120\u0011j\b\u0012\u0004\u0012\u00020\u0012`\u0013X\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\u0014\u001a\u0004\u0018\u00010\u0015X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0016\u001a\u00020\u0017X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0018\u001a\u00020\u0019X\u0082\u000e¢\u0006\u0002\n\u0000¨\u0006:"}, d2 = {"Lcom/bytedance/android/live/liveinteract/plantform/core/GuestLinkManager;", "Lcom/ss/ugc/live/sdk/message/interfaces/OnMessageListener;", "dataCenter", "Lcom/bytedance/ies/sdk/widgets/DataCenter;", "dataHolder", "Lcom/bytedance/android/live/linkpk/ILinkDataHolder;", "(Lcom/bytedance/ies/sdk/widgets/DataCenter;Lcom/bytedance/android/live/linkpk/ILinkDataHolder;)V", "getDataCenter", "()Lcom/bytedance/ies/sdk/widgets/DataCenter;", "getDataHolder", "()Lcom/bytedance/android/live/linkpk/ILinkDataHolder;", "isCancelingApply", "", "mCompositeDisposable", "Lio/reactivex/disposables/CompositeDisposable;", "mIsJoiningChannel", "mListeners", "Ljava/util/ArrayList;", "Lcom/bytedance/android/live/liveinteract/plantform/core/IGuestLinkListener;", "Lkotlin/collections/ArrayList;", "mMessageManager", "Lcom/ss/ugc/live/sdk/message/interfaces/IMessageManager;", "room", "Lcom/bytedance/android/livesdkapi/depend/model/live/Room;", "state", "Lcom/bytedance/android/live/liveinteract/plantform/AudienceState;", "addListener", "", "listener", "apply", "linkMode", "", "position", "layout", "applyType", "Lcom/bytedance/android/live/liveinteract/api/chatroom/model/LinkApplyType;", "isFollowApply", "fromSource", "", "attach", "cancelApply", "reqFrom", "detach", "joinChannel", "leaveChannel", "loadHostLibrary", "context", "Landroid/content/Context;", "onMessage", "message", "Lcom/ss/ugc/live/sdk/message/data/IMessage;", "removeListener", "reply", "roomId", "", "secToUserId", "replyType", "linkType", "liveinteract-impl_release"}, k = 1, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
 /* renamed from: com.bytedance.android.live.liveinteract.plantform.d.h, reason: from Kotlin metadata */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
-    private final com.ss.ugc.live.b.a.c.d a;
+public final class GuestLinkManager implements com.ss.ugc.live.b.a.c_.g {
+    private final com.ss.ugc.live.b.a.c_.d a;
     private final CompositeDisposable b;
     private final Room c;
     private com.bytedance.android.live.liveinteract.plantform.a d;
@@ -355,7 +355,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         l.d(aVar3, "dataHolder");
         this.h = aVar;
         this.i = aVar3;
-        this.a = (com.ss.ugc.live.b.a.c.d) ZeusTransformUtils.preCheckCast(aVar.e("data_message_manager"), com.ss.ugc.live.b.a.c.d.class, "com.byted.broadcast.lite");
+        this.a = (com.ss.ugc.live.b.a.c_.d) ZeusTransformUtils.preCheckCast(aVar.e("data_message_manager"), com.ss.ugc.live.b.a.c_.d.class, "com.byted.broadcast.lite");
         this.b = new CompositeDisposable();
         Object b2 = aVar.b("data_room", new Room());
         l.b(b2, "dataCenter.get<Room>(Wid…nstant.DATA_ROOM, Room())");
@@ -370,17 +370,17 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
     }
 
     public final void a() {
-        com.ss.ugc.live.b.a.c.d dVar = this.a;
+        com.ss.ugc.live.b.a.c_.d dVar = this.a;
         if (dVar != null) {
-            dVar.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar.a(MessageType.LINK_MIC.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar2 = this.a;
+        com.ss.ugc.live.b.a.c_.d dVar2 = this.a;
         if (dVar2 != null) {
-            dVar2.a(MessageType.LINK_MIC_GUIDE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar2.a(MessageType.LINK_MIC_GUIDE_MESSAGE.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
-        com.ss.ugc.live.b.a.c.d dVar3 = this.a;
+        com.ss.ugc.live.b.a.c_.d dVar3 = this.a;
         if (dVar3 != null) {
-            dVar3.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c.g.class, "com.byted.broadcast.lite"));
+            dVar3.a(MessageType.LINKER.getIntType(), (com.ss.ugc.live.b.a.c_.g) ZeusTransformUtils.preCheckCast(this, com.ss.ugc.live.b.a.c_.g.class, "com.byted.broadcast.lite"));
         }
     }
 
@@ -407,12 +407,12 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
     public final void b() {
         /*
             r5 = this;
-            com.ss.ugc.live.b.a.c.d r0 = r5.a
+            com.ss.ugc.live.b.a.c_.d r0 = r5.a
             java.lang.String r1 = "com.byted.broadcast.lite"
             if (r0 == 0) goto L11
-            java.lang.Class<com.ss.ugc.live.b.a.c.g> r2 = com.ss.ugc.live.b.a.c.g.class
+            java.lang.Class<com.ss.ugc.live.b.a.c_.g> r2 = com.ss.ugc.live.b.a.c_.g.class
             java.lang.Object r2 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r5, r2, r1)
-            com.ss.ugc.live.b.a.c.g r2 = (com.ss.ugc.live.b.a.c.g) r2
+            com.ss.ugc.live.b.a.c_.g r2 = (com.ss.ugc.live.b.a.c_.g) r2
             r0.a(r2)
         L11:
             io.reactivex.disposables.CompositeDisposable r0 = r5.b
@@ -448,7 +448,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
             int r2 = r2.intValue()
             if (r0 != r2) goto L9c
         L5a:
-            com.bytedance.android.live.network.b r0 = com.bytedance.android.live.network.b.a()
+            com.bytedance.android.live.network.b r0 = com.bytedance.android.live.network.b_.a()
             java.lang.Class<com.bytedance.android.live.liveinteract.plantform.api.LinkApi> r2 = com.bytedance.android.live.liveinteract.plantform.api.LinkApi.class
             java.lang.Object r0 = r0.a(r2)
             java.lang.Class<com.bytedance.android.live.liveinteract.plantform.api.LinkApi> r2 = com.bytedance.android.live.liveinteract.plantform.api.LinkApi.class
@@ -464,7 +464,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
             io.reactivex.SingleTransformer r2 = (io.reactivex.SingleTransformer) r2
             io.reactivex.Single r0 = r0.compose(r2)
             io.reactivex.functions.Consumer r2 = io.reactivex.internal.functions.Functions.emptyConsumer()
-            com.bytedance.android.live.liveinteract.api.c.h r3 = new com.bytedance.android.live.liveinteract.api.c.h
+            com.bytedance.android.live.liveinteract.api.c_.h r3 = new com.bytedance.android.live.liveinteract.api.c_.h
             r3.<init>()
             java.lang.Class<io.reactivex.functions.Consumer> r4 = io.reactivex.functions.Consumer.class
             java.lang.Object r1 = com.volcengine.zeus.transform.ZeusTransformUtils.preCheckCast(r3, r4, r1)
@@ -478,8 +478,8 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         throw new UnsupportedOperationException("Method not decompiled: com.bytedance.android.live.liveinteract.plantform.core.GuestLinkManager.b():void");
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (bVar2 == null) {
             return;
         }
@@ -603,7 +603,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("user_distribution_source", str3);
         }
         long currentTimeMillis = System.currentTimeMillis();
-        this.b.add(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).apply(this.c.getId(), this.c.getOwnerUserId(), (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(i2, currentTimeMillis, i3, bVar, str), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).apply(this.c.getId(), this.c.getOwnerUserId(), (Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(i2, currentTimeMillis, i3, bVar, str), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a(long j2, String str, int i2, int i3) {
@@ -620,7 +620,7 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         l.b(h2, "LinkInRoomDataHolder.inst()");
         h2.b(false);
         com.bytedance.android.live.liveinteract.api.FeedbackDialogListener.a.a.a().g = i3;
-        this.b.add(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).reply(j2, str, i2, 16, i3, str3).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(i2, str, currentTimeMillis), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new j(str, i2, currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(((LinkAudienceApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkAudienceApi.class), LinkAudienceApi.class, "com.byted.broadcast.lite")).reply(j2, str, i2, 16, i3, str3).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new i(i2, str, currentTimeMillis), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new j(str, i2, currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void c() {
@@ -629,13 +629,13 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         }
         this.f = true;
         long currentTimeMillis = System.currentTimeMillis();
-        this.b.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).joinChannelV1(this.c.getId()).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(currentTimeMillis), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).joinChannelV1(this.c.getId()).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new e(currentTimeMillis), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new f(currentTimeMillis), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a(String str) {
         l.d(str, "reqFrom");
         long currentTimeMillis = System.currentTimeMillis();
-        this.b.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.c.getId(), str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new h(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.c.getId(), str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new g(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new h(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void b(String str) {
@@ -645,6 +645,6 @@ public final class GuestLinkManager implements com.ss.ugc.live.b.a.c.g {
         }
         this.g = true;
         long currentTimeMillis = System.currentTimeMillis();
-        this.b.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.c.getId(), str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).leave(this.c.getId(), str).compose((SingleTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), SingleTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new c(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new d(currentTimeMillis, str), Consumer.class, "com.byted.broadcast.lite")));
     }
 }

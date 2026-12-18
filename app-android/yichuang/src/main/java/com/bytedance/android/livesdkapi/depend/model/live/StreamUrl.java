@@ -1,7 +1,7 @@
 package com.bytedance.android.livesdkapi.depend.model.live;
 
 import android.text.TextUtils;
-import com.bytedance.android.live.base.f.a;
+import com.bytedance.android.live.base.f.a_;
 import com.bytedance.android.livesdkapi.depend.model.live.LiveCoreSDKData;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.geckox.Constants;

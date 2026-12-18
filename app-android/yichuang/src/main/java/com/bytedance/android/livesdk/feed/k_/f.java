@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.k;
+package com.bytedance.android.livesdk.feed.k_;
 
 import com.bytedance.android.livehostapi.platform.IHostAction;
 import com.bytedance.common.utility.StringUtils;

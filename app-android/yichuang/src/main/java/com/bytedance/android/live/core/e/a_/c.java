@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.e.a;
+package com.bytedance.android.live.core.e.a_;
 
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.DiffUtil;
@@ -27,7 +27,7 @@ public abstract class c<T> extends b<T> {
         this.f3338b = objArr;
     }
 
-    @Override // com.bytedance.android.live.core.e.a.b
+    @Override // com.bytedance.android.live.core.e.a_.b
     public RecyclerView.ViewHolder d(ViewGroup viewGroup, int i) {
         com.bytedance.android.live.core.g.b bVar = (com.bytedance.android.live.core.g.b) ZeusTransformUtils.preCheckCast(this.f3337a.get(Integer.valueOf(i)), com.bytedance.android.live.core.g.b.class, "com.byted.broadcast.lite");
         if (bVar == null) {
@@ -36,7 +36,7 @@ public abstract class c<T> extends b<T> {
         return bVar.create(viewGroup, this.f3338b);
     }
 
-    @Override // com.bytedance.android.live.core.e.a.b
+    @Override // com.bytedance.android.live.core.e.a_.b
     public int a(int i, T t) {
         return b();
     }

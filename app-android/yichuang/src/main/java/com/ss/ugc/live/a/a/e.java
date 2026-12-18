@@ -6,8 +6,8 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 /* compiled from: GiftResourceConfig.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
 public class e {
-    private final com.ss.ugc.live.a.a.a.b a;
-    private final com.ss.ugc.live.a.a.d.a b;
+    private final com.ss.ugc.live.a.a.a_.b a;
+    private final com.ss.ugc.live.a.a.d_.a b;
     private final int c;
 
     /* renamed from: d, reason: collision with root package name */
@@ -28,11 +28,11 @@ public class e {
         this.f1208f = aVar.f1211f;
     }
 
-    public com.ss.ugc.live.a.a.a.b a() {
+    public com.ss.ugc.live.a.a.a_.b a() {
         return this.a;
     }
 
-    public com.ss.ugc.live.a.a.d.a b() {
+    public com.ss.ugc.live.a.a.d_.a b() {
         return this.b;
     }
 
@@ -55,8 +55,8 @@ public class e {
     /* compiled from: GiftResourceConfig.java */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public static class a {
-        private com.ss.ugc.live.a.a.a.b a;
-        private com.ss.ugc.live.a.a.d.a b;
+        private com.ss.ugc.live.a.a.a_.b a;
+        private com.ss.ugc.live.a.a.d_.a b;
         private int c;
 
         /* renamed from: d, reason: collision with root package name */
@@ -80,13 +80,13 @@ public class e {
             this.f1212g = ZeusTransformUtils.wrapperContext(context2, "com.byted.broadcast.lite");
         }
 
-        public a a(com.ss.ugc.live.a.a.a.b bVar) {
-            this.a = (com.ss.ugc.live.a.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.a.a.a.b.class, "com.byted.broadcast.lite");
+        public a a(com.ss.ugc.live.a.a.a_.b bVar) {
+            this.a = (com.ss.ugc.live.a.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.a.a.a_.b.class, "com.byted.broadcast.lite");
             return this;
         }
 
-        public a a(com.ss.ugc.live.a.a.d.a aVar) {
-            this.b = (com.ss.ugc.live.a.a.d.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.ugc.live.a.a.d.a.class, "com.byted.broadcast.lite");
+        public a a(com.ss.ugc.live.a.a.d_.a aVar) {
+            this.b = (com.ss.ugc.live.a.a.d_.a) ZeusTransformUtils.wrapperContextForParams(aVar, com.ss.ugc.live.a.a.d_.a.class, "com.byted.broadcast.lite");
             return this;
         }
 
@@ -102,10 +102,10 @@ public class e {
 
         public e a() {
             if (this.a == null) {
-                this.a = new com.ss.ugc.live.a.a.a.a(this.f1212g);
+                this.a = new com.ss.ugc.live.a.a.a_.a(this.f1212g);
             }
             if (this.b == null) {
-                this.b = new com.ss.ugc.live.a.a.d.e();
+                this.b = new com.ss.ugc.live.a.a.d_.e();
             }
             return new e(this);
         }

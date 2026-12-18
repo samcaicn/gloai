@@ -33,14 +33,14 @@ import com.luxin.yichuang.template.db.entity.SoundEffectEntity;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.d.c1;
-import f.r.a.d.d1;
-import f.r.a.d.e0;
-import f.r.a.d.m0;
-import f.r.a.d.p;
-import f.r.a.d.r;
-import f.r.a.d.x0;
-import f.r.a.n.g.q;
+import glide.r_.a.d.c1;
+import glide.r_.a.d.d1;
+import glide.r_.a.d.e0;
+import glide.r_.a.d.m0;
+import glide.r_.a.d.p;
+import glide.r_.a.d.r;
+import glide.r_.a.d.x0;
+import glide.r_.a.n.g.q;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -113,7 +113,7 @@ public class SoundEffectActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b implements f.i.a.a.a.g.b {
+    public class b implements glide.i_.a.a.a.g.b {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a implements Runnable {
@@ -180,7 +180,7 @@ public class SoundEffectActivity extends BaseActivity {
                 case R.id.rl_root /* 2131363884 */:
                 case R.id.tv_play_or_stop /* 2131365184 */:
                     boolean z = false;
-                    if (f.r.a.n.e.a().equals(soundEffectEntity.getId()) && f.r.a.n.e.a.isPlay()) {
+                    if (glide.r_.a.n.e.a().equals(soundEffectEntity.getId()) && glide.r_.a.n.e.a.isPlay()) {
                         q.a.a.c.c().l(new m0());
                     } else {
                         z = true;
@@ -213,7 +213,7 @@ public class SoundEffectActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.w.a.i.b.a {
+    public class c implements glide.w_.a.i.b.a {
         public final /* synthetic */ SoundEffectEntity a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -235,7 +235,7 @@ public class SoundEffectActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r0v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity] */
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             var r0 = SoundEffectActivity.this;
             r0.l();
@@ -243,7 +243,7 @@ public class SoundEffectActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r1v0, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity] */
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
             var r1 = SoundEffectActivity.this;
             r1.l();
@@ -306,7 +306,7 @@ public class SoundEffectActivity extends BaseActivity {
             }
             SoundEffectActivity.this.g.notifyDataSetChanged();
             q.b().d(SoundEffectActivity.this.h);
-            f.w.a.m.b.f("位置调整成功");
+            glide.w_.a.m.b.f("位置调整成功");
             this.a.dismiss();
             List<SoundEffectEntity> e = q.b().e();
             SoundEffectActivity.this.T('s' + new Gson().toJson(e));
@@ -315,7 +315,7 @@ public class SoundEffectActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class f implements f.w.a.i.b.a {
+    public class f implements glide.w_.a.i.b.a {
         public final /* synthetic */ int a;
 
         public f(int i) {
@@ -323,16 +323,16 @@ public class SoundEffectActivity extends BaseActivity {
         }
 
         /* JADX WARN: Type inference failed for: r1v1, types: [com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.SoundEffectActivity, android.app.Activity] */
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             SoundEffectEntity soundEffectEntity = (SoundEffectEntity) SoundEffectActivity.this.h.get(this.a);
             var r1 = SoundEffectActivity.this;
             r1.l();
             if (!TextUtils.equals(r1.getExternalFilesDir("gc").getAbsolutePath() + File.separator + "slgc.lrc", soundEffectEntity.getSoundEffectLyricPath())) {
-                f.w.a.m.e.e(soundEffectEntity.getSoundEffectLyricPath());
+                glide.w_.a.m.e.e(soundEffectEntity.getSoundEffectLyricPath());
             }
-            if (f.r.a.n.e.a().equals(soundEffectEntity.getId())) {
-                f.r.a.n.e.a = null;
+            if (glide.r_.a.n.e.a().equals(soundEffectEntity.getId())) {
+                glide.r_.a.n.e.a = null;
                 q.a.a.c.c().l(new m0());
                 q.a.a.c.c().l(new r());
             }
@@ -343,13 +343,13 @@ public class SoundEffectActivity extends BaseActivity {
             q.a.a.c.c().l(new c1());
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class g implements f.w.a.i.b.a {
+    public class g implements glide.w_.a.i.b.a {
         public final /* synthetic */ SaveTemplatePop a;
         public final /* synthetic */ int b;
 
@@ -358,15 +358,15 @@ public class SoundEffectActivity extends BaseActivity {
             this.b = i;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             String f0 = this.a.f0();
             if (TextUtils.isEmpty(f0)) {
                 if (SoundEffectActivity.this.l == 0) {
-                    f.w.a.m.b.f("音乐名不能为空");
+                    glide.w_.a.m.b.f("音乐名不能为空");
                     return;
                 } else {
-                    f.w.a.m.b.f("音效名不能为空");
+                    glide.w_.a.m.b.f("音效名不能为空");
                     return;
                 }
             }
@@ -375,17 +375,17 @@ public class SoundEffectActivity extends BaseActivity {
             }
             if (SoundEffectActivity.this.R(f0)) {
                 if (SoundEffectActivity.this.l == 0) {
-                    f.w.a.m.b.f("音乐名已存在");
+                    glide.w_.a.m.b.f("音乐名已存在");
                     return;
                 } else {
-                    f.w.a.m.b.f("音效名已存在");
+                    glide.w_.a.m.b.f("音效名已存在");
                     return;
                 }
             }
             if (SoundEffectActivity.this.l == 0) {
-                f.w.a.m.b.f("音乐名修改成功");
+                glide.w_.a.m.b.f("音乐名修改成功");
             } else {
-                f.w.a.m.b.f("音效名修改成功");
+                glide.w_.a.m.b.f("音效名修改成功");
             }
             ((SoundEffectEntity) SoundEffectActivity.this.h.get(this.b)).setSoundEffectName(f0);
             SoundEffectActivity.this.g.notifyDataSetChanged();
@@ -395,7 +395,7 @@ public class SoundEffectActivity extends BaseActivity {
             SoundEffectActivity.this.T('s' + new Gson().toJson(e));
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -420,10 +420,10 @@ public class SoundEffectActivity extends BaseActivity {
                 LocationSoundEffectActivity.Q(r3, r3.l);
                 return;
             }
-            f.w.a.h.c.c(true, false, false);
-            f.w.a.h.c.b(100, 0);
-            f.w.a.h.c.g = true;
-            f.w.a.h.c.h = true;
+            glide.w_.a.h.c.c(true, false, false);
+            glide.w_.a.h.c.b(100, 0);
+            glide.w_.a.h.c.g = true;
+            glide.w_.a.h.c.h = true;
             SoundEffectActivity soundEffectActivity = SoundEffectActivity.this;
             soundEffectActivity.l();
             PhotosActivity.I(soundEffectActivity, SoundEffectActivity.class.getName());
@@ -470,15 +470,15 @@ public class SoundEffectActivity extends BaseActivity {
     public void S() {
         int i = this.l;
         if (i == 0) {
-            this.tvYy.setTextColor(f.w.a.m.c.p(2131099802));
-            this.tvYx.setTextColor(f.w.a.m.c.p(2131099815));
+            this.tvYy.setTextColor(glide.w_.a.m.c.p(2131099802));
+            this.tvYx.setTextColor(glide.w_.a.m.c.p(2131099815));
             this.ivYyLine.setVisibility(0);
             this.ivYxLine.setVisibility(8);
             this.mTvAddVoice.setText("添加音乐");
             this.etSearch.setHint("请输入音乐名或歌手进行搜索");
         } else if (i == 1) {
-            this.tvYy.setTextColor(f.w.a.m.c.p(2131099815));
-            this.tvYx.setTextColor(f.w.a.m.c.p(2131099802));
+            this.tvYy.setTextColor(glide.w_.a.m.c.p(2131099815));
+            this.tvYx.setTextColor(glide.w_.a.m.c.p(2131099802));
             this.ivYyLine.setVisibility(8);
             this.ivYxLine.setVisibility(0);
             this.mTvAddVoice.setText("添加音效");
@@ -607,7 +607,7 @@ public class SoundEffectActivity extends BaseActivity {
         if (i != 2 || intent == null) {
             return;
         }
-        for (AddBgBean addBgBean : f.r.a.n.c.l) {
+        for (AddBgBean addBgBean : glide.r_.a.n.c.l) {
             SoundEffectEntity soundEffectEntity = new SoundEffectEntity();
             soundEffectEntity.setSoundEffectPath(addBgBean.getAddBgOrQgLocalPath());
             this.m = this.h.size() + 1;
@@ -642,8 +642,8 @@ public class SoundEffectActivity extends BaseActivity {
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.mTv_add_voice /* 2131363585 */:
-                if (this.l == 0 && !f.w.a.b.b.x() && this.k.size() >= 1) {
-                    f.r.a.g.e.o();
+                if (this.l == 0 && !glide.w_.a.b.b.x() && this.k.size() >= 1) {
+                    glide.r_.a.g.e.o();
                     return;
                 }
                 SelSoundEffectResourcePop selSoundEffectResourcePop = new SelSoundEffectResourcePop(this, this.l);
@@ -660,7 +660,7 @@ public class SoundEffectActivity extends BaseActivity {
                 return;
             case R.id.tv_help_desc /* 2131364872 */:
                 l();
-                f.r.a.p.h0.a.b(this, "voice_use_course");
+                glide.r_.a.p.h0.a.b(this, "voice_use_course");
                 return;
             default:
                 return;
@@ -693,7 +693,7 @@ public class SoundEffectActivity extends BaseActivity {
         this.e.setIvBg(2131099961);
         this.e.f(0);
         this.e.setTitle("音乐音效");
-        this.mTv_help_desc.setText(f.r.a.b.a.a("voice_use_course"));
+        this.mTv_help_desc.setText(glide.r_.a.b.a.a("voice_use_course"));
         Q();
         this.etSearch.addTextChangedListener(new a());
     }

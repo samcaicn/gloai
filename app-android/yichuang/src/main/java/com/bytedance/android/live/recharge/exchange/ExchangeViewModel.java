@@ -328,7 +328,7 @@ public final class ExchangeViewModel extends ViewModel {
 
     public final void i() {
         b().postValue(new StateBean(1, null, 2, null));
-        this.b.add(((CashExchangeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(CashExchangeApi.class), CashExchangeApi.class, "com.byted.broadcast.lite")).getCashExchangeDiamondList(2).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite")));
+        this.b.add(((CashExchangeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(CashExchangeApi.class), CashExchangeApi.class, "com.byted.broadcast.lite")).getCashExchangeDiamondList(2).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new f(), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new g(), Consumer.class, "com.byted.broadcast.lite")));
     }
 
     public final void a(long j2, long j3) {

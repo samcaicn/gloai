@@ -6,9 +6,9 @@ import androidx.core.util.Pair;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bytedance.android.live.base.model.feed.FeedItem;
-import com.bytedance.android.live.core.a.b;
-import com.bytedance.android.live.core.a.g;
-import com.bytedance.android.live.core.e.a.c;
+import com.bytedance.android.live.core.a_.b;
+import com.bytedance.android.live.core.a_.g;
+import com.bytedance.android.live.core.e.a_.c;
 import com.bytedance.android.live.core.performance.c;
 import com.bytedance.android.live.core.utils.ab;
 import com.bytedance.android.live.core.utils.at;
@@ -23,8 +23,8 @@ import java.util.Map;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
 public abstract class a extends c<FeedItem> {
     private Handler a;
-    private com.bytedance.android.livesdk.feed.k.c b;
-    private b<com.bytedance.android.livesdk.feed.k.c, FeedItem> c;
+    private com.bytedance.android.livesdk.feed.k_.c b;
+    private b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> c;
     private Map<String, Long> d;
     private Map<String, Long> e;
     private Map<String, Long> f;
@@ -73,8 +73,8 @@ public abstract class a extends c<FeedItem> {
         this.m = true;
     }
 
-    public void a(com.bytedance.android.livesdk.feed.k.c cVar, b<com.bytedance.android.livesdk.feed.k.c, FeedItem> bVar) {
-        b<com.bytedance.android.livesdk.feed.k.c, FeedItem> bVar2 = (b) ZeusTransformUtils.wrapperContextForParams(bVar, b.class, "com.byted.broadcast.lite");
+    public void a(com.bytedance.android.livesdk.feed.k_.c cVar, b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> bVar) {
+        b<com.bytedance.android.livesdk.feed.k_.c, FeedItem> bVar2 = (b) ZeusTransformUtils.wrapperContextForParams(bVar, b.class, "com.byted.broadcast.lite");
         this.b = cVar;
         this.c = bVar2;
         a(new Object[]{this.h, this.i, this.j, this.k, this.l});

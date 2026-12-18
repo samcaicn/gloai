@@ -1,4 +1,4 @@
-package com.bytedance.android.live.c;
+package com.bytedance.android.live.c_;
 
 import android.content.Context;
 import com.bytedance.android.live.base.IService;

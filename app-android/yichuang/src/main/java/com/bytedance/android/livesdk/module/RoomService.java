@@ -11,7 +11,7 @@ import com.bytedance.android.live.core.utils.u;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.network.response.c;
 import com.bytedance.android.live.room.IEnterConfigManager;
-import com.bytedance.android.live.room.b.a;
+import com.bytedance.android.live.room.b_.a;
 import com.bytedance.android.live.room.l;
 import com.bytedance.android.live.room.m;
 import com.bytedance.android.live.room.p;
@@ -64,7 +64,7 @@ import com.bytedance.android.livesdkapi.service.InteractStateMonitor;
 import com.bytedance.android.livesdkapi.setting.HostSettingKey;
 import com.bytedance.android.livesdkapi.sti.IShortTermIndicatorManager;
 import com.bytedance.ies.sdk.widgets.LiveRecyclableWidget;
-import com.ss.ugc.live.b.a.c.d;
+import com.ss.ugc.live.b.a.c_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.subjects.PublishSubject;
 import java.util.ArrayList;
@@ -254,7 +254,7 @@ public class RoomService implements m {
         return ZeusTransformUtils.mapRes(R.id.interaction_layout, "id", "interaction_layout");
     }
 
-    public com.ss.ugc.live.b.a.a.b getRoomPushMessage(long j, ImageModel imageModel, String str, int i, String str2, String str3, String str4, String str5) {
+    public com.ss.ugc.live.b.a.a_.b getRoomPushMessage(long j, ImageModel imageModel, String str, int i, String str2, String str3, String str4, String str5) {
         return com.bytedance.android.livesdk.chatroom.bl.b.a(j, imageModel, str, i, str2, str3, str4, str5);
     }
 

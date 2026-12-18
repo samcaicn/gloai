@@ -1,11 +1,11 @@
-package com.bytedance.sdk.component.log.impl.c;
+package com.bytedance.sdk.component.log.impl.c_;
 
 import org.json.JSONObject;
 
 /* compiled from: AdLogEventFace.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public interface a {
-    com.bytedance.sdk.component.log.impl.c.a.b a();
+    com.bytedance.sdk.component.log.impl.c_.a_.b a();
 
     void a(byte b);
 

@@ -63,7 +63,7 @@ public abstract class TeamPlayJoinListScene extends Scene {
             sb.append(teamPlayConfigResp != null ? teamPlayConfigResp.getA() : null);
             sb.append(", prompts:");
             sb.append(teamPlayConfigResp != null ? teamPlayConfigResp.getB() : null);
-            com.bytedance.android.live.core.b.a.e("TeamPlayJoinListScene", sb.toString());
+            com.bytedance.android.live.core.b_.a.e("TeamPlayJoinListScene", sb.toString());
         }
     }
 
@@ -87,7 +87,7 @@ public abstract class TeamPlayJoinListScene extends Scene {
 
         public final void a(int i, String str) {
             this.a.g(false);
-            com.bytedance.android.live.core.b.a.e("TeamPlayJoinListScene", "fetchTeamPlayConfig error errorCode=" + i + ", errMsg=" + str);
+            com.bytedance.android.live.core.b_.a.e("TeamPlayJoinListScene", "fetchTeamPlayConfig error errorCode=" + i + ", errMsg=" + str);
         }
     }
 

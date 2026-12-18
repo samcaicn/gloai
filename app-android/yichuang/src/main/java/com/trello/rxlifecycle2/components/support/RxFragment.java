@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.trello.rxlifecycle2.android.FragmentEvent;
-import f.z.a.b;
+import glide.z_.a.b;
 import k.a.x.a;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -18,7 +18,7 @@ public abstract class RxFragment extends Fragment {
     @NonNull
     @CheckResult
     public final <T> b<T> a() {
-        return f.z.a.d.a.b(this.a);
+        return glide.z_.a.d.a_.b(this.a);
     }
 
     public void onAttach(Activity activity) {

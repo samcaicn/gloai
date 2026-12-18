@@ -1,4 +1,4 @@
-package com.lynx.tasm.animation.c;
+package com.lynx.tasm.animation.c_;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -15,8 +15,8 @@ import com.bytedance.geckox.exception.BytePatchException;
 import com.lynx.react.bridge.ReadableArray;
 import com.lynx.react.bridge.ReadableMap;
 import com.lynx.tasm.animation.AnimationConstant;
-import com.lynx.tasm.animation.b;
-import com.lynx.tasm.animation.c;
+import com.lynx.tasm.animation.b_;
+import com.lynx.tasm.animation.c_;
 import com.lynx.tasm.behavior.j;
 import com.lynx.tasm.behavior.q;
 import com.lynx.tasm.behavior.ui.LynxBaseUI;
@@ -167,7 +167,7 @@ public class a {
         }
         LynxBaseUI lynxBaseUI2 = this.t;
         final LynxBaseUI lynxBaseUI3 = lynxBaseUI2 != null ? lynxBaseUI2 : lynxBaseUI;
-        com.lynx.tasm.animation.a aVar = (com.lynx.tasm.animation.a) ZeusTransformUtils.preCheckCast(this.w.get(i), com.lynx.tasm.animation.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+        com.lynx.tasm.animation.a aVar = (com.lynx.tasm.animation.a) ZeusTransformUtils.preCheckCast(this.w.get(i), com.lynx.tasm.animation.a_.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         float f = 1.0f;
         if (i == 1) {
             if (this.r) {
@@ -180,8 +180,8 @@ public class a {
             ofObject.setDuration(aVar.b());
             ofObject.setInterpolator(b.a(aVar));
             ofObject.setStartDelay(aVar.c());
-            ofObject.addListener(new C0151a(lynxUI, i) { // from class: com.lynx.tasm.animation.c.a.9
-                @Override // com.lynx.tasm.animation.c.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            ofObject.addListener(new C0151a(lynxUI, i) { // from class: com.lynx.tasm.animation.c_.a.9
+                @Override // com.lynx.tasm.animation.c_.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animator) {
                     super.onAnimationEnd(animator);
                     lynxUI.getView().setAlpha(min);
@@ -191,7 +191,7 @@ public class a {
                     a.this.u.remove(1);
                 }
             });
-            ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c.a.10
+            ofObject.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c_.a.10
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
                     Object animatedValue = valueAnimator.getAnimatedValue();
@@ -214,8 +214,8 @@ public class a {
             ofObject2.setInterpolator(b.a(aVar));
             ofObject2.setStartDelay(aVar.c());
             final LynxBaseUI lynxBaseUI4 = lynxBaseUI3;
-            ofObject2.addListener(new C0151a(lynxBaseUI3, i) { // from class: com.lynx.tasm.animation.c.a.1
-                @Override // com.lynx.tasm.animation.c.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            ofObject2.addListener(new C0151a(lynxBaseUI3, i) { // from class: com.lynx.tasm.animation.c_.a.1
+                @Override // com.lynx.tasm.animation.c_.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animator) {
                     super.onAnimationEnd(animator);
                     lynxBaseUI4.getLynxBackground().a(intValue);
@@ -223,7 +223,7 @@ public class a {
                     a.this.u.remove(64);
                 }
             });
-            ofObject2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c.a.6
+            ofObject2.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c_.a.6
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
                     Object animatedValue = valueAnimator.getAnimatedValue();
@@ -257,8 +257,8 @@ public class a {
             ofInt.setDuration(aVar.b());
             ofInt.setInterpolator(b.a(aVar));
             ofInt.setStartDelay(aVar.c());
-            ofInt.addListener(new C0151a(lynxUI2, i) { // from class: com.lynx.tasm.animation.c.a.7
-                @Override // com.lynx.tasm.animation.c.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            ofInt.addListener(new C0151a(lynxUI2, i) { // from class: com.lynx.tasm.animation.c_.a.7
+                @Override // com.lynx.tasm.animation.c_.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                 public void onAnimationEnd(Animator animator) {
                     super.onAnimationEnd(animator);
                     lynxUI2.getView().setTranslationX(a.b());
@@ -277,7 +277,7 @@ public class a {
                     a.this.u.remove(4096);
                 }
             });
-            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c.a.8
+            ofInt.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c_.a.8
                 @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                 public void onAnimationUpdate(ValueAnimator valueAnimator) {
                     float animatedFraction = valueAnimator.getAnimatedFraction();
@@ -356,7 +356,7 @@ public class a {
         ofObject3.setDuration(aVar.b());
         ofObject3.setInterpolator(b.a(aVar));
         ofObject3.setStartDelay(aVar.c());
-        ofObject3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c.a.11
+        ofObject3.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.c_.a.11
             @Override // android.animation.ValueAnimator.AnimatorUpdateListener
             public void onAnimationUpdate(ValueAnimator valueAnimator) {
                 Object animatedValue = valueAnimator.getAnimatedValue();
@@ -366,8 +366,8 @@ public class a {
             }
         });
         final int i3 = i2;
-        ofObject3.addListener(new C0151a(lynxBaseUI3, i) { // from class: com.lynx.tasm.animation.c.a.12
-            @Override // com.lynx.tasm.animation.c.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+        ofObject3.addListener(new C0151a(lynxBaseUI3, i) { // from class: com.lynx.tasm.animation.c_.a.12
+            @Override // com.lynx.tasm.animation.c_.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationEnd(Animator animator) {
                 super.onAnimationEnd(animator);
                 lynxUI3.setVisibilityForView(i3);
@@ -375,7 +375,7 @@ public class a {
                 a.this.u.remove(Integer.valueOf(RoomErrorKt.ERROR_CODE_TEEN_MODE));
             }
 
-            @Override // com.lynx.tasm.animation.c.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            @Override // com.lynx.tasm.animation.c_.a.C0151a, android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
             public void onAnimationStart(Animator animator) {
                 super.onAnimationStart(animator);
                 lynxUI3.getView().setVisibility(0);
@@ -412,12 +412,12 @@ public class a {
             android.animation.ValueAnimator r5 = android.animation.ValueAnimator.ofInt(r0)
             long r0 = r7.b()
             r5.setDuration(r0)
-            android.view.animation.Interpolator r6 = com.lynx.tasm.animation.b.a(r7)
+            android.view.animation.Interpolator r6 = com.lynx.tasm.animation.b_.a(r7)
             r5.setInterpolator(r6)
             long r0 = r7.c()
             r5.setStartDelay(r0)
             if (r8 == 0) goto L30
-            com.lynx.tasm.animation.c.a$a r6 = new com.lynx.tasm.animation.c.a$a
+            com.lynx.tasm.animation.c_.a$a r6 = new com.lynx.tasm.animation.c_.a$a
             int r7 = r7.d()
             r6.<init>(r4, r7)
             r5.addListener(r6)
@@ -436,28 +436,28 @@ public class a {
             if (r3 == r6) goto L49
             goto L6c
         L49:
-            com.lynx.tasm.animation.c.a$2 r3 = new com.lynx.tasm.animation.c.a$2
+            com.lynx.tasm.animation.c_.a$2 r3 = new com.lynx.tasm.animation.c_.a$2
             r3.<init>()
             r5.addUpdateListener(r3)
             goto L6c
         L52:
-            com.lynx.tasm.animation.c.a$13 r3 = new com.lynx.tasm.animation.c.a$13
+            com.lynx.tasm.animation.c_.a$13 r3 = new com.lynx.tasm.animation.c_.a$13
             r3.<init>()
             r5.addUpdateListener(r3)
             goto L6c
         L5b:
-            com.lynx.tasm.animation.c.a$4 r3 = new com.lynx.tasm.animation.c.a$4
+            com.lynx.tasm.animation.c_.a$4 r3 = new com.lynx.tasm.animation.c_.a$4
             r3.<init>()
             r5.addUpdateListener(r3)
             goto L6c
         L64:
-            com.lynx.tasm.animation.c.a$3 r3 = new com.lynx.tasm.animation.c.a$3
+            com.lynx.tasm.animation.c_.a$3 r3 = new com.lynx.tasm.animation.c_.a$3
             r3.<init>()
             r5.addUpdateListener(r3)
         L6c:
             return r5
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.animation.c.a.a(int, com.lynx.tasm.behavior.ui.LynxBaseUI, int, int, com.lynx.tasm.animation.a, boolean):android.animation.ValueAnimator");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.animation.c_.a.a(int, com.lynx.tasm.behavior.ui.LynxBaseUI, int, int, com.lynx.tasm.animation.a, boolean):android.animation.ValueAnimator");
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:75:0x017e, code lost:
@@ -473,7 +473,7 @@ public class a {
             Method dump skipped, instructions count: 840
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.animation.c.a.a(com.lynx.tasm.behavior.ui.LynxBaseUI, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, android.graphics.Rect):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.animation.c_.a.a(com.lynx.tasm.behavior.ui.LynxBaseUI, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, android.graphics.Rect):void");
     }
 
     public void a(LynxBaseUI lynxBaseUI) {
@@ -508,7 +508,7 @@ public class a {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: TransitionAnimationManager.java */
-    /* renamed from: com.lynx.tasm.animation.c.a$a, reason: collision with other inner class name */
+    /* renamed from: com.lynx.tasm.animation.c_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static class C0151a extends AnimatorListenerAdapter {
         private static final Map<String, Object> a;
@@ -556,7 +556,7 @@ public class a {
             }
             Map<String, Object> map = a;
             map.put("animation_type", "transition-" + c.a(this.f));
-            ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxBaseUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b.b(lynxBaseUI.getSign(), str, map));
+            ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxBaseUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b_.b(lynxBaseUI.getSign(), str, map));
         }
     }
 

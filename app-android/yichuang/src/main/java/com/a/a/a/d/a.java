@@ -10,8 +10,8 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import androidx.core.view.ViewCompat;
-import com.a.a.a.a.f;
-import com.a.a.a.a.i;
+import com.a.a.a.a_.f;
+import com.a.a.a.a_.i;
 import com.a.a.a.h.b;
 import com.bytedance.android.live.browser.IBrowserService;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -153,7 +153,7 @@ public class a extends com.a.a.a.f.a implements f {
             r5.recycle()
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.d.a.<init>(android.content.Context, android.util.AttributeSet):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.a.a.a.d.a_.<init>(android.content.Context, android.util.AttributeSet):void");
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -246,7 +246,7 @@ public class a extends com.a.a.a.f.a implements f {
         }
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public void a(boolean z, float f, int i, int i2, int i3) {
         this.l = i;
         if (z || this.e) {
@@ -258,7 +258,7 @@ public class a extends com.a.a.a.f.a implements f {
         }
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public void b(i iVar, int i, int i2) {
         this.i = i - 1;
         this.e = false;
@@ -286,7 +286,7 @@ public class a extends com.a.a.a.f.a implements f {
         this.u = animatorSet;
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public int a(i iVar, boolean z) {
         Animator animator = this.u;
         if (animator != null) {
@@ -335,7 +335,7 @@ public class a extends com.a.a.a.f.a implements f {
         }
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     @Deprecated
     public void setPrimaryColors(int... iArr) {
         if (iArr.length > 0 && !this.f483c) {
@@ -349,12 +349,12 @@ public class a extends com.a.a.a.f.a implements f {
         this.d = false;
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public boolean a() {
         return this.f;
     }
 
-    @Override // com.a.a.a.f.a, com.a.a.a.a.g
+    @Override // com.a.a.a.f.a, com.a.a.a.a_.g
     public void a(float f, int i, int i2) {
         this.k = i;
         invalidate();

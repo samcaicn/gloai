@@ -159,7 +159,7 @@ public final class ComboProgressAnimationView extends FrameLayout {
             r6.append(r5)
             java.lang.String r5 = r6.toString()
             java.lang.String r6 = "ComboProgressAnimationView"
-            com.bytedance.android.live.core.b.a.e(r6, r5)
+            com.bytedance.android.live.core.b_.a.e(r6, r5)
         Ld9:
             return
         */

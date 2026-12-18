@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.performance.c;
+package com.bytedance.android.livesdk.performance.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -18,7 +18,7 @@ public class b implements a {
         this.a.remove((a) ZeusTransformUtils.wrapperContextForParams(aVar, a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
     }
 
-    @Override // com.bytedance.android.livesdk.performance.c.a
+    @Override // com.bytedance.android.livesdk.performance.c_.a
     public void a(Long l) {
         Iterator<a> it = this.a.iterator();
         while (it.hasNext()) {
@@ -26,7 +26,7 @@ public class b implements a {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.performance.c.a
+    @Override // com.bytedance.android.livesdk.performance.c_.a
     public void b(Long l) {
         Iterator<a> it = this.a.iterator();
         while (it.hasNext()) {
@@ -34,7 +34,7 @@ public class b implements a {
         }
     }
 
-    @Override // com.bytedance.android.livesdk.performance.c.a
+    @Override // com.bytedance.android.livesdk.performance.c_.a
     public void c(Long l) {
         Iterator<a> it = this.a.iterator();
         while (it.hasNext()) {

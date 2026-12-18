@@ -5,10 +5,10 @@ import android.os.Build;
 import android.text.TextUtils;
 import com.android.internal.telephony.CommandsInterface;
 import com.luxin.yichuang.R;
-import f.w.a.b.b;
-import f.w.a.m.a;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import glide.w_.a.b.b;
+import glide.w_.a.m.a;
+import glide.w_.a.m.f;
+import glide.w_.a.m.i;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
@@ -428,7 +428,7 @@ public class ZbSettingConfig implements Serializable {
         this.bgIsOpenBgLoop = false;
         this.bgLoopTime = -1L;
         this.bgLoopType = 0;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void initHmSet() {
@@ -439,7 +439,7 @@ public class ZbSettingConfig implements Serializable {
         this.isOpenCompare = false;
         this.isShow16bi9 = false;
         this.isShowYqm = false;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void initOtherSetting() {
@@ -448,7 +448,7 @@ public class ZbSettingConfig implements Serializable {
         this.productLoopTime = 3;
         this.translationX = 0.0f;
         this.translationY = 0.0f;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void initRxSet() {
@@ -466,7 +466,7 @@ public class ZbSettingConfig implements Serializable {
         this.isKtReinforce = true;
         this.isOpenKtGlCj = false;
         this.isLSOProtectArea = false;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void initSettingMarquee(String str) {
@@ -479,8 +479,8 @@ public class ZbSettingConfig implements Serializable {
         this.marqueeIsOpen = true;
         this.isMarqueeBgAlpha = false;
         this.isFixed = false;
-        String a2 = f.a(this);
-        f.t.a.f.b("json:" + a2);
+        String a2 = glide.a(this);
+        glide.t_.a.f.b("json:" + a2);
         i.m(ZB_SETTING_CONFIG, a2);
     }
 
@@ -492,7 +492,7 @@ public class ZbSettingConfig implements Serializable {
         this.pendantTransitionsTime = 1000L;
         this.selPendantTransitions = "no_animation";
         this.isAllTransitionsDisableOpen = false;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void initVoiceSetting() {
@@ -501,7 +501,7 @@ public class ZbSettingConfig implements Serializable {
         this.isOpenBgVolume = true;
         this.bgVolume = 50;
         this.soundEffectVolume = 100;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public boolean isAllTransitionsDisableOpen() {
@@ -597,97 +597,97 @@ public class ZbSettingConfig implements Serializable {
 
     public void putMirrorMapData(String str, boolean z) {
         this.mirrorMap.put(str, Boolean.valueOf(z));
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setAllTransitionsDisableOpen(boolean z) {
         this.isAllTransitionsDisableOpen = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setAllVoiceNum(int i2) {
         this.allVoiceNum = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setBgIsOpenBgLoop(boolean z) {
         this.bgIsOpenBgLoop = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setBgLoopTime(long j2) {
         this.bgLoopTime = j2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setBgLoopType(int i2) {
         this.bgLoopType = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setBgTransitionsTime(long j2) {
         this.bgTransitionsTime = j2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setBgVagueNum(int i2) {
         this.bgVagueNum = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setBgVolume(int i2) {
         this.bgVolume = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDbPosX(float f2) {
         this.dbPosX = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDbPosY(float f2) {
         this.dbPosY = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwHmLatitude(int i2) {
         this.djwHmLatitude = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwHmStrength(int i2) {
         this.djwHmStrength = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwKtStrength(int i2) {
         this.djwKtStrength = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwLanMuKtStrength(int i2) {
         this.djwLanMuKtStrength = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwLanMuLatitude(int i2) {
         this.djwLanMuLatitude = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwLmLatitude(int i2) {
         this.djwLmLatitude = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwSaveWidth(float f2) {
         this.djwSaveWidth = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDjwSaveWidth2(float f2) {
         this.djwSaveWidth2 = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setDoubleTool(boolean z) {
@@ -696,17 +696,17 @@ public class ZbSettingConfig implements Serializable {
 
     public void setDpiType(int i2) {
         this.dpiType = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setEditLSOProtectArea(boolean z) {
         this.editLSOProtectArea = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setFixed(boolean z) {
         this.isFixed = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setGreenMattingProtectRect(float f2, float f3, float f4, float f5) {
@@ -714,12 +714,12 @@ public class ZbSettingConfig implements Serializable {
         this.xEnd = f3;
         this.yStart = f4;
         this.yEnd = f5;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setIsFrontCamera(boolean z) {
         this.isFrontCamera = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setIsOpenGjYjz(int i2) {
@@ -728,58 +728,58 @@ public class ZbSettingConfig implements Serializable {
 
     public void setKtColorType(int i2) {
         this.ktColorType = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setKtLanMuStrength(int i2) {
         this.ktLanMuStrength = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setKtReinforce(boolean z) {
         this.isKtReinforce = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setKtStrength(int i2) {
         this.ktStrength = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setLSOProtectArea(boolean z) {
         this.isLSOProtectArea = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setLanMuLatitude(int i2) {
         this.lanMuLatitude = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setLmLatitude(int i2) {
         this.lmLatitude = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setMarqueeBgAlpha(boolean z) {
         this.isMarqueeBgAlpha = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setMarqueeBgAlphaNum(int i2) {
         this.marqueeBgAlphaNum = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setMarqueeBgColor(String str) {
         this.marqueeBgColor = str;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setMarqueeContent(String str, boolean z) {
         this.marqueeContent = str;
         this.isSaveMarquee = z;
-        String a2 = f.a(this);
+        String a2 = glide.a(this);
         if (z) {
             i.m(ZB_SETTING_CONFIG, a2);
         }
@@ -787,13 +787,13 @@ public class ZbSettingConfig implements Serializable {
 
     public void setMarqueeIsOpen(boolean z) {
         this.marqueeIsOpen = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setMarqueeTemplateContentJson(String str, boolean z) {
         this.marqueeTemplateContentJson = str;
         this.isSaveMarquee = z;
-        String a2 = f.a(this);
+        String a2 = glide.a(this);
         if (z) {
             i.m(ZB_SETTING_CONFIG, a2);
         }
@@ -801,132 +801,132 @@ public class ZbSettingConfig implements Serializable {
 
     public void setMarqueeTextColor(String str) {
         this.marqueeTextColor = str;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setMarqueeTextSizeNum(int i2) {
         this.marqueeTextSizeNum = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setOpenBgVolume(boolean z) {
         this.isOpenBgVolume = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setOpenCompare(boolean z) {
         this.isOpenCompare = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setOpenFillet(boolean z) {
         this.isOpenFillet = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setOpenKtGlCj(boolean z) {
         this.isOpenKtGlCj = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setOpenProduct(boolean z) {
         this.isOpenProduct = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setOpenProductVolume(boolean z) {
         this.isOpenProductVolume = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setPendantTransitionsTime(long j2) {
         this.pendantTransitionsTime = j2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setPortraitTransitionsTime(long j2) {
         this.portraitTransitionsTime = j2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setProductLoop(boolean z) {
         this.isProductLoop = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setProductLoopTime(int i2) {
         this.productLoopTime = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setProductVolume(int i2) {
         this.productVolume = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setProstectRectF(RectF rectF) {
         this.prostectRectF = rectF;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setRxEdgeCropNum(int i2) {
         this.rxEdgeCropNum = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setRxShowHide(boolean z) {
         this.isRxShowHide = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setRxWzFollow(boolean z) {
         this.isRxWzFollow = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSaveDjwCenterX(float f2) {
         this.saveDjwCenterX = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSaveDjwCenterX2(float f2) {
         this.saveDjwCenterX2 = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSaveDjwCenterY(float f2) {
         this.saveDjwCenterY = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSaveDjwCenterY2(float f2) {
         this.saveDjwCenterY2 = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSelBgTransitions(String str) {
         this.selBgTransitions = str;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSelPendantTransitions(String str) {
         this.selPendantTransitions = str;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSelPortraitTransitions(String str) {
         this.selPortraitTransitions = str;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setShow16bi9(boolean z) {
         this.isShow16bi9 = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setShowYqm(boolean z) {
         this.isShowYqm = z;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setSoundEffectVolume(int i2) {
@@ -935,17 +935,17 @@ public class ZbSettingConfig implements Serializable {
 
     public void setTextSpeedNum(int i2) {
         this.textSpeedNum = i2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setTranslationX(float f2) {
         this.translationX = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setTranslationY(float f2) {
         this.translationY = f2;
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 
     public void setZbType(int i2) {
@@ -956,6 +956,6 @@ public class ZbSettingConfig implements Serializable {
         } else if (i2 == 4) {
             this.ktColorType = 1;
         }
-        i.m(ZB_SETTING_CONFIG, f.a(this));
+        i.m(ZB_SETTING_CONFIG, glide.a(this));
     }
 }

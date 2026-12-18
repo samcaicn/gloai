@@ -174,6 +174,6 @@ public class b implements c {
     }
 
     private void a(String str, Throwable th) {
-        com.facebook.common.d.a.b("ForwardingRequestListener", str, th);
+        com.facebook.common.d.a_.b("ForwardingRequestListener", str, th);
     }
 }

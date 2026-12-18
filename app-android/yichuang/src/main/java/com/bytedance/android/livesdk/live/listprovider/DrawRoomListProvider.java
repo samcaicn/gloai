@@ -9,7 +9,7 @@ import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.setting.SettingKey;
 import com.bytedance.android.live.core.utils.FeedDraw;
 import com.bytedance.android.livehostapi.platform.IHostAction;
-import com.bytedance.android.livesdk.chatroom.h;
+import com.bytedance.android.livesdk.chatroom.h_;
 import com.bytedance.android.livesdk.config.LiveConfigSettingKeys;
 import com.bytedance.android.livesdk.live.data.DrawRoomListModel;
 import com.bytedance.android.livesdk.message.model.DailyRankMessage;
@@ -448,7 +448,7 @@ public final class DrawRoomListProvider extends ILiveRoomListProvider implements
             FeedItem feedItem = (FeedItem) ZeusTransformUtils.preCheckCast(list2.get(i), FeedItem.class, "com.byted.broadcast.lite");
             if (feedItem.item == null) {
                 try {
-                    feedItem.item = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.preCheckCast(feedItem.getRoom(), com.bytedance.android.live.base.model.d.class, "com.byted.broadcast.lite");
+                    feedItem.item = (com.bytedance.android.live.base.model.d) ZeusTransformUtils.preCheckCast(feedItem.getRoom(), com.bytedance.android.live.base.model.d_.class, "com.byted.broadcast.lite");
                     a(feedItem);
                 } catch (Exception e2) {
                     e2.printStackTrace();
@@ -486,7 +486,7 @@ public final class DrawRoomListProvider extends ILiveRoomListProvider implements
                                 i2--;
                             }
                         } else {
-                            com.bytedance.android.live.core.b.a.d("DrawRoomListProvider", "Remove repeat continuously room " + room.getRoomId());
+                            com.bytedance.android.live.core.b_.a.d("DrawRoomListProvider", "Remove repeat continuously room " + room.getRoomId());
                             break;
                         }
                     }

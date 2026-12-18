@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.text.TextUtils;
 import android.util.Log;
 import com.bytedance.android.livesdk.record.a;
-import com.ss.avframework.livestreamv2.g.a;
+import com.ss.avframework.livestreamv2.g_.a;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.Observable;
 import io.reactivex.disposables.Disposable;
@@ -29,10 +29,10 @@ public class b implements a {
         com.bytedance.android.live.pushstream.b bVar2 = (com.bytedance.android.live.pushstream.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.live.pushstream.b.class, "com.byted.broadcast.lite");
         this.a = "LiveRecordController";
         this.d = bVar2;
-        com.ss.avframework.livestreamv2.g.a f = bVar2.f();
+        com.ss.avframework.livestreamv2.g_.a f = bVar2.f();
         this.b = f;
         a(f, intent);
-        com.ss.avframework.livestreamv2.g.a aVar = this.b;
+        com.ss.avframework.livestreamv2.g_.a aVar = this.b;
         this.c = aVar == null ? null : aVar.b();
     }
 
@@ -102,7 +102,7 @@ public class b implements a {
         if (disposable != null && !disposable.isDisposed()) {
             this.g.dispose();
         }
-        com.ss.avframework.livestreamv2.g.a aVar = this.b;
+        com.ss.avframework.livestreamv2.g_.a aVar = this.b;
         if (aVar != null) {
             aVar.a();
         }

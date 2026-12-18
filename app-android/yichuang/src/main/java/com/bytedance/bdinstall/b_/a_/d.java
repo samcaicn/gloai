@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.b.a;
+package com.bytedance.bdinstall.b_.a_;
 
 import com.bytedance.bdinstall.IOaidObserver;
 

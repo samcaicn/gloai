@@ -95,7 +95,7 @@ public final class MessageBoxImpl implements IHostDouyinIm.IDouyinImEventListene
         final /* synthetic */ f b;
 
         c(MessageBoxImpl messageBoxImpl, f fVar) {
-            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, f.class, "com.byted.broadcast.lite");
+            f fVar2 = (f) ZeusTransformUtils.wrapperContextForParams(fVar, glide.class, "com.byted.broadcast.lite");
             this.a = messageBoxImpl;
             this.b = fVar2;
         }

@@ -44,7 +44,7 @@ import com.luxin.yichuang.view.langsong.LSOSegmentLiveTest;
 import com.six.common.app.CommonApp;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.a.c.m1;
+import glide.a_.c_.m1;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -644,7 +644,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class b1 implements f.i.a.a.a.g.d {
+    public class b1 implements glide.i_.a.a.a.g.d {
         public b1() {
         }
 
@@ -684,13 +684,13 @@ public class LocusAnimPop extends BasePopupWindow {
                 if (LocusAnimPop.this.X0 != null) {
                     LocusAnimPop.this.X0.setIsLoop(z);
                 } else {
-                    TemplateEntity B = f.r.a.n.g.s.i().B(LocusAnimPop.this.l.getId());
+                    TemplateEntity B = glide.r_.a.n.g.s.i().B(LocusAnimPop.this.l.getId());
                     if (B != null) {
-                        List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
+                        List list = (List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
                         if (list.size() > LocusAnimPop.this.o) {
                             BgBean bgBean = (BgBean) list.get(LocusAnimPop.this.o);
                             if (!TextUtils.equals(LocusAnimPop.this.B, "P")) {
-                                PendantCustomEntity j = f.r.a.n.d.j(LocusAnimPop.this.B);
+                                PendantCustomEntity j = glide.r_.a.n.d.j(LocusAnimPop.this.B);
                                 Iterator<BgBean.RelevancePendantBean> it = bgBean.getRelevancePendantBeanList().iterator();
                                 while (true) {
                                     if (!it.hasNext()) {
@@ -779,10 +779,10 @@ public class LocusAnimPop extends BasePopupWindow {
                                 LocusAnimPop.this.C.setLoopLocusAnim(z);
                                 LocusAnimPop.this.Q0 = z;
                             }
-                            LocusAnimPop.this.l = f.r.a.n.g.s.i().F(bgBean);
-                            q.a.a.c.c().l(new f.r.a.d.p("sel_pop_bgbean_refresh"));
+                            LocusAnimPop.this.l = glide.r_.a.n.g.s.i().F(bgBean);
+                            q.a.a.c.c().l(new glide.r_.a.d.p("sel_pop_bgbean_refresh"));
                             if (LocusAnimPop.this.p != null) {
-                                LocusAnimPop.this.p.P(f.r.a.n.g.s.i().A(LocusAnimPop.this.C.getThemeId()));
+                                LocusAnimPop.this.p.P(glide.r_.a.n.g.s.i().A(LocusAnimPop.this.C.getThemeId()));
                                 LocusAnimPop.this.p.N(LocusAnimPop.this.l, 2);
                             }
                         }
@@ -834,14 +834,14 @@ public class LocusAnimPop extends BasePopupWindow {
                 if (r14 != 0) goto L7
                 return
             L7:
-                f.r.a.n.g.s r14 = f.r.a.n.g.s.i()
+                glide.r_.a.n.g.s r14 = glide.r_.a.n.g.s.i()
                 com.luxin.yichuang.pop.LocusAnimPop r0 = com.luxin.yichuang.pop.LocusAnimPop.this
                 com.luxin.yichuang.template.db.entity.TemplateEntity r0 = com.luxin.yichuang.pop.LocusAnimPop.w1(r0)
                 java.lang.Long r0 = r0.getId()
                 com.luxin.yichuang.template.db.entity.TemplateEntity r14 = r14.B(r0)
                 if (r14 == 0) goto L103
                 r0 = 0
-                com.google.gson.Gson r1 = f.w.a.m.f.c()
+                com.google.gson.Gson r1 = glide.w_.a.m.f.c()
                 java.lang.String r14 = r14.getBgBeanJson()
                 com.luxin.yichuang.pop.LocusAnimPop$d1$a r2 = new com.luxin.yichuang.pop.LocusAnimPop$d1$a
                 r2.<init>(r13)
@@ -880,7 +880,7 @@ public class LocusAnimPop extends BasePopupWindow {
             L72:
                 com.luxin.yichuang.pop.LocusAnimPop r1 = com.luxin.yichuang.pop.LocusAnimPop.this
                 java.lang.String r1 = com.luxin.yichuang.pop.LocusAnimPop.e0(r1)
-                com.luxin.yichuang.template.db.entity.PendantCustomEntity r1 = f.r.a.n.d.j(r1)
+                com.luxin.yichuang.template.db.entity.PendantCustomEntity r1 = glide.r_.a.n.d.j(r1)
                 if (r1 == 0) goto Lb4
                 java.util.List r6 = r14.getRelevancePendantBeanList()
                 java.util.Iterator r6 = r6.iterator()
@@ -907,11 +907,11 @@ public class LocusAnimPop extends BasePopupWindow {
             Lb4:
                 if (r0 == 0) goto L103
                 com.luxin.yichuang.pop.LocusAnimPop r15 = com.luxin.yichuang.pop.LocusAnimPop.this
-                f.r.a.n.g.s r0 = f.r.a.n.g.s.i()
+                glide.r_.a.n.g.s r0 = glide.r_.a.n.g.s.i()
                 com.luxin.yichuang.template.db.entity.TemplateEntity r14 = r0.F(r14)
                 com.luxin.yichuang.pop.LocusAnimPop.y1(r15, r14)
                 q.a.a.c r14 = q.a.a.c.c()
-                f.r.a.d.p r15 = new f.r.a.d.p
+                glide.r_.a.d.p r15 = new glide.r_.a.d.p
                 java.lang.String r0 = "sel_pop_bgbean_refresh"
                 r15.<init>(r0)
                 r14.l(r15)
@@ -920,7 +920,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 if (r14 == 0) goto L103
                 com.luxin.yichuang.pop.LocusAnimPop r14 = com.luxin.yichuang.pop.LocusAnimPop.this
                 com.luxin.yichuang.view.PendantView r14 = com.luxin.yichuang.pop.LocusAnimPop.s0(r14)
-                f.r.a.n.g.s r15 = f.r.a.n.g.s.i()
+                glide.r_.a.n.g.s r15 = glide.r_.a.n.g.s.i()
                 com.luxin.yichuang.pop.LocusAnimPop r0 = com.luxin.yichuang.pop.LocusAnimPop.this
                 com.luxin.yichuang.template.db.entity.BgBean r0 = com.luxin.yichuang.pop.LocusAnimPop.H1(r0)
                 long r0 = r0.getThemeId()
@@ -1207,7 +1207,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class k implements f.i.a.a.a.g.b {
+    public class k implements glide.i_.a.a.a.g.b {
         public k() {
         }
 
@@ -1217,7 +1217,7 @@ public class LocusAnimPop extends BasePopupWindow {
                     if (LocusAnimPop.this.e2() != i) {
                         LocusAnimPop locusAnimPop = LocusAnimPop.this;
                         locusAnimPop.o3(i, 1, locusAnimPop.B);
-                        f.r.a.d.y yVar = new f.r.a.d.y(2);
+                        glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
                         if (((BgBean.locusAnimBean) LocusAnimPop.this.r.get(i)).isSelTag()) {
                             yVar.l(i);
                         } else {
@@ -1231,7 +1231,7 @@ public class LocusAnimPop extends BasePopupWindow {
                     if (LocusAnimPop.this.e2() != 0) {
                         LocusAnimPop locusAnimPop2 = LocusAnimPop.this;
                         locusAnimPop2.o3(0, 1, locusAnimPop2.B);
-                        f.r.a.d.y yVar2 = new f.r.a.d.y(2);
+                        glide.r_.a.d.y yVar2 = new glide.r_.a.d.y(2);
                         if (((BgBean.locusAnimBean) LocusAnimPop.this.r.get(i)).isSelTag()) {
                             yVar2.l(i);
                         } else {
@@ -1245,7 +1245,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 case R.id.tv_tag /* 2131365428 */:
                     LocusAnimPop locusAnimPop3 = LocusAnimPop.this;
                     locusAnimPop3.o3(i, 1, locusAnimPop3.B);
-                    f.r.a.d.y yVar3 = new f.r.a.d.y(2);
+                    glide.r_.a.d.y yVar3 = new glide.r_.a.d.y(2);
                     if (((BgBean.locusAnimBean) LocusAnimPop.this.r.get(i)).isSelTag()) {
                         yVar3.l(i);
                     } else {
@@ -1311,7 +1311,7 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             locusAnimPop.q.notifyDataSetChanged();
             LocusAnimPop.this.rvLocus.scrollToPosition(this.a);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.a);
             q.a.a.c.c().l(yVar);
             LocusAnimPop.this.p3();
@@ -1319,7 +1319,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class o implements f.w.a.i.b.a {
+    public class o implements glide.w_.a.i.b.a {
         public final /* synthetic */ LocusSaveAsPop a;
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -1332,11 +1332,11 @@ public class LocusAnimPop extends BasePopupWindow {
             this.a = locusSaveAsPop;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             String a2 = this.a.a();
             if (LocusAnimPop.this.G.b(a2)) {
-                List<BgBean.locusAnimBean> list = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(LocusAnimPop.this.r), new a(this).getType());
+                List<BgBean.locusAnimBean> list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(LocusAnimPop.this.r), new a(this).getType());
                 Iterator<BgBean.locusAnimBean> it = list.iterator();
                 while (it.hasNext()) {
                     it.next().setSelTag(false);
@@ -1346,7 +1346,7 @@ public class LocusAnimPop extends BasePopupWindow {
             }
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -1715,14 +1715,14 @@ public class LocusAnimPop extends BasePopupWindow {
         public void onClick(View view) {
             String a = this.a.a();
             if (TextUtils.isEmpty(a)) {
-                f.w.a.m.b.f("轨迹名称不能为空");
+                glide.w_.a.m.b.f("轨迹名称不能为空");
                 return;
             }
             boolean z = !a.equals(LocusAnimPop.this.X0.getLocusAnimName());
-            Iterator<LocusEntity> it = f.r.a.n.g.k.c().g().iterator();
+            Iterator<LocusEntity> it = glide.r_.a.n.g.k.c().g().iterator();
             while (it.hasNext()) {
                 if (TextUtils.equals(it.next().getLocusAnimName(), a)) {
-                    f.w.a.m.b.f("轨迹名称已经存在");
+                    glide.w_.a.m.b.f("轨迹名称已经存在");
                     return;
                 }
             }
@@ -1907,22 +1907,22 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class r implements f.w.a.i.b.a {
+    public class r implements glide.w_.a.i.b.a {
         public r() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LocusAnimPop.this.D3(true);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class r0 implements f.i.a.a.a.g.d {
+    public class r0 implements glide.i_.a.a.a.g.d {
         public r0() {
         }
 
@@ -2316,12 +2316,12 @@ public class LocusAnimPop extends BasePopupWindow {
         public void onClick(View view) {
             String str = (String) view.getTag();
             if (TextUtils.isEmpty(str)) {
-                f.w.a.m.b.f("请输入时长");
+                glide.w_.a.m.b.f("请输入时长");
                 return;
             }
             float parseFloat = Float.parseFloat(str);
             if (parseFloat > 30.0f) {
-                f.w.a.m.b.f("最多输入30秒");
+                glide.w_.a.m.b.f("最多输入30秒");
                 return;
             }
             this.a.setAnimTime(parseFloat);
@@ -2507,7 +2507,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class v implements f.i.a.a.a.g.b {
+    public class v implements glide.i_.a.a.a.g.b {
         public v() {
         }
 
@@ -2516,7 +2516,7 @@ public class LocusAnimPop extends BasePopupWindow {
             if (id == 2131362266 || id == 2131362770) {
                 LocusAnimPop locusAnimPop = LocusAnimPop.this;
                 locusAnimPop.o3(i, 2, locusAnimPop.B);
-                f.r.a.d.y yVar = new f.r.a.d.y(2);
+                glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
                 if (((BgBean.locusAnimBean) LocusAnimPop.this.r.get(i)).isSelTag()) {
                     yVar.l(i);
                 } else {
@@ -2671,16 +2671,16 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class w implements f.w.a.i.b.a {
+    public class w implements glide.w_.a.i.b.a {
         public w() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LocusAnimPop.this.c4();
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -2829,11 +2829,11 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class x implements f.w.a.i.b.a {
+    public class x implements glide.w_.a.i.b.a {
         public x() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LocusAnimPop.this.M1();
             LocusAnimPop.this.r.clear();
@@ -2843,13 +2843,13 @@ public class LocusAnimPop extends BasePopupWindow {
             LocusAnimPop.this.v = true;
             LocusAnimPop.this.q3(340);
             LocusAnimPop.this.p3();
-            f.r.a.d.y yVar = new f.r.a.d.y(3);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(3);
             yVar.j(LocusAnimPop.this.r);
             yVar.l(-1);
             q.a.a.c.c().l(yVar);
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -3147,11 +3147,11 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class z implements f.w.a.i.b.a {
+    public class z implements glide.w_.a.i.b.a {
         public z() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             LocusAnimPop.this.tvSave.performClick();
             if (LocusAnimPop.this.X0 == null) {
@@ -3159,7 +3159,7 @@ public class LocusAnimPop extends BasePopupWindow {
             }
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
             LocusAnimPop.this.T2();
         }
@@ -3349,9 +3349,9 @@ public class LocusAnimPop extends BasePopupWindow {
         N(false);
         l().setFocusable(false);
         U(true);
-        this.tvLocus.setTextColor(f.w.a.m.c.p(2131099838));
+        this.tvLocus.setTextColor(glide.w_.a.m.c.p(2131099838));
         this.viewLocus.setVisibility(0);
-        this.tvFixedPoint.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvFixedPoint.setTextColor(glide.w_.a.m.c.p(2131099969));
         this.viewFixedPoint.setVisibility(4);
         this.llLocusData.setVisibility(0);
         this.llFixedPointData.setVisibility(8);
@@ -3428,10 +3428,10 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public final void A2(int i2) {
         long j2;
-        if (this.I && f.r.a.n.d.u("V")) {
+        if (this.I && glide.r_.a.n.d.u("V")) {
             return;
         }
-        PendantCustomEntity j3 = f.r.a.n.d.j("V");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("V");
         ArrayList arrayList = new ArrayList();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -3529,13 +3529,13 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             this.q.notifyDataSetChanged();
             this.rvLocus.scrollToPosition(this.x0);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.x0);
             q.a.a.c.c().l(yVar);
         }
         S1();
         BgBean.locusAnimBean locusanimbean = (BgBean.locusAnimBean) arrayList.get(this.x0);
-        m1 l2 = f.r.a.p.x.l("V");
+        m1 l2 = glide.r_.a.p.x.l("V");
         if (l2 == null) {
             return;
         }
@@ -3576,7 +3576,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public void A3(TemplateEntity templateEntity, BgBean bgBean, int i2) {
-        f.w.a.m.a.b("aatt", "轨迹——setData");
+        glide.w_.a.m.a.b("aatt", "轨迹——setData");
         M1();
         this.l = templateEntity;
         this.o = i2;
@@ -3588,7 +3588,7 @@ public class LocusAnimPop extends BasePopupWindow {
             this.H0 = "P";
             this.flTierEditing.setVisibility(8);
         }
-        for (String str : f.r.a.p.d0.d(this.H0)) {
+        for (String str : glide.r_.a.p.d0.d(this.H0)) {
             PendantTierBean pendantTierBean = new PendantTierBean();
             pendantTierBean.setTierName(str);
             this.E.add(pendantTierBean);
@@ -3619,10 +3619,10 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public final void B2(int i2) {
         long j2;
-        if (this.I && f.r.a.n.d.u("W")) {
+        if (this.I && glide.r_.a.n.d.u("W")) {
             return;
         }
-        PendantCustomEntity j3 = f.r.a.n.d.j("W");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("W");
         ArrayList arrayList = new ArrayList();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -3720,13 +3720,13 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             this.q.notifyDataSetChanged();
             this.rvLocus.scrollToPosition(this.y0);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.y0);
             q.a.a.c.c().l(yVar);
         }
         T1();
         BgBean.locusAnimBean locusanimbean = (BgBean.locusAnimBean) arrayList.get(this.y0);
-        m1 l2 = f.r.a.p.x.l("W");
+        m1 l2 = glide.r_.a.p.x.l("W");
         if (l2 == null) {
             return;
         }
@@ -3772,7 +3772,7 @@ public class LocusAnimPop extends BasePopupWindow {
         this.C = bgBean;
         if (o()) {
             if (TextUtils.equals("P", this.B)) {
-                bgBean.setLocusAnimBeanList((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new c(this).getType()));
+                bgBean.setLocusAnimBeanList((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new c(this).getType()));
             }
             g3();
         }
@@ -3876,9 +3876,9 @@ public class LocusAnimPop extends BasePopupWindow {
         if (TextUtils.equals("P", this.B)) {
             l2 = this.n.getCameraLayer();
         } else {
-            l2 = f.r.a.p.x.l(this.B);
+            l2 = glide.r_.a.p.x.l(this.B);
             if (l2 == null) {
-                f.w.a.m.b.f("请先选择挂件");
+                glide.w_.a.m.b.f("请先选择挂件");
                 return;
             }
         }
@@ -3889,14 +3889,14 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public final void D3(boolean z2) {
-        String w2 = f.r.a.n.d.w(this.C.getFollowInfo(), this.B, z2 ? 1 : 0);
+        String w2 = glide.r_.a.n.d.w(this.C.getFollowInfo(), this.B, z2 ? 1 : 0);
         if (!TextUtils.isEmpty(w2)) {
             this.C.setFollowInfo(w2);
-            f.r.a.n.g.s.i().F(this.C);
-            q.a.a.c.c().l(new f.r.a.d.p("sel_pop_bgbean_refresh"));
+            glide.r_.a.n.g.s.i().F(this.C);
+            q.a.a.c.c().l(new glide.r_.a.d.p("sel_pop_bgbean_refresh"));
         }
-        f.r.a.n.d.q(this.C.getFollowInfo());
-        if (f.r.a.n.d.u(this.B)) {
+        glide.r_.a.n.d.q(this.C.getFollowInfo());
+        if (glide.r_.a.n.d.u(this.B)) {
             this.llFollow.setBackgroundResource(R.drawable.shape_gs_sel);
         } else {
             this.llFollow.setBackgroundResource(R.drawable.shape_gs_sel_un);
@@ -3914,7 +3914,7 @@ public class LocusAnimPop extends BasePopupWindow {
             f13 = 1.0f;
         }
         Q1();
-        List<m1> j3 = f.r.a.p.x.j();
+        List<m1> j3 = glide.r_.a.p.x.j();
         this.e0 = new Timer();
         this.e0.schedule(new e0(m1Var, (f7 - f2) / f13, (f8 - f3) / f13, (f9 - f4) / f13, (f10 - f5) / f13, (f11 - f6) / f13, f7, f8, f9, f10, f11, j3, new float[]{f12}), 0L, 15L);
     }
@@ -3947,7 +3947,7 @@ public class LocusAnimPop extends BasePopupWindow {
         this.W = 0;
         Q1();
         this.e0 = new Timer();
-        this.e0.schedule(new f0(m1Var, (f7 - f2) / f13, (f8 - f3) / f13, (f9 - f4) / f13, (f10 - f5) / f13, (f11 - f6) / f13, f7, f8, f9, f10, f11, f.r.a.p.x.j(), z2, new float[]{f12}), 0L, 15L);
+        this.e0.schedule(new f0(m1Var, (f7 - f2) / f13, (f8 - f3) / f13, (f9 - f4) / f13, (f10 - f5) / f13, (f11 - f6) / f13, f7, f8, f9, f10, f11, glide.r_.a.p.x.j(), z2, new float[]{f12}), 0L, 15L);
     }
 
     public void F3(LocusEntity locusEntity) {
@@ -3958,7 +3958,7 @@ public class LocusAnimPop extends BasePopupWindow {
             this.tvLocusNameOrPendantName.setText(locusEntity.getLocusAnimName());
             this.r.clear();
             if (!TextUtils.isEmpty(locusEntity.getLocusBeanListJson())) {
-                this.r.addAll((List) f.w.a.m.f.c().fromJson(locusEntity.getLocusBeanListJson(), new d(this).getType()));
+                this.r.addAll((List) glide.w_.a.m.f.c().fromJson(locusEntity.getLocusBeanListJson(), new d(this).getType()));
             }
             E3(this.X0.getIsLoop());
             p3();
@@ -4104,7 +4104,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void M1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         this.P = false;
@@ -4154,7 +4154,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void N1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4182,7 +4182,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void O1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4210,7 +4210,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void P1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4238,7 +4238,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void Q1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4266,7 +4266,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void R1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4294,7 +4294,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void S1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4452,7 +4452,7 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public void T1() {
         LSOLayerTouchViewCustom lSOLayerTouchViewCustom = this.m;
-        if (lSOLayerTouchViewCustom != null && !f.r.a.n.d.d) {
+        if (lSOLayerTouchViewCustom != null && !glide.r_.a.n.d.d) {
             lSOLayerTouchViewCustom.X();
         }
         J3();
@@ -4466,9 +4466,9 @@ public class LocusAnimPop extends BasePopupWindow {
     public void T2() {
         this.X0 = null;
         M1();
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.l.getId());
+        TemplateEntity B = glide.r_.a.n.g.s.i().B(this.l.getId());
         if (B != null) {
-            this.C = (BgBean) ((List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new a0(this).getType())).get(this.o);
+            this.C = (BgBean) ((List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new a0(this).getType())).get(this.o);
             this.v = false;
             q3(339);
             h3();
@@ -4489,13 +4489,13 @@ public class LocusAnimPop extends BasePopupWindow {
                 }
                 BgBean.RelevancePendantBean next = it.next();
                 if (this.I0 == next.getId()) {
-                    next.setLocusAnimBeanList((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new f1(this).getType()));
+                    next.setLocusAnimBeanList((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new f1(this).getType()));
                     this.I0 = -2L;
                     break;
                 }
             }
         } else {
-            this.C.setLocusAnimBeanList((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new e1(this).getType()));
+            this.C.setLocusAnimBeanList((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new e1(this).getType()));
         }
         this.B = str;
         this.D.d(str);
@@ -4512,8 +4512,8 @@ public class LocusAnimPop extends BasePopupWindow {
         float centerY = locusanimbean.getCenterY(false);
         float layerWidth = locusanimbean.getLayerWidth(false);
         float layerHeight = locusanimbean.getLayerHeight(false);
-        if (!f.r.a.g.a.a) {
-            List<Float> c2 = f.r.a.g.a.c(f.w.a.m.c.y(), f.w.a.m.c.x(), f.r.a.g.a.c, f.r.a.g.a.d, centerX, centerY, true);
+        if (!glide.r_.a.g.a.a) {
+            List<Float> c2 = glide.r_.a.g.a.c(glide.w_.a.m.c.y(), glide.w_.a.m.c.x(), glide.r_.a.g.a.c, glide.r_.a.g.a.d, centerX, centerY, true);
             centerX = c2.get(1).floatValue();
             centerY = c2.get(2).floatValue();
             layerWidth *= c2.get(0).floatValue();
@@ -4526,18 +4526,18 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public void U2() {
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.l.getId());
+        TemplateEntity B = glide.r_.a.n.g.s.i().B(this.l.getId());
         if (B != null) {
             if (TextUtils.equals(this.B, "P")) {
                 if (!this.Z0) {
-                    List list = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.r), new g(this).getType());
+                    List list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.r), new g(this).getType());
                     this.Y0.clear();
                     this.Y0.addAll(list);
                 }
-                BgBean bgBean = (BgBean) ((List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new h(this).getType())).get(this.o);
+                BgBean bgBean = (BgBean) ((List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new h(this).getType())).get(this.o);
                 this.C = bgBean;
                 E3(bgBean.isLoopLocusAnim());
-                List<BgBean.locusAnimBean> list2 = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.Y0), new i(this).getType());
+                List<BgBean.locusAnimBean> list2 = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.Y0), new i(this).getType());
                 this.C.setLocusAnimBeanList(list2);
                 this.r.clear();
                 this.r.addAll(list2);
@@ -4689,7 +4689,7 @@ public class LocusAnimPop extends BasePopupWindow {
         float P = f2.P();
         f2.D0(f3, f4);
         if (TextUtils.equals(this.B, "P")) {
-            f.r.a.p.x.w(I, H, f2.I(), f2.H(), O, P, f2.O(), f2.P(), f.r.a.p.x.j());
+            glide.r_.a.p.x.w(I, H, f2.I(), f2.H(), O, P, f2.O(), f2.P(), glide.r_.a.p.x.j());
         }
     }
 
@@ -4714,13 +4714,13 @@ public class LocusAnimPop extends BasePopupWindow {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void W2(BgBean bgBean, boolean z2) {
-        if (this.W == 1 && f.r.a.n.d.u("A")) {
+        if (this.W == 1 && glide.r_.a.n.d.u("A")) {
             a3("A");
             return;
         }
         int i2 = this.X;
         if (i2 == 0) {
-            PendantCustomEntity j2 = f.r.a.n.d.j("A");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("A");
             ArrayList arrayList = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
             while (true) {
@@ -4761,7 +4761,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("A");
                 return;
             }
-            m1 l2 = f.r.a.p.x.l("A");
+            m1 l2 = glide.r_.a.p.x.l("A");
             if (l2 != null) {
                 c3("A");
                 h3();
@@ -4801,11 +4801,11 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public final void W3() {
-        q.a.a.c.c().l(new f.r.a.d.y(6));
+        q.a.a.c.c().l(new glide.r_.a.d.y(6));
     }
 
     public final void X1() {
-        f.r.a.d.y yVar = new f.r.a.d.y(3);
+        glide.r_.a.d.y yVar = new glide.r_.a.d.y(3);
         yVar.j(this.r);
         yVar.l(e2());
         q.a.a.c.c().l(yVar);
@@ -4849,7 +4849,7 @@ public class LocusAnimPop extends BasePopupWindow {
             } else if (this.w) {
                 v3("请先添加标记点");
             } else {
-                f.w.a.m.b.f("请先添加标记点");
+                glide.w_.a.m.b.f("请先添加标记点");
             }
         } else if (i2 == 1) {
             this.d0 = 0;
@@ -4879,7 +4879,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public final void X3() {
-        f.r.a.d.y yVar = new f.r.a.d.y(4);
+        glide.r_.a.d.y yVar = new glide.r_.a.d.y(4);
         if (this.y) {
             this.ivShowLocus.setImageResource(R.drawable.icon_show_locus);
             yVar.j(this.r);
@@ -4902,7 +4902,7 @@ public class LocusAnimPop extends BasePopupWindow {
             return;
         }
         this.Z0 = false;
-        List<BgBean.locusAnimBean> list = (List) f.w.a.m.f.c().fromJson(locusEntity.getLocusBeanListJson(), new j(this).getType());
+        List<BgBean.locusAnimBean> list = (List) glide.w_.a.m.f.c().fromJson(locusEntity.getLocusBeanListJson(), new j(this).getType());
         if (TextUtils.equals(this.B, "P")) {
             this.r.clear();
             this.r.addAll(list);
@@ -4922,13 +4922,13 @@ public class LocusAnimPop extends BasePopupWindow {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void Y2(BgBean bgBean, boolean z2) {
-        if (this.W == 1 && f.r.a.n.d.u("B")) {
+        if (this.W == 1 && glide.r_.a.n.d.u("B")) {
             a3("B");
             return;
         }
         int i2 = this.Y;
         if (i2 == 0) {
-            PendantCustomEntity j2 = f.r.a.n.d.j("B");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("B");
             ArrayList arrayList = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
             while (true) {
@@ -4969,7 +4969,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("B");
                 return;
             }
-            m1 l2 = f.r.a.p.x.l("B");
+            m1 l2 = glide.r_.a.p.x.l("B");
             if (l2 != null) {
                 c3("B");
                 h3();
@@ -5013,7 +5013,7 @@ public class LocusAnimPop extends BasePopupWindow {
             if (this.w) {
                 v3("请先添加标记");
             } else {
-                f.w.a.m.b.f("请先添加标记");
+                glide.w_.a.m.b.f("请先添加标记");
             }
         }
         this.w = false;
@@ -5026,13 +5026,13 @@ public class LocusAnimPop extends BasePopupWindow {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void Z2(BgBean bgBean, boolean z2) {
-        if (this.W == 1 && f.r.a.n.d.u("C")) {
+        if (this.W == 1 && glide.r_.a.n.d.u("C")) {
             a3("C");
             return;
         }
         int i2 = this.Z;
         if (i2 == 0) {
-            PendantCustomEntity j2 = f.r.a.n.d.j("C");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("C");
             ArrayList arrayList = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
             while (true) {
@@ -5073,7 +5073,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("C");
                 return;
             }
-            m1 l2 = f.r.a.p.x.l("C");
+            m1 l2 = glide.r_.a.p.x.l("C");
             if (l2 != null) {
                 c3("C");
                 h3();
@@ -5132,7 +5132,7 @@ public class LocusAnimPop extends BasePopupWindow {
         m1Var.D0(layerWidth, layerHeight);
         m1Var.k0(centerX, centerY);
         m1Var.B0(locusanimbean.getLayerRotation());
-        f.r.a.p.x.v(I, H, layerWidth, layerHeight, O, P, centerX, centerY, Q, layerRotation, f.r.a.p.x.j());
+        glide.r_.a.p.x.v(I, H, layerWidth, layerHeight, O, P, centerX, centerY, Q, layerRotation, glide.r_.a.p.x.j());
     }
 
     public void a0() {
@@ -5147,13 +5147,13 @@ public class LocusAnimPop extends BasePopupWindow {
         this.y = true;
         X3();
         if (TextUtils.equals(this.B, "P") && this.X0 == null) {
-            this.llMp.getLayoutParams().width = f.w.a.m.c.y() - f.w.a.m.c.i(30.0f);
+            this.llMp.getLayoutParams().width = glide.w_.a.m.c.y() - glide.w_.a.m.c.i(30.0f);
             this.llMp.requestLayout();
             this.tvLocusSaveMb.setVisibility(0);
             z2 = true;
         }
         if (!z2) {
-            this.llMp.getLayoutParams().width = f.w.a.m.c.y();
+            this.llMp.getLayoutParams().width = glide.w_.a.m.c.y();
             this.llMp.requestLayout();
             this.tvLocusSaveMb.setVisibility(8);
         }
@@ -5168,47 +5168,47 @@ public class LocusAnimPop extends BasePopupWindow {
     public final synchronized void a3(String str) {
         if (TextUtils.equals("P", str) && this.P) {
             if (!this.Q && !this.R && !this.S && !this.T && !this.U && !this.V) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.P = false;
         }
         if (this.X0 == null && TextUtils.equals("P", str)) {
-            q.a.a.c.c().l(new f.r.a.d.y(14));
+            q.a.a.c.c().l(new glide.r_.a.d.y(14));
             r3("E36-0");
         }
         if (TextUtils.equals("A", str) && this.Q) {
             if (!this.P && !this.R && !this.S && !this.T && !this.U && !this.V) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.Q = false;
         }
         if (TextUtils.equals("B", str) && this.R) {
             if (!this.P && !this.Q && !this.S && !this.T && !this.U && !this.V) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.R = false;
         }
         if (TextUtils.equals("C", str) && this.S) {
             if (!this.P && !this.Q && !this.R && !this.T && !this.U && !this.V) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.S = false;
         }
         if (TextUtils.equals("U", str) && this.T) {
             if (!this.P && !this.Q && !this.R && !this.S && !this.U && !this.V) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.T = false;
         }
         if (TextUtils.equals("V", str) && this.U) {
             if (!this.P && !this.Q && !this.R && !this.S && !this.T && !this.V) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.U = false;
         }
         if (TextUtils.equals("W", str) && this.V) {
             if (!this.P && !this.Q && !this.R && !this.S && !this.T && !this.U) {
-                q.a.a.c.c().l(new f.r.a.d.y(7));
+                q.a.a.c.c().l(new glide.r_.a.d.y(7));
             }
             this.V = false;
         }
@@ -5217,7 +5217,7 @@ public class LocusAnimPop extends BasePopupWindow {
     public final void a4(BgBean.locusAnimBean locusanimbean, String str) {
         U1(locusanimbean);
         if (!TextUtils.equals("P", str)) {
-            m1 l2 = f.r.a.p.x.l(str);
+            m1 l2 = glide.r_.a.p.x.l(str);
             if (l2 != null) {
                 l2.D0(locusanimbean.getLayerWidth(), locusanimbean.getLayerHeight());
                 l2.k0(locusanimbean.getCenterX(), locusanimbean.getCenterY());
@@ -5226,8 +5226,8 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             return;
         }
-        m1 k2 = f.r.a.p.x.k();
-        List<m1> j2 = f.r.a.p.x.j();
+        m1 k2 = glide.r_.a.p.x.k();
+        List<m1> j2 = glide.r_.a.p.x.j();
         float I = k2.I();
         float H = k2.H();
         float O = k2.O();
@@ -5236,7 +5236,7 @@ public class LocusAnimPop extends BasePopupWindow {
         k2.D0(locusanimbean.getLayerWidth(), locusanimbean.getLayerHeight());
         k2.k0(locusanimbean.getCenterX(), locusanimbean.getCenterY());
         k2.B0(locusanimbean.getLayerRotation());
-        f.r.a.p.x.v(I, H, k2.I(), k2.H(), O, P, locusanimbean.getCenterX(), locusanimbean.getCenterY(), Q, locusanimbean.getLayerRotation(), j2);
+        glide.r_.a.p.x.v(I, H, k2.I(), k2.H(), O, P, locusanimbean.getCenterX(), locusanimbean.getCenterY(), Q, locusanimbean.getLayerRotation(), j2);
     }
 
     public View b() {
@@ -5268,7 +5268,7 @@ public class LocusAnimPop extends BasePopupWindow {
                     }
                 }
             }
-            f.w.a.m.a.b("aaat", "playP_selIndexP:" + this.s0);
+            glide.w_.a.m.a.b("aaat", "playP_selIndexP:" + this.s0);
             if (locusAnimBeanList.size() - 1 <= this.s0) {
                 this.s0 = -1;
             }
@@ -5282,22 +5282,22 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("P");
                 return;
             }
-            m1 k2 = f.r.a.p.x.k();
+            m1 k2 = glide.r_.a.p.x.k();
             if (k2 != null) {
                 float I = k2.I();
                 float R = k2.R();
                 float O = k2.O();
                 float P = k2.P();
                 float Q = k2.Q();
-                f.w.a.m.a.b("aaee", "selIndexP:" + this.s0);
+                glide.w_.a.m.a.b("aaee", "selIndexP:" + this.s0);
                 c3("P");
                 h3();
-                f.w.a.m.a.b("aaee", "selIndexP:" + this.s0);
+                glide.w_.a.m.a.b("aaee", "selIndexP:" + this.s0);
                 if (!TextUtils.equals(this.B, "P")) {
                     this.s0++;
                 }
                 BgBean.locusAnimBean locusanimbean = this.l0.get(0);
-                f.w.a.m.a.b("aaee", "selIndexP:" + this.s0);
+                glide.w_.a.m.a.b("aaee", "selIndexP:" + this.s0);
                 U1(locusanimbean);
                 long animTimeLong = locusanimbean.getAnimTimeLong();
                 if (this.Q0) {
@@ -5334,9 +5334,9 @@ public class LocusAnimPop extends BasePopupWindow {
         if (TextUtils.equals("P", this.B)) {
             l2 = this.n.getCameraLayer();
         } else {
-            l2 = f.r.a.p.x.l(this.B);
+            l2 = glide.r_.a.p.x.l(this.B);
             if (l2 == null) {
-                f.w.a.m.b.f("请先选择挂件");
+                glide.w_.a.m.b.f("请先选择挂件");
                 return;
             }
         }
@@ -5348,7 +5348,7 @@ public class LocusAnimPop extends BasePopupWindow {
         this.v = true;
         q3(340);
         if (TextUtils.equals("P", this.B)) {
-            this.C.setLocusAnimBeanList((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new y(this).getType()));
+            this.C.setLocusAnimBeanList((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new y(this).getType()));
         }
         g3();
         if (o()) {
@@ -5356,7 +5356,7 @@ public class LocusAnimPop extends BasePopupWindow {
         }
         if (layerRotation != layerRotation2) {
             X1();
-            f.w.a.m.a.b("aaat", "旋转数据变化");
+            glide.w_.a.m.a.b("aaat", "旋转数据变化");
         }
     }
 
@@ -5386,7 +5386,7 @@ public class LocusAnimPop extends BasePopupWindow {
             if (this.w) {
                 v3("请选中标记点后在操作");
             } else {
-                f.w.a.m.b.f("请选中标记点后在操作");
+                glide.w_.a.m.b.f("请选中标记点后在操作");
             }
             this.w = false;
             return;
@@ -5402,7 +5402,7 @@ public class LocusAnimPop extends BasePopupWindow {
         this.v = true;
         q3(340);
         p3();
-        f.r.a.d.y yVar = new f.r.a.d.y(3);
+        glide.r_.a.d.y yVar = new glide.r_.a.d.y(3);
         yVar.j(this.r);
         yVar.l(-1);
         q.a.a.c.c().l(yVar);
@@ -5478,13 +5478,13 @@ public class LocusAnimPop extends BasePopupWindow {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void d3(BgBean bgBean, boolean z2) {
-        if (this.W == 1 && f.r.a.n.d.u("U")) {
+        if (this.W == 1 && glide.r_.a.n.d.u("U")) {
             a3("U");
             return;
         }
         int i2 = this.a0;
         if (i2 == 0) {
-            PendantCustomEntity j2 = f.r.a.n.d.j("U");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("U");
             ArrayList arrayList = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
             while (true) {
@@ -5525,7 +5525,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("U");
                 return;
             }
-            m1 l2 = f.r.a.p.x.l("U");
+            m1 l2 = glide.r_.a.p.x.l("U");
             if (l2 != null) {
                 c3("U");
                 h3();
@@ -5583,7 +5583,7 @@ public class LocusAnimPop extends BasePopupWindow {
         this.v = true;
         q3(340);
         p3();
-        f.r.a.d.y yVar = new f.r.a.d.y(3);
+        glide.r_.a.d.y yVar = new glide.r_.a.d.y(3);
         yVar.j(this.r);
         yVar.l(-1);
         q.a.a.c.c().l(yVar);
@@ -5600,13 +5600,13 @@ public class LocusAnimPop extends BasePopupWindow {
 
     /* JADX WARN: Multi-variable type inference failed */
     public void e3(BgBean bgBean, boolean z2) {
-        if (this.W == 1 && f.r.a.n.d.u("V")) {
+        if (this.W == 1 && glide.r_.a.n.d.u("V")) {
             a3("V");
             return;
         }
         int i2 = this.b0;
         if (i2 == 0) {
-            PendantCustomEntity j2 = f.r.a.n.d.j("V");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("V");
             ArrayList arrayList = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
             while (true) {
@@ -5647,7 +5647,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("V");
                 return;
             }
-            m1 l2 = f.r.a.p.x.l("V");
+            m1 l2 = glide.r_.a.p.x.l("V");
             if (l2 != null) {
                 c3("V");
                 h3();
@@ -5691,12 +5691,12 @@ public class LocusAnimPop extends BasePopupWindow {
             return;
         }
         if (TextUtils.equals(this.B, "P")) {
-            List list = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.r), new e(this).getType());
+            List list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.r), new e(this).getType());
             this.Y0.clear();
             this.Y0.addAll(list);
         }
         this.C.setLoopLocusAnim(locusEntity.getIsLoop());
-        List<BgBean.locusAnimBean> list2 = (List) f.w.a.m.f.c().fromJson(locusEntity.getLocusBeanListJson(), new f(this).getType());
+        List<BgBean.locusAnimBean> list2 = (List) glide.w_.a.m.f.c().fromJson(locusEntity.getLocusBeanListJson(), new f(this).getType());
         this.Z0 = true;
         this.C.setLocusAnimBeanList(list2);
         if (TextUtils.equals(this.B, "P")) {
@@ -5740,18 +5740,18 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public m1 f2() {
-        return TextUtils.equals(this.B, "P") ? this.n.getCameraLayer() : f.r.a.p.x.l(this.B);
+        return TextUtils.equals(this.B, "P") ? this.n.getCameraLayer() : glide.r_.a.p.x.l(this.B);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public void f3(BgBean bgBean, boolean z2) {
-        if (this.W == 1 && f.r.a.n.d.u("W")) {
+        if (this.W == 1 && glide.r_.a.n.d.u("W")) {
             a3("W");
             return;
         }
         int i2 = this.c0;
         if (i2 == 0) {
-            PendantCustomEntity j2 = f.r.a.n.d.j("W");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("W");
             ArrayList arrayList = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
             while (true) {
@@ -5792,7 +5792,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 a3("W");
                 return;
             }
-            m1 l2 = f.r.a.p.x.l("W");
+            m1 l2 = glide.r_.a.p.x.l("W");
             if (l2 != null) {
                 c3("W");
                 h3();
@@ -5976,8 +5976,8 @@ public class LocusAnimPop extends BasePopupWindow {
         if (TextUtils.equals("P", this.B)) {
             return;
         }
-        PendantCustomEntity j2 = f.r.a.n.d.j(this.B);
-        List<BgBean.locusAnimBean> list = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new m(this).getType());
+        PendantCustomEntity j2 = glide.r_.a.n.d.j(this.B);
+        List<BgBean.locusAnimBean> list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new m(this).getType());
         this.r.clear();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -6090,7 +6090,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 i3 = (int) (i3 + locusanimbean.getAnimTimeLong());
             }
         }
-        f.w.a.m.a.b("aatt", "max:" + i2 + ",Progress:" + i3);
+        glide.w_.a.m.a.b("aatt", "max:" + i2 + ",Progress:" + i3);
         this.seekBarLocusTime.setMax(i2);
         this.seekBarLocusTime.setProgress(i3);
         if (this.k) {
@@ -6110,14 +6110,14 @@ public class LocusAnimPop extends BasePopupWindow {
             this.tvHint.setText("挂件未设置轨迹");
         }
         if (!TextUtils.equals("P", this.B)) {
-            f.r.a.n.d.j(this.B);
+            glide.r_.a.n.d.j(this.B);
         }
         this.tvHint.setVisibility(0);
         this.rvFixedPoint.setVisibility(8);
     }
 
     public void i2() {
-        if (f.r.a.n.d.u(this.B)) {
+        if (glide.r_.a.n.d.u(this.B)) {
             this.llFollow.setBackgroundResource(R.drawable.shape_gs_sel);
         } else {
             this.llFollow.setBackgroundResource(R.drawable.shape_gs_sel_un);
@@ -6133,15 +6133,15 @@ public class LocusAnimPop extends BasePopupWindow {
                     v3("保存成功");
                     return;
                 } else {
-                    f.w.a.m.b.f("保存成功");
+                    glide.w_.a.m.b.f("保存成功");
                     return;
                 }
             }
             return;
         }
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.l.getId());
+        TemplateEntity B = glide.r_.a.n.g.s.i().B(this.l.getId());
         if (B != null) {
-            List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new d0(this).getType());
+            List list = (List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new d0(this).getType());
             if (this.C.getLocusAnimBeanList().size() < 2) {
                 if (TextUtils.equals(this.C.getrXtransitionsSel(), "use_locus_anim")) {
                     this.C.setrXtransitionsSel("no_animation");
@@ -6184,8 +6184,8 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             list.remove(this.o);
             list.add(this.o, this.C);
-            B.setBgBeanJson(f.w.a.m.f.a(list));
-            f.r.a.n.g.s.i().H(B);
+            B.setBgBeanJson(glide.w_.a.m.f.a(list));
+            glide.r_.a.n.g.s.i().H(B);
             this.l = B;
             PendantView pendantView = this.p;
             if (pendantView != null) {
@@ -6198,7 +6198,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 if (this.w) {
                     v3("保存成功");
                 } else {
-                    f.w.a.m.b.f("保存成功");
+                    glide.w_.a.m.b.f("保存成功");
                 }
             }
             this.w = false;
@@ -6213,19 +6213,19 @@ public class LocusAnimPop extends BasePopupWindow {
         sb.append("isHaveLocus:");
         boolean z2 = false;
         sb.append(false);
-        f.w.a.m.a.b("aaax", sb.toString());
-        TemplateEntity B = f.r.a.n.g.s.i().B(this.l.getId());
+        glide.w_.a.m.a.b("aaax", sb.toString());
+        TemplateEntity B = glide.r_.a.n.g.s.i().B(this.l.getId());
         if (B != null) {
-            List list = (List) f.w.a.m.f.c().fromJson(B.getBgBeanJson(), new n(this).getType());
+            List list = (List) glide.w_.a.m.f.c().fromJson(B.getBgBeanJson(), new n(this).getType());
             int size = list.size();
             int i2 = this.o;
             if (size > i2 && ((BgBean) list.get(i2)).getLocusAnimBeanList().size() >= 2) {
                 z2 = true;
             }
-            f.w.a.m.a.b("aaax", "bgBeanList.size():" + list.size());
-            f.w.a.m.a.b("aaax", "selBgPosition:" + this.o);
+            glide.w_.a.m.a.b("aaax", "bgBeanList.size():" + list.size());
+            glide.w_.a.m.a.b("aaax", "selBgPosition:" + this.o);
         }
-        f.w.a.m.a.b("aaax", "return isHaveLocus:" + z2);
+        glide.w_.a.m.a.b("aaax", "return isHaveLocus:" + z2);
         return z2;
     }
 
@@ -6234,24 +6234,24 @@ public class LocusAnimPop extends BasePopupWindow {
         float P = m1Var.P();
         float I = m1Var.I();
         float H = m1Var.H();
-        f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_centerX:" + O);
-        f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_centerY:" + P);
-        f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_layerWidth:" + I);
-        f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_layerHeight:" + H);
-        f.w.a.m.a.b("aaax", "lsoCamLayer.getRotation():" + m1Var.Q());
-        if (!f.r.a.g.a.a) {
-            int y2 = f.w.a.m.c.y();
-            f.w.a.m.c.x();
-            if (f.r.a.g.a.c > 0.0f) {
-                List<Float> b2 = f.r.a.g.a.b(y2, f.r.a.g.a.b, f.r.a.g.a.c, f.r.a.g.a.d, O, P);
+        glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_centerX:" + O);
+        glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_centerY:" + P);
+        glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_layerWidth:" + I);
+        glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_layerHeight:" + H);
+        glide.w_.a.m.a.b("aaax", "lsoCamLayer.getRotation():" + m1Var.Q());
+        if (!glide.r_.a.g.a.a) {
+            int y2 = glide.w_.a.m.c.y();
+            glide.w_.a.m.c.x();
+            if (glide.r_.a.g.a.c > 0.0f) {
+                List<Float> b2 = glide.r_.a.g.a.b(y2, glide.r_.a.g.a.b, glide.r_.a.g.a.c, glide.r_.a.g.a.d, O, P);
                 O = b2.get(1).floatValue();
                 P = b2.get(2).floatValue();
                 I *= b2.get(0).floatValue();
                 H *= b2.get(0).floatValue();
-                f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_centerX:" + O);
-                f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_centerY:" + P);
-                f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_layerWidth:" + I);
-                f.w.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_layerHeight:" + H);
+                glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_centerX:" + O);
+                glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_centerY:" + P);
+                glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_layerWidth:" + I);
+                glide.w_.a.m.a.b("aaax", "locusPop_saveFullScreenPosition_修改_layerHeight:" + H);
             }
         }
         locusanimbean.setCenterX(O);
@@ -6273,9 +6273,9 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public final void k3() {
-        this.tvLocus.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvLocus.setTextColor(glide.w_.a.m.c.p(2131099969));
         this.viewLocus.setVisibility(4);
-        this.tvFixedPoint.setTextColor(f.w.a.m.c.p(2131099838));
+        this.tvFixedPoint.setTextColor(glide.w_.a.m.c.p(2131099838));
         this.viewFixedPoint.setVisibility(0);
         this.llLocusData.setVisibility(8);
         this.llFixedPointData.setVisibility(0);
@@ -6299,9 +6299,9 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public final void m3() {
-        this.tvLocus.setTextColor(f.w.a.m.c.p(2131099838));
+        this.tvLocus.setTextColor(glide.w_.a.m.c.p(2131099838));
         this.viewLocus.setVisibility(0);
-        this.tvFixedPoint.setTextColor(f.w.a.m.c.p(2131099969));
+        this.tvFixedPoint.setTextColor(glide.w_.a.m.c.p(2131099969));
         this.viewFixedPoint.setVisibility(4);
         this.llLocusData.setVisibility(0);
         this.llFixedPointData.setVisibility(8);
@@ -6317,12 +6317,12 @@ public class LocusAnimPop extends BasePopupWindow {
             return;
         }
         if (m2()) {
-            f.w.a.m.b.f("请播放完动画后在操作挂件");
+            glide.w_.a.m.b.f("请播放完动画后在操作挂件");
             return;
         }
-        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) f.w.a.m.f.b(f.w.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
+        PendantCustomEntity pendantCustomEntity = (PendantCustomEntity) glide.w_.a.m.f.b(glide.w_.a.m.f.a(relevancePendantBean), PendantCustomEntity.class);
         pendantCustomEntity.setRelevance(true);
-        this.p.k(pendantCustomEntity, f.r.a.n.d.j(relevancePendantBean.getTier()));
+        this.p.k(pendantCustomEntity, glide.r_.a.n.d.j(relevancePendantBean.getTier()));
     }
 
     public boolean o2() {
@@ -6453,17 +6453,17 @@ public class LocusAnimPop extends BasePopupWindow {
         }
         if (!TextUtils.equals(this.B, str)) {
             List<BgBean.locusAnimBean> locusAnimBeanList = this.C.getLocusAnimBeanList();
-            PendantCustomEntity j2 = f.r.a.n.d.j("A");
+            PendantCustomEntity j2 = glide.r_.a.n.d.j("A");
             ArrayList arrayList = new ArrayList();
-            PendantCustomEntity j3 = f.r.a.n.d.j("B");
+            PendantCustomEntity j3 = glide.r_.a.n.d.j("B");
             ArrayList arrayList2 = new ArrayList();
-            PendantCustomEntity j4 = f.r.a.n.d.j("C");
+            PendantCustomEntity j4 = glide.r_.a.n.d.j("C");
             ArrayList arrayList3 = new ArrayList();
-            PendantCustomEntity j5 = f.r.a.n.d.j("U");
+            PendantCustomEntity j5 = glide.r_.a.n.d.j("U");
             ArrayList arrayList4 = new ArrayList();
-            PendantCustomEntity j6 = f.r.a.n.d.j("V");
+            PendantCustomEntity j6 = glide.r_.a.n.d.j("V");
             ArrayList arrayList5 = new ArrayList();
-            PendantCustomEntity j7 = f.r.a.n.d.j("W");
+            PendantCustomEntity j7 = glide.r_.a.n.d.j("W");
             ArrayList arrayList6 = new ArrayList();
             Iterator<BgBean.RelevancePendantBean> it2 = this.C.getRelevancePendantBeanList().iterator();
             while (it2.hasNext()) {
@@ -6635,10 +6635,10 @@ public class LocusAnimPop extends BasePopupWindow {
         m1 l2;
         switch (view.getId()) {
             case R.id.iv_help /* 2131362526 */:
-                f.r.a.h.c.a(f.r.a.h.c.e);
+                glide.r_.a.h.c.a(glide.r_.a.h.c.e);
                 break;
             case R.id.iv_locus_help /* 2131362576 */:
-                f.r.a.p.h0.a.c((BaseActivity) i(), "ydgj_help");
+                glide.r_.a.p.h0.a.c((BaseActivity) i(), "ydgj_help");
                 break;
             case R.id.iv_show_locus /* 2131362740 */:
                 this.y = !this.y;
@@ -6671,13 +6671,13 @@ public class LocusAnimPop extends BasePopupWindow {
                 K1();
                 break;
             case R.id.ll_follow /* 2131363124 */:
-                if (!(!f.r.a.n.d.u(this.B))) {
+                if (!(!glide.r_.a.n.d.u(this.B))) {
                     D3(false);
-                    f.w.a.m.b.f("已取消本层挂件跟随人像");
+                    glide.w_.a.m.b.f("已取消本层挂件跟随人像");
                     break;
                 } else {
-                    if (!f.w.a.b.b.s()) {
-                        f.r.a.g.e.d(f.r.a.g.e.b0);
+                    if (!glide.w_.a.b.b.s()) {
+                        glide.r_.a.g.e.d(glide.r_.a.g.e.b0);
                         return;
                     }
                     TipPop tipPop = new TipPop(i());
@@ -6740,7 +6740,7 @@ public class LocusAnimPop extends BasePopupWindow {
                         break;
                     }
                 } else {
-                    f.w.a.m.b.f("至少需要两个点才可以另存为轨迹模板");
+                    glide.w_.a.m.b.f("至少需要两个点才可以另存为轨迹模板");
                     return;
                 }
                 break;
@@ -6762,12 +6762,12 @@ public class LocusAnimPop extends BasePopupWindow {
                 }
             case R.id.tv_save /* 2131365280 */:
                 if (TextUtils.equals(this.B, "P") && this.X0 != null) {
-                    List list = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.r), new s(this).getType());
+                    List list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.r), new s(this).getType());
                     Iterator it = list.iterator();
                     while (it.hasNext()) {
                         ((BgBean.locusAnimBean) it.next()).setSelTag(false);
                     }
-                    this.X0.setLocusBeanListJson(f.w.a.m.f.a(list));
+                    this.X0.setLocusBeanListJson(glide.w_.a.m.f.a(list));
                     g1 g1Var = this.G;
                     if (g1Var != null) {
                         g1Var.d(this.X0);
@@ -6790,7 +6790,7 @@ public class LocusAnimPop extends BasePopupWindow {
                 i3(true);
                 break;
             case R.id.tv_sel_locus /* 2131365321 */:
-                f.r.a.d.y yVar = new f.r.a.d.y(4);
+                glide.r_.a.d.y yVar = new glide.r_.a.d.y(4);
                 yVar.k(false);
                 q.a.a.c.c().l(yVar);
                 this.llRootView.setVisibility(8);
@@ -6804,9 +6804,9 @@ public class LocusAnimPop extends BasePopupWindow {
                 if (TextUtils.equals("P", this.B)) {
                     l2 = this.n.getCameraLayer();
                 } else {
-                    l2 = f.r.a.p.x.l(this.B);
+                    l2 = glide.r_.a.p.x.l(this.B);
                     if (l2 == null) {
-                        f.w.a.m.b.f("请先选择挂件");
+                        glide.w_.a.m.b.f("请先选择挂件");
                         return;
                     }
                 }
@@ -6843,7 +6843,7 @@ public class LocusAnimPop extends BasePopupWindow {
             case R.id.tv_tag_copy /* 2131365430 */:
                 if (e2() != -1) {
                     M1();
-                    BgBean.locusAnimBean locusanimbean2 = (BgBean.locusAnimBean) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.r.get(e2())), BgBean.locusAnimBean.class);
+                    BgBean.locusAnimBean locusanimbean2 = (BgBean.locusAnimBean) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.r.get(e2())), BgBean.locusAnimBean.class);
                     this.u = this.r.size() + 1;
                     L1(locusanimbean2);
                     locusanimbean2.setCreateTime(System.currentTimeMillis());
@@ -6868,7 +6868,7 @@ public class LocusAnimPop extends BasePopupWindow {
                     if (this.w) {
                         v3("请选中标记点后在操作");
                     } else {
-                        f.w.a.m.b.f("请选中标记点后在操作");
+                        glide.w_.a.m.b.f("请选中标记点后在操作");
                     }
                     this.w = false;
                     return;
@@ -6880,14 +6880,14 @@ public class LocusAnimPop extends BasePopupWindow {
                     String str2 = "您确定要删除当前选中的标记点" + str + "吗？";
                     int indexOf = str2.indexOf(str);
                     SpannableString spannableString = new SpannableString(str2);
-                    spannableString.setSpan(new ForegroundColorSpan(f.w.a.m.c.p(2131099838)), indexOf, str.length() + indexOf, 17);
+                    spannableString.setSpan(new ForegroundColorSpan(glide.w_.a.m.c.p(2131099838)), indexOf, str.length() + indexOf, 17);
                     TipPop tipPop2 = new TipPop(i());
                     tipPop2.l0(spannableString);
                     tipPop2.p0(new w());
                     tipPop2.a0();
                     break;
                 } else {
-                    f.w.a.m.b.f("请选中标记点后在操作");
+                    glide.w_.a.m.b.f("请选中标记点后在操作");
                     return;
                 }
             case R.id.tv_tag_play /* 2131365437 */:
@@ -6915,7 +6915,7 @@ public class LocusAnimPop extends BasePopupWindow {
                     if (this.w) {
                         v3("请选中标记点后在操作");
                     } else {
-                        f.w.a.m.b.f("请选中标记点后在操作");
+                        glide.w_.a.m.b.f("请选中标记点后在操作");
                     }
                     this.w = false;
                     return;
@@ -6941,12 +6941,12 @@ public class LocusAnimPop extends BasePopupWindow {
                 }
                 BgBean.RelevancePendantBean next = it.next();
                 if (this.I0 == next.getId()) {
-                    next.setLocusAnimBeanList((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new m0(this).getType()));
+                    next.setLocusAnimBeanList((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new m0(this).getType()));
                     break;
                 }
             }
         } else {
-            this.C.setLocusAnimBeanList((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new l0(this).getType()));
+            this.C.setLocusAnimBeanList((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new l0(this).getType()));
             this.Q0 = this.C.isLoopLocusAnim();
         }
         for (int i2 = 0; i2 < this.C.getLocusAnimBeanList().size(); i2++) {
@@ -6955,19 +6955,19 @@ public class LocusAnimPop extends BasePopupWindow {
                 this.C.getLocusAnimBeanList().get(i2).setSelTag(true);
             }
         }
-        PendantCustomEntity j2 = f.r.a.n.d.j("A");
-        PendantCustomEntity j3 = f.r.a.n.d.j("B");
-        PendantCustomEntity j4 = f.r.a.n.d.j("C");
-        PendantCustomEntity j5 = f.r.a.n.d.j("U");
-        PendantCustomEntity j6 = f.r.a.n.d.j("V");
-        PendantCustomEntity j7 = f.r.a.n.d.j("W");
+        PendantCustomEntity j2 = glide.r_.a.n.d.j("A");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("B");
+        PendantCustomEntity j4 = glide.r_.a.n.d.j("C");
+        PendantCustomEntity j5 = glide.r_.a.n.d.j("U");
+        PendantCustomEntity j6 = glide.r_.a.n.d.j("V");
+        PendantCustomEntity j7 = glide.r_.a.n.d.j("W");
         for (BgBean.RelevancePendantBean relevancePendantBean : this.C.getRelevancePendantBeanList()) {
             relevancePendantBean.setSel(false);
-            Iterator<PendantCustomEntity> it2 = f.r.a.n.d.g().iterator();
+            Iterator<PendantCustomEntity> it2 = glide.r_.a.n.d.g().iterator();
             while (it2.hasNext()) {
                 if (relevancePendantBean.getId() == it2.next().getId().longValue()) {
                     relevancePendantBean.setSel(true);
-                    f.w.a.m.a.b("aatt", "pendantBean.getPendantName():" + relevancePendantBean.getPendantName());
+                    glide.w_.a.m.a.b("aatt", "pendantBean.getPendantName():" + relevancePendantBean.getPendantName());
                 }
             }
             if (j2 != null && j2.getId().longValue() == relevancePendantBean.getId()) {
@@ -7025,16 +7025,16 @@ public class LocusAnimPop extends BasePopupWindow {
                 }
             }
         }
-        String s2 = f.r.a.n.d.s(this.C.getPendantTierShowHideInfo());
+        String s2 = glide.r_.a.n.d.s(this.C.getPendantTierShowHideInfo());
         if (TextUtils.equals(s2, this.C.getPendantTierShowHideInfo())) {
-            a2 = f.w.a.m.f.a(this.C);
+            a2 = glide.w_.a.m.f.a(this.C);
         } else {
-            BgBean bgBean = (BgBean) f.w.a.m.f.c().fromJson(f.w.a.m.f.a(this.C), BgBean.class);
+            BgBean bgBean = (BgBean) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.a(this.C), BgBean.class);
             bgBean.setPendantTierShowHideInfo(s2);
-            a2 = f.w.a.m.f.a(bgBean);
+            a2 = glide.w_.a.m.f.a(bgBean);
         }
         r3('D' + a2);
-        f.t.a.f.f("aatt").f("selBgBean:" + a2);
+        glide.t_.a.f.f("aatt").f("selBgBean:" + a2);
     }
 
     public boolean q2() {
@@ -7045,7 +7045,7 @@ public class LocusAnimPop extends BasePopupWindow {
         ControllerService s2 = ((MyApp) CommonApp.e()).s();
         if (s2 != null && s2.v() == 1 && s2.x() == 3) {
             s2.C(i2);
-            f.w.a.m.a.a("sendMessageToClient_message:" + i2);
+            glide.w_.a.m.a.a("sendMessageToClient_message:" + i2);
         }
     }
 
@@ -7061,7 +7061,7 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void refreshFollow(f.r.a.d.p pVar) {
+    public void refreshFollow(glide.r_.a.d.p pVar) {
         if (pVar.a().equals("follow_change")) {
             i2();
         }
@@ -7072,11 +7072,11 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     public final PendantCustomEntity s3() {
-        PendantCustomEntity j2 = f.r.a.n.d.j(this.B);
+        PendantCustomEntity j2 = glide.r_.a.n.d.j(this.B);
         if (j2 != null) {
-            f.w.a.m.a.b("aatt", "entity.isRelevance():" + j2.isRelevance());
-            f.r.a.d.k kVar = new f.r.a.d.k(-1);
-            kVar.e(f.w.a.m.f.a(j2));
+            glide.w_.a.m.a.b("aatt", "entity.isRelevance():" + j2.isRelevance());
+            glide.r_.a.d.k kVar = new glide.r_.a.d.k(-1);
+            kVar.e(glide.w_.a.m.f.a(j2));
             kVar.f(2);
             q.a.a.c.c().l(kVar);
         }
@@ -7167,15 +7167,15 @@ public class LocusAnimPop extends BasePopupWindow {
     }
 
     @q.a.a.l(threadMode = ThreadMode.MAIN)
-    public void tierPendantChangeEvent(f.r.a.d.v0 v0Var) {
+    public void tierPendantChangeEvent(glide.r_.a.d.v0 v0Var) {
         if (v0Var.a() == 0) {
             if (this.F != null && o()) {
                 this.F.a(this.B);
             }
-            f.w.a.m.a.b("aatt", "event.getPendantTier():" + v0Var.c());
+            glide.w_.a.m.a.b("aatt", "event.getPendantTier():" + v0Var.c());
             if (TextUtils.equals(v0Var.c(), this.B)) {
                 this.A.notifyDataSetChanged();
-                PendantCustomEntity j2 = f.r.a.n.d.j(this.B);
+                PendantCustomEntity j2 = glide.r_.a.n.d.j(this.B);
                 if (j2 != null) {
                     this.r.clear();
                     Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
@@ -7185,7 +7185,7 @@ public class LocusAnimPop extends BasePopupWindow {
                         }
                         BgBean.RelevancePendantBean next = it.next();
                         if (j2.getId().longValue() == next.getId()) {
-                            this.r.addAll((List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(next.getLocusAnimBeanList()), new b0(this).getType()));
+                            this.r.addAll((List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(next.getLocusAnimBeanList()), new b0(this).getType()));
                             this.I0 = next.getId();
                             break;
                         }
@@ -7195,7 +7195,7 @@ public class LocusAnimPop extends BasePopupWindow {
                     X1();
                     p3();
                 } else {
-                    List<BgBean.locusAnimBean> list = (List) f.w.a.m.f.c().fromJson(f.w.a.m.f.c().toJson(this.r), new c0(this).getType());
+                    List<BgBean.locusAnimBean> list = (List) glide.w_.a.m.f.c().fromJson(glide.w_.a.m.f.c().toJson(this.r), new c0(this).getType());
                     Iterator<BgBean.RelevancePendantBean> it2 = this.C.getRelevancePendantBeanList().iterator();
                     while (true) {
                         if (!it2.hasNext()) {
@@ -7240,12 +7240,12 @@ public class LocusAnimPop extends BasePopupWindow {
         sb.append("_");
         sb.append(this.s0);
         String sb2 = sb.toString();
-        PendantCustomEntity j2 = f.r.a.n.d.j("A");
-        PendantCustomEntity j3 = f.r.a.n.d.j("B");
-        PendantCustomEntity j4 = f.r.a.n.d.j("C");
-        PendantCustomEntity j5 = f.r.a.n.d.j("U");
-        PendantCustomEntity j6 = f.r.a.n.d.j("V");
-        PendantCustomEntity j7 = f.r.a.n.d.j("W");
+        PendantCustomEntity j2 = glide.r_.a.n.d.j("A");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("B");
+        PendantCustomEntity j4 = glide.r_.a.n.d.j("C");
+        PendantCustomEntity j5 = glide.r_.a.n.d.j("U");
+        PendantCustomEntity j6 = glide.r_.a.n.d.j("V");
+        PendantCustomEntity j7 = glide.r_.a.n.d.j("W");
         boolean isOpenVoice = j2 != null ? j2.getIsOpenVoice() : false;
         boolean isOpenVoice2 = j3 != null ? j3.getIsOpenVoice() : false;
         boolean isOpenVoice3 = j4 != null ? j4.getIsOpenVoice() : false;
@@ -7254,7 +7254,7 @@ public class LocusAnimPop extends BasePopupWindow {
         boolean isOpenVoice6 = j7 != null ? j7.getIsOpenVoice() : false;
         StringBuilder sb3 = new StringBuilder();
         sb3.append("&");
-        sb3.append(f.r.a.n.d.u("A"));
+        sb3.append(glide.r_.a.n.d.u("A"));
         sb3.append("_");
         sb3.append(isOpenVoice);
         sb3.append("_");
@@ -7266,7 +7266,7 @@ public class LocusAnimPop extends BasePopupWindow {
         String sb4 = sb3.toString();
         StringBuilder sb5 = new StringBuilder();
         sb5.append("&");
-        sb5.append(f.r.a.n.d.u("B"));
+        sb5.append(glide.r_.a.n.d.u("B"));
         sb5.append("_");
         sb5.append(isOpenVoice2);
         sb5.append("_");
@@ -7278,7 +7278,7 @@ public class LocusAnimPop extends BasePopupWindow {
         String sb6 = sb5.toString();
         StringBuilder sb7 = new StringBuilder();
         sb7.append("&");
-        sb7.append(f.r.a.n.d.u("C"));
+        sb7.append(glide.r_.a.n.d.u("C"));
         sb7.append("_");
         sb7.append(isOpenVoice3);
         sb7.append("_");
@@ -7290,7 +7290,7 @@ public class LocusAnimPop extends BasePopupWindow {
         String sb8 = sb7.toString();
         StringBuilder sb9 = new StringBuilder();
         sb9.append("&");
-        sb9.append(f.r.a.n.d.u("U"));
+        sb9.append(glide.r_.a.n.d.u("U"));
         sb9.append("_");
         sb9.append(isOpenVoice4);
         sb9.append("_");
@@ -7302,7 +7302,7 @@ public class LocusAnimPop extends BasePopupWindow {
         String sb10 = sb9.toString();
         StringBuilder sb11 = new StringBuilder();
         sb11.append("&");
-        sb11.append(f.r.a.n.d.u("V"));
+        sb11.append(glide.r_.a.n.d.u("V"));
         sb11.append("_");
         sb11.append(isOpenVoice5);
         sb11.append("_");
@@ -7314,7 +7314,7 @@ public class LocusAnimPop extends BasePopupWindow {
         String sb12 = sb11.toString();
         StringBuilder sb13 = new StringBuilder();
         sb13.append("&");
-        sb13.append(f.r.a.n.d.u("W"));
+        sb13.append(glide.r_.a.n.d.u("W"));
         sb13.append("_");
         sb13.append(isOpenVoice6);
         sb13.append("_");
@@ -7333,10 +7333,10 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public final void v2(int i2) {
         long j2;
-        if (this.I && f.r.a.n.d.u("A")) {
+        if (this.I && glide.r_.a.n.d.u("A")) {
             return;
         }
-        PendantCustomEntity j3 = f.r.a.n.d.j("A");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("A");
         ArrayList arrayList = new ArrayList();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -7434,13 +7434,13 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             this.q.notifyDataSetChanged();
             this.rvLocus.scrollToPosition(this.t0);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.t0);
             q.a.a.c.c().l(yVar);
         }
         N1();
         BgBean.locusAnimBean locusanimbean = (BgBean.locusAnimBean) arrayList.get(this.t0);
-        m1 l2 = f.r.a.p.x.l("A");
+        m1 l2 = glide.r_.a.p.x.l("A");
         if (l2 == null) {
             return;
         }
@@ -7489,10 +7489,10 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public final void w2(int i2) {
         long j2;
-        if (this.I && f.r.a.n.d.u("B")) {
+        if (this.I && glide.r_.a.n.d.u("B")) {
             return;
         }
-        PendantCustomEntity j3 = f.r.a.n.d.j("B");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("B");
         ArrayList arrayList = new ArrayList();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -7590,13 +7590,13 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             this.q.notifyDataSetChanged();
             this.rvLocus.scrollToPosition(this.u0);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.u0);
             q.a.a.c.c().l(yVar);
         }
         O1();
         BgBean.locusAnimBean locusanimbean = (BgBean.locusAnimBean) arrayList.get(this.u0);
-        m1 l2 = f.r.a.p.x.l("B");
+        m1 l2 = glide.r_.a.p.x.l("B");
         if (l2 == null) {
             return;
         }
@@ -7648,10 +7648,10 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public final void x2(int i2) {
         long j2;
-        if (this.I && f.r.a.n.d.u("C")) {
+        if (this.I && glide.r_.a.n.d.u("C")) {
             return;
         }
-        PendantCustomEntity j3 = f.r.a.n.d.j("C");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("C");
         ArrayList arrayList = new ArrayList();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -7749,13 +7749,13 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             this.q.notifyDataSetChanged();
             this.rvLocus.scrollToPosition(this.v0);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.v0);
             q.a.a.c.c().l(yVar);
         }
         P1();
         BgBean.locusAnimBean locusanimbean = (BgBean.locusAnimBean) arrayList.get(this.v0);
-        m1 l2 = f.r.a.p.x.l("C");
+        m1 l2 = glide.r_.a.p.x.l("C");
         if (l2 == null) {
             return;
         }
@@ -7815,7 +7815,7 @@ public class LocusAnimPop extends BasePopupWindow {
         while (true) {
             PendantTierBean pendantTierBean9 = pendantTierBean3;
             if (!it2.hasNext()) {
-                List<String> d2 = f.r.a.p.d0.d(this.H0);
+                List<String> d2 = glide.r_.a.p.d0.d(this.H0);
                 this.E.clear();
                 Iterator<String> it3 = d2.iterator();
                 while (it3.hasNext()) {
@@ -8017,10 +8017,10 @@ public class LocusAnimPop extends BasePopupWindow {
 
     public final void z2(int i2) {
         long j2;
-        if (this.I && f.r.a.n.d.u("U")) {
+        if (this.I && glide.r_.a.n.d.u("U")) {
             return;
         }
-        PendantCustomEntity j3 = f.r.a.n.d.j("U");
+        PendantCustomEntity j3 = glide.r_.a.n.d.j("U");
         ArrayList arrayList = new ArrayList();
         Iterator<BgBean.RelevancePendantBean> it = this.C.getRelevancePendantBeanList().iterator();
         while (true) {
@@ -8118,13 +8118,13 @@ public class LocusAnimPop extends BasePopupWindow {
             }
             this.q.notifyDataSetChanged();
             this.rvLocus.scrollToPosition(this.w0);
-            f.r.a.d.y yVar = new f.r.a.d.y(2);
+            glide.r_.a.d.y yVar = new glide.r_.a.d.y(2);
             yVar.l(this.w0);
             q.a.a.c.c().l(yVar);
         }
         R1();
         BgBean.locusAnimBean locusanimbean = (BgBean.locusAnimBean) arrayList.get(this.w0);
-        m1 l2 = f.r.a.p.x.l("U");
+        m1 l2 = glide.r_.a.p.x.l("U");
         if (l2 == null) {
             return;
         }
@@ -8181,11 +8181,11 @@ public class LocusAnimPop extends BasePopupWindow {
         Code decompiled incorrectly, please refer to instructions dump.
         To view partially-correct add '--show-bad-code' argument
     */
-    public void z3(f.r.a.d.k r22) {
+    public void z3(glide.r_.a.d.k r22) {
         /*
             Method dump skipped, instructions count: 3220
             To view this dump add '--comments-level debug' option
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.pop.LocusAnimPop.z3(f.r.a.d.k):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.luxin.yichuang.pop.LocusAnimPop.z3(glide.r_.a.d.k):void");
     }
 }

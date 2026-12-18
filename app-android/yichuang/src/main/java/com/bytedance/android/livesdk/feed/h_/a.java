@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.h;
+package com.bytedance.android.livesdk.feed.h_;
 
 import android.os.Bundle;
 import androidx.lifecycle.Observer;
@@ -60,12 +60,12 @@ public class a extends ILiveRoomListProvider implements IPullable<Integer>, Need
         }
     }
 
-    public a(com.bytedance.android.livesdk.feed.k.c cVar, com.bytedance.android.livesdk.feed.c.b bVar) {
-        com.bytedance.android.livesdk.feed.c.b bVar2 = (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite");
+    public a(com.bytedance.android.livesdk.feed.k_.c cVar, com.bytedance.android.livesdk.feed.c_.b bVar) {
+        com.bytedance.android.livesdk.feed.c_.b bVar2 = (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite");
         this.b = new ArrayList();
         this.c = new ArrayList();
         this.e = null;
-        this.f = new PagedList.Callback() { // from class: com.bytedance.android.livesdk.feed.h.a.1
+        this.f = new PagedList.Callback() { // from class: com.bytedance.android.livesdk.feed.h_.a.1
             public void onChanged(int i, int i2) {
                 a();
             }
@@ -83,13 +83,13 @@ public class a extends ILiveRoomListProvider implements IPullable<Integer>, Need
                 a.this.dispatchChange();
             }
         };
-        Observer<PagedList<FeedItem>> observer = new Observer() { // from class: com.bytedance.android.livesdk.feed.h.-$$Lambda$a$Q1r6VIsI_HoXnhNK2zb1ZiCxLcQ
+        Observer<PagedList<FeedItem>> observer = new Observer() { // from class: com.bytedance.android.livesdk.feed.h_.-$$Lambda$a$Q1r6VIsI_HoXnhNK2zb1ZiCxLcQ
             public final void onChanged(Object obj) {
                 a.this.a((PagedList) obj);
             }
         };
         this.g = observer;
-        Observer<com.bytedance.android.live.core.d.b> observer2 = new Observer() { // from class: com.bytedance.android.livesdk.feed.h.-$$Lambda$a$qN29EJtPJDKaSURlEVByN16HQMU
+        Observer<com.bytedance.android.live.core.d.b> observer2 = new Observer() { // from class: com.bytedance.android.livesdk.feed.h_.-$$Lambda$a$qN29EJtPJDKaSURlEVByN16HQMU
             public final void onChanged(Object obj) {
                 a.this.a((com.bytedance.android.live.core.d.b) obj);
             }
@@ -214,7 +214,7 @@ public class a extends ILiveRoomListProvider implements IPullable<Integer>, Need
         if (feedRepository == null || (b = feedRepository.b(String.valueOf(j))) == null || (indexOf = this.a.f().indexOf(b)) < 0 || this.a.query() == null || this.a.query().b == null) {
             return;
         }
-        ((com.bytedance.android.livesdk.feed.k.b) ZeusTransformUtils.preCheckCast(this.a.query().b, com.bytedance.android.livesdk.feed.k.b.class, "com.byted.broadcast.lite")).a.setValue(Integer.valueOf(indexOf));
+        ((com.bytedance.android.livesdk.feed.k_.b) ZeusTransformUtils.preCheckCast(this.a.query().b, com.bytedance.android.livesdk.feed.k_.b.class, "com.byted.broadcast.lite")).a.setValue(Integer.valueOf(indexOf));
     }
 
     public void alterSpecificItem(int i, FeedItem feedItem) {

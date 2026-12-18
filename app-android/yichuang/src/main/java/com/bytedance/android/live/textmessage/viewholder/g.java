@@ -12,7 +12,7 @@ import com.bytedance.android.live.base.model.ImageModel;
 import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.network.api.INetworkService;
-import com.bytedance.android.live.textmessage.f.a;
+import com.bytedance.android.live.textmessage.f.a_;
 import com.bytedance.android.live.textmessage.model.x;
 import com.bytedance.android.live.textmessage.viewholder.config.TextConfig;
 import com.bytedance.android.live.textmessage.widget.TextMessagePreLayoutView;

@@ -52,7 +52,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
                 MultiPKLastResultWidget multiPKLastResultWidget = MultiPKLastResultWidget.this;
                 if (MultiPKLastResultWidget.a(multiPKLastResultWidget, (Map) ZeusTransformUtils.preCheckCast(multiPKLastResultWidget.e.e().getValue(), Map.class, "com.byted.broadcast.lite"))) {
                     MultiPKLastResultWidget.this.e.g().a(true);
-                    com.bytedance.android.live.core.b.a.e(MultiAnchorPkDataContext.b.a(), "show last result from pkStateObserver");
+                    com.bytedance.android.live.core.b_.a.e(MultiAnchorPkDataContext.b.a(), "show last result from pkStateObserver");
                     MultiPKLastResultWidget.this.g.b(true);
                     MultiPKLastResultWidget.this.a.clear();
                     List list = MultiPKLastResultWidget.this.a;
@@ -64,7 +64,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
                     return;
                 }
             }
-            com.bytedance.android.live.core.b.a.e(MultiAnchorPkDataContext.b.a(), "hide last result from pkStateObserver");
+            com.bytedance.android.live.core.b_.a.e(MultiAnchorPkDataContext.b.a(), "hide last result from pkStateObserver");
             MultiPKLastResultWidget.this.e.g().a(false);
             MultiPKLastResultWidget.this.g.b(false);
         }
@@ -84,7 +84,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
         public final void a(Boolean bool) {
             List a;
             if (l.a(bool, true) && MultiPKLastResultWidget.this.e.a() == j.a()) {
-                com.bytedance.android.live.core.b.a.e(MultiAnchorPkDataContext.b.a(), "show last result from showResultObserver");
+                com.bytedance.android.live.core.b_.a.e(MultiAnchorPkDataContext.b.a(), "show last result from showResultObserver");
                 MultiPKLastResultWidget.this.e.g().a(true);
                 MultiPKLastResultWidget.this.g.b(true);
                 MultiPKLastResultWidget.this.a.clear();
@@ -130,7 +130,7 @@ public final class MultiPKLastResultWidget extends RoomWidget {
             List<e> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, "com.byted.broadcast.lite");
             super.a(list2);
             if (MultiPKLastResultWidget.a(MultiPKLastResultWidget.this, list2)) {
-                com.bytedance.android.live.core.b.a.e(MultiAnchorPkDataContext.b.a(), "hide last result from onlineListChanged");
+                com.bytedance.android.live.core.b_.a.e(MultiAnchorPkDataContext.b.a(), "hide last result from onlineListChanged");
                 MultiPKLastResultWidget.this.e.g().a(false);
                 MultiPKLastResultWidget.this.g.b(false);
             }

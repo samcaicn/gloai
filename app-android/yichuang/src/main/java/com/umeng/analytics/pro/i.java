@@ -110,7 +110,7 @@ public class i {
                 if (TextUtils.isEmpty(multiProcessSP2)) {
                     UMUtils.setMultiProcessSP(d, h, c(f));
                 } else {
-                    if (f.equals(d(multiProcessSP2))) {
+                    if (glide.equals(d(multiProcessSP2))) {
                         return;
                     }
                     b(true, false);
@@ -1310,9 +1310,9 @@ public class i {
 
     private void a(String str, JSONObject jSONObject, SQLiteDatabase sQLiteDatabase) {
         try {
-            long longValue = ((Long) jSONObject.opt(e.d.a.g)).longValue();
+            long longValue = ((Long) jSONObject.opt(e.d.a_.g)).longValue();
             long j = 0;
-            Object opt = jSONObject.opt(e.d.a.h);
+            Object opt = jSONObject.opt(e.d.a_.h);
             if (opt != null && (opt instanceof Long)) {
                 j = ((Long) opt).longValue();
             }
@@ -1323,7 +1323,7 @@ public class i {
             if (optJSONObject2 != null && optJSONObject2.length() > 0) {
                 str2 = c(optJSONObject2.toString());
             }
-            sQLiteDatabase.execSQL("update __sd set __f=\"" + longValue + "\", " + e.d.a.h + "=\"" + j + "\", __sp=\"" + c2 + "\", __pp=\"" + str2 + "\" where __ii=\"" + str + "\"");
+            sQLiteDatabase.execSQL("update __sd set __f=\"" + longValue + "\", " + e.d.a_.h + "=\"" + j + "\", __sp=\"" + c2 + "\", __pp=\"" + str2 + "\" where __ii=\"" + str + "\"");
         } catch (Throwable unused) {
         }
     }

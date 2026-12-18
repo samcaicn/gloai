@@ -50,9 +50,6 @@ public class Tfcc {
 
         private int q;
 
-        public static a valueOf(String str) {
-            return (a) ZeusTransformUtils.preCheckCast(Enum.valueOf(a.class, str), a.class, "com.byted.broadcast.lite");
-        }
 
         a(int i) {
             this.q = 0;

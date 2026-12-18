@@ -2,7 +2,7 @@ package com.bytedance.sdk.component.b;
 
 import com.bytedance.sdk.component.a.b.t;
 import com.bytedance.sdk.component.a.b.v;
-import com.bytedance.sdk.component.b.b.c;
+import com.bytedance.sdk.component.b.b_.c;
 import com.bytedance.sdk.component.b.c.f;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,8 +29,8 @@ public class a {
         return new c(this.a);
     }
 
-    public com.bytedance.sdk.component.b.b.a b() {
-        return new com.bytedance.sdk.component.b.b.a(this.a);
+    public com.bytedance.sdk.component.b.b_.a b() {
+        return new com.bytedance.sdk.component.b.b_.a(this.a);
     }
 
     /* compiled from: NetClient.java */

@@ -470,7 +470,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
         }
         Room room = this.i;
         if (room != null) {
-            PkFeedbackApi pkFeedbackApi = (PkFeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PkFeedbackApi.class), PkFeedbackApi.class, "com.byted.broadcast.lite");
+            PkFeedbackApi pkFeedbackApi = (PkFeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PkFeedbackApi.class), PkFeedbackApi.class, "com.byted.broadcast.lite");
             String str = this.k;
             long id = room.getId();
             long j2 = this.n;
@@ -745,7 +745,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
             }
             View.OnClickListener f = PkFeedbackDialog.this.getF();
             if (f != null) {
-                f.onClick(view);
+                glide.onClick(view);
             }
         }
     }
@@ -768,7 +768,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
             ((com.bytedance.android.live.liveinteract.pk.b.c) ZeusTransformUtils.preCheckCast(this.f4626b.a, com.bytedance.android.live.liveinteract.pk.b.c.class, "com.byted.broadcast.lite")).a("window", "1in1_oncemore");
             View.OnClickListener f = PkFeedbackDialog.this.getF();
             if (f != null) {
-                f.onClick(view);
+                glide.onClick(view);
             }
         }
     }
@@ -991,7 +991,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("feedback_type", ((PkFeedbackView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.pk_feedback, "id", "pk_feedback")), PkFeedbackView.class, "com.byted.broadcast.lite")).getSelectTagType());
         JSONObject jSONObject = new JSONObject();
         if (this.h) {
-            jSONObject.put("vendor", com.bytedance.android.live.liveinteract.api.c.c.a());
+            jSONObject.put("vendor", com.bytedance.android.live.liveinteract.api.c_.c.a());
             jSONObject.put("is_client_mixstream", h2.K == 1);
             Room room3 = this.i;
             if (room3 == null || (liveMode = room3.getStreamType()) == null) {
@@ -1003,7 +1003,7 @@ public final class PkFeedbackDialog extends com.bytedance.android.livesdk.LiveDi
         ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("extra_str", jSONObject.toString());
         w.a aVar = new w.a();
         aVar.a = ((PkFeedbackView) ZeusTransformUtils.preCheckCast(_$_findCachedViewById(ZeusTransformUtils.mapRes(R.id.pk_feedback, "id", "pk_feedback")), PkFeedbackView.class, "com.byted.broadcast.lite")).getM();
-        ((y) ZeusTransformUtils.preCheckCast(((PkFeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(PkFeedbackApi.class), PkFeedbackApi.class, "com.byted.broadcast.lite")).feedback((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new q(aVar), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(r.f4642a, Consumer.class, "com.byted.broadcast.lite"));
+        ((y) ZeusTransformUtils.preCheckCast(((PkFeedbackApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(PkFeedbackApi.class), PkFeedbackApi.class, "com.byted.broadcast.lite")).feedback((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as((ObservableConverter) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.core.rxutils.autodispose.d.a((FragmentActivity) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getActivity(), "com.byted.broadcast.lite"), FragmentActivity.class, "com.byted.broadcast.lite")), ObservableConverter.class, "com.byted.broadcast.lite")), y.class, "com.byted.broadcast.lite")).a((Consumer) ZeusTransformUtils.preCheckCast(new q(aVar), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(r.f4642a, Consumer.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: private */

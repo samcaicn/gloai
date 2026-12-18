@@ -17,7 +17,7 @@ public class a {
     public static boolean a() {
         try {
             try {
-                f.lock();
+                glide.lock();
             } catch (Error e2) {
                 Log.e("BoringsslLoaderWrapper", "load boringssl:" + a + " load crypto:" + b + "  err:" + e2.toString());
             }
@@ -34,7 +34,7 @@ public class a {
             }
             return a && b;
         } finally {
-            f.unlock();
+            glide.unlock();
         }
     }
 }

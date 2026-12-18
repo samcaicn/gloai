@@ -74,7 +74,7 @@ public class CommonAlertDialog extends Dialog {
             if (layoutParams == null) {
                 throw new u("null cannot be cast to non-null type android.widget.LinearLayout.LayoutParams");
             }
-            ((LinearLayout.LayoutParams) ZeusTransformUtils.preCheckCast(layoutParams, LinearLayout.LayoutParams.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).topMargin = (int) com.bytedance.android.uicomponent.b.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), floatValue);
+            ((LinearLayout.LayoutParams) ZeusTransformUtils.preCheckCast(layoutParams, LinearLayout.LayoutParams.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).topMargin = (int) com.bytedance.android.uicomponent.b_.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), floatValue);
         }
         if (this.d.getC() != null) {
             View c = this.d.getC();
@@ -134,7 +134,7 @@ public class CommonAlertDialog extends Dialog {
                 Window window = getWindow();
                 l.b(window, "window");
                 WindowManager.LayoutParams attributes = window.getAttributes();
-                attributes.width = (int) com.bytedance.android.uicomponent.b.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.b);
+                attributes.width = (int) com.bytedance.android.uicomponent.b_.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), Context.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), this.b);
                 attributes.height = -2;
                 attributes.gravity = 17;
                 Window window2 = getWindow();

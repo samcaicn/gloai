@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.i;
+package com.bytedance.android.livesdk.feed.i_;
 
 import android.os.SystemClock;
 import android.text.TextUtils;
@@ -41,7 +41,7 @@ public abstract class b extends a {
     View u;
     TextView v;
     String w;
-    com.bytedance.android.livesdk.feed.l.c x;
+    com.bytedance.android.livesdk.feed.l_.c x;
 
     public void a(ImageModel imageModel) {
     }
@@ -50,8 +50,8 @@ public abstract class b extends a {
 
     public abstract int j();
 
-    public b(View view, com.bytedance.android.livesdk.feed.dislike.a aVar, com.bytedance.android.livesdk.feed.c.b bVar, com.bytedance.android.livesdk.feed.k.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, IFeedLiveParams iFeedLiveParams) {
-        super(view, aVar, (com.bytedance.android.livesdk.feed.c.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c.b.class, "com.byted.broadcast.lite"), cVar, (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite"), publishSubject, publishSubject2, (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite"));
+    public b(View view, com.bytedance.android.livesdk.feed.dislike.a aVar, com.bytedance.android.livesdk.feed.c_.b bVar, com.bytedance.android.livesdk.feed.k_.c cVar, com.bytedance.android.livesdk.feed.repository.a aVar2, ILiveRoomListDataSource iLiveRoomListDataSource, PublishSubject<FeedItem> publishSubject, PublishSubject<Boolean> publishSubject2, PublishSubject<Object> publishSubject3, PublishSubject<Object> publishSubject4, IFeedLiveParams iFeedLiveParams) {
+        super(view, aVar, (com.bytedance.android.livesdk.feed.c_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.bytedance.android.livesdk.feed.c_.b.class, "com.byted.broadcast.lite"), cVar, (com.bytedance.android.livesdk.feed.repository.a) ZeusTransformUtils.wrapperContextForParams(aVar2, com.bytedance.android.livesdk.feed.repository.a.class, "com.byted.broadcast.lite"), (ILiveRoomListDataSource) ZeusTransformUtils.wrapperContextForParams(iLiveRoomListDataSource, ILiveRoomListDataSource.class, "com.byted.broadcast.lite"), publishSubject, publishSubject2, (IFeedLiveParams) ZeusTransformUtils.wrapperContextForParams(iFeedLiveParams, IFeedLiveParams.class, "com.byted.broadcast.lite"));
         this.n = (TextView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.title, "id", IHostAction.BUNDLE_TITLE)), TextView.class, "com.byted.broadcast.lite");
         this.o = (HSImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_cover, "id", "live_cover")), HSImageView.class, "com.byted.broadcast.lite");
         this.p = (HSImageView) ZeusTransformUtils.preCheckCast(view.findViewById(ZeusTransformUtils.mapRes(R.id.live_room_label, "id", "live_room_label")), HSImageView.class, "com.byted.broadcast.lite");
@@ -64,7 +64,7 @@ public abstract class b extends a {
         this.w = an.a(ZeusTransformUtils.mapRes(R.string.ttlive_feed_mars, "string", "ttlive_feed_mars"));
     }
 
-    @Override // com.bytedance.android.livesdk.feed.i.a
+    @Override // com.bytedance.android.livesdk.feed.i_.a
     public void a(final FeedItem feedItem, final Room room, int i) {
         a(this.u, 0);
         a((View) this.t, 8);
@@ -99,7 +99,7 @@ public abstract class b extends a {
         Object[] objArr = new Object[1];
         objArr[0] = owner == null ? "" : owner.getRealNickName();
         LiveAccessibilityHelper.a(view, an.a(mapRes, objArr), false);
-        this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.i.-$$Lambda$b$TD_NMWYs0-wA8JWu-FAvSxGXGnk
+        this.itemView.setOnClickListener(new View.OnClickListener() { // from class: com.bytedance.android.livesdk.feed.i_.-$$Lambda$b$TD_NMWYs0-wA8JWu-FAvSxGXGnk
             @Override // android.view.View.OnClickListener
             public final void onClick(View view2) {
                 b.this.a(feedItem, room, view2);
@@ -140,8 +140,8 @@ public abstract class b extends a {
     public void a(ImageModel imageModel, final Room room) {
         final long[] jArr = new long[1];
         final String f = this.g != null ? this.g.f() : "live_live";
-        this.x = new com.bytedance.android.livesdk.feed.l.c();
-        x.a(imageModel).b(true).a(false).a(300).a(new z.a() { // from class: com.bytedance.android.livesdk.feed.i.b.1
+        this.x = new com.bytedance.android.livesdk.feed.l_.c();
+        x.a(imageModel).b(true).a(false).a(300).a(new z.a() { // from class: com.bytedance.android.livesdk.feed.i_.b.1
             public void a(ImageModel imageModel2) {
                 jArr[0] = SystemClock.currentThreadTimeMillis();
                 HashMap hashMap = new HashMap();

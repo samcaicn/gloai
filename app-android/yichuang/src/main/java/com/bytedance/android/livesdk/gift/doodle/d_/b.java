@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.doodle.d;
+package com.bytedance.android.livesdk.gift.doodle.d_;
 
 import java.util.ArrayList;
 import java.util.List;

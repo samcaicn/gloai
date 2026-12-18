@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.ad.a;
+package com.bytedance.android.livesdk.ad.a_;
 
 import android.content.Context;
 

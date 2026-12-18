@@ -9,7 +9,4 @@ public enum ListenerType {
     NOTIFICATION,
     NONE;
 
-    public static ListenerType valueOf(String str) {
-        return (ListenerType) ZeusTransformUtils.preCheckCast(Enum.valueOf(ListenerType.class, str), ListenerType.class, "com.byted.broadcast.lite");
-    }
 }

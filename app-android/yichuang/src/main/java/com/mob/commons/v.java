@@ -57,7 +57,7 @@ public class v {
         try {
             Object b2 = b();
             if (b2 != null) {
-                return (Context) ReflectHelper.invokeInstanceMethod(b2, com.mob.commons.a.l.a("014Vfk(gjJge0kkhYejPdejEejelXf"), new Object[0]);
+                return (Context) ReflectHelper.invokeInstanceMethod(b2, com.mob.commons.a_.l.a("014Vfk(gjJge0kkhYejPdejEejelXf"), new Object[0]);
             }
             return null;
         } catch (Throwable th) {
@@ -71,7 +71,7 @@ public class v {
         final ReflectHelper.a<Void, Object> aVar = new ReflectHelper.a<Void, Object>() { // from class: com.mob.commons.v.1
             @Override // com.mob.tools.utils.ReflectHelper.a
             public Object a(Void r4) {
-                return ReflectHelper.invokeStaticMethodNoThrow(ReflectHelper.importClassNoThrow(com.mob.commons.a.l.a("026efGedekelejedem=ekk2emgeKdjDejeeej)j+fdgdKiTekWgeZed"), null), com.mob.commons.a.l.a("021dHehekek3gfj6geWdj.ejeeej;jAfdgd5iNek1ge<ed"), null, new Object[0]);
+                return ReflectHelper.invokeStaticMethodNoThrow(ReflectHelper.importClassNoThrow(com.mob.commons.a_.l.a("026efGedekelejedem=ekk2emgeKdjDejeeej)j+fdgdKiTekWgeZed"), null), com.mob.commons.a_.l.a("021dHehekek3gfj6geWdj.ejeeej;jAfdgd5iNek1ge<ed"), null, new Object[0]);
             }
         };
         if ((Thread.currentThread().getId() == Looper.getMainLooper().getThread().getId() || Build.VERSION.SDK_INT >= 18) && (a2 = aVar.a(null)) != null) {
@@ -112,7 +112,7 @@ public class v {
     }
 
     public static Object c(String str) {
-        return ReflectHelper.invokeInstanceMethod(ReflectHelper.invokeStaticMethod(ReflectHelper.importClass(com.mob.commons.a.l.a("017Fih^eJeeQe-emHhef?fkemhkehIfj*ejegMg")), com.mob.commons.a.l.a("010[fk7gj6hkeh=fj=ejegGg"), new Object[0]), com.mob.commons.a.l.a("004gWfj'gd"), new Object[]{str}, new Class[]{String.class});
+        return ReflectHelper.invokeInstanceMethod(ReflectHelper.invokeStaticMethod(ReflectHelper.importClass(com.mob.commons.a_.l.a("017Fih^eJeeQe-emHhef?fkemhkehIfj*ejegMg")), com.mob.commons.a_.l.a("010[fk7gj6hkeh=fj=ejegGg"), new Object[0]), com.mob.commons.a_.l.a("004gWfj'gd"), new Object[]{str}, new Class[]{String.class});
     }
 
     public static Object d(String str) {
@@ -199,9 +199,9 @@ public class v {
                             Iterator<HashMap<String, Object>> it = mwlfo.iterator();
                             while (it.hasNext()) {
                                 HashMap<String, Object> next = it.next();
-                                Object obj = next.get(com.mob.commons.a.l.a("005Sgkfmfmffgm"));
+                                Object obj = next.get(com.mob.commons.a_.l.a("005Sgkfmfmffgm"));
                                 if (obj != null && String.valueOf(obj).equals(mbcdi)) {
-                                    next.put(com.mob.commons.a.l.a("010Keieiei%d6ehekfeelWff"), Boolean.TRUE);
+                                    next.put(com.mob.commons.a_.l.a("010Keieiei%d6ehekfeelWff"), Boolean.TRUE);
                                     mbcdi = null;
                                 }
                                 HashMap hashMap = new HashMap();
@@ -236,29 +236,29 @@ public class v {
             return str;
         }
         String str2 = "";
-        if (str.startsWith(com.mob.commons.a.l.a("007ijjklmm"))) {
-            str = str.replace(com.mob.commons.a.l.a("007ijjklmm"), "");
+        if (str.startsWith(com.mob.commons.a_.l.a("007ijjklmm"))) {
+            str = str.replace(com.mob.commons.a_.l.a("007ijjklmm"), "");
         }
         if (str.startsWith("https://")) {
             str = str.replace("https://", "");
         }
         if (MobSDK.checkV6()) {
-            str2 = com.mob.commons.a.l.a("002Deeii");
+            str2 = com.mob.commons.a_.l.a("002Deeii");
         } else {
             int i = AnonymousClass4.a[MobSDK.getDomain().ordinal()];
             if (i == 1) {
                 str2 = "jp";
             } else if (i == 2) {
-                str2 = com.mob.commons.a.l.a("002Eehgj");
+                str2 = com.mob.commons.a_.l.a("002Eehgj");
             }
         }
         if (TextUtils.isEmpty(str2)) {
-            return b(com.mob.commons.a.l.a("007ijjklmm") + str);
+            return b(com.mob.commons.a_.l.a("007ijjklmm") + str);
         }
         if (str.startsWith(str2 + ".")) {
-            return b(com.mob.commons.a.l.a("007ijjklmm") + str);
+            return b(com.mob.commons.a_.l.a("007ijjklmm") + str);
         }
-        return b(com.mob.commons.a.l.a("007ijjklmm") + str2 + "-" + str);
+        return b(com.mob.commons.a_.l.a("007ijjklmm") + str2 + "-" + str);
     }
 
     public static String b(String str) {
@@ -276,7 +276,7 @@ public class v {
         boolean checkForceHttps = MobSDK.checkForceHttps();
         if (checkForceHttps || (i >= 23 && !NetworkSecurityPolicy.getInstance().isCleartextTrafficPermitted())) {
             str = str.trim();
-            if (str.startsWith(com.mob.commons.a.l.a("007ijjklmm")) && (parse = Uri.parse(str.trim())) != null && (scheme = parse.getScheme()) != null && scheme.equals(com.mob.commons.a.l.a("004ijjk"))) {
+            if (str.startsWith(com.mob.commons.a_.l.a("007ijjklmm")) && (parse = Uri.parse(str.trim())) != null && (scheme = parse.getScheme()) != null && scheme.equals(com.mob.commons.a_.l.a("004ijjk"))) {
                 String host = parse.getHost();
                 String path = parse.getPath();
                 String query = parse.getQuery();
@@ -289,7 +289,7 @@ public class v {
                         str2 = ":" + port;
                         sb.append(str2);
                         host = sb.toString();
-                        if (!checkForceHttps && i >= 24 && ((Boolean) ReflectHelper.invokeInstanceMethod(NetworkSecurityPolicy.getInstance(), com.mob.commons.a.l.a("027Nejgjfe.hge;ekPjg]fjMjEgdekFeFfgfgejPd^hm.gAekegej8jjg-ed"), host)).booleanValue()) {
+                        if (!checkForceHttps && i >= 24 && ((Boolean) ReflectHelper.invokeInstanceMethod(NetworkSecurityPolicy.getInstance(), com.mob.commons.a_.l.a("027Nejgjfe.hge;ekPjg]fjMjEgdekFeFfgfgejPd^hm.gAekegej8jjg-ed"), host)).booleanValue()) {
                             return str;
                         }
                     }
@@ -350,7 +350,7 @@ public class v {
     }
 
     private static void b(File file) {
-        ReflectHelper.invokeInstanceMethod(file, com.mob.commons.a.l.a("006>ed.ghgjg"), null, null, null);
+        ReflectHelper.invokeInstanceMethod(file, com.mob.commons.a_.l.a("006>ed.ghgjg"), null, null, null);
     }
 
     public static void a(View view) {
@@ -362,11 +362,11 @@ public class v {
     }
 
     public static Intent a(BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
-        return Build.VERSION.SDK_INT < 33 ? (Intent) ReflectHelper.invokeInstanceMethod(MobSDK.getContext(), com.mob.commons.a.l.a("016GekOg.fkejgj(jgGekhkFgdg!ejee6gIek"), new Object[]{broadcastReceiver, intentFilter}, new Class[]{BroadcastReceiver.class, IntentFilter.class}, null) : (Intent) ReflectHelper.invokeInstanceMethod(MobSDK.getContext(), com.mob.commons.a.l.a("016=ek=gCfkejgjAjg%ekhk,gdg?ejeeMg)ek"), new Object[]{broadcastReceiver, intentFilter, 4}, new Class[]{BroadcastReceiver.class, IntentFilter.class, Integer.TYPE}, null);
+        return Build.VERSION.SDK_INT < 33 ? (Intent) ReflectHelper.invokeInstanceMethod(MobSDK.getContext(), com.mob.commons.a_.l.a("016GekOg.fkejgj(jgGekhkFgdg!ejee6gIek"), new Object[]{broadcastReceiver, intentFilter}, new Class[]{BroadcastReceiver.class, IntentFilter.class}, null) : (Intent) ReflectHelper.invokeInstanceMethod(MobSDK.getContext(), com.mob.commons.a_.l.a("016=ek=gCfkejgjAjg%ekhk,gdg?ejeeMg)ek"), new Object[]{broadcastReceiver, intentFilter, 4}, new Class[]{BroadcastReceiver.class, IntentFilter.class, Integer.TYPE}, null);
     }
 
     public static void a(BroadcastReceiver broadcastReceiver) {
-        ReflectHelper.invokeInstanceMethod(MobSDK.getContext(), com.mob.commons.a.l.a("018FehCf_ek[g!fkejgj9jgNekhkSgdg,ejee^g0ek"), new Object[]{broadcastReceiver}, new Class[]{BroadcastReceiver.class}, null);
+        ReflectHelper.invokeInstanceMethod(MobSDK.getContext(), com.mob.commons.a_.l.a("018FehCf_ek[g!fkejgj9jgNekhkSgdg,ejee^g0ek"), new Object[]{broadcastReceiver}, new Class[]{BroadcastReceiver.class}, null);
     }
 
     public static boolean a(long j, long j2) {

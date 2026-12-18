@@ -18,9 +18,9 @@ import com.luxin.yichuang.R;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
 import com.six.common.net.requestBean.PhoneLoginRequest;
-import f.w.a.f.e;
-import f.w.a.f.f;
-import f.w.a.m.c;
+import glide.w_.a.f.e_;
+import glide.w_.a.f.f_;
+import glide.w_.a.m.c;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -45,7 +45,7 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
 
     @BindView(R.id.ll_dz_view)
     public LinearLayout ll_dz_view;
-    public f.w.a.i.b.a m;
+    public glide.w_.a.i.b.a m;
     public boolean n;
     public String o;
 
@@ -87,7 +87,7 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
                 ScPtVipJhmMoreTipPop.this.edit_dz_jhm.setText(lowerCase);
                 ScPtVipJhmMoreTipPop.this.edit_dz_jhm.setSelection(lowerCase.length());
                 ScPtVipJhmMoreTipPop.this.edit_dz_jhm.addTextChangedListener(this);
-                f.w.a.m.a.b("aaat", "转小写");
+                glide.w_.a.m.a.b("aaat", "转小写");
             }
             if (TextUtils.isEmpty(ScPtVipJhmMoreTipPop.this.o)) {
                 return;
@@ -128,7 +128,7 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
             ScPtVipJhmMoreTipPop.this.tv_dz_yqm_tip.setText(str);
             ScPtVipJhmMoreTipPop.this.tv_dz_yqm_tip.setTextColor(Color.parseColor("#FF3D3D"));
         }
@@ -190,7 +190,7 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
         this.tvJhm.setText(str);
     }
 
-    public void l0(f.w.a.i.b.a aVar) {
+    public void l0(glide.w_.a.i.b.a aVar) {
         this.m = aVar;
     }
 
@@ -228,7 +228,7 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
         switch (view.getId()) {
             case 2131362404:
             case 2131364579:
-                f.w.a.i.b.a aVar = this.m;
+                glide.w_.a.i.b.a aVar = this.m;
                 if (aVar != null) {
                     aVar.cancel();
                 }
@@ -236,14 +236,14 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
                 return;
             case 2131364299:
                 if (!this.l && TextUtils.isEmpty(h0())) {
-                    f.w.a.m.b.f("请输入备注说明！");
+                    glide.w_.a.m.b.f("请输入备注说明！");
                     return;
                 }
                 if (this.l && !this.k) {
-                    f.w.a.m.b.f("请先验证普通会员激活码是否可以使用");
+                    glide.w_.a.m.b.f("请先验证普通会员激活码是否可以使用");
                     return;
                 }
-                f.w.a.i.b.a aVar2 = this.m;
+                glide.w_.a.i.b.a aVar2 = this.m;
                 if (aVar2 != null) {
                     aVar2.affirm();
                 }
@@ -257,18 +257,18 @@ public class ScPtVipJhmMoreTipPop extends BasePopupWindow {
                 if (c.G(obj)) {
                     PhoneLoginRequest phoneLoginRequest = new PhoneLoginRequest();
                     phoneLoginRequest.setCdk(obj);
-                    f.a(((f.r.a.h.d.a) e.a().b(f.r.a.h.d.a.class)).y(phoneLoginRequest), new b(obj));
+                    glide.a(((glide.r_.a.h.d.a) e.a().b(glide.r_.a.h.d.a_.class)).y(phoneLoginRequest), new b(obj));
                     return;
                 }
                 return;
             case R.id.tv_zt /* 2131365718 */:
                 String o = c.o(i());
                 if (TextUtils.isEmpty(o)) {
-                    f.w.a.m.b.f("剪切板内容为空!");
+                    glide.w_.a.m.b.f("剪切板内容为空!");
                     return;
                 } else {
                     this.editTag.setText(o);
-                    f.w.a.m.b.f("粘贴成功!");
+                    glide.w_.a.m.b.f("粘贴成功!");
                     return;
                 }
             default:

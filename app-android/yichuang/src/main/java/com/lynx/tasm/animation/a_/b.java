@@ -1,4 +1,4 @@
-package com.lynx.tasm.animation.a;
+package com.lynx.tasm.animation.a_;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -69,9 +69,6 @@ public class b {
 
         private final int k;
 
-        public static d valueOf(String str) {
-            return (d) ZeusTransformUtils.preCheckCast(Enum.valueOf(d.class, str), d.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
 
         d(int i) {
             this.k = i;
@@ -115,14 +112,11 @@ public class b {
         CANCELED,
         DESTROYED;
 
-        public static e valueOf(String str) {
-            return (e) ZeusTransformUtils.preCheckCast(Enum.valueOf(e.class, str), e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
-        }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: LynxKeyframeAnimator.java */
-    /* renamed from: com.lynx.tasm.animation.a.b$b, reason: collision with other inner class name */
+    /* renamed from: com.lynx.tasm.animation.a_.b$b, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public class C0150b {
         public ArrayList<Keyframe> a;
@@ -223,7 +217,7 @@ public class b {
 
     /* JADX INFO: Access modifiers changed from: package-private */
     /* compiled from: LynxKeyframeAnimator.java */
-    /* renamed from: com.lynx.tasm.animation.a.b$3, reason: invalid class name */
+    /* renamed from: com.lynx.tasm.animation.a_.b$3, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public static /* synthetic */ class AnonymousClass3 {
         static final /* synthetic */ int[] a;
@@ -391,7 +385,7 @@ public class b {
                 backgroundDrawable = n;
             } else {
                 ObjectAnimator ofPropertyValuesHolder = ObjectAnimator.ofPropertyValuesHolder(i4 == i ? n : l, propertyValuesHolderArr);
-                ofPropertyValuesHolder.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.a.b.1
+                ofPropertyValuesHolder.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() { // from class: com.lynx.tasm.animation.a_.b.1
                     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                     public void onAnimationUpdate(ValueAnimator valueAnimator) {
                         LynxUI lynxUI = (LynxUI) ZeusTransformUtils.preCheckCast(b.this.c.get(), LynxUI.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -404,13 +398,13 @@ public class b {
                 objectAnimatorArr[i4] = ofPropertyValuesHolder;
                 ofPropertyValuesHolder.setDuration(aVar.b());
                 ofPropertyValuesHolder.setRepeatCount(aVar.k());
-                if (com.lynx.tasm.animation.a.d(aVar)) {
+                if (com.lynx.tasm.animation.a_.d(aVar)) {
                     ofPropertyValuesHolder.setRepeatMode(i2);
                 } else {
                     ofPropertyValuesHolder.setRepeatMode(i);
                 }
-                ofPropertyValuesHolder.setInterpolator(com.lynx.tasm.animation.b.a(aVar));
-                if (aVar.c() == 0 || !com.lynx.tasm.animation.a.f(aVar)) {
+                ofPropertyValuesHolder.setInterpolator(com.lynx.tasm.animation.b_.a(aVar));
+                if (aVar.c() == 0 || !com.lynx.tasm.animation.a_.f(aVar)) {
                     backgroundDrawable = n;
                 } else {
                     ObjectAnimator clone = ofPropertyValuesHolder.clone();
@@ -612,7 +606,7 @@ public class b {
         Lca:
             return
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.animation.a.b.m():void");
+        throw new UnsupportedOperationException("Method not decompiled: com.lynx.tasm.animation.a_.b.m():void");
     }
 
     private void b(String str, Object obj) {
@@ -635,7 +629,7 @@ public class b {
             String nextKey = keySetIterator.nextKey();
             float parseFloat = Float.parseFloat(nextKey);
             float f2 = 1.0f;
-            if (com.lynx.tasm.animation.a.c(aVar)) {
+            if (com.lynx.tasm.animation.a_.c(aVar)) {
                 parseFloat = 1.0f - parseFloat;
             }
             ReadableMap map = keyframes.getMap(nextKey);
@@ -796,7 +790,7 @@ public class b {
         LynxUI k = k();
         if (l != null && k != null) {
             ArrayList arrayList = new ArrayList();
-            Comparator<Keyframe> comparator = new Comparator<Keyframe>() { // from class: com.lynx.tasm.animation.a.b.2
+            Comparator<Keyframe> comparator = new Comparator<Keyframe>() { // from class: com.lynx.tasm.animation.a_.b.2
                 @Override // java.util.Comparator
                 public /* synthetic */ int compare(Keyframe keyframe, Keyframe keyframe2) {
                     return a((Keyframe) ZeusTransformUtils.preCheckCast(keyframe, Keyframe.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), (Keyframe) ZeusTransformUtils.preCheckCast(keyframe2, Keyframe.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME));
@@ -971,7 +965,7 @@ public class b {
                 return;
             }
             b.put("animation_name", str2);
-            ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b.b(lynxUI.getSign(), str, b));
+            ((com.lynx.tasm.behavior.j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(lynxUI.getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), com.lynx.tasm.behavior.j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(new com.lynx.tasm.b_.b(lynxUI.getSign(), str, b));
         }
 
         public a(b bVar) {
@@ -1019,7 +1013,7 @@ public class b {
                 }
                 bVar.j();
             }
-            if (e != null && !com.lynx.tasm.animation.a.e(e)) {
+            if (e != null && !com.lynx.tasm.animation.a_.e(e)) {
                 bVar.m();
             }
             bVar.h = null;

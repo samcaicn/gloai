@@ -15,8 +15,8 @@ import com.luxin.yichuang.bean.FilePathBean;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
 import com.six.common.view.NoDataView;
-import f.r.a.p.c0;
-import f.w.a.m.e;
+import glide.r_.a.p.c0;
+import glide.w_.a.m.e;
 import java.io.File;
 import java.io.FileFilter;
 import java.util.ArrayList;
@@ -33,29 +33,29 @@ public class ZtBfMyBfActivity extends BaseActivity {
     public RecyclerView recyclerView;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.act.ZtBfMyBfActivity$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-        public class C0097a implements f.w.a.i.b.a {
+        public class C0097a implements glide.w_.a.i.b.a {
             public final /* synthetic */ FilePathBean a;
 
             public C0097a(FilePathBean filePathBean) {
                 this.a = filePathBean;
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void affirm() {
                 if (e.e(this.a.getFilePath())) {
                     ZtBfMyBfActivity.this.g.getData().remove(this.a);
                     ZtBfMyBfActivity.this.g.notifyDataSetChanged();
-                    f.w.a.m.b.f("删除成功");
+                    glide.w_.a.m.b.f("删除成功");
                     return;
                 }
-                f.w.a.m.b.f("删除失败，可以前往文件管理器手动删除");
+                glide.w_.a.m.b.f("删除失败，可以前往文件管理器手动删除");
             }
 
-            @Override // f.w.a.i.b.a
+            @Override // glide.w_.a.i.b.a
             public void cancel() {
             }
         }

@@ -17,9 +17,9 @@ import com.luxin.yichuang.net.requestBean.TdScAuthRequestBean;
 import com.six.common.base.BaseActivity;
 import com.six.common.net.base.BaseObjectResponse;
 import com.six.common.net.base.BaseObserver;
-import f.g.a.e;
-import f.r.a.p.l;
-import f.w.a.f.f;
+import glide.g_.a.e;
+import glide.r_.a.p.l;
+import glide.w_.a.f.f_;
 import razerdp.basepopup.BasePopupWindow;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -72,7 +72,7 @@ public class ShouQuanTdScPop extends BasePopupWindow {
 
         @Override // com.six.common.net.base.BaseObserver
         public void a(int i, String str) {
-            f.w.a.m.b.f(str);
+            glide.w_.a.m.b.f(str);
         }
 
         @Override // com.six.common.net.base.BaseObserver
@@ -115,7 +115,7 @@ public class ShouQuanTdScPop extends BasePopupWindow {
             ShouQuanTdScPop.this.k = 1;
             ShouQuanTdScPop.this.tvTipTitle.setText("授权他使用我的团队素材");
             ShouQuanInfoBean data = baseObjectResponse.getData();
-            e i = f.g.a.b.t(ShouQuanTdScPop.this.i()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
+            e i = glide.g_.a.b.t(ShouQuanTdScPop.this.i()).i().Z(R.drawable.icon_default_user_head).i(R.drawable.icon_default_user_head);
             i.G0(data.getHeadImage());
             i.A0(ShouQuanTdScPop.this.ivUserHead);
             if (TextUtils.isEmpty(data.getUpUserName())) {
@@ -176,8 +176,8 @@ public class ShouQuanTdScPop extends BasePopupWindow {
             ShouQuanTdScPop.this.m = data.getId();
             ShouQuanTdScPop.this.n = data.getUpUserId();
             if (this.e) {
-                if (TextUtils.equals(ShouQuanTdScPop.this.n, f.w.a.b.b.i())) {
-                    f.w.a.m.b.f("授权用户是自己的下级，不需要授权");
+                if (TextUtils.equals(ShouQuanTdScPop.this.n, glide.w_.a.b.b.i())) {
+                    glide.w_.a.m.b.f("授权用户是自己的下级，不需要授权");
                 } else {
                     ShouQuanTdScPop.this.k0();
                 }
@@ -216,7 +216,7 @@ public class ShouQuanTdScPop extends BasePopupWindow {
         BaseActivity baseActivity = (BaseActivity) i();
         TdScAuthRequestBean tdScAuthRequestBean = new TdScAuthRequestBean();
         tdScAuthRequestBean.setUserId(this.m);
-        f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).o2(tdScAuthRequestBean).f(baseActivity.k()), new a());
+        glide.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).o2(tdScAuthRequestBean).f(baseActivity.k()), new a());
     }
 
     public String l0(String str) {
@@ -224,14 +224,14 @@ public class ShouQuanTdScPop extends BasePopupWindow {
     }
 
     public final void m0(String str, boolean z) {
-        if (TextUtils.equals(str, f.w.a.b.b.g())) {
-            f.w.a.m.b.f("填写的手机号是自己的当前账号，请填写其他手机号");
+        if (TextUtils.equals(str, glide.w_.a.b.b.g())) {
+            glide.w_.a.m.b.f("填写的手机号是自己的当前账号，请填写其他手机号");
             return;
         }
         BaseActivity baseActivity = (BaseActivity) i();
         TdScAuthRequestBean tdScAuthRequestBean = new TdScAuthRequestBean();
         tdScAuthRequestBean.setPhone(str);
-        f.a(((f.r.a.h.d.a) f.w.a.f.e.a().b(f.r.a.h.d.a.class)).J0(tdScAuthRequestBean).f(baseActivity.j()), new b(str, z));
+        glide.a(((glide.r_.a.h.d.a) glide.w_.a.f.e_.a().b(glide.r_.a.h.d.a_.class)).J0(tdScAuthRequestBean).f(baseActivity.j()), new b(str, z));
     }
 
     public void n0(c cVar) {
@@ -249,13 +249,13 @@ public class ShouQuanTdScPop extends BasePopupWindow {
             if (id != 2131365718) {
                 return;
             }
-            String o = f.w.a.m.c.o(i());
+            String o = glide.w_.a.m.c.o(i());
             if (TextUtils.isEmpty(o)) {
-                f.w.a.m.b.f("剪切板内容为空!");
+                glide.w_.a.m.b.f("剪切板内容为空!");
                 return;
             } else {
                 this.editPhone.setText(o);
-                f.w.a.m.b.f("粘贴成功!");
+                glide.w_.a.m.b.f("粘贴成功!");
                 return;
             }
         }
@@ -267,8 +267,8 @@ public class ShouQuanTdScPop extends BasePopupWindow {
         } else if (i == 1) {
             if (this.m == 0) {
                 m0(this.editPhone.getText().toString(), true);
-            } else if (TextUtils.equals(this.n, f.w.a.b.b.i())) {
-                f.w.a.m.b.f("授权用户是自己的下级，不需要授权");
+            } else if (TextUtils.equals(this.n, glide.w_.a.b.b.i())) {
+                glide.w_.a.m.b.f("授权用户是自己的下级，不需要授权");
             } else {
                 k0();
             }

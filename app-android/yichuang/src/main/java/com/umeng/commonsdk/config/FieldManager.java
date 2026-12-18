@@ -48,7 +48,7 @@ public class FieldManager {
     public void a(Context context) {
         String str;
         String str2 = "1001@3749699455,2130669566,262139,1983";
-        String[] strArr = {d.a.class.getName(), d.b.class.getName(), d.c.class.getName(), d.EnumC0018d.class.getName()};
+        String[] strArr = {d.a_.class.getName(), d.b.class.getName(), d.c.class.getName(), d.EnumC0018d.class.getName()};
         String imprintProperty = UMEnvelopeBuild.imprintProperty(context, a, "1001@3749699455,2130669566,262139,1983");
         synchronized (d) {
             Pair<Long, String> a2 = a(imprintProperty);
@@ -72,7 +72,7 @@ public class FieldManager {
     public void a(Context context, String str) {
         String str2;
         String str3 = "1001@3749699455,2130669566,262139,1983";
-        String[] strArr = {d.a.class.getName(), d.b.class.getName(), d.c.class.getName(), d.EnumC0018d.class.getName()};
+        String[] strArr = {d.a_.class.getName(), d.b.class.getName(), d.c.class.getName(), d.EnumC0018d.class.getName()};
         synchronized (d) {
             b.a();
             if (str != null) {

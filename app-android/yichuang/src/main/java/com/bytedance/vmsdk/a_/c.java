@@ -1,4 +1,4 @@
-package com.bytedance.vmsdk.a;
+package com.bytedance.vmsdk.a_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -24,10 +24,10 @@ public class c {
         return a.a;
     }
 
-    public <T extends com.bytedance.vmsdk.a.a> T a(Class<T> cls) {
+    public <T extends com.bytedance.vmsdk.a_.a> T a(Class<T> cls) {
         Object obj = this.a.get(cls.getName());
         if (obj != null) {
-            return (T) ZeusTransformUtils.preCheckCast(obj, com.bytedance.vmsdk.a.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+            return (T) ZeusTransformUtils.preCheckCast(obj, com.bytedance.vmsdk.a_.a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         }
         return null;
     }

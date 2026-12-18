@@ -160,12 +160,12 @@ public class WebViewActivity2 extends BaseActivity {
         public void onPageStarted(WebView webView, String str, Bitmap bitmap) {
             super.onPageStarted(webView, str, bitmap);
             WebViewActivity2.this.q = str;
-            f.w.a.m.a.b("aaat", "onPageStarted_startUrl:" + WebViewActivity2.this.q);
+            glide.w_.a.m.a.b("aaat", "onPageStarted_startUrl:" + WebViewActivity2.this.q);
         }
 
         @Override // android.webkit.WebViewClient
         public boolean shouldOverrideUrlLoading(WebView webView, String str) {
-            f.w.a.m.a.b("aaat", "shouldOverrideUrlLoading_url:" + str);
+            glide.w_.a.m.a.b("aaat", "shouldOverrideUrlLoading_url:" + str);
             if (TextUtils.isEmpty(str)) {
                 return false;
             }
@@ -205,24 +205,24 @@ public class WebViewActivity2 extends BaseActivity {
 
             /* renamed from: com.luxin.yichuang.ui.act.WebViewActivity2$e$a$a, reason: collision with other inner class name */
             /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-            public class C0090a implements f.g.a.n.d<File> {
+            public class C0090a implements glide.g_.a.n.d<File> {
                 public C0090a() {
                 }
 
-                public boolean a(@Nullable GlideException glideException, Object obj, f.g.a.n.h.j<File> jVar, boolean z) {
+                public boolean a(@Nullable GlideException glideException, Object obj, glide.g_.a.n.h.j<File> jVar, boolean z) {
                     WebViewActivity2.this.o();
                     return false;
                 }
 
                 /* JADX WARN: Type inference failed for: r1v3, types: [com.luxin.yichuang.ui.act.WebViewActivity2, android.content.Context, com.six.common.base.BaseActivity] */
                 /* renamed from: c, reason: merged with bridge method [inline-methods] */
-                public boolean b(File file, Object obj, f.g.a.n.h.j<File> jVar, DataSource dataSource, boolean z) {
-                    String str = f.w.a.m.e.o() + File.separator + System.currentTimeMillis() + ".jpg";
-                    f.w.a.m.e.d(file, str);
+                public boolean b(File file, Object obj, glide.g_.a.n.h.j<File> jVar, DataSource dataSource, boolean z) {
+                    String str = glide.w_.a.m.e.o() + File.separator + System.currentTimeMillis() + ".jpg";
+                    glide.w_.a.m.e.d(file, str);
                     var r1 = WebViewActivity2.this;
                     r1.l();
-                    f.w.a.m.e.B(r1, str);
-                    f.w.a.m.b.f("图片保存成功");
+                    glide.w_.a.m.e.B(r1, str);
+                    glide.w_.a.m.b.f("图片保存成功");
                     WebViewActivity2.this.o();
                     return false;
                 }
@@ -238,7 +238,7 @@ public class WebViewActivity2 extends BaseActivity {
                 String extra = this.a.getExtra();
                 WebViewActivity2 webViewActivity2 = WebViewActivity2.this;
                 webViewActivity2.l();
-                f.g.a.e m = f.g.a.b.w(webViewActivity2).m();
+                glide.g_.a.e m = glide.g_.a.b.w(webViewActivity2).m();
                 m.G0(extra);
                 m.C0(new C0090a());
                 m.J0();
@@ -304,7 +304,7 @@ public class WebViewActivity2 extends BaseActivity {
                 return;
             }
             lollipopFixedWebView.loadUrl("javascript:flush()");
-            f.w.a.m.a.b("aaat", "调用JS");
+            glide.w_.a.m.a.b("aaat", "调用JS");
             WebViewActivity2.this.p = false;
         }
     }
@@ -364,7 +364,7 @@ public class WebViewActivity2 extends BaseActivity {
 
         @JavascriptInterface
         public void qrCode(String str, String str2) {
-            f.w.a.d.b bVar = new f.w.a.d.b(4);
+            glide.w_.a.d.b bVar = new glide.w_.a.d.b(4);
             bVar.f(str);
             bVar.g(str2);
             q.a.a.c.c().l(bVar);
@@ -372,7 +372,7 @@ public class WebViewActivity2 extends BaseActivity {
 
         @JavascriptInterface
         public void setTitleName(String str) {
-            f.w.a.m.a.b("aaat", "titleName:" + str);
+            glide.w_.a.m.a.b("aaat", "titleName:" + str);
             if (TextUtils.isEmpty(str)) {
                 return;
             }
@@ -381,7 +381,7 @@ public class WebViewActivity2 extends BaseActivity {
 
         @JavascriptInterface
         public void share(String str, String str2, String str3) {
-            f.w.a.d.b bVar = new f.w.a.d.b(3);
+            glide.w_.a.d.b bVar = new glide.w_.a.d.b(3);
             bVar.f(str);
             bVar.e(str2);
             bVar.g(str3);
@@ -390,21 +390,21 @@ public class WebViewActivity2 extends BaseActivity {
 
         @JavascriptInterface
         public void skipBindWx() {
-            f.w.a.m.a.b("aaat", "skipBindWx:");
-            q.a.a.c.c().l(new f.w.a.d.b(1));
+            glide.w_.a.m.a.b("aaat", "skipBindWx:");
+            q.a.a.c.c().l(new glide.w_.a.d.b(1));
         }
 
         @JavascriptInterface
         public void skipVip() {
-            f.w.a.m.a.b("aaat", "skipVip:");
-            q.a.a.c.c().l(new f.w.a.d.b(2));
+            glide.w_.a.m.a.b("aaat", "skipVip:");
+            q.a.a.c.c().l(new glide.w_.a.d.b(2));
             WebViewActivity2.this.finish();
         }
 
         /* JADX WARN: Type inference failed for: r0v2, types: [com.luxin.yichuang.ui.act.WebViewActivity2, android.content.Context, com.six.common.base.BaseActivity] */
         @JavascriptInterface
         public void skipWebView(String str, String str2) {
-            f.w.a.m.a.b("aaat", "url:" + str + ",title:" + str2);
+            glide.w_.a.m.a.b("aaat", "url:" + str + ",title:" + str2);
             var r0 = WebViewActivity2.this;
             r0.l();
             WebViewActivity2.d0(r0, str2, str, false);
@@ -412,7 +412,7 @@ public class WebViewActivity2 extends BaseActivity {
 
         @JavascriptInterface
         public void wxKf() {
-            q.a.a.c.c().l(new f.w.a.d.b(5));
+            q.a.a.c.c().l(new glide.w_.a.d.b(5));
         }
 
         public /* synthetic */ k(WebViewActivity2 webViewActivity2, a aVar) {
@@ -440,16 +440,16 @@ public class WebViewActivity2 extends BaseActivity {
         if (Build.VERSION.SDK_INT >= 21) {
             settings.setMixedContentMode(0);
         }
-        f.t.a.f.b("webUrl:" + str);
+        glide.t_.a.f.b("webUrl:" + str);
         if (this.k) {
             HashMap hashMap = new HashMap();
-            String c2 = f.w.a.b.b.c();
+            String c2 = glide.w_.a.b.b.c();
             if (!TextUtils.isEmpty(c2)) {
                 hashMap.put("equipmentToken", c2);
-                hashMap.put("userToken", f.w.a.b.b.k());
-                String str2 = str + "?userToken=" + f.w.a.b.b.k() + "&equipmentToken=" + c2;
+                hashMap.put("userToken", glide.w_.a.b.b.k());
+                String str2 = str + "?userToken=" + glide.w_.a.b.b.k() + "&equipmentToken=" + c2;
                 this.g.loadUrl(str2, hashMap);
-                f.t.a.f.b("url:" + str2);
+                glide.t_.a.f.b("url:" + str2);
             } else {
                 this.g.loadUrl(str);
             }
@@ -530,7 +530,7 @@ public class WebViewActivity2 extends BaseActivity {
     /* JADX WARN: Multi-variable type inference failed */
     public final void Z() {
         try {
-            String o = f.w.a.m.e.o();
+            String o = glide.w_.a.m.e.o();
             File file = new File(o);
             if (!file.exists() && !file.mkdirs()) {
                 V();
@@ -574,7 +574,7 @@ public class WebViewActivity2 extends BaseActivity {
 
     public final void c0(final String str) {
         this.g.setVisibility(0);
-        m().postDelayed(new Runnable() { // from class: f.r.a.o.a.c
+        m().postDelayed(new Runnable() { // from class: glide.r_.a.o.a.c
             @Override // java.lang.Runnable
             public final void run() {
                 WebViewActivity2.this.X(str);
@@ -595,7 +595,7 @@ public class WebViewActivity2 extends BaseActivity {
             return;
         }
         if (i2 == 1) {
-            Uri l = f.w.a.m.e.l(intent, this.s);
+            Uri l = glide.w_.a.m.e.l(intent, this.s);
             if (l != null) {
                 ValueCallback<Uri[]> valueCallback = this.u;
                 if (valueCallback != null) {
@@ -677,20 +677,20 @@ public class WebViewActivity2 extends BaseActivity {
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onPause() {
         super.onPause();
-        f.w.a.m.a.b("aaat", "onPause:");
+        glide.w_.a.m.a.b("aaat", "onPause:");
     }
 
     @Override // com.six.common.base.BaseActivity, com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onResume() {
         super.onResume();
-        f.w.a.m.a.b("aaat", "onResume_skipWxPay:" + this.p);
+        glide.w_.a.m.a.b("aaat", "onResume_skipWxPay:" + this.p);
         m().postDelayed(new h(), 500L);
     }
 
     @Override // com.trello.rxlifecycle2.components.support.RxAppCompatActivity
     public void onStop() {
         super.onStop();
-        f.w.a.m.a.b("aaat", "onStop:");
+        glide.w_.a.m.a.b("aaat", "onStop:");
     }
 
     @Override // com.six.common.base.BaseActivity
@@ -709,11 +709,11 @@ public class WebViewActivity2 extends BaseActivity {
         if (!this.l) {
             this.e.setVisibility(8);
             findViewById.setVisibility(0);
-            findViewById.getLayoutParams().height = f.w.a.m.c.z();
+            findViewById.getLayoutParams().height = glide.w_.a.m.c.z();
         }
         if (TextUtils.equals(this.j, "智能客服")) {
             findViewById.setVisibility(0);
-            findViewById.getLayoutParams().height = f.w.a.m.c.z();
+            findViewById.getLayoutParams().height = glide.w_.a.m.c.z();
             this.e.setVisibility(8);
             findViewById.setBackgroundColor(Color.parseColor("#0094FE"));
             imageView.setVisibility(0);

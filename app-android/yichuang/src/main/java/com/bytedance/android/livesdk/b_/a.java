@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.b;
+package com.bytedance.android.livesdk.b_;
 
 import android.text.TextUtils;
 import com.bytedance.android.live.m.e;

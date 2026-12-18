@@ -1,7 +1,7 @@
 package com.luxin.yichuang.net.requestBean;
 
-import f.w.a.b.a;
-import f.w.a.m.c;
+import glide.w_.a.b.a;
+import glide.w_.a.m.c;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
 public class QsyRequest {

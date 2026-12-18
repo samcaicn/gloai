@@ -89,7 +89,7 @@ public final class OpenDislikeRepository implements IDislikeRepository {
         a(openRoom);
         String enterFromMerge = enterParams.getEnterFromMerge();
         String enterMethod = enterParams.getEnterMethod();
-        DislikeApi dislikeApi = (DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite");
+        DislikeApi dislikeApi = (DislikeApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(DislikeApi.class), DislikeApi.class, "com.byted.broadcast.lite");
         long id = openRoom.getId();
         OpenUser owner = openRoom.getOwner();
         Disposable subscribe = dislikeApi.dislikeRoomForDouyin(id, owner != null ? owner.getOpenId() : null, openRoom.getResId(), "", enterFromMerge, enterMethod, 1).compose((ObservableTransformer) ZeusTransformUtils.preCheckCast(j.a(), ObservableTransformer.class, "com.byted.broadcast.lite")).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new a(commonCallback), Consumer.class, "com.byted.broadcast.lite"), (Consumer) ZeusTransformUtils.preCheckCast(new b(commonCallback), Consumer.class, "com.byted.broadcast.lite"));

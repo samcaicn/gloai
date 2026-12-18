@@ -1,4 +1,4 @@
-package com.ss.ugc.live.a.a.b;
+package com.ss.ugc.live.a.a.b_;
 
 import java.io.InputStream;
 
@@ -14,5 +14,5 @@ public interface b {
         void a(Throwable th, int i);
     }
 
-    void a(com.ss.ugc.live.a.a.b.a aVar, a aVar2);
+    void a(com.ss.ugc.live.a.a.b_.a aVar, a aVar2);
 }

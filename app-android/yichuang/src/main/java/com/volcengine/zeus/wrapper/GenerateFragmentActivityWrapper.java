@@ -53,7 +53,7 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.lifecycle.Lifecycle;
 import androidx.lifecycle.ViewModelStore;
 import com.volcengine.zeus.PluginContext;
-import f.a0.a.a0.a;
+import glide.a0.a.a0.a;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.List;
@@ -722,7 +722,7 @@ public abstract class GenerateFragmentActivityWrapper extends FragmentActivity i
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // f.a0.a.a0.a
+    @Override // glide.a0.a.a0.a
     public void setWrapperActivityTheme(int i2) {
         try {
             super/*android.app.Activity*/.setTheme(i2);

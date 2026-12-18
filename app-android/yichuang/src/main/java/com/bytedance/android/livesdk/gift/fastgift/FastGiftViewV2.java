@@ -181,15 +181,15 @@ public final class FastGiftViewV2 extends FrameLayout implements LifecycleOwner,
     @Metadata(bv = {1, 0, 3}, d1 = {"\u0000\u000e\n\u0000\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\u0010\u0000\u001a\u00020\u00012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003H\n¢\u0006\u0002\b\u0004"}, d2 = {"<anonymous>", "", "e", "Lcom/bytedance/android/live/base/exception/ApiServerException;", "onChanged"}, k = 3, mv = {1, 1, DailyRankMessage.TYPE_LOCATION_V2})
     /* renamed from: com.bytedance.android.livesdk.gift.fastgift.f$i */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-    static final class i<T> implements Observer<com.bytedance.android.live.base.c.b> {
+    static final class i<T> implements Observer<com.bytedance.android.live.base.c_.b> {
         i() {
         }
 
         public /* synthetic */ void onChanged(Object obj) {
-            a((com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite"));
+            a((com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite"));
         }
 
-        public final void a(com.bytedance.android.live.base.c.b bVar) {
+        public final void a(com.bytedance.android.live.base.c_.b bVar) {
             FastGiftViewV2.this.a(bVar);
         }
     }
@@ -631,7 +631,7 @@ public final class FastGiftViewV2 extends FrameLayout implements LifecycleOwner,
                 FastGiftLoggerHelper.b();
                 com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.topbar.a aVar = new com.bytedance.android.livesdk.gift.platform.business.dialog.v2.view.topbar.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"));
                 aVar.setTitle(a2);
-                com.bytedance.android.livesdk.b.a().b();
+                com.bytedance.android.livesdk.b_.a().b();
                 this.h = (Dialog) ZeusTransformUtils.preCheckCast(new j.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), 4).a(6).b((View) ZeusTransformUtils.preCheckCast(aVar, View.class, "com.byted.broadcast.lite")).a(0, ZeusTransformUtils.mapRes(R.string.ttlive_live_fast_gift_send, "string", "ttlive_live_fast_gift_send"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(new o(), DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a(1, ZeusTransformUtils.mapRes(R.string.ttlive_live_fast_gift_cancel, "string", "ttlive_live_fast_gift_cancel"), (DialogInterface.OnClickListener) ZeusTransformUtils.preCheckCast(p.a, DialogInterface.OnClickListener.class, "com.byted.broadcast.lite")).a((DialogInterface.OnDismissListener) ZeusTransformUtils.preCheckCast(q.a, DialogInterface.OnDismissListener.class, "com.byted.broadcast.lite")).b(), Dialog.class, "com.byted.broadcast.lite");
             }
         }
@@ -685,7 +685,7 @@ public final class FastGiftViewV2 extends FrameLayout implements LifecycleOwner,
 
         @Override // android.content.DialogInterface.OnDismissListener
         public final void onDismiss(DialogInterface dialogInterface) {
-            com.bytedance.android.livesdk.b.a().c();
+            com.bytedance.android.livesdk.b_.a().c();
         }
     }
 
@@ -849,7 +849,7 @@ public final class FastGiftViewV2 extends FrameLayout implements LifecycleOwner,
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public final void a(com.bytedance.android.live.base.c.b bVar) {
+    public final void a(com.bytedance.android.live.base.c_.b bVar) {
         if (bVar != null) {
             if (40001 == bVar.b()) {
                 b("");

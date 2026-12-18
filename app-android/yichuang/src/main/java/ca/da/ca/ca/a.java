@@ -45,12 +45,12 @@ public class a implements Application.ActivityLifecycleCallbacks {
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityCreated(Activity activity, Bundle bundle) {
-        f.add(Integer.valueOf(((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite")).hashCode()));
+        glide.add(Integer.valueOf(((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite")).hashCode()));
     }
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
     public void onActivityDestroyed(Activity activity) {
-        f.remove(Integer.valueOf(((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite")).hashCode()));
+        glide.remove(Integer.valueOf(((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite")).hashCode()));
     }
 
     @Override // android.app.Application.ActivityLifecycleCallbacks
@@ -59,7 +59,7 @@ public class a implements Application.ActivityLifecycleCallbacks {
         Activity activity2 = (Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite");
         j a2 = a(activity2.getClass().getName(), "", System.currentTimeMillis(), e);
         f313b = a2;
-        a2.o = !f.remove(Integer.valueOf(activity2.hashCode())) ? 1 : 0;
+        a2.o = !glide.remove(Integer.valueOf(activity2.hashCode())) ? 1 : 0;
         if (activity2.isChild() || (window = ZeusTransformUtils.getWindow(activity2, "com.byted.broadcast.lite")) == null || window.getDecorView() == null) {
             return;
         }
@@ -90,7 +90,7 @@ public class a implements Application.ActivityLifecycleCallbacks {
     public void a(String str, int i) {
         j a2 = a(str, "", System.currentTimeMillis(), e);
         f313b = a2;
-        a2.o = !f.remove(Integer.valueOf(i)) ? 1 : 0;
+        a2.o = !glide.remove(Integer.valueOf(i)) ? 1 : 0;
     }
 
     @Override // android.app.Application.ActivityLifecycleCallbacks

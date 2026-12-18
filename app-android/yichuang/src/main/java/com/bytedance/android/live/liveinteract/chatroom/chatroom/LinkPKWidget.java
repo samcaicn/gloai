@@ -23,7 +23,7 @@ import com.bytedance.android.live.linkpk.c;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
 import com.bytedance.android.live.liveinteract.api.b.viewmodule.LoadPkTaskWidgetEvent;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.LinkCrossRoomWidget;
-import com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a;
+import com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.dialog.PkFeedbackDialog;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.presenter.s;
 import com.bytedance.android.live.liveinteract.chatroom.chatroom.widget.PkLastBattleResultWidget;
@@ -73,7 +73,7 @@ import java.util.concurrent.TimeUnit;
 public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.OnClickListener, Observer<com.bytedance.ies.sdk.widgets.d>, s.a, PkProgressBarV2.c {
     private s A;
     private LinkPkTaskWidget B;
-    private com.bytedance.android.live.broadcast.api.a.b C;
+    private com.bytedance.android.live.broadcast.api.a_.b C;
     private com.bytedance.android.livesdk.gift.effect.b.b D;
     private Random E;
     private long F;
@@ -103,8 +103,8 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     private LinkPKLynxTaskInfoWidget q;
     private LinkCrossRoomWidget.SubWidget r;
     private PkStarActivityInfoLayout s;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b t;
-    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a<PkProgressBarV2> u;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b t;
+    private com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a<PkProgressBarV2> u;
     private j v;
     private boolean w;
     private Disposable x;
@@ -307,7 +307,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
                 }
                 BattleSetting battleSetting = com.bytedance.android.live.linkpk.c.h().bn;
                 if (battleSetting.needHide(battleSetting.getBloodDisplayDuration(), intValue)) {
-                    com.bytedance.android.live.core.b.a.e("ttlive_pk", "hide progressbar in pk penal state " + battleSetting);
+                    com.bytedance.android.live.core.b_.a.e("ttlive_pk", "hide progressbar in pk penal state " + battleSetting);
                     this.I = true;
                     ((PkProgressBarV2) ZeusTransformUtils.preCheckCast(this.u.b(), PkProgressBarV2.class, "com.byted.broadcast.lite")).setVisibility(8);
                     this.d.setVisibility(8);
@@ -494,30 +494,30 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     }
 
     private void n() {
-        com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b bVar = new com.bytedance.android.live.liveinteract.chatroom.chatroom.d.b(this.f4483a, this.contentView);
+        com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b bVar = new com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.b(this.f4483a, this.contentView);
         this.t = bVar;
         this.u = bVar.a(ZeusTransformUtils.mapRes(R.id.pk_progress, "id", "pk_progress")).a(new a.c() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$fZ1nEM2i56kwMgTssuNuF7WjRwk
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.c
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.c
             public final void onInit(View view) {
                 LinkPKWidget.this.a((PkProgressBarV2) view);
             }
         }).a("data_pk_relative_score", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$GlEFUjl1-MqrVcRZxwtkn0dyXFU
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKWidget.this.a((PkProgressBarV2) view, (String) obj);
             }
         }).a("data_pk_anchor_score", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$VsaBME2hjLAnkpiPC-lxXc-57y0
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKWidget.b((PkProgressBarV2) view, (Integer) obj);
             }
         }).a("data_pk_guest_score", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$1g4PQVR8J8FmHL2Bl6e0Cj6zkEU
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKWidget.a((PkProgressBarV2) view, (Integer) obj);
             }
         }).a("cmd_pk_score_force_update", new a.b() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.-$$Lambda$LinkPKWidget$V_4bhssMopbj7jtR1FzBVh0Hzvo
-            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d.a.b
+            @Override // com.bytedance.android.live.liveinteract.chatroom.chatroom.d_.a.b
             public final void onChanged(View view, Object obj) {
                 LinkPKWidget.this.a((PkProgressBarV2) view, (Boolean) obj);
             }
@@ -568,7 +568,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
 
     private boolean o() {
         int intValue = ((Integer) ZeusTransformUtils.preCheckCast(TTHostSettingCache.f3594a.a("TT_APP_SETTING", "allow_pk_bar_hw_draw", Integer.TYPE, 0), Integer.class, "com.byted.broadcast.lite")).intValue();
-        com.bytedance.android.live.core.b.a.c("chh_sw", "isAllowPkProgressBarHardwareAccelerate() called value:" + intValue);
+        com.bytedance.android.live.core.b_.a.c("chh_sw", "isAllowPkProgressBarHardwareAccelerate() called value:" + intValue);
         return intValue == 1;
     }
 
@@ -738,7 +738,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
 
     private void p() {
         if (!this.f4483a.at) {
-            com.bytedance.android.live.liveinteract.api.c.c.b();
+            com.bytedance.android.live.liveinteract.api.c_.c.b();
         }
         ((PkProgressBarV2) ZeusTransformUtils.preCheckCast(this.u.b(), PkProgressBarV2.class, "com.byted.broadcast.lite")).setVisibility(0);
         this.d.setVisibility(0);
@@ -1157,7 +1157,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     private void x() {
         Integer[] numArr;
         if (this.C == null) {
-            this.C = (com.bytedance.android.live.broadcast.api.a.b) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_sticker_message_manager"), com.bytedance.android.live.broadcast.api.a.b.class, "com.byted.broadcast.lite");
+            this.C = (com.bytedance.android.live.broadcast.api.a_.b) ZeusTransformUtils.preCheckCast(this.dataCenter.e("data_sticker_message_manager"), com.bytedance.android.live.broadcast.api.a_.b.class, "com.byted.broadcast.lite");
         }
         if (this.C == null || (numArr = (Integer[]) LiveConfigSettingKeys.PK_PANEL_STICKER.getValue()) == null || numArr.length <= 0) {
             return;
@@ -1180,7 +1180,7 @@ public class LinkPKWidget extends LinkCrossRoomWidget.SubWidget implements View.
     }
 
     private void y() {
-        com.bytedance.android.live.broadcast.api.a.b bVar;
+        com.bytedance.android.live.broadcast.api.a_.b bVar;
         com.bytedance.android.livesdk.gift.effect.b.a a2;
         if (this.f4485c && this.D != null && (bVar = this.C) != null && (a2 = bVar.a()) != null && a2.a() == this.D.a()) {
             this.C.b();

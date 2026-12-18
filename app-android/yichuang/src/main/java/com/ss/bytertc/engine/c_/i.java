@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.c;
+package com.ss.bytertc.engine.c_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 
@@ -14,9 +14,6 @@ public enum i {
     /* renamed from: e, reason: collision with root package name */
     private int f945e;
 
-    public static i valueOf(String str) {
-        return (i) ZeusTransformUtils.preCheckCast(Enum.valueOf(i.class, str), i.class, "com.byted.broadcast.lite");
-    }
 
     i(int i) {
         this.f945e = 0;

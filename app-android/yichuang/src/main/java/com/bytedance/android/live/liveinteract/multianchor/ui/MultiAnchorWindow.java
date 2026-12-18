@@ -153,10 +153,10 @@ public final class MultiAnchorWindow extends FrameLayout {
 
         public final void a(Throwable th) {
             th.printStackTrace();
-            if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c.b.class)) {
+            if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.base.c_.b.class)) {
                 th = null;
             }
-            com.bytedance.android.live.base.c.b bVar = (com.bytedance.android.live.base.c.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c.b.class, "com.byted.broadcast.lite");
+            com.bytedance.android.live.base.c_.b bVar = (com.bytedance.android.live.base.c_.b) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.base.c_.b.class, "com.byted.broadcast.lite");
             if (bVar != null) {
                 com.bytedance.android.live.uikit.c.a.a((Context) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(MultiAnchorWindow.this.getContext(), "com.byted.broadcast.lite"), Context.class, "com.byted.broadcast.lite"), bVar.c());
             } else {

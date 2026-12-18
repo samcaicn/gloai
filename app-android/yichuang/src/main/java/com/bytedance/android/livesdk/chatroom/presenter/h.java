@@ -172,7 +172,7 @@ public class h extends com.bytedance.ies.a.b<b> implements WeakHandler.IHandler 
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ com.bytedance.android.livesdk.user.b a(String str, String str2, String str3, long j, Boolean bool) {
-        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(f.n().a(str), b.a.class, "com.byted.broadcast.lite")).c(str2), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e(str3), b.b.class, "com.byted.broadcast.lite")).a(j), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
+        return ((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.b) ZeusTransformUtils.preCheckCast(((b.a) ZeusTransformUtils.preCheckCast(glide.n().a(str), b.a.class, "com.byted.broadcast.lite")).c(str2), b.b.class, "com.byted.broadcast.lite")).d("live_detail"), b.b.class, "com.byted.broadcast.lite")).e(str3), b.b.class, "com.byted.broadcast.lite")).a(j), b.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), b.b.class, "com.byted.broadcast.lite")).c();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -220,7 +220,7 @@ public class h extends com.bytedance.ies.a.b<b> implements WeakHandler.IHandler 
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ com.bytedance.android.livesdk.user.j a(Activity activity, String str, int i, String str2, Room room, Boolean bool) {
-        return ((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(f.p().a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite")), j.b.class, "com.byted.broadcast.lite")).a(str), j.b.class, "com.byted.broadcast.lite")).a(i), j.b.class, "com.byted.broadcast.lite")).c(str2), j.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), j.b.class, "com.byted.broadcast.lite")).a(room.getId()), j.b.class, "com.byted.broadcast.lite")).d();
+        return ((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(((j.b) ZeusTransformUtils.preCheckCast(glide.p().a((Activity) ZeusTransformUtils.wrapperContextForParams(activity, Activity.class, "com.byted.broadcast.lite")), j.b.class, "com.byted.broadcast.lite")).a(str), j.b.class, "com.byted.broadcast.lite")).a(i), j.b.class, "com.byted.broadcast.lite")).c(str2), j.b.class, "com.byted.broadcast.lite")).a(bool.booleanValue()), j.b.class, "com.byted.broadcast.lite")).a(room.getId()), j.b.class, "com.byted.broadcast.lite")).d();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -268,10 +268,10 @@ public class h extends com.bytedance.ies.a.b<b> implements WeakHandler.IHandler 
 
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void a(Throwable th) throws Exception {
-        if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a.class) || TextUtils.isEmpty(((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).c())) {
+        if (!ZeusTransformUtils.instanceOf(th, com.bytedance.android.live.core.d.a_.class) || TextUtils.isEmpty(((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).c())) {
             return;
         }
-        au.a(((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a.class, "com.byted.broadcast.lite")).c());
+        au.a(((com.bytedance.android.live.core.d.a) ZeusTransformUtils.preCheckCast(th, com.bytedance.android.live.core.d.a_.class, "com.byted.broadcast.lite")).c());
     }
 
     public com.bytedance.android.livesdk.wgamex.gameinvite.b a(com.bytedance.ies.sdk.widgets.a aVar) {

@@ -1,4 +1,4 @@
-package com.bytedance.bdinstall.k;
+package com.bytedance.bdinstall.k_;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -30,17 +30,17 @@ public class j extends d {
         this.c = aiVar;
     }
 
-    @Override // com.bytedance.bdinstall.k.d, com.bytedance.bdinstall.k.i
+    @Override // com.bytedance.bdinstall.k_.d, com.bytedance.bdinstall.k_.i
     public void a(String str, String str2) {
         g(str, str2);
     }
 
-    @Override // com.bytedance.bdinstall.k.d, com.bytedance.bdinstall.k.i
+    @Override // com.bytedance.bdinstall.k_.d, com.bytedance.bdinstall.k_.i
     public String a(String str) {
         return c(str);
     }
 
-    @Override // com.bytedance.bdinstall.k.d
+    @Override // com.bytedance.bdinstall.k_.d
     public String[] b(String str) {
         String c = c(str);
         if (TextUtils.isEmpty(c)) {
@@ -49,7 +49,7 @@ public class j extends d {
         return c.split("\n");
     }
 
-    @Override // com.bytedance.bdinstall.k.d
+    @Override // com.bytedance.bdinstall.k_.d
     public void a(String str, String[] strArr) {
         if (str == null || strArr == null) {
             return;
@@ -74,10 +74,10 @@ public class j extends d {
         if (Api.KEY_DEVICE_ID.equals(str) || Api.KEY_INSTALL_ID.equals(str) || "bd_did".equals(str)) {
             return this.b;
         }
-        return com.bytedance.bdinstall.l.j.a(this.a, this.c);
+        return com.bytedance.bdinstall.l_.j.a(this.a, this.c);
     }
 
-    @Override // com.bytedance.bdinstall.k.d
+    @Override // com.bytedance.bdinstall.k_.d
     public void a(List<String> list) {
         List<String> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (list2 == null) {

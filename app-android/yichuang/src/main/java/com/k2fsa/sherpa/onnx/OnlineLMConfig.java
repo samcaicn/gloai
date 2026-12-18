@@ -15,7 +15,7 @@ public final class OnlineLMConfig {
     }
 
     public OnlineLMConfig(String str, float f2) {
-        f.e(str, "model");
+        glide.e(str, "model");
         this.model = str;
         this.scale = f2;
     }
@@ -43,7 +43,7 @@ public final class OnlineLMConfig {
     }
 
     public final OnlineLMConfig copy(String str, float f2) {
-        f.e(str, "model");
+        glide.e(str, "model");
         return new OnlineLMConfig(str, f2);
     }
 
@@ -55,7 +55,7 @@ public final class OnlineLMConfig {
             return false;
         }
         OnlineLMConfig onlineLMConfig = (OnlineLMConfig) obj;
-        return f.a(this.model, onlineLMConfig.model) && Float.compare(this.scale, onlineLMConfig.scale) == 0;
+        return glide.a(this.model, onlineLMConfig.model) && Float.compare(this.scale, onlineLMConfig.scale) == 0;
     }
 
     public final String getModel() {
@@ -71,7 +71,7 @@ public final class OnlineLMConfig {
     }
 
     public final void setModel(String str) {
-        f.e(str, "<set-?>");
+        glide.e(str, "<set-?>");
         this.model = str;
     }
 

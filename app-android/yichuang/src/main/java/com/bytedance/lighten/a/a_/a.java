@@ -1,4 +1,4 @@
-package com.bytedance.lighten.a.a;
+package com.bytedance.lighten.a.a_;
 
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;

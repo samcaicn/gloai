@@ -1,7 +1,7 @@
-package com.mob.commons.b;
+package com.mob.commons.b_;
 
 import android.content.Context;
-import com.mob.commons.b.h;
+import com.mob.commons.b_.h;
 import com.mob.commons.s;
 import com.mob.tools.utils.DH;
 import com.mob.tools.utils.ReflectHelper;
@@ -12,7 +12,7 @@ public class c extends h {
         super(context);
     }
 
-    @Override // com.mob.commons.b.h
+    @Override // com.mob.commons.b_.h
     public h.b b() {
         Object invokeInstanceMethodNoThrow;
         h.b bVar = new h.b();

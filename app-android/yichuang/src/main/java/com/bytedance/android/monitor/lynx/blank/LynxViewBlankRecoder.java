@@ -97,7 +97,7 @@ public final class LynxViewBlankRecoder {
         aVar.a = lynxView.getTemplateUrl();
         aVar.c = lynxView.getWidth();
         aVar.d = lynxView.getHeight();
-        aVar.e = kotlin.b.a.a(lynxView.getAlpha() * 100);
+        aVar.e = kotlin.b_.a.a(lynxView.getAlpha() * 100);
         b.put(lynxView, aVar);
     }
 

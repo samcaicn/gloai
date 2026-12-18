@@ -540,7 +540,7 @@ public abstract class AbsShortTermIndicatorWidget extends RoomRecyclableWidget i
             if (true ^ ((Collection) ZeusTransformUtils.preCheckCast(((Plan.Shift) ZeusTransformUtils.preCheckCast(plan, Plan.Shift.class, "com.byted.broadcast.lite")).a(), Collection.class, "com.byted.broadcast.lite")).isEmpty()) {
                 ofFloat.addUpdateListener((ValueAnimator.AnimatorUpdateListener) ZeusTransformUtils.preCheckCast(new i(plan), ValueAnimator.AnimatorUpdateListener.class, "com.byted.broadcast.lite"));
             }
-            com.bytedance.android.live.core.utils.c.b((Animator) ZeusTransformUtils.preCheckCast(ofFloat, Animator.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new c(function02), Function1.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.utils.c_.b((Animator) ZeusTransformUtils.preCheckCast(ofFloat, Animator.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new c(function02), Function1.class, "com.byted.broadcast.lite"));
             Disposable fromAction = Disposables.fromAction((Action) ZeusTransformUtils.preCheckCast(new d(ofFloat), Action.class, "com.byted.broadcast.lite"));
             kotlin.jvm.internal.l.b(fromAction, "Disposables.fromAction { animator.cancel() }");
             b(fromAction);
@@ -565,9 +565,9 @@ public abstract class AbsShortTermIndicatorWidget extends RoomRecyclableWidget i
             ValueAnimator ofFloat2 = ValueAnimator.ofFloat(0.0f, 1.0f);
             kotlin.jvm.internal.l.b(ofFloat2, "animator");
             ofFloat2.setDuration(250L);
-            ofFloat2.setInterpolator((TimeInterpolator) ZeusTransformUtils.preCheckCast(new com.bytedance.android.uicomponent.b.b(), TimeInterpolator.class, "com.byted.broadcast.lite"));
+            ofFloat2.setInterpolator((TimeInterpolator) ZeusTransformUtils.preCheckCast(new com.bytedance.android.uicomponent.b_.b(), TimeInterpolator.class, "com.byted.broadcast.lite"));
             ofFloat2.addUpdateListener((ValueAnimator.AnimatorUpdateListener) ZeusTransformUtils.preCheckCast(new e(view3, rect2, width, height), ValueAnimator.AnimatorUpdateListener.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.live.core.utils.c.b((Animator) ZeusTransformUtils.preCheckCast(ofFloat2, Animator.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new f(this, view3, function02), Function1.class, "com.byted.broadcast.lite"));
+            com.bytedance.android.live.core.utils.c_.b((Animator) ZeusTransformUtils.preCheckCast(ofFloat2, Animator.class, "com.byted.broadcast.lite"), (Function1) ZeusTransformUtils.preCheckCast(new f(this, view3, function02), Function1.class, "com.byted.broadcast.lite"));
             Disposable fromAction2 = Disposables.fromAction((Action) ZeusTransformUtils.preCheckCast(new g(ofFloat2), Action.class, "com.byted.broadcast.lite"));
             kotlin.jvm.internal.l.b(fromAction2, "Disposables.fromAction { animator.cancel() }");
             b(fromAction2);

@@ -18,9 +18,9 @@ public abstract class z {
     }
 
     public static z a(u uVar, String str) {
-        Charset charset = com.bytedance.sdk.component.a.b.a.c.e;
+        Charset charset = com.bytedance.sdk.component.a.b.a_.c_.e;
         if (uVar != null && (charset = uVar.a()) == null) {
-            charset = com.bytedance.sdk.component.a.b.a.c.e;
+            charset = com.bytedance.sdk.component.a.b.a_.c_.e;
             uVar = u.a(uVar + "; charset=utf-8");
         }
         return a(uVar, str.getBytes(charset));
@@ -32,7 +32,7 @@ public abstract class z {
 
     public static z a(final u uVar, final byte[] bArr, final int i, final int i2) {
         Objects.requireNonNull(bArr, "content == null");
-        com.bytedance.sdk.component.a.b.a.c.a(bArr.length, i, i2);
+        com.bytedance.sdk.component.a.b.a_.c_.a(bArr.length, i, i2);
         return new z() { // from class: com.bytedance.sdk.component.a.b.z.1
             @Override // com.bytedance.sdk.component.a.b.z
             public u a() {

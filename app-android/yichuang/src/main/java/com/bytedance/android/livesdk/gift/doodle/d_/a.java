@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.doodle.d;
+package com.bytedance.android.livesdk.gift.doodle.d_;
 
 /* compiled from: DoodlePoint.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

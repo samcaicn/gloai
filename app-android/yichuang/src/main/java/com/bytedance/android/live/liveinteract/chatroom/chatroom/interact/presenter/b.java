@@ -79,7 +79,7 @@ public class b extends com.bytedance.ies.a.b<a> {
             return;
         }
         this.f5044c = true;
-        this.f5042a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).silence(this.e.getId(), str, 0).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$b$_SOUhfk5AitQvhev9LwOozvLwhA
+        this.f5042a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).silence(this.e.getId(), str, 0).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$b$_SOUhfk5AitQvhev9LwOozvLwhA
             public final void accept(Object obj) {
                 b.this.b(str, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -112,7 +112,7 @@ public class b extends com.bytedance.ies.a.b<a> {
             return;
         }
         this.d = true;
-        this.f5042a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).unSilence(this.e.getId(), str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$b$h62yih6LRnCihE2lBSUmloWG-9w
+        this.f5042a.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).unSilence(this.e.getId(), str).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe(new Consumer() { // from class: com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.g.-$$Lambda$b$h62yih6LRnCihE2lBSUmloWG-9w
             public final void accept(Object obj) {
                 b.this.a(str, (com.bytedance.android.live.network.response.d) obj);
             }
@@ -149,7 +149,7 @@ public class b extends com.bytedance.ies.a.b<a> {
     }
 
     private void a(Throwable th) {
-        com.bytedance.android.live.core.b.a.a(6, "AudioGuestManagerPresenter", th.getStackTrace());
+        com.bytedance.android.live.core.b_.a.a(6, "AudioGuestManagerPresenter", th.getStackTrace());
     }
 
     public String c() {

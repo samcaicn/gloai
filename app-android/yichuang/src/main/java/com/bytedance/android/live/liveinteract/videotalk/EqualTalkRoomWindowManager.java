@@ -23,8 +23,8 @@ import com.bytedance.android.live.core.utils.an;
 import com.bytedance.android.live.core.utils.o;
 import com.bytedance.android.live.core.widget.HSImageView;
 import com.bytedance.android.live.liveinteract.api.IInteractService;
-import com.bytedance.android.live.liveinteract.api.c.f;
-import com.bytedance.android.live.liveinteract.api.data.a.a.a;
+import com.bytedance.android.live.liveinteract.api.c_.f;
+import com.bytedance.android.live.liveinteract.api.data.a_.a_.a;
 import com.bytedance.android.live.liveinteract.multianchor.g.g;
 import com.bytedance.android.live.liveinteract.plantform.api.LinkApi;
 import com.bytedance.android.live.liveinteract.plantform.base.IVideoTalkAnchorService;
@@ -57,8 +57,8 @@ import com.bytedance.android.livesdkapi.model.SeiCanvas;
 import com.bytedance.android.livesdkapi.model.SeiRegion;
 import com.bytedance.live.datacontext.DataContexts;
 import com.bytedance.common.utility.Lists;
-import com.ss.ugc.live.b.a.c.d;
-import com.ss.ugc.live.b.a.c.g;
+import com.ss.ugc.live.b.a.c_.d;
+import com.ss.ugc.live.b.a.c_.g;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 import io.reactivex.disposables.CompositeDisposable;
@@ -169,7 +169,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         Float f = (Float) ZeusTransformUtils.preCheckCast(settingKey.getValue(), Float.class, "com.byted.broadcast.lite");
         this.mTopMarginRatio = f;
         l.b(f, "mTopMarginRatio");
-        this.mWindowTopMargin = (an.b() / 360.0f) * 640.0f * f.floatValue();
+        this.mWindowTopMargin = (an.b() / 360.0f) * 640.0f * glide.floatValue();
         this.mSeiHelper = new f((a.a) ZeusTransformUtils.preCheckCast(this, a.a.class, "com.byted.broadcast.lite"));
         this.mCompositeDisposable = new CompositeDisposable();
         this.emojiSoundManager = new EmojiSoundManager(wrapperContext, z, bVar2);
@@ -533,7 +533,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         }
         this.isPositionUpdating = true;
         System.currentTimeMillis();
-        this.mCompositeDisposable.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).updateLinkerPosition(this.mRoom.getId(), this.mRoom.getId(), targetPosition, 8).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<LinkerUpdatePositionResult>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.EqualTalkRoomWindowManager$updateLinkerPosition$1
+        this.mCompositeDisposable.add(((LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite")).updateLinkerPosition(this.mRoom.getId(), this.mRoom.getId(), targetPosition, 8).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).subscribe((Consumer) ZeusTransformUtils.preCheckCast(new Consumer<com.bytedance.android.live.network.response.d<LinkerUpdatePositionResult>>() { // from class: com.bytedance.android.live.liveinteract.videotalk.EqualTalkRoomWindowManager$updateLinkerPosition$1
             public /* synthetic */ void accept(Object obj) {
                 accept((com.bytedance.android.live.network.response.d<LinkerUpdatePositionResult>) ZeusTransformUtils.preCheckCast(obj, com.bytedance.android.live.network.response.d.class, "com.byted.broadcast.lite"));
             }
@@ -565,9 +565,9 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         TalkRoomLogUtils.b(linkUserInfoCenter.e(((IUserService) ZeusTransformUtils.preCheckCast(e.a(IUserService.class), IUserService.class, "com.byted.broadcast.lite")).user().b()) + 1, (int) targetPosition);
     }
 
-    public void onMessage(com.ss.ugc.live.b.a.a.b bVar) {
+    public void onMessage(com.ss.ugc.live.b.a.a_.b bVar) {
         int i;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (ZeusTransformUtils.instanceOf(bVar2, by.class)) {
             if (((by) ZeusTransformUtils.preCheckCast(bVar2, by.class, "com.byted.broadcast.lite")).b()) {
                 this.emojiSoundManager.a((by) ZeusTransformUtils.preCheckCast(bVar2, by.class, "com.byted.broadcast.lite"));
@@ -659,7 +659,7 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         if ((disposable != null && !disposable.isDisposed()) || this.mRoom.getOwner() == null || dVar == null || dVar.a() == null) {
             return;
         }
-        LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
+        LinkApi linkApi = (LinkApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(LinkApi.class), LinkApi.class, "com.byted.broadcast.lite");
         long id = this.mRoom.getId();
         User owner = this.mRoom.getOwner();
         l.b(owner, "mRoom.owner");
@@ -919,12 +919,12 @@ public final class EqualTalkRoomWindowManager implements LifecycleOwner, a.a, Eq
         l.b(canvas, "canvas");
         Float f = this.mTopMarginRatio;
         l.b(f, "mTopMarginRatio");
-        int height = (int) (canvas.getHeight() * ((coerceAtMost * 1.0f) / canvas.getWidth()) * f.floatValue());
+        int height = (int) (canvas.getHeight() * ((coerceAtMost * 1.0f) / canvas.getWidth()) * glide.floatValue());
         HSImageView hSImageView = (HSImageView) ZeusTransformUtils.preCheckCast(((View) ZeusTransformUtils.preCheckCast(this.contentView, View.class, "com.byted.broadcast.lite")).findViewById(ZeusTransformUtils.mapRes(R.id.iv_top_bg, "id", "iv_top_bg")), HSImageView.class, "com.byted.broadcast.lite");
         l.b(hSImageView, "contentView.iv_top_bg");
         hSImageView.getLayoutParams().height = height;
         this.seiTopBgHeight = height;
-        com.bytedance.android.live.core.b.a.c(TAG, "onSeiUpdated ivTopBg h=" + height + " hasChange=" + z);
+        com.bytedance.android.live.core.b_.a.c(TAG, "onSeiUpdated ivTopBg h=" + height + " hasChange=" + z);
         k kVar = new k(0);
         kVar.d = (int) (((double) height) + (((double) coerceAtMost) * 0.8833333333333333d));
         this.mDataCenter.a("cmd_equal_talkroom_state_change", kVar);

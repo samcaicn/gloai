@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import com.bytedance.android.livesdkapi.depend.model.FirstChargeCheck;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.f.b;
+import com.bytedance.sdk.open.aweme.f.b_;
 import com.google.gson.annotations.SerializedName;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 

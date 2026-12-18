@@ -61,7 +61,7 @@ public final class HSLargeLiveCardView extends FixedRatioRelativeLayout implemen
     private int c;
     private int d;
     private Room e;
-    private com.bytedance.android.livesdk.feed.l.c f;
+    private com.bytedance.android.livesdk.feed.l_.c f;
     private final kotlin.g g;
     private boolean h;
     private String i;
@@ -449,7 +449,7 @@ public final class HSLargeLiveCardView extends FixedRatioRelativeLayout implemen
     private final void a(ImageModel imageModel, Room room) {
         long[] jArr = new long[1];
         if (this.f == null) {
-            this.f = new com.bytedance.android.livesdk.feed.l.c();
+            this.f = new com.bytedance.android.livesdk.feed.l_.c();
         }
         x.a(imageModel).b(true).a(false).a(300).a((z.a) ZeusTransformUtils.preCheckCast(new b(jArr, room), z.a.class, "com.byted.broadcast.lite")).a((HSImageView) ZeusTransformUtils.preCheckCast(a(ZeusTransformUtils.mapRes(R.id.card_live_cover, "id", "card_live_cover")), HSImageView.class, "com.byted.broadcast.lite"));
     }
@@ -487,7 +487,7 @@ public final class HSLargeLiveCardView extends FixedRatioRelativeLayout implemen
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "live");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_type", "core");
             com.bytedance.android.livesdk.feed.log.b.a().a("live_cover_show_start", (Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.feed.l.c cVar = HSLargeLiveCardView.this.f;
+            com.bytedance.android.livesdk.feed.l_.c cVar = HSLargeLiveCardView.this.f;
             if (cVar != null) {
                 cVar.c();
             }
@@ -515,7 +515,7 @@ public final class HSLargeLiveCardView extends FixedRatioRelativeLayout implemen
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "live");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_type", "core");
             com.bytedance.android.livesdk.feed.log.b.a().a("live_cover_show_finish", (Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.feed.l.c cVar = HSLargeLiveCardView.this.f;
+            com.bytedance.android.livesdk.feed.l_.c cVar = HSLargeLiveCardView.this.f;
             if (cVar != null) {
                 cVar.b(imageModel.getUri());
             }
@@ -544,7 +544,7 @@ public final class HSLargeLiveCardView extends FixedRatioRelativeLayout implemen
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_page", "live");
             ((Map) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite")).put("event_type", "core");
             com.bytedance.android.livesdk.feed.log.b.a().a("live_cover_show_finish", (Map<String, String>) ZeusTransformUtils.preCheckCast(hashMap, Map.class, "com.byted.broadcast.lite"));
-            com.bytedance.android.livesdk.feed.l.c cVar = HSLargeLiveCardView.this.f;
+            com.bytedance.android.livesdk.feed.l_.c cVar = HSLargeLiveCardView.this.f;
             if (cVar != null) {
                 cVar.a((Throwable) ZeusTransformUtils.preCheckCast(exc, Throwable.class, "com.byted.broadcast.lite"), imageModel.getUri());
             }

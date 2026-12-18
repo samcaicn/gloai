@@ -99,7 +99,7 @@ public class ah {
             try {
                 return (Room) ZeusTransformUtils.preCheckCast(GsonHelper.get().fromJson(str, Room.class), Room.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
             } catch (Exception e) {
-                com.bytedance.android.live.core.b.a.b("RoomActionHandler", "parseRoomDataFromString failed");
+                com.bytedance.android.live.core.b_.a.b("RoomActionHandler", "parseRoomDataFromString failed");
                 e.printStackTrace();
             }
         }

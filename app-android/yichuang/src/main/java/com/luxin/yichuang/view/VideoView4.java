@@ -92,7 +92,7 @@ public class VideoView4 extends RelativeLayout {
         }
 
         public void onCompletion(IMediaPlayer iMediaPlayer) {
-            f.w.a.m.a.c("onCompletion" + hashCode());
+            glide.w_.a.m.a.c("onCompletion" + hashCode());
             VideoView4.this.a.seekTo(0L);
             if (VideoView4.this.g != null) {
                 VideoView4.this.g.a();
@@ -106,7 +106,7 @@ public class VideoView4 extends RelativeLayout {
         }
 
         public boolean onError(IMediaPlayer iMediaPlayer, int i, int i2) {
-            f.w.a.m.a.c("onError");
+            glide.w_.a.m.a.c("onError");
             return true;
         }
     }
@@ -265,7 +265,7 @@ public class VideoView4 extends RelativeLayout {
         niceTextureView.setSurfaceTextureListener(new a());
         this.rlSurface.addView(this.b, new RelativeLayout.LayoutParams(-1, -1));
         try {
-            if (!f.w.a.m.e.q(str)) {
+            if (!glide.w_.a.m.e.q(str)) {
                 str = MyApp.r().j(str);
             }
             this.a.setDataSource(str);

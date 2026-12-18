@@ -45,7 +45,7 @@ public class ViewUtilsBase {
     public float getTransitionAlpha(@NonNull View view) {
         Float f = (Float) view.getTag(R.id.save_non_transition_alpha);
         if (f != null) {
-            return view.getAlpha() / f.floatValue();
+            return view.getAlpha() / glide.floatValue();
         }
         return view.getAlpha();
     }

@@ -6,7 +6,7 @@ import android.graphics.Rect;
 import android.view.View;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.lynx.react.bridge.ReadableMap;
-import com.lynx.tasm.b.c;
+import com.lynx.tasm.b_.c;
 import com.lynx.tasm.base.LLog;
 import com.lynx.tasm.behavior.LynxProp;
 import com.lynx.tasm.behavior.LynxUIMethod;
@@ -346,7 +346,7 @@ public class UIScrollView extends AbsLynxUIScroll<a> implements b {
     }
 
     public void a(int i, int i2, int i3, int i4, String str) {
-        com.lynx.tasm.b.h a = com.lynx.tasm.b.h.a(getSign(), str);
+        com.lynx.tasm.b_.h a = com.lynx.tasm.b_.h.a(getSign(), str);
         a.a(i, i2, ((a) ZeusTransformUtils.preCheckCast(this.mView, a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getContentHeight(), ((a) ZeusTransformUtils.preCheckCast(this.mView, a.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).getContentWidth(), i - i3, i2 - i4);
         if (((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)) != null) {
             ((j) ZeusTransformUtils.preCheckCast(ZeusTransformUtils.wrapperContext(getLynxContext(), BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME), j.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME)).j().a(a);
@@ -381,8 +381,8 @@ public class UIScrollView extends AbsLynxUIScroll<a> implements b {
     }
 
     @Override // com.lynx.tasm.behavior.ui.LynxBaseUI
-    public void setEvents(Map<String, com.lynx.tasm.b.a> map) {
-        Map<String, com.lynx.tasm.b.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
+    public void setEvents(Map<String, com.lynx.tasm.b_.a> map) {
+        Map<String, com.lynx.tasm.b_.a> map2 = (Map) ZeusTransformUtils.wrapperContextForParams(map, Map.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         super.setEvents(map2);
         if (map2 == null) {
             return;

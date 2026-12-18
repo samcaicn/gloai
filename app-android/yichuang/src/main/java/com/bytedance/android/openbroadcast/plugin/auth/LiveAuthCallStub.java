@@ -9,7 +9,7 @@ import com.bytedance.android.live.base.api.param.IUserIdGetterWrapper;
 import com.bytedance.android.livehostapi.platform.TokenInfoWrapper;
 import com.bytedance.android.openbroadcast.plugin.auth.utils.ServiceTransformer;
 import com.bytedance.android.openlive.IHostServiceTransformer;
-import com.bytedance.sdk.open.douyin.a;
+import com.bytedance.sdk.open.douyin.a_;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public class LiveAuthCallStub {
@@ -20,7 +20,7 @@ public class LiveAuthCallStub {
     }
 
     public static void onAuthActivityBack(Intent intent, Activity activity) {
-        a.a(activity).a(intent, (com.bytedance.sdk.open.aweme.a.a.a) new com.bytedance.android.dy.saas.auth.handler.a(activity));
+        a.a(activity).a(intent, (com.bytedance.sdk.open.aweme.a_.a.a) new com.bytedance.android.dy.saas.auth.handler.a(activity));
     }
 
     public static Pair<ILiveHostContextParamWrapper, ILiveInitCallbackWrapper> wrap(final ILiveHostContextParamWrapper iLiveHostContextParamWrapper, final ILiveInitCallbackWrapper iLiveInitCallbackWrapper, final boolean z) {

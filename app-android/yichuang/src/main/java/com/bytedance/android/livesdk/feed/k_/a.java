@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.feed.k;
+package com.bytedance.android.livesdk.feed.k_;
 
 /* compiled from: DataPair.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */

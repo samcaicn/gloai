@@ -1,4 +1,4 @@
-package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d;
+package com.bytedance.android.live.liveinteract.chatroom.chatroom.interact.d_;
 
 import com.bytedance.android.live.liveinteract.api.data.LinkAutoMatchModel;
 
@@ -11,7 +11,7 @@ public interface b {
     public interface a {
         boolean a();
 
-        boolean a(com.bytedance.android.live.base.c.b bVar, boolean z);
+        boolean a(com.bytedance.android.live.base.c_.b bVar, boolean z);
 
         boolean a(LinkAutoMatchModel linkAutoMatchModel);
 

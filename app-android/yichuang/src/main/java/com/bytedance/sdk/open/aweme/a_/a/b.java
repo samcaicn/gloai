@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.aweme.a.a;
+package com.bytedance.sdk.open.aweme.a_.a;
 
 import android.os.Bundle;
 

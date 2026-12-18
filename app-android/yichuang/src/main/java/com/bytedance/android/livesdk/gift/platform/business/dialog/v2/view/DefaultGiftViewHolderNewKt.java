@@ -220,7 +220,7 @@ public class DefaultGiftViewHolderNewKt extends SimpleSweepGiftViewHolder {
                 TextView textView = this.k;
                 kotlin.jvm.internal.l.b(textView, "mGiftNameTv");
                 textView.setText((CharSequence) ZeusTransformUtils.preCheckCast(b2.a(), CharSequence.class, "com.byted.broadcast.lite"));
-                com.bytedance.android.live.core.b.a.c("CustomSpecialGiftEffects", "show gift id: " + cVar.d() + " relatedid: " + b2.d());
+                com.bytedance.android.live.core.b_.a.c("CustomSpecialGiftEffects", "show gift id: " + cVar.d() + " relatedid: " + b2.d());
             }
         }
     }

@@ -1,4 +1,4 @@
-package com.ss.avframework.livestreamv2.c;
+package com.ss.avframework.livestreamv2.c_;
 
 import android.os.Handler;
 import android.view.View;
@@ -66,9 +66,9 @@ public abstract class j implements com.ss.avframework.livestreamv2.e {
 
     public abstract int s();
 
-    public abstract com.ss.avframework.livestreamv2.c.f t();
+    public abstract com.ss.avframework.livestreamv2.c_.f t();
 
-    public abstract com.ss.avframework.livestreamv2.c.c u();
+    public abstract com.ss.avframework.livestreamv2.c_.c u();
 
     public abstract com.ss.avframework.player.a v();
 
@@ -85,8 +85,8 @@ public abstract class j implements com.ss.avframework.livestreamv2.e {
 
         /* renamed from: f, reason: collision with root package name */
         private boolean f702f = false;
-        private InterfaceC0031a i = new InterfaceC0031a() { // from class: com.ss.avframework.livestreamv2.c.j.a.1
-            @Override // com.ss.avframework.livestreamv2.c.j.a.InterfaceC0031a
+        private InterfaceC0031a i = new InterfaceC0031a() { // from class: com.ss.avframework.livestreamv2.c_.j.a.1
+            @Override // com.ss.avframework.livestreamv2.c_.j.a.InterfaceC0031a
             public void a(String str, JSONObject jSONObject) {
             }
         };
@@ -95,7 +95,7 @@ public abstract class j implements com.ss.avframework.livestreamv2.e {
         private boolean l = false;
 
         /* compiled from: LiveCore.java */
-        /* renamed from: com.ss.avframework.livestreamv2.c.j$a$a, reason: collision with other inner class name */
+        /* renamed from: com.ss.avframework.livestreamv2.c_.j$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
         public interface InterfaceC0031a {
             void a(String str, JSONObject jSONObject);
@@ -112,8 +112,8 @@ public abstract class j implements com.ss.avframework.livestreamv2.e {
 
         public a a(InterfaceC0031a interfaceC0031a) {
             this.i = (InterfaceC0031a) ZeusTransformUtils.wrapperContextForParams(interfaceC0031a, InterfaceC0031a.class, "com.byted.broadcast.lite");
-            this.c = new com.ss.avframework.livestreamv2.f.a() { // from class: com.ss.avframework.livestreamv2.c.j.a.2
-                @Override // com.ss.avframework.livestreamv2.f.a
+            this.c = new com.ss.avframework.livestreamv2.f_.a() { // from class: com.ss.avframework.livestreamv2.c_.j.a.2
+                @Override // com.ss.avframework.livestreamv2.f_.a
                 public void a(JSONObject jSONObject) {
                     a.this.i.a("live_client_monitor_log", jSONObject);
                 }
@@ -218,8 +218,5 @@ public abstract class j implements com.ss.avframework.livestreamv2.e {
         SEI,
         METADATA_SEI;
 
-        public static b valueOf(String str) {
-            return (b) ZeusTransformUtils.preCheckCast(Enum.valueOf(b.class, str), b.class, "com.byted.broadcast.lite");
-        }
     }
 }

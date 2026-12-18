@@ -129,7 +129,7 @@ public final class FollowTool implements IFollowTool {
 
     public FollowTool() {
         e.a((Class<IService>) IFollowTool.class, (IService) ZeusTransformUtils.preCheckCast(this, IService.class, "com.byted.broadcast.lite"));
-        this.userSettingApi = (UserSettingApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b.a().a(UserSettingApi.class), UserSettingApi.class, "com.byted.broadcast.lite");
+        this.userSettingApi = (UserSettingApi) ZeusTransformUtils.preCheckCast(com.bytedance.android.live.network.b_.a().a(UserSettingApi.class), UserSettingApi.class, "com.byted.broadcast.lite");
     }
 
     public void isUserAllowFollowStateSync(ILiveCallback<Boolean> callback) {

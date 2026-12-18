@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.b;
+package com.bytedance.sdk.component.a.b.a_.b_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.component.a.b.ac;
@@ -87,9 +87,9 @@ public final class f {
             try {
                 List<Proxy> select = this.a.g().select(sVar.b());
                 if (select != null && !select.isEmpty()) {
-                    a2 = com.bytedance.sdk.component.a.b.a.c.a(select);
+                    a2 = com.bytedance.sdk.component.a.b.a_.c_.a(select);
                 } else {
-                    a2 = com.bytedance.sdk.component.a.b.a.c.a(Proxy.NO_PROXY);
+                    a2 = com.bytedance.sdk.component.a.b.a_.c_.a(Proxy.NO_PROXY);
                 }
                 this.e = a2;
             } catch (IllegalArgumentException unused) {

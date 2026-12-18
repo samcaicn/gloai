@@ -1,4 +1,4 @@
-package com.bytedance.android.live.recharge.a;
+package com.bytedance.android.live.recharge.a_;
 
 import android.content.Context;
 import android.os.Bundle;

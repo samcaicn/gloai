@@ -154,12 +154,12 @@ public class MaterialVipTgSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class c implements f.u.a.a.b.c.e {
+    public class c implements glide.u_.a.a.b.c.e {
         public c() {
         }
 
-        @Override // f.u.a.a.b.c.e
-        public void c(f.u.a.a.b.a.f fVar) {
+        @Override // glide.u_.a.a.b.c.e
+        public void c(glide.u_.a.a.b.a.f fVar) {
             if (MaterialVipTgSonFragment.this.l) {
                 MaterialVipTgSonFragment.this.N();
             }
@@ -167,13 +167,13 @@ public class MaterialVipTgSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.u.a.a.b.c.g {
+    public class d implements glide.u_.a.a.b.c.g {
         public d() {
         }
 
-        @Override // f.u.a.a.b.c.g
-        public void a(@NonNull f.u.a.a.b.a.f fVar) {
-            f.w.a.m.a.a("onRefresh");
+        @Override // glide.u_.a.a.b.c.g
+        public void a(@NonNull glide.u_.a.a.b.a.f fVar) {
+            glide.w_.a.m.a.a("onRefresh");
             MaterialVipTgSonFragment.this.j = 1;
             MaterialVipTgSonFragment.this.h.removeAllFooterView();
             MaterialVipTgSonFragment.this.smartRefreshLayout.z(true);
@@ -182,12 +182,12 @@ public class MaterialVipTgSonFragment extends BaseFragment {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class e implements f.i.a.a.a.g.b {
+    public class e implements glide.i_.a.a.a.g.b {
         public e() {
         }
 
         public void a(@NonNull BaseQuickAdapter baseQuickAdapter, @NonNull View view, int i) {
-            if (!f.w.a.b.b.n()) {
+            if (!glide.w_.a.b.b.n()) {
                 LoginActivity.i0(MaterialVipTgSonFragment.this.e(), 3);
                 return;
             }
@@ -259,7 +259,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
                 MaterialVipTgSonFragment.this.Q();
                 return true;
             }
-            f.w.a.m.b.f("请输入搜索内容");
+            glide.w_.a.m.b.f("请输入搜索内容");
             return true;
         }
     }
@@ -503,7 +503,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.n)) {
             tgScRequest.setName(this.n);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).k0(tgScRequest).f(b()), new j());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).k0(tgScRequest).f(b()), new j());
     }
 
     public final void J() {
@@ -515,7 +515,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.n)) {
             tgScRequest.setName(this.n);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C1(tgScRequest).f(b()), new b());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C1(tgScRequest).f(b()), new b());
     }
 
     public final void K() {
@@ -527,7 +527,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.n)) {
             tgScRequest.setName(this.n);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C1(tgScRequest).f(b()), new k());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C1(tgScRequest).f(b()), new k());
     }
 
     public final void L() {
@@ -539,7 +539,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.n)) {
             tgScRequest.setName(this.n);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).C1(tgScRequest).f(b()), new a());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).C1(tgScRequest).f(b()), new a());
     }
 
     public final void M() {
@@ -550,7 +550,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.n)) {
             tgScRequest.setName(this.n);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).v0(tgScRequest).f(b()), new i());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).v0(tgScRequest).f(b()), new i());
     }
 
     public final void N() {
@@ -587,7 +587,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         if (!TextUtils.isEmpty(this.n)) {
             tgScRequest.setName(this.n);
         }
-        f.w.a.f.f.a(((f.r.a.h.d.a) f.r.a.h.a.a().b(f.r.a.h.d.a.class)).p2(tgScRequest).f(b()), new h());
+        glide.w_.a.f.f_.a(((glide.r_.a.h.d.a) glide.r_.a.h.a.a().b(glide.r_.a.h.d.a_.class)).p2(tgScRequest).f(b()), new h());
     }
 
     public final void Q() {
@@ -615,7 +615,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
     @Override // com.six.common.base.BaseFragment
     public void h(View view) {
         BallPulseFooter ballPulseFooter = new BallPulseFooter(e());
-        ballPulseFooter.t(f.u.a.a.b.b.b.e);
+        ballPulseFooter.t(glide.u_.a.a.b.b.b.e);
         ballPulseFooter.s(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.r(getResources().getColor(R.color.bg_DDF0FF));
         ballPulseFooter.setBackgroundResource(R.color.bg_F8FCFF);
@@ -647,7 +647,7 @@ public class MaterialVipTgSonFragment extends BaseFragment {
         String obj = this.editSearchSc.getText().toString();
         this.n = obj;
         if (TextUtils.isEmpty(obj)) {
-            f.w.a.m.b.f("请输入搜索内容");
+            glide.w_.a.m.b.f("请输入搜索内容");
         } else {
             Q();
         }

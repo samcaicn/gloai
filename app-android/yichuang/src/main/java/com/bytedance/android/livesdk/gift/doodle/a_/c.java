@@ -1,4 +1,4 @@
-package com.bytedance.android.livesdk.gift.doodle.a;
+package com.bytedance.android.livesdk.gift.doodle.a_;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -24,7 +24,7 @@ public class c extends RecyclerView.Adapter<f> implements h {
     private DoodleTemplate e;
 
     public /* synthetic */ void onBindViewHolder(RecyclerView.ViewHolder viewHolder, int i) {
-        a((f) ZeusTransformUtils.preCheckCast(viewHolder, f.class, "com.byted.broadcast.lite"), i);
+        a((f) ZeusTransformUtils.preCheckCast(viewHolder, glide.class, "com.byted.broadcast.lite"), i);
     }
 
     public c(Context context) {
@@ -68,7 +68,7 @@ public class c extends RecyclerView.Adapter<f> implements h {
 
     @Override // com.bytedance.android.livesdk.gift.doodle.h
     public void a(RecyclerView.ViewHolder viewHolder, Object obj) {
-        if (ZeusTransformUtils.instanceOf(viewHolder, f.class) && ZeusTransformUtils.instanceOf(obj, DoodleTemplate.class)) {
+        if (ZeusTransformUtils.instanceOf(viewHolder, glide.class) && ZeusTransformUtils.instanceOf(obj, DoodleTemplate.class)) {
             a((DoodleTemplate) ZeusTransformUtils.preCheckCast(obj, DoodleTemplate.class, "com.byted.broadcast.lite"));
         }
     }

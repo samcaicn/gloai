@@ -7,12 +7,12 @@ import com.volcengine.zeus.transform.ZeusTransformUtils;
 
 /* compiled from: PrivilegeMessageInterceptor.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_2_035.dex */
-public class d implements com.ss.ugc.live.b.a.c.a {
+public class d implements com.ss.ugc.live.b.a.c_.a {
     private String a = "";
 
-    public boolean a(com.ss.ugc.live.b.a.a.b bVar) {
+    public boolean a(com.ss.ugc.live.b.a.a_.b bVar) {
         String str;
-        com.ss.ugc.live.b.a.a.b bVar2 = (com.ss.ugc.live.b.a.a.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a.b.class, "com.byted.broadcast.lite");
+        com.ss.ugc.live.b.a.a_.b bVar2 = (com.ss.ugc.live.b.a.a_.b) ZeusTransformUtils.wrapperContextForParams(bVar, com.ss.ugc.live.b.a.a_.b.class, "com.byted.broadcast.lite");
         if (!ZeusTransformUtils.instanceOf(bVar2, dc.class)) {
             return false;
         }

@@ -22,12 +22,12 @@ import com.luxin.yichuang.template.db.entity.BgBean;
 import com.luxin.yichuang.template.db.entity.TemplateEntity;
 import com.six.common.base.BaseActivity;
 import com.six.common.pop.TipPop;
-import f.r.a.d.i0;
-import f.r.a.n.g.s;
-import f.r.a.p.e0;
-import f.w.a.g.e;
-import f.w.a.m.f;
-import f.w.a.m.i;
+import glide.r_.a.d.i0;
+import glide.r_.a.n.g.s;
+import glide.r_.a.p.e0;
+import glide.w_.a.g.e;
+import glide.w_.a.m.f;
+import glide.w_.a.m.i;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -54,7 +54,7 @@ public class CjSelActivity extends BaseActivity {
     public TextView tvGl;
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class a implements f.i.a.a.a.g.b {
+    public class a implements glide.i_.a.a.a.g.b {
 
         /* renamed from: com.luxin.yichuang.ui.act.CjSelActivity$a$a, reason: collision with other inner class name */
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
@@ -80,20 +80,20 @@ public class CjSelActivity extends BaseActivity {
             public void onClick(View view) {
                 String a = this.a.a();
                 if (TextUtils.isEmpty(a)) {
-                    f.w.a.m.b.f("场景名不能为空");
+                    glide.w_.a.m.b.f("场景名不能为空");
                     return;
                 }
                 if (!(!a.equals(this.b.getBgName()))) {
-                    f.w.a.m.b.f("场景名未修改");
+                    glide.w_.a.m.b.f("场景名未修改");
                     return;
                 }
                 CjSelActivity cjSelActivity = CjSelActivity.this;
                 if (cjSelActivity.V(a, cjSelActivity.i.getData())) {
-                    f.w.a.m.b.f("该场景名已经存在");
+                    glide.w_.a.m.b.f("该场景名已经存在");
                     return;
                 }
                 TemplateEntity B = s.i().B(CjSelActivity.this.h.getId());
-                List list = (List) f.c().fromJson(B.getBgBeanJson(), new C0034a(this).getType());
+                List list = (List) glide.c().fromJson(B.getBgBeanJson(), new C0034a(this).getType());
                 Iterator it = list.iterator();
                 while (true) {
                     if (!it.hasNext()) {
@@ -107,7 +107,7 @@ public class CjSelActivity extends BaseActivity {
                         break;
                     }
                 }
-                B.setBgBeanJson(f.a(list));
+                B.setBgBeanJson(glide.a(list));
                 CjSelActivity.this.h = B;
                 s.i().H(B);
                 this.a.dismiss();
@@ -120,7 +120,7 @@ public class CjSelActivity extends BaseActivity {
             }
 
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CjSelActivity] */
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 var r0 = CjSelActivity.this;
                 r0.l();
@@ -134,7 +134,7 @@ public class CjSelActivity extends BaseActivity {
             }
 
             /* JADX WARN: Type inference failed for: r0v1, types: [android.content.Context, com.six.common.base.BaseActivity, com.luxin.yichuang.ui.act.CjSelActivity] */
-            @Override // f.w.a.g.d
+            @Override // glide.w_.a.g.d
             public void c() {
                 var r0 = CjSelActivity.this;
                 r0.l();
@@ -154,7 +154,7 @@ public class CjSelActivity extends BaseActivity {
                         CjSelActivity.this.j.remove(Integer.valueOf(i));
                     } else {
                         if (CjSelActivity.this.j.size() == CjSelActivity.this.i.getItemCount() - 1) {
-                            f.w.a.m.b.f("当前场景组请至少保留一个场景");
+                            glide.w_.a.m.b.f("当前场景组请至少保留一个场景");
                             return;
                         }
                         CjSelActivity.this.j.add(Integer.valueOf(i));
@@ -170,11 +170,11 @@ public class CjSelActivity extends BaseActivity {
                 CjSelActivity.this.h.setTemplateIsSel(true);
                 i.k("template_quit_sel_bg_index", i);
                 i.l("template_quit_sel_id", CjSelActivity.this.h.getId().longValue());
-                f.w.a.m.a.b("aaat", "clickTemplateEntity.getServiceId():" + CjSelActivity.this.h.getServiceId());
+                glide.w_.a.m.a.b("aaat", "clickTemplateEntity.getServiceId():" + CjSelActivity.this.h.getServiceId());
                 s.i().H(CjSelActivity.this.h);
                 CjSelActivity cjSelActivity = CjSelActivity.this;
                 cjSelActivity.l();
-                new f.w.a.g.c(cjSelActivity).b(new c(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+                new glide.w_.a.g.c(cjSelActivity).b(new c(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
                 return;
             }
             if (id == 2131362461) {
@@ -203,11 +203,11 @@ public class CjSelActivity extends BaseActivity {
             CjSelActivity.this.h.setTemplateIsSel(true);
             i.k("template_quit_sel_bg_index", i);
             i.l("template_quit_sel_id", CjSelActivity.this.h.getId().longValue());
-            f.w.a.m.a.b("aaat", "clickTemplateEntity.getServiceId():" + CjSelActivity.this.h.getServiceId());
+            glide.w_.a.m.a.b("aaat", "clickTemplateEntity.getServiceId():" + CjSelActivity.this.h.getServiceId());
             s.i().H(CjSelActivity.this.h);
             CjSelActivity cjSelActivity2 = CjSelActivity.this;
             cjSelActivity2.l();
-            new f.w.a.g.c(cjSelActivity2).b(new b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
+            new glide.w_.a.g.c(cjSelActivity2).b(new b(), "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.RECORD_AUDIO", "android.permission.CAMERA");
         }
     }
 
@@ -225,21 +225,21 @@ public class CjSelActivity extends BaseActivity {
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void a(int i, int i2) {
-            f.w.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
+            glide.w_.a.m.a.b("aaat", "onMove_fromPosition:" + i + ",toPosition:" + i2);
             CjSelActivity.this.o = i2;
             CjSelActivity.this.i.notifyItemMoved(i, i2);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public void b(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + CjSelActivity.this.n + ",mRvToPosition:" + CjSelActivity.this.o);
+            glide.w_.a.m.a.b("aaat", "onEnd_mRvFromPosition:" + CjSelActivity.this.n + ",mRvToPosition:" + CjSelActivity.this.o);
             if (CjSelActivity.this.n != CjSelActivity.this.o) {
                 BgBean bgBean = (BgBean) CjSelActivity.this.i.getItem(CjSelActivity.this.n);
                 if (bgBean == null) {
                     return;
                 }
                 TemplateEntity B = s.i().B(CjSelActivity.this.h.getId());
-                List list = (List) f.c().fromJson(B.getBgBeanJson(), new a(this).getType());
+                List list = (List) glide.c().fromJson(B.getBgBeanJson(), new a(this).getType());
                 Iterator it = new ArrayList(list).iterator();
                 while (true) {
                     if (!it.hasNext()) {
@@ -252,7 +252,7 @@ public class CjSelActivity extends BaseActivity {
                         break;
                     }
                 }
-                B.setBgBeanJson(f.a(list));
+                B.setBgBeanJson(glide.a(list));
                 CjSelActivity.this.h = B;
                 s.i().H(B);
                 CjSelActivity.this.l = true;
@@ -277,12 +277,12 @@ public class CjSelActivity extends BaseActivity {
                 CjSelActivity cjSelActivity = CjSelActivity.this;
                 cjSelActivity.o = cjSelActivity.n;
             }
-            f.w.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + CjSelActivity.this.n + ",mRvToPosition:" + CjSelActivity.this.o);
+            glide.w_.a.m.a.b("aaat", "onSelectedChanged_mRvFromPosition:" + CjSelActivity.this.n + ",mRvToPosition:" + CjSelActivity.this.o);
         }
 
         @Override // com.luxin.yichuang.recy.RecycleItemTouchHelper2.a
         public int d(RecyclerView.ViewHolder viewHolder) {
-            f.w.a.m.a.b("aaat", "MyMovementFlags");
+            glide.w_.a.m.a.b("aaat", "MyMovementFlags");
             return ItemTouchHelper.Callback.makeMovementFlags(15, 0);
         }
     }
@@ -294,7 +294,7 @@ public class CjSelActivity extends BaseActivity {
     }
 
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
-    public class d implements f.w.a.i.b.a {
+    public class d implements glide.w_.a.i.b.a {
 
         /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */
         public class a extends TypeToken<List<BgBean>> {
@@ -305,7 +305,7 @@ public class CjSelActivity extends BaseActivity {
         public d() {
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void affirm() {
             List list = (List) new Gson().fromJson(CjSelActivity.this.k, new a(this).getType());
             ArrayList arrayList = new ArrayList();
@@ -313,18 +313,18 @@ public class CjSelActivity extends BaseActivity {
                 if (list.size() > num.intValue()) {
                     BgBean bgBean = (BgBean) list.get(num.intValue());
                     arrayList.add(bgBean);
-                    if (f.r.a.n.c.m(bgBean.getBgPath())) {
-                        f.w.a.m.e.e(bgBean.getBgPath());
+                    if (glide.r_.a.n.c.m(bgBean.getBgPath())) {
+                        glide.w_.a.m.e.e(bgBean.getBgPath());
                     }
                     for (BgBean.ProductBean productBean : bgBean.getProductBeanList()) {
-                        if (f.r.a.n.c.m(productBean.getProductPath())) {
-                            f.w.a.m.e.e(productBean.getProductPath());
+                        if (glide.r_.a.n.c.m(productBean.getProductPath())) {
+                            glide.w_.a.m.e.e(productBean.getProductPath());
                         }
                     }
                 }
             }
             list.removeAll(arrayList);
-            CjSelActivity.this.k = f.a(list);
+            CjSelActivity.this.k = glide.a(list);
             CjSelActivity.this.e.setTitle(CjSelActivity.this.h.getTemplateName() + "(" + list.size() + ")");
             CjSelActivity.this.h.setBgBeanJson(CjSelActivity.this.k);
             CjSelActivity.this.j.clear();
@@ -334,7 +334,7 @@ public class CjSelActivity extends BaseActivity {
             CjSelActivity.this.l = true;
         }
 
-        @Override // f.w.a.i.b.a
+        @Override // glide.w_.a.i.b.a
         public void cancel() {
         }
     }
@@ -409,7 +409,7 @@ public class CjSelActivity extends BaseActivity {
         int id = view.getId();
         if (id == 2131364682) {
             if (this.j.size() == 0) {
-                f.w.a.m.b.f("请先选择想要删除的场景");
+                glide.w_.a.m.b.f("请先选择想要删除的场景");
                 return;
             }
             l();

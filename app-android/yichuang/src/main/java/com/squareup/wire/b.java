@@ -23,7 +23,7 @@ public abstract class b<M extends b<M, B>, B extends a<M, B>> implements Seriali
 
     public final g.f a() {
         g.f fVar = this.b;
-        return fVar != null ? fVar : g.f.b;
+        return fVar != null ? fVar : g.f.b_;
     }
 
     public String toString() {
@@ -52,7 +52,7 @@ public abstract class b<M extends b<M, B>, B extends a<M, B>> implements Seriali
 
         public final g.f b() {
             g.c cVar = this.h;
-            return cVar != null ? cVar.clone().r() : g.f.b;
+            return cVar != null ? cVar.clone().r() : g.f.b_;
         }
     }
 }

@@ -336,7 +336,7 @@ public final class LiveEndRecommendWidget extends LiveRecyclableWidget implement
         String a2 = l.a("enter_from_merge", com.bytedance.android.livesdk.u.h.a().a(s.class));
         String a3 = l.a("enter_method", com.bytedance.android.livesdk.u.h.a().a(s.class));
         Bundle bundle2 = this.m;
-        Bundle a4 = bundle2 != null ? com.bytedance.android.livesdk.chatroom.h.a(bundle2) : null;
+        Bundle a4 = bundle2 != null ? com.bytedance.android.livesdk.chatroom.h_.a(bundle2) : null;
         String str = a2 + '_' + a3;
         if (!kotlin.jvm.internal.l.a("homepage_hot", a2) || (!kotlin.jvm.internal.l.a("live_cell", a3) && !kotlin.jvm.internal.l.a("video_head", a3))) {
             SettingKey<Map<String, Boolean>> settingKey = LiveConfigSettingKeys.LIVE_END_SLIDE_ENTRY;

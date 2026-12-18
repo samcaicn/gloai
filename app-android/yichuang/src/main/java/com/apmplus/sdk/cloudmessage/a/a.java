@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import com.apm.insight.log.ILog;
 import com.apm.insight.log.VLog;
 import com.apmplus.sdk.cloudmessage.SDKCloudManager;
-import com.apmplus.sdk.cloudmessage.a.b.a;
+import com.apmplus.sdk.cloudmessage.a.b_.a;
 import com.bytedance.apm.common.utility.ToolUtils;
 import com.monitor.cloudmessage.h.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -25,7 +25,7 @@ public final class a {
     public static void a(long j, long j2, c cVar, String str) {
         c cVar2 = (c) ZeusTransformUtils.wrapperContextForParams(cVar, c.class, "com.byted.broadcast.lite");
         SDKCloudManager.getInstance();
-        SDKCloudManager.getSDKCloud(str).getCloudMessageManager().a(new Runnable(j, j2, cVar2, str) { // from class: com.apmplus.sdk.cloudmessage.a.a.1
+        SDKCloudManager.getSDKCloud(str).getCloudMessageManager().a(new Runnable(j, j2, cVar2, str) { // from class: com.apmplus.sdk.cloudmessage.a.a_.1
 
             /* renamed from: a, reason: collision with root package name */
             final /* synthetic */ long f900a;
@@ -85,16 +85,16 @@ public final class a {
                         return;
                     }
                 }
-                com.apmplus.sdk.cloudmessage.a.a.a aVar = new com.apmplus.sdk.cloudmessage.a.a.a();
+                com.apmplus.sdk.cloudmessage.a.a_.a aVar = new com.apmplus.sdk.cloudmessage.a.a_.a();
                 aVar.f906b = str2;
-                aVar.f905a = com.monitor.cloudmessage.f.b.a(str2).c.getDynamicParams().getDid();
+                aVar.f905a = com.monitor.cloudmessage.f.b_.a(str2).c.getDynamicParams().getDid();
                 String currentProcessName = ToolUtils.getCurrentProcessName();
                 if (currentProcessName == null || !currentProcessName.contains(":")) {
                     currentProcessName = "main";
                 }
                 aVar.f907c = currentProcessName;
                 aVar.d = list;
-                aVar.e = new JSONObject(com.monitor.cloudmessage.f.b.a(str2).a());
+                aVar.e = new JSONObject(com.monitor.cloudmessage.f.b_.a(str2).a());
                 if (!((TextUtils.isEmpty(aVar.f906b) || TextUtils.isEmpty(aVar.f905a) || TextUtils.isEmpty(aVar.f907c) || aVar.d == null || aVar.d.size() == 0) ? false : true)) {
                     if (cVar3 != null) {
                         JSONObject jSONObject2 = new JSONObject();
@@ -116,7 +116,7 @@ public final class a {
                 b.a("alog file begin zip");
                 String a2 = a.a(aVar.d);
                 b.a("alog file end zip");
-                a.InterfaceC0050a interfaceC0050a = new a.InterfaceC0050a(new int[]{0}, cVar3) { // from class: com.apmplus.sdk.cloudmessage.a.a.2
+                a.InterfaceC0050a interfaceC0050a = new a.InterfaceC0050a(new int[]{0}, cVar3) { // from class: com.apmplus.sdk.cloudmessage.a.a_.2
 
                     /* renamed from: a, reason: collision with root package name */
                     final /* synthetic */ int[] f903a;
@@ -128,7 +128,7 @@ public final class a {
                         this.f904b = (c) ZeusTransformUtils.wrapperContextForParams(cVar3, c.class, "com.byted.broadcast.lite");
                     }
 
-                    @Override // com.apmplus.sdk.cloudmessage.a.b.a.InterfaceC0050a
+                    @Override // com.apmplus.sdk.cloudmessage.a.b_.a.InterfaceC0050a
                     public final void a(boolean z2, int i, Exception exc, JSONObject jSONObject4) {
                         b.a(b.a(z2, i, exc, jSONObject4).toString());
                         int[] iArr = this.f903a;
@@ -142,9 +142,9 @@ public final class a {
                         ArrayList arrayList = new ArrayList();
                         arrayList.add(a2);
                         b.a("alog file upload zip file begin");
-                        z = com.apmplus.sdk.cloudmessage.a.b.a.a(aVar.f906b, aVar.f905a, aVar.f907c, arrayList, aVar.e, interfaceC0050a);
+                        z = com.apmplus.sdk.cloudmessage.a.b_.a.a(aVar.f906b, aVar.f905a, aVar.f907c, arrayList, aVar.e, interfaceC0050a);
                         if (!z) {
-                            z = com.apmplus.sdk.cloudmessage.a.b.a.a(aVar.f906b, aVar.f905a, aVar.f907c, arrayList, aVar.e, interfaceC0050a);
+                            z = com.apmplus.sdk.cloudmessage.a.b_.a.a(aVar.f906b, aVar.f905a, aVar.f907c, arrayList, aVar.e, interfaceC0050a);
                         }
                     } catch (Throwable unused2) {
                     }
@@ -153,9 +153,9 @@ public final class a {
                     return;
                 }
                 b.a("alog file upload origin file begin");
-                boolean a3 = com.apmplus.sdk.cloudmessage.a.b.a.a(aVar.f906b, aVar.f905a, aVar.f907c, aVar.d, aVar.e, interfaceC0050a);
+                boolean a3 = com.apmplus.sdk.cloudmessage.a.b_.a.a(aVar.f906b, aVar.f905a, aVar.f907c, aVar.d, aVar.e, interfaceC0050a);
                 if (!a3) {
-                    a3 = com.apmplus.sdk.cloudmessage.a.b.a.a(aVar.f906b, aVar.f905a, aVar.f907c, aVar.d, aVar.e, interfaceC0050a);
+                    a3 = com.apmplus.sdk.cloudmessage.a.b_.a.a(aVar.f906b, aVar.f905a, aVar.f907c, aVar.d, aVar.e, interfaceC0050a);
                 }
                 b.a("alog file upload origin file end. success :".concat(String.valueOf(a3)));
             }

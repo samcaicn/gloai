@@ -1,4 +1,4 @@
-package com.bytedance.sdk.open.aweme.a.b;
+package com.bytedance.sdk.open.aweme.a_.b;
 
 import android.os.Bundle;
 
@@ -10,7 +10,7 @@ public abstract class a {
     public Bundle extras;
     public long sdkLaunchTime;
     public Bundle callbackExtras = new Bundle();
-    public com.bytedance.sdk.open.aweme.c.a.a openExtraData = null;
+    public com.bytedance.sdk.open.aweme.c.a_.a openExtraData = null;
 
     public boolean checkArgs() {
         return true;
@@ -27,7 +27,7 @@ public abstract class a {
         if (bundle2 == null) {
             this.callbackExtras = new Bundle();
         }
-        com.bytedance.sdk.open.aweme.c.a.a a = com.bytedance.sdk.open.aweme.c.a.a.a(bundle.getString("__aweme_open_sdk_params_open_extra_data"));
+        com.bytedance.sdk.open.aweme.c.a_.a a = com.bytedance.sdk.open.aweme.c.a_.a.a(bundle.getString("__aweme_open_sdk_params_open_extra_data"));
         if (a != null) {
             this.openExtraData = a;
         }
@@ -56,7 +56,7 @@ public abstract class a {
         bundle.putString("_aweme_params_caller_open_sdk_common_version", "0.2.0.10");
         bundle.putLong("_aweme_open_sdk_params_sdk_launch_time", System.currentTimeMillis());
         bundle.putBundle("__aweme_open_sdk_params_callback_extra", this.callbackExtras);
-        com.bytedance.sdk.open.aweme.c.a.a aVar = this.openExtraData;
+        com.bytedance.sdk.open.aweme.c.a_.a aVar = this.openExtraData;
         if (aVar != null) {
             bundle.putString("__aweme_open_sdk_params_open_extra_data", aVar.c());
         }

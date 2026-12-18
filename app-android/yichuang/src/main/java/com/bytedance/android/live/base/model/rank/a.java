@@ -42,7 +42,7 @@ public class a {
             room.setIdStr(this.f.f2261b);
             room.setTitle(this.f.f2262c);
             room.setUserCount((int) this.f.d);
-            room.contentLabel = this.f.g;
+            room.contentLabel = this.f.g_;
         }
         return room;
     }

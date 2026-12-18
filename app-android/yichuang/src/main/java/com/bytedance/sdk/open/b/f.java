@@ -6,8 +6,8 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.text.TextUtils;
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
-import com.bytedance.sdk.open.aweme.a;
-import com.bytedance.sdk.open.aweme.f.h;
+import com.bytedance.sdk.open.aweme.a_;
+import com.bytedance.sdk.open.aweme.f.h_;
 import com.bytedance.sdk.open.b.e;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.ArrayList;
@@ -213,7 +213,7 @@ public class f {
         if (eVar == null || TextUtils.isEmpty(eVar.f)) {
             return "aea615ab910015038f73c47e45d21466";
         }
-        com.bytedance.sdk.open.aweme.f.d.a("OpenCheckHelper", "use config signature=" + this.g.f);
+        com.bytedance.sdk.open.aweme.f.d_.a("OpenCheckHelper", "use config signature=" + this.g.f);
         return this.g.f;
     }
 
@@ -238,7 +238,7 @@ public class f {
     }
 
     public boolean a() {
-        return com.bytedance.sdk.open.aweme.f.a.a(this.h, this.g.e);
+        return com.bytedance.sdk.open.aweme.f.a_.a(this.h, this.g.e);
     }
 
     public boolean a(int i, int i2) {
@@ -247,17 +247,17 @@ public class f {
         }
         int max = Math.max(i2, this.g.a(i).f);
         if (i == 1) {
-            return com.bytedance.sdk.open.aweme.f.a.a(this.h, c(), c(i), max) && e();
+            return com.bytedance.sdk.open.aweme.f.a_.a(this.h, c(), c(i), max) && e();
         }
         if (i != 2) {
             if (i != 3 && i != 4 && i != 5) {
                 return false;
             }
         } else if (i2 == 10003 || i2 == 10007 || i2 == 10008) {
-            boolean a2 = com.bytedance.sdk.open.aweme.f.a.a(this.h, c(), c(i), this.g.a(i).f);
-            return (i2 == 10003 && TextUtils.equals(b(), "douyinLite")) ? this.g.a(i).f == 1 ? f() : f() && a2 : com.bytedance.sdk.open.aweme.f.a.a(this.h, c(), c(1), i2 + (-10000)) && a2;
+            boolean a2 = com.bytedance.sdk.open.aweme.f.a_.a(this.h, c(), c(i), this.g.a(i).f);
+            return (i2 == 10003 && TextUtils.equals(b(), "douyinLite")) ? this.g.a(i).f == 1 ? f() : f() && a2 : com.bytedance.sdk.open.aweme.f.a_.a(this.h, c(), c(1), i2 + (-10000)) && a2;
         }
-        return com.bytedance.sdk.open.aweme.f.a.a(this.h, c(), c(i), max);
+        return com.bytedance.sdk.open.aweme.f.a_.a(this.h, c(), c(i), max);
     }
 
     public String b() {

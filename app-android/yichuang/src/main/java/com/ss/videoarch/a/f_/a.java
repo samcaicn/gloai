@@ -1,4 +1,4 @@
-package com.ss.videoarch.a.f;
+package com.ss.videoarch.a.f_;
 
 import android.os.Handler;
 import android.os.Looper;
@@ -6,8 +6,8 @@ import android.os.Message;
 import android.util.SparseArray;
 import android.util.SparseIntArray;
 import com.ss.ttm.player.MediaPlayer;
-import com.ss.videoarch.a.a.b;
-import com.ss.videoarch.a.a.d;
+import com.ss.videoarch.a.a_.b;
+import com.ss.videoarch.a.a_.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.util.HashMap;
 import java.util.Map;
@@ -45,12 +45,12 @@ public final class a {
     private final Handler s;
 
     /* compiled from: RetryProcessor.java */
-    /* renamed from: com.ss.videoarch.a.f.a$a, reason: collision with other inner class name */
+    /* renamed from: com.ss.videoarch.a.f_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     public interface InterfaceC0057a {
         void a();
 
-        void a(com.ss.videoarch.a.a.a aVar);
+        void a(com.ss.videoarch.a.a_.a aVar);
 
         void a(boolean z);
 
@@ -69,7 +69,7 @@ public final class a {
         this.o = 0L;
         this.p = false;
         this.q = false;
-        this.s = new Handler(Looper.myLooper()) { // from class: com.ss.videoarch.a.f.a.1
+        this.s = new Handler(Looper.myLooper()) { // from class: com.ss.videoarch.a.f_.a.1
             @Override // android.os.Handler
             public void handleMessage(Message message) {
                 switch (message.what) {
@@ -83,15 +83,15 @@ public final class a {
                         } else {
                             HashMap hashMap = new HashMap();
                             hashMap.put("stallTime", Long.valueOf(currentTimeMillis - a.this.f1304g));
-                            a.this.a(-1, new com.ss.videoarch.a.a.a(-100007, "Stall retry timeout", hashMap));
+                            a.this.a(-1, new com.ss.videoarch.a.a_.a(-100007, "Stall retry timeout", hashMap));
                             return;
                         }
                     case 10002:
                     case 10003:
-                        a.this.a(2, (com.ss.videoarch.a.a.a) null);
+                        a.this.a(2, (com.ss.videoarch.a.a_.a) null);
                         return;
                     case 10004:
-                        a.this.a(1, (com.ss.videoarch.a.a.a) null);
+                        a.this.a(1, (com.ss.videoarch.a.a_.a) null);
                         return;
                     default:
                         return;
@@ -160,7 +160,7 @@ public final class a {
         d();
     }
 
-    public void a(com.ss.videoarch.a.a.a aVar, boolean z) {
+    public void a(com.ss.videoarch.a.a_.a aVar, boolean z) {
         int i;
         d.b("RetryProcessor", "onError error=" + aVar);
         if (this.q) {
@@ -203,7 +203,7 @@ public final class a {
                 i = 3;
             }
             if (this.k.get() > 3 && this.m != null) {
-                com.ss.videoarch.a.d.b.a().c(this.m);
+                com.ss.videoarch.a.d_.b.a().c(this.m);
             }
             this.r.z();
             if (this.k.get() == 1) {
@@ -216,7 +216,7 @@ public final class a {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void a(int i, com.ss.videoarch.a.a.a aVar) {
+    public void a(int i, com.ss.videoarch.a.a_.a aVar) {
         d.b("RetryProcessor", "handleRetryForError action=" + i);
         switch (i) {
             case -1:
@@ -269,7 +269,7 @@ public final class a {
         return false;
     }
 
-    private void a(com.ss.videoarch.a.a.a aVar) {
+    private void a(com.ss.videoarch.a.a_.a aVar) {
         int i = this.l - 1;
         this.l = i;
         if (i >= 0) {

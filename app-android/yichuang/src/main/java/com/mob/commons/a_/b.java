@@ -1,4 +1,4 @@
-package com.mob.commons.a;
+package com.mob.commons.a_;
 
 import android.os.Build;
 import com.mob.MobSDK;
@@ -23,7 +23,7 @@ public class b extends c {
         } else {
             cLoc = mnbclfo.getCLoc();
         }
-        cLoc.request(new DH.DHResponder() { // from class: com.mob.commons.a.b.1
+        cLoc.request(new DH.DHResponder() { // from class: com.mob.commons.a_.b.1
             @Override // com.mob.tools.utils.DH.DHResponder
             public void onResponse(DH.DHResponse dHResponse) {
                 int i2;
@@ -131,7 +131,7 @@ public class b extends c {
         });
     }
 
-    @Override // com.mob.commons.a.c
+    @Override // com.mob.commons.a_.c
     public void a() {
         m();
     }

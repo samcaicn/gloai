@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -43,6 +43,6 @@ public final class c {
     }
 
     public String toString() {
-        return com.bytedance.sdk.component.a.b.a.c.a("%s: %s", this.g.a(), this.h.a());
+        return com.bytedance.sdk.component.a.b.a_.c_.a("%s: %s", this.g.a(), this.h.a());
     }
 }

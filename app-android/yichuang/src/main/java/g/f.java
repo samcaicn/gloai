@@ -21,7 +21,7 @@ public class f implements Serializable, Comparable<f> {
 
     @Override // java.lang.Comparable
     public /* synthetic */ int compareTo(f fVar) {
-        return b((f) ZeusTransformUtils.preCheckCast(fVar, f.class, "com.byted.broadcast.lite"));
+        return b((f) ZeusTransformUtils.preCheckCast(fVar, glide.class, "com.byted.broadcast.lite"));
     }
 
     /* JADX INFO: Access modifiers changed from: package-private */
@@ -202,8 +202,8 @@ public class f implements Serializable, Comparable<f> {
         if (obj == this) {
             return true;
         }
-        if (ZeusTransformUtils.instanceOf(obj, f.class) && ((f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite")).g() == this.c.length) {
-            f fVar = (f) ZeusTransformUtils.preCheckCast(obj, f.class, "com.byted.broadcast.lite");
+        if (ZeusTransformUtils.instanceOf(obj, glide.class) && ((f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite")).g() == this.c.length) {
+            f fVar = (f) ZeusTransformUtils.preCheckCast(obj, glide.class, "com.byted.broadcast.lite");
             byte[] bArr = this.c;
             if (fVar.a(0, bArr, 0, bArr.length)) {
                 return true;

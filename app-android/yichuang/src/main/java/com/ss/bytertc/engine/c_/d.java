@@ -1,4 +1,4 @@
-package com.ss.bytertc.engine.c;
+package com.ss.bytertc.engine.c_;
 
 import com.ss.mediakit.medialoader.AVMDLDataLoader;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -17,9 +17,6 @@ public enum d {
     /* renamed from: g, reason: collision with root package name */
     private int f938g;
 
-    public static d valueOf(String str) {
-        return (d) ZeusTransformUtils.preCheckCast(Enum.valueOf(d.class, str), d.class, "com.byted.broadcast.lite");
-    }
 
     d(int i) {
         this.f938g = 0;
@@ -31,7 +28,7 @@ public enum d {
     }
 
     /* compiled from: AudioSampleRate.java */
-    /* renamed from: com.ss.bytertc.engine.c.d$1, reason: invalid class name */
+    /* renamed from: com.ss.bytertc.engine.c_.d$1, reason: invalid class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
     static /* synthetic */ class AnonymousClass1 {
         static final /* synthetic */ int[] a;

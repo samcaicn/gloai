@@ -463,7 +463,7 @@ public class d {
         i iVar2;
         SQLiteDatabase sQLiteDatabase3;
         i iVar3;
-        StringBuilder b2 = e.a.a.a.a.b("packCurrentData, ");
+        StringBuilder b2 = e.a.a.a.a_.b("packCurrentData, ");
         b2.append(hVar.f327d);
         r.b(b2.toString());
         boolean p = p(hVar.f327d);
@@ -511,7 +511,7 @@ public class d {
         i iVar2;
         boolean z;
         SQLiteDatabase sQLiteDatabase3;
-        StringBuilder b2 = e.a.a.a.a.b("packHistoryData, ");
+        StringBuilder b2 = e.a.a.a.a_.b("packHistoryData, ");
         b2.append(hVar.f327d);
         r.b(b2.toString());
         JSONArray f2 = f(hVar, true, mVar, jVar, sQLiteDatabase);
@@ -593,7 +593,7 @@ public class d {
     }
 
     public final boolean p(String str) {
-        StringBuilder b2 = e.a.a.a.a.b("needLaunch, ");
+        StringBuilder b2 = e.a.a.a.a_.b("needLaunch, ");
         b2.append(this.f333c);
         b2.append(", ");
         b2.append(str);

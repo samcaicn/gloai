@@ -1,18 +1,16 @@
-package com.bytedance.sdk.component.a.b.a.d;
+package com.bytedance.sdk.component.a.b.a_.d_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.frameworks.baselib.network.http.util.UrlUtils;
 import com.bytedance.sdk.component.a.a.l;
-import com.bytedance.sdk.component.a.a.r;
 import com.bytedance.sdk.component.a.a.s;
 import com.bytedance.sdk.component.a.a.t;
-import com.bytedance.sdk.component.a.b.a.b.g;
-import com.bytedance.sdk.component.a.b.a.c.h;
-import com.bytedance.sdk.component.a.b.a.c.i;
-import com.bytedance.sdk.component.a.b.a.c.k;
+import com.bytedance.sdk.component.a.b.a_.b_.g;
+import com.bytedance.sdk.component.a.b.a_.c_.h;
+import com.bytedance.sdk.component.a.b.a_.c_.i;
+import com.bytedance.sdk.component.a.b.a_.c_.k;
 import com.bytedance.sdk.component.a.b.aa;
 import com.bytedance.sdk.component.a.b.ab;
-import com.bytedance.sdk.component.a.b.r;
 import com.bytedance.sdk.component.a.b.v;
 import com.bytedance.sdk.component.a.b.y;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
@@ -20,10 +18,12 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.net.ProtocolException;
 import java.util.concurrent.TimeUnit;
+import com.bytedance.sdk.component.a.a.r;
+import com.bytedance.sdk.component.a.b.r;
 
 /* compiled from: Http1Codec.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
-public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
+public final class a implements com.bytedance.sdk.component.a.b.a_.c_.c {
     final v a;
     final g b;
     final com.bytedance.sdk.component.a.a.e c;
@@ -42,7 +42,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
         this.d = dVar2;
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public r a(y yVar, long j) {
         if ("chunked".equalsIgnoreCase(yVar.a("Transfer-Encoding"))) {
             return d();
@@ -53,34 +53,34 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
         throw new IllegalStateException("Cannot stream a request body without chunked encoding or a known content length!");
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public void a(y yVar) throws IOException {
         a(yVar.c(), i.a(yVar, this.b.b().a().b().type()));
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public ab a(aa aaVar) throws IOException {
         this.b.c.f(this.b.b);
         String a = aaVar.a(UrlUtils.CONTENT_TYPE);
-        if (!com.bytedance.sdk.component.a.b.a.c.e.c(aaVar)) {
+        if (!com.bytedance.sdk.component.a.b.a_.c_.e.c(aaVar)) {
             return new h(a, 0L, l.a(b(0L)));
         }
         if ("chunked".equalsIgnoreCase(aaVar.a("Transfer-Encoding"))) {
             return new h(a, -1L, l.a(a(aaVar.a().a())));
         }
-        long a2 = com.bytedance.sdk.component.a.b.a.c.e.a(aaVar);
+        long a2 = com.bytedance.sdk.component.a.b.a_.c_.e.a(aaVar);
         if (a2 != -1) {
             return new h(a, a2, l.a(b(a2)));
         }
         return new h(a, -1L, l.a(e()));
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public void a() throws IOException {
         this.d.flush();
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public void b() throws IOException {
         this.d.flush();
     }
@@ -98,7 +98,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
         this.e = 1;
     }
 
-    @Override // com.bytedance.sdk.component.a.b.a.c.c
+    @Override // com.bytedance.sdk.component.a.b.a_.c_.c
     public aa.a a(boolean z) throws IOException {
         int i = this.e;
         if (i != 1 && i != 3) {
@@ -130,7 +130,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
         while (true) {
             String f2 = f();
             if (f2.length() != 0) {
-                com.bytedance.sdk.component.a.b.a.a.a.a(aVar, f2);
+                com.bytedance.sdk.component.a.b.a_.a_.a.a(aVar, f2);
             } else {
                 return aVar.a();
             }
@@ -212,7 +212,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
             if (this.c) {
                 throw new IllegalStateException("closed");
             }
-            com.bytedance.sdk.component.a.b.a.c.a(cVar.b(), 0L, j);
+            com.bytedance.sdk.component.a.b.a_.c_.a(cVar.b(), 0L, j);
             if (j > this.d) {
                 throw new ProtocolException("expected " + this.d + " bytes but received " + j);
             }
@@ -294,7 +294,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
 
     /* JADX INFO: Access modifiers changed from: private */
     /* compiled from: Http1Codec.java */
-    /* renamed from: com.bytedance.sdk.component.a.b.a.d.a$a, reason: collision with other inner class name */
+    /* renamed from: com.bytedance.sdk.component.a.b.a_.d_.a$a, reason: collision with other inner class name */
     /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
     public abstract class AbstractC0086a implements s {
         protected final com.bytedance.sdk.component.a.a.i a;
@@ -354,7 +354,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
             }
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.d.a.AbstractC0086a, com.bytedance.sdk.component.a.a.s
+        @Override // com.bytedance.sdk.component.a.b.a_.d_.a.AbstractC0086a, com.bytedance.sdk.component.a.a.s
         public long a(com.bytedance.sdk.component.a.a.c cVar, long j) throws IOException {
             if (j < 0) {
                 throw new IllegalArgumentException("byteCount < 0: " + j);
@@ -385,7 +385,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
             if (this.b) {
                 return;
             }
-            if (this.f != 0 && !com.bytedance.sdk.component.a.b.a.c.a(this, 100, TimeUnit.MILLISECONDS)) {
+            if (this.f != 0 && !com.bytedance.sdk.component.a.b.a_.c_.a(this, 100, TimeUnit.MILLISECONDS)) {
                 a(false, (IOException) null);
             }
             this.b = true;
@@ -407,7 +407,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
             this.f = sVar;
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.d.a.AbstractC0086a, com.bytedance.sdk.component.a.a.s
+        @Override // com.bytedance.sdk.component.a.b.a_.d_.a.AbstractC0086a, com.bytedance.sdk.component.a.a.s
         public long a(com.bytedance.sdk.component.a.a.c cVar, long j) throws IOException {
             if (j < 0) {
                 throw new IllegalArgumentException("byteCount < 0: " + j);
@@ -447,7 +447,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
                 }
                 if (this.g == 0) {
                     this.h = false;
-                    com.bytedance.sdk.component.a.b.a.c.e.a(a.this.a.f(), this.f, a.this.c());
+                    com.bytedance.sdk.component.a.b.a_.c_.e.a(a.this.a.f(), this.f, a.this.c());
                     a(true, (IOException) null);
                 }
             } catch (NumberFormatException e) {
@@ -460,7 +460,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
             if (this.b) {
                 return;
             }
-            if (this.h && !com.bytedance.sdk.component.a.b.a.c.a(this, 100, TimeUnit.MILLISECONDS)) {
+            if (this.h && !com.bytedance.sdk.component.a.b.a_.c_.a(this, 100, TimeUnit.MILLISECONDS)) {
                 a(false, (IOException) null);
             }
             this.b = true;
@@ -477,7 +477,7 @@ public final class a implements com.bytedance.sdk.component.a.b.a.c.c {
             super();
         }
 
-        @Override // com.bytedance.sdk.component.a.b.a.d.a.AbstractC0086a, com.bytedance.sdk.component.a.a.s
+        @Override // com.bytedance.sdk.component.a.b.a_.d_.a.AbstractC0086a, com.bytedance.sdk.component.a.a.s
         public long a(com.bytedance.sdk.component.a.a.c cVar, long j) throws IOException {
             if (j < 0) {
                 throw new IllegalArgumentException("byteCount < 0: " + j);

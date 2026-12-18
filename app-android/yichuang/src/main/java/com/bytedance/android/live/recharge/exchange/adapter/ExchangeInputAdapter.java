@@ -149,7 +149,7 @@ public final class ExchangeInputAdapter implements IKeyboardInputListener {
             if (text != null && (obj = text.toString()) != null) {
                 j = Long.parseLong(obj);
             }
-            f.postValue(Long.valueOf(j));
+            glide.postValue(Long.valueOf(j));
         }
     }
 

@@ -1,4 +1,4 @@
-package com.bytedance.android.live.core.rxutils.autodispose.a;
+package com.bytedance.android.live.core.rxutils.autodispose.a_;
 
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import io.reactivex.exceptions.Exceptions;

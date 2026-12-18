@@ -7,7 +7,7 @@ import com.chad.library.adapter.base.viewholder.BaseViewHolder;
 import com.luxin.yichuang.R;
 import com.luxin.yichuang.bean.UseCjBean;
 import com.six.common.base.BaseRecyclerAdapter;
-import f.g.a.b;
+import glide.g_.a.b;
 import java.util.List;
 
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_10_035.dex */

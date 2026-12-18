@@ -8,9 +8,6 @@ import java.util.List;
 public enum ListAddBiConsumer implements BiFunction<List, Object, List> {
     INSTANCE;
 
-    public static ListAddBiConsumer valueOf(String str) {
-        return (ListAddBiConsumer) ZeusTransformUtils.preCheckCast(Enum.valueOf(ListAddBiConsumer.class, str), ListAddBiConsumer.class, "com.byted.broadcast.lite");
-    }
 
     @Override // io.reactivex.functions.BiFunction
     public /* synthetic */ List apply(List list, Object obj) throws Exception {

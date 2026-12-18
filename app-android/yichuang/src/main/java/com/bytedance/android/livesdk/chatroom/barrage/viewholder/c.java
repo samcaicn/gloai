@@ -21,7 +21,7 @@ import com.bytedance.android.live.base.model.user.FraternityInfo;
 import com.bytedance.android.live.base.model.user.User;
 import com.bytedance.android.live.core.rxutils.autodispose.y;
 import com.bytedance.android.live.core.utils.an;
-import com.bytedance.android.live.emoji.api.a;
+import com.bytedance.android.live.emoji.api.a_;
 import com.bytedance.android.live.m.e;
 import com.bytedance.android.live.network.api.INetworkService;
 import com.bytedance.android.live.uikit.c.b;
@@ -219,7 +219,7 @@ public class c {
                     try {
                         textImageModel2.setColor(Color.parseColor(fraternityInfo.getFontColor()));
                     } catch (IllegalArgumentException e) {
-                        com.bytedance.android.live.core.b.a.a("BarrageViewHolder", e);
+                        com.bytedance.android.live.core.b_.a.a("BarrageViewHolder", e);
                     }
                     ((y) ZeusTransformUtils.preCheckCast(l.a((ImageModel) textImageModel2).subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread()).as(this.b.autoDispose()), y.class, "com.byted.broadcast.lite")).a(new Consumer() { // from class: com.bytedance.android.livesdk.chatroom.barrage.d.-$$Lambda$c$b3amu5mF6v4wvvu1oC_J1I45PQM
                         public final void accept(Object obj) {

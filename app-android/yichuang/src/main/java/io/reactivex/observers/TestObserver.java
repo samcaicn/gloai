@@ -270,8 +270,5 @@ public class TestObserver<T> extends BaseTestConsumer<T, TestObserver<T>> implem
         public void onSubscribe(Disposable disposable) {
         }
 
-        public static EmptyObserver valueOf(String str) {
-            return (EmptyObserver) ZeusTransformUtils.preCheckCast(Enum.valueOf(EmptyObserver.class, str), EmptyObserver.class, "com.byted.broadcast.lite");
-        }
     }
 }

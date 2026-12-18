@@ -11,12 +11,12 @@ import com.ss.android.socialbase.downloader.network.IDownloadHttpService;
 import com.ss.android.socialbase.downloader.utils.DownloadUtils;
 import com.ss.android.socialbase.downloader.utils.LruCache;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
-import f.aa;
-import f.ac;
-import f.ad;
-import f.e;
-import f.o;
-import f.x;
+import glide.aa;
+import glide.ac;
+import glide.ad;
+import glide.e_;
+import glide.o_;
+import glide.x_;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetAddress;
@@ -143,7 +143,7 @@ public class DefaultDownloadHttpService implements IDownloadHttpService {
                     }
                     x.a createDownloadClientBuilder = DownloadComponentManager.createDownloadClientBuilder();
                     createDownloadClientBuilder.a(new o() { // from class: com.ss.android.socialbase.downloader.impls.DefaultDownloadHttpService.2
-                        @Override // f.o
+                        @Override // glide.o
                         public List<InetAddress> lookup(String str4) throws UnknownHostException {
                             if (TextUtils.equals(host, str4)) {
                                 return Collections.singletonList(InetAddress.getByName(str2));

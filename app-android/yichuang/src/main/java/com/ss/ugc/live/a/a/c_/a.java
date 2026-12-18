@@ -1,4 +1,4 @@
-package com.ss.ugc.live.a.a.c;
+package com.ss.ugc.live.a.a.c_;
 
 /* compiled from: BaseGetResourceException.java */
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_0_035.dex */
@@ -35,6 +35,6 @@ public class a extends RuntimeException {
 
     @Override // java.lang.Throwable
     public String getMessage() {
-        return this.a.toString() + "\navailable disk space:" + com.ss.ugc.live.a.a.e.c.a() + "KB\n" + super.getMessage();
+        return this.a.toString() + "\navailable disk space:" + com.ss.ugc.live.a.a.e_.c.a() + "KB\n" + super.getMessage();
     }
 }

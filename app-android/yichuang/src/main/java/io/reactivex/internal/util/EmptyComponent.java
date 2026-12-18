@@ -44,9 +44,6 @@ public enum EmptyComponent implements CompletableObserver, FlowableSubscriber<Ob
     public void request(long j) {
     }
 
-    public static EmptyComponent valueOf(String str) {
-        return (EmptyComponent) ZeusTransformUtils.preCheckCast(Enum.valueOf(EmptyComponent.class, str), EmptyComponent.class, "com.byted.broadcast.lite");
-    }
 
     public static <T> c<T> asSubscriber() {
         return INSTANCE;

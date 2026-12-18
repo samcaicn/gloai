@@ -882,7 +882,7 @@ public final class DecorationView extends FrameLayout {
                 }
                 function12.invoke(num);
             } else {
-                com.bytedance.android.live.core.b.a.e("DecorationView", "parse color failed, from str: " + function12);
+                com.bytedance.android.live.core.b_.a.e("DecorationView", "parse color failed, from str: " + function12);
             }
         }
     }

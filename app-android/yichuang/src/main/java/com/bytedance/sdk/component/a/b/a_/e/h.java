@@ -1,10 +1,10 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.throttle.CongestionController;
 import com.bytedance.sdk.component.a.a.s;
 import com.bytedance.sdk.component.a.a.t;
-import com.bytedance.sdk.component.a.b.a.e.d;
+import com.bytedance.sdk.component.a.b.a_.e.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.Closeable;
 import java.io.IOException;
@@ -34,9 +34,9 @@ public final class h implements Closeable {
 
         void a(int i, long j);
 
-        void a(int i, com.bytedance.sdk.component.a.b.a.e.b bVar);
+        void a(int i, com.bytedance.sdk.component.a.b.a_.e.b bVar);
 
-        void a(int i, com.bytedance.sdk.component.a.b.a.e.b bVar, com.bytedance.sdk.component.a.a.f fVar);
+        void a(int i, com.bytedance.sdk.component.a.b.a_.e.b bVar, com.bytedance.sdk.component.a.a.f fVar);
 
         void a(boolean z, int i, int i2);
 
@@ -68,7 +68,7 @@ public final class h implements Closeable {
         com.bytedance.sdk.component.a.a.f c = this.c.c(e.a.g());
         Logger logger = a;
         if (logger.isLoggable(Level.FINE)) {
-            logger.fine(com.bytedance.sdk.component.a.b.a.c.a("<< CONNECTION %s", c.e()));
+            logger.fine(com.bytedance.sdk.component.a.b.a_.c_.a("<< CONNECTION %s", c.e()));
         }
         if (!e.a.equals(c)) {
             throw e.b("Expected a connection header but was %s", c.a());
@@ -195,7 +195,7 @@ public final class h implements Closeable {
             throw e.b("TYPE_RST_STREAM streamId == 0", new Object[0]);
         }
         int i3 = this.c.i();
-        com.bytedance.sdk.component.a.b.a.e.b a2 = com.bytedance.sdk.component.a.b.a.e.b.a(i3);
+        com.bytedance.sdk.component.a.b.a_.e.b a2 = com.bytedance.sdk.component.a.b.a_.e.b.a(i3);
         if (a2 == null) {
             throw e.b("TYPE_RST_STREAM unexpected error code: %d", Integer.valueOf(i3));
         }
@@ -271,11 +271,11 @@ public final class h implements Closeable {
         int i3 = this.c.i();
         int i4 = this.c.i();
         int i5 = i - 8;
-        com.bytedance.sdk.component.a.b.a.e.b a2 = com.bytedance.sdk.component.a.b.a.e.b.a(i4);
+        com.bytedance.sdk.component.a.b.a_.e.b a2 = com.bytedance.sdk.component.a.b.a_.e.b.a(i4);
         if (a2 == null) {
             throw e.b("TYPE_GOAWAY unexpected error code: %d", Integer.valueOf(i4));
         }
-        com.bytedance.sdk.component.a.a.f fVar = com.bytedance.sdk.component.a.a.f.b;
+        com.bytedance.sdk.component.a.a.f fVar = com.bytedance.sdk.component.a.a.f.b_;
         if (i5 > 0) {
             fVar = this.c.c(i5);
         }

@@ -37,13 +37,13 @@ public class MDP implements PublicMemberKeeper {
     public static Object get(final String str, final ArrayList<Object> arrayList, boolean z, int i) {
         Object poll;
         if (z) {
-            return com.mob.tools.c.a.a(str, arrayList);
+            return com.mob.tools.c_.a.a(str, arrayList);
         }
         final LinkedBlockingQueue linkedBlockingQueue = new LinkedBlockingQueue();
         z.e.execute(new i() { // from class: com.mob.tools.MDP.1
             @Override // com.mob.tools.utils.i
             public void a() {
-                Object a2 = com.mob.tools.c.a.a(str, arrayList);
+                Object a2 = com.mob.tools.c_.a.a(str, arrayList);
                 if (a2 == null) {
                     a2 = MDP.a;
                 }

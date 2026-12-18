@@ -1,4 +1,4 @@
-package com.bytedance.sdk.component.a.b.a.c;
+package com.bytedance.sdk.component.a.b.a_.c_;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.sdk.component.a.b.aa;
@@ -14,9 +14,9 @@ import java.util.List;
 /* loaded from: /Volumes/d/ai/zhibo/mobile/reverse/apks/yichuang/work/ycdump/yc_dex_1_035.dex */
 public final class g implements t.a {
     private final List<t> a;
-    private final com.bytedance.sdk.component.a.b.a.b.g b;
+    private final com.bytedance.sdk.component.a.b.a_.b_.g b;
     private final c c;
-    private final com.bytedance.sdk.component.a.b.a.b.c d;
+    private final com.bytedance.sdk.component.a.b.a_.b_.c d;
     private final int e;
     private final y f;
     private final com.bytedance.sdk.component.a.b.e g;
@@ -26,7 +26,7 @@ public final class g implements t.a {
     private final int k;
     private int l;
 
-    public g(List<t> list, com.bytedance.sdk.component.a.b.a.b.g gVar, c cVar, com.bytedance.sdk.component.a.b.a.b.c cVar2, int i, y yVar, com.bytedance.sdk.component.a.b.e eVar, p pVar, int i2, int i3, int i4) {
+    public g(List<t> list, com.bytedance.sdk.component.a.b.a_.b_.g gVar, c cVar, com.bytedance.sdk.component.a.b.a_.b_.c cVar2, int i, y yVar, com.bytedance.sdk.component.a.b.e eVar, p pVar, int i2, int i3, int i4) {
         List<t> list2 = (List) ZeusTransformUtils.wrapperContextForParams(list, List.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         c cVar3 = (c) ZeusTransformUtils.wrapperContextForParams(cVar, c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         com.bytedance.sdk.component.a.b.e eVar2 = (com.bytedance.sdk.component.a.b.e) ZeusTransformUtils.wrapperContextForParams(eVar, com.bytedance.sdk.component.a.b.e.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
@@ -62,7 +62,7 @@ public final class g implements t.a {
         return this.k;
     }
 
-    public com.bytedance.sdk.component.a.b.a.b.g f() {
+    public com.bytedance.sdk.component.a.b.a_.b_.g f() {
         return this.b;
     }
 
@@ -89,7 +89,7 @@ public final class g implements t.a {
         return a(yVar, this.b, this.c, this.d);
     }
 
-    public aa a(y yVar, com.bytedance.sdk.component.a.b.a.b.g gVar, c cVar, com.bytedance.sdk.component.a.b.a.b.c cVar2) throws IOException {
+    public aa a(y yVar, com.bytedance.sdk.component.a.b.a_.b_.g gVar, c cVar, com.bytedance.sdk.component.a.b.a_.b_.c cVar2) throws IOException {
         w a;
         c cVar3 = (c) ZeusTransformUtils.wrapperContextForParams(cVar, c.class, BroadcastPluginInitEntrance.LIVE_PLUGIN_PACKAGE_NAME);
         if (this.e >= this.a.size()) {

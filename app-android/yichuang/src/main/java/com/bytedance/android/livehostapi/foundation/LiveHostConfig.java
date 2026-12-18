@@ -209,7 +209,7 @@ public class LiveHostConfig implements IHostConfig {
                 }
                 this.cachePropertyMap.put(iProperty2.key(), f);
             }
-            return f.floatValue();
+            return glide.floatValue();
         }
 
         @Override // com.bytedance.android.livehostapi.platform.depend.IPropertyCache

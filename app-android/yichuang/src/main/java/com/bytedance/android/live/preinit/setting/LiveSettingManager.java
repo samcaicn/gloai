@@ -106,7 +106,7 @@ public final class LiveSettingManager {
                         }
                     }
                 } catch (Exception e) {
-                    com.bytedance.android.live.core.b.a.b("ttlive_error", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
+                    com.bytedance.android.live.core.b_.a.b("ttlive_error", (Throwable) ZeusTransformUtils.preCheckCast(e, Throwable.class, "com.byted.broadcast.lite"));
                 }
             }
             observableEmitter2.onComplete();

@@ -1,8 +1,8 @@
-package com.bytedance.sdk.component.a.b.a.e;
+package com.bytedance.sdk.component.a.b.a_.e;
 
 import com.bytedance.android.openbroadcast.plugin.BroadcastPluginInitEntrance;
 import com.bytedance.applog.throttle.CongestionController;
-import com.bytedance.sdk.component.a.b.a.e.d;
+import com.bytedance.sdk.component.a.b.a_.e.d;
 import com.volcengine.zeus.transform.ZeusTransformUtils;
 import java.io.Closeable;
 import java.io.IOException;
@@ -38,7 +38,7 @@ final class j implements Closeable {
         if (this.d) {
             Logger logger = b;
             if (logger.isLoggable(Level.FINE)) {
-                logger.fine(com.bytedance.sdk.component.a.b.a.c.a(">> CONNECTION %s", e.a.e()));
+                logger.fine(com.bytedance.sdk.component.a.b.a_.c_.a(">> CONNECTION %s", e.a.e()));
             }
             this.c.c(e.a.h());
             this.c.flush();

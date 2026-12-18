@@ -1,4 +1,4 @@
-package com.bytedance.common.jato.boost.a;
+package com.bytedance.common.jato.boost.a_;
 
 import android.content.Context;
 import android.os.Build;
