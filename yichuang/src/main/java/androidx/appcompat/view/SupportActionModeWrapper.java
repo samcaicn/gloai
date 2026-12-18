@@ -1,13 +1,11 @@
 package androidx.appcompat.view;
 
 import android.content.Context;
-import android.view.ActionMode;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import androidx.annotation.RestrictTo;
-import androidx.appcompat.view.ActionMode;
 import androidx.appcompat.view.menu.MenuItemWrapperICS;
 import androidx.appcompat.view.menu.MenuWrapperICS;
 import androidx.collection.SimpleArrayMap;
