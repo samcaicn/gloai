@@ -188,7 +188,7 @@ fun MainScreen(vm: MainViewModel) {
         },
         bottomBar = {
             // 有人开播/陪播/评论页为全屏工作区，隐藏底部导航避免遮挡
-            if (!showComments && !showCompanion && !showYcLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            if (!showComments && !showCompanion && !showLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "快速开播" to Icons.Default.PlayArrow,
