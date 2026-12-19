@@ -17,7 +17,7 @@
       真正的代码由脱壳流程导出为 77 个 yc_dex_*.dex（约 198MB，含 LmZbActivity）。
       因此本机必须用「目录」方式打包；直接喂 APK 会因缺类而白跑。
     - 单个 jar 超过 GitHub 100MB 文件上限会被推送拒绝，故自动分片。
-    - yichuang/build.gradle.kts 用 fileTree("libs"){include("*.jar")} 全量接入。
+    - yichuang/build.gradle.kts 扫描 libs/*.jar 全量接入（含分片）。
 """
 import hashlib
 import os
