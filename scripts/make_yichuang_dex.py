@@ -10,7 +10,15 @@
 产物:
     yichuang/libs/yichuang-dex.jar        （总量 < 95MB 时）
     yichuang/libs/yichuang-dex-1.jar ...  （超过时自动分片，每片 < 95MB）
-    每个 jar 内 classes.dex / classes2.dex ... 位于根，D8 作为既有 dex 直接合并。
+    jar 内 dex 从 classes5.dex 起连续编号（classes5.dex ... classes81.dex）。
+
+重要 — 起始编号必须是 DEX_START=5：
+    app 自身编译产物已占用 classes.dex ~ classes4.dex（实测 4 个）。
+    AGP 把 jar 里的 classes*.dex 原样并入 APK，不做重命名；
+    若 jar 内第一个 dex 叫 classes.dex/packageRelease 会报
+    "Zip file ... already contains entry 'classes.dex', cannot overwrite"。
+    从 classes5.dex 起既避开 app 主 dex，又保持编号连续（Android 只按
+    classes.dex, classes2.dex ... 顺序加载，跳号会导致后续 dex 不被加载）。
 
 说明:
     - 原 yichuang_7.2.0.apk 是加壳包：内含仅 3 个空壳 dex（约 3MB），
@@ -25,6 +33,7 @@ import sys
 import zipfile
 
 CHUNK_MAX = 95 * 1024 * 1024  # 留余量，别顶到 GitHub 100MB 硬上限
+DEX_START = 5                 # app 自身已占 classes.dex~classes4.dex，必须从此编号起
 
 
 def dex_key(name):
@@ -88,31 +97,33 @@ def main():
 
     total = sum(len(b) for b in blobs)
 
-    def pack(chunk):
-        name = "yichuang-dex.jar" if len(chunk) == len(blobs) else "yichuang-dex-%d.jar" % (chunks.index(chunk) + 1)
+    # chunk = (start_idx, blobs, seq)；编号全局连续：classes[DEX_START + global_i].dex
+    def pack(start_idx, chunk, seq):
+        name = "yichuang-dex.jar" if seq == 0 else "yichuang-dex-%d.jar" % seq
         out = os.path.join(out_dir, name)
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
-            for i, data in enumerate(chunk):
-                zout.writestr("classes.dex" if i == 0 else "classes%d.dex" % (i + 1), data)
+            for j, data in enumerate(chunk):
+                n = DEX_START + start_idx + j
+                zout.writestr("classes.dex" if n == 1 else "classes%d.dex" % n, data)
         return out, os.path.getsize(out)
 
     # 先按整包打一个 jar；dex 压缩率通常很高，多数情况单文件即可
-    out, sz = pack(blobs)
+    out, sz = pack(0, blobs, 0)
     if sz <= CHUNK_MAX:
         chunks, outs = [blobs], [(out, sz)]
     else:
         os.remove(out)
         # 超限再按未压缩体积分片，保证每片压缩后仍在限额内
-        chunks, cur, cur_size = [], [], 0
-        for b in blobs:
+        chunks, cur, cur_size, cur_start = [], [], 0, 0
+        for idx, b in enumerate(blobs):
             if cur and cur_size + len(b) > CHUNK_MAX:
-                chunks.append(cur)
-                cur, cur_size = [], 0
+                chunks.append((cur_start, cur))
+                cur, cur_size, cur_start = [], 0, idx
             cur.append(b)
             cur_size += len(b)
         if cur:
-            chunks.append(cur)
-        outs = [pack(c) for c in chunks]
+            chunks.append((cur_start, cur))
+        outs = [pack(s, c, i + 1) for i, (s, c) in enumerate(chunks)]
 
     for out, sz in outs:
         print("wrote %s | %.1f MB | sha256=%s" % (
