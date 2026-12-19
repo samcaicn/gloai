@@ -51,9 +51,9 @@ dependencies {
     // 原易创 dex 打成的 jar（pre-dex），由 scripts/make_yichuang_dex.py 生成。
     // 超过 GitHub 单文件上限时会自动分片（yichuang-dex-1.jar / -2.jar ...），故按通配全量接入。
     // 未放入时模块只提供资源/so，app 侧反射启动走降级分支。
-    val preDexJars = fileTree("libs") { include("*.jar") }
+    val preDexJars = project.fileTree("libs") { include("*.jar") }
     if (preDexJars.isNotEmpty()) {
-        implementation(preDexJars)
+        implementation(files(preDexJars))
     }
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.13.1")
