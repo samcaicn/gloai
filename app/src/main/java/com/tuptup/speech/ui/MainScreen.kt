@@ -87,6 +87,18 @@ fun MainScreen(vm: MainViewModel) {
                 "易创开播模块未装入：请把原易创 APK 的 dex 放入 yichuang/libs",
                 android.widget.Toast.LENGTH_LONG
             ).show()
+        } catch (e: android.content.ActivityNotFoundException) {
+            android.widget.Toast.makeText(
+                ctx,
+                "开播界面未在 manifest 声明，无法拉起",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+        } catch (e: Exception) {
+            android.widget.Toast.makeText(
+                ctx,
+                "开播启动失败：${e.javaClass.simpleName} ${e.message ?: ""}",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
         }
     }
 

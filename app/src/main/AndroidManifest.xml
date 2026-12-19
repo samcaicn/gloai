@@ -56,6 +56,14 @@
             </intent-filter>
         </activity>
 
+        <!-- 有人开播：易创原生开播界面，类来自 yichuang-dex.jar 的 classes6.dex。
+             显式声明后反射启动才能拉起。MyApp 不启用（其全局初始化依赖原 SDK，
+             写进 manifest 会导致启动即崩溃）。dex 内资源 ID 与原 App 可能不匹配，
+             onCreate 仍可能失败——startYcLive 已兜底捕获，不会闪退整个 App。 -->
+        <activity
+            android:name="com.luxin.yichuang.ui.act.LmZbActivity"
+            android:exported="false" />
+
         <service
             android:name=".tts.SpeechService"
             android:exported="false"
