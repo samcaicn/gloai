@@ -29,11 +29,25 @@
 """
 import hashlib
 import os
+import struct
 import sys
 import zipfile
 
 CHUNK_MAX = 95 * 1024 * 1024  # 留余量，别顶到 GitHub 100MB 硬上限
 DEX_START = 5                 # app 自身已占 classes.dex~classes4.dex，必须从此编号起
+
+
+def dex_header_ok(b):
+    """校验 dex 头：脱壳产出的 dex 偶发头部被破坏（header_size 非 112、
+    endian_tag 非 0x12345678、file_size 与实际不符）。这类坏 dex 会被 AGP
+    原样并入 APK，构建通过但手机安装时 dexopt 校验失败（安装报错退出）。
+    必须在打包前剔除。"""
+    if len(b) < 112 or b[:5] != b"dex\n0":
+        return False
+    header_size = struct.unpack_from("<I", b, 0x24)[0]
+    file_size = struct.unpack_from("<I", b, 0x20)[0]
+    endian_tag = struct.unpack_from("<I", b, 0x28)[0]
+    return header_size == 112 and file_size == len(b) and endian_tag == 0x12345678
 
 
 def dex_key(name):
@@ -80,10 +94,15 @@ def main():
     if not blobs:
         print("no dex found in:", src)
         return 1
-    for i, b in enumerate(blobs):
-        if not b.startswith(b"dex\n"):
-            print("bad dex magic at index", i)
-            return 1
+    # 剔除头损坏的 dex（脱壳常见），避免构建过但手机安装时 dexopt 失败
+    good = [b for b in blobs if dex_header_ok(b)]
+    dropped = len(blobs) - len(good)
+    if dropped:
+        print("dropped %d bad-header dex (脱壳头部损坏)" % dropped)
+    blobs = good
+    if not blobs:
+        print("all dex have bad headers:", src)
+        return 1
 
     found = any(b"LmZbActivity" in d for d in blobs)
 
