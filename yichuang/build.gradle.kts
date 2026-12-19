@@ -47,13 +47,14 @@ android {
 
 // 反编译源码已不参与编译，无需放宽 javac 错误上限。
 
+// 原易创 dex 打成的 jar（pre-dex），由 scripts/make_yichuang_dex.py 生成。
+// 超过 GitHub 单文件上限时会自动分片（yichuang-dex-1.jar / -2.jar ...），故按通配全量接入。
+// 注意：fileTree 依赖 Project 接收者，必须写在 dependencies 块之外。
+val ycDexJars = fileTree("libs") { include("*.jar") }
+
 dependencies {
-    // 原易创 dex 打成的 jar（pre-dex），由 scripts/make_yichuang_dex.py 生成。
-    // 超过 GitHub 单文件上限时会自动分片（yichuang-dex-1.jar / -2.jar ...），故按通配全量接入。
-    // 未放入时模块只提供资源/so，app 侧反射启动走降级分支。
-    val preDexJars = project.fileTree("libs") { include("*.jar") }
-    if (preDexJars.isNotEmpty()) {
-        implementation(files(preDexJars))
+    if (ycDexJars.isNotEmpty()) {
+        implementation(files(ycDexJars))
     }
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.13.1")
