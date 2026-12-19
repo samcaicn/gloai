@@ -1,19 +1,30 @@
 #!/usr/bin/env python3
-"""把原「易创相机」APK 的 classes*.dex 打成 pre-dex jar，接入 :yichuang。
+"""把「易创相机」的 classes*.dex 打成 pre-dex jar，接入 :yichuang。
 
 用法:
+    # 1) 原始 APK（未加壳时可直接用）
     python scripts/make_yichuang_dex.py <原易创APK路径>
+    # 2) 脱壳 dex 目录（本 APK 是加壳包，真正的 dex 由脱壳工具导出到 work/ycdump/）
+    python scripts/make_yichuang_dex.py ../reverse/apks/yichuang/work/ycdump
 
 产物:
-    yichuang/libs/yichuang-dex.jar   (classes.dex / classes2.dex ... 位于 jar 根)
+    yichuang/libs/yichuang-dex.jar        （总量 < 95MB 时）
+    yichuang/libs/yichuang-dex-1.jar ...  （超过时自动分片，每片 < 95MB）
+    每个 jar 内 classes.dex / classes2.dex ... 位于根，D8 作为既有 dex 直接合并。
 
-AGP/D8 会把 jar 内的 dex 作为既有 dex 直接合并，不再编译任何反编译 Java 源码。
-未执行本脚本时模块只提供 res/assets/jniLibs，app 侧反射启动走降级提示。
+说明:
+    - 原 yichuang_7.2.0.apk 是加壳包：内含仅 3 个空壳 dex（约 3MB），
+      真正的代码由脱壳流程导出为 77 个 yc_dex_*.dex（约 198MB，含 LmZbActivity）。
+      因此本机必须用「目录」方式打包；直接喂 APK 会因缺类而白跑。
+    - 单个 jar 超过 GitHub 100MB 文件上限会被推送拒绝，故自动分片。
+    - yichuang/build.gradle.kts 用 fileTree("libs"){include("*.jar")} 全量接入。
 """
 import hashlib
 import os
 import sys
 import zipfile
+
+CHUNK_MAX = 95 * 1024 * 1024  # 留余量，别顶到 GitHub 100MB 硬上限
 
 
 def dex_key(name):
@@ -27,47 +38,90 @@ def dex_key(name):
     return 9999
 
 
+def collect_from_apk(apk):
+    """从 APK 里取 classes*.dex（未加壳场景）。"""
+    with zipfile.ZipFile(apk) as zin:
+        names = sorted([n for n in zin.namelist()
+                        if n == "classes.dex" or
+                        (n.startswith("classes") and n.endswith(".dex"))],
+                       key=dex_key)
+        if not names:
+            return []
+        return [zin.read(n) for n in names]
+
+
+def collect_from_dir(d):
+    """从脱壳目录取 *.dex，按文件名排序。"""
+    names = sorted(n for n in os.listdir(d) if n.endswith(".dex"))
+    if not names:
+        return []
+    return [open(os.path.join(d, n), "rb").read() for n in names]
+
+
 def main():
     if len(sys.argv) != 2:
-        print("usage: python scripts/make_yichuang_dex.py <原易创APK路径>")
+        print("usage: python scripts/make_yichuang_dex.py <apk|dex目录>")
         return 2
-    apk = sys.argv[1]
-    if not os.path.isfile(apk):
-        print("APK not found:", apk)
+    src = sys.argv[1]
+    if not os.path.exists(src):
+        print("not found:", src)
         return 2
+
+    blobs = collect_from_apk(src) if os.path.isfile(src) else collect_from_dir(src)
+    if not blobs:
+        print("no dex found in:", src)
+        return 1
+    for i, b in enumerate(blobs):
+        if not b.startswith(b"dex\n"):
+            print("bad dex magic at index", i)
+            return 1
+
+    found = any(b"LmZbActivity" in d for d in blobs)
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out_dir = os.path.join(root, "yichuang", "libs")
     os.makedirs(out_dir, exist_ok=True)
-    out = os.path.join(out_dir, "yichuang-dex.jar")
+    # 清掉旧产物，避免残留分片
+    for f in os.listdir(out_dir):
+        if f.startswith("yichuang-dex") and f.endswith(".jar"):
+            os.remove(os.path.join(out_dir, f))
 
-    with zipfile.ZipFile(apk) as zin:
-        dexes = sorted([n for n in zin.namelist()
-                        if n == "classes.dex" or
-                        (n.startswith("classes") and n.endswith(".dex"))],
-                       key=dex_key)
-        if not dexes:
-            print("no classes*.dex in APK:", apk)
-            return 1
-        blobs = []
-        for n in dexes:
-            data = zin.read(n)
-            if not data.startswith(b"dex\n"):
-                print("bad dex magic:", n)
-                return 1
-            blobs.append(data)
+    total = sum(len(b) for b in blobs)
 
-    found = any(b"LmZbActivity" in d for d in blobs)
+    def pack(chunk):
+        name = "yichuang-dex.jar" if len(chunk) == len(blobs) else "yichuang-dex-%d.jar" % (chunks.index(chunk) + 1)
+        out = os.path.join(out_dir, name)
+        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
+            for i, data in enumerate(chunk):
+                zout.writestr("classes.dex" if i == 0 else "classes%d.dex" % (i + 1), data)
+        return out, os.path.getsize(out)
+
+    # 先按整包打一个 jar；dex 压缩率通常很高，多数情况单文件即可
+    out, sz = pack(blobs)
+    if sz <= CHUNK_MAX:
+        chunks, outs = [blobs], [(out, sz)]
+    else:
+        os.remove(out)
+        # 超限再按未压缩体积分片，保证每片压缩后仍在限额内
+        chunks, cur, cur_size = [], [], 0
+        for b in blobs:
+            if cur and cur_size + len(b) > CHUNK_MAX:
+                chunks.append(cur)
+                cur, cur_size = [], 0
+            cur.append(b)
+            cur_size += len(b)
+        if cur:
+            chunks.append(cur)
+        outs = [pack(c) for c in chunks]
+
+    for out, sz in outs:
+        print("wrote %s | %.1f MB | sha256=%s" % (
+            os.path.relpath(out, root), sz / 1048576.0,
+            hashlib.sha256(open(out, "rb").read()).hexdigest()[:16]))
+    print("dex_total=%d (%.1f MB) chunks=%d LmZbActivity=%s" % (
+        len(blobs), total / 1048576.0, len(chunks), found))
     if not found:
-        print("WARNING: LmZbActivity not found in dex — 这似乎不是易创相机 APK")
-
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zout:
-        for i, data in enumerate(blobs):
-            zout.writestr("classes.dex" if i == 0 else "classes%d.dex" % (i + 1), data)
-
-    print("wrote %s | %d dex | %.1f MB | LmZbActivity=%s | sha256=%s" % (
-        out, len(blobs), os.path.getsize(out) / 1048576.0, found,
-        hashlib.sha256(open(out, "rb").read()).hexdigest()[:16]))
+        print("WARNING: LmZbActivity not found — 这不是易创相机的完整 dex 集")
     return 0
 
 
