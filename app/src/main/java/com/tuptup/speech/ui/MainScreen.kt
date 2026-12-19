@@ -73,11 +73,21 @@ fun MainScreen(vm: MainViewModel) {
         TtsFloatWindow.show(ctx)
     }
 
-    // 有人开播：直接拉起易创相机移植过来的原生开播界面（LmZbActivity，含实景/绿幕/蓝幕/AI 四模式）。
+    // 有人开播：优先拉起 dex 插入点提供的易创 LmZbActivity（实景/绿幕/蓝幕/AI 四模式）。
+    // 未装入原易创 dex 时走降级分支——不引用该类型、不崩溃，只给出明确提示。
     fun startYcLive() {
-        val intent = android.content.Intent(ctx, com.luxin.yichuang.ui.act.LmZbActivity::class.java)
-        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-        ctx.startActivity(intent)
+        try {
+            val cls = Class.forName("com.luxin.yichuang.ui.act.LmZbActivity")
+            val intent = android.content.Intent(ctx, cls)
+            intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            ctx.startActivity(intent)
+        } catch (e: ClassNotFoundException) {
+            android.widget.Toast.makeText(
+                ctx,
+                "易创开播模块未装入：请把原易创 APK 的 dex 放入 yichuang/libs",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}

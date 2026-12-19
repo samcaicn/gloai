@@ -2,12 +2,26 @@ plugins {
     id("com.android.library")
 }
 
-// 易创相机(com.luxin.yichuang)开播链路的移植模块：
-// 源码来自其 APK 脱壳后的反编译结果（jadx），包名保持不变以便内部引用一致。
-// 其「AI 抠像」后端由蓝松 TLYunSegment 换成 MediaPipe（见 :app 的 CutoutCameraView）。
+// 易创相机(com.luxin.yichuang)开播链路的移植模块。
+//
+// 2026-12-19 决策：反编译源码路线作废。实测 LmZbActivity/MyApp 的依赖闭包覆盖
+// 13447/16848 个类（79.8%），并引用 5425 个未反编译出来的包（com.bytedance.* 等），
+// 整包重编不可行。本模块改为「资源 + 原生库 + dex 插入点」：
+//   1. 不再编译任何反编译 .java（与 CI 的 compileReleaseJavaWithJavac 彻底脱钩）；
+//   2. res/assets/jniLibs 原样保留，供 dex 里的类在运行时使用；
+//   3. 把原易创 APK 的 dex 放在 libs/yichuang-dex.jar 即自动作为 pre-dex 依赖接入；
+//   4. 未放入 dex 时 app 侧反射启动会命中降级分支，不会崩。
+// 生成 jar：python scripts/make_yichuang_dex.py <原易创APK路径>
 android {
     namespace = "com.luxin.yichuang"
     compileSdk = 35
+
+    // 关键：彻底关闭反编译源码编译。dex 到位后类由 pre-dex jar 提供。
+    sourceSets {
+        getByName("main") {
+            java.setSrcDirs(emptyList<String>())
+        }
+    }
 
     defaultConfig {
         minSdk = 26
@@ -20,7 +34,9 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true
+        // 自定义 View 的类已不在源码里；开着 viewBinding 会生成引用这些类的绑定类，
+        // 导致 compileReleaseJavaWithJavac 又红。app 侧未使用 yichuang binding。
+        viewBinding = false
         buildConfig = false
     }
 
@@ -29,12 +45,14 @@ android {
     }
 }
 
-// 反编译源码量大：取消 javac 默认 100 条错误上限，便于一次性收集全部编译错误
-tasks.withType<JavaCompile> {
-    options.compilerArgs.addAll(listOf("-Xmaxerrs", "10000"))
-}
+// 反编译源码已不参与编译，无需放宽 javac 错误上限。
 
 dependencies {
+    // 原易创 APK 的 dex 打成的 jar（pre-dex）。放入即生效，未放入时模块只提供资源/so。
+    val preDexJar = file("libs/yichuang-dex.jar")
+    if (preDexJar.exists()) {
+        implementation(files(preDexJar))
+    }
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("com.google.android.material:material:1.12.0")

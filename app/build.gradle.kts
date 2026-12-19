@@ -100,6 +100,13 @@ dependencies {
     // MediaPipe Tasks Vision：开播「AI」模式端侧离线抠像（Apache-2.0，模型随包）
     implementation("com.google.mediapipe:tasks-vision:0.10.35")
 
-    // 易创相机开播界面移植模块（有人开播直接复用其 Activity）
+    // 易创相机开播界面移植模块（资源 + 原生库；Java 源码已脱钩）
     implementation(project(":yichuang"))
+
+    // 原易创 APK 的 dex 一旦生成（scripts/make_yichuang_dex.py），app 直接走
+    // pre-dex 合并，不经过任何 Java 重编译。未生成时反射启动走降级提示。
+    val yichuangDex = rootProject.file("yichuang/libs/yichuang-dex.jar")
+    if (yichuangDex.exists()) {
+        implementation(files(yichuangDex))
+    }
 }
