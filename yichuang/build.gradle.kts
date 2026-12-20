@@ -73,8 +73,10 @@ dependencies {
 
     // 易创开播链路原样复用：butterknife 绑定 / RxJava / ijk 播放器 / 扫码
     implementation("com.jakewharton:butterknife:10.2.3")
-    implementation("io.reactivex.rxjava2:rxjava:2.2.21")
-    implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
+    // RxJava 不再由 app 侧提供：脱壳 dex 里已有易创自己混淆过的 RxJava 世界(k.a.g 等)，
+    // 再引入真实名 io.reactivex.* 会形成两个世界，ART 校验报
+    // "Verifier rejected class k.a.g ... expected Reference: k.a.g"。
+    // 本 App 自身代码不使用 RxJava（网络用 OkHttp），故直接省略。
     // ijkplayer / bugly 已从 APK 反编译进本模块，无需外部依赖（原坐标在公共仓库不存在/版本不全）
     implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
