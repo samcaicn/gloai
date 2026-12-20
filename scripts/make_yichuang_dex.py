@@ -34,7 +34,12 @@ import sys
 import zipfile
 
 CHUNK_MAX = 95 * 1024 * 1024   # 留余量，别顶到 GitHub 100MB 硬上限
-DEX_NAME_BASE = 1000           # 预置 dex 起始编号，避开 app 自身 classes*.dex
+# 预置 dex 在 jar/APK 里的起始编号：必须与 app 自身 dex 数量衔接、整体连续
+# （classes.dex, classes2.dex ...）。ART 的 DexPathList 按编号顺序加载，遇到断号
+# 就停止，后面的 dex 全部不生效（表现为 ClassNotFoundException /「未装入 dex」）。
+# 当前 app 侧产出 4 个 dex（classes.dex..classes4.dex），故从 5 起；
+# 若将来 app 侧 dex 数变化，打包会因条目重名直接报错，据此调整此常量。
+DEX_NAME_BASE = 5
 DEFAULT_ANCHOR = "yc_dex_10_035.dex"
 
 # 冲突文件排序：越靠前，其同名类定义越优先被 ART 采用
