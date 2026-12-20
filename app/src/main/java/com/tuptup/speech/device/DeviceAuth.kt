@@ -66,8 +66,9 @@ object DeviceAuth {
             kg.init(
                 android.security.keystore.KeyGenParameterSpec.Builder(
                     KEY_ALIAS,
-                    KeyStore.Purpose.SIGN or KeyStore.Purpose.VERIFY
-                ).setDigests(android.security.keystore.KeyGenParameterSpec.DIGEST_SHA256).build()
+                    android.security.keystore.KeyProperties.PURPOSE_SIGN or
+                        android.security.keystore.KeyProperties.PURPOSE_VERIFY
+                ).setDigests(android.security.keystore.KeyProperties.DIGEST_SHA256).build()
             )
             kg.generateKey()
         }
