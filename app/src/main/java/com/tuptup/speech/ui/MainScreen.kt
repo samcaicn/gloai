@@ -65,7 +65,43 @@ fun MainScreen(vm: MainViewModel) {
     var showLive by remember { mutableStateOf(false) }
     var showComments by remember { mutableStateOf(false) }
     var showCompanion by remember { mutableStateOf(false) }
-    var showStudio by remember { mutableStateOf(false) }
+
+    // 无人开播：先把界面隐藏（退回后台），再开始播讲——只留悬浮窗继续采集/回复/播讲。
+    // 顺序有意为之：先隐藏再出声，避免「点开就播报」的突兀。
+    fun startUnmanned() {
+        (ctx as? android.app.Activity)?.moveTaskToBack(true)
+        vm.startBackgroundSpeech()
+        TtsFloatWindow.show(ctx)
+    }
+
+    // 有人开播：优先拉起 dex 插入点提供的易创 LmZbActivity（实景/绿幕/蓝幕/AI 四模式）。
+    // 未装入原易创 dex 时走降级分支——不引用该类型、不崩溃，只给出明确提示。
+    fun startYcLive() {
+        try {
+            val cls = Class.forName("com.luxin.yichuang.ui.act.LmZbActivity")
+            val intent = android.content.Intent(ctx, cls)
+            intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            ctx.startActivity(intent)
+        } catch (e: ClassNotFoundException) {
+            android.widget.Toast.makeText(
+                ctx,
+                "易创开播模块未装入：请把原易创 APK 的 dex 放入 yichuang/libs",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+        } catch (e: android.content.ActivityNotFoundException) {
+            android.widget.Toast.makeText(
+                ctx,
+                "开播界面未在 manifest 声明，无法拉起",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+        } catch (e: Exception) {
+            android.widget.Toast.makeText(
+                ctx,
+                "开播启动失败：${e.javaClass.simpleName} ${e.message ?: ""}",
+                android.widget.Toast.LENGTH_LONG
+            ).show()
+        }
+    }
 
     val micPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
@@ -164,7 +200,8 @@ fun MainScreen(vm: MainViewModel) {
             }
         },
         bottomBar = {
-            if (!showComments && !showCompanion) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
+            // 有人开播/陪播/评论页为全屏工作区，隐藏底部导航避免遮挡
+            if (!showComments && !showCompanion && !showLive) NavigationBar(containerColor = Card, tonalElevation = 2.dp,
                 modifier = Modifier.borderTop(Line)) {
                 val items = listOf(
                     "快速开播" to Icons.Default.PlayArrow,
@@ -192,7 +229,8 @@ fun MainScreen(vm: MainViewModel) {
             when (tab) {
                 0 -> HomePage(vm, Modifier.padding(pad), onTab = { i -> tab = i },
                     onLive = { showLive = true }, onComments = { showComments = true },
-                    onCompanion = { showCompanion = true }, onStudio = { showStudio = true })
+                    onCompanion = { showCompanion = true }, onUnmanned = { startUnmanned() },
+                    onYcLive = { startYcLive() })
                 1 -> AssistantPage(vm, Modifier.padding(pad), onLive = { showLive = true },
                     onComments = { showComments = true }, onCompanion = { showCompanion = true },
                     onTab = { i -> tab = i })
@@ -202,14 +240,6 @@ fun MainScreen(vm: MainViewModel) {
         }
     }
     if (showLive) LiveSheet(vm, settings, onClose = { showLive = false })
-    // 导播台：点「开始直播」后留在编辑页继续可调，采集/播讲走应用级后台；
-    // 需要看平台网页/评论时点「平台页」再开 LiveSheet。
-    if (showStudio) StudioScreen(
-        vm = vm,
-        onClose = { showStudio = false },
-        onStartLive = {},
-        onOpenPlatform = { showLive = true }
-    )
 }
 
 /**
@@ -878,6 +908,79 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
             }
         }
         Spacer(Modifier.height(14.dp))
+        // ---- 局域网评论中继：开启后折叠平台登录，评论由 PC 采集器经服务推入 ----
+        var relayOn by remember { mutableStateOf(s.relayEnabled) }
+        var relayHost by remember { mutableStateOf(s.relayHost) }
+        var relayPwd by remember { mutableStateOf(s.relayPassword) }
+        var relayMode by remember { mutableStateOf(s.relayMode) }
+        var scanning by remember { mutableStateOf(false) }
+        val relay = remember { com.tuptup.speech.live.RelayCommentClient.get(ctx) }
+        val relayStatus by relay.status.collectAsState()
+        val relayConn by relay.connected.collectAsState()
+
+        CardBox {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text("局域网评论中继", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
+                    Spacer(Modifier.height(3.dp))
+                    Text("PC 采集器推评论进来，手机不用再登录任何平台",
+                        color = Muted, fontSize = 11.sp)
+                }
+                Switch(checked = relayOn, onCheckedChange = { on ->
+                    relayOn = on
+                    s.relayEnabled = on
+                    if (on) { relay.start() } else relay.stop()
+                    vm.syncRelay()
+                })
+            }
+            Spacer(Modifier.height(10.dp))
+            OutlinedTextField(
+                value = relayHost, onValueChange = { relayHost = it; s.relayHost = it },
+                label = { Text("接口地址（IP:端口，如 192.168.1.10:18765）", fontSize = 11.sp) },
+                singleLine = true, modifier = Modifier.fillMaxWidth(),
+                trailingIcon = {
+                    TextButton(onClick = {
+                        scanning = true
+                        scope.launch {
+                            val found = com.tuptup.speech.live.RelayScanner.scan(ctx, relayPwd.ifBlank { "123456" })
+                            scanning = false
+                            if (!found.isNullOrBlank()) {
+                                relayHost = found
+                                s.relayHost = found
+                                android.widget.Toast.makeText(ctx, "已找到 $found", android.widget.Toast.LENGTH_SHORT).show()
+                                relay.start(); vm.syncRelay()
+                            } else {
+                                android.widget.Toast.makeText(ctx, "未扫到，请手动填 PC 的 IP", android.widget.Toast.LENGTH_LONG).show()
+                            }
+                        }
+                    }, enabled = !scanning) {
+                        Text(if (scanning) "扫描中…" else "扫描", fontSize = 12.sp)
+                    }
+                }
+            )
+            Spacer(Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(
+                    value = relayPwd, onValueChange = { relayPwd = it; s.relayPassword = it },
+                    label = { Text("密码（默认 123456）", fontSize = 11.sp) },
+                    singleLine = true, modifier = Modifier.weight(1f)
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Text("评论取数方式", color = TextMain, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(selected = relayMode == "sse", onClick = {
+                    relayMode = "sse"; s.relayMode = "sse"; relay.start(); vm.syncRelay()
+                }, label = { Text("等待推送(SSE)", fontSize = 11.sp) })
+                FilterChip(selected = relayMode == "poll", onClick = {
+                    relayMode = "poll"; s.relayMode = "poll"; relay.start(); vm.syncRelay()
+                }, label = { Text("定时拉取(2s)", fontSize = 11.sp) })
+            }
+            Spacer(Modifier.height(6.dp))
+            Hint((if (relayConn) "● 已连接：" else "○ ") + relayStatus +
+                if (relayHost.isBlank()) " · 请先填地址或点扫描" else "")
+        }
+        Spacer(Modifier.height(14.dp))
         CardBox {
             Text("功能", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = TextMain)
             Spacer(Modifier.height(10.dp))
@@ -889,9 +992,18 @@ fun SettingsPage(vm: MainViewModel, s: Settings, ui: UiState, products: List<Pro
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { sub = "话术" }, modifier = Modifier.weight(1f)) { Text("话术", fontSize = 12.sp) }
-                Button(onClick = { showLogin = true }, modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
-                    Text("平台登录", color = Color.White, fontSize = 12.sp)
+                // 局域网中继开启时折叠平台登录：评论来自 PC 中继，不再需要手机扫码
+                if (!relayOn) {
+                    Button(onClick = { showLogin = true }, modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = Accent)) {
+                        Text("平台登录", color = Color.White, fontSize = 12.sp)
+                    }
+                } else {
+                    Surface(color = Muted.copy(alpha = 0.12f), shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier.weight(1f)) {
+                        Text("平台登录已折叠（使用中继）", color = Muted, fontSize = 11.sp,
+                            modifier = Modifier.padding(vertical = 9.dp), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                    }
                 }
             }
             Spacer(Modifier.height(8.dp))
