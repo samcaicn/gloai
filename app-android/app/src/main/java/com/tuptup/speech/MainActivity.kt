@@ -12,6 +12,7 @@ import com.tuptup.speech.ui.MainScreen
 import com.tuptup.speech.ui.MainViewModel
 import com.tuptup.speech.ui.theme.TuptupTheme
 import com.tuptup.speech.tts.TtsFloatWindow
+import com.tuptup.speech.live.LanSongInit
 
 class MainActivity : ComponentActivity() {
     private val vm: MainViewModel by viewModels()
@@ -28,6 +29,9 @@ class MainActivity : ComponentActivity() {
         // 悬浮球改为启动即常驻：App 一进来就显示，不再等点「开始直播」。
         // show() 内部检查悬浮窗权限，未授权静默跳过；授权后由 MainScreen 的 ON_RESUME 复检补显示。
         TtsFloatWindow.show(this)
+        // 蓝松 LanSong SDK 接入（开播抠像/图层渲染）：协议标志默认 true + 反射 initSDK，
+        // 内部自带降级，失败不影响 App 启动。详见 live/LanSongInit.kt。
+        LanSongInit.init(this)
         setContent { TuptupTheme { MainScreen(vm) } }
     }
 
