@@ -34,6 +34,10 @@ object LanSongInit {
             Log.w(TAG, "write agree-protocol flag failed", t)
         }
 
+        // 易创链路的静态上下文兜底需在最早期完成：这些字段由原版 MyApp.onCreate
+        // 赋值，本 App 未注册 MyApp，dex 内 SharedPfUtils/AppTools 等会在其上空指针。
+        initYcStaticContexts(context)
+
         try {
             val cls = Class.forName("com.lansosdk.box.LanSoEditor")
             cls.getMethod("initSDK", Context::class.java, String::class.java)
@@ -46,6 +50,40 @@ object LanSongInit {
 
         // 授权自检：GM=绿幕抠图, AM=AI 抠图, Layer=图层渲染
         authLog(cls = null)
+
+    }
+
+    private fun initYcStaticContexts(context: Context) {
+        val app = context.applicationContext
+
+        // 1) com.six.common.app.CommonApp.c（静态字段）
+        try {
+            val cls = Class.forName("com.six.common.app.CommonApp")
+            val f = cls.getDeclaredField("c")
+            f.isAccessible = true
+            if (f.get(null) == null) {
+                f.set(null, app)
+                Log.i(TAG, "CommonApp.c initialized")
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG, "CommonApp.c init failed", t)
+        }
+
+        // 2) f.w.a.m.c.D(Context)（AppTools，静态字段 a）
+        try {
+            Class.forName("f.w.a.m.c").getMethod("D", Context::class.java).invoke(null, app)
+            Log.i(TAG, "AppTools.D initialized")
+        } catch (t: Throwable) {
+            Log.w(TAG, "AppTools.D init failed", t)
+        }
+
+        // 3) f.w.a.m.b.c(Context)（Toast 工具，静态字段 c）
+        try {
+            Class.forName("f.w.a.m.b").getMethod("c", Context::class.java).invoke(null, app)
+            Log.i(TAG, "toast util init ok")
+        } catch (t: Throwable) {
+            Log.w(TAG, "toast util init failed", t)
+        }
     }
 
     private fun authLog(cls: Class<*>?) {

@@ -100,6 +100,11 @@ dependencies {
     // MediaPipe Tasks Vision：开播「AI」模式端侧离线抠像（Apache-2.0，模型随包）
     implementation("com.google.mediapipe:tasks-vision:0.10.35")
 
-    // 易创相机开播界面移植模块（有人开播直接复用其 Activity）
+    // 易创相机开播界面移植模块（资源 + 原生库 + pre-dex jar；Java 源码已脱钩）。
+    // dex 只在 :yichuang 侧声明一次：file() 依赖不参与 Gradle 去重，
+    // 若此处再直接 implementation(files(...))，同一个 classes.dex 会被合并两次，
+    // packageRelease 报 "Zip file already contains entry 'classes.dex'"。
+    // :yichuang 的 implementation(files(*ycDexJars)) 会随 project 依赖传递到运行时，
+    // 因此只需保留那一处即可让 dex 进入 APK。
     implementation(project(":yichuang"))
 }

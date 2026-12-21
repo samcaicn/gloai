@@ -26,10 +26,10 @@
         <package android:name="com.yuemeng.speechsuite" />
     </queries>
 
-    <!-- Application 指向易创移植模块的 MyApp：其全局单例(f.r.a.d.e()/q.a.a.c.c() 等)
-         与开播链路共用；无人开播(自研 TTS)不依赖它，二者互不干扰。 -->
+    <!-- Application 用系统默认：易创 MyApp 的类来自 dex 插入点，未装入 dex 时不能
+         把它写进 manifest（否则启动即 ClassNotFound 崩溃）。dex 到位且确认 MyApp
+         可用后，再恢复 android:name="com.luxin.yichuang.app.MyApp"。 -->
     <application
-        android:name="com.luxin.yichuang.app.MyApp"
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
