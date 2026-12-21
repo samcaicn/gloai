@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <link rel="icon" href="/site-assets/img/favicon.ico">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>快直播 · 会员管理</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1a1d24; --sub:#6b7280; --line:#e5e7eb; --brand:#5a2ce8; --brand2:#e8431a; --ok:#16a34a; --bad:#dc2626; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.6; }
+  .hidden { display:none !important; }
+  #login { min-height:100vh; display:flex; align-items:center; justify-content:center; }
+  .login-box { background:var(--card); padding:40px; border-radius:16px; width:360px; box-shadow:0 8px 30px rgba(0,0,0,.06); }
+  .login-box h1 { font-size:22px; margin-bottom:8px; }
+  .login-box p { color:var(--sub); margin-bottom:24px; }
+  input,select,button { font:inherit; }
+  input,select { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; margin-bottom:12px; background:#fff; }
+  button { cursor:pointer; border:none; border-radius:8px; padding:10px 16px; background:var(--brand); color:#fff; font-weight:500; }
+  button:hover { opacity:.9; }
+  button.ghost { background:#eef0f4; color:var(--ink); }
+  button.danger { background:var(--bad); }
+  button.sm { padding:5px 10px; font-size:12px; }
+  .btn-row { display:flex; gap:8px; flex-wrap:wrap; }
+  #app { max-width:1180px; margin:0 auto; padding:20px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:12px 0 20px; }
+  header h1 { font-size:20px; }
+  header .who { color:var(--sub); font-size:13px; }
+  nav { display:flex; gap:6px; margin-bottom:20px; border-bottom:1px solid var(--line); }
+  nav button { background:none; color:var(--sub); border-radius:0; border-bottom:2px solid transparent; }
+  nav button.active { color:var(--brand); border-bottom-color:var(--brand); }
+  .card { background:var(--card); border-radius:12px; padding:20px; box-shadow:0 2px 10px rgba(0,0,0,.04); }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); font-size:13px; }
+  th { color:var(--sub); font-weight:500; }
+  .tag { padding:2px 8px; border-radius:20px; font-size:12px; background:#eef0f4; }
+  .tag.active,.tag.vip { background:#e8f7ee; color:var(--ok); }
+  .tag.disabled,.tag.used { background:#fdeaea; color:var(--bad); }
+  .toolbar { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
+  .toolbar input { width:auto; margin:0; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; z-index:10; }
+  .modal-box { background:#fff; border-radius:14px; padding:24px; width:420px; max-width:92vw; }
+  .modal-box h2 { font-size:17px; margin-bottom:16px; }
+  .stat { display:flex; gap:16px; margin-bottom:20px; flex-wrap:wrap; }
+  .stat div { background:var(--card); border-radius:12px; padding:16px 24px; min-width:150px; }
+  .stat b { display:block; font-size:26px; color:var(--brand); }
+  .stat span { color:var(--sub); font-size:12px; }
+  .msg { padding:10px 12px; border-radius:8px; margin-bottom:12px; background:#eef0f4; }
+  .msg.err { background:#fdeaea; color:var(--bad); }
+  .msg.ok { background:#e8f7ee; color:var(--ok); }
+  code { background:#f1f2f5; padding:2px 6px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="login-box">
+    <h1>快直播 · 会员管理</h1>
+    <p>管理员 / 会员登录</p>
+    <div id="loginMsg" class="msg hidden"></div>
+    <input id="loginUser" placeholder="用户名" autocomplete="username">
+    <input id="loginPass" type="password" placeholder="密码" autocomplete="current-password">
+    <button style="width:100%" onclick="doLogin()">登录</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>快直播 · 会员管理</h1>
+    <div class="who"><span id="who"></span> <button class="ghost sm" onclick="logout()">退出</button></div>
+  </header>
+  <nav>
+    <button class="active" data-tab="members" onclick="switchTab('members')">会员</button>
+    <button data-tab="codes" onclick="switchTab('codes')">兑换码</button>
+    <button data-tab="voices" onclick="switchTab('voices')">音色库</button>
+    <button data-tab="me" onclick="switchTab('me')">我的账号</button>
+  </nav>
+
+  <div id="tab-members">
+    <div class="stat" id="stats"></div>
+    <div class="card">
+      <div class="toolbar">
+        <input id="mSearch" placeholder="搜索用户名" oninput="renderMembers()">
+        <button onclick="openMemberModal()">+ 新建会员</button>
+      </div>
+      <div id="memberMsg" class="msg hidden"></div>
+      <table><thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>角色</th><th>状态</th><th>语音额度(字符)</th><th>到期</th><th>注册时间</th><th>操作</th></tr></thead><tbody id="memberRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="tab-codes" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <button onclick="openCodeModal()">+ 生成兑换码</button>
+        <span style="color:var(--sub);font-size:12px">额度按 TTS 字符计（中文约 200 字/分钟）：体验券≈5分钟 · 日券≈1天 · 月券≈1个月</span>
+      </div>
+      <div id="codeMsg" class="msg hidden"></div>
+      <table><thead><tr><th>兑换码</th><th>档位</th><th>额度(字符)</th><th>有效期</th><th>状态</th><th>使用人</th><th>使用时间</th><th>生成时间</th></tr></thead><tbody id="codeRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="tab-voices" class="hidden">
+    <div class="card">
+      <div class="toolbar">
+        <button class="ghost sm" onclick="loadVoices()">刷新</button>
+        <span style="color:var(--sub);font-size:12px">复刻音色映射（APK 经 GET /api/voices 拉取，POST /api/tts 用 voice=音色名或ID合成）</span>
+      </div>
+      <div id="voiceMsg" class="msg hidden"></div>
+      <table><thead><tr><th>原ID</th><th>音色名</th><th>方言</th><th>阿里 voice_id</th><th>复刻状态</th><th>上架</th></tr></thead><tbody id="voiceRows"></tbody></table>
+    </div>
+  </div>
+
+  <div id="tab-me" class="hidden">
+    <div class="card" style="max-width:480px">
+      <h2 style="font-size:16px;margin-bottom:16px">修改密码</h2>
+      <div id="meMsg" class="msg hidden"></div>
+      <input id="oldPw" type="password" placeholder="原密码">
+      <input id="newPw" type="password" placeholder="新密码（至少 6 位）">
+      <button onclick="changePassword()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div class="btn-row" style="margin-top:16px">
+      <button onclick="modalSubmit()">确定</button>
+      <button class="ghost" onclick="closeModal()">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOKEN_KEY = 'kzb_admin_token';
+let token = localStorage.getItem(TOKEN_KEY) || '';
+let role = '', name = '', currentModal = null, members = [];
+
+function $(id) { return document.getElementById(id); }
+function show(el, msg, type) { el.textContent = msg; el.className = 'msg ' + (type || ''); }
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const r = await fetch('/admin/api/' + path, { method: opts.method || 'GET', headers, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  let data = {};
+  try { data = await r.json(); } catch {}
+  if (r.status === 401) { logout(); throw new Error('登录已过期'); }
+  if (!r.ok) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+
+async function doLogin() {
+  try {
+    const d = await api('login', { method: 'POST', body: { username: $('loginUser').value, password: $('loginPass').value } });
+    token = d.token; role = d.role; name = d.name;
+    localStorage.setItem(TOKEN_KEY, token);
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('who').textContent = d.name + ' (' + d.role + ')';
+    loadData();
+  } catch (e) { show($('loginMsg'), e.message, 'err'); }
+}
+function logout() { localStorage.removeItem(TOKEN_KEY); token = ''; location.reload(); }
+
+async function init() {
+  if (!token) return;
+  try {
+    const me = await api('me');
+    role = me.role; name = me.name;
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('who').textContent = name + ' (' + role + ')';
+    loadData();
+  } catch (e) { localStorage.removeItem(TOKEN_KEY); }
+}
+
+function switchTab(t) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  ['members','codes','voices','me'].forEach(x => $('tab-' + x).classList.toggle('hidden', x !== t));
+  if (t === 'voices' && role === 'admin') loadVoices();
+}
+
+async function loadData() {
+  if (role === 'admin') { await loadMembers(); await loadCodes(); await loadVoices(); }
+}
+
+async function loadMembers() {
+  try {
+    const d = await api('members');
+    members = d.items || [];
+    renderMembers();
+    const active = members.filter(m => m.status === 'active').length;
+    const totalScore = members.reduce((s, m) => s + (m.score || 0), 0);
+    $('stats').innerHTML = '<div><b>' + members.length + '</b><span>会员总数</span></div>' +
+      '<div><b>' + active + '</b><span>正常会员</span></div>' +
+      '<div><b>' + totalScore + '</b><span>语音额度总量(字符)</span></div>';
+  } catch (e) { show($('memberMsg'), e.message, 'err'); }
+}
+
+function renderMembers() {
+  const q = $('mSearch').value.trim().toLowerCase();
+  const list = members.filter(m => !q || m.username.toLowerCase().includes(q) || (m.nickname || '').toLowerCase().includes(q));
+  $('memberRows').innerHTML = list.map(m =>
+    '<tr><td>' + m.id + '</td><td>' + esc(m.username) + '</td><td>' + esc(m.nickname || '-') + '</td>' +
+    '<td><span class="tag ' + m.role + '">' + m.role + '</span></td>' +
+    '<td><span class="tag ' + m.status + '">' + m.status + '</span></td>' +
+    '<td>' + m.score + '</td><td>' + (m.expires_at ? m.expires_at.slice(0,10) : '-') + '</td>' +
+    '<td>' + (m.created_at || '').slice(0,10) + '</td>' +
+    '<td class="btn-row">' +
+    '<button class="sm ghost" onclick="viewMember(' + m.id + ')">详情</button>' +
+    '<button class="sm ghost" onclick="adjustScore(' + m.id + ')">积分</button>' +
+    (role === 'admin' ? '<button class="sm danger" onclick="delMember(' + m.id + ')">删</button>' : '') +
+    '</td></tr>'
+  ).join('') || '<tr><td colspan="9" style="color:var(--sub)">暂无会员</td></tr>';
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function openModal(title, body, submit) {
+  $('modalTitle').textContent = title; $('modalBody').innerHTML = body;
+  currentModal = submit; $('modal').classList.remove('hidden');
+}
+function closeModal() { $('modal').classList.add('hidden'); currentModal = null; }
+async function modalSubmit() { if (currentModal) await currentModal(); }
+
+function openMemberModal() {
+  openModal('新建会员', '<input id="mUser" placeholder="用户名 (3-32位字母数字)"><input id="mPass" placeholder="密码"><input id="mNick" placeholder="昵称"><input id="mScore" type="number" placeholder="初始积分" value="0">', async () => {
+    try {
+      await api('members', { method: 'POST', body: { username: $('mUser').value, password: $('mPass').value || '123456', nickname: $('mNick').value, score: parseInt($('mScore').value) || 0 } });
+      closeModal(); loadMembers();
+    } catch (e) { alert(e.message); }
+  });
+}
+
+async function viewMember(id) {
+  try {
+    const d = await api('members/' + id);
+    const m = d.member;
+    openModal('会员详情 #' + id,
+      '<p>用户名：<b>' + esc(m.username) + '</b></p><p>昵称：' + esc(m.nickname || '-') + '</p>' +
+      '<p>角色：' + m.role + ' · 状态：' + m.status + '</p><p>积分：<b>' + m.score + '</b></p>' +
+      '<p>到期：' + (m.expires_at ? m.expires_at.slice(0,10) : '永久') + '</p>' +
+      '<h3 style="margin:12px 0 6px;font-size:14px">积分流水</h3>' +
+      '<div style="max-height:160px;overflow:auto;font-size:12px">' +
+      (d.logs.map(l => '<div>' + l.created_at.slice(0,16) + ' ' + (l.delta > 0 ? '+' : '') + l.delta + ' ' + esc(l.memo || '') + '</div>').join('') || '无记录') + '</div>',
+      closeModal);
+  } catch (e) { alert(e.message); }
+}
+
+function adjustScore(id) {
+  openModal('调整积分 #' + id, '<input id="sDelta" type="number" placeholder="增减值（负数为扣减）"><input id="sMemo" placeholder="备注">', async () => {
+    try {
+      await api('members/' + id + '/score', { method: 'POST', body: { delta: parseInt($('sDelta').value), memo: $('sMemo').value } });
+      closeModal(); loadMembers();
+    } catch (e) { alert(e.message); }
+  });
+}
+
+async function delMember(id) {
+  if (!confirm('确认删除会员 #' + id + '？')) return;
+  try { await api('members/' + id, { method: 'DELETE' }); loadMembers(); } catch (e) { alert(e.message); }
+}
+
+let tiers = {};
+
+async function loadCodes() {
+  try {
+    const d = await api('codes');
+    tiers = d.tiers || tiers;
+    $('codeRows').innerHTML = (d.items || []).map(c =>
+      '<tr><td><code>' + c.code + '</code></td>' +
+      '<td>' + esc((tiers[c.tier] || {}).label || c.tier || '-') + '</td>' +
+      '<td>' + (c.chars || c.score || 0) + '</td><td>' + (c.days || 0) + '天</td>' +
+      '<td><span class="tag ' + c.status + '">' + (c.status === 'unused' ? '未使用' : '已使用') + '</span></td>' +
+      '<td>' + (c.used_by || '-') + '</td><td>' + (c.used_at || '-').slice(0,16) + '</td>' +
+      '<td>' + (c.created_at || '').slice(0,10) + '</td></tr>').join('') || '<tr><td colspan="8" style="color:var(--sub)">暂无兑换码</td></tr>';
+  } catch (e) { show($('codeMsg'), e.message, 'err'); }
+}
+
+function openCodeModal() {
+  const tierOpts = Object.entries(tiers).map(([k, t]) =>
+    '<option value="' + k + '">' + t.label + '（' + t.chars + '字符/' + t.days + '天）</option>').join('');
+  openModal('生成兑换码',
+    '<select id="cTier">' + (tierOpts || '<option value="trial">体验券（≈5分钟语音）</option><option value="day">日券（≈1天语音量）</option><option value="month">月券（≈1个月语音量）</option>') + '</select>' +
+    '<input id="cCount" type="number" placeholder="数量" value="10">' +
+    '<input id="cChars" type="number" placeholder="额度(字符)，留空用档位默认">' +
+    '<input id="cDays" type="number" placeholder="有效期(天)，留空用档位默认">', async () => {
+    try {
+      const body = { tier: $('cTier').value, count: parseInt($('cCount').value) };
+      if (parseInt($('cChars').value)) body.chars = parseInt($('cChars').value);
+      if (parseInt($('cDays').value)) body.days = parseInt($('cDays').value);
+      const d = await api('codes', { method: 'POST', body });
+      closeModal(); loadCodes();
+      openModal('生成成功（' + d.chars + '字符 / ' + d.days + '天 × ' + d.codes.length + '个）',
+        '<textarea style="width:100%;height:200px;font-family:monospace" readonly onclick="this.select()">' + d.codes.join('\n') + '</textarea>', closeModal);
+    } catch (e) { alert(e.message); }
+  });
+}
+
+async function loadVoices() {
+  try {
+    const d = await api('voices');
+    $('voiceRows').innerHTML = (d.items || []).map(v =>
+      '<tr><td>' + v.src_id + '</td><td>' + esc(v.name) + '</td><td>' + esc(v.dialect || '-') + '</td>' +
+      '<td style="max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><code>' + esc(v.ali_voice_id || '-') + '</code></td>' +
+      '<td><span class="tag ' + (v.ali_voice_id ? 'active' : 'used') + '">' + esc(v.status || (v.ali_voice_id ? '已复刻' : '-')) + '</span></td>' +
+      '<td><span class="tag ' + (v.is_active ? 'active' : 'disabled') + '">' + (v.is_active ? '上架' : '下架') + '</span></td></tr>').join('') ||
+      '<tr><td colspan="6" style="color:var(--sub)">音色库为空</td></tr>';
+  } catch (e) { show($('voiceMsg'), e.message, 'err'); }
+}
+
+async function changePassword() {
+  try {
+    await api('password', { method: 'POST', body: { old_password: $('oldPw').value, new_password: $('newPw').value } });
+    show($('meMsg'), '密码已修改', 'ok'); $('oldPw').value = ''; $('newPw').value = '';
+  } catch (e) { show($('meMsg'), e.message, 'err'); }
+}
+
+init();
+</script>
+</body>
+</html>

@@ -55,8 +55,8 @@
       { id: 'demo_box', name: '现切鲜果盒', points: ['当日现切，六种搭配', '不添加防腐剂'] }
     ],
     tts: { voice: 'zh_female', speed: 1.0, engine: 'native' },  // native | kokoro
-    // 文本话术生成：OpenAI 兼容 API（需用户填 base_url/key/model）
-    api: { baseUrl: '', apiKey: '', model: 'qwen-flash', temperature: 0.8 },
+    // 文本话术生成：默认直连 worker AI（OpenAI 兼容，服务端持有密钥，可零配置使用；仍可改为自建网关）
+    api: { baseUrl: 'https://kuai-zhibo.pages.dev/v1', apiKey: 'worker-ai', model: 'qwen-plus', temperature: 0.8 },
     // Jev 决策模型：端侧 WebGPU（OpenJev/Verdict 151M），失败自动规则降级
     jev: { enabled: true, model: 'heman10x/rlcd-modernbert-151m' },
     voices: [],   // 录制的专属音色: [{id,name,style,createdAt}]
@@ -68,6 +68,11 @@
       if (!s) { var fresh = JSON.parse(JSON.stringify(DEMO)); return idbSet('state', fresh); }
       // 新字段补齐
       Object.keys(DEMO).forEach(function (k) { if (s[k] === undefined) s[k] = JSON.parse(JSON.stringify(DEMO[k])); });
+      // api 子字段：缺失或空则填默认（老用户升级后也能直连 worker AI）
+      if (!s.api) s.api = {};
+      Object.keys(DEMO.api).forEach(function (k) {
+        if (s.api[k] === undefined || s.api[k] === '') s.api[k] = DEMO.api[k];
+      });
       return s;
     }).catch(function () {
       // localStorage 兜底
